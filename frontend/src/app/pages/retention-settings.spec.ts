@@ -130,7 +130,7 @@ describe('RetentionSettings', () => {
     expect(described).toContain(
       'If your financial year is not the calendar year, set eight years.',
     );
-    expect(described).toContain('fifteen or twenty-five years');
+    expect(described).toContain('fifteen years, or twenty-five if it is let with VAT');
     expect(described).not.toMatch(/throw|discard/i);
     receipts.value = '8';
     receipts.dispatchEvent(new Event('change'));
@@ -151,7 +151,7 @@ describe('RetentionSettings', () => {
     const reference = root.querySelector('#work-order-years-reference')?.textContent ?? '';
     expect(reference).toContain('seven years, counted to the end of a year');
     expect(reference).toContain('a document of 2026 until 31 December 2033 at least');
-    expect(reference).toContain('fifteen or twenty-five years');
+    expect(reference).toContain('fifteen years, or twenty-five if it is let with VAT');
     expect(reference).toContain('Flie does not know which of its records are such documents.');
     expect(reference).toContain('This is a reading of the texts, not legal advice.');
     // Never a day count: the years run to the end of a calendar year.

@@ -293,7 +293,7 @@ describe('CalendarPage', () => {
     const agreement = root.querySelector<HTMLElement>('[data-rest-days="agreement"]');
     expect(decree?.textContent).toContain('royal decree of 4 October 2026');
     expect(agreement?.textContent).toContain(
-      'binds PC 124 employers fifteen days after its notice',
+      'binds the other PC 124 employers fifteen days after its notice',
     );
     const send = async (block: HTMLElement | null) => {
       block?.querySelector<HTMLButtonElement>('button')?.click();
@@ -337,20 +337,26 @@ describe('CalendarPage', () => {
     expect(fromAgreement[0]?.origin).toContain('binds 15 days after its Gazette notice');
   });
 
-  it('shows the unofficial 2027 sector days as information beside the suggestion', async () => {
+  it('offers the binding PC 124 days of 2027 beside the default suggestion', async () => {
     const { http, fixture, root } = await open();
     await goTo(http, fixture, root, 2027);
     const section = root.querySelector<HTMLElement>('.replacement-days');
-    expect(section?.textContent).toContain(
-      'take effect only once a royal decree makes them binding',
-    );
-    expect(section?.textContent).toContain(
-      "Unofficial and not binding: a payroll office's web page names Friday, 7 May 2027",
-    );
-    // The suggestion stays the first usual working day after the holiday.
+    expect(section?.textContent).toContain('the royal decree of 7 September 2026 sets the days');
+    expect(section?.textContent).toContain('Construction (PC 124): Friday, 7 May 2027');
+    // The suggestion stays the first usual working day after the holiday: Flie does not record
+    // whether the company falls under PC 124.
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
       '2027-05-03',
     );
+    const use = [...(section?.querySelectorAll<HTMLButtonElement>('button') ?? [])].find((b) =>
+      b.getAttribute('aria-label')?.startsWith('Use the PC 124 day: Labour Day'),
+    );
+    use?.click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-07',
+    );
+    expect(section?.textContent).toContain('The day the royal decree sets for PC 124.');
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
       '2027-08-16',
     );

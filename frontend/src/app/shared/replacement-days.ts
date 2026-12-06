@@ -38,22 +38,27 @@ export interface HolidayReplacement {
   readonly replacedBy: CalendarEntry | null;
   /** The first usual working day after the holiday that is not already off; null if none found. */
   readonly suggested: string | null;
-  /** A day an unofficial page names for the sector, shown as information only; never picked. */
-  readonly unofficial: string | null;
+  /**
+   * The replacement day the construction sector's (PC 124) joint committee set and a royal decree
+   * made binding, or null. It binds only a company under PC 124, which Flie does not record, so it
+   * is offered next to the default and never picked on its own.
+   */
+  readonly pc124: string | null;
 }
 
 /**
- * Replacement days for PC 124 that an unofficial payroll page names for 2027
- * (`securex-construction-calendar-2027` in legal-sources/, news page of 28 October 2026): 1 May by
- * Friday 7 May, 15 August by Friday 13 August, Christmas by Monday 27 December. No official text
- * for them is saved; a joint committee's replacement day takes effect only once a royal decree
- * makes it binding (Act of 4 January 1974, art. 7). Shown as information, marked unofficial and
- * not binding; Flie never suggests or adds them.
+ * Replacement days for PC 124 (construction): the joint committee's decision of 2 July 2026, made
+ * binding by the royal decree of 7 September 2026 (Gazette 14 September 2026), annex arts. 2 and 3,
+ * saved as `pc124-public-holidays-replacement-2027-2028-gazette` in legal-sources/. Under the Act
+ * of 4 January 1974, art. 7, such a day comes before the art. 9 default, which applies only when no
+ * day was set this way. Reviewed by Fable against the saved texts on 6 December 2026.
  */
-export const UNOFFICIAL_REPLACEMENTS: Readonly<Record<string, string>> = {
+export const PC124_REPLACEMENTS: Readonly<Record<string, string>> = {
   '2027-05-01': '2027-05-07',
   '2027-08-15': '2027-08-13',
   '2027-12-25': '2027-12-27',
+  '2028-01-01': '2028-01-03',
+  '2028-11-11': '2028-12-26',
 };
 
 /**
@@ -112,7 +117,7 @@ export function holidayReplacements(
       falls: weekday(date) === SUNDAY ? 'sunday' : 'usual-day-off',
       replacedBy,
       suggested,
-      unofficial: UNOFFICIAL_REPLACEMENTS[date] ?? null,
+      pc124: PC124_REPLACEMENTS[date] ?? null,
     };
   });
 }

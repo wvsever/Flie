@@ -74,7 +74,8 @@ export const pagesEn = {
   'declarations.levels2': 'Two or more subcontractors',
   'declarations.reference': 'Declaration reference',
   'declarations.referenceHint': '13 digits or letters, without I or O.',
-  'declarations.amount': 'Total amount excluding VAT (€)',
+  'declarations.amount':
+    'Total amount of the works on this site, excluding VAT (€) — the whole site, not only your contract',
   'declarations.startsOn': 'From',
   'declarations.endsOn': 'Until (optional)',
   'declarations.save': 'Save declaration',
@@ -132,7 +133,7 @@ export const pagesEn = {
   'officialDay.presence': 'Daily presence',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'A daily presence can be registered for today only. Nothing was registered.',
+    'Flie registers a daily presence for today only. Nothing was registered.',
   'officialDay.unsettledTitle': 'Needs checking',
   'officialDay.unsettledHint':
     'Not known whether the service received these. Check with the service: Flie asks it and never sends them again.',
@@ -303,9 +304,9 @@ export const pagesEn = {
   'catchUp.owedSundayHalf':
     'If the Sunday work was allowed, at least half a day of catch-up rest by {date} (Labour Act, art. 16).',
   'catchUp.owedHolidayFull':
-    'A full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+    'If the holiday work was allowed, a full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
   'catchUp.owedHolidayHalf':
-    'At least half a day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+    'If the holiday work was allowed, at least half a day of catch-up rest by {date} (Public Holidays Act, art. 11).',
   'catchUp.next':
     'Plan an absence on the Plan page and tick Catch-up rest day, or approve the worker’s request for compensatory rest.',
   'catchUp.open': 'Open',
@@ -319,7 +320,7 @@ export const pagesEn = {
   'yearly.back': 'Hours',
   'yearly.title': 'Yearly hours (construction)',
   'yearly.intro':
-    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. A recorded 9-hour day raises the day limit. Nothing is paid, refused or filed.',
+    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Nothing is paid, refused or filed.',
   'yearly.year': 'Year',
   'yearly.loading': 'Reading the recorded time of the year…',
   'yearly.summary':
@@ -330,7 +331,7 @@ export const pagesEn = {
   'yearly.aboveSaturday': 'Above the 96 Saturday hours a year.',
   'yearly.aboveExtra': 'Above the 180 hours a year.',
   'yearly.aboveUnion':
-    "Above 130 hours: the first 130 hours need the union delegation's prior agreement, or the joint committee's chair informed where there is none; beyond 130 the conditions of § 2 apply.",
+    "Above 130 hours: the first 130 hours need the prior agreement of the majority of the union delegation, or the joint committee's chair informed where there is none; beyond 130, § 2, fourth to sixth paragraphs, apply (majority of the delegation, or an accession protocol countersigned by the regional union secretaries).",
   'yearly.longDays': 'More than 1:30 above the day limit on: {dates}',
   'yearly.source':
     'Royal decree no. 213 of 26 September 1983, art. 7, as read by the project; not checked by a specialist.',
@@ -352,7 +353,8 @@ export const pagesEn = {
   'workingTime.holiday': '{day}: {hours} of work on {name}',
   'workingTime.night': 'Work between 20:00 and 06:00 on {days} (art. 35)',
   'workingTime.open': '{day}: a session is still open, so its time is not counted',
-  'workingTime.next.ceiling': 'Allowed only for an accident or urgent work. Check the entries.',
+  'workingTime.next.ceiling':
+    'Above this ceiling only for work to deal with an accident that happened or threatens, urgent work on machines or equipment, or work that by its nature cannot be interrupted (art. 27 § 1). Check the entries.',
   'workingTime.next.derogation':
     'Check whether a derogation applies, such as a sector agreement or the work rules.',
   'workingTime.next.break': 'A break is due once work goes beyond six hours. Check the entries.',
@@ -361,9 +363,9 @@ export const pagesEn = {
   'workingTime.next.sundayHalf':
     'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date} (art. 16).',
   'workingTime.next.holiday':
-    'Catch-up rest is due within six weeks, by {date} (Public Holidays Act, art. 11).',
+    'Work on a public holiday is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10); if it was, catch-up rest is due within six weeks, by {date} (art. 11).',
   'workingTime.next.night':
-    'Night work is allowed only in the cases the Act lists. Check whether one applies.',
+    'Hours between 20:00 and 06:00 are night work (art. 35). They and the timetable must be set through the work-rules procedure (art. 36); a regime with night work needs a collective agreement or that procedure (art. 38). Young workers may not work at night (art. 34bis).',
   'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
   'workingTime.arrangementsLink': 'Working-time arrangements',
   'workingTime.dayNine':
@@ -375,9 +377,9 @@ export const pagesEn = {
   'workingTime.next.companyWeek':
     "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
   'workingTime.next.saturday':
-    "In construction (PC 124), Saturday hours need the worker's written, voluntary agreement kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2). Record a signed one as a working-time arrangement.",
+    "In construction (PC 124), Saturday work is possible only in the three cases of royal decree no. 213, art. 7 § 2. It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
   'workingTime.next.saturdayAgreement':
-    "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count.",
+    "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count. It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.back': 'Settings',
   'arrangements.title': 'Working-time arrangements',
   'arrangements.linkHint': 'the derogations the company relies on, for the working-time notes',
@@ -402,7 +404,7 @@ export const pagesEn = {
   'arrangements.hint.overtime-agreement':
     "The worker's written agreement to work voluntary overtime, at most 360 hours a year (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
   'arrangements.hint.saturday-agreement':
-    "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, construction).",
+    "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, construction). It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.worker': 'Worker',
   'arrangements.workerChoose': 'Choose a worker',
   'arrangements.unknownWorker': 'a former worker',
@@ -584,13 +586,15 @@ export const pagesEn = {
   'compliance.state.unknown': 'Not decided yet',
   'compliance.reason.threshold-reached': 'The recorded facts are in scope and reach the threshold.',
   'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
-  'compliance.reason.below-threshold': 'The declared amount is below the threshold.',
+  'compliance.reason.below-threshold':
+    'The recorded total of the works on the site is below the threshold. Check it is the whole site’s amount, not only your contract.',
   'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
   'compliance.reason.before-ciao-start': 'Before the configured CIaO start date.',
   'compliance.reason.from-ciao-start': 'From the configured CIaO start date, CIaO applies instead.',
   'compliance.reason.not-in-force': 'This rule is no longer in force on this day.',
   'compliance.reason.other-region': 'This rule belongs to another region.',
-  'compliance.reason.no-duty-for-party': 'This rule gives the company no duty here.',
+  'compliance.reason.no-duty-for-party':
+    'Flie records no separate duty for this party under this rule.',
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
@@ -602,7 +606,7 @@ export const pagesEn = {
   'compliance.reason.contract-role-unknown':
     'The project does not record whether the company is main contractor or subcontractor.',
   'compliance.reason.contract-role-conflict':
-    'The chain of companies marks the company as the client; the declaration of works is a contractor’s duty. Correct the chain if that is wrong.',
+    'The chain marks the company as the client. A client that builds for its own account, or to sell the property, is treated as a contractor and declares the works (art. 30bis, § 7); otherwise the contractor declares. Correct the chain or ask your adviser.',
   'compliance.reason.contract-value-unknown':
     'The project has no contract value excluding VAT recorded.',
   'compliance.reason.subcontractors-unknown':
@@ -620,6 +624,8 @@ export const pagesEn = {
     'The date CIaO starts for construction is not set in this installation, so Flie cannot tell whether CIAW or CIaO applies.',
   'compliance.reason.concrete-before-ciao-start':
     'Whether CIAW covers this concrete delivery before the CIaO start is not settled.',
+  'compliance.reason.ciao-in-law-before-configured-start':
+    'In law, each arrival and departure is registered from 1 January 2027 (Welfare Act art. 31sexies § 1; royal decree of 16 September 2026, art. 8). Your installation starts CIaO later; how to register until then is not settled by the saved texts — ask RSZ.',
   'compliance.reason.region-unknown':
     'The site has no region recorded, and these rules depend on the region.',
   'compliance.reason.rule-not-validated':
@@ -928,16 +934,18 @@ export const pagesEn = {
   'calendar.restDays.agreement.offer':
     "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
-    'An agreement made in joint committee 124 binds PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (Act of 5 December 1968, arts. 25 and 26). The notice date of the agreement of 2 July 2026 is not recorded, and no royal decree making it generally binding is saved.',
+    'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice date of the agreement of 2 July 2026 is not recorded, and no royal decree making it generally binding is saved.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
     'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; binds 15 days after its Gazette notice, date not recorded',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
-    'A joint committee may set other replacement days; they take effect only once a royal decree makes them binding (art. 7). Flie has no such royal decree for any sector.',
-  'replacement.unofficial':
-    "Unofficial and not binding: a payroll office's web page names {date} for the construction sector; no official text confirms it.",
+    'A joint committee may set the replacement days; they take effect once a royal decree makes them binding (art. 7), and then come before the first working day after the holiday. For the construction sector (PC 124) the royal decree of 7 September 2026 sets the days for 2027 and 2028. Flie has no such decree for other sectors.',
+  'replacement.pc124':
+    'Construction (PC 124): {date}, set by the joint committee’s decision of 2 July 2026, made binding by the royal decree of 7 September 2026. Applies if your company falls under PC 124.',
+  'replacement.usePc124': 'Use the PC 124 day',
+  'replacement.pc124Chosen': 'The day the royal decree sets for PC 124.',
   'replacement.title': 'Holidays that need a replacement day in {year}',
   'replacement.intro':
     'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless another day was set by the joint committee (only once a royal decree makes it binding), the works council, the union delegation or the workers, or by individual agreement, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
@@ -962,7 +970,7 @@ export const pagesEn = {
     'Replacement day for {name} added on {date}. The plan shows it as a day off.',
   'replacement.noticeTitle': 'Notice of replacement days',
   'replacement.deadline':
-    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules.',
+    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules. Without work rules, also send a copy to the labour inspectorate (art. 13 § 3).',
   'replacement.deadlinePassed':
     'The notice was due by {date} (before 15 December, art. 13). You can still print and post it.',
   'replacement.noticeOpen':
@@ -1042,9 +1050,9 @@ export const pagesEn = {
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
   'settings.retentionLaw':
-    'Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about a building of your own on which you deducted VAT are kept fifteen or twenty-five years, counted from the year after the document or from the year the building was taken into use. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.',
+    'Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about building, buying or lastingly renovating a building your company uses, on which you deducted VAT, are kept fifteen years, or twenty-five if it is let with VAT, counted from 1 January after the document, or from 1 January of the year the building was taken into use if that is later. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.',
   'settings.receiptReference':
-    'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for a building of your own may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
+    'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for such a building may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
     'Apart from expense receipts, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
@@ -1250,9 +1258,9 @@ export const pagesEn = {
   'absenceReview.rowAll':
     'Flie sees an approved holiday of 7 calendar days in a row in {year}, and one of 14 between 1 May and 31 October, for everyone on the plan.',
   'absenceReview.rowHint':
-    'A holiday of one week in a row is guaranteed, and between 1 May and 31 October one of two weeks, or three for a worker under 18 at the end of last year, unless the worker asks otherwise (royal decree of 30 March 1967, art. 64). Flie records no date of birth, so it names both lengths. Counting a week as 7 calendar days is Flie’s choice, not the decree’s: Saturdays, Sundays and company days off between holiday days do not break the row, the building holiday counts as holiday, and parts of days do not count. Holiday agreed outside Flie, a worker’s own wish and a worker with fewer days all look the same here. An AI reading of the texts, not legal advice.',
+    'One week in a row is guaranteed in every case; between 1 May and 31 October, two weeks, or three for a worker under 18 at the end of last year, unless the worker asks otherwise (royal decree of 30 March 1967, art. 64). Flie records no date of birth, so it names both lengths. Counting a week as 7 calendar days is Flie’s choice, not the decree’s: Saturdays, Sundays and company days off between holiday days do not break the row, the building holiday counts as holiday, and parts of days do not count. Holiday agreed outside Flie, a worker’s own wish and a worker with fewer days all look the same here. An AI reading of the texts, not legal advice.',
   'absenceReview.yearEnd':
-    'The year’s holiday is taken by 31 December. Days not taken because of illness, an accident, maternity rest or another cause listed in art. 64, 1°/1 can be taken within 24 months after the end of the holiday year.',
+    'The year’s holiday is taken by 31 December. Days not taken because of illness, an accident, maternity rest or another cause listed in art. 64, 1°/1 are to be taken within 24 months after the end of the holiday year.',
   'error.overlapping-request': 'You already asked for time off that overlaps these days.',
   'error.from-request': 'This absence comes from an approved request. Cancel the request instead.',
   'error.already-started': 'This time off has started. Ask an administrator to change it.',
@@ -1414,7 +1422,7 @@ export const pagesEn = {
   'payroll.periodHint':
     "Built on this device from each week that overlaps the period, every week checked as above; a week that crosses the period's edge gives only its days inside the period.",
   'payroll.periodCatchUp':
-    'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this.',
+    'Minutes stay on the day they were worked. Hours a worker takes as catch-up rest are paid when the rest is granted (royal decree no. 213, art. 7); your payroll office applies this. For Saturday hours the 50% supplement is still paid when the hours are worked.',
   'payroll.periodEmpty': 'No approved hours or leave in this period yet.',
   'payroll.agencyLink':
     'Agency invoices: compare the hours agencies invoice with the approved hours',
@@ -1455,7 +1463,7 @@ export const pagesEn = {
     'Tick each employer that is a temporary work agency. Its workers are recorded under the agency as employer, with the dated engagement, on Workers.',
   'agency.noEmployers': 'There are no other employers yet. Add the agency on Workers.',
   'agency.notes':
-    'Flie keeps the invoice’s reference and the hours you type, never a copy of the invoice. Receiving invoices over Peppol comes later. Official attendance registrations for an agency worker use the number recorded for the agency under Official numbers; ask your adviser whether yours should name the agency.',
+    'Flie keeps the invoice’s reference and the hours you type, never a copy of the invoice. Receiving invoices over Peppol comes later. Official attendance registrations for an agency worker use the number recorded for the agency under Official numbers; ask your adviser whether yours should name the agency. In construction (PC 124) the user company must see that an agency worker can show a safety pass for at least 16 hours of safety training, unless an exception applies (PC 124 agreement of 4 December 2014, art. 3). An AI reading, not legal advice.',
   'agency.noTime': 'No time recorded',
   'agency.notApproved': 'Not approved yet',
   'agency.matches': 'Matches',
@@ -1542,7 +1550,7 @@ export const pagesEn = {
   'projectScope.valueHint':
     'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
-    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, for asbestos removal, or for the first use of biological agents of groups 2 to 4. Whether other work, such as hyperbaric work or ionising radiation, needs a notice is unknown: ask FOD WASO. Not sure: leave it not recorded.',
+    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, for asbestos removal, or for the first use of biological agents of groups 2 to 4. Hyperbaric work and work with ionising radiation are high-risk work (art. 26). Whether other work needs a notice is unknown: ask FOD WASO. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',
@@ -1590,10 +1598,10 @@ export const pagesEn = {
     'A temporary work agency is the employer of the workers it places with you, and pays them. The choice applies to each day a worker’s engagement is with an agency. Ask your payroll office which file it expects before you change it; the payroll page shows the choice in force.',
   'payrollSettings.saved': 'Saved.',
   'chain.agencyGuidance':
-    'Temporary agency workers: RSZ says that, for the declaration of works, a temporary work agency is a subcontractor of the company that uses its workers, so the agency may need to appear in this chain. Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
+    'Temporary agency workers: an agency that makes workers available is a subcontractor of the company that uses them for art. 30bis (Act of 27 June 1969, art. 30bis § 1, 4°), so the agency belongs in this chain. Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
   'chain.agencySource': 'RSZ: who registers presence (Checkinatwork, in Dutch)',
   'agency.chainGuidance':
-    'RSZ says that, for the declaration of works, a temporary work agency is a subcontractor of the company that uses its workers, so the agency may need to appear in a project’s chain of companies (under Projects). Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
+    'Under the PC 124 agreement of 4 December 2014, art. 7, a construction temporary work agency is, for art. 30bis of the Act of 27 June 1969, a subcontractor of the construction company that uses its workers; RSZ’s guidance says the same for the declaration of works. So the agency may need to appear in a project’s chain of companies (under Projects). Art. 31octies of the Welfare Act puts the presence-registration duties on the user company. Whether official attendance registrations under the agency’s company number are accepted has not been tested in the official simulation yet.',
   'agency.chainSource': 'RSZ: who registers presence (Checkinatwork, in Dutch)',
   'scope.valueHidden': 'contract value not shown to supervisors',
   'customers.title': 'Customers',
@@ -1741,7 +1749,8 @@ export const pagesEn = {
   // Low-emission zones (BC21, ADR 0035).
   'emissions.summary': 'Emissions: {facts}',
   'emissions.notRecorded': 'not recorded',
-  'emissions.hint': 'From the registration papers. A hybrid counts by its combustion fuel.',
+  'emissions.hint':
+    'From the registration papers. Record a hybrid by its combustion fuel, as Flanders and Brussels judge it. The Walloon decree admits a hybrid of at most 50 g CO2 per km whatever its engine; Flie does not record CO2, so check that yourself.',
   'emissions.fuel': 'Fuel',
   'emissions.category': 'Category',
   'emissions.euro': 'Euro standard',
@@ -1862,7 +1871,8 @@ export const pagesEn = {
     'As you read it in the source. Leave it empty when the source gives no number: Flie then shows the limit as unknown.',
   'zones.error.passes': 'Give a number of day passes from 0 to 366, or leave it empty.',
   'planZones.estimate': 'estimated {euro} from its first registration date ({table})',
-  'planZones.estimate.allRegions': 'the three regions’ tables agree',
+  'planZones.estimate.allRegions':
+    'the Flemish and Walloon tables agree; the Brussels annex was not readable',
   'planZones.estimate.flanders': 'Flemish table',
   'planZones.estimate.brussels': 'Brussels table',
   'planZones.estimate.wallonia': 'Walloon table',
@@ -2031,7 +2041,7 @@ export const pagesEn = {
   'dossier.reminder': 'Documents ending within 30 days: {ending}. Ended: {ended}.',
   'dossier.own': 'our company',
   'dossier.onward':
-    'Hires further subcontractors on: {projects}. Check with your adviser whether that is allowed for this contract.',
+    'Hires further subcontractors on: {projects}. In construction a subcontractor may not pass on the whole of its contract, nor keep only the coordination (Act of 15 May 2024, art. 147). Check that this company still carries out part of the work itself; the contract may limit more.',
   'dossier.companyDocuments': 'Company documents',
   'dossier.postingOf': 'How {name} is engaged',
   'dossier.posting': 'Engaged as',
@@ -2043,7 +2053,7 @@ export const pagesEn = {
   'dossier.save': 'Save',
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
-    'Posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one is needed.',
+    'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (L-1). For an A1, ask your adviser.',
   'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
@@ -2093,7 +2103,7 @@ export const pagesEn = {
   'safety.add': 'Add a safety qualification',
   'safety.addFor': 'Add a safety qualification for {name}',
   'safety.kind': 'Qualification',
-  'safety.kind.basic-safety': 'Basic safety training (such as VCA or BeSaCC)',
+  'safety.kind.basic-safety': 'Basic safety training (such as VCA)',
   'safety.kind.work-at-height': 'Working at height',
   'safety.kind.scaffolding': 'Scaffolding',
   'safety.kind.forklift': 'Forklift',
@@ -2112,7 +2122,7 @@ export const pagesEn = {
   'safety.exemptFrom': 'Exempt from',
   'safety.validUntil': 'Valid until (optional)',
   'safety.noFixedValidity':
-    'No fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current. Leave the last day empty unless the certificate gives one.',
+    'No fixed date in the royal decree; repeat regularly unless the employer can show the knowledge stays current through regular or continuing training and information, and through practical experience (art. 50bis § 3). PC 124 blue-collar workers: a refresher every 10 years. Leave the last day empty unless the certificate gives one.',
   'safety.exemptionChoice': 'Ground (optional)',
   'safety.exemptionChoice.own': 'Own wording',
   'safety.exemptionChoice.other-training':
@@ -2120,7 +2130,7 @@ export const pagesEn = {
   'safety.exemptionChoice.experience':
     'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.established-abroad':
-    'Employer or self-employed established in another EU member state with comparable conditions (art. 50septies), needs proof',
+    'Employer or self-employed established in another EU member state who can show that comparable basic safety training conditions set there are met (art. 50septies), needs proof',
   'safety.law.citation':
     'Royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023',
   'safety.lack.none': '{kind}: not recorded',
@@ -2135,6 +2145,8 @@ export const pagesEn = {
   'safety.refresher.source':
     'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the agreement takes effect on 1 April 2026 (art. 5) and the decree states no date of its own; AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
+  'safety.refresher.beforeDuty':
+    'PC 124 refresher: ten years since the training passed before the duty started on 1 April 2026; the agreement does not say when it is due. Ask Constructiv.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
   'safety.refresher.unknown-entry':
@@ -2153,7 +2165,7 @@ export const pagesEn = {
     'Valid VCA certificate (PC 124 agreement, art. 6), needs proof',
   'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
   'safety.noFixedDate':
-    'no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current',
+    'no fixed date in the royal decree; repeat regularly unless the employer can show the knowledge stays current through regular or continuing training and information, and practical experience',
   'safety.lack.infoFirst': '{kind}: exempt, but site information needed before the first day',
   'safety.lack.info': '{kind}: exempt, but site information needed before the first day ({date})',
   'safety.refused.too-many':
@@ -2195,7 +2207,8 @@ export const pagesEn = {
   'siteDossier.noEngagement': 'No engagement recorded.',
   'siteDossier.papersOf': 'Papers of {name}',
   'siteDossier.notRecorded': 'Not recorded: {kinds}.',
-  'siteDossier.askOffice': 'Posted to Belgium, but no current {kinds} recorded. Ask the office.',
+  'siteDossier.askOffice':
+    'Posted to Belgium, but no current {kinds} recorded. Ask the office before the work starts.',
   'siteDossier.noPapers': 'No papers recorded.',
   'planSafety.title': 'Safety qualifications',
   'planSafety.hint':
@@ -2336,7 +2349,7 @@ export const pagesEn = {
     'Brussels: at least eight days before the start, by registered letter. Wallonia: fifteen days before the start. Flanders: none found in the texts read.',
   'sitePermits.mustStartBy': 'Must start by',
   'sitePermits.mustStartHint':
-    'Flanders: the permit lapses when works do not start within two years of the final permit. Brussels: without a clear start within three years. Wallonia: when works are not finished within five years. Type the day yourself.',
+    'Flanders: the permit lapses when works do not start within two years of the final permit, are interrupted for more than three years in a row, or the building is not wind-tight within five years. Brussels: without a clear start (the shell, for building works) within three years of notification, or when works stop for more than a year. Wallonia: for what is not finished within five years of the permit being sent. Extensions exist; type the day yourself.',
   'sitePermits.noticePostedShown': 'notice posted on {date}',
   'sitePermits.startLetterShown': 'start letter sent on {date}',
   'sitePermits.mustStartShown': 'must start by {date}',
@@ -2498,7 +2511,7 @@ export const pagesEn = {
   'withholding.service': 'Open the official withholding service',
   'withholding.counterparties': 'Companies you pay',
   'withholding.staleRule':
-    'The law looks at the company’s debts on the day of each payment, so check on the day you pay. A check older than {days} days shows as stale; you can change that below.',
+    'The law looks at the company’s debts on the day of each payment, so check on the day you pay. A check older than {days} days shows as stale; you can change that below. Check before you sign as well: joint liability looks at debts when the contract is concluded (art. 30bis, § 3).',
   'withholding.unknownLine':
     'Companies without a check: {count}. Flie can’t tell whether you must withhold for them; check the official service on the day you pay.',
   'withholding.companyNumber': 'Company number {number}',
@@ -2564,7 +2577,7 @@ export const pagesEn = {
   'projectScope.chainWithoutOwn':
     'The chain of companies below does not mark your company yet, so the subcontractors below it are not known. Add your company to it with “This is our company”.',
   'projectScope.chainClient':
-    'The chain of companies below marks your company as the client. The declaration of works is a contractor’s duty, so it stays not decided; correct the chain if that is wrong.',
+    'The chain of companies below marks your company as the client, so the declaration of works stays not decided. A client that builds for its own account, or to sell the property, is treated as a contractor and declares the works (art. 30bis, § 7); otherwise the contractor declares. Correct the chain or ask your adviser.',
   'chain.refused.reference': 'A declaration reference has 13 digits or letters, without I or O.',
   'declarations.prefilled':
     'Filled in from the project’s contract and its chain of companies. Check before saving.',
@@ -2602,7 +2615,7 @@ export const pagesEn = {
   'choices.agency.question':
     'Where does your company register the official attendance of temporary agency workers and of workers posted from abroad?',
   'choices.agency.law':
-    'Art. 31octies of the Welfare Act puts the registration duties on the company where they work, not on the agency. Which company number goes on the registration is not settled: RSZ’s guidance names the agency’s, and the royal decree can be read either way. Nobody has tested it in RSZ’s simulation yet.',
+    'For agency workers, art. 31octies of the Welfare Act puts the employer’s registration duties on the company where they work, not on the agency. It does not say this for workers posted from abroad by their own employer. Which company number goes on the registration is not settled: RSZ’s guidance names the agency’s, and the royal decree can be read either way. Nobody has tested it in RSZ’s simulation yet.',
   'choices.agency.rsz-service': 'In RSZ’s own free service, outside Flie, until a test settles it',
   'choices.agency.flie': 'Through Flie, like other workers',
   'choices.agency.who': 'RSZ, the agency, or your social secretariat.',
@@ -2614,7 +2627,7 @@ export const pagesEn = {
   'choices.withholding.question':
     'How many years does your company keep a withholding check, and should each check carry the service’s evidence?',
   'choices.withholding.law':
-    'No law sets a period for keeping a check. For reference: RSZ’s claims lapse after 3 years (10 after fraud), RSVZ’s fine after 5 years, and bookkeeping documents are kept 7 years. A green result stays valid until RSZ’s next monthly update. RSZ and RSVZ may later ask for documents that show the withholding was applied correctly.',
+    'No text read sets a period for keeping a check. For reference: RSZ’s claims lapse after 3 years (10 after fraud); RSVZ can collect a fine for 5 years after its decision is final; bookkeeping documents are kept 7 years. A green result stays valid until RSZ’s next monthly update. RSZ says its database is the proof for the social part; for the tax part, when you must withhold on an invoice of €7,143 or more, ask the contractor for a certificate (Recovery Code art. 55 § 5).',
   'choices.withholding.years': 'Keep each check (years)',
   'choices.withholding.yearsHint':
     '1 to 30. Takes effect at the next nightly cleanup after you save.',
@@ -2632,20 +2645,20 @@ export const pagesEn = {
   'choices.withholding.who': 'Your accountant.',
   'choices.archive.title': 'Invoices: Flie as the company’s archive',
   'choices.archive.question':
-    'Should Flie keep the invoice files it stores as your company’s archive for the legal period?',
+    'Should Flie keep the invoice files it stores as your company’s archive for the seven-year VAT period?',
   'choices.archive.law':
-    'Invoices are kept 7 years from 1 January after the invoice date (VAT Code art. 60, since the Act of 18 December 2025). The place is free if they can be shown on request without undue delay; outside Belgium only electronically, with full online access from Belgium. Origin, content and legibility must stay guaranteed for the whole period. A scan of a paper invoice counts as a faithful copy only when a qualified electronic archiving service makes it (Economic Law Code art. XII.25), and Flie is not one.',
+    'Invoices are kept 7 years from 1 January after the invoice date (VAT Code art. 60, since the Act of 18 December 2025). The place is free if they can be shown on request without undue delay; outside Belgium only electronically, with full online access from Belgium. Origin, content and legibility must stay guaranteed for the whole period. A scan of a paper invoice is presumed a faithful copy, so that the paper may be destroyed, only when a qualified electronic archiving service makes and keeps it (Economic Law Code art. XII.25 § 6), and Flie is not one.',
   'choices.archive.where':
     'Where the files are stored was chosen when the installation’s Cloudflare account was created; the EU jurisdiction is recommended because of the GDPR, not the VAT law. See the company deployment guide (docs/company-deployment.md).',
   'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
-  'choices.archive.on': 'Yes: keep the invoice files in Flie for the legal period',
+  'choices.archive.on': 'Yes: keep the invoice files in Flie for the seven-year VAT period',
   'choices.archive.onNote':
-    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not a legal copy. An invoice received as a PDF or XML file is itself the original.',
+    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file is itself the original.',
   'choices.archive.offNote':
     'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
   'choices.archive.who': 'Your accountant.',
   'choices.archive.export':
-    'For an inspector’s request, export the invoices of a period: every file as stored, with an index of the SHA-256 recorded at upload and the one computed now. It exports what Flie holds whether this is on or off; only with it on are approved receipts kept for the legal period.',
+    'For an inspector’s request, export the invoices of a period: every file as stored, with an index of the SHA-256 recorded at upload and the one computed now. It exports what Flie holds whether this is on or off; only with it on are approved receipts kept for the seven-year VAT period.',
   'choices.workerFields.title': 'Receipts: supplier and invoice number from workers',
   'choices.workerFields.question':
     'Does the receipt form on a worker’s phone ask for the supplier and the invoice number?',
@@ -2670,7 +2683,7 @@ export const pagesEn = {
   'choices.receipts.title': 'How long decided expense receipts are kept',
   'choices.receipts.question': 'How many years are decided receipts and their photos kept?',
   'choices.receipts.law':
-    'Seven years, as VAT Code art. 60 and Economic Law Code art. III.86 set since the Act of 18 December 2025. 15 or 25 years apply only to VAT on the company’s own buildings, not to receipts.',
+    'Seven years: VAT Code art. 60 (since the Act of 18 December 2025) and Economic Law Code art. III.86. A receipt for building, buying or lastingly renovating a building your company uses and deducted VAT on is kept 15 years, or 25 if the building is let with VAT (royal decree no. 3, art. 11 § 4). Give those to your accountant.',
   'choices.receipts.current': 'Now: {years} years after the year of the decision.',
   'choices.receipts.link': 'Change it in Settings, under Record retention',
   'choices.receipts.who': 'Your accountant.',
@@ -2678,7 +2691,7 @@ export const pagesEn = {
   'choices.payroll.question':
     'Should the days a temporary work agency pays appear in your payroll file?',
   'choices.payroll.law':
-    'The agency is the employer: it pays the wage and keeps the pay documents (Act of 24 July 1987, arts. 7, 8 and 10). Leaving these days out of your payroll file does not mean not reporting them: your company still tells the agency the hours worked (arts. 17 and 19).',
+    'The agency is the employer (Act of 24 July 1987, art. 7). While they work for you, your company remains answerable for working-time rules (art. 19). Leaving these days out of your payroll file does not mean not reporting them: agree with the agency how it gets the hours worked.',
   'choices.payroll.current': 'Now: {choice}',
   'choices.payroll.link': 'Change it in Settings, under Payroll file',
   'choices.payroll.who': 'Your payroll office or social secretariat.',

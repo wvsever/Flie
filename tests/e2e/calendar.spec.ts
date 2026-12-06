@@ -160,7 +160,7 @@ test('an administrator adds the suggested replacement day for a holiday on a wee
   await expect(page.locator('body')).toHaveClass(/printing-notice/);
 });
 
-test('the page shows the unofficial 2027 sector days as information and offers the 2028 rest days by source', async ({
+test('the page offers the binding PC 124 replacement days and the 2028 rest days by source', async ({
   page,
 }) => {
   // Read only: nothing is added, so no other test sees these days.
@@ -173,8 +173,8 @@ test('the page shows the unofficial 2027 sector days as information and offers t
     await page.getByRole('button', { name: `${String(shown + 1)} →` }).click();
   await expect(heading).toHaveText('Days off in 2027');
   const section = page.getByRole('region', { name: /replacement day in 2027/ });
-  await expect(section).toContainText('take effect only once a royal decree makes them binding');
-  await expect(section).toContainText(/Unofficial and not binding: .* Friday, 7 May 2027/);
+  await expect(section).toContainText('the royal decree of 7 September 2026 sets the days');
+  await expect(section).toContainText('Construction (PC 124): Friday, 7 May 2027');
   await expect(
     page.getByRole('button', { name: /rest days of 2027 \(royal decree\)/ }),
   ).toBeVisible();
@@ -186,6 +186,6 @@ test('the page shows the unofficial 2027 sector days as information and offers t
   ).toBeVisible();
   await expect(page.getByText(/^An agreement made in joint committee 124 binds/)).toBeVisible();
   await expect(page.getByRole('button', { name: /agreement rest days of 2028/ })).toBeVisible();
-  await expect(page.getByText(/Unofficial and not binding/)).toHaveCount(0);
+  await expect(page.getByText(/Construction \(PC 124\): Tuesday, 26 December 2028/)).toBeVisible();
   await expectNoAxeViolations(page);
 });

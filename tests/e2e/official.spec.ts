@@ -22,7 +22,7 @@ test('an administrator declares covered cleaning, and the worker registers an ar
   await card.getByLabel('Activity').selectOption('cleaning');
   await card.getByLabel('Subcontracting').selectOption('0');
   await card.getByLabel('Declaration reference').fill('1Y1SYNTHETXC0');
-  await card.getByLabel('Total amount excluding VAT (€)').fill('40000');
+  await card.getByLabel(/^Total amount of the works on this site/).fill('40000');
   await card.getByLabel('From', { exact: true }).fill('2024-09-01');
   await card.getByRole('button', { name: 'Save declaration' }).click();
   await expect(card).toContainText('Declaration saved.');
@@ -78,7 +78,7 @@ test('an administrator registers a CIAW daily presence through the mock and sees
   const card = page.getByRole('region', { name: 'Declaration of works' });
   await card.getByLabel('Activity').selectOption('construction');
   await card.getByLabel('Declaration reference').fill('1Y1SYNTHETXC0');
-  await card.getByLabel('Total amount excluding VAT (€)').fill('750000');
+  await card.getByLabel(/^Total amount of the works on this site/).fill('750000');
   await card.getByLabel('From', { exact: true }).fill('2024-01-01');
   await card.getByRole('button', { name: 'Save declaration' }).click();
   await expect(card).toContainText('Checkin@Work (CIAW)');

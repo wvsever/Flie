@@ -178,7 +178,7 @@ describe('SiteDossierCard', () => {
     expect(text).toContain('Qualification: Welding (demo)');
     expect(text).toContain('Not recorded: Work permit.');
     expect(text).toContain(
-      'Posted to Belgium, but no current Limosa declaration or A1 certificate recorded. Ask the office.',
+      'Posted to Belgium, but no current Limosa declaration or A1 certificate recorded. Ask the office before the work starts.',
     );
     expect(text).toContain('No engagement recorded.');
     expect(text).toContain('Employer: Quayside Works (demo). Engaged as: Employed in Belgium.');

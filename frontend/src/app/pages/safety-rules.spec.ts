@@ -284,7 +284,7 @@ describe('exemptions from basic safety training', () => {
     ]);
   });
 
-  it('still asks for site information before the first day under art. 50septies', () => {
+  it('still asks for site information before the first day under every exemption ground', () => {
     const abroad = record({
       kind: 'basic-safety',
       obtainedOn: '2026-01-01',
@@ -299,9 +299,14 @@ describe('exemptions from basic safety training', () => {
     ]);
     // After the first day, nothing is left to do.
     expect(lacking(['basic-safety'], [abroad], '2026-12-08', '2026-12-07')).toEqual([]);
-    // Another ground needs no extra step.
+    // Art. 50bis § 2 presumes the training; § 4 still applies "in elk geval".
     const experienced = { ...abroad, exemptionGround: 'experience' as const };
-    expect(lacking(['basic-safety'], [experienced], '2026-12-07', '2026-12-07')).toEqual([]);
+    expect(lacking(['basic-safety'], [experienced], '2026-12-07', '2026-12-07')).toEqual([
+      { kind: 'basic-safety', why: 'info', on: '2026-12-07' },
+    ]);
+    // A trained worker needs no extra step here.
+    const trained = record({ kind: 'basic-safety', obtainedOn: '2026-01-01' });
+    expect(lacking(['basic-safety'], [trained], '2026-12-07', '2026-12-07')).toEqual([]);
   });
 });
 
@@ -353,6 +358,14 @@ describe('the PC 124 refresher', () => {
     expect(
       pc124Refresher([exempt], { ...pc124, sectorEntryOn: '2026-04-01' }, '2026-12-08'),
     ).toEqual({ state: 'later', on: '2036-04-01' });
+  });
+
+  it('gives no due date when the ten years ran out before the duty started on 1 April 2026', () => {
+    const old = record({ kind: 'basic-safety', obtainedOn: '2014-05-02' });
+    expect(pc124Refresher([old], pc124, '2026-12-08')).toEqual({
+      state: 'before-duty',
+      on: '2024-05-02',
+    });
   });
 
   it('keeps the day when adding years, and 28 February for 29 February', () => {

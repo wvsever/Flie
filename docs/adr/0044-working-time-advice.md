@@ -65,3 +65,7 @@ The ticket asks for the sector's yearly counts of extra and Saturday hours. The 
 - **Advice only.** Nothing is paid, refused, stored or filed: no time record, approval, correction or export changes, no total is kept on the server, and the payroll file is unchanged.
 
 Not in this slice: the 360 hours of voluntary overtime (Labour Act, art. 25bis); the 10-hour day for workers who cannot return home (art. 20, § 2); the Act of 6 April 1960 and its notice (checklist item 98); notes from the plan before work is done; each worker's own view on Today; the counts in the payroll file; a year-to-date figure inside the Saturday note of the weekly review.
+
+## Amendment, 6 December 2026: night, Saturday and ceiling wording (Fable review)
+
+Accepted by the agent on 6 December 2026. Art. 37 of the Labour Act was repealed from 1 June 2026, so the night note no longer says night work is allowed only in listed cases: it names arts. 35, 36 and 38 and the ban for young workers (art. 34bis). The ceiling note names the three exceptions of art. 27 § 1. The Saturday note adds the three cases and the union delegation's agreement or the accession protocol of royal decree no. 213, art. 7 § 2. The public-holiday note says holiday work is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10). No count changes. See the [Fable review](../legal-sources.md#older-readings-6-december-2026).

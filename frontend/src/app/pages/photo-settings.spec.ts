@@ -49,7 +49,7 @@ describe('PhotoSettings', () => {
       .join(' ');
     expect(described).toContain('photos of open work are never deleted');
     expect(described).toContain('a document of 2026 until 31 December 2033 at least');
-    expect(described).toContain('fifteen or twenty-five years');
+    expect(described).toContain('fifteen years, or twenty-five if it is let with VAT');
     expect(described).toContain('Flie does not know which of its records are such documents.');
     expect(described).toContain('This is a reading of the texts, not legal advice.');
   });

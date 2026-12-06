@@ -30,7 +30,7 @@ test('an administrator records a posted worker’s A1 and sees what to ask the a
   await posting.getByRole('button', { name: 'Save' }).click();
   const worker = page.locator('.worker').filter({ hasText: name });
   await expect(worker).toContainText(
-    'with no current Limosa declaration or A1 certificate recorded. Ask your adviser',
+    'with no current Limosa declaration or A1 certificate recorded. A Limosa declaration is due before a posted worker starts',
   );
 
   await worker.getByText('Add a document').click();
@@ -43,7 +43,7 @@ test('an administrator records a posted worker’s A1 and sees what to ask the a
   await expect(worker).toContainText('A1 certificate');
   await expect(worker).toContainText('SYNTH-A1-E2E · issued in Poland');
   await expect(worker).toContainText(
-    'with no current Limosa declaration recorded. Ask your adviser',
+    'with no current Limosa declaration recorded. A Limosa declaration is due before a posted worker starts',
   );
   await expectNoAxeViolations(page);
 

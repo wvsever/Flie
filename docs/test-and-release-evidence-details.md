@@ -2041,3 +2041,26 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** the first `CHECK_PORT_OFFSET=1600 npm run check` failed on the backend payroll unit test (the new kind) and 4 lint errors in the new ready-check test; after fixing them `CHECK_PORT_OFFSET=1700 npm run check` passed every step in 482 s with 4 jobs: format, lint, type checks, repository checks, backend 437 unit tests, 855 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (25), 764 frontend tests, the bundle (299.07 of 300.00 kB, 80.84 kB with Brotli) and 256 browser tests.
 - **Fable review:** Fable, the project's specialist reviewer ([D-d511adb2-9424-490a-a640-d6a153b274d6](decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)), checked the wording against the saved texts and asked for six corrections, all made in English, Dutch and French with their tests ([review](legal-sources.md#fable-review-6-december-2026)). Full check after the corrections: `CHECK_PORT_OFFSET=1800 npm run check` passed every step in 443 s with 4 jobs.
 - **Not proven:** that the approval page offers the catch-up choice only for PC 124 manual workers (it shows it on every compensatory-rest request), the signal-person checklist (not built), a specialist's reading of the legal notes, physical phones and a deployed installation. ADR 0044's working-time arrangements amendment stays with the owner because it records a worker's own agreements.
+
+## EV-9e4825ea-c177-467e-a9a0-e2dd715c9347
+
+**Fable review of the older legal wording**
+
+**Results, 6 December 2026** — Fable, the project's specialist reviewer ([D-d511adb2-9424-490a-a640-d6a153b274d6](decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)), reviewed the legal wording built before 6 December in five read-only parts. Its key quotations were checked again in the saved copies before anything changed, and each verdict is recorded in the [review](legal-sources.md#older-readings-6-december-2026). The corrections were made in English, Dutch and French. Amendments were accepted by the agent: ADRs 0025, 0031, 0033, 0039 and 0044; ADR 0035's article was corrected. No migration. Linux container, Node 22.
+
+- **Domain:** `compliance.test.ts`: both construction attendance obligations read unknown, with reason `ciao-in-law-before-configured-start`, between 1 January 2027 and a later configured start; a start on 1 January 2027 leaves nothing between; below the threshold the day stays not applicable.
+- **Screens:**
+  - `replacement-days.spec.ts`: the PC 124 days of 2027 and 2028 are offered beside the art. 9 default, never as it.
+  - `calendar.spec.ts`: the button picks the decree's day and the hint names it; the agreement's binding line changed.
+  - `safety-rules.spec.ts`: site information for every exemption ground; a refresher due before 1 April 2026 gives no date.
+  - `chain.spec.ts`: the amount is prefilled only for a main contractor.
+  - `dossier.spec.ts`, `site-dossier.spec.ts`, `working-time-notes.spec.ts`, `retention-settings.spec.ts` and `photo-settings.spec.ts`: the new wording.
+- **Browser:** `tests/e2e/calendar.spec.ts` and `tests/e2e/site-dossier.spec.ts` updated to the new wording.
+- **Full check:** three runs failed before the fourth passed.
+  - `CHECK_PORT_OFFSET=1900`: the repository check failed because this entry was not written yet.
+  - `2000`: the demo walk still looked for the old Dutch Saturday wording.
+  - `2100`: 10 browser tests (5 per project) looked for the old declaration-amount label, the agency, Limosa and retention wording.
+  - `CHECK_PORT_OFFSET=2200 npm run check` passed every step in 413 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 855 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (25), 765 frontend tests, the bundle (299.07 of 300.00 kB; the page texts are lazy chunks) and 256 browser tests.
+- **Not changed:** the 2024 cleaning start. Fable reads the chapter as in force on 1 January 2024, but the owner accepted 1 September 2024 for the registration (checklist item 56).
+- **Not built:** Fable's proposals for the below-threshold-direct-only path and a `person-on-site` duty under CIAW.
+- **Not proven:** a lawyer's reading, the French legal terms against authentic texts, physical phones and a deployed installation.

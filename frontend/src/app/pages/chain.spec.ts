@@ -98,10 +98,10 @@ describe('a project chain on the page', () => {
       declaredOn: '2026-11-20',
     });
     expect(
-      declarationPrefill({ contractValueExclVatCents: 18_000_000, subcontractingLevels: 2 }, [
-        party({ id: 'c' }),
-        own,
-      ]),
+      declarationPrefill(
+        { contractValueExclVatCents: 18_000_000, subcontractingLevels: 2, contractRole: null },
+        [party({ id: 'c' }), own],
+      ),
     ).toEqual({
       amountText: '180000.00',
       reference: 'SYNTH30B0000A',
@@ -118,7 +118,38 @@ describe('a project chain on the page', () => {
     ).toBe('');
     // Without a chain, the project's own levels.
     expect(
-      declarationPrefill({ contractValueExclVatCents: null, subcontractingLevels: 1 }, []),
+      declarationPrefill(
+        { contractValueExclVatCents: null, subcontractingLevels: 1, contractRole: null },
+        [],
+      ),
     ).toEqual({ amountText: '', reference: '', startsOn: '', endsOn: '', levels: 1 });
+    // A subcontractor's own contract is not the total of the works on the site.
+    const sub = { ...own, role: 'subcontractor' as const };
+    expect(
+      declarationPrefill(
+        { contractValueExclVatCents: 8_000_000, subcontractingLevels: 0, contractRole: null },
+        [party({ id: 'c' }), sub],
+      ).amountText,
+    ).toBe('');
+    expect(
+      declarationPrefill(
+        {
+          contractValueExclVatCents: 8_000_000,
+          subcontractingLevels: 0,
+          contractRole: 'subcontractor',
+        },
+        [],
+      ).amountText,
+    ).toBe('');
+    expect(
+      declarationPrefill(
+        {
+          contractValueExclVatCents: 8_000_000,
+          subcontractingLevels: 0,
+          contractRole: 'main-contractor',
+        },
+        [],
+      ).amountText,
+    ).toBe('80000.00');
   });
 });

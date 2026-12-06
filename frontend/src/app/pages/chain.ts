@@ -102,16 +102,25 @@ export interface DeclarationPrefill {
 
 /**
  * The fields of a new site declaration that Flie already holds (ADR 0030 amendment of
- * 4 December 2026): the project's contract value, and from the company's own line in the chain
+ * 4 December 2026): the project's contract value, only where the company is the main contractor,
+ * since the threshold looks at the total of the works on the site (Welfare Act art. 31bis § 2;
+ * Fable review of 6 December 2026) and a subcontractor's own contract is not that; and from the company's own line in the chain
  * its declaration reference when recorded as declared, its contract's dates and the levels
  * below it. Empty where nothing is recorded; a person checks before saving.
  */
 export function declarationPrefill(
-  project: Pick<Project, 'contractValueExclVatCents' | 'subcontractingLevels'> | null,
+  project: Pick<
+    Project,
+    'contractValueExclVatCents' | 'subcontractingLevels' | 'contractRole'
+  > | null,
   parties: readonly ChainParty[],
 ): DeclarationPrefill {
   const own = parties.find((party) => party.ownCompany);
-  const cents = project?.contractValueExclVatCents ?? own?.contractValueExclVatCents ?? null;
+  const role = own?.role ?? project?.contractRole ?? null;
+  const cents =
+    role === 'main-contractor'
+      ? (project?.contractValueExclVatCents ?? own?.contractValueExclVatCents ?? null)
+      : null;
   const reference =
     own?.declarationStatus === 'declared' && own.declarationReference !== null
       ? (readDeclarationReference(own.declarationReference) ?? '')

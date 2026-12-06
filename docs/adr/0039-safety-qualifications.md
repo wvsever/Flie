@@ -178,3 +178,7 @@ An AI reading of the saved copy `pc124-cao-2023-06-26-training-employment` (1816
 ## Note: only what needs attention on a worker's Today (6 December 2026)
 
 [ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026): **My safety qualifications** lists only records ending within 30 days or ended, leaving out an ended record that a newer one of the same kind replaced, and is hidden otherwise. The personal data export holds the full list; the office's screens are unchanged.
+
+## Amendment, 6 December 2026: exemptions and the PC 124 refresher (Fable review)
+
+Accepted by the agent on 6 December 2026. Art. 50bis § 4 applies whatever the ground, so the site-information advice before the first day now shows for every exemption ground, not only for an employer established abroad. A PC 124 refresher whose ten years ended before the duty started on 1 April 2026 shows "ask Constructiv" rather than a past date. BeSaCC is no longer named. See the [Fable review](../legal-sources.md#older-readings-6-december-2026).

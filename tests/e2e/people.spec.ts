@@ -160,7 +160,7 @@ test('the periods read in the law are shown next to accepted work orders and pho
   await signInAs(page, /Alex Admin/);
   await page.goto('/settings');
   const law =
-    /seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least\..*fifteen or twenty-five years.*Flie does not know which of its records are such documents\..*not legal advice\./;
+    /seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least\..*fifteen years, or twenty-five if it is let with VAT.*Flie does not know which of its records are such documents\..*not legal advice\./;
   const form = page.getByRole('form', { name: 'Record retention' });
   const orders = form.getByLabel('Keep accepted work orders for');
   await expect(orders).toHaveAccessibleDescription(/Open work is never deleted\./);

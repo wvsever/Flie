@@ -1476,3 +1476,82 @@ Fable, an AI model the project owner named as the project's specialist reviewer 
 | Part-time hint ([ADR 0024](adr/0024-absence-requests.md#update-6-december-2026-authorised-absence-of-a-part-time-worker-proposed-hint)) | Supported by the SIOD checklist (not law), which also allows "Afwijkingsdocument of registratiesysteem"; Programme Act of 22 December 1989, art. 160 is not saved | Names the equivalent time-registration system and says the legal article was not read. |
 
 Ranked by risk before the corrections, highest first: signalling, Limosa, catch-up rest, the part-time hint. Still not settled by the saved texts: whether the 1999 decree survives in Flanders and Brussels after 1 June 2027 (a Flemish ministerial decree under art. 52 and a Brussels text are not saved), and the Programme Act of 22 December 1989, art. 160.
+
+### Older readings, 6 December 2026
+
+The same day, Fable reviewed the wording built before 6 December, in five parts, read only and quoting each passage: safety and agency workers; retention, receipts and the invoice archive; working time, holidays and payroll; the obligations engine, declarations and official attendance; low-emission zones, site permits, the subcontractor dossier and Ready to start. Before anything changed, its key quotations were checked again in the saved copies:
+
+- the replacement-days decree and its annex;
+- the agency agreement's safety pass and art. 7;
+- art. 50bis § 3 and art. 50septies;
+- the repeal of art. 37 of the Labour Act and art. 34bis;
+- royal decree no. 213, art. 7 § 2;
+- art. 27 § 1;
+- the Collective Agreements Act, art. 19;
+- the Economic Law Code, art. XII.25 § 6;
+- the Income Tax Code, art. 315;
+- royal decree no. 3, art. 11 § 4;
+- the royal decree of 16 September 2026, art. 8;
+- the Act of 15 May 2024, art. 147;
+- the Flemish low-emission decree's art. 2 (Codex version from 15 December 2025), which holds the table, the hybrid sentence and the access list;
+- the Walloon 50 g hybrid rule.
+
+This is not legal advice. The saved copies are Dutch apart from the Walloon texts, so the French wording was not checked against an authentic text. The changes are in English, Dutch and French.
+
+| Wording | Verdict | Correction made |
+|---|---|---|
+| PC 124 replacement days for 2027 and 2028 (`replacement.*`, ADR 0033) | Not supported: the royal decree of 7 September 2026 makes the joint committee's decision of 2 July 2026 binding (annex arts. 2 and 3), and art. 9 applies only when no day was set this way | The decree's days for 2027 and 2028 are shown as binding for a PC 124 company, with a button that picks one; the default stays art. 9, because Flie does not record the joint committee. The wording no longer calls them unofficial. |
+| Safety pass for agency workers | Missing: PC 124 agreement of 4 December 2014, art. 3 (16 hours, binding by the royal decree of 26 October 2015) | Added to the agency page's notes. |
+| "Such as VCA or BeSaCC" | BeSaCC is in no saved text | "Such as VCA". |
+| No fixed refresher date | Partly supported: art. 50bis § 3 names the means; PC 124 refresher every 10 years | Both added. |
+| Established abroad | Partly supported: comparable conditions must be met (art. 50septies) | Reworded. |
+| Site information for exempt workers | Art. 50bis § 2 presumes the training; § 4 applies "in elk geval" | The site-information notice now shows for every exemption ground, not only for workers established abroad. |
+| PC 124 refresher due before 1 April 2026 | Not settled: the duty starts then (art. 11/1) | Shows "ask Constructiv" instead of a past date. |
+| Agency in the chain | The saved source is the agreement's art. 7 and art. 30bis § 1, 4° | Cites them; adds art. 31octies of the Welfare Act. |
+| Replacement-day notice | Supported; § 3 omitted | Adds the copy to the inspectorate without work rules. |
+| Receipts kept 7 years "only" | Not supported: royal decree no. 3, art. 11 § 4 keeps documents on buildings 15 or 25 years; art. III.86's seven years date from 2013 | Reworded; the 15/25 years named for building receipts. |
+| Agency payroll articles | Partly supported: arts. 8, 10 and 17 do not say what was written | Cites arts. 7 and 19 only. |
+| Keeping withholding checks | Partly supported: the RSVZ fine's 5 years run from the final decision; the tax certificate (Recovery Code art. 55 § 5) was missing | Reworded. |
+| "The legal period" of the invoice archive | Partly supported: seven years is the VAT period; Income Tax Code art. 315 and royal decree no. 3 can be longer | Says "the seven-year VAT period" and when the legal period is longer. |
+| Buildings "of your own", start of the 15/25 years | Partly supported: the test is deducted VAT on a building the company uses, from the later of two dates | Reworded. |
+| Agency and posted workers | Art. 31octies covers agency workers, not workers posted by their own employer | Reworded. |
+| Scanned invoices | Overstated: art. XII.25 § 6 is a presumption | Reworded as a presumption. |
+| Night work "allowed only in listed cases" | Not supported: art. 37 was repealed from 1 June 2026; only young workers are barred (art. 34bis) | Replaced with arts. 35, 36, 38 and 34bis. |
+| Saturday work in PC 124 | Partly supported: the three cases and the union delegation's or the accession protocol's consent were missing | Added to the note, the agreement line and the arrangement hint. |
+| 11/50-hour ceiling | "Urgent work" too wide (art. 27 § 1) | Names the three exceptions. |
+| When a PC 124 agreement binds | Partly supported: members of a signatory organisation are bound from its start (art. 19) | Added. |
+| Work on a public holiday | Holiday work is itself restricted (arts. 4 and 10) | Said; the catch-up lines start "If the holiday work was allowed". |
+| Extra hours above 130 | "Majority" and the exact paragraphs were missing; the summer or intense-activity period too | Added. |
+| A 9-hour day raises the yearly limit | Not settled | Said so in the intro; the count is unchanged. |
+| Saturday supplement | Paid when worked (art. 7 § 2) | Added to the payroll note. |
+| Holiday in a row, carried-over days | The one week holds "in elk geval"; carried-over days "moeten" be taken | Reworded. |
+| Declaration amount for a subcontractor (Welfare Act art. 31bis § 2) | Not supported: the threshold looks at the works on the site | The amount is prefilled only for the main contractor; the label and the below-threshold reason say "the whole site". |
+| CIaO between 1 January 2027 and a later configured start | Not supported: arrival and departure apply from 1 January 2027 (royal decree of 16 September 2026, art. 8) | Both attendance obligations read unknown in that period, with the reason. Registration routing is unchanged. |
+| Client builds for its own account | Understated (art. 30bis § 7) | Reworded. |
+| Cleaning from 1 January to 31 August 2024 | Fable reads the chapter as in force on 1 January 2024 | Not changed: the owner accepted 1 September 2024 for the registration on 6 December 2026 (checklist item 56, [D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2](decisions-details.md#d-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2)); historic dates only. |
+| Rule citations | The Welfare Act's section does not apply to cleaning (Programme Act 2022, art. 47) | Cleaning cites the Programme Act and the royal decree of 15 May 2024; CIAW adds the royal decree of 11 February 2014; CIaO adds the royal decree of 16 September 2026. |
+| "No duty for this party" | The 2013 text gives each person a duty under CIAW | Reworded: "Flie records no separate duty". |
+| Prior notice examples | Hyperbaric and ionising-radiation work are high-risk work (art. 26) | Reworded. |
+| Withholding check timing | § 3 also looks at debts when the contract is concluded | Added. |
+| Registration for today only | The royal decree's 31 days of anticipatory registration apply until 31 December 2026 | Says Flie registers for today only. |
+| Onward subcontracting | A prohibition is saved (Act of 15 May 2024, art. 147) | Named. |
+| Limosa in the dossier | Understated: the declaration is due before the work starts (Programme Act 2006, arts. 139 and 141) | Reworded; A1 stays "ask your adviser". |
+| Permit lapse | Understated: the three-year interruption and wind-tight rules in Flanders, and the one-year interruption in Brussels, were missing | Added. |
+| Hybrids in Wallonia | The Walloon decree admits a hybrid of at most 50 g CO2/km | Said; Flie records no CO2. |
+| Brussels estimate tables | Annex 1 is not readable | The shared-estimate label names the Flemish and Walloon tables only. |
+| Flemish table article | Art. 2, § 3, not art. 4 | The code comment and ADR 0035 are corrected back. |
+
+Supported without change: the working-time constants (8/40, 9-hour day, 11-hour rest, the six-hour break, Sunday catch-up, 360 hours, 180/130/96 hours), the holiday rules, the 16-day pay gap, the safety-decree citations, the thresholds of €30,000 and €5,000, the declaration's timing, the CIaO duties, the notice and start-letter rules for permits, the Limosa exemptions and the day-pass counts.
+
+Not settled by the saved texts, and left unknown:
+
+- whether a nine-hour day moves art. 7 § 1;
+- the Brussels annex 1 rows;
+- whether "totale bedrag" is the main contract or the sum of all contracts;
+- RSZ's 15 days and CIaO's 10-minute limit;
+- concrete deliveries before the CIaO start;
+- asbestos and biological-agent notices;
+- the time limit for imposing an RSVZ fine;
+- whether a tenant's works count under art. 9 § 2, 4° of the VAT Code.
+
+Proposed by Fable and not built: showing the below-threshold-direct-only path as not decided (its warning stays visible); a `person-on-site` duty under CIAW.

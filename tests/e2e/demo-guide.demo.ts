@@ -99,7 +99,7 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
   // He also worked Saturday morning; a supervisor does not read his agreements, so the note
   // keeps its general next step (BC22, ADR 0044 amendment).
   await expect(notes).toContainText('zaterdagwerk');
-  await expect(notes).toContainText('vragen zaterdaguren een schriftelijk, vrijwillig akkoord');
+  await expect(notes).toContainText('het vrijwillige schriftelijke akkoord van de werknemer');
   await ruben.getByRole('button', { name: 'Corrigeren' }).click();
   await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
 

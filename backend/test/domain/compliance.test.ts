@@ -104,6 +104,24 @@ describe('official attendance obligations', () => {
     });
   });
 
+  it('leaves 1 January 2027 to a later configured CIaO start unknown, as the law starts CIaO then', () => {
+    const between = { ...construction, date: '2027-01-04' };
+    for (const obligation of ['attendance-ciaw', 'attendance-ciao-construction'] as const)
+      expect(state(between, obligation)).toMatchObject({
+        state: 'unknown',
+        reason: 'ciao-in-law-before-configured-start',
+      });
+    // A start on 1 January 2027 or earlier leaves nothing between the two.
+    expect(
+      state({ ...between, ciaoStartDate: '2027-01-01' }, 'attendance-ciao-construction'),
+    ).toMatchObject({ state: 'required' });
+    // Below the threshold the day stays settled.
+    expect(state({ ...between, amountExclVatEur: 100_000 }, 'attendance-ciaw')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'below-threshold',
+    });
+  });
+
   it('gives a required duty its recorded deadline, and nothing else a deadline', () => {
     const later = { ...construction, date: '2027-04-01' };
     expect(evaluate(RULES, 'attendance-ciao-construction', later, 'person-on-site').timing).toBe(

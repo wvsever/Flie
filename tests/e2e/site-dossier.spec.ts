@@ -94,7 +94,7 @@ test('a supervisor sees the papers on file for the crew of their site, and no on
   );
   await expect(crew).toContainText('Ends soon');
   await expect(crew).toContainText(
-    'Posted to Belgium, but no current Limosa declaration recorded. Ask the office.',
+    'Posted to Belgium, but no current Limosa declaration recorded. Ask the office before the work starts.',
   );
   await expect(crew).toContainText('Not recorded: Limosa declaration');
   const company = papers.getByRole('list', { name: `Papers of ${employer}` });

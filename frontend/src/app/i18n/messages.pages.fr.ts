@@ -73,7 +73,8 @@ export const pagesFr: PageMessages = {
   'declarations.levels2': 'Deux sous-traitants ou plus',
   'declarations.reference': 'Référence de la déclaration',
   'declarations.referenceHint': '13 chiffres ou lettres, sans I ni O.',
-  'declarations.amount': 'Montant total hors TVA (€)',
+  'declarations.amount':
+    'Montant total des travaux sur ce chantier, hors TVA (€) — tout le chantier, pas seulement votre contrat',
   'declarations.startsOn': 'Du',
   'declarations.endsOn': 'Au (facultatif)',
   'declarations.save': 'Enregistrer la déclaration',
@@ -131,7 +132,7 @@ export const pagesFr: PageMessages = {
   'officialDay.presence': 'Présence journalière',
   'officialDay.line': '{name} · {action} · {site} · {date}',
   'officialDay.dateNotAllowed':
-    'Une présence journalière ne peut être enregistrée que pour aujourd’hui. Rien n’a été enregistré.',
+    'Flie n’enregistre une présence journalière que pour aujourd’hui. Rien n’a été enregistré.',
   'officialDay.unsettledTitle': 'À vérifier',
   'officialDay.unsettledHint':
     'On ne sait pas si le service les a reçus. Vérifiez auprès du service : Flie le lui demande et ne les renvoie jamais.',
@@ -311,9 +312,9 @@ export const pagesFr: PageMessages = {
   'catchUp.owedSundayHalf':
     'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
   'catchUp.owedHolidayFull':
-    'Une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+    'Si le travail du jour férié était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
   'catchUp.owedHolidayHalf':
-    'Au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+    'Si le travail du jour férié était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
   'catchUp.next':
     'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
   'catchUp.open': 'Ouvert',
@@ -328,7 +329,7 @@ export const pagesFr: PageMessages = {
   'yearly.back': 'Heures',
   'yearly.title': 'Heures par an (construction)',
   'yearly.intro':
-    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Une journée de 9 heures enregistrée relève la limite du jour. Rien n’est payé, refusé ni déclaré.',
+    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Rien n’est payé, refusé ni déclaré.',
   'yearly.year': 'Année',
   'yearly.loading': 'Lecture du temps enregistré de l’année…',
   'yearly.summary':
@@ -339,7 +340,7 @@ export const pagesFr: PageMessages = {
   'yearly.aboveSaturday': 'Au-delà des 96 heures du samedi par an.',
   'yearly.aboveExtra': 'Au-delà des 180 heures par an.',
   'yearly.aboveUnion':
-    'Au-delà de 130 heures : les 130 premières heures demandent l’accord préalable de la délégation syndicale ou, à défaut, l’information du président de la commission paritaire ; au-delà de 130 heures, les conditions du § 2 s’appliquent.',
+    'Au-delà de 130 heures : les 130 premières heures demandent l’accord préalable de la majorité de la délégation syndicale, ou à défaut l’information du président de la commission paritaire ; au-delà de 130, le § 2, alinéas 4 à 6, s’applique (majorité de la délégation, ou protocole d’adhésion contresigné par les secrétaires syndicaux régionaux).',
   'yearly.longDays': 'Plus de 1:30 au-delà de la limite du jour le : {dates}',
   'yearly.source':
     'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
@@ -362,7 +363,7 @@ export const pagesFr: PageMessages = {
   'workingTime.night': 'Travail entre 20 et 6 heures le {days} (art. 35)',
   'workingTime.open': '{day} : une session est encore ouverte, son temps n’est donc pas compté',
   'workingTime.next.ceiling':
-    'Permis seulement en cas d’accident ou de travaux urgents. Vérifiez les enregistrements.',
+    'Au-delà de ce plafond uniquement pour des travaux en cas d’accident survenu ou imminent, des travaux urgents à effectuer aux machines ou au matériel, ou des travaux qui, par leur nature, ne peuvent être interrompus (art. 27 § 1). Vérifiez les enregistrements.',
   'workingTime.next.derogation':
     'Vérifiez si une dérogation s’applique, comme un accord sectoriel ou le règlement de travail.',
   'workingTime.next.break':
@@ -372,9 +373,9 @@ export const pagesFr: PageMessages = {
   'workingTime.next.sundayHalf':
     'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
   'workingTime.next.holiday':
-    'Le repos compensatoire est dû dans les six semaines, au plus tard le {date} (loi sur les jours fériés, art. 11).',
+    'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11).',
   'workingTime.next.night':
-    'Le travail de nuit n’est permis que dans les cas que la loi énumère. Vérifiez si l’un s’applique.',
+    'Les heures entre 20 et 6 heures sont du travail de nuit (art. 35). Elles et l’horaire sont fixés par la procédure du règlement de travail (art. 36) ; un régime avec prestations de nuit demande une CCT ou cette procédure (art. 38). Les jeunes travailleurs ne peuvent pas travailler la nuit (art. 34bis).',
   'workingTime.next.open':
     'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
   'workingTime.arrangementsLink': 'Régimes de temps de travail',
@@ -388,9 +389,9 @@ export const pagesFr: PageMessages = {
   'workingTime.next.companyWeek':
     'Dans les 40 heures de la loi. Vérifiez comment le règlement de travail ou l’accord sectoriel compense ces heures ; Flie ne calcule aucune rémunération.',
   'workingTime.next.saturday':
-    'Dans la construction (CP 124), les heures du samedi demandent l’accord écrit et volontaire du travailleur, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2). Enregistrez un accord signé comme régime de temps de travail.',
+    'Dans la construction (CP 124), le travail du samedi n’est possible que dans les trois cas de l’arrêté royal n° 213, art. 7 § 2. Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
   'workingTime.next.saturdayAgreement':
-    'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas.',
+    'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas. Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.back': 'Paramètres',
   'arrangements.title': 'Régimes de temps de travail',
   'arrangements.linkHint':
@@ -416,7 +417,7 @@ export const pagesFr: PageMessages = {
   'arrangements.hint.overtime-agreement':
     'L’accord écrit du travailleur pour prester des heures supplémentaires volontaires, au plus 360 heures par an (loi sur le travail, art. 25bis). Les remarques au-delà de 8 et 40 heures le mentionnent.',
   'arrangements.hint.saturday-agreement':
-    'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, construction).',
+    'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, construction). Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.worker': 'Travailleur',
   'arrangements.workerChoose': 'Choisissez un travailleur',
   'arrangements.unknownWorker': 'un ancien travailleur',
@@ -603,7 +604,8 @@ export const pagesFr: PageMessages = {
     'Les données enregistrées entrent dans le champ et atteignent le seuil.',
   'compliance.reason.activity-not-covered':
     'L’activité déclarée n’est pas couverte par cette règle.',
-  'compliance.reason.below-threshold': 'Le montant déclaré est inférieur au seuil.',
+  'compliance.reason.below-threshold':
+    'Le total enregistré des travaux sur le chantier est inférieur au seuil. Vérifiez qu’il s’agit du montant de tout le chantier, pas seulement de votre contrat.',
   'compliance.reason.before-cleaning-start': 'Avant la date de début pour le nettoyage.',
   'compliance.reason.before-ciao-start': 'Avant la date de début de CIaO configurée.',
   'compliance.reason.from-ciao-start':
@@ -611,7 +613,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.not-in-force': 'Cette règle n’est plus en vigueur ce jour-là.',
   'compliance.reason.other-region': 'Cette règle relève d’une autre région.',
   'compliance.reason.no-duty-for-party':
-    'Cette règle n’impose ici aucune obligation à l’entreprise.',
+    'Flie n’enregistre pas d’obligation distincte pour cette partie au titre de cette règle.',
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
@@ -623,7 +625,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
   'compliance.reason.contract-role-conflict':
-    'La chaîne d’entreprises désigne l’entreprise comme maître d’ouvrage ; la déclaration de travaux est un devoir d’entrepreneur. Corrigez la chaîne si c’est faux.',
+    'La chaîne désigne l’entreprise comme maître d’ouvrage. Un maître d’ouvrage qui construit pour son propre compte, ou pour aliéner le bien, est assimilé à un entrepreneur et déclare les travaux (art. 30bis, § 7) ; sinon, l’entrepreneur déclare. Corrigez la chaîne ou demandez à votre conseiller.',
   'compliance.reason.contract-value-unknown':
     'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
   'compliance.reason.subcontractors-unknown':
@@ -641,6 +643,8 @@ export const pagesFr: PageMessages = {
     'La date de début de CIaO pour la construction n’est pas configurée dans cette installation, donc Flie ne peut pas dire si CIAW ou CIaO s’applique.',
   'compliance.reason.concrete-before-ciao-start':
     'Il n’est pas établi si CIAW couvre cette livraison de béton avant le début de CIaO.',
+  'compliance.reason.ciao-in-law-before-configured-start':
+    'En droit, chaque arrivée et chaque départ sont enregistrés à partir du 1er janvier 2027 (loi sur le bien-être art. 31sexies § 1 ; arrêté royal du 16 septembre 2026, art. 8). Votre installation démarre CIaO plus tard ; la façon d’enregistrer d’ici là n’est pas réglée par les textes conservés — demandez à l’ONSS.',
   'compliance.reason.region-unknown':
     'Aucune région n’est enregistrée pour ce chantier, et ces règles dépendent de la région.',
   'compliance.reason.rule-not-validated':
@@ -956,16 +960,18 @@ export const pagesFr: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
-    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (loi du 5 décembre 1968, art. 25 et 26). La date de publication de la CCT du 2 juillet 2026 n’est pas enregistrée, et aucun arrêté royal la rendant obligatoire n’est conservé.',
+    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). La date de publication de la CCT du 2 juillet 2026 n’est pas enregistrée, et aucun arrêté royal la rendant obligatoire n’est conservé.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
     'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; lie 15 jours après sa publication au Moniteur, date non enregistrée',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
-    'Une commission paritaire peut fixer d’autres jours de remplacement ; ils ne produisent leurs effets qu’une fois rendus obligatoires par arrêté royal (art. 7). Flie ne connaît un tel arrêté royal pour aucun secteur.',
-  'replacement.unofficial':
-    'Non officiel et non contraignant : la page web d’un secrétariat social cite le {date} pour la construction ; aucun texte officiel ne le confirme.',
+    'Une commission paritaire peut fixer les jours de remplacement ; ils s’appliquent dès qu’un arrêté royal les rend obligatoires (art. 7), et priment alors sur le premier jour habituel d’activité après le jour férié. Pour la construction (CP 124), l’arrêté royal du 7 septembre 2026 fixe les jours de 2027 et 2028. Flie ne connaît pas de tel arrêté pour d’autres secteurs.',
+  'replacement.pc124':
+    'Construction (CP 124) : {date}, fixé par la décision de la commission paritaire du 2 juillet 2026, rendue obligatoire par l’arrêté royal du 7 septembre 2026. S’applique si votre entreprise relève de la CP 124.',
+  'replacement.usePc124': 'Utiliser le jour de la CP 124',
+  'replacement.pc124Chosen': 'Le jour que l’arrêté royal fixe pour la CP 124.',
   'replacement.title': 'Jours fériés à remplacer en {year}',
   'replacement.intro':
     'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si un autre jour a été fixé par la commission paritaire (seulement une fois rendu obligatoire par arrêté royal), le conseil d’entreprise, la délégation syndicale ou les travailleurs, ou par accord individuel, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
@@ -993,7 +999,7 @@ export const pagesFr: PageMessages = {
     'Jour de remplacement de {name} ajouté le {date}. Le planning l’affiche comme jour de congé.',
   'replacement.noticeTitle': 'Avis des jours de remplacement',
   'replacement.deadline':
-    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail.',
+    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail. Sans règlement de travail, envoyez aussi une copie à l’inspection (art. 13 § 3).',
   'replacement.deadlinePassed':
     'L’avis devait être affiché au plus tard le {date} (avant le 15 décembre, art. 13). Vous pouvez encore l’imprimer et l’afficher.',
   'replacement.noticeOpen':
@@ -1076,9 +1082,9 @@ export const pagesFr: PageMessages = {
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
   'settings.retentionLaw':
-    'Les textes fiscaux et comptables belges font conserver les factures, contrats, documents de livraison et de paiement et autres pièces justificatives sept ans, comptés jusqu’à la fin d’une année : un document de 2026 jusqu’au 31 décembre 2033 au moins. Les documents relatifs à un bâtiment qui vous appartient et sur lequel vous avez déduit la TVA sont conservés quinze ou vingt-cinq ans, comptés à partir de l’année suivant le document ou de l’année de mise en usage du bâtiment. Flie ne sait pas lesquelles de ses données sont de tels documents. Demandez à votre comptable, et conservez ces documents dans votre propre comptabilité avant que Flie ne les supprime. Ceci est une lecture des textes, pas un avis juridique.',
+    'Les textes fiscaux et comptables belges font conserver les factures, contrats, documents de livraison et de paiement et autres pièces justificatives sept ans, comptés jusqu’à la fin d’une année : un document de 2026 jusqu’au 31 décembre 2033 au moins. Les documents relatifs à la construction, l’achat ou la rénovation durable d’un bâtiment utilisé par votre entreprise et sur lequel vous avez déduit la TVA sont conservés quinze ans, ou vingt-cinq s’il est loué avec TVA, comptés à partir du 1er janvier suivant le document, ou du 1er janvier de l’année de mise en usage du bâtiment si elle est plus tardive. Flie ne sait pas lesquelles de ses données sont de tels documents. Demandez à votre comptable, et conservez ces documents dans votre propre comptabilité avant que Flie ne les supprime. Ceci est une lecture des textes, pas un avis juridique.',
   'settings.receiptReference':
-    'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un bâtiment qui vous appartient peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
+    'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un tel bâtiment peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
     "Hormis les notes de frais, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
@@ -1292,9 +1298,9 @@ export const pagesFr: PageMessages = {
   'absenceReview.rowAll':
     'Flie voit des vacances approuvées de 7 jours civils d’affilée en {year}, et de 14 entre le 1er mai et le 31 octobre, pour tous les travailleurs du planning.',
   'absenceReview.rowHint':
-    'Une période ininterrompue de vacances d’une semaine est garantie, et entre le 1er mai et le 31 octobre une période de deux semaines, ou de trois pour un travailleur de moins de 18 ans à la fin de l’année passée, sauf demande contraire du travailleur (arrêté royal du 30 mars 1967, art. 64). Flie n’enregistre pas de date de naissance et cite donc les deux durées. Compter une semaine comme 7 jours civils est un choix de Flie, pas de l’arrêté : les samedis, dimanches et jours de fermeture de l’entreprise entre des jours de vacances n’interrompent pas la suite, les congés du bâtiment comptent comme vacances et les parties de jour ne comptent pas. Des vacances convenues hors de Flie, un souhait du travailleur et un travailleur ayant moins de jours se présentent ici de la même façon. Une lecture des textes par une IA, pas un avis juridique.',
+    'Une semaine ininterrompue est garantie dans tous les cas ; entre le 1er mai et le 31 octobre, deux semaines, ou trois pour un travailleur de moins de 18 ans à la fin de l’année passée, sauf demande contraire du travailleur (arrêté royal du 30 mars 1967, art. 64). Flie n’enregistre pas de date de naissance et cite donc les deux durées. Compter une semaine comme 7 jours civils est un choix de Flie, pas de l’arrêté : les samedis, dimanches et jours de fermeture de l’entreprise entre des jours de vacances n’interrompent pas la suite, les congés du bâtiment comptent comme vacances et les parties de jour ne comptent pas. Des vacances convenues hors de Flie, un souhait du travailleur et un travailleur ayant moins de jours se présentent ici de la même façon. Une lecture des textes par une IA, pas un avis juridique.',
   'absenceReview.yearEnd':
-    'Les vacances de l’année se prennent au plus tard le 31 décembre. Les jours non pris pour cause de maladie, d’accident, de repos de maternité ou d’une autre cause citée à l’art. 64, 1°/1 peuvent être pris dans les 24 mois qui suivent la fin de l’année de vacances.',
+    'Les vacances de l’année se prennent au plus tard le 31 décembre. Les jours non pris pour cause de maladie, d’accident, de repos de maternité ou d’une autre cause citée à l’art. 64, 1°/1 doivent être pris dans les 24 mois qui suivent la fin de l’année de vacances.',
   'error.overlapping-request': 'Vous avez déjà demandé un congé qui chevauche ces jours.',
   'error.from-request':
     'Cette absence provient d’une demande approuvée. Annulez plutôt la demande.',
@@ -1460,7 +1466,7 @@ export const pagesFr: PageMessages = {
   'payroll.periodHint':
     'Construit sur cet appareil à partir de chaque semaine qui touche la période, chaque semaine vérifiée comme ci-dessus ; une semaine à cheval sur le bord de la période ne donne que ses jours dans la période.',
   'payroll.periodCatchUp':
-    'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique.',
+    'Les minutes restent sur le jour où elles ont été prestées. Les heures qu’un travailleur prend en repos compensatoire sont payées lorsque le repos est accordé (arrêté royal n° 213, art. 7) ; votre secrétariat social l’applique. Pour les heures du samedi, le supplément de 50 % est payé au moment où elles sont prestées.',
   'payroll.periodEmpty': 'Pas encore d’heures ni de congés approuvés dans cette période.',
   'payroll.agencyLink':
     'Factures des agences d’intérim : les heures facturées à côté des heures approuvées',
@@ -1502,7 +1508,7 @@ export const pagesFr: PageMessages = {
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
   'agency.notes':
-    'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence.',
+    'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence. Dans la construction (CP 124), l’utilisateur doit veiller à ce que l’intérimaire puisse présenter un passeport de sécurité attestant une formation à la sécurité d’au moins 16 heures, sauf exception (CCT CP 124 du 4 décembre 2014, art. 3). Une lecture par une IA, pas un avis juridique.',
   'agency.noTime': 'Aucun temps enregistré',
   'agency.notApproved': 'Pas encore approuvé',
   'agency.matches': 'Concorde',
@@ -1591,7 +1597,7 @@ export const pagesFr: PageMessages = {
   'projectScope.valueHint':
     'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
   'projectScope.priorNoticeHint':
-    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, pour un enlèvement d’amiante, ou pour la première utilisation d’agents biologiques des groupes 2 à 4. On ne sait pas si d’autres travaux, comme le travail en milieu hyperbare ou sous rayonnements ionisants, demandent une notification : demandez-le au SPF Emploi. En cas de doute : laissez-le non enregistré.',
+    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, pour un enlèvement d’amiante, ou pour la première utilisation d’agents biologiques des groupes 2 à 4. Les travaux en milieu hyperbare et sous rayonnements ionisants sont des travaux à risque accru (art. 26). On ne sait pas si d’autres travaux demandent une notification : demandez-le au SPF Emploi. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
   'projectScope.priorNotice':
@@ -1641,10 +1647,10 @@ export const pagesFr: PageMessages = {
     'Une agence d’intérim est l’employeur des travailleurs qu’elle met à votre disposition, et les paie. Le choix s’applique à chaque jour où l’engagement d’un travailleur est avec une agence. Demandez à votre secrétariat social quel fichier il attend avant de le changer ; la page de paie montre le choix en vigueur.',
   'payrollSettings.saved': 'Enregistré.',
   'chain.agencyGuidance':
-    'Intérimaires : selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans cette chaîne. Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+    'Intérimaires : une agence qui met des travailleurs à disposition est, pour l’art. 30bis, un sous-traitant de l’entreprise qui les utilise (loi du 27 juin 1969, art. 30bis § 1, 4°) ; l’agence a donc sa place dans cette chaîne. Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
   'chain.agencySource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
   'agency.chainGuidance':
-    'Selon l’ONSS, pour la déclaration de travaux, une agence d’intérim est un sous-traitant de l’entreprise qui utilise ses intérimaires ; l’agence doit donc peut-être figurer dans la chaîne d’entreprises d’un projet (sous Projets). Il n’a pas encore été vérifié, dans la simulation officielle, si les enregistrements de présence officiels sous le numéro d’entreprise de l’agence sont acceptés.',
+    'Selon la CCT CP 124 du 4 décembre 2014, art. 7, une agence d’intérim de la construction est, pour l’article 30bis de la loi du 27 juin 1969, sous-traitante de l’entreprise de construction qui utilise ses intérimaires ; les instructions de l’ONSS disent de même pour la déclaration de travaux. L’agence peut donc devoir figurer dans la chaîne d’entreprises d’un projet (sous Projets). L’art. 31octies de la loi sur le bien-être met les obligations d’enregistrement des présences à charge de l’utilisateur. L’acceptation des enregistrements officiels de présence sous le numéro d’entreprise de l’agence n’a pas encore été testée dans la simulation officielle.',
   'agency.chainSource': 'ONSS : qui enregistre la présence (Checkinatwork, en néerlandais)',
   'scope.valueHidden': 'valeur du contrat non visible pour les chefs d’équipe',
   'customers.title': 'Clients',
@@ -1795,7 +1801,7 @@ export const pagesFr: PageMessages = {
   'emissions.summary': 'Émissions : {facts}',
   'emissions.notRecorded': 'non renseignées',
   'emissions.hint':
-    'D’après le certificat d’immatriculation. Un hybride compte selon son carburant thermique.',
+    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. L’arrêté wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; Flie n’enregistre pas le CO2, vérifiez-le vous-même.',
   'emissions.fuel': 'Carburant',
   'emissions.category': 'Catégorie',
   'emissions.euro': 'Norme Euro',
@@ -1920,7 +1926,8 @@ export const pagesFr: PageMessages = {
     'Tel que vous le lisez dans la source. Laissez vide si la source ne donne pas de nombre : Flie affiche alors la limite comme inconnue.',
   'zones.error.passes': 'Indiquez un nombre de pass journaliers de 0 à 366, ou laissez vide.',
   'planZones.estimate': 'estimé {euro} d’après sa date de première immatriculation ({table})',
-  'planZones.estimate.allRegions': 'les tableaux des trois régions concordent',
+  'planZones.estimate.allRegions':
+    'les tableaux flamand et wallon concordent ; l’annexe bruxelloise n’était pas lisible',
   'planZones.estimate.flanders': 'tableau flamand',
   'planZones.estimate.brussels': 'tableau bruxellois',
   'planZones.estimate.wallonia': 'tableau wallon',
@@ -2090,7 +2097,7 @@ export const pagesFr: PageMessages = {
   'dossier.reminder': 'Documents qui expirent dans les 30 jours : {ending}. Expirés : {ended}.',
   'dossier.own': 'notre entreprise',
   'dossier.onward':
-    'Sous-traite à son tour sur : {projects}. Demandez à votre conseiller si c’est permis pour ce contrat.',
+    'Sous-traite à son tour sur : {projects}. Dans la construction, un sous-traitant ne peut pas sous-traiter la totalité de son contrat, ni n’en garder que la coordination (loi du 15 mai 2024, art. 147). Vérifiez que cette entreprise exécute elle-même une partie ; le contrat peut limiter davantage.',
   'dossier.companyDocuments': 'Documents de l’entreprise',
   'dossier.postingOf': 'Comment {name} est occupé',
   'dossier.posting': 'Occupé comme',
@@ -2102,7 +2109,7 @@ export const pagesFr: PageMessages = {
   'dossier.save': 'Enregistrer',
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
-    'Détaché en Belgique, sans {kinds} valable renseigné. Demandez à votre conseiller s’il en faut un.',
+    'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (L-1). Pour un A1, demandez à votre conseiller.',
   'dossier.noWorkers':
     'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
@@ -2153,7 +2160,7 @@ export const pagesFr: PageMessages = {
   'safety.add': 'Ajouter une qualification de sécurité',
   'safety.addFor': 'Ajouter une qualification de sécurité pour {name}',
   'safety.kind': 'Qualification',
-  'safety.kind.basic-safety': 'Formation de base à la sécurité (comme VCA ou BeSaCC)',
+  'safety.kind.basic-safety': 'Formation de base à la sécurité (comme VCA)',
   'safety.kind.work-at-height': 'Travail en hauteur',
   'safety.kind.scaffolding': 'Échafaudages',
   'safety.kind.forklift': 'Chariot élévateur',
@@ -2172,7 +2179,7 @@ export const pagesFr: PageMessages = {
   'safety.exemptFrom': 'Dispensé à partir du',
   'safety.validUntil': 'Valable jusqu’au (facultatif)',
   'safety.noFixedValidity':
-    'Pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour. Laissez le dernier jour vide, sauf si l’attestation en indique un.',
+    'Pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut démontrer que les connaissances restent à jour par une formation et une information régulières ou continues, et par l’expérience pratique (art. 50bis § 3). Ouvriers de la CP 124 : un recyclage tous les 10 ans. Laissez le dernier jour vide, sauf si l’attestation en indique un.',
   'safety.exemptionChoice': 'Motif (facultatif)',
   'safety.exemptionChoice.own': 'Mes propres mots',
   'safety.exemptionChoice.other-training':
@@ -2180,7 +2187,7 @@ export const pagesFr: PageMessages = {
   'safety.exemptionChoice.experience':
     'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.established-abroad':
-    'Employeur ou indépendant établi dans un autre État membre de l’UE aux conditions comparables (art. 50septies), preuve nécessaire',
+    'Employeur ou indépendant établi dans un autre État membre de l’UE qui peut démontrer que des conditions comparables de formation de base à la sécurité fixées dans cet État sont remplies (art. 50septies), preuve requise',
   'safety.law.citation':
     'Arrêté royal du 25 janvier 2001, art. 50bis à 50septies, insérés par l’arrêté royal du 7 avril 2023, en vigueur le 15 avril 2023',
   'safety.lack.none': '{kind} : non enregistré',
@@ -2195,6 +2202,8 @@ export const pagesFr: PageMessages = {
   'safety.refresher.source':
     'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; la CCT entre en vigueur le 1er avril 2026 (art. 5) et l’arrêté ne mentionne pas lui-même de date d’entrée en vigueur ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
+  'safety.refresher.beforeDuty':
+    'Recyclage CP 124 : dix ans depuis la formation écoulés avant le début de l’obligation le 1er avril 2026 ; la CCT ne dit pas quand il est alors dû. Demandez à Constructiv.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
   'safety.refresher.unknown-entry':
@@ -2213,7 +2222,7 @@ export const pagesFr: PageMessages = {
     'Certificat VCA en cours de validité (CCT CP 124, art. 6), preuve nécessaire',
   'safety.attestationDate': 'Indiquez la date de l’attestation comme jour d’obtention.',
   'safety.noFixedDate':
-    'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut montrer que les connaissances restent à jour',
+    'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut démontrer que les connaissances restent à jour par une formation et une information régulières ou continues, et l’expérience pratique',
   'safety.lack.infoFirst':
     '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour',
   'safety.lack.info':
@@ -2259,7 +2268,7 @@ export const pagesFr: PageMessages = {
   'siteDossier.papersOf': 'Documents de {name}',
   'siteDossier.notRecorded': 'Non renseigné : {kinds}.',
   'siteDossier.askOffice':
-    'Détaché en Belgique, mais sans {kinds} valable renseigné. Demandez au bureau.',
+    'Détaché en Belgique, mais sans {kinds} valable renseigné. Demandez au bureau avant le début du travail.',
   'siteDossier.noPapers': 'Aucun document renseigné.',
   'planSafety.title': 'Qualifications de sécurité',
   'planSafety.hint':
@@ -2404,7 +2413,7 @@ export const pagesFr: PageMessages = {
     'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',
   'sitePermits.mustStartBy': 'Commencer au plus tard le',
   'sitePermits.mustStartHint':
-    'Flandre : le permis est périmé si les travaux ne commencent pas dans les deux ans du permis définitif. Bruxelles : sans début significatif dans les trois ans. Wallonie : si les travaux ne sont pas achevés dans les cinq ans. Saisissez le jour vous-même.',
+    'Flandre : le permis est périmé si les travaux ne commencent pas dans les deux ans du permis définitif, sont interrompus plus de trois années consécutives, ou si le bâtiment n’est pas clos au vent dans les cinq ans. Bruxelles : sans début significatif (le gros œuvre, pour des constructions) dans les trois ans de la notification, ou en cas d’interruption des travaux pendant plus d’un an. Wallonie : pour ce qui n’est pas achevé dans les cinq ans de l’envoi du permis. Des prorogations existent ; saisissez le jour vous-même.',
   'sitePermits.noticePostedShown': 'avis affiché le {date}',
   'sitePermits.startLetterShown': 'lettre de début envoyée le {date}',
   'sitePermits.mustStartShown': 'commencer au plus tard le {date}',
@@ -2569,7 +2578,7 @@ export const pagesFr: PageMessages = {
   'withholding.service': 'Ouvrir le service officiel de l’obligation de retenue',
   'withholding.counterparties': 'Entreprises que vous payez',
   'withholding.staleRule':
-    'La loi regarde les dettes de l’entreprise le jour de chaque paiement : contrôlez donc le jour où vous payez. Un contrôle de plus de {days} jours est périmé ; vous pouvez le changer plus bas.',
+    'La loi regarde les dettes de l’entreprise le jour de chaque paiement : contrôlez donc le jour où vous payez. Un contrôle de plus de {days} jours est périmé ; vous pouvez le changer plus bas. Contrôlez aussi avant de signer : la responsabilité solidaire regarde les dettes au moment de la conclusion du contrat (art. 30bis, § 3).',
   'withholding.unknownLine':
     'Entreprises sans contrôle : {count}. Flie ne sait pas s’il faut retenir pour elles ; consultez le service officiel le jour où vous payez.',
   'withholding.companyNumber': 'Numéro d’entreprise {number}',
@@ -2637,7 +2646,7 @@ export const pagesFr: PageMessages = {
   'projectScope.chainWithoutOwn':
     'La chaîne d’entreprises ci-dessous ne désigne pas encore votre entreprise, donc les sous-traitants en dessous ne sont pas connus. Ajoutez-y votre entreprise avec « C’est notre entreprise ».',
   'projectScope.chainClient':
-    'La chaîne d’entreprises ci-dessous désigne votre entreprise comme maître d’ouvrage. La déclaration de travaux est un devoir d’entrepreneur, elle reste donc non décidée ; corrigez la chaîne si c’est faux.',
+    'La chaîne d’entreprises ci-dessous désigne votre entreprise comme maître d’ouvrage ; la déclaration de travaux reste donc non décidée. Un maître d’ouvrage qui construit pour son propre compte, ou pour aliéner le bien, est assimilé à un entrepreneur et déclare les travaux (art. 30bis, § 7) ; sinon, l’entrepreneur déclare. Corrigez la chaîne ou demandez à votre conseiller.',
   'chain.refused.reference':
     'Une référence de déclaration compte 13 chiffres ou lettres, sans I ni O.',
   'declarations.prefilled':
@@ -2678,7 +2687,7 @@ export const pagesFr: PageMessages = {
   'choices.agency.question':
     'Où votre entreprise enregistre-t-elle la présence officielle des intérimaires et des travailleurs détachés de l’étranger ?',
   'choices.agency.law':
-    'L’art. 31octies de la loi sur le bien-être met les obligations d’enregistrement à charge de l’entreprise où ils travaillent, pas de l’agence. Le numéro d’entreprise à indiquer n’est pas fixé : l’ONSS cite celui de l’agence, et l’arrêté royal peut se lire de deux façons. Personne ne l’a encore testé dans la simulation de l’ONSS.',
+    'Pour les intérimaires, l’art. 31octies de la loi sur le bien-être met les obligations d’enregistrement de l’employeur à charge de l’entreprise où ils travaillent, pas de l’agence. Il ne le dit pas pour les travailleurs détachés de l’étranger par leur propre employeur. Le numéro d’entreprise à indiquer n’est pas fixé : l’ONSS cite celui de l’agence, et l’arrêté royal peut se lire de deux façons. Personne ne l’a encore testé dans la simulation de l’ONSS.',
   'choices.agency.rsz-service':
     'Dans le service gratuit de l’ONSS, en dehors de Flie, jusqu’à ce qu’un test tranche',
   'choices.agency.flie': 'Par Flie, comme les autres travailleurs',
@@ -2691,7 +2700,7 @@ export const pagesFr: PageMessages = {
   'choices.withholding.question':
     'Combien d’années votre entreprise conserve-t-elle un contrôle de l’obligation de retenue, et chaque contrôle doit-il porter la preuve du service ?',
   'choices.withholding.law':
-    'Aucune loi ne fixe de durée de conservation d’un contrôle. À titre de repère : les créances de l’ONSS se prescrivent après 3 ans (10 en cas de fraude), l’amende de l’INASTI après 5 ans, et les pièces comptables se conservent 7 ans. Un résultat vert reste valable jusqu’à la prochaine mise à jour mensuelle de l’ONSS. L’ONSS et l’INASTI peuvent demander ensuite des documents montrant que la retenue a été correctement appliquée.',
+    'Aucun texte lu ne fixe de durée pour conserver une vérification. Pour comparaison : les créances de l’ONSS se prescrivent par 3 ans (10 en cas de fraude) ; l’INASTI peut recouvrer une amende pendant 5 ans après que la décision est définitive ; les pièces comptables se conservent 7 ans. Un résultat vert reste valable jusqu’à la prochaine mise à jour mensuelle de l’ONSS. Selon l’ONSS, sa base de données fait preuve pour le volet social ; pour le volet fiscal, demandez une attestation à l’entrepreneur lorsque vous devez retenir sur une facture de 7 143 € ou plus (Code du recouvrement art. 55 § 5).',
   'choices.withholding.years': 'Conserver chaque contrôle (années)',
   'choices.withholding.yearsHint':
     'De 1 à 30. S’applique dès le prochain nettoyage de nuit après l’enregistrement.',
@@ -2709,22 +2718,22 @@ export const pagesFr: PageMessages = {
   'choices.withholding.who': 'Votre comptable.',
   'choices.archive.title': 'Factures : Flie comme archive de l’entreprise',
   'choices.archive.question':
-    'Flie doit-il conserver les fichiers de factures qu’il stocke comme archive de votre entreprise pendant la durée légale ?',
+    'Flie doit-il conserver les fichiers de factures qu’il stocke comme archive de votre entreprise pendant la durée TVA de sept ans ?',
   'choices.archive.law':
-    'Les factures se conservent 7 ans à partir du 1er janvier qui suit la date de la facture (Code TVA art. 60, depuis la loi du 18 décembre 2025). Le lieu est libre si elles peuvent être produites sur demande sans retard indu ; hors de Belgique uniquement sous forme électronique, avec un accès complet en ligne depuis la Belgique. L’origine, le contenu et la lisibilité doivent rester garantis pendant toute la durée. Le scan d’une facture papier ne vaut copie fidèle que s’il est réalisé par un service d’archivage électronique qualifié (Code de droit économique art. XII.25), ce que Flie n’est pas.',
+    'Les factures se conservent 7 ans à partir du 1er janvier qui suit la date de la facture (Code TVA art. 60, depuis la loi du 18 décembre 2025). Le lieu est libre si elles peuvent être produites sur demande sans retard indu ; hors de Belgique uniquement sous forme électronique, avec un accès complet en ligne depuis la Belgique. L’origine, le contenu et la lisibilité doivent rester garantis pendant toute la durée. Le scan d’une facture papier n’est présumé être une copie fidèle, permettant de détruire le papier, que s’il est réalisé et conservé par un service d’archivage électronique qualifié (Code de droit économique art. XII.25 § 6), ce que Flie n’est pas.',
   'choices.archive.where':
     'Le lieu de stockage des fichiers a été choisi à la création du compte Cloudflare de l’installation ; la juridiction UE est recommandée en raison du RGPD, pas de la loi TVA. Voir le guide d’installation pour les entreprises (docs/company-deployment.md).',
   'choices.archive.off':
     'Non : Flie garde des copies de travail ; l’entreprise conserve son archive ailleurs',
   'choices.archive.on':
-    'Oui : conserver les fichiers de factures dans Flie pendant la durée légale',
+    'Oui : conserver les fichiers de factures dans Flie pendant la durée TVA de sept ans',
   'choices.archive.onNote':
-    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas une copie légale. Une facture reçue en PDF ou en XML est elle-même l’original.',
+    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML est elle-même l’original.',
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
   'choices.archive.export':
-    'Pour une demande d’un contrôleur, exportez les factures d’une période : chaque fichier tel que conservé, avec un index de l’empreinte SHA-256 enregistrée à l’envoi et de celle calculée maintenant. L’export contient ce que Flie détient, que ce choix soit activé ou non ; seulement activé, les tickets approuvés sont conservés pendant la durée légale.',
+    'Pour une demande d’un contrôleur, exportez les factures d’une période : chaque fichier tel que conservé, avec un index de l’empreinte SHA-256 enregistrée à l’envoi et de celle calculée maintenant. L’export contient ce que Flie détient, que ce choix soit activé ou non ; seulement activé, les tickets approuvés sont conservés pendant la durée TVA de sept ans.',
   'choices.workerFields.title': 'Tickets : fournisseur et numéro de facture par les travailleurs',
   'choices.workerFields.question':
     'Le formulaire de ticket sur le téléphone d’un travailleur demande-t-il le fournisseur et le numéro de facture ?',
@@ -2751,7 +2760,7 @@ export const pagesFr: PageMessages = {
   'choices.receipts.question':
     'Combien d’années les tickets décidés et leurs photos sont-ils conservés ?',
   'choices.receipts.law':
-    'Sept ans, comme le prévoient le Code TVA art. 60 et le Code de droit économique art. III.86 depuis la loi du 18 décembre 2025. 15 ou 25 ans ne valent que pour la TVA sur les bâtiments propres de l’entreprise, pas pour les tickets.',
+    'Sept ans : Code TVA art. 60 (depuis la loi du 18 décembre 2025) et Code de droit économique art. III.86. Un ticket pour la construction, l’achat ou la rénovation durable d’un bâtiment utilisé par l’entreprise et sur lequel la TVA a été déduite se conserve 15 ans, ou 25 si le bâtiment est loué avec TVA (AR n° 3, art. 11 § 4). Remettez-les à votre comptable.',
   'choices.receipts.current': 'Actuellement : {years} ans après l’année de la décision.',
   'choices.receipts.link': 'Le modifier dans les paramètres, sous Durées de conservation',
   'choices.receipts.who': 'Votre comptable.',
@@ -2759,7 +2768,7 @@ export const pagesFr: PageMessages = {
   'choices.payroll.question':
     'Les jours payés par une agence d’intérim doivent-ils figurer dans votre fichier de paie ?',
   'choices.payroll.law':
-    'L’agence est l’employeur : elle paie le salaire et conserve les documents de paie (loi du 24 juillet 1987, art. 7, 8 et 10). Laisser ces jours hors de votre fichier de paie ne veut pas dire ne pas les déclarer : votre entreprise communique toujours les heures prestées à l’agence (art. 17 et 19).',
+    'L’agence est l’employeur (loi du 24 juillet 1987, art. 7). Pendant qu’ils travaillent chez vous, votre entreprise reste responsable des règles sur la durée du travail (art. 19). Laisser ces jours hors de votre fichier de paie ne veut pas dire ne pas les communiquer : convenez avec l’agence de la façon dont elle reçoit les heures prestées.',
   'choices.payroll.current': 'Actuellement : {choice}',
   'choices.payroll.link': 'Le modifier dans les paramètres, sous Fichier de paie',
   'choices.payroll.who': 'Votre bureau de paie ou secrétariat social.',

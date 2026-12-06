@@ -79,7 +79,9 @@ test('an administrator compares an agency invoice with approved hours and disput
   await expect(row).toContainText('8:00');
   await expect(row).toContainText('10:00');
   await expect(row).toContainText('+2:00');
-  await expect(page.getByText(/a temporary work agency is a subcontractor/)).toBeVisible();
+  await expect(
+    page.getByText(/a construction temporary work agency is, for art\. 30bis/),
+  ).toBeVisible();
   await expectNoAxeViolations(page);
 
   const decision = section.getByRole('form', { name: `Decision on the hours of ${workerName}` });

@@ -105,7 +105,9 @@ describe('WorkingTimeNotes (BC22)', () => {
     );
     expect(root.textContent).toContain('Above 9 hours on 1 days');
     expect(root.textContent).toContain('voluntary overtime agreement from');
-    expect(root.textContent).toContain("Saturday hours need the worker's written");
+    expect(root.textContent).toContain(
+      "the worker's voluntary written agreement, signed by worker",
+    );
   });
 
   it('says there is nothing to note for an ordinary week', async () => {

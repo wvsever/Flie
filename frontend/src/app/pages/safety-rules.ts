@@ -153,8 +153,9 @@ export const isAdvice = (lack: SafetyLack): boolean => lack.why === 'due' || lac
 /**
  * The required kinds not covered on the day by a record or an exemption, in the fixed order.
  * With a first day on a construction site (null while there is none yet), basic safety training
- * not yet obtained is due, not lacking, until a month after it; and a worker exempt only under
- * art. 50septies still needs the site information up to that day. Left out, neither applies.
+ * not yet obtained is due, not lacking, until a month after it; and a worker covered only by an
+ * exemption ground (art. 50bis § 2 presumes the training; art. 50septies exempts only §§ 1 to 3)
+ * still needs the site information of § 4 up to that day. Left out, neither applies.
  */
 export function lacking(
   required: readonly SafetyKind[],
@@ -172,7 +173,9 @@ export function lacking(
         kind === 'basic-safety' &&
         firstDay !== undefined &&
         (firstDay === null || day <= firstDay) &&
-        covering.every((record) => record.exemptionGround === 'established-abroad')
+        covering.every(
+          (record) => record.exemptionGround !== undefined && record.exemptionGround !== null,
+        )
       )
         lacks.push({ kind, why: 'info', on: firstDay });
       continue;
@@ -281,7 +284,7 @@ const PC124_FIRST_BY = '2035-12-31';
 export type Refresher =
   | { readonly state: 'not-known' }
   | { readonly state: 'unknown-entry' }
-  | { readonly state: 'later' | 'soon' | 'past'; readonly on: string };
+  | { readonly state: 'later' | 'soon' | 'past' | 'before-duty'; readonly on: string };
 
 export function pc124Refresher(
   records: readonly Pick<SafetyQualification, 'kind' | 'obtainedOn' | 'exemptionReason'>[],
@@ -304,6 +307,9 @@ export function pc124Refresher(
       profile.sectorEntryOn < PC124_REFRESHER_FROM
         ? PC124_FIRST_BY
         : addYears(profile.sectorEntryOn, 10);
+  // Art. 11/1 starts the duty on 1 April 2026 and does not say when a refresher whose ten years
+  // ran out before then is due (Fable review of 6 December 2026): say so rather than a date.
+  if (on < PC124_REFRESHER_FROM) return { state: 'before-duty', on };
   if (on < today) return { state: 'past', on };
   return { state: on <= shiftDays(today, ENDING_DAYS) ? 'soon' : 'later', on };
 }

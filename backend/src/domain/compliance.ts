@@ -75,6 +75,7 @@ export type ComplianceReason =
   | 'declaration-unknown'
   | 'start-date-unknown'
   | 'concrete-before-ciao-start'
+  | 'ciao-in-law-before-configured-start'
   | 'region-unknown'
   | 'rule-not-validated'
   | 'period-not-validated'
@@ -189,6 +190,18 @@ const PROGRAMME_ACT_2026: LegalSource = {
   citation: 'Programme Act of 30 May 2026, arts. 124 to 131',
   url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
 };
+const ROYAL_DECREE_2014_PRESENCE: LegalSource = {
+  citation: 'Royal decree of 11 February 2014 on the electronic registration of presence',
+  url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/02/11/2014201196/justel',
+};
+const ROYAL_DECREE_2026_09_16: LegalSource = {
+  citation: 'Royal decree of 16 September 2026, art. 8 (in force 1 January 2027)',
+  url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
+};
+const ROYAL_DECREE_2024_CLEANING: LegalSource = {
+  citation: 'Royal decree of 15 May 2024 on the registration of presence in cleaning',
+  url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel',
+};
 const PROGRAMME_ACT_2022: LegalSource = {
   citation: 'Programme Act of 26 December 2022, arts. 22 to 48 (cleaning)',
   url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
@@ -207,6 +220,12 @@ const ATTENDANCE_REGISTER = 'REG-2c4bad74-a7af-4510-89b3-81d0c6065a48';
 const DECLARATION_REGISTER = 'REG-8bdcdf61-234c-4ec6-9741-8523cefe7819';
 /** The day the attendance rules were last checked against their sources (docs/belgium.md). */
 const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
+/**
+ * Arrival and departure are registered in law from this day (Programme Act of 30 May 2026, art.
+ * 127, in force by the royal decree of 16 September 2026, art. 8). An installation may start CIaO
+ * later; until it does, which registration applies is not settled (Fable review, 6 December 2026).
+ */
+const CIAO_IN_LAW_FROM: LocalDate = '2027-01-01';
 /** CIaO has applied to covered cleaning since this day (docs/belgium.md). */
 const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
 /** The day version 2 of the declaration of works shipped (ADR 0042); it does not reach back. */
@@ -240,6 +259,13 @@ function attendance(
       case 'none':
         return notApplicable(decision.reason);
       case 'provider':
+        // Daily presence picked only because the configured CIaO start is later than the law's.
+        if (
+          decision.provider === 'ciaw' &&
+          facts.activity !== 'cleaning' &&
+          facts.date >= CIAO_IN_LAW_FROM
+        )
+          return unknown('ciao-in-law-before-configured-start');
         if (decision.provider === provider) return required;
         return notApplicable(provider === 'ciaw' ? 'from-ciao-start' : 'before-ciao-start');
     }
@@ -329,7 +355,7 @@ export const RULES: readonly RuleVersion[] = [
     obligation: 'attendance-ciaw',
     version: 1,
     jurisdiction: 'federal',
-    instruments: [WELFARE_ACT],
+    instruments: [WELFARE_ACT, ROYAL_DECREE_2014_PRESENCE],
     register: ATTENDANCE_REGISTER,
     validFrom: ATTENDANCE_CHECKED_ON,
     validUntil: null,
@@ -342,7 +368,7 @@ export const RULES: readonly RuleVersion[] = [
     obligation: 'attendance-ciao-construction',
     version: 1,
     jurisdiction: 'federal',
-    instruments: [WELFARE_ACT, PROGRAMME_ACT_2026],
+    instruments: [WELFARE_ACT, PROGRAMME_ACT_2026, ROYAL_DECREE_2026_09_16],
     register: ATTENDANCE_REGISTER,
     validFrom: ATTENDANCE_CHECKED_ON,
     validUntil: null,
@@ -358,7 +384,8 @@ export const RULES: readonly RuleVersion[] = [
     obligation: 'attendance-ciao-cleaning',
     version: 1,
     jurisdiction: 'federal',
-    instruments: [WELFARE_ACT, PROGRAMME_ACT_2022],
+    // Programme Act 2022, art. 47: the Welfare Act's section on registration does not apply here.
+    instruments: [PROGRAMME_ACT_2022, ROYAL_DECREE_2024_CLEANING],
     register: ATTENDANCE_REGISTER,
     validFrom: CIAO_CLEANING_FROM,
     validUntil: null,

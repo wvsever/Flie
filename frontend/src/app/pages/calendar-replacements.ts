@@ -179,10 +179,22 @@ export interface ReplacementToAdd {
                 </div>
                 <span class="row-meta" [id]="'replacement-hint-' + row.date">{{ hint(row) }}</span>
               }
-              @if (row.unofficial; as day) {
-                <span class="row-meta unofficial">{{
-                  i18n.t('replacement.unofficial', { date: longDate(day) })
+              @if (row.pc124; as day) {
+                <span class="row-meta pc124">{{
+                  i18n.t('replacement.pc124', { date: longDate(day) })
                 }}</span>
+                @if (row.replacedBy === null && chosen(row) !== day) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-small"
+                    [attr.aria-label]="
+                      i18n.t('replacement.usePc124') + ': ' + holidayName(row.holiday)
+                    "
+                    (click)="choose(row.date, day)"
+                  >
+                    {{ i18n.t('replacement.usePc124') }}
+                  </button>
+                }
               }
             </div>
           </li>
@@ -298,6 +310,7 @@ export class CalendarReplacements {
     if (day <= row.date) return this.i18n.t('replacement.beforeHoliday');
     if (isOffDay(day, this.usualDaysOff(), this.entries()))
       return this.i18n.t('replacement.notWorkingDay');
+    if (day === row.pc124) return this.i18n.t('replacement.pc124Chosen');
     return day === row.suggested
       ? this.i18n.t('replacement.suggested')
       : this.i18n.t('replacement.otherDay');

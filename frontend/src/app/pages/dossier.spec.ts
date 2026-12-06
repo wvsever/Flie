@@ -150,7 +150,7 @@ describe('Dossier', () => {
     expect(text()).toContain('SYNTH-A1-1 · issued in Poland');
     expect(text()).toContain('Liability insurance Ended');
     expect(text()).toContain(
-      'Posted to Belgium, with no current Limosa declaration recorded. Ask your adviser whether one is needed.',
+      'Posted to Belgium, with no current Limosa declaration recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (L-1). For an A1, ask your adviser.',
     );
     // Never says a document is missing or required.
     expect(text().toLowerCase()).not.toContain('missing');

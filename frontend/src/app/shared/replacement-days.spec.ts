@@ -129,14 +129,18 @@ describe('replacement days', () => {
     expect(missingAgreementRestDays(2027, [])).toEqual([]);
   });
 
-  it('shows the unofficial 2027 sector days as information, never as the suggestion', () => {
+  it('offers the binding PC 124 days of 2027 and 2028 next to the default, never as it', () => {
     const rows = holidayReplacements(2027, [6], []);
-    expect(rows.map((r) => [r.date, r.suggested, r.unofficial])).toEqual([
+    expect(rows.map((r) => [r.date, r.suggested, r.pc124])).toEqual([
       ['2027-05-01', '2027-05-03', '2027-05-07'],
       ['2027-08-15', '2027-08-16', '2027-08-13'],
       ['2027-12-25', '2027-12-27', '2027-12-27'],
     ]);
-    expect(holidayReplacements(2028, [6], []).every((r) => r.unofficial === null)).toBe(true);
+    expect(holidayReplacements(2028, [6], []).map((r) => [r.date, r.pc124])).toEqual([
+      ['2028-01-01', '2028-01-03'],
+      ['2028-11-11', '2028-12-26'],
+    ]);
+    expect(holidayReplacements(2029, [6], []).every((r) => r.pc124 === null)).toBe(true);
   });
 
   it('remembers the usual days off in this browser, Saturday by default', () => {
