@@ -90,7 +90,7 @@ This is an AI reading of the saved texts, not legal validation. The project has 
 
 ## Proposed amendment: supplier and invoice number on a receipt (6 December 2026)
 
-Status: proposed on 6 December 2026, approved by the project owner for building the same day, and built locally with synthetic data; nothing is deployed. It applies the owner's rule [D-202fa24b-790d-4354-9839-317ad5d5c98f](../decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) that a worker's screens stay simple. Nothing here is legal advice.
+Status: proposed on 6 December 2026, approved by the project owner for building the same day, built locally with synthetic data, and accepted by the project owner on 6 December 2026; nothing is deployed. It applies the owner's rule [D-202fa24b-790d-4354-9839-317ad5d5c98f](../decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) that a worker's screens stay simple. Nothing here is legal advice.
 
 **Why.** The export of the invoices for a period ([ADR 0045 implementation note](0045-company-choices.md#implementation-note-invoices-for-a-period-6-december-2026)) answers an inspector's request under VAT Code art. 60. Its index listed who paid but not whose invoice it is, because a receipt recorded no supplier and no invoice number. An inspector looks an invoice up by those two.
 
