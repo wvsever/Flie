@@ -3023,6 +3023,86 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'cd03d486bf033d0cbb660c0b91fa518318234b4a4e06e4388ac556b1b0620d07',
   },
+  {
+    id: 'mobility-allowance-ceiling-royal-decree-2024-05-18',
+    title:
+      'Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/18/2024202713/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '81519dbbf1ffdabeac6f8a19e961b9c5629699a627d1ac497c717644f368b578',
+  },
+  {
+    id: 'walloon-premiums-government-decree-2025-03-31',
+    title:
+      'Walloon government decree of 31 March 2025 amending the decree of 29 June 2023 on energy-saving and renovation premiums, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2025/03/31/2025002927/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd1c852b829ab069c9e06f592f160265b1aa55c572d186969bf40b0fbc478e5c8',
+  },
+  {
+    id: 'walloon-premiums-ministerial-decree-2025-03-31',
+    title:
+      'Walloon ministerial decree of 31 March 2025 amending the ministerial decree of 29 June 2023 on energy-saving and renovation premiums, repealed from 30 September 2026, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2025/03/31/2025002928/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '65a1e7533df0583152764d058164a47ad6265192a30ea642ce63a251612a8bbe',
+  },
+  {
+    id: 'walloon-premiums-ministerial-decree-2026-11-10',
+    title:
+      'Walloon ministerial decree of 10 November 2026 amending art. 36 of the ministerial decree of 31 March 2025 on premiums, French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2026/11/10/2026008538/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'a1efabe40f00048436aa646be18da1ac3ef8cee0066b92ff9dc4f9299b3eb9c1',
+  },
+  {
+    id: 'ghent-works-execution-police-regulation',
+    title:
+      'Ghent police regulation on the execution of works, approved 3 December 1991, amended up to 27 June 2023',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/7c72eb55-202b-4e66-8c2f-1bcc8894be44',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e',
+  },
+  {
+    id: 'ghent-public-domain-works-tax-2026',
+    title:
+      'Ghent tax on occupying the public domain for works, valid 1 February to 31 December 2026',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/3a43185e-ac97-4d73-8b0e-eb1509c70776',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a',
+  },
+  {
+    id: 'ghent-public-domain-works-tax-2027-2031',
+    title: 'Ghent tax on occupying the public domain for works, assessment years 2027 to 2031',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/05ef2dc7-e48d-41d7-94e6-e2dcefc595cb',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3',
+  },
+  {
+    id: 'ghent-utility-works-retribution',
+    title:
+      'Ghent retribution on utility works on the municipal public domain, amended up to 17 December 2025',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/e319bc7e-c92c-4482-b500-5ccbfca78ce4',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '5fb585a40363a535872a459814d38a08b69488be22baeea767cb70f494abc545',
+  },
+  {
+    id: 'ghent-public-space-occupation-general-conditions',
+    title:
+      'Ghent general conditions for occupying public space, version of September 2025 (not law)',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/a7a13947-65b2-4def-b171-97d335f39289',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
