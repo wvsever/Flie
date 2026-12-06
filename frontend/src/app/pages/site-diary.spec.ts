@@ -77,7 +77,7 @@ describe('SiteDiary (BC7)', () => {
 
   it('assembles the day and labels what was not recorded', async () => {
     await render(DAY);
-    const text = root.textContent ?? '';
+    const text = root.textContent;
     expect(text).toContain('People: 1 · hours worked: 8:00');
     expect(text).toContain('Robin Worker');
     expect(text).toContain('Assigned to the site, no time recorded here: Kim Roofer.');
@@ -123,7 +123,7 @@ describe('SiteDiary (BC7)', () => {
   it('shows a read-only day when the server says it can no longer be written', async () => {
     await render({ ...DAY, canWrite: false, sessions: [] });
     expect(root.querySelector('form')).toBeNull();
-    const text = root.textContent ?? '';
+    const text = root.textContent;
     expect(text).toContain('Weather: Not recorded');
     expect(text).toContain('No note written.');
     expect(text).toContain('No time recorded at this site on this day.');
