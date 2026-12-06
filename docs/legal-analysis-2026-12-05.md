@@ -9,7 +9,7 @@
 3. **The PC 124 basic safety training is generally binding, with a ten-year refresher.** Royal decree of 3 September 2026 (Gazette 28 September 2026) binds the agreement of 19 March 2026: a refresher every 10 years, at least 8 hours; first refresher by 31 December 2035 for workers in the sector before 1 April 2026.
 4. **The road code changes on 1 June 2027.** The federal Code of the public road (royal decree of 3 June 2024, art. 86 as moved by the royal decree of 30 June 2026) and the Brussels code replace the 1975 Road Code from 1 June 2027. Works signalling (old art. 78) leaves federal law; the regional replacements for Flanders and Brussels are not saved.
 5. **Works near transport pipelines are federal.** The royal decree of 21 September 1988 applies in all three regions: a 15 m protected zone, an answer from every operator within 15 working days, a phone confirmation at least 3 working days before the start and a signed record kept on site.
-6. **The electrical rules (AREI) changed on 1 April 2026.** This page read Book 1 version 05 (2024), which predates that change. Version 07 (2026), saved later the same day, includes the royal decrees of 6 October 2025, 20 July 2026 and 13 August 2026; its periodic visit intervals (section 6.5.2) are the same as below, and its other changes were not read here.
+6. **The electrical rules (AREI) changed on 1 April 2026.** This page read Book 1 version 05 (2024), which predates that change. Version 07 (2026), saved later the same day, lists the royal decrees of 6 October 2025 and 13 August 2026 in its version table; whether it includes the royal decree of 20 July 2026 is not shown; its periodic visit intervals (section 6.5.2) are the same as below, and its other changes were not read here.
 
 ## Employment and PC 124
 
@@ -53,10 +53,10 @@ Today every principal and contractor needs a written statement from each direct 
 - **Walloon decree of 16 December 2020:** the authorisation is shown on request; signalling is checked daily and after storms or snow; container rules (art. 71).
 - **Federal and Brussels codes of 2024:** from 1 June 2027; new signs R37/R39; old signs keep their meaning until 1 January 2045; Brussels site supervisors may act as flaggers (18+, vest, C3 disc).
 - **Pipelines (Act of 12 April 1965; royal decree of 21 September 1988):** see point 5; works include digging deeper than 50 cm; urgent repairs start after a phone notice confirmed within 24 h; fines €50–20,000.
-- **Tachographs (royal decree of 17 October 2016):** **no** national construction or craftsman exemption; downloads every 2 months (vehicle) and 21 days (card), kept 5 years. Regulation 561/2006 itself is not saved.
+- **Tachographs (royal decree of 17 October 2016 and Regulation (EC) No 561/2006):** the national decree adds **no** construction exemption; downloads every 2 months (vehicle) and 21 days (card), kept 5 years. Regulation 561/2006 (saved as `eu-driving-times-regulation-561-2006`) itself excludes, in art. 3 a bis, vehicles up to 7.5 t carrying materials, equipment or machines the driver needs for work, only within 100 km of the company's base where driving is not the driver's main activity and the transport is not for third parties. Corrected on 6 December 2026: this page first said the Regulation was not saved.
 - **Dangerous goods (royal decree of 28 June 2009):** applies ADR by reference; no small-quantity figures in the copy.
 
-**For Flie:** a "signalling authorisation" permit kind with an offline crew checklist and, in Flanders and Brussels until 31 May 2027, a note that it is kept on site; transport-pipeline records for all regions (BC27); never say a vehicle is tachograph-exempt or compute ADR exemptions.
+**For Flie:** a "signalling authorisation" permit kind with an offline crew checklist and, in Flanders and Brussels until 31 May 2027, a note that it is kept on site; transport-pipeline records for all regions (BC27); show the art. 3 a bis conditions as a question for the company, never say a vehicle is tachograph-exempt, and never compute ADR exemptions.
 
 ## Electrical, fire and insurance
 
@@ -77,9 +77,9 @@ Today every principal and contractor needs a written statement from each direct 
 
 **For Flie:** a Flemish premium checklist by category and application date (BC17); a Brussels waste traceability document and register per site; a Walloon soil-move record with the 20 m³ and 400 m³ advice; an archaeology-find prompt. All as advice.
 
-## Proposed corrections to other pages
+## Corrections to other pages
 
-Not made in this change; each needs the owning page updated with its code:
+Made on 6 December 2026, each checked against the saved copy, except where the owning page now records a point as not verified:
 
 - [ADR 0039](adr/0039-safety-qualifications.md) and the safety-training source line in `frontend/src/app/i18n/messages.pages.*.ts`: the binding decree is now saved (3 September 2026).
 - [Legal sources](legal-sources.md): "Building works on Saturdays…" (the 1960 decree is now saved); "Third-country nationals in the chain" (the version in force is settled; the principal is liable; prior knowledge is art. 12/4 §§ 2–3, not 12/7); "Accident declaration" (the form fields are saved); the PC 200 row (catch-all committee, construction not named); the stamps row (amending agreement only); the fire row (annexes 1–5 missing, not only figures); the `electrical-installations-royal-decree-2019` row (the decrees of 20 July and 13 August 2026, now covered by the version 07 copy); the Walloon signalling row (a Walloon repeal of the Road Code exists); "Regional permits and road works" (the signalling authorisation is kept on site under the 1999 decree).
@@ -90,4 +90,4 @@ Not made in this change; each needs the owning page updated with its code:
 
 ## Still unknown
 
-The repealed wording of art. 4, 1° of the 1960 Act; today's channel for the weekend-work notice; stamp and Constructiv amounts; the regional codes replacing art. 78 from 2027; the central reporting point's name for pipelines; Regulation 561/2006 and the ADR annexes; what the AREI decrees of 20 July and 13 August 2026 change beyond the inspection intervals (version 07 is saved but was not read in full); fire annexes 1–5; the Walloon soil annexes; the June 2025 Flemish premium decree; Brussels asbestos rules; and the French texts, which were not compared.
+The repealed wording of art. 4, 1° of the 1960 Act; today's channel for the weekend-work notice; stamp and Constructiv amounts; the regional codes replacing art. 78 from 2027; the central reporting point's name for pipelines; the ADR annexes; whether version 07 includes the AREI decree of 20 July 2026, and what the decrees of 20 July and 13 August 2026 change beyond the inspection intervals (version 07 is saved but was not read in full); fire annexes 1–5; the Walloon soil annexes; the June 2025 Flemish premium decree; Brussels asbestos rules; and the French texts, which were not compared.
