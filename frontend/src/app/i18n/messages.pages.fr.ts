@@ -2398,7 +2398,54 @@ export const pagesFr: PageMessages = {
   'sitePermits.openSite': 'Ouvrir le chantier',
   'sitePermits.settingsTitle': 'Rappels d’autorisations',
   'sitePermits.settingsHint':
-    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
+    'Combien de jours avant le dernier jour d’une autorisation ou d’un document de véhicule la Vue d’ensemble le rappelle au bureau.',
+  // A vehicle's papers (BC45, ADR 0049).
+  'vehiclePapers.summary': 'Documents : {status}',
+  'vehiclePapers.noCertificate': 'aucun certificat de contrôle technique enregistré',
+  'vehiclePapers.certificateUntil': 'certificat de contrôle technique jusqu’au {date}',
+  'vehiclePapers.certificateEnded': 'certificat de contrôle technique expiré le {date}',
+  'vehiclePapers.hint':
+    'Saisissez les dates imprimées sur les documents. Flie garde une référence et des dates, jamais une copie, et ne calcule aucun délai de contrôle ni aucune validité : les régions ont modifié les règles et les textes lus mélangent leurs versions. La Vue d’ensemble vous le rappelle avant qu’un document expire et le Planning signale un véhicule planifié après l’expiration de son certificat ; rien ne bloque un trajet. Non vérifié par un spécialiste.',
+  'vehiclePapers.kind': 'Document',
+  'vehiclePapers.kind.inspection-certificate': 'Certificat de contrôle technique',
+  'vehiclePapers.kind.exceptional-transport': 'Autorisation de transport exceptionnel',
+  'vehiclePapers.withCategory': '{kind}, catégorie {category}',
+  'vehiclePapers.validUntil': 'Valable jusqu’au',
+  'vehiclePapers.reference': 'Référence (facultatif)',
+  'vehiclePapers.category': 'Catégorie (facultatif)',
+  'vehiclePapers.noCategory': 'Non indiquée',
+  'vehiclePapers.categoryOption': 'Catégorie {category}',
+  'vehiclePapers.categoryHint':
+    'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  'vehiclePapers.item': '{name}, jusqu’au {date}',
+  'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
+  'vehiclePapers.state.valid': 'Valable',
+  'vehiclePapers.state.ending': 'Expire bientôt',
+  'vehiclePapers.state.ended': 'Expiré',
+  'vehiclePapers.add': 'Enregistrer le document',
+  'vehiclePapers.addFor': 'Enregistrer un document pour {vehicle}',
+  'vehiclePapers.save': 'Enregistrer le document',
+  'vehiclePapers.saveFor': 'Enregistrer le document de {vehicle}',
+  'vehiclePapers.change': 'Modifier',
+  'vehiclePapers.changeFor': 'Modifier {name} de {vehicle}',
+  'vehiclePapers.remove': 'Supprimer',
+  'vehiclePapers.removeFor': 'Supprimer {name} de {vehicle}',
+  'vehiclePapers.confirmRemove':
+    'Supprimer « {name} » ? À faire seulement pour un document enregistré par erreur.',
+  'vehiclePapers.saved': 'Document enregistré.',
+  'vehiclePapers.removed': 'Document supprimé.',
+  'vehiclePapers.archived': 'Ce véhicule est archivé ; n’y enregistrez pas de nouveau document.',
+  'vehiclePapers.tooMany':
+    'Ce véhicule a déjà 50 documents enregistrés. Supprimez d’abord les anciens.',
+  'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
+  'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
+  'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
+  'vehiclePapers.notesTitle':
+    'Véhicules planifiés après l’expiration de leur certificat de contrôle',
+  'vehiclePapers.note':
+    '{vehicle} : certificat de contrôle technique expiré le {date}, et le véhicule est planifié le {dates} avec {names}. Enregistrez le nouveau certificat dans Véhicules, ou planifiez un autre véhicule.',
+  'vehiclePapers.notesHint':
+    'Calculé à partir des dates de fin saisies dans Véhicules, pour la semaine affichée. Simple conseil : le planning est tout de même publié et aucun trajet n’est bloqué.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Les dates de suivi du bureau et la vue de l’équipe sur Aujourd’hui (modification de l’ADR 0036, 5 décembre 2026).

@@ -51,6 +51,7 @@ export async function resetDatabase(): Promise<void> {
       'low_emission_exceptions',
       'low_emission_zone_rules',
       'low_emission_zone_sites',
+      'vehicle_papers',
       'vehicle_trip_corrections',
       'vehicle_trips',
       'vehicle_assignments',

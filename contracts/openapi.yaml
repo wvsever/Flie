@@ -5593,6 +5593,105 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers:
+    get:
+      operationId: listVehiclePapers
+      summary: Every vehicle's papers, with the reminder period (BC45, ADR 0049; administrators).
+      description: >-
+        The inspection certificate's and exceptional-transport authorisations' end dates the office typed, by vehicle and
+        last day, and the company's reminder period, which is the site permits' setting. Supervisors and workers get 403.
+        A reference and dates only, never a copy; Flie computes no interval and asks no inspection station or authority.
+      responses:
+        '200':
+          description: The papers, and how many days before a last day the Overview reminds.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [papers, reminderDays]
+                properties:
+                  papers: { type: array, items: { $ref: '#/components/schemas/VehiclePaper' } }
+                  reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehiclePaper
+      summary: Record a paper for an active vehicle (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same vehicle and kind answers 200 with the stored paper, and an id
+        reused for another paper is 409 mutation-reused. An unknown vehicle is 404, an archived one 409 vehicle-archived,
+        and more than 50 papers on one vehicle 409 too-many-papers. A category is accepted for an exceptional-transport
+        authorisation only. Audited without the reference, category or date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, kind, validUntil]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateVehiclePaper
+      summary: Correct or renew a paper against its version (administrators).
+      description: >-
+        Fields left out keep their value. A later validUntil is audited as an extension. The vehicle and kind cannot
+        change; another kind is another paper.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: The paper as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaper' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehiclePaper
+      summary: Remove a paper against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/site-permits:
     get:
       operationId: listMySitePermits
@@ -8574,6 +8673,36 @@ components:
         startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         version: { type: integer }
+    VehiclePaperKind:
+      type: string
+      enum: [inspection-certificate, exceptional-transport]
+    VehiclePaper:
+      type: object
+      required: [id, vehicleId, kind, reference, category, validUntil, version]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+        reference: { type: [string, 'null'] }
+        category:
+          {
+            type: [integer, 'null'],
+            description: The category an exceptional-transport authorisation states; never read by Flie.,
+          }
+        validUntil:
+          {
+            type: string,
+            format: date,
+            description: The last day it is valid,
+            as typed from the paper.,
+          }
+        version: { type: integer }
+    VehiclePaperAnswer:
+      type: object
+      required: [paper, replayed]
+      properties:
+        paper: { $ref: '#/components/schemas/VehiclePaper' }
+        replayed: { type: boolean }
     SitePermitOfficeDate:
       type: [string, 'null']
       format: date
