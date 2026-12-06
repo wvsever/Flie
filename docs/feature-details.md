@@ -770,7 +770,7 @@ Record per work order whether mechanical ground works are planned, the KLIP plan
 
 **Belgian crews working abroad**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly done: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. First slice built locally with synthetic data ([ADR 0048](adr/0048-crews-abroad.md)): a site's country and the open question for an own worker without a Belgian A1 that day. The 24-month count, the replacement note and the link to the official A1 request are not built. Nothing validated by a specialist.
 
 Mark a site as outside Belgium with its country, and show on the plan and the ready-to-start check when an own worker planned there has no A1 recorded, how many months they have been planned and worked in that country against the 24-month limit on the expected duration, and when a posting would replace another posted worker (Regulation 883/2004, art. 12, § 1). Questions only; Flie requests no A1.
 

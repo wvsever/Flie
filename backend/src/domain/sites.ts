@@ -6,6 +6,7 @@ import {
   type DateRange,
   type LocalDate,
 } from './dates';
+import { A1_COUNTRIES } from './dossier';
 
 export type RecordState = 'active' | 'archived';
 export type SiteRole = 'crew' | 'supervisor';
@@ -77,6 +78,18 @@ export const CONTRACT_ROLES: readonly ContractRole[] = ['main-contractor', 'subc
 export type SiteRegion = 'flanders' | 'brussels' | 'wallonia';
 export const SITE_REGIONS: readonly SiteRegion[] = ['flanders', 'brussels', 'wallonia'];
 
+/**
+ * The country a site lies in (BC28, ADR 0048): Belgium unless recorded otherwise, and only a
+ * country whose institutions issue A1 certificates (the EU, the EEA, Switzerland and the United
+ * Kingdom), the list the dossier already accepts as an A1 issuer.
+ */
+export const HOME_COUNTRY = 'BE';
+export function readSiteCountry(value: unknown): Read<string> {
+  return typeof value === 'string' && (A1_COUNTRIES as readonly string[]).includes(value)
+    ? { value }
+    : { reason: 'unknown-country' };
+}
+
 /** The same ceiling as a declared amount of works (domain/declarations.ts). */
 export const MAX_CONTRACT_VALUE_EUR = 10_000_000_000;
 
@@ -142,6 +155,11 @@ export interface Worksite {
   readonly officialAttendanceUrl: string | null;
   /** Null until an administrator records it; regional rules stay unknown until then. */
   readonly region: SiteRegion | null;
+  /**
+   * The site's country as an ISO code, 'BE' unless recorded otherwise (BC28, ADR 0048). A site
+   * outside Belgium has no region.
+   */
+  readonly country: string;
   readonly state: RecordState;
   readonly version: number;
 }

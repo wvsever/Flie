@@ -1535,14 +1535,18 @@ export const pagesEn = {
   'scope.changed.priorNotice': 'prior notice',
   'compliance.changed': 'Changed since it was kept: {facts}.',
   'compliance.changedRule': 'The rule or its result changed since it was kept.',
-  'region.title': 'Region',
+  'region.title': 'Country and region',
   'region.hint':
     'A regional rule applies only once the site’s region is recorded. Until then it shows as unknown.',
   'region.label': 'Region of this site',
   'region.unknown': 'Not recorded',
-  'region.save': 'Save region',
+  'region.save': 'Save',
   'region.saved': 'Region saved.',
   'region.cleared': 'Region removed.',
+  'region.country': 'Country of this site',
+  'region.abroad':
+    'A site outside Belgium has no Belgian region. Flie’s obligations are written for sites in Belgium, so none are shown for it; the ready-to-start check asks whether your own workers planned here have a Belgian A1 certificate recorded.',
+  'region.savedAbroad': 'Country saved.',
   'projectScope.title': 'Contract and chain',
   'projectScope.hint':
     'The declaration of works reads these facts, with the chain of companies below when it is recorded. Until one is recorded, a rule that needs it stays unknown.',
@@ -2385,6 +2389,11 @@ export const pagesEn = {
     'For a planning permit: in Brussels and Wallonia the permit and its whole file, or a certified copy, must be at the place of works. A Brussels road-works permit is shown on request with its changes, special conditions and start notice. For Flanders no such duty was found in the texts read; the permit’s conditions or other rules may still ask for it.',
   'ready.code.permit-ended':
     'the permit “{name}” recorded for this site ended on {date} and no later one is recorded. Extend the permit on the site page, or move the shift.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
+  'ready.abroad':
+    'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',

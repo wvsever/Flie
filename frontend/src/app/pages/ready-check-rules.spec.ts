@@ -419,3 +419,86 @@ describe('readyCheck and the first month', () => {
     ]);
   });
 });
+
+// BC28, ADR 0048: an own worker planned on a site outside Belgium without a Belgian A1.
+describe('readyCheck for sites outside Belgium', () => {
+  const own = (id: string, ownCompany = true): ReadyInputs['workers'][number] => ({
+    id,
+    active: true,
+    engagements: [{ startsOn: '2026-01-01', endsOn: null, postingStatus: 'domestic', ownCompany }],
+  });
+  const abroad = (over: Partial<ReadyInputs> = {}): ReadyInputs =>
+    inputs({
+      shifts: [
+        shift('w1', 'Ana (synthetic)', 's1', 'Breda works'),
+        shift('w2', 'Ben (synthetic)', 's1', 'Breda works'),
+      ],
+      workers: [own('w1'), own('w2')],
+      worksites: [worksite('s1', 'Breda works', { country: 'NL', region: null })],
+      // No declaration recorded: a Belgian rule, so no gap for a site abroad.
+      compliance: compliance([site('s1', 'Breda works', null)]),
+      documents: [
+        document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE', validUntil: '2027-06-30' }),
+      ],
+      ...over,
+    });
+
+  it('asks one question for the own worker without a Belgian A1 valid that day, and none for the site', () => {
+    const check = readyCheck(abroad());
+    expect(check.items).toEqual([
+      expect.objectContaining({ id: 'w2', kind: 'unknown', code: 'a1-abroad', country: 'NL' }),
+    ]);
+    expect(readyCounts(check)).toEqual({ gaps: 0, unknowns: 1 });
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+    expect(check.readySites).toEqual(['Breda works']);
+    expect(check.abroadSites).toEqual(['Breda works']);
+  });
+
+  it('clears once a Belgian A1 valid that day is recorded', () => {
+    const check = readyCheck(
+      abroad({
+        documents: [
+          document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE' }),
+          document({ workerId: 'w2', kind: 'a1', issuingCountry: 'BE', validFrom: DAY }),
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+  });
+
+  it('does not count an ended A1, one issued by another country, or one without an issuer', () => {
+    const check = readyCheck(
+      abroad({
+        shifts: [shift('w1', 'Ana (synthetic)', 's1', 'Breda works')],
+        documents: [
+          document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE', validUntil: '2026-12-03' }),
+          document({ workerId: 'w1', kind: 'a1', issuingCountry: 'NL' }),
+          document({ workerId: 'w1', kind: 'a1', issuingCountry: null }),
+        ],
+      }),
+    );
+    expect(check.items.map((item) => item.code)).toEqual(['a1-abroad']);
+  });
+
+  it('asks nothing about other employers’ workers, sites in Belgium, or an issuer it cannot read', () => {
+    expect(readyCheck(abroad({ workers: [own('w1'), own('w2', false)] })).items).toEqual([]);
+    const home = readyCheck(
+      abroad({
+        worksites: [worksite('s1', 'Breda works')],
+        compliance: compliance([site('s1', 'Breda works', 'd1')]),
+      }),
+    );
+    expect(home.items).toEqual([]);
+    expect(home.abroadSites).toEqual([]);
+    // A supervisor's answer carries no issuer: a recorded A1 cannot be judged, so nothing is said.
+    const supervisor = readyCheck(
+      abroad({
+        documents: [
+          { workerId: 'w1', kind: 'a1', label: null, validFrom: '2026-01-01', validUntil: null },
+          { workerId: 'w2', kind: 'a1', label: null, validFrom: '2026-01-01', validUntil: null },
+        ],
+      }),
+    );
+    expect(supervisor.items).toEqual([]);
+  });
+});

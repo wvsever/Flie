@@ -43,6 +43,7 @@ export type WorksitePatch = {
   readonly longitude?: number | null;
   readonly officialAttendanceUrl?: string | null;
   readonly region?: SiteRegion | null;
+  readonly country?: string;
   readonly state?: RecordState;
 };
 

@@ -285,3 +285,49 @@ describe('ReadyCheckSection', () => {
     expect(root.querySelector('[aria-pressed="true"]')?.textContent.trim()).toBe('Today');
   });
 });
+
+// BC28, ADR 0048: the question for an own worker on a site abroad, and the note said once.
+describe('ReadyCheckSection for a site outside Belgium', () => {
+  it('names the country, links to the dossier and says once that Belgian obligations are not shown', async () => {
+    const { fixture, http, root, text, open } = await render();
+    await open();
+    const ownWorker = (id: string) => ({
+      id,
+      displayName: id,
+      active: true,
+      engagements: [
+        {
+          startsOn: '2026-01-01',
+          endsOn: null,
+          postingStatus: 'domestic' as const,
+          ownCompany: true,
+        },
+      ],
+    });
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+      readyAnswer({
+        date: TOMORROW,
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's9', 'Breda works', TOMORROW),
+          shift('w2', 'Ben (synthetic)', 's9', 'Breda works', TOMORROW),
+        ],
+        workers: [ownWorker('w1'), ownWorker('w2')],
+        documents: [{ ...document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE' }) }],
+        worksites: [worksite('s9', 'Breda works', { country: 'NL', region: null })],
+      }),
+    );
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s9', 'Breda works', null)]));
+    await settle(fixture);
+    expect(text()).toContain('0 gaps and 1 open questions.');
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toEqual([
+      'Not decided Ben (synthetic): planned on a site outside Belgium (Netherlands), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country. Open the dossier',
+    ]);
+    expect(text()).toContain('Outside Belgium: Breda works.');
+    expect(text()).not.toContain('declaration of works recorded');
+  });
+});

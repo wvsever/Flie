@@ -2165,6 +2165,62 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
  * the agency's invoice lines and accepts the one that matches. Last week's invoice lists two
  * hours more than were approved and waits for a decision, for the visitor to accept or dispute.
  */
+/**
+ * Belgian crews working abroad (BC28, ADR 0048): a site in a Dutch town and two of the company's
+ * own workers planned there on each working day of the fortnight, in the draft the office
+ * checks. One has an A1 certificate issued by Belgium recorded in the dossier, the other none,
+ * so the ready-to-start check on the Plan page asks one question. Nothing is requested from any
+ * service; the reference is synthetic.
+ */
+async function crewAbroad(): Promise<{ readonly site: string; readonly shifts: number }> {
+  const site = await api<{ id: string }>('admin', 'POST', '/worksites', {
+    label: text.abroad.site,
+    address: text.abroad.address,
+    timezone: 'Europe/Amsterdam',
+    country: 'NL',
+  });
+  const workers: string[] = [];
+  for (const displayName of text.abroad.workers) {
+    const worker = await api<{ id: string }>('admin', 'POST', '/workers', {
+      displayName,
+      employerId: employerIds.own,
+      startsOn: setupDate,
+    });
+    await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
+      workerId: worker.id,
+      siteRole: 'crew',
+      startsOn: today,
+    });
+    workers.push(worker.id);
+  }
+  await api('admin', 'POST', '/dossier-documents', {
+    id: randomUUID(),
+    workerId: workers[0],
+    kind: 'a1',
+    reference: 'SYNTH-A1-BE-0001',
+    issuingCountry: 'BE',
+    validFrom: today,
+    validUntil: addDays(today, 180),
+    checkedOn: today,
+  });
+  let shifts = 0;
+  for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
+    if (!isWorkday(date)) continue;
+    for (const workerId of workers) {
+      await api('admin', 'POST', '/plan/shifts', {
+        id: randomUUID(),
+        workerId,
+        worksiteId: site.id,
+        date,
+        startsAt: '07:30',
+        endsAt: '16:00',
+      });
+      shifts += 1;
+    }
+  }
+  return { site: site.id, shifts };
+}
+
 async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
   let open = 0;
   for (const week of [twoWeeksAgo, lastWeek]) {
@@ -2974,6 +3030,10 @@ async function main(): Promise<void> {
       '/withholding-check-retention',
     );
     const { documents: dossierDocuments, domestic } = await dossier();
+    const abroad = await crewAbroad();
+    const abroadCountry = (
+      await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
+    ).country;
     const agency = await agencyInvoices();
     const safe = await safety();
     const permits = await sitePermits();
@@ -3169,6 +3229,10 @@ async function main(): Promise<void> {
           [...people.values()].filter(
             (p) => p.employer === 'own' && p.workerId !== null && !p.deactivated,
           ).length,
+      ],
+      [
+        'a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)',
+        abroad.shifts > 0 && abroadCountry === 'NL',
       ],
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],

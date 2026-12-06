@@ -180,6 +180,30 @@ describe('the ready-to-start check reads', () => {
     ]);
   });
 
+  it("gives an A1 entry's issuing country to an administrator only (BC28, ADR 0048)", async () => {
+    const response = await post('/dossier-documents', {
+      id: crypto.randomUUID(),
+      workerId: ROBIN,
+      kind: 'a1',
+      reference: 'SYNTH-A1-0001',
+      issuingCountry: 'BE',
+      validFrom: '2026-01-01',
+      validUntil: '2027-12-31',
+    });
+    expect(response.status, await response.clone().text()).toBe(201);
+    await plan(ROBIN, SITE.harbour);
+    await publish();
+    const office = await json<Answer>(await read(admin));
+    expect(office.documents).toEqual([
+      expect.objectContaining({ workerId: ROBIN, kind: 'a1', issuingCountry: 'BE' }),
+    ]);
+    expect(office.worksites[0]).toMatchObject({ country: 'BE' });
+    expect(JSON.stringify(office)).not.toContain('SYNTH-A1-0001');
+    const crew = await json<Answer>(await read(supervisor));
+    expect(crew.documents).toHaveLength(1);
+    expect(crew.documents[0]).not.toHaveProperty('issuingCountry');
+  });
+
   it("gives a supervisor the safety records and requirements of their own plan only, never another site's crew (BC8)", async () => {
     for (const body of [
       {

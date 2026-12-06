@@ -3,6 +3,7 @@ import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import { validDisplayName } from '../domain/members';
 import { hasPermission, type Permission } from '../domain/roles';
 import {
+  HOME_COUNTRY,
   SITE_ROLES,
   checkEnd,
   checkNewAssignment,
@@ -14,6 +15,7 @@ import {
   readOfficialAttendanceUrl,
   readRegion,
   readPriorNotice,
+  readSiteCountry,
   readSubcontractingLevels,
   validCoordinates,
   type Assignment,
@@ -21,6 +23,7 @@ import {
   type Engagement,
   type Project,
   type RecordState,
+  type SiteRegion,
   type SiteRole,
   type Worker,
   type Worksite,
@@ -492,6 +495,10 @@ export function getWorksite(
   return visibleWorksite(deps, actor, id);
 }
 
+/** A Belgian region recorded for a site outside Belgium (ADR 0048). */
+const outsideWithRegion = (country: string, region: SiteRegion | null): boolean =>
+  country !== HOME_COUNTRY && region !== null;
+
 async function readWorksitePatch(
   deps: SiteDeps,
   body: Body,
@@ -538,6 +545,11 @@ async function readWorksitePatch(
     if (!('value' in read)) return invalid('region', read.reason);
     patch.region = read.value;
   }
+  if (body['country'] !== undefined) {
+    const read = readSiteCountry(body['country']);
+    if (!('value' in read)) return invalid('country', read.reason);
+    patch.country = read.value;
+  }
   if (body['state'] !== undefined) {
     if (!isState(body['state'])) return invalid('state', 'unknown-state');
     patch.state = body['state'];
@@ -554,6 +566,8 @@ export async function createWorksite(
   if (!allowed.ok) return allowed;
   const patch = await readWorksitePatch(deps, asBody(raw), true);
   if (!patch.ok) return patch;
+  if (outsideWithRegion(patch.value.country ?? HOME_COUNTRY, patch.value.region ?? null))
+    return invalid('region', 'outside-belgium');
   const worksite: Worksite = {
     id: deps.random.uuid(),
     label: patch.value.label ?? '',
@@ -564,6 +578,7 @@ export async function createWorksite(
     longitude: patch.value.longitude ?? null,
     officialAttendanceUrl: patch.value.officialAttendanceUrl ?? null,
     region: patch.value.region ?? null,
+    country: patch.value.country ?? HOME_COUNTRY,
     state: 'active',
     version: 1,
   };
@@ -584,11 +599,19 @@ export async function updateWorksite(
   if (version === null) return invalid('version', 'required');
   const patch = await readWorksitePatch(deps, body, false);
   if (!patch.ok) return patch;
-  if ((await deps.store.getWorksite(id)) === null) return fail({ kind: 'not-found' });
+  const current = await deps.store.getWorksite(id);
+  if (current === null) return fail({ kind: 'not-found' });
+  // A Belgian region only for a site in Belgium (ADR 0048); moving a site abroad clears it.
+  const country = patch.value.country ?? current.country;
+  const region = patch.value.region === undefined ? current.region : patch.value.region;
+  if (patch.value.region !== undefined && outsideWithRegion(country, region))
+    return invalid('region', 'outside-belgium');
+  const changes: WorksitePatch =
+    country !== HOME_COUNTRY && region !== null ? { ...patch.value, region: null } : patch.value;
   const changed = await deps.store.updateWorksite(
     allowed.value.userId,
     id,
-    patch.value,
+    changes,
     version,
     deps.clock.now(),
   );
