@@ -62,7 +62,7 @@ This section is an AI reading of the saved texts, not legal validation. The proj
 
 **PC 124 collective agreement of 12 May 2022 on basic safety training** (`pc124-cao-2022-05-12-basic-safety`, registration 174204/CO/124, in force 1 April 2022), **as changed by the agreement of 14 September 2023** (`pc124-cao-2023-09-14-basic-safety`, 183496/CO/124, in force 15 April 2023, made to bring it into line with arts. 50bis to 50septies).
 
-- **Who is covered** (art. 1): "de werkgevers van de ondernemingen die onder het Paritair Comité voor het Bouwbedrijf ressorteren en op de arbeiders die zij tewerkstellen". So: blue-collar workers of PC 124 employers. The text does not cover white-collar staff, self-employed people or workers of employers in another joint committee. Agency workers are left to another agreement (4 December 2014, 125614/CO/124), which is not saved.
+- **Who is covered** (art. 1): "de werkgevers van de ondernemingen die onder het Paritair Comité voor het Bouwbedrijf ressorteren en op de arbeiders die zij tewerkstellen". So: blue-collar workers of PC 124 employers. The text does not cover white-collar staff, self-employed people or workers of employers in another joint committee. Agency workers are left to another agreement (4 December 2014, 125614/CO/124), which is not saved. *Corrected on 6 December 2026:* it is now saved and read (`pc124-agency-work-cao-2014-12-04`); see the [update below](#update-6-december-2026-the-agency-work-agreement).
 - **Content and duration** (art. 3): awareness of site risks from the worker's own and from neighbouring activities, the legal prevention principles, suitable prevention measures and safe behaviour; "een totale duur van ten minste 8 uur". Constructiv's management committee keeps "de lijst van basisveiligheidsopleidingen" that meet this. Art. 9 has Constructiv develop an eight-hour training per group of trades (structural work, finishing, roofing, road works, joinery, other).
 - **Sites where a safety coordinator is required** (art. 4): all workers must have followed "een basisopleiding VCA of een gelijkwaardige opleiding" in a training centre recognised by that committee. Since 15 April 2023 the centre must also apply a quality assurance system.
 - **Other sites** (art. 5): a competent person inside the company may give the training with Constructiv's programme, again at least eight hours. A company that cannot or will not do so goes to a recognised centre.
@@ -151,3 +151,13 @@ The scope is unchanged: blue-collar workers of PC 124 employers (art. 1 of each 
 - Whether a generally binding agreement reaches workers outside PC 124.
 - Constructiv's list of recognised trainings.
 - How long a VCA certificate is valid.
+
+### Update, 6 December 2026: the agency-work agreement
+
+A research note from an AI reading of the saved copy ([legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). It changes no decision and no code; nothing here has been validated by a specialist.
+
+The PC 124 agreement of 4 December 2014 on agency work (125614/CO/124), in force 1 October 2014, is saved. The copy names no royal decree; the Constructiv statutes of 2016 list it as made generally binding by the royal decree of 26 October 2015 (Gazette of 24 November 2015), which is not saved.
+
+- **Safety passport** (art. 3): "In ieder geval dient de gebruiker er op toe te zien dat de uitzendkracht een attest (veiligheidspas) kan voorleggen waaruit blijkt dat hij een veiligheidsopleiding heeft genoten van ten minste 16 uur"; Constructiv sets the programme and issues the attestation. Not required for an agency worker with an attestation issued or validated by Constructiv at the end of their apprenticeship, with "ten minste 5 jaar ervaring … in de bouwsector in de laatste 15 jaar", or with proof of an earlier "bouw" safety training. This is the art. 6 ground "the conditions of art. 3 of the agency-work agreement" above: its window is 15 years, while the basic-safety agreement uses 10 years since 15 April 2023. The two must not be merged.
+- **Proposed, not built:** a qualification kind *agency safety passport (16 h, Constructiv)* with the three exemptions, each marked *needs proof*, as advice only.
+

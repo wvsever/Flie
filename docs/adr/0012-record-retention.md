@@ -95,8 +95,8 @@ The text is advice. An administrator may save any period the setting allows, sho
 
 **Not read, and therefore unknown.**
 
-- Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases.
-- VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6.
+- Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases. *Read on 6 December 2026: see the [update below](#update-6-december-2026-the-revision-periods-and-their-cases).*
+- VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6. *Arts. 48 and 49 read on 6 December 2026; a rule under art. 11, § 6 is still unknown.*
 - The Act of 18 December 2025. The copies show only in their history lines that it put seven years back in place of ten, retroactive to 1 January 2023.
 - Any shorter period allowed for documents other than invoices and books (VAT Code art. 60, § 4, last paragraph).
 
@@ -106,3 +106,14 @@ The text is advice. An administrator may save any period the setting allows, sho
 - **Advice only.** Nothing checks the chosen period against the text, warns or blocks: an administrator may save one year for work orders or 30 days for photos, as before ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). Accepted work orders stay unset by default and photos at 730 days. The other periods (time records, plans, ended records, official submissions, mileage, audit) keep their own hint alone, since the amendment names only work orders and photos.
 - **Unknown.** The text gives both fifteen and twenty-five years and names no cases, because royal decree no. 3, arts. 6 and 9, is not read. It says that Flie does not know which records are such documents and that it is a reading, not legal advice; it never gives a day count.
 - **Tests.** Angular: `retention-settings.spec.ts` (the text under accepted work orders, the same text under receipts, none under time records, a one-year period saved without an alert) and a new `photo-settings.spec.ts` (the photo field described by its hint and the text, 30 days saved without an alert). Browser: `people.spec.ts` checks the accessible descriptions of both fields and passes Axe on the settings page. Results are on the [evidence page](../test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd).
+
+## Update, 6 December 2026: the revision periods and their cases
+
+A research note from an AI reading of the saved copies (`vat-code-art-48`, `vat-code-art-49`, `vat-royal-decree-3`, text from 20 February 2026; [legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). It changes no decision, default or code; nothing here has been validated by a specialist. *Not read, and therefore unknown* above is out of date for arts. 6 and 9 of royal decree no. 3 and arts. 48 and 49 of the VAT Code.
+
+- **Revision periods** (royal decree no. 3, art. 9): 5 years for investment goods, 15 years for immovable investment goods, 25 years only for buildings let with VAT under VAT Code art. 44, § 3, 2°, d). Each runs "vanaf 1 januari van het jaar waarin de bedrijfsmiddelen in gebruik werden genomen" (art. 9, § 1).
+- **Which cases carry 15 years** (art. 9, § 2): building or helping to build a building, acquiring a building, acquiring a real right in one, and, in the text in force since 20 February 2026, works in immovable property on a building "waarvan de gevolgen een economische levensduur hebben die overeenkomt met die van een nieuw opgericht gebouw". Whether that last case existed before 20 February 2026 is not in the copy.
+- **What an investment good is** (art. 6): goods, real rights and services "bestemd om op een duurzame wijze te worden gebruikt als werkinstrumenten of exploitatiemiddelen"; small tools and office supplies are excluded under criteria the minister sets, which are not saved.
+- **The table of investment goods** (art. 11, § 5) covers movable goods too and is kept ten years after the revision period ends: a van taken into use in 2026 has a five-year period, so its table entry is kept to 31 December 2040. That is the company's accounts, not Flie.
+- **Proposed, not built:** the reference text `settings.retentionLaw` could name the cases instead of *names no cases*: fifteen years for building, buying, or long-lasting works on your own building; twenty-five years only when that building is let with VAT. Frontend text only; no default changes.
+

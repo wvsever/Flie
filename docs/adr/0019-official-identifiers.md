@@ -10,7 +10,7 @@ The CIaO adapter (ADR 0018) needs three things that `official_submissions` delib
 - the employer's enterprise or foreign VAT number;
 - the site's place of work.
 
-A national number is a national identification number under Article 87 of the GDPR. It may be processed only for a defined purpose, here an official attendance registration the law requires, and it must be protected more than an ordinary field. An enterprise number and a site's place are not personal data.
+A national number is a national identification number under Article 87 of the GDPR. It may be processed only for a defined purpose, here an official attendance registration the law requires, and it must be protected more than an ordinary field. *Corrected on 6 December 2026:* this overstates art. 87. The article only lets member states set specific conditions for a national identification number and requires that it then be used "alleen … met passende waarborgen". The purpose limit comes from GDPR art. 5(1)(b) and from Belgian law on the National Register, which is not saved ([legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). The design does not change. An enterprise number and a site's place are not personal data.
 
 ## Decision
 

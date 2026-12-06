@@ -78,7 +78,7 @@ This is an AI reading of the saved texts, not legal validation. The project has 
 
 **Paper and photo.** VAT Code art. 60, § 5 asks that "de authenticiteit van de herkomst, de integriteit van de inhoud, en de leesbaarheid van de factuur" stay guaranteed until the period ends. Whether a phone photo meets that, and so may replace the paper, stays the accountant's question. The page never suggests throwing the paper away.
 
-**Still unknown.** Whether a receipt photo in Flie is the company's kept copy; royal decree no. 3, arts. 6 and 9; and the points listed as not read in the ADR 0012 amendment.
+**Still unknown.** Whether a receipt photo in Flie is the company's kept copy; royal decree no. 3, arts. 6 and 9 (no longer unknown: read on 6 December 2026, see the [ADR 0012 update](0012-record-retention.md#update-6-december-2026-the-revision-periods-and-their-cases)); and the points listed as not read in the ADR 0012 amendment.
 
 **Implementation note (5 December 2026).** Built locally with synthetic data, as decided above.
 
