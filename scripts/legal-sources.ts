@@ -2837,6 +2837,87 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd',
   },
+  {
+    id: 'wellbeing-codex-simplification-royal-decree-2024-05-12',
+    title:
+      'Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/12/2024202318/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28',
+  },
+  {
+    id: 'night-work-royal-decree-1998-04-16',
+    title:
+      'Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1998/04/16/1998012225/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '664efc96e4d3c1aa58d2f4790a030eab19528d21d3782be06c7a0e9bb2b4fbf1',
+  },
+  {
+    id: 'flemish-social-supervision-amendment-decree-2023-10-27',
+    title:
+      'Flemish decree of 27 October 2023 amending the Foreign Workers Act of 30 April 1999, the social law supervision decree of 30 April 2004 and other decrees',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2023/10/27/2023047351/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b',
+  },
+  {
+    id: 'walloon-road-supervision-signalling-decree-2007-12-19',
+    title:
+      'Walloon decree of 19 December 2007 on approval supervision of supplementary road regulations, with art. 10 on signalling obstructions and works, Dutch translation',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2007/12/19/2008200085/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c9f060677c8dc97f3eaba756bb8abd23ace6198f7dc83099c3a61a9dfcbd311a',
+  },
+  {
+    id: 'walloon-road-safety-fines-decree-2019-04-04',
+    title:
+      'Walloon decree of 4 April 2019 on administrative fines for road safety, Dutch translation',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2019/04/04/2019203621/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'f26d9759e782b405c727a810c81f524b54a332accc433f01a9bc79dd9b8df608',
+  },
+  {
+    id: 'flemish-notification-acts-decree-2010-07-16',
+    title:
+      'Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/16/2010035576/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9',
+  },
+  {
+    id: 'flemish-permit-free-acts-decree-2010-07-16',
+    title:
+      'Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/16/2010035645/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688',
+  },
+  {
+    id: 'flemish-single-desk-premiums-decree-2022-02-04',
+    title:
+      'Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/02/04/2022020665/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b',
+  },
+  {
+    id: 'flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26',
+    title:
+      'Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts. 6.4.1/1 to 6.4.1/5/1, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-06-30&numac=2025004902',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
