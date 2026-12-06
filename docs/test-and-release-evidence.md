@@ -17,3 +17,4 @@
 | [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |
 | [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
+| [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
