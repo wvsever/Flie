@@ -61,7 +61,7 @@ describe('CatchUpRestPage (BC22)', () => {
 
     const root = fixture.nativeElement as HTMLElement;
     const states = [...root.querySelectorAll('li[data-state]')].map((li) => [
-      li.querySelector('.row-title')?.textContent?.trim().split(' · ')[0],
+      li.querySelector('.row-title')?.textContent.trim().split(' · ')[0],
       li.getAttribute('data-state'),
     ]);
     expect(states).toEqual([
