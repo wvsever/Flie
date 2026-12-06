@@ -2989,7 +2989,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2023-06-26-training-employment',
     title:
-      'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), 2023 to 2024 except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy',
+      'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), first 2023 to 2024, extended to 31 December 2026 by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011883.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -3704,11 +3704,12 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-cao-2014-06-12-travel-costs',
-    title: 'PC 124 collective agreement of 12 June 2014 on the contribution to travel costs',
+    title:
+      'PC 124 collective agreement of 12 June 2014 on the contribution to travel costs (123377/CO/124), replaced from 1 December 2019 by the agreement of 30 September 2019 (history only)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008254.pdf',
     how: 'fetch',
     authority: 'CAO',
-    status: 'VERIFIED',
+    status: 'SUPERSEDED',
     ext: 'pdf',
     sha256: 'bff929dd2ea594ebdf6264f221c665565f08b92f57b5ad31f9978f9fa74f2a68',
   },
@@ -3791,7 +3792,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'limosa-client-report-before-you-start',
     title:
-      'Social security portal, duty to report (meldingsplicht): before you start, data asked (not law)',
+      'Social security portal, duty to report (meldingsplicht): before you start, the data a Limosa declaration asks (not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/beginnen.htm',
     how: 'fetch',
     authority: 'INSTRUCTION',
@@ -3880,7 +3881,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'ghent-public-domain-works-tax-2027-2031',
-    title: 'Ghent tax on occupying the public domain for works, assessment years 2027 to 2031',
+    title:
+      'Ghent tax on occupying public space for works, moves or deliveries, assessment years 2027 to 2031',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/05ef2dc7-e48d-41d7-94e6-e2dcefc595cb',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -4036,7 +4038,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'walloon-site-coordination-exemptions-decree-2015-07-16',
     title:
-      'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on exemptions under arts. 10, 12 and 19 of the decree of 30 April 2009',
+      'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on exemptions under arts. 10, 12 and 19 of the decree of 30 April 2009 on sites on, under or above roads or waterways (road-works coordination, not safety coordination)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2015/07/16/2015203920/justel',
     how: 'fetch',
     authority: 'LEGISLATION',
