@@ -5697,6 +5697,28 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /withholding-check-retention:
+    get:
+      operationId: previewWithholdingCheckRetention
+      summary: How many withholding checks the nightly retention run would delete with each number of years kept (administrators). Advice for Company choices; nothing is written.
+      responses:
+        '200':
+          description: The company's day, the years chosen now, and one count per number of years from 1 to 30.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [today, years, deletable]
+                properties:
+                  today: { type: string, format: date }
+                  years: { type: integer, minimum: 1, maximum: 30 }
+                  deletable:
+                    type: array
+                    minItems: 30
+                    maxItems: 30
+                    items: { type: integer, minimum: 0 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /withholding-check-settings:
     get:
       operationId: getWithholdingCheckSettings

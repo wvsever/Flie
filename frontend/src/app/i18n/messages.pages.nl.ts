@@ -2524,7 +2524,15 @@ export const pagesNl: PageMessages = {
     'Geen wet legt een bewaartermijn voor een controle vast. Ter vergelijking: de vorderingen van de RSZ verjaren na 3 jaar (10 bij fraude), de boete van het RSVZ na 5 jaar, en boekhoudstukken worden 7 jaar bewaard. Een groen resultaat blijft geldig tot de volgende maandelijkse bijwerking van de RSZ. De RSZ en het RSVZ kunnen later stukken vragen die tonen dat de inhouding juist werd toegepast.',
   'choices.withholding.years': 'Elke controle bewaren (jaar)',
   'choices.withholding.yearsHint':
-    '1 tot 30. Flie toont deze termijn; het verwijdert nog geen controles.',
+    '1 tot 30. Geldt vanaf de eerstvolgende nachtelijke opruiming na het bewaren.',
+  'choices.withholding.rule':
+    'Elke controle wordt bewaard tot 31 december, {years} jaar na het jaar waarin ze werd geraadpleegd, en daarna door de nachtelijke opruiming verwijderd. De laatste controle van een bedrijf blijft bewaard zolang ze een project noemt dat nog actief is.',
+  'choices.withholding.deletesNone':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming geen controles.',
+  'choices.withholding.deletesOne':
+    'Met {years} jaar verwijdert de volgende nachtelijke opruiming 1 controle geraadpleegd vóór 1 januari {year}. Bewaren alleen verwijdert niets.',
+  'choices.withholding.deletesMany':
+    'Met {years} jaar verwijdert de nachtelijke opruiming {count} controles geraadpleegd vóór 1 januari {year}, vanaf de volgende nacht en hoogstens 100 per nacht. Bewaren alleen verwijdert niets.',
   'choices.withholding.evidence': 'Bewijs bij elke controle',
   'choices.withholding.optional': 'Optioneel',
   'choices.withholding.every-check':
@@ -2566,7 +2574,8 @@ export const pagesNl: PageMessages = {
   'scope.changed.counting': 'keuze van het bedrijf over het tellen van onderaannemers',
   'withholding.evidenceReminder':
     'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
-  'withholding.keptYears': 'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf).',
+  'withholding.keptYears':
+    'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf): tot 31 december van het jaar zoveel jaar na de controle, daarna verwijdert de nachtelijke opruiming ze.',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
 };

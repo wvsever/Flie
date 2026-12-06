@@ -226,6 +226,7 @@ export type RouteId =
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
+  | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
   // Expense receipts by photo (BC14, ADR 0037).
@@ -533,6 +534,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/withholding-checks',
     methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
   },
+  // What the nightly run would delete with each number of years kept (ADR 0045): advice only.
+  { path: '/withholding-check-retention', methods: { GET: 'withholdingCheckRetention.preview' } },
   {
     path: '/withholding-check-settings',
     methods: { GET: 'withholdingCheckSettings.get', PUT: 'withholdingCheckSettings.update' },

@@ -164,3 +164,31 @@ export function sameCheck(stored: CheckFields, fields: CheckFields): boolean {
     stored.projectId === fields.projectId
   );
 }
+
+/*
+ * Retention of checks (ADR 0045 follow-up, 6 December 2026). The company keeps checks the number
+ * of whole years it chose on Company choices (1 to 30, 7 by default). The years are counted to
+ * the end of a year, as ADR 0012 counts seven-year documents and receipts: a check consulted on
+ * any day of 2026 is kept until 31 December of 2026 + years, and the nightly run deletes it from
+ * 1 January after. The consultation day is the company's day of `checkedAt`.
+ */
+
+const padYear = (year: number): string => String(year).padStart(4, '0');
+
+/** The last day a check consulted on `checkedOn` is kept: 31 December, `years` years later. */
+export function checkKeptUntil(checkedOn: string, years: number): string {
+  return `${padYear(Number(checkedOn.slice(0, 4)) + years)}-12-31`;
+}
+
+/**
+ * Checks consulted before this company day are past their period on `today`. With seven years, on
+ * any day of 2034 that is 1 January 2027: a check of 2026 goes on 1 January 2034.
+ */
+export function checkCutoffDay(today: string, years: number): string {
+  return `${padYear(Number(today.slice(0, 4)) - years)}-01-01`;
+}
+
+/** Whether a check consulted on `checkedOn` is past its period on `today`. */
+export function checkPastPeriod(checkedOn: string, today: string, years: number): boolean {
+  return checkKeptUntil(checkedOn, years) < today;
+}

@@ -1,4 +1,6 @@
 import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
+import { DEFAULT_CHOICES } from '../../domain/company-choices';
+import { CHECK_HELD } from './d1-withholding-check-store';
 import type { LocalDate } from '../../domain/dates';
 import {
   AUDIT_OCCURRENCE_ACTIONS,
@@ -11,6 +13,7 @@ import type {
   DeletedEndedRecords,
   DeletedSubmissions,
   DeletedTrips,
+  DeletedWithholdingChecks,
   DeletedPlans,
   DeletedTime,
   DeletedWorkOrders,
@@ -62,6 +65,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'snag-link': 'SELECT 1 FROM snag_links r WHERE r.id = a.resource_id',
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
+  'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -364,8 +368,9 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        -- Its chain went just before; one not reached in this run waits for the next.
        AND NOT EXISTS (SELECT 1 FROM project_chain_parties t WHERE t.project_id = p.id)
-       -- A withholding check names it as the purpose of the consultation, and checks are kept
-       -- (ADR 0041 update of 5 December 2026), so the project and its chain stay with them.
+       -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
+       -- 5 December 2026), so the project and its chain stay until the check's own years have
+       -- passed and the nightly run deleted it (ADR 0045).
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
@@ -1079,6 +1084,33 @@ export class D1RetentionStore implements RetentionStore {
       corrections: changes(corrections),
       auditEvents: changes(auditEvents),
     };
+  }
+
+  async withholdingCheckYears(): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT withholding_years FROM company_choices WHERE id = 1')
+      .first<{ withholding_years: number }>();
+    return row?.withholding_years ?? DEFAULT_CHOICES.withholdingYears;
+  }
+
+  async deleteOldWithholdingChecks(
+    beforeIso: string,
+    limit: number,
+  ): Promise<DeletedWithholdingChecks> {
+    // Nothing refers to a check: no payment or file, only its audit events, which go with it.
+    // Its project and member stay; ended-record retention and erasure look after them.
+    const old = `SELECT c.id FROM withholding_checks c
+      WHERE c.checked_at < ?1 AND NOT ${CHECK_HELD} ORDER BY c.checked_at, c.id LIMIT ?2`;
+    // Audit events first, chosen by the same query, then the checks.
+    const [auditEvents, checks] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'withholding-check' AND resource_id IN (${old})`,
+        )
+        .bind(beforeIso, limit),
+      this.db.prepare(`DELETE FROM withholding_checks WHERE id IN (${old})`).bind(beforeIso, limit),
+    ]);
+    return { checks: changes(checks), auditEvents: changes(auditEvents) };
   }
 
   async recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void> {

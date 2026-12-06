@@ -1361,7 +1361,12 @@ const SITE_PERMIT_HANDLERS = {
 
 /** Counterparty withholding checks (BC3, ADR 0041). */
 function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
-  return { checks: new D1WithholdingCheckStore(c.env.DB), clock: c.sites.clock };
+  return {
+    checks: new D1WithholdingCheckStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    years: new D1RetentionStore(c.env.DB),
+  };
 }
 
 const WITHHOLDING_CHECK_HANDLERS = {
@@ -1384,6 +1389,10 @@ const WITHHOLDING_CHECK_HANDLERS = {
       // A replay answers 200 with the stored check, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'withholdingCheckRetention.preview': siteRead(
+    (c) => withholdingChecks.previewWithholdingRetention(withholdingCheckDeps(c), c.actor),
+    (value) => value,
+  ),
   'withholdingCheckSettings.get': siteRead(
     (c) => withholdingChecks.getWithholdingCheckSettings(withholdingCheckDeps(c), c.actor),
     (value) => value,

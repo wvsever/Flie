@@ -1853,8 +1853,10 @@ async function companyChoices(): Promise<{
  * 2027, ADR 0041 update of 5 December 2026), after an earlier attempt when the service gave no
  * answer and no project was named; an invented facade company, paid
  * without a project chain, checked three weeks ago with an obligation reported, so it shows as
- * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
- * references only; no service is consulted and no amount is computed.
+ * stale; the electrician never checked, so it shows as unknown. The facade company also has a
+ * check from nine years ago, kept under the demo's ten years (ADR 0045), so Company choices shows
+ * that keeping checks eight years would delete it at the next nightly cleanup. Synthetic company
+ * numbers and references only; no service is consulted and no amount is computed.
  */
 async function withholdingChecks(): Promise<{
   checks: number;
@@ -1879,6 +1881,14 @@ async function withholdingChecks(): Promise<{
       outcome: 'no-obligation',
       evidenceReference: 'SYNTH-WITHHOLDING-0001',
       projectId: projectIds.flats,
+    },
+    {
+      companyNumber: '0203040596',
+      counterpartyName: text.withholdingFacades,
+      // In the year nine years before this one, whatever the day the demo is built.
+      checkedAt: new Date(Date.UTC(new Date(now).getUTCFullYear() - 9, 5, 15, 8)).toISOString(),
+      outcome: 'no-obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0000',
     },
     {
       companyNumber: '0203040596',
@@ -2803,6 +2813,12 @@ async function main(): Promise<void> {
     const chained = await projectChain();
     const withholding = await withholdingChecks();
     const choices = await companyChoices();
+    // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
+    const checkRetention = await api<{ deletable: number[] }>(
+      'admin',
+      'GET',
+      '/withholding-check-retention',
+    );
     const { documents: dossierDocuments, domestic } = await dossier();
     const agency = await agencyInvoices();
     const safe = await safety();
@@ -2961,6 +2977,10 @@ async function main(): Promise<void> {
       [
         'a company choice away from its default: evidence asked on every withholding check',
         choices.withholdingEvidence === 'every-check' && choices.withholdingYears === 10,
+      ],
+      [
+        'a withholding check of nine years ago, kept under ten years and deleted under eight',
+        checkRetention.deletable[9] === 0 && checkRetention.deletable[7] === 1,
       ],
       [
         'regions and project scope, recorded and not recorded',
