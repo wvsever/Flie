@@ -42,9 +42,10 @@ Proposed later on 5 December 2026 from a second AI reading of further texts ([le
 - [ ] **101.** [BC27](belgian-construction-plan.md#ticket-bc27): a help line on the suspension of a professional KLIP registration
 - [ ] **102.** [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) and [ADR 0024](adr/0024-absence-requests.md#proposed-amendment-construction-catch-up-rest-as-its-own-reason-5-december-2026-second-reading): payroll kinds named after the royal decree of 10 June 2001; construction catch-up rest as its own reason
 - [ ] **104.** Accept [BC29](belgian-construction-plan.md#ticket-bc29) (joint committee and worker category), [BC30](belgian-construction-plan.md#ticket-bc30) (collective-agreement sources) and [BC31](belgian-construction-plan.md#ticket-bc31) (public contract recognition and chain advice) into the queue *Read 6 December 2026 ([analysis of 6 December 2026](legal-analysis-2026-12-06.md)):* FOD WASO's database gives ready source rows for BC30 (agreement, registration number, binding royal decree, Gazette date); the decrees themselves are not saved.
-- [ ] **115.** Accept [ADR 0044](adr/0044-working-time-advice.md), [BC22](belgian-construction-plan.md#ticket-bc22)'s first slice, built locally: working-time notes on the weekly review, worked out in the browser against the Labour Act, advice only, with no stored data
 
 Items 95 and 103 were accepted by the project owner on 5 December 2026 and are built locally: the 2028 agreement rest days and the PC 124 refresher's source line say when a sector agreement binds. Since 6 December 2026 the refresher's source line names the royal decree of 3 September 2026 that makes the agreement generally binding ([ADR 0039](adr/0039-safety-qualifications.md#update-6-december-2026-the-agreements-are-generally-binding)).
+
+Item 115, [ADR 0044](adr/0044-working-time-advice.md) for [BC22](belgian-construction-plan.md#ticket-bc22)'s first slice (working-time notes on the weekly review), was accepted by the project owner on 6 December 2026 and is built locally.
 
 The updates to ADRs 0030, 0031, 0032 and 0036 from the same reading are research notes and change no decision.
 

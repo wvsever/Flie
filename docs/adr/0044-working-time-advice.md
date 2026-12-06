@@ -1,6 +1,6 @@
 # ADR 0044 — Working-time advice on the weekly review
 
-Status: proposed on 5 December 2026 for the first slice of ticket [BC22](../belgian-construction-plan.md#ticket-bc22), which the project owner accepted on 5 December 2026 ([D-0359eb14-84ab-4728-8281-2b058bb3f0fe](../decisions-details.md#d-0359eb14-84ab-4728-8281-2b058bb3f0fe)). Implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance ([checklist item 115](../owner-decisions.md)). Register entry: [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](../decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f). Nothing here has been validated by a specialist.
+Status: proposed on 5 December 2026 for the first slice of ticket [BC22](../belgian-construction-plan.md#ticket-bc22), which the project owner accepted on 5 December 2026 ([D-0359eb14-84ab-4728-8281-2b058bb3f0fe](../decisions-details.md#d-0359eb14-84ab-4728-8281-2b058bb3f0fe)). Implemented locally with synthetic data at the project owner's request; accepted by the project owner on 6 December 2026 (checklist item 115). Register entry: [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](../decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f). Nothing here has been validated by a specialist.
 
 ## Context
 
