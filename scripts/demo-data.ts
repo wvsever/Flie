@@ -1415,6 +1415,20 @@ async function workingTimeArrangements(): Promise<void> {
   });
 }
 
+/**
+ * The social secretariat uses the construction committee for manual workers from 1 January of
+ * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page shows the helper
+ * that names no committee for them.
+ */
+async function jointCommittee(): Promise<void> {
+  await api('admin', 'POST', '/joint-committees', {
+    id: randomUUID(),
+    staffGroup: 'manual',
+    committee: '124',
+    startsOn: `${today.slice(0, 4)}-01-01`,
+  });
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -2934,6 +2948,7 @@ async function main(): Promise<void> {
     const shifts = await plan();
     await catchUpRest();
     await workingTimeArrangements();
+    await jointCommittee();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const receipts = await expenseReceipts();
@@ -3095,7 +3110,19 @@ async function main(): Promise<void> {
       ),
     );
 
+    // The joint committee: the construction committee for manual workers, none for other staff.
+    const committees = await api<{
+      committees: { staffGroup: string; committee: string | null }[];
+    }>('admin', 'GET', '/joint-committees');
+    const committeeRecorded =
+      committees.committees.some((c) => c.staffGroup === 'manual' && c.committee === '124') &&
+      !committees.committees.some((c) => c.staffGroup === 'other');
+
     const checks: [string, boolean][] = [
+      [
+        'joint committee: 124 for manual workers this year, nothing recorded for other staff',
+        committeeRecorded,
+      ],
       [
         'working-time arrangements: a Saturday worked under a recorded Saturday agreement',
         saturdayWorked && bothAgreements,

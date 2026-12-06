@@ -113,6 +113,10 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  // The joint committee per staff group, from a date (BC29, ADR 0050).
+  | 'jointCommittees.list'
+  | 'jointCommittees.add'
+  | 'jointCommittee.remove'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -496,6 +500,11 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  {
+    path: '/joint-committees',
+    methods: { GET: 'jointCommittees.list', POST: 'jointCommittees.add' },
+  },
+  { path: '/joint-committees/:id', methods: { DELETE: 'jointCommittee.remove' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',

@@ -410,6 +410,17 @@ test('Kevin Vermeulen reads the working-time arrangements and the notes they wor
   await expect(notes).toContainText('Het zaterdagakkoord van de werknemer vanaf');
 });
 
+test('Kevin Vermeulen reads the joint committee of the manual workers (BC29)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Paritair comité' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paritair comité');
+  const today = page.getByRole('region', { name: 'Vandaag van toepassing' });
+  await expect(today.locator('li[data-group="manual"]')).toContainText('paritair comité 124');
+  await expect(today.locator('li[data-group="other"]')).toContainText('niet ingevuld');
+  await expect(page.getByText('Flie noemt geen comité voor ander personeel.')).toBeVisible();
+});
+
 test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/timesheets');

@@ -424,6 +424,65 @@ export const pagesEn = {
   'arrangements.periodRunning': '{from} to {until}',
   'arrangements.source':
     'Labour Act of 16 March 1971, arts. 19, 20 and 25bis, and royal decree no. 213, art. 7, as read by the project; not checked by a specialist.',
+  'committees.back': 'Settings',
+  'committees.title': 'Joint committee',
+  'committees.linkHint': 'the committee your social secretariat uses, per staff group',
+  'committees.intro':
+    'The joint committee your social secretariat uses for manual workers and for other staff, each from a date. Flie decides no committee, reads no RSZ data and blocks nothing; nothing here names a worker.',
+  'committees.todayTitle': 'In force today',
+  'committees.todayNone':
+    '{group}: not recorded. Your social secretariat knows the committee it uses.',
+  'committees.todayCleared':
+    '{group}: none stated since {from}. Your social secretariat knows the committee it uses.',
+  'committees.todayValue': '{group}: joint committee {committee}, since {from}',
+  'committees.notConstruction':
+    "Flie's construction notes are written for joint committee 124 (construction) and may not apply to these workers.",
+  'committees.group.manual': 'Manual workers',
+  'committees.group.other': 'Other staff',
+  'committees.listTitle': 'Recorded values',
+  'committees.none': 'Nothing recorded yet.',
+  'committees.committeeShown': 'joint committee {committee}',
+  'committees.notStated': 'none stated',
+  'committees.since': 'From {from}',
+  'committees.remove': 'Remove',
+  'committees.removeOne': 'Remove {name}, {from}',
+  'committees.addTitle': 'Record a value',
+  'committees.group': 'Staff group',
+  'committees.committee': 'Joint committee (optional)',
+  'committees.committeeHint':
+    'The number your social secretariat uses, such as 124. Leave it empty to record that none is stated from this date.',
+  'committees.from': 'From',
+  'committees.add': 'Record',
+  'committees.added': '{name} recorded.',
+  'committees.removed': '{name} removed.',
+  'committees.dateTaken':
+    'This staff group already has a value from that date. Remove it first to change it.',
+  'committees.numberFormat':
+    'Type the number as your social secretariat writes it, such as 124 or 149.01, or leave it empty.',
+  'committees.helpTitle': 'Which committee?',
+  'committees.helpIntro':
+    'Flie decides no committee. Your social secretariat knows the committee it uses for your company. These are the scope articles and border rules as the project read them.',
+  'committees.help.constructionTitle': 'Construction',
+  'committees.help.scope':
+    'Royal decree of 4 March 1975, art. 1: the construction committee covers the workers who mainly do manual work, and their employers, in the listed trades, among them ground works, masonry, roofing, joinery, painting, tiling, heating, sanitary work, scaffolding and demolition. Its collective agreements are registered under number 124 (for example 156421/CO/124); the decree itself does not show the number.',
+  'committees.help.office':
+    'White-collar staff are not covered by the construction committee (same article).',
+  'committees.help.electricians':
+    "Electricians (royal decree of 13 March 1985, art. 1, 1): the electricians' sub-committee excludes companies under the construction committee. Electrical installation in buildings is not in the construction list; laying underground lines such as electrical cables is.",
+  'committees.help.metal':
+    "Metal joinery (royal decree of 5 July 1978, art. 1, § 1, 1): it stays with the metal committee, except for companies that place more than half of their yearly production with their own staff, where placing takes more than 35% of their workers' hours. The text does not name the committee those companies fall under.",
+  'committees.help.wood':
+    "Placing wooden items (royal decree of 18 May 1973, art. 1, 3°): workers who place wooden building items made in woodworking get the construction committee's working conditions.",
+  'committees.help.cleaning':
+    'Cleaning (royal decree of 9 February 1971, art. 1): the cleaning committee is not competent for construction work.',
+  'committees.help.otherTitle': 'Other staff',
+  'committees.help.other':
+    'Flie names no committee for other staff. The royal decree of 4 November 1974 describes an auxiliary committee for white-collar workers who fall under no committee of their own, and does not name construction. Your social secretariat confirms which committee applies.',
+  'committees.help.weatherTitle': 'Bad-weather wages',
+  'committees.help.weather':
+    'The royal decree of 16 December 1981, art. 1, covers manual workers of construction employers whose normal activity is on its list, among them ground works, foundations, roads and paving, masonry, concrete and sewers, demolition, asphalt, scaffolding, underground pipes, fences, pointing and roofing. Painting, tiling, joinery and sanitary or heating work are not listed. Flie does not compare this list with your activity.',
+  'committees.source':
+    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, as read by the project; not checked by a specialist.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',

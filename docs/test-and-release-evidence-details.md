@@ -2064,3 +2064,16 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Not changed:** the 2024 cleaning start. Fable reads the chapter as in force on 1 January 2024, but the owner accepted 1 September 2024 for the registration (checklist item 56).
 - **Not built:** Fable's proposals for the below-threshold-direct-only path and a `person-on-site` duty under CIAW.
 - **Not proven:** a lawyer's reading, the French legal terms against authentic texts, physical phones and a deployed installation.
+
+## EV-45f9f156-15b4-400f-87aa-cd176fd8d870
+
+**Joint committee per staff group (BC29, first slice)**
+
+**Results, 6 December 2026** — [ADR 0050](adr/0050-joint-committee-per-staff-group.md), accepted by the agent for the company setting, migration `0083`. Local only, synthetic values, nothing sent anywhere.
+
+- **Domain:** `backend/test/domain/joint-committees.test.ts` (4 tests): "PC 124", "CP 124" and "124" read as 124, a sub-committee such as 149.01 kept, an empty committee read as "none stated", each malformed field named, replays compared on every field.
+- **API:** `backend/test/worker/joint-committees-api.test.ts` (4 tests): dated values listed by staff group and date, a replay answers 200, a reused id with other content `409 mutation-reused`, a second value for the same group and date `409 date-taken`, malformed values `422`, each add and remove audited with the group, committee and date (the remove event written before the delete); supervisors and workers get 403 on read, add and remove, strangers 401.
+- **Screens:** `frontend/src/app/shared/joint-committee.spec.ts` (value in force by date, construction scope yes, no or unknown) and `frontend/src/app/pages/joint-committees.spec.ts` (each group today, the note for a committee other than 124, the helper naming no committee for other staff, a value recorded from a date, a taken date explained).
+- **Browser:** `tests/e2e/joint-committee.spec.ts`: an administrator opens **Settings → Joint committee**, records "PC 124" for manual workers, sees it listed as 124 with no accessibility violation and removes it; a supervisor gets no page. The demo walk reads the demo company's 124 for manual workers and the helper in Dutch.
+- **Demo:** `CHECK_PORT_OFFSET=500 npm run demo:snapshot` passed every self-check, including *joint committee: 124 for manual workers this year, nothing recorded for other staff*: 4,031 rows in 80 tables as 70 statements.
+- **Not proven:** the per-engagement worker category and the PC 124 notes shown only for PC 124 manual workers (proposed, waiting for the owner), Fable's review of the helper's wording, physical phones and a deployed installation.

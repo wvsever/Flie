@@ -144,6 +144,8 @@ Not recorded: the Gazette notice of the 2026 travel agreement, and a decree maki
 
 Proposed, not built ([BC5](belgian-construction-plan.md#ticket-bc5)): the mobility record keeps "driver alone at the employer's request, no collective transport possible" apart from "driver carrying nobody otherwise", and shows a note, never a block, when a staff driver's trip is entered as longer than two hours. Flie still computes no pay. Not saved: the royal decree under art. 19 of the Labour Act, the worker-categories agreement and the travel agreement of 12 June 2014, refund scales A and B, and binding decrees for the 2023 and 2026 travel agreements. Status unchanged.
 
+**Progress:** 6 December 2026, [BC29](belgian-construction-plan.md#ticket-bc29) first slice ([ADR 0050](adr/0050-joint-committee-per-staff-group.md)). The applicable joint committee is now recorded as the company's social secretariat gives it, per staff group (manual workers, other staff) and from a date, on **Settings → Joint committee**; Flie decides none. The worker category per engagement is a proposed amendment waiting for the owner. Not reviewed by Fable.
+
 ## REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd
 
 **Temporary unemployment and weather**

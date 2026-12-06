@@ -430,6 +430,65 @@ export const pagesNl: PageMessages = {
   'arrangements.periodRunning': '{from} tot {until}',
   'arrangements.source':
     'Arbeidswet van 16 maart 1971, art. 19, 20 en 25bis, en koninklijk besluit nr. 213, art. 7, zoals het project ze las; niet nagekeken door een specialist.',
+  'committees.back': 'Instellingen',
+  'committees.title': 'Paritair comité',
+  'committees.linkHint': 'het comité dat je sociaal secretariaat gebruikt, per personeelsgroep',
+  'committees.intro':
+    'Het paritair comité dat je sociaal secretariaat gebruikt voor arbeiders en voor ander personeel, elk vanaf een datum. Flie beslist over geen enkel comité, leest geen RSZ-gegevens en houdt niets tegen; hier staat geen enkele medewerker.',
+  'committees.todayTitle': 'Vandaag van toepassing',
+  'committees.todayNone':
+    '{group}: niet ingevuld. Je sociaal secretariaat weet welk comité het gebruikt.',
+  'committees.todayCleared':
+    '{group}: geen opgegeven sinds {from}. Je sociaal secretariaat weet welk comité het gebruikt.',
+  'committees.todayValue': '{group}: paritair comité {committee}, sinds {from}',
+  'committees.notConstruction':
+    'De bouwnotities van Flie zijn geschreven voor paritair comité 124 (bouw) en gelden misschien niet voor deze medewerkers.',
+  'committees.group.manual': 'Arbeiders',
+  'committees.group.other': 'Ander personeel',
+  'committees.listTitle': 'Ingevulde waarden',
+  'committees.none': 'Nog niets ingevuld.',
+  'committees.committeeShown': 'paritair comité {committee}',
+  'committees.notStated': 'geen opgegeven',
+  'committees.since': 'Vanaf {from}',
+  'committees.remove': 'Verwijderen',
+  'committees.removeOne': '{name}, {from} verwijderen',
+  'committees.addTitle': 'Een waarde invullen',
+  'committees.group': 'Personeelsgroep',
+  'committees.committee': 'Paritair comité (optioneel)',
+  'committees.committeeHint':
+    'Het nummer dat je sociaal secretariaat gebruikt, zoals 124. Laat leeg om vast te leggen dat er vanaf deze datum geen is opgegeven.',
+  'committees.from': 'Vanaf',
+  'committees.add': 'Invullen',
+  'committees.added': '{name} ingevuld.',
+  'committees.removed': '{name} verwijderd.',
+  'committees.dateTaken':
+    'Deze personeelsgroep heeft al een waarde vanaf die datum. Verwijder die eerst om ze te wijzigen.',
+  'committees.numberFormat':
+    'Typ het nummer zoals je sociaal secretariaat het schrijft, zoals 124 of 149.01, of laat het leeg.',
+  'committees.helpTitle': 'Welk comité?',
+  'committees.helpIntro':
+    'Flie beslist over geen enkel comité. Je sociaal secretariaat weet welk comité het voor je bedrijf gebruikt. Dit zijn de bevoegdheidsartikels en grensregels zoals het project ze las.',
+  'committees.help.constructionTitle': 'Bouw',
+  'committees.help.scope':
+    'Koninklijk besluit van 4 maart 1975, art. 1: het comité voor het bouwbedrijf is bevoegd voor de werknemers die hoofdzakelijk handarbeid verrichten, en hun werkgevers, in de opgesomde vakken, onder meer grondwerken, metselwerk, dakwerken, schrijnwerk, schilderwerk, tegelwerk, verwarming, sanitair, stellingbouw en afbraak. Zijn collectieve arbeidsovereenkomsten zijn geregistreerd onder nummer 124 (bijvoorbeeld 156421/CO/124); het besluit zelf vermeldt het nummer niet.',
+  'committees.help.office':
+    'Bedienden vallen niet onder het comité voor het bouwbedrijf (zelfde artikel).',
+  'committees.help.electricians':
+    'Elektriciens (koninklijk besluit van 13 maart 1985, art. 1, 1): het subcomité voor elektriciens sluit de ondernemingen uit die onder het comité voor het bouwbedrijf vallen. Elektrische installatie in gebouwen staat niet in de bouwlijst; het leggen van ondergrondse leidingen zoals elektrische kabels wel.',
+  'committees.help.metal':
+    'Metalen schrijnwerk (koninklijk besluit van 5 juli 1978, art. 1, § 1, 1): blijft bij het comité voor de metaalbouw, behalve voor ondernemingen die meer dan de helft van hun jaarproductie met eigen personeel plaatsen, waarbij het plaatsen meer dan 35% van de uren van hun werknemers inneemt. De tekst noemt niet het comité waaronder die ondernemingen vallen.',
+  'committees.help.wood':
+    'Houten elementen plaatsen (koninklijk besluit van 18 mei 1973, art. 1, 3°): werknemers die houten bouwelementen uit de houtbewerking plaatsen, krijgen de arbeidsvoorwaarden van het comité voor het bouwbedrijf.',
+  'committees.help.cleaning':
+    'Schoonmaak (koninklijk besluit van 9 februari 1971, art. 1): het comité voor de schoonmaak is niet bevoegd voor bouwwerk.',
+  'committees.help.otherTitle': 'Ander personeel',
+  'committees.help.other':
+    'Flie noemt geen comité voor ander personeel. Het koninklijk besluit van 4 november 1974 beschrijft een aanvullend comité voor bedienden die onder geen eigen comité vallen, en noemt de bouw niet. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
+  'committees.help.weatherTitle': 'Loon bij slecht weer',
+  'committees.help.weather':
+    'Het koninklijk besluit van 16 december 1981, art. 1, geldt voor arbeiders van bouwwerkgevers wier normale activiteit op de lijst staat, onder meer grondwerken, funderingen, wegen en bestratingen, metsel-, beton- en rioleringswerken, afbraak, asfalt, stellingbouw, ondergrondse leidingen, afsluitingen, voegwerk en dakwerken. Schilderwerk, tegelwerk, schrijnwerk en sanitair of verwarming staan er niet op. Flie vergelijkt deze lijst niet met je activiteit.',
+  'committees.source':
+    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',
