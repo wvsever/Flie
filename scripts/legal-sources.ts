@@ -4160,8 +4160,6 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1',
   },
