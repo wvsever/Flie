@@ -2185,6 +2185,248 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e',
   },
+  {
+    id: 'rva-communications-royal-decree-2011',
+    title:
+      'Royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2011/11/14/2011205647/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61',
+  },
+  {
+    id: 'pc124-economic-unemployment-royal-decree-2010',
+    title:
+      'Royal decree of 30 July 2010 on temporary unemployment for economic reasons of workers in the PC 124 construction sector, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/30/2010203718/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8',
+  },
+  {
+    id: 'absences-resumption-royal-decree-1999',
+    title:
+      'Royal decree of 3 May 1999 listing absences treated as a resumption of full-time work, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012339/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5fb774c7c48c1e03ffdbf2505acf989af3d8e52b49c50aa78ca4b9ea097d17b4',
+  },
+  {
+    id: 'pc124-economic-unemployment-conditions-royal-decree-1999',
+    title:
+      'Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012342/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '688d30c7cd3ed3868395a060742cb33b841d8a1feb7b2998fe2fca440558e0a0',
+  },
+  {
+    id: 'unemployment-ministerial-decree-1991',
+    title:
+      'Ministerial decree of 26 November 1991 laying down the implementing rules of the unemployment rules, including the control card, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/11/26/1992013272/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122',
+  },
+  {
+    id: 'privacy-act-2018',
+    title:
+      'Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2018/07/30/2018040581/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322',
+  },
+  {
+    id: 'national-register-act-1983',
+    title: 'Act of 8 August 1983 organising a National Register of natural persons, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1983/08/08/1984021127/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa',
+  },
+  {
+    id: 'act-2025-12-18-various-tax',
+    title:
+      'Act of 18 December 2025 containing various tax provisions (arts. 91, 96 and 97), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2025/12/18/2025009647/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f',
+  },
+  {
+    id: 'arei-amendment-royal-decree-2026-07-20',
+    title:
+      'Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/07/20/2026005788/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62',
+  },
+  {
+    id: 'arei-amendment-royal-decree-2026-08-13',
+    title:
+      'Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/08/13/2026006432/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af',
+  },
+  {
+    id: 'gas-safety-royal-decree-1971',
+    title:
+      'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/06/28/1971062803/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d',
+  },
+  {
+    id: 'e-invoicing-royal-decree-2025-07-08',
+    title:
+      'Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/07/08/2025005169/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130',
+  },
+  {
+    id: 'pc124-public-holidays-replacement-binding-2026-09-07',
+    title:
+      'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/09/07/2026202043/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5e1ee005be3d16b787a515c8119a8253df6d5a3c665b7cc337c8958a964ce7aa',
+  },
+  {
+    id: 'brussels-lez-decree-2018-consolidated-2026-11',
+    title:
+      'Brussels government decree of 25 January 2018 on the low-emission zone, consolidated with changes up to 30 November 2026',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba',
+  },
+  {
+    id: 'pc124-agency-work-binding-2015-10-26',
+    title:
+      'Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-11-24&numac=2015204214',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a',
+  },
+  {
+    id: 'cao-deposit-notice-2022-08-05',
+    title:
+      'Gazette notice of 5 August 2022 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 12 May 2022',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-08-05&numac=2022204504',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba',
+  },
+  {
+    id: 'cao-deposit-notice-2023-12-15',
+    title:
+      'Gazette notice of 15 December 2023 on deposited collective agreements (Act of 5 December 1968, art. 25), includes the PC 124 agreement of 14 September 2023',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-15&numac=2023205951',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484',
+  },
+  {
+    id: 'cao-deposit-notice-2026-04-23',
+    title:
+      'Gazette notice of 23 April 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 19 March 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-23&numac=2026201144',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990',
+  },
+  {
+    id: 'cao-deposit-notice-2026-08-17',
+    title:
+      'Gazette notice of 17 August 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 2 July 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-08-17&numac=2026202088',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-training-employment',
+    title:
+      'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), made binding by royal decree of 12 August 2024',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011883.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0',
+  },
+  {
+    id: 'pc124-cao-2014-12-04-constructiv-information',
+    title:
+      'PC 124 collective agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), made binding by royal decree of 2 July 2015',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-012630.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '01d349ac8e2071a1b11f69c9f00f41c25840b7d4943d51bcec6663dfb6902b33',
+  },
+  {
+    id: 'nar-cao-164-bicycle',
+    title:
+      'National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-164.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a',
+  },
+  {
+    id: 'chamber-doc-56-0743-009',
+    title:
+      'Chamber document DOC 56 0743/009 of 10 July 2026, text adopted by the Justice committee',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/0743/56K0743009.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea',
+  },
+  {
+    id: 'dpa-dpia-list-2019',
+    title:
+      'Data Protection Authority decision 01/2019 of 16 January 2019 with the list of processing that requires a DPIA',
+    url: 'https://www.dataprotectionauthority.be/publications/beslissing-nr.-01-2019-van-16-januari-2019.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0',
+  },
+  {
+    id: 'rsz-client-report-about',
+    title:
+      'RSZ page on the reporting duty of clients for posted workers and self-employed people (guidance, not law)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/about.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b01c5b15a7fe48801a74852ac394209b7cc01cd4b0c1c9c2377f49ead4530a9a',
+  },
+  {
+    id: 'rsz-client-report-who',
+    title:
+      'RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/wie_melden.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5778a1c93f5836c9f2b6010541b72526385d7927605d6d38c94ebef3dadfe096',
+  },
+  {
+    id: 'vsi-reporting-desk',
+    title:
+      'Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures (guidance, not law)',
+    url: 'https://www.vlaanderen.be/departement-wewis-werk-sociale-economie/meldpunt-van-de-vlaamse-sociale-inspectie-voor-inbreuken-in-het-kader-van-werk-en-sociale-economie/meldpunt-voor-inbreuken-op-de-toepassing-of-uitvoering-van-vlaamse-maatregelen-in-het-kader-van-werk-sociale-economie',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8655e4a32762886beeb27293a91af8fdc46768e3a3014722356e62f165f2c222',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
