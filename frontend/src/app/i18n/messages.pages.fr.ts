@@ -2461,6 +2461,36 @@ export const pagesFr: PageMessages = {
     'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Rappels d’autorisations par e-mail',
+  'permitReminders.back': 'Paramètres',
+  'permitReminders.intro':
+    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
+  'permitReminders.settingTitle': 'Écrire au bureau',
+  'permitReminders.enable': 'Écrire au bureau avant la fin d’une autorisation',
+  'permitReminders.enableHint':
+    'Une fois par autorisation et par dernier jour, au plus {days} jours à l’avance, comme réglé dans Paramètres. Une autorisation prolongée donne un nouveau rappel.',
+  'permitReminders.mail.configured':
+    'Un fournisseur d’e-mail est configuré : les rappels vont à l’adresse d’où votre installation envoie.',
+  'permitReminders.mail.notConfigured':
+    'Aucun fournisseur d’e-mail n’est configuré pour cette installation : rien n’est envoyé. La Vue d’ensemble liste toujours les autorisations qui se terminent bientôt. La personne qui gère l’installation peut en configurer un (guide d’installation, fournisseur d’e-mail).',
+  'permitReminders.mail.demo':
+    'Ceci est une démo : elle n’envoie jamais d’e-mail. La liste ci-dessous est inventée.',
+  'permitReminders.saved': 'Rappels par e-mail enregistrés.',
+  'permitReminders.logTitle': 'Rappels envoyés',
+  'permitReminders.none': 'Aucun rappel n’a été envoyé.',
+  'permitReminders.sent': 'Envoyé le {when}.',
+  'permitReminders.pending': 'En cours d’envoi.',
+  'permitReminders.failed':
+    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante tant que l’autorisation n’est pas terminée.',
+  'permitReminders.failure.unauthorized': 'le fournisseur d’e-mail a refusé la clé.',
+  'permitReminders.failure.rejected': 'le fournisseur d’e-mail a refusé le message.',
+  'permitReminders.failure.rate-limited': 'la limite du fournisseur d’e-mail était atteinte.',
+  'permitReminders.failure.unavailable': 'le fournisseur d’e-mail était injoignable.',
+  'permitReminders.advice':
+    'Flie ne sait pas si une autorisation est nécessaire, ni si elle est encore valable auprès de l’autorité. Rien ici n’empêche la planification ou le travail.',
+  'permitReminders.linkOn': 'e-mail activé',
+  'permitReminders.linkOff': 'e-mail désactivé',
   // Les dates de suivi du bureau et la vue de l’équipe sur Aujourd’hui (modification de l’ADR 0036, 5 décembre 2026).
   'sitePermits.officeDates': 'Dates pour votre propre suivi (facultatif)',
   'sitePermits.officeDatesHint':

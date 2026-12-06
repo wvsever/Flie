@@ -232,6 +232,7 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  | 'sitePermitReminders.list'
   | 'me.sitePermits'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
@@ -558,6 +559,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  // The permit reminders the nightly run e-mailed (BC16, ADR 0052), for administrators.
+  { path: '/site-permit-reminders', methods: { GET: 'sitePermitReminders.list' } },
   // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
   {
     path: '/withholding-checks',

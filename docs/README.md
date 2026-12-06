@@ -72,6 +72,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Company choices decision | [docs/adr/0045-company-choices.md](adr/0045-company-choices.md) |
 | Joint committee per staff group decision | [docs/adr/0050-joint-committee-per-staff-group.md](adr/0050-joint-committee-per-staff-group.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
+| Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

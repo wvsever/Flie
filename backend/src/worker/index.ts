@@ -144,6 +144,7 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { sendPermitReminders } from '../application/site-permit-reminders';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
@@ -1360,7 +1361,17 @@ const SITE_PERMIT_HANDLERS = {
     (value) => value,
   ),
   'sitePermitSettings.get': siteRead(
-    (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
+    (c) =>
+      sitePermits.getSitePermitSettings(
+        sitePermitDeps(c),
+        c.actor,
+        // A demo never sends, whatever its configuration says (ADR 0052).
+        demoRestricted(c.demo) ? 'demo' : c.sites.mail === null ? 'not-configured' : 'configured',
+      ),
+    (value) => value,
+  ),
+  'sitePermitReminders.list': siteRead(
+    (c) => sitePermits.listPermitReminders(sitePermitDeps(c), c.actor),
     (value) => value,
   ),
   'sitePermitSettings.update': siteMutation((c, b) =>
@@ -2666,6 +2677,18 @@ export default {
     const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
       customerDeps(env.DB, deps),
     );
+    // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
+    // end is reminded of first. Counts only in the log.
+    const nightlySites = siteDeps(env, deps);
+    const permitReminders = await sendPermitReminders({
+      permits: new D1SitePermitStore(env.DB),
+      store: nightlySites.store,
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+    });
+    console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({

@@ -5743,26 +5743,38 @@ paths:
   /site-permit-settings:
     get:
       operationId: getSitePermitSettings
-      summary: How many days before a permit's last day the Overview reminds the office (administrators).
+      summary: The permit reminder settings and whether e-mail can leave at all (administrators).
+      description: >-
+        How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
+        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        provider; a demo answers `demo` and never sends.
       responses:
         '200':
-          description: The setting; version 0 and 14 days until first saved.
+          description: The settings; version 0, 14 days and no e-mail until first saved.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SitePermitSettings' }
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/SitePermitSettings' }
+                  - type: object
+                    required: [mail]
+                    properties:
+                      mail: { type: string, enum: [configured, not-configured, demo] }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updateSitePermitSettings
-      summary: Change the reminder period against its version (administrators). Audited.
+      summary: Change the reminder period or e-mail reminders against the version (administrators). Audited.
+      description: A field left out keeps its value; at least one of them is required.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [reminderDays, version]
+              required: [version]
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                emailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -5773,6 +5785,27 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permit-reminders:
+    get:
+      operationId: listSitePermitReminders
+      summary: The permit reminders the nightly run e-mailed, newest first (administrators; BC16, ADR 0052).
+      description: >-
+        At most 100, for permits that still exist. Each names the permit, its site, kind and the last day it reminded
+        of, and the provider's answer. No address and no permit text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
     get:
       operationId: getReadyCheckInputs
@@ -8776,10 +8809,46 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, version]
+      required: [reminderDays, emailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        emailReminders:
+          { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
         version: { type: integer, description: 0 until first saved. }
+    SitePermitReminder:
+      type: object
+      required:
+        [
+          id,
+          permitId,
+          worksiteId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        permitId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SitePermitKind' }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     WithholdingCheckOutcome:
       type: string
       enum: [obligation, no-obligation, unavailable]

@@ -27,7 +27,7 @@ Migration 0046 adds the `site_permits` table and a one-row `site_permit_settings
 
 Every request stays within Cloudflare's free tier: the site page makes one more read, the Overview two for administrators, and the Plan one per visit.
 
-Not in this slice: uploading the document, reminders by e-mail or push, a worker's view of the conditions on Today, permit requests to an authority, regional or municipal rules on when a permit is needed (BC9), and BC9's handover file.
+Not in this slice: uploading the document, reminders by e-mail or push (reminders by e-mail came later, [ADR 0052](0052-permit-reminders-by-email.md)), a worker's view of the conditions on Today, permit requests to an authority, regional or municipal rules on when a permit is needed (BC9), and BC9's handover file.
 
 ## Amendment: who issued a permit is optional (4 December 2026)
 
