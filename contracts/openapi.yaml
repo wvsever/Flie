@@ -4557,6 +4557,66 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /working-time/arrangements:
+    get:
+      operationId: listWorkingTimeArrangements
+      summary: The company's working-time arrangements (administrators and supervisors, BC22).
+      description: >-
+        Administrators read every arrangement; supervisors read the company's own choices
+        (normal-week, nine-hour-day) and no worker's agreement. The browser uses them to word the
+        working-time notes; they never change the hours counted, an approval or an export.
+      responses:
+        '200':
+          description: The arrangements, by start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [arrangements]
+                properties:
+                  arrangements:
+                    type: array
+                    items: { $ref: '#/components/schemas/WorkingTimeArrangement' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWorkingTimeArrangement
+      summary: Add a working-time arrangement (administrators, BC22).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. workerId is required for the two agreements and
+        refused for the company's choices; weeklyMinutes is required for normal-week only. To end
+        an arrangement, remove it and add it again with its end date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, kind, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/WorkingTimeArrangementKind' }
+                workerId: { type: [string, 'null'], format: uuid }
+                startsOn: { type: string, format: date }
+                endsOn: { type: [string, 'null'], format: date }
+                weeklyMinutes: { type: [integer, 'null'], minimum: 60, maximum: 2399 }
+                reference: { type: [string, 'null'], maxLength: 160 }
+      responses:
+        '200': { description: A replay of the same arrangement. }
+        '201': { description: Added. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /working-time/arrangements/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeWorkingTimeArrangement
+      summary: Remove a working-time arrangement (administrators, BC22).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /me/schedule:
     get:
       operationId: mySchedule
@@ -7271,6 +7331,27 @@ components:
         startsOn: { type: string, format: date }
         endsOn: { type: string, format: date }
         origin: { type: string, description: Where the dates come from. }
+    WorkingTimeArrangementKind:
+      type: string
+      enum: [normal-week, nine-hour-day, overtime-agreement, saturday-agreement]
+    WorkingTimeArrangement:
+      type: object
+      required: [id, kind, workerId, startsOn, endsOn, weeklyMinutes, reference]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/WorkingTimeArrangementKind' }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The worker an overtime or Saturday agreement belongs to; null for the company's choices.
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        weeklyMinutes:
+          type: [integer, 'null']
+          description: The company's normal week in minutes, below 40 hours; only for normal-week.
+        reference:
+          type: [string, 'null']
+          description: Where the signed document or the work rules are kept.
     Absence:
       type: object
       required: [id, workerId, date, startsAt, endsAt, reason]

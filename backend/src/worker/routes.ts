@@ -109,6 +109,10 @@ export type RouteId =
   | 'calendar.list'
   | 'calendar.entries.add'
   | 'calendar.entry.delete'
+  // Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026).
+  | 'workingTimeArrangements.list'
+  | 'workingTimeArrangements.add'
+  | 'workingTimeArrangement.remove'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -484,6 +488,14 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/calendar', methods: { GET: 'calendar.list' } },
   { path: '/calendar/entries', methods: { POST: 'calendar.entries.add' } },
   { path: '/calendar/entries/:id', methods: { DELETE: 'calendar.entry.delete' } },
+  {
+    path: '/working-time/arrangements',
+    methods: { GET: 'workingTimeArrangements.list', POST: 'workingTimeArrangements.add' },
+  },
+  {
+    path: '/working-time/arrangements/:id',
+    methods: { DELETE: 'workingTimeArrangement.remove' },
+  },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',

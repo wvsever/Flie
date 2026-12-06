@@ -316,7 +316,7 @@ export const pagesEn = {
   'workingTime.hint': 'Working-time notes from the daily totals: {count}',
   'workingTime.title': 'Working-time notes',
   'workingTime.intro':
-    'Advice from the recorded time against the Labour Act. Nothing is refused, paid or filed, and Flie does not know which derogations the company relies on.',
+    'Advice from the recorded time against the Labour Act. Nothing is refused, paid or filed. Flie knows only the derogations the company recorded as working-time arrangements.',
   'workingTime.none': 'No notes for this week.',
   'workingTime.source':
     'Labour Act of 16 March 1971 and Public Holidays Act of 4 January 1974, as read by the project; not checked by a specialist.',
@@ -344,6 +344,63 @@ export const pagesEn = {
   'workingTime.next.night':
     'Night work is allowed only in the cases the Act lists. Check whether one applies.',
   'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
+  'workingTime.arrangementsLink': 'Working-time arrangements',
+  'workingTime.dayNine':
+    "Above 9 hours on {count} days: {days} (the company's 9-hour day, art. 20)",
+  'workingTime.companyWeek': "{hours} this week, above the company's normal week of {normal}",
+  'workingTime.saturday': '{day}: {hours} of Saturday work',
+  'workingTime.next.overtime':
+    "The worker's voluntary overtime agreement from {date} applies if the extra hours were at the worker's request (art. 25bis): at most 360 hours a year, which Flie does not count.",
+  'workingTime.next.companyWeek':
+    "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
+  'workingTime.next.saturday':
+    "In construction (PC 124), Saturday hours need the worker's written, voluntary agreement kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2). Record a signed one as a working-time arrangement.",
+  'workingTime.next.saturdayAgreement':
+    "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count.",
+  'arrangements.back': 'Settings',
+  'arrangements.title': 'Working-time arrangements',
+  'arrangements.linkHint': 'the derogations the company relies on, for the working-time notes',
+  'arrangements.intro':
+    'The derogations the company relies on, with their dates. They change the wording of the working-time notes on Hours, never the hours counted, an approval or an export. Flie checks none of them: keep the signed documents and the work rules where the law asks.',
+  'arrangements.listTitle': 'Recorded arrangements',
+  'arrangements.none':
+    'No arrangements recorded: the notes say "check whether a derogation applies".',
+  'arrangements.referenceShown': 'Kept: {reference}',
+  'arrangements.remove': 'Remove',
+  'arrangements.removeOne': 'Remove {name}, {period}',
+  'arrangements.addTitle': 'Add an arrangement',
+  'arrangements.kind': 'Arrangement',
+  'arrangements.kind.normal-week': "The company's normal week",
+  'arrangements.kind.nine-hour-day': '9-hour day',
+  'arrangements.kind.overtime-agreement': 'Voluntary overtime agreement',
+  'arrangements.kind.saturday-agreement': 'Saturday agreement',
+  'arrangements.hint.normal-week':
+    'A normal week below 40 hours, as the work rules or a sector agreement set it. A week above it, but within 40 hours, gets a note.',
+  'arrangements.hint.nine-hour-day':
+    'Days of up to 9 hours, where the week has a half or a whole rest day besides Sunday (Labour Act, art. 20 § 1). Notes start above 9 hours.',
+  'arrangements.hint.overtime-agreement':
+    "The worker's written agreement to work voluntary overtime, at most 360 hours a year (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
+  'arrangements.hint.saturday-agreement':
+    "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, construction).",
+  'arrangements.worker': 'Worker',
+  'arrangements.workerChoose': 'Choose a worker',
+  'arrangements.unknownWorker': 'a former worker',
+  'arrangements.hours': 'Hours a week',
+  'arrangements.weekHours': '{hours} a week',
+  'arrangements.from': 'From',
+  'arrangements.until': 'Until',
+  'arrangements.untilHint':
+    'Leave empty while it runs. To end it, remove it and add it again with its last day.',
+  'arrangements.reference': 'Where the document is kept (optional)',
+  'arrangements.referenceHint': 'For example the binder at the office. No file is uploaded.',
+  'arrangements.add': 'Add',
+  'arrangements.added': '{name} added.',
+  'arrangements.removed': '{name} removed.',
+  'arrangements.since': 'From {from}',
+  'arrangements.period': '{from} to {until}, ended',
+  'arrangements.periodRunning': '{from} to {until}',
+  'arrangements.source':
+    'Labour Act of 16 March 1971, arts. 19, 20 and 25bis, and royal decree no. 213, art. 7, as read by the project; not checked by a specialist.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',

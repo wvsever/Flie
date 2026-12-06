@@ -143,6 +143,8 @@ import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
+import * as workingTimeArrangements from '../application/working-time-arrangements';
+import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
 import {
   emailSignature,
   listSignatures,
@@ -1403,6 +1405,36 @@ const WITHHOLDING_CHECK_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Working-time arrangements (BC22, ADR 0044 amendment of 6 December 2026). */
+function arrangementDeps(c: Context): workingTimeArrangements.ArrangementDeps {
+  return {
+    arrangements: new D1WorkingTimeArrangementStore(c.env.DB),
+    store: c.sites.store,
+    clock: c.sites.clock,
+  };
+}
+
+const WORKING_TIME_ARRANGEMENT_HANDLERS = {
+  'workingTimeArrangements.list': siteRead(
+    (c) => workingTimeArrangements.listArrangements(arrangementDeps(c), c.actor),
+    (value) => value,
+  ),
+  'workingTimeArrangements.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await workingTimeArrangements.addArrangement(
+        arrangementDeps(c),
+        c.actor,
+        body,
+      );
+      // A replay answers 200 with the stored arrangement, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'workingTimeArrangement.remove': siteRead(
+    (c) => workingTimeArrangements.removeArrangement(arrangementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Vehicles and trips (E3, ADR 0021). */
 function vehicleDeps(c: Context): vehicles.VehicleDeps {
   return {
@@ -2318,6 +2350,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
+  ...WORKING_TIME_ARRANGEMENT_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
 

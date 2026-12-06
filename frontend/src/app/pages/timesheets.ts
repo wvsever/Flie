@@ -19,7 +19,7 @@ import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { WeekCorrections } from './week-corrections';
 import { WorkingTimeNotes } from './working-time-notes';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
-import { totalsNotes } from '../shared/working-time';
+import { arrangementsFor, totalsNotes, type Arrangement } from '../shared/working-time';
 
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
@@ -462,7 +462,17 @@ export class Timesheets implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+    // The company's arrangements word the summary (a 9-hour day, the normal week); read once,
+    // and without them the summary counts against the Act alone.
+    void this.api
+      .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
+      .then(({ arrangements }) => {
+        this.arrangements.set(arrangements);
+      })
+      .catch(() => undefined);
   }
+
+  private readonly arrangements = signal<readonly Arrangement[]>([]);
 
   /** The statutory public holidays of the week, for the working-time summary (BC22). */
   private readonly holidays = computed(() => {
@@ -477,7 +487,12 @@ export class Timesheets implements OnInit {
 
   /** How many working-time notes the daily totals give; the open week shows them all. */
   protected noteCount(row: TimesheetRow): number {
-    return totalsNotes(this.week(), row.dailyMs, this.holidays()).length;
+    return totalsNotes(
+      this.week(),
+      row.dailyMs,
+      this.holidays(),
+      arrangementsFor(this.arrangements(), row.workerId),
+    ).length;
   }
 
   protected toggle(workerId: string): void {

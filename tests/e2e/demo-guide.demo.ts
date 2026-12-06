@@ -96,6 +96,10 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
   const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
   await expect(notes).toContainText('boven de grens van 11 uur (art. 27)');
   await expect(notes).toContainText('Arbeid tussen 20 en 6 uur');
+  // He also worked Saturday morning; a supervisor does not read his agreements, so the note
+  // keeps its general next step (BC22, ADR 0044 amendment).
+  await expect(notes).toContainText('zaterdagwerk');
+  await expect(notes).toContainText('vragen zaterdaguren een schriftelijk, vrijwillig akkoord');
   await ruben.getByRole('button', { name: 'Corrigeren' }).click();
   await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
 
@@ -384,6 +388,28 @@ test('Kevin Vermeulen reads the catch-up rest owed for Sunday work (BC22)', asyn
   await expect(page.locator('li[data-state="granted"]')).toContainText('Gegeven op');
   // Mechelen: last Sunday, with no rest day yet.
   await expect(page.locator('li[data-state="open"], li[data-state="overdue"]')).toHaveCount(1);
+});
+
+test('Kevin Vermeulen reads the working-time arrangements and the notes they word (BC22)', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Arbeidstijdregelingen' }).click();
+  const list = page.getByRole('region', { name: 'Vastgelegde regelingen' });
+  await expect(list.locator('li[data-kind="saturday-agreement"]')).toContainText(
+    'Ruben François',
+  );
+  await expect(list.locator('li[data-kind="overtime-agreement"]')).toContainText(
+    'Personeelsdossier, map op kantoor',
+  );
+
+  await page.goto('/timesheets');
+  await page.getByRole('button', { name: 'Vorige week' }).click();
+  const ruben = card(page, 'Ruben François');
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
+  const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
+  await expect(notes).toContainText('Het zaterdagakkoord van de werknemer vanaf');
 });
 
 test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {

@@ -4,6 +4,7 @@ import {
   shiftsOf,
   totalsNotes,
   weekNotes,
+  type Arrangement,
   type TimeEntry,
 } from './working-time';
 
@@ -159,6 +160,91 @@ describe('working-time notes', () => {
   });
 });
 
+describe('working-time notes with the company arrangements', () => {
+  const arrangement = (
+    kind: Arrangement['kind'],
+    extra: Partial<Arrangement> = {},
+  ): Arrangement => ({
+    id: kind,
+    kind,
+    workerId: null,
+    startsOn: '2026-01-01',
+    endsOn: null,
+    weeklyMinutes: null,
+    reference: null,
+    ...extra,
+  });
+  const withArrangements = (entries: TimeEntry[], arrangements: Arrangement[]) =>
+    weekNotes({ monday, entries, before: [], timeZone: zone, holidays: noHolidays, arrangements });
+
+  it('a recorded 9-hour day notes days above 9 hours, not 8', () => {
+    const nine = [arrangement('nine-hour-day')];
+    const ninePerDay = [
+      ...shift('2027-01-04', '07:00', '16:30', ['12:00', '12:30']),
+      ...shift('2027-01-05', '07:00', '16:30', ['12:00', '12:30']),
+    ];
+    expect(withArrangements(ninePerDay, nine).some((n) => n.kind === 'day-normal')).toBe(false);
+    expect(withArrangements(longWeek, nine)).toContainEqual({
+      kind: 'day-normal',
+      dates: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+      limitMs: 9 * 3_600_000,
+    });
+    // Before the arrangement starts, 8 hours stays the threshold.
+    expect(
+      withArrangements(longWeek, [arrangement('nine-hour-day', { startsOn: '2027-01-06' })]),
+    ).toContainEqual({ kind: 'day-normal', dates: ['2027-01-04', '2027-01-05'] });
+  });
+
+  it('a voluntary overtime agreement names itself on the 8-hour and 40-hour notes', () => {
+    const agreement = [
+      arrangement('overtime-agreement', { workerId: 'w', startsOn: '2027-01-01' }),
+    ];
+    const result = withArrangements(longWeek, agreement);
+    expect(result).toContainEqual({
+      kind: 'week-normal',
+      ms: 46 * 3_600_000,
+      overtimeFrom: '2027-01-01',
+    });
+    expect(result).toContainEqual(
+      expect.objectContaining({ kind: 'day-normal', overtimeFrom: '2027-01-01' }),
+    );
+    // An agreement that ended before the week says nothing.
+    const ended = withArrangements(longWeek, [
+      arrangement('overtime-agreement', { workerId: 'w', endsOn: '2026-12-31' }),
+    ]);
+    expect(ended).toContainEqual({ kind: 'week-normal', ms: 46 * 3_600_000 });
+  });
+
+  it('notes a week above the company normal week but within 40 hours', () => {
+    const week38 = [arrangement('normal-week', { weeklyMinutes: 38 * 60 })];
+    const thirtyNine = [
+      ...shift('2027-01-04', '07:00', '15:30', ['12:00', '12:30']),
+      ...shift('2027-01-05', '07:00', '15:30', ['12:00', '12:30']),
+      ...shift('2027-01-06', '07:00', '15:30', ['12:00', '12:30']),
+      ...shift('2027-01-07', '07:00', '15:30', ['12:00', '12:30']),
+      ...shift('2027-01-08', '07:00', '14:30', ['12:00', '12:30']),
+    ];
+    expect(withArrangements(thirtyNine, week38)).toEqual([
+      { kind: 'company-week', ms: 39 * 3_600_000, normalMs: 38 * 3_600_000 },
+    ]);
+    expect(withArrangements(thirtyNine, [])).toEqual([]);
+  });
+
+  it('notes Saturday work, covered or not by a Saturday agreement', () => {
+    const saturday = shift('2027-01-09', '07:00', '12:00');
+    expect(withArrangements(saturday, [])).toEqual([
+      { kind: 'saturday', date: '2027-01-09', ms: 5 * 3_600_000 },
+    ]);
+    expect(
+      withArrangements(saturday, [
+        arrangement('saturday-agreement', { workerId: 'w', startsOn: '2027-01-02' }),
+      ]),
+    ).toEqual([
+      { kind: 'saturday', date: '2027-01-09', ms: 5 * 3_600_000, agreementFrom: '2027-01-02' },
+    ]);
+  });
+});
+
 describe('working-time notes from daily totals', () => {
   it('gives the limits and Sunday work from the timesheet totals alone', () => {
     const h = 3_600_000;
@@ -167,6 +253,18 @@ describe('working-time notes from daily totals', () => {
     );
     expect(kinds).toEqual(['day-normal', 'week-normal', 'sunday']);
     expect(totalsNotes(monday, [8 * h, 8 * h, 0, 0, 0, 0, 0])).toEqual([]);
+    const nine = {
+      id: 'n',
+      kind: 'nine-hour-day' as const,
+      workerId: null,
+      startsOn: '2027-01-01',
+      endsOn: null,
+      weeklyMinutes: null,
+      reference: null,
+    };
+    expect(totalsNotes(monday, [9 * h, 9 * h, 9 * h, 9 * h, 0, 0, 0], new Map(), [nine])).toEqual(
+      [],
+    );
   });
 });
 

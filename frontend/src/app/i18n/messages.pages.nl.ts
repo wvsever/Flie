@@ -317,7 +317,7 @@ export const pagesNl: PageMessages = {
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
   'workingTime.title': 'Opmerkingen over arbeidstijd',
   'workingTime.intro':
-    'Advies uit de geregistreerde tijd, getoetst aan de Arbeidswet. Niets wordt geweigerd, betaald of aangegeven, en Flie weet niet op welke afwijkingen het bedrijf zich beroept.',
+    'Advies uit de geregistreerde tijd, getoetst aan de Arbeidswet. Niets wordt geweigerd, betaald of aangegeven. Flie kent alleen de afwijkingen die het bedrijf als arbeidstijdregeling vastlegde.',
   'workingTime.none': 'Geen opmerkingen voor deze week.',
   'workingTime.source':
     'Arbeidswet van 16 maart 1971 en Feestdagenwet van 4 januari 1974, zoals het project ze las; niet nagekeken door een specialist.',
@@ -348,6 +348,65 @@ export const pagesNl: PageMessages = {
     'Nachtarbeid mag alleen in de gevallen die de wet noemt. Ga na of er een geldt.',
   'workingTime.next.open':
     'Voeg hieronder de ontbrekende stop toe, of vraag de werknemer de registratie te stoppen.',
+  'workingTime.arrangementsLink': 'Arbeidstijdregelingen',
+  'workingTime.dayNine':
+    'Meer dan 9 uur op {count} dagen: {days} (de dag van 9 uur van het bedrijf, art. 20)',
+  'workingTime.companyWeek':
+    '{hours} deze week, meer dan de normale week van het bedrijf van {normal}',
+  'workingTime.saturday': '{day}: {hours} zaterdagwerk',
+  'workingTime.next.overtime':
+    'Het akkoord vrijwillige overuren van de werknemer vanaf {date} geldt als de extra uren op vraag van de werknemer waren (art. 25bis): hoogstens 360 uur per jaar, die Flie niet telt.',
+  'workingTime.next.companyWeek':
+    'Binnen de 40 uur van de wet. Ga na hoe het arbeidsreglement of het sectorakkoord deze uren compenseert; Flie berekent geen loon.',
+  'workingTime.next.saturday':
+    'In de bouw (PC 124) vragen zaterdaguren een schriftelijk, vrijwillig akkoord van de werknemer dat op de werf ligt, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2). Leg een getekend akkoord vast als arbeidstijdregeling.',
+  'workingTime.next.saturdayAgreement':
+    'Het zaterdagakkoord van de werknemer vanaf {date} geldt (koninklijk besluit nr. 213, art. 7 § 2): hoogstens 96 uur per jaar, die Flie niet telt.',
+  'arrangements.back': 'Instellingen',
+  'arrangements.title': 'Arbeidstijdregelingen',
+  'arrangements.linkHint':
+    'de afwijkingen waarop het bedrijf zich beroept, voor de arbeidstijdopmerkingen',
+  'arrangements.intro':
+    'De afwijkingen waarop het bedrijf zich beroept, met hun data. Ze veranderen de woorden van de arbeidstijdopmerkingen bij Uren, nooit de getelde uren, een goedkeuring of een export. Flie controleert er geen: bewaar de getekende documenten en het arbeidsreglement waar de wet het vraagt.',
+  'arrangements.listTitle': 'Vastgelegde regelingen',
+  'arrangements.none':
+    'Geen regelingen vastgelegd: de opmerkingen zeggen "ga na of een afwijking geldt".',
+  'arrangements.referenceShown': 'Bewaard: {reference}',
+  'arrangements.remove': 'Verwijderen',
+  'arrangements.removeOne': '{name} verwijderen, {period}',
+  'arrangements.addTitle': 'Een regeling toevoegen',
+  'arrangements.kind': 'Regeling',
+  'arrangements.kind.normal-week': 'Normale week van het bedrijf',
+  'arrangements.kind.nine-hour-day': 'Dag van 9 uur',
+  'arrangements.kind.overtime-agreement': 'Akkoord vrijwillige overuren',
+  'arrangements.kind.saturday-agreement': 'Zaterdagakkoord',
+  'arrangements.hint.normal-week':
+    'Een normale week van minder dan 40 uur, zoals het arbeidsreglement of een sectorakkoord die vastlegt. Een week daarboven, maar binnen 40 uur, krijgt een opmerking.',
+  'arrangements.hint.nine-hour-day':
+    'Dagen tot 9 uur, als de week naast zondag een halve of een hele rustdag heeft (Arbeidswet, art. 20 § 1). Opmerkingen beginnen boven 9 uur.',
+  'arrangements.hint.overtime-agreement':
+    'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per jaar (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
+  'arrangements.hint.saturday-agreement':
+    'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, bouw).',
+  'arrangements.worker': 'Werknemer',
+  'arrangements.workerChoose': 'Kies een werknemer',
+  'arrangements.unknownWorker': 'een voormalige werknemer',
+  'arrangements.hours': 'Uren per week',
+  'arrangements.weekHours': '{hours} per week',
+  'arrangements.from': 'Vanaf',
+  'arrangements.until': 'Tot en met',
+  'arrangements.untilHint':
+    'Laat leeg zolang ze loopt. Om ze te beëindigen, verwijder ze en voeg ze opnieuw toe met haar laatste dag.',
+  'arrangements.reference': 'Waar het document bewaard wordt (optioneel)',
+  'arrangements.referenceHint': 'Bijvoorbeeld de map op kantoor. Er wordt geen bestand opgeladen.',
+  'arrangements.add': 'Toevoegen',
+  'arrangements.added': '{name} toegevoegd.',
+  'arrangements.removed': '{name} verwijderd.',
+  'arrangements.since': 'Vanaf {from}',
+  'arrangements.period': '{from} tot {until}, afgelopen',
+  'arrangements.periodRunning': '{from} tot {until}',
+  'arrangements.source':
+    'Arbeidswet van 16 maart 1971, art. 19, 20 en 25bis, en koninklijk besluit nr. 213, art. 7, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',
