@@ -1214,3 +1214,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC9, BC10, BC24.
 
 **Owning detail** — [REG-600e2dda-9c52-4d23-9743-554e20fddcca](regulations-details.md#reg-600e2dda-9c52-4d23-9743-554e20fddcca), [legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)
+
+## D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f
+
+**Working-time notes on the weekly review, worked out in the browser, advice only**
+
+**Status** — Proposed, 5 December 2026, for BC22's first slice; implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance.
+
+**Decision and reason** — When a reviewer opens a worker's week on **Hours**, the browser works out notes from the week's entries and the week before against the Labour Act of 16 March 1971 (arts. 11, 16, 19, 27, 35, 38ter and 38quater) and the Public Holidays Act (art. 11), each with its article and a next step; each row counts the notes its daily totals give. Derogations are unknown to Flie and said once. Nothing is refused, computed into pay, stored or filed, and no API, migration or permission changes, so the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) holds.
+
+**Alternatives considered** — A server-side evaluation in BC1's engine, which would need stored derogations first and adds nothing a phone cannot be trusted with; one request per worker to show every note on the list, which multiplies requests on a page reviewers open each week; blocking approval above the ceilings, which the owner's rule excludes.
+
+**Affected tickets** — BC22; later BC6 (catch-up rest before a weather stop), BC35.
+
+**Owning detail** — [ADR 0044](adr/0044-working-time-advice.md)

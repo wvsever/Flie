@@ -64,6 +64,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
+| Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

@@ -42,6 +42,7 @@ Proposed later on 5 December 2026 from a second AI reading of further texts ([le
 - [ ] **101.** [BC27](belgian-construction-plan.md#ticket-bc27): a help line on the suspension of a professional KLIP registration
 - [ ] **102.** [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) and [ADR 0024](adr/0024-absence-requests.md#proposed-amendment-construction-catch-up-rest-as-its-own-reason-5-december-2026-second-reading): payroll kinds named after the royal decree of 10 June 2001; construction catch-up rest as its own reason
 - [ ] **104.** Accept [BC29](belgian-construction-plan.md#ticket-bc29) (joint committee and worker category), [BC30](belgian-construction-plan.md#ticket-bc30) (collective-agreement sources) and [BC31](belgian-construction-plan.md#ticket-bc31) (public contract recognition and chain advice) into the queue
+- [ ] **115.** Accept [ADR 0044](adr/0044-working-time-advice.md), [BC22](belgian-construction-plan.md#ticket-bc22)'s first slice, built locally: working-time notes on the weekly review, worked out in the browser against the Labour Act, advice only, with no stored data
 
 Items 95 and 103 were accepted by the project owner on 5 December 2026 and are built locally: the 2028 agreement rest days and the PC 124 refresher's source line say when a sector agreement binds.
 

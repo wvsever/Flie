@@ -85,7 +85,15 @@ test('Tom Wouters reviews weeks, the approval history and work to accept', async
 
   await page.goto('/timesheets');
   await page.getByRole('button', { name: 'Vorige week' }).click();
-  await expect(card(page, 'Ruben François').getByText('Niet ingediend')).toBeVisible();
+  const ruben = card(page, 'Ruben François');
+  await expect(ruben.getByText('Niet ingediend')).toBeVisible();
+  // He stayed until 21:30 on Thursday: working-time notes, advice only (BC22, ADR 0044).
+  await expect(ruben.getByTestId('working-time-hint')).toBeVisible();
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
+  const notes = ruben.getByRole('region', { name: 'Opmerkingen over arbeidstijd' });
+  await expect(notes).toContainText('boven de grens van 11 uur (art. 27)');
+  await expect(notes).toContainText('Arbeid tussen 20 en 6 uur');
+  await ruben.getByRole('button', { name: 'Corrigeren' }).click();
   await expect(card(page, 'Wim Hermans').getByText('Ingediend', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Vorige week' }).click();
@@ -420,9 +428,13 @@ test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)
   await expect(section.getByRole('status')).toContainText('gepubliceerde planning');
   // Appartementen Mechelen, which he supervises: no declaration of works, and a worker whose
   // work-platform qualification ended last week, which the office fills in.
+  // From Sunday, the permit ending on Friday is a gap at the same site too, so pick the line.
   await expect(
-    section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' }),
-  ).toContainText('aangifte van werken');
+    section
+      .getByRole('listitem')
+      .filter({ hasText: 'Appartementen Mechelen' })
+      .filter({ hasText: 'aangifte van werken' }),
+  ).toBeVisible();
   await expect(
     section.getByRole('listitem').filter({ hasText: 'Hoogwerker (demo)' }),
   ).toContainText('Hiaat');

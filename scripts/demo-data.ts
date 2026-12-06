@@ -651,12 +651,16 @@ function historyStatements(): string[] {
     for (const p of workers) {
       const site = siteFor(p.key, date);
       if (site === null) continue;
-      if (random() < 0.04) continue; // Sick or on leave.
+      // Last Thursday, one worker who has not handed in the week yet stayed until 21:30 to close
+      // a roof before rain: the timesheet shows working-time notes (BC22, ADR 0044).
+      const lateEvening = p.key === 'e5' && mondayOf(date) === lastWeek && isoWeekday(date) === 4;
+      if (random() < 0.04 && !lateEvening) continue; // Sick or on leave.
       const hours = SITE_HOURS[site];
       const start = hours.start + between(-8, 12);
       const pause = 12 * 60 + between(0, 5);
       const resume = pause + 30 + between(0, 3);
-      const stop = (friday ? hours.friday : hours.end) + between(-5, 20);
+      const usualStop = (friday ? hours.friday : hours.end) + between(-5, 20);
+      const stop = lateEvening ? 21 * 60 + 30 : usualStop;
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
       const day: HistoryEvent[] = [

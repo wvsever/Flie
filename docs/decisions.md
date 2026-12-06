@@ -87,3 +87,4 @@
 | [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed) | The Welfare Act's "other works" are the prior notices of the safety rules; asbestos and biological agents confirmed |
 | [D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2](decisions-details.md#d-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2) | Cleaning registration: chapter in force on 1 January 2024, registration from 1 September 2024 |
 | [D-3d147970-9957-4d08-84c1-506cae6512f2](decisions-details.md#d-3d147970-9957-4d08-84c1-506cae6512f2) | Building-contract law is cited by the date the contract was concluded: Book 7 from 1 September 2027 |
+| [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f) | Working-time notes on the weekly review, worked out in the browser, advice only |

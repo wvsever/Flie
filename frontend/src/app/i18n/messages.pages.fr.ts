@@ -292,6 +292,40 @@ export const pagesFr: PageMessages = {
     "Une partie de cette semaine concerne des chantiers dont vous n'êtes pas chef d'équipe ; un administrateur l'approuve.",
   'time.handIn': 'Remettre cette semaine',
   'time.handedIn': 'Semaine remise pour vérification.',
+  'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
+  'workingTime.title': 'Remarques sur le temps de travail',
+  'workingTime.intro':
+    'Conseils tirés du temps enregistré, au regard de la loi sur le travail. Rien n’est refusé, payé ni déclaré, et Flie ne sait pas sur quelles dérogations l’entreprise s’appuie.',
+  'workingTime.none': 'Aucune remarque pour cette semaine.',
+  'workingTime.source':
+    'Loi sur le travail du 16 mars 1971 et loi sur les jours fériés du 4 janvier 1974, telles que le projet les a lues ; non vérifié par un spécialiste.',
+  'workingTime.dayCeiling': '{day} : {hours}, au-delà de la limite de 11 heures (art. 27)',
+  'workingTime.weekCeiling': '{hours} cette semaine, au-delà de la limite de 50 heures (art. 27)',
+  'workingTime.dayNormal': 'Plus de 8 heures sur {count} jours : {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} cette semaine, plus de 40 heures (art. 19)',
+  'workingTime.shortRest':
+    '{day} : {hours} de repos avant le premier début, moins de 11 heures (art. 38ter)',
+  'workingTime.noBreak': '{day} : {hours} sans pause (art. 38quater)',
+  'workingTime.sunday': '{day} : {hours} de travail du dimanche (art. 11)',
+  'workingTime.holiday': '{day} : {hours} de travail le jour de {name}',
+  'workingTime.night': 'Travail entre 20 et 6 heures le {days} (art. 35)',
+  'workingTime.open': '{day} : une session est encore ouverte, son temps n’est donc pas compté',
+  'workingTime.next.ceiling':
+    'Permis seulement en cas d’accident ou de travaux urgents. Vérifiez les enregistrements.',
+  'workingTime.next.derogation':
+    'Vérifiez si une dérogation s’applique, comme un accord sectoriel ou le règlement de travail.',
+  'workingTime.next.break':
+    'Une pause est due dès que le travail dépasse six heures. Vérifiez les enregistrements.',
+  'workingTime.next.sundayFull':
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, une journée entière de repos compensatoire est due au plus tard le {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Le repos compensatoire est dû dans les six semaines, au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'workingTime.next.night':
+    'Le travail de nuit n’est permis que dans les cas que la loi énumère. Vérifiez si l’un s’applique.',
+  'workingTime.next.open':
+    'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
