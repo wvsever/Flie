@@ -83,7 +83,7 @@ This section is an AI reading of the saved texts, not legal validation. The proj
 
 **What stays unknown after this reading.**
 
-- **Whether the three agreements are made generally binding.** The saved copies show a deposit and a registration date and number, nothing more. No royal decree making them binding is saved, and neither is the Act of 5 December 1968 that says whom an agreement binds without one.
+- **From which day each royal decree making the agreements generally binding applies, and whom that reaches outside PC 124.** At this reading no such decree and no copy of the Act of 5 December 1968 was saved. Both are saved and read since: the three decrees are in the [update of 6 December 2026](#update-6-december-2026-the-agreements-are-generally-binding). None of the three states its own date of effect, and no text read says whether a generally binding agreement reaches workers outside PC 124.
 - **How the ten-year refresher relates to the decree's "regelmatige tijdstippen".** The agreement was made under the Welfare Act of 4 August 1996 (art. 2, § 2 of the 2026 agreement) and names no article of the decree. Whether ten years meets art. 50bis, § 3 is not said in any text. The decree's rule, and the employer's proof that knowledge stays current, apply beside it.
 - **How the agreement's experience rule relates to the decree's.** The agreement counts years "in de bouwsector"; the decree counts years of work "op een tijdelijke of mobiele bouwplaats".
 - **From which day the second ten years run**: the day the refresher was followed, or the day it was due. § 2 says only "Vervolgens moet elke 10 jaar".
@@ -101,7 +101,7 @@ This section is an AI reading of the saved texts, not legal validation. The proj
    - no such record, but a VCA certificate, experience or another art. 6 ground: 31 December 2035 when the worker entered the sector before 1 April 2026, or ten years after entry when later (§ 3). The date of entry is an optional field (accepted by the owner on 5 December 2026); without it the line reads *first refresher due: unknown, depends on when the worker entered the sector*;
    - a later refresher or a new VCA diploma, recorded as a new record: that day plus ten years. The text does not say from which day the next ten years run, and the line says that Flie counts from the day recorded.
 
-   The line is marked with its source: *PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; whether it is made generally binding is not recorded; AI reading, not legal advice*. It uses the 30-day window of the other dates: *refresher due within 30 days*, then *refresher due since …*. It is advice only and never a block. It is not an end date of the record: Flie does not say the training is valid until that day, or that it stops counting after it.
+   The line is marked with its source: *PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; whether it is made generally binding is not recorded; AI reading, not legal advice*. That was the wording at this reading; since the [update of 6 December 2026](#update-6-december-2026-the-agreements-are-generally-binding) the line names the royal decree of 3 September 2026 that makes the agreement generally binding. It uses the 30-day window of the other dates: *refresher due within 30 days*, then *refresher due since …*. It is advice only and never a block. It is not an end date of the record: Flie does not say the training is valid until that day, or that it stops counting after it.
 6. **No end date is derived for anyone else, and none from the decree.** For a record without a last day the page says *no fixed date in the royal decree; repeat regularly unless the employer can show knowledge stays current* (§ 3), never *valid for good*. A VCA certificate keeps the last day the company types from the certificate; no saved text gives its length.
 7. **Self-employed people and employers working on the site** are named in the note on the site page as covered by the decree (art. 50sexies). Flie holds no record for people outside the company's dossier and shows nothing about them as held or missing.
 8. **Recognised courses are not checked.** Flie cannot tell whether a course is on Constructiv's list or whether an organiser applies a quality assurance system (art. 50quater; agreement arts. 3 and 4). The record keeps the course name and issuer the company types. BeSaCC stays an example in the kind's label and is not presented as recognised by these texts.
@@ -130,3 +130,24 @@ Built locally with synthetic data, following the owner's rule [D-935cac80-74d5-4
 Status: a research note with one wording change, accepted by the project owner on 5 December 2026 (checklist item 103) and built locally the same day: the refresher's source line now says when the agreement binds, with the notice date not recorded. Nothing here has been validated by a specialist.
 
 The Act of 5 December 1968, recorded above as not saved, is now read ([legal sources](../legal-sources.md#collective-agreements-and-joint-committees-act-of-5-december-1968)). An agreement made in a joint committee binds, for its clauses on individual relations, every employer and worker within the committee's scope fifteen days after its notice in the Gazette, unless a written individual contract departs from it (arts. 25, 26 and 51, 5°); a royal decree making it generally binding ranks it above the individual contract (art. 51, 2°). Proposed: the refresher line's source note in point 5 would read *binds PC 124 employers from fifteen days after its notice in the Gazette (Act of 5 December 1968, art. 26); notice date not recorded; whether a royal decree made it generally binding is not recorded*, with the notice date taken from [BC30](../belgian-construction-plan.md#ticket-bc30) once it exists. The rule still covers only manual workers of PC 124 employers (royal decree of 4 March 1975, art. 1), recorded through [BC29](../belgian-construction-plan.md#ticket-bc29).
+
+### Update, 6 December 2026: the agreements are generally binding
+
+Status: a correction of the source line after three more texts were saved and read by AI, built locally the same day. Nothing here has been validated by a specialist. The refresher calculation of point 5 does not change.
+
+Three royal decrees are now saved and read ([legal sources](../legal-sources.md), [analysis of the texts saved on 5 December 2026](../legal-analysis-2026-12-05.md)). Each carries the agreement's text in its annex.
+
+- **Royal decree of 17 February 2023** (Gazette of 24 April 2023) makes the agreement of 12 May 2022 (174204/CO/124) generally binding.
+- **Royal decree of 21 February 2024** (Gazette of 6 March 2024) makes the agreement of 14 September 2023 (183496/CO/124) generally binding.
+- **Royal decree of 3 September 2026** (Gazette of 28 September 2026) makes the agreement of 19 March 2026 (199090/CO/124, in force on 1 April 2026) generally binding. Its annex confirms the reading above: a refresher every 10 years from the date on the attestation (art. 11/1, § 2); for those covered through art. 6, the first refresher by 31 December 2035 when they entered the sector before 1 April 2026, and within 10 years of entry when later (§ 3); a new VCA diploma counts (§ 4); at least 8 hours (art. 11/2).
+
+The scope is unchanged: blue-collar workers of PC 124 employers (art. 1 of each agreement).
+
+**What changed in Flie.** The refresher's source line now reads *PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the decree states no date of its own from which it applies; AI reading, not legal advice*, in English, Dutch and French. It replaces the wording of the [update of 5 December 2026](#update-5-december-2026-second-reading-whom-the-agreements-bind), which said the notice date and the binding decree were not recorded. The line stays advice and never blocks.
+
+**Not validated.**
+
+- None of the three decrees states its own date of effect.
+- Whether a generally binding agreement reaches workers outside PC 124.
+- Constructiv's list of recognised trainings.
+- How long a VCA certificate is valid.
