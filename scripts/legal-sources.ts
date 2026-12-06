@@ -2030,6 +2030,160 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'codex-text',
     sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
+  {
+    id: 'vat-royal-decree-3',
+    title:
+      'Royal decree no. 3 of 10 December 1969 on VAT deductions, full text with arts. 6, 9 and 10 (art. 6 as in force from 20 February 2026), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8aeb3334-8b47-40d9-9c7c-161e1bc1926b',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: 'e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb',
+  },
+  {
+    id: 'vat-code-art-48',
+    title: 'VAT Code, art. 48 (revision of deductions), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/c6328e66-dd56-4eb1-b365-eeb022566d3d',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '9f73b35ce63c112db32c7a9ed41539b3558272c31e731f1030cb32d10cb3fceb',
+  },
+  {
+    id: 'vat-code-art-49',
+    title: 'VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/41093c82-a933-4a88-a6d4-c9cc3d382691',
+    how: 'fetch',
+    ext: 'fisconet',
+    sha256: '8bbd7643e072a5e2108ca31f75c892e4ddd2247fae0f0e6d7bc1ca73f713e477',
+  },
+  {
+    id: 'pc124-agency-work-cao-2014-12-04',
+    title:
+      'PC 124 collective agreement of 4 December 2014 on the conditions and arrangements for agency work in construction (125614/CO/124), made binding by royal decree of 26 October 2015',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-012628.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '1b7a8aceaa9cf089e6fe5e2acecacc0efd98f660ee1262f62182c55148e27941',
+  },
+  {
+    id: 'pc124-training-employment-cao-2021-12-16',
+    title:
+      'PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2021-015187.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969',
+  },
+  {
+    id: 'brussels-lez-amendment-2026-09-17',
+    title:
+      'Brussels government decree of 17 September 2026 replacing the designations of Brussels Fiscality; arts. 29 and 30 amend arts. 1 and 7 of the LEZ decree of 25 January 2018',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/09/17/2026007333/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882',
+  },
+  {
+    id: 'antwerp-lez-price-regulation-2026-2027',
+    title:
+      'Antwerp low-emission zone price regulation 2026-2027, approved by the council on 15 December 2025 (2025_GR_01030)',
+    url: 'https://www.antwerpen.be/assets-proxy/7bfa7759-3801-4c4f-b473-23f49776a216',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c',
+  },
+  {
+    id: 'ghent-lez-price-regulation-2025-12-17',
+    title:
+      'Ghent low-emission zone price regulation, coordinated text as amended by the council on 17 December 2025, in force 1 January 2026',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/3a2d603f-f5ac-4a97-9162-cbce13511e18',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a',
+  },
+  {
+    id: 'limosa-rsz-instructions-introduction',
+    title: 'RSZ administrative instructions 2026/4, Limosa, general',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/introduction.html',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '6ddd16e1e6d6622fcc61a26aa2169d049c32a1f5bdb278e1ec2bfc6abe63f4c6',
+  },
+  {
+    id: 'limosa-rsz-instructions-declaration',
+    title: 'RSZ administrative instructions 2026/4, Limosa, the declaration',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/declaration.html',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '95888824695cf2f53e2ef1ea8bd986e9d99976d189d19d0f14c5fad89d13c63e',
+  },
+  {
+    id: 'limosa-rsz-instructions-belgian-client',
+    title: 'RSZ administrative instructions 2026/4, Limosa, obligations of the Belgian client',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/belgianuserobligations.html',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5e1cea596228cfe51a56cdc8a5759f00ac388fade61b5a1c565c6a8a9f997ceb',
+  },
+  {
+    id: 'limosa-rsz-instructions-exceptions',
+    title: 'RSZ administrative instructions 2026/4, Limosa, exceptions',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/exceptions.html',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '607ce0ef0bcf0cf67bdf30f3fe0d8d6261da949b18108027ad737e72209f5e7d',
+  },
+  {
+    id: 'limosa-rsvz-construction',
+    title: 'RSVZ page on the Limosa declaration for self-employed people in construction',
+    url: 'https://www.rsvz-inasti.fgov.be/nl/limosa-melding-bouwsector',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'f4d56557cfdb3cab5c0297d04207c05340a8df8e4c73d8a59814939ab7628baf',
+  },
+  {
+    id: 'rva-infoblad-t79-construction',
+    title:
+      'RVA information sheet T79 on temporary unemployment in construction, update of 16 June 2026',
+    url: 'https://www.onem.be/burgers/tijdelijke-werkloosheid/aan-welke-regeling-bent-u-onderworpen-als-u-tijdelijk-werkloos-wordt-in-de-bouwsector',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'a1109f126ff13c39475bf7d5389807f480bcf430130583a47fb5951aec9458d5',
+  },
+  {
+    id: 'rva-infoblad-e29-construction-bad-weather',
+    title:
+      'RVA information sheet E29 on temporary unemployment for bad weather in construction, update of 16 June 2026',
+    url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector---slecht-weer',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2',
+  },
+  {
+    id: 'rva-infoblad-e21-construction-economic',
+    title:
+      'RVA information sheet E21 on temporary unemployment for economic reasons in construction, update of 18 March 2025',
+    url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf',
+  },
+  {
+    id: 'rva-infoblad-t71-control-card',
+    title: 'RVA information sheet T71 on the electronic control card eC3.2, update of 1 July 2026',
+    url: 'https://www.onem.be/burgers/tijdelijke-werkloosheid/de-elektronische-controlekaart-ec3.2',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb',
+  },
+  {
+    id: 'rva-infoblad-e74-control-card-employer',
+    title:
+      'RVA information sheet E74 on the electronic control card eC3.2 for employers, update of 1 July 2026',
+    url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---de-elektronische-controlekaart-ec3.2',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
