@@ -76,6 +76,7 @@ export async function resetDatabase(): Promise<void> {
       'schedule_revisions',
       'calendar_entries',
       'working_time_arrangements',
+      'joint_committees',
       'absences',
       'payroll_mappings',
       'absence_request_changes',

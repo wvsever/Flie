@@ -36,6 +36,11 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
   },
+  // The joint committee per staff group, from a date (BC29, ADR 0050), linked from Settings.
+  {
+    path: 'settings/joint-committee',
+    loadComponent: () => import('./joint-committees').then((m) => m.JointCommittees),
+  },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.
   {

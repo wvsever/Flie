@@ -148,6 +148,8 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
+import * as jointCommittees from '../application/joint-committees';
+import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
   listSignatures,
@@ -1449,6 +1451,28 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The joint committee per staff group, from a date (BC29, ADR 0050). */
+function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
+  return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
+}
+
+const JOINT_COMMITTEE_HANDLERS = {
+  'jointCommittees.list': siteRead(
+    (c) => jointCommittees.listJointCommittees(jointCommitteeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'jointCommittees.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await jointCommittees.addJointCommittee(jointCommitteeDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'jointCommittee.remove': siteRead(
+    (c) => jointCommittees.removeJointCommittee(jointCommitteeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Vehicles and trips (E3, ADR 0021). */
 function vehicleDeps(c: Context): vehicles.VehicleDeps {
   return {
@@ -2365,6 +2389,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_PERMIT_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
 

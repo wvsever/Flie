@@ -1522,3 +1522,19 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC3, BC34.
 
 **Owning detail** — [ADR 0053](adr/0053-advice-before-a-payment.md)
+
+## D-6692a7ea-d837-4084-8454-11fe8ab6c14e
+
+**BC29's company setting is accepted by the agent; the per-engagement worker category stays with the owner**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 161](owner-decisions.md#4-older-designs-still-marked-proposed)).
+
+**Decision and reason** — [BC29](belgian-construction-plan.md#ticket-bc29) has two parts. The joint committee the social secretariat uses for manual workers and for other staff, each from a date, describes the company, names no person and blocks nothing, so the agent accepted and built it as the first slice: **Settings → Joint committee**, administrators only, with a helper that quotes the scope decrees and names no committee for other staff. Marking each engagement as manual or not records a new fact about a named worker, which point 3 of the rule and the precedent of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) keep for the owner; it is written as a proposed amendment and not built.
+
+**Conditions** — Advice only ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); Flie decides no committee and reads no RSZ data. The helper's wording is not yet reviewed by Fable ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6)).
+
+**Alternatives considered** — Leaving the whole ticket proposed, which would hold back a company setting that touches no personal data; building the per-engagement mark too, which the owner's rule does not let the agent accept alone.
+
+**Affected tickets** — BC29, and through it BC5, BC6, BC12, BC22 and ADR 0039's refresher.
+
+**Owning detail** — [ADR 0050](adr/0050-joint-committee-per-staff-group.md)

@@ -437,6 +437,66 @@ export const pagesFr: PageMessages = {
   'arrangements.periodRunning': 'Du {from} au {until}',
   'arrangements.source':
     'Loi sur le travail du 16 mars 1971, art. 19, 20 et 25bis, et arrêté royal n° 213, art. 7, tels que le projet les a lus ; non vérifié par un spécialiste.',
+  'committees.back': 'Paramètres',
+  'committees.title': 'Commission paritaire',
+  'committees.linkHint':
+    'la commission qu’utilise votre secrétariat social, par groupe de personnel',
+  'committees.intro':
+    'La commission paritaire qu’utilise votre secrétariat social pour les ouvriers et pour le reste du personnel, chacune à partir d’une date. Flie ne décide d’aucune commission, ne lit aucune donnée de l’ONSS et ne bloque rien ; aucun travailleur n’est nommé ici.',
+  'committees.todayTitle': 'En vigueur aujourd’hui',
+  'committees.todayNone':
+    '{group} : non renseigné. Votre secrétariat social connaît la commission qu’il utilise.',
+  'committees.todayCleared':
+    '{group} : aucune indiquée depuis le {from}. Votre secrétariat social connaît la commission qu’il utilise.',
+  'committees.todayValue': '{group} : commission paritaire {committee}, depuis le {from}',
+  'committees.notConstruction':
+    'Les notes construction de Flie sont écrites pour la commission paritaire 124 (construction) et peuvent ne pas s’appliquer à ces travailleurs.',
+  'committees.group.manual': 'Ouvriers',
+  'committees.group.other': 'Autre personnel',
+  'committees.listTitle': 'Valeurs enregistrées',
+  'committees.none': 'Rien d’enregistré.',
+  'committees.committeeShown': 'commission paritaire {committee}',
+  'committees.notStated': 'aucune indiquée',
+  'committees.since': 'À partir du {from}',
+  'committees.remove': 'Supprimer',
+  'committees.removeOne': 'Supprimer {name}, {from}',
+  'committees.addTitle': 'Enregistrer une valeur',
+  'committees.group': 'Groupe de personnel',
+  'committees.committee': 'Commission paritaire (facultatif)',
+  'committees.committeeHint':
+    'Le numéro qu’utilise votre secrétariat social, par exemple 124. Laissez vide pour indiquer qu’aucune n’est donnée à partir de cette date.',
+  'committees.from': 'À partir du',
+  'committees.add': 'Enregistrer',
+  'committees.added': '{name} enregistrée.',
+  'committees.removed': '{name} supprimée.',
+  'committees.dateTaken':
+    'Ce groupe de personnel a déjà une valeur à cette date. Supprimez-la d’abord pour la changer.',
+  'committees.numberFormat':
+    'Tapez le numéro comme l’écrit votre secrétariat social, par exemple 124 ou 149.01, ou laissez vide.',
+  'committees.helpTitle': 'Quelle commission ?',
+  'committees.helpIntro':
+    'Flie ne décide d’aucune commission. Votre secrétariat social connaît la commission qu’il utilise pour votre entreprise. Voici les articles de compétence et les règles de frontière tels que le projet les a lus.',
+  'committees.help.constructionTitle': 'Construction',
+  'committees.help.scope':
+    'Arrêté royal du 4 mars 1975, art. 1 : la commission de la construction est compétente pour les travailleurs qui effectuent principalement un travail manuel, et leurs employeurs, dans les métiers énumérés, entre autres terrassement, maçonnerie, toiture, menuiserie, peinture, carrelage, chauffage, sanitaire, échafaudage et démolition. Ses conventions collectives sont enregistrées sous le numéro 124 (par exemple 156421/CO/124) ; l’arrêté lui-même ne mentionne pas le numéro.',
+  'committees.help.office':
+    'Les employés ne relèvent pas de la commission de la construction (même article).',
+  'committees.help.electricians':
+    'Électriciens (arrêté royal du 13 mars 1985, art. 1, 1) : la sous-commission des électriciens exclut les entreprises qui relèvent de la commission de la construction. L’installation électrique dans les bâtiments n’est pas dans la liste de la construction ; la pose de conduites souterraines comme des câbles électriques l’est.',
+  'committees.help.metal':
+    'Menuiserie métallique (arrêté royal du 5 juillet 1978, art. 1, § 1, 1) : elle reste à la commission des constructions métalliques, sauf pour les entreprises qui placent plus de la moitié de leur production annuelle avec leur propre personnel, quand le placement prend plus de 35 % des heures de leurs travailleurs. Le texte ne nomme pas la commission dont relèvent ces entreprises.',
+  'committees.help.wood':
+    'Placement d’éléments en bois (arrêté royal du 18 mai 1973, art. 1, 3°) : les travailleurs qui placent des éléments de construction en bois issus du travail du bois reçoivent les conditions de travail de la commission de la construction.',
+  'committees.help.cleaning':
+    'Nettoyage (arrêté royal du 9 février 1971, art. 1) : la commission du nettoyage n’est pas compétente pour les travaux de construction.',
+  'committees.help.otherTitle': 'Autre personnel',
+  'committees.help.other':
+    'Flie ne nomme aucune commission pour le reste du personnel. L’arrêté royal du 4 novembre 1974 décrit une commission auxiliaire pour les employés qui ne relèvent d’aucune commission propre, et ne nomme pas la construction. Votre secrétariat social confirme la commission applicable.',
+  'committees.help.weatherTitle': 'Salaire en cas d’intempéries',
+  'committees.help.weather':
+    'L’arrêté royal du 16 décembre 1981, art. 1, vise les ouvriers des employeurs de la construction dont l’activité normale figure sur sa liste, entre autres terrassement, fondations, routes et pavage, maçonnerie, béton et égouts, démolition, asphalte, échafaudage, conduites souterraines, clôtures, rejointoiement et toiture. La peinture, le carrelage, la menuiserie et le sanitaire ou le chauffage n’y figurent pas. Flie ne compare pas cette liste à votre activité.',
+  'committees.source':
+    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',

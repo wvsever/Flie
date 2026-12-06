@@ -18,3 +18,4 @@
 | [EV-e30601db-be86-441d-8749-c28343d3425c](test-and-release-evidence-details.md#ev-e30601db-be86-441d-8749-c28343d3425c) | Site diary |
 | [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
+| [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](test-and-release-evidence-details.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |

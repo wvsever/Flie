@@ -34,6 +34,10 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
           <a routerLink="/settings/working-time">{{ i18n.t('arrangements.title') }}</a>
           <span class="muted"> · {{ i18n.t('arrangements.linkHint') }}</span>
         </p>
+        <p>
+          <a routerLink="/settings/joint-committee">{{ i18n.t('committees.title') }}</a>
+          <span class="muted"> · {{ i18n.t('committees.linkHint') }}</span>
+        </p>
       </header>
       <!-- Laptops: the short company settings on the left, the record periods beside them. -->
       <div class="col col-side">
