@@ -2215,7 +2215,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-economic-unemployment-conditions-royal-decree-1999',
     title:
-      'Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, consolidated',
+      'Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, temporary, expired on 1 June 2000 (history only)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012342/justel',
     how: 'fetch',
     ext: 'html',
@@ -2250,7 +2250,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'act-2025-12-18-various-tax',
     title:
-      'Act of 18 December 2025 containing various tax provisions (arts. 91, 96 and 97), consolidated',
+      'Act of 18 December 2025 containing various provisions (retention back to seven years: arts. 91, 92, 96, 97 and 101), as published',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2025/12/18/2025009647/justel',
     how: 'fetch',
     ext: 'html',
@@ -2277,7 +2277,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'gas-safety-royal-decree-1971',
     title:
-      'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated',
+      'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated to 16 July 2026: all articles shown repealed by a Flemish government decree of 29 May 2026 from 26 July 2026',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/06/28/1971062803/justel',
     how: 'fetch',
     ext: 'html',
@@ -2286,7 +2286,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'e-invoicing-royal-decree-2025-07-08',
     title:
-      'Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing',
+      'Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/07/08/2025005169/justel',
     how: 'fetch',
     ext: 'html',
@@ -2295,7 +2295,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-public-holidays-replacement-binding-2026-09-07',
     title:
-      'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028',
+      'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028 (annex with the dates not in the copy)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/09/07/2026202043/justel',
     how: 'fetch',
     ext: 'html',
@@ -2304,7 +2304,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'brussels-lez-decree-2018-consolidated-2026-11',
     title:
-      'Brussels government decree of 25 January 2018 on the low-emission zone, consolidated with changes up to 30 November 2026',
+      'Brussels government decree of 25 January 2018 on the low-emission zone, later copy, still consolidated to 9 July 2026 (lists the decree of 17 September 2026 without working it in)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel',
     how: 'fetch',
     ext: 'html',
@@ -2358,7 +2358,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2023-06-26-training-employment',
     title:
-      'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), made binding by royal decree of 12 August 2024',
+      'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), 2023 to 2024 except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011883.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2367,7 +2367,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2014-12-04-constructiv-information',
     title:
-      'PC 124 collective agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), made binding by royal decree of 2 July 2015',
+      'PC 124 collective agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), with the copy of the declaration of works on site (art. 4); binding royal decree of 2 July 2015 not in the copy',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-012630.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2385,7 +2385,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'chamber-doc-56-0743-009',
     title:
-      'Chamber document DOC 56 0743/009 of 10 July 2026, text adopted by the Justice committee',
+      'Chamber document DOC 56 0743/009 of 10 July 2026, the Book 7 bill as adopted in second reading by the Justice committee (parliamentary document, not law)',
     url: 'https://www.dekamer.be/FLWB/PDF/56/0743/56K0743009.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2394,7 +2394,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'dpa-dpia-list-2019',
     title:
-      'Data Protection Authority decision 01/2019 of 16 January 2019 with the list of processing that requires a DPIA',
+      'Data Protection Authority decision 01/2019 of 16 January 2019 with the list of processing that requires a DPIA (authority decision, binding for listed processing under GDPR art. 35(4))',
     url: 'https://www.dataprotectionauthority.be/publications/beslissing-nr.-01-2019-van-16-januari-2019.pdf',
     how: 'fetch',
     ext: 'pdf',
@@ -2403,7 +2403,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'rsz-client-report-about',
     title:
-      'RSZ page on the reporting duty of clients for posted workers and self-employed people (guidance, not law)',
+      'RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/about.htm',
     how: 'fetch',
     ext: 'html',
@@ -2421,7 +2421,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'vsi-reporting-desk',
     title:
-      'Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures (guidance, not law)',
+      'Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures, a general complaint form (web page, not law)',
     url: 'https://www.vlaanderen.be/departement-wewis-werk-sociale-economie/meldpunt-van-de-vlaamse-sociale-inspectie-voor-inbreuken-in-het-kader-van-werk-en-sociale-economie/meldpunt-voor-inbreuken-op-de-toepassing-of-uitvoering-van-vlaamse-maatregelen-in-het-kader-van-werk-sociale-economie',
     how: 'fetch',
     ext: 'html',
