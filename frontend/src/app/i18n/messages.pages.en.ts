@@ -2282,6 +2282,13 @@ export const pagesEn = {
   'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
   'coordination.save': 'Save',
   'coordination.saved': 'Saved.',
+  'coordination.person': 'Coordinator in Flie (optional)',
+  'coordination.person.none': 'Nobody linked',
+  'coordination.person.workers': 'Workers',
+  'coordination.person.members': 'Members',
+  'coordination.person.hint':
+    'Only when the coordinator is already a worker or member in Flie. The site’s supervisor sees the name, to know whom to contact. Erasing the person removes the link; the company stays.',
+  'coordination.person.contact': 'Coordinator to contact on site: {name}.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',

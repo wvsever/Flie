@@ -2529,6 +2529,9 @@ async function sitePermits(): Promise<number> {
  * days and a coordinator before the start. The Ghent flats, from 500 m², have a notice and a
  * coordinator recorded, so both read as done. Leuven records the crew and duration but not the
  * risk activities, so its prior notice reads unknown. Invented references only; nothing is sent.
+ * Mechelen, with its roofer and electrician, has the administrator recorded as its coordinator
+ * by a link to his member record (ADR 0046 amendment of 6 December 2026), so its supervisor
+ * sees whom to contact.
  */
 async function siteCoordination(): Promise<string[]> {
   const sites: [SiteKey, Record<string, unknown>][] = [
@@ -2562,6 +2565,14 @@ async function siteCoordination(): Promise<string[]> {
       },
     ],
     ['leuven', { workingDays: 12, peakWorkers: 3, contractors: 1 }],
+    [
+      'mechelen',
+      {
+        contractors: 3,
+        coordinatorAppointedOn: addDays(thisMonday, -30),
+        coordinatorMemberId: userOf('admin'),
+      },
+    ],
   ];
   const states: string[] = [];
   for (const [site, facts] of sites) {
@@ -3346,8 +3357,8 @@ async function main(): Promise<void> {
         papers.papers === 3 && papers.after > 0,
       ],
       [
-        'prior notice and coordination facts at three sites: advice due, done, and unknown',
-        coordinated.join() === 'bruges:1,ghent:1,leuven:1',
+        'prior notice and coordination facts at four sites: advice due, done, unknown, and a linked coordinator',
+        coordinated.join() === 'bruges:1,ghent:1,leuven:1,mechelen:1',
       ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

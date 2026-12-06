@@ -235,6 +235,20 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // A former worker deleted next takes a site coordinator's link to them along (BC23); the
+  // company and the dates stay.
+  {
+    sql: `UPDATE site_coordination SET coordinator_worker_id = NULL, version = version + 1
+     WHERE coordinator_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'workers',
     sql: `DELETE FROM workers WHERE id IN (
@@ -244,6 +258,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -586,6 +601,22 @@ export class D1RetentionStore implements RetentionStore {
            LIMIT ?3)`,
       )
       .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
+  }
+
+  async clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `UPDATE site_coordination SET coordinator_worker_id = NULL, coordinator_user_id = NULL,
+           version = version + 1, updated_at = ?3
+         WHERE worksite_id IN (
+           SELECT c.worksite_id FROM site_coordination c JOIN worksites s ON s.id = c.worksite_id
+           WHERE s.state = 'archived' AND s.updated_at < ?1
+             AND (c.coordinator_worker_id IS NOT NULL OR c.coordinator_user_id IS NOT NULL)
+           LIMIT ?2)`,
+      )
+      .bind(beforeIso, limit, now)
       .run();
     return changes(result);
   }

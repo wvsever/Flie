@@ -38,6 +38,10 @@ export interface SiteCoordination {
   readonly noticeReference: string | null;
   readonly coordinatorAppointedOn: string | null;
   readonly coordinatorCompany: string | null;
+  /** The coordinator as a worker or member in Flie; null for a supervisor, who reads the name. */
+  readonly coordinatorWorkerId: string | null;
+  readonly coordinatorMemberId: string | null;
+  readonly coordinatorName: string | null;
   readonly version: number;
 }
 

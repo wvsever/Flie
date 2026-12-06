@@ -4,6 +4,11 @@
  * none. The advice (whether a prior notice and a coordinator appear to be needed, by when, and
  * who appoints) is worked out in the browser; the server keeps the facts, their scope, their
  * version and their audit, and decides nothing from them.
+ *
+ * The coordinator may also be linked to a person already in Flie (ADR 0046 amendment of
+ * 6 December 2026): administrators set it, the server checks that the worker or member record
+ * exists and is not erased, and a supervisor of the site reads only the person's display name,
+ * to know whom to contact on site, never the record identifier.
  */
 import {
   EMPTY_FACTS,
@@ -20,7 +25,12 @@ import { getWorksite, type SiteDeps } from './sites';
 export interface SiteCoordinationStore {
   /** The stored facts, or null when none were ever saved. */
   get(worksiteId: string): Promise<SiteCoordination | null>;
-  /** Creates (expected version 0) or updates; false when the stored version no longer matches. */
+  /** Whether a worker or member record exists and is not erased, so a coordinator may name it. */
+  linkable(kind: 'worker' | 'member', id: string): Promise<boolean>;
+  /**
+   * Creates (expected version 0) or updates; false when the stored version no longer matches or
+   * the linked person was erased meanwhile.
+   */
   save(
     actorId: string,
     worksiteId: string,
@@ -40,7 +50,14 @@ const asBody = (raw: unknown): Body =>
   typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
 
 async function stored(deps: SiteCoordinationDeps, worksiteId: string): Promise<SiteCoordination> {
-  return (await deps.coordination.get(worksiteId)) ?? { worksiteId, ...EMPTY_FACTS, version: 0 };
+  return (
+    (await deps.coordination.get(worksiteId)) ?? {
+      worksiteId,
+      ...EMPTY_FACTS,
+      coordinatorName: null,
+      version: 0,
+    }
+  );
 }
 
 /**
@@ -57,7 +74,13 @@ export async function readSiteCoordination(
   if (!UUID.test(worksiteId)) return fail({ kind: 'not-found' });
   const site = await getWorksite(deps, actor, worksiteId);
   if (!site.ok) return site;
-  return ok(await stored(deps, site.value.id));
+  const facts = await stored(deps, site.value.id);
+  // A supervisor needs whom to contact, not which record: the name only.
+  return ok(
+    hasPermission(actor.role, 'sites:manage')
+      ? facts
+      : { ...facts, coordinatorWorkerId: null, coordinatorMemberId: null },
+  );
 }
 
 /**
@@ -84,9 +107,16 @@ export async function saveSiteCoordination(
   // A replay of the same save answers with what is stored, whatever version it carried.
   if (current.version > 0 && sameFacts(current, read.facts)) return ok(current);
   if (site.state !== 'active') return fail({ kind: 'conflict', reason: 'site-archived' });
+  // A new link must name a record that exists and is not erased; an unchanged one is kept as is.
+  for (const [kind, field, id, was] of [
+    ['worker', 'coordinatorWorkerId', read.facts.coordinatorWorkerId, current.coordinatorWorkerId],
+    ['member', 'coordinatorMemberId', read.facts.coordinatorMemberId, current.coordinatorMemberId],
+  ] as const)
+    if (id !== null && id !== was && !(await deps.coordination.linkable(kind, id)))
+      return fail({ kind: 'invalid', field, reason: 'unknown-person' });
   if (
     !(await deps.coordination.save(actor.userId, worksiteId, read.facts, version, deps.clock.now()))
   )
     return fail({ kind: 'conflict', reason: 'stale-version' });
-  return ok({ worksiteId, ...read.facts, version: version + 1 });
+  return ok(await stored(deps, worksiteId));
 }

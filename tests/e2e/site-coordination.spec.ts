@@ -35,6 +35,8 @@ test.afterAll(async ({ browser }) => {
         noticeReference: null,
         coordinatorAppointedOn: null,
         coordinatorCompany: null,
+        coordinatorWorkerId: null,
+        coordinatorMemberId: null,
       }),
     });
   }, HARBOUR);
@@ -70,10 +72,16 @@ test('the office records the facts, sees the notice days and the coordinator, an
   await card.getByLabel('Notice reference').fill('SYNTH-NOTICE-E2E');
   await card.getByLabel('Coordinator appointed on').fill('2027-01-12');
   await card.getByLabel('Coordinator’s company').fill('Example Safety Coordination (demo)');
+  // ADR 0046 amendment of 6 December 2026: optionally, a person already in Flie.
+  await card
+    .getByLabel('Coordinator in Flie (optional)')
+    .selectOption({ label: 'Kim Roofer (demo, no login)' });
   await card.getByRole('button', { name: 'Save' }).click();
   await expect(card).toContainText('reference SYNTH-NOTICE-E2E');
   await expect(card).toContainText('Example Safety Coordination (demo)');
   await expect(card).not.toContainText('appears to be needed');
+  await expect(card).toContainText('Coordinator to contact on site: Kim Roofer (demo, no login).');
+  await expectNoAxeViolations(page);
 });
 
 test('the supervisor reads the facts and the advice without a form; a worker sees nothing', async ({
@@ -85,6 +93,7 @@ test('the supervisor reads the facts and the advice without a form; a worker see
   const card = page.getByRole('region', { name: 'Prior notice and safety coordination' });
   await expect(card).toContainText('Expected working days');
   await expect(card).toContainText('reference SYNTH-NOTICE-E2E');
+  await expect(card).toContainText('Coordinator to contact on site: Kim Roofer (demo, no login).');
   await expect(card.getByRole('button', { name: 'Save' })).toHaveCount(0);
 
   const context = await browser.newContext();

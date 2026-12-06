@@ -2687,6 +2687,7 @@ export default {
         invitations: kept.invitations,
         projectLinks: kept.projectLinks,
         snagLinks: kept.snagLinks,
+        coordinatorLinks: kept.coordinatorLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,
