@@ -334,7 +334,9 @@ describe('CalendarPage', () => {
       '2028-12-29',
     ]);
     expect(fromAgreement[0]?.origin).toContain('Collective agreement of 2 July 2026');
-    expect(fromAgreement[0]?.origin).toContain('binds 15 days after its Gazette notice');
+    expect(fromAgreement[0]?.origin).toContain(
+      'Gazette notice of 17 August 2026, binding 15 days later',
+    );
   });
 
   it('offers the binding PC 124 days of 2027 beside the default suggestion', async () => {

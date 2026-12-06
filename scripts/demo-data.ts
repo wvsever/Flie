@@ -1816,8 +1816,9 @@ async function payrollMappings(): Promise<number> {
 
 /**
  * Declarations of works for the obligations card (BC1): covered cleaning at the school, which
- * CIaO requires; covered construction at one of the two flats sites, which stays unknown until
- * the installation sets its CIaO start date; and a small house renovation below the threshold.
+ * CIaO requires; covered construction at one of the two flats sites, which needs CIAW until
+ * 31 December 2026 and CIaO from 1 January 2027, the law's date whatever the installation set;
+ * and a small house renovation below the threshold.
  * The other flats site has none, so that project shows an unknown. Synthetic references only.
  */
 async function declarations(): Promise<Map<SiteKey, { id: string; version: number }>> {
