@@ -173,7 +173,7 @@ test('an administrator reads the next step for a posted worker without a Limosa 
     'Ask for this person’s Limosa receipt, the L-1 document, before the first day',
   );
   await expect(items.filter({ hasText: 'Ana (synthetic)' })).toContainText(
-    'First check that this person really is posted to Belgium and stays insured abroad',
+    'First check that this person really is posted to Belgium; if so',
   );
   await expect(section.getByRole('link', { name: 'Open the dossier' })).toHaveCount(2);
   await expect(section.locator('.notes li')).toHaveCount(3);

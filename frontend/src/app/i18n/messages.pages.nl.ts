@@ -1237,9 +1237,9 @@ export const pagesNl: PageMessages = {
   'absenceReview.conflicts':
     'Overlapt met geplande shifts. Goedkeuren verwijdert ze uit de planning; wil je ze houden, verplaats ze dan eerst in de planning:',
   'absenceReview.partTimeHint':
-    'Voor een deeltijdse werknemer verwacht de sociale inspectie dat een afwijking van het werkrooster in het afwijkingsdocument staat, telkens door de werknemer ondertekend. Flie levert dat document niet.',
+    'Voor een deeltijdse werknemer verwacht de sociale inspectie dat een afwijking van het werkrooster in het afwijkingsdocument staat, telkens door de werknemer ondertekend, of in een evenwaardig registratiesysteem (SIOD-checklist; het wetsartikel is niet gelezen). Flie levert dat document niet.',
   'absenceReview.constructionCatchUp':
-    'Inhaalrust bouw (arbeider PC 124: rust op grond van koninklijk besluit nr. 213 of een sectorale arbeidsduurovereenkomst). Laat dit uit voor rust op grond van de Arbeidswet of de Feestdagenwet. Het payrollbestand noemt de soort.',
+    'Inhaalrust bouw (PC 124: rust op grond van koninklijk besluit nr. 213 of een cao van PC 124 over arbeidsduurvermindering). Laat dit uit voor rust op grond van de Arbeidswet of de Feestdagenwet, of van een andere regeling van arbeidsduurvermindering. Het payrollbestand noemt de soort.',
   'absenceReview.published':
     'Een shift die uit het ontwerp verwijderd is, staat nog in de gepubliceerde planning. Publiceer na het goedkeuren zodat de werknemer ziet dat ze weg is.',
   'absenceReview.refuseReason': 'Reden van weigering (optioneel)',
@@ -2278,9 +2278,9 @@ export const pagesNl: PageMessages = {
   'ready.code.limosa-missing':
     'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, het L-1-document, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon: in het portaal van de sociale zekerheid, onder Limosa, de melding die de RSZ-instructies „ontbreken van formulier L-1” noemen.',
   'ready.code.limosa-own':
-    'ingevuld als gedetacheerd naar België met je bedrijf als werkgever, zonder geldige Limosa-melding. Limosa is voor werknemers die in het buitenland verzekerd blijven. Controleer eerst of deze persoon echt naar België gedetacheerd is en in het buitenland verzekerd blijft; is dat zo, doe dan de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
+    'ingevuld als gedetacheerd naar België met je bedrijf als werkgever, zonder geldige Limosa-melding. Volgens de RSZ gaat Limosa in principe over werknemers die niet aan de Belgische sociale zekerheid zijn onderworpen; de wet dekt wie gewoonlijk in een ander land werkt of er werd aangeworven. Controleer eerst of deze persoon echt naar België gedetacheerd is; is dat zo, doe dan de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
   'ready.limosa.today':
-    'Het werk staat vandaag gepland: is het al begonnen zonder ontvangstbewijs, doe de melding dan zonder uitstel.',
+    'De melding moest gebeuren vóór het werk begon. Is het werk al begonnen zonder ontvangstbewijs, doe ze dan meteen.',
   'ready.limosa.notes': 'Over Limosa:',
   'ready.limosa.employee':
     'Voor een werknemer geldt dit ook voor werknemers van onderaannemers verder in de keten. Jouw melding vervangt de melding van de werkgever niet.',
@@ -2379,13 +2379,13 @@ export const pagesNl: PageMessages = {
   'sitePermits.signalling.flanders-brussels-until':
     'Vlaanderen en Brussel, tot 31 mei 2027: wie de werken uitvoert, signaleert ze. Voorrangs-, verbods-, gebods- en parkeerborden en tijdelijke markeringen vragen een toelating van de burgemeester of zijn gemachtigde, of voor een autosnelweg van de minister of zijn gemachtigde. Bewaar ze bij de werken en toon ze op elk verzoek van de bevoegde overheid, en haal de borden weg als de werken klaar zijn (Wegcode van 1 december 1975, art. 78; ministerieel besluit van 7 mei 1999, art. 1.2.1).',
   'sitePermits.signalling.flanders-from':
-    'Vlaanderen, vanaf 1 juni 2027: wie de werken uitvoert, signaleert ze. Voorrangs-, verbods-, gebods- en parkeerborden en tijdelijke markeringen vragen een toelating van de burgemeester of zijn gemachtigde, of voor een autosnelweg van de Vlaamse minister of zijn gemachtigde. De toelating bepaalt welke verkeerstekens gebruikt worden; haal ze weg zodra de werken beëindigd zijn (Vlaams verkeersreglement van 19 juli 2024, art. 55).',
+    'Vlaanderen, vanaf 1 juni 2027: wie de werken uitvoert, signaleert ze. Voorrangs-, verbods-, gebods- en parkeerborden en tijdelijke markeringen vragen een toelating van de burgemeester of zijn gemachtigde, of voor een autosnelweg van de Vlaamse minister of zijn gemachtigde. De toelating bepaalt welke verkeerstekens gebruikt worden; haal ze weg zodra de werken beëindigd zijn (Vlaams verkeersreglement van 19 juli 2024, art. 55). De regel van het ministerieel besluit van 1999 om de toelating op het werk te bewaren en op verzoek te tonen, staat in de gelezen versies niet als opgeheven voor Vlaanderen; blijf dat doen.',
   'sitePermits.signalling.brussels-from':
-    'Brussel, vanaf 1 juni 2027: regel niet vastgelegd. De Brusselse code die de Wegcode van 1975 vervangt, heeft in de gelezen versie geen artikel over de signalisatie van werken.',
+    'Brussel, vanaf 1 juni 2027: regel niet vastgelegd. De Brusselse code die de Wegcode van 1975 vervangt, heeft in de gelezen versie geen artikel over de signalisatie van werken. De regel van het ministerieel besluit van 1999 om de toelating op het werk te bewaren en op verzoek te tonen, staat in de gelezen versies niet als opgeheven voor Brussel; blijf dat doen.',
   'sitePermits.signalling.wallonia':
-    'Wallonië: toon de toelating op elk verzoek van de bevoegde overheid, en controleer de signalisatie elke dag en na weer dat ze kan verstoren, zoals storm of sneeuw (besluit van de Waalse regering van 16 december 2020).',
+    'Wallonië: toon de toelating op elk verzoek van de bevoegde overheid, en controleer de signalisatie elke dag en na weer dat ze kan verstoren, zoals storm of sneeuw (besluit van de Waalse regering van 16 december 2020, art. 2 en 4).',
   'sitePermits.signalling.wallonia-from':
-    'Wallonië, vanaf 1 juni 2027: de nieuwe wegcode zegt ook dat de toelating getoond wordt op elk verzoek van een bevoegd persoon (besluit van de Waalse regering van 17 juli 2025, art. 4, § 4).',
+    'Wallonië, vanaf 1 juni 2027: het besluit van 2020 staat in de gelezen versies niet als opgeheven; de regels over tonen op verzoek en dagelijkse controle blijven gelden.',
   'sitePermits.signalling.about':
     'Een AI-lezing van de gewestelijke teksten, geen juridisch advies. Dit gegeven is niet de toelating zelf.',
   'crewPermits.title': 'Vergunningen voor deze werf',

@@ -1219,9 +1219,9 @@ export const pagesEn = {
   'absenceReview.conflicts':
     'Overlaps planned shifts. Approving removes them from the plan; to keep them, move them on the plan first:',
   'absenceReview.partTimeHint':
-    'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time. Flie does not provide that document.',
+    'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time, or in an equivalent time-registration system (SIOD checklist; the legal article was not read). Flie does not provide that document.',
   'absenceReview.constructionCatchUp':
-    'Construction catch-up rest (PC 124 manual worker: rest under royal decree no. 213 or a sector working-time agreement). Leave it off for rest under the Labour Act or the Public Holidays Act. The payroll file names the kind.',
+    'Construction catch-up rest (PC 124: rest under royal decree no. 213 or a PC 124 collective agreement on working-time reduction). Leave it off for rest under the Labour Act or the Public Holidays Act, or under another working-time-reduction scheme. The payroll file names the kind.',
   'absenceReview.published':
     'A shift removed from the draft is still in the published plan. Publish after approving so the worker sees it gone.',
   'absenceReview.refuseReason': 'Reason for refusing (optional)',
@@ -2248,9 +2248,9 @@ export const pagesEn = {
   'ready.code.limosa-missing':
     'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt, the L-1 document, before the first day, and record its reference in the dossier. If none is shown before work starts, your company reports this person’s identity data itself: in the social security portal, under Limosa, the report the RSZ instructions name “ontbreken van formulier L-1” (missing L-1 form).',
   'ready.code.limosa-own':
-    'recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. Limosa is for workers who stay insured abroad. First check that this person really is posted to Belgium and stays insured abroad; if so, make the Limosa declaration before the work starts, and record its reference in the dossier.',
+    'recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. According to the RSZ, Limosa in principle concerns workers not subject to Belgian social security; the Act covers a person who usually works in, or was recruited in, another country. First check that this person really is posted to Belgium; if so, make the Limosa declaration before the work starts, and record its reference in the dossier.',
   'ready.limosa.today':
-    'The work is planned today: if it has already started without a receipt, make the report without delay.',
+    'The report was due before the work began. If work has already started without a receipt, make it at once.',
   'ready.limosa.notes': 'About Limosa:',
   'ready.limosa.employee':
     'For an employee, this also covers workers of subcontractors further down. Your report does not replace the employer’s declaration.',
@@ -2347,13 +2347,13 @@ export const pagesEn = {
   'sitePermits.signalling.flanders-brussels-until':
     'Flanders and Brussels, until 31 May 2027: whoever carries out the works signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation from the mayor or a delegate, or for a motorway from the minister or a delegate. Keep it at the works and show it on every request of the competent authority, and remove the signs when the works end (Road Code of 1 December 1975, art. 78; ministerial decree of 7 May 1999, art. 1.2.1).',
   'sitePermits.signalling.flanders-from':
-    'Flanders, from 1 June 2027: whoever carries out the works signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation from the mayor or the mayor’s delegate, or for a motorway from the Flemish minister or a delegate. The authorisation lists the signs to be used; remove them as soon as the works end (Flemish traffic regulation of 19 July 2024, art. 55).',
+    'Flanders, from 1 June 2027: whoever carries out the works signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation from the mayor or the mayor’s delegate, or for a motorway from the Flemish minister or a delegate. The authorisation lists the signs to be used; remove them as soon as the works end (Flemish traffic regulation of 19 July 2024, art. 55). The 1999 ministerial decree’s rule to keep the authorisation at the works and show it on request is not recorded as repealed for Flanders in the copies read; keep doing so.',
   'sitePermits.signalling.brussels-from':
-    'Brussels, from 1 June 2027: rule not recorded. The Brussels code that replaces the 1975 Road Code has no article on works signalling in the copy read.',
+    'Brussels, from 1 June 2027: rule not recorded. The Brussels code that replaces the 1975 Road Code has no article on works signalling in the copy read. The 1999 ministerial decree’s rule to keep the authorisation at the works and show it on request is not recorded as repealed for Brussels in the copies read; keep doing so.',
   'sitePermits.signalling.wallonia':
-    'Wallonia: show the authorisation on every request of the competent authority, and check the signalling every day and after weather that can disturb it, such as a storm or snow (Walloon government decree of 16 December 2020).',
+    'Wallonia: show the authorisation on every request of the competent authority, and check the signalling every day and after weather that can disturb it, such as a storm or snow (Walloon government decree of 16 December 2020, arts. 2 and 4).',
   'sitePermits.signalling.wallonia-from':
-    'Wallonia, from 1 June 2027: the new road code also says the authorisation is shown on every request of a competent person (Walloon government decree of 17 July 2025, art. 4, § 4).',
+    'Wallonia, from 1 June 2027: the 2020 decree is not recorded as repealed in the copies read; its show-on-request and daily-check rules continue.',
   'sitePermits.signalling.about':
     'An AI reading of the regional texts, not legal advice. This record is not the authorisation itself.',
   'crewPermits.title': 'Permits for this site',

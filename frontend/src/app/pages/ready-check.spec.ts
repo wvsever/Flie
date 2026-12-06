@@ -138,7 +138,7 @@ describe('ReadyCheckSection', () => {
     await open();
     answer(TOMORROW, [a1]);
     await settle(fixture);
-    expect(text()).not.toContain('make the report without delay');
+    expect(text()).not.toContain('make it at once');
     (fixture.nativeElement as HTMLElement)
       .querySelector<HTMLButtonElement>('.days button')
       ?.click();
@@ -146,7 +146,7 @@ describe('ReadyCheckSection', () => {
     answer(TODAY, [a1]);
     await settle(fixture);
     expect(text()).toContain(
-      'The work is planned today: if it has already started without a receipt, make the report without delay.',
+      'The report was due before the work began. If work has already started without a receipt, make it at once.',
     );
     http.verify();
   });
@@ -266,7 +266,7 @@ describe('ReadyCheckSection', () => {
       item.textContent.replace(/\s+/g, ' ').trim(),
     );
     expect(items).toEqual([
-      'Not decided Piotr (synthetic): recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. Limosa is for workers who stay insured abroad. First check that this person really is posted to Belgium and stays insured abroad; if so, make the Limosa declaration before the work starts, and record its reference in the dossier. Open the dossier',
+      'Not decided Piotr (synthetic): recorded as posted to Belgium with your company as employer, with no current Limosa declaration recorded. According to the RSZ, Limosa in principle concerns workers not subject to Belgian social security; the Act covers a person who usually works in, or was recruited in, another country. First check that this person really is posted to Belgium; if so, make the Limosa declaration before the work starts, and record its reference in the dossier. Open the dossier',
       'Not decided Piotr (synthetic): posted to Belgium, with no current A1 certificate recorded. Ask your adviser whether one applies, and record the reference in the dossier. Open the dossier',
     ]);
     // Only the exemptions note: the others concern another employer's worker.

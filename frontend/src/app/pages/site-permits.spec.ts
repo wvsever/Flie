@@ -84,7 +84,9 @@ describe('SitePermits', () => {
     expect(text()).toContain('Flemish traffic regulation of 19 July 2024, art. 55');
     expect(text()).not.toContain('Wallonia');
     expect(text()).toContain('This record is not the authorisation itself.');
-    expect(text()).not.toContain('Keep it at the works');
+    // The 1999 keep-and-show rule is not recorded as repealed for Flanders (Fable review).
+    expect(text()).toContain('keep doing so');
+    expect(text()).not.toContain('Road Code of 1 December 1975');
   });
 
   it('shows no signalling note on another kind', async () => {

@@ -116,7 +116,7 @@ describe('AbsenceReview', () => {
     const items = [...root.querySelectorAll('li.request')];
     expect(items[0]?.textContent).not.toContain('deviation document');
     expect(items[1]?.textContent).toContain(
-      'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time. Flie does not provide that document.',
+      'For a part-time worker, the social inspection expects a deviation from the work schedule to be in the deviation document, signed by the worker each time, or in an equivalent time-registration system (SIOD checklist; the legal article was not read). Flie does not provide that document.',
     );
   });
 
@@ -131,7 +131,9 @@ describe('AbsenceReview', () => {
     const boxes = root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]');
     // Only the compensatory-rest request offers the choice.
     expect(boxes).toHaveLength(1);
-    expect(root.textContent).toContain('Construction catch-up rest (PC 124 manual worker');
+    expect(root.textContent).toContain(
+      'Construction catch-up rest (PC 124: rest under royal decree no. 213',
+    );
     boxes[0]?.click();
     await settle(fixture);
     button('Approve the request of Kim Worker')?.click();
