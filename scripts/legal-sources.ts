@@ -3103,6 +3103,69 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006',
   },
+  {
+    id: 'eu-regulation-582-2011',
+    title:
+      'Regulation (EU) No 582/2011 implementing Regulation (EC) No 595/2009 on emissions from heavy-duty vehicles (Euro VI), consolidated Dutch text of 12 March 2026',
+    url: 'https://publications.europa.eu/resource/cellar/75db73b0-5393-11f1-b3e2-01aa75ed71a1.0017.02/DOC_1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22',
+  },
+  {
+    id: 'eu-regulation-2020-683',
+    title:
+      'Regulation (EU) 2020/683 on administrative requirements for type approval of motor vehicles, consolidated Dutch text of 29 November 2026',
+    url: 'https://publications.europa.eu/resource/cellar/937b8ef9-eda9-11f1-a9c0-01aa75ed71a1.0013.02/DOC_1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989',
+  },
+  {
+    id: 'pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps',
+    title:
+      'PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2013-009510.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20',
+  },
+  {
+    id: 'pc124-cao-2026-02-05-special-frost-allowance',
+    title:
+      'PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002575.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b',
+  },
+  {
+    id: 'pc124-cao-2026-02-05-supplementary-unemployment-allowances',
+    title:
+      'PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002581.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f',
+  },
+  {
+    id: 'flemish-gipod-klip-amendment-decree-2026-01-30',
+    title:
+      'Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/01/30/2026000794/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5552fed53410a808e89089c57c401910619f228e3342ab6fab2513f56f9388f3',
+  },
+  {
+    id: 'walloon-gas-distribution-technical-regulation-2007',
+    title:
+      'Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access to them (R.T.GAZ), Wallex text (French)',
+    url: 'https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202552',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
