@@ -1380,3 +1380,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Alternatives considered** — Refusing on the server what a choice hides; rejected because a phone that queued work while the choice was on would lose it. Reading the company choices on the phone; rejected because workers are refused them, so the flags come with the worker's own day.
 
 **Affected tickets** — BC14, E2, BC19, E3, F1, BC20, BC16, BC8 and any later ticket that adds a card to a worker's Today.
+
+## D-d3b6d2dc-7048-4b82-8e42-d690892dc5eb
+
+**Every legal source records an authority class and an acquisition status**
+
+**Status** — Proposed by the project owner on 6 December 2026 and built the same day in `scripts/legal-sources.ts` and [legal sources](legal-sources.md#authority-and-status).
+
+**Decision and reason** — A source was either found or missing, so agents kept searching for texts that do not exist yet, and nothing recorded how much legal weight a saved document carries. Each source now records an **authority** (LEGISLATION, CAO, TECHNICAL_SPEC, INSTRUCTION, FORM, SECONDARY, CASE_LAW or PARLIAMENTARY) and a **status** (VERIFIED, SECONDARY_SOURCE, RELATED_DOCUMENT_FOUND, PENDING_PUBLICATION, NOT_PUBLICLY_AVAILABLE, EXISTENCE_UNCONFIRMED, FUTURE_EFFECTIVE or SUPERSEDED), with optional `effectiveFrom`, `effectiveTo`, `pendingEvent` and `recheckAfter`. A status with a copy needs its hash; one without a copy may not have one. `list` keeps PENDING_PUBLICATION and EXISTENCE_UNCONFIRMED sources out of the texts to get until their recheck day, and `verify` checks the fields, the local copies and that the tables on the legal-sources page show the same authority and status. The owner's proposal named six classes; CASE_LAW and PARLIAMENTARY were added because two Constitutional Court rulings and four Chamber documents are saved and fit none of them. A CAO's registration, entry into force and binding royal decree stay separate sources: the binding decree is LEGISLATION.
+
+**Alternatives considered** — Keeping status only in the page's prose; rejected because nothing could check it or keep searches from repeating. Treating every unsaved text as missing; rejected because "pending" and "does not exist" need different follow-up.
+
+**Later** — Monitoring the Official Gazette, the CAO register, Codex Vlaanderen, Wallex, RSVZ and the regional road rules for new or pending items is not built.
+
+**Affected tickets** — Any ticket that adds or reads a legal source.

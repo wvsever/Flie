@@ -9,10 +9,15 @@
  * by a person in a browser and then added with `add`.
  *
  * Usage:
- *   node scripts/legal-sources.ts list             what to get and from where
+ *   node scripts/legal-sources.ts list             what to get and from where; texts awaiting
+ *                                                  publication or evidence only once their recheck day has come
  *   node scripts/legal-sources.ts fetch [id...]    download the sources a script may fetch (all, or those named)
  *   node scripts/legal-sources.ts add <id> <file>  copy a file saved in a browser
- *   node scripts/legal-sources.ts verify           compare local copies with recorded hashes
+ *   node scripts/legal-sources.ts verify           check each source's authority, status and dates, the
+ *                                                  tables in docs/legal-sources.md, and local copies against hashes
+ *
+ * Each source records what the document is (`authority`) and what the project knows about it
+ * (`status`); see "Authority and status" in docs/legal-sources.md.
  */
 import { createHash } from 'node:crypto';
 import {
@@ -26,13 +31,92 @@ import {
 import { extname, join } from 'node:path';
 import { repoRoot } from './lib.ts';
 
+/**
+ * What a document is, and so how much legal weight it carries.
+ *
+ * - `LEGISLATION`: acts, decrees, ordinances, royal, government and ministerial decrees,
+ *   EU regulations, and municipal regulations and taxes.
+ * - `CAO`: a registered collective labour agreement, or the Gazette notice of its deposit.
+ *   The royal decree that makes one binding is `LEGISLATION`, recorded as its own source.
+ * - `TECHNICAL_SPEC`: standards and specifications, such as Synergrid, NBN and IMKL, and a
+ *   network operator's connection rules.
+ * - `INSTRUCTION`: guidance from an administration (RSZ, RSVZ, FOD WASO, FOD Financiën,
+ *   Vlaanderen), including circulars and authority decisions.
+ * - `FORM`: an official form template, such as Fedris or Mijn VerbouwPremie certificates.
+ * - `SECONDARY`: a copy or summary published by a third party, such as a union's barema.
+ * - `CASE_LAW`: a court ruling.
+ * - `PARLIAMENTARY`: a parliamentary document, such as a bill or a committee report.
+ */
+const AUTHORITIES = [
+  'LEGISLATION',
+  'CAO',
+  'TECHNICAL_SPEC',
+  'INSTRUCTION',
+  'FORM',
+  'SECONDARY',
+  'CASE_LAW',
+  'PARLIAMENTARY',
+] as const;
+type Authority = (typeof AUTHORITIES)[number];
+
+/**
+ * What the project knows about the document.
+ *
+ * With a saved copy (`sha256` required):
+ * - `VERIFIED`: the exact authoritative text is saved.
+ * - `SECONDARY_SOURCE`: saved from a reliable non-official publisher.
+ * - `RELATED_DOCUMENT_FOUND`: a related text is saved; the exact target is not confirmed.
+ * - `FUTURE_EFFECTIVE`: published, applicable only from `effectiveFrom`.
+ * - `SUPERSEDED`: replaced or no longer applicable; kept for history.
+ *
+ * Without a copy (`sha256` not allowed):
+ * - `PENDING_PUBLICATION`: evidence that publication or a binding declaration is still
+ *   pending (`pendingEvent` and `recheckAfter` required).
+ * - `NOT_PUBLICLY_AVAILABLE`: confirmed not public.
+ * - `EXISTENCE_UNCONFIRMED`: no evidence that the document exists (`recheckAfter` required).
+ */
+const STATUSES = [
+  'VERIFIED',
+  'SECONDARY_SOURCE',
+  'RELATED_DOCUMENT_FOUND',
+  'PENDING_PUBLICATION',
+  'NOT_PUBLICLY_AVAILABLE',
+  'EXISTENCE_UNCONFIRMED',
+  'FUTURE_EFFECTIVE',
+  'SUPERSEDED',
+] as const;
+type Status = (typeof STATUSES)[number];
+
+const WITH_COPY: ReadonlySet<Status> = new Set([
+  'VERIFIED',
+  'SECONDARY_SOURCE',
+  'RELATED_DOCUMENT_FOUND',
+  'FUTURE_EFFECTIVE',
+  'SUPERSEDED',
+]);
+/** Searches skip these until `recheckAfter` has passed. */
+const WAITING: ReadonlySet<Status> = new Set(['PENDING_PUBLICATION', 'EXISTENCE_UNCONFIRMED']);
+
 interface LegalSource {
   readonly id: string;
   readonly title: string;
-  /** The address to open, or for `fetch` the file to download. */
-  readonly url: string;
+  /**
+   * The address to open, or for `fetch` the file to download. Left out only for a source
+   * without a copy whose address is not known; `find` then says where to look.
+   */
+  readonly url?: string;
   /** `fetch`: an official file a script may download. `browser`: a person saves it. */
   readonly how: 'fetch' | 'browser';
+  readonly authority: Authority;
+  readonly status: Status;
+  /** First day the text applies, `YYYY-MM-DD`, when recorded. Required for `FUTURE_EFFECTIVE`. */
+  readonly effectiveFrom?: string;
+  /** Last day the text applies, `YYYY-MM-DD`, when recorded. */
+  readonly effectiveTo?: string;
+  /** What is still to happen, such as publication or the royal decree that makes a CAO binding. */
+  readonly pendingEvent?: string;
+  /** For `PENDING_PUBLICATION` and `EXISTENCE_UNCONFIRMED`: do not search again before this day. */
+  readonly recheckAfter?: string;
   /**
    * For `fetch`: the file type the server must answer with. `fisconet` is a FisconetPlus
    * document: the JSON answer's key order varies, so the article's HTML inside it is saved
@@ -41,7 +125,7 @@ interface LegalSource {
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
    */
   readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text';
-  /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
+  /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
   readonly find?: string;
@@ -54,6 +138,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 4 August 1996 on well-being at work, consolidated (whole act, incl. art. 6ter and arts. 31bis to 31octies)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1996/08/04/1996012650/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a',
   },
   {
@@ -61,6 +147,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd',
   },
   {
@@ -69,6 +157,8 @@ const SOURCES: readonly LegalSource[] = [
       'Belgian Official Gazette of 25 September 2026, first edition, with the royal decree of 16 September 2026 (p. 37)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
   },
   {
@@ -77,6 +167,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile worksites',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2014/02/11/2014201196/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c',
   },
   {
@@ -84,6 +176,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 27 June 1969 revising the decree-law of 28 December 1944 (art. 30bis)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1969/06/27/1969062710/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882',
   },
   {
@@ -92,6 +186,8 @@ const SOURCES: readonly LegalSource[] = [
       'Belgian Official Gazette of 31 December 2007, fourth edition, with the royal decree of 27 December 2007 as first published',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2007/12/31_4.pdf',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890',
   },
   {
@@ -100,6 +196,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the Act of 27 June 1969 (title since 2020), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/27/2007003609/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b',
   },
   {
@@ -108,6 +206,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 25 January 2001 on temporary or mobile construction sites, consolidated to amendments published by 14 April 2023 (prior notice, arts. 44 to 47)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/01/25/2001012050/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93',
   },
   {
@@ -116,6 +216,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/f2dd7dbf-ee79-4456-9533-10bc0f250852',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '205413ccbf5ffa3f430e625ecd49428213dab3e2d1d78cb10e0e9ebad1ec1e20',
   },
@@ -125,6 +227,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/151543ba-634d-4589-bdfa-046f94d4cc95',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b',
   },
@@ -134,6 +238,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a2e3ae61-5022-449a-a5e5-71c4394787ac',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c',
   },
@@ -143,6 +249,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 56 (partners of a partnership without legal personality), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8a0fdc06-5ed0-43de-97c1-c60b00b3210c',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '784e627f1af4488d060ae218ba0f377ceb58eccae2f5756e4f0fd733633ee590',
   },
@@ -152,6 +260,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 57 (use and refund of the withheld amount), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/150c3fd3-5e24-48e8-b1c4-0793ff32cdae',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '6910041c04228bdb9cd020870108276f8cbd6d77fba14752300afc6a53d1032f',
   },
@@ -161,6 +271,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 58 (private principals excluded), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/173dec0c-0412-4cb2-a559-df23b09d3f12',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7',
   },
@@ -170,6 +282,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code on amicable and forced recovery of 13 April 2019, art. 59 (insolvency and assignment), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2398198d-6deb-49ec-9dc2-b754cceafc35',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'ad36e4b9e79970e6731d1c1f70bc2d0fe5f248f8bc6e45ff193c592e1d2a6ded',
   },
@@ -179,6 +293,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 20 December 2019 executing the Code on amicable and forced recovery, arts. 4 to 6 (payment, certificate, refund), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/5b26b2a1-a42f-4f2d-b060-a6242fcbe7c6',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '82cbac863b2837f7bb48e86c6155195705540cf0d48e66036bd0fc724d3807e7',
   },
@@ -188,6 +304,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3de1a0b0-c721-4d60-9155-660fbb3fe2db',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'cd88e51dd4e807e462b75b20d5277cda581a94487eb8f38e62c8585ed5022668',
   },
@@ -197,6 +315,8 @@ const SOURCES: readonly LegalSource[] = [
       'Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/346cdb77-cbec-4cf1-8ecd-76953531fba4',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'be36f871192d03e57f8ce801cc3c63c9a6bfed6447794f71aaa2c20f63c94f68',
   },
@@ -206,6 +326,8 @@ const SOURCES: readonly LegalSource[] = [
       'VAT royal decree no. 1 of 29 December 1992, art. 20 (works in immovable property, current text from 1 January 2024), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/136d803b-a3ab-4699-ad50-c2b27d107efc',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a',
   },
@@ -215,6 +337,8 @@ const SOURCES: readonly LegalSource[] = [
       'FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e6de8118-205a-4cb6-b13b-c454be450011',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1',
   },
@@ -224,6 +348,8 @@ const SOURCES: readonly LegalSource[] = [
       'RSZ, withholding on invoices: legal bases and the social, RSVZ and tax parts (guidance)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/index.htm?type=freelancer',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600',
   },
@@ -232,6 +358,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ, FAQ on checking, preparing and paying the withholding (guidance)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849',
   },
@@ -240,6 +368,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ, FAQ on other questions: the 50% cap and paying the RSVZ part (guidance)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/answer.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8',
   },
@@ -248,6 +378,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSVZ, withholding in the social status of the self-employed (guidance)',
     url: 'https://www.rsvz-inasti.fgov.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796',
   },
@@ -257,6 +389,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/07/27/1967072702/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'd05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801',
   },
   {
@@ -265,6 +399,8 @@ const SOURCES: readonly LegalSource[] = [
       'Chamber of Representatives, DOC 55 3697/010: report on arts. 65 to 81 of the draft Programme Act (14 December 2023)',
     url: 'https://www.lachambre.be/doc/flwb/pdf/55/3697/55K3697010.pdf',
     how: 'browser',
+    authority: 'PARLIAMENTARY',
+    status: 'VERIFIED',
     sha256: '04dcc11dc5f87dde79f71656534951ca71231b200440b4f3130ea18f84bd4e0e',
   },
   {
@@ -273,6 +409,8 @@ const SOURCES: readonly LegalSource[] = [
       'Chamber of Representatives, DOC 55 3697/016: draft Programme Act, text adopted by the committees (18 December 2023)',
     url: 'https://www.lachambre.be/FLWB/PDF/55/3697/55K3697016.pdf',
     how: 'browser',
+    authority: 'PARLIAMENTARY',
+    status: 'VERIFIED',
     sha256: 'ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042',
   },
   {
@@ -281,6 +419,8 @@ const SOURCES: readonly LegalSource[] = [
       'Income Tax Code 1992, Justel page: title and list of amending acts only, no article text (Justel stopped updating it in 2002)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'RELATED_DOCUMENT_FOUND',
     sha256: 'd00a164f3271f1c98929c4d26f03a489d52a9861f5d982f5cba69c0e9f05faca',
   },
   {
@@ -289,6 +429,8 @@ const SOURCES: readonly LegalSource[] = [
       'Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1/5 on the subcontracting ban)',
     url: 'https://www.ejustice.just.fgov.be/img_l/pdf/2010/06/06/2010A09589_N.pdf',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99',
   },
   {
@@ -297,6 +439,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/15/2024202958/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e',
   },
   {
@@ -304,6 +448,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract',
     url: 'https://www.workinginbelgium.fgov.be/de/documents/act_mb_28122006.pdf',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
     ext: 'pdf',
     sha256: 'd5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378',
   },
@@ -312,6 +458,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'SIOD construction checklist, version 31 March 2026',
     url: 'https://www.siod.belgie.be/sites/default/files/2026-04/20260331%20checklist%20bouw.pdf',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c',
   },
@@ -321,6 +469,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/02/06/2024001635/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40',
   },
   {
@@ -328,6 +478,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/02/10/2026001291/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87',
   },
   {
@@ -335,6 +487,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 2 August 2002 on late payment in commercial transactions',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/08/02/2002009716/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b',
   },
   {
@@ -343,6 +497,8 @@ const SOURCES: readonly LegalSource[] = [
       'Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2023/12/22/2023048600/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6',
   },
   {
@@ -351,6 +507,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/07/17/2024203814/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'd117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b',
   },
   {
@@ -358,6 +516,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'FOD Financiën: summary of the tax withholding (guidance, not law)',
     url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting',
     how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     sha256: 'eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389',
   },
   {
@@ -365,6 +525,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'FOD Financiën: tax withholding in the construction sector (guidance, not law)',
     url: 'https://financien.belgium.be/nl/ondernemingen/inhoudingsplicht/samenvatting/bouwsector',
     how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     sha256: 'a9d6f86a1565b1a7491ff5622ba9bb0541d3ccb1c953f88844295ca28d134549',
   },
   {
@@ -373,6 +535,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598',
   },
   {
@@ -381,6 +545,8 @@ const SOURCES: readonly LegalSource[] = [
       'Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/12/26/2022043127/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee',
   },
   {
@@ -389,6 +555,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1987/07/24/1987012597/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323',
   },
   {
@@ -397,6 +565,8 @@ const SOURCES: readonly LegalSource[] = [
       'Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2006/12/27/2006021362/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5',
   },
   {
@@ -405,6 +575,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/11/05/2002022901/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32',
   },
   {
@@ -413,6 +585,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'ddb910d0d21f2bea15e4111969ba3c8ec11ae29204e0adacd611c06093f86253',
   },
   {
@@ -420,6 +594,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EU) 2016/679, General Data Protection Regulation, Dutch text',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32016R0679',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f',
   },
   {
@@ -428,6 +604,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02004R0883-20190731',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb',
   },
   {
@@ -436,6 +614,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0987',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839',
   },
   {
@@ -444,6 +624,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '596d185d4d3c14fd555540f1a71a0e05e7f06474e496d6fb4914286b5649d948',
   },
   {
@@ -452,6 +634,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1999/04/30/1999012338/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189',
   },
   {
@@ -460,6 +644,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9',
   },
   {
@@ -468,6 +654,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1978/07/03/1978070303/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4',
   },
   {
@@ -476,6 +664,8 @@ const SOURCES: readonly LegalSource[] = [
       'Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349',
   },
   {
@@ -484,6 +674,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-002443.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: '58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa',
   },
   {
@@ -492,6 +684,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2025-014107.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: 'de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd',
   },
   {
@@ -500,6 +694,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-013533.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: 'a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077',
   },
   {
@@ -508,6 +704,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013357.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: '8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f',
   },
   {
@@ -516,6 +714,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011886.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: 'db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659',
   },
   {
@@ -524,6 +724,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002578.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: 'b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a',
   },
   {
@@ -531,6 +733,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'PC 124 collective agreement of 12 June 2014 on sector wage scales (123027/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008249.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: 'c1c0d2e031dd4fdc19e05e4fe0cab2be5d8f64897ef59171ccaec2e607bdb2c1',
   },
   {
@@ -539,6 +743,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004234.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: '371bd140826ddfae852fbb248bc71fb4506624f18ff796c05731f653433561ed',
   },
   {
@@ -547,6 +753,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 14 February 2019 (151099/CO/124) amending, for foreign employers, the agreement of 12 September 2013 on loyalty stamps and bad-weather stamps',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',
   },
   {
@@ -555,6 +763,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024690/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118',
   },
@@ -564,6 +774,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish GIPOD decree of 4 April 2014 on occupying the public domain (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024277/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf',
   },
@@ -573,6 +785,8 @@ const SOURCES: readonly LegalSource[] = [
       'Labour Act of 16 March 1971 (working time, overtime, Sunday and night work), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/03/16/1971031602/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'd63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee',
   },
   {
@@ -581,6 +795,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1983/09/26/1983021152/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813',
   },
   {
@@ -589,6 +805,8 @@ const SOURCES: readonly LegalSource[] = [
       'Laws on the annual holidays of employees, coordinated on 28 June 1971, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/06/28/1971062850/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8',
   },
   {
@@ -597,6 +815,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1967/03/30/1967033001/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c',
   },
   {
@@ -604,6 +824,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 4 January 1974 on public holidays, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1974/01/04/1974010407/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8',
   },
   {
@@ -611,6 +833,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 8 April 1965 establishing work rules, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1965/04/08/1965040816/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b',
   },
   {
@@ -618,6 +842,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1965/04/12/1965041207/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8',
   },
   {
@@ -626,6 +852,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1978/10/23/1978102310/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496',
   },
   {
@@ -634,6 +862,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1980/08/08/1980080803/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349',
   },
   {
@@ -642,6 +872,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2002/03/05/2002012455/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5',
   },
   {
@@ -649,6 +881,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Accidents at Work Act of 10 April 1971, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1971/04/10/1971041001/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd',
   },
   {
@@ -657,6 +891,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 31 May 2017 on compulsory insurance of the ten-year civil liability of contractors, architects and other construction service providers, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/05/31/2017030353/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c',
   },
   {
@@ -665,6 +901,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1991/03/20/1991014096/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71',
   },
   {
@@ -672,6 +910,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Public Procurement Act of 17 June 2016, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48',
   },
   {
@@ -680,6 +920,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/01/14/2013021005/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd',
   },
   {
@@ -688,6 +930,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, construction), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1969/11/28/1969112813/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593',
   },
   {
@@ -696,6 +940,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32014R0910',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0',
   },
   {
@@ -704,6 +950,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016754/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22',
   },
@@ -713,6 +961,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021295/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398',
   },
@@ -722,6 +972,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021756/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a',
   },
@@ -731,6 +983,8 @@ const SOURCES: readonly LegalSource[] = [
       'Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/04/28/2017A10461/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d',
   },
   {
@@ -739,6 +993,8 @@ const SOURCES: readonly LegalSource[] = [
       'Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032154/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d',
   },
   {
@@ -747,6 +1003,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 20 of 20 July 1970 on VAT rates (articles only; the rate tables of the annex are not in the Justel text), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1970/07/20/1970072012/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '44d554d7d3b2288082fc5c27dcdb36842abd45488f145357603be5a1c4a2edb0',
   },
   {
@@ -754,6 +1012,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/05/03/2018012008/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb',
   },
   {
@@ -761,6 +1021,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9',
   },
   {
@@ -769,6 +1031,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon Code of Territorial Development (CoDT) of 20 July 2016, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2016/07/20/2016A05561/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: 'be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7',
   },
   {
@@ -777,6 +1041,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2019/01/17/2019200758/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '7e1eff116eb045fc94186257aa78ddcdae8885361b0730c282787325762a373b',
   },
   {
@@ -785,6 +1051,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 25 January 2018 establishing a low-emission zone, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '2305d759a8375bf80c80f980fcb68b40c577163e8bcd73330bf4162deb7674c7',
   },
   {
@@ -792,6 +1060,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Flemish decree of 27 November 2015 on low-emission zones (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026220/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76',
   },
@@ -801,6 +1071,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026568/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1',
   },
@@ -810,6 +1082,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019755/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a',
   },
@@ -818,6 +1092,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'VAT Code art. 60 (keeping invoices and records), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a3bb9145-231a-407d-9502-b1a50db14299',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '85a090d24d55868484f38f9645e0fd298d19ee8565b33e97e4caabcb70ed32d2',
   },
@@ -827,6 +1103,8 @@ const SOURCES: readonly LegalSource[] = [
       'Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e1db746b-7884-46ca-b1a3-4554d2617568',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08',
   },
@@ -836,6 +1114,8 @@ const SOURCES: readonly LegalSource[] = [
       'RD no. 20 on VAT rates, annex table A, rubric XXXI (6% for work on private homes at least ten years old), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8f627871-6578-4c8c-b940-90254775d040',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0',
   },
@@ -845,6 +1125,8 @@ const SOURCES: readonly LegalSource[] = [
       'RD no. 20 on VAT rates, annex table A, rubric XXXVII (demolition and rebuilding of homes), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7fbae3da-acd4-441f-abdf-1f5d0a2e50ea',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'a6155bf1d627b571e1fc52f771605d5ac1ad367ef2eaa5364a3c585e8c40d74b',
   },
@@ -854,6 +1136,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022031617/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3',
   },
   {
@@ -862,6 +1146,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/31/2022032301/justel',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28',
   },
   {
@@ -870,6 +1156,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 30 April 2009 on information, coordination and organisation of works under, on or above roads and watercourses, Wallex consolidated text (French)',
     url: 'https://wallex.wallonie.be/eli/loi-decret/2009/04/30/2009202577',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b',
   },
@@ -879,6 +1167,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 4 April 2019 on premiums for an energy audit, follow-up reports and energy-saving and renovation investments in a home, Wallex consolidated text (French)',
     url: 'https://wallex.wallonie.be/eli/arrete/2019/04/04/2019203007',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e',
   },
@@ -888,6 +1178,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 22 July 2026 inserting Book 7 special contracts into the Civil Code and amending the Breyne Act, the ten-year liability insurance Act and other acts (Belgian Official Gazette 23 September 2026, in force 1 September 2027), Justel text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026005775/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66',
   },
@@ -897,6 +1189,9 @@ const SOURCES: readonly LegalSource[] = [
       'Civil Code Book 7 special contracts (incl. title 4 service and building contracts), in force 1 September 2027, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/07/22/2026A05775/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-09-01',
     ext: 'html',
     sha256: '3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e',
   },
@@ -906,6 +1201,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 20 of 20 July 1970 on VAT rates, articles and annex, unofficial coordination no. 39 (last amended by RD of 14 February 2026), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/52d3e79e-132b-4ac6-8ce6-fb79b9634d59',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
     ext: 'fisconet',
     sha256: 'dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc',
   },
@@ -915,6 +1212,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018092/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c',
   },
@@ -924,6 +1223,8 @@ const SOURCES: readonly LegalSource[] = [
       'Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)',
     url: 'https://www.minimumlonen.be/document.html?jcId=c206d961982d4ec6b997c7a485e0bf32&date=05%2F12%2F2026',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16',
   },
@@ -933,6 +1234,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 15 May 2024 implementing articles 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (registration of presence for cleaning, in force 1 September 2024), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/15/2024200512/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0',
   },
@@ -942,6 +1245,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/02/15/2016022061/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6',
   },
@@ -950,6 +1255,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'VAT Code art. 53 (incl. para. 2bis structured electronic invoices), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/773cb22d-053e-4d4d-ae1f-7ddadab87d78',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'd3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca',
   },
@@ -959,6 +1266,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
     url: 'https://www.accg.be/sites/default/files/kb_articles/019fada1-b8a4-48e3-98a5-c51a1bc67da2/nl/01.02.2026%20-Bar%C3%A8me%20A%20-mobilit%C3%A9%20transport.pdf',
     how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
     ext: 'pdf',
     sha256: 'afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d',
   },
@@ -968,6 +1277,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)',
     url: 'https://www.accg.be/sites/default/files/kb_articles/01a13938-d85b-4361-941d-ba663f5ea637/fr/BAREME%20B.pdf',
     how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
     ext: 'pdf',
     sha256: '80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328',
   },
@@ -977,6 +1288,8 @@ const SOURCES: readonly LegalSource[] = [
       'VAT royal decree no. 3 of 10 December 1969 on deductions, art. 11: books and documents on investment goods kept 15 years (buildings, art. 9, para. 2) or 25 years (art. 9, para. 3), and the table of investment goods (FisconetPlus, current version)',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/550be805-7f38-46a9-a501-a91d0cb3cf64',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '602b908235cc9ae33b25cce7c7194cca795c456f17f2c25964096efb95b24c44',
   },
@@ -986,6 +1299,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/03/20/2007022443/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa',
   },
@@ -995,6 +1310,8 @@ const SOURCES: readonly LegalSource[] = [
       'Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2022/07/11_1.pdf',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c',
   },
@@ -1004,6 +1321,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 14 March 2024 amending the LEZ decree of 25 January 2018; art. 7 changes one cell of annex 1 (Euro Ve to Euro VIe)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/03/14/2024002730/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e',
   },
@@ -1013,6 +1332,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1026496/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e',
   },
@@ -1021,6 +1342,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-010029.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108',
   },
@@ -1030,6 +1353,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 CAO of 14 September 2023 amending the CAO of 12 May 2022 on basic safety training (deposit 183496)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-014162.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be',
   },
@@ -1039,6 +1364,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022: mandatory refresher of basic safety training every 10 years (deposit 199090)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004236.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '1b89caa90c16cf9520912900d704c3a108e15440cebd6a0470ea776880ec0f00',
   },
@@ -1048,6 +1375,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2011-008985.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'b3d9be2263ecc37c4c0d8c31b06861c75a9e316175b534bc2ae71f07561a6602',
   },
@@ -1057,6 +1386,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 5 December 1968 on collective labour agreements and joint committees, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1968/12/05/1968120503/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30',
   },
@@ -1065,6 +1396,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 6 April 1960 on the execution of construction works, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1960/04/06/1960040602/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'a2fb4343167ad3b74122f9e34bbc248e4fc626c6095a9f99a35766678b89e41b',
   },
@@ -1074,6 +1407,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 17 July 2023 amending the Employment Contracts Act and the Work Rules Act on annual holiday and incapacity (art. 31/2)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2023/07/17/2023203842/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'f137612d05aa14582b3bded0295d7603575d6e829d140020b18e1e800810ba92',
   },
@@ -1083,6 +1418,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 10 June 2001 on uniform definitions of working-time data for social security',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/06/10/2001022461/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432',
   },
@@ -1092,6 +1429,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1968/03/15/1968031501/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c',
   },
@@ -1101,6 +1440,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2013/05/02/2013031357/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a',
   },
@@ -1110,6 +1451,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1975/03/04/1975030401/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3ccff721dd38481338f07f792b676a5191e18ce266281d06ba66798c0b169aad',
   },
@@ -1119,6 +1462,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1973/05/18/1973051807/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '544d9167f7f70890a6cac9b0d7d93ce2740f68be6fb40abf1333ba9f83add819',
   },
@@ -1127,6 +1472,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Royal decree of 5 July 1978 setting up certain joint committees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1978/07/05/1978070501/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a',
   },
@@ -1136,6 +1483,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1985/03/13/1985012194/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa',
   },
@@ -1144,6 +1493,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Royal decree of 9 February 1971 setting up certain joint committees (cleaning)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/02/09/1971020903/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807',
   },
@@ -1153,6 +1504,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2023/07/14/2023044829/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e',
   },
@@ -1162,6 +1515,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 715/2007 on type approval for emissions of light vehicles (Euro 5 and 6), consolidated Dutch text',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02007R0715-20200901',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a',
   },
@@ -1171,6 +1526,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 595/2009 on type approval for emissions of heavy-duty vehicles (Euro VI), consolidated Dutch text',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32009R0595',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b6319f10a660ed0c088fdc8ffd259ca462b4e78ca00b082c7b6c24901f880817',
   },
@@ -1180,6 +1537,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/02/08/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08',
   },
@@ -1189,6 +1548,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2023/09/28/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf',
   },
@@ -1197,6 +1558,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/06/02/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54',
   },
@@ -1206,6 +1569,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2024/10/17/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd065abcae519197d9e5ff7b7802de65b1f6d14269576dbee4992c223d401b115',
   },
@@ -1215,6 +1580,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2025/03/21/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
     ext: 'html',
     sha256: '2e29c20ab6852eee969a9f95fa15f2b6848a2ac8ad47fba94ce3daf72537d39e',
   },
@@ -1224,6 +1591,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 18 May 2022 fixing the rest days granted as working-time reduction to PC 124 workers',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/05/18/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c609a56eebd677212c70873ab3102875c345df4efad2e78f6967c4408c3c7b5a',
   },
@@ -1233,6 +1602,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 19 December 2025 amending the royal decree of 18 May 2022 on PC 124 rest days (2026 dates)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/19/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bc3fac16abbc590e9e223df34234e90739afddd98016065890d701f0059a33b9',
   },
@@ -1241,6 +1612,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Royal decree of 4 October 2026 fixing the PC 124 rest days for 2027 and 2028',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/10/04/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd78841559e653285ce420d21cbb02240f8c6393e346f4b47746fbf248c309864',
   },
@@ -1250,6 +1623,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 January 2023 making binding the PC 124 CAO of 10 February 2022 on working-time reduction (rest days), Official Gazette of 30 March 2023',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2022034349&pd_search=2023-03-30&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'e95fa2babc1ae192604a0cb9e3e48683f6571e53b9f4e2d95f880d66d2fc30c1',
   },
@@ -1259,6 +1634,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 5 March 2026 making binding the PC 124 CAO of 28 October 2025 amending the CAO of 10 February 2022 on working-time reduction (rest days 2026), Official Gazette of 17 March 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026200374&pd_search=2026-03-17&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229',
   },
@@ -1268,6 +1645,8 @@ const SOURCES: readonly LegalSource[] = [
       'Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ',
     url: 'https://nl.const-court.be/public/n/2025/2025-115n.pdf',
     how: 'fetch',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '89e4e987799133f049721b7a7005012ba87a71c7499b044c31c28a272d25dbae',
   },
@@ -1277,6 +1656,8 @@ const SOURCES: readonly LegalSource[] = [
       'Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ',
     url: 'https://nl.const-court.be/public/n/2025/2025-174n.pdf',
     how: 'fetch',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89',
   },
@@ -1286,6 +1667,8 @@ const SOURCES: readonly LegalSource[] = [
       'Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53',
   },
@@ -1295,6 +1678,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), French, consolidated to 16 September 2024',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2019/01/17/2019200758/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'ca98d62d640974555db113cc6e12cb57e98faafe6ceabda0518d5691a6046986',
   },
@@ -1304,6 +1689,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 29 April 2024 repealing arts. 2, 3 and 17 and amending art. 4 of the decree of 17 January 2019 (end of the region-wide low-emission zone), French',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2024/04/29/2024204584/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'acd0e1be71c447e502383eda0c17a646908624659c71d2664430ed8340e80a40',
   },
@@ -1313,6 +1700,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent municipal regulation on the low-emission zone, as amended by the council on 17 December 2025, valid from 1 January 2026',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/c3f17cde-01da-4ddf-97fa-47d20907250c',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d',
   },
@@ -1321,6 +1710,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Ghent LEZ regulation annex 1: the zone area (map)',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/36d345c7-0de4-473f-8392-9c02e0f11179',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'b480b8af90ff72047e9be7a5bc45d9f4c08a32ab41f328645b3d6cb3dd051750',
   },
@@ -1329,6 +1720,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Ghent LEZ regulation annex 2: non-exhaustive list of supporting documents',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/eb6ae2e9-19a6-47b9-8fe4-92a79902f295',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'a39f4b3309cdaa146d337146af49916170e60bedfd76ef1395e980358b477bee',
   },
@@ -1338,6 +1731,8 @@ const SOURCES: readonly LegalSource[] = [
       'Antwerp municipal regulation on the low-emission zone, coordinated text as amended by the council on 18 December 2023 (decision 2023_GR_00845), the latest change to the regulation itself',
     url: 'https://ebesluit.antwerpen.be/zittingen/22.1025.4387.5877/agendapunten/23.1208.7445.9803',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     sha256: '42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f',
   },
   {
@@ -1346,6 +1741,8 @@ const SOURCES: readonly LegalSource[] = [
       'National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table',
     url: 'https://www.onva-rjv.fgov.be/nl/arbeiders/vakantieduur/berekening-vakantiedagen',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '6ac5ace57dbdfb4e936a63354c8d73961f59f301d7ca5d4298362f2881502d21',
   },
@@ -1355,6 +1752,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041547/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404',
   },
@@ -1364,6 +1763,8 @@ const SOURCES: readonly LegalSource[] = [
       'Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days',
     url: 'https://www.securex.be/nl/lex4you/werkgever/nieuws/bouwkalender-2027-is-bekend',
     how: 'browser',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
     sha256: 'a2f5a8404b8a9a45aa0e3727de336b40ef0d0fc1d2fbd45fbb383f841243f659',
   },
   {
@@ -1372,6 +1773,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 12 March 2003 on the manner and period of declaring an accident at work, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2003/03/12/2003022292/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3',
   },
@@ -1381,6 +1784,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 25 November 1991 on unemployment rules, consolidated (temporary unemployment, notices by construction employers)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/11/25/1991013192/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01',
   },
@@ -1390,6 +1795,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/09/26/1991914350/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1',
   },
@@ -1399,6 +1806,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/10/21/1971102106/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9aa6d3838c429792d332828c3a2b88e0a36d40bbf75a8159c5bf56f0e3a0d551',
   },
@@ -1408,6 +1817,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/03/09/2022020506/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338',
   },
@@ -1417,6 +1828,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen open data), incl. chapter 11/1 on the due-diligence duty',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030031/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'd66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c',
   },
@@ -1426,6 +1839,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1017863/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0',
   },
@@ -1435,6 +1850,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027794/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49',
   },
@@ -1444,6 +1861,8 @@ const SOURCES: readonly LegalSource[] = [
       'Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1033919/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f',
   },
@@ -1453,6 +1872,8 @@ const SOURCES: readonly LegalSource[] = [
       'Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 2022 replacing annex I (eligible works) of the ministerial decree of 31 March 2022, page 124 onwards',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2023/01/20_2.pdf',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'd4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9',
   },
@@ -1462,6 +1883,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1981/12/16/1982000051/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '473086ffb9e1b656d7bdf38fc9be0799525eefdf9aa10d23db3376f0a3d6e87c',
   },
@@ -1471,6 +1894,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2023200455&pd_search=2023-04-24&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8',
   },
@@ -1480,6 +1905,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2024200697&pd_search=2024-03-06&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5',
   },
@@ -1489,6 +1916,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 3 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the basic safety training CAO, Official Gazette of 28 September 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026202192&pd_search=2026-09-28&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '087771c8ff6ee0ccce0c88aaccbb480ce2f203dcd69e126d32dfd10ff5771b31',
   },
@@ -1498,6 +1927,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 15 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the wage scales CAO of 12 June 2014, Official Gazette of 7 October 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2026202196&pd_search=2026-10-07&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '4ac75f5cb4c106d565aabb8e068d9ac28aec45f2fffa9766a77938cd8984e025',
   },
@@ -1507,6 +1938,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 4 November 1974 setting up the auxiliary joint committee for white-collar workers (PC 200), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1974/11/04/1974110440/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7ad5d5719da1f27608d1ef6cc9db16fae94aa0a2a66dd59c229626a9422c3c78',
   },
@@ -1516,6 +1949,8 @@ const SOURCES: readonly LegalSource[] = [
       'Fedris accident at work declaration form, private sector, standard version of 1 July 2022 (form, not law)',
     url: 'https://www.fedris.be/sites/default/files/media/documents/Aangifteformulier%20arbeidsongevallen%20privesector%20%28Standaard%20-%2001-07-2022%29.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '03f719bb9e384eeae1afbd8042919d5d9901951f814eaac2c1f8fb86298ae2ba',
   },
@@ -1525,6 +1960,8 @@ const SOURCES: readonly LegalSource[] = [
       'Fedris accident at work declaration form, private sector, readable 4xA4 version (form, not law)',
     url: 'https://www.fedris.be/sites/default/files/media/documents/Aangifte%20AO%20NL%204xA4.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '9965f71e077384c14fc91dc3570b507fa82be2598d5a14c2e1139374d464b15a',
   },
@@ -1534,6 +1971,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 18 May 2026 on miscellaneous labour provisions, arts. 19 to 21 amending the Act of 6 April 1960 and the royal decree of 30 May 1960',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/05/18/2026201467/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303',
   },
@@ -1543,6 +1982,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1960/05/30/1960053001/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7108fd94784d4cd08839826327aea660304539cf1677856a06ecb64874281eb8',
   },
@@ -1552,6 +1993,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/01/17/2002012029/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'afbd1c5c2351730bdbb89e25c12c018fd2b4124dd0504d83705d68876b152a15',
   },
@@ -1561,6 +2004,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1039762/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae',
   },
@@ -1570,6 +2015,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041572/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe',
   },
@@ -1579,6 +2026,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 4 September 2026 amending arts. 79/1 and 79/3 of the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042375/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '50b5cc2066aaeb724aa5310174f01e68a3b4fb5bac20ab7a569dc4b385d68c4d',
   },
@@ -1588,6 +2037,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)',
     url: 'https://www.vlaanderen.be/werken/in-vlaanderen-komen-werken/ketenaansprakelijkheid-bij-illegale-tewerkstelling',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5f26b31bf961a39fda165566f5a3096f840d70bbb81a73261c89e5f4b22f3711',
   },
@@ -1597,6 +2048,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 21 September 1988 on consultation and information duties for works near transport installations for gaseous and other products by pipeline, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1988/09/21/1988011271/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3',
   },
@@ -1606,6 +2059,9 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1975/12/01/1975120109/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveTo: '2027-05-31',
     ext: 'html',
     sha256: '3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d',
   },
@@ -1615,6 +2071,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/07/1999014134/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c',
   },
@@ -1624,6 +2082,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish ministerial decree of 28 June 2022 on the rules and technical requirements for works under art. 5.189, par. 2 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1037222/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c',
   },
@@ -1633,6 +2093,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041800/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436',
   },
@@ -1642,6 +2104,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish ministerial decree of 26 February 2019 on the conditions of the adaptation premium, arts. 5.196 to 5.207 of the Besluit Vlaamse Codex Wonen van 2021 (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030359/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'd12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec',
   },
@@ -1651,6 +2115,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 CAO of 30 June 2016 (134501/CO/124) amending and coordinating the statutes of the subsistence fund for construction workers, Constructiv',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550',
   },
@@ -1660,6 +2126,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004232.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801',
   },
@@ -1669,6 +2137,8 @@ const SOURCES: readonly LegalSource[] = [
       'Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day',
     url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2002012029&pd_search=2002-03-29&lg_txt=N&caller=list&page=1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c2fecccf6ecfccc6b6cf09d8421c8b20869d0bb4eaf1e07cac10b67d2abd5822',
   },
@@ -1678,6 +2148,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1965/04/12/1965041214/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8',
   },
@@ -1687,6 +2159,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 24 October 2025 amending the agency work code of conduct and the decree of 7 December 2018 on foreign workers (amends art. 79/1, replaces art. 79/2, adds art. 79/3) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041514/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '2680b201fc38c557b782b0f07c9905f3160642af2bbc6f427b464cbceaaab85b',
   },
@@ -1695,6 +2169,9 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/06/03/2024005817/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
     ext: 'html',
     sha256: '49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce',
   },
@@ -1704,6 +2181,9 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/08/29/2024009236/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
     ext: 'html',
     sha256: '064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7',
   },
@@ -1713,6 +2193,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 16 December 2020 on signalling works, containers and obstacles on the public road, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/12/16/2021040366/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71',
   },
@@ -1722,6 +2204,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 8 December 2013 amending art. 30bis of the Act of 27 June 1969 and inserting the presence registration (arts. 31bis to 31octies) in the Act of 4 August 1996',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/12/08/2013012282/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e',
   },
@@ -1731,6 +2215,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 24 April 2024 amending various provisions on accidents at work and occupational diseases',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/04/24/2024202239/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0',
   },
@@ -1740,6 +2226,8 @@ const SOURCES: readonly LegalSource[] = [
       'Chamber of Representatives, DOC 53 3053/001 of 8 October 2013, bill and explanatory memorandum of the Act of 8 December 2013',
     url: 'https://www.dekamer.be/FLWB/PDF/53/3053/53K3053001.pdf',
     how: 'fetch',
+    authority: 'PARLIAMENTARY',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'd3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718',
   },
@@ -1749,6 +2237,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/09/08/2019014633/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71',
   },
@@ -1758,6 +2248,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/07/07/1995000380/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf',
   },
@@ -1767,6 +2259,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2019/05/09/2019013002/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829',
   },
@@ -1775,6 +2269,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Brussels ordinance of 14 June 2012 on waste, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2012/06/14/2012031319/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78',
   },
@@ -1784,6 +2280,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/12/01/2016031801/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
   },
@@ -1792,6 +2290,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6',
   },
@@ -1801,6 +2301,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/07/05/2018014221/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf',
   },
@@ -1810,6 +2312,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 28 November 2013 on the energy performance of buildings (PEB), consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2013/11/28/2013207272/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8',
   },
@@ -1819,6 +2323,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon Heritage Code (CoPat) of 28 September 2023, decretal part, consolidated; replaces the code of 26 April 2018',
     url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&lg_txt=n&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829nl',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6',
   },
@@ -1828,6 +2334,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/10/17/2016014165/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425',
   },
@@ -1837,6 +2345,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/06/28/2009014168/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab',
   },
@@ -1846,6 +2356,8 @@ const SOURCES: readonly LegalSource[] = [
       'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)',
     url: 'https://volta-org.be/media/lizdradw/arei-bijlage-boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2025.pdf',
     how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SUPERSEDED',
     ext: 'pdf',
     sha256: '72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f',
   },
@@ -1855,6 +2367,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/10/06/2025007676/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670',
   },
@@ -1864,6 +2378,8 @@ const SOURCES: readonly LegalSource[] = [
       'Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)',
     url: 'https://www.synergrid.be/images/downloads/g6-02-nl-procedure-niet-conformiteit-gasinstallatie-eindafnemer-v200504.pdf',
     how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca',
   },
@@ -1873,6 +2389,8 @@ const SOURCES: readonly LegalSource[] = [
       'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026',
     url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2026.pdf',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335',
   },
@@ -1882,6 +2400,8 @@ const SOURCES: readonly LegalSource[] = [
       'Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)',
     url: 'https://www.fluvius.be/sites/fluvius/files/2019-12/fluvius-aansluitgids-gas-hoog-vermogen-aansluiting-lagedruk-buitenopstelling-1.pdf',
     how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '240aa24b47c09e164047be18ac6a7c1c55b307d4ac298f58f8a41317514ec8e4',
   },
@@ -1891,6 +2411,8 @@ const SOURCES: readonly LegalSource[] = [
       'Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)',
     url: 'https://www.fluvius.be/sites/fluvius/files/2021-01/aansluitgids-gas-hoog-en-zeer-hoog-vermogen-aansluiting-middendruk-buitenopstelling.pdf',
     how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
   },
@@ -1899,6 +2421,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EU) 2024/3110, construction products, Dutch text as published',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R3110',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17',
   },
@@ -1908,6 +2432,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02011R0305-20260529',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97',
   },
@@ -1916,6 +2442,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EC) No 1907/2006 (REACH), Dutch consolidated text of 22 June 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R1907-20260622',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093',
   },
@@ -1925,6 +2453,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R0573-20240220',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964',
   },
@@ -1934,6 +2464,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R0561-20241231',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb',
   },
@@ -1942,6 +2474,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EU) No 165/2014, tachographs, Dutch consolidated text of 31 December 2024',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02014R0165-20241231',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b',
   },
@@ -1950,6 +2484,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02023R1230-20260727',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d',
   },
@@ -1958,6 +2494,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006L0042-20260530',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690',
   },
@@ -1966,6 +2504,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R1689-20260727',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0',
   },
@@ -1975,6 +2515,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) 2024/2847 (Cyber Resilience Act), Dutch consolidated text of 20 November 2024',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R2847-20241120',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51',
   },
@@ -1984,6 +2526,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1015384/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc',
   },
@@ -1993,6 +2537,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016744/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad',
   },
@@ -2001,6 +2547,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023317/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71',
   },
@@ -2010,6 +2558,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024695/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1',
   },
@@ -2019,6 +2569,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)',
     url: 'https://publications.europa.eu/resource/cellar/e5781283-7bbe-11f1-bf5e-01aa75ed71a1.0020.03/DOC_1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'eurlex-text',
     sha256: '7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d',
   },
@@ -2028,6 +2580,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'codex-text',
     sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
@@ -2037,6 +2591,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree no. 3 of 10 December 1969 on VAT deductions, full text with arts. 6, 9 and 10 (art. 6 as in force from 20 February 2026), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8aeb3334-8b47-40d9-9c7c-161e1bc1926b',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb',
   },
@@ -2045,6 +2601,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'VAT Code, art. 48 (revision of deductions), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/c6328e66-dd56-4eb1-b365-eeb022566d3d',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '9f73b35ce63c112db32c7a9ed41539b3558272c31e731f1030cb32d10cb3fceb',
   },
@@ -2053,6 +2611,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/41093c82-a933-4a88-a6d4-c9cc3d382691',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '8bbd7643e072a5e2108ca31f75c892e4ddd2247fae0f0e6d7bc1ca73f713e477',
   },
@@ -2062,6 +2622,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 4 December 2014 on the conditions and arrangements for agency work in construction (125614/CO/124), made binding by royal decree of 26 October 2015',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-012628.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '1b7a8aceaa9cf089e6fe5e2acecacc0efd98f660ee1262f62182c55148e27941',
   },
@@ -2071,6 +2633,9 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2021-015187.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'SUPERSEDED',
+    effectiveTo: '2022-12-31',
     ext: 'pdf',
     sha256: 'eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969',
   },
@@ -2080,6 +2645,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 17 September 2026 replacing the designations of Brussels Fiscality; arts. 29 and 30 amend arts. 1 and 7 of the LEZ decree of 25 January 2018',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/09/17/2026007333/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '2b902014cf923ddf3e1bebc02f61dde770ae975e9d5faa28dc1685643fb18882',
   },
@@ -2089,6 +2656,8 @@ const SOURCES: readonly LegalSource[] = [
       'Antwerp low-emission zone price regulation 2026-2027, approved by the council on 15 December 2025 (2025_GR_01030)',
     url: 'https://www.antwerpen.be/assets-proxy/7bfa7759-3801-4c4f-b473-23f49776a216',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c',
   },
@@ -2098,6 +2667,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent low-emission zone price regulation, coordinated text as amended by the council on 17 December 2025, in force 1 January 2026',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/3a2d603f-f5ac-4a97-9162-cbce13511e18',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a',
   },
@@ -2106,6 +2677,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ administrative instructions 2026/4, Limosa, general',
     url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/introduction.html',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '6ddd16e1e6d6622fcc61a26aa2169d049c32a1f5bdb278e1ec2bfc6abe63f4c6',
   },
@@ -2114,6 +2687,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ administrative instructions 2026/4, Limosa, the declaration',
     url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/declaration.html',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '95888824695cf2f53e2ef1ea8bd986e9d99976d189d19d0f14c5fad89d13c63e',
   },
@@ -2122,6 +2697,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ administrative instructions 2026/4, Limosa, obligations of the Belgian client',
     url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/belgianuserobligations.html',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5e1cea596228cfe51a56cdc8a5759f00ac388fade61b5a1c565c6a8a9f997ceb',
   },
@@ -2130,6 +2707,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSZ administrative instructions 2026/4, Limosa, exceptions',
     url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/obligations/obligations_nsso/limosa/exceptions.html',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '607ce0ef0bcf0cf67bdf30f3fe0d8d6261da949b18108027ad737e72209f5e7d',
   },
@@ -2138,6 +2717,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RSVZ page on the Limosa declaration for self-employed people in construction',
     url: 'https://www.rsvz-inasti.fgov.be/nl/limosa-melding-bouwsector',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'f4d56557cfdb3cab5c0297d04207c05340a8df8e4c73d8a59814939ab7628baf',
   },
@@ -2147,6 +2728,8 @@ const SOURCES: readonly LegalSource[] = [
       'RVA information sheet T79 on temporary unemployment in construction, update of 16 June 2026',
     url: 'https://www.onem.be/burgers/tijdelijke-werkloosheid/aan-welke-regeling-bent-u-onderworpen-als-u-tijdelijk-werkloos-wordt-in-de-bouwsector',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'a1109f126ff13c39475bf7d5389807f480bcf430130583a47fb5951aec9458d5',
   },
@@ -2156,6 +2739,8 @@ const SOURCES: readonly LegalSource[] = [
       'RVA information sheet E29 on temporary unemployment for bad weather in construction, update of 16 June 2026',
     url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector---slecht-weer',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2',
   },
@@ -2165,6 +2750,8 @@ const SOURCES: readonly LegalSource[] = [
       'RVA information sheet E21 on temporary unemployment for economic reasons in construction, update of 18 March 2025',
     url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf',
   },
@@ -2173,6 +2760,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'RVA information sheet T71 on the electronic control card eC3.2, update of 1 July 2026',
     url: 'https://www.onem.be/burgers/tijdelijke-werkloosheid/de-elektronische-controlekaart-ec3.2',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb',
   },
@@ -2182,6 +2771,8 @@ const SOURCES: readonly LegalSource[] = [
       'RVA information sheet E74 on the electronic control card eC3.2 for employers, update of 1 July 2026',
     url: 'https://www.onem.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---de-elektronische-controlekaart-ec3.2',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e',
   },
@@ -2191,6 +2782,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2011/11/14/2011205647/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61',
   },
@@ -2200,6 +2793,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 30 July 2010 on temporary unemployment for economic reasons of workers in the PC 124 construction sector, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/30/2010203718/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8',
   },
@@ -2209,6 +2804,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 3 May 1999 listing absences treated as a resumption of full-time work, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012339/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5fb774c7c48c1e03ffdbf2505acf989af3d8e52b49c50aa78ca4b9ea097d17b4',
   },
@@ -2218,6 +2815,10 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, temporary, expired on 1 June 2000 (history only)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012342/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '1999-06-01',
+    effectiveTo: '2000-05-31',
     ext: 'html',
     sha256: '688d30c7cd3ed3868395a060742cb33b841d8a1feb7b2998fe2fca440558e0a0',
   },
@@ -2227,6 +2828,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ministerial decree of 26 November 1991 laying down the implementing rules of the unemployment rules, including the control card, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1991/11/26/1992013272/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122',
   },
@@ -2236,6 +2839,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2018/07/30/2018040581/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322',
   },
@@ -2244,6 +2849,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Act of 8 August 1983 organising a National Register of natural persons, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1983/08/08/1984021127/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa',
   },
@@ -2253,6 +2860,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 18 December 2025 containing various provisions (retention back to seven years: arts. 91, 92, 96, 97 and 101), as published',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2025/12/18/2025009647/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f',
   },
@@ -2262,6 +2871,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/07/20/2026005788/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62',
   },
@@ -2271,6 +2882,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/08/13/2026006432/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af',
   },
@@ -2280,6 +2893,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated to 16 July 2026: all articles shown repealed by a Flemish government decree of 29 May 2026 from 26 July 2026',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/06/28/1971062803/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d',
   },
@@ -2289,6 +2904,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/07/08/2025005169/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130',
   },
@@ -2298,6 +2915,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028 (annex with the dates not in the copy)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/09/07/2026202043/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5e1ee005be3d16b787a515c8119a8253df6d5a3c665b7cc337c8958a964ce7aa',
   },
@@ -2307,6 +2926,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 25 January 2018 on the low-emission zone, later copy, still consolidated to 9 July 2026 (lists the decree of 17 September 2026 without working it in)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/01/25/2018030279/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba',
   },
@@ -2316,6 +2937,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-11-24&numac=2015204214',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a',
   },
@@ -2325,6 +2948,8 @@ const SOURCES: readonly LegalSource[] = [
       'Gazette notice of 5 August 2022 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 12 May 2022',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-08-05&numac=2022204504',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba',
   },
@@ -2334,6 +2959,8 @@ const SOURCES: readonly LegalSource[] = [
       'Gazette notice of 15 December 2023 on deposited collective agreements (Act of 5 December 1968, art. 25), includes the PC 124 agreement of 14 September 2023',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-12-15&numac=2023205951',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484',
   },
@@ -2343,6 +2970,8 @@ const SOURCES: readonly LegalSource[] = [
       'Gazette notice of 23 April 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 19 March 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-23&numac=2026201144',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990',
   },
@@ -2352,6 +2981,8 @@ const SOURCES: readonly LegalSource[] = [
       'Gazette notice of 17 August 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 2 July 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-08-17&numac=2026202088',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'da639d09f1c9a10abb976cea87e5c225528da42c875719f4730be466d6220327',
   },
@@ -2361,6 +2992,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), 2023 to 2024 except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011883.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0',
   },
@@ -2370,6 +3003,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), with the copy of the declaration of works on site (art. 4); binding royal decree of 2 July 2015 not in the copy',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-012630.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '01d349ac8e2071a1b11f69c9f00f41c25840b7d4943d51bcec6663dfb6902b33',
   },
@@ -2379,6 +3014,8 @@ const SOURCES: readonly LegalSource[] = [
       'National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work',
     url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-164.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a',
   },
@@ -2388,6 +3025,8 @@ const SOURCES: readonly LegalSource[] = [
       'Chamber document DOC 56 0743/009 of 10 July 2026, the Book 7 bill as adopted in second reading by the Justice committee (parliamentary document, not law)',
     url: 'https://www.dekamer.be/FLWB/PDF/56/0743/56K0743009.pdf',
     how: 'fetch',
+    authority: 'PARLIAMENTARY',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea',
   },
@@ -2397,6 +3036,8 @@ const SOURCES: readonly LegalSource[] = [
       'Data Protection Authority decision 01/2019 of 16 January 2019 with the list of processing that requires a DPIA (authority decision, binding for listed processing under GDPR art. 35(4))',
     url: 'https://www.dataprotectionauthority.be/publications/beslissing-nr.-01-2019-van-16-januari-2019.pdf',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0',
   },
@@ -2406,6 +3047,8 @@ const SOURCES: readonly LegalSource[] = [
       'RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/about.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b01c5b15a7fe48801a74852ac394209b7cc01cd4b0c1c9c2377f49ead4530a9a',
   },
@@ -2415,6 +3058,8 @@ const SOURCES: readonly LegalSource[] = [
       'RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/wie_melden.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5778a1c93f5836c9f2b6010541b72526385d7927605d6d38c94ebef3dadfe096',
   },
@@ -2424,6 +3069,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures, a general complaint form (web page, not law)',
     url: 'https://www.vlaanderen.be/departement-wewis-werk-sociale-economie/meldpunt-van-de-vlaamse-sociale-inspectie-voor-inbreuken-in-het-kader-van-werk-en-sociale-economie/meldpunt-voor-inbreuken-op-de-toepassing-of-uitvoering-van-vlaamse-maatregelen-in-het-kader-van-werk-sociale-economie',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '8655e4a32762886beeb27293a91af8fdc46768e3a3014722356e62f165f2c222',
   },
@@ -2433,6 +3080,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on sectoral wage scales',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012048',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '2045d6f89dc0678c3b254adb3ffe5b73e57efdb2d03bb2caace2a4d2baccc869',
   },
@@ -2442,6 +3091,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 12 December 2016 making binding the PC 124 agreement of 10 December 2015 amending the wage-scale agreement of 12 June 2014',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-01-25&numac=2016012213',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '2c381f1df190af45c99ea0c5b167bad529e9697954393d8d99dbba3769364b96',
   },
@@ -2451,6 +3102,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 31 January 2018 making binding the PC 124 agreement of 29 June 2017 amending the wage-scale agreement of 12 June 2014',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2018-02-23&numac=2017031848',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '735312d8888970a69e330814073f95876662ade7003b726003e4dd05f0e9eae4',
   },
@@ -2460,6 +3113,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 3 December 2019 making binding the PC 124 agreement of 9 July 2019 amending the wage-scale agreement of 12 June 2014',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-12-19&numac=2019014943',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '0b62d31c31b32d166daf9389f39193c926decc0bdb12848b5f16d0fb9f6bce48',
   },
@@ -2469,6 +3124,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 26 June 2022 making binding the PC 124 agreement of 1 December 2021 amending the wage-scale agreement of 12 June 2014',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-11-23&numac=2022041493',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5505c5da43463e5e2ad01e82dc25778220edbc68257731857ccabf9270fff009',
   },
@@ -2478,6 +3135,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 8 January 2024 making binding the PC 124 agreement of 26 June 2023 amending the wage-scale agreement of 12 June 2014',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-29&numac=2023206655',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '7e385d48c2c23f1e7450aa86304fa6e0b1ff71a577efa9e10c18dc6e69ad90f1',
   },
@@ -2487,6 +3146,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2012-10-11&numac=2012012040',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24',
   },
@@ -2496,6 +3157,10 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions for 2009-2010 (expired 31 December 2010; not the 2011 agreement in force)',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2012-10-16&numac=2012012039',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '2009-01-01',
+    effectiveTo: '2010-12-31',
     ext: 'html',
     sha256: '28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407',
   },
@@ -2505,6 +3170,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 6 September 2020 making binding the PC 124 agreement of 30 September 2019 on travel cost allowances',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-10-07&numac=2020042670',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce',
   },
@@ -2514,6 +3181,8 @@ const SOURCES: readonly LegalSource[] = [
       'Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018245/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad',
   },
@@ -2522,6 +3191,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1038742/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9',
   },
@@ -2531,6 +3202,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042078/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f',
   },
@@ -2540,6 +3213,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024635/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '5cb980562b07b2413b865b681b75499572abacfe87ccaef60b8568208244c493',
   },
@@ -2548,6 +3223,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Flemish government decree of 8 September 2017 on the fee for a KLIP plan request',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1028673/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: 'b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92',
   },
@@ -2556,6 +3233,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Ministerial decree of 7 November 2025 approving version 3.0 of IMKL and PMKL',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041541/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '7cdb5f03cbd4bd74dd55dea5b3113f2bee8f9993ee86fccc169fc159cf90c3d6',
   },
@@ -2565,6 +3244,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042183/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'json',
     sha256: '2421ed0364c620a0cdbcc31dd1ff2568629aa899f220a8032c7817b00bf18cbc',
   },
@@ -2574,6 +3255,9 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, in force 1 June 2027, Codex Vlaanderen',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040219/VolledigDocument',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
     ext: 'json',
     sha256: '114b3ee90b2c58fee5ef43f1943240b07067f8d89b52340b26f65c68fde373b7',
   },
@@ -2583,6 +3267,9 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 17 July 2025 on the regionalised rules of the code of the public road, in force 1 June 2027, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/07/17/2025006266/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
     ext: 'html',
     sha256: '102d8a69fab43935fe004b7ce7b81b7b9010da5bc8fe197c6f984eb1e9b55c6a',
   },
@@ -2592,6 +3279,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 21 March 2024 on exceptional vehicles and transport authorisations, in force 1 March 2024, repealing most of the 2010 royal decree in Wallonia only, Wallex',
     url: 'https://wallex.wallonie.be/contents/acts/106/106334.html',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bfac8600d32eac6369465a047e575c293add7801e64e85010b62a9c37ed9c8fe',
   },
@@ -2601,6 +3290,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 24 September 2026 repairing the transitional rules of the premium decree of 31 March 2025, with effect from 14 February 2025 (not the new premium regime)',
     url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007080',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '1c027335b20057d1d679a2b9b9e52df2100b5f9bb85f02c3dd6ccacb2d0add1c',
   },
@@ -2610,6 +3301,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon ministerial decree of 24 September 2026 amending the ministerial premium decree of 31 March 2025, with effect from 14 February 2025',
     url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007079',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '143241920d92ffcc3276b8adc39d622f2c8630d0a18246abc40addf4f01c0bb3',
   },
@@ -2619,6 +3312,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent regulation on infrastructure and utility works (NINF), approved by the council on 25 January 2021',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/ec1bd626-5057-4700-9c1f-4ced820542e7',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2',
   },
@@ -2628,6 +3323,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent police regulation on private occupation of the public road (chapter 6), as amended up to 20 December 2021',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/7943bc08-1059-4569-8459-c958e6f959d4',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063',
   },
@@ -2637,6 +3334,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent regulation of 19 November 2018 on annual authorisations to reserve parking places for containers and removal lifts',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/ad694056-f1a7-4346-ad45-5567f317dfec',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766',
   },
@@ -2646,6 +3345,8 @@ const SOURCES: readonly LegalSource[] = [
       'ORES sheet G-02 on preparing the indoor gas meter location, version 06 of 30 July 2021 (not law)',
     url: 'https://media.ores.be/ores-cms/ct3g2drw/g-02-fr.pdf',
     how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '74cee3a4b91233240e86358ad7a0770135aff46b975ac5aa99069d5e8c14fa8c',
   },
@@ -2655,6 +3356,8 @@ const SOURCES: readonly LegalSource[] = [
       'ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)',
     url: 'https://media.ores.be/ores-cms/togaejao/g-04-fr.pdf',
     how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874',
   },
@@ -2664,6 +3367,8 @@ const SOURCES: readonly LegalSource[] = [
       'ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014 (operator conditions, not law)',
     url: 'https://media.ores.be/ores-cms/jxdngylp/r%C3%A8glement-de-raccordement-gaz-basse-pression-24042014-erratum-16052014.pdf',
     how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b',
   },
@@ -2673,6 +3378,8 @@ const SOURCES: readonly LegalSource[] = [
       'Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force; no installer rules)',
     url: 'https://odoo-brubox.acsone.eu/publication/document/notype/2024/fr/Reglement-technique-Gaz.pdf',
     how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'RELATED_DOCUMENT_FOUND',
     ext: 'pdf',
     sha256: 'dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06',
   },
@@ -2682,6 +3389,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6b to 6e-bis-FCM), consolidated Dutch text of 13 August 2026',
     url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02017R1151-20260813',
     how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586',
   },
@@ -2691,6 +3400,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012344/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b',
   },
@@ -2700,6 +3411,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 13 March 2011 obliging PC 124 employers to notify the RVA of the first day of an art. 51 suspension, original Gazette text (repealed from 1 October 2012)',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-03-28&numac=2011200610',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
     ext: 'html',
     sha256: '9e873e07b3e8d5d759a960de589e8f3ba5ae31675a6cbf8efc6bb16d43a4de96',
   },
@@ -2709,6 +3422,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, Justel archived version 001 (text before the Flemish repeal of 2026)',
     url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arch=001&lg_txt=n&type=&sort=&numac_search=1971062803&cn_search=1971062830&caller=eli&&view_numac=1971062830nl',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96',
   },
@@ -2718,6 +3433,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and works near them, in force 26 July 2026',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/05/29/2026005281/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53',
   },
@@ -2726,6 +3443,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'VAT royal decree no. 1, art. 5, what an invoice must state, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/6caaf396-a760-4faa-8046-bb6940e67b91',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48',
   },
@@ -2735,6 +3454,8 @@ const SOURCES: readonly LegalSource[] = [
       'VAT royal decree no. 44, annex, section 2, rubric I, fines for invoices (points A, B and C), FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7c905590-ec02-43a4-bdf0-8400033a43e9',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '39e796049dfa3b918e5cb57cc970fd5f88c39eeaf711248dae3d3af55f248853',
   },
@@ -2744,6 +3465,8 @@ const SOURCES: readonly LegalSource[] = [
       'VAT royal decree no. 8, art. 1, rounding of VAT, with the paragraph for structured electronic invoices, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3c0f78ce-b3cb-45dd-a402-ddf0f21ac2a5',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c',
   },
@@ -2753,6 +3476,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 17 December 2025 amending VAT royal decrees nos. 1, 2, 3, 4, 8, 10, 18, 19, 22, 27, 41, 44, 53 and 59',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/17/2025009888/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32',
   },
@@ -2762,6 +3487,8 @@ const SOURCES: readonly LegalSource[] = [
       'Circular 2026/C/65 on the royal decree of 17 December 2025 amending VAT royal decrees (not law)',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/31214cc6-26d3-4c84-b617-f9e4664c82ea',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'fisconet',
     sha256: '4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230',
   },
@@ -2771,6 +3498,8 @@ const SOURCES: readonly LegalSource[] = [
       'National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text',
     url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-081.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad',
   },
@@ -2780,6 +3509,8 @@ const SOURCES: readonly LegalSource[] = [
       'National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text',
     url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-068.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'fc91e6246d0ae7c656a9fdb4683792a3d4e110dec2b805ea4cd98af428016a9e',
   },
@@ -2789,6 +3520,8 @@ const SOURCES: readonly LegalSource[] = [
       'Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1990/01/15/1990022014/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253',
   },
@@ -2798,6 +3531,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028, Gazette text with the annex',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-09-14&numac=2026202043',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'fd13caed849f7f646c6c1fad44180a7f3987d71e79729a172ac7f920ab332df7',
   },
@@ -2807,6 +3542,8 @@ const SOURCES: readonly LegalSource[] = [
       'Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-01&numac=2026200879',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '971325367c733e0212cfa26f91719f9650ee479a0fa32346a0f16e9c925e5e22',
   },
@@ -2816,6 +3553,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 11 January 2026 making binding the PC 124 agreement of 3 July 2025 extending agreements of the 2023-2024 sector deal to end 2025, incl. training agreement 181689',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-01-23&numac=2025202474',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '101f0a452e1fd7354e086ef59932fc476b5b7d244ac4dea7ea35b348e9d04723',
   },
@@ -2825,6 +3564,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 30 March 2026 making binding the PC 124 agreement of 11 December 2025 extending agreements of the 2023-2024 sector deal to 31 March 2026, incl. training agreement 181689',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-04-20&numac=2026200825',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'af8c17d369ce9a0bbf9697e3fabc85f593794c4b134a2e954007b6f992d3f9eb',
   },
@@ -2834,6 +3575,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 27 August 2026 making binding the PC 124 agreement of 5 February 2026 amending and extending the training and employment agreements to 31 December 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-09-21&numac=2026201855',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd',
   },
@@ -2843,6 +3586,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/12/2024202318/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28',
   },
@@ -2852,6 +3597,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/1998/04/16/1998012225/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '664efc96e4d3c1aa58d2f4790a030eab19528d21d3782be06c7a0e9bb2b4fbf1',
   },
@@ -2861,6 +3608,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish decree of 27 October 2023 amending the Foreign Workers Act of 30 April 1999, the social law supervision decree of 30 April 2004 and other decrees',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2023/10/27/2023047351/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b',
   },
@@ -2870,6 +3619,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 19 December 2007 on approval supervision of supplementary road regulations, with art. 10 on signalling obstructions and works, Dutch translation',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2007/12/19/2008200085/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c9f060677c8dc97f3eaba756bb8abd23ace6198f7dc83099c3a61a9dfcbd311a',
   },
@@ -2879,6 +3630,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon decree of 4 April 2019 on administrative fines for road safety, Dutch translation',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2019/04/04/2019203621/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'f26d9759e782b405c727a810c81f524b54a332accc433f01a9bc79dd9b8df608',
   },
@@ -2888,6 +3641,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/16/2010035576/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9',
   },
@@ -2897,6 +3652,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/07/16/2010035645/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688',
   },
@@ -2906,6 +3663,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/02/04/2022020665/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b',
   },
@@ -2915,6 +3674,10 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts. 6.4.1/1 to 6.4.1/5/1, Gazette text',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-06-30&numac=2025004902',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '2025-07-01',
+    effectiveTo: '2026-02-28',
     ext: 'html',
     sha256: 'c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef',
   },
@@ -2923,6 +3686,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'PC 124 collective agreement of 12 June 2014 on worker categories',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008253.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae',
   },
@@ -2932,6 +3697,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013517.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '16b5d592e546c625a97f6f203dad92075b81c9bdb8a3ac910d0a79387fef1951',
   },
@@ -2940,6 +3707,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'PC 124 collective agreement of 12 June 2014 on the contribution to travel costs',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008254.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'bff929dd2ea594ebdf6264f221c665565f08b92f57b5ad31f9978f9fa74f2a68',
   },
@@ -2949,6 +3718,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 12 June 2014 modernising labour law and amending agreements on working-time organisation',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008251.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'd41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51',
   },
@@ -2958,6 +3729,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 26 June 2023 amending agreements on working-time organisation',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011889.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6',
   },
@@ -2967,6 +3740,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 30 September 2019 executing Labour Act art. 26bis (overtime) for certain companies',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013516.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '45038105b6210464ea1d384ee1b49318ddf8306831196d7cf0e960d4ea744a37',
   },
@@ -2975,6 +3750,8 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Walloon Code of Territorial Development (CoDT), decree part, French consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2016/07/20/2016A05561/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4',
   },
@@ -2984,6 +3761,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon Code of Territorial Development (CoDT), regulatory part of 22 December 2016, French consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/decret/2016/12/22/2017A70033/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179',
   },
@@ -2993,6 +3772,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 8 September 2011 on the display and the warning required for authorised planning works (COBAT art. 194/2), French text',
     url: 'https://www.ejustice.just.fgov.be/eli/arrete/2011/09/08/2011031454/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801',
   },
@@ -3002,6 +3783,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road, French text',
     url: 'https://www.ejustice.just.fgov.be/eli/arrete/2019/04/04/2019011867/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70',
   },
@@ -3011,6 +3794,8 @@ const SOURCES: readonly LegalSource[] = [
       'Social security portal, duty to report (meldingsplicht): before you start, data asked (not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/beginnen.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '18c14930c48ec0a2f52b1a231122dab14a55cc1bb4323e3778487326fe0ba33c',
   },
@@ -3020,6 +3805,8 @@ const SOURCES: readonly LegalSource[] = [
       'Social security portal, duty to report (meldingsplicht): if you do not report (not law)',
     url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/geen_melding.htm',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'cd03d486bf033d0cbb660c0b91fa518318234b4a4e06e4388ac556b1b0620d07',
   },
@@ -3029,6 +3816,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/05/18/2024202713/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '81519dbbf1ffdabeac6f8a19e961b9c5629699a627d1ac497c717644f368b578',
   },
@@ -3038,6 +3827,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 31 March 2025 amending the decree of 29 June 2023 on energy-saving and renovation premiums, French consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/arrete/2025/03/31/2025002927/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'd1c852b829ab069c9e06f592f160265b1aa55c572d186969bf40b0fbc478e5c8',
   },
@@ -3047,6 +3838,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon ministerial decree of 31 March 2025 amending the ministerial decree of 29 June 2023 on energy-saving and renovation premiums, repealed from 30 September 2026, French consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/arrete/2025/03/31/2025002928/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '65a1e7533df0583152764d058164a47ad6265192a30ea642ce63a251612a8bbe',
   },
@@ -3056,6 +3849,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon ministerial decree of 10 November 2026 amending art. 36 of the ministerial decree of 31 March 2025 on premiums, French text',
     url: 'https://www.ejustice.just.fgov.be/eli/arrete/2026/11/10/2026008538/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'a1efabe40f00048436aa646be18da1ac3ef8cee0066b92ff9dc4f9299b3eb9c1',
   },
@@ -3065,6 +3860,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent police regulation on the execution of works, approved 3 December 1991, amended up to 27 June 2023',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/7c72eb55-202b-4e66-8c2f-1bcc8894be44',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e',
   },
@@ -3074,6 +3871,10 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent tax on occupying the public domain for works, valid 1 February to 31 December 2026',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/3a43185e-ac97-4d73-8b0e-eb1509c70776',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2026-02-01',
+    effectiveTo: '2026-12-31',
     ext: 'pdf',
     sha256: '0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a',
   },
@@ -3082,6 +3883,9 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Ghent tax on occupying the public domain for works, assessment years 2027 to 2031',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/05ef2dc7-e48d-41d7-94e6-e2dcefc595cb',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-01-01',
     ext: 'pdf',
     sha256: '63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3',
   },
@@ -3091,6 +3895,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent retribution on utility works on the municipal public domain, amended up to 17 December 2025',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/e319bc7e-c92c-4482-b500-5ccbfca78ce4',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '5fb585a40363a535872a459814d38a08b69488be22baeea767cb70f494abc545',
   },
@@ -3100,6 +3906,8 @@ const SOURCES: readonly LegalSource[] = [
       'Ghent general conditions for occupying public space, version of September 2025 (not law)',
     url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/a7a13947-65b2-4def-b171-97d335f39289',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006',
   },
@@ -3109,6 +3917,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) No 582/2011 implementing Regulation (EC) No 595/2009 on emissions from heavy-duty vehicles (Euro VI), consolidated Dutch text of 12 March 2026',
     url: 'https://publications.europa.eu/resource/cellar/75db73b0-5393-11f1-b3e2-01aa75ed71a1.0017.02/DOC_1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22',
   },
@@ -3118,6 +3928,8 @@ const SOURCES: readonly LegalSource[] = [
       'Regulation (EU) 2020/683 on administrative requirements for type approval of motor vehicles, consolidated Dutch text of 29 November 2026',
     url: 'https://publications.europa.eu/resource/cellar/937b8ef9-eda9-11f1-a9c0-01aa75ed71a1.0013.02/DOC_1',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989',
   },
@@ -3127,6 +3939,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2013-009510.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20',
   },
@@ -3136,6 +3950,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002575.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b',
   },
@@ -3145,6 +3961,8 @@ const SOURCES: readonly LegalSource[] = [
       'PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002581.pdf',
     how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f',
   },
@@ -3154,6 +3972,8 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/01/30/2026000794/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '5552fed53410a808e89089c57c401910619f228e3342ab6fab2513f56f9388f3',
   },
@@ -3163,6 +3983,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access to them (R.T.GAZ), Wallex text (French)',
     url: 'https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202552',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb',
   },
@@ -3172,6 +3994,9 @@ const SOURCES: readonly LegalSource[] = [
       'Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/07/19/2024008489/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
     ext: 'html',
     sha256: '2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45',
   },
@@ -3181,6 +4006,8 @@ const SOURCES: readonly LegalSource[] = [
       'Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/06/30/2026004490/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf',
   },
@@ -3190,6 +4017,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 21 March 2024 on the movement of exceptional vehicles and the conditions for exceptional transport permits, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/03/21/2024007525/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9fd7dd8057e9d97ad07d81d15d6355072a06b106443a2dd545ab4ef21ed6417f',
   },
@@ -3199,6 +4028,8 @@ const SOURCES: readonly LegalSource[] = [
       'Brussels government decree of 3 October 2019 amending art. 32bis of the royal decree of 15 March 1968 and the royal decree of 2 June 2010 on exceptional vehicles',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/10/03/2019042183/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: 'e92cf727f330a1d51d23c293401792b93a87eacf878b843339eca09eb2fd7f3a',
   },
@@ -3208,6 +4039,8 @@ const SOURCES: readonly LegalSource[] = [
       'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on exemptions under arts. 10, 12 and 19 of the decree of 30 April 2009',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2015/07/16/2015203920/justel',
     how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
     ext: 'html',
     sha256: '9a4b5faf5c8135e11a39a1c6ff9c0d10619300f7840cbfa9afc585a31f717df7',
   },
@@ -3217,6 +4050,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for asbestos removal from a roof, form MVP-03-150926 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792567924/repositories-prd/Attest_asbestverwijdering_2025_p7hc6m.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '29ac4230649f92378577ca821f3ef3acd1c72f3d735215b179906a544c0d0705',
   },
@@ -3226,6 +4061,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for roof or attic insulation, form MVP-03-010326 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792568344/repositories-prd/Attest__dak_2026_Invulbaar_ccjcfy.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '74c1cb306f75db21bfbd67549d51743ecdce2b80a9b5ac67d0a7755ffe8f954d',
   },
@@ -3235,6 +4072,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for outer wall insulation, form MVP-03-010326 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792568164/repositories-prd/Attest_buitenmuurisolatie_juli_2025_klgntd.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '3c86dcec1a3f8a97e605365581917d647936af54b19521a885425ad700fa902b',
   },
@@ -3244,6 +4083,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for cellar or floor insulation, form MVP-01-220523 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792568584/repositories-prd/Attest__vloerisolatie_2026_Invulbaar_phjjdu.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'b3605bb9655cc05f7aa080c3f56519b2beb9a89a3a09f02cc32f0f24e3d2992b',
   },
@@ -3253,6 +4094,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for windows and doors, form MVP-03-010326 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792568464/repositories-prd/Attest__ramen-deuren_2026_Invulbaar_hq50rk.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'd181dcc041a615385d0c73854e0f6efa9bafa79ccfcd9ecf1f8dd82a67b05f45',
   },
@@ -3262,6 +4105,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump boiler, form MVP-03-260301 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1772528163/Attest_warmtepompboiler_bn4bu8.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '9b5996365a1cd328855d151a7d8d1a2d8ff4ee55c87021258f9d915da05106f0',
   },
@@ -3271,6 +4116,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump in a residential building, form MVP-03-260501 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1792568707/repositories-prd/Attest_warmtepomp_woongebouw_08_2025_k4xzwg.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef',
   },
@@ -3280,6 +4127,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a heat pump in a non-residential building, form MVP-01-220630 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1757931612/repositories-prd/Attest_warmtepomp_niet-woongebouw_08_2025_cedt2k.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f',
   },
@@ -3289,6 +4138,8 @@ const SOURCES: readonly LegalSource[] = [
       'Mijn VerbouwPremie contractor certificate (attest van de aannemer) for a solar water heater, form MVP-01-221219 (official form, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1671528126/Attest_zonneboiler_II_q2et4n.pdf',
     how: 'fetch',
+    authority: 'FORM',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '38594bc98f0067c224f4643eb678a6a38b2221d11611cabb788c39a0b49ae2c8',
   },
@@ -3297,8 +4148,43 @@ const SOURCES: readonly LegalSource[] = [
     title: 'Mijn VerbouwPremie information sheet for contractors (guidance, not law)',
     url: 'https://assets.vlaanderen.be/image/upload/v1780304523/SSK17_aannemers-informatiedocument_veyorf.pdf',
     how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
     ext: 'pdf',
     sha256: '96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0',
+  },
+  // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
+  {
+    id: 'rsvz-withholding-start-2026-10-30',
+    title:
+      'The text that starts the RSVZ withholding on 30 October 2026 and introduces it in phases by the size of the debt',
+    url: 'https://www.rsvz-inasti.fgov.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'EXISTENCE_UNCONFIRMED',
+    recheckAfter: '2027-01-06',
+    find: "only RSVZ's page states the start and the phases; no saved text sets them (art. 15/1 of royal decree no. 38 is in force from 1 July 2024)",
+  },
+  {
+    id: 'pc124-building-holiday-2027',
+    title: 'A PC 124 decision fixing the collective building holiday dates for 2027',
+    how: 'browser',
+    authority: 'CAO',
+    status: 'EXISTENCE_UNCONFIRMED',
+    recheckAfter: '2027-01-06',
+    find: 'the FOD WASO collective agreement search for joint committee 124; an unofficial page (securex-construction-calendar-2027) says the dates are only recommendations of the social partners',
+  },
+  {
+    id: 'walloon-housing-premiums-regime-2026-10-01',
+    title:
+      'The Walloon housing premium regime that a recital of the government decree of 24 September 2026 plans from 1 October 2026',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'PENDING_PUBLICATION',
+    pendingEvent:
+      'publication of the new regime, planned for 1 October 2026 according to a recital of walloon-premiums-amendment-decree-2026-09-24',
+    recheckAfter: '2026-12-06',
+    find: 'Wallex and the Belgian Official Gazette: Walloon government decrees on housing premiums from September 2026',
   },
 ];
 
@@ -3314,13 +4200,39 @@ function localCopy(id: string): string | undefined {
   return name === undefined ? undefined : join(folder, name);
 }
 
+/** Today as `YYYY-MM-DD`; `LEGAL_SOURCES_TODAY` sets another day, to check what a later day shows. */
+function today(): string {
+  return process.env['LEGAL_SOURCES_TODAY'] ?? new Date().toISOString().slice(0, 10);
+}
+
+/** A source searches skip: it waits for publication or evidence and is not due again yet. */
+function skipped(source: LegalSource, day: string): boolean {
+  return (
+    WAITING.has(source.status) && source.recheckAfter !== undefined && source.recheckAfter > day
+  );
+}
+
 function list(): void {
+  const day = today();
+  const waiting: LegalSource[] = [];
   for (const source of SOURCES) {
-    const copy = localCopy(source.id);
-    console.log(`${source.id}  [${source.how}]${copy === undefined ? '' : '  (local copy)'}`);
+    if (skipped(source, day)) {
+      waiting.push(source);
+      continue;
+    }
+    const copy = localCopy(source.id) === undefined ? '' : '  (local copy)';
+    const due = WAITING.has(source.status) ? `  recheck due since ${source.recheckAfter}` : '';
+    console.log(`${source.id}  [${source.how}] ${source.authority} ${source.status}${copy}${due}`);
     console.log(`  ${source.title}`);
-    console.log(`  ${source.url}`);
+    if (source.url !== undefined) console.log(`  ${source.url}`);
+    if (source.pendingEvent !== undefined) console.log(`  waiting for: ${source.pendingEvent}`);
     if (source.find !== undefined) console.log(`  look for: ${source.find}`);
+  }
+  if (waiting.length > 0) {
+    console.log(`\nNot searched again before their recheck date (${waiting.length}):`);
+    for (const source of waiting) {
+      console.log(`${source.id}  ${source.status}, recheck after ${source.recheckAfter}`);
+    }
   }
 }
 
@@ -3573,13 +4485,15 @@ function codexText(json: Uint8Array): string {
 async function fetchAll(ids: readonly string[]): Promise<number> {
   mkdirSync(folder, { recursive: true });
   let problems = 0;
-  const unknown = ids.filter((id) => !SOURCES.some((s) => s.id === id && s.how === 'fetch'));
+  const fetchable = (s: LegalSource): s is LegalSource & { readonly url: string } =>
+    s.how === 'fetch' && s.url !== undefined && WITH_COPY.has(s.status);
+  const unknown = ids.filter((id) => !SOURCES.some((s) => s.id === id && fetchable(s)));
   if (unknown.length > 0) {
     console.error(`not fetchable sources: ${unknown.join(', ')}`);
     return unknown.length;
   }
-  for (const source of SOURCES.filter(
-    (s) => s.how === 'fetch' && (ids.length === 0 || ids.includes(s.id)),
+  for (const source of SOURCES.filter(fetchable).filter(
+    (s) => ids.length === 0 || ids.includes(s.id),
   )) {
     const response = await fetch(source.url, { redirect: 'follow' });
     const type = response.headers.get('content-type') ?? '';
@@ -3631,6 +4545,12 @@ function add(id: string | undefined, file: string | undefined): number {
     );
     return 2;
   }
+  if (!WITH_COPY.has(source.status)) {
+    console.error(
+      `${source.id} is ${source.status}: record the status the copy has (such as VERIFIED) before adding it`,
+    );
+    return 1;
+  }
   const bytes = readFileSync(file);
   const text = bytes.toString('latin1');
   if (/captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text)) {
@@ -3649,22 +4569,145 @@ function add(id: string | undefined, file: string | undefined): number {
   return 0;
 }
 
-function verify(): number {
-  let problems = 0;
-  for (const source of SOURCES) {
-    const copy = localCopy(source.id);
-    if (copy === undefined) continue;
-    const hash = sha256(readFileSync(copy));
-    if (source.sha256 !== undefined && hash !== source.sha256) {
-      console.error(`${source.id}: local copy differs from the recorded hash`);
-      problems += 1;
-    } else {
-      console.log(
-        `${source.id}: ${source.sha256 === undefined ? 'no hash recorded' : 'matches'}, sha256 ${hash}`,
-      );
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function validDate(value: string): boolean {
+  return DATE.test(value) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+}
+
+/** Problems with a source's authority, status and dates; none means the entry is complete. */
+function fieldProblems(source: LegalSource, day: string): string[] {
+  const problems: string[] = [];
+  if (!(AUTHORITIES as readonly string[]).includes(source.authority)) {
+    problems.push(`unknown authority ${source.authority}`);
+  }
+  if (!(STATUSES as readonly string[]).includes(source.status)) {
+    problems.push(`unknown status ${source.status}`);
+    return problems;
+  }
+  for (const field of ['effectiveFrom', 'effectiveTo', 'recheckAfter'] as const) {
+    const value = source[field];
+    if (value !== undefined && !validDate(value))
+      problems.push(`${field} ${value} is not YYYY-MM-DD`);
+  }
+  if (
+    source.effectiveFrom !== undefined &&
+    source.effectiveTo !== undefined &&
+    source.effectiveFrom > source.effectiveTo
+  ) {
+    problems.push('effectiveFrom is after effectiveTo');
+  }
+  if (WITH_COPY.has(source.status)) {
+    if (source.sha256 === undefined) problems.push(`${source.status} needs the sha256 of a copy`);
+    if (source.url === undefined) problems.push(`${source.status} needs the copy's address`);
+  } else if (source.sha256 !== undefined) {
+    problems.push(`${source.status} has no copy, so no sha256`);
+  }
+  if (WAITING.has(source.status) && source.recheckAfter === undefined) {
+    problems.push(`${source.status} needs recheckAfter`);
+  }
+  if (source.status === 'PENDING_PUBLICATION' && source.pendingEvent === undefined) {
+    problems.push('PENDING_PUBLICATION needs pendingEvent');
+  }
+  if (source.status === 'FUTURE_EFFECTIVE') {
+    if (source.effectiveFrom === undefined) problems.push('FUTURE_EFFECTIVE needs effectiveFrom');
+    else if (source.effectiveFrom <= day) {
+      problems.push(`applies since ${source.effectiveFrom}: no longer FUTURE_EFFECTIVE`);
     }
   }
   return problems;
+}
+
+interface DocRow {
+  readonly authority: string;
+  readonly status: string;
+}
+
+/** The authority and status each source's row in docs/legal-sources.md shows, by id. */
+function docRows(problems: string[]): Map<string, DocRow[]> {
+  const rows = new Map<string, DocRow[]>();
+  const page = readFileSync(join(repoRoot, 'docs', 'legal-sources.md'), 'utf8');
+  let columns: string[] | undefined;
+  for (const line of page.split('\n')) {
+    if (!line.startsWith('|')) {
+      columns = undefined;
+      continue;
+    }
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((cell) => cell.trim());
+    if (cells[0] === 'File id') {
+      columns = cells;
+      continue;
+    }
+    const id = /^`([a-z0-9-]+)`$/.exec(cells[0] ?? '')?.[1];
+    if (columns === undefined || id === undefined) continue;
+    const authority = cells[columns.indexOf('Authority')];
+    const status = cells[columns.indexOf('Status')];
+    if (authority === undefined || status === undefined) {
+      problems.push(
+        `docs/legal-sources.md: the table with ${id} has no Authority or Status column`,
+      );
+      continue;
+    }
+    rows.set(id, [...(rows.get(id) ?? []), { authority, status }]);
+  }
+  return rows;
+}
+
+function verify(): number {
+  const day = today();
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const source of SOURCES) {
+    if (seen.has(source.id)) problems.push(`${source.id}: listed twice`);
+    seen.add(source.id);
+    for (const problem of fieldProblems(source, day)) problems.push(`${source.id}: ${problem}`);
+  }
+  const rows = docRows(problems);
+  for (const source of SOURCES) {
+    const found = rows.get(source.id) ?? [];
+    const expected = `${source.authority} ${source.status}`;
+    if (found.length !== 1) {
+      problems.push(
+        `${source.id}: ${found.length} rows in docs/legal-sources.md, expected one with ${expected}`,
+      );
+    } else if (found[0] !== undefined) {
+      const shown = `${found[0].authority} ${found[0].status}`;
+      if (shown !== expected) {
+        problems.push(`${source.id}: docs/legal-sources.md shows ${shown}, the list ${expected}`);
+      }
+    }
+  }
+  for (const id of rows.keys()) {
+    if (!seen.has(id)) problems.push(`${id}: in docs/legal-sources.md but not in the list`);
+  }
+  for (const source of SOURCES) {
+    const copy = localCopy(source.id);
+    if (copy === undefined) {
+      if (WITH_COPY.has(source.status)) problems.push(`${source.id}: no local copy`);
+      continue;
+    }
+    if (!WITH_COPY.has(source.status)) {
+      problems.push(`${source.id}: a local copy exists, but ${source.status} has none`);
+      continue;
+    }
+    const hash = sha256(readFileSync(copy));
+    if (hash !== source.sha256)
+      problems.push(`${source.id}: local copy differs from the recorded hash`);
+    else console.log(`${source.id}: matches, sha256 ${hash}`);
+  }
+  const waiting = SOURCES.filter((s) => skipped(s, day)).length;
+  const due = SOURCES.filter((s) => WAITING.has(s.status) && !skipped(s, day));
+  for (const source of due) {
+    console.log(`${source.id}: ${source.status}, recheck due since ${source.recheckAfter}`);
+  }
+  console.log(
+    `${SOURCES.length} sources; ${waiting} waiting for their recheck date, ${due.length} due for a recheck`,
+  );
+  for (const problem of problems) console.error(problem);
+  return problems.length;
 }
 
 const [command, ...rest] = process.argv.slice(2);
