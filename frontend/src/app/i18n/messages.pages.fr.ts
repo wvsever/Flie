@@ -324,7 +324,7 @@ export const pagesFr: PageMessages = {
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
   'workingTime.title': 'Remarques sur le temps de travail',
   'workingTime.intro':
-    'Conseils tirés du temps enregistré, au regard de la loi sur le travail. Rien n’est refusé, payé ni déclaré, et Flie ne sait pas sur quelles dérogations l’entreprise s’appuie.',
+    'Conseils tirés du temps enregistré, au regard de la loi sur le travail. Rien n’est refusé, payé ni déclaré. Flie ne connaît que les dérogations que l’entreprise a enregistrées comme régimes de temps de travail.',
   'workingTime.none': 'Aucune remarque pour cette semaine.',
   'workingTime.source':
     'Loi sur le travail du 16 mars 1971 et loi sur les jours fériés du 4 janvier 1974, telles que le projet les a lues ; non vérifié par un spécialiste.',
@@ -355,6 +355,65 @@ export const pagesFr: PageMessages = {
     'Le travail de nuit n’est permis que dans les cas que la loi énumère. Vérifiez si l’un s’applique.',
   'workingTime.next.open':
     'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
+  'workingTime.arrangementsLink': 'Régimes de temps de travail',
+  'workingTime.dayNine':
+    'Plus de 9 heures sur {count} jours : {days} (la journée de 9 heures de l’entreprise, art. 20)',
+  'workingTime.companyWeek':
+    '{hours} cette semaine, au-delà de la semaine normale de l’entreprise de {normal}',
+  'workingTime.saturday': '{day} : {hours} de travail le samedi',
+  'workingTime.next.overtime':
+    'L’accord d’heures supplémentaires volontaires du travailleur depuis le {date} s’applique si les heures ont été prestées à sa demande (art. 25bis) : au plus 360 heures par an, que Flie ne compte pas.',
+  'workingTime.next.companyWeek':
+    'Dans les 40 heures de la loi. Vérifiez comment le règlement de travail ou l’accord sectoriel compense ces heures ; Flie ne calcule aucune rémunération.',
+  'workingTime.next.saturday':
+    'Dans la construction (CP 124), les heures du samedi demandent l’accord écrit et volontaire du travailleur, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2). Enregistrez un accord signé comme régime de temps de travail.',
+  'workingTime.next.saturdayAgreement':
+    'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas.',
+  'arrangements.back': 'Paramètres',
+  'arrangements.title': 'Régimes de temps de travail',
+  'arrangements.linkHint':
+    'les dérogations sur lesquelles l’entreprise s’appuie, pour les remarques sur le temps de travail',
+  'arrangements.intro':
+    'Les dérogations sur lesquelles l’entreprise s’appuie, avec leurs dates. Elles changent la formulation des remarques sur le temps de travail dans Heures, jamais les heures comptées, une approbation ou un export. Flie n’en vérifie aucune : conservez les documents signés et le règlement de travail là où la loi le demande.',
+  'arrangements.listTitle': 'Régimes enregistrés',
+  'arrangements.none':
+    'Aucun régime enregistré : les remarques disent « vérifiez si une dérogation s’applique ».',
+  'arrangements.referenceShown': 'Conservé : {reference}',
+  'arrangements.remove': 'Supprimer',
+  'arrangements.removeOne': 'Supprimer {name}, {period}',
+  'arrangements.addTitle': 'Ajouter un régime',
+  'arrangements.kind': 'Régime',
+  'arrangements.kind.normal-week': 'Semaine normale de l’entreprise',
+  'arrangements.kind.nine-hour-day': 'Journée de 9 heures',
+  'arrangements.kind.overtime-agreement': 'Accord d’heures supplémentaires volontaires',
+  'arrangements.kind.saturday-agreement': 'Accord du samedi',
+  'arrangements.hint.normal-week':
+    'Une semaine normale de moins de 40 heures, telle que le règlement de travail ou un accord sectoriel la fixe. Une semaine au-delà, mais dans les 40 heures, reçoit une remarque.',
+  'arrangements.hint.nine-hour-day':
+    'Des journées jusqu’à 9 heures, lorsque la semaine compte un demi-jour ou un jour de repos en plus du dimanche (loi sur le travail, art. 20, § 1). Les remarques commencent au-delà de 9 heures.',
+  'arrangements.hint.overtime-agreement':
+    'L’accord écrit du travailleur pour prester des heures supplémentaires volontaires, au plus 360 heures par an (loi sur le travail, art. 25bis). Les remarques au-delà de 8 et 40 heures le mentionnent.',
+  'arrangements.hint.saturday-agreement':
+    'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, construction).',
+  'arrangements.worker': 'Travailleur',
+  'arrangements.workerChoose': 'Choisissez un travailleur',
+  'arrangements.unknownWorker': 'un ancien travailleur',
+  'arrangements.hours': 'Heures par semaine',
+  'arrangements.weekHours': '{hours} par semaine',
+  'arrangements.from': 'Du',
+  'arrangements.until': 'Au',
+  'arrangements.untilHint':
+    'Laissez vide tant qu’il court. Pour y mettre fin, supprimez-le et ajoutez-le à nouveau avec son dernier jour.',
+  'arrangements.reference': 'Où le document est conservé (facultatif)',
+  'arrangements.referenceHint': 'Par exemple le classeur au bureau. Aucun fichier n’est envoyé.',
+  'arrangements.add': 'Ajouter',
+  'arrangements.added': '{name} ajouté.',
+  'arrangements.removed': '{name} supprimé.',
+  'arrangements.since': 'Depuis le {from}',
+  'arrangements.period': 'Du {from} au {until}, terminé',
+  'arrangements.periodRunning': 'Du {from} au {until}',
+  'arrangements.source':
+    'Loi sur le travail du 16 mars 1971, art. 19, 20 et 25bis, et arrêté royal n° 213, art. 7, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',

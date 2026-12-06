@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
@@ -7,7 +8,13 @@ import type { MessageKey } from '../i18n/messages';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
 import { shiftDays } from '../shared/today';
-import { weekNotes, type TimeEntry, type WorkingTimeNote } from '../shared/working-time';
+import {
+  arrangementsFor,
+  weekNotes,
+  type Arrangement,
+  type TimeEntry,
+  type WorkingTimeNote,
+} from '../shared/working-time';
 
 interface Line {
   readonly kind: WorkingTimeNote['kind'];
@@ -22,6 +29,7 @@ interface Line {
  */
 @Component({
   selector: 'flie-working-time-notes',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Styled like the corrections beside it, but not of that class: tests and styles that count
   // the week's entries must not count these notes.
@@ -39,7 +47,12 @@ interface Line {
   template: `
     <section class="working-time-notes" [attr.aria-label]="i18n.t('workingTime.title')">
       <h3>{{ i18n.t('workingTime.title') }}</h3>
-      <p class="muted small">{{ i18n.t('workingTime.intro') }}</p>
+      <p class="muted small">
+        {{ i18n.t('workingTime.intro') }}
+        @if (session.isAdmin()) {
+          <a routerLink="/settings/working-time">{{ i18n.t('workingTime.arrangementsLink') }}</a>
+        }
+      </p>
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>
       } @else if (lines(); as lines) {
@@ -64,7 +77,7 @@ export class WorkingTimeNotes {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   readonly workerId = input.required<string>();
   readonly week = input.required<string>();
   /** Changes when the week's entries change, so the notes are worked out again. */
@@ -91,7 +104,7 @@ export class WorkingTimeNotes {
     const week = this.week();
     const sunday = shiftDays(week, 6);
     try {
-      const [current, before, calendar] = await Promise.all([
+      const [current, before, calendar, arranged] = await Promise.all([
         this.entries(week),
         // The week before only gives the rest before Monday; a week the reviewer cannot read
         // counts as no time.
@@ -103,6 +116,11 @@ export class WorkingTimeNotes {
               .get<{ entries: CalendarEntry[] }>(`/calendar?from=${week}&to=${sunday}`)
               .catch(() => ({ entries: [] as CalendarEntry[] }))
           : Promise.resolve({ entries: [] as CalendarEntry[] }),
+        // The company's arrangements word the notes; supervisors get the company's choices only,
+        // and without them the notes keep their general next step.
+        this.api
+          .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
+          .catch(() => ({ arrangements: [] as Arrangement[] })),
       ]);
       const holidays = new Map<string, string>();
       for (const year of new Set([week.slice(0, 4), sunday.slice(0, 4)]))
@@ -119,6 +137,7 @@ export class WorkingTimeNotes {
         before: before.entries,
         timeZone: this.company.timeZone(),
         holidays,
+        arrangements: arrangementsFor(arranged.arrangements, this.workerId()),
       });
       if (week === this.week()) {
         this.error.set(null);
@@ -167,17 +186,50 @@ export class WorkingTimeNotes {
       case 'day-normal':
         return {
           kind: note.kind,
-          text: t('workingTime.dayNormal', {
+          text: t(note.limitMs === undefined ? 'workingTime.dayNormal' : 'workingTime.dayNine', {
             count: note.dates.length,
             days: note.dates.map((d) => this.day(d)).join(', '),
           }),
-          next: derogation,
+          next:
+            note.overtimeFrom === undefined
+              ? derogation
+              : t('workingTime.next.overtime', {
+                  date: this.i18n.formatLocalDate(note.overtimeFrom),
+                }),
         };
       case 'week-normal':
         return {
           kind: note.kind,
           text: t('workingTime.weekNormal', { hours: this.hours(note.ms) }),
-          next: derogation,
+          next:
+            note.overtimeFrom === undefined
+              ? derogation
+              : t('workingTime.next.overtime', {
+                  date: this.i18n.formatLocalDate(note.overtimeFrom),
+                }),
+        };
+      case 'company-week':
+        return {
+          kind: note.kind,
+          text: t('workingTime.companyWeek', {
+            hours: this.hours(note.ms),
+            normal: this.hours(note.normalMs),
+          }),
+          next: t('workingTime.next.companyWeek'),
+        };
+      case 'saturday':
+        return {
+          kind: note.kind,
+          text: t('workingTime.saturday', {
+            day: this.day(note.date),
+            hours: this.hours(note.ms),
+          }),
+          next:
+            note.agreementFrom === undefined
+              ? t('workingTime.next.saturday')
+              : t('workingTime.next.saturdayAgreement', {
+                  date: this.i18n.formatLocalDate(note.agreementFrom),
+                }),
         };
       case 'short-rest':
         return {

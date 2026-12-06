@@ -24,6 +24,13 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The company's working-time arrangements (BC22, ADR 0044 amendment), linked from Settings
+  // and from the working-time notes on Hours.
+  {
+    path: 'settings/working-time',
+    loadComponent: () =>
+      import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
+  },
   // The invoices for a period, for an inspector's request (ADR 0045 amendment), linked from the
   // invoice archive card and from the receipts page.
   {

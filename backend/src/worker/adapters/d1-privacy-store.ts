@@ -191,6 +191,13 @@ const SECTIONS: readonly {
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
   },
   {
+    // Their voluntary overtime and Saturday agreements (BC22, ADR 0044 amendment).
+    name: 'workingTimeAgreements',
+    by: 'worker',
+    sql: `SELECT id, kind, starts_on AS startsOn, ends_on AS endsOn, reference, created_at AS createdAt
+          FROM working_time_arrangements WHERE worker_id = ?1 ORDER BY starts_on, kind`,
+  },
+  {
     // Holiday and absence requests (E2, ADR 0024): reason category, days and decisions.
     name: 'absenceRequests',
     by: 'worker',
@@ -591,6 +598,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         'DELETE FROM absence_requests WHERE worker_id = ?1',
       ].map((sql) => this.db.prepare(sql).bind(w)),
       this.db.prepare('DELETE FROM worker_official_ids WHERE worker_id = ?1').bind(w),
+      // Their overtime and Saturday agreements (BC22); the audit names only the kind.
+      this.db.prepare('DELETE FROM working_time_arrangements WHERE worker_id = ?1').bind(w),
       // Crew messages sent to them and their confirmations (ADR 0034); what they sent stays.
       this.db.prepare('DELETE FROM crew_message_recipients WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),

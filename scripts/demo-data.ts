@@ -652,6 +652,19 @@ const SUNDAY_WORK = [
 ] as const;
 const catchUpRestDay = addDays(twoWeeksAgo, 8);
 
+/*
+ * Saturday work for the working-time arrangements (BC22, ADR 0044 amendment): last Saturday the
+ * worker in Gent who stayed late on Thursday also worked the morning, entered by the supervisor
+ * from the week sheet. The office recorded his Saturday agreement and his voluntary overtime
+ * agreement, so the notes on Hours name both.
+ */
+const SATURDAY_WORK = {
+  key: 'e5',
+  saturday: addDays(lastWeek, 5),
+  start: 7 * 60 + 30,
+  stop: 12 * 60,
+} as const;
+
 function historyStatements(): string[] {
   const events: string[] = [];
   const adjustments: string[] = [];
@@ -756,6 +769,35 @@ function historyStatements(): string[] {
           row(randomUUID(), p.userId, `time.${e.type}`, 'time-event', e.id, received, '{}'),
         );
       }
+    }
+  }
+  // Last Saturday's morning, after the loop so the other days' random draws stay the same.
+  {
+    const workerId = workerOf(SATURDAY_WORK.key);
+    const actor = userOf('sup1');
+    const entered = instant(addDays(SATURDAY_WORK.saturday, 2), 7 * 60 + 40);
+    for (const [type, at] of [
+      ['start', SATURDAY_WORK.start],
+      ['stop', SATURDAY_WORK.stop],
+    ] as const) {
+      const occurred = instant(SATURDAY_WORK.saturday, at);
+      adjustments.push(
+        row(
+          randomUUID(),
+          workerId,
+          'add',
+          type,
+          occurred,
+          type === 'start' ? siteIds.ghent : null,
+          null,
+          text.saturdaySheet,
+          actor,
+          entered,
+        ),
+      );
+      audits.push(
+        `(${q(randomUUID())}, ${q(actor)}, 'time.added', 'worker-time', ${q(workerId)}, ${q(entered)}, json_object('reason', ${q(text.saturdaySheet)}, 'occurredAt', ${q(occurred)}))`,
+      );
     }
   }
   const chunks = (rows: string[], head: string): string[] => {
@@ -1349,6 +1391,27 @@ async function catchUpRest(): Promise<void> {
     endsAt: '16:00',
     reason: text.catchUpRest,
     catchUpRest: true,
+  });
+}
+
+/** The office records the Gent worker's Saturday and overtime agreements (BC22). */
+async function workingTimeArrangements(): Promise<void> {
+  const common = { workerId: workerOf(SATURDAY_WORK.key), weeklyMinutes: null };
+  await api('admin', 'POST', '/working-time/arrangements', {
+    ...common,
+    id: randomUUID(),
+    kind: 'saturday-agreement',
+    startsOn: weeks[0] ?? thisMonday,
+    endsOn: null,
+    reference: text.saturdayAgreementKept,
+  });
+  await api('admin', 'POST', '/working-time/arrangements', {
+    ...common,
+    id: randomUUID(),
+    kind: 'overtime-agreement',
+    startsOn: weeks[0] ?? thisMonday,
+    endsOn: null,
+    reference: text.overtimeAgreementKept,
   });
 }
 
@@ -2859,6 +2922,7 @@ async function main(): Promise<void> {
     const daysOff = await companyCalendar();
     const shifts = await plan();
     await catchUpRest();
+    await workingTimeArrangements();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const receipts = await expenseReceipts();
@@ -3000,7 +3064,31 @@ async function main(): Promise<void> {
       (a) => a.workerId === workerOf('e2') && a.catchUpRest,
     );
 
+    // The working-time arrangements: last Saturday worked in Gent, with both agreements.
+    const saturdaySheet = await api<{ timesheets: { workerId: string; dailyMs: number[] }[] }>(
+      'admin',
+      'GET',
+      `/timesheets?week=${lastWeek}`,
+    );
+    const saturdayWorked =
+      (saturdaySheet.timesheets.find((r) => r.workerId === workerOf(SATURDAY_WORK.key))
+        ?.dailyMs[5] ?? 0) > 0;
+    const arranged = await api<{ arrangements: { kind: string; workerId: string | null }[] }>(
+      'admin',
+      'GET',
+      '/working-time/arrangements',
+    );
+    const bothAgreements = ['saturday-agreement', 'overtime-agreement'].every((kind) =>
+      arranged.arrangements.some(
+        (a) => a.kind === kind && a.workerId === workerOf(SATURDAY_WORK.key),
+      ),
+    );
+
     const checks: [string, boolean][] = [
+      [
+        'working-time arrangements: a Saturday worked under a recorded Saturday agreement',
+        saturdayWorked && bothAgreements,
+      ],
       [
         'catch-up rest: two Sundays worked, one with a planned catch-up rest day',
         sundayTimes.every(Boolean) && catchUpPlanned,

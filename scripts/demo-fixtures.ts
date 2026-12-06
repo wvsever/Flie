@@ -261,6 +261,10 @@ export interface DemoText {
   readonly paperSheet: string;
   /** The reason of a planned catch-up rest day (BC22). */
   readonly catchUpRest: string;
+  /** Saturday work entered from the week sheet, and where the agreements are kept (BC22). */
+  readonly saturdaySheet: string;
+  readonly saturdayAgreementKept: string;
+  readonly overtimeAgreementKept: string;
   readonly noPhone: string;
   readonly reopenReason: string;
   readonly addBreak: string;
@@ -442,6 +446,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
+    saturdaySheet: 'Zaterdagvoormiddag, ingevoerd van het weekblad.',
+    saturdayAgreementKept: 'Getekend exemplaar in de werfkeet in Gent',
+    overtimeAgreementKept: 'Personeelsdossier, map op kantoor',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
     addBreak: 'Middagpauze vergeten te registreren; bevestigd door de werknemer.',
@@ -610,6 +617,9 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
+    saturdaySheet: 'Samedi matin, encodé depuis la feuille de semaine.',
+    saturdayAgreementKept: 'Exemplaire signé dans la baraque de chantier à Gand',
+    overtimeAgreementKept: 'Dossier du personnel, classeur au bureau',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',
     addBreak: 'Pause de midi oubliée ; confirmée par l’ouvrier.',

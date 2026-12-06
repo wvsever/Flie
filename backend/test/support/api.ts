@@ -74,6 +74,7 @@ export async function resetDatabase(): Promise<void> {
       'payroll_policy',
       'schedule_revisions',
       'calendar_entries',
+      'working_time_arrangements',
       'absences',
       'payroll_mappings',
       'absence_request_changes',
