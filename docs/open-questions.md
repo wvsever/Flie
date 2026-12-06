@@ -20,15 +20,15 @@
 | [Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879](open-questions-details.md#q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879) | Pilot demand and integration economics |
 | [Q-25cbe11b-9196-4fe0-9682-7219160e7f52](open-questions-details.md#q-25cbe11b-9196-4fe0-9682-7219160e7f52) | Google and Microsoft demo registration and issuer compatibility |
 | [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1) | Email-code sign-in for customers in production (closed) |
-| [Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b) | Withholding checks: freshness, evidence and retention |
-| [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f) | The agency's company number on an agency worker's official registrations |
-| [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) | Agency workers in the payroll file |
+| [Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b](open-questions-details.md#q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b) | Withholding checks: freshness, evidence and retention (closed) |
+| [Q-98da0e39-f7df-4816-8979-129e392d5f4f](open-questions-details.md#q-98da0e39-f7df-4816-8979-129e392d5f4f) | The agency's company number on an agency worker's official registrations (closed) |
+| [Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d](open-questions-details.md#q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d) | Agency workers in the payroll file (closed) |
 | [Q-d19990ae-18a6-4a67-94b8-1743ee9b496e](open-questions-details.md#q-d19990ae-18a6-4a67-94b8-1743ee9b496e) | A subcontractor's own view of the snags assigned to its company (closed) |
-| [Q-411eada9-d388-4d58-9c13-15f98b6c0d40](open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40) | What "one single subcontractor" counts in the declaration-of-works exemption |
-| [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb) | How long receipt photos must be kept as bookkeeping supporting documents |
+| [Q-411eada9-d388-4d58-9c13-15f98b6c0d40](open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40) | What "one single subcontractor" counts in the declaration-of-works exemption (closed) |
+| [Q-a60cf873-cba4-479e-a0d7-af88cf7784fb](open-questions-details.md#q-a60cf873-cba4-479e-a0d7-af88cf7784fb) | How long receipt photos must be kept as bookkeeping supporting documents (closed) |
 | [Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13](open-questions-details.md#q-ffecc6f5-561d-4cf0-9a89-9155f2253d13) | What the Law of 22 July 2026 changes in building contracts (closed) |
 | [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89) | The start date of the cleaning presence registration (closed) |
-| [Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d](open-questions-details.md#q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d) | Where invoices may be stored |
+| [Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d](open-questions-details.md#q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d) | Where invoices may be stored (closed) |
 | [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803) | Which works the Welfare Act's prior declaration covers (closed) |
-| [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain |
+| [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain (closed) |
 | [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](open-questions-details.md#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c) | The construction bad-weather day: once per stop, and how the fund pays its half |

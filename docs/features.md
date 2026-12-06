@@ -76,3 +76,9 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-286aefdc-830f-4a97-853d-85b3ccfbfdff](feature-details.md#feat-286aefdc-830f-4a97-853d-85b3ccfbfdff) | Working hours from the work rules in planning |
 | [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |
 | [FEAT-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b](feature-details.md#feat-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b) | Company choices: the administrator answers questions the law leaves open |
+| [FEAT-a1516e63-78cc-4544-812f-ec2415516e8e](feature-details.md#feat-a1516e63-78cc-4544-812f-ec2415516e8e) | Economic unemployment notices and the monthly RVA message in PC 124 |
+| [FEAT-8428af32-51f1-4aa2-b346-93c6443e2627](feature-details.md#feat-8428af32-51f1-4aa2-b346-93c6443e2627) | Public works: deadlines for reporting facts, orders and records of failure |
+| [FEAT-34f0fffd-2c78-4db2-aebb-2613a025e705](feature-details.md#feat-34f0fffd-2c78-4db2-aebb-2613a025e705) | Welcome record for a new worker and the agency worker's workstation sheet |
+| [FEAT-26ff22a2-f655-4601-abcb-674cf45d367d](feature-details.md#feat-26ff22a2-f655-4601-abcb-674cf45d367d) | Vehicle papers: inspection certificate and transport authorisation end dates |
+| [FEAT-a077c9a2-1fe7-4d05-85a6-45110d95c6f2](feature-details.md#feat-a077c9a2-1fe7-4d05-85a6-45110d95c6f2) | An inspector's notice about a subcontractor's unpaid wages |
+| [FEAT-069c851d-b93e-450f-a003-2fb1e8286f8c](feature-details.md#feat-069c851d-b93e-450f-a003-2fb1e8286f8c) | Cold and heat days as a foreman's checklist |

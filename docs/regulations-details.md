@@ -113,6 +113,8 @@ Still missing: RSVZ's instructions for the client's report under art. 155, what 
 
 Still missing: RSVZ's own instructions for the report on a self-employed person, the RSZ sub-pages on the data needed and on sanctions, and any procedure specific to art. 79/2. Proposed, not built: the wording "report at once" in the Limosa next action; a hint that the office names the subcontractor and the missing data in the description and keeps its own copy. Flie files nothing. Status: instruments and dates recorded; no rule built.
 
+**Progress:** 6 December 2026, round 2 ([Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf), closed). **Correction** of the start date above: the decree of 27 October 2023 as published (Gazette 30 November 2023) leaves the date of its art. 6 to the Flemish Government (art. 15), and the Flemish government decision of 26 April 2024, art. 2, sets it at 1 January 2026. The 1 January 2025 in Justel's consolidated Act is a footnote that rests on no saved decree or decision. Art. 6 amends art. 12/4, which the decree of 23 December 2016 inserted from 1 January 2017; from 1 January 2026 the contractor escapes the penalty only with a written statement and due diligence together. Not in a saved text: the Flemish wording of the exemption before 2026. Not legal advice.
+
 ## REG-f8914123-76ae-408a-ad42-755998d8c635
 
 **Employment, PC 124 and mobility**

@@ -851,3 +851,75 @@ An administrator opens **Settings → Company choices** and answers, per card: w
 **Delivery tickets** [ADR 0045](adr/0045-company-choices.md); builds on [BC1](belgian-construction-plan.md#ticket-bc1), [BC3](belgian-construction-plan.md#ticket-bc3), [BC14](belgian-construction-plan.md#ticket-bc14) and [BC15](belgian-construction-plan.md#ticket-bc15).
 
 **Acceptance scenario** — An administrator switches the counting to direct subcontractors only: a main contractor's project below €5,000 with one direct subcontractor that hired its own shows the declaration as not applicable, with one line saying that counting every level, as the Act reads, it would be required; back on the default it shows as required. The administrator asks for evidence on every withholding check: the check form reminds when the evidence is empty and still saves. With the invoice archive on, an approved receipt paid in 2020 is not removed by the retention run before 1 January 2028. With withholding checks kept seven years, a check consulted in 2026 is still there on 31 December 2033 and gone after the first nightly run of 2034, unless it is the latest check of a company and names a project still active; typing five years on the card shows how many checks the next run would delete before anything is saved. An administrator exports the invoices paid in March: the zip holds each approved receipt's photo unchanged and index.csv with match yes; a file whose bytes changed is still in the zip with match no and is listed on screen; a supervisor cannot open the export. A supervisor reads the choices without names and cannot save; a worker cannot read them. On a new installation a worker's Today shows no Expenses, Time off, Snag list or Mileage card and Start work stays one tap at the same place; once the administrator switches the six on, the cards appear below the time card, and a receipt the phone queued while the choice was on is still accepted after it is switched off.
+
+## FEAT-a1516e63-78cc-4544-812f-ec2415516e8e
+
+**Economic unemployment notices and the monthly RVA message in PC 124**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+On the Plan page the office marks days as "no work, economic reasons". The browser shows the last day the written notice can be given, the count against the four-week or three-month limit, the full work week needed before a new period, a printable notice and, on the first actual day each month, the message to the RVA with a field for its receipt number (royal decrees of 30 July 2010, arts. 2 to 5, and 13 March 2011, arts. 2 and 3; Employment Contracts Act, art. 51). Advice only: a late notice is shown, never refused; Flie sends nothing; workers see only "no work" as today.
+
+**Delivery tickets** [BC42](belgian-construction-plan.md#ticket-bc42).
+
+**Acceptance scenario** — A synthetic PC 124 crew gets a full suspension planned from a Monday: the plan shows the last notice day, a printable notice with the start date, end date and unemployed days, and on the first actual day the RVA message with an empty receipt field. A fifth week in a row shows "above the four-week limit" and the plan still publishes. A worker sees "no work" and nothing else.
+
+## FEAT-8428af32-51f1-4aa2-b346-93c6443e2627
+
+**Public works: deadlines for reporting facts, orders and records of failure**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+On a public project a supervisor or the office records in one tap an event that costs time or money, offline. The browser shows its clock (48 hours to confirm an oral order, 30 days to report facts on pain of forfeiture, 15 days to answer a record of failure or remark on a diary entry, and the deadline of the figured claim, from the royal decree of 14 January 2013) and a draft letter the office sends itself. Off by default and only on public projects; nothing blocks.
+
+**Delivery tickets** [BC43](belgian-construction-plan.md#ticket-bc43).
+
+**Acceptance scenario** — On a synthetic public project a supervisor records an oral order on a Tuesday at 10:00, offline; after reconnecting the office sees "confirm in writing by Thursday 10:00" and a draft letter, sends it outside Flie and types the day. On a private project the entry does not appear, and a worker never sees it.
+
+## FEAT-34f0fffd-2c78-4db2-aebb-2613a025e705
+
+**Welcome record for a new worker and the agency worker's workstation sheet**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+When a worker's first shift is planned, the ready-to-start check shows "welcome not recorded" until the office or supervisor names the accompanying colleague and records that the information and instructions were given; Flie prints the dated statement (Code of well-being at work, arts. I.2-11 and I.2-15). For an agency worker it records the workstation sheet's number and date, never its content (arts. X.2-3 and X.2-11). An optional first-aid and contacts card for workers is off by default. Planning is never held.
+
+**Delivery tickets** [BC44](belgian-construction-plan.md#ticket-bc44).
+
+**Acceptance scenario** — A synthetic newcomer's first shift shows "welcome not recorded"; the supervisor picks a colleague and ticks the statement, and the line clears with a printable dated statement. An agency assignment takes a sheet number and stores nothing else. The shift publishes with or without the record.
+
+## FEAT-26ff22a2-f655-4601-abcb-674cf45d367d
+
+**Vehicle papers: inspection certificate and transport authorisation end dates**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+On each vehicle the office types the end date of the periodic inspection certificate and, where needed, of an exceptional-transport authorisation (royal decrees of 15 March 1968, arts. 23 and 23ter, and 2 June 2010, arts. 5 and 7). Flie reminds the office before either ends and notes it on the plan when such a vehicle is planned. Flie computes no interval; nothing blocks a trip; a driver's note is off by default.
+
+**Delivery tickets** [BC45](belgian-construction-plan.md#ticket-bc45).
+
+**Acceptance scenario** — A synthetic van whose certificate ends on the 15th appears in the reminders from the 1st; planning it on the 16th shows "inspection certificate ended on the 15th" and the plan still publishes. A worker sees nothing unless an administrator switches the driver's note on.
+
+## FEAT-a077c9a2-1fe7-4d05-85a6-45110d95c6f2
+
+**An inspector's notice about a subcontractor's unpaid wages**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+An administrator records a written notice from the social inspection about a contractor or subcontractor below the company that seriously fails to pay wages. The browser shows when joint liability starts (after 14 working days) and ends (at most one year), where that employer sits in the company's chains and the hours its workers were present on the company's sites (Wage Protection Act, arts. 35/1 to 35/6). Advice only: Flie pays, files and ends nothing. Administrators only.
+
+**Delivery tickets** [BC46](belgian-construction-plan.md#ticket-bc46).
+
+**Acceptance scenario** — An administrator records a synthetic notice received on a Monday: the Dossier shows the start of liability 14 working days later, the one-year end, the projects where that employer sits in the chain and its workers' hours on the company's sites. A supervisor and a worker cannot see it.
+
+## FEAT-069c851d-b93e-450f-a003-2fb1e8286f8c
+
+**Cold and heat days as a foreman's checklist**
+
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+
+On a day marked cold or hot, the site page lists the measures the Code of well-being at work names (heating from 1 November to 31 March and switched on below 5 °C outside, clothing, drinks, rest, sun protection; arts. V.1-6, V.1-11 and V.1-12) as optional ticks that land in the site diary. Flie measures nothing and computes no WBGT. Off by default; nothing on the worker's Today. Small: it could be folded into BC6 or BC37.
+
+**Delivery tickets** [BC47](belgian-construction-plan.md#ticket-bc47).
+
+**Acceptance scenario** — With the checklist switched on, a synthetic foreman marks a January day as cold: the site page lists the measures with their articles and the ticked items appear in that day's diary entry. With it off nothing appears, and a worker's Today is unchanged.
