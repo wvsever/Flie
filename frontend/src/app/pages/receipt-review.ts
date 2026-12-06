@@ -176,32 +176,37 @@ interface InvoiceDraft {
                   · {{ receipt.note }}
                 }
               </span>
-              <div class="form-row" data-invoice-fields>
-                <div class="field grow">
-                  <label class="field-label" [for]="'supplier-' + receipt.id">{{
-                    i18n.t('expenseReceipts.supplier')
-                  }}</label>
-                  <input
-                    [id]="'supplier-' + receipt.id"
-                    maxlength="120"
-                    autocomplete="off"
-                    [value]="draft(receipt).supplierName"
-                    (input)="edit(receipt, 'supplierName', value($event))"
-                  />
+              @if (!receipt.mine || admin()) {
+                <!-- Only where this reader may approve: the fields go with the approval. -->
+                <div class="form-row" data-invoice-fields>
+                  <div class="field grow">
+                    <label class="field-label" [for]="'supplier-' + receipt.id">{{
+                      i18n.t('expenseReceipts.supplier')
+                    }}</label>
+                    <input
+                      [id]="'supplier-' + receipt.id"
+                      maxlength="120"
+                      autocomplete="off"
+                      [value]="draft(receipt).supplierName"
+                      (input)="edit(receipt, 'supplierName', value($event))"
+                    />
+                  </div>
+                  <div class="field grow">
+                    <label class="field-label" [for]="'invoice-' + receipt.id">{{
+                      i18n.t('expenseReceipts.invoiceNumber')
+                    }}</label>
+                    <input
+                      [id]="'invoice-' + receipt.id"
+                      maxlength="60"
+                      autocomplete="off"
+                      [value]="draft(receipt).invoiceNumber"
+                      (input)="edit(receipt, 'invoiceNumber', value($event))"
+                    />
+                  </div>
                 </div>
-                <div class="field grow">
-                  <label class="field-label" [for]="'invoice-' + receipt.id">{{
-                    i18n.t('expenseReceipts.invoiceNumber')
-                  }}</label>
-                  <input
-                    [id]="'invoice-' + receipt.id"
-                    maxlength="60"
-                    autocomplete="off"
-                    [value]="draft(receipt).invoiceNumber"
-                    (input)="edit(receipt, 'invoiceNumber', value($event))"
-                  />
-                </div>
-              </div>
+              } @else if (invoiceLine(receipt); as line) {
+                <span class="row-meta">{{ line }}</span>
+              }
               @if (receipt.submittedAt) {
                 <span class="row-meta">
                   {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}
