@@ -10,7 +10,7 @@
  *
  * Usage:
  *   node scripts/legal-sources.ts list             what to get and from where
- *   node scripts/legal-sources.ts fetch            download the sources a script may fetch
+ *   node scripts/legal-sources.ts fetch [id...]    download the sources a script may fetch (all, or those named)
  *   node scripts/legal-sources.ts add <id> <file>  copy a file saved in a browser
  *   node scripts/legal-sources.ts verify           compare local copies with recorded hashes
  */
@@ -36,9 +36,11 @@ interface LegalSource {
   /**
    * For `fetch`: the file type the server must answer with. `fisconet` is a FisconetPlus
    * document: the JSON answer's key order varies, so the article's HTML inside it is saved
-   * and hashed.
+   * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
+   * Vlaanderen JSON document converted to plain text, without styling or images, and saved
+   * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
    */
-  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet';
+  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text';
   /** SHA-256 of the copy recorded in docs/legal-sources.md, if one was taken. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -1900,6 +1902,143 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
   },
+  {
+    id: 'eu-construction-products-regulation-2024-3110',
+    title: 'Regulation (EU) 2024/3110, construction products, Dutch text as published',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R3110',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17',
+  },
+  {
+    id: 'eu-construction-products-regulation-305-2011',
+    title:
+      'Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02011R0305-20260529',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97',
+  },
+  {
+    id: 'eu-reach-regulation-1907-2006',
+    title: 'Regulation (EC) No 1907/2006 (REACH), Dutch consolidated text of 22 June 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R1907-20260622',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093',
+  },
+  {
+    id: 'eu-f-gas-regulation-2024-573',
+    title:
+      'Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R0573-20240220',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964',
+  },
+  {
+    id: 'eu-driving-times-regulation-561-2006',
+    title:
+      'Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006R0561-20241231',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb',
+  },
+  {
+    id: 'eu-tachograph-regulation-165-2014',
+    title: 'Regulation (EU) No 165/2014, tachographs, Dutch consolidated text of 31 December 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02014R0165-20241231',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b',
+  },
+  {
+    id: 'eu-machinery-regulation-2023-1230',
+    title: 'Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02023R1230-20260727',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d',
+  },
+  {
+    id: 'eu-machinery-directive-2006-42',
+    title: 'Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02006L0042-20260530',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690',
+  },
+  {
+    id: 'eu-ai-act-regulation-2024-1689',
+    title: 'Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R1689-20260727',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0',
+  },
+  {
+    id: 'eu-cyber-resilience-act-2024-2847',
+    title:
+      'Regulation (EU) 2024/2847 (Cyber Resilience Act), Dutch consolidated text of 20 November 2024',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02024R2847-20241120',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51',
+  },
+  {
+    id: 'flemish-soil-decree-2006',
+    title:
+      'Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1015384/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc',
+  },
+  {
+    id: 'flemish-vlarebo-2007',
+    title:
+      'Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016744/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad',
+  },
+  {
+    id: 'flemish-heritage-decree-2013',
+    title: 'Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023317/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71',
+  },
+  {
+    id: 'flemish-heritage-government-decree-2014',
+    title:
+      'Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024695/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1',
+  },
+  {
+    id: 'eu-clp-regulation-1272-2008',
+    title:
+      'Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)',
+    url: 'https://publications.europa.eu/resource/cellar/e5781283-7bbe-11f1-bf5e-01aa75ed71a1.0020.03/DOC_1',
+    how: 'fetch',
+    ext: 'eurlex-text',
+    sha256: '7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d',
+  },
+  {
+    id: 'flemish-vlarem-ii-1995',
+    title:
+      'Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    ext: 'codex-text',
+    sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -1933,15 +2072,260 @@ function fisconetHtml(json: Uint8Array): Uint8Array | null {
   return typeof encoded === 'string' ? new Uint8Array(Buffer.from(encoded, 'base64')) : null;
 }
 
-async function fetchAll(): Promise<number> {
+const ENTITIES: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '–',
+  mdash: '—',
+  laquo: '«',
+  raquo: '»',
+  lsquo: '‘',
+  rsquo: '’',
+  ldquo: '“',
+  rdquo: '”',
+  hellip: '…',
+  deg: '°',
+  middot: '·',
+  bull: '•',
+  ge: '≥',
+  le: '≤',
+  times: '×',
+  euro: '€',
+  sect: '§',
+  shy: '',
+};
+
+function decodeEntities(text: string): string {
+  return text.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (match, name: string) => {
+    if (name.startsWith('#x') || name.startsWith('#X'))
+      return String.fromCodePoint(Number.parseInt(name.slice(2), 16));
+    if (name.startsWith('#')) return String.fromCodePoint(Number.parseInt(name.slice(1), 10));
+    return ENTITIES[name.toLowerCase()] ?? match;
+  });
+}
+
+const BLOCK_TAGS = new Set([
+  'p',
+  'div',
+  'br',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'li',
+  'ul',
+  'ol',
+  'dl',
+  'dt',
+  'dd',
+  'section',
+  'article',
+  'hr',
+  'blockquote',
+]);
+
+/**
+ * Plain text of an (X)HTML legal text: no styling, scripts or images (an image becomes
+ * `[image: alt]` or `[image]`). Each table row becomes one line with its cells joined by
+ * ` | `; a table nested in a cell, as EUR-Lex uses for numbered points, is flattened into
+ * that cell. The result is deterministic for the same input, so its hash can be recorded.
+ */
+function htmlToText(html: string): string {
+  const source = html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<head\b[\s\S]*?<\/head>/gi, '')
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  // One frame per open table; `cell` is null outside a cell.
+  interface Frame {
+    lines: string[];
+    row: string[] | null;
+    cell: string | null;
+  }
+  const out: string[] = [''];
+  const stack: Frame[] = [];
+  const append = (text: string): void => {
+    const frame = stack.at(-1);
+    if (frame === undefined) out[out.length - 1] += text;
+    else if (frame.cell !== null) frame.cell += text;
+    // Text between cells or rows is layout whitespace; it is dropped.
+  };
+  const breakLine = (): void => {
+    const frame = stack.at(-1);
+    if (frame === undefined) out.push('');
+    else if (frame.cell !== null) frame.cell += ' ';
+  };
+  const closeCell = (frame: Frame): void => {
+    if (frame.cell === null) return;
+    frame.row ??= [];
+    frame.row.push(frame.cell.replace(/\s+/g, ' ').trim());
+    frame.cell = null;
+  };
+  const closeRow = (frame: Frame): void => {
+    closeCell(frame);
+    if (frame.row !== null) {
+      const line = frame.row.join(' | ').replace(/( \| )+$/, '');
+      if (line.replace(/[\s|]/g, '') !== '') frame.lines.push(line);
+      frame.row = null;
+    }
+  };
+  const tag = /<(\/?)([a-z][a-z0-9]*)\b([^>]*)>|([^<]+)|</gi;
+  for (const match of source.matchAll(tag)) {
+    const [, closing, rawName, attributes, text] = match;
+    if (text !== undefined) {
+      append(decodeEntities(text).replace(/\s+/g, ' '));
+      continue;
+    }
+    if (rawName === undefined) {
+      append('<');
+      continue;
+    }
+    const name = rawName.toLowerCase();
+    const frame = stack.at(-1);
+    if (name === 'table') {
+      if (closing === '') stack.push({ lines: [], row: null, cell: null });
+      else if (frame !== undefined) {
+        closeRow(frame);
+        stack.pop();
+        const parent = stack.at(-1);
+        if (parent === undefined) out.push(...frame.lines, '');
+        else if (parent.cell !== null) parent.cell += ` ${frame.lines.join(' ')} `;
+      }
+    } else if (name === 'tr' && frame !== undefined) {
+      closeRow(frame);
+      if (closing === '') frame.row = [];
+    } else if ((name === 'td' || name === 'th') && frame !== undefined) {
+      closeCell(frame);
+      if (closing === '') frame.cell = '';
+    } else if (name === 'img' && closing === '') {
+      const alt = /\balt\s*=\s*"([^"]*)"/i.exec(attributes ?? '')?.[1]?.trim();
+      append(alt === undefined || alt === '' ? ' [image] ' : ` [image: ${decodeEntities(alt)}] `);
+    } else if (BLOCK_TAGS.has(name)) {
+      breakLine();
+    }
+  }
+  while (stack.length > 0) {
+    const frame = stack.pop() as Frame;
+    closeRow(frame);
+    out.push(...frame.lines);
+  }
+  // EUR-Lex lays out a numbered point as a marker block beside a text block: join a line
+  // that is only a marker ("a)", "1.", "(iv)", "—") to the next line with text.
+  const marker = /^(\(?[0-9]{1,3}[a-z]?[).°]|\(?[a-z]{1,5}\)|[–—•-])$/i;
+  const lines = out.map((line) => line.replace(/[ \t]+/g, ' ').trim());
+  const joined: string[] = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i] as string;
+    if (marker.test(line)) {
+      let next = i + 1;
+      while (next < lines.length && lines[next] === '') next += 1;
+      if (next < lines.length && !marker.test(lines[next] as string)) {
+        joined.push(`${line} ${lines[next] as string}`);
+        i = next;
+        continue;
+      }
+    }
+    joined.push(line);
+  }
+  return (
+    joined
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim() + '\n'
+  );
+}
+
+interface CodexItem {
+  readonly Titel?: string | null;
+  readonly Items?: readonly CodexItem[] | null;
+}
+interface CodexArticleVersion {
+  readonly ArtikelVersie?: {
+    readonly Tekst?: string | null;
+    readonly ArtikelNummer?: string | null;
+    readonly ArtikelType?: string | null;
+    readonly StartDatum?: string | null;
+    readonly EindDatum?: string | null;
+  } | null;
+}
+
+/**
+ * Plain text of a Codex Vlaanderen `VolledigDocument` answer: heading, table of contents,
+ * then each article version in force with its dates, and the future versions after it.
+ */
+function codexText(json: Uint8Array): string {
+  const body = JSON.parse(new TextDecoder().decode(json)) as {
+    Document?: {
+      WetgevingDocumentType?: string;
+      Datum?: string;
+      Opschrift?: string;
+      Numac?: number;
+      BSDatum?: string;
+    };
+    Inhoudstafel?: { Items?: readonly CodexItem[] | null };
+    Inhoud?: {
+      ArtikelVersies?: readonly CodexArticleVersion[] | null;
+      ToekomstigeArtikelVersies?: readonly CodexArticleVersion[] | null;
+    };
+  };
+  const day = (value: string | null | undefined): string => value?.slice(0, 10) ?? '';
+  const document = body.Document ?? {};
+  const parts: string[] = [
+    `${document.WetgevingDocumentType ?? ''} van ${day(document.Datum)} ${document.Opschrift ?? ''}`.trim(),
+    `Numac ${document.Numac ?? ''}, Belgisch Staatsblad ${day(document.BSDatum)}`,
+    '',
+    'INHOUDSTAFEL',
+  ];
+  const contents = (items: readonly CodexItem[] | null | undefined, depth: number): void => {
+    for (const item of items ?? []) {
+      if (item.Titel) parts.push(`${'  '.repeat(depth)}${item.Titel.replace(/\s+/g, ' ').trim()}`);
+      contents(item.Items, depth + 1);
+    }
+  };
+  contents(body.Inhoudstafel?.Items, 0);
+  const articles = (
+    heading: string,
+    versions: readonly CodexArticleVersion[] | null | undefined,
+  ): void => {
+    if (!versions || versions.length === 0) return;
+    parts.push('', heading);
+    for (const { ArtikelVersie: version } of versions) {
+      if (!version) continue;
+      const end = day(version.EindDatum);
+      parts.push(
+        '',
+        `${version.ArtikelType ?? 'Art.'} ${version.ArtikelNummer ?? ''} (vanaf ${day(version.StartDatum)}${end === '' ? '' : ` tot ${end}`})`,
+        htmlToText(version.Tekst ?? '').trimEnd(),
+      );
+    }
+  };
+  articles('ARTIKELEN', body.Inhoud?.ArtikelVersies);
+  articles('TOEKOMSTIGE ARTIKELVERSIES', body.Inhoud?.ToekomstigeArtikelVersies);
+  return parts.join('\n') + '\n';
+}
+
+async function fetchAll(ids: readonly string[]): Promise<number> {
   mkdirSync(folder, { recursive: true });
   let problems = 0;
-  for (const source of SOURCES.filter((s) => s.how === 'fetch')) {
+  const unknown = ids.filter((id) => !SOURCES.some((s) => s.id === id && s.how === 'fetch'));
+  if (unknown.length > 0) {
+    console.error(`not fetchable sources: ${unknown.join(', ')}`);
+    return unknown.length;
+  }
+  for (const source of SOURCES.filter(
+    (s) => s.how === 'fetch' && (ids.length === 0 || ids.includes(s.id)),
+  )) {
     const response = await fetch(source.url, { redirect: 'follow' });
     const type = response.headers.get('content-type') ?? '';
     let bytes: Uint8Array = new Uint8Array(await response.arrayBuffer());
     let ext: string = source.ext ?? 'pdf';
-    const expected = ext === 'fisconet' ? 'json' : ext;
+    const expected =
+      ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
     if (!response.ok || !type.includes(expected)) {
       console.error(
         `${source.id}: expected ${expected}, got ${response.status} ${type}; not saved`,
@@ -1958,6 +2342,11 @@ async function fetchAll(): Promise<number> {
       }
       bytes = html;
       ext = 'html';
+    } else if (ext === 'eurlex-text' || ext === 'codex-text') {
+      const text =
+        ext === 'codex-text' ? codexText(bytes) : htmlToText(new TextDecoder().decode(bytes));
+      bytes = new TextEncoder().encode(text);
+      ext = 'txt';
     }
     writeFileSync(join(folder, `${source.id}.${ext}`), bytes);
     const hash = sha256(bytes);
@@ -2019,10 +2408,12 @@ function verify(): number {
 
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'list') list();
-else if (command === 'fetch') process.exitCode = (await fetchAll()) === 0 ? 0 : 1;
+else if (command === 'fetch') process.exitCode = (await fetchAll(rest)) === 0 ? 0 : 1;
 else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
 else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
 else {
-  console.error('Usage: node scripts/legal-sources.ts list | fetch | add <id> <file> | verify');
+  console.error(
+    'Usage: node scripts/legal-sources.ts list | fetch [id...] | add <id> <file> | verify',
+  );
   process.exitCode = 2;
 }
