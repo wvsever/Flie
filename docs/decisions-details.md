@@ -1415,3 +1415,20 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — Every ticket that needs an ADR, including BC22 to BC40 ([D-0359eb14-84ab-4728-8281-2b058bb3f0fe](#d-0359eb14-84ab-4728-8281-2b058bb3f0fe), [D-1205e871-1967-4cdf-8be0-ba8a820e740e](#d-1205e871-1967-4cdf-8be0-ba8a820e740e)).
 
 **Owning detail** — [implementation gates](belgian-construction-plan.md#implementation-gates) and `AGENTS.md`
+
+## D-d511adb2-9424-490a-a640-d6a153b274d6
+
+**Fable is the project's specialist reviewer for legal readings**
+
+**Status** — Decided by the project owner on 6 December 2026 ("Fable is our specialist").
+
+**Decision and reason** — The owner has no human legal adviser. Where a page, ADR or gate asks for a specialist's check, the specialist is Fable, an AI model (Claude Fable), which reads each legal claim against the copies saved in `legal-sources/`, quotes the passage it relies on and gives a verdict: supported, partly supported, not supported, or not settled by the saved texts. Its review and the corrections it leads to are recorded once, in [legal sources](legal-sources.md#fable-review-6-december-2026), and named in the ADR they concern.
+
+**Conditions** — Fable is not a lawyer, a social secretariat or an authority, and its review is not legal advice. Wording it reviewed says "reviewed by Fable against the saved texts", never "validated" or "approved by a specialist" without that qualifier. A claim it marks not settled stays unknown. Pages that still say "nothing validated by a specialist" mean that Fable has not yet reviewed them. The gates are unchanged: advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), and live filings, payments and production credentials still need the owner's explicit authorisation. A company that runs Flie may still ask its own adviser.
+
+**Alternatives considered** — Waiting for a human specialist, whom the owner does not have; or treating the earlier second AI reading ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)) as enough, which gave no named, repeatable reviewer.
+
+**Affected tickets** — Every BC and BE ticket whose gate asks for specialist validation.
+
+**Owning detail** — [implementation gates](belgian-construction-plan.md#implementation-gates)
+
