@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './fixtures';
+import { expect, test, type Locator, type Page } from './fixtures';
 import { firstPort, resetDatabase } from './servers';
 import { asAdmin, expectNoAxeViolations, signInAs } from './support';
 
@@ -106,6 +106,12 @@ async function startBox(page: Page): Promise<{ y: number; bottom: number }> {
   return { y: Math.round(box.y), bottom: Math.round(box.y + box.height) };
 }
 
+async function topOf(locator: Locator): Promise<number> {
+  const box = await locator.boundingBox();
+  if (box === null) throw new Error('The button has no box');
+  return Math.round(box.y);
+}
+
 async function openBareToday(
   page: Page,
   baseURL: string | undefined,
@@ -185,22 +191,28 @@ for (const viewport of [
     await page.getByRole('button', { name: 'Start work' }).click();
     const stop = page.getByRole('button', { name: 'Stop work' });
     await expect(stop).toBeVisible();
-    const stopBox = await stop.boundingBox();
-    if (stopBox === null) throw new Error('Stop work has no box');
-    const stopTop = Math.round(stopBox.y);
+    const stopTop = await topOf(stop);
     testInfo.annotations.push({
       type: 'measure',
       description: `${size}: Start top ${String(start.y)} px, bottom ${String(start.bottom)} px; Stop top ${String(stopTop)} px; page height ${String(height)} px`,
     });
-    // Stop is on the first screen, never below where Start was. It is not at the same height on
-    // a narrow phone: while off, "Change site" wraps under the site name as a 44 px line, which
-    // the working state does not have (finding of 6 December 2026, recorded in EV-f3b374f7).
-    expect(stopTop).toBeGreaterThanOrEqual(0);
-    expect(stopTop).toBeLessThanOrEqual(start.y);
+    // Stop takes Start's place exactly (owner decision of 6 December 2026): the buttons sit
+    // directly under the status line, above the site, its address, "Change site" and the CIaO
+    // link, so nothing whose height changes between the states sits above them.
+    expect(Math.abs(stopTop - start.y)).toBeLessThanOrEqual(1);
+    // On a break, Resume takes Break's place and Stop stays where it was.
+    await page.getByRole('button', { name: 'Take a break' }).click();
+    const resume = page.getByRole('button', { name: 'Resume work' });
+    await expect(resume).toBeVisible();
+    expect(Math.abs((await topOf(resume)) - start.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs((await topOf(stop)) - start.y)).toBeLessThanOrEqual(1);
+    await resume.click();
+    await expect(page.getByRole('button', { name: 'Take a break' })).toBeVisible();
+    expect(Math.abs((await topOf(stop)) - start.y)).toBeLessThanOrEqual(1);
     await stop.click();
     await expect(page.getByRole('button', { name: 'Start work' })).toBeVisible();
     // Start comes back exactly where it was.
-    expect((await startBox(page)).y).toBe(start.y);
+    expect(Math.abs((await startBox(page)).y - start.y)).toBeLessThanOrEqual(1);
     // With hours today, "Hand in this week" follows the rule, below the buttons.
     await expect(page.getByRole('button', { name: 'Hand in this week' })).toHaveCount(
       handInDueToday(today) ? 1 : 0,
