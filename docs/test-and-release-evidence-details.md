@@ -1749,6 +1749,8 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Checks:** format, lint, type checks, repository checks, backend 755 and 21 tests, the Angular suite, build, bundle (299.98 of 300.00 kB), the demo guide browser tests (10) and the main browser suite (126) passed on the email-code change. `npm run smoke` failed in this container before the HTTP checks, with the local server closing the connection (`other side closed`), on `main` without these changes as well; it passed in the same container earlier the same day. The cause was found and fixed the same day; see [local smoke reliability](#ev-41b8f7cb-dff3-413e-a2d6-f4b6822d9aa8).
 - **Not yet proven:** a work or school Microsoft account from another organisation; the reviewer privacy notice with the operator's identity, published and linked from the three providers; a free-tier workload measured on the hosted demo.
 
+**Results: work or school Microsoft account, 6 December 2026** — The operator reported that a Microsoft work or school account signed in on the hosted demo and the sign-in completed. Recorded from the operator's statement; no organisation, account or address is recorded here. It shows that one organisation's consent settings allowed the demo app; another organisation may still refuse, which the sign-in page's hint covers ([D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac)). Still not recorded: one refused sign-in, the reviewer privacy notice with the operator's identity published and linked from the providers (the operator confirmed on 6 December 2026 that it is not yet published), and a free-tier hosted workload measurement.
+
 ## EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4
 
 **Portable Node.js host**
