@@ -6,7 +6,9 @@ import { DEMO, call, json, resetDatabase, signIn } from '../support/api';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
-const DAY = '2026-12-10';
+// Version 2 holds until 6 December 2026; version 3 reads the company's counting choice.
+const DAY = '2026-12-05';
+const DAY_V3 = '2026-12-10';
 const START = { CIAO_START_DATE: '2099-01-01' } as const;
 
 interface Evaluation {
@@ -70,8 +72,8 @@ async function addParty(body: Record<string, unknown>): Promise<string> {
   return id;
 }
 
-async function declaration(cookie = admin): Promise<Evaluation | undefined> {
-  const response = await call(`/api/v1/compliance?date=${DAY}`, { cookie, env: START });
+async function declaration(cookie = admin, day = DAY): Promise<Evaluation | undefined> {
+  const response = await call(`/api/v1/compliance?date=${day}`, { cookie, env: START });
   expect(response.status).toBe(200);
   const body = await json<Overview>(response);
   return body.sites
@@ -234,5 +236,64 @@ describe('the declaration of works, version 2', () => {
     // Only administrators record the project facts.
     expect((await patchProject({ priorNotice: true }, supervisor)).status).toBe(403);
     expect((await patchProject({ priorNotice: true }, worker)).status).toBe(403);
+  });
+});
+
+describe('the declaration of works, version 3', () => {
+  async function chooseCounting(subcontractorCounting: string): Promise<void> {
+    const current = await json<Record<string, unknown>>(
+      await call('/api/v1/company-choices', { cookie: admin }),
+    );
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: current['version'],
+        agencyAttendance: current['agencyAttendance'],
+        withholdingYears: current['withholdingYears'],
+        withholdingEvidence: current['withholdingEvidence'],
+        invoiceArchive: current['invoiceArchive'],
+        subcontractorCounting,
+      },
+    });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+  }
+
+  it("follows the company's choice for a subcontractor's own subcontractor", async () => {
+    await patchProject({
+      contractRole: 'main-contractor',
+      contractValueExclVatEur: 4_000,
+      subcontractingLevels: 0,
+      priorNotice: false,
+    });
+    const client = await addParty({ role: 'client', name: 'Owner (synthetic)' });
+    const own = await addParty({
+      role: 'main-contractor',
+      parentId: client,
+      name: 'Synthetic Builders',
+      ownCompany: true,
+    });
+    const direct = await addParty({ role: 'subcontractor', parentId: own, name: 'Roofer (synth)' });
+    await addParty({ role: 'subcontractor', parentId: direct, name: 'Gutters (synth)' });
+
+    // Default, the careful reading: every level counts.
+    expect(await declaration(admin, DAY_V3)).toMatchObject({
+      ruleVersion: 3,
+      state: 'required',
+      reason: 'subcontractors-every-level',
+      nextAction: 'declare-works-before-start',
+    });
+
+    await chooseCounting('direct-only');
+    expect(await declaration(admin, DAY_V3)).toMatchObject({
+      ruleVersion: 3,
+      state: 'not-applicable',
+      reason: 'below-threshold-direct-only',
+    });
+    // Version 2 never reads the choice.
+    expect(await declaration(admin, DAY)).toMatchObject({
+      ruleVersion: 2,
+      reason: 'subcontractor-count-unclear',
+    });
   });
 });

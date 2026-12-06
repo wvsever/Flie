@@ -824,7 +824,7 @@ Authenticate once with Google or Microsoft, select Employee, Supervisor or Admin
 
 **Company choices: the administrator answers questions the law leaves open**
 
-**Status** — Implemented locally on 6 December 2026 with synthetic data; not deployed. Not validated by a specialist. Regional permit fields (owner item 57), a shared-phone switch (item 63), an export of all invoices for a period and deleting withholding checks after the chosen years are not built.
+**Status** — Partly implemented: built locally on 6 December 2026 with synthetic data; not deployed. Not validated by a specialist. Regional permit fields (owner item 57), a shared-phone switch (item 63), an export of all invoices for a period and deleting withholding checks after the chosen years are not built.
 
 An administrator opens **Settings → Company choices** and answers, per card: who counts as "one single subcontractor" for the declaration of works; where agency and posted workers' official attendance is registered; how long withholding checks are kept and whether evidence is asked on each; whether Flie keeps invoice files as the company's archive. Receipt retention and agency workers in the payroll file are shown with a link to their own settings. Each card gives the question, the law with its article, the default (the careful reading), who can answer it and when it last changed and by whom. The declaration-of-works advice, the withholding form's evidence reminder and the official attendance page follow the choices; nothing is ever refused because of one.
 

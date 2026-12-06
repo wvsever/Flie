@@ -1913,3 +1913,23 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** the first `CHECK_PORT_OFFSET=820 npm run check` stopped at the repository checks because the feature's Status line did not start with *Partly* and the release notes did not list it; fixed, then run again: passed every step in 345 s with 4 jobs: format, lint, type checks, repository checks, backend 408 unit tests, 793 in workerd and 21 on Node.js, Angular 643 in 100 files, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal, Node.js host rehearsal, demo browser tests 19 and browser tests 222. After merging `origin/main` on 6 December 2026 (a Sunday), three failures were fixed before the merge to main: lint in `scripts/legal-sources.ts` from main; the demo walk's Mechelen ready-check line, which from Sunday matched the permit gap too; and `plan.spec.ts` on mobile, which, when the planned day falls in next week, now picks that day after **Next week →** (it also failed on a clean `origin/main` that day). The working-time notes section got its own class so the corrections test no longer counts its lines. `CHECK_PORT_OFFSET=820 npm run check` then passed every step in 438 s: backend 418 unit tests, 813 in workerd and 21 on Node.js, Angular 684, smoke, rehearsals, bundle, demo browser tests 21 and browser tests 230.
 - **Not proven:** the company's derogations, the catch-up rest ledger, the yearly counts, a specialist's reading, physical phones and a deployed installation.
 
+## EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43
+
+**Company choices**
+
+**Gate** — Owner items 52, 55, 58, 59, 60 and 61 ([ADR 0045](adr/0045-company-choices.md), proposed 6 December 2026)
+
+**Required evidence** — An administrator-only page where each choice shows its question, law, default (the careful reading), options, who can answer it and when and by whom it last changed; a versioned, audited, idempotent PUT that refuses supervisors and employees; choices change advice, wording and defaults and never block; the declaration of works reads the counting choice from a new rule version; archived invoice images outlive the receipt retention and erasure.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — Migration `0071_company_choices.sql`; [ADR 0045](adr/0045-company-choices.md), proposed. Local only, synthetic data. Linux container, Node 22, merged with `origin/main`.
+
+- **Domain:** `backend/test/domain/company-choices.test.ts` (validation, changed cards, archive year end) and `declaration-of-works.test.ts` (version 3: every level counts by default, direct-only evaluates one level and names the choice; version 2 unchanged up to 5 December 2026).
+- **API:** `company-choices-api.test.ts`, 5 tests: defaults for an administrator, names hidden from supervisors, employees refused on GET, supervisors and employees refused on PUT; validation per field (`422` with the field); a replayed save returns the stored version and a stale version `409`; the audit event names the changed cards; turning the invoice archive on keeps approved receipt images past the receipt retention, approval sets the keep-until date and turning it off keeps existing dates. `declaration-of-works-api.test.ts` adds a version 3 test reading the company's counting choice.
+- **Screens:** `company-choices.spec.ts` (4 tests), and updated specs for settings, withholding checks (evidence reminder, kept years) and the official attendance page's agency advice.
+- **Browser:** `tests/e2e/company-choices.spec.ts` (keyboard, no horizontal overflow on mobile, Axe, save and reset; a supervisor is refused), `tests/e2e/shell.spec.ts` (reached from Settings under **More**, in the accessibility loop) and `demo-guide.demo.ts` (the demo company's ten years and evidence reminder, in Dutch).
+- **Demo:** `npm run demo:snapshot` passed every self-check: 4,039 rows in 78 tables, including *a company choice away from its default*.
+- **First download:** the page is a lazily loaded administrator route; the main chunk is unchanged.
+- **Full check:** FULLCHECK
+- **Not proven:** a specialist's reading of each choice, regional permit fields (item 57), a shared phone (item 63), an export of all invoices for a period, deleting withholding checks after the chosen years, physical phones and a deployed installation.
