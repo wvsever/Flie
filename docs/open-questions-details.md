@@ -366,6 +366,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#the-agencys-number-on-official-registrations): not settled. The duty is the user's (Welfare Act art. 31octies) and the employer is the agency (Act of 24 July 1987, art. 7), but art. 7, 2°, of the royal decree of 11 February 2014 asks for the number of "the undertaking for which the employee performs work", which can be read as the user. The texts support D-C's "nothing sent until a simulation run". Status unchanged.
 
+**Progress, 6 December 2026 (third reading)** — [third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved): for a posted worker, the royal decree of 11 February 2014, art. 7, second paragraph, lets the number of the L1 receipt replace the national or BIS number; Flie accepts only an 11-digit national or BIS number, and whether CIaO accepts an L1 number is not in the texts. Recorded as a gap for BE3 in the [ADR 0019 note](adr/0019-official-identifiers.md#note-6-december-2026-third-reading-the-legal-basis-and-a-purpose-lock); proposed, not built. Status unchanged.
+
 ## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
 
 **Agency workers in the payroll file**
@@ -381,6 +383,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#agency-workers-in-the-payroll-file): the company setting of D-2c7cdeae is built. The analysis proposes closing the question on it, with each company confirming its value with its own payroll office at installation; the proposal awaits the owner.
 
 **Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#agency-workers-in-the-payroll-file): partly settled. The agency employs, pays and keeps the pay documents (Act of 24 July 1987, arts. 7, 8 and 10; royal decree of 8 August 1980), so leaving agency workers out of the payroll file fits the law, while the user still reports the hours to the agency (arts. 17 and 19). What a payroll office accepts stays open. Status unchanged.
+
+**Progress, 6 December 2026 (third reading)** — [third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved): the royal decree of 26 October 2015 (Gazette 24 November 2015) is saved and makes the PC 124 agency-work agreement of 4 December 2014 generally binding. It changes nothing on the payroll file ([ADR 0038 note](adr/0038-agency-workers.md#note-6-december-2026-third-reading-binding-decree-and-two-more-limits)). Status unchanged.
 
 ## Q-d19990ae-18a6-4a67-94b8-1743ee9b496e
 
@@ -429,6 +433,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Progress, 5 December 2026 (reference text next to work orders and photos)** — The owner accepted the [ADR 0012 amendment](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026) (checklist item 26), and it is built locally: **Settings** shows the reference text on the periods read in the law under **Keep accepted work orders for** and **Keep photos for (days)**, as under the receipt setting. It is advice only; no default changes and any period can be saved. Still open: whether an accepted work order or a photo is a document under VAT Code art. 60, § 4, and which transactions carry fifteen or twenty-five years (royal decree no. 3, arts. 6 and 9, not read).
 
 **Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#how-long-receipt-photos-are-kept): the period is settled at seven years (VAT Code art. 60, § 4, restored retroactively from ten; Economic Law Code art. III.86; Income Tax Code art. 315), so the built seven-year default fits and eight is a margin. A photo in Flie has no legal presumption of being a faithful copy (art. XII.25); whether the tax administration accepts it is unknown. Status unchanged.
+
+**Progress, 6 December 2026 (third reading)** — [third reading](legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved): the Act of 18 December 2025 is now saved and read. Art. 97 puts "zeven" for "tien" in VAT Code art. 60, § 3 and § 4, first paragraph, for tax chargeable from 1 January 2023 (art. 101); arts. 91 and 92 put "zevende" for "tiende" in Income Tax Code arts. 315 and 315bis from assessment year 2023 (art. 96). The seven years and the built default are confirmed ([ADR 0012 note](adr/0012-record-retention.md#note-6-december-2026-third-reading-the-act-of-18-december-2025)). Status unchanged: whether a photo is the kept copy stays open.
 
 ## Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13
 

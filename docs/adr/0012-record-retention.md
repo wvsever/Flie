@@ -97,7 +97,7 @@ The text is advice. An administrator may save any period the setting allows, sho
 
 - Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases. *Read on 6 December 2026: see the [update below](#update-6-december-2026-the-revision-periods-and-their-cases).*
 - VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6. *Arts. 48 and 49 read on 6 December 2026; a rule under art. 11, § 6 is still unknown.*
-- The Act of 18 December 2025. The copies show only in their history lines that it put seven years back in place of ten, retroactive to 1 January 2023.
+- *Read on 6 December 2026 (third reading):* the Act of 18 December 2025 confirms the seven years; see the [note below](#note-6-december-2026-third-reading-the-act-of-18-december-2025).
 - Any shorter period allowed for documents other than invoices and books (VAT Code art. 60, § 4, last paragraph).
 
 **Implementation note (5 December 2026).** Built in the frontend only, as text next to the settings; no migration, no API change and no default changes.
@@ -116,4 +116,12 @@ A research note from an AI reading of the saved copies (`vat-code-art-48`, `vat-
 - **What an investment good is** (art. 6): goods, real rights and services "bestemd om op een duurzame wijze te worden gebruikt als werkinstrumenten of exploitatiemiddelen"; small tools and office supplies are excluded under criteria the minister sets, which are not saved.
 - **The table of investment goods** (art. 11, § 5) covers movable goods too and is kept ten years after the revision period ends: a van taken into use in 2026 has a five-year period, so its table entry is kept to 31 December 2040. That is the company's accounts, not Flie.
 - **Proposed, not built:** the reference text `settings.retentionLaw` could name the cases instead of *names no cases*: fifteen years for building, buying, or long-lasting works on your own building; twenty-five years only when that building is let with VAT. Frontend text only; no default changes.
+
+## Note, 6 December 2026 (third reading): the Act of 18 December 2025
+
+An AI reading of the saved copy `act-2025-12-18-various-tax` (original text, Gazette 30 December 2025), not legal advice ([third reading](../legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved); [retention](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)). It changes no decision, default or code.
+
+- **Income tax.** Art. 91 replaces "tiende" by "zevende" in Income Tax Code art. 315, third paragraph; art. 92 does the same in art. 315bis, fifth paragraph (records kept by computer). Art. 96: both apply from assessment year 2023.
+- **VAT.** Art. 97 replaces "tien" by "zeven" in VAT Code art. 60, § 3 (invoices) and § 4, first paragraph (books and other documents). Art. 101: this applies to tax that became chargeable from 1 January 2023.
+- **So the seven years are confirmed**, with the counts recorded above: from 1 January after the invoice date for VAT, to the end of the seventh year after the taxable period for income tax. The reference text, the work-order and photo hints and the receipt default of seven years stand. The fifteen and twenty-five years of royal decree no. 3 are not touched by this Act.
 

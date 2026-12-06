@@ -92,3 +92,11 @@ A research note from an AI reading of the saved copies ([legal analysis, 6 Decem
 - **Ghent and Antwerp fee regulations** (`ghent-lez-price-regulation-2025-12-17`, in force 1 January 2026; `antwerp-lez-price-regulation-2026-2027`, 1 January 2026 to 31 December 2027) are saved. Flie still shows no price, and should not add one: Ghent indexes its tariffs each year on the health index of October and rounds to 5 euro, so its amounts change every January (art. 4, § 1); Antwerp's tariffs are stated "exclusief btw" (art. 1). The prices stay with the authority.
 - **Brussels art. 5, § 2, 18°**: the derogation that ended on 31 December 2024 also covered vehicles of category N1 with body code BC, as corrected inline above. What body code BC is, is not in the saved copies.
 
+## Note, 6 December 2026 (third reading): the newer Brussels copy and eBox notices
+
+An AI reading of the saved copy `brussels-lez-decree-2018-consolidated-2026-11`, not legal advice ([third reading](../legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved)). It changes no decision and no code.
+
+- **Same text.** The newer Justel copy is still consolidated to 9 July 2026 ("tekstbijwerking tot 09-07-2026"). Its articles are the same as the copy of 5 December 2026; only the encoding of accents differs. The table of art. 5, § 1, 3°, day passes, derogations and registration are unchanged. Use this copy for quotations.
+- **The rename is not applied.** Arts. 1, 2° and 7 still read "Brussel Fiscaliteit". The decree of 17 September 2026 appears in the list of amendments, but its new name is not in the text, which fits the update above: it applies on a date the minister sets, or else on 1 January 2027.
+- **Notices through eBox.** Chapter 5/1, art. 14/2, inserted by the decree of 25 June 2026 and in force since 15 July 2026: notices of Brussel Fiscaliteit under the decree go to the addressee's eBox when the addressee has agreed to receive messages there. A further paragraph has no date of entry into force in the copy. Proposed, not built: one line in the frontend text for Brussels sites, saying that a company with an active eBox may get LEZ notices and fines there.
+

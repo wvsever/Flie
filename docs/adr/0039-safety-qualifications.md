@@ -156,10 +156,18 @@ The scope is unchanged: blue-collar workers of PC 124 employers (art. 1 of each 
 
 A research note from an AI reading of the saved copy ([legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). It changes no decision and no code; nothing here has been validated by a specialist.
 
-The PC 124 agreement of 4 December 2014 on agency work (125614/CO/124), in force 1 October 2014, is saved. The copy names no royal decree; the Constructiv statutes of 2016 list it as made generally binding by the royal decree of 26 October 2015 (Gazette of 24 November 2015), which is not saved.
+The PC 124 agreement of 4 December 2014 on agency work (125614/CO/124), in force 1 October 2014, is saved. The copy names no royal decree; the Constructiv statutes of 2016 list it as made generally binding by the royal decree of 26 October 2015 (Gazette of 24 November 2015). *6 December 2026, third reading:* that decree is now saved and confirms it ([ADR 0038 note](0038-agency-workers.md#note-6-december-2026-third-reading-binding-decree-and-two-more-limits)).
 
 - **Safety passport** (art. 3): "In ieder geval dient de gebruiker er op toe te zien dat de uitzendkracht een attest (veiligheidspas) kan voorleggen waaruit blijkt dat hij een veiligheidsopleiding heeft genoten van ten minste 16 uur"; Constructiv sets the programme and issues the attestation. Not required for an agency worker with an attestation issued or validated by Constructiv at the end of their apprenticeship, with "ten minste 5 jaar ervaring … in de bouwsector in de laatste 15 jaar", or with proof of an earlier "bouw" safety training. This is the art. 6 ground "the conditions of art. 3 of the agency-work agreement" above: its window is 15 years, while the basic-safety agreement uses 10 years since 15 April 2023. The two must not be merged.
 - **Proposed, not built:** a qualification kind *agency safety passport (16 h, Constructiv)* with the three exemptions, each marked *needs proof*, as advice only.
+
+### Note, 6 December 2026 (third reading): the training agreement of 2023 changes nothing here
+
+An AI reading of the saved copy `pc124-cao-2023-06-26-training-employment` (181689/CO/124), not legal advice ([third reading](../legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved)). It changes no decision and no code.
+
+- **Arts. 25 and 26 are entitlements, not duties.** Workers with less than 5 years in the sector "kunnen een veiligheidsopleiding van minimaal 16 uur volgen" (may follow), and "een specifieke collectieve arbeidsovereenkomst regelt de toepassing en de eventuele vrijstelling" (art. 25). New entrants without construction training "dienen een veiligheidsopleiding te kunnen volgen" (must be able to follow one, art. 26). Both point to the separate basic-safety agreement.
+- **So the duty, the one-month deadline, the art. 6 equivalents and the ten-year refresher stay as recorded above**, from the agreement of 12 May 2022 as changed in 2023 and 2026. The refresher calculation does not change.
+- **Mostly expired.** Art. 82: the agreement is for a fixed term, from 1 January 2023 to 31 December 2024, except art. 1 and Title III, chapter 1. Its successor from 2025 is not saved.
 
 ## Note: only what needs attention on a worker's Today (6 December 2026)
 
