@@ -295,6 +295,18 @@ const SECTIONS: readonly {
           FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
   },
   {
+    // Lending notes about them (BC26, ADR 0047 amendment): the borrowing company, the days and
+    // the permission or notice reference the company recorded.
+    name: 'lendingNotes',
+    by: 'worker',
+    sql: `SELECT n.id, m.display_name AS borrowerEmployer,
+            n.borrower_company_number AS borrowerCompanyNumber, n.starts_on AS startsOn,
+            n.ends_on AS endsOn, n.reference_kind AS referenceKind, n.reference,
+            n.created_at AS createdAt, n.updated_at AS updatedAt
+          FROM lending_notes n LEFT JOIN employers m ON m.id = n.borrower_employer_id
+          WHERE n.worker_id = ?1 ORDER BY n.starts_on`,
+  },
+  {
     // Safety qualifications (BC8, ADR 0039): references and days, withdrawn ones too.
     name: 'safetyQualifications',
     by: 'worker',
@@ -619,6 +631,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       snagPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
+      // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
+      // reference stay as the company's own record until their retention period ends.
+      this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events. Earlier rejections
       // of any of them go too: they say what the person once claimed and why it was refused.

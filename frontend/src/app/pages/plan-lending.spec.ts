@@ -2,13 +2,14 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { ChainParty, Employer, Worker, Worksite } from '../api/models';
+import type { ChainParty, Employer, LendingNote, Worker, Worksite } from '../api/models';
 import { settle } from '../testing/settle';
 import type { LendingShift } from './lending-rules';
 import { PlanLending } from './plan-lending';
 
 // BC26 acceptance, ADR 0047: planning an own employee on a project without the own company in
-// its chain shows the lending question; nothing here blocks the plan or publishing.
+// its chain shows the lending question; nothing here blocks the plan or publishing. A lending
+// note covering the planned days answers it (ADR 0047 amendment of 6 December 2026).
 
 const SHIFTS: LendingShift[] = ['2026-12-08', '2026-12-09'].map((date) => ({
   workerId: 'robin',
@@ -63,7 +64,26 @@ const EMPLOYERS: Employer[] = [
     state: 'active',
     version: 1,
   },
+  {
+    id: 'partner',
+    displayName: 'Partner Builders (demo)',
+    ownCompany: false,
+    temporaryAgency: false,
+    state: 'active',
+    version: 1,
+  },
 ];
+const note = (startsOn: string, endsOn: string): LendingNote => ({
+  id: `n-${startsOn}`,
+  workerId: 'robin',
+  borrowerEmployerId: 'partner',
+  borrowerCompanyNumber: null,
+  startsOn,
+  endsOn,
+  referenceKind: 'permission',
+  reference: 'SYNTH-TOE-1',
+  version: 1,
+});
 const party = (id: string, ownCompany: boolean): ChainParty => ({
   id,
   projectId: 'p-mill',
@@ -87,7 +107,7 @@ describe('PlanLending', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(parties: ChainParty[]): Promise<void> {
+  async function render(parties: ChainParty[], notes: LendingNote[] = []): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -99,6 +119,7 @@ describe('PlanLending', () => {
     fixture.detectChanges();
     await settle(fixture);
     http.expectOne('/api/v1/employers').flush({ employers: EMPLOYERS });
+    http.expectOne('/api/v1/lending-notes').flush({ notes });
     await settle(fixture);
     http.expectOne('/api/v1/projects/p-mill/chain').flush({ parties });
     await settle(fixture);
@@ -117,8 +138,66 @@ describe('PlanLending', () => {
     expect(root.textContent).toContain('Is Robin (demo) lent to another company?');
     expect(root.textContent).toContain('2 days');
     expect(root.textContent).toContain('art. 32');
-    // Advice only: no button that records, files or blocks anything.
-    expect(root.querySelector('button')).toBeNull();
+    // Advice only: the one button records a lending note; nothing files or blocks anything.
+    const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent.trim());
+    expect(buttons).toEqual(['Record a lending note']);
+  });
+
+  it('records a lending note for the planned days with the borrower chosen', async () => {
+    await render([party('client', false), party('builder', false)]);
+    (root.querySelector('button') as HTMLButtonElement).click();
+    await settle(fixture);
+    expect((root.querySelector('input[type=date]') as HTMLInputElement).value).toBe('2026-12-08');
+    const kind = root.querySelector('select[id^=lending-kind]') as HTMLSelectElement;
+    kind.value = 'notice';
+    kind.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const reference = root.querySelector('input[id^=lending-reference]') as HTMLInputElement;
+    reference.value = 'SYNTH-NOTICE-7';
+    reference.dispatchEvent(new Event('input'));
+    (root.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/lending-notes');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toMatchObject({
+      workerId: 'robin',
+      borrowerEmployerId: 'partner',
+      borrowerCompanyNumber: null,
+      startsOn: '2026-12-08',
+      endsOn: '2026-12-09',
+      referenceKind: 'notice',
+      reference: 'SYNTH-NOTICE-7',
+    });
+    // Only the link and the facts: no name or free text about the person is sent.
+    expect(JSON.stringify(request.request.body)).not.toContain('Robin (demo)');
+    request.flush(
+      { note: note('2026-12-08', '2026-12-09') },
+      { status: 201, statusText: 'Created' },
+    );
+    await settle(fixture);
+    http.expectOne('/api/v1/lending-notes').flush({ notes: [note('2026-12-08', '2026-12-09')] });
+    await settle(fixture);
+    expect(root.textContent).toContain('Answered: a lending note covers every planned day.');
+  });
+
+  it('shows the question answered by a note covering every planned day', async () => {
+    await render(
+      [party('client', false), party('builder', false)],
+      [note('2026-12-07', '2026-12-11')],
+    );
+    expect(root.textContent).toContain('Answered');
+    expect(root.textContent).toContain('Lent to Partner Builders (demo)');
+    expect(root.textContent).toContain('Prior permission: SYNTH-TOE-1.');
+    const buttons = [...root.querySelectorAll('button')].map((b) => b.textContent.trim());
+    expect(buttons).toEqual(['Correct', 'Remove']);
+  });
+
+  it('keeps the question open for the days a note does not cover', async () => {
+    await render(
+      [party('client', false), party('builder', false)],
+      [note('2026-12-08', '2026-12-08')],
+    );
+    expect(root.textContent).toContain('1 of 2 planned days are not covered');
   });
 
   it('shows nothing once the own company is in the chain', async () => {

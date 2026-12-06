@@ -141,6 +141,8 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import * as lendingNotes from '../application/lending-notes';
+import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
 import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
 import * as siteCoordination from '../application/site-coordination';
@@ -1366,6 +1368,29 @@ const SITE_PERMIT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Lending notes (BC26, ADR 0047 amendment); administrators only. */
+function lendingNoteDeps(c: Context): lendingNotes.LendingNoteDeps {
+  return { notes: new D1LendingNoteStore(c.env.DB), sites: c.sites.store, clock: c.sites.clock };
+}
+
+const LENDING_NOTE_HANDLERS = {
+  'lendingNotes.list': siteRead(
+    (c) => lendingNotes.listLendingNotes(lendingNoteDeps(c), c.actor),
+    (value) => value,
+  ),
+  'lendingNotes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await lendingNotes.addLendingNote(lendingNoteDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'lendingNote.update': siteMutation((c, b) =>
+    lendingNotes.updateLendingNote(lendingNoteDeps(c), c.actor, id(c), b),
+  ),
+  'lendingNote.remove': siteMutation((c, b) =>
+    lendingNotes.removeLendingNote(lendingNoteDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** A vehicle's papers (BC45, ADR 0049); the reminder period is the site permits' (ADR 0036). */
 function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
   const permits = new D1SitePermitStore(c.env.DB);
@@ -2398,6 +2423,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
   ...VEHICLE_PAPER_HANDLERS,
+  ...LENDING_NOTE_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,

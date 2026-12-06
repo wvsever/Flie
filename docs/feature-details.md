@@ -744,13 +744,13 @@ For a public contract, record the claim, the authority's record, the invoice and
 
 **Working with another company's crew**
 
-**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
+**Status** — Partly built: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`. The lending question on the Plan page is built locally ([ADR 0047](adr/0047-another-companys-crew.md), accepted by the agent on 6 December 2026), and so are lending notes that answer it ([amendment](adr/0047-another-companys-crew.md#amendment-lending-notes-6-december-2026), accepted by the owner on 6 December 2026); the clause tick on the chain and the note on crew messages are planned. Nothing validated by a specialist.
 
 Point out, from what Flie holds, when the company gives instructions to another employer's workers without a written contract listing them, and when an own worker is planned on another company's project, which may be lending. One note or question each, with the article; nothing is blocked or filed.
 
 **Delivery tickets** [BC26](belgian-construction-plan.md#ticket-bc26).
 
-**Acceptance scenario** — A crew message to a subcontractor's two workers on a shared site shows the note once; ticking the clause on the chain removes it. Planning an own employee on a project without the own company in its chain shows the lending question, and the plan still publishes.
+**Acceptance scenario** — A crew message to a subcontractor's two workers on a shared site shows the note once; ticking the clause on the chain removes it. Planning an own employee on a project without the own company in its chain shows the lending question, and the plan still publishes. Recording a lending note for the planned days answers it.
 
 ## FEAT-66a7f551-9e76-4549-9673-01c9322f1074
 

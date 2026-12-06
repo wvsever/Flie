@@ -2,12 +2,13 @@ import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 // BC26, ADR 0047: an own employee planned on a site whose project has a chain recorded without
-// the own company raises the lending question on the Plan page; adding the company to the chain
-// answers it. Advice only: the plan stays as it is and can be published.
+// the own company raises the lending question on the Plan page; a lending note covering the day
+// (ADR 0047 amendment) or adding the company to the chain answers it. Advice only: the plan
+// stays as it is and can be published.
 
 const OWN = '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d01';
 
-test('the plan asks whether an own worker is lent until the company is in the chain', async ({
+test('the plan asks whether an own worker is lent until a note or the chain answers it', async ({
   page,
 }) => {
   await signInAs(page, /Alex Admin/);
@@ -73,8 +74,33 @@ test('the plan asks whether an own worker is lent until the company is in the ch
   const section = page.getByRole('region', { name: "Own workers on another company's project" });
   await expect(section).toContainText(`Is Lent ${tag} (demo) lent to another company?`);
   await expect(section).toContainText('Act of 24 July 1987, art. 32');
-  await expect(section.getByRole('button')).toHaveCount(0);
   await expectNoAxeViolations(page);
+
+  // ADR 0047 amendment: the administrator records a lending note for the planned day, which
+  // answers the question; the plan itself is unchanged.
+  await section
+    .getByRole('button', { name: `Record a lending note for Lent ${tag} (demo)` })
+    .click();
+  await section.getByLabel('Borrowing company').selectOption({
+    label: 'Another company, by company number',
+  });
+  await section.getByLabel('Company number').fill('0812.345.603');
+  await section.getByLabel('Reference', { exact: true }).selectOption('permission');
+  await section.getByLabel('Reference number').fill('SYNTH-TOE-9');
+  await expectNoAxeViolations(page);
+  await section.getByRole('button', { name: 'Save lending note' }).click();
+  await expect(section).toContainText('Lending note saved.');
+  await expect(section).toContainText('Answered: a lending note covers every planned day.');
+  await expect(section).toContainText('company number 0812.345.603');
+  await expect(section).toContainText('Prior permission: SYNTH-TOE-9.');
+  page.once('dialog', (dialog) => void dialog.accept());
+  await section
+    .getByRole('button', { name: `Remove the lending note for Lent ${tag} (demo)` })
+    .click();
+  await expect(section).toContainText('Lending note removed.');
+  await expect(
+    section.getByRole('button', { name: `Record a lending note for Lent ${tag} (demo)` }),
+  ).toBeVisible();
 
   // The company works on this project: it is added to the chain and the question goes.
   const added = await page.evaluate(
