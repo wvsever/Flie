@@ -2344,6 +2344,8 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.to': 'Betaald tot',
   'expenseReceipts.show': 'Tonen',
   'expenseReceipts.download': 'Downloaden voor de boekhouder (CSV)',
+  'expenseReceipts.invoiceExport':
+    'Facturen van een periode, voor een controleur (zip met de bestanden)',
   'expenseReceipts.costs': 'Goedgekeurde kosten per project in deze periode',
   'expenseReceipts.noCosts': 'Geen goedgekeurde bonnetjes in deze periode.',
   'expenseReceipts.noProject': 'Geen project',
@@ -2544,6 +2546,9 @@ export const pagesNl: PageMessages = {
   'choices.archive.offNote':
     'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
   'choices.archive.who': 'Uw boekhouder.',
+  'choices.archive.export':
+    'Voor een vraag van een controleur exporteert u de facturen van een periode: elk bestand zoals bewaard, met een index van de SHA-256 die bij het verzenden werd vastgelegd en die van nu. De export bevat wat Flie heeft, of dit nu aan of uit staat; alleen als het aan staat, worden goedgekeurde bonnen de wettelijke termijn bewaard.',
+  'choices.archive.exportLink': 'Facturen van een periode',
   'choices.receipts.title': 'Hoe lang besliste onkostenbonnen bewaard worden',
   'choices.receipts.question': 'Hoeveel jaar worden besliste bonnen en hun foto’s bewaard?',
   'choices.receipts.law':
@@ -2569,4 +2574,40 @@ export const pagesNl: PageMessages = {
   'withholding.keptYears': 'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf).',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
+  'invoiceExport.title': 'Facturen van een periode',
+  'invoiceExport.intro':
+    'Voor een vraag van een controleur (Btw-wetboek art. 60: “op ieder verzoek en zonder onnodig uitstel”). De zip bevat elke goedgekeurde onkostenbon die in de periode betaald werd, elk bestand precies zoals bewaard, en index.csv: betaaldatum, wie betaalde, categorie, bedrag, project en werf, bon-id, bestandsnaam, de SHA-256 die bij het verzenden werd vastgelegd, die van nu en of ze overeenkomen. Hij wordt op dit toestel gemaakt.',
+  'invoiceExport.back': 'Terug naar bedrijfskeuzes',
+  'invoiceExport.archiveTitle': 'Het factuurarchief',
+  'invoiceExport.archiveOn':
+    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden.',
+  'invoiceExport.archiveOff':
+    'Flie is niet het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard zolang Bewaring van gegevens bepaalt, en het bedrijf bewaart zijn archief elders.',
+  'invoiceExport.archiveNote':
+    'De export bevat in beide gevallen wat Flie heeft. Onkostenbonnen zijn de enige factuurbestanden die Flie bewaart; bewaar ook de papieren originelen.',
+  'invoiceExport.periodTitle': 'Periode',
+  'invoiceExport.from': 'Betaald vanaf',
+  'invoiceExport.to': 'Betaald tot en met',
+  'invoiceExport.periodHint':
+    'Hoogstens 366 dagen per export. Elke export wordt met zijn periode en aantal in het auditlogboek vastgelegd.',
+  'invoiceExport.build': 'Export maken',
+  'invoiceExport.working': 'Bestand {done} van {total} controleren…',
+  'invoiceExport.empty': 'In deze periode werden geen goedgekeurde bonnen betaald.',
+  'invoiceExport.tooLarge':
+    'De bestanden van deze periode zijn {size} MB, meer dan dit toestel in één keer maakt ({max} MB). Kies een kortere periode.',
+  'invoiceExport.done':
+    '{name} gedownload. Facturen in de lijst: {count}; bestanden in de zip: {files}.',
+  'invoiceExport.allMatch':
+    'Elk bestand komt overeen met de SHA-256 die bij het verzenden werd vastgelegd.',
+  'invoiceExport.problemsTitle': 'Facturen die niet bevestigd konden worden: {count}',
+  'invoiceExport.problemsIntro':
+    'Ze staan in index.csv met match “no” en de reden. Bewaar deze lijst bij de export en meld het de controleur.',
+  'invoiceExport.problem.hash-mismatch':
+    'het bestand verschilt van het verzonden bestand: de SHA-256 komt niet overeen',
+  'invoiceExport.problem.file-missing': 'het bestand ontbreekt in de opslag',
+  'invoiceExport.problem.no-file-kept': 'voor deze bon wordt geen bestand bewaard',
+  'invoiceExport.problem.no-hash-recorded': 'bij het verzenden werd geen SHA-256 vastgelegd',
+  'invoiceExport.offline':
+    'De export is gestopt: geen verbinding. Probeer opnieuw als u online bent.',
+  'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
 };

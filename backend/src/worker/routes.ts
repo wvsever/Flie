@@ -233,6 +233,7 @@ export type RouteId =
   | 'expenseReceipts.submit'
   | 'expenseReceipts.mine'
   | 'expenseReceipts.sites'
+  | 'expenseReceipts.invoices'
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
@@ -544,6 +545,8 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/expense-receipts/mine', methods: { GET: 'expenseReceipts.mine' } },
   { path: '/expense-receipts/sites', methods: { GET: 'expenseReceipts.sites' } },
+  // The invoices Flie holds for a period, for an inspector's request (ADR 0045 amendment).
+  { path: '/expense-receipts/invoices', methods: { GET: 'expenseReceipts.invoices' } },
   { path: '/expense-receipts/:id/image', methods: { GET: 'expenseReceipt.image' } },
   { path: '/expense-receipts/:id/decision', methods: { POST: 'expenseReceipt.decide' } },
   {

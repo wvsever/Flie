@@ -73,6 +73,10 @@ describe('CompanyChoicesPage', () => {
     expect(root.textContent).toContain('Not changed yet: Flie uses the default.');
     expect(root.textContent).toContain('Now: 7 years after the year of the decision.');
     expect(root.textContent).toContain('Now: Leave them out and list them as paid by the agency');
+    // The invoices for a period, on or off (ADR 0045 amendment).
+    expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
+      '/settings/invoices',
+    );
   });
 
   it('saves every choice against the version read and shows who changed it', async () => {

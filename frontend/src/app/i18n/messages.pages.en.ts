@@ -2313,6 +2313,7 @@ export const pagesEn = {
   'expenseReceipts.to': 'Paid until',
   'expenseReceipts.show': 'Show',
   'expenseReceipts.download': 'Download for the accountant (CSV)',
+  'expenseReceipts.invoiceExport': 'Invoices for a period, for an inspector (zip with the files)',
   'expenseReceipts.costs': 'Approved costs per project in this period',
   'expenseReceipts.noCosts': 'No approved receipts in this period.',
   'expenseReceipts.noProject': 'No project',
@@ -2508,6 +2509,9 @@ export const pagesEn = {
   'choices.archive.offNote':
     'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
   'choices.archive.who': 'Your accountant.',
+  'choices.archive.export':
+    'For an inspector’s request, export the invoices of a period: every file as stored, with an index of the SHA-256 recorded at upload and the one computed now. It exports what Flie holds whether this is on or off; only with it on are approved receipts kept for the legal period.',
+  'choices.archive.exportLink': 'Invoices for a period',
   'choices.receipts.title': 'How long decided expense receipts are kept',
   'choices.receipts.question': 'How many years are decided receipts and their photos kept?',
   'choices.receipts.law':
@@ -2533,4 +2537,37 @@ export const pagesEn = {
   'withholding.keptYears': 'Your company keeps checks {years} years (Company choices).',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
+  'invoiceExport.title': 'Invoices for a period',
+  'invoiceExport.intro':
+    'For an inspector’s request (VAT Code art. 60: “on every request and without undue delay”). The zip holds every approved expense receipt paid in the period, each file exactly as stored, and index.csv: date paid, who paid, category, amount, project and site, receipt id, file name, the SHA-256 recorded when the file was sent, the one computed now and whether they match. It is built on this device.',
+  'invoiceExport.back': 'Back to company choices',
+  'invoiceExport.archiveTitle': 'The invoice archive',
+  'invoiceExport.archiveOn':
+    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the year they were paid.',
+  'invoiceExport.archiveOff':
+    'Flie is not your company’s invoice archive: approved receipts are kept as long as Record retention says, and the company keeps its archive elsewhere.',
+  'invoiceExport.archiveNote':
+    'The export holds what Flie has, either way. Expense receipts are the only invoice files Flie stores; keep paper originals as well.',
+  'invoiceExport.periodTitle': 'Period',
+  'invoiceExport.from': 'Paid from',
+  'invoiceExport.to': 'Paid until',
+  'invoiceExport.periodHint':
+    'At most 366 days in one export. Each export is recorded in the audit trail with its period and count.',
+  'invoiceExport.build': 'Build the export',
+  'invoiceExport.working': 'Checking file {done} of {total}…',
+  'invoiceExport.empty': 'No approved receipts were paid in this period.',
+  'invoiceExport.tooLarge':
+    'The files of this period take {size} MB, more than this device builds at once ({max} MB). Choose a shorter period.',
+  'invoiceExport.done': 'Downloaded {name}. Invoices listed: {count}; files in the zip: {files}.',
+  'invoiceExport.allMatch': 'Every file matches the SHA-256 recorded when it was sent.',
+  'invoiceExport.problemsTitle': 'Invoices that could not be confirmed: {count}',
+  'invoiceExport.problemsIntro':
+    'They are in index.csv with match “no” and the reason. Keep this list with the export and tell the inspector.',
+  'invoiceExport.problem.hash-mismatch':
+    'the file differs from the one sent: its SHA-256 does not match',
+  'invoiceExport.problem.file-missing': 'the file is missing from storage',
+  'invoiceExport.problem.no-file-kept': 'no file is kept for this receipt',
+  'invoiceExport.problem.no-hash-recorded': 'no SHA-256 was recorded when it was sent',
+  'invoiceExport.offline': 'The export stopped: no connection. Try again when you are online.',
+  'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
 } as const;

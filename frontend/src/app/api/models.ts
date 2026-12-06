@@ -1182,6 +1182,37 @@ export interface ExpenseReceiptReview {
   readonly receipts: readonly ExpenseReceipt[];
 }
 
+/**
+ * An approved receipt as the export of the invoices for a period lists it (ADR 0045 amendment),
+ * with the SHA-256 recorded when its file was sent.
+ */
+export interface InvoiceFile {
+  readonly id: string;
+  readonly spentOn: string;
+  readonly submitterName: string;
+  readonly workerId: string | null;
+  readonly category: ExpenseCategory;
+  readonly amountCents: number;
+  readonly worksiteLabel: string;
+  readonly projectLabel: string | null;
+  readonly hasFile: boolean;
+  readonly contentType: 'image/webp' | 'image/jpeg' | 'image/png' | null;
+  readonly sizeBytes: number | null;
+  readonly sha256: string | null;
+  readonly archiveUntil: string | null;
+  readonly decidedAt: string | null;
+}
+
+/** One page of the invoices for a period, with the whole period's totals. */
+export interface InvoicePage {
+  readonly from: string;
+  readonly to: string;
+  readonly count: number;
+  readonly bytes: number;
+  readonly invoices: readonly InvoiceFile[];
+  readonly next: { readonly afterDay: string; readonly afterId: string } | null;
+}
+
 /** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */
 export type CrewMessageKind = 'instruction' | 'safety';
 

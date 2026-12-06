@@ -24,6 +24,12 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The invoices for a period, for an inspector's request (ADR 0045 amendment), linked from the
+  // invoice archive card and from the receipts page.
+  {
+    path: 'settings/invoices',
+    loadComponent: () => import('./invoice-export').then((m) => m.InvoiceExportPage),
+  },
   // The payroll export and agency invoices (BC15, ADR 0038).
   { path: 'payroll', loadChildren: () => import('./payroll.routes') },
   {

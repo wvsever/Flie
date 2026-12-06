@@ -6,6 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type {
   ExpenseCategory,
@@ -45,6 +46,7 @@ export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
  */
 @Component({
   selector: 'flie-receipt-review',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .receipt-image {
@@ -106,6 +108,14 @@ export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
       </form>
       @if (message(); as message) {
         <p class="notice" [class.notice-error]="message.error" role="status">{{ message.text }}</p>
+      }
+      @if (admin()) {
+        <!-- The invoices for a period with their files, for an inspector (ADR 0045 amendment). -->
+        <p>
+          <a routerLink="/settings/invoices" data-invoice-export>{{
+            i18n.t('expenseReceipts.invoiceExport')
+          }}</a>
+        </p>
       }
 
       <h3>{{ i18n.t('expenseReceipts.costs') }}</h3>

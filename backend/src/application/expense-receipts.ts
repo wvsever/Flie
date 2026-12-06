@@ -103,6 +103,26 @@ export interface ExpenseReceiptStore {
     to: LocalDate,
     limit: number,
   ): Promise<ExpenseReceiptRow[]>;
+  /**
+   * Approved receipts paid between the two days, by day and id, after the given one (ADR 0045
+   * amendment): what an export of the invoices for a period reads.
+   */
+  listInvoices(
+    from: LocalDate,
+    to: LocalDate,
+    after: InvoiceCursor | null,
+    limit: number,
+  ): Promise<InvoiceFile[]>;
+  /** How many approved receipts were paid in the period, and the bytes of their files. */
+  invoiceTotals(from: LocalDate, to: LocalDate): Promise<{ count: number; bytes: number }>;
+  /** One audit event for an export of the invoices for a period, with the period and count. */
+  recordInvoiceExport(
+    actorId: string,
+    at: string,
+    from: LocalDate,
+    to: LocalDate,
+    count: number,
+  ): Promise<void>;
   /** Receipts of the member that are reserved or waiting for a decision. */
   countOpen(userId: string): Promise<number>;
   /** Inserts a reservation; 'duplicate-id' when the id exists. */
@@ -434,6 +454,105 @@ export async function reviewReceipts(
     to,
     complete: rows.length <= RECEIPTS_PER_LIST,
     receipts: rows.slice(0, RECEIPTS_PER_LIST).map((row) => view(row, actor)),
+  });
+}
+
+/** Where the next page of an invoice export starts: after this day and receipt id. */
+export interface InvoiceCursor {
+  readonly afterDay: LocalDate;
+  readonly afterId: string;
+}
+
+/**
+ * One approved receipt as an export of the invoices for a period lists it (ADR 0045 amendment):
+ * the SHA-256 recorded when its file was sent, so the browser can check the file it fetches
+ * against it, and the day the company's invoice archive keeps it until. The object key stays on
+ * the server; the file is fetched through the receipt's image route.
+ */
+export interface InvoiceFile {
+  readonly id: string;
+  readonly spentOn: LocalDate;
+  readonly submitterName: string;
+  readonly workerId: string | null;
+  readonly category: ExpenseCategory;
+  readonly amountCents: number;
+  readonly worksiteLabel: string;
+  readonly projectLabel: string | null;
+  readonly hasFile: boolean;
+  readonly contentType: PhotoType | null;
+  readonly sizeBytes: number | null;
+  readonly sha256: string | null;
+  readonly archiveUntil: LocalDate | null;
+  readonly decidedAt: string | null;
+}
+
+export interface InvoicePage {
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+  /** Every approved receipt paid in the period, and the bytes of their files. */
+  readonly count: number;
+  readonly bytes: number;
+  readonly invoices: readonly InvoiceFile[];
+  /** Where the next page starts; null on the last page. */
+  readonly next: InvoiceCursor | null;
+}
+
+/** Invoices one page of an export lists; the browser asks for the next page itself. */
+export const INVOICES_PER_PAGE = 200;
+
+/**
+ * The invoices Flie holds for a period, for an inspector's request (VAT Code art. 60 § 2;
+ * ADR 0045 amendment): approved receipts paid between the two days, by day, a page at a time.
+ * Administrators only, whether or not the company's invoice archive is switched on: it lists
+ * what Flie holds. The first page of an export, the one without a cursor, records one audit
+ * event with the period and the count; the files are fetched and checked in the browser.
+ */
+export async function invoicesForPeriod(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  from: string | null,
+  to: string | null,
+  afterDay: string | null,
+  afterId: string | null,
+): Promise<Result<InvoicePage>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  if (!isLocalDate(from)) return fail({ kind: 'invalid', field: 'from', reason: 'date' });
+  if (!isLocalDate(to) || to < from) return fail({ kind: 'invalid', field: 'to', reason: 'date' });
+  const days = (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
+  if (days > REVIEW_PERIOD_MAX_DAYS)
+    return fail({ kind: 'invalid', field: 'to', reason: 'too-long' });
+  let after: InvoiceCursor | null = null;
+  if (afterDay !== null || afterId !== null) {
+    if (!isLocalDate(afterDay)) return fail({ kind: 'invalid', field: 'afterDay', reason: 'date' });
+    if (afterId === null || !UUID.test(afterId))
+      return fail({ kind: 'invalid', field: 'afterId', reason: 'uuid' });
+    after = { afterDay, afterId };
+  }
+  const [totals, rows] = await Promise.all([
+    deps.expenseReceipts.invoiceTotals(from, to),
+    deps.expenseReceipts.listInvoices(from, to, after, INVOICES_PER_PAGE + 1),
+  ]);
+  if (after === null)
+    await deps.expenseReceipts.recordInvoiceExport(
+      actor.userId,
+      new Date(deps.clock.now()).toISOString(),
+      from,
+      to,
+      totals.count,
+    );
+  const invoices = rows.slice(0, INVOICES_PER_PAGE);
+  const last = invoices.at(-1);
+  return ok({
+    from,
+    to,
+    count: totals.count,
+    bytes: totals.bytes,
+    invoices,
+    next:
+      rows.length > INVOICES_PER_PAGE && last !== undefined
+        ? { afterDay: last.spentOn, afterId: last.id }
+        : null,
   });
 }
 

@@ -280,6 +280,12 @@ const ARCHIVE: readonly Option<boolean>[] = [
               <dt>{{ i18n.t('choices.who') }}</dt>
               <dd>{{ i18n.t('choices.archive.who') }}</dd>
             </dl>
+            <p class="small">{{ i18n.t('choices.archive.export') }}</p>
+            <p>
+              <a routerLink="/settings/invoices" data-invoice-export>{{
+                i18n.t('choices.archive.exportLink')
+              }}</a>
+            </p>
             <p class="muted small" data-changed>{{ changed('invoiceArchive') }}</p>
           </section>
 

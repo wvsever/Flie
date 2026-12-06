@@ -4199,6 +4199,49 @@ paths:
                         from: { type: string, format: date }
                         to: { type: string, format: date }
         '401': { $ref: '#/components/responses/Problem' }
+  /expense-receipts/invoices:
+    get:
+      operationId: listInvoicesForPeriod
+      summary: The invoices Flie holds for a period, for an inspector's request (administrators; ADR 0045 amendment).
+      description: >-
+        Approved expense receipts paid between from and to (at most 366 days), by day and id, 200 a page; pass the
+        previous page's next as afterDay and afterId for the next one. Each carries the SHA-256 recorded when its
+        file was sent and the day the company's invoice archive keeps it until, so the browser can fetch each file
+        through the receipt's image route, check it and build the zip. Available whether the archive is on or off.
+        Administrators only: supervisors and employees get 403. The first page (without a cursor) records one audit
+        event invoices.export with the period and the count.
+      parameters:
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+        - { name: afterDay, in: query, required: false, schema: { type: string, format: date } }
+        - { name: afterId, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: One page of the invoices, with the period's totals.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, count, bytes, invoices, next]
+                properties:
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  count: { type: integer, minimum: 0 }
+                  bytes: { type: integer, minimum: 0 }
+                  invoices:
+                    type: array
+                    items: { $ref: '#/components/schemas/InvoiceFile' }
+                  next:
+                    oneOf:
+                      - { type: 'null' }
+                      - type: object
+                        required: [afterDay, afterId]
+                        properties:
+                          afterDay: { type: string, format: date }
+                          afterId: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /expense-receipts/{id}/image:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -8419,6 +8462,43 @@ components:
       properties:
         staleAfterDays: { type: integer, minimum: 1, maximum: 365 }
         version: { type: integer, description: 0 until first saved. }
+    InvoiceFile:
+      type: object
+      description: >-
+        An approved expense receipt as an export of the invoices for a period lists it (ADR 0045 amendment): the
+        SHA-256 recorded when its file was sent and the day the invoice archive keeps it until.
+      required:
+        [
+          id,
+          spentOn,
+          submitterName,
+          workerId,
+          category,
+          amountCents,
+          worksiteLabel,
+          projectLabel,
+          hasFile,
+          contentType,
+          sizeBytes,
+          sha256,
+          archiveUntil,
+          decidedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        spentOn: { type: string, format: date }
+        submitterName: { type: string }
+        workerId: { type: [string, 'null'], format: uuid }
+        category: { type: string }
+        amountCents: { type: integer }
+        worksiteLabel: { type: string }
+        projectLabel: { type: [string, 'null'] }
+        hasFile: { type: boolean }
+        contentType: { type: [string, 'null'], enum: [image/webp, image/jpeg, image/png, null] }
+        sizeBytes: { type: [integer, 'null'] }
+        sha256: { type: [string, 'null'], pattern: '^[0-9a-f]{64}$' }
+        archiveUntil: { type: [string, 'null'], format: date }
+        decidedAt: { type: [string, 'null'], format: date-time }
     ExpenseReceipt:
       type: object
       description: An expense receipt (BC14, ADR 0037). Amounts are whole euro cents; the category is a label only.

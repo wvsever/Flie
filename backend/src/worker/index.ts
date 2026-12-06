@@ -1556,6 +1556,18 @@ const EXPENSE_RECEIPT_HANDLERS = {
       ),
     (list) => list,
   ),
+  'expenseReceipts.invoices': siteRead(
+    (c) =>
+      expenseReceipts.invoicesForPeriod(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+        c.url.searchParams.get('afterDay'),
+        c.url.searchParams.get('afterId'),
+      ),
+    (page) => page,
+  ),
   'expenseReceipts.submit': async (c: Context): Promise<Response> => {
     if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);
     // Uploads are unavailable on a demo and without photo storage, as photos are (ADR 0016).

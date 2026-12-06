@@ -3,6 +3,8 @@ import type {
   ExpenseReceipt,
   ExpenseReceiptRow,
   ExpenseReceiptStore,
+  InvoiceCursor,
+  InvoiceFile,
   ReceiptRejection,
   ResubmissionChange,
 } from '../../application/expense-receipts';
@@ -139,6 +141,91 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
         : statement.bind(from, to, limit, JSON.stringify(sites))
     ).all<JoinedRow>();
     return rows.results.map(toRow);
+  }
+
+  async listInvoices(
+    from: LocalDate,
+    to: LocalDate,
+    after: InvoiceCursor | null,
+    limit: number,
+  ): Promise<InvoiceFile[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT e.id, e.spent_on, u.display_name AS submitter_name, w.id AS worker_id, e.category,
+           e.amount_cents, s.label AS worksite_label, p.label AS project_label, e.object_key,
+           e.content_type, e.size_bytes, e.sha256, e.archive_until, e.decided_at
+         FROM expense_receipts e
+         JOIN users u ON u.id = e.submitted_by
+         LEFT JOIN workers w ON w.user_id = e.submitted_by
+         JOIN worksites s ON s.id = e.worksite_id
+         LEFT JOIN projects p ON p.id = s.project_id
+         WHERE e.state = 'approved' AND e.spent_on BETWEEN ?1 AND ?2
+           AND (?3 IS NULL OR e.spent_on > ?3 OR (e.spent_on = ?3 AND e.id > ?4))
+         ORDER BY e.spent_on, e.id LIMIT ?5`,
+      )
+      .bind(from, to, after?.afterDay ?? null, after?.afterId ?? '', limit)
+      .all<{
+        id: string;
+        spent_on: string;
+        submitter_name: string;
+        worker_id: string | null;
+        category: ExpenseCategory;
+        amount_cents: number;
+        worksite_label: string;
+        project_label: string | null;
+        object_key: string | null;
+        content_type: PhotoType | null;
+        size_bytes: number | null;
+        sha256: string | null;
+        archive_until: string | null;
+        decided_at: string | null;
+      }>();
+    return rows.results.map((r) => ({
+      id: r.id,
+      spentOn: r.spent_on,
+      submitterName: r.submitter_name,
+      workerId: r.worker_id,
+      category: r.category,
+      amountCents: r.amount_cents,
+      worksiteLabel: r.worksite_label,
+      projectLabel: r.project_label,
+      hasFile: r.object_key !== null,
+      contentType: r.object_key === null ? null : r.content_type,
+      sizeBytes: r.object_key === null ? null : r.size_bytes,
+      sha256: r.sha256,
+      archiveUntil: r.archive_until,
+      decidedAt: r.decided_at,
+    }));
+  }
+
+  async invoiceTotals(from: LocalDate, to: LocalDate): Promise<{ count: number; bytes: number }> {
+    const row = await this.db
+      .prepare(
+        `SELECT count(*) AS n,
+           coalesce(sum(CASE WHEN object_key IS NULL THEN 0 ELSE size_bytes END), 0) AS bytes
+         FROM expense_receipts WHERE state = 'approved' AND spent_on BETWEEN ? AND ?`,
+      )
+      .bind(from, to)
+      .first<{ n: number; bytes: number }>();
+    return { count: row?.n ?? 0, bytes: row?.bytes ?? 0 };
+  }
+
+  async recordInvoiceExport(
+    actorId: string,
+    at: string,
+    from: LocalDate,
+    to: LocalDate,
+    count: number,
+  ): Promise<void> {
+    // A company event, kept like other exports: the period and how many invoices it listed.
+    await this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         VALUES (?, ?, 'invoices.export', 'invoice-export', ?, ?,
+           json_object('from', ?, 'to', ?, 'count', ?))`,
+      )
+      .bind(this.newId(), actorId, `${from}/${to}`, at, from, to, count)
+      .run();
   }
 
   async countOpen(userId: string): Promise<number> {

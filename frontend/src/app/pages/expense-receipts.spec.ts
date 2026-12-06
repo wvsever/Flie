@@ -287,6 +287,8 @@ describe('ExpenseReceipts', () => {
     await settle(fixture);
     expect(text()).toContain('To decide (1)');
     expect(text()).toContain('Harbour Lane renovation (demo): €42.00');
+    // The invoices for a period are for administrators only (ADR 0045 amendment).
+    expect(root.querySelector('[data-invoice-export]')).toBeNull();
 
     const button = (name: string) =>
       [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === name);

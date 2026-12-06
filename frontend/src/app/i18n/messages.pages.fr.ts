@@ -2377,6 +2377,8 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.to': 'Payé jusqu’au',
   'expenseReceipts.show': 'Afficher',
   'expenseReceipts.download': 'Télécharger pour le comptable (CSV)',
+  'expenseReceipts.invoiceExport':
+    'Factures d’une période, pour un contrôleur (zip avec les fichiers)',
   'expenseReceipts.costs': 'Coûts approuvés par projet sur cette période',
   'expenseReceipts.noCosts': 'Aucun ticket approuvé sur cette période.',
   'expenseReceipts.noProject': 'Aucun projet',
@@ -2581,6 +2583,9 @@ export const pagesFr: PageMessages = {
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
+  'choices.archive.export':
+    'Pour une demande d’un contrôleur, exportez les factures d’une période : chaque fichier tel que conservé, avec un index de l’empreinte SHA-256 enregistrée à l’envoi et de celle calculée maintenant. L’export contient ce que Flie détient, que ce choix soit activé ou non ; seulement activé, les tickets approuvés sont conservés pendant la durée légale.',
+  'choices.archive.exportLink': 'Factures d’une période',
   'choices.receipts.title': 'Durée de conservation des tickets de frais décidés',
   'choices.receipts.question':
     'Combien d’années les tickets décidés et leurs photos sont-ils conservés ?',
@@ -2608,4 +2613,40 @@ export const pagesFr: PageMessages = {
     'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise).',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
+  'invoiceExport.title': 'Factures d’une période',
+  'invoiceExport.intro':
+    'Pour une demande d’un contrôleur (Code TVA art. 60 : « à toute réquisition et sans retard indu »). Le zip contient chaque ticket de frais approuvé payé dans la période, chaque fichier exactement tel que conservé, et index.csv : date de paiement, qui a payé, catégorie, montant, projet et chantier, identifiant du ticket, nom du fichier, l’empreinte SHA-256 enregistrée à l’envoi, celle calculée maintenant et si elles correspondent. Il est construit sur cet appareil.',
+  'invoiceExport.back': 'Retour aux choix de l’entreprise',
+  'invoiceExport.archiveTitle': 'L’archive des factures',
+  'invoiceExport.archiveOn':
+    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement.',
+  'invoiceExport.archiveOff':
+    'Flie n’est pas l’archive des factures de votre entreprise : les tickets approuvés sont conservés aussi longtemps que le prévoit la Conservation des données, et l’entreprise conserve son archive ailleurs.',
+  'invoiceExport.archiveNote':
+    'L’export contient dans les deux cas ce que Flie détient. Les tickets de frais sont les seuls fichiers de factures que Flie conserve ; gardez aussi les originaux papier.',
+  'invoiceExport.periodTitle': 'Période',
+  'invoiceExport.from': 'Payé à partir du',
+  'invoiceExport.to': 'Payé jusqu’au',
+  'invoiceExport.periodHint':
+    'Au plus 366 jours par export. Chaque export est enregistré dans le journal d’audit avec sa période et son nombre.',
+  'invoiceExport.build': 'Construire l’export',
+  'invoiceExport.working': 'Vérification du fichier {done} sur {total}…',
+  'invoiceExport.empty': 'Aucun ticket approuvé n’a été payé dans cette période.',
+  'invoiceExport.tooLarge':
+    'Les fichiers de cette période font {size} Mo, plus que ce que cet appareil construit en une fois ({max} Mo). Choisissez une période plus courte.',
+  'invoiceExport.done':
+    '{name} téléchargé. Factures listées : {count} ; fichiers dans le zip : {files}.',
+  'invoiceExport.allMatch':
+    'Chaque fichier correspond à l’empreinte SHA-256 enregistrée à l’envoi.',
+  'invoiceExport.problemsTitle': 'Factures qui n’ont pas pu être confirmées : {count}',
+  'invoiceExport.problemsIntro':
+    'Elles figurent dans index.csv avec match « no » et la raison. Gardez cette liste avec l’export et signalez-la au contrôleur.',
+  'invoiceExport.problem.hash-mismatch':
+    'le fichier diffère de celui envoyé : son empreinte SHA-256 ne correspond pas',
+  'invoiceExport.problem.file-missing': 'le fichier manque dans le stockage',
+  'invoiceExport.problem.no-file-kept': 'aucun fichier n’est conservé pour ce ticket',
+  'invoiceExport.problem.no-hash-recorded':
+    'aucune empreinte SHA-256 n’a été enregistrée à l’envoi',
+  'invoiceExport.offline': 'L’export s’est arrêté : pas de connexion. Réessayez une fois en ligne.',
+  'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
 };
