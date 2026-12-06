@@ -397,9 +397,7 @@ test('Kevin Vermeulen reads the working-time arrangements and the notes they wor
   await page.goto('/settings');
   await page.getByRole('link', { name: 'Arbeidstijdregelingen' }).click();
   const list = page.getByRole('region', { name: 'Vastgelegde regelingen' });
-  await expect(list.locator('li[data-kind="saturday-agreement"]')).toContainText(
-    'Ruben François',
-  );
+  await expect(list.locator('li[data-kind="saturday-agreement"]')).toContainText('Ruben François');
   await expect(list.locator('li[data-kind="overtime-agreement"]')).toContainText(
     'Personeelsdossier, map op kantoor',
   );
