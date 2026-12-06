@@ -19,6 +19,9 @@ const UNKNOWN: SiteCoordination = {
   noticeReference: null,
   coordinatorAppointedOn: null,
   coordinatorCompany: null,
+  coordinatorWorkerId: null,
+  coordinatorMemberId: null,
+  coordinatorName: null,
   version: 0,
 };
 
@@ -116,5 +119,58 @@ describe('SiteCoordinationCard', () => {
     await settle(fixture);
     expect(root.textContent).toContain('Saved.');
     expect(advice(root, 'coordinator')).toContain('two or more contractors');
+  });
+
+  // ADR 0046 amendment of 6 December 2026: the coordinator as a person already in Flie.
+  it('shows a supervisor whom to contact, by name only', async () => {
+    const { root } = await render(
+      {
+        ...ROOF,
+        coordinatorAppointedOn: '2027-01-12',
+        coordinatorCompany: 'Example Safety (demo)',
+        coordinatorName: 'Kim Roofer (demo)',
+      },
+      false,
+    );
+    expect(advice(root, 'contact')).toBe('Coordinator to contact on site: Kim Roofer (demo).');
+    expect(root.querySelector('#coord-person')).toBeNull();
+  });
+
+  it('lets an administrator link a worker or member, each once, and sends the record id', async () => {
+    const { root, http, fixture } = await render(ROOF, true);
+    http.expectOne('/api/v1/workers').flush({
+      workers: [
+        { id: 'w1', displayName: 'Kim Roofer (demo)', userId: null, active: true, erased: false },
+        { id: 'w2', displayName: 'Robin Worker (demo)', userId: 'u2', active: true, erased: false },
+        { id: 'w3', displayName: 'Former worker 1', userId: null, active: false, erased: true },
+      ],
+    });
+    http.expectOne('/api/v1/members').flush({
+      members: [
+        { id: 'u1', displayName: 'Alex Admin (demo)', role: 'admin', status: 'active' },
+        { id: 'u2', displayName: 'Robin Worker (demo)', role: 'employee', status: 'active' },
+        { id: 'u3', displayName: 'Former member 1', role: 'employee', status: 'deactivated' },
+      ],
+    });
+    await settle(fixture);
+    const select = root.querySelector<HTMLSelectElement>('#coord-person');
+    if (select === null) throw new Error('missing person');
+    expect([...select.options].map((option) => option.value)).toEqual([
+      '',
+      'worker:w1',
+      'worker:w2',
+      'member:u1',
+    ]);
+    select.value = 'worker:w1';
+    select.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    const request = http.expectOne({ method: 'PUT', url: '/api/v1/worksites/s1/coordination' });
+    expect(request.request.body).toMatchObject({
+      version: 1,
+      coordinatorWorkerId: 'w1',
+      coordinatorMemberId: null,
+    });
+    expect(JSON.stringify(request.request.body)).not.toContain('Kim');
   });
 });

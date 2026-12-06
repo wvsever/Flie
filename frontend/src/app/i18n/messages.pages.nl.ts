@@ -2313,6 +2313,13 @@ export const pagesNl: PageMessages = {
     'Montage of demontage van zware geprefabriceerde elementen',
   'coordination.save': 'Opslaan',
   'coordination.saved': 'Opgeslagen.',
+  'coordination.person': 'Coördinator in Flie (optioneel)',
+  'coordination.person.none': 'Niemand gekoppeld',
+  'coordination.person.workers': 'Werknemers',
+  'coordination.person.members': 'Gebruikers',
+  'coordination.person.hint':
+    'Alleen als de coördinator al een werknemer of gebruiker in Flie is. De werfleider ziet de naam, om te weten wie te contacteren. Wie de persoon wist, verwijdert de koppeling; het bedrijf blijft.',
+  'coordination.person.contact': 'Te contacteren coördinator op de werf: {name}.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',

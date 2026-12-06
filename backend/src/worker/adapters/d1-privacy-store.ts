@@ -321,6 +321,17 @@ const SECTIONS: readonly {
           ORDER BY occurred_at LIMIT 10000`,
   },
   {
+    // Sites whose execution coordinator is linked to them (BC23, ADR 0046 amendment of
+    // 6 December 2026): the site, the coordinator's company and the day of the appointment.
+    name: 'siteCoordinatorLinks',
+    by: 'both',
+    sql: `SELECT s.label AS worksite, c.coordinator_company AS coordinatorCompany,
+            c.coordinator_appointed_on AS appointedOn, c.updated_at AS updatedAt
+          FROM site_coordination c JOIN worksites s ON s.id = c.worksite_id
+          WHERE c.coordinator_user_id = ?1 OR c.coordinator_worker_id = ?2
+          ORDER BY s.label`,
+  },
+  {
     // Expense receipts the person submitted (BC14, ADR 0037), with the decision and the link to
     // each photo while it is kept. Who decided is named, as on the person's own page.
     name: 'expenseReceipts',
@@ -638,6 +649,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1`,
         )
         .bind(u),
+      // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;
+      // the coordinator's company and the dates stay with the site.
+      this.db
+        .prepare(
+          `UPDATE site_coordination SET coordinator_worker_id = NULL, coordinator_user_id = NULL,
+             version = version + 1, updated_at = ?3
+           WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
+        )
+        .bind(w, u, at),
     ];
     const results = await this.db.batch(statements);
     const name = (index: number): string | null =>

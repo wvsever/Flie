@@ -4853,7 +4853,8 @@ paths:
       summary: A site's prior notice and safety coordination facts (BC23, ADR 0046).
       description: >-
         Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. Without saved
-        facts every field is null and the version 0. The browser works out from them whether a prior notice and an
+        facts every field is null and the version 0. A supervisor reads the linked coordinator's name but never the
+        worker or member identifier, which reads as null (ADR 0046 amendment of 6 December 2026). The browser works out from them whether a prior notice and an
         execution coordinator appear to be needed (royal decree of 25 January 2001), as advice only.
       responses:
         '200':
@@ -4871,7 +4872,10 @@ paths:
         field left out keeps its value. Sent against the version read (0 before the first save); another version
         answers 409 stale-version, an archived site 409 site-archived. The same facts again change nothing. Flie
         decides nothing from these facts on the server and refuses nothing because of them. The audit event says
-        whether a notice and a coordinator are recorded, never the reference, the company or the dates.
+        whether a notice and a coordinator are recorded and a person is linked, never the reference, the company,
+        the dates or the person. coordinatorWorkerId or coordinatorMemberId links the coordinator to one worker or
+        member record that exists and is not erased (422 unknown-person otherwise, 422 one-person when both are sent
+        set); one sent alone replaces a stored link of the other kind.
       requestBody:
         required: true
         content:
@@ -4897,6 +4901,8 @@ paths:
                 coordinatorAppointedOn:
                   oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
                 coordinatorCompany: { type: [string, 'null'], maxLength: 120 }
+                coordinatorWorkerId: { type: [string, 'null'], format: uuid }
+                coordinatorMemberId: { type: [string, 'null'], format: uuid }
       responses:
         '200':
           description: As stored.
@@ -7074,6 +7080,9 @@ components:
           noticeReference,
           coordinatorAppointedOn,
           coordinatorCompany,
+          coordinatorWorkerId,
+          coordinatorMemberId,
+          coordinatorName,
           version,
         ]
       properties:
@@ -7095,6 +7104,21 @@ components:
           { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         coordinatorCompany:
           description: The execution coordinator's company, never a person's name.
+          type: [string, 'null']
+        coordinatorWorkerId:
+          description: >-
+            Optionally, the coordinator as a worker already in Flie (ADR 0046 amendment of 6 December 2026). Null
+            for a supervisor, who reads only the name.
+          type: [string, 'null']
+          format: uuid
+        coordinatorMemberId:
+          description: Optionally, the coordinator as a member already in Flie. Null for a supervisor.
+          type: [string, 'null']
+          format: uuid
+        coordinatorName:
+          description: >-
+            The linked worker's or member's display name, so the site knows whom to contact; null without a link.
+            Cleared when the person is erased and a year after the site was archived.
           type: [string, 'null']
         version:
           description: 0 until the facts are first saved.

@@ -2344,6 +2344,13 @@ export const pagesFr: PageMessages = {
   'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
   'coordination.save': 'Enregistrer',
   'coordination.saved': 'Enregistré.',
+  'coordination.person': 'Coordinateur dans Flie (facultatif)',
+  'coordination.person.none': 'Personne n’est lié',
+  'coordination.person.workers': 'Travailleurs',
+  'coordination.person.members': 'Membres',
+  'coordination.person.hint':
+    'Seulement si le coordinateur est déjà un travailleur ou un membre dans Flie. Le chef de chantier voit le nom, pour savoir qui contacter. Effacer la personne retire le lien ; l’entreprise reste.',
+  'coordination.person.contact': 'Coordinateur à contacter sur le chantier : {name}.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',

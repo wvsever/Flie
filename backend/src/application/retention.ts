@@ -1,5 +1,6 @@
 import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
+  COORDINATOR_LINK_DAYS,
   firstKeptWeek,
   INVITATION_GRACE_DAYS,
   KEPT_REVISIONS,
@@ -397,6 +398,7 @@ export async function retentionMaintenance(
   invitations: number;
   projectLinks: number;
   snagLinks: number;
+  coordinatorLinks: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
@@ -408,6 +410,12 @@ export async function retentionMaintenance(
   const projectLinks = await deps.retention.deleteSpentProjectLinks(graceStart, graceDate, 500);
   // Read-only snag links (BC19) alike: 30 days after they end or their site was archived.
   const snagLinks = await deps.retention.deleteSpentSnagLinks(graceStart, graceDate, 500);
+  // A coordinator's link to a person in Flie (BC23) a year after the site was archived.
+  const coordinatorLinks = await deps.retention.clearSpentCoordinatorLinks(
+    new Date(Date.parse(now) - COORDINATOR_LINK_DAYS * 86_400_000).toISOString(),
+    now,
+    500,
+  );
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
   // a night without, so one run never does both at full size. A worker blocked by an unapproved
@@ -418,6 +426,7 @@ export async function retentionMaintenance(
     invitations,
     projectLinks,
     snagLinks,
+    coordinatorLinks,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };

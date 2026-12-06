@@ -168,6 +168,11 @@ export interface RetentionStore {
    */
   deleteSpentProjectLinks(beforeIso: string, beforeDate: LocalDate, limit: number): Promise<number>;
   /**
+   * Clears the link from a site's coordinator to a person in Flie (BC23) on sites archived before
+   * `beforeIso`, keeping the company and the dates.
+   */
+  clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number>;
+  /**
    * Deletes read-only snag links (BC19) revoked before `beforeIso`, expired before `beforeDate`,
    * or of a site archived before `beforeIso`.
    */

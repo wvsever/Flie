@@ -20,6 +20,10 @@ interface Row {
   notice_reference: string | null;
   coordinator_appointed_on: string | null;
   coordinator_company: string | null;
+  coordinator_worker_id: string | null;
+  coordinator_user_id: string | null;
+  /** The linked worker's or member's display name, joined on read. */
+  coordinator_name: string | null;
   version: number;
 }
 
@@ -38,6 +42,9 @@ const toCoordination = (r: Row): SiteCoordination => ({
   noticeReference: r.notice_reference,
   coordinatorAppointedOn: r.coordinator_appointed_on,
   coordinatorCompany: r.coordinator_company,
+  coordinatorWorkerId: r.coordinator_worker_id,
+  coordinatorMemberId: r.coordinator_user_id,
+  coordinatorName: r.coordinator_name,
   version: r.version,
 });
 
@@ -54,6 +61,8 @@ const COLUMNS = [
   'notice_reference',
   'coordinator_appointed_on',
   'coordinator_company',
+  'coordinator_worker_id',
+  'coordinator_user_id',
 ];
 const values = (f: SiteCoordinationFacts): unknown[] => [
   f.startsOn,
@@ -68,7 +77,16 @@ const values = (f: SiteCoordinationFacts): unknown[] => [
   f.noticeReference,
   f.coordinatorAppointedOn,
   f.coordinatorCompany,
+  f.coordinatorWorkerId,
+  f.coordinatorMemberId,
 ];
+
+/**
+ * True when the facts link nobody, or a worker or member that is not erased: a save that races
+ * an erasure writes nothing. Binds the worker and member identifiers.
+ */
+const LINK_OK = `(?1 IS NULL OR EXISTS (SELECT 1 FROM workers WHERE id = ?1 AND erased_at IS NULL))
+  AND (?2 IS NULL OR EXISTS (SELECT 1 FROM users WHERE id = ?2 AND erased_at IS NULL))`;
 
 /** Prior notice and coordination facts per site (BC23, ADR 0046); each save is audited. */
 export class D1SiteCoordinationStore implements SiteCoordinationStore {
@@ -79,10 +97,26 @@ export class D1SiteCoordinationStore implements SiteCoordinationStore {
 
   async get(worksiteId: string): Promise<SiteCoordination | null> {
     const row = await this.db
-      .prepare('SELECT * FROM site_coordination WHERE worksite_id = ?')
+      .prepare(
+        `SELECT c.*, coalesce(w.display_name, u.display_name) AS coordinator_name
+         FROM site_coordination c
+           LEFT JOIN workers w ON w.id = c.coordinator_worker_id
+           LEFT JOIN users u ON u.id = c.coordinator_user_id
+         WHERE c.worksite_id = ?`,
+      )
       .bind(worksiteId)
       .first<Row>();
     return row === null ? null : toCoordination(row);
+  }
+
+  async linkable(kind: 'worker' | 'member', id: string): Promise<boolean> {
+    const row = await this.db
+      .prepare(
+        `SELECT 1 AS ok FROM ${kind === 'worker' ? 'workers' : 'users'} WHERE id = ? AND erased_at IS NULL`,
+      )
+      .bind(id)
+      .first<{ ok: number }>();
+    return row !== null;
   }
 
   async save(
@@ -92,30 +126,36 @@ export class D1SiteCoordinationStore implements SiteCoordinationStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean> {
+    // ?1 and ?2 are the linked worker and member (LINK_OK), then the row's values in order.
+    const link = [facts.coordinatorWorkerId, facts.coordinatorMemberId];
+    const numbered = (from: number): string =>
+      COLUMNS.map((_, index) => `?${from + index}`).join(', ');
+    const after = 3 + COLUMNS.length;
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO site_coordination (worksite_id, ${COLUMNS.join(', ')}, version, updated_at)
-               VALUES (?, ${COLUMNS.map(() => '?').join(', ')}, 1, ?)
+               SELECT ?${after}, ${numbered(3)}, 1, ?${after + 1} WHERE ${LINK_OK}
                ON CONFLICT (worksite_id) DO NOTHING`,
             )
-            .bind(worksiteId, ...values(facts), now)
+            .bind(...link, ...values(facts), worksiteId, now)
         : this.db
             .prepare(
-              `UPDATE site_coordination SET ${COLUMNS.map((c) => `${c} = ?`).join(', ')},
-                 version = version + 1, updated_at = ?
-               WHERE worksite_id = ? AND version = ?`,
+              `UPDATE site_coordination SET ${COLUMNS.map((c, index) => `${c} = ?${3 + index}`).join(', ')},
+                 version = version + 1, updated_at = ?${after + 1}
+               WHERE worksite_id = ?${after} AND version = ?${after + 2} AND ${LINK_OK}`,
             )
-            .bind(...values(facts), now, worksiteId, expectedVersion);
+            .bind(...link, ...values(facts), worksiteId, now, expectedVersion);
     const [written] = await this.db.batch([
       write,
-      // Which facts are recorded, never the reference, the company or the dates.
+      // Which facts are recorded, never the reference, the company, the dates or the person.
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'site-coordination.set', 'worksite', ?, ?,
-             json_object('version', ?, 'noticeRecorded', json(?), 'coordinatorRecorded', json(?))
+             json_object('version', ?, 'noticeRecorded', json(?), 'coordinatorRecorded', json(?),
+               'personLinked', json(?))
            WHERE changes() = 1`,
         )
         .bind(
@@ -126,6 +166,9 @@ export class D1SiteCoordinationStore implements SiteCoordinationStore {
           expectedVersion + 1,
           facts.noticeSentOn === null ? 'false' : 'true',
           facts.coordinatorAppointedOn === null ? 'false' : 'true',
+          facts.coordinatorWorkerId === null && facts.coordinatorMemberId === null
+            ? 'false'
+            : 'true',
         ),
     ]);
     return (written?.meta.changes ?? 0) === 1;

@@ -171,6 +171,11 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
     ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
+    // Robin is linked as the execution coordinator of the harbour site (BC23, ADR 0046
+    // amendment of 6 December 2026).
+    env.DB.prepare(
+      "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_appointed_on, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', '2026-05-20', ?, ?)",
+    ).bind(HARBOUR, ROBIN, at),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -236,9 +241,18 @@ describe('personal data export', () => {
         'tripCorrections',
         'expenseReceipts',
         'expenseReceiptRejections',
+        'siteCoordinatorLinks',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
+    expect(data.sections['siteCoordinatorLinks']).toEqual([
+      {
+        worksite: 'Harbour Lane 12 (demo)',
+        coordinatorCompany: 'Example Safety Coordination (demo)',
+        appointedOn: '2026-05-20',
+        updatedAt: '2026-06-01T08:00:00.000Z',
+      },
+    ]);
     expect(data.sections['trips']?.[0]).toMatchObject({
       recordedEndReading: 1042,
       endReading: 1024,
