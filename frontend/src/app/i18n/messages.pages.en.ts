@@ -2482,7 +2482,7 @@ export const pagesEn = {
     'Useful for a planning or environmental permit, recorded as another permit. The notes below are an AI reading of the regional texts, not legal advice. Flie counts no term from these dates, never says a permit may be used, and an empty date warns of nothing.',
   'sitePermits.noticePostedOn': 'Notice posted on',
   'sitePermits.noticePostedHint':
-    'Brussels and Wallonia: on site before the works start, for their whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
+    'Brussels: on site at least eight days before the site opens, for the whole works (government decree of 8 September 2011, art. 4). Wallonia: on site before the site opens, for its whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
   'sitePermits.startLetterSentOn': 'Start letter sent on',
   'sitePermits.startLetterHint':
     'Brussels: at least eight days before the start, by registered letter. Wallonia: fifteen days before the start. Flanders: none found in the texts read.',

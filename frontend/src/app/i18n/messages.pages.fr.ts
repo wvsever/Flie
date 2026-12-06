@@ -2551,7 +2551,7 @@ export const pagesFr: PageMessages = {
     'Utile pour un permis d’urbanisme ou d’environnement, renseigné comme autre autorisation. Les explications ci-dessous sont une lecture par IA des textes régionaux, pas un avis juridique. Flie ne calcule aucun délai à partir de ces dates, ne dit jamais qu’un permis peut être utilisé, et une date vide ne donne aucun avertissement.',
   'sitePermits.noticePostedOn': 'Avis affiché le',
   'sitePermits.noticePostedHint':
-    'Bruxelles et Wallonie : sur le chantier avant le début des travaux et pendant toute leur durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
+    'Bruxelles : sur le chantier au moins huit jours avant l’ouverture du chantier et pendant toute la durée des travaux (arrêté du Gouvernement du 8 septembre 2011, art. 4). Wallonie : sur le chantier avant l’ouverture du chantier et pendant toute sa durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
   'sitePermits.startLetterSentOn': 'Lettre de début envoyée le',
   'sitePermits.startLetterHint':
     'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',

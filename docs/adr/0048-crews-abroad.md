@@ -32,3 +32,7 @@ Each for a later slice of BC28 with its own amendment:
 - **A1 destination country.** The dossier records who issued an A1, not for which country it was issued. The check asks only for a Belgian A1 valid that day; whether it covers the country of the site is for the office to check.
 - **A supervisor's view of the issuer**, which would widen what a supervisor reads and needs its own decision.
 - **The Obligations page** for sites abroad (above).
+
+## Note, 6 December 2026 (fifth reading): two different 24-month limits
+
+From the fifth reading ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved); [ADR 0032 note](0032-ready-to-start-check.md#note-6-december-2026-fifth-reading-what-a-limosa-declaration-holds-and-who-can-be-sanctioned)). The RSZ's Limosa page (not law) says one Limosa declaration covers at most 24 months. That is the Belgian declaration for work done *in* Belgium by a foreign employer or self-employed person. The 24 months in this ADR are the A1 limit of Regulation (EC) No 883/2004, art. 12, for the company's own workers posted *abroad*. The later 24-month count of this ticket counts only the A1 limit and must never reuse or merge with the Limosa cap. No change to the code.

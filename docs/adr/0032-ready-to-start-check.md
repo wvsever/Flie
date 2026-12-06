@@ -166,4 +166,13 @@ An AI reading of two saved RSZ portal pages (`rsz-client-report-about`, `rsz-cli
 - **Keep the company's own receipt.** Each report gives a specific Limosa receipt, and "dit document moet u kunnen tonen aan de inspectiediensten". Proposed, not built: the item could say to keep that receipt and record its reference by hand in the Dossier. Flie files nothing.
 - **Self-employed people.** The pages describe one client report for employees and for self-employed people in a risk sector ("bouw, vlees- of schoonmaaksector"). That confirms the note on risk sectors above, adds meat, and partly answers RSVZ's channel, as an RSZ page statement only; no RSVZ text is saved.
 - **The `ownCompany` doubt is supported.** The duty is described for workers employed "door een niet-Belgische werkgever". The proposed check-first wording stands.
-- **Still unknown:** the data asked, the sanctions, validity and exemptions, which sit on linked pages that are not saved.
+- **Still unknown:** the data asked, the sanctions, validity and exemptions, which sit on linked pages that are not saved. *Partly answered 6 December 2026 (fifth reading): see the note below.*
+
+## Note, 6 December 2026 (fifth reading): what a Limosa declaration holds and who can be sanctioned
+
+An AI reading of two saved RSZ portal pages, `limosa-client-report-before-you-start` and `limosa-client-report-if-not-reported`, undated information pages and **not law** ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)). It changes no decision and no code.
+
+- **The first page describes the declaration, not the client's report.** Per declaration: up to 20 places of work, up to 10 Belgian clients and up to 10 workers; "maximum 24 maand per melding"; the work schedule; for an employee also the employer's details and a liaison person. For PC 124 it asks whether the employer pays a premium comparable to the loyalty stamps.
+- **Who can be sanctioned.** Not declaring can bring criminal or administrative sanctions for the employer (or its agent) and the posted self-employed person. The person for whom the work is done "kan vervolgd worden. Tenminste, als hij het ontbreken van een Limosa-1 niet aan de overheid meldt." The amounts are not on the pages.
+- **For the item.** The `limosa-missing` wording stands: Flie still does not say that reporting frees the client. Proposed, not built: when a recorded L-1 period runs longer than 24 months, an advice line "a declaration covers at most 24 months (RSZ page, not law)". This cap is per Limosa declaration and is a different rule from the A1's 24 months under Regulation (EC) No 883/2004, art. 12 ([ADR 0048](0048-crews-abroad.md)); the two are never merged.
+- **Still unknown:** the sanction amounts (Social Criminal Code, not saved) and the RSVZ's instructions for self-employed people.

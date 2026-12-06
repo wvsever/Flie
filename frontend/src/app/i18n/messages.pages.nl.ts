@@ -2518,7 +2518,7 @@ export const pagesNl: PageMessages = {
     'Nuttig voor een omgevings- of stedenbouwkundige vergunning, ingevuld als andere vergunning. De uitleg hieronder is een AI-lezing van de gewestelijke teksten, geen juridisch advies. Flie rekent geen termijn uit deze data, zegt nooit dat een vergunning gebruikt mag worden, en een lege datum geeft geen waarschuwing.',
   'sitePermits.noticePostedOn': 'Aanplakking op',
   'sitePermits.noticePostedHint':
-    'Brussel en Wallonië: op de werf vóór de start van de werken en tijdens de hele duur ervan. Vlaanderen: binnen tien dagen na ontvangst van de beslissing, gedurende dertig dagen, en de datum wordt in het omgevingsloket ingevoerd; de vergunning mag normaal pas gebruikt worden als binnen vijfendertig dagen na de eerste dag van de aanplakking geen schorsend beroep is gemeld. Bewaar een gedateerde foto van de affiche.',
+    'Brussel: op de werf minstens acht dagen vóór de opening van de werf en tijdens de hele duur van de werken (regeringsbesluit van 8 september 2011, art. 4). Wallonië: op de werf vóór de opening van de werf en tijdens de hele duur ervan. Vlaanderen: binnen tien dagen na ontvangst van de beslissing, gedurende dertig dagen, en de datum wordt in het omgevingsloket ingevoerd; de vergunning mag normaal pas gebruikt worden als binnen vijfendertig dagen na de eerste dag van de aanplakking geen schorsend beroep is gemeld. Bewaar een gedateerde foto van de affiche.',
   'sitePermits.startLetterSentOn': 'Startbrief verstuurd op',
   'sitePermits.startLetterHint':
     'Brussel: minstens acht dagen vóór de start, per aangetekende brief. Wallonië: vijftien dagen vóór de start. Vlaanderen: niet gevonden in de gelezen teksten.',
