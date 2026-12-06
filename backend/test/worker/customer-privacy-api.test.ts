@@ -5,6 +5,7 @@ import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
 import worker from '../../src/worker/index';
 import { DEMO, call, json, resetDatabase, signIn, workerEnv } from '../support/api';
+import { mentions } from '../support/mentions';
 
 // BC18, ADR 0029 amendment "Ending access, export and erasure": customers deactivated when no
 // access is left, exported and erased by an administrator, and deleted with their visits'
@@ -47,24 +48,6 @@ async function count(sql: string, ...values: unknown[]): Promise<number> {
 
 async function exists(table: string, id: string): Promise<boolean> {
   return (await count(`${table} WHERE id = ?`, id)) > 0;
-}
-
-/** Every row that mentions a text, in any column of any table. */
-async function mentions(text: string): Promise<number> {
-  const tables = (
-    await env.DB.prepare(
-      "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name <> 'd1_migrations'",
-    ).all<{ name: string }>()
-  ).results.map((row) => row.name);
-  let total = 0;
-  for (const table of tables) {
-    const columns = (
-      await env.DB.prepare(`SELECT name FROM pragma_table_info('${table}')`).all<{ name: string }>()
-    ).results.map((row) => row.name);
-    const where = columns.map((column) => `CAST("${column}" AS TEXT) LIKE ?1`).join(' OR ');
-    total += await count(`"${table}" WHERE ${where}`, `%${text}%`);
-  }
-  return total;
 }
 
 async function createCustomer(name = NAME, email = EMAIL): Promise<string> {

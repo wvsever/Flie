@@ -19,6 +19,9 @@ const CONTAINER: SitePermit = {
   validFrom: shiftDays(TODAY, -10),
   validUntil: shiftDays(TODAY, 3),
   conditions: 'Weekdays only.\nKeep the footpath free.',
+  noticePostedOn: null,
+  startLetterSentOn: null,
+  mustStartBy: null,
   version: 1,
 };
 
@@ -146,6 +149,47 @@ describe('SitePermits', () => {
     await settle(fixture);
     expect(text()).toContain('Last day changed.');
     expect(text()).toContain('Container on the public road Valid');
+  });
+
+  it('records the office follow-up dates with their regional notes, and warns of none left empty', async () => {
+    await render(true, [CONTAINER]);
+    // Empty dates warn of nothing; each date field explains itself.
+    expect(text()).not.toContain('notice posted on');
+    expect(root.querySelector('#permit-noticePostedOn')?.getAttribute('aria-describedby')).toBe(
+      'permit-noticePostedOn-hint',
+    );
+    expect(text()).toContain('Flanders: none found in the texts read.');
+    expect(text()).toContain('thirty-five days');
+    expect(text()).toContain('not legal advice');
+
+    const dates = root.querySelector<HTMLButtonElement>(
+      'button[aria-label="Follow-up dates of “Container on the public road”"]',
+    );
+    dates?.click();
+    await settle(fixture);
+    type('#noticePostedOn-p1', '2026-11-20');
+    type('#mustStartBy-p1', '2028-11-15');
+    await settle(fixture);
+    root.querySelector<HTMLButtonElement>('.row-actions button[type="submit"]')?.click();
+    const request = http.expectOne({ method: 'PATCH', url: '/api/v1/site-permits/p1' });
+    expect(request.request.body).toEqual({
+      noticePostedOn: '2026-11-20',
+      startLetterSentOn: null,
+      mustStartBy: '2028-11-15',
+      version: 1,
+    });
+    const saved = { ...CONTAINER, noticePostedOn: '2026-11-20', mustStartBy: '2028-11-15' };
+    request.flush({ ...saved, version: 2 });
+    await settle(fixture);
+    http.expectOne('/api/v1/site-permits?worksiteId=s1').flush({
+      permits: [{ ...saved, version: 2 }],
+      reminderDays: 14,
+    });
+    await settle(fixture);
+    expect(text()).toContain('Dates saved.');
+    expect(text()).toContain('notice posted on');
+    expect(text()).toContain('must start by');
+    expect(text()).not.toContain('start letter sent on');
   });
 });
 

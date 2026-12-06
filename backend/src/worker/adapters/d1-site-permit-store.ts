@@ -11,6 +11,9 @@ interface Row {
   valid_from: string;
   valid_until: string;
   conditions: string | null;
+  notice_posted_on: string | null;
+  start_letter_sent_on: string | null;
+  must_start_by: string | null;
   version: number;
 }
 
@@ -24,6 +27,9 @@ const toPermit = (r: Row): SitePermit => ({
   validFrom: r.valid_from,
   validUntil: r.valid_until,
   conditions: r.conditions,
+  noticePostedOn: r.notice_posted_on,
+  startLetterSentOn: r.start_letter_sent_on,
+  mustStartBy: r.must_start_by,
   version: r.version,
 });
 
@@ -35,6 +41,9 @@ const COLUMNS = [
   'valid_from',
   'valid_until',
   'conditions',
+  'notice_posted_on',
+  'start_letter_sent_on',
+  'must_start_by',
 ];
 const values = (p: SitePermit): unknown[] => [
   p.kind,
@@ -44,6 +53,9 @@ const values = (p: SitePermit): unknown[] => [
   p.validFrom,
   p.validUntil,
   p.conditions,
+  p.noticePostedOn,
+  p.startLetterSentOn,
+  p.mustStartBy,
 ];
 /** A site's id list is bounded by the sites one supervisor sees; D1 allows 100 bound values. */
 const MAX_IDS = 90;
@@ -102,7 +114,7 @@ export class D1SitePermitStore implements SitePermitStore {
     permit: SitePermit,
     now: string,
   ): D1PreparedStatement {
-    // No reference, authority, conditions or dates in the audit trail: the site, kind and version.
+    // No reference, authority, conditions or dates (the office's included) in the audit trail: the site, kind and version.
     return this.db
       .prepare(
         `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)

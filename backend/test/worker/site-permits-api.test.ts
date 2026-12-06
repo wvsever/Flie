@@ -28,6 +28,9 @@ interface Permit {
   validFrom: string;
   validUntil: string;
   conditions: string | null;
+  noticePostedOn: string | null;
+  startLetterSentOn: string | null;
+  mustStartBy: string | null;
   version: number;
 }
 interface Listing {
@@ -248,6 +251,161 @@ describe('who sees site permits', () => {
       ).toBe(403);
     }
     expect((await call('/api/v1/site-permits')).status).toBe(401);
+  });
+});
+
+describe("the office's own dates", () => {
+  it('records, changes and clears the three dates, and audits none of them', async () => {
+    const created = await permit(
+      await add({ ...container, noticePostedOn: '2026-11-20', mustStartBy: '2028-11-15' }),
+    );
+    expect(created).toMatchObject({
+      noticePostedOn: '2026-11-20',
+      startLetterSentOn: null,
+      mustStartBy: '2028-11-15',
+    });
+    const changed = await call(`/api/v1/site-permits/${created.id}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { startLetterSentOn: '2026-11-22', mustStartBy: null, version: 1 },
+    });
+    expect(changed.status).toBe(200);
+    expect(await json<Permit>(changed)).toMatchObject({
+      noticePostedOn: '2026-11-20',
+      startLetterSentOn: '2026-11-22',
+      mustStartBy: null,
+      validUntil: container.validUntil,
+      version: 2,
+    });
+    const bad = await add({ ...container, noticePostedOn: '20-11-2026' });
+    expect(bad.status).toBe(422);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE resource_type = 'site-permit'",
+    ).all<{ metadata: string }>();
+    for (const row of audit.results)
+      for (const value of ['2026-11-20', '2026-11-22', '2028-11-15'])
+        expect(row.metadata).not.toContain(value);
+  });
+});
+
+describe("the crew's view on Today", () => {
+  const today = (): string => localDateIn(new Date(), ZONE);
+  const current = (): Record<string, unknown> => ({
+    ...container,
+    validFrom: addDays(today(), -7),
+    validUntil: addDays(today(), 7),
+    noticePostedOn: addDays(today(), -30),
+    startLetterSentOn: addDays(today(), -20),
+    mustStartBy: addDays(today(), 700),
+  });
+
+  interface CrewListing {
+    date: string;
+    permits: Record<string, unknown>[];
+  }
+  async function mine(cookie: string, query = ''): Promise<Response> {
+    return call(`/api/v1/me/site-permits${query}`, { cookie });
+  }
+  async function ids(cookie: string): Promise<unknown[]> {
+    const response = await mine(cookie);
+    expect(response.status).toBe(200);
+    return (await json<CrewListing>(response)).permits.map((p) => p['id']);
+  }
+
+  it("shows the crew today's site permits, without who issued them or the office's dates", async () => {
+    const own = await permit(await add(current()));
+    const answer = await mine(employee);
+    expect(answer.status).toBe(200);
+    const listing = await json<CrewListing>(answer);
+    expect(listing.date).toBe(today());
+    expect(listing.permits).toEqual([
+      {
+        id: own.id,
+        worksiteId: SITE.harbour,
+        kind: 'container',
+        label: null,
+        reference: container.reference,
+        validFrom: addDays(today(), -7),
+        validUntil: addDays(today(), 7),
+        conditions: container.conditions,
+      },
+    ]);
+    const one = await mine(employee, `?worksiteId=${SITE.harbour}`);
+    expect(one.status).toBe(200);
+    expect((await json<CrewListing>(one)).permits).toHaveLength(1);
+    // The site's supervisor, assigned there today, reads the same view on Today.
+    expect(await ids(supervisor)).toEqual([own.id]);
+    // The crew still changes nothing and still reads no office listing.
+    expect((await list(employee, `?worksiteId=${SITE.harbour}`)).status).toBe(403);
+    const patch = await call(`/api/v1/site-permits/${own.id}`, {
+      method: 'PATCH',
+      cookie: employee,
+      body: { validUntil: addDays(today(), 30), version: 1 },
+    });
+    expect(patch.status).toBe(403);
+  });
+
+  it('leaves out ended permits, and those of an unassigned site and of another worker', async () => {
+    await permit(
+      await add({
+        ...current(),
+        validFrom: addDays(today(), -20),
+        validUntil: addDays(today(), -1),
+      }),
+    );
+    // The yard: no assignment for the demo worker.
+    const yard = await permit(await add({ ...current(), worksiteId: SITE.yard }));
+    // Another worker's site: only the roofer is assigned there.
+    const other = crypto.randomUUID();
+    const now = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO worksites (id, label, timezone, created_at, updated_at) VALUES (?, 'Other crew site (demo)', ?, ?, ?)",
+      ).bind(other, ZONE, now, now),
+      env.DB.prepare(
+        "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03', ?, 'crew', '2026-01-05', NULL, ?, ?)",
+      ).bind(crypto.randomUUID(), other, now, now),
+    ]);
+    const othersPermit = await permit(await add({ ...current(), worksiteId: other }));
+
+    expect(await ids(employee)).toEqual([]);
+    for (const site of [SITE.yard, other, UNKNOWN])
+      expect((await mine(employee, `?worksiteId=${site}`)).status).toBe(404);
+    expect((await mine(employee, '?worksiteId=not-an-id')).status).toBe(422);
+    // The office still sees them all.
+    const all = (await json<Listing>(await list(admin))).permits.map((p) => p.id);
+    expect(all).toEqual(expect.arrayContaining([yard.id, othersPermit.id]));
+  });
+
+  it('shows nothing for a site assigned from tomorrow or archived, and nothing without a worker record', async () => {
+    const yard = await permit(await add({ ...current(), worksiteId: SITE.yard }));
+    const now = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO assignments (id, worker_id, worksite_id, site_role, starts_on, ends_on, created_at, updated_at) VALUES (?, '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02', ?, 'crew', ?, NULL, ?, ?)",
+      ).bind(crypto.randomUUID(), SITE.yard, addDays(today(), 1), now, now),
+      // The demo worker's assignment at the archived depot runs on, but the site is archived.
+      env.DB.prepare(
+        "UPDATE assignments SET ends_on = NULL WHERE id = '9d6a5b8f-2c7e-4f4a-8b5d-6e7f8a9b0c04'",
+      ),
+      env.DB.prepare(
+        "INSERT INTO site_permits (id, worksite_id, kind, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'scaffold', ?, ?, ?, ?)",
+      ).bind(
+        crypto.randomUUID(),
+        SITE.archived,
+        addDays(today(), -5),
+        addDays(today(), 5),
+        now,
+        now,
+      ),
+    ]);
+    expect(await ids(employee)).toEqual([]);
+    expect((await mine(employee, `?worksiteId=${SITE.yard}`)).status).toBe(404);
+    expect((await mine(employee, `?worksiteId=${SITE.archived}`)).status).toBe(404);
+    expect(yard.id).toBeTruthy();
+
+    expect(await json<CrewListing>(await mine(admin))).toEqual({ date: today(), permits: [] });
+    expect((await call('/api/v1/me/site-permits')).status).toBe(401);
   });
 });
 

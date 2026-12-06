@@ -121,6 +121,15 @@ export class D1AbsenceRequestStore implements AbsenceRequestStore {
     );
   }
 
+  approvedHolidaysBetween(from: string, to: string): Promise<AbsenceRequest[]> {
+    return this.many(
+      `WHERE r.state = 'approved' AND r.category = 'holiday' AND r.first_date <= ? AND r.last_date >= ?
+       ORDER BY r.worker_id, r.first_date LIMIT 1000`,
+      to,
+      from,
+    );
+  }
+
   openForWorkerBetween(workerId: string, from: string, to: string): Promise<AbsenceRequest[]> {
     return this.many(
       `WHERE r.worker_id = ? AND r.state IN ('pending', 'approved')

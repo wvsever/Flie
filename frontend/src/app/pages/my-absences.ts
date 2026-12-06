@@ -23,7 +23,9 @@ import {
   type AbsenceRequest,
   type DecisionReason,
 } from '../shared/absences';
+import type { DayOff } from '../shared/calendar';
 import { afterPaint, holdFocus } from '../shared/focus';
+import { notHolidayDays, type NamedDay } from '../shared/holiday-days';
 import { localToday, shiftDays } from '../shared/today';
 import { CARD_HEAD_STYLES } from '../shared/card-styles';
 
@@ -74,6 +76,9 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
         display: flex;
         flex-wrap: wrap;
         gap: 0 1.25rem;
+      }
+      .holiday-notes p {
+        margin: 0.25rem 0;
       }
     `,
   ],
@@ -231,6 +236,19 @@ const DAY_PROBLEMS: Readonly<Record<string, MessageKey>> = {
           @if (days().length === 0) {
             <p class="small muted">{{ i18n.t('absence.tooLong') }}</p>
           }
+          @if (chosen() === 'holiday') {
+            <!-- Advice only (ADR 0024, amendment of 5 December 2026): nothing here holds the request back. -->
+            <div id="absence-holiday-notes" class="holiday-notes">
+              @if (named().length > 0) {
+                <p class="notice">{{ i18n.t('absence.namedDays', { days: namedText() }) }}</p>
+              }
+              <p class="muted small">{{ i18n.t('absence.notHolidayDays') }}</p>
+              @if (partDay()) {
+                <p class="notice">{{ i18n.t('absence.halfDays') }}</p>
+              }
+              <p class="muted small">{{ i18n.t('absence.illnessDuringHoliday') }}</p>
+            </div>
+          }
           @if (!online()) {
             <p class="notice notice-error" role="status">{{ i18n.t('absence.offline') }}</p>
           }
@@ -256,6 +274,8 @@ export class MyAbsences implements OnInit, OnDestroy {
   protected readonly today = localToday(this.company.timeZone());
 
   protected readonly requests = signal<AbsenceRequest[]>([]);
+  /** The company's days off from today to the last day a request can reach. */
+  protected readonly daysOff = signal<readonly DayOff[]>([]);
   protected readonly busy = signal(false);
   protected readonly online = signal(navigator.onLine);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
@@ -273,6 +293,25 @@ export class MyAbsences implements OnInit, OnDestroy {
       this.to(),
       this.partDay() ? { startsAt: this.startsAt(), endsAt: this.endsAt() } : null,
     ),
+  );
+  /** Public holidays and collective rest days inside a holiday asked for; never a block. */
+  protected readonly named = computed((): NamedDay[] =>
+    this.chosen() === 'holiday'
+      ? notHolidayDays(
+          this.days().map((day) => day.date),
+          this.daysOff(),
+        )
+      : [],
+  );
+  protected readonly namedText = computed(() =>
+    this.named()
+      .map((day) =>
+        this.i18n.t(`absence.namedDay.${day.kind}`, {
+          date: this.i18n.formatLocalDate(day.date),
+          name: day.name,
+        }),
+      )
+      .join('; '),
   );
   protected readonly canSend = computed(
     () =>
@@ -304,14 +343,19 @@ export class MyAbsences implements OnInit, OnDestroy {
   /** The server's list, or the one this phone saw last when offline, for reading only. */
   private async load(): Promise<void> {
     try {
-      const { requests } = await this.api.get<{ requests: AbsenceRequest[] }>(
-        '/me/absence-requests',
-      );
+      const { requests, daysOff } = await this.api.get<{
+        requests: AbsenceRequest[];
+        daysOff?: DayOff[];
+      }>('/me/absence-requests');
       this.requests.set(requests);
+      this.daysOff.set(daysOff ?? []);
       await this.cache.put('absence-requests', requests);
+      await this.cache.put('absence-days-off', daysOff ?? []);
     } catch {
       const cached = await this.cache.get<AbsenceRequest[]>('absence-requests');
       if (cached !== undefined) this.requests.set(cached);
+      const daysOff = await this.cache.get<DayOff[]>('absence-days-off');
+      if (daysOff !== undefined) this.daysOff.set(daysOff);
     }
   }
 

@@ -1,6 +1,6 @@
 # ADR 0032 — A ready-to-start check, worked out in the browser
 
-Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) and the amendment of 4 December 2026 were accepted by the owner on 5 December 2026.
+Status: accepted by the project owner on 3 December 2026 for the first slice of ticket [BC11](../belgian-construction-plan.md#ticket-bc11). Implemented locally with synthetic data the same day; see the implementation notes below. Register entry: [D-651b038f-534c-4a7f-9411-3d4cd458559d](../decisions-details.md#d-651b038f-534c-4a7f-9411-3d4cd458559d). The [amendment for a supervisor's view and a count on the Overview](#amendment-a-supervisors-view-and-a-count-on-the-overview-3-december-2026) and the amendment of 4 December 2026 were accepted by the owner on 5 December 2026, and so was the [amendment on the next action for a posted worker without a Limosa reference](#proposed-amendment-next-action-for-a-posted-worker-without-a-limosa-reference-5-december-2026), built locally the same day.
 
 ## Context
 
@@ -74,7 +74,7 @@ Status: accepted by the project owner on 5 December 2026. Built locally with syn
 
 ## Proposed amendment: next action for a posted worker without a Limosa reference (5 December 2026)
 
-Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading. Nothing is built yet, and the decision above applies until it is. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
+Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day; corrected on 5 December 2026 after an AI second reading, and the correction accepted by the owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](../decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)). Built locally with synthetic data on 5 December 2026; see the [implementation note](#implementation-note-the-limosa-next-action-5-december-2026). Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
 
 This is an AI reading of the saved texts, not legal validation. The project owner has no human legal adviser. The texts read are the Programme Act (I) of 27 December 2006, arts. 137 to 141 and 153 to 156 (`programme-act-2006-12-27`, text to 4 June 2024), its royal decree of 20 March 2007 (`limosa-royal-decree-2007-03-20`, text to 10 November 2022) and the Social Penal Code, arts. 182 and 183 (`social-penal-code-2010`). A later change to any of them is unknown.
 
@@ -84,9 +84,9 @@ This is an AI reading of the saved texts, not legal validation. The project owne
 
 - **On the item, for a worker of another employer:** *Ask for this person's Limosa receipt before the first day, and record its reference in the Dossier. If no receipt is shown before work starts, your company reports this person's identity data itself.*
 - **On the item, where the employer is the company itself (`ownCompany`):** *Your company is this person's employer. Make the Limosa declaration before the work starts, and record its reference in the Dossier.*
-- **Once under the list, for an employee:** *The employer makes the Limosa declaration. If the worker cannot show the receipt, your company reports the worker's identity data to RSZ, electronically, before work starts. This also covers workers of subcontractors further down. Your report does not replace the employer's declaration.*
-- **Once under the list, for a self-employed person:** *A self-employed person makes the declaration personally. Construction and cleaning work are risk sectors, so the same applies, with RSVZ in place of RSZ. For other work, such as design or advice, Limosa may not apply: check before relying on it.*
-- **Once under the list, on exemptions:** *A short visit may be exempt, for example an urgent repair of a machine by its supplier's technician, for at most 5 days in a calendar month: check the conditions. The 8-day exemption for installing delivered goods does not cover construction work. If you have checked that an exemption applies, set the engagement to exempt in the Dossier.*
+- **Once under the list, for an employee:** *This also covers workers of subcontractors further down* (art. 141, "rechtstreeks of via onderaanneming")*. Your report does not replace the employer's declaration.* The last sentence is an inference from arts. 139 and 141 being separate duties, not a quotation.
+- **Once under the list, for a self-employed person:** *A self-employed person, or their agent, makes the declaration* (art. 153, "deze of zijn lasthebber")*. Construction and cleaning work are risk sectors, so the same applies, with RSVZ in place of RSZ. For other work Limosa may not apply: check before relying on it.*
+- **Once under the list, on exemptions:** *The 8-day exemption for installing delivered goods does not cover construction work. Other exemptions are narrow, for example a technician of a foreign supplier doing an urgent repair on a machine that supplier delivered, staying at most 5 days in a calendar month: check the conditions, then set the engagement to exempt in the Dossier.* (Decree of 20 March 2007, art. 1, 2° and 3°.) The wording, the `ownCompany` item and these notes were accepted by the owner on 5 December 2026 ([D-f7c4af95-289d-4999-aaf3-792c8f543e82](../decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82)).
 
 Flie never writes *not required*, and never writes that a declaration exists, was accepted or is in order.
 
@@ -122,7 +122,17 @@ A self-employed person has no joint committee, so the test is whether the activi
 
 **Not read, so still unknown.** The four joint-committee decrees and the cleaning decree named above; the official RSZ and RSVZ instructions on how the company makes its own report and what the receipt looks like; any change to the decree after 10 November 2022 or to the Act after 4 June 2024. The wording above names no screen, form or document number of the official service for that reason.
 
-**New in this correction, for the owner to confirm.** The separate wording where the company itself is the employer, and the three notes shown once under the list. The owner accepted the earlier, shorter wording.
+**New in this correction, for the owner to confirm.** The separate wording where the company itself is the employer, and the three notes shown once under the list. The owner accepted the earlier, shorter wording, and accepted this correction on 5 December 2026.
+
+## Implementation note: the Limosa next action (5 December 2026)
+
+Built as the amendment above says, in the browser only: no endpoint, field, table or migration. Where the build adds detail:
+
+- **Two items where two documents are missing.** A posted worker with neither a current Limosa reference nor a current A1 certificate now gives two open questions, one per document, where the first slice gave one naming both; the Overview's count of open questions grows by one for such a worker. The Limosa item has its own code (`limosa-missing`) and wording; the A1 item keeps *ask your adviser whether one applies*. An A1 certificate never clears the Limosa question, and a current Limosa reference, or the status *exempt according to the adviser*, ends it as before.
+- **Which wording.** The item uses the wording for the company as employer when the engagement's employer is the company itself (`ownCompany`, already returned by `GET /ready-check`), and the wording for a worker of another employer otherwise.
+- **The notes, once under the list, under *About Limosa*.** Only when the list holds a Limosa item. The notes on subcontractors further down and on the self-employed are shown when at least one such item concerns another employer's worker; the note on exemptions whenever there is one. Administrators and supervisors read the same notes; workers read nothing of the check.
+- **Bundle.** The words and rules load with the Plan, Obligations and Today pages, never with the first download; the first download stays at 298.95 kB.
+- **The demo.** The demo data did not change: from Tuesday to Thursday the roofer posted to Belgium by a subcontractor, with an A1 certificate and no Limosa reference, shows the new next action and the notes.
 
 ## Update, 5 December 2026 (second reading): the joint-committee decrees
 

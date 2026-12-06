@@ -8,12 +8,17 @@ import { isLocalDate, localDateIn, type LocalDate } from '../domain/dates';
 import {
   SOURCE_TITLE_RANGE,
   ZONE_NAME_MAX,
+  isRegion,
   readCheckedOn,
   readCriteria,
+  readDayPassReference,
+  readDayPassesPerYear,
   readExceptionReason,
   readSourceUrl,
+  readWithdrawalReason,
   ruleInForce,
   type LowEmissionZone,
+  type Region,
   type ZoneRule,
 } from '../domain/low-emission-zones';
 import { hasPermission } from '../domain/roles';
@@ -34,6 +39,24 @@ export interface ZoneException {
   readonly recordedAt: string;
 }
 
+/**
+ * A day pass the company bought from the authority for one vehicle, zone and day (ADR 0035
+ * amendment of 5 December 2026). Flie buys nothing and does not confirm that it is valid. An
+ * administrator withdraws a pass recorded by mistake; a withdrawn pass no longer counts and no
+ * longer clears a plan warning (ADR 0035 implementation note of 5 December 2026).
+ */
+export interface DayPass {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly zoneId: string;
+  readonly date: LocalDate;
+  readonly reference: string | null;
+  readonly recordedBy: string;
+  readonly recordedAt: string;
+  readonly withdrawnAt: string | null;
+  readonly withdrawalReason: string | null;
+}
+
 export interface SiteZone {
   readonly worksiteId: string;
   readonly zoneId: string;
@@ -47,7 +70,7 @@ export interface ZoneStore {
   /** False when the version no longer matches. */
   updateZone(
     id: string,
-    patch: { readonly name?: string; readonly state?: LowEmissionZone['state'] },
+    patch: ZonePatch,
     version: number,
     actorId: string,
     now: string,
@@ -72,6 +95,22 @@ export interface ZoneStore {
   getException(id: string): Promise<ZoneException | null>;
   /** Inserts the exception and its audit event, unless its id exists. */
   addException(exception: ZoneException): Promise<'added' | 'duplicate-id'>;
+  /** Passes dated in [from, to] that are not withdrawn. */
+  listDayPasses(from: LocalDate, to: LocalDate, limit: number): Promise<DayPass[]>;
+  getDayPass(id: string): Promise<DayPass | null>;
+  /**
+   * Inserts the pass and its audit event, unless its id exists or the vehicle already has a pass
+   * not withdrawn for that zone and day.
+   */
+  addDayPass(pass: DayPass): Promise<'added' | 'duplicate-id' | 'duplicate-day'>;
+  /** Marks the pass withdrawn with its audit event; false when it was already withdrawn. */
+  withdrawDayPass(pass: DayPass, actorId: string): Promise<boolean>;
+}
+
+export interface ZonePatch {
+  readonly name?: string;
+  readonly state?: LowEmissionZone['state'];
+  readonly region?: Region | null;
 }
 
 export interface ZoneDeps {
@@ -90,6 +129,9 @@ export interface ZoneView extends LowEmissionZone {
 /** The longest period one list of kept exceptions may cover. */
 export const EXCEPTIONS_MAX_DAYS = 366;
 export const EXCEPTIONS_MAX = 2_000;
+/** Two calendar years at most, so a week across New Year needs one read. */
+export const DAY_PASSES_MAX_DAYS = 731;
+export const DAY_PASSES_MAX = 5_000;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
@@ -112,8 +154,31 @@ const ruleView = (rule: ZoneRule): Omit<ZoneRule, 'recordedBy'> => ({
   sourceUrl: rule.sourceUrl,
   sourceCheckedOn: rule.sourceCheckedOn,
   criteria: rule.criteria,
+  dayPassesPerYear: rule.dayPassesPerYear,
   recordedAt: rule.recordedAt,
 });
+
+/** What a reader sees of a day pass: who recorded it stays in the audit trail. */
+const dayPassView = (pass: DayPass): Omit<DayPass, 'recordedBy'> => ({
+  id: pass.id,
+  vehicleId: pass.vehicleId,
+  zoneId: pass.zoneId,
+  date: pass.date,
+  reference: pass.reference,
+  recordedAt: pass.recordedAt,
+  withdrawnAt: pass.withdrawnAt,
+  withdrawalReason: pass.withdrawalReason,
+});
+
+/** The optional region of a zone: absent leaves it, null clears it. */
+function readRegion(
+  body: Body,
+): { readonly value: Region | null | undefined } | { readonly problem: true } {
+  const value = body['region'];
+  if (value === undefined) return { value: undefined };
+  if (value === null) return { value: null };
+  return isRegion(value) ? { value } : { problem: true };
+}
 
 /** What a reader sees of a kept plan: who recorded it stays in the audit trail. */
 const exceptionView = (exception: ZoneException): Omit<ZoneException, 'recordedBy'> => ({
@@ -156,14 +221,26 @@ export async function createZone(
 ): Promise<Result<LowEmissionZone>> {
   const allowed = admin(actor);
   if (!allowed.ok) return allowed;
-  const name = readText(asBody(raw)['name'], ZONE_NAME_MAX);
+  const body = asBody(raw);
+  const name = readText(body['name'], ZONE_NAME_MAX);
   if (name === null) return invalid('name', 'length');
-  const zone: LowEmissionZone = { id: deps.random.uuid(), name, state: 'active', version: 1 };
+  const region = readRegion(body);
+  if (!('value' in region)) return invalid('region', 'unknown-value');
+  const zone: LowEmissionZone = {
+    id: deps.random.uuid(),
+    name,
+    state: 'active',
+    region: region.value ?? null,
+    version: 1,
+  };
   await deps.zones.createZone(zone, allowed.value.userId, nowIso(deps));
   return ok(zone);
 }
 
-/** Renames, archives or restores a zone; archived only once no active site lies in it. */
+/**
+ * Renames a zone, records its region, archives or restores it; archived only once no active site
+ * lies in it.
+ */
 export async function updateZone(
   deps: ZoneDeps,
   actor: Actor | null,
@@ -176,7 +253,10 @@ export async function updateZone(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isSafeInteger(version))
     return invalid('version', 'required');
-  const patch: { name?: string; state?: LowEmissionZone['state'] } = {};
+  const patch: { -readonly [K in keyof ZonePatch]: ZonePatch[K] } = {};
+  const region = readRegion(body);
+  if (!('value' in region)) return invalid('region', 'unknown-value');
+  if (region.value !== undefined) patch.region = region.value;
   if (body['name'] !== undefined) {
     const name = readText(body['name'], ZONE_NAME_MAX);
     if (name === null) return invalid('name', 'length');
@@ -221,6 +301,8 @@ export async function addRule(
     const problem = criteria as { field: string; reason: string };
     return invalid(problem.field, problem.reason);
   }
+  const passes = readDayPassesPerYear(body['dayPassesPerYear']);
+  if (passes === null) return invalid('dayPassesPerYear', 'range');
   const zone = await deps.zones.getZone(zoneId);
   if (zone === null) return fail({ kind: 'not-found' });
   if (zone.state !== 'active') return fail({ kind: 'conflict', reason: 'zone-archived' });
@@ -232,6 +314,7 @@ export async function addRule(
     sourceUrl: url,
     sourceCheckedOn: checkedOn,
     criteria,
+    dayPassesPerYear: passes.value,
     recordedBy: allowed.value.userId,
     recordedAt: nowIso(deps),
   };
@@ -347,4 +430,129 @@ export async function keepPlan(
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   }
   return ok({ exception: exceptionView(exception), replayed: false });
+}
+
+/** Day passes dated in [from, to], at most two calendar years, for the yearly count. */
+export async function listDayPasses(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  from: string | null,
+  to: string | null,
+): Promise<Result<Omit<DayPass, 'recordedBy'>[]>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  if (!isLocalDate(from)) return invalid('from', 'date');
+  if (!isLocalDate(to)) return invalid('to', 'date');
+  if (to < from) return invalid('to', 'before-from');
+  if (to > addDays(from, DAY_PASSES_MAX_DAYS - 1)) return invalid('to', 'too-long');
+  const list = await deps.zones.listDayPasses(from, to, DAY_PASSES_MAX + 1);
+  if (list.length > DAY_PASSES_MAX) return fail({ kind: 'conflict', reason: 'too-many' });
+  return ok(list.map(dayPassView));
+}
+
+const samePass = (a: DayPass, b: DayPass): boolean =>
+  a.vehicleId === b.vehicleId &&
+  a.zoneId === b.zoneId &&
+  a.date === b.date &&
+  a.reference === b.reference;
+
+/**
+ * Records a day pass the company bought for a vehicle, zone and day, with an optional
+ * reference. It is never refused for a limit: the number per year is the office's reading, and
+ * the browser only shows the count against it. One pass per vehicle, zone and day.
+ */
+export async function recordDayPass(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<{ readonly dayPass: Omit<DayPass, 'recordedBy'>; readonly replayed: boolean }>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  for (const field of ['id', 'vehicleId', 'zoneId'] as const) {
+    const value = body[field];
+    if (typeof value !== 'string' || !UUID.test(value)) return invalid(field, 'uuid');
+  }
+  if (!isLocalDate(body['date'])) return invalid('date', 'date');
+  const reference = readDayPassReference(body['reference']);
+  if (reference === null) return invalid('reference', 'length');
+  const pass: DayPass = {
+    id: body['id'] as string,
+    vehicleId: body['vehicleId'] as string,
+    zoneId: body['zoneId'] as string,
+    date: body['date'],
+    reference: reference.value,
+    recordedBy: allowed.value.userId,
+    recordedAt: nowIso(deps),
+    withdrawnAt: null,
+    withdrawalReason: null,
+  };
+  const existing = await deps.zones.getDayPass(pass.id);
+  if (existing !== null) {
+    if (!samePass(existing, pass)) return fail({ kind: 'conflict', reason: 'mutation-reused' });
+    // A replay after the pass was withdrawn does not bring it back.
+    return existing.withdrawnAt === null
+      ? ok({ dayPass: dayPassView(existing), replayed: true })
+      : fail({ kind: 'conflict', reason: 'withdrawn' });
+  }
+
+  const [vehicleExists, zone] = await Promise.all([
+    deps.zones.vehicleExists(pass.vehicleId),
+    deps.zones.getZone(pass.zoneId),
+  ]);
+  if (!vehicleExists) return invalid('vehicleId', 'unknown');
+  if (zone === null) return invalid('zoneId', 'unknown');
+  if (zone.state !== 'active') return fail({ kind: 'conflict', reason: 'zone-archived' });
+
+  const added = await deps.zones.addDayPass(pass);
+  if (added === 'duplicate-day') return fail({ kind: 'conflict', reason: 'day-pass-exists' });
+  if (added === 'duplicate-id') {
+    // Two identical requests at once: the other one stored it.
+    const stored = await deps.zones.getDayPass(pass.id);
+    return stored !== null && samePass(stored, pass)
+      ? ok({ dayPass: dayPassView(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  }
+  return ok({ dayPass: dayPassView(pass), replayed: false });
+}
+
+/**
+ * Withdraws a day pass recorded by mistake, with an optional reason (ADR 0035 implementation note
+ * of 5 December 2026). The pass stays for the audit trail but no longer counts in the year's
+ * count and no longer clears a plan warning, and the same vehicle, zone and day can have a new
+ * pass. The same request again returns the stored pass; another reason after the withdrawal is
+ * refused as `withdrawn`.
+ */
+export async function withdrawDayPass(
+  deps: ZoneDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<Result<Omit<DayPass, 'recordedBy'>>> {
+  const allowed = admin(actor);
+  if (!allowed.ok) return allowed;
+  const current = UUID.test(id) ? await deps.zones.getDayPass(id) : null;
+  if (current === null) return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  if (body['withdrawn'] !== true) return invalid('withdrawn', 'only-true');
+  const reason = readWithdrawalReason(body['reason']);
+  if (reason === null) return invalid('reason', 'length');
+
+  const replay = (stored: DayPass): Result<Omit<DayPass, 'recordedBy'>> =>
+    stored.withdrawalReason === reason.value
+      ? ok(dayPassView(stored))
+      : fail({ kind: 'conflict', reason: 'withdrawn' });
+  if (current.withdrawnAt !== null) return replay(current);
+
+  const withdrawn: DayPass = {
+    ...current,
+    withdrawnAt: nowIso(deps),
+    withdrawalReason: reason.value,
+  };
+  if (!(await deps.zones.withdrawDayPass(withdrawn, allowed.value.userId))) {
+    // Two requests at once: the other one withdrew it.
+    const stored = await deps.zones.getDayPass(id);
+    return stored === null ? fail({ kind: 'not-found' }) : replay(stored);
+  }
+  return ok(dayPassView(withdrawn));
 }

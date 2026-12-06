@@ -798,10 +798,10 @@ export const pagesNl: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.agreement.hint':
-    'Niet aangetoond dat ze bindend zijn: er is geen koninklijk besluit gevonden dat de cao van 2 juli 2026 algemeen verbindend verklaart. Voeg ze toe als je bedrijf de cao toepast.',
+    'Een cao gesloten in paritair comité 124 bindt de werkgevers van PC 124 vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (wet van 5 december 1968, art. 25 en 26). De datum van bekendmaking van de cao van 2 juli 2026 is niet vastgelegd, en er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
   'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
   'calendar.restDays.agreement.source':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; niet aangetoond dat ze bindend is',
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bindend 15 dagen na de bekendmaking in het Staatsblad, datum niet vastgelegd',
   'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
   'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
   'replacement.jointCommittee':
@@ -914,7 +914,7 @@ export const pagesNl: PageMessages = {
   'settings.receiptYears': 'Besliste onkostenbonnen bewaren',
   'settings.receiptHint':
     'Geteld vanaf het jaar van de beslissing, tot 31 december: met zeven jaar blijft een bonnetje dat in 2026 beslist is bewaard tot 31 december 2033. Bonnetjes die op een beslissing wachten, worden nooit verwijderd. Foto’s hebben hun eigen termijn onder Fotoruimte.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Belgische fiscale en boekhoudkundige teksten bewaren facturen, contracten, leverings- en betalingsstukken en andere verantwoordingsstukken zeven jaar, geteld tot het einde van een jaar: een stuk van 2026 tot minstens 31 december 2033. Stukken over een eigen gebouw waarop je btw hebt afgetrokken, worden vijftien of vijfentwintig jaar bewaard, geteld vanaf het jaar na het stuk of vanaf het jaar waarin het gebouw in gebruik werd genomen. Flie weet niet welke van zijn gegevens zulke stukken zijn. Vraag het je boekhouder en bewaar die stukken in je eigen boekhouding voor Flie ze verwijdert. Dit is een lezing van de teksten, geen juridisch advies.',
   'settings.receiptReference':
     'Flie bewaart een werkkopie van een bonnetje. Het is niet je factuurarchief: bewaar het papier of het origineel zoals voorheen bij je boekhouding. Valt je boekjaar niet samen met het kalenderjaar, kies dan acht jaar. Bonnetjes voor een eigen gebouw moeten soms vijftien of vijfentwintig jaar bewaard worden; geef die aan je boekhouder voor Flie ze verwijdert.',
@@ -1080,6 +1080,16 @@ export const pagesNl: PageMessages = {
   'absence.reason.worker-asked': 'Op vraag van de werknemer',
   'absence.reason.entered-in-error': 'Per vergissing ingevoerd',
   'absence.reason.other': 'Andere reden',
+  'absence.notHolidayDays':
+    'Feestdagen, de dagen die ze vervangen, de rustdagen van de sector, zondagen en je gewone inactiviteitsdagen binnen de periode tellen niet als vakantiedagen. Flie telt geen vakantiedagen; dat doen het bedrijf en zijn sociaal secretariaat.',
+  'absence.namedDays':
+    'In de bedrijfskalender binnen deze periode, niet geteld als vakantiedagen: {days}.',
+  'absence.namedDay.public-holiday': '{date}: {name} (feestdag)',
+  'absence.namedDay.rest-day': '{date}: {name} (collectieve rustdag)',
+  'absence.halfDays':
+    'Vakantie wordt in hele dagen genomen, behalve een halve dag samen met een halve gewone inactiviteitsdag of een halve dag aanvullende vakantie, en drie dagen van de vierde week die je in halve dagen mag vragen, wat het bedrijf mag weigeren als het de werking stoort (koninklijk besluit van 30 maart 1967, art. 64, 6°). De tekst kent alleen halve dagen. Flie kan niet zien of een van deze uitzonderingen voor deze aanvraag geldt.',
+  'absence.illnessDuringHoliday':
+    'Een ziektedag tijdens een vakantie is geen vakantiedag. Meld het meteen aan het kantoor en bezorg een medisch attest, met het adres waar je verblijft als je niet thuis bent, zoals het arbeidsreglement van het bedrijf beschrijft. Flie registreert niets over ziekte.',
   'absenceReview.title': 'Verlofaanvragen',
   'absenceReview.pending': 'Wachten op antwoord',
   'absenceReview.none': 'Er wachten geen aanvragen.',
@@ -1105,6 +1115,18 @@ export const pagesNl: PageMessages = {
     'Goedgekeurd. De dagen staan in de planning en de overlappende shifts zijn verwijderd; publiceer de planning zodat de werknemers het zien.',
   'absenceReview.refused': 'Geweigerd.',
   'absenceReview.cancelledDone': 'Goedkeuring geannuleerd. De dagen zijn uit de planning.',
+  'absenceReview.namedDays': 'In de bedrijfskalender, niet geteld als vakantiedagen: {days}.',
+  'absenceReview.rowTitle': 'Aaneengesloten vakantie, {year}',
+  'absenceReview.noWeek':
+    'Flie ziet geen goedgekeurde vakantie van 7 kalenderdagen na elkaar in {year} voor: {names}.',
+  'absenceReview.noSummer':
+    'Flie ziet geen goedgekeurde vakantie van 14 kalenderdagen na elkaar tussen 1 mei en 31 oktober {year} voor: {names}.',
+  'absenceReview.rowAll':
+    'Flie ziet een goedgekeurde vakantie van 7 kalenderdagen na elkaar in {year}, en een van 14 tussen 1 mei en 31 oktober, voor iedereen in de planning.',
+  'absenceReview.rowHint':
+    'Een ononderbroken vakantie van een week is gewaarborgd, en tussen 1 mei en 31 oktober een van twee weken, of drie voor een werknemer die op het einde van vorig jaar jonger was dan 18, behalve op andersluidend verzoek van de werknemer (koninklijk besluit van 30 maart 1967, art. 64). Flie registreert geen geboortedatum en noemt dus beide lengtes. Een week als 7 kalenderdagen tellen is een keuze van Flie, niet van het besluit: zaterdagen, zondagen en vrije dagen van het bedrijf tussen vakantiedagen onderbreken de reeks niet, het bouwverlof telt als vakantie en delen van dagen tellen niet. Vakantie die buiten Flie is afgesproken, een eigen wens van de werknemer en een werknemer met minder dagen zien er hier hetzelfde uit. Een AI-lezing van de teksten, geen juridisch advies.',
+  'absenceReview.yearEnd':
+    'De vakantie van het jaar wordt genomen tegen 31 december. Dagen die niet genomen zijn door ziekte, een ongeval, moederschapsrust of een andere oorzaak uit art. 64, 1°/1 kunnen binnen 24 maanden na het einde van het vakantiejaar worden genomen.',
   'error.overlapping-request': 'Je hebt al verlof aangevraagd dat met deze dagen overlapt.',
   'error.from-request':
     'Deze afwezigheid komt uit een goedgekeurde aanvraag. Annuleer de aanvraag.',
@@ -1239,6 +1261,10 @@ export const pagesNl: PageMessages = {
   'payroll.download': 'Loonbestand downloaden',
   'payroll.downloadHint':
     'Eén regel per persoon, dag en soort uren, in exacte uren en minuten, met de versie van de koppeling op elke regel.',
+  'payroll.daysOffHint':
+    'Een dag van een goedgekeurde vakantie die de bedrijfskalender als feestdag aanduidt, krijgt een feestdaglijn, en een collectieve rustdag krijgt een rustdaglijn voor een werknemer die als arbeider van een PC 124-werkgever is aangeduid, met dezelfde minuten; de kolom day_off noemt de dag. Een dag bouwverlof blijft een vakantielijn. De minuten zijn de aangevraagde tijd, geen getelde vakantiedagen.',
+  'payroll.restDaysKept':
+    'Collectieve rustdagen in de goedgekeurde vakantie van een werknemer die niet als arbeider van een PC 124-werkgever is aangeduid, blijven vakantielijnen, genoemd in de kolom day_off, zodat je sociaal secretariaat kan beslissen: {days}.',
   'payroll.monthTitle': 'Hele maand',
   'payroll.monthField': 'Maand',
   'payroll.monthDownload': 'Het bestand voor de maand downloaden',
@@ -1324,6 +1350,8 @@ export const pagesNl: PageMessages = {
   'agency.refused.withdrawn': 'Deze lijn is ingetrokken.',
   'agency.refused.own-company': 'Je eigen bedrijf kan geen uitzendkantoor zijn.',
   'payroll.kind.worked': 'Gewerkte uren',
+  'payroll.kind.public-holiday': 'Feestdag in een vakantie',
+  'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -1690,6 +1718,68 @@ export const pagesNl: PageMessages = {
   'planZones.why.not-covered': 'de regel van {zone} zegt niets over deze brandstof en categorie',
   'planZones.error.stale': 'De regel van de zone is gewijzigd. Bekijk de waarschuwing opnieuw.',
   'planZones.error.reason': 'Geef een reden van 3 tot 500 tekens.',
+  'emissions.classShort': 'klasse {n1Class}',
+  'emissions.registeredShort': 'eerste inschrijving {date}',
+  'emissions.n1Class': 'Gewichtsklasse (bestelwagen)',
+  'emissions.n1ClassOption': 'Klasse {n1Class}',
+  'emissions.firstRegistered': 'Eerste inschrijving',
+  'emissions.estimateHint':
+    'Zonder euronorm schat de Planning-pagina er een uit de datum van eerste inschrijving. Een schatting kan waarschuwen, maar telt nooit als toegelaten.',
+  'region.flanders': 'Vlaanderen',
+  'region.brussels': 'Brussel',
+  'region.wallonia': 'Wallonië',
+  'zones.region': 'Gewest waarvan de zone de regels volgt',
+  'zones.regionUnknown': 'Niet ingevuld',
+  'zones.noRegion':
+    'Gewest niet ingevuld: er wordt geen euronorm geschat waar de tabellen van de gewesten verschillen.',
+  'zones.regionIs': 'Gewest: {region}',
+  'zones.regionSaved': 'Gewest opgeslagen.',
+  'zones.classes': 'klasse {classes}',
+  'zones.n1Classes': 'Gewichtsklassen van bestelwagens',
+  'zones.passesPerYear': 'Dagpassen per voertuig en kalenderjaar: {count}',
+  'zones.passesUnknown': 'Dagpassen per voertuig en jaar: niet ingevuld',
+  'zones.dayPasses': 'Dagpassen per voertuig en kalenderjaar (optioneel)',
+  'zones.dayPassesHint':
+    'Zoals u het in de bron leest. Laat leeg als de bron geen aantal geeft: Flie toont de grens dan als onbekend.',
+  'zones.error.passes': 'Geef een aantal dagpassen van 0 tot 366, of laat het leeg.',
+  'planZones.estimate': 'geschat {euro} uit de datum van eerste inschrijving ({table})',
+  'planZones.estimate.allRegions': 'de tabellen van de drie gewesten komen overeen',
+  'planZones.estimate.flanders': 'Vlaamse tabel',
+  'planZones.estimate.brussels': 'Brusselse tabel',
+  'planZones.estimate.wallonia': 'Waalse tabel',
+  'planZones.readCertificate':
+    'Dit steunt op een schatting. Lees de euronorm van het inschrijvingsbewijs en vul ze in.',
+  'planZones.passes':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count} van de {limit} in de bron.',
+  'planZones.passesReached':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count}. De {limit} uit de bron zijn bereikt.',
+  'planZones.passesUnknown':
+    'Dagpassen ingevuld in {zone} dit kalenderjaar: {count}. Het toegelaten aantal is niet ingevuld.',
+  'planZones.recordDayPass': 'Dagpas invullen',
+  'planZones.dayPassHint':
+    'Vul een pas in nadat u hem bij de overheid kocht. Flie koopt niets en controleert niet of de pas geldig is. De telling omvat alleen de passen die hier zijn ingevuld.',
+  'planZones.dayPassReference': 'Referentie (optioneel)',
+  'planZones.dayPassSave': 'Dagpas opslaan',
+  'planZones.dayPass': 'Dagpas ingevuld.',
+  'planZones.dayPassRef': 'Dagpas ingevuld: {reference}',
+  'planZones.dayPassDone': 'Dagpas ingevuld.',
+  'planZones.why.n1-class':
+    'de regel van {zone} deelt bestelwagens op per gewichtsklasse en de klasse van het voertuig is niet ingevuld',
+  'planZones.why.no-estimate':
+    'de euronorm is niet ingevuld en kan voor {zone} niet geschat worden uit de datum van eerste inschrijving; lees ze van het inschrijvingsbewijs',
+  'planZones.why.estimated':
+    '{estimate} zou toegang geven, maar een schatting telt nooit; lees de euronorm van het inschrijvingsbewijs',
+  'planZones.error.dayPassExists':
+    'Voor dit voertuig, deze zone en deze dag is al een dagpas ingevuld.',
+  'planZones.error.reference': 'Houd de referentie op hoogstens 100 tekens.',
+  'planZones.withdraw': 'Dagpas intrekken',
+  'planZones.withdrawHint':
+    'Trek een dagpas in die per vergissing is ingevuld. Hij telt dit jaar niet meer mee en de waarschuwing verschijnt opnieuw. Flie bewaart hem in de auditgeschiedenis.',
+  'planZones.withdrawReason': 'Reden (optioneel)',
+  'planZones.withdrawSave': 'Intrekken',
+  'planZones.withdrawDone': 'Dagpas ingetrokken.',
+  'planZones.error.withdrawn': 'Deze dagpas is al ingetrokken.',
+  'planZones.error.withdrawReason': 'Houd de reden op hoogstens 200 tekens.',
   'crewMessages.title': 'Berichten voor de ploeg',
   'crewMessages.waiting': '{count} te bevestigen',
   'crewMessages.offline': 'Geen verbinding: dit zijn de berichten van je vorige bezoek.',
@@ -2039,6 +2129,18 @@ export const pagesNl: PageMessages = {
     'hoe deze persoon tewerkgesteld is, is niet ingevuld. Vul het in het dossier in.',
   'ready.code.posted-without':
     'gedetacheerd naar België, zonder geldige {kinds} ingevuld. Vraag je adviseur of die nodig is, en vul de referentie in het dossier in.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Vraag vóór de eerste dag het Limosa-ontvangstbewijs van deze persoon, en vul de referentie in het dossier in. Wordt er vóór de start van het werk geen ontvangstbewijs voorgelegd, dan meldt je bedrijf zelf de identiteitsgegevens van deze persoon.',
+  'ready.code.limosa-own':
+    'gedetacheerd naar België, zonder geldige Limosa-melding ingevuld. Je bedrijf is de werkgever van deze persoon. Doe de Limosa-melding vóór het werk begint, en vul de referentie in het dossier in.',
+  'ready.limosa.notes': 'Over Limosa:',
+  'ready.limosa.employee':
+    'Voor een werknemer geldt dit ook voor werknemers van onderaannemers verder in de keten. Jouw melding vervangt de melding van de werkgever niet.',
+  'ready.limosa.selfEmployed':
+    'Een zelfstandige, of zijn lasthebber, doet de melding. Bouw- en schoonmaakwerk zijn risicosectoren, dus hetzelfde geldt, met het RSVZ in plaats van de RSZ. Voor ander werk is Limosa misschien niet van toepassing: controleer het voor je erop rekent.',
+  'ready.limosa.exemptions':
+    'De vrijstelling van 8 dagen voor het installeren van geleverde goederen geldt niet voor bouwwerk. Andere vrijstellingen zijn beperkt, bijvoorbeeld een technicus van een buitenlandse leverancier die een dringende herstelling doet aan een machine die die leverancier leverde, met een verblijf van hoogstens 5 dagen per kalendermaand: controleer de voorwaarden, en zet de tewerkstelling dan op vrijgesteld in het dossier.',
   'ready.code.qualification-ended':
     'de kwalificatie {label} liep af op {date}. Vul de nieuwe in, of vraag het na bij de werknemer.',
   'ready.code.safety-missing':
@@ -2106,6 +2208,31 @@ export const pagesNl: PageMessages = {
     'Hoeveel dagen voor de laatste dag van een vergunning het Overzicht het kantoor eraan herinnert.',
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
+  // De opvolgdata van het kantoor en de weergave voor de ploeg op Vandaag (ADR 0036-wijziging, 5 december 2026).
+  'sitePermits.officeDates': 'Data voor je eigen opvolging (optioneel)',
+  'sitePermits.officeDatesHint':
+    'Nuttig voor een omgevings- of stedenbouwkundige vergunning, ingevuld als andere vergunning. De uitleg hieronder is een AI-lezing van de gewestelijke teksten, geen juridisch advies. Flie rekent geen termijn uit deze data, zegt nooit dat een vergunning gebruikt mag worden, en een lege datum geeft geen waarschuwing.',
+  'sitePermits.noticePostedOn': 'Aanplakking op',
+  'sitePermits.noticePostedHint':
+    'Brussel en Wallonië: op de werf vóór de start van de werken en tijdens de hele duur ervan. Vlaanderen: binnen tien dagen na ontvangst van de beslissing, gedurende dertig dagen, en de datum wordt in het omgevingsloket ingevoerd; de vergunning mag normaal pas gebruikt worden als binnen vijfendertig dagen na de eerste dag van de aanplakking geen schorsend beroep is gemeld. Bewaar een gedateerde foto van de affiche.',
+  'sitePermits.startLetterSentOn': 'Startbrief verstuurd op',
+  'sitePermits.startLetterHint':
+    'Brussel: minstens acht dagen vóór de start, per aangetekende brief. Wallonië: vijftien dagen vóór de start. Vlaanderen: niet gevonden in de gelezen teksten.',
+  'sitePermits.mustStartBy': 'Starten uiterlijk op',
+  'sitePermits.mustStartHint':
+    'Vlaanderen: de vergunning vervalt als de werken niet starten binnen twee jaar na de definitieve vergunning. Brussel: zonder duidelijke start binnen drie jaar. Wallonië: als de werken niet binnen vijf jaar af zijn. Vul de dag zelf in.',
+  'sitePermits.noticePostedShown': 'aanplakking op {date}',
+  'sitePermits.startLetterShown': 'startbrief verstuurd op {date}',
+  'sitePermits.mustStartShown': 'starten uiterlijk op {date}',
+  'sitePermits.editDates': 'Opvolgdata',
+  'sitePermits.editDatesOne': 'Opvolgdata van “{name}”',
+  'sitePermits.saveDates': 'Data opslaan',
+  'sitePermits.datesSaved': 'Data opgeslagen.',
+  'crewPermits.title': 'Vergunningen voor deze werf',
+  'crewPermits.notThePermit':
+    'Overgenomen door het kantoor zodat je de voorwaarden kent. Dit scherm is niet de vergunning, het dossier of een gewaarmerkt afschrift; vraag de vergunning zelf aan het kantoor.',
+  'crewPermits.note':
+    'Voor een stedenbouwkundige vergunning: in Brussel en Wallonië moeten de vergunning en het hele dossier, of een gewaarmerkt afschrift, op de plaats van de werken liggen. Een Brusselse vergunning voor werken op de openbare weg wordt op verzoek getoond met haar wijzigingen, bijzondere voorwaarden en bericht van opstarting. Voor Vlaanderen is zo’n plicht niet gevonden in de gelezen teksten; de voorwaarden van de vergunning of andere regels kunnen het toch vragen.',
   'ready.code.permit-ended':
     'de vergunning “{name}” die voor deze werf is ingevuld, liep af op {date} en er is geen latere ingevuld. Verleng de vergunning op de werfpagina, of verplaats de shift.',
   // Expense receipts by photo (BC14, ADR 0037).

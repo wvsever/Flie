@@ -1,4 +1,5 @@
 import { devices, expect, test, type Page } from '@playwright/test';
+import { FIRST_SCREEN_TIMEOUT_MS } from './support';
 
 /**
  * Every person and promise the demo guide (docs/demo-guide.md) names, checked in the Dutch
@@ -9,9 +10,10 @@ import { devices, expect, test, type Page } from '@playwright/test';
 async function signInAs(page: Page, name: string): Promise<void> {
   await page.goto('/sign-in');
   await page.getByRole('button', { name: new RegExp(name) }).click();
+  // The first signed-in screen of a fresh browser context: see FIRST_SCREEN_TIMEOUT_MS.
   await expect(
     page.getByRole('heading', { name: `Hallo, ${name.split(' ')[0] ?? name}` }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: FIRST_SCREEN_TIMEOUT_MS });
 }
 
 function card(page: Page, text: string): ReturnType<Page['getByRole']> {
@@ -180,6 +182,12 @@ test('Lien Martin reads the safety note in French, and Polish falls back to the 
   await messages.getByLabel('Berichten tonen in').selectOption('pl');
   await expect(note).toContainText('Niet vertaald in het Pools');
   await expect(note.getByRole('button', { name: 'Ik heb dit gelezen' })).toBeEnabled();
+  // Her site's permits on Today (ADR 0036 amendment): the parking ban, never who issued it.
+  const permits = page.getByRole('region', { name: 'Vergunningen voor deze werf' });
+  await expect(permits).toContainText('Parkeerverbod');
+  await expect(permits).toContainText('Borden 48 uur vooraf plaatsen');
+  await expect(permits).toContainText('Dit scherm is niet de vergunning');
+  await expect(permits).not.toContainText('Wegbeheerder');
 });
 
 test('Jan Renard sees who confirmed his safety note at Basisschool Leuven', async ({ page }) => {
@@ -384,10 +392,13 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(section).toContainText('Klaar:');
   // From Tuesday to Thursday the posted roofer, with no Limosa recorded, is a question.
   const checked = weekday(day ?? 0);
-  if (checked >= 2 && checked <= 4)
-    await expect(
-      section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' }),
-    ).toContainText('Niet beslist');
+  if (checked >= 2 && checked <= 4) {
+    const roofer = section.getByRole('listitem').filter({ hasText: 'gedetacheerd naar België' });
+    await expect(roofer).toContainText('Niet beslist');
+    // ADR 0032 amendment of 5 December 2026: ask for the receipt, and the notes once below.
+    await expect(roofer).toContainText('Limosa-ontvangstbewijs');
+    await expect(section).toContainText('geldt niet voor bouwwerk');
+  }
 });
 
 test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)', async ({
@@ -475,6 +486,14 @@ test('Kevin Vermeulen sees a permit ending before planned work, and Tom Wouters 
     'Container op de openbare weg',
   );
   await expect(tom.getByRole('button', { name: /verlengen/ })).toHaveCount(0);
+  // Gent's planning permit, with the office's dates on the site page and the note on Today.
+  await tom.goto('/sites');
+  await tom.getByRole('link', { name: 'Appartementen Gent' }).click();
+  await expect(tom.getByRole('region', { name: 'Vergunningen' })).toContainText('aanplakking op');
+  await tom.goto('/');
+  const today = tom.getByRole('region', { name: 'Vergunningen voor deze werf' });
+  await expect(today).toContainText('Omgevingsvergunning (demo)');
+  await expect(today).toContainText('Voor een stedenbouwkundige vergunning');
   await tom.close();
 });
 

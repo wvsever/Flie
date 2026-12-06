@@ -2,14 +2,25 @@ import { expect, test } from './fixtures';
 import { collectProblems, expectNoAxeViolations, signInAs } from './support';
 
 // BC21, ADR 0035: an administrator records a low-emission zone and its rule from a (synthetic)
-// published source, puts a site in it, plans an old van there and keeps the plan with a reason.
+// published source, puts a site in it, plans an old van there on two days, keeps the plan with a
+// reason on one and records a day pass on the other, withdraws that pass as a mistake and records
+// it again. The van has no Euro standard recorded, so
+// the warning rests on one estimated from its first registration date (amendment of
+// 5 December 2026).
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
 /** A day well ahead, different per browser project, clear of the other plan tests' days. */
 function plannedDay(project: string): string {
-  const offset = project === 'mobile-chromium' ? 9 : 10;
+  const offset = project === 'mobile-chromium' ? 9 : 12;
   return new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Another day of the same Monday-to-Sunday week. */
+function sameWeek(day: string): string {
+  const date = new Date(`${day}T12:00:00Z`);
+  const step = date.getUTCDay() === 0 ? -1 : 1;
+  return new Date(date.getTime() + step * 86_400_000).toISOString().slice(0, 10);
 }
 
 /** Whole weeks from this Monday to the Monday of the day, as the Plan page counts them. */
@@ -22,13 +33,15 @@ function weeksAhead(day: string): number {
   return Math.round((monday(day) - monday(today)) / (7 * 86_400_000));
 }
 
-test('an old van planned for a site in a zone warns, and the plan is kept with a reason', async ({
+test('an old van planned for a site in a zone warns; one day is kept with a reason, one has a day pass', async ({
   page,
 }, testInfo) => {
   const run = String(Date.now()).slice(-6);
   const zone = `Exampletown ${run} (synthetic)`;
   const van = `Old van ${run} (demo)`;
   const day = plannedDay(testInfo.project.name);
+  const other = sameWeek(day);
+  const [first, second] = [day, other].sort() as [string, string];
 
   await signInAs(page, /Alex Admin/);
   await page.goto('/vehicles');
@@ -39,6 +52,7 @@ test('an old van planned for a site in a zone warns, and the plan is kept with a
   // The zone and its rule, as the company read them in the city's (synthetic) notice.
   const zones = page.getByRole('region', { name: 'Low-emission zones' });
   await zones.getByLabel('Zone, for example the city').fill(zone);
+  await zones.getByLabel('Region whose rules the zone follows').selectOption({ label: 'Flanders' });
   await zones.getByRole('button', { name: 'Add zone' }).click();
   await expect(zones.getByRole('status')).toContainText('Zone added.');
   const block = zones.getByRole('group', { name: zone });
@@ -48,10 +62,13 @@ test('an old van planned for a site in a zone warns, and the plan is kept with a
   await block
     .getByLabel('Web address of the source (https)')
     .fill('https://exampletown.example.invalid/lez');
+  await block.getByLabel('Day passes per vehicle and calendar year (optional)').fill('12');
   // The first criterion starts as diesel cars and vans from Euro 6.
   await block.getByRole('button', { name: 'Save version' }).click();
   await expect(zones.getByRole('status')).toContainText('Rule version saved.');
   await expect(block).toContainText('Diesel — Car (M1), Van (N1): from Euro 6');
+  await expect(block).toContainText('Day passes per vehicle and calendar year: 12');
+  await expect(block).toContainText('Region: Flanders');
 
   // An old diesel van, given to Robin from the planned day.
   await page.getByLabel('Name', { exact: true }).fill(van);
@@ -62,11 +79,13 @@ test('an old van planned for a site in a zone warns, and the plan is kept with a
   await row.getByText('Emissions: not recorded').click();
   await row.getByLabel('Fuel').selectOption({ label: 'Diesel' });
   await row.getByLabel('Category').selectOption({ label: 'Van (N1)' });
-  await row.getByLabel('Euro standard').selectOption({ label: 'Euro 4' });
+  // No Euro standard: the papers give a heavy van's class and its first registration.
+  await row.getByLabel('Weight class (van)').selectOption({ label: 'Class III' });
+  await row.getByLabel('First registration').fill('2013-05-12');
   await row.getByRole('button', { name: `Save the emissions of ${van}` }).click();
   await expect(row.getByRole('status')).toContainText('Emissions saved.');
   await row.getByLabel(`Assign ${van} to`).selectOption({ label: 'Robin Worker (demo)' });
-  await row.getByLabel('From').fill(day);
+  await row.getByLabel('From').fill(first);
   await row.getByRole('button', { name: 'Assign', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Vehicle assigned.' })).toBeVisible();
   await expectNoAxeViolations(page);
@@ -78,23 +97,31 @@ test('an old van planned for a site in a zone warns, and the plan is kept with a
   await siteZone.getByRole('button', { name: 'Save zone' }).click();
   await expect(siteZone.getByRole('status')).toContainText('Zone saved.');
 
-  // Planning Robin there that day warns; the planner keeps the plan with a reason.
+  // Planning Robin there on two days warns; one is kept with a reason, one gets a day pass.
   await page.goto('/plan');
   const form = page.getByRole('region', { name: 'Add to the plan' });
-  await form.getByLabel('Worker').selectOption({ label: 'Robin Worker (demo)' });
-  await form.getByLabel('Site').selectOption({ label: 'Harbour Lane 12 (demo)' });
-  await form.getByLabel('Date').fill(day);
-  await form.getByLabel('From').fill('12:00');
-  await form.getByLabel('Until').fill('13:00');
-  await form.getByRole('button', { name: 'Add' }).click();
-  await expect(page.getByRole('status')).toContainText('Shift added.');
-  for (let week = 0; week < weeksAhead(day); week += 1)
+  for (const date of [first, second]) {
+    await form.getByLabel('Worker').selectOption({ label: 'Robin Worker (demo)' });
+    await form.getByLabel('Site').selectOption({ label: 'Harbour Lane 12 (demo)' });
+    await form.getByLabel('Date').fill(date);
+    await form.getByLabel('From').fill('12:00');
+    await form.getByLabel('Until').fill('13:00');
+    await form.getByRole('button', { name: 'Add' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Shift added.' })).toBeVisible();
+  }
+  for (let week = 0; week < weeksAhead(first); week += 1)
     await page.getByRole('button', { name: /Next/ }).click();
 
   const card = page.getByRole('region', { name: 'Low-emission zones this week' });
-  const warning = card.getByRole('listitem').filter({ hasText: van });
+  const warnings = card.getByRole('listitem').filter({ hasText: van });
+  await expect(warnings).toHaveCount(2);
+  const warning = warnings.nth(0);
+  const passed = warnings.nth(1);
   await expect(warning).toContainText(`${van} may not enter ${zone} at Harbour Lane 12 (demo)`);
-  await expect(warning).toContainText('asks for Euro 6 or cleaner; this vehicle is Euro 4.');
+  await expect(warning).toContainText(
+    'asks for Euro 6 or cleaner; this vehicle is estimated Euro 5 from its first registration date (Flemish table).',
+  );
+  await expect(warning).toContainText('Read the Euro standard from the registration certificate');
   await expect(warning.getByRole('link', { name: 'Choose another vehicle' })).toBeVisible();
   await expectNoAxeViolations(page);
   await warning.getByRole('button', { name: 'Keep with a reason' }).click();
@@ -104,6 +131,31 @@ test('an old van planned for a site in a zone warns, and the plan is kept with a
   await warning.getByRole('button', { name: 'Keep the plan' }).click();
   await expect(card.getByRole('status')).toContainText('Plan kept with your reason.');
   await expect(warning).toContainText('Kept: Day permit DP-0001 (synthetic)');
+
+  await passed.getByRole('button', { name: 'Record a day pass' }).click();
+  await passed.getByLabel('Reference (optional)').fill('DP-0002 (synthetic)');
+  await passed.getByRole('button', { name: 'Record the day pass' }).click();
+  await expect(card.getByRole('status')).toContainText('Day pass recorded.');
+  await expect(passed).toContainText('Day pass recorded: DP-0002 (synthetic)');
+  await expect(passed).toContainText('this calendar year: 1 of the 12 in the source.');
+  await expectNoAxeViolations(page);
+
+  // The pass was recorded by mistake: it is withdrawn, stops counting and the warning is back;
+  // the same van, zone and day can then have a new pass (ADR 0035 note of 5 December 2026).
+  await passed.getByRole('button', { name: 'Withdraw the day pass' }).click();
+  await passed.getByLabel('Reason (optional)').fill('Typed for the wrong van (synthetic)');
+  await expectNoAxeViolations(page);
+  await passed.getByRole('button', { name: 'Withdraw', exact: true }).click();
+  await expect(card.getByRole('status')).toContainText('Day pass withdrawn.');
+  await expect(passed).not.toContainText('Day pass recorded');
+  await expect(passed).toContainText('this calendar year: 0 of the 12 in the source.');
+  await expect(passed.getByRole('button', { name: 'Record a day pass' })).toBeVisible();
+  await passed.getByRole('button', { name: 'Record a day pass' }).click();
+  await passed.getByLabel('Reference (optional)').fill('DP-0003 (synthetic)');
+  await passed.getByRole('button', { name: 'Record the day pass' }).click();
+  await expect(card.getByRole('status')).toContainText('Day pass recorded.');
+  await expect(passed).toContainText('Day pass recorded: DP-0003 (synthetic)');
+  await expect(passed).toContainText('this calendar year: 1 of the 12 in the source.');
   await expectNoAxeViolations(page);
 
   // Clean up for the other browser project: the site leaves the zone.

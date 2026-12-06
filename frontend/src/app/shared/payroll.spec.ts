@@ -85,10 +85,10 @@ describe('the payroll file of the reference crew week', () => {
     const csv = payrollCsv(week.week, REFERENCE_MAPPING, buildPayrollFile(week).lines);
     const lines = csv.trimEnd().split('\r\n');
     expect(lines[0]).toBe(
-      '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name"',
+      '"week_start","worker_id","worker_name","date","kind","code","minutes","hours","whole_day","mapping_version","format_name","day_off"',
     );
     expect(lines[1]).toBe(
-      `"2026-06-01","00000000-0000-4000-8000-00000000000b","'=HYPERLINK(""x"")","2026-06-01","worked","EX-100","456","7:36","no","3","Example payroll CSV"`,
+      `"2026-06-01","00000000-0000-4000-8000-00000000000b","'=HYPERLINK(""x"")","2026-06-01","worked","EX-100","456","7:36","no","3","Example payroll CSV",""`,
     );
     expect(lines).toHaveLength(1 + 5 + 1);
     expect(csv.endsWith('\r\n')).toBe(true);
@@ -143,7 +143,7 @@ describe('a mismatch', () => {
     expect(reconcile(file.lines, referenceRows()).matches).toBe(true);
     const csv = payrollCsv(REFERENCE_WEEK.week, null, file.lines);
     // The version and format columns are empty, like the codes.
-    expect(csv.split('\r\n')[1]).toMatch(/,"no","",""$|,"yes","",""$/);
+    expect(csv.split('\r\n')[1]).toMatch(/,"no","","",""$|,"yes","","",""$/);
   });
 
   it('detects a line added, changed or lost against the reference file', () => {
@@ -358,6 +358,7 @@ describe('the payroll file of a whole month', () => {
       notReady: [],
       withoutCode: [],
       lines: 0,
+      restDaysKept: [],
     });
     const unmapped: PayrollWeek = { ...REFERENCE_WEEK, mapping: null };
     const month = monthPayrollFile('2026-06', [unmapped]);
@@ -526,6 +527,7 @@ describe('the payroll file of a pay period (ADR 0023, amendment of 5 December 20
       notReady: ['2026-06-15'],
       withoutCode: [],
       lines: 0,
+      restDaysKept: [],
     });
     const unmapped: PayrollWeek = { ...referenceWeekAt('2026-06-08'), mapping: null };
     const file = periodPayrollFile(first, [REFERENCE_WEEK, unmapped]);
@@ -535,5 +537,120 @@ describe('the payroll file of a pay period (ADR 0023, amendment of 5 December 20
       buildPayrollFile(REFERENCE_WEEK).lines.length + buildPayrollFile(unmapped).lines.length,
     );
     expect(file.csv).toContain('"2026-06-08","00000000-0000-4000-8000-00000000000a"');
+  });
+});
+
+describe('days that are not holiday days (ADR 0024, amendment of 5 December 2026)', () => {
+  // Ana Example has a whole day of approved holiday on Thursday 4 June 2026.
+  const ana = workerAt(0);
+  const dayOff = (kind: 'public-holiday' | 'rest-day' | 'building-holiday', name: string) => ({
+    id: `00000000-0000-4000-8000-0000000000${kind === 'public-holiday' ? 'e1' : 'e2'}`,
+    kind,
+    name,
+    startsOn: '2026-06-04',
+    endsOn: '2026-06-04',
+  });
+  const weekWith = (
+    daysOff: PayrollWeek['daysOff'],
+    pc124BlueCollar = false,
+    mapping = REFERENCE_MAPPING,
+  ): PayrollWeek => ({
+    ...REFERENCE_WEEK,
+    mapping,
+    workers: [{ ...ana, pc124BlueCollar }],
+    daysOff,
+  });
+  const leaveLine = (week: PayrollWeek) =>
+    buildPayrollFile(week).lines.find((line) => line.date === '2026-06-04');
+
+  it('exports a public holiday inside a holiday as a public-holiday line with the same minutes', () => {
+    const week = weekWith([dayOff('public-holiday', 'Example Day')]);
+    const file = buildPayrollFile(week);
+    expect(leaveLine(week)).toMatchObject({
+      kind: 'public-holiday',
+      code: '',
+      minutes: 1440,
+      wholeDay: true,
+      dayOff: { kind: 'public-holiday', name: 'Example Day' },
+    });
+    // The minutes move from holiday to the new kind, so the file still reconciles to the minute.
+    expect(reconcile(file.lines, expectedTotals(week)).matches).toBe(true);
+    expect(expectedTotals(week).filter((total) => total.kind !== 'worked')).toEqual([
+      { workerId: ana.workerId, kind: 'public-holiday', minutes: 1440 },
+    ]);
+    // A kind without a code keeps its line with an empty code and never holds the file back.
+    expect(file.missing).toEqual([{ kind: 'public-holiday', minutes: 1440, workers: 1 }]);
+    const csv = payrollCsv(week.week, REFERENCE_MAPPING, file.lines);
+    expect(csv).toContain(
+      '"public-holiday","","1440","24:00","yes","3","Example payroll CSV","public-holiday: Example Day"',
+    );
+    expect(file.restDaysKept).toEqual([]);
+  });
+
+  it('gives a rest day a rest-day line only for a worker marked as PC 124 blue-collar, and names it otherwise', () => {
+    const coded = {
+      ...REFERENCE_MAPPING,
+      codes: { ...REFERENCE_MAPPING.codes, 'rest-day': 'EX-700' },
+    };
+    const marked = weekWith([dayOff('rest-day', 'Example rest day')], true, coded);
+    expect(leaveLine(marked)).toMatchObject({ kind: 'rest-day', code: 'EX-700', minutes: 1440 });
+    expect(buildPayrollFile(marked).restDaysKept).toEqual([]);
+    expect(reconcile(buildPayrollFile(marked).lines, expectedTotals(marked)).matches).toBe(true);
+
+    const notMarked = weekWith([dayOff('rest-day', 'Example rest day')], false, coded);
+    expect(leaveLine(notMarked)).toMatchObject({
+      kind: 'holiday',
+      code: 'EX-200',
+      dayOff: { kind: 'rest-day', name: 'Example rest day' },
+    });
+    expect(buildPayrollFile(notMarked).restDaysKept).toEqual([
+      { workerName: 'Ana Example', date: '2026-06-04', name: 'Example rest day' },
+    ]);
+    expect(reconcile(buildPayrollFile(notMarked).lines, expectedTotals(notMarked)).matches).toBe(
+      true,
+    );
+  });
+
+  it('keeps a building-holiday day a holiday line, puts a public holiday before a rest day, and leaves other kinds as they are', () => {
+    expect(leaveLine(weekWith([dayOff('building-holiday', 'Example closure')]))).toMatchObject({
+      kind: 'holiday',
+      dayOff: null,
+    });
+    expect(
+      leaveLine(
+        weekWith(
+          [dayOff('rest-day', 'Example rest day'), dayOff('public-holiday', 'Example Day')],
+          true,
+        ),
+      ),
+    ).toMatchObject({ kind: 'public-holiday' });
+    // A training afternoon on a public holiday is not holiday: its kind does not change.
+    const week: PayrollWeek = {
+      ...REFERENCE_WEEK,
+      workers: [workerAt(1)],
+      daysOff: [
+        {
+          ...dayOff('public-holiday', 'Example Day'),
+          startsOn: '2026-06-05',
+          endsOn: '2026-06-05',
+        },
+      ],
+    };
+    expect(buildPayrollFile(week).lines.find((line) => line.kind === 'training')).toMatchObject({
+      date: '2026-06-05',
+      dayOff: null,
+    });
+    // An answer from before the calendar was sent reads as no days off.
+    expect(leaveLine({ ...REFERENCE_WEEK, workers: [ana] })).toMatchObject({ kind: 'holiday' });
+  });
+
+  it('names the kept rest days of a period only when they fall inside it', () => {
+    const week = weekWith([dayOff('rest-day', 'Example rest day')]);
+    expect(
+      periodPayrollFile({ from: '2026-06-01', to: '2026-06-03' }, [week]).restDaysKept,
+    ).toEqual([]);
+    expect(
+      periodPayrollFile({ from: '2026-06-04', to: '2026-06-07' }, [week]).restDaysKept,
+    ).toEqual([{ workerName: 'Ana Example', date: '2026-06-04', name: 'Example rest day' }]);
   });
 });

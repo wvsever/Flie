@@ -419,6 +419,103 @@ describe('approval and the plan', () => {
   });
 });
 
+// ADR 0024, amendment "days that are not holiday days": advice only. The server sends the company
+// days off and the year's approved holidays for the notes, and never refuses a request for them.
+describe('days that are not holiday days', () => {
+  const addDaysOff = (entries: Record<string, unknown>[]) =>
+    call('/api/v1/calendar/entries', { method: 'POST', cookie: admin, body: { entries } });
+  const dayOff = (kind: string, name: string, startsOn: string, endsOn = startsOn) => ({
+    id: crypto.randomUUID(),
+    kind,
+    name,
+    startsOn,
+    endsOn,
+    origin: 'Synthetic calendar (test)',
+  });
+
+  it('sends every worker the company days off a request can reach, without their origin, and accepts a holiday over them', async () => {
+    expect(
+      (
+        await addDaysOff([
+          dayOff('public-holiday', 'Example holiday', inDays(10)),
+          dayOff('rest-day', 'Far ahead', inDays(425)),
+          dayOff('rest-day', 'Too far ahead', inDays(440)),
+          dayOff('rest-day', 'Yesterday', inDays(-1)),
+        ])
+      ).status,
+    ).toBe(201);
+    // A holiday over a public holiday is a normal request: nothing is refused, and it replays.
+    const body = holiday({
+      days: [{ date: inDays(9) }, { date: inDays(10) }, { date: inDays(11) }],
+    });
+    expect((await ask(robin, body)).status).toBe(201);
+    const again = await ask(robin, body);
+    expect(again.status).toBe(200);
+    expect((await json<{ replayed: boolean }>(again)).replayed).toBe(true);
+
+    for (const cookie of [robin, sam, admin]) {
+      const mine = await json<{ requests: Request[]; daysOff: Record<string, unknown>[] }>(
+        await call('/api/v1/me/absence-requests', { cookie }),
+      );
+      expect(mine.daysOff.map((d) => d['name'])).toEqual(['Example holiday', 'Far ahead']);
+      expect(mine.daysOff.every((d) => !('origin' in d))).toBe(true);
+    }
+    // Sam sees his own requests only, none of Robin's, beside the same calendar.
+    const samsOwn = await json<{ requests: Request[] }>(
+      await call('/api/v1/me/absence-requests', { cookie: sam }),
+    );
+    expect(samsOwn.requests).toEqual([]);
+    expect((await call(`/api/v1/absence-requests/${body.id}`, { cookie: sam })).status).toBe(404);
+  });
+
+  it("gives administrators the year's approved holidays of everyone, and nobody else", async () => {
+    const year = Number(today().slice(0, 4));
+    const approve = async (request: Request): Promise<void> => {
+      expect((await act(admin, request, { action: 'approve' })).status).toBe(200);
+    };
+    const robins = await created(robin, holiday({ days: [{ date: inDays(3) }] }));
+    const sams = await created(sam, holiday({ days: [{ date: inDays(4) }] }));
+    const training = await created(
+      robin,
+      holiday({ category: 'training', days: [{ date: inDays(5) }] }),
+    );
+    await created(robin, holiday({ days: [{ date: inDays(6) }] }));
+    await approve(robins);
+    await approve(sams);
+    await approve(training);
+    // An approved holiday earlier in the year, written directly as the past cannot be asked for.
+    const past = crypto.randomUUID();
+    await env.DB.prepare(
+      `INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state,
+         requested_by, created_at, updated_at)
+       VALUES (?, ?, 'holiday', ?, ?, 1440, 'approved', ?, '2026-01-01T08:00:00.000Z', '2026-01-01T08:00:00.000Z')`,
+    )
+      .bind(past, ROBIN, `${String(year)}-01-02`, `${String(year)}-01-02`, DEMO.employee)
+      .run();
+    await env.DB.prepare(
+      "INSERT INTO absence_request_days (request_id, day_date, starts_at, ends_at, minutes) VALUES (?, ?, '00:00', '24:00', 1440)",
+    )
+      .bind(past, `${String(year)}-01-02`)
+      .run();
+
+    const open = await json<{ requests: Request[]; holidayYear: number; holidays: Request[] }>(
+      await call('/api/v1/absence-requests', { cookie: admin }),
+    );
+    expect(open.holidayYear).toBe(year);
+    const inYear = [robins, sams].filter((r) => r.firstDate.startsWith(String(year)));
+    expect(open.holidays.map((r) => r.id).sort()).toEqual(
+      [past, ...inYear.map((r) => r.id)].sort(),
+    );
+    expect(open.holidays.every((r) => r.category === 'holiday' && r.state === 'approved')).toBe(
+      true,
+    );
+    // The past request is not in the list of open requests, only among the year's holidays.
+    expect(open.requests.map((r) => r.id)).not.toContain(past);
+    for (const cookie of [robin, sam])
+      expect((await call('/api/v1/absence-requests', { cookie })).status).toBe(403);
+  });
+});
+
 describe('privacy and retention', () => {
   it('exports a worker’s requests with their days and decisions', async () => {
     const request = await created(robin);

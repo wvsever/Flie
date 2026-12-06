@@ -29,6 +29,17 @@ export const EURO_STANDARDS = [
 export type EuroStandard = (typeof EURO_STANDARDS)[number];
 
 export const ZONE_ACCESS = ['allowed', 'banned', 'minimum'] as const;
+
+/**
+ * The N1 weight classes by reference mass (Regulation (EC) No 715/2007, annex I): I up to
+ * 1,305 kg, II up to 1,760 kg, III above. The class the administrator types is the one that counts.
+ */
+export const N1_CLASSES = ['i', 'ii', 'iii'] as const;
+export type N1Class = (typeof N1_CLASSES)[number];
+
+/** The region whose instrument a zone follows; it names the table an estimate is read from. */
+export const REGIONS = ['flanders', 'brussels', 'wallonia'] as const;
+export type Region = (typeof REGIONS)[number];
 export type ZoneAccess = (typeof ZONE_ACCESS)[number];
 
 export const ZONE_NAME_MAX = 80;
@@ -36,6 +47,13 @@ export const SOURCE_TITLE_RANGE = [3, 200] as const;
 export const SOURCE_URL_MAX = 500;
 export const MAX_CRITERIA = 40;
 export const EXCEPTION_REASON_RANGE = [3, 500] as const;
+/** Day passes per vehicle and calendar year, as the office read the number in the source. */
+export const DAY_PASSES_MAX = 366;
+export const DAY_PASS_REFERENCE_MAX = 100;
+/** The longest reason a day pass is withdrawn for; the reason is optional. */
+export const DAY_PASS_WITHDRAWAL_REASON_MAX = 200;
+/** No vehicle on the road was first registered before this day. */
+export const FIRST_REGISTRATION_MIN = '1900-01-01';
 
 /** What one criterion of a rule version says about a fuel in some vehicle categories. */
 export interface ZoneCriterion {
@@ -44,6 +62,11 @@ export interface ZoneCriterion {
   readonly access: ZoneAccess;
   /** Set only, and always, when the access is 'minimum'. */
   readonly minimumEuro: EuroStandard | null;
+  /**
+   * Only for a criterion on vans (N1) alone: the weight classes it covers. Absent, it covers
+   * every class, so versions recorded before classes existed read as they did.
+   */
+  readonly n1Classes?: readonly N1Class[];
 }
 
 export interface ZoneRule {
@@ -54,6 +77,8 @@ export interface ZoneRule {
   readonly sourceUrl: string;
   readonly sourceCheckedOn: LocalDate;
   readonly criteria: readonly ZoneCriterion[];
+  /** Day passes per vehicle and calendar year as the office read it; null when not recorded. */
+  readonly dayPassesPerYear: number | null;
   readonly recordedBy: string;
   readonly recordedAt: string;
 }
@@ -62,6 +87,8 @@ export interface LowEmissionZone {
   readonly id: string;
   readonly name: string;
   readonly state: 'active' | 'archived';
+  /** Null when not recorded. */
+  readonly region: Region | null;
   readonly version: number;
 }
 
@@ -70,6 +97,8 @@ export interface EmissionFacts {
   readonly fuel: Fuel | null;
   readonly category: VehicleCategory | null;
   readonly euroStandard: EuroStandard | null;
+  readonly n1Class: N1Class | null;
+  readonly firstRegisteredOn: LocalDate | null;
 }
 
 const isOneOf =
@@ -80,6 +109,8 @@ const isOneOf =
 export const isFuel = isOneOf(FUELS);
 export const isVehicleCategory = isOneOf(VEHICLE_CATEGORIES);
 export const isEuroStandard = isOneOf(EURO_STANDARDS);
+export const isN1Class = isOneOf(N1_CLASSES);
+export const isRegion = isOneOf(REGIONS);
 const isZoneAccess = isOneOf(ZONE_ACCESS);
 
 export type FieldProblem = { readonly field: string; readonly reason: string };
@@ -110,8 +141,8 @@ export function readSourceUrl(value: unknown): string | null {
 
 /**
  * The criteria of a rule version: one to forty, each a fuel with one or more categories and an
- * access, a minimum Euro standard exactly when the access is 'minimum', and no fuel and
- * category covered twice.
+ * access, a minimum Euro standard exactly when the access is 'minimum', weight classes only on a
+ * criterion for vans (N1) alone, and no fuel, category and class covered twice.
  */
 export function readCriteria(value: unknown): readonly ZoneCriterion[] | FieldProblem {
   if (!Array.isArray(value) || value.length === 0 || value.length > MAX_CRITERIA)
@@ -134,16 +165,35 @@ export function readCriteria(value: unknown): readonly ZoneCriterion[] | FieldPr
     if (item['access'] === 'minimum' ? !isEuroStandard(minimum) : minimum !== null)
       return { field: 'criteria.minimumEuro', reason: 'minimum-with-access' };
     const unique = [...new Set(categories as VehicleCategory[])];
+    const rawClasses = item['n1Classes'] ?? null;
+    let classes: readonly N1Class[] | null = null;
+    if (rawClasses !== null) {
+      if (
+        !Array.isArray(rawClasses) ||
+        rawClasses.length === 0 ||
+        !(rawClasses as unknown[]).every(isN1Class)
+      )
+        return { field: 'criteria.n1Classes', reason: 'unknown-value' };
+      if (unique.length !== 1 || unique[0] !== 'n1')
+        return { field: 'criteria.n1Classes', reason: 'only-for-n1' };
+      const chosen = new Set(rawClasses as N1Class[]);
+      classes = N1_CLASSES.filter((value) => chosen.has(value));
+    }
     for (const category of unique) {
-      const key = `${item['fuel']}/${category}`;
-      if (covered.has(key)) return { field: 'criteria', reason: 'overlapping-criteria' };
-      covered.add(key);
+      const parts = category === 'n1' ? (classes ?? N1_CLASSES) : [''];
+      for (const part of parts) {
+        const key = `${item['fuel']}/${category}/${part}`;
+        if (covered.has(key)) return { field: 'criteria', reason: 'overlapping-criteria' };
+        covered.add(key);
+      }
     }
     criteria.push({
       fuel: item['fuel'],
       categories: VEHICLE_CATEGORIES.filter((category) => unique.includes(category)),
       access: item['access'],
       minimumEuro: item['access'] === 'minimum' ? (minimum as EuroStandard) : null,
+      // Every class is the same as none named: stored without, as before classes existed.
+      ...(classes === null || classes.length === N1_CLASSES.length ? {} : { n1Classes: classes }),
     });
   }
   return criteria;
@@ -180,4 +230,45 @@ export function readExceptionReason(value: unknown): string | null {
   return text.length < EXCEPTION_REASON_RANGE[0] || text.length > EXCEPTION_REASON_RANGE[1]
     ? null
     : text;
+}
+
+/** The number of day passes per vehicle and year: absent or null for not recorded, else 0 to 366. */
+export function readDayPassesPerYear(value: unknown): { readonly value: number | null } | null {
+  if (value === undefined || value === null) return { value: null };
+  return typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    value >= 0 &&
+    value <= DAY_PASSES_MAX
+    ? { value }
+    : null;
+}
+
+/** An optional reference of a day pass: trimmed, 1 to 100 characters, or null when empty. */
+export function readDayPassReference(value: unknown): { readonly value: string | null } | null {
+  if (value === undefined || value === null) return { value: null };
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (text === '') return { value: null };
+  return text.length > DAY_PASS_REFERENCE_MAX ? null : { value: text };
+}
+
+/** An optional reason a day pass is withdrawn: trimmed, 1 to 200 characters, or null when empty. */
+export function readWithdrawalReason(value: unknown): { readonly value: string | null } | null {
+  if (value === undefined || value === null) return { value: null };
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (text === '') return { value: null };
+  return text.length > DAY_PASS_WITHDRAWAL_REASON_MAX ? null : { value: text };
+}
+
+/** A first registration date: absent leaves it, null clears it; a day from 1900 to today. */
+export function readFirstRegistration(
+  value: unknown,
+  today: LocalDate,
+): { readonly value: LocalDate | null | undefined } | FieldProblem {
+  if (value === undefined) return { value: undefined };
+  if (value === null) return { value: null };
+  if (!isLocalDate(value) || value < FIRST_REGISTRATION_MIN)
+    return { field: 'firstRegisteredOn', reason: 'date' };
+  return value > today ? { field: 'firstRegisteredOn', reason: 'in-the-future' } : { value };
 }

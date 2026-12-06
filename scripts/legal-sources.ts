@@ -1555,7 +1555,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-foreign-workers-amendment-2024-04-26',
     title:
-      'Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 to 79/3) (Codex Vlaanderen open data)',
+      'Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1039762/VolledigDocument',
     how: 'fetch',
     ext: 'json',
@@ -1641,6 +1641,264 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     ext: 'json',
     sha256: 'd12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec',
+  },
+  {
+    id: 'pc124-bad-weather-stamps-cao-2019',
+    title:
+      'PC 124 CAO of 14 February 2019 (151099/CO/124) on loyalty stamps and bad-weather stamps paid by the Constructiv subsistence fund',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',
+  },
+  {
+    id: 'constructiv-statutes-cao-2016',
+    title:
+      'PC 124 CAO of 30 June 2016 (134501/CO/124) amending and coordinating the statutes of the subsistence fund for construction workers, Constructiv',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-009904.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550',
+  },
+  {
+    id: 'constructiv-statutes-cao-2026',
+    title:
+      'PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004232.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'bb5e345144c29d9e91dff244d6359dbf521fb60509804e83b610eac8a62df801',
+  },
+  {
+    id: 'pc124-working-day-limits-cao-1997-gazette',
+    title:
+      'Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=nl&numac_search=2002012029&pd_search=2002-03-29&lg_txt=N&caller=list&page=1',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'c2fecccf6ecfccc6b6cf09d8421c8b20869d0bb4eaf1e07cac10b67d2abd5822',
+  },
+  {
+    id: 'pipelines-act-1965',
+    title:
+      'Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1965/04/12/1965041214/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8',
+  },
+  {
+    id: 'flemish-foreign-workers-amendment-2025-10-24',
+    title:
+      'Flemish government decree of 24 October 2025 amending the agency work code of conduct and the decree of 7 December 2018 on foreign workers (replaces art. 79/2, adds art. 79/3) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041514/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '2680b201fc38c557b782b0f07c9905f3160642af2bbc6f427b464cbceaaab85b',
+  },
+  {
+    id: 'public-road-code-royal-decree-2024',
+    title: 'Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/06/03/2024005817/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce',
+  },
+  {
+    id: 'brussels-public-road-code-2024',
+    title:
+      'Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/08/29/2024009236/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7',
+  },
+  {
+    id: 'walloon-worksite-signalling-decree-2020',
+    title:
+      'Walloon government decree of 16 December 2020 on signalling worksites, containers and obstacles on the public road, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/12/16/2021040366/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71',
+  },
+  {
+    id: 'presence-registration-act-2013-12-08',
+    title:
+      'Act of 8 December 2013 amending art. 30bis of the Act of 27 June 1969 and inserting the presence registration (arts. 31bis to 31octies) in the Act of 4 August 1996',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/12/08/2013012282/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '16af5bc9785fe0429514606a3279cb95a7756fb80593e658bc7a3ede55a54c8e',
+  },
+  {
+    id: 'accident-royal-decree-2024-04-24',
+    title:
+      'Royal decree of 24 April 2024 amending various provisions on accidents at work and occupational diseases',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/04/24/2024202239/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0',
+  },
+  {
+    id: 'chamber-doc-53-3053-001',
+    title:
+      'Chamber of Representatives, DOC 53 3053/001 of 8 October 2013, bill and explanatory memorandum of the Act of 8 December 2013',
+    url: 'https://www.dekamer.be/FLWB/PDF/53/3053/53K3053001.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'd3e12bf0341223e30710c4262b63bce20a8db03a716bf1ff5e23d00a18fe2718',
+  },
+  {
+    id: 'electrical-installations-royal-decree-2019',
+    title:
+      'Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/09/08/2019014633/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71',
+  },
+  {
+    id: 'fire-safety-royal-decree-1994',
+    title:
+      'Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/07/07/1995000380/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf',
+  },
+  {
+    id: 'construction-liability-insurance-act-2019',
+    title:
+      'Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2019/05/09/2019013002/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'd91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829',
+  },
+  {
+    id: 'brussels-waste-ordinance-2012',
+    title: 'Brussels ordinance of 14 June 2012 on waste, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2012/06/14/2012031319/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78',
+  },
+  {
+    id: 'brussels-brudalex-2016',
+    title:
+      'Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/12/01/2016031801/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
+  },
+  {
+    id: 'walloon-soil-decree-2018',
+    title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6',
+  },
+  {
+    id: 'walloon-soil-traceability-decree-2018',
+    title:
+      'Walloon government decree of 5 July 2018 on the management and traceability of excavated soil (Walterre), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2018/07/05/2018014221/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf',
+  },
+  {
+    id: 'walloon-peb-decree-2013',
+    title:
+      'Walloon decree of 28 November 2013 on the energy performance of buildings (PEB), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2013/11/28/2013207272/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8',
+  },
+  {
+    id: 'walloon-heritage-code-2023',
+    title:
+      'Walloon Heritage Code (CoPat) of 28 September 2023, decretal part, consolidated; replaces the code of 26 April 2018',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&lg_txt=n&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829nl',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6',
+  },
+  {
+    id: 'tachograph-royal-decree-2016',
+    title:
+      'Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2016/10/17/2016014165/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425',
+  },
+  {
+    id: 'dangerous-goods-royal-decree-2009',
+    title:
+      'Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/06/28/2009014168/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab',
+  },
+  {
+    id: 'electrical-installations-book-1-v05-2024',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)',
+    url: 'https://volta-org.be/media/lizdradw/arei-bijlage-boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2025.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f',
+  },
+  {
+    id: 'electrical-installations-amendment-royal-decree-2025',
+    title:
+      'Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/10/06/2025007676/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670',
+  },
+  {
+    id: 'synergrid-g6-02-gas-non-conformity-2005',
+    title:
+      'Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)',
+    url: 'https://www.synergrid.be/images/downloads/g6-02-nl-procedure-niet-conformiteit-gasinstallatie-eindafnemer-v200504.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca',
+  },
+  {
+    id: 'electrical-installations-book-1-v07-2026',
+    title:
+      'AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Publications/files/AREI-Bijlage-Boek-1-installaties-op-laagspanning-en-op-zeer-lage-spanning-2026.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-low-pressure-2019',
+    title:
+      'Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2019-12/fluvius-aansluitgids-gas-hoog-vermogen-aansluiting-lagedruk-buitenopstelling-1.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '240aa24b47c09e164047be18ac6a7c1c55b307d4ac298f58f8a41317514ec8e4',
+  },
+  {
+    id: 'fluvius-gas-connection-guide-medium-pressure-2021',
+    title:
+      'Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2021-01/aansluitgids-gas-hoog-en-zeer-hoog-vermogen-aansluiting-middendruk-buitenopstelling.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
   },
 ];
 

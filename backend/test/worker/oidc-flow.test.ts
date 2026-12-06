@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { SignJWT, exportJWK, generateKeyPair } from 'jose';
+import { SignJWT, exportJWK } from 'jose';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   beginOidcSignIn,
@@ -19,6 +19,7 @@ import { D1IdentityStore } from '../../src/worker/adapters/d1-identity-store';
 import { OauthOidcProvider, type OidcFetch } from '../../src/worker/adapters/oidc-provider';
 import { sha256Hex, webRandom } from '../../src/worker/tokens';
 import { DEMO, resetDatabase } from '../support/api';
+import { syntheticSigningKey } from '../support/synthetic-oidc';
 
 const ISSUER = 'https://id.example.invalid';
 const CLIENT_ID = 'flie-test-client';
@@ -35,7 +36,7 @@ async function syntheticProvider(
   options: { audience?: string; issuer?: string; nonceOverride?: string; base?: string } = {},
 ) {
   const base = options.base ?? ISSUER;
-  const { privateKey, publicKey } = await generateKeyPair('RS256');
+  const { privateKey, publicKey } = await syntheticSigningKey();
   const jwk = { ...(await exportJWK(publicKey)), kid: 'test-key', alg: 'RS256', use: 'sig' };
   const codes = new Map<string, PendingCode>();
   let nextSubject = 'synthetic-subject-1';

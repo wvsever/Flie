@@ -1049,6 +1049,72 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#implementation-gates)
 
+## D-77d4c828-59f9-4b07-99e7-8f5228b28db8
+
+**A rest day or public holiday inside an approved holiday is exported under its own kind for a worker the company marked as covered**
+
+**Status** — Decided by the project owner on 5 December 2026 (option C). Settles the open question in the [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026) and accepts the optional worker field proposed in the [ADR 0039 amendment](adr/0039-safety-qualifications.md). Not built.
+
+**Decision and reason** — Payroll tells these days apart by code: the PC 124 rest-day agreements declare rest days under code 12 and holiday days under codes 2 and 3 (agreement of 10 February 2022, art. 10, 2°; agreement of 28 October 2025, art. 14, 2°), and a public holiday or rest day may not be counted as a holiday day (royal decree of 30 March 1967, art. 68). A payroll file that keeps such a day as a holiday line would, once mapped, give it the holiday code. So, in the payroll file of [ADR 0023](adr/0023-payroll-mappings.md), a day of an approved holiday that is a public holiday in the company calendar, or a collective rest day there for a worker the company has marked as a blue-collar worker of a PC 124 employer, is exported as a public-holiday or rest-day line with the same approved minutes, and the version's mapping gives its code. A building-holiday day stays a holiday line, since it is annual holiday. For a worker not so marked, a rest day stays a holiday line, with the column naming the day and the screen pointing it out.
+
+**Conditions** — Flie decides no coverage: the mark is the company's, optional and editable, and the company calendar holds the company's own regime. Flie counts no holiday balance and computes no amount. The minutes move between kinds only, so the file still reconciles to the minute. A kind without a code in the version in force keeps an empty code, as for every other kind. AI reading of the texts, not legal validation.
+
+**Alternatives considered** — A: every day stays a holiday line with a column naming it, which an automated import would book as holiday. B: every calendar day moves to the calendar's kind, which would give white-collar staff and workers of the other regime a rest-day code on a working day.
+
+**Affected tickets** — E2 and BC5 (payroll file), BC8 (the worker field, shared with the PC 124 refresher date), BC12 (calendar).
+
+**Owning detail** — [ADR 0024 amendment](adr/0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026)
+
+## D-f7c4af95-289d-4999-aaf3-792c8f543e82
+
+**Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate**
+
+**Status** — Decided by the project owner on 5 December 2026, on recommendations from an AI reading of the saved texts (not legal validation). The low-emission part is built locally on 5 December 2026 ([ADR 0035 amendment](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026), migration `0065`); the rest is not built.
+
+**Decision and reason** — The owner has no lawyer or safety professional, so a condition that waits for one would hold advice back for good; [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) prefers advice shown with its source and its unknowns.
+
+- **Low-emission zones** ([ADR 0035](adr/0035-low-emission-zones.md#proposed-amendment-day-passes-weight-classes-and-estimated-standards-5-december-2026)): where the regional tables differ, Flie estimates a Euro standard with the table of the zone's own region, when the administrator has recorded that region in an optional field; otherwise, and for cells the saved copies leave in doubt, it gives none. Each region's instrument tells its authority to fall back on the first registration date, and Antwerp and Ghent adopt the Flemish decree. An estimate still never counts as allowed. The dates ship as an AI reading with their source.
+- **Limosa** ([ADR 0032](adr/0032-ready-to-start-check.md)): the `ownCompany` item stays (art. 139 puts the declaration on the employer); the note on employees is cut to subcontractors further down; the self-employed note says the person or their agent declares (art. 153) and drops an example found in no text; the exemptions note leads with the statement the decree settles (art. 1, 2°) and gives the repair exemption its conditions (art. 1, 3°).
+- **Safety training** ([ADR 0039](adr/0039-safety-qualifications.md)): the dropped condition that waited for a safety professional's validation does not return; the line keeps saying *the decree asks for this* with its article, never *required here for certain*.
+
+**Alternatives considered** — No estimate where the regions differ; the second reading's notes left out or kept as they were; the validation condition restored.
+
+**Affected tickets** — BC21, BC11, BC8.
+
+**Owning detail** — the ADRs linked above.
+
+## D-d61894fa-dda4-4bf3-9634-c68298e78de4
+
+**Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names**
+
+**Status** — Decided by the project owner on 5 December 2026, accepting the [ADR 0023 proposal](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading) with the changes of an AI check against the saved texts (not legal validation). Not built.
+
+**Decision and reason** — The decree of 10 June 2001 defines social-security terms and holds no declaration code, so Flie ships none. Once BC6 records a weather stop, the payroll file offers three optional kinds the company maps to its own codes: a bad-weather stop after work started in construction (art. 23, 3°; the royal decree of 16 December 1981 lets the employer pay half the wage for lost hours if the sector fund pays the rest, art. 2, and leaves the decision to the employer, art. 3), temporary unemployment for bad weather (art. 54), and a public holiday or replacement day during temporary unemployment (art. 22), distinct from the option-C public-holiday kind of [D-77d4c828-59f9-4b07-99e7-8f5228b28db8](#d-77d4c828-59f9-4b07-99e7-8f5228b28db8). The BC5 extra-minute columns keep their factual names: the decree's names for extra work (arts. 13 to 15) depend on the Labour Act regime and on overtime pay, which Flie does not know.
+
+**Conditions** — Filled only from what a person recorded; Flie decides no kind and shows no amount; a kind without a code never holds the file back.
+
+**Alternatives considered** — The proposal as first written, which described the first weather day as simply employer-paid and renamed the BC5 columns.
+
+**Affected tickets** — BC5, BC6, E2.
+
+**Owning detail** — [ADR 0023](adr/0023-payroll-mappings.md#proposed-amendment-kinds-named-after-the-royal-decree-of-10-june-2001-5-december-2026-second-reading)
+
+## D-1205e871-1967-4cdf-8be0-ba8a820e740e
+
+**BC32 to BC40 turn the owner's development priorities into tickets**
+
+**Status** — Decided by the project owner on 5 December 2026.
+
+**Decision and reason** — The owner asked for one ticket per priority in their list of recommended development priorities: P0 the obligation inventory and coverage matrix (BC32), Catena and CIaO qualification (BC33) and the pre-payment withholding workflow (BC34); P1 PC 124 employment, mobility and payroll rules (BC35), subcontractor and foreign-worker obligations (BC36), safety administration and inspection dossiers (BC37) and Peppol and Belgian invoicing (BC38); P2 regional environmental and permit obligations (BC39) and technical certificates and handover dossiers (BC40). Most priorities are already partly covered by earlier tickets, so each new ticket gathers their remaining slices in dependency order and adds only what they do not hold, which keeps the owner's priority visible without moving scope out of the tickets that own it.
+
+**Conditions** — Adding the tickets accepts no design. Each needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. What the tickets add comes from knowledge of how contractors work, not from a reading of the law; a rule is built only after its instrument and dates are recorded. Earlier tickets keep their scope and status.
+
+**Alternatives considered** — Renaming or re-prioritising the earlier tickets, which would lose their history and acceptance scenarios; or keeping the priorities only as a list, which gives no acceptance scenario to build against.
+
+**Affected tickets** — BC32 to BC40; their remaining slices come from BC1–BC10, BC13, BC15, BC16, BC18, BC19, BC21–BC31, BE1–BE3, B3 and B4.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc32)
+
 ## D-12e7a390-6c44-4374-8d12-bb8707892302
 
 **Flie minimises the office's administrative burden; every BC is judged by the work it removes**

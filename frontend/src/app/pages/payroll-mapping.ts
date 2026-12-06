@@ -12,7 +12,12 @@ import { Api, ApiError } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
-import { PAYROLL_KINDS, type PayrollKind, type PayrollMapping } from '../shared/payroll';
+import {
+  PAYROLL_KINDS,
+  payrollKindLabel,
+  type PayrollKind,
+  type PayrollMapping,
+} from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 type Codes = Record<PayrollKind, string>;
@@ -182,7 +187,7 @@ export class PayrollMappingEditor {
   }
 
   protected kindLabel(kind: PayrollKind): string {
-    return this.i18n.t(kind === 'worked' ? 'payroll.kind.worked' : `absence.category.${kind}`);
+    return this.i18n.t(payrollKindLabel(kind));
   }
 
   protected codesLine(mapping: PayrollMapping): string {

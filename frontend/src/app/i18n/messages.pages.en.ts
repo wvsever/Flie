@@ -792,10 +792,10 @@ export const pagesEn = {
   'calendar.restDays.agreement.offer':
     "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
-    'Not shown to be binding: no royal decree making the agreement of 2 July 2026 binding was found. Add them if your company applies the agreement.',
+    'An agreement made in joint committee 124 binds PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (Act of 5 December 1968, arts. 25 and 26). The notice date of the agreement of 2 July 2026 is not recorded, and no royal decree making it generally binding is saved.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; not shown to be binding',
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; binds 15 days after its Gazette notice, date not recorded',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
@@ -905,7 +905,7 @@ export const pagesEn = {
   'settings.receiptYears': 'Keep decided expense receipts for',
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
-  'settings.receiptLaw':
+  'settings.retentionLaw':
     'Belgian tax and bookkeeping texts keep invoices, contracts, delivery and payment documents and other supporting documents seven years, counted to the end of a year: a document of 2026 until 31 December 2033 at least. Documents about a building of your own on which you deducted VAT are kept fifteen or twenty-five years, counted from the year after the document or from the year the building was taken into use. Flie does not know which of its records are such documents. Ask your accountant, and keep those documents in your own accounts before Flie deletes them. This is a reading of the texts, not legal advice.',
   'settings.receiptReference':
     'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for a building of your own may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
@@ -1066,6 +1066,16 @@ export const pagesEn = {
   'absence.reason.worker-asked': 'At the worker’s request',
   'absence.reason.entered-in-error': 'Entered in error',
   'absence.reason.other': 'Other reason',
+  'absence.notHolidayDays':
+    "Public holidays, the days that replace them, the sector's rest days, Sundays and your usual days off inside the period are not counted as holiday days. Flie does not count holiday days; the company and its payroll office do.",
+  'absence.namedDays':
+    'In the company calendar inside this period, not counted as holiday days: {days}.',
+  'absence.namedDay.public-holiday': '{date}: {name} (public holiday)',
+  'absence.namedDay.rest-day': '{date}: {name} (collective rest day)',
+  'absence.halfDays':
+    'Holiday is taken in whole days, except a half day joined to half a usual day off or to half a day of supplementary holiday, and three days of the fourth week that you may ask to take as half days, which the company may refuse if it disturbs the work (royal decree of 30 March 1967, art. 64, 6°). The text knows half days only. Flie cannot tell whether one of these applies to this request.',
+  'absence.illnessDuringHoliday':
+    'A day of illness during a holiday is not a holiday day. Tell the office at once and hand in a medical certificate, with the address where you are staying if you are not at home, as the company’s work rules describe. Flie records nothing about illness.',
   'absenceReview.title': 'Time-off requests',
   'absenceReview.pending': 'Waiting for an answer',
   'absenceReview.none': 'No requests are waiting.',
@@ -1091,6 +1101,18 @@ export const pagesEn = {
     'Approved. The days are on the plan and the overlapping shifts are removed; publish the plan to update what workers see.',
   'absenceReview.refused': 'Refused.',
   'absenceReview.cancelledDone': 'Approval cancelled. The days are off the plan.',
+  'absenceReview.namedDays': 'In the company calendar, not counted as holiday days: {days}.',
+  'absenceReview.rowTitle': 'Holiday in a row, {year}',
+  'absenceReview.noWeek':
+    'Flie sees no approved holiday of 7 calendar days in a row in {year} for: {names}.',
+  'absenceReview.noSummer':
+    'Flie sees no approved holiday of 14 calendar days in a row between 1 May and 31 October {year} for: {names}.',
+  'absenceReview.rowAll':
+    'Flie sees an approved holiday of 7 calendar days in a row in {year}, and one of 14 between 1 May and 31 October, for everyone on the plan.',
+  'absenceReview.rowHint':
+    'A holiday of one week in a row is guaranteed, and between 1 May and 31 October one of two weeks, or three for a worker under 18 at the end of last year, unless the worker asks otherwise (royal decree of 30 March 1967, art. 64). Flie records no date of birth, so it names both lengths. Counting a week as 7 calendar days is Flie’s choice, not the decree’s: Saturdays, Sundays and company days off between holiday days do not break the row, the building holiday counts as holiday, and parts of days do not count. Holiday agreed outside Flie, a worker’s own wish and a worker with fewer days all look the same here. An AI reading of the texts, not legal advice.',
+  'absenceReview.yearEnd':
+    'The year’s holiday is taken by 31 December. Days not taken because of illness, an accident, maternity rest or another cause listed in art. 64, 1°/1 can be taken within 24 months after the end of the holiday year.',
   'error.overlapping-request': 'You already asked for time off that overlaps these days.',
   'error.from-request': 'This absence comes from an approved request. Cancel the request instead.',
   'error.already-started': 'This time off has started. Ask an administrator to change it.',
@@ -1223,6 +1245,10 @@ export const pagesEn = {
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
     'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+  'payroll.daysOffHint':
+    'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
+  'payroll.restDaysKept':
+    'Collective rest days inside the approved holiday of a worker not marked as a PC 124 blue-collar worker stay holiday lines, named in the day_off column, for your payroll office to decide: {days}.',
   'payroll.monthTitle': 'Whole month',
   'payroll.monthField': 'Month',
   'payroll.monthDownload': 'Download the file for the month',
@@ -1307,6 +1333,8 @@ export const pagesEn = {
   'agency.refused.withdrawn': 'This line was withdrawn.',
   'agency.refused.own-company': 'Your own company cannot be a temporary work agency.',
   'payroll.kind.worked': 'Hours worked',
+  'payroll.kind.public-holiday': 'Public holiday inside a holiday',
+  'payroll.kind.rest-day': 'Rest day inside a holiday (PC 124)',
   'payroll.mappingTitle': 'Payroll mapping',
   'payroll.mappingIntro':
     "Enter the code your payroll provider uses for each kind of hours; Flie knows no provider's codes. A saved version never changes: to change a code, save a new version from a later Monday.",
@@ -1668,6 +1696,67 @@ export const pagesEn = {
   'planZones.why.not-covered': 'the rule of {zone} does not cover this fuel and category',
   'planZones.error.stale': 'The zone’s rule has changed. Check the warning again.',
   'planZones.error.reason': 'Give a reason of 3 to 500 characters.',
+  'emissions.classShort': 'class {n1Class}',
+  'emissions.registeredShort': 'first registered {date}',
+  'emissions.n1Class': 'Weight class (van)',
+  'emissions.n1ClassOption': 'Class {n1Class}',
+  'emissions.firstRegistered': 'First registration',
+  'emissions.estimateHint':
+    'Without a Euro standard, the Plan page estimates one from the first registration date. An estimate can warn, but never counts as allowed.',
+  'region.flanders': 'Flanders',
+  'region.brussels': 'Brussels',
+  'region.wallonia': 'Wallonia',
+  'zones.region': 'Region whose rules the zone follows',
+  'zones.regionUnknown': 'Not recorded',
+  'zones.noRegion':
+    'Region not recorded: no Euro standard is estimated where the regions’ tables differ.',
+  'zones.regionIs': 'Region: {region}',
+  'zones.regionSaved': 'Region saved.',
+  'zones.classes': 'class {classes}',
+  'zones.n1Classes': 'Van weight classes',
+  'zones.passesPerYear': 'Day passes per vehicle and calendar year: {count}',
+  'zones.passesUnknown': 'Day passes per vehicle and year: not recorded',
+  'zones.dayPasses': 'Day passes per vehicle and calendar year (optional)',
+  'zones.dayPassesHint':
+    'As you read it in the source. Leave it empty when the source gives no number: Flie then shows the limit as unknown.',
+  'zones.error.passes': 'Give a number of day passes from 0 to 366, or leave it empty.',
+  'planZones.estimate': 'estimated {euro} from its first registration date ({table})',
+  'planZones.estimate.allRegions': 'the three regions’ tables agree',
+  'planZones.estimate.flanders': 'Flemish table',
+  'planZones.estimate.brussels': 'Brussels table',
+  'planZones.estimate.wallonia': 'Walloon table',
+  'planZones.readCertificate':
+    'This rests on an estimate. Read the Euro standard from the registration certificate and record it.',
+  'planZones.passes':
+    'Day passes recorded in {zone} this calendar year: {count} of the {limit} in the source.',
+  'planZones.passesReached':
+    'Day passes recorded in {zone} this calendar year: {count}. The {limit} in the source are reached.',
+  'planZones.passesUnknown':
+    'Day passes recorded in {zone} this calendar year: {count}. The number allowed is not recorded.',
+  'planZones.recordDayPass': 'Record a day pass',
+  'planZones.dayPassHint':
+    'Record a pass after buying it from the authority. Flie buys nothing and does not check that the pass is valid. The count covers only passes recorded here.',
+  'planZones.dayPassReference': 'Reference (optional)',
+  'planZones.dayPassSave': 'Record the day pass',
+  'planZones.dayPass': 'Day pass recorded.',
+  'planZones.dayPassRef': 'Day pass recorded: {reference}',
+  'planZones.dayPassDone': 'Day pass recorded.',
+  'planZones.why.n1-class':
+    'the rule of {zone} splits vans by weight class and the vehicle’s class is not recorded',
+  'planZones.why.no-estimate':
+    'the Euro standard is not recorded and cannot be estimated from the first registration date for {zone}; read it from the registration certificate',
+  'planZones.why.estimated':
+    '{estimate} would let it in, but an estimate never counts; read the Euro standard from the registration certificate',
+  'planZones.error.dayPassExists': 'A day pass is already recorded for this vehicle, zone and day.',
+  'planZones.error.reference': 'Keep the reference to 100 characters.',
+  'planZones.withdraw': 'Withdraw the day pass',
+  'planZones.withdrawHint':
+    'Withdraw a pass recorded by mistake. It no longer counts this year and the warning shows again. Flie keeps it in the audit history.',
+  'planZones.withdrawReason': 'Reason (optional)',
+  'planZones.withdrawSave': 'Withdraw',
+  'planZones.withdrawDone': 'Day pass withdrawn.',
+  'planZones.error.withdrawn': 'This day pass was already withdrawn.',
+  'planZones.error.withdrawReason': 'Keep the reason to 200 characters.',
   'crewMessages.title': 'Messages for the crew',
   'crewMessages.waiting': '{count} to confirm',
   'crewMessages.offline': 'No connection: these are the messages from your last visit.',
@@ -2014,6 +2103,18 @@ export const pagesEn = {
     'how this person is engaged is not recorded. Record it in the dossier.',
   'ready.code.posted-without':
     'posted to Belgium, with no current {kinds} recorded. Ask your adviser whether one applies, and record the reference in the dossier.',
+  // A posted worker without a current Limosa reference (ADR 0032 amendment of 5 December 2026).
+  'ready.code.limosa-missing':
+    'posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt before the first day, and record its reference in the dossier. If no receipt is shown before work starts, your company reports this person’s identity data itself.',
+  'ready.code.limosa-own':
+    'posted to Belgium, with no current Limosa declaration recorded. Your company is this person’s employer. Make the Limosa declaration before the work starts, and record its reference in the dossier.',
+  'ready.limosa.notes': 'About Limosa:',
+  'ready.limosa.employee':
+    'For an employee, this also covers workers of subcontractors further down. Your report does not replace the employer’s declaration.',
+  'ready.limosa.selfEmployed':
+    'A self-employed person, or their agent, makes the declaration. Construction and cleaning work are risk sectors, so the same applies, with RSVZ in place of RSZ. For other work Limosa may not apply: check before relying on it.',
+  'ready.limosa.exemptions':
+    'The 8-day exemption for installing delivered goods does not cover construction work. Other exemptions are narrow, for example a technician of a foreign supplier doing an urgent repair on a machine that supplier delivered, staying at most 5 days in a calendar month: check the conditions, then set the engagement to exempt in the dossier.',
   'ready.code.qualification-ended':
     'the qualification {label} ended on {date}. Record the new one, or check with the worker.',
   'ready.code.safety-missing':
@@ -2079,6 +2180,31 @@ export const pagesEn = {
     'How many days before a permit’s last day the Overview reminds the office.',
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
+  // The office's follow-up dates and the crew's view on Today (ADR 0036 amendment, 5 December 2026).
+  'sitePermits.officeDates': 'Dates for your own follow-up (optional)',
+  'sitePermits.officeDatesHint':
+    'Useful for a planning or environmental permit, recorded as another permit. The notes below are an AI reading of the regional texts, not legal advice. Flie counts no term from these dates, never says a permit may be used, and an empty date warns of nothing.',
+  'sitePermits.noticePostedOn': 'Notice posted on',
+  'sitePermits.noticePostedHint':
+    'Brussels and Wallonia: on site before the works start, for their whole duration. Flanders: within ten days of receiving the decision, for thirty days, and the date goes into the omgevingsloket; the permit may normally be used only once thirty-five days have passed after the first day of posting without notice of a suspending appeal. Keep a dated photo of the poster.',
+  'sitePermits.startLetterSentOn': 'Start letter sent on',
+  'sitePermits.startLetterHint':
+    'Brussels: at least eight days before the start, by registered letter. Wallonia: fifteen days before the start. Flanders: none found in the texts read.',
+  'sitePermits.mustStartBy': 'Must start by',
+  'sitePermits.mustStartHint':
+    'Flanders: the permit lapses when works do not start within two years of the final permit. Brussels: without a clear start within three years. Wallonia: when works are not finished within five years. Type the day yourself.',
+  'sitePermits.noticePostedShown': 'notice posted on {date}',
+  'sitePermits.startLetterShown': 'start letter sent on {date}',
+  'sitePermits.mustStartShown': 'must start by {date}',
+  'sitePermits.editDates': 'Follow-up dates',
+  'sitePermits.editDatesOne': 'Follow-up dates of “{name}”',
+  'sitePermits.saveDates': 'Save the dates',
+  'sitePermits.datesSaved': 'Dates saved.',
+  'crewPermits.title': 'Permits for this site',
+  'crewPermits.notThePermit':
+    'Copied by the office so you know the conditions. This screen is not the permit, its file or a certified copy; ask the office for the permit itself.',
+  'crewPermits.note':
+    'For a planning permit: in Brussels and Wallonia the permit and its whole file, or a certified copy, must be at the place of works. A Brussels road-works permit is shown on request with its changes, special conditions and start notice. For Flanders no such duty was found in the texts read; the permit’s conditions or other rules may still ask for it.',
   'ready.code.permit-ended':
     'the permit “{name}” recorded for this site ended on {date} and no later one is recorded. Extend the permit on the site page, or move the shift.',
   // Expense receipts by photo (BC14, ADR 0037).

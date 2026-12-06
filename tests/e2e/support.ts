@@ -41,8 +41,21 @@ export async function signInAs(page: Page, name: RegExp): Promise<void> {
     { source: name.source, flags: name.flags },
   );
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', {
+    timeout: FIRST_SCREEN_TIMEOUT_MS,
+  });
 }
+
+/**
+ * How long the first screen after signing in may take. A new browser context starts with no
+ * cache, so this one wait covers parsing the whole first download (about 300 kB of scripts), the
+ * signed-in pages' messages and Today's chunk, and Today's first requests to a `wrangler dev`
+ * server. Measured over 314 sign-ins on a 4-core machine with a load average of 17 to 31: half
+ * took under 0.9 s, one in ten over 3.4 s, the slowest 4.2 s, close to the 5 s every other
+ * expectation keeps; other checks on the same machine pushed it past that. Later screens reuse
+ * what this one loaded, so only this wait gets the longer limit.
+ */
+export const FIRST_SCREEN_TIMEOUT_MS = 20_000;
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 /** axe-core as @axe-core/playwright ships it, so both always run the same version. */

@@ -28,8 +28,18 @@ export interface SitePermit {
   readonly validFrom: string;
   readonly validUntil: string;
   readonly conditions: string | null;
+  /** The office's own dates (ADR 0036 amendment of 5 December 2026); Flie counts no term. */
+  readonly noticePostedOn: string | null;
+  readonly startLetterSentOn: string | null;
+  readonly mustStartBy: string | null;
   readonly version: number;
 }
+
+/** A permit as the crew reads it on Today (`GET /me/site-permits`). */
+export type CrewSitePermit = Pick<
+  SitePermit,
+  'id' | 'worksiteId' | 'kind' | 'label' | 'reference' | 'validFrom' | 'validUntil' | 'conditions'
+>;
 
 export interface SitePermitAnswer {
   readonly permits: readonly SitePermit[];

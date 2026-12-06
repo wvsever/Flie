@@ -1,4 +1,4 @@
-import { SignJWT, generateKeyPair } from 'jose';
+import { SignJWT } from 'jose';
 import { describe, expect, it } from 'vitest';
 import {
   OauthOidcProvider,
@@ -6,6 +6,7 @@ import {
   validTenantTemplate,
   type OidcFetch,
 } from '../../src/worker/adapters/oidc-provider';
+import { syntheticSigningKey } from '../support/synthetic-oidc';
 
 // A synthetic multi-tenant provider shaped like Microsoft Entra ID's `common` endpoint
 // (DEMO-AUTH2). Everything is invented; no network is used.
@@ -27,7 +28,7 @@ interface TokenClaims {
 async function multiTenantProvider(
   options: { issuerInDiscovery?: string; tenantIssuer?: boolean } = {},
 ) {
-  const { privateKey } = await generateKeyPair('RS256');
+  const { privateKey } = await syntheticSigningKey();
   let next: TokenClaims = {};
   let nonce = '';
 

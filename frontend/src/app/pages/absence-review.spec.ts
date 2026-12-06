@@ -145,6 +145,64 @@ describe('AbsenceReview', () => {
     expect(changed).toBe(1);
   });
 
+  it('names the calendar days inside a holiday and who Flie sees no holiday in a row for, as advice only', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(AbsenceReview);
+    fixture.componentRef.setInput('workers', [
+      { id: 'w1', displayName: 'Robin Worker' },
+      { id: 'w2', displayName: 'Sam Supervisor' },
+    ]);
+    fixture.detectChanges();
+    // Sam had two weeks in July; Robin's January holiday is still pending.
+    const july = Array.from({ length: 14 }, (_, n) => `2027-07-${String(5 + n).padStart(2, '0')}`);
+    http.expectOne('/api/v1/absence-requests').flush({
+      requests: [PENDING],
+      holidayYear: 2027,
+      holidays: [
+        {
+          ...APPROVED,
+          workerId: 'w2',
+          firstDate: '2027-07-05',
+          lastDate: '2027-07-18',
+          days: july.map((date) => ({ date, startsAt: '00:00', endsAt: '24:00', minutes: 1440 })),
+        },
+      ],
+    });
+    await settle(fixture);
+    http
+      .expectOne((req) => req.url === '/api/v1/calendar?from=2027-01-01&to=2027-12-31')
+      .flush({
+        entries: [
+          {
+            id: 'c1',
+            kind: 'rest-day',
+            name: 'Example rest day',
+            startsOn: '2027-01-04',
+            endsOn: '2027-01-04',
+            origin: null,
+          },
+        ],
+      });
+    await settle(fixture);
+    root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain(
+      'In the company calendar, not counted as holiday days: 4 Jan 2027: Example rest day (collective rest day).',
+    );
+    expect(root.textContent).toContain('Holiday in a row, 2027');
+    expect(root.textContent).toContain(
+      'Flie sees no approved holiday of 7 calendar days in a row in 2027 for: Robin Worker.',
+    );
+    expect(root.textContent).toContain('between 1 May and 31 October 2027 for: Robin Worker.');
+    expect(root.textContent).not.toContain('for: Robin Worker, Sam Supervisor');
+    expect(root.textContent).toContain('or three for a worker under 18');
+    // Advice: no error, and approving stays available.
+    expect(root.querySelector('.notice-error')).toBeNull();
+    expect(button('Approve the request of Robin Worker')?.disabled).toBe(false);
+  });
+
   it('shows the server’s refusal in words', async () => {
     await render([PENDING]);
     button('Approve the request of Robin Worker')?.click();

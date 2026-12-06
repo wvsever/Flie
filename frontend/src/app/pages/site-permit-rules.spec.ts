@@ -17,6 +17,9 @@ const permit = (overrides: Partial<SitePermit>): SitePermit => ({
   validFrom: '2026-11-23',
   validUntil: '2026-12-04',
   conditions: null,
+  noticePostedOn: null,
+  startLetterSentOn: null,
+  mustStartBy: null,
   version: 1,
   ...overrides,
 });

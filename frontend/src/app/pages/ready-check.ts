@@ -42,6 +42,10 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
       gap: 0.5rem;
       margin: 0.5rem 0;
     }
+    .notes {
+      padding-inline-start: 1.25rem;
+      margin: 0.5rem 0;
+    }
     .items {
       list-style: none;
       padding: 0;
@@ -123,6 +127,16 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
               </li>
             }
           </ul>
+          @if (limosa(); as limosa) {
+            <p class="small">{{ i18n.t('ready.limosa.notes') }}</p>
+            <ul class="small notes">
+              @if (limosa.otherEmployer) {
+                <li>{{ i18n.t('ready.limosa.employee') }}</li>
+                <li>{{ i18n.t('ready.limosa.selfEmployed') }}</li>
+              }
+              <li>{{ i18n.t('ready.limosa.exemptions') }}</li>
+            </ul>
+          }
           @if (check.readyWorkers.length > 0) {
             <p class="small">
               {{ i18n.t('ready.readyWorkers', { names: check.readyWorkers.join(', ') }) }}
@@ -163,6 +177,17 @@ export class ReadyCheckSection {
   protected readonly unknowns = computed(() => {
     const check = this.check();
     return check === null ? 0 : readyCounts(check).unknowns;
+  });
+  /**
+   * The notes said once under the list where a posted worker has no current Limosa reference
+   * (ADR 0032 amendment of 5 December 2026): on another employer's worker, the subcontracting
+   * chain and the self-employed; on any, the narrow exemptions.
+   */
+  protected readonly limosa = computed(() => {
+    const items = this.check()?.items.filter((item) => item.code === 'limosa-missing') ?? [];
+    return items.length === 0
+      ? null
+      : { otherEmployer: items.some((item) => item.ownCompany !== true) };
   });
   protected readonly askOffice = computed(
     () => this.check()?.items.some((item) => item.subject === 'worker') ?? false,
@@ -207,6 +232,10 @@ export class ReadyCheckSection {
     switch (item.code) {
       case 'posted-without':
         return this.i18n.t('ready.code.posted-without', { kinds: this.kindList(item.kinds ?? []) });
+      case 'limosa-missing':
+        return this.i18n.t(
+          item.ownCompany === true ? 'ready.code.limosa-own' : 'ready.code.limosa-missing',
+        );
       case 'qualification-ended':
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',

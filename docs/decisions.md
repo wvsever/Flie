@@ -77,6 +77,10 @@
 | [D-a3ed2802-fc60-4789-a6de-92a02ebc42f4](decisions-details.md#d-a3ed2802-fc60-4789-a6de-92a02ebc42f4) | A Catena adapter, off by default, reading first, qualified by a company |
 | [D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246) | The BC tickets are built to their full depth, not stopped at the manual step |
 | [D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375) | Flie may suggest withholding and pay amounts, never pay or file them |
+| [D-77d4c828-59f9-4b07-99e7-8f5228b28db8](decisions-details.md#d-77d4c828-59f9-4b07-99e7-8f5228b28db8) | A rest day or public holiday inside an approved holiday is exported under its own kind for a worker the company marked as covered |
+| [D-f7c4af95-289d-4999-aaf3-792c8f543e82](decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82) | Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate |
+| [D-d61894fa-dda4-4bf3-9634-c68298e78de4](decisions-details.md#d-d61894fa-dda4-4bf3-9634-c68298e78de4) | Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names |
+| [D-1205e871-1967-4cdf-8be0-ba8a820e740e](decisions-details.md#d-1205e871-1967-4cdf-8be0-ba8a820e740e) | BC32 to BC40 turn the owner's development priorities into tickets |
 | [D-12e7a390-6c44-4374-8d12-bb8707892302](decisions-details.md#d-12e7a390-6c44-4374-8d12-bb8707892302) | Flie minimises the office's administrative burden; every BC is judged by the work it removes |
 | [D-dd972594-b1a3-4bd2-a663-0ae1940626e5](decisions-details.md#d-dd972594-b1a3-4bd2-a663-0ae1940626e5) | Flie also uses the law to the company's advantage: entitlements, protections and client proofs |
 | [D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](decisions-details.md#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621) | Every legal statement is checked in a saved text; no assumptions or estimates |

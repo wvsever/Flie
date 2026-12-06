@@ -9,7 +9,7 @@ import {
   worker,
   worksite,
 } from '../testing/ready-check';
-import { readyCheck, type ReadyInputs } from './ready-check-rules';
+import { readyCheck, readyCounts, type ReadyInputs } from './ready-check-rules';
 
 const inputs = (over: Partial<ReadyInputs> = {}): ReadyInputs => ({
   date: DAY,
@@ -96,11 +96,66 @@ describe('readyCheck', () => {
         id: 'w2',
         name: 'Piotr (synthetic)',
         kind: 'unknown',
-        code: 'posted-without',
-        kinds: ['limosa'],
+        code: 'limosa-missing',
+        ownCompany: false,
       },
     ]);
     expect(check.readyWorkers).toEqual([]);
+  });
+
+  it('lists a missing Limosa and a missing A1 as two questions, and marks the company as employer', () => {
+    const own: Worker = worker('w2', 'Piotr (synthetic)', 'posted');
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane'),
+        ],
+        workers: [
+          worker('w1', 'Ana (synthetic)', 'posted'),
+          {
+            ...own,
+            engagements: own.engagements.map((engagement) => ({
+              ...engagement,
+              ownCompany: true,
+            })),
+          },
+        ],
+        // A Limosa reference that ended the day before does not count; an A1 never clears Limosa.
+        documents: [
+          document({ workerId: 'w1', kind: 'limosa', validUntil: '2026-12-03' }),
+          document({ workerId: 'w2', kind: 'a1' }),
+        ],
+      }),
+    );
+    expect(check.items.map((item) => [item.id, item.code, item.ownCompany, item.kinds])).toEqual([
+      ['w1', 'limosa-missing', false, undefined],
+      ['w1', 'posted-without', undefined, ['a1']],
+      ['w2', 'limosa-missing', true, undefined],
+    ]);
+    expect(check.items.every((item) => item.kind === 'unknown')).toBe(true);
+    expect(readyCounts(check)).toEqual({ gaps: 0, unknowns: 3 });
+  });
+
+  it('asks nothing about Limosa once a current reference is recorded, or when exempt', () => {
+    const check = readyCheck(
+      inputs({
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Harbour Lane'),
+          shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane'),
+        ],
+        workers: [
+          worker('w1', 'Ana (synthetic)', 'posted'),
+          worker('w2', 'Piotr (synthetic)', 'exempt'),
+        ],
+        documents: [
+          document({ workerId: 'w1', kind: 'limosa', validFrom: '2026-12-01' }),
+          document({ workerId: 'w1', kind: 'a1' }),
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)', 'Piotr (synthetic)']);
   });
 
   it('asks nothing about the posting of the company’s own employees, even when recorded as unknown', () => {

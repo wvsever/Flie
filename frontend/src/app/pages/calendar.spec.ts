@@ -292,7 +292,9 @@ describe('CalendarPage', () => {
     const decree = root.querySelector<HTMLElement>('[data-rest-days="decree"]');
     const agreement = root.querySelector<HTMLElement>('[data-rest-days="agreement"]');
     expect(decree?.textContent).toContain('royal decree of 4 October 2026');
-    expect(agreement?.textContent).toContain('Not shown to be binding');
+    expect(agreement?.textContent).toContain(
+      'binds PC 124 employers fifteen days after its notice',
+    );
     const send = async (block: HTMLElement | null) => {
       block?.querySelector<HTMLButtonElement>('button')?.click();
       await settle(fixture);
@@ -332,7 +334,7 @@ describe('CalendarPage', () => {
       '2028-12-29',
     ]);
     expect(fromAgreement[0]?.origin).toContain('Collective agreement of 2 July 2026');
-    expect(fromAgreement[0]?.origin).toContain('not shown to be binding');
+    expect(fromAgreement[0]?.origin).toContain('binds 15 days after its Gazette notice');
   });
 
   it('shows the unofficial 2027 sector days as information beside the suggestion', async () => {

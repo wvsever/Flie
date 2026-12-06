@@ -11,6 +11,7 @@ const ZONE: LowEmissionZone = {
   id: 'z1',
   name: 'Exampletown (synthetic)',
   state: 'active',
+  region: null,
   version: 1,
   worksiteIds: ['s1'],
   rules: [
@@ -25,6 +26,7 @@ const ZONE: LowEmissionZone = {
         { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6' },
         { fuel: 'electric', categories: ['n1'], access: 'allowed', minimumEuro: null },
       ],
+      dayPassesPerYear: null,
       recordedAt: '2026-11-02T09:00:00.000Z',
     },
   ],
@@ -76,6 +78,8 @@ describe('LowEmissionZones', () => {
     expect(root.textContent).toContain('Sites in this zone: Harbour Lane 12 (demo)');
     expect(root.textContent).toContain('Diesel — Car (M1), Van (N1): from Euro 6');
     expect(root.textContent).toContain('Electric — Van (N1): may enter');
+    expect(root.textContent).toContain('Day passes per vehicle and year: not recorded');
+    expect(root.textContent).toContain('Region not recorded');
     const source = root.querySelector<HTMLAnchorElement>(
       'a[href="https://exampletown.example.invalid/lez"]',
     );
@@ -95,6 +99,7 @@ describe('LowEmissionZones', () => {
     type('#rule-title', 'Exampletown notice 2028 (synthetic)');
     type('#rule-url', 'https://exampletown.example.invalid/lez-2028');
     type('#crit-euro-0', 'euro-6d');
+    type('#rule-passes', '12');
     await settle(fixture);
     [...root.querySelectorAll<HTMLButtonElement>('button[type="submit"]')]
       .find((button) => button.textContent.trim() === 'Save version')
@@ -108,6 +113,7 @@ describe('LowEmissionZones', () => {
       criteria: [
         { fuel: 'diesel', categories: ['m1', 'n1'], access: 'minimum', minimumEuro: 'euro-6d' },
       ],
+      dayPassesPerYear: 12,
     });
     request.flush({}, { status: 201, statusText: 'Created' });
     await settle(fixture);

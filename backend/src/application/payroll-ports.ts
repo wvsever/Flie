@@ -37,6 +37,11 @@ export interface PayrollStore {
     actorUserId: string,
     now: string,
   ): Promise<'created' | 'stale' | 'duplicate'>;
+  /**
+   * The workers the company has marked as blue-collar workers of a PC 124 employer (ADR 0039), at
+   * most 2000; the payroll file gives their collective rest days inside a holiday a rest-day line.
+   */
+  pc124Workers(): Promise<string[]>;
   /** Days of approved absence requests between the dates, inclusive, at most 5000. */
   approvedAbsenceDays(from: string, to: string): Promise<ApprovedAbsenceDay[]>;
   /** The company's payroll choices, or null before the first save. */
