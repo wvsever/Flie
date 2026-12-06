@@ -225,6 +225,29 @@ interface Overlay {
       } @else if (!ready()) {
         <!-- Nothing to tap until the day is known: an unlinked member must never see Start work. -->
       } @else {
+        <!-- The main action sits straight under the status, above anything whose height varies,
+             so Start work and Stop work stay in the same place (decision of 6 December 2026). -->
+        @if (state() === 'off') {
+          <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
+            {{ i18n.t('time.start') }}
+          </button>
+        } @else {
+          <div class="time-actions">
+            @if (state() === 'working') {
+              <button type="button" class="btn btn-secondary btn-large" (click)="act('break')">
+                {{ i18n.t('time.break') }}
+              </button>
+            } @else {
+              <button type="button" class="btn btn-secondary btn-large" (click)="act('resume')">
+                {{ i18n.t('time.resume') }}
+              </button>
+            }
+            <button type="button" class="btn btn-primary btn-large" (click)="act('stop')">
+              {{ i18n.t('time.stop') }}
+            </button>
+          </div>
+        }
+
         <div class="place">
           @if (state() === 'off') {
             <p class="time-site">
@@ -259,27 +282,6 @@ interface Overlay {
             <p class="muted small">{{ i18n.t('time.plannedToday', { site: planned }) }}</p>
           }
         </div>
-
-        @if (state() === 'off') {
-          <button type="button" class="btn btn-primary btn-block btn-huge" (click)="act('start')">
-            {{ i18n.t('time.start') }}
-          </button>
-        } @else {
-          <div class="time-actions">
-            @if (state() === 'working') {
-              <button type="button" class="btn btn-secondary btn-large" (click)="act('break')">
-                {{ i18n.t('time.break') }}
-              </button>
-            } @else {
-              <button type="button" class="btn btn-secondary btn-large" (click)="act('resume')">
-                {{ i18n.t('time.resume') }}
-              </button>
-            }
-            <button type="button" class="btn btn-primary btn-large" (click)="act('stop')">
-              {{ i18n.t('time.stop') }}
-            </button>
-          </div>
-        }
 
         @if (officialLink(); as link) {
           <div class="official">
