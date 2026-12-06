@@ -1232,7 +1232,7 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Working-time notes on the weekly review, worked out in the browser, advice only**
 
-**Status** — Proposed, 5 December 2026, for BC22's first slice; implemented locally with synthetic data at the project owner's request; awaiting the owner's acceptance.
+**Status** — Proposed, 5 December 2026, for BC22's first slice; implemented locally with synthetic data at the project owner's request; accepted by the project owner on 6 December 2026.
 
 **Decision and reason** — When a reviewer opens a worker's week on **Hours**, the browser works out notes from the week's entries and the week before against the Labour Act of 16 March 1971 (arts. 11, 16, 19, 27, 35, 38ter and 38quater) and the Public Holidays Act (art. 11), each with its article and a next step; each row counts the notes its daily totals give. Derogations are unknown to Flie and said once. Nothing is refused, computed into pay, stored or filed, and no API, migration or permission changes, so the owner's rule [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) holds.
 

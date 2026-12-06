@@ -1908,13 +1908,13 @@ All four periods are set to one year, and the nightly run repeats until every sw
 
 **Working-time advice**
 
-**Gate** — BC22 ([ADR 0044](adr/0044-working-time-advice.md), proposed 5 December 2026)
+**Gate** — BC22 ([ADR 0044](adr/0044-working-time-advice.md), proposed 5 December 2026, accepted 6 December 2026)
 
 **Required evidence** — Notes against the Labour Act's limits, rest, breaks, Sunday, public-holiday and night work worked out from the recorded entries in the company's time zone, each with its article and a next step; derogations shown as unknown once; nothing refused, stored or filed; a supervisor sees notes only for weeks the server already lets them read.
 
 **Owner** — Engineering
 
-**Results: first slice, 5 December 2026** — [ADR 0044](adr/0044-working-time-advice.md), proposed. Local only, synthetic entries; no API or migration change. Linux container, Node 22, merged with `origin/main` at `1c64672`.
+**Results: first slice, 5 December 2026** — [ADR 0044](adr/0044-working-time-advice.md), proposed, accepted by the owner on 6 December 2026. Local only, synthetic entries; no API or migration change. Linux container, Node 22, merged with `origin/main` at `1c64672`.
 
 - **Rules:** `frontend/src/app/shared/working-time.spec.ts`, 13 tests: 10 h Monday to Thursday and 6 h Friday give 46 h above 40 and four days above 8 but no ceiling; an extra Saturday of 6 h gives 52 h above the 50-hour ceiling; 11:30 without a break gives the 11-hour ceiling and the six-hour break note; a shift to 22:00 then one at 07:00 gives 9 h of rest and night work; the rest before Monday from the week before; two shifts on one day are split work; a Sunday shift gives catch-up rest by the next Saturday, a full day above four hours; a public holiday gives catch-up rest within six weeks; an open session is named and not counted; a shift across midnight counts on its first day; the row summary from daily totals.
 - **Screen:** `frontend/src/app/pages/working-time-notes.spec.ts`, 2 tests: short rest, Sunday work with its due day and night work listed with no button; an ordinary week reads *No notes for this week*.
