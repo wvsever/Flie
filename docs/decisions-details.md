@@ -1490,3 +1490,21 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC4, BC6, BC8, BC11, BC16, BC17, BC22, BC27, BC29, BC30, BC31, BC37, BC41, BC42, BC43, BC44, BC45, BC46 and BC47.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#delivery-queue)
+
+## D-3387ca1a-0698-488e-9ad2-d585cd0c9594
+
+**The agent also accepts proposed ticket extensions and checklist items**
+
+**Status** — Decided by the project owner on 6 December 2026 ("Your proposals take precedence over my previous acceptance and disagreements"; "read more ADR and open questions. Try to fix them"). It extends [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
+
+**Decision and reason** — The same rule that lets the agent accept its own ADRs applies to the proposed extensions of accepted tickets and to the owner checklist. The agent accepts them unless they fall under one of that decision's four exceptions: production, money, live government actions, security or personal data, and blocking rules. Where the owner's earlier record and the agent's proposal conflict, the proposal wins, as the owner said. Applied on 6 December 2026 to the extensions of the first and second readings of 5 December 2026. Accepted, not built: checklist items 34 (BC2), 40 (BC9), 41 (BC10), 44 (BC15), 45 and 96 (BC16), 46 and 97 (BC17), 47 (BC19), 48 (BC21), 91 (BC4), 93 (BC6, the corrected weather-day wording), 98 (BC22), 99 (BC24), 100 (BC25) and 101 (BC27). Item 36 (BC4) is accepted except the Limosa receipt per worker.
+
+**Left with the owner** — Items 37 and 92 (BC5: mobility and a weather day per worker and day), 38 (BC6: a worker told not to come), 39 and 94 (BC8: the accident and first-aid log and accident declarations, which hold health data), 42 (BC11: Dimona per worker) and the Limosa receipt of item 36. Each records facts about a named worker, which the rule leaves to the owner. The checklist items that ask the owner to save legal texts stay open: the agent can reach Justel, but its lists of implementing decrees sit behind a CAPTCHA, which the agent does not get around.
+
+**Conditions** — Acceptance adds scope, not a design. Each extension is built only through its ticket's ADR, the [implementation gates](belgian-construction-plan.md#implementation-gates) and a review by Fable ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6)). It stays advice, never a block ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)). Anything on a worker's screen is off by default ([D-202fa24b-790d-4354-9839-317ad5d5c98f](#d-202fa24b-790d-4354-9839-317ad5d5c98f)).
+
+**Alternatives considered** — Leaving every extension with the owner, who said the agent's proposals take precedence; accepting the personal-data items as well, which the rule the owner set keeps for the owner.
+
+**Affected tickets** — BC2, BC4, BC6, BC9, BC10, BC15, BC16, BC17, BC19, BC21, BC22, BC24, BC25 and BC27.
+
+**Owning detail** — [owner checklist](owner-decisions.md), [construction plan](belgian-construction-plan.md#delivery-queue)
