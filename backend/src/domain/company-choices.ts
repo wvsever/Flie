@@ -35,6 +35,49 @@ export interface CompanyChoiceValues {
    * 6 December 2026). The server accepts them from a phone either way.
    */
   readonly workerInvoiceFields: boolean;
+  /**
+   * Which extra cards a worker's phone shows (decision of 6 December 2026): each off by default,
+   * so a worker's Today holds the day and the time card. A choice shapes the screens only; the
+   * server accepts a receipt, trip, request or snag either way, so a queued one is never lost.
+   */
+  readonly workerExpenseReceipts: boolean;
+  readonly workerTimeOff: boolean;
+  readonly workerSnags: boolean;
+  readonly workerTrips: boolean;
+  readonly workerMaterials: boolean;
+  readonly workerSignature: boolean;
+}
+
+/** The six worker-screen choices, in page order; one card on the page holds them. */
+export const WORKER_SCREEN_FIELDS = [
+  'workerExpenseReceipts',
+  'workerTimeOff',
+  'workerSnags',
+  'workerTrips',
+  'workerMaterials',
+  'workerSignature',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
+
+/** What a worker's phone shows, as the phone learns it from GET /me/day. */
+export interface WorkerScreens {
+  readonly expenseReceipts: boolean;
+  readonly timeOff: boolean;
+  readonly snags: boolean;
+  readonly trips: boolean;
+  readonly materials: boolean;
+  readonly signature: boolean;
+}
+
+export function workerScreens(values: CompanyChoiceValues): WorkerScreens {
+  return {
+    expenseReceipts: values.workerExpenseReceipts,
+    timeOff: values.workerTimeOff,
+    snags: values.workerSnags,
+    trips: values.workerTrips,
+    materials: values.workerMaterials,
+    signature: values.workerSignature,
+  };
 }
 
 /** The cards whose last change is recorded; the withholding card holds two values. */
@@ -43,13 +86,15 @@ export type ChoiceCard =
   | 'agencyAttendance'
   | 'withholding'
   | 'invoiceArchive'
-  | 'workerInvoiceFields';
+  | 'workerInvoiceFields'
+  | 'workerScreens';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
   'withholding',
   'invoiceArchive',
   'workerInvoiceFields',
+  'workerScreens',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -72,6 +117,12 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   withholdingEvidence: 'optional',
   invoiceArchive: false,
   workerInvoiceFields: false,
+  workerExpenseReceipts: false,
+  workerTimeOff: false,
+  workerSnags: false,
+  workerTrips: false,
+  workerMaterials: false,
+  workerSignature: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -82,6 +133,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     withholding: null,
     invoiceArchive: null,
     workerInvoiceFields: null,
+    workerScreens: null,
   },
   version: 0,
 };
@@ -90,7 +142,8 @@ type Field = keyof CompanyChoiceValues;
 
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
- * `workerInvoiceFields`, from a page saved before that choice existed, keeps the current value.
+ * `workerInvoiceFields` or a worker-screen choice, from a page saved before that choice existed,
+ * keeps the current value.
  */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
@@ -119,6 +172,12 @@ export function readChoiceValues(
   if (typeof archive !== 'boolean') return { ok: false, field: 'invoiceArchive' };
   const workerFields = body['workerInvoiceFields'] ?? current.workerInvoiceFields;
   if (typeof workerFields !== 'boolean') return { ok: false, field: 'workerInvoiceFields' };
+  const screens = {} as Record<WorkerScreenField, boolean>;
+  for (const field of WORKER_SCREEN_FIELDS) {
+    const value = body[field] ?? current[field];
+    if (typeof value !== 'boolean') return { ok: false, field };
+    screens[field] = value;
+  }
   return {
     ok: true,
     values: {
@@ -128,6 +187,7 @@ export function readChoiceValues(
       withholdingEvidence: evidence as WithholdingEvidence,
       invoiceArchive: archive,
       workerInvoiceFields: workerFields,
+      ...screens,
     },
   };
 }
@@ -148,6 +208,8 @@ export function changedCards(
     changed.push('withholding');
   if (before.invoiceArchive !== after.invoiceArchive) changed.push('invoiceArchive');
   if (before.workerInvoiceFields !== after.workerInvoiceFields) changed.push('workerInvoiceFields');
+  if (WORKER_SCREEN_FIELDS.some((field) => before[field] !== after[field]))
+    changed.push('workerScreens');
   return changed;
 }
 

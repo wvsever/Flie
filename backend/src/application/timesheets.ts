@@ -13,13 +13,15 @@ import {
   isWeekStart,
   revisionOf,
   summarizeWeek,
+  weekStart,
   type TimesheetState,
   type WeekSummary,
 } from '../domain/timesheets';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteLink, TimesheetRecord, TimesheetStore } from './time-ports';
-import type { TimeDeps } from './time';
+import type { PlanningStore } from './planning-ports';
+import { myTime, type MyTime, type TimeDeps } from './time';
 
 export interface TimesheetDeps extends TimeDeps {
   readonly timesheets: TimesheetStore;
@@ -502,4 +504,49 @@ export async function approvalHistory(
       reopenReason: approval.reopenReason,
     })),
   );
+}
+
+/**
+ * The worker's own week as Today needs it to offer "Hand in this week" (decision of 6 December
+ * 2026): the Monday, the last day the published plan has them working this week (null without
+ * one; the phone then waits until Friday) and the week's state. The phone decides when to show
+ * the button; handing in is checked here as before.
+ */
+export interface HandInWeek {
+  readonly weekStart: LocalDate;
+  readonly lastPlannedDay: LocalDate | null;
+  readonly state: TimesheetState;
+}
+
+export interface MyTimeWithWeek extends MyTime {
+  readonly handIn: HandInWeek;
+}
+
+export async function myTimeWithWeek(
+  deps: TimesheetDeps & { readonly planning: Pick<PlanningStore, 'latestRevisions'> },
+  actor: Actor | null,
+): Promise<Result<MyTimeWithWeek>> {
+  const time = await myTime(deps, actor);
+  if (!time.ok) return time;
+  const worker = actor === null ? null : await deps.store.findWorkerByUser(actor.userId);
+  const monday = weekStart(time.value.date);
+  const sunday = addDays(monday, 6);
+  const [record, [latest]] = await Promise.all([
+    worker === null ? null : deps.timesheets.get(worker.id, monday),
+    deps.planning.latestRevisions(1),
+  ]);
+  const planned = (latest?.shifts ?? [])
+    .filter(
+      (shift) => shift.workerId === worker?.id && shift.date >= monday && shift.date <= sunday,
+    )
+    .map((shift) => shift.date)
+    .sort();
+  return ok({
+    ...time.value,
+    handIn: {
+      weekStart: monday,
+      lastPlannedDay: planned.at(-1) ?? null,
+      state: record?.state ?? 'draft',
+    },
+  });
 }

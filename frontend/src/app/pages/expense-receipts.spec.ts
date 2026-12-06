@@ -2,7 +2,13 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import type { ExpenseReceipt, ExpenseReceiptReview, MyDay, ReceiptSites } from '../api/models';
+import {
+  NO_WORKER_SCREENS,
+  type ExpenseReceipt,
+  type ExpenseReceiptReview,
+  type MyDay,
+  type ReceiptSites,
+} from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { MemoryDeviceStore } from '../offline/device-store';
 import { DEVICE_STORE } from '../offline/device-store.token';
@@ -26,7 +32,11 @@ const DAY: MyDay = {
       },
     },
   ],
+  // The company lets workers hand in receipts (a company choice, off by default).
+  workerScreens: { ...NO_WORKER_SCREENS, expenseReceipts: true },
 };
+/** The same day with the receipts choice off, as on a new installation. */
+const DAY_OFF: MyDay = { ...DAY, workerScreens: NO_WORKER_SCREENS };
 
 const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   id: 'r1',
@@ -76,6 +86,7 @@ async function render(
   role: 'employee' | 'supervisor',
   mine: ExpenseReceipt[] = [],
   sites: ReceiptSites = SITES,
+  day: MyDay = DAY,
 ) {
   TestBed.configureTestingModule({
     providers: [
@@ -91,7 +102,7 @@ async function render(
   const fixture = TestBed.createComponent(ExpenseReceipts);
   fixture.detectChanges();
   await settle(fixture);
-  http.expectOne('/api/v1/me/day').flush(DAY);
+  http.expectOne('/api/v1/me/day').flush(day);
   http.expectOne('/api/v1/expense-receipts/sites').flush(sites);
   http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: mine });
   await settle(fixture);
@@ -115,6 +126,18 @@ describe('ExpenseReceipts', () => {
     expect(text()).toContain('Rejected');
     expect(text()).toContain('Reason: Private trip (demo)');
     expect(text()).not.toContain('Receipts of your sites');
+  });
+
+  it('with the receipts choice off, offers no new receipt but keeps a rejected one to correct', async () => {
+    const rejected = receipt({ state: 'rejected', decisionReason: 'Blurred (demo)', version: 2 });
+    const { fixture, root, text } = await render('employee', [rejected], SITES, DAY_OFF);
+    expect(root.querySelector('#receipt-amount')).toBeNull();
+    expect(text()).not.toContain('No site');
+    expect(text()).toContain('Reason: Blurred (demo)');
+    root.querySelector<HTMLButtonElement>('#receipt-correct-r1')?.click();
+    await settle(fixture);
+    expect(text()).toContain('Correct a rejected receipt');
+    expect(root.querySelector('#receipt-amount')).not.toBeNull();
   });
 
   it('asks for a photo and a valid amount before keeping a receipt', async () => {

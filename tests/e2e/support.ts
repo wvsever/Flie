@@ -1,4 +1,11 @@
-import { expect, type ConsoleMessage, type Frame, type Page, type Request } from '@playwright/test';
+import {
+  expect,
+  request as apiRequest,
+  type ConsoleMessage,
+  type Frame,
+  type Page,
+  type Request,
+} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -184,5 +191,51 @@ export async function openSettled(page: Page, path: string, quietMs = 150): Prom
     console.log(
       `SETTLE-AUDIT ${page.url()} requestsAfter=${String(started)} domChange=${String(after - before)}`,
     );
+  }
+}
+
+/** The six company choices of what a worker's phone shows (ADR 0045 amendment, 6 December 2026). */
+export const WORKER_SCREENS = [
+  'workerExpenseReceipts',
+  'workerTimeOff',
+  'workerSnags',
+  'workerTrips',
+  'workerMaterials',
+  'workerSignature',
+] as const;
+
+/**
+ * Sets the worker-screen choices as the seeded company's administrator, through the API with its
+ * own session, so the page's session is untouched. A new installation has all six off; tests of
+ * a worker feature switch them on first. The database goes back to the seed with the next file.
+ */
+export async function setWorkerScreens(baseURL: string | undefined, on: boolean): Promise<void> {
+  if (baseURL === undefined) throw new Error('No base URL');
+  const api = await apiRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } });
+  try {
+    const { members } = (await (await api.get('/api/v1/dev/members')).json()) as {
+      members: { id: string; displayName: string; role: string }[];
+    };
+    const admin = members.find((member) => member.role === 'admin');
+    if (admin === undefined) throw new Error('No administrator in the seed');
+    const signedIn = await api.post('/api/v1/dev/sign-in', { data: { userId: admin.id } });
+    expect(signedIn.ok()).toBe(true);
+    // The session cookie is Secure, which a plain-HTTP request context does not send back, so
+    // the cookies are passed on by hand.
+    const cookie = signedIn
+      .headersArray()
+      .filter((header) => header.name.toLowerCase() === 'set-cookie')
+      .map((header) => header.value.split(';')[0])
+      .join('; ');
+    const headers = { cookie };
+    const read = await api.get('/api/v1/company-choices', { headers });
+    expect(read.status(), await read.text()).toBe(200);
+    const body: Record<string, unknown> = { ...((await read.json()) as Record<string, unknown>) };
+    delete body['changes'];
+    for (const key of WORKER_SCREENS) body[key] = on;
+    const saved = await api.put('/api/v1/company-choices', { data: body, headers });
+    expect(saved.status(), await saved.text()).toBe(200);
+  } finally {
+    await api.dispose();
   }
 }

@@ -20,7 +20,7 @@ import { Outbox } from '../offline/outbox';
 import { formatDistance, rankByDistance } from '../shared/geo';
 import { matchesSearch } from '../shared/site-search';
 import { Icon } from '../shared/icon';
-import { mondayOf } from '../shared/today';
+import { mondayOf, shiftDays } from '../shared/today';
 import { CARD_HEAD_STYLES, PILL_STYLES } from '../shared/card-styles';
 
 const EVENTS_PATH = '/me/time-events';
@@ -28,12 +28,29 @@ const EVENTS_PATH = '/me/time-events';
 export const SEARCH_THRESHOLD = 8;
 
 /** The local view of the day: server state with this device's unconfirmed actions applied. */
+/**
+ * Whether Today offers "Hand in this week" (decision of 6 December 2026): from the worker's last
+ * planned day of the week, or Friday without a plan, until the week is handed in. A copy saved
+ * before the server sent the week keeps the button, as before.
+ */
+export function handInDue(time: Pick<MyTime, 'date' | 'handIn'>): boolean {
+  const week = time.handIn;
+  if (week === undefined) return true;
+  const monday = mondayOf(time.date);
+  // A copy from an earlier week: this week has not been handed in yet.
+  if (week.weekStart !== monday) return time.date >= shiftDays(monday, 4);
+  if (week.state !== 'draft') return false;
+  return time.date >= (week.lastPlannedDay ?? shiftDays(monday, 4));
+}
+
 interface Overlay {
   readonly state: 'off' | 'working' | 'on-break';
   readonly since: string | undefined;
   readonly openStart: {
     readonly eventId: string;
     readonly startedAt: string;
+    /** The site of the open session, also when its start or link still waits in the outbox. */
+    readonly worksiteId: string | null;
     readonly label: string | null;
     readonly linked: boolean;
   } | null;
@@ -441,7 +458,7 @@ interface Overlay {
               }
             </ul>
             <!-- Once a week, after the day's hours: kept away from the start and stop buttons. -->
-            @if (state() === 'off' && outbox.pending().length === 0) {
+            @if (state() === 'off' && outbox.pending().length === 0 && handInShown()) {
               <button type="button" class="btn btn-secondary hand-in" (click)="handIn()">
                 {{ i18n.t('time.handIn') }}
               </button>
@@ -485,6 +502,10 @@ export class TimeCard implements OnInit, OnDestroy {
   private readonly distances = signal<ReadonlyMap<string, number>>(new Map());
 
   protected readonly time = signal<MyTime | null>(null);
+  protected readonly handInShown = computed(() => {
+    const time = this.time();
+    return time !== null && handInDue(time);
+  });
   protected readonly syncing = signal(false);
   protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
   protected readonly chooser = signal<'start' | 'link' | null>(null);
@@ -532,6 +553,7 @@ export class TimeCard implements OnInit, OnDestroy {
         : {
             eventId: open.startEventId,
             startedAt: open.startedAt,
+            worksiteId: open.worksiteId,
             label: open.worksiteLabel,
             linked: open.siteLinked,
           };
@@ -545,6 +567,7 @@ export class TimeCard implements OnInit, OnDestroy {
           openStart = {
             eventId: action.id,
             startedAt: at,
+            worksiteId: (action.body['worksiteId'] as string | null | undefined) ?? null,
             label: action.meta['label'] ?? null,
             linked: false,
           };
@@ -557,7 +580,13 @@ export class TimeCard implements OnInit, OnDestroy {
           openStart = null;
         }
       } else if (openStart !== null && action.path.includes(openStart.eventId)) {
-        openStart = { ...openStart, label: action.meta['label'] ?? openStart.label, linked: true };
+        openStart = {
+          ...openStart,
+          worksiteId:
+            (action.body['worksiteId'] as string | null | undefined) ?? openStart.worksiteId,
+          label: action.meta['label'] ?? openStart.label,
+          linked: true,
+        };
       }
     }
     return { state, since, openStart };
@@ -620,7 +649,10 @@ export class TimeCard implements OnInit, OnDestroy {
   });
   /** The site shown on the card: the one the worker is at, or about to start at. */
   private readonly shownSiteId = computed<string | null>(() =>
-    this.state() === 'off' ? (this.chosenSite()?.id ?? null) : (this.open()?.worksiteId ?? null),
+    this.state() === 'off'
+      ? (this.chosenSite()?.id ?? null)
+      : // The overlay knows a start that still waits offline; the server's copy does not yet.
+        (this.overlay().openStart?.worksiteId ?? null),
   );
   /** The address of the site shown on the card, when it is planned today. */
   protected readonly siteAddress = computed<string | null>(() => {
@@ -647,8 +679,7 @@ export class TimeCard implements OnInit, OnDestroy {
    * Opening it registers nothing by itself; the worker registers in the government service.
    */
   protected readonly officialLink = computed<string | null>(() => {
-    const siteId =
-      this.state() === 'off' ? (this.chosenSite()?.id ?? null) : (this.open()?.worksiteId ?? null);
+    const siteId = this.shownSiteId();
     if (siteId === null) return null;
     const site = this.day()?.assignments.find((a) => a.worksite.id === siteId)?.worksite;
     return site?.officialAttendanceUrl ?? null;
@@ -868,6 +899,19 @@ export class TimeCard implements OnInit, OnDestroy {
     try {
       await this.api.send('POST', '/me/timesheets/submit', { week: mondayOf(date) });
       this.notice.set({ text: this.i18n.t('time.handedIn'), error: false });
+      // Handed in: the button goes until next week; the server says so on the next refresh.
+      this.time.update((time) =>
+        time === null
+          ? null
+          : {
+              ...time,
+              handIn: {
+                weekStart: mondayOf(date),
+                lastPlannedDay: time.handIn?.lastPlannedDay ?? null,
+                state: 'submitted',
+              },
+            },
+      );
     } catch (error: unknown) {
       this.notice.set({
         text: this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'),

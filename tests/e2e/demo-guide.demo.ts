@@ -51,7 +51,8 @@ test.describe('as a worker, on a phone', () => {
     const sites = page.getByRole('region', { name: /Je werven? vandaag/ });
     await expect(page.getByText('Kapucijnenvoer 41, 8000 Brugge').first()).toBeVisible();
     await expect(sites.getByText('Stapelplaats Kortrijk')).toHaveCount(0);
-    await expect(page.getByText(/Planningsversie 2/)).toBeVisible();
+    // A worker's plan has no revision line (decision of 6 December 2026).
+    await expect(page.getByText(/Planningsversie/)).toHaveCount(0);
     // His two weeks vary: a Thursday in Gent and an early morning at the yard.
     const plan = page.getByRole('region', { name: 'Jouw planning' });
     // The preview shows the first few shifts; which ones depends on the weekday.
@@ -59,7 +60,9 @@ test.describe('as a worker, on a phone', () => {
     await expect(plan.getByText(/Appartementen Gent/).first()).toBeVisible();
     await expect(plan.getByText(/06:30–08:30 · Stapelplaats Kortrijk/)).toBeVisible();
     // The company's days off (BC12), invented for the demo.
-    await expect(plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf' })).toBeVisible();
+    await expect(
+      plan.getByRole('heading', { name: 'Vrije dagen van het bedrijf, komende zes weken' }),
+    ).toBeVisible();
     await expect(plan.getByText('Collectieve rustdag (demo)')).toBeVisible();
     await expect(plan.getByText('Bouwverlof (demo)')).toBeVisible();
     await expect(page.getByText('Badkamer: leidingen plaatsen')).toBeVisible();

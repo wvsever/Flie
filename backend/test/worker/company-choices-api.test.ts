@@ -14,6 +14,12 @@ const DEFAULTS = {
   withholdingEvidence: 'optional',
   invoiceArchive: false,
   workerInvoiceFields: false,
+  workerExpenseReceipts: false,
+  workerTimeOff: false,
+  workerSnags: false,
+  workerTrips: false,
+  workerMaterials: false,
+  workerSignature: false,
 };
 
 let admin = '';
@@ -42,6 +48,7 @@ describe('company choices (ADR 0045)', () => {
         withholding: null,
         invoiceArchive: null,
         workerInvoiceFields: null,
+        workerScreens: null,
       },
       version: 0,
     });
@@ -142,6 +149,12 @@ describe('company choices (ADR 0045)', () => {
         withholdingEvidence: 'every-check',
         invoiceArchive: 0,
         workerInvoiceFields: 0,
+        workerExpenseReceipts: 0,
+        workerTimeOff: 0,
+        workerSnags: 0,
+        workerTrips: 0,
+        workerMaterials: 0,
+        workerSignature: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -151,6 +164,12 @@ describe('company choices (ADR 0045)', () => {
         withholdingEvidence: 'every-check',
         invoiceArchive: 0,
         workerInvoiceFields: 0,
+        workerExpenseReceipts: 0,
+        workerTimeOff: 0,
+        workerSnags: 0,
+        workerTrips: 0,
+        workerMaterials: 0,
+        workerSignature: 0,
       },
     ]);
   });

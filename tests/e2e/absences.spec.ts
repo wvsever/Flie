@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 /** Days well ahead, different per browser project, since the projects share one database. */
 function requestedDays(project: string): { first: string; last: string } {
@@ -8,6 +8,12 @@ function requestedDays(project: string): { first: string; last: string } {
     new Date(Date.now() + (offset + n) * 86_400_000).toISOString().slice(0, 10);
   return { first: day(0), last: day(2) };
 }
+
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
 
 test('a worker asks for time off, an administrator approves it, and the worker sees the answer', async ({
   browser,

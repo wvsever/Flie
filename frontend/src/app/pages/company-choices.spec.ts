@@ -12,12 +12,19 @@ const DEFAULTS: CompanyChoices = {
   withholdingEvidence: 'optional',
   invoiceArchive: false,
   workerInvoiceFields: false,
+  workerExpenseReceipts: false,
+  workerTimeOff: false,
+  workerSnags: false,
+  workerTrips: false,
+  workerMaterials: false,
+  workerSignature: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
     withholding: null,
     invoiceArchive: null,
     workerInvoiceFields: null,
+    workerScreens: null,
   },
   version: 0,
 };
@@ -78,6 +85,7 @@ describe('CompanyChoicesPage', () => {
       'Withholding checks: how long, and evidence',
       'Invoices: Flie as the company’s archive',
       'Receipts: supplier and invoice number from workers',
+      'What a worker’s phone shows',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -98,6 +106,25 @@ describe('CompanyChoicesPage', () => {
     expect(radio('workerInvoiceFields', 'false').closest('label')?.textContent).toContain(
       'default',
     );
+    // Every extra card on a worker's phone is off by default (decision of 6 December 2026).
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    expect(boxes.map((box) => box.name)).toEqual([
+      'workerExpenseReceipts',
+      'workerTimeOff',
+      'workerSnags',
+      'workerTrips',
+      'workerMaterials',
+      'workerSignature',
+    ]);
+    expect(boxes.every((box) => !box.checked)).toBe(true);
+    expect(boxes.map((box) => box.closest('label')?.textContent.trim())).toEqual([
+      'Workers hand in expense receipts',
+      'Workers ask for time off in Flie',
+      'Workers see and record snags',
+      'Drivers record trips on the phone',
+      'Workers book material on work orders',
+      'Customer signs on the worker’s phone',
+    ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
       '/settings/invoices',
@@ -109,6 +136,8 @@ describe('CompanyChoicesPage', () => {
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
     radio('workerInvoiceFields', 'true').click();
+    for (const name of ['workerTimeOff', 'workerSignature'])
+      root.querySelector<HTMLInputElement>(`input[type="checkbox"][name="${name}"]`)?.click();
     fixture.detectChanges();
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
       'Keep paper originals',
@@ -123,6 +152,12 @@ describe('CompanyChoicesPage', () => {
       withholdingEvidence: 'optional',
       invoiceArchive: true,
       workerInvoiceFields: true,
+      workerExpenseReceipts: false,
+      workerTimeOff: true,
+      workerSnags: false,
+      workerTrips: false,
+      workerMaterials: false,
+      workerSignature: true,
       version: 0,
     });
     request.flush({

@@ -2528,6 +2528,19 @@ export const pagesEn = {
   'choices.workerFields.on': 'Yes: workers may type them, never required',
   'choices.workerFields.note':
     'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
+  'choices.workerScreens.title': 'What a worker’s phone shows',
+  'choices.workerScreens.question':
+    'Checking in and out is a worker’s main task, so Today shows only that and the day’s duties. Switch on what your workers should also do on the phone.',
+  'choices.workerScreens.expenseReceipts': 'Workers hand in expense receipts',
+  'choices.workerScreens.timeOff': 'Workers ask for time off in Flie',
+  'choices.workerScreens.snags': 'Workers see and record snags',
+  'choices.workerScreens.trips': 'Drivers record trips on the phone',
+  'choices.workerScreens.materials': 'Workers book material on work orders',
+  'choices.workerScreens.signature': 'Customer signs on the worker’s phone',
+  'choices.workerScreens.note':
+    'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
+  'crewPermits.until': 'until {date}',
+  'schedule.daysOffSoon': 'Company days off, next six weeks',
   'choices.archive.exportLink': 'Invoices for a period',
   'choices.receipts.title': 'How long decided expense receipts are kept',
   'choices.receipts.question': 'How many years are decided receipts and their photos kept?',

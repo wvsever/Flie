@@ -34,7 +34,7 @@ describe('Trips', () => {
   let http: HttpTestingController;
   let root: HTMLElement;
 
-  async function render(role: 'admin' | 'employee', list: TripList): Promise<void> {
+  async function render(role: 'admin' | 'supervisor' | 'employee', list: TripList): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -64,8 +64,18 @@ describe('Trips', () => {
     expect(root.textContent).not.toContain('Correct readings');
   });
 
-  it('builds the CSV on the device from what was shown', async () => {
+  it('offers a worker no CSV: their own trips are in their personal data export', async () => {
     await render('employee', {
+      from: '2026-11-01',
+      to: '2026-11-30',
+      complete: true,
+      trips: [TRIP],
+    });
+    expect(root.textContent).not.toContain('Download CSV');
+  });
+
+  it('builds the CSV on the device from what was shown', async () => {
+    await render('supervisor', {
       from: '2026-11-01',
       to: '2026-11-30',
       complete: false,

@@ -80,6 +80,8 @@ export interface SnagStore {
   /** The snags on every site of a project, by site and then oldest first, at most 1000. */
   listForProject(projectId: string): Promise<Snag[]>;
   countForSite(worksiteId: string): Promise<number>;
+  /** Open snags per site, for these sites; a site without open snags is left out. */
+  countOpenForSites(worksiteIds: readonly string[]): Promise<{ worksiteId: string; count: number }[]>;
   /** Active employers, the company itself first. */
   parties(): Promise<SnagParty[]>;
   /** The site of a work order, or null when there is none. */

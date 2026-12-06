@@ -5153,7 +5153,8 @@ paths:
         stored changes nothing and answers the stored choices, so a retried save is safe. Each save is audited
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
-        workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves.
+        workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
+        holds for each worker-screen choice (workerExpenseReceipts and the five after it).
       requestBody:
         required: true
         content:
@@ -5176,6 +5177,12 @@ paths:
                 withholdingEvidence: { type: string, enum: [optional, every-check] }
                 invoiceArchive: { type: boolean }
                 workerInvoiceFields: { type: boolean }
+                workerExpenseReceipts: { type: boolean }
+                workerTimeOff: { type: boolean }
+                workerSnags: { type: boolean }
+                workerTrips: { type: boolean }
+                workerMaterials: { type: boolean }
+                workerSignature: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -6264,8 +6271,35 @@ components:
         endsOn: { $ref: '#/components/schemas/LocalDate' }
     MyDay:
       type: object
-      required: [date, worker, assignments]
+      required: [date, worker, assignments, workerScreens, receiptsToFollow, openSnags]
       properties:
+        workerScreens:
+          description: >-
+            Which extra cards a worker's Today shows, from the company choices (ADR 0045 amendment of 6 December 2026),
+            all off by default. The phone keeps this answer offline. A choice shapes the screens only: no route refuses
+            work because one is off.
+          type: object
+          required: [expenseReceipts, timeOff, snags, trips, materials, signature]
+          properties:
+            expenseReceipts: { type: boolean }
+            timeOff: { type: boolean }
+            snags: { type: boolean }
+            trips: { type: boolean }
+            materials: { type: boolean }
+            signature: { type: boolean }
+        receiptsToFollow:
+          type: integer
+          minimum: 0
+          description: The reader's own receipts waiting for a decision or rejected.
+        openSnags:
+          description: Open snags per site of today's sites; empty unless the snags choice is on.
+          type: array
+          items:
+            type: object
+            required: [worksiteId, count]
+            properties:
+              worksiteId: { type: string, format: uuid }
+              count: { type: integer, minimum: 1 }
         date: { $ref: '#/components/schemas/LocalDate' }
         worker:
           oneOf:
@@ -6321,8 +6355,21 @@ components:
         replayed: { type: boolean }
     MyTime:
       type: object
-      required: [date, state, sessions, workedTodayMs, events]
+      required: [date, state, sessions, workedTodayMs, events, handIn]
       properties:
+        handIn:
+          description: >-
+            This week as Today needs it to offer "Hand in this week": from the last day the published plan has the
+            worker working this week (Friday without one) until the week is submitted or approved.
+          type: object
+          required: [weekStart, lastPlannedDay, state]
+          properties:
+            weekStart: { $ref: '#/components/schemas/LocalDate' }
+            lastPlannedDay:
+              oneOf:
+                - { $ref: '#/components/schemas/LocalDate' }
+                - { type: 'null' }
+            state: { type: string, enum: [draft, submitted, approved] }
         date: { $ref: '#/components/schemas/LocalDate' }
         state: { type: string, enum: ['off', working, on-break] }
         workedTodayMs: { type: integer }
@@ -6978,6 +7025,12 @@ components:
           withholdingEvidence,
           invoiceArchive,
           workerInvoiceFields,
+          workerExpenseReceipts,
+          workerTimeOff,
+          workerSnags,
+          workerTrips,
+          workerMaterials,
+          workerSignature,
           changes,
           version,
         ]
@@ -7002,6 +7055,16 @@ components:
           description: >-
             Whether the worker's receipt form asks for the supplier and the invoice number. Off by default: the office
             fills them in at review. The server accepts them from a phone either way.
+        workerExpenseReceipts:
+          type: boolean
+          description: >-
+            Workers hand in expense receipts. This and the five choices after it decide which extra cards a worker's
+            phone shows, all off by default; they are UI only and no route refuses work because one is off.
+        workerTimeOff: { type: boolean, description: Workers ask for time off in Flie. }
+        workerSnags: { type: boolean, description: Workers see and record snags. }
+        workerTrips: { type: boolean, description: Drivers record trips on the phone. }
+        workerMaterials: { type: boolean, description: Workers book material on work orders. }
+        workerSignature: { type: boolean, description: The customer signs on the worker's phone. }
         changes:
           type: object
           required:
@@ -7011,6 +7074,7 @@ components:
               withholding,
               invoiceArchive,
               workerInvoiceFields,
+              workerScreens,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -7018,6 +7082,7 @@ components:
             withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerScreens: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object

@@ -248,6 +248,16 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
     return row?.n ?? 0;
   }
 
+  async countToFollow(userId: string): Promise<number> {
+    const row = await this.db
+      .prepare(
+        "SELECT count(*) AS n FROM expense_receipts WHERE submitted_by = ? AND state IN ('submitted', 'rejected')",
+      )
+      .bind(userId)
+      .first<{ n: number }>();
+    return row?.n ?? 0;
+  }
+
   async reserve(receipt: ExpenseReceipt): Promise<'reserved' | 'duplicate-id'> {
     try {
       await this.db

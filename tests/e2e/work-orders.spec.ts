@@ -1,10 +1,16 @@
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 // Goes offline: the app must come from the service worker, as on a phone.
 test.use({ serviceWorkers: 'allow' });
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
 
 test('an administrator plans a work order, the worker does it and the supervisor accepts it', async ({
   browser,

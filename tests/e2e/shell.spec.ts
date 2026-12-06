@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { collectProblems, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 // Goes offline: the app must come from the service worker, as on a phone.
 test.use({ serviceWorkers: 'allow' });
@@ -161,13 +161,15 @@ test('offline after install: the app opens for the remembered member and says it
   await signInAs(page, /Robin Worker/);
   await page.evaluate(async () => navigator.serviceWorker.ready);
   await page.reload(); // now controlled by the service worker
-  const connection = page.getByRole('region', { name: 'Connection' }).getByRole('status');
-  await expect(connection).toContainText('available');
+  // The connection line shows only when something is wrong (6 December 2026).
+  const connection = page.getByRole('region', { name: 'Connection' });
+  await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();
+  await expect(connection).toHaveCount(0);
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('heading', { name: /Hello, Robin/ })).toBeVisible();
-  await expect(connection).toContainText('unavailable');
+  await expect(connection.getByRole('status')).toContainText('offline');
   await context.setOffline(false);
 });
 
@@ -188,7 +190,11 @@ test('offline without a remembered member: the sign-in page says it is offline',
 
 test("a worker's Today on a laptop shows the day in three columns side by side", async ({
   browser,
+  baseURL,
 }) => {
+  // The worker's cards follow the company's choices (ADR 0045, 6 December 2026): switch them on
+  // for this test only, so each column has a card to show.
+  await setWorkerScreens(baseURL, true);
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   await signInAs(page, /Robin Worker/);
@@ -206,12 +212,10 @@ test("a worker's Today on a laptop shows the day in three columns side by side",
   expect(now.right).toBeLessThan(work.left);
   expect(work.right).toBeLessThan(plan.left);
   await expect(columns.nth(0).getByRole('region', { name: 'Working time' })).toBeVisible();
-  await expect(columns.nth(1).getByRole('region', { name: 'Work orders' })).toBeVisible();
+  await expect(columns.nth(1).getByRole('region', { name: 'Snag list' })).toBeVisible();
   await expect(columns.nth(2).getByRole('region', { name: 'Time off' })).toBeVisible();
-  // The connection status sits in the page header, not in a column.
-  await expect(
-    page.locator('.today-header').getByRole('region', { name: 'Connection' }),
-  ).toBeVisible();
+  // The connection line is hidden while the service answers.
+  await expect(page.getByRole('region', { name: 'Connection' })).toHaveCount(0);
   // The page ends with its tallest column and the footer line: nothing else is stacked below
   // (the other tests share Robin's data, so the height itself depends on what they recorded).
   // Measured together and retried, since a card that finishes loading late grows its column.
@@ -227,6 +231,7 @@ test("a worker's Today on a laptop shows the day in three columns side by side",
     )
     .toBeLessThanOrEqual(0);
   await context.close();
+  await setWorkerScreens(baseURL, false);
 });
 
 test("a supervisor's Today on a laptop puts what needs attention beside their own day", async ({

@@ -127,6 +127,11 @@ export interface ExpenseReceiptStore {
   ): Promise<void>;
   /** Receipts of the member that are reserved or waiting for a decision. */
   countOpen(userId: string): Promise<number>;
+  /**
+   * Receipts of the member still to follow: waiting for a decision or rejected (to correct). The
+   * worker's phone keeps showing its receipts while there are any, even with the choice off.
+   */
+  countToFollow(userId: string): Promise<number>;
   /** Inserts a reservation; 'duplicate-id' when the id exists. */
   reserve(receipt: ExpenseReceipt): Promise<'reserved' | 'duplicate-id'>;
   /** Marks a reservation submitted, with its audit event, in one batch. */

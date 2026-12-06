@@ -17,6 +17,9 @@ import { localToday } from '../shared/today';
 import type { CrewSitePermit } from './site-permit-rules';
 import { permitName } from './site-permits';
 
+/** The longest condition shown on a permit's one line; the whole text is one tap away. */
+const KEY_CONDITION_MAX = 80;
+
 /**
  * The permits of the sites someone works on today, on Today (BC16, the ADR 0036 amendment of
  * 5 December 2026): each permit's kind, reference, days and conditions as the office recorded
@@ -32,7 +35,7 @@ import { permitName } from './site-permits';
     `
       ul {
         display: grid;
-        gap: 0.75rem;
+        gap: 0.5rem;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -42,6 +45,15 @@ import { permitName } from './site-permits';
       }
       .conditions {
         white-space: pre-line;
+      }
+      summary {
+        min-height: 44px;
+        padding-block: 0.625rem;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+      }
+      details > p {
+        margin-bottom: 0.5rem;
       }
     `,
   ],
@@ -57,24 +69,33 @@ import { permitName } from './site-permits';
           }
           <ul>
             @for (permit of group.permits; track permit.id) {
+              <!-- One line per permit: kind, until when and its first condition; the rest on tap. -->
               <li>
-                <p>
-                  <strong>{{ name(permit) }}</strong>
-                </p>
-                <p class="small muted">
-                  {{
-                    i18n.t('common.fromTo', {
-                      from: i18n.formatLocalDate(permit.validFrom),
-                      to: i18n.formatLocalDate(permit.validUntil),
-                    })
-                  }}
-                  @if (permit.reference !== null) {
-                    · {{ i18n.t('sitePermits.referenceShown', { reference: permit.reference }) }}
+                <details>
+                  <summary>
+                    <strong>{{ name(permit) }}</strong> ·
+                    {{
+                      i18n.t('crewPermits.until', { date: i18n.formatLocalDate(permit.validUntil) })
+                    }}
+                    @if (keyCondition(permit); as condition) {
+                      · {{ condition }}
+                    }
+                  </summary>
+                  <p class="small muted">
+                    {{
+                      i18n.t('common.fromTo', {
+                        from: i18n.formatLocalDate(permit.validFrom),
+                        to: i18n.formatLocalDate(permit.validUntil),
+                      })
+                    }}
+                    @if (permit.reference !== null) {
+                      · {{ i18n.t('sitePermits.referenceShown', { reference: permit.reference }) }}
+                    }
+                  </p>
+                  @if (permit.conditions !== null) {
+                    <p class="conditions">{{ permit.conditions }}</p>
                   }
-                </p>
-                @if (permit.conditions !== null) {
-                  <p class="conditions">{{ permit.conditions }}</p>
-                }
+                </details>
               </li>
             }
           </ul>
@@ -125,6 +146,16 @@ export class CrewPermits implements OnInit {
 
   ngOnInit(): void {
     if ((this.day()?.assignments.length ?? 0) > 0) void this.load();
+  }
+
+  /** The first line of the conditions, shortened: the hours or signage the crew must keep. */
+  protected keyCondition(permit: CrewSitePermit): string | null {
+    const first = permit.conditions
+      ?.split('\n')
+      .find((line) => line.trim() !== '')
+      ?.trim();
+    if (first === undefined) return null;
+    return first.length > KEY_CONDITION_MAX ? `${first.slice(0, KEY_CONDITION_MAX - 1)}…` : first;
   }
 
   protected name(permit: CrewSitePermit): string {

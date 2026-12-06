@@ -4,6 +4,7 @@ import {
   changedCards,
   invoiceArchiveUntil,
   readChoiceValues,
+  workerScreens,
 } from '../../src/domain/company-choices';
 
 // ADR 0045: company choices, each with the careful reading as its default. Synthetic values only.
@@ -18,6 +19,36 @@ describe('company choices', () => {
       withholdingEvidence: 'optional',
       invoiceArchive: false,
       workerInvoiceFields: false,
+      // A worker's phone shows no extra card until the company switches it on.
+      workerExpenseReceipts: false,
+      workerTimeOff: false,
+      workerSnags: false,
+      workerTrips: false,
+      workerMaterials: false,
+      workerSignature: false,
+    });
+  });
+
+  it('keeps the current worker-screen choices when a body leaves them out, as one card', () => {
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['workerTrips'];
+    delete older['workerSnags'];
+    const current = { ...DEFAULT_CHOICES, workerTrips: true };
+    expect(readChoiceValues(older, current)).toEqual({ ok: true, values: current });
+    expect(readChoiceValues({ ...older, workerSnags: 1 })).toEqual({
+      ok: false,
+      field: 'workerSnags',
+    });
+    expect(
+      changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, workerTrips: true, workerSnags: true }),
+    ).toEqual(['workerScreens']);
+    expect(workerScreens({ ...DEFAULT_CHOICES, workerSignature: true })).toEqual({
+      expenseReceipts: false,
+      timeOff: false,
+      snags: false,
+      trips: false,
+      materials: false,
+      signature: true,
     });
   });
 

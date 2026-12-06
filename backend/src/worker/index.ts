@@ -82,6 +82,7 @@ import {
 } from '../application/compliance';
 import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
 import { D1CompanyChoicesStore } from './adapters/d1-company-choices-store';
+import { myDayWithScreens } from '../application/worker-screens';
 import {
   getCompanyChoices,
   updateCompanyChoices,
@@ -702,7 +703,7 @@ const SITE_HANDLERS = {
   ),
   'assignment.end': siteMutation((c, b) => sites.endAssignment(c.sites, c.actor, id(c), b)),
   'me.day': siteRead(
-    (c) => sites.myDay(c.sites, c.actor),
+    (c) => myDayWithScreens(c.sites, c.actor, new D1CompanyChoicesStore(c.env.DB)),
     (day) => day,
   ),
   'siteLabels.list': siteRead(
@@ -710,7 +711,7 @@ const SITE_HANDLERS = {
     (labels) => ({ sites: labels }),
   ),
   'me.time': siteRead(
-    (c) => time.myTime(c.sites, c.actor),
+    (c) => timesheets.myTimeWithWeek(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>

@@ -1832,7 +1832,8 @@ async function projectChain(): Promise<number> {
  * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
  * check and keeps checks ten years, two answers that differ from the defaults, so the choices
  * page shows who changed them and the withholding form shows its reminder. Every other choice
- * keeps the careful reading.
+ * of the law keeps the careful reading. Every extra card on a worker's phone is switched on, so
+ * the public demo shows them in use.
  */
 async function companyChoices(): Promise<{
   withholdingEvidence: string;
@@ -1850,6 +1851,15 @@ async function companyChoices(): Promise<{
       invoiceArchive: false,
       // A worker's receipt form stays short: the office fills in supplier and invoice number.
       workerInvoiceFields: false,
+      // The demo company lets its workers do everything the demo guide walks through on the
+      // phone: receipts, time off, snags, trips, material and the customer's signature. A new
+      // installation has all six off (decision of 6 December 2026).
+      workerExpenseReceipts: true,
+      workerTimeOff: true,
+      workerSnags: true,
+      workerTrips: true,
+      workerMaterials: true,
+      workerSignature: true,
       version: 0,
     },
   );

@@ -2566,6 +2566,19 @@ export const pagesNl: PageMessages = {
   'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
   'choices.workerFields.note':
     'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
+  'choices.workerScreens.title': 'Wat de telefoon van een werknemer toont',
+  'choices.workerScreens.question':
+    'In- en uitchecken is de hoofdtaak van een werknemer, dus Vandaag toont alleen dat en de plichten van de dag. Zet aan wat uw werknemers ook op de telefoon doen.',
+  'choices.workerScreens.expenseReceipts': 'Werknemers dienen onkostenbonnetjes in',
+  'choices.workerScreens.timeOff': 'Werknemers vragen verlof aan in Flie',
+  'choices.workerScreens.snags': 'Werknemers zien en noteren opleverpunten',
+  'choices.workerScreens.trips': 'Bestuurders noteren ritten op de telefoon',
+  'choices.workerScreens.materials': 'Werknemers boeken materiaal op werkbonnen',
+  'choices.workerScreens.signature': 'De klant tekent op de telefoon van de werknemer',
+  'choices.workerScreens.note':
+    'Elke keuze staat standaard uit. Uitzetten verbergt ze op de telefoon en weigert niets: een bonnetje, rit, aanvraag of opleverpunt dat al op een telefoon staat, wordt nog aanvaard, en de bonnetjes van een werknemer die op een beslissing wachten of geweigerd zijn en zijn recente verlofaanvragen blijven zichtbaar. Ploegbazen en beheerders houden alle kaarten.',
+  'crewPermits.until': 'tot {date}',
+  'schedule.daysOffSoon': 'Vrije dagen van het bedrijf, komende zes weken',
   'choices.archive.exportLink': 'Facturen van een periode',
   'choices.receipts.title': 'Hoe lang besliste onkostenbonnen bewaard worden',
   'choices.receipts.question': 'Hoeveel jaar worden besliste bonnen en hun foto’s bewaard?',

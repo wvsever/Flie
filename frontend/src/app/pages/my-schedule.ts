@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
@@ -26,6 +34,9 @@ interface Schedule {
   /** The company's days off of the next 60 days (BC12); absent from a plan cached before it. */
   readonly daysOff?: DayOff[];
 }
+
+/** How far ahead a worker's Today lists the company's days off. */
+export const DAYS_OFF_COMPACT = 42;
 
 /**
  * The worker's published shifts for the next two weeks. The phone keeps the
@@ -68,7 +79,11 @@ interface Schedule {
         <span class="card-icon"><flie-icon name="hours" /></span>
         <h2 id="schedule-heading">{{ i18n.t('schedule.title') }}</h2>
       </div>
-      @if (schedule()?.revision; as revision) {
+      @if (compact()) {
+        @if (offline()) {
+          <p class="muted small revision">{{ i18n.t('schedule.offline') }}</p>
+        }
+      } @else if (schedule()?.revision; as revision) {
         <p class="muted small revision">
           {{
             i18n.t('schedule.revision', {
@@ -100,7 +115,7 @@ interface Schedule {
         }
         @if (s.shifts.length > 0) {
           <ul class="agenda">
-            @for (shift of all() ? s.shifts : s.shifts.slice(0, FIRST); track shift.id) {
+            @for (shift of all() ? s.shifts : s.shifts.slice(0, first()); track shift.id) {
               <li class="shift" [attr.data-today]="shift.date === todayDate() ? '' : null">
                 <span class="agenda-day shift-day">{{ day(shift.date) }}</span>
                 <span class="agenda-slot">
@@ -117,7 +132,7 @@ interface Schedule {
             {{ s.revision === null ? i18n.t('schedule.none') : i18n.t('schedule.empty') }}
           </p>
         }
-        @if (s.shifts.length > FIRST) {
+        @if (s.shifts.length > first()) {
           <button
             type="button"
             class="btn btn-secondary more"
@@ -127,10 +142,12 @@ interface Schedule {
             {{ all() ? i18n.t('schedule.fewer') : i18n.t('schedule.all', { n: s.shifts.length }) }}
           </button>
         }
-        @if ((s.daysOff ?? []).length > 0) {
-          <h3 class="days-off" id="days-off-heading">{{ i18n.t('schedule.daysOff') }}</h3>
+        @if (daysOff().length > 0) {
+          <h3 class="days-off" id="days-off-heading">
+            {{ compact() ? i18n.t('schedule.daysOffSoon') : i18n.t('schedule.daysOff') }}
+          </h3>
           <ul class="agenda" aria-labelledby="days-off-heading">
-            @for (off of s.daysOff; track off.id) {
+            @for (off of daysOff(); track off.id) {
               <li [attr.data-today]="off.startsOn <= todayDate() ? '' : null">
                 <span class="agenda-day">{{ period(off) }}</span>
                 <span class="agenda-slot">
@@ -153,8 +170,20 @@ export class MySchedule implements OnInit {
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
   protected readonly schedule = signal<Schedule | null>(null);
+  /**
+   * A worker's Today (decision of 6 December 2026): no revision line, the next three shifts and
+   * the company's days off of about six weeks. The change notice stays.
+   */
+  readonly compact = input(false);
   /** The next few shifts answer "where am I going"; the rest is one tap away. */
-  protected readonly FIRST = 5;
+  protected readonly first = computed(() => (this.compact() ? 3 : 5));
+  /** The company's days off shown: all the server sent, or about six weeks on a worker's Today. */
+  protected readonly daysOff = computed(() => {
+    const all = this.schedule()?.daysOff ?? [];
+    if (!this.compact()) return all;
+    const until = shiftDays(this.todayDate(), DAYS_OFF_COMPACT);
+    return all.filter((off) => off.startsOn <= until);
+  });
   protected readonly all = signal(false);
   protected readonly offline = signal(false);
   /** The revision this phone last showed, when the server now has a newer one. */

@@ -30,6 +30,14 @@ interface Row {
   worker_invoice_fields: number;
   worker_invoice_fields_changed_at: string | null;
   worker_invoice_fields_by: string | null;
+  worker_expense_receipts: number;
+  worker_time_off: number;
+  worker_snags: number;
+  worker_trips: number;
+  worker_materials: number;
+  worker_signature: number;
+  worker_screens_changed_at: string | null;
+  worker_screens_by: string | null;
   version: number;
 }
 
@@ -40,6 +48,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   withholding: 'withholding',
   invoiceArchive: 'invoice_archive',
   workerInvoiceFields: 'worker_invoice_fields',
+  workerScreens: 'worker_screens',
 };
 
 const change = (at: string | null, by: string | null): ChoiceChangeView | null =>
@@ -63,6 +72,9 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.invoice_archive, c.invoice_archive_changed_at, u4.display_name AS invoice_archive_by,
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
            u5.display_name AS worker_invoice_fields_by,
+           c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
+           c.worker_materials, c.worker_signature, c.worker_screens_changed_at,
+           u6.display_name AS worker_screens_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
@@ -70,6 +82,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
          LEFT JOIN users u3 ON u3.id = c.withholding_changed_by
          LEFT JOIN users u4 ON u4.id = c.invoice_archive_changed_by
          LEFT JOIN users u5 ON u5.id = c.worker_invoice_fields_changed_by
+         LEFT JOIN users u6 ON u6.id = c.worker_screens_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -89,6 +102,12 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
           : DEFAULT_CHOICES.withholdingEvidence,
       invoiceArchive: row.invoice_archive === 1,
       workerInvoiceFields: row.worker_invoice_fields === 1,
+      workerExpenseReceipts: row.worker_expense_receipts === 1,
+      workerTimeOff: row.worker_time_off === 1,
+      workerSnags: row.worker_snags === 1,
+      workerTrips: row.worker_trips === 1,
+      workerMaterials: row.worker_materials === 1,
+      workerSignature: row.worker_signature === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -101,6 +120,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
           row.worker_invoice_fields_changed_at,
           row.worker_invoice_fields_by,
         ),
+        workerScreens: change(row.worker_screens_changed_at, row.worker_screens_by),
       },
       version: row.version,
     };
@@ -120,6 +140,12 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.withholdingEvidence satisfies WithholdingEvidence,
       values.invoiceArchive ? 1 : 0,
       values.workerInvoiceFields ? 1 : 0,
+      values.workerExpenseReceipts ? 1 : 0,
+      values.workerTimeOff ? 1 : 0,
+      values.workerSnags ? 1 : 0,
+      values.workerTrips ? 1 : 0,
+      values.workerMaterials ? 1 : 0,
+      values.workerSignature ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -132,15 +158,18 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
             .prepare(
               `INSERT INTO company_choices (id, subcontractor_counting, agency_attendance,
                  withholding_years, withholding_evidence, invoice_archive, worker_invoice_fields,
-                 version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 worker_expense_receipts, worker_time_off, worker_snags, worker_trips,
+                 worker_materials, worker_signature, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
             .prepare(
               `UPDATE company_choices SET subcontractor_counting = ?, agency_attendance = ?,
                  withholding_years = ?, withholding_evidence = ?, invoice_archive = ?,
-                 worker_invoice_fields = ?, version = version + 1, updated_at = ?
+                 worker_invoice_fields = ?, worker_expense_receipts = ?, worker_time_off = ?,
+                 worker_snags = ?, worker_trips = ?, worker_materials = ?, worker_signature = ?,
+                 version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...binds, now, expectedVersion);
@@ -153,7 +182,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            SELECT ?, ?, 'company-choices.update', 'company-choices', '1', ?,
              json_object('changed', json(?), 'subcontractorCounting', ?, 'agencyAttendance', ?,
                'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?,
-               'workerInvoiceFields', ?)
+               'workerInvoiceFields', ?, 'workerExpenseReceipts', ?, 'workerTimeOff', ?,
+               'workerSnags', ?, 'workerTrips', ?, 'workerMaterials', ?, 'workerSignature', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

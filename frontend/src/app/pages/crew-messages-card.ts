@@ -179,22 +179,25 @@ import { formatVisitDate } from '../shared/visit-format';
             }
           </article>
         }
-        <div class="field language">
-          <label class="field-label" for="crew-message-language">{{
-            i18n.t('crewMessages.showIn')
-          }}</label>
-          <select id="crew-message-language" (change)="chooseLanguage($any($event.target).value)">
-            <option value="" [selected]="chosenLanguage() === null">
-              {{ i18n.t('crewMessages.appLanguage', { language: name(i18n.language()) }) }}
-            </option>
-            @for (language of languages; track language) {
-              <option [value]="language" [selected]="language === chosenLanguage()">
-                {{ name(language) }}
+        <!-- Only worth choosing when a message has another language version. -->
+        @if (translated()) {
+          <div class="field language">
+            <label class="field-label" for="crew-message-language">{{
+              i18n.t('crewMessages.showIn')
+            }}</label>
+            <select id="crew-message-language" (change)="chooseLanguage($any($event.target).value)">
+              <option value="" [selected]="chosenLanguage() === null">
+                {{ i18n.t('crewMessages.appLanguage', { language: name(i18n.language()) }) }}
               </option>
-            }
-          </select>
-          <p class="small muted">{{ i18n.t('crewMessages.showInHint') }}</p>
-        </div>
+              @for (language of languages; track language) {
+                <option [value]="language" [selected]="language === chosenLanguage()">
+                  {{ name(language) }}
+                </option>
+              }
+            </select>
+            <p class="small muted">{{ i18n.t('crewMessages.showInHint') }}</p>
+          </div>
+        }
       </section>
     }
   `,
@@ -210,6 +213,10 @@ export class CrewMessagesCard implements OnInit, OnDestroy {
   protected readonly messages = computed(() => sortReceived(this.list()));
   protected readonly waiting = computed(
     () => this.list().filter((m) => m.requiresConfirmation && m.confirmedAt === null).length,
+  );
+  /** Whether any message has a version in another language; the picker shows only then. */
+  protected readonly translated = computed(() =>
+    this.list().some((message) => message.versions.length > 1),
   );
   protected readonly offline = signal(false);
   protected readonly busy = signal(false);

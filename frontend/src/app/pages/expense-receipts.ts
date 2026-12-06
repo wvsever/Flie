@@ -90,7 +90,7 @@ const KNOWN_REFUSALS = [
       </header>
 
       <div class="col col-side">
-        @if (canFile() || correcting() !== null) {
+        @if ((canFile() && filesNew()) || correcting() !== null) {
           <section class="card" aria-labelledby="receipt-new-heading">
             <h2 id="receipt-new-heading">
               {{
@@ -274,7 +274,7 @@ const KNOWN_REFUSALS = [
               </p>
             }
           </section>
-        } @else if (dayKnown()) {
+        } @else if (dayKnown() && filesNew()) {
           <section class="card">
             <p class="muted">{{ i18n.t('expenseReceipts.noSite') }}</p>
           </section>
@@ -438,6 +438,14 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     if (periods !== null) return sitesOn(periods.periods, this.spentOn());
     return this.spentOn() === this.today() ? this.todaySites() : [];
   });
+  /**
+   * Whether a new receipt may be started here: always for supervisors and administrators; for a
+   * worker while the company lets workers hand in receipts. With the choice off, the worker still
+   * sees and corrects receipts already handed in (decision of 6 December 2026).
+   */
+  protected readonly filesNew = computed(
+    () => this.reviewer() || this.day()?.workerScreens?.expenseReceipts === true,
+  );
   /** Whether the person worked on any site in the days a receipt may cover. */
   protected readonly canFile = computed(
     () => (this.periods()?.periods.length ?? 0) > 0 || this.todaySites().length > 0,

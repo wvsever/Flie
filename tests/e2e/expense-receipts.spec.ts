@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
-import { expectNoAxeViolations, signInAs } from './support';
+import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 // BC14, ADR 0037 and its amendment. Goes offline: the app must come from the service worker.
 test.use({ serviceWorkers: 'allow' });
@@ -10,6 +10,12 @@ const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
   'base64',
 );
+
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
 
 test('a worker submits a receipt offline, it arrives once on reconnect, a rejection keeps its reason and the corrected receipt is sent again', async ({
   browser,

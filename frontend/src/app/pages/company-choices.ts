@@ -26,7 +26,36 @@ export type ChoiceCard =
   | 'agencyAttendance'
   | 'withholding'
   | 'invoiceArchive'
-  | 'workerInvoiceFields';
+  | 'workerInvoiceFields'
+  | 'workerScreens';
+
+/** The six choices of what a worker's phone shows, in page order; each off by default. */
+export const WORKER_SCREEN_FIELDS = [
+  'workerExpenseReceipts',
+  'workerTimeOff',
+  'workerSnags',
+  'workerTrips',
+  'workerMaterials',
+  'workerSignature',
+] as const;
+export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
+type WorkerScreenValues = Readonly<Record<WorkerScreenField, boolean>>;
+const SCREEN_LABELS: Readonly<Record<WorkerScreenField, MessageKey>> = {
+  workerExpenseReceipts: 'choices.workerScreens.expenseReceipts',
+  workerTimeOff: 'choices.workerScreens.timeOff',
+  workerSnags: 'choices.workerScreens.snags',
+  workerTrips: 'choices.workerScreens.trips',
+  workerMaterials: 'choices.workerScreens.materials',
+  workerSignature: 'choices.workerScreens.signature',
+};
+const NO_SCREENS: WorkerScreenValues = {
+  workerExpenseReceipts: false,
+  workerTimeOff: false,
+  workerSnags: false,
+  workerTrips: false,
+  workerMaterials: false,
+  workerSignature: false,
+};
 
 export interface ChoiceChange {
   readonly at: string;
@@ -42,6 +71,13 @@ export interface CompanyChoices {
   readonly invoiceArchive: boolean;
   /** Whether the worker's receipt form asks for the supplier and invoice number; off by default. */
   readonly workerInvoiceFields: boolean;
+  /** What a worker's phone shows (decision of 6 December 2026); absent from an older server. */
+  readonly workerExpenseReceipts?: boolean;
+  readonly workerTimeOff?: boolean;
+  readonly workerSnags?: boolean;
+  readonly workerTrips?: boolean;
+  readonly workerMaterials?: boolean;
+  readonly workerSignature?: boolean;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -340,6 +376,26 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('workerInvoiceFields') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-worker-screens">
+            <h2 id="choice-worker-screens">{{ i18n.t('choices.workerScreens.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.workerScreens.question') }}</legend>
+              @for (field of screenFields; track field) {
+                <label class="choice">
+                  <input
+                    type="checkbox"
+                    [name]="field"
+                    [checked]="draftScreens()[field]"
+                    (change)="setScreen(field, $any($event.target).checked)"
+                  />
+                  <span>{{ i18n.t(screenLabel(field)) }}</span>
+                </label>
+              }
+            </fieldset>
+            <p class="muted small">{{ i18n.t('choices.workerScreens.note') }}</p>
+            <p class="muted small" data-changed>{{ changed('workerScreens') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -403,6 +459,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly evidence = EVIDENCE;
   protected readonly archive = ARCHIVE;
   protected readonly workerFields = WORKER_FIELDS;
+  protected readonly screenFields = WORKER_SCREEN_FIELDS;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -411,6 +468,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftEvidence = signal<WithholdingEvidence>('optional');
   protected readonly draftArchive = signal(false);
   protected readonly draftWorkerFields = signal(false);
+  protected readonly draftScreens = signal<WorkerScreenValues>(NO_SCREENS);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -464,6 +522,14 @@ export class CompanyChoicesPage implements OnInit {
     return `payrollSettings.choice.${choice}`;
   }
 
+  protected screenLabel(field: WorkerScreenField): MessageKey {
+    return SCREEN_LABELS[field];
+  }
+
+  protected setScreen(field: WorkerScreenField, on: boolean): void {
+    this.draftScreens.update((screens) => ({ ...screens, [field]: on }));
+  }
+
   /** When a card last changed and by whom, or that it still has its default. */
   protected changed(card: ChoiceCard): string {
     const change = this.stored()?.changes[card] ?? null;
@@ -485,6 +551,11 @@ export class CompanyChoicesPage implements OnInit {
     this.draftEvidence.set(choices.withholdingEvidence);
     this.draftArchive.set(choices.invoiceArchive);
     this.draftWorkerFields.set(choices.workerInvoiceFields);
+    this.draftScreens.set(
+      Object.fromEntries(
+        WORKER_SCREEN_FIELDS.map((field) => [field, choices[field] === true]),
+      ) as WorkerScreenValues,
+    );
   }
 
   private text(error: unknown): string {
@@ -513,6 +584,7 @@ export class CompanyChoicesPage implements OnInit {
           withholdingEvidence: this.draftEvidence(),
           invoiceArchive: this.draftArchive(),
           workerInvoiceFields: this.draftWorkerFields(),
+          ...this.draftScreens(),
           version: current.version,
         }),
       );

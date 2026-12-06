@@ -69,3 +69,40 @@ Built locally with synthetic data with the [ADR 0037 amendment of 6 December 202
 
 - **Index and screen.** `index.csv` gains two last columns, `supplierName` and `invoiceNumber`, empty when nobody typed them; the columns before them keep their place. After an export the page lists every invoice of the export on screen with the day paid, who paid, the amount, the supplier and the invoice number, beside the problems it already named.
 - **A seventh choice: Receipts: supplier and invoice number from workers.** Off by default: the worker's receipt form stays as it was and the office fills both in at approval. On: the worker's form shows both, optional, never required. It applies the owner's rule [D-202fa24b-790d-4354-9839-317ad5d5c98f](../decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) that a worker's screens stay simple and that extra fields for workers are off by default and switched on by the administrator. Migration 0073 adds `company_choices.worker_invoice_fields` (0 or 1, default 0) with its change stamp; `GET` and `PUT /company-choices` carry `workerInvoiceFields`, versioned and audited like the others. A `PUT` without the field, from a page saved before it existed, keeps the stored value. The worker's phone reads the choice from `GET /expense-receipts/sites` (`askInvoiceFields`), which it already keeps for offline use, so workers never read the company's choices. The server accepts the two fields from a phone whatever the choice, so a phone with the choice cached on never fails.
+
+## Amendment: what a worker's phone shows (6 December 2026)
+
+Accepted by the project owner on 6 December 2026 from a review of the worker's screens ([D-04c1984a-dd08-4bad-bc78-7ce523cd99e0](../decisions-details.md#d-04c1984a-dd08-4bad-bc78-7ce523cd99e0)), applying the rule [D-202fa24b-790d-4354-9839-317ad5d5c98f](../decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) that a worker's screens stay simple. Built locally with synthetic data.
+
+**Context.** A worker (employee role) has only Today. Checking in and out was already one tap without scrolling, but Today was about four phone screens long (a demo worker measured 3,222 px at 390×844) and no setting switched any worker card off. The goal is about two screens for a typical worker.
+
+**Decision: six choices on one card, "What a worker's phone shows", each off by default.**
+
+1. **Workers hand in expense receipts.** Off: Today has no Expenses card, so no link to `/expense-receipts`, and that page offers a worker no new receipt. While a worker has receipts waiting on the phone, waiting for a decision or rejected, the card stays, and a rejected receipt can still be corrected and sent again: nothing handed in is lost.
+2. **Workers ask for time off in Flie.** Off: no ask form. Open requests, and decided ones whose last day is in the last 60 days, stay visible (a pending one can still be cancelled); with none, the card is hidden.
+3. **Workers see and record snags.** Off: no snag card on a worker's Today. On: one button per today's site, with its count of open snags, or **Record snag** where none is open. The office's and supervisors' snag pages and their Today are unchanged.
+4. **Drivers record trips on the phone.** Off: no mileage card, so no link to `/trips`, even with a vehicle assigned. The worker's Trips page also loses its CSV download in every case (their personal data export holds their trips); supervisors and administrators keep it.
+5. **Workers book material on work orders.** Off: no material booking on the worker's work orders.
+6. **Customer signs on the worker's phone.** Off: no customer-signature step on the worker's work orders. Photos and Start and Mark complete stay.
+
+Supervisors and administrators keep every card on their own Today. Migration 0074 adds `worker_expense_receipts`, `worker_time_off`, `worker_snags`, `worker_trips`, `worker_materials` and `worker_signature` (0 or 1, default 0) to `company_choices`, with one change stamp for the card (`worker_screens_changed_at`, `_by`). `GET` and `PUT /company-choices` carry the six values (`workerExpenseReceipts` to `workerSignature`) and the card `workerScreens` in `changes`; a save is versioned and audited with the six values, and a `PUT` without them, from an older page, keeps the stored values.
+
+**How the phone learns them.** Workers are refused the company choices, so `GET /me/day`, which the phone already keeps for offline use, carries `workerScreens` (the six values), `receiptsToFollow` (the reader's own receipts waiting for a decision or rejected) and `openSnags` (open snags per today's site, only while the snags choice is on). A copy cached before these fields existed reads as all off.
+
+**The choices are UI only.** No route reads them to refuse anything: a receipt, trip, time-off request or snag that a phone queued while a choice was on is accepted when it arrives with the choice off, and a resend stays a replay. The server's own checks (assignment, role, version, idempotency) are unchanged. Hiding is not forbidding; forbidding would lose work already done on a phone.
+
+**Also on Today, show only when there is something to show** (no choice needed):
+
+- Work orders: no card without an order, a refusal or a notice (no "No work orders for today").
+- Safety qualifications: only those ending within 30 days or ended, leaving out an ended one that a newer record of the same kind replaced; the personal data export holds the full list.
+- **Hand in this week**: from the worker's last planned day of the week (Friday without a plan) until the week is handed in. `GET /me/time` carries `handIn` (Monday, last planned day from the latest published revision, and the week's state); the phone decides, and handing in is checked on the server as before.
+- Crew messages: the language picker only when a message has another language version. Messages themselves stay (safety; Welfare Act art. 5, royal decree of 25 January 2001).
+- Site permits: one line per permit (kind, until when, the first line of its conditions), details on tap; the note that the screen is not the permit stays.
+- Plan, on a worker's Today: no revision line, the next three shifts with **Show all**, and company days off of the next six weeks; the change notice stays.
+- **My duties today** and the official registration card come directly under the working-time card (registering at the moment itself is a duty from 1 January 2027).
+
+**Fixes.** The Connection row followed only its first check: it now follows the browser's offline and online events and shows only while offline or while the service cannot be reached. The footer "Development build with synthetic data only." shows only on a development installation or a demo (`GET /auth/methods`: `development` or `demo`). Offline, the time card no longer shows "Planned today" for the site of a start that still waits on the phone.
+
+**Measured** (demo worker Dries Aerts, 390×844, Today at rest): 3,222 px before; 2,797 px with the demo's choices on; 2,141 px with the defaults. A worker with nothing extra (Wim Hermans): 2,181 px before, 1,445 px with the defaults. Check-in stays one tap, on the first screen, at the same place whatever the choices. Evidence: [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](../test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43).
+
+**Demo data.** The demo company switches all six on, so the public demo shows them in use; the demo guide says a new installation has them off.

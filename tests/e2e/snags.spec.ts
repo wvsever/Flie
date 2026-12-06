@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { collectProblems, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 /** Harbour Lane 12 (demo), from database/seed/demo.sql: Sam supervises, Robin works there. */
 const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -16,6 +16,12 @@ async function openCount(list: Locator): Promise<number> {
   return Number(/(\d+) open/.exec(text)?.[1] ?? Number.NaN);
 }
 
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
+
 test('a worker records three snags offline, one is fixed with a photo, and the supervisor accepts it', async ({
   browser,
 }) => {
@@ -28,7 +34,8 @@ test('a worker records three snags offline, one is fixed with a photo, and the s
   await signInAs(robin, /Robin Worker/);
   await robin
     .getByRole('region', { name: 'Snag list' })
-    .getByRole('button', { name: /Open the snag list · Harbour Lane 12/ })
+    // "Record snag" while the site has none open, "Open the snag list" with its count otherwise.
+    .getByRole('button', { name: /(Record snag|Open the snag list) · Harbour Lane 12/ })
     .click();
   const list = robin.getByRole('region', { name: 'Snags at Harbour Lane 12 (demo)' });
   // Loaded: either the snags so far or the empty-list line.

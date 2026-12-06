@@ -342,7 +342,35 @@ export interface MyDay {
     readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'> &
       Partial<Pick<Worksite, 'latitude' | 'longitude' | 'officialAttendanceUrl'>>;
   }[];
+  /**
+   * Which extra cards a worker's Today shows (company choices, all off by default). Absent from
+   * a copy cached before they existed, which reads as all off.
+   */
+  readonly workerScreens?: WorkerScreens;
+  /** The reader's receipts waiting for a decision or rejected; their way stays while any. */
+  readonly receiptsToFollow?: number;
+  /** Open snags of today's sites, sent only while the snags choice is on. */
+  readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
 }
+
+/** The company's choices for a worker's screens, as GET /me/day sends them. */
+export interface WorkerScreens {
+  readonly expenseReceipts: boolean;
+  readonly timeOff: boolean;
+  readonly snags: boolean;
+  readonly trips: boolean;
+  readonly materials: boolean;
+  readonly signature: boolean;
+}
+
+export const NO_WORKER_SCREENS: WorkerScreens = {
+  expenseReceipts: false,
+  timeOff: false,
+  snags: false,
+  trips: false,
+  materials: false,
+  signature: false,
+};
 
 export type EventType = 'start' | 'break' | 'resume' | 'stop';
 export type WorkState = 'off' | 'working' | 'on-break';
@@ -368,6 +396,13 @@ export interface MyTime {
     readonly type: EventType;
     readonly occurredAt: string;
   }[];
+  /** This week for "Hand in this week"; absent from a copy cached before it existed. */
+  readonly handIn?: {
+    readonly weekStart: string;
+    /** The last day this week the published plan has the worker working; null without one. */
+    readonly lastPlannedDay: string | null;
+    readonly state: 'draft' | 'submitted' | 'approved';
+  };
 }
 
 export interface SiteLabel {

@@ -1285,3 +1285,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Alternatives considered** — Showing the two optional fields on every worker's form, as first proposed; rejected because every extra field on the phone distracts from the worker's main task.
 
 **Affected tickets** — BC14 (receipts) and any later ticket that adds a field or feature to a worker's screen.
+
+## D-04c1984a-dd08-4bad-bc78-7ce523cd99e0
+
+**A worker's Today shows the day and the time card by default; extra worker cards are company choices**
+
+**Status** — Accepted by the project owner on 6 December 2026, from a review of the worker's screens. Built locally with synthetic data.
+
+**Decision and reason** — Today was about four phone screens long for a worker and no setting switched a worker card off. The owner accepted the review's recommendations: (A) six company choices on **Settings → Company choices**, each off by default: workers hand in expense receipts, ask for time off in Flie, see and record snags, record trips on the phone (drivers), book material on work orders, and have the customer sign on their phone; (B) cards show only when there is something to show (work orders, safety qualifications ending or ended, **Hand in this week** from the last planned day, the crew-message language picker, one line per permit, a shorter plan); (C) **My duties today** and the official registration directly under the working-time card; (D) three fixes: the Connection row follows going offline and shows only when there is a problem, the development footer shows only in development and the demo, and the offline time card no longer names the queued start's site as planned elsewhere. Check-in and check-out stay one tap, without scrolling, at the same place. Hiding a card never refuses work: the server accepts a receipt, trip, time-off request or snag queued while a choice was on. The goal is about two screens for a typical worker. It applies [D-202fa24b-790d-4354-9839-317ad5d5c98f](#d-202fa24b-790d-4354-9839-317ad5d5c98f).
+
+**Where** — [ADR 0045 amendment of 6 December 2026](adr/0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026), with notes in ADRs 0009, 0021, 0024, 0034, 0036, 0037, 0039 and 0040; migration 0074. Evidence: [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43).
+
+**Alternatives considered** — Refusing on the server what a choice hides; rejected because a phone that queued work while the choice was on would lose it. Reading the company choices on the phone; rejected because workers are refused them, so the flags come with the worker's own day.
+
+**Affected tickets** — BC14, E2, BC19, E3, F1, BC20, BC16, BC8 and any later ticket that adds a card to a worker's Today.

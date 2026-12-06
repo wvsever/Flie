@@ -319,96 +319,97 @@ export class WorkOrderNote {
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [CARD_HEAD_STYLES, STYLES, MY_STYLES],
   template: `
-    <section class="card" aria-labelledby="my-wo-heading">
-      <div class="card-head">
-        <span class="card-icon"><flie-icon name="workOrders" /></span>
-        <h2 id="my-wo-heading">{{ i18n.t('workOrders.title') }}</h2>
-      </div>
-      @if (notice(); as notice) {
-        <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
-      }
-      @for (refused of refusedElsewhere(); track refused.id) {
-        <div class="notice notice-error" role="alert">
-          <p>
-            {{ i18n.t('workOrders.notSentGone', { title: refused.meta['title'] ?? '' }) }}
-            {{ refusedText(refused) }}
-          </p>
-          <button type="button" class="btn btn-secondary" (click)="discard(refused)">
-            {{ i18n.t('workOrders.discard') }}
-          </button>
+    <!-- Hidden while there is nothing to show: no order, no refusal and no notice. -->
+    @if (view().length > 0 || refusedElsewhere().length > 0 || notice() !== null) {
+      <section class="card" aria-labelledby="my-wo-heading">
+        <div class="card-head">
+          <span class="card-icon"><flie-icon name="workOrders" /></span>
+          <h2 id="my-wo-heading">{{ i18n.t('workOrders.title') }}</h2>
         </div>
-      }
-      <ul class="rows wo-tiles">
-        @for (order of view(); track order.id) {
-          <li class="row wo-row wo-tile" [attr.data-state]="order.state">
-            <flie-work-order-summary [order]="order" [today]="today()" />
-            @if (waiting().has(order.id)) {
-              <p class="small muted wo-note" role="status">{{ i18n.t('workOrders.waiting') }}</p>
-            }
-            @for (refused of refusedFor(order.id); track refused.id) {
-              <div class="notice notice-error wo-note" role="alert">
-                <p>
-                  {{ refusedText(refused) }}
-                  @if (noteOf(refused); as note) {
-                    {{ i18n.t('workOrders.note', { note }) }}
-                  }
-                </p>
+        @if (notice(); as notice) {
+          <p class="notice" [class.notice-error]="notice.error" role="alert">{{ notice.text }}</p>
+        }
+        @for (refused of refusedElsewhere(); track refused.id) {
+          <div class="notice notice-error" role="alert">
+            <p>
+              {{ i18n.t('workOrders.notSentGone', { title: refused.meta['title'] ?? '' }) }}
+              {{ refusedText(refused) }}
+            </p>
+            <button type="button" class="btn btn-secondary" (click)="discard(refused)">
+              {{ i18n.t('workOrders.discard') }}
+            </button>
+          </div>
+        }
+        <ul class="rows wo-tiles">
+          @for (order of view(); track order.id) {
+            <li class="row wo-row wo-tile" [attr.data-state]="order.state">
+              <flie-work-order-summary [order]="order" [today]="today()" />
+              @if (waiting().has(order.id)) {
+                <p class="small muted wo-note" role="status">{{ i18n.t('workOrders.waiting') }}</p>
+              }
+              @for (refused of refusedFor(order.id); track refused.id) {
+                <div class="notice notice-error wo-note" role="alert">
+                  <p>
+                    {{ refusedText(refused) }}
+                    @if (noteOf(refused); as note) {
+                      {{ i18n.t('workOrders.note', { note }) }}
+                    }
+                  </p>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-secondary" (click)="tryAgain(refused)">
+                      {{ i18n.t('workOrders.tryAgain') }}
+                    </button>
+                    <button type="button" class="btn btn-secondary" (click)="discard(refused)">
+                      {{ i18n.t('workOrders.discard') }}
+                    </button>
+                  </div>
+                </div>
+              }
+              @if (order.state !== 'draft') {
+                <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
+              }
+              @if (materials() && (order.state === 'in-progress' || order.state === 'completed')) {
+                <flie-work-order-materials [order]="order" [canBook]="true" />
+              }
+              @if (signature() && order.state === 'completed') {
+                <flie-work-order-signature [order]="order" />
+              }
+              @if (isPending(order, 'complete')) {
+                <flie-work-order-note
+                  [orderId]="order.id"
+                  [returning]="isPending(order, 'return')"
+                  [busy]="busy()"
+                  (sent)="sendNote(order, $event)"
+                  (cancelled)="cancelNote(order)"
+                />
+              } @else if (order.state === 'assigned') {
                 <div class="row-actions">
-                  <button type="button" class="btn btn-secondary" (click)="tryAgain(refused)">
-                    {{ i18n.t('workOrders.tryAgain') }}
-                  </button>
-                  <button type="button" class="btn btn-secondary" (click)="discard(refused)">
-                    {{ i18n.t('workOrders.discard') }}
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    [disabled]="busy()"
+                    (click)="queue(order, 'start')"
+                  >
+                    {{ i18n.t('workOrders.start') }}
                   </button>
                 </div>
-              </div>
-            }
-            @if (order.state !== 'draft') {
-              <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
-            }
-            @if (order.state === 'in-progress' || order.state === 'completed') {
-              <flie-work-order-materials [order]="order" [canBook]="true" />
-            }
-            @if (order.state === 'completed') {
-              <flie-work-order-signature [order]="order" />
-            }
-            @if (isPending(order, 'complete')) {
-              <flie-work-order-note
-                [orderId]="order.id"
-                [returning]="isPending(order, 'return')"
-                [busy]="busy()"
-                (sent)="sendNote(order, $event)"
-                (cancelled)="cancelNote(order)"
-              />
-            } @else if (order.state === 'assigned') {
-              <div class="row-actions">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  [disabled]="busy()"
-                  (click)="queue(order, 'start')"
-                >
-                  {{ i18n.t('workOrders.start') }}
-                </button>
-              </div>
-            } @else if (order.state === 'in-progress') {
-              <div class="row-actions">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  [disabled]="busy()"
-                  (click)="askNote(order, 'complete')"
-                >
-                  {{ i18n.t('workOrders.complete') }}
-                </button>
-              </div>
-            }
-          </li>
-        } @empty {
-          <li class="muted">{{ i18n.t('workOrders.none') }}</li>
-        }
-      </ul>
-    </section>
+              } @else if (order.state === 'in-progress') {
+                <div class="row-actions">
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    [disabled]="busy()"
+                    (click)="askNote(order, 'complete')"
+                  >
+                    {{ i18n.t('workOrders.complete') }}
+                  </button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
   `,
 })
 export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
@@ -416,6 +417,10 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   private readonly company = inject(CompanyProfile);
   private readonly outbox = inject(Outbox);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  /** Material booking on the worker's orders: a company choice for workers, off by default. */
+  readonly materials = input(true);
+  /** The customer's signature on the worker's phone: a company choice for workers. */
+  readonly signature = input(true);
 
   /** This member's work-order actions in the outbox, in the order they were made. */
   private readonly queued = computed(() =>

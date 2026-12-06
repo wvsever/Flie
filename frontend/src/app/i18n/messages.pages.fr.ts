@@ -2603,6 +2603,19 @@ export const pagesFr: PageMessages = {
   'choices.workerFields.on': 'Oui : les travailleurs peuvent les saisir, jamais obligatoires',
   'choices.workerFields.note':
     'Dans les deux cas, le bureau peut compléter ou corriger les deux lors de l’approbation, et ils figurent dans le fichier du comptable et dans les factures d’une période. Les écrans d’un travailleur restent simples, sauf si l’entreprise a besoin de plus.',
+  'choices.workerScreens.title': 'Ce que montre le téléphone d’un travailleur',
+  'choices.workerScreens.question':
+    'Pointer l’arrivée et le départ est la tâche principale d’un travailleur : Aujourd’hui ne montre que cela et les obligations du jour. Activez ce que vos travailleurs font aussi sur le téléphone.',
+  'choices.workerScreens.expenseReceipts': 'Les travailleurs remettent leurs tickets de frais',
+  'choices.workerScreens.timeOff': 'Les travailleurs demandent leurs congés dans Flie',
+  'choices.workerScreens.snags': 'Les travailleurs voient et notent les réserves',
+  'choices.workerScreens.trips': 'Les conducteurs notent leurs trajets sur le téléphone',
+  'choices.workerScreens.materials': 'Les travailleurs notent le matériel sur les bons de travail',
+  'choices.workerScreens.signature': 'Le client signe sur le téléphone du travailleur',
+  'choices.workerScreens.note':
+    'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
+  'crewPermits.until': 'jusqu’au {date}',
+  'schedule.daysOffSoon': "Jours de congé de l'entreprise, six prochaines semaines",
   'choices.archive.exportLink': 'Factures d’une période',
   'choices.receipts.title': 'Durée de conservation des tickets de frais décidés',
   'choices.receipts.question':
