@@ -1,6 +1,7 @@
 import {
   expect,
   request as apiRequest,
+  type APIRequestContext,
   type ConsoleMessage,
   type Frame,
   type Page,
@@ -205,11 +206,13 @@ export const WORKER_SCREENS = [
 ] as const;
 
 /**
- * Sets the worker-screen choices as the seeded company's administrator, through the API with its
- * own session, so the page's session is untouched. A new installation has all six off; tests of
- * a worker feature switch them on first. The database goes back to the seed with the next file.
+ * Runs `use` with an API request context signed in as the seeded company's administrator, with
+ * its own session, so a page's session is untouched. `headers` carries the session cookie.
  */
-export async function setWorkerScreens(baseURL: string | undefined, on: boolean): Promise<void> {
+export async function asAdmin<T>(
+  baseURL: string | undefined,
+  use: (api: APIRequestContext, headers: Record<string, string>) => Promise<T>,
+): Promise<T> {
   if (baseURL === undefined) throw new Error('No base URL');
   const api = await apiRequest.newContext({ baseURL, extraHTTPHeaders: { origin: baseURL } });
   try {
@@ -227,7 +230,19 @@ export async function setWorkerScreens(baseURL: string | undefined, on: boolean)
       .filter((header) => header.name.toLowerCase() === 'set-cookie')
       .map((header) => header.value.split(';')[0])
       .join('; ');
-    const headers = { cookie };
+    return await use(api, { cookie });
+  } finally {
+    await api.dispose();
+  }
+}
+
+/**
+ * Sets the worker-screen choices as the seeded company's administrator. A new installation has
+ * all six off; tests of a worker feature switch them on first. The database goes back to the
+ * seed with the next file.
+ */
+export async function setWorkerScreens(baseURL: string | undefined, on: boolean): Promise<void> {
+  await asAdmin(baseURL, async (api, headers) => {
     const read = await api.get('/api/v1/company-choices', { headers });
     expect(read.status(), await read.text()).toBe(200);
     const body: Record<string, unknown> = { ...((await read.json()) as Record<string, unknown>) };
@@ -235,7 +250,5 @@ export async function setWorkerScreens(baseURL: string | undefined, on: boolean)
     for (const key of WORKER_SCREENS) body[key] = on;
     const saved = await api.put('/api/v1/company-choices', { data: body, headers });
     expect(saved.status(), await saved.text()).toBe(200);
-  } finally {
-    await api.dispose();
-  }
+  });
 }
