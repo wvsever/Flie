@@ -1,8 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { collectProblems, expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
+
+// A worker's phone shows these only when the company switches them on (ADR 0045, 6 December
+// 2026); a new installation has them off.
+test.beforeEach(async ({ baseURL }) => {
+  await setWorkerScreens(baseURL, true);
+});
 
 test('an administrator assigns a van, the worker records a trip from odometer readings and exports it', async ({
   page,
@@ -57,18 +63,8 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   const trip = worker.getByRole('listitem').filter({ hasText: label });
   await expect(trip).toContainText('42 km');
   await expectNoAxeViolations(worker);
-  const [download] = await Promise.all([
-    worker.waitForEvent('download'),
-    worker.getByRole('button', { name: 'Download CSV' }).click(),
-  ]);
-  expect(download.suggestedFilename()).toMatch(
-    /^flie-trips-\d{4}-\d{2}-01-\d{4}-\d{2}-\d{2}\.csv$/,
-  );
-  const csv = readFileSync(await download.path(), 'utf8');
-  expect(csv.split('\r\n')[0]).toContain('"tripDate","workerReference","workerName","vehicle"');
-  expect(csv).toContain(`"Robin Worker (demo)","${label}","1-ABC-123","km","1000","1042","42"`);
-  // A worker sees only their own trips: no other worker's name is in the file.
-  expect(csv).not.toContain('Sam Supervisor');
+  // The CSV is for the office: a worker's Trips page offers none (6 December 2026).
+  await expect(worker.getByRole('button', { name: 'Download CSV' })).toHaveCount(0);
   await context.close();
 
   // The administrator corrects the end reading with a reason; what was recorded stays visible.
@@ -82,6 +78,16 @@ test('an administrator assigns a van, the worker records a trip from odometer re
   await expect(recorded).toContainText('Recorded as 1,000 to 1,042');
   await expect(recorded).toContainText('Typed 42 instead of 24');
   await expectNoAxeViolations(page);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download CSV' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(
+    /^flie-trips-\d{4}-\d{2}-01-\d{4}-\d{2}-\d{2}\.csv$/,
+  );
+  const csv = readFileSync(await download.path(), 'utf8');
+  expect(csv.split('\r\n')[0]).toContain('"tripDate","workerReference","workerName","vehicle"');
+  expect(csv).toContain(`"Robin Worker (demo)","${label}","1-ABC-123","km"`);
 
   // A trip the worker missed is recorded for them, with a reason (ADR 0021 amendment).
   const missed = page.getByRole('region', { name: 'Record a missed trip' });

@@ -100,7 +100,13 @@ export interface DeletedSubmissions {
   readonly complianceEvidence: number;
 }
 
-/** Counts only, recorded once per nightly run with any of these periods set. */
+/** Withholding checks past the company's chosen years (ADR 0045), with their audit events. */
+export interface DeletedWithholdingChecks {
+  readonly checks: number;
+  readonly auditEvents: number;
+}
+
+/** Counts only, recorded once per nightly run with any of these periods set or a check deleted. */
 export interface RecordsSweepRecord {
   readonly ended: DeletedEndedRecords | null;
   readonly officialSubmissions: DeletedSubmissions | null;
@@ -110,7 +116,9 @@ export interface RecordsSweepRecord {
   /** Accepted snags, under the work-order period (BC19, ADR 0040). */
   readonly snags: DeletedSnags | null;
   readonly audit: AuditSweep | null;
-  readonly years: RecordYears;
+  /** Withholding checks past the years chosen on Company choices (ADR 0045); always looked at. */
+  readonly withholdingChecks: DeletedWithholdingChecks;
+  readonly years: RecordYears & { readonly withholdingCheckYears: number };
 }
 
 /** One worker's oldest records before the first kept week, read together. */
@@ -218,15 +226,22 @@ export interface RetentionStore {
    */
   sweepAudit(beforeIso: string, window: number, occurrenceLimit: number): Promise<AuditSweep>;
   recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void>;
+  /** Deletes trips dated before `beforeDate`, oldest first, with corrections and audit events. */
+  deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
+  /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
+  deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
+  /** How many years the company keeps withholding checks (Company choices, ADR 0045); 7 by default. */
+  withholdingCheckYears(): Promise<number>;
+  /**
+   * Deletes withholding checks consulted before `beforeIso`, oldest first, with their audit
+   * events; the latest check of a company that names a project still active is kept.
+   */
+  deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /**
    * Deletes, up to `limit` of each kind, ended engagements and assignments, former workers
    * without a login, archived worksites and archived projects whose end or archive is before
    * the cutoff, and only when no record that is kept refers to them.
    */
-  /** Deletes trips dated before `beforeDate`, oldest first, with corrections and audit events. */
-  deleteOldTrips(beforeDate: LocalDate, limit: number): Promise<DeletedTrips>;
-  /** Deletes received and rejected submissions last changed before `beforeIso`, with their audit events. */
-  deleteSettledSubmissions(beforeIso: string, limit: number): Promise<DeletedSubmissions>;
   deleteEndedRecords(
     cutoff: LocalDate,
     cutoffIso: string,

@@ -81,6 +81,13 @@ import {
   type ComplianceDeps,
 } from '../application/compliance';
 import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
+import { D1CompanyChoicesStore } from './adapters/d1-company-choices-store';
+import { myDayWithScreens } from '../application/worker-screens';
+import {
+  getCompanyChoices,
+  updateCompanyChoices,
+  type CompanyChoicesDeps,
+} from '../application/company-choices';
 import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as sharedPhotos from '../application/shared-photos';
@@ -696,7 +703,7 @@ const SITE_HANDLERS = {
   ),
   'assignment.end': siteMutation((c, b) => sites.endAssignment(c.sites, c.actor, id(c), b)),
   'me.day': siteRead(
-    (c) => sites.myDay(c.sites, c.actor),
+    (c) => myDayWithScreens(c.sites, c.actor, new D1CompanyChoicesStore(c.env.DB)),
     (day) => day,
   ),
   'siteLabels.list': siteRead(
@@ -704,7 +711,7 @@ const SITE_HANDLERS = {
     (labels) => ({ sites: labels }),
   ),
   'me.time': siteRead(
-    (c) => time.myTime(c.sites, c.actor),
+    (c) => timesheets.myTimeWithWeek(c.sites, c.actor),
     (value) => value,
   ),
   'me.timeEvents.create': (context) =>
@@ -1082,6 +1089,11 @@ const SITE_HANDLERS = {
     (policy) => policy,
   ),
   'payrollPolicy.update': siteMutation((c, b) => payroll.updatePayrollPolicy(c.sites, c.actor, b)),
+  'companyChoices.get': siteRead(
+    (c) => getCompanyChoices(choicesDeps(c), c.actor),
+    (choices) => choices,
+  ),
+  'companyChoices.update': siteMutation((c, b) => updateCompanyChoices(choicesDeps(c), c.actor, b)),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -1350,7 +1362,12 @@ const SITE_PERMIT_HANDLERS = {
 
 /** Counterparty withholding checks (BC3, ADR 0041). */
 function withholdingCheckDeps(c: Context): withholdingChecks.WithholdingCheckDeps {
-  return { checks: new D1WithholdingCheckStore(c.env.DB), clock: c.sites.clock };
+  return {
+    checks: new D1WithholdingCheckStore(c.env.DB),
+    clock: c.sites.clock,
+    companyTimeZone: c.sites.companyTimeZone,
+    years: new D1RetentionStore(c.env.DB),
+  };
 }
 
 const WITHHOLDING_CHECK_HANDLERS = {
@@ -1373,6 +1390,10 @@ const WITHHOLDING_CHECK_HANDLERS = {
       // A replay answers 200 with the stored check, so a retried request is safe.
       return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
     }),
+  'withholdingCheckRetention.preview': siteRead(
+    (c) => withholdingChecks.previewWithholdingRetention(withholdingCheckDeps(c), c.actor),
+    (value) => value,
+  ),
   'withholdingCheckSettings.get': siteRead(
     (c) => withholdingChecks.getWithholdingCheckSettings(withholdingCheckDeps(c), c.actor),
     (value) => value,
@@ -1417,9 +1438,15 @@ function officialContexts(env: Env): OfficialContextSource | null {
   };
 }
 
+/** The company's choices (ADR 0045). */
+function choicesDeps(c: Context): CompanyChoicesDeps {
+  return { choices: new D1CompanyChoicesStore(c.env.DB), clock: c.sites.clock };
+}
+
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function complianceDeps(c: Context): ComplianceDeps {
   return {
+    choices: new D1CompanyChoicesStore(c.env.DB),
     declarations: new D1DeclarationStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     evidence: new D1EvidenceStore(c.env.DB),
@@ -1522,7 +1549,7 @@ async function readReceiptForm(
 
 const EXPENSE_RECEIPT_HANDLERS = {
   'expenseReceipts.sites': siteRead(
-    (c) => expenseReceipts.receiptSites(c.sites, c.actor),
+    (c) => expenseReceipts.receiptSites(c.sites, c.actor, new D1CompanyChoicesStore(c.env.DB)),
     (sites) => sites,
   ),
   'expenseReceipts.mine': siteRead(
@@ -1538,6 +1565,18 @@ const EXPENSE_RECEIPT_HANDLERS = {
         c.url.searchParams.get('to'),
       ),
     (list) => list,
+  ),
+  'expenseReceipts.invoices': siteRead(
+    (c) =>
+      expenseReceipts.invoicesForPeriod(
+        c.sites,
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+        c.url.searchParams.get('afterDay'),
+        c.url.searchParams.get('afterId'),
+      ),
+    (page) => page,
   ),
   'expenseReceipts.submit': async (c: Context): Promise<Response> => {
     if (c.actor === null) return failureResponse({ kind: 'unauthenticated' }, c.requestId);

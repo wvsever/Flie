@@ -59,6 +59,10 @@ One fact is not stored where the rule needs it: a site's activity is read today 
   - A day before version 2, and a kept evaluation going stale on a changed fact or version.
   - API tests that a supervisor sees only supervised sites and a worker is refused.
 
+## Update: version 3 follows the company's choice (6 December 2026)
+
+What "one single subcontractor" counts is now a company choice ([ADR 0045](0045-company-choices.md)): every level by default, the careful reading of art. 30bis, § 1, 4°, or direct subcontractors only. Version 3, from 6 December 2026, decides one direct subcontractor with its own below €5,000 by that choice instead of keeping it unknown; version 2 keeps the days before. The open point below is answered per company until RSZ answers.
+
 ## Open points
 
 - **What "één enkel onderaannemer" counts.** The contractor's direct subcontractors or every subcontractor in the chain ([Q-411eada9-d388-4d58-9c13-15f98b6c0d40](../open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40)). To be asked of RSZ ([question 14](../questions-for-rsz.md#declaration-of-works)) and kept unknown until answered.
@@ -143,3 +147,18 @@ The Welfare Act's *voorafgaande aangifte* is art. 6ter (from 1 January 2014): a 
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 The Flemish government decision of 4 September 2026, art. 2, limits construction as a risk sector for Flemish chain liability to works subject to the declaration of art. 30bis, § 7, within the § 9 thresholds, "om de wetgeving zoveel als mogelijk af te stemmen op bestaande verplichtingen" ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)). The proposed chain check in [BC4](../belgian-construction-plan.md#ticket-bc4) would therefore read this rule's result for a Flemish site rather than ask a new question. Any later change to this rule's thresholds or unknowns changes that check too. The start date of the Flemish written-statement duty is unresolved ([ADR 0031](0031-subcontractor-dossier.md#update-5-december-2026-third-reading-who-is-liable-from-when-and-what-to-keep)).
+
+## Update, 6 December 2026: the owner's reading of the "other works"
+
+Decided by the project owner on 6 December 2026 (checklist item 53, [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](../decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed)), from the [reading of 6 December 2026](../open-questions-analysis-2026-12-06.md#works-covered-by-the-welfare-acts-prior-declaration). Not validated by a specialist; the rule and its versions do not change.
+
+- **What the "other works" are.** The works of art. 30bis, § 1, 1°, b), which never get a threshold (§ 9), are read as the works that need a prior notice under other safety rules, not as a list under art. 6ter, which only enables the King and has no known implementing decree.
+- **Who declares them.** For those works the person who owes the notice is treated as the contractor (art. 30bis, § 7, fifth paragraph, c)), for example the employer who owes it.
+- **Two confirmed notices.** The saved Welfare at Work Code has two current notice duties: asbestos removal (art. VI.3-27, on the FOD's form since 22 December 2025) and the first use of biological agents of groups 2 to 4 (art. VII.1-77). The five cases of the explanatory memorandum (Chamber DOC 53 3053/001) are its examples ("bijvoorbeeld"), not a list. For hyperbaric work, ionising radiation and hydrogen cyanide no current notice duty was found in the saved Code; that is shown once as unknown, with the next step to ask FOD WASO.
+- **The project fact.** "The works need a prior notice" also covers, on the careful side, a site that needs the notice of art. 45 of the royal decree of 25 January 2001; the open point above on works of § 1, 1°, a), stays. The hint under the fact on **Contract and chain** (`projectScope.priorNoticeHint`, in English, Dutch and French) now names the site criteria of the 2001 decree, asbestos removal and the first use of biological agents of groups 2 to 4, and says once that whether other work needs a notice is unknown, with FOD WASO as the place to ask.
+
+## Update, 6 December 2026 (second reading): the own-account exceptions
+
+A research note from an AI reading of the saved texts ([legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). It changes no decision and no code; nothing here has been validated by a specialist.
+
+*Who counts as the contractor* in the Context above is incomplete. The Act of 15 May 2024, art. 205 (`subcontracting-act-2024-05-15`), with effect from 1 April 2022 (art. 206), changed art. 30bis, § 7, fifth paragraph, b). The contractor doing such works for its own account now excludes "de Staat, de federale instellingen van openbaar nut, de Gewesten, de Gemeenschappen, de provincies, de gemeenten, de openbare instellingen van sociale zekerheid en andere publiekrechtelijke rechtspersonen die geen enkele economische activiteit uitoefenen", and excludes cleaning or maintenance activities in the sense of the royal decree of 9 February 1971 that are also works in immovable property. Checked against the saved copy. The rule has no own-account case, so nothing built changes; the wording of any future own-account note must include both exceptions.

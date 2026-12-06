@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Settings } from './settings';
 import { settle } from '../testing/settle';
 
@@ -8,7 +9,7 @@ describe('Settings', () => {
   it('shows the saved language and time zone, and saves them unchanged (regression: first option shown)', async () => {
     TestBed.configureTestingModule({
       imports: [Settings],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(Settings);

@@ -13,3 +13,5 @@
 | [EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4) | Portable Node.js host |
 | [EV-20e03975-704c-4f7e-9bad-e65c42b498f4](test-and-release-evidence-details.md#ev-20e03975-704c-4f7e-9bad-e65c42b498f4) | Expense receipts by photo |
 | [EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e](test-and-release-evidence-details.md#ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e) | Counterparty withholding checks |
+| [EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd](test-and-release-evidence-details.md#ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd) | Working-time advice |
+| [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |

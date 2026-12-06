@@ -217,6 +217,7 @@ const FACT_KEYS: Readonly<Record<keyof Inputs, MessageKey>> = {
   subcontractors: 'scope.changed.chain',
   priorNotice: 'scope.changed.priorNotice',
   chainRole: 'scope.changed.chain',
+  subcontractorCounting: 'scope.changed.counting',
 };
 
 /**

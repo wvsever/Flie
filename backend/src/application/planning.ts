@@ -233,11 +233,16 @@ export async function addAbsence(
   if (!slot.ok) return slot;
   const reason = readText(body, 'reason', 200);
   if (!reason.ok) return reason;
+  // Optional: the administrator marks the absence as a catch-up rest day (BC22, ADR 0044).
+  const mark = body['catchUpRest'];
+  if (mark !== undefined && typeof mark !== 'boolean')
+    return fail({ kind: 'invalid', field: 'catchUpRest', reason: 'format' });
   const absence: Absence = {
     ...slot.value,
     reason: reason.value,
     requestId: null,
     category: null,
+    catchUpRest: mark === true,
   };
   const existing = await deps.planning.getAbsence(absence.id);
   if (existing !== null) {
@@ -245,7 +250,8 @@ export async function addAbsence(
       existing.workerId === absence.workerId &&
       existing.date === absence.date &&
       existing.startsAt === absence.startsAt &&
-      existing.endsAt === absence.endsAt;
+      existing.endsAt === absence.endsAt &&
+      existing.catchUpRest === absence.catchUpRest;
     return same
       ? ok({ absence: existing, replayed: true })
       : fail({ kind: 'conflict', reason: 'mutation-reused' });

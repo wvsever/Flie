@@ -57,6 +57,8 @@ test('a missing qualification warns on the plan until it is recorded, and never 
         issuer: 'Synthetic Training Centre',
         reference: 'SYNTH-FA-E2E',
         obtainedOn: '2026-01-05',
+        // Ending within 30 days, so Today shows it (6 December 2026 amendment of ADR 0039).
+        validUntil: new Date(Date.now() + 10 * 86_400_000).toISOString().slice(0, 10),
       });
       const { id: assignmentId } = (await assigned.json()) as { id: string };
       return {
@@ -182,7 +184,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   expect(refused).toEqual([404, 403, 403]);
   await samContext.close();
 
-  // Robin sees his own course on Today.
+  // Robin sees his own course, ending soon, on Today.
   const robinContext = await browser.newContext();
   const robin = await robinContext.newPage();
   await signInAs(robin, /Robin Worker/);

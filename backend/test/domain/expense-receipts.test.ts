@@ -36,8 +36,38 @@ describe('receipt details', () => {
       amountCents: 1250,
       category: 'parking',
       note: 'Quay car park',
+      supplierName: null,
+      invoiceNumber: null,
     });
     expect(readReceiptDetails({ ...valid, note: '   ' }, TODAY)).toMatchObject({ note: null });
+  });
+
+  it('reads the optional supplier and invoice number: trimmed, one line, within their length', () => {
+    expect(
+      readReceiptDetails(
+        { ...valid, supplierName: '  Quayside Parking (synthetic) ', invoiceNumber: ' QP-1 ' },
+        TODAY,
+      ),
+    ).toMatchObject({ supplierName: 'Quayside Parking (synthetic)', invoiceNumber: 'QP-1' });
+    expect(
+      readReceiptDetails({ ...valid, supplierName: '  ', invoiceNumber: null }, TODAY),
+    ).toMatchObject({ supplierName: null, invoiceNumber: null });
+    const cases: [Record<string, unknown>, string, string][] = [
+      [{ supplierName: 'x'.repeat(121) }, 'supplierName', 'too-long'],
+      [{ invoiceNumber: 'x'.repeat(61) }, 'invoiceNumber', 'too-long'],
+      [{ supplierName: 'A\tB' }, 'supplierName', 'control'],
+      [{ invoiceNumber: 'A\u0085B' }, 'invoiceNumber', 'control'],
+      [{ invoiceNumber: 'A\u2028B' }, 'invoiceNumber', 'control'],
+      [{ supplierName: ['x'] }, 'supplierName', 'text'],
+    ];
+    for (const [change, field, reason] of cases)
+      expect(readReceiptDetails({ ...valid, ...change }, TODAY), field).toEqual({ field, reason });
+    expect(
+      readReceiptDetails(
+        { ...valid, supplierName: 'x'.repeat(120), invoiceNumber: 'y'.repeat(60) },
+        TODAY,
+      ),
+    ).toHaveProperty('amountCents');
   });
 
   it('names the first wrong field', () => {
@@ -75,6 +105,11 @@ describe('receipt details', () => {
     if (!('amountCents' in a) || !('amountCents' in b)) throw new Error('unexpected');
     expect(sameDetails(a, a)).toBe(true);
     expect(sameDetails(a, b)).toBe(false);
+    const typed = { ...a, supplierName: 'Quayside Parking (synthetic)' };
+    expect(sameDetails(a, typed)).toBe(false);
+    // The approver may have corrected the invoice fields: an approved receipt compares without them.
+    expect(sameDetails({ ...typed, state: 'approved' }, a)).toBe(true);
+    expect(sameDetails({ ...typed, state: 'submitted' }, a)).toBe(false);
   });
 });
 
@@ -84,6 +119,7 @@ describe('decisions', () => {
       decision: 'approve',
       reason: null,
       version: 1,
+      invoiceFields: {},
     });
     expect(readDecision({ decision: 'reject', version: 1, reason: ' ' })).toEqual({
       field: 'reason',
@@ -93,6 +129,7 @@ describe('decisions', () => {
       decision: 'reject',
       reason: 'No ticket',
       version: 3,
+      invoiceFields: {},
     });
     expect(readDecision({ decision: 'maybe', version: 1 })).toEqual({
       field: 'decision',
@@ -102,6 +139,23 @@ describe('decisions', () => {
       field: 'version',
       reason: 'integer',
     });
+  });
+
+  it('lets an approval, and only an approval, set the invoice fields', () => {
+    expect(
+      readDecision({ decision: 'approve', version: 1, supplierName: ' S ', invoiceNumber: null }),
+    ).toEqual({
+      decision: 'approve',
+      reason: null,
+      version: 1,
+      invoiceFields: { supplierName: 'S', invoiceNumber: null },
+    });
+    expect(
+      readDecision({ decision: 'reject', version: 1, reason: 'No', invoiceNumber: 'QP-1' }),
+    ).toEqual({ field: 'invoiceNumber', reason: 'approve-only' });
+    expect(
+      readDecision({ decision: 'approve', version: 1, supplierName: 'x'.repeat(121) }),
+    ).toEqual({ field: 'supplierName', reason: 'too-long' });
   });
 
   it('decides a waiting receipt once', () => {
@@ -127,6 +181,8 @@ describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
         amountCents: 1250,
         category: 'parking',
         note: null,
+        supplierName: null,
+        invoiceNumber: null,
       },
     });
     expect(readResubmission({ ...valid, version: 2 }, TODAY)).toEqual({
@@ -160,6 +216,13 @@ describe('resubmitting a rejected receipt (ADR 0037 amendment)', () => {
       same,
     );
     expect(resubmissionFingerprint(details, null)).not.toBe(same);
+    // Without invoice fields the fingerprint is the one recorded before they existed.
+    expect(same).toBe(
+      JSON.stringify([SITE, null, '2026-12-02', 1250, 'parking', null, 'a'.repeat(64)]),
+    );
+    expect(resubmissionFingerprint({ ...details, invoiceNumber: 'QP-1' }, 'a'.repeat(64))).not.toBe(
+      same,
+    );
   });
 });
 

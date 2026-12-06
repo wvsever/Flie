@@ -640,41 +640,68 @@ let forgottenBreakDay: string | null = null;
 /** That Friday the same worker also tapped stop hours late; the supervisor moves it (T4). */
 let lateStop: { readonly id: string; readonly actual: string } | null = null;
 
+/*
+ * Sunday work for the catch-up rest ledger (BC22, ADR 0044 amendment): two weeks ago one worker
+ * secured the Bruges roof on Sunday morning and took the Tuesday after off as catch-up rest,
+ * planned by the office; last Sunday another worked three hours in Mechelen and has no rest
+ * day yet, so the ledger shows it overdue.
+ */
+const SUNDAY_WORK = [
+  { key: 'e2', sunday: addDays(twoWeeksAgo, 6), start: 8 * 60, stop: 13 * 60 },
+  { key: 'e3', sunday: addDays(lastWeek, 6), start: 8 * 60, stop: 11 * 60 },
+] as const;
+const catchUpRestDay = addDays(twoWeeksAgo, 8);
+
 function historyStatements(): string[] {
   const events: string[] = [];
   const adjustments: string[] = [];
   const audits: string[] = [];
   const workers = [...people.values()].filter((p) => p.workerId !== null);
   for (let date = weeks[0] ?? thisMonday; date < today; date = addDays(date, 1)) {
-    if (!isWorkday(date)) continue;
+    const workday = isWorkday(date);
+    if (!workday && !SUNDAY_WORK.some((s) => s.sunday === date)) continue;
     const friday = isoWeekday(date) === 5;
     for (const p of workers) {
       const site = siteFor(p.key, date);
       if (site === null) continue;
-      if (random() < 0.04) continue; // Sick or on leave.
+      const sunday = SUNDAY_WORK.find((s) => s.key === p.key && s.sunday === date);
+      if (!workday && sunday === undefined) continue;
+      // The planned catch-up rest day: no work.
+      if (p.key === 'e2' && date === catchUpRestDay) continue;
+      // Last Thursday, one worker who has not handed in the week yet stayed until 21:30 to close
+      // a roof before rain: the timesheet shows working-time notes (BC22, ADR 0044).
+      const lateEvening = p.key === 'e5' && mondayOf(date) === lastWeek && isoWeekday(date) === 4;
+      if (random() < 0.04 && !lateEvening) continue; // Sick or on leave.
       const hours = SITE_HOURS[site];
       const start = hours.start + between(-8, 12);
       const pause = 12 * 60 + between(0, 5);
       const resume = pause + 30 + between(0, 3);
-      const stop = (friday ? hours.friday : hours.end) + between(-5, 20);
+      const usualStop = (friday ? hours.friday : hours.end) + between(-5, 20);
+      const stop = lateEvening ? 21 * 60 + 30 : usualStop;
       // Two weeks ago on Friday, one worker forgot to clock their lunch break.
       const noBreak = p.key === 'e1' && friday && mondayOf(date) === twoWeeksAgo;
-      const day: HistoryEvent[] = [
-        { id: randomUUID(), type: 'start', at: instant(date, start), site },
-        ...(noBreak
-          ? []
-          : ([
-              { id: randomUUID(), type: 'break', at: instant(date, pause), site: null },
-              { id: randomUUID(), type: 'resume', at: instant(date, resume), site: null },
-            ] as const)),
-        // The same Friday, the stop was tapped at 21:47 instead of when the work ended.
-        {
-          id: randomUUID(),
-          type: 'stop',
-          at: instant(date, noBreak ? 21 * 60 + 47 : stop),
-          site: null,
-        },
-      ];
+      const day: HistoryEvent[] =
+        sunday !== undefined
+          ? [
+              { id: randomUUID(), type: 'start', at: instant(date, sunday.start), site },
+              { id: randomUUID(), type: 'stop', at: instant(date, sunday.stop), site: null },
+            ]
+          : [
+              { id: randomUUID(), type: 'start', at: instant(date, start), site },
+              ...(noBreak
+                ? []
+                : ([
+                    { id: randomUUID(), type: 'break', at: instant(date, pause), site: null },
+                    { id: randomUUID(), type: 'resume', at: instant(date, resume), site: null },
+                  ] as const)),
+              // The same Friday, the stop was tapped at 21:47 instead of when the work ended.
+              {
+                id: randomUUID(),
+                type: 'stop',
+                at: instant(date, noBreak ? 21 * 60 + 47 : stop),
+                site: null,
+              },
+            ];
       if (noBreak) {
         forgottenBreakDay = date;
         lateStop = { id: day.at(-1)?.id ?? '', actual: instant(date, stop) };
@@ -1312,6 +1339,19 @@ async function companyCalendar(): Promise<number> {
   return entries.length;
 }
 
+/** The office plans the catch-up rest day for the Sunday two weeks ago, marked as such (BC22). */
+async function catchUpRest(): Promise<void> {
+  await api('admin', 'POST', '/plan/absences', {
+    id: randomUUID(),
+    workerId: workerOf('e2'),
+    date: catchUpRestDay,
+    startsAt: '07:30',
+    endsAt: '16:00',
+    reason: text.catchUpRest,
+    catchUpRest: true,
+  });
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1529,8 +1569,10 @@ async function lowEmissionZone(): Promise<number> {
 /**
  * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
  * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
- * amendment). Built with a generated photo; a snapshot holds the receipts without photos, since
- * the public demo has no storage.
+ * amendment). The approved ones get an invented supplier and invoice number from the office at
+ * approval; workers are not asked for them by default (ADR 0037 amendment of 6 December 2026).
+ * Built with a generated photo; a snapshot holds the receipts without photos, since the public
+ * demo has no storage.
  */
 async function expenseReceipts(): Promise<number> {
   type Decision = 'approve' | 'reject' | 'correct' | null;
@@ -1542,6 +1584,11 @@ async function expenseReceipts(): Promise<number> {
     ['e6', 1, 480, 'public-transport', 'ticket', null],
     ['e1', 3, 3_850, 'meal', 'meal', 'correct'],
   ];
+  /** What the office types from the photo at approval; invented, no real company. */
+  const invoiceFields: Partial<Record<string, { supplierName: string; invoiceNumber: string }>> = {
+    parking: { supplierName: text.receipts.parkingSupplier, invoiceNumber: 'PVK-2026-0412' },
+    material: { supplierName: text.receipts.materialSupplier, invoiceNumber: 'BV-118204' },
+  };
   let receipts = 0;
   for (const [key, back, amountCents, category, note, decision] of planned) {
     // The latest workday at least `back` days ago on which the person works on a site.
@@ -1585,7 +1632,7 @@ async function expenseReceipts(): Promise<number> {
         decision: decision === 'approve' ? 'approve' : 'reject',
         version: 1,
         ...(decision === 'approve'
-          ? {}
+          ? (invoiceFields[note] ?? {})
           : { reason: decision === 'reject' ? text.receipts.rejected : text.receipts.wrongAmount }),
       });
     }
@@ -1818,14 +1865,53 @@ async function projectChain(): Promise<number> {
 }
 
 /**
+ * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
+ * check and keeps checks ten years, two answers that differ from the defaults, so the choices
+ * page shows who changed them and the withholding form shows its reminder. Every other choice
+ * of the law keeps the careful reading. Every extra card on a worker's phone is switched on, so
+ * the public demo shows them in use.
+ */
+async function companyChoices(): Promise<{
+  withholdingEvidence: string;
+  withholdingYears: number;
+}> {
+  return await api<{ withholdingEvidence: string; withholdingYears: number }>(
+    'admin',
+    'PUT',
+    '/company-choices',
+    {
+      subcontractorCounting: 'every-level',
+      agencyAttendance: 'rsz-service',
+      withholdingYears: 10,
+      withholdingEvidence: 'every-check',
+      invoiceArchive: false,
+      // A worker's receipt form stays short: the office fills in supplier and invoice number.
+      workerInvoiceFields: false,
+      // The demo company lets its workers do everything the demo guide walks through on the
+      // phone: receipts, time off, snags, trips, material and the customer's signature. A new
+      // installation has all six off (decision of 6 December 2026).
+      workerExpenseReceipts: true,
+      workerTimeOff: true,
+      workerSnags: true,
+      workerTrips: true,
+      workerMaterials: true,
+      workerSignature: true,
+      version: 0,
+    },
+  );
+}
+
+/**
  * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
  * them from the official service: the roofer checked this morning with no obligation reported,
  * for the flats project whose chain holds it (the purpose a consultation needs from 1 January
  * 2027, ADR 0041 update of 5 December 2026), after an earlier attempt when the service gave no
  * answer and no project was named; an invented facade company, paid
  * without a project chain, checked three weeks ago with an obligation reported, so it shows as
- * stale; the electrician never checked, so it shows as unknown. Synthetic company numbers and
- * references only; no service is consulted and no amount is computed.
+ * stale; the electrician never checked, so it shows as unknown. The facade company also has a
+ * check from nine years ago, kept under the demo's ten years (ADR 0045), so Company choices shows
+ * that keeping checks eight years would delete it at the next nightly cleanup. Synthetic company
+ * numbers and references only; no service is consulted and no amount is computed.
  */
 async function withholdingChecks(): Promise<{
   checks: number;
@@ -1850,6 +1936,14 @@ async function withholdingChecks(): Promise<{
       outcome: 'no-obligation',
       evidenceReference: 'SYNTH-WITHHOLDING-0001',
       projectId: projectIds.flats,
+    },
+    {
+      companyNumber: '0203040596',
+      counterpartyName: text.withholdingFacades,
+      // In the year nine years before this one, whatever the day the demo is built.
+      checkedAt: new Date(Date.UTC(new Date(now).getUTCFullYear() - 9, 5, 15, 8)).toISOString(),
+      outcome: 'no-obligation',
+      evidenceReference: 'SYNTH-WITHHOLDING-0000',
     },
     {
       companyNumber: '0203040596',
@@ -2764,6 +2858,7 @@ async function main(): Promise<void> {
     const orders = await workOrders();
     const daysOff = await companyCalendar();
     const shifts = await plan();
+    await catchUpRest();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const receipts = await expenseReceipts();
@@ -2773,6 +2868,13 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const withholding = await withholdingChecks();
+    const choices = await companyChoices();
+    // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
+    const checkRetention = await api<{ deletable: number[] }>(
+      'admin',
+      'GET',
+      '/withholding-check-retention',
+    );
     const { documents: dossierDocuments, domestic } = await dossier();
     const agency = await agencyInvoices();
     const safe = await safety();
@@ -2803,7 +2905,13 @@ async function main(): Promise<void> {
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
     const receiptStates = (
       await api<{
-        receipts: { state: string; decisionReason: string | null; rejections: unknown[] }[];
+        receipts: {
+          state: string;
+          decisionReason: string | null;
+          rejections: unknown[];
+          supplierName: string | null;
+          invoiceNumber: string | null;
+        }[];
       }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
     const houseVisits = (
@@ -2872,7 +2980,31 @@ async function main(): Promise<void> {
           worker.absences.some((day) => day.date === restDay && day.category === 'holiday'),
       );
 
+    // The catch-up rest ledger's facts: two Sundays worked, one rest day planned and marked.
+    const sundayTimes = await Promise.all(
+      SUNDAY_WORK.map(async (s) => {
+        const sheet = await api<{ timesheets: { workerId: string; dailyMs: number[] }[] }>(
+          'admin',
+          'GET',
+          `/timesheets?week=${mondayOf(s.sunday)}`,
+        );
+        return (sheet.timesheets.find((r) => r.workerId === workerOf(s.key))?.dailyMs[6] ?? 0) > 0;
+      }),
+    );
+    const restPlan = await api<{ absences: { workerId: string; catchUpRest: boolean }[] }>(
+      'admin',
+      'GET',
+      `/plan?from=${catchUpRestDay}&to=${catchUpRestDay}`,
+    );
+    const catchUpPlanned = restPlan.absences.some(
+      (a) => a.workerId === workerOf('e2') && a.catchUpRest,
+    );
+
     const checks: [string, boolean][] = [
+      [
+        'catch-up rest: two Sundays worked, one with a planned catch-up rest day',
+        sundayTimes.every(Boolean) && catchUpPlanned,
+      ],
       ['weeks waiting for approval', dashboard.awaitingApproval.length > 0],
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
@@ -2929,6 +3061,14 @@ async function main(): Promise<void> {
           worksDeclarations.some((e) => e.reason === 'several-subcontractors'),
       ],
       [
+        'a company choice away from its default: evidence asked on every withholding check',
+        choices.withholdingEvidence === 'every-check' && choices.withholdingYears === 10,
+      ],
+      [
+        'a withholding check of nine years ago, kept under ten years and deleted under eight',
+        checkRetention.deletable[9] === 0 && checkRetention.deletable[7] === 1,
+      ],
+      [
         'regions and project scope, recorded and not recorded',
         inputs.some((i) => i.region === 'flanders') &&
           inputs.some((i) => i.region === null) &&
@@ -2953,6 +3093,9 @@ async function main(): Promise<void> {
       [
         'expense receipts: approved, rejected with a reason, waiting, and one sent again corrected',
         receipts === 6 &&
+          receiptStates.some(
+            (r) => r.state === 'approved' && r.supplierName !== null && r.invoiceNumber !== null,
+          ) &&
           receiptStates.some((r) => r.state === 'approved') &&
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
           receiptStates.some((r) => r.state === 'submitted') &&

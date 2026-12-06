@@ -26,6 +26,9 @@ const COMPLIANCE_EVIDENCE = {
 /** NULL ids never match, so a person without a login or worker record simply has empty sections. */
 const NONE = '00000000-0000-0000-0000-000000000000';
 
+/** A receipt the company's invoice archive still keeps (ADR 0045): its image is not erased. */
+const ARCHIVED = "(archive_until IS NOT NULL AND archive_until >= date('now'))";
+
 /**
  * Explicit column lists with camelCase names: the export contains exactly
  * these columns, never a token hash or another person's details beyond the
@@ -315,8 +318,9 @@ const SECTIONS: readonly {
     name: 'expenseReceipts',
     by: 'user',
     sql: `SELECT e.id, s.label AS worksite, e.work_order_id AS workOrderId, e.spent_on AS spentOn,
-            e.amount_cents AS amountCents, e.category, e.note, e.state,
-            e.decision_reason AS decisionReason, d.display_name AS decidedBy, e.decided_at AS decidedAt,
+            e.amount_cents AS amountCents, e.category, e.note, e.supplier_name AS supplierName,
+            e.invoice_number AS invoiceNumber, e.state, e.decision_reason AS decisionReason,
+            d.display_name AS decidedBy, e.decided_at AS decidedAt,
             e.submitted_at AS submittedAt,
             CASE WHEN e.object_key IS NOT NULL
               THEN '/api/v1/expense-receipts/' || e.id || '/image' END AS download
@@ -494,7 +498,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM expense_receipts
-           WHERE submitted_by = ?1 AND object_key IS NOT NULL`,
+           WHERE submitted_by = ?1 AND object_key IS NOT NULL
+             -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
+             AND NOT ${ARCHIVED}`,
       )
       .bind(userId ?? NONE)
       .all<{ id: string; object_key: string }>();
@@ -612,8 +618,13 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .bind(u),
       this.db
         .prepare(
-          `UPDATE expense_receipts SET object_key = NULL, content_type = NULL, size_bytes = NULL,
-             sha256 = NULL, note = NULL
+          `UPDATE expense_receipts SET note = NULL,
+             -- An approved receipt the company's invoice archive keeps keeps its image and hash
+             -- until the archive's last day (ADR 0045); the retention run removes it then.
+             object_key = CASE WHEN ${ARCHIVED} THEN object_key END,
+             content_type = CASE WHEN ${ARCHIVED} THEN content_type END,
+             size_bytes = CASE WHEN ${ARCHIVED} THEN size_bytes END,
+             sha256 = CASE WHEN ${ARCHIVED} THEN sha256 END
            WHERE submitted_by = ?1`,
         )
         .bind(u),

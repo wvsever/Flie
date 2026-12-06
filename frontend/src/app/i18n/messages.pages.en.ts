@@ -286,6 +286,64 @@ export const pagesEn = {
     'Part of this week is at sites you do not supervise; an administrator approves it.',
   'time.handIn': 'Hand in this week',
   'time.handedIn': 'Week handed in for review.',
+  'plan.catchUpRestLink': 'Catch-up rest owed for Sunday and public-holiday work',
+  'plan.catchUpRest': 'Catch-up rest day (counts as rest given for Sunday or public-holiday work)',
+  'plan.catchUpRestShort': 'Catch-up rest',
+  'catchUp.back': 'Plan',
+  'catchUp.title': 'Catch-up rest',
+  'catchUp.intro':
+    'Rest owed for Sunday and public-holiday work in the recorded time of the last six weeks, with the day it is due by. A planned absence marked as a catch-up rest day, or an approved request for compensatory rest, counts as given. Advice only: nothing is refused, paid or filed.',
+  'catchUp.summary': 'Overdue: {overdue} · Open: {open} · Given: {granted}',
+  'catchUp.none': 'No Sunday or public-holiday work recorded in the last six weeks.',
+  'catchUp.loading': 'Reading the recorded time…',
+  'catchUp.workedSunday': '{day}: {hours} of Sunday work',
+  'catchUp.workedHoliday': '{day}: {hours} of work on {name}',
+  'catchUp.owedSundayFull':
+    'If the Sunday work was allowed, a full day of catch-up rest by {date} (Labour Act, art. 16).',
+  'catchUp.owedSundayHalf':
+    'If the Sunday work was allowed, at least half a day of catch-up rest by {date} (Labour Act, art. 16).',
+  'catchUp.owedHolidayFull':
+    'A full day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'At least half a day of catch-up rest by {date} (Public Holidays Act, art. 11).',
+  'catchUp.next':
+    'Plan an absence on the Plan page and tick Catch-up rest day, or approve the worker’s request for compensatory rest.',
+  'catchUp.open': 'Open',
+  'catchUp.overdue': 'Overdue',
+  'catchUp.granted': 'Given on {date}',
+  'catchUp.source':
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213.',
+  'workingTime.hint': 'Working-time notes from the daily totals: {count}',
+  'workingTime.title': 'Working-time notes',
+  'workingTime.intro':
+    'Advice from the recorded time against the Labour Act. Nothing is refused, paid or filed, and Flie does not know which derogations the company relies on.',
+  'workingTime.none': 'No notes for this week.',
+  'workingTime.source':
+    'Labour Act of 16 March 1971 and Public Holidays Act of 4 January 1974, as read by the project; not checked by a specialist.',
+  'workingTime.dayCeiling': '{day}: {hours}, above the 11-hour ceiling (art. 27)',
+  'workingTime.weekCeiling': '{hours} this week, above the 50-hour ceiling (art. 27)',
+  'workingTime.dayNormal': 'Above 8 hours on {count} days: {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} this week, above 40 hours (art. 19)',
+  'workingTime.shortRest':
+    '{day}: {hours} of rest before the first start, less than 11 hours (art. 38ter)',
+  'workingTime.noBreak': '{day}: {hours} without a break (art. 38quater)',
+  'workingTime.sunday': '{day}: {hours} of Sunday work (art. 11)',
+  'workingTime.holiday': '{day}: {hours} of work on {name}',
+  'workingTime.night': 'Work between 20:00 and 06:00 on {days} (art. 35)',
+  'workingTime.open': '{day}: a session is still open, so its time is not counted',
+  'workingTime.next.ceiling': 'Allowed only for an accident or urgent work. Check the entries.',
+  'workingTime.next.derogation':
+    'Check whether a derogation applies, such as a sector agreement or the work rules.',
+  'workingTime.next.break': 'A break is due once work goes beyond six hours. Check the entries.',
+  'workingTime.next.sundayFull':
+    'Sunday work is allowed only in the cases the Act lists; if one applies, a full day of catch-up rest is due by {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Catch-up rest is due within six weeks, by {date} (Public Holidays Act, art. 11).',
+  'workingTime.next.night':
+    'Night work is allowed only in the cases the Act lists. Check whether one applies.',
+  'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',
@@ -1401,7 +1459,7 @@ export const pagesEn = {
   'projectScope.valueHint':
     'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
-    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, or for asbestos removal. Not sure: leave it not recorded.',
+    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, for asbestos removal, or for the first use of biological agents of groups 2 to 4. Whether other work, such as hyperbaric work or ionising radiation, needs a notice is unknown: ask FOD WASO. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',
@@ -1992,7 +2050,7 @@ export const pagesEn = {
   'siteSafety.decreeAsks':
     'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
   'safety.refresher.source':
-    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026, in force 1 April 2026; made generally binding by royal decree of 3 September 2026 (Gazette 28 September 2026); AI reading, not legal advice.',
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the agreement takes effect on 1 April 2026 (art. 5) and the decree states no date of its own; AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
@@ -2228,6 +2286,8 @@ export const pagesEn = {
   'expenseReceipts.site': 'Site',
   'expenseReceipts.workOrder': 'Work order (optional)',
   'expenseReceipts.noWorkOrder': 'No work order',
+  'expenseReceipts.supplier': 'Supplier (optional)',
+  'expenseReceipts.invoiceNumber': 'Invoice number (optional)',
   'expenseReceipts.note': 'Note (optional)',
   'expenseReceipts.submit': 'Submit receipt',
   'expenseReceipts.noSite':
@@ -2282,6 +2342,7 @@ export const pagesEn = {
   'expenseReceipts.to': 'Paid until',
   'expenseReceipts.show': 'Show',
   'expenseReceipts.download': 'Download for the accountant (CSV)',
+  'expenseReceipts.invoiceExport': 'Invoices for a period, for an inspector (zip with the files)',
   'expenseReceipts.costs': 'Approved costs per project in this period',
   'expenseReceipts.noCosts': 'No approved receipts in this period.',
   'expenseReceipts.noProject': 'No project',
@@ -2416,4 +2477,161 @@ export const pagesEn = {
   'dossier.startsOn': 'starts {date}',
   'dossier.withholdingLatest': 'Withholding check: {outcome}, {date}.',
   'dossier.withholdingNone': 'No withholding check recorded.',
+  'choices.title': 'Company choices',
+  'choices.linkHint': 'questions the law leaves open, answered for your company',
+  'choices.intro':
+    'The law leaves some questions open, and only your company can answer them, with the people named on each card. Flie starts from the careful reading, marked as the default. A choice changes Flie’s advice, wording and defaults; it never stops anyone from doing their work. Nothing on this page is legal advice.',
+  'choices.back': 'Back to Settings',
+  'choices.law': 'What the law says',
+  'choices.who': 'Who can answer this for your company',
+  'choices.default': 'default',
+  'choices.changed': 'Last changed {when} by {name}.',
+  'choices.changedNoName': 'Last changed {when}.',
+  'choices.neverChanged': 'Not changed yet: Flie uses the default.',
+  'choices.save': 'Save the choices',
+  'choices.saved': 'Choices saved.',
+  'choices.counting.title': 'Declaration of works: “one single subcontractor”',
+  'choices.counting.question':
+    'Below €5,000 a main contractor with one single subcontractor need not declare the works. When your direct subcontractor hires one of its own, how many subcontractors are there?',
+  'choices.counting.law':
+    'Art. 31 of the royal decree of 27 December 2007 exempts contractors who “call on one single subcontractor” for works below €5,000. Art. 30bis, § 1, 4°, of the Act of 27 June 1969 calls a subcontractor anyone who works on the contract “directly or indirectly, at whatever stage”, and a decree cannot exempt more than the Act allows. No text or RSZ instruction says which reading applies.',
+  'choices.counting.every-level':
+    'Count subcontractors at every level: one direct subcontractor with its own makes two, and the works are declared (the Act’s reading)',
+  'choices.counting.direct-only':
+    'Count direct subcontractors only (a possible reading of the royal decree)',
+  'choices.counting.who': 'RSZ, your social secretariat or a labour lawyer.',
+  'choices.agency.title': 'Official attendance of agency and posted workers',
+  'choices.agency.question':
+    'Where does your company register the official attendance of temporary agency workers and of workers posted from abroad?',
+  'choices.agency.law':
+    'Art. 31octies of the Welfare Act puts the registration duties on the company where they work, not on the agency. Which company number goes on the registration is not settled: RSZ’s guidance names the agency’s, and the royal decree can be read either way. Nobody has tested it in RSZ’s simulation yet.',
+  'choices.agency.rsz-service': 'In RSZ’s own free service, outside Flie, until a test settles it',
+  'choices.agency.flie': 'Through Flie, like other workers',
+  'choices.agency.who': 'RSZ, the agency, or your social secretariat.',
+  'choices.agencyAdvice.rsz-service':
+    'Agency and posted workers: your company registers their official attendance in RSZ’s own free service, outside Flie.',
+  'choices.agencyAdvice.flie':
+    'Agency and posted workers: your company registers them through Flie like other workers. Whose company number RSZ accepts on their registration has not been tested yet.',
+  'choices.withholding.title': 'Withholding checks: how long, and evidence',
+  'choices.withholding.question':
+    'How many years does your company keep a withholding check, and should each check carry the service’s evidence?',
+  'choices.withholding.law':
+    'No law sets a period for keeping a check. For reference: RSZ’s claims lapse after 3 years (10 after fraud), RSVZ’s fine after 5 years, and bookkeeping documents are kept 7 years. A green result stays valid until RSZ’s next monthly update. RSZ and RSVZ may later ask for documents that show the withholding was applied correctly.',
+  'choices.withholding.years': 'Keep each check (years)',
+  'choices.withholding.yearsHint':
+    '1 to 30. Takes effect at the next nightly cleanup after you save.',
+  'choices.withholding.rule':
+    'Each check is kept until 31 December, {years} years after the year it was consulted, and deleted by the nightly cleanup after that. The latest check of a company is kept while it names a project that is still active.',
+  'choices.withholding.deletesNone':
+    'With {years} years, the next nightly cleanup deletes no checks.',
+  'choices.withholding.deletesOne':
+    'With {years} years, the next nightly cleanup deletes 1 check consulted before 1 January {year}. Saving deletes nothing by itself.',
+  'choices.withholding.deletesMany':
+    'With {years} years, the nightly cleanup deletes {count} checks consulted before 1 January {year}, from the next night on and at most 100 a night. Saving deletes nothing by itself.',
+  'choices.withholding.evidence': 'Evidence on each check',
+  'choices.withholding.optional': 'Optional',
+  'choices.withholding.every-check': 'Ask for it on every check (a reminder, never a block)',
+  'choices.withholding.who': 'Your accountant.',
+  'choices.archive.title': 'Invoices: Flie as the company’s archive',
+  'choices.archive.question':
+    'Should Flie keep the invoice files it stores as your company’s archive for the legal period?',
+  'choices.archive.law':
+    'Invoices are kept 7 years from 1 January after the invoice date (VAT Code art. 60, since the Act of 18 December 2025). The place is free if they can be shown on request without undue delay; outside Belgium only electronically, with full online access from Belgium. Origin, content and legibility must stay guaranteed for the whole period. A scan of a paper invoice counts as a faithful copy only when a qualified electronic archiving service makes it (Economic Law Code art. XII.25), and Flie is not one.',
+  'choices.archive.where':
+    'Where the files are stored was chosen when the installation’s Cloudflare account was created; the EU jurisdiction is recommended because of the GDPR, not the VAT law. See the company deployment guide (docs/company-deployment.md).',
+  'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
+  'choices.archive.on': 'Yes: keep the invoice files in Flie for the legal period',
+  'choices.archive.onNote':
+    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not a legal copy. An invoice received as a PDF or XML file is itself the original.',
+  'choices.archive.offNote':
+    'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
+  'choices.archive.who': 'Your accountant.',
+  'choices.archive.export':
+    'For an inspector’s request, export the invoices of a period: every file as stored, with an index of the SHA-256 recorded at upload and the one computed now. It exports what Flie holds whether this is on or off; only with it on are approved receipts kept for the legal period.',
+  'choices.workerFields.title': 'Receipts: supplier and invoice number from workers',
+  'choices.workerFields.question':
+    'Does the receipt form on a worker’s phone ask for the supplier and the invoice number?',
+  'choices.workerFields.off': 'No: the form stays short; the office fills them in at review',
+  'choices.workerFields.on': 'Yes: workers may type them, never required',
+  'choices.workerFields.note':
+    'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
+  'choices.workerScreens.title': 'What a worker’s phone shows',
+  'choices.workerScreens.question':
+    'Checking in and out is a worker’s main task, so Today shows only that and the day’s duties. Switch on what your workers should also do on the phone.',
+  'choices.workerScreens.expenseReceipts': 'Workers hand in expense receipts',
+  'choices.workerScreens.timeOff': 'Workers ask for time off in Flie',
+  'choices.workerScreens.snags': 'Workers see and record snags',
+  'choices.workerScreens.trips': 'Drivers record trips on the phone',
+  'choices.workerScreens.materials': 'Workers book material on work orders',
+  'choices.workerScreens.signature': 'Customer signs on the worker’s phone',
+  'choices.workerScreens.note':
+    'Each is off by default. Switching one off hides it on the phone and refuses nothing: a receipt, trip, request or snag a phone already holds is still accepted, and a worker’s receipts waiting for a decision or rejected and their recent time-off requests stay visible. Supervisors and administrators keep every card.',
+  'crewPermits.until': 'until {date}',
+  'schedule.daysOffSoon': 'Company days off, next six weeks',
+  'choices.archive.exportLink': 'Invoices for a period',
+  'choices.receipts.title': 'How long decided expense receipts are kept',
+  'choices.receipts.question': 'How many years are decided receipts and their photos kept?',
+  'choices.receipts.law':
+    'Seven years, as VAT Code art. 60 and Economic Law Code art. III.86 set since the Act of 18 December 2025. 15 or 25 years apply only to VAT on the company’s own buildings, not to receipts.',
+  'choices.receipts.current': 'Now: {years} years after the year of the decision.',
+  'choices.receipts.link': 'Change it in Settings, under Record retention',
+  'choices.receipts.who': 'Your accountant.',
+  'choices.payroll.title': 'Agency workers in the payroll file',
+  'choices.payroll.question':
+    'Should the days a temporary work agency pays appear in your payroll file?',
+  'choices.payroll.law':
+    'The agency is the employer: it pays the wage and keeps the pay documents (Act of 24 July 1987, arts. 7, 8 and 10). Leaving these days out of your payroll file does not mean not reporting them: your company still tells the agency the hours worked (arts. 17 and 19).',
+  'choices.payroll.current': 'Now: {choice}',
+  'choices.payroll.link': 'Change it in Settings, under Payroll file',
+  'choices.payroll.who': 'Your payroll office or social secretariat.',
+  'compliance.reason.subcontractors-every-level':
+    'Your company counts subcontractors at every level: with a subcontractor’s own, there are two or more, and no amount is exempt.',
+  'compliance.reason.below-threshold-direct-only':
+    'Below €5,000 with one direct subcontractor: your company counts direct subcontractors only. Counting every level, as the Act reads, there are two and the works would be declared.',
+  'scope.changed.counting': 'company choice on counting subcontractors',
+  'withholding.evidenceReminder':
+    'Your company asks for the service’s evidence on every check. You can still save without it.',
+  'withholding.keptYears':
+    'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
+  'signIn.microsoftHint':
+    "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
+  'invoiceExport.title': 'Invoices for a period',
+  'invoiceExport.intro':
+    'For an inspector’s request (VAT Code art. 60: “on every request and without undue delay”). The zip holds every approved expense receipt paid in the period, each file exactly as stored, and index.csv: date paid, who paid, category, amount, project and site, receipt id, file name, the SHA-256 recorded when the file was sent, the one computed now and whether they match. It is built on this device.',
+  'invoiceExport.back': 'Back to company choices',
+  'invoiceExport.archiveTitle': 'The invoice archive',
+  'invoiceExport.archiveOn':
+    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the year they were paid.',
+  'invoiceExport.archiveOff':
+    'Flie is not your company’s invoice archive: approved receipts are kept as long as Record retention says, and the company keeps its archive elsewhere.',
+  'invoiceExport.archiveNote':
+    'The export holds what Flie has, either way. Expense receipts are the only invoice files Flie stores; keep paper originals as well.',
+  'invoiceExport.periodTitle': 'Period',
+  'invoiceExport.from': 'Paid from',
+  'invoiceExport.to': 'Paid until',
+  'invoiceExport.periodHint':
+    'At most 366 days in one export. Each export is recorded in the audit trail with its period and count.',
+  'invoiceExport.build': 'Build the export',
+  'invoiceExport.working': 'Checking file {done} of {total}…',
+  'invoiceExport.empty': 'No approved receipts were paid in this period.',
+  'invoiceExport.tooLarge':
+    'The files of this period take {size} MB, more than this device builds at once ({max} MB). Choose a shorter period.',
+  'invoiceExport.done': 'Downloaded {name}. Invoices listed: {count}; files in the zip: {files}.',
+  'invoiceExport.allMatch': 'Every file matches the SHA-256 recorded when it was sent.',
+  'invoiceExport.problemsTitle': 'Invoices that could not be confirmed: {count}',
+  'invoiceExport.problemsIntro':
+    'They are in index.csv with match “no” and the reason. Keep this list with the export and tell the inspector.',
+  'invoiceExport.problem.hash-mismatch':
+    'the file differs from the one sent: its SHA-256 does not match',
+  'invoiceExport.problem.file-missing': 'the file is missing from storage',
+  'invoiceExport.problem.no-file-kept': 'no file is kept for this receipt',
+  'invoiceExport.listTitle': 'The invoices in this export, as in index.csv',
+  'invoiceExport.paidOn': 'Paid on',
+  'invoiceExport.paidBy': 'Paid by',
+  'invoiceExport.amount': 'Amount',
+  'invoiceExport.supplier': 'Supplier',
+  'invoiceExport.invoiceNumber': 'Invoice number',
+  'invoiceExport.problem.no-hash-recorded': 'no SHA-256 was recorded when it was sent',
+  'invoiceExport.offline': 'The export stopped: no connection. Try again when you are online.',
+  'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
 } as const;

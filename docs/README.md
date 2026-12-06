@@ -15,6 +15,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian government attendance adapters | [docs/belgium.md](belgium.md) |
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
+| Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
@@ -24,7 +25,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Open questions, owners and resolution criteria | [docs/open-questions.md](open-questions.md) |
 | Open questions: analysis of 3 December 2026 (evidence, options and recommendations) | [docs/open-questions-analysis-2026-12-03.md](open-questions-analysis-2026-12-03.md) |
 | Open questions: analysis of 5 December 2026 (options at no cost, decisions awaiting the owner, questions ready to send) | [docs/open-questions-analysis-2026-12-05.md](open-questions-analysis-2026-12-05.md) |
+| Open questions: reading of the saved law texts, 6 December 2026 (what the texts settle for thirteen questions and owner items 52 to 62) | [docs/open-questions-analysis-2026-12-06.md](open-questions-analysis-2026-12-06.md) |
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
+| Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
@@ -63,6 +66,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
+| Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |
+| Company choices decision | [docs/adr/0045-company-choices.md](adr/0045-company-choices.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |
@@ -79,4 +84,5 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian market evidence and pilot hypotheses | [docs/market-research.md](market-research.md) |
 | Competitor review and discovery | [docs/competitors.md](competitors.md) |
 | Belgian regulatory applicability and research | [docs/regulations.md](regulations.md) |
+| Regulatory dates: legal effect versus service availability | [docs/regulatory-dates.md](regulatory-dates.md) |
 | Government and external integration research | [docs/government-integrations.md](government-integrations.md) |

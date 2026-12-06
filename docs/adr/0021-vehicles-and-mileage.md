@@ -37,3 +37,7 @@ A worker records a trip up to seven days back, and the message for an older day 
 A research note from the texts read on 5 December 2026. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 E3's odometer trips measure a vehicle. The PC 124 travel agreement counts each worker's total daily distance by the company's own method, with different rates for passengers, drivers alone and drivers carrying staff ([legal sources](../legal-sources.md#pc-124-travel-and-mobility-amounts-collective-agreements-of-2019-2023-and-2026)). [BC5](../belgian-construction-plan.md#ticket-bc5) therefore needs a separate mobility record per worker and day; E3's trips could prefill the driver's kilometres on days the driver drives an assigned vehicle. This decision is unchanged.
+
+## Note: trips on the phone are a company choice; no CSV for a worker (6 December 2026)
+
+Off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026)): no mileage card and no link to the trips page on a worker's Today, even with a vehicle assigned. The worker's Trips page no longer offers the CSV download; their personal data export holds their trips. Supervisors and administrators keep the CSV. The server accepts a trip whatever the choice.

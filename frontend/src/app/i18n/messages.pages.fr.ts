@@ -292,6 +292,69 @@ export const pagesFr: PageMessages = {
     "Une partie de cette semaine concerne des chantiers dont vous n'êtes pas chef d'équipe ; un administrateur l'approuve.",
   'time.handIn': 'Remettre cette semaine',
   'time.handedIn': 'Semaine remise pour vérification.',
+  'plan.catchUpRestLink': 'Repos compensatoire dû pour le travail du dimanche et des jours fériés',
+  'plan.catchUpRest':
+    'Jour de repos compensatoire (compte comme repos accordé pour le travail du dimanche ou d’un jour férié)',
+  'plan.catchUpRestShort': 'Repos compensatoire',
+  'catchUp.back': 'Planning',
+  'catchUp.title': 'Repos compensatoire',
+  'catchUp.intro':
+    'Repos dû pour le travail du dimanche et des jours fériés dans le temps enregistré des six dernières semaines, avec le jour où il doit être accordé au plus tard. Une absence planifiée marquée comme jour de repos compensatoire, ou une demande de repos compensatoire approuvée, compte comme accordée. Conseil uniquement : rien n’est refusé, payé ni déclaré.',
+  'catchUp.summary': 'En retard : {overdue} · Ouvert : {open} · Accordé : {granted}',
+  'catchUp.none':
+    'Aucun travail du dimanche ou d’un jour férié enregistré ces six dernières semaines.',
+  'catchUp.loading': 'Lecture du temps enregistré…',
+  'catchUp.workedSunday': '{day} : {hours} de travail du dimanche',
+  'catchUp.workedHoliday': '{day} : {hours} de travail le jour de {name}',
+  'catchUp.owedSundayFull':
+    'Si le travail du dimanche était permis, une journée entière de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+  'catchUp.owedSundayHalf':
+    'Si le travail du dimanche était permis, au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur le travail, art. 16).',
+  'catchUp.owedHolidayFull':
+    'Une journée entière de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'Au moins une demi-journée de repos compensatoire au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'catchUp.next':
+    'Planifiez une absence sur la page Planning et cochez Jour de repos compensatoire, ou approuvez la demande de repos compensatoire du travailleur.',
+  'catchUp.open': 'Ouvert',
+  'catchUp.overdue': 'En retard',
+  'catchUp.granted': 'Accordé le {date}',
+  'catchUp.source':
+    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213.',
+  'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
+  'workingTime.title': 'Remarques sur le temps de travail',
+  'workingTime.intro':
+    'Conseils tirés du temps enregistré, au regard de la loi sur le travail. Rien n’est refusé, payé ni déclaré, et Flie ne sait pas sur quelles dérogations l’entreprise s’appuie.',
+  'workingTime.none': 'Aucune remarque pour cette semaine.',
+  'workingTime.source':
+    'Loi sur le travail du 16 mars 1971 et loi sur les jours fériés du 4 janvier 1974, telles que le projet les a lues ; non vérifié par un spécialiste.',
+  'workingTime.dayCeiling': '{day} : {hours}, au-delà de la limite de 11 heures (art. 27)',
+  'workingTime.weekCeiling': '{hours} cette semaine, au-delà de la limite de 50 heures (art. 27)',
+  'workingTime.dayNormal': 'Plus de 8 heures sur {count} jours : {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} cette semaine, plus de 40 heures (art. 19)',
+  'workingTime.shortRest':
+    '{day} : {hours} de repos avant le premier début, moins de 11 heures (art. 38ter)',
+  'workingTime.noBreak': '{day} : {hours} sans pause (art. 38quater)',
+  'workingTime.sunday': '{day} : {hours} de travail du dimanche (art. 11)',
+  'workingTime.holiday': '{day} : {hours} de travail le jour de {name}',
+  'workingTime.night': 'Travail entre 20 et 6 heures le {days} (art. 35)',
+  'workingTime.open': '{day} : une session est encore ouverte, son temps n’est donc pas compté',
+  'workingTime.next.ceiling':
+    'Permis seulement en cas d’accident ou de travaux urgents. Vérifiez les enregistrements.',
+  'workingTime.next.derogation':
+    'Vérifiez si une dérogation s’applique, comme un accord sectoriel ou le règlement de travail.',
+  'workingTime.next.break':
+    'Une pause est due dès que le travail dépasse six heures. Vérifiez les enregistrements.',
+  'workingTime.next.sundayFull':
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, une journée entière de repos compensatoire est due au plus tard le {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Le repos compensatoire est dû dans les six semaines, au plus tard le {date} (loi sur les jours fériés, art. 11).',
+  'workingTime.next.night':
+    'Le travail de nuit n’est permis que dans les cas que la loi énumère. Vérifiez si l’un s’applique.',
+  'workingTime.next.open':
+    'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
@@ -1442,7 +1505,7 @@ export const pagesFr: PageMessages = {
   'projectScope.valueHint':
     'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
   'projectScope.priorNoticeHint':
-    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, ou pour un enlèvement d’amiante. En cas de doute : laissez-le non enregistré.',
+    'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, pour un enlèvement d’amiante, ou pour la première utilisation d’agents biologiques des groupes 2 à 4. On ne sait pas si d’autres travaux, comme le travail en milieu hyperbare ou sous rayonnements ionisants, demandent une notification : demandez-le au SPF Emploi. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
   'projectScope.levels': 'Sous-traitance sous votre entreprise',
   'projectScope.priorNotice':
@@ -2044,7 +2107,7 @@ export const pagesFr: PageMessages = {
   'siteSafety.decreeAsks':
     'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026, en vigueur le 1er avril 2026 ; rendue obligatoire par arrêté royal du 3 septembre 2026 (Moniteur 28 septembre 2026) ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; la CCT entre en vigueur le 1er avril 2026 (art. 5) et l’arrêté ne mentionne pas lui-même de date d’entrée en vigueur ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
@@ -2289,6 +2352,8 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.site': 'Chantier',
   'expenseReceipts.workOrder': 'Bon de travail (facultatif)',
   'expenseReceipts.noWorkOrder': 'Aucun bon de travail',
+  'expenseReceipts.supplier': 'Fournisseur (facultatif)',
+  'expenseReceipts.invoiceNumber': 'Numéro de facture (facultatif)',
   'expenseReceipts.note': 'Remarque (facultatif)',
   'expenseReceipts.submit': 'Envoyer le ticket',
   'expenseReceipts.noSite':
@@ -2343,6 +2408,8 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.to': 'Payé jusqu’au',
   'expenseReceipts.show': 'Afficher',
   'expenseReceipts.download': 'Télécharger pour le comptable (CSV)',
+  'expenseReceipts.invoiceExport':
+    'Factures d’une période, pour un contrôleur (zip avec les fichiers)',
   'expenseReceipts.costs': 'Coûts approuvés par projet sur cette période',
   'expenseReceipts.noCosts': 'Aucun ticket approuvé sur cette période.',
   'expenseReceipts.noProject': 'Aucun projet',
@@ -2483,4 +2550,169 @@ export const pagesFr: PageMessages = {
   'dossier.startsOn': 'commence le {date}',
   'dossier.withholdingLatest': 'Contrôle de retenue : {outcome}, {date}.',
   'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
+  'choices.title': 'Choix de l’entreprise',
+  'choices.linkHint': 'questions que la loi laisse ouvertes, tranchées pour votre entreprise',
+  'choices.intro':
+    'La loi laisse certaines questions ouvertes, et seule votre entreprise peut y répondre, avec les personnes nommées sur chaque carte. Flie part de la lecture prudente, indiquée comme valeur par défaut. Un choix modifie les conseils, les textes et les valeurs par défaut de Flie ; il n’empêche jamais personne de travailler. Rien sur cette page n’est un avis juridique.',
+  'choices.back': 'Retour aux paramètres',
+  'choices.law': 'Ce que dit la loi',
+  'choices.who': 'Qui peut répondre pour votre entreprise',
+  'choices.default': 'par défaut',
+  'choices.changed': 'Modifié en dernier le {when} par {name}.',
+  'choices.changedNoName': 'Modifié en dernier le {when}.',
+  'choices.neverChanged': 'Pas encore modifié : Flie utilise la valeur par défaut.',
+  'choices.save': 'Enregistrer les choix',
+  'choices.saved': 'Choix enregistrés.',
+  'choices.counting.title': 'Déclaration de travaux : « un seul sous-traitant »',
+  'choices.counting.question':
+    'Sous 5 000 €, un entrepreneur principal qui fait appel à un seul sous-traitant ne doit pas déclarer les travaux. Si votre sous-traitant direct en engage un lui-même, combien y a-t-il de sous-traitants ?',
+  'choices.counting.law':
+    'L’art. 31 de l’arrêté royal du 27 décembre 2007 exempte les entrepreneurs qui « font appel à un seul sous-traitant » pour des travaux inférieurs à 5 000 €. L’art. 30bis, § 1er, 4°, de la loi du 27 juin 1969 appelle sous-traitant quiconque travaille au contrat « directement ou indirectement, à quelque stade que ce soit », et un arrêté ne peut exempter plus que la loi ne le permet. Aucun texte ni instruction de l’ONSS ne dit quelle lecture s’applique.',
+  'choices.counting.every-level':
+    'Compter les sous-traitants à tous les niveaux : un sous-traitant direct avec le sien fait deux, et les travaux sont déclarés (la lecture de la loi)',
+  'choices.counting.direct-only':
+    'Compter seulement les sous-traitants directs (une lecture possible de l’arrêté royal)',
+  'choices.counting.who': 'L’ONSS, votre secrétariat social ou un avocat en droit du travail.',
+  'choices.agency.title': 'Présence officielle des intérimaires et des travailleurs détachés',
+  'choices.agency.question':
+    'Où votre entreprise enregistre-t-elle la présence officielle des intérimaires et des travailleurs détachés de l’étranger ?',
+  'choices.agency.law':
+    'L’art. 31octies de la loi sur le bien-être met les obligations d’enregistrement à charge de l’entreprise où ils travaillent, pas de l’agence. Le numéro d’entreprise à indiquer n’est pas fixé : l’ONSS cite celui de l’agence, et l’arrêté royal peut se lire de deux façons. Personne ne l’a encore testé dans la simulation de l’ONSS.',
+  'choices.agency.rsz-service':
+    'Dans le service gratuit de l’ONSS, en dehors de Flie, jusqu’à ce qu’un test tranche',
+  'choices.agency.flie': 'Par Flie, comme les autres travailleurs',
+  'choices.agency.who': 'L’ONSS, l’agence ou votre secrétariat social.',
+  'choices.agencyAdvice.rsz-service':
+    'Intérimaires et travailleurs détachés : votre entreprise enregistre leur présence officielle dans le service gratuit de l’ONSS, en dehors de Flie.',
+  'choices.agencyAdvice.flie':
+    'Intérimaires et travailleurs détachés : votre entreprise les enregistre par Flie comme les autres travailleurs. Le numéro d’entreprise que l’ONSS accepte sur leur enregistrement n’a pas encore été testé.',
+  'choices.withholding.title': 'Contrôles de l’obligation de retenue : durée et preuve',
+  'choices.withholding.question':
+    'Combien d’années votre entreprise conserve-t-elle un contrôle de l’obligation de retenue, et chaque contrôle doit-il porter la preuve du service ?',
+  'choices.withholding.law':
+    'Aucune loi ne fixe de durée de conservation d’un contrôle. À titre de repère : les créances de l’ONSS se prescrivent après 3 ans (10 en cas de fraude), l’amende de l’INASTI après 5 ans, et les pièces comptables se conservent 7 ans. Un résultat vert reste valable jusqu’à la prochaine mise à jour mensuelle de l’ONSS. L’ONSS et l’INASTI peuvent demander ensuite des documents montrant que la retenue a été correctement appliquée.',
+  'choices.withholding.years': 'Conserver chaque contrôle (années)',
+  'choices.withholding.yearsHint':
+    'De 1 à 30. S’applique dès le prochain nettoyage de nuit après l’enregistrement.',
+  'choices.withholding.rule':
+    'Chaque contrôle est conservé jusqu’au 31 décembre, {years} ans après l’année de sa consultation, puis supprimé par le nettoyage de nuit. Le dernier contrôle d’une entreprise est conservé tant qu’il nomme un projet encore actif.',
+  'choices.withholding.deletesNone':
+    'Avec {years} ans, le prochain nettoyage de nuit ne supprime aucun contrôle.',
+  'choices.withholding.deletesOne':
+    'Avec {years} ans, le prochain nettoyage de nuit supprime 1 contrôle consulté avant le 1er janvier {year}. L’enregistrement seul ne supprime rien.',
+  'choices.withholding.deletesMany':
+    'Avec {years} ans, le nettoyage de nuit supprime {count} contrôles consultés avant le 1er janvier {year}, dès la nuit prochaine et au plus 100 par nuit. L’enregistrement seul ne supprime rien.',
+  'choices.withholding.evidence': 'Preuve pour chaque contrôle',
+  'choices.withholding.optional': 'Facultative',
+  'choices.withholding.every-check': 'La demander à chaque contrôle (un rappel, jamais un blocage)',
+  'choices.withholding.who': 'Votre comptable.',
+  'choices.archive.title': 'Factures : Flie comme archive de l’entreprise',
+  'choices.archive.question':
+    'Flie doit-il conserver les fichiers de factures qu’il stocke comme archive de votre entreprise pendant la durée légale ?',
+  'choices.archive.law':
+    'Les factures se conservent 7 ans à partir du 1er janvier qui suit la date de la facture (Code TVA art. 60, depuis la loi du 18 décembre 2025). Le lieu est libre si elles peuvent être produites sur demande sans retard indu ; hors de Belgique uniquement sous forme électronique, avec un accès complet en ligne depuis la Belgique. L’origine, le contenu et la lisibilité doivent rester garantis pendant toute la durée. Le scan d’une facture papier ne vaut copie fidèle que s’il est réalisé par un service d’archivage électronique qualifié (Code de droit économique art. XII.25), ce que Flie n’est pas.',
+  'choices.archive.where':
+    'Le lieu de stockage des fichiers a été choisi à la création du compte Cloudflare de l’installation ; la juridiction UE est recommandée en raison du RGPD, pas de la loi TVA. Voir le guide d’installation pour les entreprises (docs/company-deployment.md).',
+  'choices.archive.off':
+    'Non : Flie garde des copies de travail ; l’entreprise conserve son archive ailleurs',
+  'choices.archive.on':
+    'Oui : conserver les fichiers de factures dans Flie pendant la durée légale',
+  'choices.archive.onNote':
+    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas une copie légale. Une facture reçue en PDF ou en XML est elle-même l’original.',
+  'choices.archive.offNote':
+    'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
+  'choices.archive.who': 'Votre comptable.',
+  'choices.archive.export':
+    'Pour une demande d’un contrôleur, exportez les factures d’une période : chaque fichier tel que conservé, avec un index de l’empreinte SHA-256 enregistrée à l’envoi et de celle calculée maintenant. L’export contient ce que Flie détient, que ce choix soit activé ou non ; seulement activé, les tickets approuvés sont conservés pendant la durée légale.',
+  'choices.workerFields.title': 'Tickets : fournisseur et numéro de facture par les travailleurs',
+  'choices.workerFields.question':
+    'Le formulaire de ticket sur le téléphone d’un travailleur demande-t-il le fournisseur et le numéro de facture ?',
+  'choices.workerFields.off':
+    'Non : le formulaire reste court ; le bureau les complète lors du contrôle',
+  'choices.workerFields.on': 'Oui : les travailleurs peuvent les saisir, jamais obligatoires',
+  'choices.workerFields.note':
+    'Dans les deux cas, le bureau peut compléter ou corriger les deux lors de l’approbation, et ils figurent dans le fichier du comptable et dans les factures d’une période. Les écrans d’un travailleur restent simples, sauf si l’entreprise a besoin de plus.',
+  'choices.workerScreens.title': 'Ce que montre le téléphone d’un travailleur',
+  'choices.workerScreens.question':
+    'Pointer l’arrivée et le départ est la tâche principale d’un travailleur : Aujourd’hui ne montre que cela et les obligations du jour. Activez ce que vos travailleurs font aussi sur le téléphone.',
+  'choices.workerScreens.expenseReceipts': 'Les travailleurs remettent leurs tickets de frais',
+  'choices.workerScreens.timeOff': 'Les travailleurs demandent leurs congés dans Flie',
+  'choices.workerScreens.snags': 'Les travailleurs voient et notent les réserves',
+  'choices.workerScreens.trips': 'Les conducteurs notent leurs trajets sur le téléphone',
+  'choices.workerScreens.materials': 'Les travailleurs notent le matériel sur les bons de travail',
+  'choices.workerScreens.signature': 'Le client signe sur le téléphone du travailleur',
+  'choices.workerScreens.note':
+    'Chaque choix est désactivé par défaut. Le désactiver le masque sur le téléphone et ne refuse rien : un ticket, trajet, demande ou réserve déjà sur un téléphone est toujours accepté, et les tickets d’un travailleur en attente de décision ou refusés ainsi que ses demandes de congé récentes restent visibles. Les superviseurs et administrateurs gardent toutes les cartes.',
+  'crewPermits.until': 'jusqu’au {date}',
+  'schedule.daysOffSoon': "Jours de congé de l'entreprise, six prochaines semaines",
+  'choices.archive.exportLink': 'Factures d’une période',
+  'choices.receipts.title': 'Durée de conservation des tickets de frais décidés',
+  'choices.receipts.question':
+    'Combien d’années les tickets décidés et leurs photos sont-ils conservés ?',
+  'choices.receipts.law':
+    'Sept ans, comme le prévoient le Code TVA art. 60 et le Code de droit économique art. III.86 depuis la loi du 18 décembre 2025. 15 ou 25 ans ne valent que pour la TVA sur les bâtiments propres de l’entreprise, pas pour les tickets.',
+  'choices.receipts.current': 'Actuellement : {years} ans après l’année de la décision.',
+  'choices.receipts.link': 'Le modifier dans les paramètres, sous Durées de conservation',
+  'choices.receipts.who': 'Votre comptable.',
+  'choices.payroll.title': 'Intérimaires dans le fichier de paie',
+  'choices.payroll.question':
+    'Les jours payés par une agence d’intérim doivent-ils figurer dans votre fichier de paie ?',
+  'choices.payroll.law':
+    'L’agence est l’employeur : elle paie le salaire et conserve les documents de paie (loi du 24 juillet 1987, art. 7, 8 et 10). Laisser ces jours hors de votre fichier de paie ne veut pas dire ne pas les déclarer : votre entreprise communique toujours les heures prestées à l’agence (art. 17 et 19).',
+  'choices.payroll.current': 'Actuellement : {choice}',
+  'choices.payroll.link': 'Le modifier dans les paramètres, sous Fichier de paie',
+  'choices.payroll.who': 'Votre bureau de paie ou secrétariat social.',
+  'compliance.reason.subcontractors-every-level':
+    'Votre entreprise compte les sous-traitants à tous les niveaux : avec celui d’un sous-traitant, il y en a deux ou plus, et aucun montant n’est exempté.',
+  'compliance.reason.below-threshold-direct-only':
+    'Sous 5 000 € avec un seul sous-traitant direct : votre entreprise ne compte que les sous-traitants directs. Comptés à tous les niveaux, comme le lit la loi, il y en a deux et les travaux seraient déclarés.',
+  'scope.changed.counting': 'choix de l’entreprise sur le comptage des sous-traitants',
+  'withholding.evidenceReminder':
+    'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
+  'withholding.keptYears':
+    'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise) : jusqu’au 31 décembre de l’année située autant d’années après le contrôle, puis le nettoyage de nuit les supprime.',
+  'signIn.microsoftHint':
+    "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
+  'invoiceExport.title': 'Factures d’une période',
+  'invoiceExport.intro':
+    'Pour une demande d’un contrôleur (Code TVA art. 60 : « à toute réquisition et sans retard indu »). Le zip contient chaque ticket de frais approuvé payé dans la période, chaque fichier exactement tel que conservé, et index.csv : date de paiement, qui a payé, catégorie, montant, projet et chantier, identifiant du ticket, nom du fichier, l’empreinte SHA-256 enregistrée à l’envoi, celle calculée maintenant et si elles correspondent. Il est construit sur cet appareil.',
+  'invoiceExport.back': 'Retour aux choix de l’entreprise',
+  'invoiceExport.archiveTitle': 'L’archive des factures',
+  'invoiceExport.archiveOn':
+    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement.',
+  'invoiceExport.archiveOff':
+    'Flie n’est pas l’archive des factures de votre entreprise : les tickets approuvés sont conservés aussi longtemps que le prévoit la Conservation des données, et l’entreprise conserve son archive ailleurs.',
+  'invoiceExport.archiveNote':
+    'L’export contient dans les deux cas ce que Flie détient. Les tickets de frais sont les seuls fichiers de factures que Flie conserve ; gardez aussi les originaux papier.',
+  'invoiceExport.periodTitle': 'Période',
+  'invoiceExport.from': 'Payé à partir du',
+  'invoiceExport.to': 'Payé jusqu’au',
+  'invoiceExport.periodHint':
+    'Au plus 366 jours par export. Chaque export est enregistré dans le journal d’audit avec sa période et son nombre.',
+  'invoiceExport.build': 'Construire l’export',
+  'invoiceExport.working': 'Vérification du fichier {done} sur {total}…',
+  'invoiceExport.empty': 'Aucun ticket approuvé n’a été payé dans cette période.',
+  'invoiceExport.tooLarge':
+    'Les fichiers de cette période font {size} Mo, plus que ce que cet appareil construit en une fois ({max} Mo). Choisissez une période plus courte.',
+  'invoiceExport.done':
+    '{name} téléchargé. Factures listées : {count} ; fichiers dans le zip : {files}.',
+  'invoiceExport.allMatch':
+    'Chaque fichier correspond à l’empreinte SHA-256 enregistrée à l’envoi.',
+  'invoiceExport.problemsTitle': 'Factures qui n’ont pas pu être confirmées : {count}',
+  'invoiceExport.problemsIntro':
+    'Elles figurent dans index.csv avec match « no » et la raison. Gardez cette liste avec l’export et signalez-la au contrôleur.',
+  'invoiceExport.problem.hash-mismatch':
+    'le fichier diffère de celui envoyé : son empreinte SHA-256 ne correspond pas',
+  'invoiceExport.problem.file-missing': 'le fichier manque dans le stockage',
+  'invoiceExport.problem.no-file-kept': 'aucun fichier n’est conservé pour ce ticket',
+  'invoiceExport.listTitle': 'Les factures de cet export, comme dans index.csv',
+  'invoiceExport.paidOn': 'Payé le',
+  'invoiceExport.paidBy': 'Payé par',
+  'invoiceExport.amount': 'Montant',
+  'invoiceExport.supplier': 'Fournisseur',
+  'invoiceExport.invoiceNumber': 'Numéro de facture',
+  'invoiceExport.problem.no-hash-recorded':
+    'aucune empreinte SHA-256 n’a été enregistrée à l’envoi',
+  'invoiceExport.offline': 'L’export s’est arrêté : pas de connexion. Réessayez une fois en ligne.',
+  'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
 };

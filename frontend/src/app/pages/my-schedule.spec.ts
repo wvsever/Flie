@@ -30,7 +30,7 @@ const REVISION_2 = {
 };
 
 describe('MySchedule', () => {
-  async function render(cached: unknown, answer: object | 'offline') {
+  async function render(cached: unknown, answer: object | 'offline', compact = false) {
     const device = new MemoryDeviceStore(true);
     TestBed.configureTestingModule({
       providers: [
@@ -43,6 +43,7 @@ describe('MySchedule', () => {
     if (cached !== null) await TestBed.inject(AccountCache).put('schedule', cached);
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(MySchedule);
+    fixture.componentRef.setInput('compact', compact);
     fixture.detectChanges();
     await settle(fixture);
     const request = http.expectOne('/api/v1/me/schedule');
@@ -163,5 +164,34 @@ describe('MySchedule', () => {
     const root = await render(REVISION_1, 'offline');
     expect(root.textContent).toContain('07:00–15:00');
     expect(root.textContent).not.toContain('Company days off');
+  });
+
+  it('on a worker’s Today: no revision line, the next three shifts, days off for six weeks', async () => {
+    const today = localToday('Europe/Brussels');
+    const shifts = Array.from({ length: 6 }, (_, n) => ({
+      ...SHIFT,
+      id: `s${String(n)}`,
+      date: shiftDays(today, n + 1),
+    }));
+    const off = (id: string, days: number) => ({
+      id,
+      kind: 'public-holiday',
+      name: `Day ${id}`,
+      startsOn: shiftDays(today, days),
+      endsOn: shiftDays(today, days),
+    });
+    const root = await render(
+      REVISION_1,
+      { ...REVISION_2, shifts, daysOff: [off('a', 10), off('b', 41), off('c', 50)] },
+      true,
+    );
+    expect(root.textContent).not.toContain('Plan revision');
+    // The change notice stays.
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('changed since');
+    expect(root.querySelectorAll('li.shift')).toHaveLength(3);
+    expect(root.textContent).toContain('Show all 6 shifts');
+    expect(root.textContent).toContain('Day a');
+    expect(root.textContent).toContain('Day b');
+    expect(root.textContent).not.toContain('Day c');
   });
 });

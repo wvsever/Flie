@@ -132,6 +132,21 @@ export class D1SnagStore implements SnagStore {
     return row?.n ?? 0;
   }
 
+  async countOpenForSites(
+    worksiteIds: readonly string[],
+  ): Promise<{ worksiteId: string; count: number }[]> {
+    if (worksiteIds.length === 0) return [];
+    const rows = await this.db
+      .prepare(
+        `SELECT worksite_id AS worksiteId, count(*) AS count FROM snags
+         WHERE state = 'open' AND worksite_id IN (SELECT value FROM json_each(?))
+         GROUP BY worksite_id ORDER BY worksite_id`,
+      )
+      .bind(JSON.stringify(worksiteIds))
+      .all<{ worksiteId: string; count: number }>();
+    return rows.results;
+  }
+
   async parties(): Promise<SnagParty[]> {
     const rows = await this.db
       .prepare(

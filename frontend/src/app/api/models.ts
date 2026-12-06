@@ -342,7 +342,35 @@ export interface MyDay {
     readonly worksite: Pick<Worksite, 'id' | 'label' | 'address' | 'timezone'> &
       Partial<Pick<Worksite, 'latitude' | 'longitude' | 'officialAttendanceUrl'>>;
   }[];
+  /**
+   * Which extra cards a worker's Today shows (company choices, all off by default). Absent from
+   * a copy cached before they existed, which reads as all off.
+   */
+  readonly workerScreens?: WorkerScreens;
+  /** The reader's receipts waiting for a decision or rejected; their way stays while any. */
+  readonly receiptsToFollow?: number;
+  /** Open snags of today's sites, sent only while the snags choice is on. */
+  readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
 }
+
+/** The company's choices for a worker's screens, as GET /me/day sends them. */
+export interface WorkerScreens {
+  readonly expenseReceipts: boolean;
+  readonly timeOff: boolean;
+  readonly snags: boolean;
+  readonly trips: boolean;
+  readonly materials: boolean;
+  readonly signature: boolean;
+}
+
+export const NO_WORKER_SCREENS: WorkerScreens = {
+  expenseReceipts: false,
+  timeOff: false,
+  snags: false,
+  trips: false,
+  materials: false,
+  signature: false,
+};
 
 export type EventType = 'start' | 'break' | 'resume' | 'stop';
 export type WorkState = 'off' | 'working' | 'on-break';
@@ -368,6 +396,13 @@ export interface MyTime {
     readonly type: EventType;
     readonly occurredAt: string;
   }[];
+  /** This week for "Hand in this week"; absent from a copy cached before it existed. */
+  readonly handIn?: {
+    readonly weekStart: string;
+    /** The last day this week the published plan has the worker working; null without one. */
+    readonly lastPlannedDay: string | null;
+    readonly state: 'draft' | 'submitted' | 'approved';
+  };
 }
 
 export interface SiteLabel {
@@ -530,6 +565,8 @@ export interface SiteCompliance {
     readonly subcontractors?: 'none' | 'one' | 'several' | 'unclear' | null;
     readonly priorNotice?: boolean | null;
     readonly chainRole?: ContractRole | 'client' | null;
+    /** The company's counting choice (ADR 0045); absent from older records. */
+    readonly subcontractorCounting?: 'every-level' | 'direct-only';
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** The people assigned to the site that day, supervisors first, with their own duties. */
@@ -1132,6 +1169,9 @@ export interface ExpenseReceipt {
   readonly amountCents: number;
   readonly category: ExpenseCategory;
   readonly note: string | null;
+  /** The supplier on the receipt and its invoice number, optional (ADR 0037 amendment). */
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasImage: boolean;
   readonly state: 'submitted' | 'approved' | 'rejected';
   readonly decisionReason: string | null;
@@ -1170,6 +1210,11 @@ export interface ReceiptSitePeriod {
 export interface ReceiptSites {
   readonly from: string;
   readonly to: string;
+  /**
+   * Whether the company asks workers for the supplier and invoice number (a company choice, off
+   * by default). Absent in a copy this phone kept from before the choice existed: not asked.
+   */
+  readonly askInvoiceFields?: boolean;
   readonly periods: readonly ReceiptSitePeriod[];
 }
 
@@ -1178,6 +1223,39 @@ export interface ExpenseReceiptReview {
   readonly to: string;
   readonly complete: boolean;
   readonly receipts: readonly ExpenseReceipt[];
+}
+
+/**
+ * An approved receipt as the export of the invoices for a period lists it (ADR 0045 amendment),
+ * with the SHA-256 recorded when its file was sent.
+ */
+export interface InvoiceFile {
+  readonly id: string;
+  readonly spentOn: string;
+  readonly submitterName: string;
+  readonly workerId: string | null;
+  readonly category: ExpenseCategory;
+  readonly amountCents: number;
+  readonly worksiteLabel: string;
+  readonly projectLabel: string | null;
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
+  readonly hasFile: boolean;
+  readonly contentType: 'image/webp' | 'image/jpeg' | 'image/png' | null;
+  readonly sizeBytes: number | null;
+  readonly sha256: string | null;
+  readonly archiveUntil: string | null;
+  readonly decidedAt: string | null;
+}
+
+/** One page of the invoices for a period, with the whole period's totals. */
+export interface InvoicePage {
+  readonly from: string;
+  readonly to: string;
+  readonly count: number;
+  readonly bytes: number;
+  readonly invoices: readonly InvoiceFile[];
+  readonly next: { readonly afterDay: string; readonly afterId: string } | null;
 }
 
 /** Crew messages (BC20, ADR 0034). Codes from a fixed list, as the server checks them. */

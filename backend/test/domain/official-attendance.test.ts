@@ -10,6 +10,8 @@ import {
   type ApplicabilityInput,
 } from '../../src/domain/official-attendance';
 
+// A configured start date, as a company that follows RSZ's service might set it; it only
+// exercises the boundary. The legal start is 1 January 2027 (D-e2e3ebc9).
 const START = '2027-04-01';
 const base: ApplicabilityInput = {
   activity: 'construction',
@@ -21,7 +23,7 @@ const base: ApplicabilityInput = {
 };
 
 describe('which provider a registration belongs to', () => {
-  it('puts covered construction in CIAW until 31 March and in CIaO from 1 April 2027 (Brussels days)', () => {
+  it('puts covered construction in CIAW before the configured CIaO start and in CIaO from it (Brussels days)', () => {
     expect(resolveProvider(base)).toEqual({
       kind: 'provider',
       provider: 'ciaw',

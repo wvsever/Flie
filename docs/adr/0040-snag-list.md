@@ -57,3 +57,6 @@ One table (`snag_links`, migration 0052), five API routes (three for administrat
 
 Not in this amendment: any action by the subcontractor (marking fixed, comments), notifications, a link across several sites or a whole project, and a subcontractor role.
 
+## Note: snags on a worker's Today are a company choice (6 December 2026)
+
+Off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026)): a worker's Today has no snag card. On: one button per today's site with its count of open snags (from `GET /me/day`), or **Record snag** where none is open. Supervisors' and administrators' snag lists are unchanged, and the server accepts a snag from a worker whatever the choice.

@@ -81,6 +81,45 @@ describe('planning shifts', () => {
     );
   });
 
+  it('marks a planned absence as a catch-up rest day, replays it and refuses a changed mark', async () => {
+    // BC22, ADR 0044 amendment: the mark feeds the working-time ledger; no payroll kind changes.
+    const rest = {
+      id: crypto.randomUUID(),
+      workerId: ROBIN,
+      date: tomorrow(),
+      startsAt: '00:00',
+      endsAt: '23:59',
+      reason: 'Catch-up rest for Sunday (demo)',
+      catchUpRest: true,
+    };
+    expect((await post('/plan/absences', rest)).status).toBe(201);
+    expect((await json<{ replayed: boolean }>(await post('/plan/absences', rest))).replayed).toBe(
+      true,
+    );
+    expect(await reason(await post('/plan/absences', { ...rest, catchUpRest: false }))).toBe(
+      'mutation-reused',
+    );
+    const invalid = await post('/plan/absences', {
+      ...rest,
+      id: crypto.randomUUID(),
+      catchUpRest: 'yes',
+    });
+    expect(invalid.status).toBe(422);
+    expect(await json(invalid)).toMatchObject({ field: 'catchUpRest', reason: 'format' });
+    const plain = { ...rest, id: crypto.randomUUID(), workerId: KIM, catchUpRest: undefined };
+    expect((await post('/plan/absences', plain)).status).toBe(201);
+
+    const day = tomorrow();
+    const plan = await json<{
+      absences: { id: string; catchUpRest: boolean; category: string | null }[];
+    }>(await call(`/api/v1/plan?from=${day}&to=${day}`, { cookie: admin }));
+    expect(plan.absences.find((a) => a.id === rest.id)).toMatchObject({
+      catchUpRest: true,
+      category: null,
+    });
+    expect(plan.absences.find((a) => a.id === plain.id)?.catchUpRest).toBe(false);
+  });
+
   it('plans only where and when the worker is engaged and assigned', async () => {
     const yard = await post('/plan/shifts', shift({ worksiteId: SITE.yard }));
     expect(yard.status).toBe(422);

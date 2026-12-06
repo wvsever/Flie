@@ -26,3 +26,7 @@ Stale screens and repeated requests cannot silently overwrite newer work. Offlin
 - **In the order they were made.** The outbox sends actions in capture order. The server takes photos only while an order is in progress, so a photo waits for the order's actions made before it, and a completion waits for the photos taken before it. Time taps behind them are not held up.
 - **Refusals stay on the order.** A refused action, for example because the supervisor changed or reassigned the order meanwhile (`stale-version`, `invalid-transition`), is shown on its order in words, with the worker's note. **Try again** fetches the order and sends the same action and note against its current version; **Discard** drops it. A refusal for an order that left the worker's list is shown at the top of the card, by title.
 - **The server decides.** The local view applies a waiting action only to the version it was made against and is only a display; the server checks the role, the assignment, the transition and the version again, unchanged.
+
+## Note: a worker's work orders show only what the company uses (6 December 2026)
+
+[ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026): material booking and the customer's signature on a worker's work orders are company choices, off by default; photos and Start and Mark complete stay. Without an order, a refusal or a notice, Today shows no work-order card. The server accepts a booking or signature whatever the choice.

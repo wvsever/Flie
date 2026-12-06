@@ -51,6 +51,10 @@ With every period set to one year and 60 former workers at 20 closed sites of 5 
 
 Accepted by the project owner on 3 December 2026 with [ADR 0036](0036-site-permits.md) for BC16's first slice. The ended-record period also covers the permits a municipality or road authority issued for a site: a permit whose last day is before the cutoff day is deleted in the same nightly batch, before the sites, at most 10 a night and counted as `sitePermits` in the `retention.records-sweep` audit event. A permit still in its period keeps its site, and an archived site goes once no permit is left. Audit events about a permit go under the audit period once the permit no longer exists. No new setting is added, and nothing about a person is held, so erasure ([ADR 0013](0013-erasure.md)) needs no change.
 
+## Amendment: withholding checks (6 December 2026)
+
+Built locally with synthetic data under [ADR 0045](0045-company-choices.md#implementation-note-withholding-checks-deleted-after-the-chosen-years-6-december-2026). The records sweep also deletes counterparty withholding checks ([ADR 0041](0041-counterparty-withholding-checks.md)) once the years chosen on **Settings → Company choices** have passed (1 to 30, 7 without a saved choice), not under **Record retention**. These years are counted to the end of a year, as the seven-year documents below are: a check is kept until 31 December of the year that many years after the company day it was consulted. At most 100 a night, oldest first, with their audit events, counted as `withholdingChecks` in the `retention.records-sweep` audit event with `years.withholdingCheckYears`. The latest check of a company is kept while it names a project that is still active. Because these years always have a value, the sweep runs on an installation with no period set here, and records its audit event on such a night only when it deleted a check. Migration `0072` adds an index on the consultation time.
+
 ## Proposed amendment: the periods read in the law, shown next to each setting (5 December 2026)
 
 Status: proposed on 5 December 2026 from a reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](../decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)); corrected on 5 December 2026 after an AI second reading. Built locally with synthetic data on 5 December 2026 (see the implementation note at the end); nothing is deployed. Nothing here has been validated by a specialist; see [legal sources](../legal-sources.md#ai-second-reading-5-december-2026).
@@ -91,9 +95,9 @@ The text is advice. An administrator may save any period the setting allows, sho
 
 **Not read, and therefore unknown.**
 
-- Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases.
-- VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6.
-- The Act of 18 December 2025. The copies show only in their history lines that it put seven years back in place of ten, retroactive to 1 January 2023.
+- Royal decree no. 3, arts. 6 and 9: what an investment good is, which transactions carry fifteen years and which twenty-five. Art. 11 only points to them. The reference text therefore gives both numbers and names no cases. *Read on 6 December 2026: see the [update below](#update-6-december-2026-the-revision-periods-and-their-cases).*
+- VAT Code arts. 48 and 49 on the revision of deductions, and any rule the Minister of Finance made under art. 11, § 6. *Arts. 48 and 49 read on 6 December 2026; a rule under art. 11, § 6 is still unknown.*
+- *Read on 6 December 2026 (third reading):* the Act of 18 December 2025 confirms the seven years; see the [note below](#note-6-december-2026-third-reading-the-act-of-18-december-2025).
 - Any shorter period allowed for documents other than invoices and books (VAT Code art. 60, § 4, last paragraph).
 
 **Implementation note (5 December 2026).** Built in the frontend only, as text next to the settings; no migration, no API change and no default changes.
@@ -102,3 +106,22 @@ The text is advice. An administrator may save any period the setting allows, sho
 - **Advice only.** Nothing checks the chosen period against the text, warns or blocks: an administrator may save one year for work orders or 30 days for photos, as before ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). Accepted work orders stay unset by default and photos at 730 days. The other periods (time records, plans, ended records, official submissions, mileage, audit) keep their own hint alone, since the amendment names only work orders and photos.
 - **Unknown.** The text gives both fifteen and twenty-five years and names no cases, because royal decree no. 3, arts. 6 and 9, is not read. It says that Flie does not know which records are such documents and that it is a reading, not legal advice; it never gives a day count.
 - **Tests.** Angular: `retention-settings.spec.ts` (the text under accepted work orders, the same text under receipts, none under time records, a one-year period saved without an alert) and a new `photo-settings.spec.ts` (the photo field described by its hint and the text, 30 days saved without an alert). Browser: `people.spec.ts` checks the accessible descriptions of both fields and passes Axe on the settings page. Results are on the [evidence page](../test-and-release-evidence-details.md#ev-a5154902-6664-4408-8248-f07f9e2c24bd).
+
+## Update, 6 December 2026: the revision periods and their cases
+
+A research note from an AI reading of the saved copies (`vat-code-art-48`, `vat-code-art-49`, `vat-royal-decree-3`, text from 20 February 2026; [legal analysis, 6 December 2026](../legal-analysis-2026-12-06.md)). It changes no decision, default or code; nothing here has been validated by a specialist. *Not read, and therefore unknown* above is out of date for arts. 6 and 9 of royal decree no. 3 and arts. 48 and 49 of the VAT Code.
+
+- **Revision periods** (royal decree no. 3, art. 9): 5 years for investment goods, 15 years for immovable investment goods, 25 years only for buildings let with VAT under VAT Code art. 44, § 3, 2°, d). Each runs "vanaf 1 januari van het jaar waarin de bedrijfsmiddelen in gebruik werden genomen" (art. 9, § 1).
+- **Which cases carry 15 years** (art. 9, § 2): building or helping to build a building, acquiring a building, acquiring a real right in one, and, in the text in force since 20 February 2026, works in immovable property on a building "waarvan de gevolgen een economische levensduur hebben die overeenkomt met die van een nieuw opgericht gebouw". Whether that last case existed before 20 February 2026 is not in the copy.
+- **What an investment good is** (art. 6): goods, real rights and services "bestemd om op een duurzame wijze te worden gebruikt als werkinstrumenten of exploitatiemiddelen"; small tools and office supplies are excluded under criteria the minister sets, which are not saved.
+- **The table of investment goods** (art. 11, § 5) covers movable goods too and is kept ten years after the revision period ends: a van taken into use in 2026 has a five-year period, so its table entry is kept to 31 December 2040. That is the company's accounts, not Flie.
+- **Proposed, not built:** the reference text `settings.retentionLaw` could name the cases instead of *names no cases*: fifteen years for building, buying, or long-lasting works on your own building; twenty-five years only when that building is let with VAT. Frontend text only; no default changes.
+
+## Note, 6 December 2026 (third reading): the Act of 18 December 2025
+
+An AI reading of the saved copy `act-2025-12-18-various-tax` (original text, Gazette 30 December 2025), not legal advice ([third reading](../legal-analysis-2026-12-06.md#third-reading-texts-the-owner-saved); [retention](../legal-sources.md#retention-of-invoices-and-supporting-documents-vat-code-economic-law-code-income-tax-code)). It changes no decision, default or code.
+
+- **Income tax.** Art. 91 replaces "tiende" by "zevende" in Income Tax Code art. 315, third paragraph; art. 92 does the same in art. 315bis, fifth paragraph (records kept by computer). Art. 96: both apply from assessment year 2023.
+- **VAT.** Art. 97 replaces "tien" by "zeven" in VAT Code art. 60, § 3 (invoices) and § 4, first paragraph (books and other documents). Art. 101: this applies to tax that became chargeable from 1 January 2023.
+- **So the seven years are confirmed**, with the counts recorded above: from 1 January after the invoice date for VAT, to the end of the seventh year after the taxable period for income tax. The reference text, the work-order and photo hints and the receipt default of seven years stand. The fifteen and twenty-five years of royal decree no. 3 are not touched by this Act.
+

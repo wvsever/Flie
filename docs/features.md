@@ -75,3 +75,4 @@ Planned capabilities unless marked declined. Where work has started, the details
 | [FEAT-8b5da61b-3ee3-45d4-abfb-a47706cf4a50](feature-details.md#feat-8b5da61b-3ee3-45d4-abfb-a47706cf4a50) | Public contract recognition and subcontracting chain advice |
 | [FEAT-286aefdc-830f-4a97-853d-85b3ccfbfdff](feature-details.md#feat-286aefdc-830f-4a97-853d-85b3ccfbfdff) | Working hours from the work rules in planning |
 | [FEAT-ef99d59c-91d3-4194-8db8-c0dd48dcf426](feature-details.md#feat-ef99d59c-91d3-4194-8db8-c0dd48dcf426) | Authenticated demo reviewer and persona switching |
+| [FEAT-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b](feature-details.md#feat-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b) | Company choices: the administrator answers questions the law leaves open |

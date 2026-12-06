@@ -259,6 +259,8 @@ export interface DemoText {
   };
   readonly returnNote: string;
   readonly paperSheet: string;
+  /** The reason of a planned catch-up rest day (BC22). */
+  readonly catchUpRest: string;
   readonly noPhone: string;
   readonly reopenReason: string;
   readonly addBreak: string;
@@ -320,6 +322,12 @@ export interface DemoText {
     /** A receipt rejected for its amount and sent again corrected (ADR 0037 amendment). */
     readonly meal: string;
     readonly wrongAmount: string;
+    /**
+     * Invented suppliers the office fills in at approval (ADR 0037 amendment of 6 December 2026);
+     * no real company.
+     */
+    readonly parkingSupplier: string;
+    readonly materialSupplier: string;
   };
 }
 
@@ -433,6 +441,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       email: 'jan.peeters@example.invalid',
     },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
+    catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
     addBreak: 'Middagpauze vergeten te registreren; bevestigd door de werknemer.',
@@ -487,6 +496,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
       meal: 'Broodjes voor de ploeg tijdens de stortdag (demo)',
       wrongAmount: 'Het bedrag klopt niet met het bonnetje op de foto.',
+      parkingSupplier: 'Parking Voorbeeldkaai (demo)',
+      materialSupplier: 'Bouwmarkt Voorbeeld (demo)',
     },
   },
   fr: {
@@ -598,6 +609,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       email: 'luc.lambert@example.invalid',
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
+    catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',
     addBreak: 'Pause de midi oubliée ; confirmée par l’ouvrier.',
@@ -654,6 +666,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
       meal: 'Sandwichs pour l’équipe le jour du coulage (démo)',
       wrongAmount: 'Le montant ne correspond pas au ticket sur la photo.',
+      parkingSupplier: 'Parking Quai Exemple (démo)',
+      materialSupplier: 'Brico Exemple (démo)',
     },
   },
 };

@@ -8,12 +8,13 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Api } from '../api/api';
-import type { MyDay } from '../api/models';
+import { NO_WORKER_SCREENS, type MyDay } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { HealthStatus } from '../health/health-status';
 import { I18n } from '../i18n/i18n.service';
 import { AccountCache } from '../offline/account-cache';
 import { Session } from '../session/session.service';
+import { SignInMethodsService } from '../session/sign-in-methods.service';
 import { AdminCard } from './admin-card';
 import { CrewMessagesCard } from './crew-messages-card';
 import { CrewPermits } from './crew-permits';
@@ -220,15 +221,17 @@ import { MyWorkOrders } from './work-orders';
                 [scannedSiteId]="scannedSiteId"
               />
               @if (hasWorker()) {
+                <!-- Today's official duties and registration come straight after the time card:
+                     registering at the moment itself is a duty from 1 January 2027. A
+                     supervisor's duties cover several sites; they go with the work instead. -->
+                @if (!reviewer()) {
+                  <flie-my-duties />
+                }
+                <flie-official-registration [day]="day()" />
                 <!-- Messages to the person's crew; the card stays hidden while there are none. -->
                 <flie-crew-messages />
                 <!-- The permits of today's sites, as the office recorded them (BC16). -->
                 <flie-crew-permits [day]="day()" />
-                <flie-official-registration [day]="day()" />
-                <!-- A supervisor's duties cover several sites; they go with the work instead. -->
-                @if (!reviewer()) {
-                  <flie-my-duties />
-                }
               }
             </div>
           }
@@ -239,15 +242,27 @@ import { MyWorkOrders } from './work-orders';
                 @if (reviewer()) {
                   <flie-my-duties />
                 }
-                <flie-my-work-orders />
+                <!-- A worker's extra cards follow the company's choices (ADR 0045 amendment of
+                     6 December 2026), all off by default; supervisors keep every card. -->
+                <flie-my-work-orders
+                  [materials]="reviewer() || screens().materials"
+                  [signature]="reviewer() || screens().signature"
+                />
                 <!-- Snag lists of today's sites (BC19); each opens on request. -->
-                <flie-snags-card [day]="day()" />
+                @if (reviewer()) {
+                  <flie-snags-card [day]="day()" />
+                } @else if (screens().snags) {
+                  <flie-snags-card [day]="day()" [openOnly]="true" />
+                }
                 <!-- A supervisor's duties make this group long; their mileage goes with the plan. -->
-                @if (!reviewer()) {
+                @if (!reviewer() && screens().trips) {
                   <flie-trip-card [day]="day()" />
                 }
-                <!-- Expense receipts by photo (BC14): the page loads only when opened. -->
-                <flie-receipt-card />
+                <!-- Expense receipts by photo (BC14): the page loads only when opened. A worker
+                     keeps the way to receipts still waiting or rejected with the choice off. -->
+                <flie-receipt-card
+                  [shown]="reviewer() || screens().expenseReceipts || receiptsToFollow() > 0"
+                />
               } @else {
                 <!-- An administrator without a worker record has no day of their own here. -->
                 <flie-admin-card [noWorker]="true" />
@@ -257,8 +272,8 @@ import { MyWorkOrders } from './work-orders';
 
           @if (hasWorker()) {
             <div class="col today-plan">
-              <flie-my-schedule />
-              <flie-my-absences />
+              <flie-my-schedule [compact]="!reviewer()" />
+              <flie-my-absences [canAsk]="reviewer() || screens().timeOff" />
               <flie-my-safety />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
@@ -278,13 +293,17 @@ import { MyWorkOrders } from './work-orders';
         }
       </div>
 
-      <p class="muted small today-footer">{{ i18n.t('app.devBuild') }}</p>
+      <!-- Only where the data is synthetic: a development build or a demo installation. -->
+      @if (methods.development() || methods.demo()) {
+        <p class="muted small today-footer">{{ i18n.t('app.devBuild') }}</p>
+      }
     </div>
   `,
 })
 export class Today implements OnInit {
   protected readonly i18n = inject(I18n);
   protected readonly session = inject(Session);
+  protected readonly methods = inject(SignInMethodsService);
   private readonly company = inject(CompanyProfile);
   private readonly api = inject(Api);
   private readonly cache = inject(AccountCache);
@@ -301,6 +320,10 @@ export class Today implements OnInit {
   protected readonly adminWithoutWorker = computed(
     () => this.session.isAdmin() && this.day() !== null && !this.hasWorker(),
   );
+
+  /** What a worker's Today shows, as the company chose; all off until the day says otherwise. */
+  protected readonly screens = computed(() => this.day()?.workerScreens ?? NO_WORKER_SCREENS);
+  protected readonly receiptsToFollow = computed(() => this.day()?.receiptsToFollow ?? 0);
 
   /** Supervisors and administrators get the overview of what needs attention. */
   protected readonly reviewer = computed(() => {

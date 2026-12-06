@@ -32,11 +32,13 @@ import {
   stateAfter,
   type ExpenseCategory,
   type ExpenseReceiptState,
+  type InvoiceFieldName,
   type ReceiptDetails,
 } from '../domain/expense-receipts';
 import { isLocalDate, localDateIn, startOfLocalDay, type LocalDate } from '../domain/dates';
 import { addDays } from '../domain/timesheets';
 import { hasPermission } from '../domain/roles';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoDeps } from './photos';
@@ -103,15 +105,41 @@ export interface ExpenseReceiptStore {
     to: LocalDate,
     limit: number,
   ): Promise<ExpenseReceiptRow[]>;
+  /**
+   * Approved receipts paid between the two days, by day and id, after the given one (ADR 0045
+   * amendment): what an export of the invoices for a period reads.
+   */
+  listInvoices(
+    from: LocalDate,
+    to: LocalDate,
+    after: InvoiceCursor | null,
+    limit: number,
+  ): Promise<InvoiceFile[]>;
+  /** How many approved receipts were paid in the period, and the bytes of their files. */
+  invoiceTotals(from: LocalDate, to: LocalDate): Promise<{ count: number; bytes: number }>;
+  /** One audit event for an export of the invoices for a period, with the period and count. */
+  recordInvoiceExport(
+    actorId: string,
+    at: string,
+    from: LocalDate,
+    to: LocalDate,
+    count: number,
+  ): Promise<void>;
   /** Receipts of the member that are reserved or waiting for a decision. */
   countOpen(userId: string): Promise<number>;
+  /**
+   * Receipts of the member still to follow: waiting for a decision or rejected (to correct). The
+   * worker's phone keeps showing its receipts while there are any, even with the choice off.
+   */
+  countToFollow(userId: string): Promise<number>;
   /** Inserts a reservation; 'duplicate-id' when the id exists. */
   reserve(receipt: ExpenseReceipt): Promise<'reserved' | 'duplicate-id'>;
   /** Marks a reservation submitted, with its audit event, in one batch. */
   markSubmitted(id: string, actorId: string, at: string): Promise<void>;
   /**
    * Records a decision while the receipt is still waiting at `expectedVersion`, with its audit
-   * event, in one batch. False when it changed meanwhile.
+   * event, in one batch. False when it changed meanwhile. An approval may set the invoice fields
+   * in `corrections`; the audit event records each one changed with its value before and after.
    */
   decide(
     id: string,
@@ -120,6 +148,7 @@ export interface ExpenseReceiptStore {
     reason: string | null,
     actorId: string,
     at: string,
+    corrections: readonly InvoiceFieldCorrection[],
   ): Promise<boolean>;
   /** The resubmission sent under this client mutation id, if any. */
   findResubmission(
@@ -135,9 +164,20 @@ export interface ExpenseReceiptStore {
   staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]>;
   deleteReservation(id: string): Promise<void>;
   /** Decided receipts whose decision is older than the instant, oldest first. */
-  expired(before: string, limit: number): Promise<ExpenseReceipt[]>;
+  /**
+   * Decided receipts decided before the instant, except those the company's invoice archive
+   * keeps after the given day (ADR 0045).
+   */
+  expired(before: string, today: LocalDate, limit: number): Promise<ExpenseReceipt[]>;
   /** Deletes receipts with their audit events (their objects were deleted first by the caller). */
   deleteReceipts(ids: readonly string[]): Promise<void>;
+}
+
+/** An invoice field an approver changed at approval, with its value before and after. */
+export interface InvoiceFieldCorrection {
+  readonly field: InvoiceFieldName;
+  readonly from: string | null;
+  readonly to: string | null;
 }
 
 /** A new image for a receipt, stored before the record points to it. */
@@ -178,6 +218,8 @@ export interface ExpenseReceiptView {
   readonly amountCents: number;
   readonly category: ExpenseCategory;
   readonly note: string | null;
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasImage: boolean;
   readonly state: Exclude<ExpenseReceiptState, 'reserved'>;
   readonly decisionReason: string | null;
@@ -216,6 +258,8 @@ function view(row: ExpenseReceiptRow, actor: Actor): ExpenseReceiptView {
     amountCents: row.amountCents,
     category: row.category,
     note: row.note,
+    supplierName: row.supplierName,
+    invoiceNumber: row.invoiceNumber,
     hasImage: row.objectKey !== null,
     state: row.state === 'reserved' ? 'submitted' : row.state,
     decisionReason: row.decisionReason,
@@ -433,6 +477,108 @@ export async function reviewReceipts(
   });
 }
 
+/** Where the next page of an invoice export starts: after this day and receipt id. */
+export interface InvoiceCursor {
+  readonly afterDay: LocalDate;
+  readonly afterId: string;
+}
+
+/**
+ * One approved receipt as an export of the invoices for a period lists it (ADR 0045 amendment):
+ * the SHA-256 recorded when its file was sent, so the browser can check the file it fetches
+ * against it, and the day the company's invoice archive keeps it until. The object key stays on
+ * the server; the file is fetched through the receipt's image route.
+ */
+export interface InvoiceFile {
+  readonly id: string;
+  readonly spentOn: LocalDate;
+  readonly submitterName: string;
+  readonly workerId: string | null;
+  readonly category: ExpenseCategory;
+  readonly amountCents: number;
+  readonly worksiteLabel: string;
+  readonly projectLabel: string | null;
+  /** The supplier's name and invoice number, when the worker or the approver typed them. */
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
+  readonly hasFile: boolean;
+  readonly contentType: PhotoType | null;
+  readonly sizeBytes: number | null;
+  readonly sha256: string | null;
+  readonly archiveUntil: LocalDate | null;
+  readonly decidedAt: string | null;
+}
+
+export interface InvoicePage {
+  readonly from: LocalDate;
+  readonly to: LocalDate;
+  /** Every approved receipt paid in the period, and the bytes of their files. */
+  readonly count: number;
+  readonly bytes: number;
+  readonly invoices: readonly InvoiceFile[];
+  /** Where the next page starts; null on the last page. */
+  readonly next: InvoiceCursor | null;
+}
+
+/** Invoices one page of an export lists; the browser asks for the next page itself. */
+export const INVOICES_PER_PAGE = 200;
+
+/**
+ * The invoices Flie holds for a period, for an inspector's request (VAT Code art. 60 § 2;
+ * ADR 0045 amendment): approved receipts paid between the two days, by day, a page at a time.
+ * Administrators only, whether or not the company's invoice archive is switched on: it lists
+ * what Flie holds. The first page of an export, the one without a cursor, records one audit
+ * event with the period and the count; the files are fetched and checked in the browser.
+ */
+export async function invoicesForPeriod(
+  deps: ExpenseReceiptDeps,
+  actor: Actor | null,
+  from: string | null,
+  to: string | null,
+  afterDay: string | null,
+  afterId: string | null,
+): Promise<Result<InvoicePage>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'company:update')) return fail({ kind: 'forbidden' });
+  if (!isLocalDate(from)) return fail({ kind: 'invalid', field: 'from', reason: 'date' });
+  if (!isLocalDate(to) || to < from) return fail({ kind: 'invalid', field: 'to', reason: 'date' });
+  const days = (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
+  if (days > REVIEW_PERIOD_MAX_DAYS)
+    return fail({ kind: 'invalid', field: 'to', reason: 'too-long' });
+  let after: InvoiceCursor | null = null;
+  if (afterDay !== null || afterId !== null) {
+    if (!isLocalDate(afterDay)) return fail({ kind: 'invalid', field: 'afterDay', reason: 'date' });
+    if (afterId === null || !UUID.test(afterId))
+      return fail({ kind: 'invalid', field: 'afterId', reason: 'uuid' });
+    after = { afterDay, afterId };
+  }
+  const [totals, rows] = await Promise.all([
+    deps.expenseReceipts.invoiceTotals(from, to),
+    deps.expenseReceipts.listInvoices(from, to, after, INVOICES_PER_PAGE + 1),
+  ]);
+  if (after === null)
+    await deps.expenseReceipts.recordInvoiceExport(
+      actor.userId,
+      new Date(deps.clock.now()).toISOString(),
+      from,
+      to,
+      totals.count,
+    );
+  const invoices = rows.slice(0, INVOICES_PER_PAGE);
+  const last = invoices.at(-1);
+  return ok({
+    from,
+    to,
+    count: totals.count,
+    bytes: totals.bytes,
+    invoices,
+    next:
+      rows.length > INVOICES_PER_PAGE && last !== undefined
+        ? { afterDay: last.spentOn, afterId: last.id }
+        : null,
+  });
+}
+
 /** The receipt's photo, with exactly the access of the receipt. */
 export async function readReceiptImage(
   deps: ExpenseReceiptDeps,
@@ -453,6 +599,8 @@ export async function readReceiptImage(
 /**
  * Approves or rejects a waiting receipt against the version the reviewer saw. A supervisor of the
  * receipt's site today or an administrator decides; nobody but an administrator decides their own.
+ * An approval may fill in or correct the supplier's name and the invoice number, and only those
+ * (ADR 0037 amendment of 6 December 2026); its audit event records what changed.
  * The same decision sent again answers the stored receipt as a replay.
  */
 export async function decideReceipt(
@@ -474,12 +622,20 @@ export async function decideReceipt(
     receipt.state === stateAfter(input.decision) &&
     receipt.decidedBy === me.userId &&
     receipt.decisionReason === input.reason &&
-    receipt.version === input.version + 1
+    receipt.version === input.version + 1 &&
+    Object.entries(input.invoiceFields).every(
+      ([field, value]) => receipt[field as InvoiceFieldName] === value,
+    )
   )
     return ok({ receipt: view(receipt, me), replayed: true });
   if (!decidable(receipt.state)) return fail({ kind: 'conflict', reason: 'already-decided' });
   if (receipt.version !== input.version)
     return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  const corrections = Object.entries(input.invoiceFields).flatMap(([name, to]) => {
+    const field = name as InvoiceFieldName;
+    const from = receipt[field];
+    return from === to ? [] : [{ field, from, to: to ?? null }];
+  });
   const decided = await deps.expenseReceipts.decide(
     receipt.id,
     input.version,
@@ -487,6 +643,7 @@ export async function decideReceipt(
     input.reason,
     me.userId,
     new Date(deps.clock.now()).toISOString(),
+    corrections,
   );
   if (!decided) return fail({ kind: 'conflict', reason: 'version-mismatch' });
   const stored = await deps.expenseReceipts.get(receipt.id);
@@ -595,6 +752,11 @@ export async function resubmitReceipt(
 export interface ReceiptSites {
   readonly from: LocalDate;
   readonly to: LocalDate;
+  /**
+   * Whether the company asks workers for the supplier and the invoice number on the form (company
+   * choice, off by default). The server accepts them either way.
+   */
+  readonly askInvoiceFields: boolean;
   readonly periods: readonly {
     readonly worksiteId: string;
     readonly worksiteLabel: string;
@@ -611,12 +773,14 @@ export interface ReceiptSites {
 export async function receiptSites(
   deps: ExpenseReceiptDeps,
   actor: Actor | null,
+  choices: CompanyChoicesStore,
 ): Promise<Result<ReceiptSites>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const to = await today(deps);
   const from = addDays(to, -SPENT_ON_MAX_AGE_DAYS);
+  const askInvoiceFields = (await currentChoices(choices)).workerInvoiceFields;
   const worker = await deps.store.findWorkerByUser(actor.userId);
-  if (worker === null || !worker.active) return ok({ from, to, periods: [] });
+  if (worker === null || !worker.active) return ok({ from, to, askInvoiceFields, periods: [] });
   const [assignments, engagements] = await Promise.all([
     deps.store.listAssignmentsForWorker(worker.id),
     deps.store.listEngagements(worker.id),
@@ -632,6 +796,7 @@ export async function receiptSites(
   return ok({
     from,
     to,
+    askInvoiceFields,
     periods: periods.map((period) => ({
       worksiteId: period.worksiteId,
       worksiteLabel: labels.get(period.worksiteId) ?? '',
@@ -659,7 +824,8 @@ export async function sweepReceiptReservations(
 /**
  * Deletes decided receipts, image and record, after 31 December of the year that is the
  * receipt period (its own setting under Record retention, not the photos') after the year of the
- * decision, in the company's time zone. A receipt waiting for a decision is never deleted here.
+ * decision, in the company's time zone. A receipt waiting for a decision is never deleted here,
+ * nor one the company's invoice archive keeps until a later day (ADR 0045).
  * Objects go first, so a failure leaves the records for the next run. Safe to repeat.
  */
 export async function sweepExpiredReceipts(
@@ -671,11 +837,16 @@ export async function sweepExpiredReceipts(
     deps.retention.getPolicy(),
     deps.companyTimeZone(),
   ]);
-  const cutoff = receiptCutoffDay(localDateIn(new Date(now), timeZone), policy.receiptYears);
+  const day = localDateIn(new Date(now), timeZone);
+  const cutoff = receiptCutoffDay(day, policy.receiptYears);
   const before = startOfLocalDay(cutoff, timeZone);
   let removed = 0;
   while (removed < maxPerRun) {
-    const batch = await deps.expenseReceipts.expired(before, Math.min(100, maxPerRun - removed));
+    const batch = await deps.expenseReceipts.expired(
+      before,
+      day,
+      Math.min(100, maxPerRun - removed),
+    );
     if (batch.length === 0) break;
     for (const receipt of batch)
       if (receipt.objectKey !== null) await deps.objects.delete(receipt.objectKey);

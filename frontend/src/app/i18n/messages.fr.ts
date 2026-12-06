@@ -87,6 +87,7 @@ export const fr: CoreMessages = {
   'health.checking': 'Vérification du service Flie',
   'health.available': 'Service Flie disponible',
   'health.unavailable': 'Service Flie indisponible. Vérifiez votre connexion et réessayez.',
+  'health.offline': 'Ce téléphone est hors ligne.',
   'health.recheck': 'Vérifier à nouveau',
   'account.signOut': 'Se déconnecter',
   'account.signOutOffline': 'La déconnexion nécessite une connexion. Réessayez une fois en ligne.',
