@@ -5655,6 +5655,111 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /lending-notes:
+    get:
+      operationId: listLendingNotes
+      summary: Every lending note (BC26, ADR 0047 amendment; administrators).
+      description: >-
+        Notes that an own worker is lent to another company, by first day. Supervisors and workers, the lent worker
+        included, get 403; the person sees their notes in their own data export. A link to the worker's record, the
+        borrower, the days and a reference only. Flie decides nothing from a note and files nothing.
+      responses:
+        '200':
+          description: The notes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes]
+                properties:
+                  notes: { type: array, items: { $ref: '#/components/schemas/LendingNote' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addLendingNote
+      summary: Record that an own worker is lent to another company (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same worker and days answers 200 with the stored note, and an id
+        reused for another note is 409 mutation-reused. Exactly one of borrowerEmployerId and borrowerCompanyNumber
+        (a Belgian company number, stored as 10 digits). An unknown worker is 404; a worker without an engagement with the
+        own company on the first day is 409 not-own-employee, an erased one 409 worker-erased; the own company as borrower
+        is 409 own-company, an unknown employer 409 unknown-employer, and more than 100 notes for one worker 409
+        too-many-notes. A reference needs its kind. Audited without the worker, borrower, days or reference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, startsOn, endsOn]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                borrowerEmployerId: { type: [string, 'null'], format: uuid }
+                borrowerCompanyNumber: { type: [string, 'null'] }
+                startsOn: { type: string, format: date }
+                endsOn: { type: string, format: date }
+                referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNoteAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNoteAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /lending-notes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateLendingNote
+      summary: Correct a lending note against its version (administrators).
+      description: >-
+        Fields left out keep their value; naming one kind of borrower clears the other. The worker cannot change:
+        another worker is another note (422 on workerId). A stale version is 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                borrowerEmployerId: { type: [string, 'null'], format: uuid }
+                borrowerCompanyNumber: { type: [string, 'null'] }
+                startsOn: { type: string, format: date }
+                endsOn: { type: string, format: date }
+                referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: The note as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNote' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeLendingNote
+      summary: Remove a lending note against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /vehicle-papers:
     get:
       operationId: listVehiclePapers
@@ -8822,6 +8927,42 @@ components:
         startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         version: { type: integer }
+    LendingReferenceKindOrNull:
+      type: [string, 'null']
+      enum: [permission, notice, null]
+      description: The official's prior permission, or the user's notice (Act of 24 July 1987, art. 32, § 1).
+    LendingNote:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          borrowerEmployerId,
+          borrowerCompanyNumber,
+          startsOn,
+          endsOn,
+          referenceKind,
+          reference,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The lent worker's record; null once the person was erased.
+        borrowerEmployerId: { type: [string, 'null'], format: uuid }
+        borrowerCompanyNumber: { type: [string, 'null'], description: Ten digits. }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
+        referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+        reference: { type: [string, 'null'] }
+        version: { type: integer }
+    LendingNoteAnswer:
+      type: object
+      required: [note]
+      properties:
+        note: { $ref: '#/components/schemas/LendingNote' }
     VehiclePaperKind:
       type: string
       enum: [inspection-certificate, exceptional-transport]

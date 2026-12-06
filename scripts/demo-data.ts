@@ -2009,6 +2009,26 @@ async function lendingChain(): Promise<number> {
 }
 
 /**
+ * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
+ * the Leuven crew is lent to the school's main contractor, by an invented company number, with
+ * an invented permission reference, for this week and the next. The Plan page reads the question
+ * about that worker as answered and still asks about the others planned there. A link to the
+ * worker's record and the facts only; nothing is sent anywhere.
+ */
+async function lendingNote(): Promise<number> {
+  const { notes } = await api<{ notes: unknown[] }>('admin', 'POST', '/lending-notes', {
+    id: randomUUID(),
+    workerId: workerOf('e6'),
+    borrowerCompanyNumber: '0405060716',
+    startsOn: addDays(today, -6),
+    endsOn: addDays(today, 13),
+    referenceKind: 'permission',
+    reference: 'SYNTH-TOE-0001',
+  }).then(() => api<{ notes: unknown[] }>('admin', 'GET', '/lending-notes'));
+  return notes.length;
+}
+
+/**
  * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
  * check and keeps checks ten years, two answers that differ from the defaults, so the choices
  * page shows who changed them and the withholding form shows its reminder. Every other choice
@@ -3138,6 +3158,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const lending = await lendingChain();
+    const lent = await lendingNote();
     const withholding = await withholdingChecks();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
@@ -3311,6 +3332,7 @@ async function main(): Promise<void> {
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
       ['the school chain without the company, so the plan asks about lending', lending === 2],
+      ['a lending note that answers the question for one Leuven worker', lent === 1],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&

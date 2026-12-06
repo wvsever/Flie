@@ -2342,7 +2342,42 @@ export const pagesNl: PageMessages = {
   'planLending.itemDays':
     'Gepland op {site}: {days} dagen, van {from} tot {to}; de keten van bedrijven die voor het project is ingevuld, bevat uw bedrijf niet.',
   'planLending.hint':
-    'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+    'Eigen werknemers ter beschikking stellen van een ander bedrijf vraagt vooraf de toestemming van de door de Koning aangewezen ambtenaar of, in twee beperkte gevallen, een verwittiging door de gebruiker minstens 24 uur vooraf, en een geschrift dat vóór de terbeschikkingstelling is ondertekend (wet van 24 juli 1987, art. 32). Werkt uw bedrijf op dit project, voeg het dan toe aan de keten; wordt de werknemer ter beschikking gesteld, noteer dat dan. Flie beslist niets, meldt niets en blokkeert de planning nooit; dit is niet door een specialist nagekeken.',
+  'planLending.answered':
+    'Beantwoord: een notitie over terbeschikkingstelling dekt elke geplande dag.',
+  'planLending.partly':
+    '{open} van de {days} geplande dagen zijn niet gedekt door een notitie over terbeschikkingstelling.',
+  'planLending.record': 'Terbeschikkingstelling noteren',
+  'planLending.recordFor': 'Terbeschikkingstelling noteren voor {name}',
+  'planLending.change': 'Verbeteren',
+  'planLending.changeFor': 'De notitie over terbeschikkingstelling van {name} verbeteren',
+  'planLending.remove': 'Verwijderen',
+  'planLending.removeFor': 'De notitie over terbeschikkingstelling van {name} verwijderen',
+  'planLending.confirmRemove':
+    'Deze notitie verwijderen? Het auditlogboek houdt bij dat ze bestond.',
+  'planLending.borrower': 'Gebruiker (ontlenend bedrijf)',
+  'planLending.byNumber': 'Een ander bedrijf, op ondernemingsnummer',
+  'planLending.companyNumber': 'Ondernemingsnummer',
+  'planLending.startsOn': 'Eerste dag',
+  'planLending.endsOn': 'Laatste dag',
+  'planLending.referenceKind': 'Referentie',
+  'planLending.kind.none': 'Nog geen referentie',
+  'planLending.kind.permission': 'Voorafgaande toestemming',
+  'planLending.kind.notice': 'Verwittiging door de gebruiker',
+  'planLending.reference': 'Referentienummer',
+  'planLending.save': 'Notitie opslaan',
+  'planLending.saved': 'Notitie over terbeschikkingstelling opgeslagen.',
+  'planLending.removed': 'Notitie over terbeschikkingstelling verwijderd.',
+  'planLending.note': 'Ter beschikking gesteld van {company} van {from} tot {to}.',
+  'planLending.noteKind': '{kind}, zonder referentie.',
+  'planLending.noteReference': '{kind}: {reference}.',
+  'planLending.numbered': 'ondernemingsnummer {number}',
+  'planLending.notOwnEmployee':
+    'Deze werknemer heeft op de eerste dag geen tewerkstelling bij uw bedrijf; het bedrijf kan hem dus niet ter beschikking stellen.',
+  'planLending.ownCompany': 'Kies een ander bedrijf dan uw eigen bedrijf.',
+  'planLending.tooMany': 'Deze werknemer heeft al 100 notities. Verwijder eerst oude.',
+  'planLending.noteHint':
+    'Een notitie over terbeschikkingstelling bewaart de gebruiker, de eerste en laatste dag en, als u ze hebt, de referentie van de voorafgaande toestemming van de ambtenaar of van de verwittiging door de gebruiker (art. 32, § 1). Ze beantwoordt deze vraag voor de dagen die ze dekt. Flie controleert geen toestemming en bewaart geen kopie van het geschrift dat art. 32, § 2 vraagt. Alleen beheerders zien deze notities; de werknemer vindt ze in de export van zijn persoonsgegevens.',
   'planLending.openChain': 'Open de ketens van de projecten bij Werven',
   'mySafety.title': 'Mijn veiligheidskwalificaties',
   'mySafety.hint':

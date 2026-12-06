@@ -9,6 +9,7 @@ import {
 } from '../domain/retention';
 import { isReceiptYears } from '../domain/expense-receipts';
 import { checkCutoffDay } from '../domain/withholding-checks';
+import { lendingNoteCutoff } from '../domain/lending-notes';
 import { hasPermission } from '../domain/roles';
 import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
@@ -199,6 +200,8 @@ export const SUBMISSIONS_PER_SWEEP = 100;
 export const TRIPS_PER_SWEEP = 100;
 /** Withholding checks deleted per run, each with its one audit event (ADR 0045). */
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
+/** Lending notes deleted per run, each with its few audit events (BC26). */
+export const LENDING_NOTES_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -322,8 +325,14 @@ export async function sweepOldRecords(
     startOfLocalDay(checkCutoffDay(today, withholdingCheckYears), timeZone),
     WITHHOLDING_CHECKS_PER_SWEEP,
   );
+  // Lending notes (BC26) whose last day is before the ended-record cutoff, or five years back
+  // while that period is unset: a note about a person always has a period.
+  const lendingNotes = await deps.retention.deleteOldLendingNotes(
+    lendingNoteCutoff(today, years.endedRecordYears),
+    LENDING_NOTES_PER_SWEEP,
+  );
   if (noPeriods) {
-    if (withholdingChecks.checks === 0) return null;
+    if (withholdingChecks.checks === 0 && lendingNotes.notes === 0) return null;
     const record: RecordsSweepRecord = {
       ended: null,
       officialSubmissions: null,
@@ -333,6 +342,7 @@ export async function sweepOldRecords(
       snags: null,
       audit: null,
       withholdingChecks,
+      lendingNotes,
       years: { ...years, withholdingCheckYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
@@ -382,6 +392,7 @@ export async function sweepOldRecords(
     snags,
     audit,
     withholdingChecks,
+    lendingNotes,
     years: { ...years, withholdingCheckYears },
   };
   await deps.retention.recordRecordsSweep(record, now);

@@ -2373,7 +2373,42 @@ export const pagesFr: PageMessages = {
   'planLending.itemDays':
     "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
   'planLending.hint':
-    "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+    "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne ; si le travailleur est mis à disposition, enregistrez une note de mise à disposition. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.answered': 'Répondu : une note de mise à disposition couvre chaque jour planifié.',
+  'planLending.partly':
+    '{open} des {days} jours planifiés ne sont pas couverts par une note de mise à disposition.',
+  'planLending.record': 'Enregistrer une note de mise à disposition',
+  'planLending.recordFor': 'Enregistrer une note de mise à disposition pour {name}',
+  'planLending.change': 'Corriger',
+  'planLending.changeFor': 'Corriger la note de mise à disposition de {name}',
+  'planLending.remove': 'Supprimer',
+  'planLending.removeFor': 'Supprimer la note de mise à disposition de {name}',
+  'planLending.confirmRemove':
+    "Supprimer cette note de mise à disposition ? Le journal d'audit garde la trace de son existence.",
+  'planLending.borrower': 'Entreprise utilisatrice',
+  'planLending.byNumber': "Une autre entreprise, par numéro d'entreprise",
+  'planLending.companyNumber': "Numéro d'entreprise",
+  'planLending.startsOn': 'Premier jour',
+  'planLending.endsOn': 'Dernier jour',
+  'planLending.referenceKind': 'Référence',
+  'planLending.kind.none': 'Pas encore de référence',
+  'planLending.kind.permission': 'Autorisation préalable',
+  'planLending.kind.notice': "Avertissement de l'utilisateur",
+  'planLending.reference': 'Numéro de référence',
+  'planLending.save': 'Enregistrer la note',
+  'planLending.saved': 'Note de mise à disposition enregistrée.',
+  'planLending.removed': 'Note de mise à disposition supprimée.',
+  'planLending.note': 'Mis à disposition de {company} du {from} au {to}.',
+  'planLending.noteKind': '{kind}, sans référence.',
+  'planLending.noteReference': '{kind} : {reference}.',
+  'planLending.numbered': "numéro d'entreprise {number}",
+  'planLending.notOwnEmployee':
+    "Ce travailleur n'a pas d'engagement avec votre entreprise le premier jour ; l'entreprise ne peut donc pas le mettre à disposition.",
+  'planLending.ownCompany': 'Choisissez une autre entreprise que la vôtre.',
+  'planLending.tooMany':
+    'Ce travailleur a déjà 100 notes de mise à disposition. Supprimez-en d’anciennes d’abord.',
+  'planLending.noteHint':
+    "Une note de mise à disposition enregistre l'entreprise utilisatrice, le premier et le dernier jour et, si vous l'avez, la référence de l'autorisation préalable du fonctionnaire ou de l'avertissement de l'utilisateur (art. 32, § 1). Elle répond à cette question pour les jours qu'elle couvre. Flie ne vérifie aucune autorisation et ne garde aucune copie de l'écrit demandé par l'art. 32, § 2. Seuls les administrateurs voient ces notes ; le travailleur les retrouve dans l'export de ses données personnelles.",
   'planLending.openChain': 'Ouvrir les chaînes des projets dans Chantiers',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
