@@ -71,9 +71,7 @@ describe('the worker-screen choices', () => {
       materials: false,
       signature: false,
     });
-    const choices = await json<Record<string, unknown>>(
-      await call('/api/v1/company-choices', { cookie: admin }),
-    );
+    const choices = await json(await call('/api/v1/company-choices', { cookie: admin }));
     expect(choices).toMatchObject({ ...ALL_OFF, version: 0, changes: { workerScreens: null } });
   });
 
@@ -111,9 +109,9 @@ describe('the worker-screen choices', () => {
     expect((await day()).workerScreens).toMatchObject({ trips: true, timeOff: true, snags: false });
     // A stale version is refused; a page saved before the choices existed keeps them.
     expect((await put(admin, { ...CORE, ...ALL_ON, version: 0 })).status).toBe(409);
-    expect(await json(await put(admin, { ...CORE, withholdingYears: 9, version: 1 }))).toMatchObject(
-      { workerTrips: true, workerTimeOff: true, version: 2 },
-    );
+    expect(
+      await json(await put(admin, { ...CORE, withholdingYears: 9, version: 1 })),
+    ).toMatchObject({ workerTrips: true, workerTimeOff: true, version: 2 });
     const audits = await env.DB.prepare(
       "SELECT metadata FROM audit_events WHERE action = 'company-choices.update' ORDER BY occurred_at, metadata",
     ).all<{ metadata: string }>();
@@ -196,8 +194,7 @@ describe('work queued while a choice was on is accepted with it off', () => {
       category: 'holiday',
       days: [{ date: addDays(today(), 10) }],
     };
-    const send = () =>
-      call('/api/v1/me/absence-requests', { method: 'POST', cookie: robin, body });
+    const send = () => call('/api/v1/me/absence-requests', { method: 'POST', cookie: robin, body });
     expect((await send()).status).toBe(201);
     expect([200, 201]).toContain((await send()).status);
     const mine = await json<{ requests: { id: string }[] }>(
@@ -258,6 +255,7 @@ describe('the week to hand in, on the worker’s time', () => {
     expect(time.handIn['weekStart']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(new Date(`${String(time.handIn['weekStart'])}T12:00:00Z`).getUTCDay()).toBe(1);
     const last = time.handIn['lastPlannedDay'];
-    if (last !== null) expect(String(last) >= String(time.handIn['weekStart'])).toBe(true);
+    if (typeof last === 'string') expect(last >= String(time.handIn['weekStart'])).toBe(true);
+    else expect(last).toBeNull();
   });
 });

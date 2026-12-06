@@ -313,9 +313,7 @@ describe('Today', () => {
         '/api/v1/me/vehicles': {
           date: '2026-11-30',
           earliestDate: '2026-11-01',
-          vehicles: [
-            { id: 'v', label: 'Van 1', plate: null, unit: 'km', lastReading: 1000 },
-          ],
+          vehicles: [{ id: 'v', label: 'Van 1', plate: null, unit: 'km', lastReading: 1000 }],
         },
         '/api/v1/me/safety-qualifications': { qualifications: [] },
         '/api/v1/me/schedule': { revision: null, shifts: [], changes: [], daysOff: [] },
