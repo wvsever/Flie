@@ -2027,6 +2027,26 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Positions and page height** (both projects alike; page height before checking in, with the development footer): 390 × 844: Start work top 281 px, bottom 345 px, Stop work top 281 px, page 980 px. 360 × 640: Start work top 281 px, bottom 345 px, Stop work top 281 px, page 1,077 px. Before: Start 399 px, Stop 351 px; the page height is unchanged.
 - **Full check:** `CHECK_PORT_OFFSET=1500 npm run check` passed every step in 396 s at `origin/main` `3bc8fbe` with this change: format, lint, type checks, repository checks, backend 436 unit tests, 849 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (23), 740 frontend tests, the bundle (299.07 kB, 80.84 kB with Brotli, unchanged) and 252 browser tests.
 
+## EV-e28486dc-ee38-47f8-a479-e5399065b5a4
+
+**Belgian crews working abroad**
+
+**Gate** — [BC28](belgian-construction-plan.md#ticket-bc28), first slice ([ADR 0048](adr/0048-crews-abroad.md), accepted by the agent on 6 December 2026)
+
+**Required evidence** — A site's country, Belgium by default and recorded by administrators only; no Belgian region for a site abroad; one open question per own worker planned on a site outside Belgium without an A1 issued by Belgium valid that day, cleared by recording it; an A1's issuer reaching administrators only; nothing blocks planning.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — Migration `0081_site_country.sql`. Local only, synthetic data. Linux container, Node 22.
+
+- **API:** `site-scope-api.test.ts`, 3 new tests (Belgium by default; the A1 countries accepted and others refused with `unknown-country`; a region refused abroad with `outside-belgium` and cleared when the country moves abroad; supervisors and workers refused), and `ready-check-api.test.ts`, 1 new test (an A1's `issuingCountry` and the site's country for an administrator; no issuer and no reference for a supervisor).
+- **Rules and screens:** `ready-check-rules.spec.ts`, 4 new tests (one question for the worker without a Belgian A1 and none for the site; cleared by a Belgian A1 valid that day; an ended, foreign or issuer-less A1 does not clear it; nothing for another employer's worker, a Belgian site or a supervisor's answer without issuers); `ready-check.spec.ts`, 1 new test (the item's text, its dossier link and the note under the list); `site-region.spec.ts`, 1 new test (choosing the Netherlands hides the region and sends `country` with `region: null`).
+- **Browser:** `tests/e2e/ready-check.spec.ts`, 1 new test of the acceptance scenario: the administrator records the Netherlands on the site page, plans an own worker tomorrow, sees one open question with no Axe violations, records a Belgian A1 and the question clears on the next read. With `shell.spec.ts`, 38 passed.
+- **Demo:** `npm run demo:snapshot` passed every self-check, including *a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)*: 4,063 rows in 79 tables.
+- **First download:** 299.07 of 300.00 kB (80.84 kB with Brotli); the country select loads with the site page and the rule with the Plan, Obligations and Today pages.
+- **Full check:** the first `CHECK_PORT_OFFSET=300 npm run check` failed only on the release notes not listing the feature; listed as partly done. The second passed every step in 1,086 s with 4 jobs: format, lint, type checks, repository checks, backend 438 unit tests, 859 in workerd and 21 on Node.js, Angular 771, workloads 2, build, bundle, smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 258.
+- **Not proven:** the 24-month count, the replacement note and the link to the official A1 request (not built); whether an A1 covers the site's country (Flie records no destination); a specialist's reading; a deployed installation.
+
 ## EV-195b5a6c-691a-4727-9054-635d1ec264db
 
 **Open ADRs accepted by the agent**

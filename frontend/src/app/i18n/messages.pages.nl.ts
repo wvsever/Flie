@@ -1556,14 +1556,18 @@ export const pagesNl: PageMessages = {
   'scope.changed.priorNotice': 'voorafgaande kennisgeving',
   'compliance.changed': 'Gewijzigd sinds het bewaard werd: {facts}.',
   'compliance.changedRule': 'De regel of het resultaat is gewijzigd sinds het bewaard werd.',
-  'region.title': 'Gewest',
+  'region.title': 'Land en gewest',
   'region.hint':
     'Een gewestelijke regel geldt pas als het gewest van de werf vastgelegd is. Tot dan blijft ze onbekend.',
   'region.label': 'Gewest van deze werf',
   'region.unknown': 'Niet vastgelegd',
-  'region.save': 'Gewest bewaren',
+  'region.save': 'Bewaren',
   'region.saved': 'Gewest bewaard.',
   'region.cleared': 'Gewest verwijderd.',
+  'region.country': 'Land van deze werf',
+  'region.abroad':
+    'Een werf buiten België heeft geen Belgisch gewest. De verplichtingen in Flie zijn geschreven voor werven in België, dus er worden er geen getoond; de controle klaar om te starten vraagt of voor je eigen werknemers die hier gepland zijn een Belgisch A1-attest ingevuld is.',
+  'region.savedAbroad': 'Land bewaard.',
   'projectScope.title': 'Contract en keten',
   'projectScope.hint':
     'De aangifte van werken leest deze gegevens, en de keten van bedrijven hieronder als die vastgelegd is. Zolang een gegeven niet vastgelegd is, blijft een regel die het nodig heeft onbekend.',
@@ -2407,6 +2411,11 @@ export const pagesNl: PageMessages = {
     'Voor een stedenbouwkundige vergunning: in Brussel en Wallonië moeten de vergunning en het hele dossier, of een gewaarmerkt afschrift, op de plaats van de werken liggen. Een Brusselse vergunning voor werken op de openbare weg wordt op verzoek getoond met haar wijzigingen, bijzondere voorwaarden en bericht van opstarting. Voor Vlaanderen is zo’n plicht niet gevonden in de gelezen teksten; de voorwaarden van de vergunning of andere regels kunnen het toch vragen.',
   'ready.code.permit-ended':
     'de vergunning “{name}” die voor deze werf is ingevuld, liep af op {date} en er is geen latere ingevuld. Verleng de vergunning op de werfpagina, of verplaats de shift.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'gepland op een werf in {country}, zonder A1-attest van België dat voor deze dag geldig is ingevuld. Vraag je sociaal secretariaat of adviseur of er een nodig is, en vul het in het dossier in met België als land van afgifte.',
+  'ready.abroad':
+    'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',

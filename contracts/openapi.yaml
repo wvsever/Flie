@@ -5722,6 +5722,12 @@ paths:
                         label: { type: [string, 'null'] }
                         validFrom: { type: string, format: date }
                         validUntil: { type: [string, 'null'], format: date }
+                        issuingCountry:
+                          type: [string, 'null']
+                          description: >-
+                            For an A1 entry, to administrators only: the issuing country, so the check can ask
+                            whether an own worker planned on a site outside Belgium has a Belgian A1 that day (BC28,
+                            ADR 0048). Absent for a supervisor and for other kinds.
                   worksites: { type: array, items: { $ref: '#/components/schemas/Worksite' } }
                   permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
                   safety:
@@ -6264,6 +6270,7 @@ components:
           longitude,
           officialAttendanceUrl,
           region,
+          country,
           state,
           version,
         ]
@@ -6286,6 +6293,12 @@ components:
           description: >-
             The site's region; null until an administrator records it, and regional rules stay unknown until then
             (ADR 0025, second amendment).
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            The country the site lies in, as an ISO 3166 code; BE unless recorded otherwise (BC28, ADR 0048). A
+            site outside Belgium has no region.
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     WorksiteWrite:
@@ -6307,7 +6320,15 @@ components:
         region:
           type: [string, 'null']
           enum: [flanders, brussels, wallonia, null]
-          description: null clears it; else 422 with field region and reason unknown-region.
+          description: >-
+            null clears it; else 422 with field region and reason unknown-region, or reason outside-belgium for a
+            site whose country is not BE.
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            BE by default. A country of the EU, the EEA, Switzerland or the United Kingdom; else 422 with field
+            country and reason unknown-country. Recording another country than BE clears the region (ADR 0048).
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     SiteRole:

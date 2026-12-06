@@ -1582,14 +1582,18 @@ export const pagesFr: PageMessages = {
   'scope.changed.priorNotice': 'notification préalable',
   'compliance.changed': 'Modifié depuis sa conservation : {facts}.',
   'compliance.changedRule': 'La règle ou son résultat a changé depuis sa conservation.',
-  'region.title': 'Région',
+  'region.title': 'Pays et région',
   'region.hint':
     'Une règle régionale ne s’applique qu’une fois la région du chantier enregistrée. D’ici là, elle reste inconnue.',
   'region.label': 'Région de ce chantier',
   'region.unknown': 'Non enregistrée',
-  'region.save': 'Enregistrer la région',
+  'region.save': 'Enregistrer',
   'region.saved': 'Région enregistrée.',
   'region.cleared': 'Région supprimée.',
+  'region.country': 'Pays de ce chantier',
+  'region.abroad':
+    'Un chantier hors de Belgique n’a pas de région belge. Les obligations de Flie sont écrites pour des chantiers en Belgique, aucune n’est donc affichée ; le contrôle prêt à démarrer demande si un certificat A1 belge est renseigné pour vos propres travailleurs planifiés ici.',
+  'region.savedAbroad': 'Pays enregistré.',
   'projectScope.title': 'Contrat et chaîne',
   'projectScope.hint':
     'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
@@ -2440,6 +2444,11 @@ export const pagesFr: PageMessages = {
     'Pour un permis d’urbanisme : à Bruxelles et en Wallonie, le permis et tout son dossier, ou une copie certifiée conforme, doivent se trouver sur le lieu des travaux. Un permis bruxellois de chantier sur la voie publique est présenté sur demande avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour la Flandre, aucune obligation de ce type n’a été trouvée dans les textes lus ; les conditions du permis ou d’autres règles peuvent tout de même l’exiger.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',

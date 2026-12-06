@@ -124,6 +124,7 @@ test('an administrator reads the next step for a posted worker without a Limosa 
             longitude: null,
             officialAttendanceUrl: null,
             region: 'flanders',
+            country: 'BE',
             state: 'active',
             version: 1,
           },
@@ -180,4 +181,82 @@ test('an administrator reads the next step for a posted worker without a Limosa 
   await expect(section).toContainText('does not cover construction work');
   await expect(section).not.toContainText('not required');
   await expectNoAxeViolations(page);
+});
+
+// BC28, ADR 0048: an own worker planned on a site outside Belgium without a Belgian A1. The
+// administrator records the site's country on the site page; the check asks one question, and
+// recording the A1 in the dossier clears it. Nothing blocks planning. Synthetic seed data only.
+test('an administrator sees the A1 question for a site abroad, and recording the A1 clears it', async ({
+  page,
+}) => {
+  const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+  const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
+  await signInAs(page, /Alex Admin/);
+  await page.goto(`/sites/${HARBOUR}`);
+  await page.getByLabel('Country of this site').selectOption('NL');
+  await expect(page.getByLabel('Region of this site')).toHaveCount(0);
+  await page
+    .getByRole('region', { name: 'Country and region' })
+    .getByRole('button', { name: 'Save' })
+    .click();
+  await expect(page.getByText('Country saved.')).toBeVisible();
+
+  const planned = await page.evaluate(
+    async ({ site, worker }) => {
+      const tomorrow = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+        new Date(Date.now() + 86_400_000),
+      );
+      const response = await fetch('/api/v1/plan/shifts', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          id: crypto.randomUUID(),
+          workerId: worker,
+          worksiteId: site,
+          date: tomorrow,
+          startsAt: '07:00',
+          endsAt: '15:00',
+        }),
+      });
+      return response.status;
+    },
+    { site: HARBOUR, worker: ROBIN },
+  );
+  expect(planned).toBe(201);
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Plan' }).click();
+  const section = page.getByRole('region', { name: 'Ready to start' });
+  await section.getByText('Ready to start').click();
+  const question = section
+    .locator('.items li')
+    .filter({ hasText: 'outside Belgium (Netherlands)' });
+  await expect(question).toHaveCount(1);
+  await expect(question).toContainText('no A1 certificate issued by Belgium');
+  await expect(section).toContainText('Outside Belgium:');
+  await expectNoAxeViolations(page);
+
+  const recorded = await page.evaluate(async (worker) => {
+    const response = await fetch('/api/v1/dossier-documents', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        workerId: worker,
+        kind: 'a1',
+        reference: 'SYNTH-A1-BE-E2E',
+        issuingCountry: 'BE',
+        validFrom: '2026-01-01',
+        validUntil: null,
+      }),
+    });
+    return response.status;
+  }, ROBIN);
+  expect(recorded).toBe(201);
+  // Switching days reads everything again, so the recorded A1 clears the question.
+  await section.getByRole('button', { name: 'Today' }).click();
+  await section.getByRole('button', { name: 'Tomorrow' }).click();
+  await expect(section.getByRole('status')).toBeVisible();
+  await expect(
+    section.locator('.items li').filter({ hasText: 'outside Belgium (Netherlands)' }),
+  ).toHaveCount(0);
 });

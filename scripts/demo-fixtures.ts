@@ -202,6 +202,15 @@ export interface DemoText {
    */
   readonly upcomingWorker: string;
   /**
+   * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
+   * an invented street with an example postcode, and invented names.
+   */
+  readonly abroad: {
+    readonly site: string;
+    readonly address: string;
+    readonly workers: readonly [string, string];
+  };
+  /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
    * exempt from basic safety training, one of the decree's reasons (art. 50bis, § 2); invented,
    * like the references.
@@ -430,6 +439,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     upcomingWorker: 'Dries Hermans',
+    abroad: {
+      site: 'Werf Breda (demo, Nederland)',
+      address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
+      workers: ['Jens Verhoeven', 'Wout De Smet'],
+    },
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
       exemption:
@@ -602,6 +616,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     upcomingWorker: 'Quentin Lemaire',
+    abroad: {
+      site: 'Chantier Breda (démo, Pays-Bas)',
+      address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',
+      workers: ['Julien Lambert', 'Arnaud Simon'],
+    },
     safety: {
       issuer: 'Centre de formation Exemple (démo)',
       exemption:

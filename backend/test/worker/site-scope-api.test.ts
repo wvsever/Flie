@@ -13,6 +13,7 @@ const START = { CIAO_START_DATE: '2099-01-01' } as const;
 interface Site {
   id: string;
   region: string | null;
+  country: string;
   version: number;
 }
 interface Project {
@@ -112,6 +113,48 @@ describe('site region', () => {
     const day = await call('/api/v1/me/day', { cookie: worker });
     expect(day.status).toBe(200);
     expect(JSON.stringify(await json(day))).not.toContain('flanders');
+  });
+});
+
+describe('site country (BC28, ADR 0048)', () => {
+  it('is Belgium by default, takes another A1 country and clears the Belgian region', async () => {
+    await patchSite(HARBOUR, { region: 'flanders' });
+    expect(await site(HARBOUR)).toMatchObject({ country: 'BE', region: 'flanders' });
+    const moved = await patchSite(HARBOUR, { country: 'NL' });
+    expect(moved.status, await moved.clone().text()).toBe(200);
+    expect(await json(moved)).toMatchObject({ country: 'NL', region: null });
+    const back = await patchSite(HARBOUR, { country: 'BE', region: 'wallonia' });
+    expect(await json(back)).toMatchObject({ country: 'BE', region: 'wallonia' });
+  });
+
+  it('refuses an unknown country and a Belgian region for a site abroad', async () => {
+    for (const country of ['nl', 'XX', 'NLD', '', null, 3]) {
+      const response = await patchSite(HARBOUR, { country });
+      expect(response.status, String(country)).toBe(422);
+      expect(await json(response)).toMatchObject({ field: 'country', reason: 'unknown-country' });
+    }
+    await patchSite(HARBOUR, { country: 'FR' });
+    const refused = await patchSite(HARBOUR, { region: 'brussels' });
+    expect(refused.status).toBe(422);
+    expect(await json(refused)).toMatchObject({ field: 'region', reason: 'outside-belgium' });
+    const created = await call('/api/v1/worksites', {
+      method: 'POST',
+      cookie: admin,
+      body: { label: 'Synthetic Lille site', country: 'FR', region: 'wallonia' },
+    });
+    expect(created.status).toBe(422);
+    const abroad = await call('/api/v1/worksites', {
+      method: 'POST',
+      cookie: admin,
+      body: { label: 'Synthetic Breda site', country: 'NL' },
+    });
+    expect(await json(abroad)).toMatchObject({ country: 'NL', region: null });
+  });
+
+  it('is recorded only by administrators', async () => {
+    for (const cookie of [supervisor, worker])
+      expect((await patchSite(HARBOUR, { country: 'NL' }, cookie)).status).toBe(403);
+    expect((await site(HARBOUR)).country).toBe('BE');
   });
 });
 

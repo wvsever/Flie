@@ -15,6 +15,7 @@ const SITE: Worksite = {
   longitude: null,
   officialAttendanceUrl: null,
   region: null,
+  country: 'BE',
   state: 'active',
   version: 4,
 };
@@ -56,7 +57,9 @@ describe('SiteRegionCard', () => {
 
   it('starts as not recorded, offers the three regions and saves the choice', async () => {
     await render(SITE);
-    const options = [...root.querySelectorAll('option')].map((o) => o.textContent.trim());
+    const options = [...root.querySelectorAll('#site-region option')].map((o) =>
+      o.textContent.trim(),
+    );
     expect(options).toEqual(['Not recorded', 'Flanders', 'Brussels-Capital', 'Wallonia']);
     // Nothing to save until the choice differs from what is stored.
     expect(submit()?.disabled).toBe(true);
@@ -81,6 +84,28 @@ describe('SiteRegionCard', () => {
     request.flush({ ...SITE, region: null, version: 5 });
     await settle(fixture);
     expect(root.querySelector('[role="status"]')?.textContent).toContain('Region removed.');
+  });
+
+  it('records a country outside Belgium, which has no region (BC28, ADR 0048)', async () => {
+    await render({ ...SITE, region: 'flanders' });
+    const country = root.querySelector<HTMLSelectElement>('#site-country');
+    expect(country?.value).toBe('BE');
+    // Belgium first, then the other A1 countries.
+    expect(root.querySelector('#site-country option')?.textContent.trim()).toBe('Belgium');
+    if (country === null) throw new Error('no country select');
+    country.value = 'NL';
+    country.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    expect(root.querySelector('#site-region')).toBeNull();
+    expect(root.textContent).toContain('has no Belgian region');
+    submit()?.click();
+    await settle(fixture);
+    const request = http.expectOne('/api/v1/worksites/s1');
+    expect(request.request.body).toEqual({ country: 'NL', region: null, version: 4 });
+    request.flush({ ...SITE, country: 'NL', region: null, version: 5 });
+    await settle(fixture);
+    expect(saved.map((site) => site.country)).toEqual(['NL']);
+    expect(root.querySelector('[role="status"]')?.textContent).toContain('Country saved.');
   });
 
   it('shows the server’s refusal without changing the site', async () => {

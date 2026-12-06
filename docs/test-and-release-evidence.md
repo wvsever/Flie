@@ -15,5 +15,6 @@
 | [EV-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e](test-and-release-evidence-details.md#ev-05841612-0dfc-4e7a-a0f0-d876f0e1ee6e) | Counterparty withholding checks |
 | [EV-18787110-b1a9-4b9c-a51b-b0c50902b5cd](test-and-release-evidence-details.md#ev-18787110-b1a9-4b9c-a51b-b0c50902b5cd) | Working-time advice |
 | [EV-f3b374f7-a18e-45e9-a0f0-f0606c670f43](test-and-release-evidence-details.md#ev-f3b374f7-a18e-45e9-a0f0-f0606c670f43) | Company choices |
+| [EV-e28486dc-ee38-47f8-a479-e5399065b5a4](test-and-release-evidence-details.md#ev-e28486dc-ee38-47f8-a479-e5399065b5a4) | Belgian crews working abroad |
 | [EV-195b5a6c-691a-4727-9054-635d1ec264db](test-and-release-evidence-details.md#ev-195b5a6c-691a-4727-9054-635d1ec264db) | Open ADRs accepted by the agent |
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |

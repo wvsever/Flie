@@ -318,6 +318,8 @@ export interface Worksite {
   readonly officialAttendanceUrl: string | null;
   /** Null until an administrator records it; regional rules stay unknown until then. */
   readonly region: SiteRegion | null;
+  /** The site's country as an ISO code, 'BE' unless recorded otherwise (BC28, ADR 0048). */
+  readonly country: string;
   readonly state: RecordState;
   readonly version: number;
 }
