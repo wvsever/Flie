@@ -4,6 +4,7 @@ import {
   shiftsOf,
   totalsNotes,
   weekNotes,
+  yearlyCounts,
   type Arrangement,
   type TimeEntry,
 } from './working-time';
@@ -325,6 +326,128 @@ describe('catch-up rest ledger', () => {
     expect(result.map((r) => [r.date, r.dueBy, r.state, r.grantedOn])).toEqual([
       ['2027-01-06', '2027-02-17', 'open', null],
       ['2027-01-05', '2027-02-16', 'granted', '2027-02-01'],
+    ]);
+  });
+});
+
+describe('yearly counts (royal decree no. 213, art. 7)', () => {
+  const h = 3_600_000;
+  const row = (workerId: string, workerName: string, dailyMs: number[]) => ({
+    workerId,
+    workerName,
+    dailyMs,
+  });
+  const nine: Arrangement = {
+    id: 'n',
+    kind: 'nine-hour-day',
+    workerId: null,
+    startsOn: '2027-01-01',
+    endsOn: null,
+    weeklyMinutes: null,
+    reference: null,
+  };
+
+  it('counts the larger of the daily and weekly excess, and days more than 1h30 over', () => {
+    // 10 h Monday to Thursday, 6 h Friday: 4 x 2 = 8 h above the days, 46 - 40 = 6 h above the week.
+    const weeks = [
+      { monday, rows: [row('w-a', 'Ann', [10 * h, 10 * h, 10 * h, 10 * h, 6 * h, 0, 0])] },
+    ];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
+      {
+        workerId: 'w-a',
+        workerName: 'Ann',
+        saturdayMs: 0,
+        extraMs: 8 * h,
+        countedMs: 8 * h,
+        longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+      },
+    ]);
+    // 8 h Monday to Friday and 4 h Sunday: no day over, 44 - 40 = 4 h above the week.
+    const flat = [
+      { monday, rows: [row('w-a', 'Ann', [8 * h, 8 * h, 8 * h, 8 * h, 8 * h, 0, 4 * h])] },
+    ];
+    expect(yearlyCounts({ year: 2027, weeks: flat, arrangements: [] })[0]).toMatchObject({
+      extraMs: 4 * h,
+      longDays: [],
+    });
+  });
+
+  it('counts Saturday hours against the 96 and the 180 hours, not as extra time', () => {
+    const weeks = [
+      { monday, rows: [row('w-a', 'Ann', [8 * h, 8 * h, 8 * h, 8 * h, 8 * h, 6 * h, 0])] },
+    ];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
+      expect.objectContaining({ saturdayMs: 6 * h, extraMs: 0, countedMs: 6 * h, longDays: [] }),
+    ]);
+  });
+
+  it('measures the daily excess above 9 hours where a 9-hour day is recorded', () => {
+    // 10 h Monday to Thursday: 4 x 1 = 4 h above 9 h, 40 h is not above the week.
+    const weeks = [
+      { monday, rows: [row('w-a', 'Ann', [10 * h, 10 * h, 10 * h, 10 * h, 0, 0, 0])] },
+    ];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })[0]).toMatchObject({
+      extraMs: 4 * h,
+      longDays: [],
+    });
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })[0]).toMatchObject({
+      extraMs: 8 * h,
+      longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+    });
+  });
+
+  it('counts a week across New Year in the year of its Thursday, its Saturday by its own date', () => {
+    // Monday 28 December 2026: Thursday is 31 December, Saturday is 2 January 2027.
+    const weeks = [
+      {
+        monday: '2026-12-28',
+        rows: [row('w-a', 'Ann', [10 * h, 8 * h, 8 * h, 8 * h, 10 * h, 5 * h, 0])],
+      },
+    ];
+    expect(yearlyCounts({ year: 2026, weeks, arrangements: [] })).toEqual([
+      {
+        workerId: 'w-a',
+        workerName: 'Ann',
+        saturdayMs: 0,
+        extraMs: 4 * h,
+        countedMs: 4 * h,
+        longDays: ['2026-12-28'],
+      },
+    ]);
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
+      {
+        workerId: 'w-a',
+        workerName: 'Ann',
+        saturdayMs: 5 * h,
+        extraMs: 0,
+        countedMs: 5 * h,
+        longDays: ['2027-01-01'],
+      },
+    ]);
+  });
+
+  it('merges a worker across weeks, omits workers with nothing to count and sorts by counted time', () => {
+    const weeks = [
+      {
+        monday,
+        rows: [
+          row('w-a', 'Ann', [9 * h, 0, 0, 0, 0, 0, 0]),
+          row('w-b', 'Bo', [0, 0, 0, 0, 0, 4 * h, 0]),
+          row('w-c', 'Cas', [8 * h, 8 * h, 8 * h, 8 * h, 8 * h, 0, 0]),
+        ],
+      },
+      { monday: '2027-01-11', rows: [row('w-a', 'Ann B.', [0, 0, 0, 0, 0, 2 * h, 0])] },
+    ];
+    expect(
+      yearlyCounts({ year: 2027, weeks, arrangements: [] }).map((c) => [
+        c.workerName,
+        c.extraMs / h,
+        c.saturdayMs / h,
+        c.countedMs / h,
+      ]),
+    ).toEqual([
+      ['Bo', 0, 4, 4],
+      ['Ann B.', 1, 2, 3],
     ]);
   });
 });

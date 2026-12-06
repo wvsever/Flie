@@ -470,3 +470,89 @@ export function catchUpLedger(input: {
         a.workerName.localeCompare(b.workerName),
     );
 }
+
+/** Royal decree no. 213, art. 7: yearly limits for construction (PC 124). */
+export const EXTRA_YEAR_MS = 180 * HOUR;
+export const SATURDAY_YEAR_MS = 96 * HOUR;
+export const UNION_AGREEMENT_MS = 130 * HOUR;
+export const DAILY_EXTRA_MS = 1.5 * HOUR; // 1h30
+
+/** One worker's counts for a calendar year against royal decree no. 213, art. 7. */
+export interface YearlyCount {
+  readonly workerId: string;
+  readonly workerName: string;
+  /** Time worked on Saturdays in the year (art. 7, § 2: at most 96 hours). */
+  readonly saturdayMs: number;
+  /** Time above the art. 19 limits on the other days (art. 7, § 1). */
+  readonly extraMs: number;
+  /** extraMs + saturdayMs, counted against the 180 hours (art. 7, § 2: Saturday hours are deducted). */
+  readonly countedMs: number;
+  /** Local dates (not Saturdays) more than 1h30 above that day's limit, ascending. */
+  readonly longDays: readonly string[];
+}
+
+/**
+ * The yearly counts of royal decree no. 213, art. 7 (construction, PC 124), from weekly totals.
+ * § 1 lets the Labour Act's art. 19 limits be exceeded by 180 hours a calendar year, at most 1h30
+ * a day; the first 130 hours need the union delegation's prior agreement. § 2 allows up to 96
+ * hours of Saturday work a year, deducted from the 180. Per week, the time above art. 19 on the
+ * days other than Saturday is the larger of the hours above each day's limit (9 hours where a
+ * recorded 9-hour day covers the date) and the hours above 40 in the week; a company's shorter
+ * normal week does not lower the 40. Advice only: nothing is refused.
+ */
+export function yearlyCounts(input: {
+  readonly year: number;
+  readonly weeks: readonly WeekTotals[];
+  /** All arrangements; filtered per worker with arrangementsFor. */
+  readonly arrangements: readonly Arrangement[];
+}): YearlyCount[] {
+  const prefix = `${String(input.year).padStart(4, '0')}-`;
+  const inYear = (date: string): boolean => date.startsWith(prefix);
+  const counts = new Map<
+    string,
+    { workerName: string; saturdayMs: number; extraMs: number; longDays: Set<string> }
+  >();
+  for (const week of input.weeks) {
+    // A week counts in the year of its Thursday (the ISO convention), so a week across New Year
+    // counts once; its Saturday and long days still count by their own dates.
+    const weekInYear = inYear(shiftDays(week.monday, 3));
+    for (const row of week.rows) {
+      const own = arrangementsFor(input.arrangements, row.workerId);
+      const limitOn = (date: string): number =>
+        covering(own, 'nine-hour-day', [date]) === undefined ? NORMAL_DAY_MS : NINE_HOUR_DAY_MS;
+      const count = counts.get(row.workerId) ?? {
+        workerName: row.workerName,
+        saturdayMs: 0,
+        extraMs: 0,
+        longDays: new Set<string>(),
+      };
+      if (row.workerName !== '') count.workerName = row.workerName;
+      let dayExcess = 0;
+      let total = 0;
+      row.dailyMs.forEach((ms, offset) => {
+        const date = shiftDays(week.monday, offset);
+        if (offset === 5) {
+          if (inYear(date) && ms > 0) count.saturdayMs += ms;
+          return;
+        }
+        const limit = limitOn(date);
+        total += ms;
+        dayExcess += Math.max(0, ms - limit);
+        if (inYear(date) && ms > limit + DAILY_EXTRA_MS) count.longDays.add(date);
+      });
+      if (weekInYear) count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+      counts.set(row.workerId, count);
+    }
+  }
+  return [...counts.entries()]
+    .filter(([, c]) => c.saturdayMs > 0 || c.extraMs > 0 || c.longDays.size > 0)
+    .map(([workerId, c]) => ({
+      workerId,
+      workerName: c.workerName,
+      saturdayMs: c.saturdayMs,
+      extraMs: c.extraMs,
+      countedMs: c.extraMs + c.saturdayMs,
+      longDays: [...c.longDays].sort(),
+    }))
+    .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName));
+}
