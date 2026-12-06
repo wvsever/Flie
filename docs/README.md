@@ -27,6 +27,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Open questions: analysis of 5 December 2026 (options at no cost, decisions awaiting the owner, questions ready to send) | [docs/open-questions-analysis-2026-12-05.md](open-questions-analysis-2026-12-05.md) |
 | Open questions: reading of the saved law texts, 6 December 2026 (what the texts settle for thirteen questions and owner items 52 to 62) | [docs/open-questions-analysis-2026-12-06.md](open-questions-analysis-2026-12-06.md) |
 | Legal texts saved on 5 December 2026: what they say and what Flie should do | [docs/legal-analysis-2026-12-05.md](legal-analysis-2026-12-05.md) |
+| Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
