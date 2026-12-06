@@ -2447,4 +2447,90 @@ export const pagesEn = {
   'dossier.startsOn': 'starts {date}',
   'dossier.withholdingLatest': 'Withholding check: {outcome}, {date}.',
   'dossier.withholdingNone': 'No withholding check recorded.',
+  'choices.title': 'Company choices',
+  'choices.linkHint': 'questions the law leaves open, answered for your company',
+  'choices.intro':
+    'The law leaves some questions open, and only your company can answer them, with the people named on each card. Flie starts from the careful reading, marked as the default. A choice changes Flie’s advice, wording and defaults; it never stops anyone from doing their work. Nothing on this page is legal advice.',
+  'choices.back': 'Back to Settings',
+  'choices.law': 'What the law says',
+  'choices.who': 'Who can answer this for your company',
+  'choices.default': 'default',
+  'choices.changed': 'Last changed {when} by {name}.',
+  'choices.changedNoName': 'Last changed {when}.',
+  'choices.neverChanged': 'Not changed yet: Flie uses the default.',
+  'choices.save': 'Save the choices',
+  'choices.saved': 'Choices saved.',
+  'choices.counting.title': 'Declaration of works: “one single subcontractor”',
+  'choices.counting.question':
+    'Below €5,000 a main contractor with one single subcontractor need not declare the works. When your direct subcontractor hires one of its own, how many subcontractors are there?',
+  'choices.counting.law':
+    'Art. 31 of the royal decree of 27 December 2007 exempts contractors who “call on one single subcontractor” for works below €5,000. Art. 30bis, § 1, 4°, of the Act of 27 June 1969 calls a subcontractor anyone who works on the contract “directly or indirectly, at whatever stage”, and a decree cannot exempt more than the Act allows. No text or RSZ instruction says which reading applies.',
+  'choices.counting.every-level':
+    'Count subcontractors at every level: one direct subcontractor with its own makes two, and the works are declared (the Act’s reading)',
+  'choices.counting.direct-only':
+    'Count direct subcontractors only (a possible reading of the royal decree)',
+  'choices.counting.who': 'RSZ, your social secretariat or a labour lawyer.',
+  'choices.agency.title': 'Official attendance of agency and posted workers',
+  'choices.agency.question':
+    'Where does your company register the official attendance of temporary agency workers and of workers posted from abroad?',
+  'choices.agency.law':
+    'Art. 31octies of the Welfare Act puts the registration duties on the company where they work, not on the agency. Which company number goes on the registration is not settled: RSZ’s guidance names the agency’s, and the royal decree can be read either way. Nobody has tested it in RSZ’s simulation yet.',
+  'choices.agency.rsz-service': 'In RSZ’s own free service, outside Flie, until a test settles it',
+  'choices.agency.flie': 'Through Flie, like other workers',
+  'choices.agency.who': 'RSZ, the agency, or your social secretariat.',
+  'choices.agencyAdvice.rsz-service':
+    'Agency and posted workers: your company registers their official attendance in RSZ’s own free service, outside Flie.',
+  'choices.agencyAdvice.flie':
+    'Agency and posted workers: your company registers them through Flie like other workers. Whose company number RSZ accepts on their registration has not been tested yet.',
+  'choices.withholding.title': 'Withholding checks: how long, and evidence',
+  'choices.withholding.question':
+    'How many years does your company keep a withholding check, and should each check carry the service’s evidence?',
+  'choices.withholding.law':
+    'No law sets a period for keeping a check. For reference: RSZ’s claims lapse after 3 years (10 after fraud), RSVZ’s fine after 5 years, and bookkeeping documents are kept 7 years. A green result stays valid until RSZ’s next monthly update. RSZ and RSVZ may later ask for documents that show the withholding was applied correctly.',
+  'choices.withholding.years': 'Keep each check (years)',
+  'choices.withholding.yearsHint':
+    '1 to 30. Flie shows this period; it does not delete checks yet.',
+  'choices.withholding.evidence': 'Evidence on each check',
+  'choices.withholding.optional': 'Optional',
+  'choices.withholding.every-check': 'Ask for it on every check (a reminder, never a block)',
+  'choices.withholding.who': 'Your accountant.',
+  'choices.archive.title': 'Invoices: Flie as the company’s archive',
+  'choices.archive.question':
+    'Should Flie keep the invoice files it stores as your company’s archive for the legal period?',
+  'choices.archive.law':
+    'Invoices are kept 7 years from 1 January after the invoice date (VAT Code art. 60, since the Act of 18 December 2025). The place is free if they can be shown on request without undue delay; outside Belgium only electronically, with full online access from Belgium. Origin, content and legibility must stay guaranteed for the whole period. A scan of a paper invoice counts as a faithful copy only when a qualified electronic archiving service makes it (Economic Law Code art. XII.25), and Flie is not one.',
+  'choices.archive.where':
+    'Where the files are stored was chosen when the installation’s Cloudflare account was created; the EU jurisdiction is recommended because of the GDPR, not the VAT law. See the company deployment guide (docs/company-deployment.md).',
+  'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
+  'choices.archive.on': 'Yes: keep the invoice files in Flie for the legal period',
+  'choices.archive.onNote':
+    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not a legal copy. An invoice received as a PDF or XML file is itself the original.',
+  'choices.archive.offNote':
+    'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
+  'choices.archive.who': 'Your accountant.',
+  'choices.receipts.title': 'How long decided expense receipts are kept',
+  'choices.receipts.question': 'How many years are decided receipts and their photos kept?',
+  'choices.receipts.law':
+    'Seven years, as VAT Code art. 60 and Economic Law Code art. III.86 set since the Act of 18 December 2025. 15 or 25 years apply only to VAT on the company’s own buildings, not to receipts.',
+  'choices.receipts.current': 'Now: {years} years after the year of the decision.',
+  'choices.receipts.link': 'Change it in Settings, under Record retention',
+  'choices.receipts.who': 'Your accountant.',
+  'choices.payroll.title': 'Agency workers in the payroll file',
+  'choices.payroll.question':
+    'Should the days a temporary work agency pays appear in your payroll file?',
+  'choices.payroll.law':
+    'The agency is the employer: it pays the wage and keeps the pay documents (Act of 24 July 1987, arts. 7, 8 and 10). Leaving these days out of your payroll file does not mean not reporting them: your company still tells the agency the hours worked (arts. 17 and 19).',
+  'choices.payroll.current': 'Now: {choice}',
+  'choices.payroll.link': 'Change it in Settings, under Payroll file',
+  'choices.payroll.who': 'Your payroll office or social secretariat.',
+  'compliance.reason.subcontractors-every-level':
+    'Your company counts subcontractors at every level: with a subcontractor’s own, there are two or more, and no amount is exempt.',
+  'compliance.reason.below-threshold-direct-only':
+    'Below €5,000 with one direct subcontractor: your company counts direct subcontractors only. Counting every level, as the Act reads, there are two and the works would be declared.',
+  'scope.changed.counting': 'company choice on counting subcontractors',
+  'withholding.evidenceReminder':
+    'Your company asks for the service’s evidence on every check. You can still save without it.',
+  'withholding.keptYears': 'Your company keeps checks {years} years (Company choices).',
+  'signIn.microsoftHint':
+    "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
 } as const;

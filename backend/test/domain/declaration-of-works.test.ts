@@ -19,7 +19,8 @@ import {
 // ADR 0042: the declaration of works, art. 30bis of the Act of 27 June 1969 and art. 31 of the
 // royal decree of 27 December 2007 as amended from 1 January 2014. Synthetic facts only.
 
-const DAY = '2026-12-10';
+// A day version 2 decides; version 3 (ADR 0045) is tested below.
+const DAY = '2026-12-05';
 const base: SiteFacts = {
   date: DAY,
   region: 'flanders',
@@ -306,5 +307,99 @@ describe('kept declaration-of-works evaluations', () => {
   it('goes stale when another version decides the day', () => {
     const v1 = evaluate(RULES, 'declaration-of-works', { ...base, date: '2026-12-02' }, 'company');
     expect(isStale({ inputs, evaluation: v1 }, { inputs, evaluation })).toBe(true);
+  });
+});
+
+// ADR 0045: version 3 follows the company's choice for "one single subcontractor".
+describe('version 3 of the declaration of works, by the company’s counting choice', () => {
+  const V3 = '2026-12-06';
+  const onV3 = (facts: Partial<SiteFacts>) =>
+    evaluate(RULES, 'declaration-of-works', { ...base, date: V3, ...facts }, 'company');
+  // One direct subcontractor with one of its own, from a chain that records the company.
+  const oneWithOwn: Partial<SiteFacts> = {
+    subcontractors: 'unclear',
+    chainRole: 'main-contractor',
+    contractRole: null,
+    contractValueExclVatEur: 4_999.99,
+  };
+
+  it('starts the day it shipped; version 2 keeps the days before', () => {
+    expect(versionOn(RULES, 'declaration-of-works', '2026-12-05')?.version).toBe(2);
+    expect(versionOn(RULES, 'declaration-of-works', V3)?.version).toBe(3);
+    expect(company(oneWithOwn)).toMatchObject({
+      ruleVersion: 2,
+      reason: 'subcontractor-count-unclear',
+    });
+  });
+
+  it('counts every level by default: one direct with its own is two, so required', () => {
+    expect(onV3(oneWithOwn)).toMatchObject({
+      ruleVersion: 3,
+      state: 'required',
+      reason: 'subcontractors-every-level',
+      nextAction: 'declare-works-before-start',
+    });
+    expect(onV3({ ...oneWithOwn, subcontractorCounting: 'every-level' }).state).toBe('required');
+  });
+
+  it('counts direct subcontractors only when the company chose so, naming the careful reading', () => {
+    const direct = { ...oneWithOwn, subcontractorCounting: 'direct-only' as const };
+    expect(onV3(direct)).toMatchObject({
+      state: 'not-applicable',
+      reason: 'below-threshold-direct-only',
+      nextAction: null,
+    });
+    // The prior notice still decides first, and from €5,000 both readings require it.
+    expect(onV3({ ...direct, priorNotice: true })).toMatchObject({
+      state: 'required',
+      reason: 'prior-notice-works',
+    });
+    expect(onV3({ ...direct, priorNotice: null }).reason).toBe('prior-notice-unknown');
+    expect(onV3({ ...direct, contractValueExclVatEur: 5_000 }).state).toBe('required');
+  });
+
+  it('reads two project levels as two subcontractors at every level; one level stays unknown', () => {
+    const levels = (n: number, counting?: 'every-level' | 'direct-only') =>
+      onV3({
+        subcontractors: 'unclear',
+        projectSubcontractingLevels: n,
+        contractValueExclVatEur: 4_000,
+        ...(counting === undefined ? {} : { subcontractorCounting: counting }),
+      });
+    expect(levels(2)).toMatchObject({ state: 'required', reason: 'subcontractors-every-level' });
+    expect(levels(1)).toMatchObject({ state: 'unknown', reason: 'subcontractor-count-unclear' });
+    expect(levels(2, 'direct-only')).toMatchObject({
+      state: 'unknown',
+      reason: 'subcontractor-count-unclear',
+    });
+  });
+
+  it('changes nothing else that version 2 decided', () => {
+    for (const facts of [
+      { subcontractors: 'none' as const },
+      { subcontractors: 'one' as const, contractValueExclVatEur: 4_000 },
+      { subcontractors: 'several' as const },
+      { contractValueExclVatEur: null },
+    ])
+      for (const counting of ['every-level', 'direct-only'] as const) {
+        const v2 = company(facts);
+        const v3 = onV3({ ...facts, subcontractorCounting: counting });
+        expect([v3.state, v3.reason]).toEqual([v2.state, v2.reason]);
+      }
+  });
+
+  it('goes stale when the company changes its choice', () => {
+    const inputs: EvaluationInputs = {
+      declarationId: null,
+      declarationVersion: null,
+      activity: 'construction',
+      amountExclVatCents: null,
+      subcontractingLevels: null,
+      ciaoStartDate: null,
+      subcontractorCounting: 'every-level',
+    };
+    expect(changedFacts(inputs, { ...inputs, subcontractorCounting: 'direct-only' })).toEqual([
+      'subcontractorCounting',
+    ]);
   });
 });

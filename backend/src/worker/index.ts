@@ -81,6 +81,12 @@ import {
   type ComplianceDeps,
 } from '../application/compliance';
 import { D1CompliancePolicyStore } from './adapters/d1-compliance-policy-store';
+import { D1CompanyChoicesStore } from './adapters/d1-company-choices-store';
+import {
+  getCompanyChoices,
+  updateCompanyChoices,
+  type CompanyChoicesDeps,
+} from '../application/company-choices';
 import { D1EvidenceStore } from './adapters/d1-evidence-store';
 import * as photos from '../application/photos';
 import * as sharedPhotos from '../application/shared-photos';
@@ -1082,6 +1088,11 @@ const SITE_HANDLERS = {
     (policy) => policy,
   ),
   'payrollPolicy.update': siteMutation((c, b) => payroll.updatePayrollPolicy(c.sites, c.actor, b)),
+  'companyChoices.get': siteRead(
+    (c) => getCompanyChoices(choicesDeps(c), c.actor),
+    (choices) => choices,
+  ),
+  'companyChoices.update': siteMutation((c, b) => updateCompanyChoices(choicesDeps(c), c.actor, b)),
   'dashboard.get': siteRead(
     (c) => dashboard(c.sites, c.actor),
     (figures) => figures,
@@ -1417,9 +1428,15 @@ function officialContexts(env: Env): OfficialContextSource | null {
   };
 }
 
+/** The company's choices (ADR 0045). */
+function choicesDeps(c: Context): CompanyChoicesDeps {
+  return { choices: new D1CompanyChoicesStore(c.env.DB), clock: c.sites.clock };
+}
+
 /** Declarations and official attendance (BE2): no provider unless the mock is enabled locally. */
 function complianceDeps(c: Context): ComplianceDeps {
   return {
+    choices: new D1CompanyChoicesStore(c.env.DB),
     declarations: new D1DeclarationStore(c.env.DB),
     chain: new D1ChainStore(c.env.DB),
     evidence: new D1EvidenceStore(c.env.DB),

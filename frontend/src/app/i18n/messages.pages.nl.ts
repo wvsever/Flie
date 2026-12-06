@@ -2481,4 +2481,92 @@ export const pagesNl: PageMessages = {
   'dossier.startsOn': 'begint {date}',
   'dossier.withholdingLatest': 'Controle inhoudingsplicht: {outcome}, {date}.',
   'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
+  'choices.title': 'Keuzes van het bedrijf',
+  'choices.linkHint': 'vragen die de wet openlaat, beantwoord voor uw bedrijf',
+  'choices.intro':
+    'De wet laat enkele vragen open, en alleen uw bedrijf kan ze beantwoorden, met de mensen die op elke kaart staan. Flie vertrekt van de voorzichtige lezing, aangeduid als standaard. Een keuze verandert het advies, de woorden en de standaarden van Flie; ze houdt nooit iemand tegen in zijn werk. Niets op deze pagina is juridisch advies.',
+  'choices.back': 'Terug naar Instellingen',
+  'choices.law': 'Wat de wet zegt',
+  'choices.who': 'Wie dit voor uw bedrijf kan beantwoorden',
+  'choices.default': 'standaard',
+  'choices.changed': 'Laatst gewijzigd {when} door {name}.',
+  'choices.changedNoName': 'Laatst gewijzigd {when}.',
+  'choices.neverChanged': 'Nog niet gewijzigd: Flie gebruikt de standaard.',
+  'choices.save': 'Keuzes bewaren',
+  'choices.saved': 'Keuzes bewaard.',
+  'choices.counting.title': 'Aangifte van werken: “één enkel onderaannemer”',
+  'choices.counting.question':
+    'Onder € 5.000 hoeft een hoofdaannemer met één enkel onderaannemer de werken niet aan te geven. Als uw rechtstreekse onderaannemer zelf iemand inschakelt, hoeveel onderaannemers zijn er dan?',
+  'choices.counting.law':
+    'Art. 31 van het koninklijk besluit van 27 december 2007 stelt aannemers vrij die “een beroep doen op één enkel onderaannemer” voor werken onder € 5.000. Art. 30bis, § 1, 4°, van de wet van 27 juni 1969 noemt onderaannemer eenieder die “rechtstreeks of onrechtstreeks, in welk stadium ook” aan de opdracht werkt, en een besluit kan niet meer vrijstellen dan de wet toelaat. Geen tekst of RSZ-instructie zegt welke lezing geldt.',
+  'choices.counting.every-level':
+    'Onderaannemers op elk niveau tellen: één rechtstreekse onderaannemer met een eigen onderaannemer maakt er twee, en de werken worden aangegeven (de lezing van de wet)',
+  'choices.counting.direct-only':
+    'Alleen rechtstreekse onderaannemers tellen (een mogelijke lezing van het koninklijk besluit)',
+  'choices.counting.who': 'De RSZ, uw sociaal secretariaat of een arbeidsrechtadvocaat.',
+  'choices.agency.title': 'Officiële aanwezigheid van uitzendkrachten en gedetacheerde werknemers',
+  'choices.agency.question':
+    'Waar registreert uw bedrijf de officiële aanwezigheid van uitzendkrachten en van werknemers die vanuit het buitenland gedetacheerd zijn?',
+  'choices.agency.law':
+    'Art. 31octies van de welzijnswet legt de registratieplichten bij het bedrijf waar ze werken, niet bij het uitzendbureau. Welk ondernemingsnummer op de registratie komt, ligt niet vast: de RSZ noemt dat van het uitzendbureau, en het koninklijk besluit kan op twee manieren gelezen worden. Niemand heeft het al getest in de simulatie van de RSZ.',
+  'choices.agency.rsz-service':
+    'In de eigen gratis dienst van de RSZ, buiten Flie, tot een test het beslecht',
+  'choices.agency.flie': 'Via Flie, zoals andere werknemers',
+  'choices.agency.who': 'De RSZ, het uitzendbureau of uw sociaal secretariaat.',
+  'choices.agencyAdvice.rsz-service':
+    'Uitzendkrachten en gedetacheerde werknemers: uw bedrijf registreert hun officiële aanwezigheid in de eigen gratis dienst van de RSZ, buiten Flie.',
+  'choices.agencyAdvice.flie':
+    'Uitzendkrachten en gedetacheerde werknemers: uw bedrijf registreert hen via Flie zoals andere werknemers. Welk ondernemingsnummer de RSZ op hun registratie aanvaardt, is nog niet getest.',
+  'choices.withholding.title': 'Controles inhoudingsplicht: hoe lang, en bewijs',
+  'choices.withholding.question':
+    'Hoeveel jaar bewaart uw bedrijf een controle van de inhoudingsplicht, en moet elke controle het bewijs van de dienst bevatten?',
+  'choices.withholding.law':
+    'Geen wet legt een bewaartermijn voor een controle vast. Ter vergelijking: de vorderingen van de RSZ verjaren na 3 jaar (10 bij fraude), de boete van het RSVZ na 5 jaar, en boekhoudstukken worden 7 jaar bewaard. Een groen resultaat blijft geldig tot de volgende maandelijkse bijwerking van de RSZ. De RSZ en het RSVZ kunnen later stukken vragen die tonen dat de inhouding juist werd toegepast.',
+  'choices.withholding.years': 'Elke controle bewaren (jaar)',
+  'choices.withholding.yearsHint':
+    '1 tot 30. Flie toont deze termijn; het verwijdert nog geen controles.',
+  'choices.withholding.evidence': 'Bewijs bij elke controle',
+  'choices.withholding.optional': 'Optioneel',
+  'choices.withholding.every-check':
+    'Bij elke controle vragen (een herinnering, nooit een blokkering)',
+  'choices.withholding.who': 'Uw boekhouder.',
+  'choices.archive.title': 'Facturen: Flie als archief van het bedrijf',
+  'choices.archive.question':
+    'Moet Flie de factuurbestanden die het bewaart, gedurende de wettelijke termijn bijhouden als archief van uw bedrijf?',
+  'choices.archive.law':
+    'Facturen worden 7 jaar bewaard vanaf 1 januari na de factuurdatum (Btw-wetboek art. 60, sinds de wet van 18 december 2025). De plaats is vrij als ze op verzoek zonder onnodige vertraging getoond kunnen worden; buiten België alleen elektronisch, met volledige online toegang vanuit België. Oorsprong, inhoud en leesbaarheid moeten de hele termijn gewaarborgd blijven. Een scan van een papieren factuur geldt alleen als getrouwe kopie als een gekwalificeerde elektronische archiveringsdienst hem maakt (Wetboek van economisch recht art. XII.25), en Flie is er geen.',
+  'choices.archive.where':
+    'Waar de bestanden staan, werd gekozen toen de Cloudflare-account van de installatie werd aangemaakt; de EU-jurisdictie wordt aangeraden wegens de AVG, niet wegens de btw-wet. Zie de installatiegids voor bedrijven (docs/company-deployment.md).',
+  'choices.archive.off': 'Nee: Flie houdt werkkopieën bij; het bedrijf bewaart zijn archief elders',
+  'choices.archive.on': 'Ja: de factuurbestanden in Flie bewaren gedurende de wettelijke termijn',
+  'choices.archive.onNote':
+    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie is geen wettelijke kopie. Een factuur die als pdf- of xml-bestand werd ontvangen, is zelf het origineel.',
+  'choices.archive.offNote':
+    'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
+  'choices.archive.who': 'Uw boekhouder.',
+  'choices.receipts.title': 'Hoe lang besliste onkostenbonnen bewaard worden',
+  'choices.receipts.question': 'Hoeveel jaar worden besliste bonnen en hun foto’s bewaard?',
+  'choices.receipts.law':
+    'Zeven jaar, zoals het Btw-wetboek art. 60 en het Wetboek van economisch recht art. III.86 sinds de wet van 18 december 2025 bepalen. 15 of 25 jaar gelden alleen voor de btw op de eigen gebouwen van het bedrijf, niet voor bonnen.',
+  'choices.receipts.current': 'Nu: {years} jaar na het jaar van de beslissing.',
+  'choices.receipts.link': 'Wijzig het in Instellingen, onder Bewaartermijnen',
+  'choices.receipts.who': 'Uw boekhouder.',
+  'choices.payroll.title': 'Uitzendkrachten in het loonbestand',
+  'choices.payroll.question':
+    'Moeten de dagen die een uitzendbureau betaalt in uw loonbestand staan?',
+  'choices.payroll.law':
+    'Het uitzendbureau is de werkgever: het betaalt het loon en bewaart de loondocumenten (wet van 24 juli 1987, art. 7, 8 en 10). Deze dagen uit uw loonbestand laten betekent niet dat u ze niet meldt: uw bedrijf geeft de gewerkte uren nog altijd door aan het uitzendbureau (art. 17 en 19).',
+  'choices.payroll.current': 'Nu: {choice}',
+  'choices.payroll.link': 'Wijzig het in Instellingen, onder Loonbestand',
+  'choices.payroll.who': 'Uw loonkantoor of sociaal secretariaat.',
+  'compliance.reason.subcontractors-every-level':
+    'Uw bedrijf telt onderaannemers op elk niveau: met de eigen onderaannemer van een onderaannemer zijn er twee of meer, en geen enkel bedrag is vrijgesteld.',
+  'compliance.reason.below-threshold-direct-only':
+    'Onder € 5.000 met één rechtstreekse onderaannemer: uw bedrijf telt alleen rechtstreekse onderaannemers. Op elk niveau geteld, zoals de wet leest, zijn er twee en zouden de werken aangegeven worden.',
+  'scope.changed.counting': 'keuze van het bedrijf over het tellen van onderaannemers',
+  'withholding.evidenceReminder':
+    'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
+  'withholding.keptYears': 'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf).',
+  'signIn.microsoftHint':
+    'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
 };

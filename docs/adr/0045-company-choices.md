@@ -1,0 +1,42 @@
+# ADR 0045 — Company choices: the administrator answers what the law leaves open
+
+Status: accepted by the project owner on 6 December 2026 ("I cannot decide for the construction company. Can we add a configuration page where the administrator can configure these questions"; and for invoices, "Flie can be the invoice archive if the company wants this"), and built locally with synthetic data. Register entry: [D-b0225e02-f75a-4b79-926b-7bbb27b191fe](../decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe). Feature: [FEAT-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b](../feature-details.md#feat-90cdee2e-66ac-4ffd-8d52-366fd6c1b08b). Nothing here is legal advice or validated by a specialist.
+
+## Context
+
+The [open questions analysis of 5 December 2026](../open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner) put fifteen decisions to the project owner as items 52 to 66 of [decisions awaiting the owner](../owner-decisions.md#3-decisions-from-the-open-questions-analysis). The law reading of 6 December 2026 found that several of them are not settled by any saved text and differ per company: who counts as "one single subcontractor", how agency and posted workers' official attendance is registered, how long a withholding check is kept and whether it needs evidence, how long receipts are kept, whether agency workers appear in the payroll file, and whether Flie is the company's invoice archive. Only the company, with its accountant, social secretariat, RSZ or lawyer, can answer them. The owner cannot answer them for every company.
+
+The other items are about Flie's own wording or its installation guide (53, 54, 56, 60's location part, 62, 64, 65, 66) and stay with the owner.
+
+## Decision
+
+- **Company choices versus project choices.** A question the law leaves open and whose answer differs per company is a *company choice*: the administrator answers it on **Settings → Company choices**. A question about Flie's own text, rule catalogue or install guide is a *project choice* and stays with the owner.
+- **Defaults are the careful reading.** Every choice starts on the reading that keeps the company safest where the texts are open, marked "default" on the page: count subcontractors at every level; register agency and posted workers in RSZ's own service; keep withholding checks seven years, evidence optional; keep receipts seven years; leave agency workers out of the payroll file; Flie is not the invoice archive.
+- **Choices advise and never block.** A choice changes Flie's advice, wording and defaults. No check reads a choice to refuse a user's action ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). The one integrity effect is the invoice archive, which the company switches on itself: it keeps files longer, it never refuses a person's work.
+- **Each card** says the question in plain words, what the saved law says with its article, the options with the default marked, who can answer it for the company, and when it last changed and by whom.
+- **Storage.** One row in `company_choices` (migration 0071), for the installation; no tenant id. Each card records when it last changed and the member who changed it; every save is audited as `company-choices.update` with the cards it changed. `GET /company-choices` for administrators and supervisors (supervisors without names); `PUT` for administrators, validated, versioned (`409 stale-version`) and idempotent: the values already stored answer the stored choices without a write. Workers are refused.
+- **Choices that already had a home are shown, not duplicated.** Receipt retention (Settings → Record retention) and agency workers in the payroll file (Settings → Payroll file) appear as cards with their current value, the law, who can answer, and a link.
+
+### The choices and how each is wired
+
+1. **"One single subcontractor" (item 52).** `every-level` (default) or `direct-only`. Version 3 of the declaration of works, from 6 December 2026, reads it: one direct subcontractor with subcontractors of its own below €5,000, which version 2 kept unknown, is required when counting every level (`subcontractors-every-level`); counting direct subcontractors only, it is one, and where that leaves the works exempt the reason `below-threshold-direct-only` names the careful reading once. With only the project's levels recorded, two levels are required at every level; one level stays unknown either way. The choice is part of a kept evaluation's inputs, so a kept record goes stale when it changes. Version 2 keeps the days before.
+2. **Agency and posted workers' official attendance (item 55).** `rsz-service` (default) or `flie`. Nothing in Flie decides this today and no statutory payload is invented: the choice is shown as advice on the official attendance page.
+3. **Withholding checks (item 58).** Years 1 to 30, 7 by default, and evidence `optional` (default) or `every-check`. With `every-check`, the check form reminds the person when the evidence field is empty; the check is saved all the same. Withholding checks are not in the retention run, so the years are stored and shown; deleting checks after them is a follow-up.
+4. **Receipts (item 59).** Shown with a link; the card adds that seven years matches VAT Code art. 60 and Economic Law Code art. III.86 since the Act of 18 December 2025, and that 15 or 25 years apply only to VAT on the company's own buildings.
+5. **Agency workers in the payroll file (item 61).** Shown with a link; the card adds that leaving them out of the file does not mean not reporting the hours to the agency (Act of 24 July 1987, arts. 17 and 19).
+6. **Invoice archive (item 60).** Off by default: Flie holds working copies. On: the invoice files Flie stores are kept seven years from 1 January after the invoice date (VAT Code art. 60). The only invoice files Flie stores today are approved expense receipts; agency invoices and withholding checks hold references, never files. Each approved receipt gets `archive_until`, 31 December of the seventh year after the year it was paid, when the archive is switched on or when it is approved while it is on. Until that day the nightly retention run does not delete it and erasing its submitter keeps its image and SHA-256 (already recorded at upload since migration 0047), clearing only the note. No user action deletes a receipt, so there is nothing to refuse. Switching the archive off later changes no date already set. The card says that a scan of a paper invoice is a faithful copy only through a qualified electronic archiving service, which Flie is not, so paper originals must still be kept, and that the storage location was chosen when the Cloudflare account was created ([company deployment guide](../company-deployment.md)).
+
+### Not built here
+
+- **Item 57**, optional regional permit fields (permit copy on site, siting marked by the municipality) per company: a site permit already records "start letter sent on" (migration 0069); the two other fields and their on/off switches need a site-permit change and are a follow-up.
+- **Item 63**, the shared phone: foreman crew entry (C1) does not exist in the code, so there is nothing to switch. Follow-up once C1 exists.
+- **An export of all invoices for a period** (a zip of the original files with a CSV index of date, supplier, number, amount and hash) for an inspector's request: a follow-up. Today an administrator downloads a receipt's image from the review page.
+- **Retention of withholding checks** after the chosen years.
+
+## Consequences
+
+- **Migration 0071:** the `company_choices` table and `expense_receipts.archive_until`.
+- **API:** `GET` and `PUT /company-choices`; the compliance overview, the person's duties and kept evaluations read the counting choice.
+- **Screens:** the Company choices page, a lazy route under Settings, in English, Dutch and French; advice on the withholding checks and official attendance pages; two new reasons on the Obligations card.
+- **Demo data:** the demo company asks for evidence on every withholding check and keeps checks ten years.
+- **Tests:** domain tests for the choices and version 3; API tests for roles, validation, versions, replay, audit and the invoice archive's retention; Angular tests for the page and the withholding reminder; browser tests for the page on a phone and a laptop, with the keyboard and an accessibility scan, and for reaching it from Settings.

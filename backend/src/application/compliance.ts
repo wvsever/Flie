@@ -35,9 +35,11 @@ import {
   subcontractorsIn,
   type ChainParty,
 } from '../domain/chain';
+import { DEFAULT_CHOICES, type SubcontractorCounting } from '../domain/company-choices';
 import { declarationOn, type SiteDeclaration } from '../domain/declarations';
 import { hasPermission } from '../domain/roles';
 import type { Project, SiteRole, Worksite } from '../domain/sites';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor, Clock } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { SiteStore } from './site-ports';
@@ -119,6 +121,15 @@ export interface ComplianceDeps {
   readonly ciaoStartDate: LocalDate | null;
   /** The catalogue; tests pass their own versions. */
   readonly rules?: readonly RuleVersion[];
+  /** The company's choices (ADR 0045); every default when absent. */
+  readonly choices?: CompanyChoicesStore;
+}
+
+/** The company's counting choice for the declaration of works, the careful reading by default. */
+async function countingOf(deps: ComplianceDeps): Promise<SubcontractorCounting> {
+  return deps.choices === undefined
+    ? DEFAULT_CHOICES.subcontractorCounting
+    : (await currentChoices(deps.choices)).subcontractorCounting;
 }
 
 /** A rule version as the page shows it, without its decision function. */
@@ -202,6 +213,7 @@ function siteFacts(
   project: Project | null,
   chain: readonly ChainParty[],
   date: LocalDate,
+  subcontractorCounting: SubcontractorCounting,
 ): { readonly facts: SiteFacts; readonly inputs: ComplianceInputs } {
   // The chain decides when it records the company; otherwise the project's levels, if any.
   // A recorded chain decides, and one that does not record the company leaves the count
@@ -236,6 +248,7 @@ function siteFacts(
     subcontractors,
     priorNotice: project?.priorNotice ?? null,
     chainRole,
+    subcontractorCounting,
   };
   return {
     inputs,
@@ -257,6 +270,7 @@ function siteFacts(
       subcontractors,
       priorNotice: inputs.priorNotice ?? null,
       chainRole,
+      subcontractorCounting,
     },
   };
 }
@@ -296,7 +310,7 @@ export async function complianceOverview(
   if (!isLocalDate(date)) return fail({ kind: 'invalid', field: 'date', reason: 'date' });
   const rules = deps.rules ?? RULES;
 
-  const [worksites, projects, declarations, kept, assignments, supervised, policy] =
+  const [worksites, projects, declarations, kept, assignments, supervised, policy, counting] =
     await Promise.all([
       deps.store.listWorksites(),
       deps.store.listProjects(),
@@ -307,6 +321,7 @@ export async function complianceOverview(
         ? Promise.resolve(null)
         : deps.store.worksiteIdsForUser(allowed.value.actor.userId, date, 'supervisor'),
       admin ? Promise.resolve(null) : deps.policy.getPolicy(),
+      countingOf(deps),
     ]);
   // Staleness is decided on the full facts; only what is shown is trimmed afterwards.
   const contractValueShown =
@@ -328,7 +343,7 @@ export async function complianceOverview(
   const sites: SiteCompliance[] = visible.map((site) => {
     const project = projectOf(site);
     const chain = project === null ? [] : (chains.get(project.id) ?? []);
-    const { facts, inputs } = siteFacts(deps, declarations, site, project, chain, date);
+    const { facts, inputs } = siteFacts(deps, declarations, site, project, chain, date, counting);
     const evaluations = evaluateAll(rules, facts, 'company');
     const people = assignments
       .filter((assignment) => assignment.worksiteId === site.id)
@@ -424,6 +439,7 @@ export async function myDuties(
         ]);
   const siteById = new Map(worksites.map((site) => [site.id, site]));
   const projectById = new Map(projects.map((project) => [project.id, project]));
+  const counting = await countingOf(deps);
   const sites: MyDutiesSite[] = [];
   for (const assignment of assignments) {
     const site = siteById.get(assignment.worksiteId);
@@ -432,7 +448,7 @@ export async function myDuties(
       continue;
     const project = site.projectId === null ? null : (projectById.get(site.projectId) ?? null);
     // No rule gives a person on site a duty that reads the chain, so it is not read here.
-    const { facts } = siteFacts(deps, declarations, site, project, [], date);
+    const { facts } = siteFacts(deps, declarations, site, project, [], date, counting);
     sites.push({
       worksiteId: site.id,
       worksiteLabel: site.label,
@@ -494,6 +510,7 @@ export async function keepEvaluation(
     project,
     project === null ? [] : await deps.chain.list(project.id),
     date,
+    await countingOf(deps),
   );
   const now = new Date(deps.clock.now()).toISOString();
   const kept: KeptEvaluation = {

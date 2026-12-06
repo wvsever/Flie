@@ -19,6 +19,11 @@ export const ADMIN_ROUTES: Routes = [
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
+  // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
+  {
+    path: 'settings/choices',
+    loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
   // The payroll export and agency invoices (BC15, ADR 0038).
   { path: 'payroll', loadChildren: () => import('./payroll.routes') },
   {

@@ -155,6 +155,9 @@ export type RouteId =
   | 'payrollMappings.create'
   | 'payrollWeek.get'
   | 'payrollPolicy.get'
+  // Company choices (ADR 0045).
+  | 'companyChoices.get'
+  | 'companyChoices.update'
   | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
@@ -492,6 +495,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  {
+    path: '/company-choices',
+    methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },
+  },
   {
     path: '/payroll-policy',
     methods: { GET: 'payrollPolicy.get', PUT: 'payrollPolicy.update' },

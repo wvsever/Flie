@@ -934,6 +934,8 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Affected tickets** — BE2, BE3, and every BC ticket that reads Belgian rules.
 
+**Refined** — 6 December 2026 by [D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc](#d-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc): the new rules apply in law from 1 January 2027; 1 April 2027 is the date of RSZ's service, in no legal text.
+
 **Owning detail** — [ADR 0017 amendment](adr/0017-official-attendance-ports.md#amendment-no-anticipatory-ciaw-registration-3-december-2026)
 
 ## D-74173963-02d4-4a0b-adfe-f83b3eda837c
@@ -1115,6 +1117,104 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc32)
 
+## D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc
+
+**Official attendance providers off in the 2027 release; 1 January 2027 is the legal start, 1 April 2027 only RSZ's service date**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 54, D-A of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinement of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#belgian-adapter-onboarding). Refines the dates in [D-b6a9d062-9586-458b-bd64-046363bdbd2a](#d-b6a9d062-9586-458b-bd64-046363bdbd2a).
+
+**Decision and reason** — The 2027 release ships with every official attendance provider disabled. Where CIaO or Checkinatwork applies, Flie shows the duty and a link to RSZ's own free service and records no official registration. The CIAW items of [Q-a3193671-d875-40d7-b64e-74d1e3040143](open-questions-details.md#q-a3193671-d875-40d7-b64e-74d1e3040143) (the cancellation boundary, the X.509 profile, the exportable key) are dropped: there is no CIAW adapter ([ADR 0020](adr/0020-ciaw-signing.md)). The simulation items wait for a company's own access.
+
+The saved texts fix the legal start of the new presence registration for construction at **1 January 2027**: the Programme Act of 30 May 2026, arts. 129 and 131 ("uiterlijk op 1 januari 2027"), the royal decree of 16 September 2026, art. 8, and Justel's entry-into-force notes on the Welfare Act and the Social Penal Code. From that day registration in advance ends (art. 10 of the royal decree of 11 February 2014 is repealed) and RSZ's receipt timestamp is the time of registration. No saved text names 1 April 2027 or any tolerance: 1 April 2027 is at most an administrative date, that of RSZ's CIaO service for construction and of Catena.
+
+**Conditions** — `CIAO_START_DATE` stays a value the company sets; the documentation states both dates with their sources and never presents 1 April 2027 as the legal start. Flie states no tolerance for January to March 2027; what RSZ expects then stays [question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work). Not legal advice and not validated by a specialist.
+
+**Alternatives considered** — Recommending `2027-04-01` as the date to configure, as D-A first read; building the providers before a company's simulation run.
+
+**Affected tickets** — BE2, BE3, BC1 (the CIaO construction rule's start stays configured), BC33.
+
+**Owning detail** — [Belgian attendance](belgium.md), [regulatory dates](regulatory-dates.md#ciao-1-january-or-1-april-2027)
+
+## D-7939d0ee-060e-4b35-89c6-fbf92a18659d
+
+**Email-code sign-in for customers is an optional recipe whose cost is the company's**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 65, D-R of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner), changed): "this is a cost for the company." Closes [Q-23f01140-0b5c-4d64-a89f-2533f2a81ee1](open-questions-details.md#q-23f01140-0b5c-4d64-a89f-2533f2a81ee1).
+
+**Decision and reason** — Customer sign-in defaults stay as in [D-17374edc-ec2e-496e-ad5b-818fef495b34](#d-17374edc-ec2e-496e-ad5b-818fef495b34): Google or Microsoft and the read-only link, with email codes as an optional recipe each company chooses at installation. Any cost of that recipe (an identity provider plan beyond its free tier, a production mail service, a domain) is the company's, like its other provider costs. The project runs no staging test of its own; a company that chooses the recipe tests it in its own staging installation.
+
+**Conditions** — The [company deployment guide](company-deployment.md#email-codes-for-customers) records the figures read on 5 December 2026 as the company's cost, to check against current prices, and the recipe's status: it works on the hosted demo, where the operator received an Auth0 code in a Gmail inbox on 2 December 2026 from Auth0's built-in sender; it is not tested with a production mail service or with other inboxes. The guide advises turning off self sign-up at the provider, since Flie's invitation decides who gets in.
+
+**Alternatives considered** — D-R as written: defer a staging run by the project until someone has a domain and a mail account.
+
+**Affected tickets** — BC18, DEMO-AUTH.
+
+**Owning detail** — [Company deployment](company-deployment.md#email-codes-for-customers)
+
+## D-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97
+
+**The paid R2 subscription goes in the deployment guide; the README names Cloudflare and other cloud providers only**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 66, D-S of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner), changed): "add to the deployment guide. README.md should only contain that Flie can be installed on CloudFlare, but also on other cloud providers like AWS and Azure."
+
+**Decision and reason** — Keeps [D-617450fd-c57e-4347-8a6c-b8f609c3e3a5](#d-617450fd-c57e-4347-8a6c-b8f609c3e3a5). The [company deployment guide](company-deployment.md#photo-and-file-storage-costs) states the provider facts read on 5 December 2026: R2, which holds photos and files, is added through Cloudflare's checkout as a subscription even within its free 10 GB-month allowance, then costs $0.015 per GB-month; Cloudflare names no spending cap for R2, so the company sets a billing alert where its account offers one and relies on Flie's storage budget, which refuses new uploads at the company's chosen limit. Prices are marked "check current prices". The root README carries no cost detail: it says only that Flie installs on Cloudflare and can also run with other cloud providers such as AWS or Azure through the experimental [Node.js host](node-host.md).
+
+**Conditions** — The README makes no claim that AWS or Azure is tested; the Node.js host is proven only locally ([EV-375f15d6-baf4-49d1-8a2b-e7484855f9b4](test-and-release-evidence-details.md#ev-375f15d6-baf4-49d1-8a2b-e7484855f9b4)).
+
+**Alternatives considered** — D-S as written: also a clause on the R2 subscription in the root README.
+
+**Affected tickets** — REL1, REL2, F2.
+
+**Owning detail** — [Company deployment](company-deployment.md#photo-and-file-storage-costs)
+
+## D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed
+
+**The Welfare Act's "other works" are the prior notices of the safety rules; asbestos and biological agents confirmed**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 53, D-E of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinements of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#works-covered-by-the-welfare-acts-prior-declaration). Closes [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803).
+
+**Decision and reason** — The "other works" of art. 30bis, § 1, 1°, b), of the Act of 27 June 1969, which never get a declaration threshold (§ 9), are read as the works that need a prior notice under other safety rules, not as a list under art. 6ter of the Welfare Act, which only enables the King and has no known implementing decree. For them the person who owes the notice is treated as the contractor (§ 7, fifth paragraph, c)). The saved Welfare at Work Code confirms two current notice duties: asbestos (art. VI.3-27, on the FOD's form since 22 December 2025) and first use of biological agents of groups 2 to 4 (art. VII.1-77). The five cases of the explanatory memorandum (Chamber DOC 53 3053/001) are examples ("bijvoorbeeld"), not a list. Flie's fact "the works need a prior notice" also covers, on the careful side, a site that needs the notice of art. 45 of the royal decree of 25 January 2001.
+
+**Conditions** — Hyperbaric work, ionising radiation in a controlled zone and hydrogen cyanide (for which the Code has only a register) are shown once as unknown, with the next step: no current notice duty was found in the saved Code; ask FOD WASO or read the decrees the memorandum names. This reading is not validated by a specialist.
+
+**Alternatives considered** — The memorandum's five cases as a closed list; waiting for a specialist's reading.
+
+**Affected tickets** — BC2 and the declaration-of-works rule of [ADR 0042](adr/0042-declaration-of-works-rule.md).
+
+**Owning detail** — [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819), [legal sources](legal-sources.md#the-prior-notice-for-construction-sites)
+
+## D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2
+
+**Cleaning registration: chapter in force on 1 January 2024, registration from 1 September 2024**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 56, D-D of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinement of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#the-start-of-the-cleaning-registration). Closes [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89).
+
+**Decision and reason** — The cleaning rule keeps 1 September 2024. The chapter on presence registration for cleaning and maintenance entered into force **on** 1 January 2024: art. 48 of the Programme Act of 26 December 2022 sets that latest date, no royal decree set another, and Justel's notes under Social Penal Code arts. 137/3 and 137/4 give "Inwerkingtreding : 01-01-2024". The registration could be made as specified from 1 September 2024, when the royal decree of 15 May 2024 entered into force (art. 13; Gazette of 3 June 2024, p. 69792). Art. 49 (no declaration thresholds for cleaning) has no date, so Flie keeps the general thresholds and rechecks at each release.
+
+**Conditions** — The documentation says "on 1 January 2024", not "at the latest". No rule version changes. Not validated by a specialist; whether a day between 1 January and 31 August 2024 could be punished is not a question for Flie.
+
+**Alternatives considered** — Leaving the start marked unverified until RSZ answers question 15.
+
+**Affected tickets** — BE2 (cleaning), BC1.
+
+**Owning detail** — [REG-2c4bad74-a7af-4510-89b3-81d0c6065a48](regulations-details.md#reg-2c4bad74-a7af-4510-89b3-81d0c6065a48), [legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)
+
+## D-3d147970-9957-4d08-84c1-506cae6512f2
+
+**Building-contract law is cited by the date the contract was concluded: Book 7 from 1 September 2027**
+
+**Status** — Decided by the project owner on 6 December 2026 (checklist item 62, D-N of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)), with the refinements of the [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#what-the-law-of-22-july-2026-changes). Closes [Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13](open-questions-details.md#q-ffecc6f5-561d-4cf0-9a89-9155f2253d13).
+
+**Decision and reason** — The Law of 22 July 2026 (Gazette of 23 September 2026) inserts Book 7 into the Civil Code from 1 September 2027 (art. 50) and repeals old arts. 1787 to 1799 and 2270 (art. 45). Under its transitional rule (art. 49), Flie's documentation cites Book 7 for contracts concluded from 1 September 2027 and the old articles for contracts concluded before. Both texts are saved in `legal-sources/`.
+
+**Conditions** — The parties may agree that Book 7 applies earlier (art. 49: "Tenzij partijen anders zijn overeengekomen"). Which regime governs amendments, later orders and subcontracts that straddle the date is unknown, and the documentation says so. Old art. 1793's written consent with an agreed price for changes to a fixed-price job has no counterpart found in Book 7 (art. 7.4.8). Arts. 7.4.9 and 7.4.56 give acceptance and the handovers named legal effects, so no product text states a legal effect of a signature, acceptance or handover. Not validated by a specialist.
+
+**Alternatives considered** — Citing by the date of the works; waiting for a specialist's reading.
+
+**Affected tickets** — BC9, BC10, BC24.
+
+**Owning detail** — [REG-600e2dda-9c52-4d23-9743-554e20fddcca](regulations-details.md#reg-600e2dda-9c52-4d23-9743-554e20fddcca), [legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)
+
 ## D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f
 
 **Working-time notes on the weekly review, worked out in the browser, advice only**
@@ -1128,3 +1228,33 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC22; later BC6 (catch-up rest before a weather stop), BC35.
 
 **Owning detail** — [ADR 0044](adr/0044-working-time-advice.md)
+
+## D-9ba4e45b-8fba-48c1-b259-b890187c1eac
+
+**Microsoft work or school sign-in is not guaranteed; the sign-in page and demo guide say so, and the demo question closes on recorded evidence (D-Q)**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting D-Q of the [open questions analysis of 5 December 2026](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration) (owner item 64). The sign-in hint is built; the evidence that closes [Q-25cbe11b-9196-4fe0-9682-7219160e7f52](open-questions-details.md#q-25cbe11b-9196-4fe0-9682-7219160e7f52) is not yet recorded.
+
+**Decision and reason** — Sign-in with a Microsoft work or school account depends on that organisation's consent settings and is not guaranteed: an administrator can restrict or switch off user consent, and a locked-down organisation refuses its users whatever Flie does, so one successful test would prove little. Where the sign-in page offers Microsoft next to Google or a code by email, it shows under the Microsoft button: "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email." The demo guide says the same. The project does not pursue Microsoft publisher verification or Google brand verification, which need an organisation and a domain and are not proportionate for a demo.
+
+**Conditions** — Q-25cbe11b closes once the evidence entry records one refused sign-in on the hosted demo, the published privacy notice with the operator's contact, and the registration facts. A work or school sign-in is recorded if one becomes available and is not a condition. No evidence is assumed before the operator records it.
+
+**Alternatives considered** — One try with a borrowed work or school account (option 2), which proves little for other organisations; publisher and brand verification (option 3), which needs an organisation and a domain.
+
+**Affected tickets** — DEMO-AUTH (DEMO-AUTH6 cutover gate).
+
+**Owning detail** — [open questions analysis](open-questions-analysis-2026-12-05.md#google-and-microsoft-demo-registration)
+
+## D-b0225e02-f75a-4b79-926b-7bbb27b191fe
+
+**Questions the law leaves open are company choices, defaulting to the careful reading**
+
+**Status** — Decided by the project owner on 6 December 2026 and built locally with synthetic data ([ADR 0045](adr/0045-company-choices.md)).
+
+**Decision and reason** — The owner wrote: "I cannot decide for the construction company. Can we add a configuration page where the administrator can configure these questions", and for invoices: "Flie can be the invoice archive if the company wants this." Items 52, 55, 58, 59, 60 and 61 of [decisions awaiting the owner](owner-decisions.md#3-decisions-from-the-open-questions-analysis) depend on the company's own situation and advisers, and the law reading of 6 December 2026 found no saved text that settles them. They move to the company's administrator on **Settings → Company choices**. Each starts on the careful reading, marked as the default; each card says the question, what the law says with its article, who can answer it (accountant, social secretariat, RSZ, a lawyer) and when it last changed and by whom. A choice changes advice, wording and defaults only and never blocks a user action ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); the invoice archive, switched on by the company itself, keeps the invoice files Flie stores for the legal period.
+
+**What stays with the owner** — Questions about Flie's own wording, rule catalogue or installation guide: items 53, 54, 56, 62, 64, 65 and 66, and the storage-location part of 60, which is set when the installation is created.
+
+**Alternatives considered** — The owner deciding each item for every company, as the analysis proposed (D-F, D-C, D-J, D-K, D-L, D-M); rejected because the answer differs per company and needs its own advisers.
+
+**Affected tickets** — BC1 and BC2 (declaration of works, version 3), BC3 (withholding checks), BC14 (receipts), BC15 (agency workers), BE2 (official attendance). Items 57 and 63 are follow-ups: the regional permit fields need a site-permit change, and the shared phone needs foreman crew entry (C1), which does not exist yet.

@@ -2517,4 +2517,95 @@ export const pagesFr: PageMessages = {
   'dossier.startsOn': 'commence le {date}',
   'dossier.withholdingLatest': 'Contrôle de retenue : {outcome}, {date}.',
   'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
+  'choices.title': 'Choix de l’entreprise',
+  'choices.linkHint': 'questions que la loi laisse ouvertes, tranchées pour votre entreprise',
+  'choices.intro':
+    'La loi laisse certaines questions ouvertes, et seule votre entreprise peut y répondre, avec les personnes nommées sur chaque carte. Flie part de la lecture prudente, indiquée comme valeur par défaut. Un choix modifie les conseils, les textes et les valeurs par défaut de Flie ; il n’empêche jamais personne de travailler. Rien sur cette page n’est un avis juridique.',
+  'choices.back': 'Retour aux paramètres',
+  'choices.law': 'Ce que dit la loi',
+  'choices.who': 'Qui peut répondre pour votre entreprise',
+  'choices.default': 'par défaut',
+  'choices.changed': 'Modifié en dernier le {when} par {name}.',
+  'choices.changedNoName': 'Modifié en dernier le {when}.',
+  'choices.neverChanged': 'Pas encore modifié : Flie utilise la valeur par défaut.',
+  'choices.save': 'Enregistrer les choix',
+  'choices.saved': 'Choix enregistrés.',
+  'choices.counting.title': 'Déclaration de travaux : « un seul sous-traitant »',
+  'choices.counting.question':
+    'Sous 5 000 €, un entrepreneur principal qui fait appel à un seul sous-traitant ne doit pas déclarer les travaux. Si votre sous-traitant direct en engage un lui-même, combien y a-t-il de sous-traitants ?',
+  'choices.counting.law':
+    'L’art. 31 de l’arrêté royal du 27 décembre 2007 exempte les entrepreneurs qui « font appel à un seul sous-traitant » pour des travaux inférieurs à 5 000 €. L’art. 30bis, § 1er, 4°, de la loi du 27 juin 1969 appelle sous-traitant quiconque travaille au contrat « directement ou indirectement, à quelque stade que ce soit », et un arrêté ne peut exempter plus que la loi ne le permet. Aucun texte ni instruction de l’ONSS ne dit quelle lecture s’applique.',
+  'choices.counting.every-level':
+    'Compter les sous-traitants à tous les niveaux : un sous-traitant direct avec le sien fait deux, et les travaux sont déclarés (la lecture de la loi)',
+  'choices.counting.direct-only':
+    'Compter seulement les sous-traitants directs (une lecture possible de l’arrêté royal)',
+  'choices.counting.who': 'L’ONSS, votre secrétariat social ou un avocat en droit du travail.',
+  'choices.agency.title': 'Présence officielle des intérimaires et des travailleurs détachés',
+  'choices.agency.question':
+    'Où votre entreprise enregistre-t-elle la présence officielle des intérimaires et des travailleurs détachés de l’étranger ?',
+  'choices.agency.law':
+    'L’art. 31octies de la loi sur le bien-être met les obligations d’enregistrement à charge de l’entreprise où ils travaillent, pas de l’agence. Le numéro d’entreprise à indiquer n’est pas fixé : l’ONSS cite celui de l’agence, et l’arrêté royal peut se lire de deux façons. Personne ne l’a encore testé dans la simulation de l’ONSS.',
+  'choices.agency.rsz-service':
+    'Dans le service gratuit de l’ONSS, en dehors de Flie, jusqu’à ce qu’un test tranche',
+  'choices.agency.flie': 'Par Flie, comme les autres travailleurs',
+  'choices.agency.who': 'L’ONSS, l’agence ou votre secrétariat social.',
+  'choices.agencyAdvice.rsz-service':
+    'Intérimaires et travailleurs détachés : votre entreprise enregistre leur présence officielle dans le service gratuit de l’ONSS, en dehors de Flie.',
+  'choices.agencyAdvice.flie':
+    'Intérimaires et travailleurs détachés : votre entreprise les enregistre par Flie comme les autres travailleurs. Le numéro d’entreprise que l’ONSS accepte sur leur enregistrement n’a pas encore été testé.',
+  'choices.withholding.title': 'Contrôles de l’obligation de retenue : durée et preuve',
+  'choices.withholding.question':
+    'Combien d’années votre entreprise conserve-t-elle un contrôle de l’obligation de retenue, et chaque contrôle doit-il porter la preuve du service ?',
+  'choices.withholding.law':
+    'Aucune loi ne fixe de durée de conservation d’un contrôle. À titre de repère : les créances de l’ONSS se prescrivent après 3 ans (10 en cas de fraude), l’amende de l’INASTI après 5 ans, et les pièces comptables se conservent 7 ans. Un résultat vert reste valable jusqu’à la prochaine mise à jour mensuelle de l’ONSS. L’ONSS et l’INASTI peuvent demander ensuite des documents montrant que la retenue a été correctement appliquée.',
+  'choices.withholding.years': 'Conserver chaque contrôle (années)',
+  'choices.withholding.yearsHint':
+    'De 1 à 30. Flie affiche cette durée ; il ne supprime pas encore de contrôles.',
+  'choices.withholding.evidence': 'Preuve pour chaque contrôle',
+  'choices.withholding.optional': 'Facultative',
+  'choices.withholding.every-check': 'La demander à chaque contrôle (un rappel, jamais un blocage)',
+  'choices.withholding.who': 'Votre comptable.',
+  'choices.archive.title': 'Factures : Flie comme archive de l’entreprise',
+  'choices.archive.question':
+    'Flie doit-il conserver les fichiers de factures qu’il stocke comme archive de votre entreprise pendant la durée légale ?',
+  'choices.archive.law':
+    'Les factures se conservent 7 ans à partir du 1er janvier qui suit la date de la facture (Code TVA art. 60, depuis la loi du 18 décembre 2025). Le lieu est libre si elles peuvent être produites sur demande sans retard indu ; hors de Belgique uniquement sous forme électronique, avec un accès complet en ligne depuis la Belgique. L’origine, le contenu et la lisibilité doivent rester garantis pendant toute la durée. Le scan d’une facture papier ne vaut copie fidèle que s’il est réalisé par un service d’archivage électronique qualifié (Code de droit économique art. XII.25), ce que Flie n’est pas.',
+  'choices.archive.where':
+    'Le lieu de stockage des fichiers a été choisi à la création du compte Cloudflare de l’installation ; la juridiction UE est recommandée en raison du RGPD, pas de la loi TVA. Voir le guide d’installation pour les entreprises (docs/company-deployment.md).',
+  'choices.archive.off':
+    'Non : Flie garde des copies de travail ; l’entreprise conserve son archive ailleurs',
+  'choices.archive.on':
+    'Oui : conserver les fichiers de factures dans Flie pendant la durée légale',
+  'choices.archive.onNote':
+    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas une copie légale. Une facture reçue en PDF ou en XML est elle-même l’original.',
+  'choices.archive.offNote':
+    'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
+  'choices.archive.who': 'Votre comptable.',
+  'choices.receipts.title': 'Durée de conservation des tickets de frais décidés',
+  'choices.receipts.question':
+    'Combien d’années les tickets décidés et leurs photos sont-ils conservés ?',
+  'choices.receipts.law':
+    'Sept ans, comme le prévoient le Code TVA art. 60 et le Code de droit économique art. III.86 depuis la loi du 18 décembre 2025. 15 ou 25 ans ne valent que pour la TVA sur les bâtiments propres de l’entreprise, pas pour les tickets.',
+  'choices.receipts.current': 'Actuellement : {years} ans après l’année de la décision.',
+  'choices.receipts.link': 'Le modifier dans les paramètres, sous Durées de conservation',
+  'choices.receipts.who': 'Votre comptable.',
+  'choices.payroll.title': 'Intérimaires dans le fichier de paie',
+  'choices.payroll.question':
+    'Les jours payés par une agence d’intérim doivent-ils figurer dans votre fichier de paie ?',
+  'choices.payroll.law':
+    'L’agence est l’employeur : elle paie le salaire et conserve les documents de paie (loi du 24 juillet 1987, art. 7, 8 et 10). Laisser ces jours hors de votre fichier de paie ne veut pas dire ne pas les déclarer : votre entreprise communique toujours les heures prestées à l’agence (art. 17 et 19).',
+  'choices.payroll.current': 'Actuellement : {choice}',
+  'choices.payroll.link': 'Le modifier dans les paramètres, sous Fichier de paie',
+  'choices.payroll.who': 'Votre bureau de paie ou secrétariat social.',
+  'compliance.reason.subcontractors-every-level':
+    'Votre entreprise compte les sous-traitants à tous les niveaux : avec celui d’un sous-traitant, il y en a deux ou plus, et aucun montant n’est exempté.',
+  'compliance.reason.below-threshold-direct-only':
+    'Sous 5 000 € avec un seul sous-traitant direct : votre entreprise ne compte que les sous-traitants directs. Comptés à tous les niveaux, comme le lit la loi, il y en a deux et les travaux seraient déclarés.',
+  'scope.changed.counting': 'choix de l’entreprise sur le comptage des sous-traitants',
+  'withholding.evidenceReminder':
+    'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
+  'withholding.keptYears':
+    'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise).',
+  'signIn.microsoftHint':
+    "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
 };

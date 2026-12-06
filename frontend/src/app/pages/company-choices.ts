@@ -1,0 +1,445 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import type { AgencyPayrollChoice } from '../shared/payroll';
+
+export type SubcontractorCounting = 'every-level' | 'direct-only';
+export type AgencyAttendance = 'rsz-service' | 'flie';
+export type WithholdingEvidence = 'optional' | 'every-check';
+export type ChoiceCard =
+  'subcontractorCounting' | 'agencyAttendance' | 'withholding' | 'invoiceArchive';
+
+export interface ChoiceChange {
+  readonly at: string;
+  readonly byName: string | null;
+}
+
+/** The company's choices as the server stores them (ADR 0045). */
+export interface CompanyChoices {
+  readonly subcontractorCounting: SubcontractorCounting;
+  readonly agencyAttendance: AgencyAttendance;
+  readonly withholdingYears: number;
+  readonly withholdingEvidence: WithholdingEvidence;
+  readonly invoiceArchive: boolean;
+  readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
+  readonly version: number;
+}
+
+interface Option<T> {
+  readonly value: T;
+  readonly label: MessageKey;
+  readonly isDefault: boolean;
+}
+
+const COUNTING: readonly Option<SubcontractorCounting>[] = [
+  { value: 'every-level', label: 'choices.counting.every-level', isDefault: true },
+  { value: 'direct-only', label: 'choices.counting.direct-only', isDefault: false },
+];
+const AGENCY: readonly Option<AgencyAttendance>[] = [
+  { value: 'rsz-service', label: 'choices.agency.rsz-service', isDefault: true },
+  { value: 'flie', label: 'choices.agency.flie', isDefault: false },
+];
+const EVIDENCE: readonly Option<WithholdingEvidence>[] = [
+  { value: 'optional', label: 'choices.withholding.optional', isDefault: true },
+  { value: 'every-check', label: 'choices.withholding.every-check', isDefault: false },
+];
+const ARCHIVE: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.archive.off', isDefault: true },
+  { value: true, label: 'choices.archive.on', isDefault: false },
+];
+
+/**
+ * Company choices (ADR 0045): questions the saved law leaves open, which the company answers
+ * with its accountant, social secretariat, RSZ or lawyer. Each card says the question, what the
+ * law says, the default (the careful reading), who can answer it and when it last changed. Two
+ * choices already live elsewhere in Settings and are shown here with a link. A choice changes
+ * Flie's advice, wording and defaults; nothing here stops anyone from doing their work.
+ */
+@Component({
+  selector: 'flie-company-choices',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .cards {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 64rem) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+    .choice {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-start;
+      min-height: 2.75rem;
+    }
+    .choice input {
+      margin-top: 0.25rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+    }
+    .badge {
+      display: inline-block;
+      margin-inline-start: 0.375rem;
+      padding: 0 0.375rem;
+      border: 1px solid currentColor;
+      border-radius: 0.25rem;
+      font-size: 0.8125rem;
+    }
+    dt {
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    dd {
+      margin: 0;
+    }
+    .actions {
+      display: grid;
+      gap: 0.5rem;
+      justify-items: start;
+    }
+  `,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('choices.title') }}</h1>
+        <p class="muted">{{ i18n.t('choices.intro') }}</p>
+        <p>
+          <a routerLink="/settings">{{ i18n.t('choices.back') }}</a>
+        </p>
+      </header>
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+      @if (stored(); as stored) {
+        <form class="cards" (submit)="$event.preventDefault(); save()">
+          <section class="card" aria-labelledby="choice-counting">
+            <h2 id="choice-counting">{{ i18n.t('choices.counting.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.counting.question') }}</legend>
+              @for (option of counting; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="subcontractorCounting"
+                    [value]="option.value"
+                    [checked]="draftCounting() === option.value"
+                    (change)="draftCounting.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.counting.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.counting.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('subcontractorCounting') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-agency">
+            <h2 id="choice-agency">{{ i18n.t('choices.agency.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.agency.question') }}</legend>
+              @for (option of agency; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="agencyAttendance"
+                    [value]="option.value"
+                    [checked]="draftAgency() === option.value"
+                    (change)="draftAgency.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.agency.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.agency.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('agencyAttendance') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-withholding">
+            <h2 id="choice-withholding">{{ i18n.t('choices.withholding.title') }}</h2>
+            <p>{{ i18n.t('choices.withholding.question') }}</p>
+            <div class="field">
+              <label class="field-label" for="withholding-years">{{
+                i18n.t('choices.withholding.years')
+              }}</label>
+              <input
+                id="withholding-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="withholding-years-hint"
+                [value]="draftYears()"
+                (input)="draftYears.set(+$any($event.target).value)"
+              />
+              <span id="withholding-years-hint" class="muted small">{{
+                i18n.t('choices.withholding.yearsHint')
+              }}</span>
+            </div>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.withholding.evidence') }}</legend>
+              @for (option of evidence; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="withholdingEvidence"
+                    [value]="option.value"
+                    [checked]="draftEvidence() === option.value"
+                    (change)="draftEvidence.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.withholding.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.withholding.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('withholding') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-archive">
+            <h2 id="choice-archive">{{ i18n.t('choices.archive.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.archive.question') }}</legend>
+              @for (option of archive; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="invoiceArchive"
+                    [value]="option.value"
+                    [checked]="draftArchive() === option.value"
+                    (change)="draftArchive.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            @if (draftArchive()) {
+              <p class="notice small" role="note" data-archive-note>
+                {{ i18n.t('choices.archive.onNote') }}
+              </p>
+            }
+            @if (stored.invoiceArchive) {
+              <p class="muted small">{{ i18n.t('choices.archive.offNote') }}</p>
+            }
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.archive.law') }}</dd>
+              <dd>{{ i18n.t('choices.archive.where') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.archive.who') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('invoiceArchive') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-receipts">
+            <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
+            <p>{{ i18n.t('choices.receipts.question') }}</p>
+            @if (receiptYears(); as years) {
+              <p data-current>{{ i18n.t('choices.receipts.current', { years }) }}</p>
+            }
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.receipts.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.receipts.who') }}</dd>
+            </dl>
+            <p>
+              <a routerLink="/settings">{{ i18n.t('choices.receipts.link') }}</a>
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-payroll">
+            <h2 id="choice-payroll">{{ i18n.t('choices.payroll.title') }}</h2>
+            <p>{{ i18n.t('choices.payroll.question') }}</p>
+            @if (payrollChoice(); as choice) {
+              <p data-current>
+                {{ i18n.t('choices.payroll.current', { choice: i18n.t(payrollKey(choice)) }) }}
+              </p>
+            }
+            <dl>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.payroll.law') }}</dd>
+              <dt>{{ i18n.t('choices.who') }}</dt>
+              <dd>{{ i18n.t('choices.payroll.who') }}</dd>
+            </dl>
+            <p>
+              <a routerLink="/settings">{{ i18n.t('choices.payroll.link') }}</a>
+            </p>
+          </section>
+
+          <div class="actions">
+            @if (message(); as message) {
+              <p
+                class="notice"
+                [class.notice-error]="message.error"
+                [attr.role]="message.error ? 'alert' : 'status'"
+              >
+                {{ message.text }}
+              </p>
+            }
+            <button type="submit" class="btn btn-primary" [disabled]="busy() || !valid()">
+              {{ busy() ? i18n.t('common.saving') : i18n.t('choices.save') }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  `,
+})
+export class CompanyChoicesPage implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  protected readonly counting = COUNTING;
+  protected readonly agency = AGENCY;
+  protected readonly evidence = EVIDENCE;
+  protected readonly archive = ARCHIVE;
+
+  protected readonly stored = signal<CompanyChoices | null>(null);
+  protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
+  protected readonly draftAgency = signal<AgencyAttendance>('rsz-service');
+  protected readonly draftYears = signal(7);
+  protected readonly draftEvidence = signal<WithholdingEvidence>('optional');
+  protected readonly draftArchive = signal(false);
+  protected readonly receiptYears = signal<number | null>(null);
+  protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly message = signal<{ text: string; error: boolean } | null>(null);
+  protected readonly valid = computed(() => {
+    const years = this.draftYears();
+    return Number.isInteger(years) && years >= 1 && years <= 30;
+  });
+
+  ngOnInit(): void {
+    void this.load();
+    // The two choices that live elsewhere in Settings, shown here; each fails on its own.
+    void this.api
+      .get<{ receiptYears: number }>('/retention-policy')
+      .then((policy) => {
+        this.receiptYears.set(policy.receiptYears);
+      })
+      .catch(() => undefined);
+    void this.api
+      .get<{ agencyWorkers: AgencyPayrollChoice }>('/payroll-policy')
+      .then((policy) => {
+        this.payrollChoice.set(policy.agencyWorkers);
+      })
+      .catch(() => undefined);
+  }
+
+  protected payrollKey(choice: AgencyPayrollChoice): MessageKey {
+    return `payrollSettings.choice.${choice}`;
+  }
+
+  /** When a card last changed and by whom, or that it still has its default. */
+  protected changed(card: ChoiceCard): string {
+    const change = this.stored()?.changes[card] ?? null;
+    if (change === null) return this.i18n.t('choices.neverChanged');
+    const when = new Intl.DateTimeFormat(this.i18n.locale(), {
+      dateStyle: 'long',
+      timeStyle: 'short',
+    }).format(new Date(change.at));
+    return change.byName === null
+      ? this.i18n.t('choices.changedNoName', { when })
+      : this.i18n.t('choices.changed', { when, name: change.byName });
+  }
+
+  private show(choices: CompanyChoices): void {
+    this.stored.set(choices);
+    this.draftCounting.set(choices.subcontractorCounting);
+    this.draftAgency.set(choices.agencyAttendance);
+    this.draftYears.set(choices.withholdingYears);
+    this.draftEvidence.set(choices.withholdingEvidence);
+    this.draftArchive.set(choices.invoiceArchive);
+  }
+
+  private text(error: unknown): string {
+    return this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic');
+  }
+
+  private async load(): Promise<void> {
+    try {
+      this.show(await this.api.get<CompanyChoices>('/company-choices'));
+    } catch (error: unknown) {
+      this.error.set(this.text(error));
+    }
+  }
+
+  protected async save(): Promise<void> {
+    const current = this.stored();
+    if (current === null || !this.valid()) return;
+    this.busy.set(true);
+    this.message.set(null);
+    try {
+      this.show(
+        await this.api.send<CompanyChoices>('PUT', '/company-choices', {
+          subcontractorCounting: this.draftCounting(),
+          agencyAttendance: this.draftAgency(),
+          withholdingYears: this.draftYears(),
+          withholdingEvidence: this.draftEvidence(),
+          invoiceArchive: this.draftArchive(),
+          version: current.version,
+        }),
+      );
+      this.message.set({ text: this.i18n.t('choices.saved'), error: false });
+    } catch (error: unknown) {
+      this.message.set({ text: this.text(error), error: true });
+      // Someone else saved in between: show what is stored now.
+      if (error instanceof ApiError && error.status === 409) await this.load();
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

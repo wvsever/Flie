@@ -530,6 +530,8 @@ export interface SiteCompliance {
     readonly subcontractors?: 'none' | 'one' | 'several' | 'unclear' | null;
     readonly priorNotice?: boolean | null;
     readonly chainRole?: ContractRole | 'client' | null;
+    /** The company's counting choice (ADR 0045); absent from older records. */
+    readonly subcontractorCounting?: 'every-level' | 'direct-only';
   };
   readonly evaluations: readonly ComplianceEvaluation[];
   /** The people assigned to the site that day, supervisors first, with their own duties. */

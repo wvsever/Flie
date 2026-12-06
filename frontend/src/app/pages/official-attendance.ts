@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CheckinatworkRoute } from './checkinatwork-route';
+import type { CompanyChoices } from './company-choices';
 import { Api, ApiError } from '../api/api';
 import type {
   Applicability,
@@ -70,6 +71,16 @@ interface PresenceRequest {
         <p>
           <a routerLink="/official-identifiers">{{ i18n.t('officialIds.title') }}</a>
         </p>
+        @if (agencyAttendance(); as choice) {
+          <p class="small" data-agency-advice>
+            {{
+              i18n.t(
+                choice === 'flie' ? 'choices.agencyAdvice.flie' : 'choices.agencyAdvice.rsz-service'
+              )
+            }}
+            <a routerLink="/settings/choices">{{ i18n.t('choices.title') }}</a>
+          </p>
+        }
       </header>
 
       <section class="card" aria-labelledby="official-day-heading">
@@ -225,8 +236,17 @@ export class OfficialAttendance implements OnInit {
     () => new Map(this.sites().map((site) => [site.id, site.label])),
   );
 
+  /** The company's choice for agency and posted workers (ADR 0045); advice only. */
+  protected readonly agencyAttendance = signal<CompanyChoices['agencyAttendance'] | null>(null);
+
   ngOnInit(): void {
     void this.start();
+    void this.api
+      .get<CompanyChoices>('/company-choices')
+      .then((choices) => {
+        this.agencyAttendance.set(choices.agencyAttendance);
+      })
+      .catch(() => undefined);
   }
 
   private async start(): Promise<void> {

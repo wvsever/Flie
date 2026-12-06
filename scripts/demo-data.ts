@@ -1822,6 +1822,31 @@ async function projectChain(): Promise<number> {
 }
 
 /**
+ * Company choices (ADR 0045): the office asks for the service's evidence on every withholding
+ * check and keeps checks ten years, two answers that differ from the defaults, so the choices
+ * page shows who changed them and the withholding form shows its reminder. Every other choice
+ * keeps the careful reading.
+ */
+async function companyChoices(): Promise<{
+  withholdingEvidence: string;
+  withholdingYears: number;
+}> {
+  return await api<{ withholdingEvidence: string; withholdingYears: number }>(
+    'admin',
+    'PUT',
+    '/company-choices',
+    {
+      subcontractorCounting: 'every-level',
+      agencyAttendance: 'rsz-service',
+      withholdingYears: 10,
+      withholdingEvidence: 'every-check',
+      invoiceArchive: false,
+      version: 0,
+    },
+  );
+}
+
+/**
  * Counterparty withholding checks (BC3, ADR 0041), recorded by hand as if the office had read
  * them from the official service: the roofer checked this morning with no obligation reported,
  * for the flats project whose chain holds it (the purpose a consultation needs from 1 January
@@ -2777,6 +2802,7 @@ async function main(): Promise<void> {
     const scoped = await regionsAndScope();
     const chained = await projectChain();
     const withholding = await withholdingChecks();
+    const choices = await companyChoices();
     const { documents: dossierDocuments, domestic } = await dossier();
     const agency = await agencyInvoices();
     const safe = await safety();
@@ -2931,6 +2957,10 @@ async function main(): Promise<void> {
         'a declaration of works required above €30,000 and with two subcontractors',
         worksDeclarations.some((e) => e.reason === 'threshold-reached') &&
           worksDeclarations.some((e) => e.reason === 'several-subcontractors'),
+      ],
+      [
+        'a company choice away from its default: evidence asked on every withholding check',
+        choices.withholdingEvidence === 'every-check' && choices.withholdingYears === 10,
       ],
       [
         'regions and project scope, recorded and not recorded',

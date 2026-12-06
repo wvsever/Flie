@@ -22,6 +22,33 @@ Each company owns its cloud account, data, billing and recovery access, and runs
 3. The agent inventories existing resources read-only and presents proposed creates, reuses and changes. Include account, environment and region on the private plan. Estimate monthly storage growth from crew × photos per day × workdays × compressed size, plus retention, derivatives and backups. Include domain, authentication, email delivery if used, and monitoring. Explain whether each budget control alerts or blocks additional usage.
 4. The owner decides the workload, retention, backup location and the charge the company accepts. The project guarantees no €0 installation. The agent checks the provider's current billing terms, including whether a payment method is required and whether a hard spending limit exists, and reports the result. The owner approves a named environment and budget. If approval is for €0 only and an operation can create an unbounded charge, explain the exposure and resolve it before applying. On retry, match resources against the saved private inventory and verify ownership before reuse.
 
+## Provider costs the company pays
+
+Every provider cost is the company's. The figures below were read on the providers' pages on 5 December 2026; **check current prices** before relying on them.
+
+### Photo and file storage costs
+
+Photos and other files live in Cloudflare R2. R2 is added to the account as a subscription through Cloudflare's checkout, even when use stays within its free allowance of 10 GB-month; beyond the allowance it costs $0.015 per GB-month, so 100 GB above it is about $1.35 a month. Cloudflare's R2 pricing page names no spending cap, and the Workers spending limit does not cover R2 ([D-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97](decisions-details.md#d-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97)).
+
+- **Flie's storage budget is the cap.** **Settings → Photo storage** holds a storage budget, 8 GiB by default, under the free allowance. Flie refuses new uploads once stored photos reach it, and the retention period (730 days by default) deletes old photos at night ([ADR 0010](adr/0010-work-order-photos.md)). Raise the budget only together with the charge the company accepts.
+- **Set an alert.** In the Cloudflare dashboard, turn on a billing or usage notification where the account offers one, sent to the company contact. Check what Cloudflare currently offers; an alert warns, it does not stop usage.
+- **Count the copies.** Backup copies kept outside Cloudflare ([backup and restore](deployment.md#backup-and-restore)) are billed by the storage that holds them.
+- **Without R2.** Workers and D1 do not bill on the free plan; the public demo, which has no R2 bucket, runs without a payment method ([public demo installation](deployment.md#public-demo-installation)).
+
+### Email codes for customers
+
+Customers sign in with Google or Microsoft, or use a read-only link, by default. A code by email is an optional recipe the company chooses at installation; its cost is the company's ([D-7939d0ee-060e-4b35-89c6-fbf92a18659d](decisions-details.md#d-7939d0ee-060e-4b35-89c6-fbf92a18659d), [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34)).
+
+| Item | Free allowance | First paid step |
+|---|---|---|
+| Auth0 (identity provider with email codes) | 25,000 monthly active users, passwordless included, no credit card | A paid plan, $35 a month for 500 users |
+| Auth0's built-in email sender | For testing only: not for production, about 10 emails a minute | The company's own mail service; whether Auth0's free plan accepts one is not confirmed |
+| Resend (mail service) | 3,000 emails a month, 100 a day | $20 a month |
+| A domain the company controls, for sending mail | — | About €10 to €15 a year |
+
+- **Status of the recipe.** It works on the hosted demo: on 2 December 2026 the operator received an Auth0 code in a Gmail inbox, not in spam, from Auth0's built-in sender on the free plan ([evidence](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)). It is not tested with a production mail service or with other inboxes; the project runs no such test, so test it in the company's staging installation first.
+- **Turn off self sign-up at the provider** where it offers that. Flie's invitation decides who gets in, and an open sign-up form only invites abuse of the code emails.
+
 ## Operator checklist: from a fresh account to a pilot crew
 
 Work through this in order, first in staging with synthetic data, then in production with the same release. Keep each result in the private installation record. Commands come from the repository's `package.json` and Wrangler; the linked sections give the details.
@@ -32,13 +59,14 @@ Work through this in order, first in staging with synthetic data, then in produc
 4. **Deploy.** Run the manual deployment workflow for the environment, or the same steps from a private checkout: apply the D1 migrations, deploy, and check `/api/v1/health` and a JSON 404 ([CI/CD](deployment.md#cicd)). Before any later migration, record a D1 Time Travel bookmark ([migrations and rollback](deployment.md#migrations-and-rollback)).
 5. **First administrator.** Run `npm run bootstrap:admin` with the administrator's name, the installation address and the environment ([sign-in configuration](deployment.md#sign-in-configuration)). Hand the printed link to that person only; they sign in with the identity provider within 7 days. Confirm that a person without an invitation is refused, and that the command now refuses to run again.
 6. **Company settings.** In **Settings**, set the company name, default language and time zone. The time zone decides where every week and day starts, so set it before anyone records time.
-7. **Photo storage.** In **Settings → Photo storage**, set the retention period and the storage budget the company accepts ([ADR 0010](adr/0010-work-order-photos.md)). The defaults are 730 days and 8 GiB.
+7. **Photo storage.** In **Settings → Photo storage**, set the retention period and the storage budget the company accepts ([ADR 0010](adr/0010-work-order-photos.md)). The defaults are 730 days and 8 GiB; the budget is also the company's cap on R2 charges ([storage costs](#photo-and-file-storage-costs)).
 8. **Record retention.** Decide how many years the company must keep working-time records, from its own legal duty, and record the reason. Decide the same for past plans, accepted work orders and audit history. Set them in **Settings → Record retention**. Leave a period unset until that decision is made: nothing of that kind is deleted while it is unset ([ADR 0012](adr/0012-record-retention.md)).
-9. **Backups.** Start the daily D1 export and photo copy, kept outside the Cloudflare account, as the [backup and restore runbook](deployment.md#backup-and-restore) describes. Take the first backup, restore it into isolated storage, compare the tables and photo checksums, and record the time it took.
-10. **Nightly run.** The morning after deploying, check the Worker's logs for the `photo maintenance` and `retention maintenance` lines ([scheduled maintenance](deployment.md#scheduled-maintenance)). They hold counts only.
-11. **Crew data.** Add employers, workers, projects, sites and assignments, then invite each member with a link handed over in person or by message. Keep workers without a login as worker records only.
-12. **Witnessed acceptance.** Run the [acceptance the company can witness](#acceptance-the-company-can-witness) on the crew's own phones, including offline start and stop, a photo, a refused unassigned worker and a restore.
-13. **Handover.** Complete the [handover](#updates-rollback-and-handover) and give the crew the one-page guide. Read the [release notes](release-notes.md#known-limitations) with the owner and decide which limitations the pilot accepts.
+9. **Company choices.** In **Settings → Company choices**, answer the questions the law leaves open with the company's accountant, social secretariat or lawyer: who counts as "one single subcontractor", where agency and posted workers' official attendance is registered, how long withholding checks are kept, and whether Flie keeps invoice files as the company's archive ([ADR 0045](adr/0045-company-choices.md)). Each starts on the careful reading. Where the invoice files are stored is decided earlier, when the D1 database and R2 bucket are created in step 2: choose the EU jurisdiction there. The GDPR, not the VAT law, is the reason: VAT Code art. 60 allows electronic storage outside Belgium as long as the invoices can be read online from Belgium without undue delay. A jurisdiction cannot be changed after creation.
+10. **Backups.** Start the daily D1 export and photo copy, kept outside the Cloudflare account, as the [backup and restore runbook](deployment.md#backup-and-restore) describes. Take the first backup, restore it into isolated storage, compare the tables and photo checksums, and record the time it took.
+11. **Nightly run.** The morning after deploying, check the Worker's logs for the `photo maintenance` and `retention maintenance` lines ([scheduled maintenance](deployment.md#scheduled-maintenance)). They hold counts only.
+12. **Crew data.** Add employers, workers, projects, sites and assignments, then invite each member with a link handed over in person or by message. Keep workers without a login as worker records only.
+13. **Witnessed acceptance.** Run the [acceptance the company can witness](#acceptance-the-company-can-witness) on the crew's own phones, including offline start and stop, a photo, a refused unassigned worker and a restore.
+14. **Handover.** Complete the [handover](#updates-rollback-and-handover) and give the crew the one-page guide. Read the [release notes](release-notes.md#known-limitations) with the owner and decide which limitations the pilot accepts.
 
 ## Cloudflare installation sequence
 

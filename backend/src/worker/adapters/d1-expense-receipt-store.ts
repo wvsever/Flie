@@ -1,3 +1,4 @@
+import { INVOICE_ARCHIVE_YEARS } from '../../domain/company-choices';
 import type {
   ExpenseReceipt,
   ExpenseReceiptRow,
@@ -227,10 +228,17 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       this.db
         .prepare(
           `UPDATE expense_receipts SET state = ?, decision_reason = ?, decided_by = ?, decided_at = ?,
-             version = version + 1
-           WHERE id = ? AND state = 'submitted' AND version = ?`,
+             version = version + 1,
+             -- Approved while the company keeps its invoice archive in Flie (ADR 0045): kept until
+             -- 31 December of the seventh year after the year it was spent.
+             archive_until = CASE
+               WHEN ?1 = 'approved' AND object_key IS NOT NULL
+                 AND EXISTS (SELECT 1 FROM company_choices WHERE id = 1 AND invoice_archive = 1)
+               THEN printf('%04d-12-31', CAST(substr(spent_on, 1, 4) AS INTEGER) + ?7)
+               ELSE archive_until END
+           WHERE id = ?5 AND state = 'submitted' AND version = ?6`,
         )
-        .bind(state, reason, actorId, at, id, expectedVersion),
+        .bind(state, reason, actorId, at, id, expectedVersion, INVOICE_ARCHIVE_YEARS),
     ]);
     return (updated?.meta.changes ?? 0) === 1;
   }
@@ -334,13 +342,15 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
       .run();
   }
 
-  async expired(before: string, limit: number): Promise<ExpenseReceipt[]> {
+  async expired(before: string, today: string, limit: number): Promise<ExpenseReceipt[]> {
     const rows = await this.db
       .prepare(
         `SELECT * FROM expense_receipts WHERE state IN ('approved', 'rejected') AND decided_at < ?
+           -- The company's invoice archive keeps it until its last day (ADR 0045).
+           AND (archive_until IS NULL OR archive_until < ?)
          ORDER BY decided_at LIMIT ?`,
       )
-      .bind(before, limit)
+      .bind(before, today, limit)
       .all<Row>();
     return rows.results.map(toReceipt);
   }

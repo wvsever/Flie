@@ -539,10 +539,33 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await expect(page.getByLabel('Project (optioneel)').locator('option:checked')).toContainText(
     'Nieuwbouw appartementen',
   );
+  // The company asks for evidence on every check (ADR 0045): a reminder, never a block.
+  await expect(
+    page.getByText('Uw bedrijf vraagt bij elke controle het bewijs van de dienst.'),
+  ).toBeVisible();
+  await expect(page.getByText('Uw bedrijf bewaart controles 10 jaar')).toBeVisible();
 
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');
   await tom.goto('/withholding-checks');
   await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
   await tom.close();
+});
+
+test('Kevin Vermeulen finds the company choices under Settings, one changed from its default', async ({
+  page,
+}) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Keuzes van het bedrijf' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Keuzes van het bedrijf' }),
+  ).toBeVisible();
+  const withholding = page.getByRole('region', { name: /Controles inhoudingsplicht/ });
+  await expect(withholding.getByRole('radio', { name: /Bij elke controle vragen/ })).toBeChecked();
+  await expect(withholding.getByLabel('Elke controle bewaren (jaar)')).toHaveValue('10');
+  await expect(withholding).toContainText(/Laatst gewijzigd .* door Kevin Vermeulen/);
+  const counting = page.getByRole('region', { name: /één enkel onderaannemer/ });
+  await expect(counting.getByRole('radio', { name: /op elk niveau/ })).toBeChecked();
+  await expect(counting).toContainText('Nog niet gewijzigd');
 });

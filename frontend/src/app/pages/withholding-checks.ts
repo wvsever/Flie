@@ -7,7 +7,9 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
+import type { CompanyChoices } from './company-choices';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
@@ -51,6 +53,7 @@ const STATUS: Readonly<Record<Freshness, string>> = {
  */
 @Component({
   selector: 'flie-withholding-checks',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -296,6 +299,11 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               i18n.t('withholding.evidenceHint')
             }}</span>
           </div>
+          @if (choices()?.withholdingEvidence === 'every-check' && evidence().trim() === '') {
+            <p class="small notice" role="note" data-evidence-reminder>
+              {{ i18n.t('withholding.evidenceReminder') }}
+            </p>
+          }
           @if (advice()) {
             <p class="small notice" role="note" data-project-advice>
               {{ i18n.t('withholding.projectAdvice') }}
@@ -340,6 +348,13 @@ const STATUS: Readonly<Record<Freshness, string>> = {
               i18n.t('withholding.staleHint')
             }}</span>
           </div>
+          @if (choices(); as choices) {
+            <p class="muted small" data-kept-years>
+              <a routerLink="/settings/choices">{{
+                i18n.t('withholding.keptYears', { years: choices.withholdingYears })
+              }}</a>
+            </p>
+          }
           <button
             type="submit"
             class="btn btn-primary"
@@ -373,6 +388,8 @@ export class WithholdingChecks implements OnInit {
   readonly project = input<string | undefined>(undefined);
 
   protected readonly listing = signal<WithholdingListing | null>(null);
+  /** The company's choices (ADR 0045): the evidence reminder and how long checks are kept. */
+  protected readonly choices = signal<CompanyChoices | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
@@ -429,6 +446,13 @@ export class WithholdingChecks implements OnInit {
     const name = (this.name() ?? '').trim().slice(0, 120);
     if (name !== '') this.counterpartyName.set(name);
     void this.load();
+    // Advice only: without it the page works as before.
+    void this.api
+      .get<CompanyChoices>('/company-choices')
+      .then((choices) => {
+        this.choices.set(choices);
+      })
+      .catch(() => undefined);
   }
 
   private async load(): Promise<void> {
