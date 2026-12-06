@@ -45,6 +45,11 @@ const KNOWN_ERRORS = new Set([
       gap: 0.75rem;
     }
 
+    /* The hint belongs to the Microsoft button above it, so it sits close under it. */
+    .sign-in-hint {
+      margin: -0.5rem 0 0;
+    }
+
     /* Branded sign-in buttons, in the colours Google's and Microsoft's guidelines give. */
     .btn-brand {
       display: flex;
@@ -226,6 +231,7 @@ const KNOWN_ERRORS = new Set([
                         class="btn-brand btn-brand-microsoft"
                         (click)="signInWithProvider(provider)"
                         [disabled]="busy()"
+                        [attr.aria-describedby]="microsoftHint() ? 'microsoft-hint' : null"
                       >
                         <svg viewBox="0 0 21 21" width="21" height="21" aria-hidden="true">
                           <rect x="1" y="1" width="9" height="9" fill="#F25022" />
@@ -235,6 +241,10 @@ const KNOWN_ERRORS = new Set([
                         </svg>
                         <span>{{ i18n.t('signIn.with', { name: 'Microsoft' }) }}</span>
                       </button>
+                      @if (microsoftHint(); as hint) {
+                        <!-- A work or school account may be refused by its organisation (decision D-Q). -->
+                        <p id="microsoft-hint" class="muted small sign-in-hint">{{ hint }}</p>
+                      }
                     }
                     @default {
                       @if (provider.kind === 'email-code') {
@@ -358,6 +368,16 @@ export class SignIn implements OnInit {
   protected readonly firstEmailCode = computed(() =>
     this.providers().findIndex((provider) => provider.kind === 'email-code'),
   );
+  /**
+   * Next to Microsoft, when Google or a code by email is offered too: a work or school
+   * account may need its organisation's approval. The text is a page message, so it
+   * appears once those messages have loaded and never shows as a bare key.
+   */
+  protected readonly microsoftHint = computed(() => {
+    if (!offersMicrosoftAlternative(this.providers())) return null;
+    const text = this.i18n.t(MICROSOFT_HINT);
+    return text === MICROSOFT_HINT ? null : text;
+  });
   /** The one-click public demo: synthetic members without an identity provider. */
   protected readonly oneClick = computed(() => this.methods()?.demoSignIn === 'one-click');
   /** The authenticated shared demo: provider sign-in first, then a persona. */
@@ -411,6 +431,7 @@ export class SignIn implements OnInit {
     try {
       const methods = await this.signInMethods.load();
       this.methods.set(methods);
+      if (offersMicrosoftAlternative(methods.providers)) void this.i18n.loadPages();
       if (methods.development || methods.demoSignIn === 'one-click') {
         const { members } = await this.api.get<{ members: DevMember[] }>('/dev/members');
         this.devMembers.set(members);
@@ -465,4 +486,14 @@ export class SignIn implements OnInit {
     const key = error instanceof ApiError ? error.messageKey() : 'error.generic';
     this.notice.set({ text: this.i18n.t(key), error: true });
   }
+}
+
+const MICROSOFT_HINT = 'signIn.microsoftHint' satisfies MessageKey;
+
+/** Microsoft is offered next to Google or a code by email, which the hint names as the way out. */
+function offersMicrosoftAlternative(providers: readonly SignInProvider[]): boolean {
+  return (
+    providers.some((provider) => provider.brand === 'microsoft') &&
+    providers.some((provider) => provider.brand === 'google' || provider.kind === 'email-code')
+  );
 }

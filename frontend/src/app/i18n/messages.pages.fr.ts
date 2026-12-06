@@ -2483,4 +2483,6 @@ export const pagesFr: PageMessages = {
   'dossier.startsOn': 'commence le {date}',
   'dossier.withholdingLatest': 'Contrôle de retenue : {outcome}, {date}.',
   'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
+  'signIn.microsoftHint':
+    "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
 };
