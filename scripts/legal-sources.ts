@@ -2918,6 +2918,111 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef',
   },
+  {
+    id: 'pc124-cao-2014-06-12-worker-categories',
+    title: 'PC 124 collective agreement of 12 June 2014 on worker categories',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008253.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae',
+  },
+  {
+    id: 'pc124-cao-2019-09-30-worker-categories-amendment',
+    title:
+      'PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013517.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '16b5d592e546c625a97f6f203dad92075b81c9bdb8a3ac910d0a79387fef1951',
+  },
+  {
+    id: 'pc124-cao-2014-06-12-travel-costs',
+    title: 'PC 124 collective agreement of 12 June 2014 on the contribution to travel costs',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008254.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'bff929dd2ea594ebdf6264f221c665565f08b92f57b5ad31f9978f9fa74f2a68',
+  },
+  {
+    id: 'pc124-cao-2014-06-12-working-time-organisation',
+    title:
+      'PC 124 collective agreement of 12 June 2014 modernising labour law and amending agreements on working-time organisation',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008251.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'd41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-working-time-organisation',
+    title:
+      'PC 124 collective agreement of 26 June 2023 amending agreements on working-time organisation',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011889.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6',
+  },
+  {
+    id: 'pc124-cao-2019-09-30-overtime',
+    title:
+      'PC 124 collective agreement of 30 September 2019 executing Labour Act art. 26bis (overtime) for certain companies',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-013516.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '45038105b6210464ea1d384ee1b49318ddf8306831196d7cf0e960d4ea744a37',
+  },
+  {
+    id: 'walloon-planning-code-codt-2016-fr',
+    title: 'Walloon Code of Territorial Development (CoDT), decree part, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decret/2016/07/20/2016A05561/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4',
+  },
+  {
+    id: 'walloon-planning-code-codt-regulatory-part-fr',
+    title:
+      'Walloon Code of Territorial Development (CoDT), regulatory part of 22 December 2016, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decret/2016/12/22/2017A70033/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179',
+  },
+  {
+    id: 'brussels-cobat-194-2-notice-decree-2011-09-08',
+    title:
+      'Brussels government decree of 8 September 2011 on the display and the warning required for authorised planning works (COBAT art. 194/2), French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2011/09/08/2011031454/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801',
+  },
+  {
+    id: 'brussels-road-works-implementing-decree-2019-04-04',
+    title:
+      'Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road, French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2019/04/04/2019011867/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70',
+  },
+  {
+    id: 'limosa-client-report-before-you-start',
+    title:
+      'Social security portal, duty to report (meldingsplicht): before you start, data asked (not law)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/beginnen.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '18c14930c48ec0a2f52b1a231122dab14a55cc1bb4323e3778487326fe0ba33c',
+  },
+  {
+    id: 'limosa-client-report-if-not-reported',
+    title:
+      'Social security portal, duty to report (meldingsplicht): if you do not report (not law)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/geen_melding.htm',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'cd03d486bf033d0cbb660c0b91fa518318234b4a4e06e4388ac556b1b0620d07',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
