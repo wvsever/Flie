@@ -2606,4 +2606,6 @@ export const pagesFr: PageMessages = {
     'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
   'withholding.keptYears':
     'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise).',
+  'signIn.microsoftHint':
+    "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
 };

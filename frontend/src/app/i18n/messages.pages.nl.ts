@@ -2567,4 +2567,6 @@ export const pagesNl: PageMessages = {
   'withholding.evidenceReminder':
     'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
   'withholding.keptYears': 'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf).',
+  'signIn.microsoftHint':
+    'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
 };

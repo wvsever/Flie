@@ -50,26 +50,26 @@ The updates to ADRs 0030, 0031, 0032 and 0036 from the same reading are research
 
 ## 3. Decisions from the open questions analysis
 
-Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner). D-B is accepted as [ADR 0043](adr/0043-catena-adapter.md).
+Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner). D-B is accepted as [ADR 0043](adr/0043-catena-adapter.md). For the reading of the saved law texts behind items 52 to 62, see the [analysis of 6 December 2026](open-questions-analysis-2026-12-06.md).
 
 - [x] **49.** D-P: declined on 5 December 2026; the BC tickets are built to their full depth ([D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246)). This changes how items 54 and 55 read: D-A and D-C (providers off, official route until a simulation run) were written under D-P and can now be decided on their own merits.
 - [x] **50.** D-H: declined on 5 December 2026; Flie may suggest withholding amounts, never pay or file them ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
 - [x] **51.** D-I: declined on 5 December 2026; Flie may suggest pay amounts, never pay or file them ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
 - [x] **52.** D-F: moved to the company's administrator on 6 December 2026, default = careful reading (count subcontractors at every level); version 3 of the declaration of works follows the choice ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
-- [ ] **53.** D-E: The Welfare Act's "other works" (art. 6ter) are the notices in other safety decrees. *Before the declaration-of-works rule is released.*
-- [ ] **54.** D-A: Official attendance providers are off in the 2027 release, with RSZ's free services linked; drop the CIAW items made moot by ADR 0020.
+- [x] **53.** D-E: accepted on 6 December 2026 with the refinements of the law reading: the "other works" are the prior notices of other safety rules; asbestos and biological agents confirmed, the memorandum's cases are examples ([D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed)).
+- [x] **54.** D-A: accepted on 6 December 2026 with the refinement of the law reading: providers off, RSZ's free services linked, CIAW items dropped; 1 January 2027 is the legal start and 1 April 2027 only RSZ's service date ([D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc](decisions-details.md#d-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc)).
 - [x] **55.** D-C: moved to the company's administrator on 6 December 2026, default = careful reading (RSZ's own service, outside Flie, until a simulation run); shown as advice ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
-- [ ] **56.** D-D: The cleaning registration keeps 1 September 2024, after the owner saves the royal decree of 15 May 2024.
+- [x] **56.** D-D: accepted on 6 December 2026: the chapter in force on 1 January 2024, the registration from 1 September 2024 ([D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2](decisions-details.md#d-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2)).
 - [ ] **57.** D-G: No regional rule; records only, as D-659ee5a9 says.
 - [x] **58.** D-J: moved to the company's administrator on 6 December 2026, default = careful reading (7 years, evidence optional, a reminder when the company asks for it) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [x] **59.** D-K: moved to the company's administrator on 6 December 2026, default = careful reading (the built 7 years under Settings, Record retention, shown on Company choices) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [x] **60.** D-L: moved to the company's administrator on 6 December 2026, default off (Flie holds working copies); switched on, Flie keeps the invoice files it stores for the seven years of VAT Code art. 60. The install guide recommends the EU jurisdiction at creation because of the GDPR ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [x] **61.** D-M: moved to the company's administrator on 6 December 2026, default = careful reading (left out; the existing Settings, Payroll file, shown on Company choices) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
-- [ ] **62.** D-N: Cite building-contract law by the contract's date (new Book 7 from 1 September 2027), after saving the Law of 22 July 2026.
+- [x] **62.** D-N: accepted on 6 December 2026 with the refinements of the law reading: cite by the date the contract was concluded, Book 7 from 1 September 2027 ([D-3d147970-9957-4d08-84c1-506cae6512f2](decisions-details.md#d-3d147970-9957-4d08-84c1-506cae6512f2)).
 - [ ] **63.** D-O: Before launch, a shared phone works only through the foreman's entry; badges wait for a company's request.
-- [ ] **64.** D-Q: Close the demo sign-in question, stating the Microsoft work-account limit.
-- [ ] **65.** D-R: Email codes for customers: record the cost, defer the staging run.
-- [ ] **66.** D-S: Add the paid R2 subscription and its cap to the deployment guide and the root README. *Before the first company installs.*
+- [x] **64.** D-Q: accepted on 6 December 2026; the sign-in page says a work or school Microsoft account may need the organisation's approval, and the demo question closes once its evidence is recorded ([D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac)).
+- [x] **65.** D-R: decided on 6 December 2026: email codes are an optional recipe whose cost is the company's; no project staging run ([D-7939d0ee-060e-4b35-89c6-fbf92a18659d](decisions-details.md#d-7939d0ee-060e-4b35-89c6-fbf92a18659d)).
+- [x] **66.** D-S: decided on 6 December 2026: the R2 subscription and its cap go in the deployment guide; the README only names Cloudflare and other cloud providers ([D-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97](decisions-details.md#d-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97)).
 
 ## 4. Older designs still marked proposed
 

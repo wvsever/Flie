@@ -2531,4 +2531,6 @@ export const pagesEn = {
   'withholding.evidenceReminder':
     'Your company asks for the service’s evidence on every check. You can still save without it.',
   'withholding.keptYears': 'Your company keeps checks {years} years (Company choices).',
+  'signIn.microsoftHint':
+    "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
 } as const;
