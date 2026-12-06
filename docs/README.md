@@ -16,6 +16,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
+| Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
