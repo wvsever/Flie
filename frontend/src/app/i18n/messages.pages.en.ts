@@ -57,6 +57,8 @@ export const pagesEn = {
   'declarations.reason.start-date-unknown':
     'the CIaO start date for construction is not configured',
   'declarations.reason.concrete-before-ciao-start': 'ready-mixed concrete before the CIaO start',
+  'declarations.reason.cleaning-before-decree':
+    'cleaning before its royal decree applied (1 September 2024)',
   'declarations.mockEnabled':
     'The test provider is on in this local installation: nothing is sent to the government.',
   'declarations.notEnabled':
@@ -313,14 +315,14 @@ export const pagesEn = {
   'catchUp.overdue': 'Overdue',
   'catchUp.granted': 'Given on {date}',
   'catchUp.source':
-    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213.',
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first.',
   'timesheets.yearlyLink': 'Yearly hours (construction): Saturday hours and hours above the limits',
   'arrangements.yearlyLink':
     'Yearly hours (construction): the counts of royal decree no. 213 for this year',
   'yearly.back': 'Hours',
   'yearly.title': 'Yearly hours (construction)',
   'yearly.intro':
-    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Nothing is paid, refused or filed.',
+    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Whether Saturday hours count toward the first 130 hours is not settled by the texts read; Flie counts them. Nothing is paid, refused or filed.',
   'yearly.year': 'Year',
   'yearly.loading': 'Reading the recorded time of the year…',
   'yearly.summary':
@@ -365,7 +367,7 @@ export const pagesEn = {
   'workingTime.next.holiday':
     'Work on a public holiday is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10); if it was, catch-up rest is due within six weeks, by {date} (art. 11).',
   'workingTime.next.night':
-    'Hours between 20:00 and 06:00 are night work (art. 35). They and the timetable must be set through the work-rules procedure (art. 36); a regime with night work needs a collective agreement or that procedure (art. 38). Young workers may not work at night (art. 34bis).',
+    'Hours between 20:00 and 06:00 are night work (art. 35). They and the timetable must be set through the work-rules procedure (art. 36); a regime with night work needs a collective agreement or that procedure (art. 38). Young workers may not work at night, apart from the exceptions of art. 34bis. In the distribution sector and related sectors named in art. 35 § 5, night work runs from 23:00 to 06:00 (art. 35 § 2).',
   'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
   'workingTime.arrangementsLink': 'Working-time arrangements',
   'workingTime.dayNine':
@@ -377,7 +379,7 @@ export const pagesEn = {
   'workingTime.next.companyWeek':
     "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
   'workingTime.next.saturday':
-    "In construction (PC 124), Saturday work is possible only in the three cases of royal decree no. 213, art. 7 § 2. It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
+    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
   'workingTime.next.saturdayAgreement':
     "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count. It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.back': 'Settings',
@@ -589,8 +591,10 @@ export const pagesEn = {
   'compliance.reason.below-threshold':
     'The recorded total of the works on the site is below the threshold. Check it is the whole site’s amount, not only your contract.',
   'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
-  'compliance.reason.before-ciao-start': 'Before the configured CIaO start date.',
-  'compliance.reason.from-ciao-start': 'From the configured CIaO start date, CIaO applies instead.',
+  'compliance.reason.before-ciao-start':
+    'Before 1 January 2027: until then the law registers presence each day, not each arrival and departure (royal decree of 16 September 2026, art. 8).',
+  'compliance.reason.from-ciao-start':
+    'From 1 January 2027 the law registers each arrival and departure instead (Programme Act of 30 May 2026, arts. 124 to 127; royal decree of 16 September 2026, art. 8).',
   'compliance.reason.not-in-force': 'This rule is no longer in force on this day.',
   'compliance.reason.other-region': 'This rule belongs to another region.',
   'compliance.reason.no-duty-for-party':
@@ -598,7 +602,7 @@ export const pagesEn = {
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
-    'The works need a prior notice under the Welfare Act. Flie then treats the exemption below the thresholds as not applying (art. 30bis, § 9); the texts read do not settle this.',
+    'Below the thresholds, the works need a prior notice under the Welfare Act. Art. 30bis, § 9, of the Act of 27 June 1969 removes the exemption only for the “other works” of § 1, 1°, b); whether construction works with a prior notice lose it is not settled by the saved texts. Ask your adviser or RSZ.',
   'compliance.reason.engaged-subcontractor':
     'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
   'compliance.reason.no-subcontractor':
@@ -624,8 +628,10 @@ export const pagesEn = {
     'The date CIaO starts for construction is not set in this installation, so Flie cannot tell whether CIAW or CIaO applies.',
   'compliance.reason.concrete-before-ciao-start':
     'Whether CIAW covers this concrete delivery before the CIaO start is not settled.',
+  'compliance.reason.cleaning-before-decree':
+    'The cleaning chapter of the Programme Act of 26 December 2022 applied from 1 January 2024 (art. 48), but the royal decree that says how to register applied only from 1 September 2024 (art. 13). What applied in between is not settled by the saved texts.',
   'compliance.reason.ciao-in-law-before-configured-start':
-    'In law, each arrival and departure is registered from 1 January 2027 (Welfare Act art. 31sexies § 1; royal decree of 16 September 2026, art. 8). Your installation starts CIaO later; how to register until then is not settled by the saved texts — ask RSZ.',
+    'In law, each arrival and departure is registered from 1 January 2027 (Welfare Act arts. 31ter, § 2, and 31sexies, § 1, as amended by the Programme Act of 30 May 2026; royal decree of 16 September 2026, art. 8). Your installation starts CIaO later; how to register until then is not settled by the saved texts — ask RSZ.',
   'compliance.reason.region-unknown':
     'The site has no region recorded, and these rules depend on the region.',
   'compliance.reason.rule-not-validated':
@@ -934,10 +940,10 @@ export const pagesEn = {
   'calendar.restDays.agreement.offer':
     "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
-    'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice date of the agreement of 2 July 2026 is not recorded, and no royal decree making it generally binding is saved.',
+    'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice of the agreement of 2 July 2026 appeared in the Gazette of 17 August 2026, so it binds them from 1 September 2026; no royal decree making it generally binding is saved.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; binds 15 days after its Gazette notice, date not recorded',
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; Gazette notice of 17 August 2026, binding 15 days later',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
@@ -2145,12 +2151,10 @@ export const pagesEn = {
   'safety.refresher.source':
     'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the agreement takes effect on 1 April 2026 (art. 5) and the decree states no date of its own; AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
-  'safety.refresher.beforeDuty':
-    'PC 124 refresher: ten years since the training passed before the duty started on 1 April 2026; the agreement does not say when it is due. Ask Constructiv.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
   'safety.refresher.unknown-entry':
-    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector (by 31 December 2035 at the latest if before 1 April 2026, otherwise ten years after entry).',
   'safety.refresher.not-known': 'PC 124 refresher: not known to apply.',
   'safety.sectorEntry': 'Entered the construction sector on (optional)',
   'safety.pc124': 'PC 124 blue-collar worker',

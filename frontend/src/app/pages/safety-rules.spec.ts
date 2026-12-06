@@ -312,7 +312,7 @@ describe('exemptions from basic safety training', () => {
 
 describe('the PC 124 refresher', () => {
   const pc124 = { pc124BlueCollar: true, sectorEntryOn: null };
-  const trained = record({ kind: 'basic-safety', obtainedOn: '2020-03-02' });
+  const trained = record({ kind: 'basic-safety', obtainedOn: '2023-03-02' });
   const exempt = record({
     kind: 'basic-safety',
     obtainedOn: '2026-01-05',
@@ -332,21 +332,27 @@ describe('the PC 124 refresher', () => {
   it('is due ten years after the latest training, within 30 days, then since that day', () => {
     expect(pc124Refresher([trained], pc124, '2026-12-08')).toEqual({
       state: 'later',
-      on: '2030-03-02',
+      on: '2033-03-02',
     });
-    expect(pc124Refresher([trained], pc124, '2030-02-01')).toEqual({
+    expect(pc124Refresher([trained], pc124, '2033-02-01')).toEqual({
       state: 'soon',
-      on: '2030-03-02',
+      on: '2033-03-02',
     });
-    expect(pc124Refresher([trained], pc124, '2030-03-03')).toEqual({
+    expect(pc124Refresher([trained], pc124, '2033-03-03')).toEqual({
       state: 'past',
-      on: '2030-03-02',
+      on: '2033-03-02',
     });
     // A later refresher is a new record, counted from its own day.
-    const refreshed = record({ kind: 'basic-safety', obtainedOn: '2030-02-20' });
-    expect(pc124Refresher([trained, refreshed], pc124, '2030-03-03')).toEqual({
+    const refreshed = record({ kind: 'basic-safety', obtainedOn: '2033-02-20' });
+    expect(pc124Refresher([trained, refreshed], pc124, '2033-03-03')).toEqual({
       state: 'later',
-      on: '2040-02-20',
+      on: '2043-02-20',
+    });
+    // Chapter II training exists from 1 April 2022 (agreement of 12 May 2022, art. 12).
+    const first = record({ kind: 'basic-safety', obtainedOn: '2022-04-01' });
+    expect(pc124Refresher([first], pc124, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2032-04-01',
     });
   });
 
@@ -360,11 +366,29 @@ describe('the PC 124 refresher', () => {
     ).toEqual({ state: 'later', on: '2036-04-01' });
   });
 
-  it('gives no due date when the ten years ran out before the duty started on 1 April 2026', () => {
+  it('reads a training before 1 April 2022 as met through art. 6, so § 3 sets the first date', () => {
+    // Trained in 2014: not overdue now; by 31 December 2035 for an entry before 1 April 2026.
     const old = record({ kind: 'basic-safety', obtainedOn: '2014-05-02' });
-    expect(pc124Refresher([old], pc124, '2026-12-08')).toEqual({
-      state: 'before-duty',
-      on: '2024-05-02',
+    expect(pc124Refresher([old], pc124, '2026-12-08')).toEqual({ state: 'unknown-entry' });
+    expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2014-04-01' }, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2035-12-31',
+    });
+    expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2026-03-31' }, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2035-12-31',
+    });
+    expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2026-04-01' }, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2036-04-01',
+    });
+    const lastDayBefore = record({ kind: 'basic-safety', obtainedOn: '2022-03-31' });
+    expect(
+      pc124Refresher([lastDayBefore], { ...pc124, sectorEntryOn: '2010-01-01' }, '2026-12-08'),
+    ).toEqual({ state: 'later', on: '2035-12-31' });
+    expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2010-01-01' }, '2036-01-01')).toEqual({
+      state: 'past',
+      on: '2035-12-31',
     });
   });
 

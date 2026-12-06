@@ -104,7 +104,8 @@ describe('compliance overview', () => {
     expect(body.rules.find((r) => r.obligation === 'declaration-of-works')?.validated).toBe(false);
   });
 
-  it('stays unknown without a configured CIaO start, never a guess', async () => {
+  it('follows the law’s 1 January 2027 without a configured CIaO start', async () => {
+    // Royal decree of 16 September 2026, art. 8 (rule check, 6 December 2026).
     await call(`/api/v1/worksites/${HARBOUR}/declarations`, {
       method: 'POST',
       cookie: admin,
@@ -112,9 +113,12 @@ describe('compliance overview', () => {
     });
     const body = await json<Overview>(await overview(admin, '?date=2026-12-01', {}));
     expect(find(body, HARBOUR, 'attendance-ciaw')).toMatchObject({
-      state: 'unknown',
-      reason: 'start-date-unknown',
-      nextAction: 'configure-ciao-start',
+      state: 'required',
+      nextAction: 'register-ciaw-before-work',
+    });
+    expect(find(body, HARBOUR, 'attendance-ciao-construction')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'before-ciao-start',
     });
   });
 

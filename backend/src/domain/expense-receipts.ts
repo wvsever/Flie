@@ -40,9 +40,16 @@ export const OPEN_RECEIPTS_PER_PERSON = 50;
 /**
  * How long a decided receipt and its photo are kept (ADR 0037 amendment of 5 December 2026): whole
  * years, counted to the end of a year from the year of the decision, as for time records (ADR 0012).
- * Seven by default: VAT Code art. 60, Economic Law Code art. III.86 and Income Tax Code art. 315
- * keep such documents seven years. Whether a receipt photo is such a document is for the company's
- * accountant; an administrator may save any period in the range, and nothing blocks.
+ * Seven by default: VAT Code art. 60 §§ 3 and 4 (`vat-code-art-60`; seven years from 1 January
+ * after the document's date, "tien" back to "zeven" by the Act of 18 December 2025, art. 97, for
+ * tax due from 1 January 2023, art. 101), Economic Law Code art. III.86, fourth paragraph (seven
+ * years), and Income Tax Code art. 315, third paragraph (until the end of the seventh year or
+ * financial year after the taxable period; Act of 18 December 2025, art. 91). Counting from the
+ * decision's year never ends before the VAT period of a receipt paid that year or the year before
+ * (rule check, 6 December 2026). A financial year that is not the calendar year, or a building
+ * under royal decree no. 3, art. 11 § 4 (15 or 25 years), needs more; the settings page says so.
+ * Whether a receipt photo is such a document is for the company's accountant; an administrator
+ * may save any period in the range, and nothing blocks.
  */
 export const RECEIPT_YEARS_DEFAULT = 7;
 export const RECEIPT_YEARS_RANGE = [1, 30] as const;

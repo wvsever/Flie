@@ -16,7 +16,7 @@ export interface TimeEntry {
 }
 
 const HOUR = 3_600_000;
-/** Art. 19: normal limits. */
+/** Art. 19 (`labour-act-1971`, text updated to 1 June 2026): normal limits. */
 export const NORMAL_DAY_MS = 8 * HOUR;
 export const NORMAL_WEEK_MS = 40 * HOUR;
 /** Art. 27, § 1: the ceilings, outside accidents and urgent work. */
@@ -179,7 +179,11 @@ export function shiftsOf(entries: readonly TimeEntry[], timeZone: string): Shift
 const worked = (shift: Shift): number =>
   shift.stretches.reduce((sum, [from, to]) => sum + (to - from), 0);
 
-/** Whether a stretch has any minute between 20:00 and 06:00 local time (art. 35). */
+/**
+ * Whether a stretch has any minute between 20:00 and 06:00 local time: night work as art. 35, § 1,
+ * defines it since 1 June 2026 (Act of 18 May 2026, art. 12, `labour-act-2026-05-18`). The
+ * distribution sector's 23:00 to 06:00 (§ 2) is not applied: Flie does not record the sector.
+ */
 function touchesNight(from: number, to: number, timeZone: string): boolean {
   for (let at = from; at < to; at += 60_000) {
     const { minute } = localMoment(at, timeZone);
@@ -236,8 +240,10 @@ function limitNotes(
 }
 
 /**
- * Saturday work. Nothing in the Labour Act forbids it, but in construction (PC 124) Saturday
- * hours need a written, voluntary agreement (royal decree no. 213, art. 7, § 2).
+ * Saturday work. Nothing in the Labour Act forbids it, but construction works may not be carried
+ * out on Saturday (Act of 6 April 1960, art. 4, 2°) unless a derogation applies (art. 5). Royal
+ * decree no. 213, art. 7, § 2, is one: three cases, the union delegation's agreement or an
+ * accession protocol, and the worker's written, voluntary agreement, at most 96 hours a year.
  */
 function saturdayNote(
   days: readonly (readonly [string, number])[],
@@ -258,7 +264,11 @@ function saturdayNote(
   ];
 }
 
-/** Sunday work (arts. 11 and 16) and work on a public holiday (Public Holidays Act, art. 11). */
+/**
+ * Sunday work (arts. 11 and 16) and work on a public holiday (Public Holidays Act, art. 11). A
+ * session counts on the date it started, as the weekly review counts it, so the Sunday hours of a
+ * session begun on Saturday evening are not seen here: a known simplification, not the Act's rule.
+ */
 function dayNotes(
   days: readonly (readonly [string, number])[],
   sunday: string,
@@ -471,7 +481,11 @@ export function catchUpLedger(input: {
     );
 }
 
-/** Royal decree no. 213, art. 7: yearly limits for construction (PC 124). */
+/**
+ * Royal decree no. 213, art. 7 (`royal-decree-213-1983`, text updated to 10 January 2022): yearly
+ * limits for construction (PC 124). § 1: 180 hours, at most 1h30 a day, the first 130 with the
+ * union delegation's prior agreement; § 2: 96 Saturday hours, deducted from the 180.
+ */
 export const EXTRA_YEAR_MS = 180 * HOUR;
 export const SATURDAY_YEAR_MS = 96 * HOUR;
 export const UNION_AGREEMENT_MS = 130 * HOUR;

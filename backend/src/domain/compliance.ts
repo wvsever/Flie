@@ -12,6 +12,7 @@ import type { SubcontractorCounting } from './company-choices';
 import type { LocalDate } from './dates';
 import type { ContractRole } from './sites';
 import {
+  CIAO_CLEANING_SINCE,
   resolveProvider,
   type OfficialActivity,
   type OfficialProviderId,
@@ -55,6 +56,7 @@ export type ComplianceReason =
   // required
   | 'threshold-reached'
   | 'several-subcontractors'
+  // unknown since the rule check of 6 December 2026 (required before it)
   | 'prior-notice-works'
   | 'engaged-subcontractor'
   | 'subcontractors-every-level'
@@ -75,6 +77,7 @@ export type ComplianceReason =
   | 'declaration-unknown'
   | 'start-date-unknown'
   | 'concrete-before-ciao-start'
+  | 'cleaning-before-decree'
   | 'ciao-in-law-before-configured-start'
   | 'region-unknown'
   | 'rule-not-validated'
@@ -221,18 +224,26 @@ const DECLARATION_REGISTER = 'REG-8bdcdf61-234c-4ec6-9741-8523cefe7819';
 /** The day the attendance rules were last checked against their sources (docs/belgium.md). */
 const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
 /**
- * Arrival and departure are registered in law from this day (Programme Act of 30 May 2026, art.
- * 127, in force by the royal decree of 16 September 2026, art. 8). An installation may start CIaO
- * later; until it does, which registration applies is not settled (Fable review, 6 December 2026).
+ * Arrival and departure are registered in law from this day: the Programme Act of 30 May 2026,
+ * arts. 124 to 127, amends Welfare Act arts. 31ter, § 2, 6°, and 31sexies, § 1, and its title 6,
+ * chapter 1, is in force on 1 January 2027 by the royal decree of 16 September 2026, art. 8, which
+ * also ends registration in advance (arts. 2, 5 and 6). The obligations follow this date, not the
+ * installation's configured CIaO start, which only says which service Flie sends to (rule check,
+ * 6 December 2026). An installation that starts CIaO later leaves the days between unknown: how
+ * RSZ takes registrations then is not settled (Fable review, 6 December 2026).
  */
-const CIAO_IN_LAW_FROM: LocalDate = '2027-01-01';
-/** CIaO has applied to covered cleaning since this day (docs/belgium.md). */
-const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
+export const CIAO_IN_LAW_FROM: LocalDate = '2027-01-01';
+/** The cleaning rule decides from the day its royal decree entered into force (art. 13). */
+const CIAO_CLEANING_FROM: LocalDate = CIAO_CLEANING_SINCE;
 /** The day version 2 of the declaration of works shipped (ADR 0042); it does not reach back. */
 const DECLARATION_V2_FROM: LocalDate = '2026-12-03';
 /** The day version 3, which follows the company's counting choice, shipped (ADR 0045). */
 const DECLARATION_V3_FROM: LocalDate = '2026-12-06';
-/** Art. 31 of the royal decree of 27 December 2007: "lager dan" these amounts is exempt. */
+/**
+ * Art. 31 of the royal decree of 27 December 2007, as amended by the royal decree of 21 December
+ * 2013, art. 3, from 1 January 2014: "lager is dan" these amounts is exempt, so the amount itself
+ * is not.
+ */
 const DECLARATION_WITHOUT_SUBCONTRACTOR_EUR = 30_000;
 const DECLARATION_ONE_SUBCONTRACTOR_EUR = 5_000;
 
@@ -243,7 +254,8 @@ const required: Decision = { state: 'required', reason: 'threshold-reached' };
 /**
  * Projects the attendance resolver onto one provider's obligation: required where it picks that
  * provider and registration model, not applicable where it picks another or none, unknown where
- * it asks for review.
+ * it asks for review. The resolver is asked with the law's start for construction, 1 January 2027,
+ * so the duty does not wait for, or run ahead of, the date an installation configured.
  */
 function attendance(
   activities: readonly OfficialActivity[],
@@ -252,18 +264,19 @@ function attendance(
   return (facts) => {
     if (facts.activity === null) return unknown('activity-unknown');
     if (!activities.includes(facts.activity)) return notApplicable('activity-not-covered');
-    const decision = resolveProvider(facts);
+    const decision = resolveProvider({ ...facts, ciaoStartDate: CIAO_IN_LAW_FROM });
     switch (decision.kind) {
       case 'review':
         return unknown(decision.reason);
       case 'none':
         return notApplicable(decision.reason);
       case 'provider':
-        // Daily presence picked only because the configured CIaO start is later than the law's.
+        // The law registers arrival and departure, but this installation starts CIaO later.
         if (
-          decision.provider === 'ciaw' &&
+          decision.provider === 'ciao' &&
           facts.activity !== 'cleaning' &&
-          facts.date >= CIAO_IN_LAW_FROM
+          facts.ciaoStartDate !== null &&
+          facts.date < facts.ciaoStartDate
         )
           return unknown('ciao-in-law-before-configured-start');
         if (decision.provider === provider) return required;
@@ -314,9 +327,14 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   if (count !== 'none' && value >= DECLARATION_ONE_SUBCONTRACTOR_EUR) return required;
   // Below €5,000 one direct subcontractor with its own may count as one or as two (Q-411eada9).
   if (count === 'unclear') return unknown('subcontractor-count-unclear');
-  // Below the exemption amount; § 9, third paragraph, leaves no exemption for prior-notice works.
+  // Below the exemption amount. § 9, third paragraph, of the Act of 27 June 1969 leaves no
+  // exemption for "de werken bedoeld in § 1, 1°, b)", the *other* works that need a prior notice
+  // under the Welfare Act. Whether construction works (§ 1, 1°, a) with a prior notice lose it is
+  // not settled: the Act names b) only, the explanatory memorandum (Chamber DOC 53 3053/001, p. 11,
+  // not law) reads more widely. So a recorded notice leaves the rule unknown (rule check, 6
+  // December 2026), and an unrecorded one too, as it may change the result.
   if (facts.priorNotice === null) return unknown('prior-notice-unknown');
-  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
+  if (facts.priorNotice) return unknown('prior-notice-works');
   return notApplicable('below-threshold');
 }
 

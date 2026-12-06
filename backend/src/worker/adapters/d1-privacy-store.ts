@@ -26,8 +26,14 @@ const COMPLIANCE_EVIDENCE = {
 /** NULL ids never match, so a person without a login or worker record simply has empty sections. */
 const NONE = '00000000-0000-0000-0000-000000000000';
 
-/** A receipt the company's invoice archive still keeps (ADR 0045): its image is not erased. */
-const ARCHIVED = "(archive_until IS NOT NULL AND archive_until >= date('now'))";
+/**
+ * A receipt the company's invoice archive still keeps (ADR 0045): its image is not erased.
+ * `archive_until` is the company's local day, the last of the seven years from 1 January after the
+ * invoice date (VAT Code art. 60 § 3, as amended by the Act of 18 December 2025, art. 97). The
+ * database's day is UTC, which in a time zone behind UTC is already the next day; comparing with
+ * the UTC day before keeps the file through the whole local last day, at most one day longer.
+ */
+const ARCHIVED = "(archive_until IS NOT NULL AND archive_until >= date('now', '-1 day'))";
 
 /**
  * Explicit column lists with camelCase names: the export contains exactly

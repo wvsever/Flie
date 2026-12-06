@@ -51,6 +51,7 @@ const REASONS: readonly string[] = [
   'declaration-unknown',
   'start-date-unknown',
   'concrete-before-ciao-start',
+  'cleaning-before-decree',
   'ciao-in-law-before-configured-start',
   'region-unknown',
   'rule-not-validated',

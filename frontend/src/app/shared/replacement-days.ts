@@ -154,8 +154,10 @@ export const DECREE_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
 /**
  * Further rest days of the PC 124 collective agreement of 2 July 2026 on rest days
  * (no. 200903/CO/124), art. 6: one list for 2028. No royal decree making this agreement binding
- * was found, so they are offered with when the agreement binds (Act of 5 December 1968, arts. 25 and 26). The 2027 days depend on the
- * company's regime (art. 3) and are not suggested.
+ * was found, so they are offered with when the agreement binds (Act of 5 December 1968, arts. 25
+ * and 26): its notice appeared in the Gazette of 17 August 2026 (`cao-deposit-notice-2026-08-17`),
+ * so it binds the other PC 124 employers from 1 September 2026, fifteen days later. The 2027 days
+ * depend on the company's regime (art. 3) and are not suggested.
  */
 export const AGREEMENT_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
   2028: ['2028-10-31', '2028-11-02', '2028-11-03', '2028-12-27', '2028-12-28', '2028-12-29'],

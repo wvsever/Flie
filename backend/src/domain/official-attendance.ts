@@ -22,15 +22,33 @@ export type RegistrationModel =
   /** CIaO cleaning: start, end and rest breaks. */
   | 'start-end-breaks';
 
-/** Works at or above this total, excluding VAT, are covered (construction and concrete). */
+/**
+ * Works at or above this total, excluding VAT, are covered (construction and concrete): Welfare
+ * Act of 4 August 1996, art. 31bis, § 2 ("gelijk aan of hoger is dan 500.000 euro", amount set by
+ * the royal decree of 15 February 2016, art. 1, from 1 March 2016).
+ */
 export const CONSTRUCTION_THRESHOLD_EUR = 500_000;
-/** Cleaning follows the declaration-of-works thresholds, by subcontracting level. */
+/**
+ * Cleaning is covered only where the work needs a declaration under art. 30bis, § 7, of the Act
+ * of 27 June 1969 (Programme Act of 26 December 2022, art. 22, 2°), so it follows the exemptions
+ * of the royal decree of 27 December 2007, art. 31: below €30,000 without a subcontractor, below
+ * €5,000 with one single subcontractor, none with two or more. Art. 49 of the 2022 Act, which
+ * would remove them for cleaning, enters into force on a date the King sets (art. 52); no saved
+ * text sets it (Act of 27 June 1969 as updated to 2 July 2026: "Inwerkingtreding : onbepaald").
+ */
 export const CLEANING_THRESHOLD_EUR = { none: 30_000, one: 5_000 } as const;
 /**
- * CIaO has applied to covered cleaning since this day: the royal decree of 15 May 2024 executing
- * the Programme Act of 26 December 2022 is in force from 1 September 2024 (art. 13). Not
- * verified: the Act's own start, which art. 48 puts at a royal-decree date and at the latest
- * 1 January 2024.
+ * The cleaning chapter of the Programme Act of 26 December 2022 entered into force on this day:
+ * art. 48 says "op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024", no decree set
+ * an earlier date, and the Social Penal Code's notes under arts. 137/3 and 137/4 give
+ * "Inwerkingtreding : 01-01-2024" (D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2).
+ */
+export const CLEANING_CHAPTER_IN_FORCE: LocalDate = '2024-01-01';
+/**
+ * CIaO has applied to covered cleaning since this day: the royal decree of 15 May 2024, which sets
+ * the registration's means, data and timing under arts. 24, 25, 31 and 37 of the 2022 Act, is in
+ * force from 1 September 2024 (art. 13). Between the chapter's start and this day the duty had no
+ * means in law; what that meant is not settled by the saved texts, so those days go to a person.
  */
 export const CIAO_CLEANING_SINCE: LocalDate = '2024-09-01';
 /**
@@ -74,7 +92,9 @@ export type ReviewReason =
   | 'activity-not-modelled'
   | 'declaration-unknown'
   | 'start-date-unknown'
-  | 'concrete-before-ciao-start';
+  | 'concrete-before-ciao-start'
+  /** Cleaning from 1 January to 31 August 2024: the chapter in force, its decree not yet. */
+  | 'cleaning-before-decree';
 
 const DECLARATION_REFERENCE = /^[A-HJ-NP-Z0-9]{13}$/;
 
@@ -97,7 +117,10 @@ export function resolveProvider(input: ApplicabilityInput): Applicability {
   if (activity === 'meat') return { kind: 'review', reason: 'activity-not-modelled' };
 
   if (activity === 'cleaning') {
-    if (input.date < CIAO_CLEANING_SINCE) return { kind: 'none', reason: 'before-cleaning-start' };
+    if (input.date < CLEANING_CHAPTER_IN_FORCE)
+      return { kind: 'none', reason: 'before-cleaning-start' };
+    if (input.date < CIAO_CLEANING_SINCE)
+      return { kind: 'review', reason: 'cleaning-before-decree' };
     if (!declarationKnown(input) || input.subcontractingLevels === null)
       return { kind: 'review', reason: 'declaration-unknown' };
     const levels = input.subcontractingLevels;

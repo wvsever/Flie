@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CIAO_IN_LAW_FROM,
   evaluate,
   changedFacts,
   evaluateAll,
@@ -210,11 +211,37 @@ describe('official attendance obligations', () => {
     ).toMatchObject({ state: 'unknown', reason: 'declaration-unknown' });
   });
 
-  it('stays unknown without a configured CIaO start and asks for it', () => {
-    expect(state({ ...construction, ciaoStartDate: null }, 'attendance-ciaw')).toMatchObject({
-      state: 'unknown',
-      reason: 'start-date-unknown',
-      nextAction: 'configure-ciao-start',
+  it('follows the law’s 1 January 2027 without a configured CIaO start', () => {
+    // Royal decree of 16 September 2026, art. 8: the duty does not wait for the installation.
+    const unset = { ...construction, ciaoStartDate: null };
+    expect(state({ ...unset, date: '2026-12-31' }, 'attendance-ciaw')).toMatchObject({
+      state: 'required',
+      nextAction: 'register-ciaw-before-work',
+    });
+    expect(state({ ...unset, date: '2026-12-31' }, 'attendance-ciao-construction')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'before-ciao-start',
+    });
+    expect(state({ ...unset, date: '2027-01-01' }, 'attendance-ciaw')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'from-ciao-start',
+    });
+    expect(
+      evaluate(
+        RULES,
+        'attendance-ciao-construction',
+        { ...unset, date: '2027-01-01' },
+        'person-on-site',
+      ),
+    ).toMatchObject({ state: 'required', nextAction: 'register-arrival-departure' });
+  });
+
+  it('keeps daily presence until 1 January 2027 even where CIaO is configured earlier', () => {
+    const early = { ...construction, ciaoStartDate: '2026-12-01', date: '2026-12-15' };
+    expect(state(early, 'attendance-ciaw')).toMatchObject({ state: 'required' });
+    expect(state(early, 'attendance-ciao-construction')).toMatchObject({
+      state: 'not-applicable',
+      reason: 'before-ciao-start',
     });
   });
 
@@ -247,13 +274,13 @@ describe('official attendance obligations', () => {
     });
   });
 
-  it('agrees with the official attendance resolver wherever that resolver picks a provider', () => {
+  it('agrees with the resolver at the law’s CIaO start, except where the installation starts later', () => {
     const activities = ['construction', 'ready-mixed-concrete', 'cleaning', 'other', null] as const;
     for (const activity of activities)
       for (const amount of [null, 4_000, 40_000, 500_000])
         for (const levels of [null, 0, 1, 2])
-          for (const date of ['2026-12-01', '2027-04-01'])
-            for (const start of [null, '2027-04-01']) {
+          for (const date of ['2026-12-01', '2027-01-04', '2027-04-01'])
+            for (const start of [null, '2026-12-01', '2027-04-01']) {
               const facts: SiteFacts = {
                 ...construction,
                 activity,
@@ -262,11 +289,16 @@ describe('official attendance obligations', () => {
                 date,
                 ciaoStartDate: start,
               };
-              const decision = resolveProvider(facts);
+              const decision = resolveProvider({ ...facts, ciaoStartDate: CIAO_IN_LAW_FROM });
               const required = evaluateAll(RULES, facts, 'company')
                 .filter((evaluation) => evaluation.state === 'required')
                 .map((evaluation) => evaluation.obligation);
-              if (decision.kind === 'provider') {
+              const configuredLater =
+                activity !== 'cleaning' &&
+                start !== null &&
+                date >= CIAO_IN_LAW_FROM &&
+                date < start;
+              if (decision.kind === 'provider' && !configuredLater) {
                 expect(required).toHaveLength(1);
                 expect(required[0]).toBe(
                   decision.provider === 'ciaw'

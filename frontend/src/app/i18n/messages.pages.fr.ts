@@ -56,6 +56,8 @@ export const pagesFr: PageMessages = {
   'declarations.reason.start-date-unknown':
     'la date de début de CIaO pour la construction n’est pas configurée',
   'declarations.reason.concrete-before-ciao-start': 'béton prêt à l’emploi avant le début de CIaO',
+  'declarations.reason.cleaning-before-decree':
+    'nettoyage avant l’application de son arrêté royal (1er septembre 2024)',
   'declarations.mockEnabled':
     'Le service de test est activé dans cette installation locale : rien n’est envoyé à l’administration.',
   'declarations.notEnabled':
@@ -321,7 +323,7 @@ export const pagesFr: PageMessages = {
   'catchUp.overdue': 'En retard',
   'catchUp.granted': 'Accordé le {date}',
   'catchUp.source':
-    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213.',
+    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213. Si le contrat a été suspendu, par exemple pour maladie, le repos pour le travail un jour férié est dû dans les six semaines qui suivent la fin de la suspension, et avant la fin d’un préavis (loi sur les jours fériés, art. 11) ; Flie ne le voit pas, vérifiez donc d’abord une ligne en retard.',
   'timesheets.yearlyLink':
     'Heures par an (construction) : heures du samedi et heures au-delà des limites',
   'arrangements.yearlyLink':
@@ -329,7 +331,7 @@ export const pagesFr: PageMessages = {
   'yearly.back': 'Heures',
   'yearly.title': 'Heures par an (construction)',
   'yearly.intro':
-    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Rien n’est payé, refusé ni déclaré.',
+    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Si les heures du samedi comptent dans les 130 premières heures n’est pas réglé par les textes lus ; Flie les compte. Rien n’est payé, refusé ni déclaré.',
   'yearly.year': 'Année',
   'yearly.loading': 'Lecture du temps enregistré de l’année…',
   'yearly.summary':
@@ -375,7 +377,7 @@ export const pagesFr: PageMessages = {
   'workingTime.next.holiday':
     'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11).',
   'workingTime.next.night':
-    'Les heures entre 20 et 6 heures sont du travail de nuit (art. 35). Elles et l’horaire sont fixés par la procédure du règlement de travail (art. 36) ; un régime avec prestations de nuit demande une CCT ou cette procédure (art. 38). Les jeunes travailleurs ne peuvent pas travailler la nuit (art. 34bis).',
+    'Les heures entre 20 et 6 heures sont du travail de nuit (art. 35). Elles et l’horaire sont fixés par la procédure du règlement de travail (art. 36) ; un régime avec prestations de nuit demande une CCT ou cette procédure (art. 38). Les jeunes travailleurs ne peuvent pas travailler la nuit, sauf dans les exceptions de l’art. 34bis. Dans le secteur de la distribution et les secteurs apparentés visés à l’art. 35 § 5, le travail de nuit est celui effectué entre 23 et 6 heures (art. 35 § 2).',
   'workingTime.next.open':
     'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
   'workingTime.arrangementsLink': 'Régimes de temps de travail',
@@ -389,7 +391,7 @@ export const pagesFr: PageMessages = {
   'workingTime.next.companyWeek':
     'Dans les 40 heures de la loi. Vérifiez comment le règlement de travail ou l’accord sectoriel compense ces heures ; Flie ne calcule aucune rémunération.',
   'workingTime.next.saturday':
-    'Dans la construction (CP 124), le travail du samedi n’est possible que dans les trois cas de l’arrêté royal n° 213, art. 7 § 2. Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
+    'Dans la construction (CP 124), l’arrêté royal n° 213, art. 7 § 2, permet le travail du samedi dans trois cas, sans préjudice d’autres dérogations permises par la loi (loi du 6 avril 1960, art. 5). Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
   'workingTime.next.saturdayAgreement':
     'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas. Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.back': 'Paramètres',
@@ -607,9 +609,10 @@ export const pagesFr: PageMessages = {
   'compliance.reason.below-threshold':
     'Le total enregistré des travaux sur le chantier est inférieur au seuil. Vérifiez qu’il s’agit du montant de tout le chantier, pas seulement de votre contrat.',
   'compliance.reason.before-cleaning-start': 'Avant la date de début pour le nettoyage.',
-  'compliance.reason.before-ciao-start': 'Avant la date de début de CIaO configurée.',
+  'compliance.reason.before-ciao-start':
+    'Avant le 1er janvier 2027 : jusque-là, la loi enregistre la présence par jour, et non chaque arrivée et chaque départ (arrêté royal du 16 septembre 2026, art. 8).',
   'compliance.reason.from-ciao-start':
-    'À partir de la date de début de CIaO configurée, CIaO s’applique.',
+    'À partir du 1er janvier 2027, la loi enregistre à la place chaque arrivée et chaque départ (loi-programme du 30 mai 2026, art. 124 à 127 ; arrêté royal du 16 septembre 2026, art. 8).',
   'compliance.reason.not-in-force': 'Cette règle n’est plus en vigueur ce jour-là.',
   'compliance.reason.other-region': 'Cette règle relève d’une autre région.',
   'compliance.reason.no-duty-for-party':
@@ -617,7 +620,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
-    'Les travaux exigent une notification préalable selon la loi sur le bien-être. Flie n’applique alors pas l’exemption sous les seuils (art. 30bis, § 9) ; les textes lus ne le tranchent pas.',
+    'Sous les seuils, les travaux exigent une notification préalable selon la loi sur le bien-être. L’art. 30bis, § 9, de la loi du 27 juin 1969 ne supprime l’exemption que pour les « autres travaux » du § 1er, 1°, b) ; les textes conservés ne disent pas si des travaux de construction avec notification préalable la perdent. Demandez à votre conseiller ou à l’ONSS.',
   'compliance.reason.engaged-subcontractor':
     'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
   'compliance.reason.no-subcontractor':
@@ -643,8 +646,10 @@ export const pagesFr: PageMessages = {
     'La date de début de CIaO pour la construction n’est pas configurée dans cette installation, donc Flie ne peut pas dire si CIAW ou CIaO s’applique.',
   'compliance.reason.concrete-before-ciao-start':
     'Il n’est pas établi si CIAW couvre cette livraison de béton avant le début de CIaO.',
+  'compliance.reason.cleaning-before-decree':
+    'Le chapitre nettoyage de la loi-programme du 26 décembre 2022 s’applique depuis le 1er janvier 2024 (art. 48), mais l’arrêté royal qui dit comment enregistrer seulement depuis le 1er septembre 2024 (art. 13). Ce qui s’appliquait entre les deux n’est pas réglé par les textes conservés.',
   'compliance.reason.ciao-in-law-before-configured-start':
-    'En droit, chaque arrivée et chaque départ sont enregistrés à partir du 1er janvier 2027 (loi sur le bien-être art. 31sexies § 1 ; arrêté royal du 16 septembre 2026, art. 8). Votre installation démarre CIaO plus tard ; la façon d’enregistrer d’ici là n’est pas réglée par les textes conservés — demandez à l’ONSS.',
+    'En droit, chaque arrivée et chaque départ sont enregistrés à partir du 1er janvier 2027 (loi sur le bien-être art. 31ter, § 2, et 31sexies, § 1er, modifiés par la loi-programme du 30 mai 2026 ; arrêté royal du 16 septembre 2026, art. 8). Votre installation démarre CIaO plus tard ; la façon d’enregistrer d’ici là n’est pas réglée par les textes conservés — demandez à l’ONSS.',
   'compliance.reason.region-unknown':
     'Aucune région n’est enregistrée pour ce chantier, et ces règles dépendent de la région.',
   'compliance.reason.rule-not-validated':
@@ -960,10 +965,10 @@ export const pagesFr: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
-    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). La date de publication de la CCT du 2 juillet 2026 n’est pas enregistrée, et aucun arrêté royal la rendant obligatoire n’est conservé.',
+    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). L’avis de la CCT du 2 juillet 2026 a paru au Moniteur du 17 août 2026 ; elle les lie donc depuis le 1er septembre 2026. Aucun arrêté royal la rendant obligatoire n’est conservé.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; lie 15 jours après sa publication au Moniteur, date non enregistrée',
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; avis au Moniteur du 17 août 2026, obligatoire 15 jours plus tard',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
@@ -2202,12 +2207,10 @@ export const pagesFr: PageMessages = {
   'safety.refresher.source':
     'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; la CCT entre en vigueur le 1er avril 2026 (art. 5) et l’arrêté ne mentionne pas lui-même de date d’entrée en vigueur ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
-  'safety.refresher.beforeDuty':
-    'Recyclage CP 124 : dix ans depuis la formation écoulés avant le début de l’obligation le 1er avril 2026 ; la CCT ne dit pas quand il est alors dû. Demandez à Constructiv.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
   'safety.refresher.unknown-entry':
-    'Premier recyclage CP 124 à suivre : inconnu, dépend de la date d’entrée dans le secteur.',
+    'Premier recyclage CP 124 à suivre : inconnu, dépend de la date d’entrée dans le secteur (au plus tard le 31 décembre 2035 si elle précède le 1er avril 2026, sinon dix ans après l’entrée).',
   'safety.refresher.not-known': 'Recyclage CP 124 : pas connu comme applicable.',
   'safety.sectorEntry': 'Entré dans le secteur de la construction le (facultatif)',
   'safety.pc124': 'Ouvrier relevant de la CP 124',

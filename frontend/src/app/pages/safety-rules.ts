@@ -268,23 +268,32 @@ export function addYears(date: string, years: number): string {
     .slice(0, 10);
 }
 
-/** The PC 124 agreement's refresher started for those already in the sector on this day. */
+/**
+ * Training under chapter II of the PC 124 agreement of 12 May 2022 exists from that agreement's
+ * start (art. 12: in force 1 April 2022). An earlier training meets the duty only through art. 6
+ * (a VCA certificate, a Constructiv certificate or validated course, or experience).
+ */
+const PC124_CHAPTER_II_FROM = '2022-04-01';
+/** Art. 11/1, § 3: workers who entered the sector before this day (agreement of 19 March 2026). */
 const PC124_REFRESHER_FROM = '2026-04-01';
-/** Their first refresher is due by this day at the latest (art. 11/1, § 3). */
+/** Their first refresher is due by this day at the latest (art. 11/1, § 3, second paragraph). */
 const PC124_FIRST_BY = '2035-12-31';
 
 /**
  * The PC 124 refresher-due date for one worker (agreement of 12 May 2022, art. 11/1, added by
- * the agreement of 19 March 2026): shown only for a worker the company marked as a PC 124
- * blue-collar worker and who has a basic safety training record. From a training record, ten
- * years after the latest day obtained; from an exemption only, 31 December 2035 for someone in
- * the sector before 1 April 2026, or ten years after entry when later, unknown without the day of
- * entry. It is advice and not an end date.
+ * art. 4 of the agreement of 19 March 2026, in force 1 April 2026 (art. 5), made generally
+ * binding by the royal decree of 3 September 2026; saved copy pc124-safety-cao-binding-2026-09-03):
+ * shown only for a worker the company marked as a PC 124 blue-collar worker and who has a basic
+ * safety training record. From a training recorded on or after 1 April 2022, the start of the
+ * chapter II training, ten years after the latest day obtained (§ 2). A worker covered only by an
+ * exemption or by a training before 1 April 2022 met the duty through art. 6 (§ 3): the first
+ * refresher is due by 31 December 2035 for someone in the sector before 1 April 2026, or ten years
+ * after entry when later, unknown without the day of entry. It is advice and not an end date.
  */
 export type Refresher =
   | { readonly state: 'not-known' }
   | { readonly state: 'unknown-entry' }
-  | { readonly state: 'later' | 'soon' | 'past' | 'before-duty'; readonly on: string };
+  | { readonly state: 'later' | 'soon' | 'past'; readonly on: string };
 
 export function pc124Refresher(
   records: readonly Pick<SafetyQualification, 'kind' | 'obtainedOn' | 'exemptionReason'>[],
@@ -300,16 +309,13 @@ export function pc124Refresher(
     .sort();
   let on: string;
   const latest = trained[trained.length - 1];
-  if (latest !== undefined) on = addYears(latest, 10);
+  if (latest !== undefined && latest >= PC124_CHAPTER_II_FROM) on = addYears(latest, 10);
   else if (profile.sectorEntryOn === null) return { state: 'unknown-entry' };
   else
     on =
       profile.sectorEntryOn < PC124_REFRESHER_FROM
         ? PC124_FIRST_BY
         : addYears(profile.sectorEntryOn, 10);
-  // Art. 11/1 starts the duty on 1 April 2026 and does not say when a refresher whose ten years
-  // ran out before then is due (Fable review of 6 December 2026): say so rather than a date.
-  if (on < PC124_REFRESHER_FROM) return { state: 'before-duty', on };
   if (on < today) return { state: 'past', on };
   return { state: on <= shiftDays(today, ENDING_DAYS) ? 'soon' : 'later', on };
 }

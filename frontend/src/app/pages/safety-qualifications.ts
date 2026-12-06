@@ -139,14 +139,7 @@ const BADGE: Readonly<Record<Validity, string>> = {
       }
     </ul>
     @if (refresher(); as refresher) {
-      <p
-        class="small"
-        [class.notice]="
-          refresher.state === 'soon' ||
-          refresher.state === 'past' ||
-          refresher.state === 'before-duty'
-        "
-      >
+      <p class="small" [class.notice]="refresher.state === 'soon' || refresher.state === 'past'">
         {{ refresherText(refresher) }}
         @if (refresher.state !== 'not-known') {
           <span class="muted">{{ i18n.t('safety.refresher.source') }}</span>
@@ -345,7 +338,6 @@ export class SafetyQualifications {
   protected refresherText(refresher: Refresher): string {
     if (refresher.state === 'not-known') return this.i18n.t('safety.refresher.not-known');
     if (refresher.state === 'unknown-entry') return this.i18n.t('safety.refresher.unknown-entry');
-    if (refresher.state === 'before-duty') return this.i18n.t('safety.refresher.beforeDuty');
     return this.i18n.t(`safety.refresher.${refresher.state}` as MessageKey, {
       date: this.i18n.formatLocalDate(refresher.on),
     });
