@@ -428,9 +428,13 @@ test('Tom Wouters checks his own sites from the Overview count (BC11, amendment)
   await expect(section.getByRole('status')).toContainText('gepubliceerde planning');
   // Appartementen Mechelen, which he supervises: no declaration of works, and a worker whose
   // work-platform qualification ended last week, which the office fills in.
+  // From Sunday, the permit ending on Friday is a gap at the same site too, so pick the line.
   await expect(
-    section.getByRole('listitem').filter({ hasText: 'Appartementen Mechelen' }),
-  ).toContainText('aangifte van werken');
+    section
+      .getByRole('listitem')
+      .filter({ hasText: 'Appartementen Mechelen' })
+      .filter({ hasText: 'aangifte van werken' }),
+  ).toBeVisible();
   await expect(
     section.getByRole('listitem').filter({ hasText: 'Hoogwerker (demo)' }),
   ).toContainText('Hiaat');

@@ -23,8 +23,21 @@ interface Line {
 @Component({
   selector: 'flie-working-time-notes',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Styled like the corrections beside it, but not of that class: tests and styles that count
+  // the week's entries must not count these notes.
+  styles: `
+    .working-time-notes {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+    }
+    h3 {
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+  `,
   template: `
-    <section class="corrections" [attr.aria-label]="i18n.t('workingTime.title')">
+    <section class="working-time-notes" [attr.aria-label]="i18n.t('workingTime.title')">
       <h3>{{ i18n.t('workingTime.title') }}</h3>
       <p class="muted small">{{ i18n.t('workingTime.intro') }}</p>
       @if (error(); as error) {

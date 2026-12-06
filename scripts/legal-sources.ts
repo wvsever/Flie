@@ -2142,7 +2142,7 @@ function htmlToText(html: string): string {
   const stack: Frame[] = [];
   const append = (text: string): void => {
     const frame = stack.at(-1);
-    if (frame === undefined) out[out.length - 1] += text;
+    if (frame === undefined) out[out.length - 1] = (out.at(-1) ?? '') + text;
     else if (frame.cell !== null) frame.cell += text;
     // Text between cells or rows is layout whitespace; it is dropped.
   };
