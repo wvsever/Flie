@@ -146,6 +146,8 @@ The Welfare Act's *voorafgaande aangifte* is art. 6ter (from 1 January 2014): a 
 
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
 
+Accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)) as an AI reading, not legal validation.
+
 The Flemish government decision of 4 September 2026, art. 2, limits construction as a risk sector for Flemish chain liability to works subject to the declaration of art. 30bis, § 7, within the § 9 thresholds, "om de wetgeving zoveel als mogelijk af te stemmen op bestaande verplichtingen" ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)). The proposed chain check in [BC4](../belgian-construction-plan.md#ticket-bc4) would therefore read this rule's result for a Flemish site rather than ask a new question. Any later change to this rule's thresholds or unknowns changes that check too. The start date of the Flemish written-statement duty is unresolved ([ADR 0031](0031-subcontractor-dossier.md#update-5-december-2026-third-reading-who-is-liable-from-when-and-what-to-keep)).
 
 ## Update, 6 December 2026: the owner's reading of the "other works"

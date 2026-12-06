@@ -64,7 +64,7 @@
 | [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7) | Agency workers in the payroll file as a company choice, left out by default |
 | [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34) | Customer sign-in defaults to Google or Microsoft and the read-only link; email codes are an optional recipe |
 | [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](decisions-details.md#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f) | A shared-device pilot in two steps, with no claim that a badge meets the official duty |
-| [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) | Regional obligations stay company-filled records without rules for now |
+| [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](decisions-details.md#d-659ee5a9-aba1-4633-b78f-e4f390e8a727) | Regional obligations stay company-filled records without rules for now (amended on 6 December 2026 by D-9adaa761) |
 | [D-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00](decisions-details.md#d-1fe1b252-898d-43bf-b4f3-e5d1fd5c3f00) | Withholding and payroll rules qualified as two separate pieces of work |
 | [D-856f7767-81bf-4225-8484-2f40d524307c](decisions-details.md#d-856f7767-81bf-4225-8484-2f40d524307c) | Guidance that RSZ treats a temporary work agency as a subcontractor in the declaration of works |
 | [D-195faa81-57c5-45b9-8b27-71767d7feb0f](decisions-details.md#d-195faa81-57c5-45b9-8b27-71767d7feb0f) | Municipal and road-authority permits per site, recorded by hand |
@@ -97,3 +97,6 @@
 | [D-202fa24b-790d-4354-9839-317ad5d5c98f](decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) | A worker's screens stay simple; extra fields or features for workers are off by default and switched on by the administrator |
 | [D-04c1984a-dd08-4bad-bc78-7ce523cd99e0](decisions-details.md#d-04c1984a-dd08-4bad-bc78-7ce523cd99e0) | A worker's Today shows only the day and the time card by default; six extra worker cards are company choices, off by default, and cards show only when there is something to show |
 | [D-d3b6d2dc-7048-4b82-8e42-d690892dc5eb](decisions-details.md#d-d3b6d2dc-7048-4b82-8e42-d690892dc5eb) | Every legal source records an authority class and an acquisition status; searches skip texts awaiting publication or evidence until a recheck day |
+| [D-9adaa761-e128-4acb-9d71-4ce982a5802a](decisions-details.md#d-9adaa761-e128-4acb-9d71-4ce982a5802a) | Regional obligations stay company-filled records by default; single regional rules come one at a time as dated advice, starting with the Flemish KLIP gap (amends D-659ee5a9) |
+| [D-6e2af670-66bc-4d72-9359-e5607cbd63d0](decisions-details.md#d-6e2af670-66bc-4d72-9359-e5607cbd63d0) | Foreman crew entry first, then the shared clock with printed QR badges, NFC after that; no official registration through a company badge until RSZ confirms in writing (D-O, changed) |
+| [D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776) | BC29 to BC31, BC41 and BC42 to BC46 join the queue, BC47 folds into BC37, and the third-reading extensions and ADR notes are accepted |

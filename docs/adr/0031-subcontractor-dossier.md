@@ -79,6 +79,8 @@ The Flemish government decree of 7 December 2018, arts. 79/1 to 79/3 (art. 79/2 
 
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
 
+Accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)) as an AI reading, not legal validation.
+
 The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 September 2026 and the vlaanderen.be guidance page are read ([legal sources](../legal-sources.md#flemish-chain-liability-read-5-december-2026-third-reading)).
 
 - **Start date unresolved.** The update above says the written statement is needed from 1 January 2025, following a Justel footnote. The decision of 26 April 2024, art. 2, puts the same article 6 of the decree of 27 October 2023 into force on 1 January 2026. Both dates are past, so the conflict matters only for contracts of 2025; Flie shows both until it is resolved ([open question](../open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf)).
@@ -87,7 +89,7 @@ The Flemish government decisions of 26 April 2024, 28 November 2025 and 4 Septem
 - **Keeping.** The guidance advises keeping the documents five years after the cooperation; the Act allows at most ten. A dates-only checklist would follow five years by default.
 - **Advice, not duty.** The guidance calls due diligence "niet verplicht, maar wordt sterk aangeraden", which matches [D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681). How a contractor learns which workers are third-country nationals stays open: the guidance leaves it to the subcontractor's statement.
 
-The checklist derived from facts already recorded is proposed in [BC4](../belgian-construction-plan.md#ticket-bc4) and awaits the owner.
+The checklist derived from facts already recorded is part of [BC4](../belgian-construction-plan.md#ticket-bc4), accepted by the owner on 6 December 2026 and not built.
 
 ## Update, 6 December 2026: the principal and the due-diligence check
 

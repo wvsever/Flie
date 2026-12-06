@@ -782,7 +782,7 @@ Mark a site as outside Belgium with its country, and show on the plan and the re
 
 **Joint committee and worker category per engagement**
 
-**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 Record, with a "from" date, the joint committee the company's social secretariat uses for manual workers and for other staff, and per engagement whether the worker is a manual worker. The PC 124 notes elsewhere in Flie (mobility, the first weather day, rest days, decree-213 counts, the safety refresher, construction catch-up rest) then show only for PC 124 manual workers, and with "if this worker is under PC 124" when nothing is recorded. A helper lists the trades in each joint committee's scope article. Flie decides no committee and blocks nothing.
 
@@ -794,7 +794,7 @@ Record, with a "from" date, the joint committee the company's social secretariat
 
 **Collective-agreement sources for rates and dates**
 
-**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 Keep one list of the collective agreements behind Flie's suggested amounts and dates, with registration number, dates, Gazette notice and any royal decree making it generally binding. Each rate or date table points to its agreement; the browser shows from when it binds (15 days after the Gazette notice: Act of 5 December 1968, arts. 25 and 26), flags ended agreements and lists exported periods a later decree or version covers, without changing kept suggestions. Flie computes no pay and fetches nothing.
 
@@ -808,7 +808,7 @@ Keep one list of the collective agreements behind Flie's suggested amounts and d
 
 **Public contract recognition and subcontracting chain advice**
 
-**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 5 December 2026 from a second reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 Record the company's contractor recognitions, and on a public project show the class the contract value needs (royal decree of 26 September 1991, art. 3), each subcontractor's recorded recognition, the chain's depth against the allowed levels (royal decree of 14 January 2013, art. 12/3, § 2), and a printable list of subcontractors for the office to send to the authority at the latest when execution starts (art. 12/1). Advice only: Flie queries no official list, sends nothing and blocks no subcontractor.
 
@@ -820,7 +820,7 @@ Record the company's contractor recognitions, and on a public project show the c
 
 **Working hours from the work rules in planning**
 
-**Status** — Planned: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/`, awaiting the owner; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 An administrator may type the work rules' hours once, as fixed hours or as the framework the work rules may state since 1 June 2026 (Act of 18 May 2026, art. 2). The plan then shows a quiet note on a shift outside those hours, and a one-time suggestion of the framework the last months' shifts fit. It reminds the office of the hours or framework the work rules state (Work Rules Act art. 6, § 1, 1°) and adds one optional form. Advice only: Flie judges no work rules, files nothing and refuses no shift.
 
@@ -856,7 +856,7 @@ An administrator opens **Settings → Company choices** and answers, per card: w
 
 **Economic unemployment notices and the monthly RVA message in PC 124**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 On the Plan page the office marks days as "no work, economic reasons". The browser shows the last day the written notice can be given, the count against the four-week or three-month limit, the full work week needed before a new period, a printable notice and, on the first actual day each month, the message to the RVA with a field for its receipt number (royal decrees of 30 July 2010, arts. 2 to 5, and 13 March 2011, arts. 2 and 3; Employment Contracts Act, art. 51). Advice only: a late notice is shown, never refused; Flie sends nothing; workers see only "no work" as today.
 
@@ -868,7 +868,7 @@ On the Plan page the office marks days as "no work, economic reasons". The brows
 
 **Public works: deadlines for reporting facts, orders and records of failure**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 On a public project a supervisor or the office records in one tap an event that costs time or money, offline. The browser shows its clock (48 hours to confirm an oral order, 30 days to report facts on pain of forfeiture, 15 days to answer a record of failure or remark on a diary entry, and the deadline of the figured claim, from the royal decree of 14 January 2013) and a draft letter the office sends itself. Off by default and only on public projects; nothing blocks.
 
@@ -880,19 +880,19 @@ On a public project a supervisor or the office records in one tap an event that 
 
 **Welcome record for a new worker and the agency worker's workstation sheet**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 When a worker's first shift is planned, the ready-to-start check shows "welcome not recorded" until the office or supervisor names the accompanying colleague and records that the information and instructions were given; Flie prints the dated statement (Code of well-being at work, arts. I.2-11 and I.2-15). For an agency worker it records the workstation sheet's number and date, never its content (arts. X.2-3 and X.2-11). An optional first-aid and contacts card for workers is off by default. Planning is never held.
 
 **Delivery tickets** [BC44](belgian-construction-plan.md#ticket-bc44).
 
-**Acceptance scenario** — A synthetic newcomer's first shift shows "welcome not recorded"; the supervisor picks a colleague and ticks the statement, and the line clears with a printable dated statement. An agency assignment takes a sheet number and stores nothing else. The shift publishes with or without the record.
+**Acceptance scenario** — A synthetic newcomer's first shift shows "welcome not recorded"; the supervisor picks a colleague and ticks the statement, and the line clears with a printable dated statement. An agency assignment takes a sheet number and a yes, no or unknown "health surveillance applies" flag, and stores nothing else. The shift publishes with or without the record.
 
 ## FEAT-26ff22a2-f655-4601-abcb-674cf45d367d
 
 **Vehicle papers: inspection certificate and transport authorisation end dates**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 On each vehicle the office types the end date of the periodic inspection certificate and, where needed, of an exceptional-transport authorisation (royal decrees of 15 March 1968, arts. 23 and 23ter, and 2 June 2010, arts. 5 and 7). Flie reminds the office before either ends and notes it on the plan when such a vehicle is planned. Flie computes no interval; nothing blocks a trip; a driver's note is off by default.
 
@@ -904,7 +904,7 @@ On each vehicle the office types the end date of the periodic inspection certifi
 
 **An inspector's notice about a subcontractor's unpaid wages**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
 An administrator records a written notice from the social inspection about a contractor or subcontractor below the company that seriously fails to pay wages. The browser shows when joint liability starts (after 14 working days) and ends (at most one year), where that employer sits in the company's chains and the hours its workers were present on the company's sites (Wage Protection Act, arts. 35/1 to 35/6). Advice only: Flie pays, files and ends nothing. Administrators only.
 
@@ -916,10 +916,10 @@ An administrator records a written notice from the social inspection about a con
 
 **Cold and heat days as a foreman's checklist**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`, awaiting owner acceptance; nothing built and nothing validated by a specialist.
+**Status** — Planned as part of [BC37](belgian-construction-plan.md#ticket-bc37): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/`; on the same day the project owner folded it into BC37 as an optional tick list in the site diary, with no temperature or WBGT number shown, instead of a ticket of its own ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
 
-On a day marked cold or hot, the site page lists the measures the Code of well-being at work names (heating from 1 November to 31 March and switched on below 5 °C outside, clothing, drinks, rest, sun protection; arts. V.1-6, V.1-11 and V.1-12) as optional ticks that land in the site diary. Flie measures nothing and computes no WBGT. Off by default; nothing on the worker's Today. Small: it could be folded into BC6 or BC37.
+On a day marked cold or hot, the site page lists the measures the Code of well-being at work names (heating from 1 November to 31 March and switched on below 5 °C outside, clothing, drinks, rest, sun protection; arts. V.1-6, V.1-11 and V.1-12) as optional ticks that land in the site diary. Flie measures nothing and computes no WBGT. Off by default; nothing on the worker's Today. Folded into BC37 on 6 December 2026.
 
-**Delivery tickets** [BC47](belgian-construction-plan.md#ticket-bc47).
+**Delivery tickets** [BC37](belgian-construction-plan.md#ticket-bc37) (folded in from [BC47](belgian-construction-plan.md#ticket-bc47)).
 
 **Acceptance scenario** — With the checklist switched on, a synthetic foreman marks a January day as cold: the site page lists the measures with their articles and the ticked items appear in that day's diary entry. With it off nothing appears, and a worker's Today is unchanged.

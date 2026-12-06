@@ -852,7 +852,7 @@ Read the decision now as: "Peppol is required for invoices to Belgian businesses
 
 **Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#shared-device-pilot), answering [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8).
 
-**Decision and reason** — The pilot first observes foreman entry for internal hours, then one shared device with printed QR badges, which needs no purchase and tests the screen flow NFC would reuse. NFC is decided only after that. Flie states nowhere that a company badge fulfils the official attendance duty until RSZ has answered which means a company badge is under the Royal Decree of 11 February 2014.
+**Decision and reason** — The pilot first observes foreman entry for internal hours, then one shared device with printed QR badges, which needs no purchase and tests the screen flow NFC would reuse. NFC is decided only after that. Flie states nowhere that a company badge fulfils the official attendance duty until RSZ has answered which means a company badge is under the Royal Decree of 11 February 2014. *6 December 2026:* confirmed by the owner, with the answer required in writing ([D-6e2af670-66bc-4d72-9359-e5607cbd63d0](#d-6e2af670-66bc-4d72-9359-e5607cbd63d0)).
 
 **Alternatives considered** — Starting with NFC readers, which costs hardware before the flow is known; letting a foreman register the crew officially, which the law does not allow.
 
@@ -864,7 +864,7 @@ Read the decision now as: "Peppol is required for invoices to Belgian businesses
 
 **Regional obligations stay company-filled records without rules for now**
 
-**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence), answering [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d).
+**Status** — Chosen by the project owner on 3 December 2026, following the recommendation in the [open questions analysis](open-questions-analysis-2026-12-03.md#regional-scope-permits-and-inspection-evidence), answering [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d). **Amended on 6 December 2026** by [D-9adaa761-e128-4acb-9d71-4ce982a5802a](#d-9adaa761-e128-4acb-9d71-4ce982a5802a): records stay the default, but a single regional rule may now be added, one at a time, as dated, non-blocking advice labelled not validated once its legal text and effective date are saved and recorded, without waiting for a pilot company's request or a specialist's validation; the Flemish KLIP gap in BC27 comes first.
 
 **Decision and reason** — Regional and municipal obligations (BC9, BC16) stay records a company fills in, with no rule that decides a duty. A single validated rule, the KLIP plan request first, is added only when a pilot company asks for it and a specialist has validated it; full regional coverage is not pursued now. No medical or identity documents are collected for either.
 
@@ -1394,3 +1394,62 @@ The saved texts fix the legal start of the new presence registration for constru
 **Later** — Monitoring the Official Gazette, the CAO register, Codex Vlaanderen, Wallex, RSVZ and the regional road rules for new or pending items is not built.
 
 **Affected tickets** — Any ticket that adds or reads a legal source.
+
+## D-9adaa761-e128-4acb-9d71-4ce982a5802a
+
+**Regional obligations stay company-filled records by default; single regional rules come one at a time as dated advice, starting with the Flemish KLIP gap**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting an AI recommendation, not legal validation: checklist items 57 (D-G of the [5 December analysis](open-questions-analysis-2026-12-05.md#decisions-ready-for-the-owner)) and 72, accepted with a change, as one decision. Amends [D-659ee5a9-aba1-4633-b78f-e4f390e8a727](#d-659ee5a9-aba1-4633-b78f-e4f390e8a727), closes D-G and closes [Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d](open-questions-details.md#q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d). Nothing is built by this decision.
+
+**Decision and reason** — "Regional and municipal obligations stay company-filled records by default, with a link to the region's own service; a single regional rule may be added, one at a time, as dated, non-blocking advice once its legal text and effective date are saved and recorded, labelled not validated, starting with the Flemish KLIP gap 'ground works planned, no plans recorded as received' in BC27." D-659ee5a9 waited for a pilot company's request and a specialist's validation before any regional rule. The [fourth reading](legal-analysis-2026-12-06.md#fourth-reading-texts-the-owner-saved) found the KLIP texts enough for this one gap: plans before ground works (KLIP decree, art. 11, § 2) and the implementing decrees, which add no term and no plan validity. Shown as advice that never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)), the gap helps the office without claiming a validated rule.
+
+**Held back for now** — The VLAREM dewatering thresholds (annex 1, rubric 53), which need volumes and depths Flie does not hold; the Walloon 24-hour countdown for an unmapped installation (decree of 30 April 2009, art. 34), because the saved copy is a Dutch translation, not the authentic French; and exact penalty wording, because the date art. 17, 3°/1 was inserted into the KLIP decree is unknown. Each may be proposed again, one at a time, once its gap is closed.
+
+**Conditions** — Each regional rule has its legal text and effective date saved in `legal-sources/` and recorded in the [regulatory register](regulations.md) before it is built, its own ADR accepted by the owner, a source line and the label "not validated by a specialist". It never blocks planning, publishing, starting work or recording time. Everything else regional stays a record the company fills in.
+
+**Alternatives considered** — D-G as written (no regional rule at all, records only); D-659ee5a9 as written (a rule only when a pilot company asks and a specialist validates it); full regional coverage across three legal systems and municipal rules.
+
+**Affected tickets** — BC27 first; BC9, BC16 and BC39 for any later single rule.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc27), [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#regional-scope-permits-and-inspection-evidence)
+
+## D-6e2af670-66bc-4d72-9359-e5607cbd63d0
+
+**Foreman crew entry first, then the shared clock with printed QR badges, NFC after that; no official registration through a company badge until RSZ confirms in writing**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting an AI recommendation, not legal validation: checklist item 63 (D-O of the [5 December analysis](open-questions-analysis-2026-12-05.md#shared-device-pilot)), accepted with a change. Keeps the order of [D-89f53bfd-19fa-4ede-9ef3-90b832c1f25f](#d-89f53bfd-19fa-4ede-9ef3-90b832c1f25f). [Q-601ecc56-8305-4b13-9de9-fe1332ca4bd8](open-questions-details.md#q-601ecc56-8305-4b13-9de9-fe1332ca4bd8) stays open. Nothing is built by this decision.
+
+**Decision and reason** — "Foreman crew entry (C1), for internal hours only, is built first; the shared clock with printed QR badges (C2) follows it in the order of D-89f53bfd, NFC is decided after that, and Flie makes or claims no official registration through a company badge until RSZ confirms in writing which registration means it is." D-O as written built C2 only after an installed company asked and left NFC unplanned; the owner keeps the two-step order of D-89f53bfd instead, so C2 follows C1 without waiting for a request. Whether a company's own badge is a registration means under the royal decree of 11 February 2014, art. 3, is [question 6 for RSZ](questions-for-rsz.md#registration-means-on-a-shared-device), not sent yet.
+
+**Conditions** — C1 records internal hours only; a foreman cannot register the crew officially ([what the law allows](belgium.md#crews-without-personal-phones-what-the-law-allows)). Until RSZ answers in writing, no screen, document or release note says that a badge tap is an official registration.
+
+**Alternatives considered** — D-O as written (C2 only on an installed company's request, NFC not planned); starting with NFC readers, which costs hardware before the flow is known.
+
+**Affected tickets** — C1, C2, BE2.
+
+**Owning detail** — [crew and site operations](crew-and-site-operations.md)
+
+## D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776
+
+**BC29 to BC31, BC41 and BC42 to BC46 join the queue, BC47 folds into BC37, and the third-reading extensions and ADR notes are accepted**
+
+**Status** — Decided by the project owner on 6 December 2026, accepting an AI recommendation, not legal validation: checklist items 104, 139, 140, 141 and 151 to 157 accepted (140 and 156 with changes), items 158 and 159 closed for now. Nothing is built by this decision.
+
+**Decision and reason** —
+
+- **Item 104:** [BC29](belgian-construction-plan.md#ticket-bc29), [BC30](belgian-construction-plan.md#ticket-bc30) and [BC31](belgian-construction-plan.md#ticket-bc31) join the queue as written. The expired agreement for 2009–2010 (106850/CO/124, the copy saved as "-b") does not become a BC30 entry.
+- **Item 139:** [BC41](belgian-construction-plan.md#ticket-bc41) joins the queue.
+- **Item 140:** the extensions from the third reading of 5 December 2026 to BC4, BC6, BC8, BC11, BC16, BC17, BC22, BC27, BC29 and BC30 are accepted, with two changes: BC29 uses the 6 December wording (the helper names no committee for office staff and says the social secretariat confirms it), and BC16 shows the signalling line on Flemish and Brussels sites only until 31 May 2027.
+- **Item 141:** the third-reading notes on [ADR 0023](adr/0023-payroll-mappings.md#update-5-december-2026-third-reading-and-law-check-scope-of-the-bad-weather-kind), [ADR 0031](adr/0031-subcontractor-dossier.md#update-5-december-2026-third-reading-who-is-liable-from-when-and-what-to-keep), [ADR 0036](adr/0036-site-permits.md#update-5-december-2026-third-reading-road-signalling-flanders-and-brussels-until-31-may-2027) and [ADR 0042](adr/0042-declaration-of-works-rule.md#update-5-december-2026-third-reading-the-flemish-chain-check-reuses-this-rule) are accepted; ADR 0036's heading now matches its own correction (Brussels too until 31 May 2027).
+- **Items 151 to 155:** [BC42](belgian-construction-plan.md#ticket-bc42) (P1) joins the queue, and its build waits for its gate: the royal decree of 20 September 2012 is not saved. [BC43](belgian-construction-plan.md#ticket-bc43) (P2) joins. [BC44](belgian-construction-plan.md#ticket-bc44) (P2) joins; "health surveillance applies" stays a single yes, no or unknown flag with no health data. [BC45](belgian-construction-plan.md#ticket-bc45) (P2) joins. [BC46](belgian-construction-plan.md#ticket-bc46) (P3) joins and is built last: the activities decree must be saved and a labour lawyer must confirm the day count first.
+- **Item 156:** [BC47](belgian-construction-plan.md#ticket-bc47) is not a ticket of its own. It folds into [BC37](belgian-construction-plan.md#ticket-bc37) as an optional tick list in the site diary, with no temperature or WBGT number shown.
+- **Item 157:** accepted; the texts BC46 needs stay on the owner's list.
+- **Items 158 and 159:** closed for now. The regional versions of art. 23ter of the royal decree of 15 March 1968 are not needed unless Flie is later asked to compute an inspection interval; FOD WASO's WBGT method is needed only if a heat threshold is ever shown as a number.
+
+**Conditions** — Acceptance adds the tickets and extensions to the scope; it accepts no design. Each ticket needs its own ADR, accepted by the owner, before it is built, and follows the [implementation gates](belgian-construction-plan.md#implementation-gates) and [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681): advice, never a block. Anything on a worker's screen is off by default ([D-202fa24b-790d-4354-9839-317ad5d5c98f](#d-202fa24b-790d-4354-9839-317ad5d5c98f)). Nothing in them is validated by a specialist.
+
+**Alternatives considered** — Declining the tickets; BC47 as its own ticket or folded into BC6; the third-reading BC29 wording that names the auxiliary joint committee for office staff; BC16's signalling line on Flemish sites only.
+
+**Affected tickets** — BC4, BC6, BC8, BC11, BC16, BC17, BC22, BC27, BC29, BC30, BC31, BC37, BC41, BC42, BC43, BC44, BC45, BC46 and BC47.
+
+**Owning detail** — [construction plan](belgian-construction-plan.md#delivery-queue)
