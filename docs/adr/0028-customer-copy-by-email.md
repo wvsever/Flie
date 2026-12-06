@@ -18,3 +18,5 @@ The customer's copy of a signed work order ([ADR 0027](0027-customer-signatures.
 ## Consequences
 
 One new column on `work_order_signatures` and one new table for server sends, both deleted with their order. A company on a paid plan e-mails copies from its own address; everyone else, and the demo, sends from the phone at no cost. Not in this slice: reminders, a customer portal, more than one recipient, and marketing e-mail of any kind.
+
+Later use of the same provider: permit expiry reminders to the company's own `MAIL_FROM` mailbox ([ADR 0052](0052-permit-reminders-by-email.md)); still nothing to members or marketing.

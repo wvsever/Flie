@@ -2319,7 +2319,7 @@ async function safety(): Promise<{
  * crew of each site reads its permits on Today. Invented references only; nothing is requested
  * from any authority.
  */
-async function sitePermits(): Promise<number> {
+async function sitePermits(): Promise<{ recorded: number; container: string }> {
   const {
     authority,
     containerConditions,
@@ -2380,9 +2380,31 @@ async function sitePermits(): Promise<number> {
       mustStartBy: addDays(thisMonday, 96 * 7),
     },
   ];
-  for (const permit of permits)
-    await api('admin', 'POST', '/site-permits', { id: randomUUID(), authority, ...permit });
-  return permits.length;
+  const ids: string[] = [];
+  for (const permit of permits) {
+    const id = randomUUID();
+    ids.push(id);
+    await api('admin', 'POST', '/site-permits', { id, authority, ...permit });
+  }
+  return { recorded: permits.length, container: ids[0] ?? '' };
+}
+
+/**
+ * Permit reminders by e-mail (BC16, ADR 0052): the office turned them on, and the log shows the
+ * container permit at the Mechelen flats reminded once, fourteen days before it ends. The demo
+ * never sends e-mail, so the row is written as the mock provider would have answered; its page
+ * says the list is invented. No address is stored.
+ */
+async function permitReminders(container: string): Promise<number> {
+  await api('admin', 'PUT', '/site-permit-settings', { emailReminders: true, version: 0 });
+  const validUntil = addDays(thisMonday, 4);
+  const at = `${addDays(validUntil, -14)}T03:17:00.000Z`;
+  const sendKey = randomUUID();
+  await executeSql('permit-reminders', [
+    `INSERT INTO site_permit_reminders (id, permit_id, worksite_id, kind, valid_until, send_key, state, provider, provider_message_id, attempts, created_at, updated_at) VALUES ${row(randomUUID(), container, siteIds.mechelen, 'container', validUntil, sendKey, 'sent', 'mock', `mock-permit-reminder-${sendKey}`, 1, at, at)};`,
+  ]);
+  const log = await api<{ reminders: unknown[] }>('admin', 'GET', '/site-permit-reminders');
+  return log.reminders.length;
 }
 
 async function regionsAndScope(): Promise<number> {
@@ -2953,7 +2975,8 @@ async function main(): Promise<void> {
     const { documents: dossierDocuments, domestic } = await dossier();
     const agency = await agencyInvoices();
     const safe = await safety();
-    const permits = await sitePermits();
+    const { recorded: permits, container } = await sitePermits();
+    const reminded = await permitReminders(container);
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -3139,6 +3162,7 @@ async function main(): Promise<void> {
         'site permits, one ending this Friday before planned work, and a signalling authorisation',
         permits === 5,
       ],
+      ['permit reminders by e-mail turned on, with one reminder in the log', reminded === 1],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
         domestic ===

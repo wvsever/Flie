@@ -2368,6 +2368,36 @@ export const pagesNl: PageMessages = {
     'Hoeveel dagen voor de laatste dag van een vergunning het Overzicht het kantoor eraan herinnert.',
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Herinneringen voor vergunningen per e-mail',
+  'permitReminders.back': 'Instellingen',
+  'permitReminders.intro':
+    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen latere vergunning van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
+  'permitReminders.settingTitle': 'Het kantoor mailen',
+  'permitReminders.enable': 'Het kantoor mailen voordat een vergunning afloopt',
+  'permitReminders.enableHint':
+    'Eén keer per vergunning en laatste dag, ten hoogste {days} dagen vooraf, zoals ingesteld onder Instellingen. Een verlengde vergunning geeft één nieuwe herinnering.',
+  'permitReminders.mail.configured':
+    'Er is een mailprovider ingesteld: herinneringen gaan naar het adres waarvan uw installatie verstuurt.',
+  'permitReminders.mail.notConfigured':
+    'Voor deze installatie is geen mailprovider ingesteld, dus er wordt niets verstuurd. Het Overzicht toont nog steeds de vergunningen die binnenkort aflopen. Wie de installatie beheert, kan er een instellen (installatiegids, mailprovider).',
+  'permitReminders.mail.demo':
+    'Dit is een demo: die verstuurt nooit e-mail. De lijst hieronder is verzonnen.',
+  'permitReminders.saved': 'Herinneringen per e-mail opgeslagen.',
+  'permitReminders.logTitle': 'Verstuurde herinneringen',
+  'permitReminders.none': 'Er is nog geen herinnering gemaild.',
+  'permitReminders.sent': 'Gemaild op {when}.',
+  'permitReminders.pending': 'Wordt verstuurd.',
+  'permitReminders.failed':
+    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw zolang de vergunning niet afgelopen is.',
+  'permitReminders.failure.unauthorized': 'de mailprovider weigerde de sleutel.',
+  'permitReminders.failure.rejected': 'de mailprovider weigerde het bericht.',
+  'permitReminders.failure.rate-limited': 'de limiet van de mailprovider was bereikt.',
+  'permitReminders.failure.unavailable': 'de mailprovider was niet bereikbaar.',
+  'permitReminders.advice':
+    'Flie weet niet of een vergunning nodig is, en ook niet of ze nog geldig is bij de overheid. Niets hier houdt planning of werk tegen.',
+  'permitReminders.linkOn': 'e-mail staat aan',
+  'permitReminders.linkOff': 'e-mail staat uit',
   // De opvolgdata van het kantoor en de weergave voor de ploeg op Vandaag (ADR 0036-wijziging, 5 december 2026).
   'sitePermits.officeDates': 'Data voor je eigen opvolging (optioneel)',
   'sitePermits.officeDatesHint':

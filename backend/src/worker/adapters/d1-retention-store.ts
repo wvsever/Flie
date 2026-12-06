@@ -255,7 +255,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
   // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
-  // permits still in their period, and goes once none is left.
+  // permits still in their period, and goes once none is left. Their e-mailed reminders
+  // (ADR 0052) go first, with any whose permit is already gone.
+  {
+    sql: `DELETE FROM site_permit_reminders WHERE permit_id IN (
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     OR NOT EXISTS (SELECT 1 FROM site_permits p WHERE p.id = site_permit_reminders.permit_id)`,
+  },
   {
     count: 'sitePermits',
     sql: `DELETE FROM site_permits WHERE id IN (

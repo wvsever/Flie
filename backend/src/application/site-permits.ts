@@ -15,16 +15,41 @@ import {
   readSitePermit,
   type CrewSitePermit,
   type SitePermit,
+  type SitePermitKind,
 } from '../domain/site-permits';
+import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
+import type { MailFailure } from './mail-ports';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import { getWorksite, listWorksites, myDay, type SiteDeps } from './sites';
 
 export interface SitePermitSettings {
   readonly reminderDays: number;
+  /** Whether the nightly run e-mails the company's mailbox (ADR 0052); off by default. */
+  readonly emailReminders: boolean;
   /** 0 until an administrator first saves the setting. */
   readonly version: number;
+}
+
+export type PermitReminderState = 'pending' | 'sent' | 'failed';
+
+/** One permit's e-mailed reminder for one last day (ADR 0052): no address and no permit text. */
+export interface PermitReminderRecord {
+  readonly id: string;
+  readonly permitId: string;
+  readonly worksiteId: string;
+  readonly kind: SitePermitKind;
+  readonly validUntil: LocalDate;
+  /** The send's id, given to the provider as its idempotency key. */
+  readonly sendKey: string;
+  readonly state: PermitReminderState;
+  readonly failure: MailFailure | null;
+  readonly provider: string | null;
+  readonly providerMessageId: string | null;
+  readonly attempts: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
 }
 
 export interface SitePermitStore {
@@ -53,15 +78,39 @@ export interface SitePermitStore {
   /** False when the stored version no longer matches. */
   saveSettings(
     actorId: string,
-    reminderDays: number,
+    settings: Omit<SitePermitSettings, 'version'>,
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
+  /** The e-mailed reminders of permits that still exist, newest first. */
+  reminders(limit: number): Promise<PermitReminderRecord[]>;
+  reminderFor(permitId: string, validUntil: LocalDate): Promise<PermitReminderRecord | null>;
+  /** Records a new pending reminder; false when one exists for that permit and last day. */
+  claimReminder(record: PermitReminderRecord): Promise<boolean>;
+  /**
+   * Takes over a reminder an earlier night left failed or pending, with a new send key for a
+   * failed one; false when another run changed it since `before` was read.
+   */
+  retryReminder(before: PermitReminderRecord, sendKey: string, now: string): Promise<boolean>;
+  /** Records the provider's answer. */
+  finishReminder(
+    id: string,
+    outcome:
+      | { readonly ok: true; readonly provider: string; readonly messageId: string }
+      | { readonly ok: false; readonly provider: string; readonly reason: MailFailure },
+    now: string,
+  ): Promise<void>;
 }
 
 export interface SitePermitDeps extends SiteDeps {
   readonly permits: SitePermitStore;
 }
+
+/**
+ * Whether reminders can leave by e-mail (ADR 0052): a provider is configured, none is, or the
+ * installation is a demo, which never sends.
+ */
+export type PermitMailState = 'configured' | 'not-configured' | 'demo';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 type Body = Readonly<Record<string, unknown>>;
@@ -79,7 +128,13 @@ function administrator(actor: Actor | null): Result<Actor> {
 }
 
 async function settingsOrDefault(deps: SitePermitDeps): Promise<SitePermitSettings> {
-  return (await deps.permits.settings()) ?? { reminderDays: DEFAULT_REMINDER_DAYS, version: 0 };
+  return (
+    (await deps.permits.settings()) ?? {
+      reminderDays: DEFAULT_REMINDER_DAYS,
+      emailReminders: false,
+      version: 0,
+    }
+  );
 }
 
 /**
@@ -221,17 +276,21 @@ export async function removeSitePermit(
   return ok({ removed: true });
 }
 
-/** The reminder setting, for administrators. */
+/** The reminder settings, for administrators, with whether e-mail can leave at all. */
 export async function getSitePermitSettings(
   deps: SitePermitDeps,
   actor: Actor | null,
-): Promise<Result<SitePermitSettings>> {
+  mail: PermitMailState,
+): Promise<Result<SitePermitSettings & { readonly mail: PermitMailState }>> {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  return ok(await settingsOrDefault(deps));
+  return ok({ ...(await settingsOrDefault(deps)), mail });
 }
 
-/** Changes how many days before a permit's last day the office is reminded. */
+/**
+ * Changes how many days before a permit's last day the office is reminded, and whether the
+ * nightly run also e-mails the company's mailbox (ADR 0052). A field left out keeps its value.
+ */
 export async function updateSitePermitSettings(
   deps: SitePermitDeps,
   actor: Actor | null,
@@ -242,17 +301,39 @@ export async function updateSitePermitSettings(
   const body = asBody(raw);
   const version = versionOf(body);
   if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  const reminderDays = readReminderDays(body['reminderDays']);
+  if (body['reminderDays'] === undefined && body['emailReminders'] === undefined)
+    return fail({ kind: 'invalid', field: 'reminderDays', reason: 'required' });
+  const current = await settingsOrDefault(deps);
+  const reminderDays =
+    body['reminderDays'] === undefined
+      ? current.reminderDays
+      : readReminderDays(body['reminderDays']);
   if (reminderDays === null)
     return fail({ kind: 'invalid', field: 'reminderDays', reason: 'range' });
+  const emailReminders =
+    body['emailReminders'] === undefined ? current.emailReminders : body['emailReminders'];
+  if (typeof emailReminders !== 'boolean')
+    return fail({ kind: 'invalid', field: 'emailReminders', reason: 'boolean' });
   if (
     !(await deps.permits.saveSettings(
       allowed.value.userId,
-      reminderDays,
+      { reminderDays, emailReminders },
       version,
       deps.clock.now(),
     ))
   )
     return fail({ kind: 'conflict', reason: 'stale-version' });
-  return ok({ reminderDays, version: version + 1 });
+  return ok({ reminderDays, emailReminders, version: version + 1 });
+}
+
+/** The newest e-mailed reminders, for administrators (ADR 0052). */
+export const REMINDERS_LISTED = 100;
+
+export async function listPermitReminders(
+  deps: SitePermitDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly reminders: PermitReminderRecord[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return ok({ reminders: await deps.permits.reminders(REMINDERS_LISTED) });
 }

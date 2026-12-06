@@ -2337,6 +2337,35 @@ export const pagesEn = {
     'How many days before a permit’s last day the Overview reminds the office.',
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Permit reminders by e-mail',
+  'permitReminders.back': 'Settings',
+  'permitReminders.intro':
+    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
+  'permitReminders.settingTitle': 'E-mail the office',
+  'permitReminders.enable': 'E-mail the office before a permit ends',
+  'permitReminders.enableHint':
+    'Sent once per permit and last day, at most {days} days ahead, as set under Settings. Extending a permit gives one new reminder.',
+  'permitReminders.mail.configured':
+    'A mail provider is set up: reminders go to the address your installation sends from.',
+  'permitReminders.mail.notConfigured':
+    'No mail provider is set up for this installation, so nothing is sent. The Overview still lists permits ending soon. Whoever runs the installation can set one up (deployment guide, mail provider).',
+  'permitReminders.mail.demo': 'This is a demo: it never sends e-mail. The list below is invented.',
+  'permitReminders.saved': 'E-mail reminders saved.',
+  'permitReminders.logTitle': 'Reminders sent',
+  'permitReminders.none': 'No reminder has been e-mailed.',
+  'permitReminders.sent': 'E-mailed on {when}.',
+  'permitReminders.pending': 'Being sent.',
+  'permitReminders.failed':
+    'Not sent on {when}: {reason} Flie tries again the next night while the permit has not ended.',
+  'permitReminders.failure.unauthorized': 'the mail provider refused the key.',
+  'permitReminders.failure.rejected': 'the mail provider refused the message.',
+  'permitReminders.failure.rate-limited': 'the mail provider’s limit was reached.',
+  'permitReminders.failure.unavailable': 'the mail provider could not be reached.',
+  'permitReminders.advice':
+    'Flie does not know whether a permit is needed, nor whether one is still valid with the authority. Nothing here stops planning or work.',
+  'permitReminders.linkOn': 'e-mail is on',
+  'permitReminders.linkOff': 'e-mail is off',
   // The office's follow-up dates and the crew's view on Today (ADR 0036 amendment, 5 December 2026).
   'sitePermits.officeDates': 'Dates for your own follow-up (optional)',
   'sitePermits.officeDatesHint':

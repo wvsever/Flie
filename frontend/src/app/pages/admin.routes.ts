@@ -31,6 +31,12 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
   },
+  // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
+  // on Settings.
+  {
+    path: 'settings/permit-reminders',
+    loadComponent: () => import('./permit-reminders').then((m) => m.PermitRemindersPage),
+  },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.
   {
