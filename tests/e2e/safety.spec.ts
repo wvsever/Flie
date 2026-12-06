@@ -128,7 +128,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await profile.getByLabel('PC 124 blue-collar worker').check();
   await profile.getByRole('button', { name: 'Save' }).click();
   await expect(records).toContainText(
-    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+    'First PC 124 refresher due: unknown, depends on when the worker entered the sector',
   );
   await expectNoAxeViolations(page);
   await page.goto('/plan');

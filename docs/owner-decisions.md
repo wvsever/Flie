@@ -86,6 +86,8 @@ Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-rea
 - [x] **65.** D-R: decided on 6 December 2026: email codes are an optional recipe whose cost is the company's; no project staging run ([D-7939d0ee-060e-4b35-89c6-fbf92a18659d](decisions-details.md#d-7939d0ee-060e-4b35-89c6-fbf92a18659d)).
 - [x] **66.** D-S: decided on 6 December 2026: the R2 subscription and its cap go in the deployment guide; the README only names Cloudflare and other cloud providers ([D-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97](decisions-details.md#d-1280a6d2-3267-4bf0-b9cc-3b4bf6bccf97)).
 
+- [ ] **160.** Rule check of 6 December 2026, declaration of works: keep your reading that a recorded prior notice ends the exemption below the thresholds ([D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed); Flie shows *required*), or show *unknown* with "ask your adviser". Art. 30bis, § 9, third paragraph, of the Act of 27 June 1969 names only the "other works" of § 1, 1°, b); the explanatory memorandum (Chamber DOC 53 3053/001, pp. 9 to 11, not law) reads it more widely; no saved text settles it for construction works ([ADR 0042 rule check](adr/0042-declaration-of-works-rule.md#rule-check-6-december-2026)).
+
 ## 4. Older designs still marked proposed
 
 Items 67 to 71, ADRs 0001, 0017, 0018, 0019 and 0041, were accepted by the project owner on 5 December 2026 ([D-f0be888f-bab7-47b0-828a-bc6b86b3f780](decisions-details.md#d-f0be888f-bab7-47b0-828a-bc6b86b3f780)). ADR 0001 still needs A3's measurements and ADR 0018 still needs BE3.

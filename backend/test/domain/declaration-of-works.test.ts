@@ -88,18 +88,11 @@ describe('version 2 of the declaration of works', () => {
     });
   });
 
-  it('leaves construction works needing a prior notice unknown below the thresholds, and unrecorded too', () => {
-    // Art. 30bis, § 9, third paragraph, names only the "other works" of § 1, 1°, b) (rule check,
-    // 6 December 2026): whether construction works with a notice lose the exemption is not settled.
+  it('has no exemption for works needing a prior notice, and stays unknown when unrecorded', () => {
     expect(company({ priorNotice: true })).toMatchObject({
-      state: 'unknown',
-      reason: 'prior-notice-works',
-      nextAction: 'ask-adviser',
-    });
-    // At or above the thresholds the notice changes nothing.
-    expect(company({ priorNotice: true, contractValueExclVatEur: 30_000 })).toMatchObject({
       state: 'required',
-      reason: 'threshold-reached',
+      reason: 'prior-notice-works',
+      nextAction: 'declare-works-before-start',
     });
     expect(company({ priorNotice: null })).toMatchObject({
       state: 'unknown',
@@ -358,7 +351,7 @@ describe('version 3 of the declaration of works, by the company’s counting cho
     });
     // The prior notice still decides first, and from €5,000 both readings require it.
     expect(onV3({ ...direct, priorNotice: true })).toMatchObject({
-      state: 'unknown',
+      state: 'required',
       reason: 'prior-notice-works',
     });
     expect(onV3({ ...direct, priorNotice: null }).reason).toBe('prior-notice-unknown');

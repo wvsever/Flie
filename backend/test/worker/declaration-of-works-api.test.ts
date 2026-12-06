@@ -107,12 +107,12 @@ describe('the declaration of works, version 2', () => {
       reason: 'below-threshold',
     });
 
-    // Art. 30bis, § 9, third paragraph, names only the works of § 1, 1°, b): not settled.
     await patchProject({ priorNotice: true });
     expect(await declaration()).toMatchObject({
-      state: 'unknown',
+      state: 'required',
       reason: 'prior-notice-works',
-      nextAction: 'ask-adviser',
+      nextAction: 'declare-works-before-start',
+      timing: 'fifteen-days-before-works-start',
     });
 
     await patchProject({ priorNotice: false, contractValueExclVatEur: 30_000 });

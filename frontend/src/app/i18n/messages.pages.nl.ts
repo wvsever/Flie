@@ -610,7 +610,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.several-subcontractors':
     'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
   'compliance.reason.prior-notice-works':
-    'Onder de drempels hebben de werken een voorafgaande kennisgeving volgens de Welzijnswet nodig. Art. 30bis, § 9, van de wet van 27 juni 1969 schrapt de vrijstelling alleen voor de „andere werken” van § 1, 1°, b); of bouwwerken met een voorafgaande kennisgeving ze verliezen, regelen de bewaarde teksten niet. Vraag het je adviseur of de RSZ.',
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. Flie past de vrijstelling onder de drempels dan niet toe (art. 30bis, § 9); de gelezen teksten beslechten dit niet.',
   'compliance.reason.engaged-subcontractor':
     'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
   'compliance.reason.no-subcontractor':

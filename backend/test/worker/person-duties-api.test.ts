@@ -12,8 +12,10 @@ const SAM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01';
 const ROBIN = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02';
 const KIM = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03';
 const YARD_WORKER = '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e77';
-// CIaO applies to construction at this synthetic installation from 1 June 2026.
+// This synthetic installation sends to CIaO from 1 June 2026; the duty itself follows the law,
+// arrival and departure from 1 January 2027 (royal decree of 16 September 2026, art. 8).
 const CIAO = { CIAO_START_DATE: '2026-06-01' } as const;
+const IN_LAW = '2027-01-04';
 
 interface Evaluation {
   obligation: string;
@@ -86,7 +88,7 @@ const duty = (evaluations: Evaluation[], obligation: string): Evaluation | undef
 
 describe('duties per person on site', () => {
   it('lists every assigned person with their own duties for an administrator', async () => {
-    const response = await call('/api/v1/compliance?date=2026-12-01', { cookie: admin, env: CIAO });
+    const response = await call(`/api/v1/compliance?date=${IN_LAW}`, { cookie: admin, env: CIAO });
     expect(response.status).toBe(200);
     const body = await json<Overview>(response);
     const harbour = people(body, HARBOUR);
@@ -102,7 +104,11 @@ describe('duties per person on site', () => {
         state: 'required',
         nextAction: 'register-arrival-departure',
       });
-      expect(duty(person.evaluations, 'declaration-of-works')).toMatchObject({ state: 'unknown' });
+      // The declaration of works is the company's duty, never a person's.
+      expect(duty(person.evaluations, 'declaration-of-works')).toMatchObject({
+        state: 'not-applicable',
+        reason: 'no-duty-for-party',
+      });
     }
     // The yard has no declaration: its person's duty is unknown, never "nothing to do".
     const [yard] = people(body, YARD);
@@ -150,12 +156,17 @@ describe('duties per person on site', () => {
     const text = await plain.text();
     const body = JSON.parse(text) as Mine;
     expect(body.sites.map((row) => [row.worksiteId, row.siteRole])).toEqual([[HARBOUR, 'crew']]);
-    expect(duty(body.sites[0]?.evaluations ?? [], 'attendance-ciao-construction')).toMatchObject({
-      party: 'person-on-site',
-      state: 'required',
-      nextAction: 'register-arrival-departure',
-      timing: 'in-real-time',
-    });
+    // Today: a person registers arrival and departure from 1 January 2027, before it has no duty.
+    expect(duty(body.sites[0]?.evaluations ?? [], 'attendance-ciao-construction')).toMatchObject(
+      body.date >= '2027-01-01'
+        ? {
+            party: 'person-on-site',
+            state: 'required',
+            nextAction: 'register-arrival-departure',
+            timing: 'in-real-time',
+          }
+        : { party: 'person-on-site', state: 'not-applicable', reason: 'before-ciao-start' },
+    );
     // No other person, and none of the site's facts.
     for (const hidden of [SAM, KIM, YARD_WORKER, 'Kim Roofer', 'SYNTH0000001A', 'amountExclVat'])
       expect(text).not.toContain(hidden);

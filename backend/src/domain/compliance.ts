@@ -327,14 +327,13 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   if (count !== 'none' && value >= DECLARATION_ONE_SUBCONTRACTOR_EUR) return required;
   // Below €5,000 one direct subcontractor with its own may count as one or as two (Q-411eada9).
   if (count === 'unclear') return unknown('subcontractor-count-unclear');
-  // Below the exemption amount. § 9, third paragraph, of the Act of 27 June 1969 leaves no
-  // exemption for "de werken bedoeld in § 1, 1°, b)", the *other* works that need a prior notice
-  // under the Welfare Act. Whether construction works (§ 1, 1°, a) with a prior notice lose it is
-  // not settled: the Act names b) only, the explanatory memorandum (Chamber DOC 53 3053/001, p. 11,
-  // not law) reads more widely. So a recorded notice leaves the rule unknown (rule check, 6
-  // December 2026), and an unrecorded one too, as it may change the result.
+  // Below the exemption amount; § 9, third paragraph, leaves no exemption for prior-notice works.
+  // The owner's reading (D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed): a recorded prior notice ends the
+  // exemption. The Act names only the "other works" of § 1, 1°, b); the explanatory memorandum
+  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads more widely, so the saved texts do not
+  // settle it for construction works (rule check, 6 December 2026; awaiting the owner).
   if (facts.priorNotice === null) return unknown('prior-notice-unknown');
-  if (facts.priorNotice) return unknown('prior-notice-works');
+  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
   return notApplicable('below-threshold');
 }
 

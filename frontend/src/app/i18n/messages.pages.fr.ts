@@ -620,7 +620,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
-    'Sous les seuils, les travaux exigent une notification préalable selon la loi sur le bien-être. L’art. 30bis, § 9, de la loi du 27 juin 1969 ne supprime l’exemption que pour les « autres travaux » du § 1er, 1°, b) ; les textes conservés ne disent pas si des travaux de construction avec notification préalable la perdent. Demandez à votre conseiller ou à l’ONSS.',
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être. Flie n’applique alors pas l’exemption sous les seuils (art. 30bis, § 9) ; les textes lus ne le tranchent pas.',
   'compliance.reason.engaged-subcontractor':
     'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
   'compliance.reason.no-subcontractor':

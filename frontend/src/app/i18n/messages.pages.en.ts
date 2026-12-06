@@ -602,7 +602,7 @@ export const pagesEn = {
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
-    'Below the thresholds, the works need a prior notice under the Welfare Act. Art. 30bis, § 9, of the Act of 27 June 1969 removes the exemption only for the “other works” of § 1, 1°, b); whether construction works with a prior notice lose it is not settled by the saved texts. Ask your adviser or RSZ.',
+    'The works need a prior notice under the Welfare Act. Flie then treats the exemption below the thresholds as not applying (art. 30bis, § 9); the texts read do not settle this.',
   'compliance.reason.engaged-subcontractor':
     'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
   'compliance.reason.no-subcontractor':
