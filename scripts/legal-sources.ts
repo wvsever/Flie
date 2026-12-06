@@ -2427,6 +2427,264 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '8655e4a32762886beeb27293a91af8fdc46768e3a3014722356e62f165f2c222',
   },
+  {
+    id: 'pc124-wage-scales-cao-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on sectoral wage scales',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012048',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2045d6f89dc0678c3b254adb3ffe5b73e57efdb2d03bb2caace2a4d2baccc869',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2016-12-12',
+    title:
+      'Royal decree of 12 December 2016 making binding the PC 124 agreement of 10 December 2015 amending the wage-scale agreement of 12 June 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-01-25&numac=2016012213',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2c381f1df190af45c99ea0c5b167bad529e9697954393d8d99dbba3769364b96',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2018-01-31',
+    title:
+      'Royal decree of 31 January 2018 making binding the PC 124 agreement of 29 June 2017 amending the wage-scale agreement of 12 June 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2018-02-23&numac=2017031848',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '735312d8888970a69e330814073f95876662ade7003b726003e4dd05f0e9eae4',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2019-12-03',
+    title:
+      'Royal decree of 3 December 2019 making binding the PC 124 agreement of 9 July 2019 amending the wage-scale agreement of 12 June 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-12-19&numac=2019014943',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '0b62d31c31b32d166daf9389f39193c926decc0bdb12848b5f16d0fb9f6bce48',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2022-06-26',
+    title:
+      'Royal decree of 26 June 2022 making binding the PC 124 agreement of 1 December 2021 amending the wage-scale agreement of 12 June 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-11-23&numac=2022041493',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '5505c5da43463e5e2ad01e82dc25778220edbc68257731857ccabf9270fff009',
+  },
+  {
+    id: 'pc124-wage-scales-cao-binding-2024-01-08',
+    title:
+      'Royal decree of 8 January 2024 making binding the PC 124 agreement of 26 June 2023 amending the wage-scale agreement of 12 June 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-29&numac=2023206655',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '7e385d48c2c23f1e7450aa86304fa6e0b1ff71a577efa9e10c18dc6e69ad90f1',
+  },
+  {
+    id: 'pc124-conditions-cao-2011-binding-2012-09-20-a',
+    title:
+      'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2012-10-11&numac=2012012040',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24',
+  },
+  {
+    id: 'pc124-conditions-cao-2011-binding-2012-09-20-b',
+    title:
+      'Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions 2009-2010',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2012-10-16&numac=2012012039',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407',
+  },
+  {
+    id: 'pc124-travel-cao-2019-binding-2020-09-06',
+    title:
+      'Royal decree of 6 September 2020 making binding the PC 124 agreement of 30 September 2019 on travel cost allowances',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-10-07&numac=2020042670',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce',
+  },
+  {
+    id: 'vcro-codex',
+    title:
+      'Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018245/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad',
+  },
+  {
+    id: 'flemish-enforcement-framework-decree-2023-codex',
+    title: 'Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1038742/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9',
+  },
+  {
+    id: 'flemish-enforcement-second-implementation-decree-2026',
+    title:
+      'Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042078/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f',
+  },
+  {
+    id: 'klip-delegation-decree-2014',
+    title:
+      'Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024635/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '5cb980562b07b2413b865b681b75499572abacfe87ccaef60b8568208244c493',
+  },
+  {
+    id: 'klip-fee-decree-2017',
+    title: 'Flemish government decree of 8 September 2017 on the fee for a KLIP plan request',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1028673/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: 'b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92',
+  },
+  {
+    id: 'klip-imkl-ministerial-decree-2025',
+    title: 'Ministerial decree of 7 November 2025 approving version 3.0 of IMKL and PMKL',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041541/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '7cdb5f03cbd4bd74dd55dea5b3113f2bee8f9993ee86fccc169fc159cf90c3d6',
+  },
+  {
+    id: 'klip-gigabit-decree-2026',
+    title:
+      'Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042183/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '2421ed0364c620a0cdbcc31dd1ff2568629aa899f220a8032c7817b00bf18cbc',
+  },
+  {
+    id: 'flemish-traffic-regulation-2024',
+    title:
+      'Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, in force 1 June 2027, Codex Vlaanderen',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040219/VolledigDocument',
+    how: 'fetch',
+    ext: 'json',
+    sha256: '114b3ee90b2c58fee5ef43f1943240b07067f8d89b52340b26f65c68fde373b7',
+  },
+  {
+    id: 'walloon-public-road-code-decree-2025',
+    title:
+      'Walloon government decree of 17 July 2025 on the regionalised rules of the code of the public road, in force 1 June 2027, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/07/17/2025006266/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '102d8a69fab43935fe004b7ce7b81b7b9010da5bc8fe197c6f984eb1e9b55c6a',
+  },
+  {
+    id: 'walloon-exceptional-vehicles-decree-2024',
+    title:
+      'Walloon government decree of 21 March 2024 on exceptional vehicles and transport authorisations, in force 1 March 2024, Wallex',
+    url: 'https://wallex.wallonie.be/contents/acts/106/106334.html',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'bfac8600d32eac6369465a047e575c293add7801e64e85010b62a9c37ed9c8fe',
+  },
+  {
+    id: 'walloon-premiums-amendment-decree-2026-09-24',
+    title:
+      'Walloon government decree of 24 September 2026 amending the 2019 premium regime for audits and energy-saving and renovation investments',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007080',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '1c027335b20057d1d679a2b9b9e52df2100b5f9bb85f02c3dd6ccacb2d0add1c',
+  },
+  {
+    id: 'walloon-premiums-ministerial-decree-2026-09-24',
+    title:
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 27 May 2019 executing the 2019 premium regime',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007079',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '143241920d92ffcc3276b8adc39d622f2c8630d0a18246abc40addf4f01c0bb3',
+  },
+  {
+    id: 'ghent-infrastructure-works-regulation-2021',
+    title:
+      'Ghent regulation on infrastructure and utility works (NINF), approved by the council on 25 January 2021',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/ec1bd626-5057-4700-9c1f-4ced820542e7',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2',
+  },
+  {
+    id: 'ghent-public-road-occupation-police-regulation',
+    title:
+      'Ghent police regulation on private occupation of the public road (chapter 6), as amended up to 20 December 2021',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/7943bc08-1059-4569-8459-c958e6f959d4',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063',
+  },
+  {
+    id: 'ghent-parking-annual-permit-regulation-2018',
+    title:
+      'Ghent regulation of 19 November 2018 on annual permits for temporary occupation of parking places',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/ad694056-f1a7-4346-ad45-5567f317dfec',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766',
+  },
+  {
+    id: 'ores-gas-meter-location-g02',
+    title:
+      'ORES sheet G-02 on preparing the indoor gas meter location, version 06 of 30 July 2021 (not law)',
+    url: 'https://media.ores.be/ores-cms/ct3g2drw/g-02-fr.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '74cee3a4b91233240e86358ad7a0770135aff46b975ac5aa99069d5e8c14fa8c',
+  },
+  {
+    id: 'ores-gas-meter-room-g04',
+    title:
+      'ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)',
+    url: 'https://media.ores.be/ores-cms/togaejao/g-04-fr.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874',
+  },
+  {
+    id: 'ores-gas-connection-regulation-2014',
+    title:
+      'ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014',
+    url: 'https://media.ores.be/ores-cms/jxdngylp/r%C3%A8glement-de-raccordement-gaz-basse-pression-24042014-erratum-16052014.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: '6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b',
+  },
+  {
+    id: 'sibelga-gas-technical-regulation-proposal-2024',
+    title:
+      'Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force)',
+    url: 'https://odoo-brubox.acsone.eu/publication/document/notype/2024/fr/Reglement-technique-Gaz.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06',
+  },
+  {
+    id: 'eu-regulation-2017-1151',
+    title:
+      'Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6d-TEMP and 6d), consolidated Dutch text of 13 August 2026',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02017R1151-20260813',
+    how: 'browser',
+    ext: 'html',
+    sha256: '449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
