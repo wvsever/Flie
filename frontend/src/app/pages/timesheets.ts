@@ -17,11 +17,14 @@ import { holdFocus } from '../shared/focus';
 import { Session } from '../session/session.service';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import { WeekCorrections } from './week-corrections';
+import { WorkingTimeNotes } from './working-time-notes';
+import { belgianPublicHolidays } from '../shared/belgian-holidays';
+import { totalsNotes } from '../shared/working-time';
 
 /** Weekly review for supervisors (their sites) and administrators (everyone). */
 @Component({
   selector: 'flie-timesheets',
-  imports: [ApprovalHistory, RouterLink, WeekCorrections],
+  imports: [ApprovalHistory, RouterLink, WeekCorrections, WorkingTimeNotes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../shared/week-nav.css'],
   styles: `
@@ -308,6 +311,11 @@ import { WeekCorrections } from './week-corrections';
               @if (blocker(row); as reason) {
                 <p class="small muted sheet-blocker">{{ reason }}</p>
               }
+              @if (noteCount(row); as count) {
+                <p class="small muted" data-testid="working-time-hint">
+                  {{ i18n.t('workingTime.hint', { count }) }}
+                </p>
+              }
             </div>
             <span class="badge sheet-state" [attr.data-status]="row.state">{{
               stateLabel(row.state)
@@ -378,6 +386,11 @@ import { WeekCorrections } from './week-corrections';
             </div>
             @if (open() === row.workerId) {
               <div class="sheet-detail">
+                <flie-working-time-notes
+                  [workerId]="row.workerId"
+                  [week]="week()"
+                  [stamp]="row.revision"
+                />
                 <flie-week-corrections
                   [workerId]="row.workerId"
                   [week]="week()"
@@ -449,6 +462,22 @@ export class Timesheets implements OnInit {
 
   ngOnInit(): void {
     void this.load();
+  }
+
+  /** The statutory public holidays of the week, for the working-time summary (BC22). */
+  private readonly holidays = computed(() => {
+    const week = this.week();
+    const sunday = shiftDays(week, 6);
+    const map = new Map<string, string>();
+    for (const year of new Set([week.slice(0, 4), sunday.slice(0, 4)]))
+      for (const { holiday, date } of belgianPublicHolidays(Number(year)))
+        if (date >= week && date <= sunday) map.set(date, holiday);
+    return map;
+  });
+
+  /** How many working-time notes the daily totals give; the open week shows them all. */
+  protected noteCount(row: TimesheetRow): number {
+    return totalsNotes(this.week(), row.dailyMs, this.holidays()).length;
   }
 
   protected toggle(workerId: string): void {

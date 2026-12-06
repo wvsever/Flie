@@ -28,6 +28,7 @@
 - **Use my location** suggests the nearest open site without storing or sending the position, and a printed site code preselects a site for confirmation. Long site lists on Today can be searched by name, ignoring accents, also offline.
 - Taps work offline: they wait on the device and are sent exactly once when the connection returns ([T2](docs/implementation-plan.md#ticket-t2)).
 - Supervisors and administrators review weekly hours, approve them and download a CSV of approved weeks, and correct missing or mistaken entries with a reason ([T3](docs/implementation-plan.md#ticket-t3)). A late stop, a wrong time or a start without a site is changed in one correction with **Change time** ([T4](docs/implementation-plan.md#ticket-t4)). Every timesheet approval is kept with its reopenings and can be downloaded again.
+- When a reviewer opens a week on **Hours**, **Working-time notes** list, from the recorded entries, days above 8 and 11 hours and weeks above 40 and 50 hours, less than 11 hours of rest between two days, more than six hours without a break, Sunday, public-holiday and night work, with the article of the Labour Act each comes from, the catch-up rest due day where the Act gives one and what to check; each row counts the notes its daily totals give. Advice only: nothing is refused, stored or filed, and Flie does not know the company's derogations ([BC22](docs/belgian-construction-plan.md#ticket-bc22), first slice, [ADR 0044](docs/adr/0044-working-time-advice.md), proposed).
 
 ### Planning, work orders and photos
 

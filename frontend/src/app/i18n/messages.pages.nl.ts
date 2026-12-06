@@ -288,6 +288,40 @@ export const pagesNl: PageMessages = {
     'Een deel van deze week is op werven waar je geen ploegleider bent; een beheerder keurt die goed.',
   'time.handIn': 'Deze week indienen',
   'time.handedIn': 'Week ingediend om na te kijken.',
+  'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
+  'workingTime.title': 'Opmerkingen over arbeidstijd',
+  'workingTime.intro':
+    'Advies uit de geregistreerde tijd, getoetst aan de Arbeidswet. Niets wordt geweigerd, betaald of aangegeven, en Flie weet niet op welke afwijkingen het bedrijf zich beroept.',
+  'workingTime.none': 'Geen opmerkingen voor deze week.',
+  'workingTime.source':
+    'Arbeidswet van 16 maart 1971 en Feestdagenwet van 4 januari 1974, zoals het project ze las; niet nagekeken door een specialist.',
+  'workingTime.dayCeiling': '{day}: {hours}, boven de grens van 11 uur (art. 27)',
+  'workingTime.weekCeiling': '{hours} deze week, boven de grens van 50 uur (art. 27)',
+  'workingTime.dayNormal': 'Meer dan 8 uur op {count} dagen: {days} (art. 19)',
+  'workingTime.weekNormal': '{hours} deze week, meer dan 40 uur (art. 19)',
+  'workingTime.shortRest':
+    '{day}: {hours} rust voor de eerste start, minder dan 11 uur (art. 38ter)',
+  'workingTime.noBreak': '{day}: {hours} zonder pauze (art. 38quater)',
+  'workingTime.sunday': '{day}: {hours} zondagsarbeid (art. 11)',
+  'workingTime.holiday': '{day}: {hours} gewerkt op {name}',
+  'workingTime.night': 'Arbeid tussen 20 en 6 uur op {days} (art. 35)',
+  'workingTime.open': '{day}: een registratie staat nog open, dus die tijd telt niet mee',
+  'workingTime.next.ceiling':
+    'Alleen toegestaan bij een ongeval of dringende arbeid. Controleer de registraties.',
+  'workingTime.next.derogation':
+    'Ga na of een afwijking geldt, zoals een sectorakkoord of het arbeidsreglement.',
+  'workingTime.next.break':
+    'Een pauze is verplicht zodra het werk langer dan zes uur duurt. Controleer de registraties.',
+  'workingTime.next.sundayFull':
+    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is een volle dag inhaalrust verschuldigd tegen {date} (art. 16).',
+  'workingTime.next.sundayHalf':
+    'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is minstens een halve dag inhaalrust verschuldigd tegen {date} (art. 16).',
+  'workingTime.next.holiday':
+    'Inhaalrust is verschuldigd binnen zes weken, tegen {date} (Feestdagenwet, art. 11).',
+  'workingTime.next.night':
+    'Nachtarbeid mag alleen in de gevallen die de wet noemt. Ga na of er een geldt.',
+  'workingTime.next.open':
+    'Voeg hieronder de ontbrekende stop toe, of vraag de werknemer de registratie te stoppen.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',

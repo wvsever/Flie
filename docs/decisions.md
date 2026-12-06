@@ -81,4 +81,5 @@
 | [D-f7c4af95-289d-4999-aaf3-792c8f543e82](decisions-details.md#d-f7c4af95-289d-4999-aaf3-792c8f543e82) | Advice is shown without waiting for a specialist: estimated Euro standard per zone region, Limosa notes, no safety-professional gate |
 | [D-d61894fa-dda4-4bf3-9634-c68298e78de4](decisions-details.md#d-d61894fa-dda4-4bf3-9634-c68298e78de4) | Payroll kinds named after the royal decree of 10 June 2001, filled only from recorded weather stops; BC5 columns keep factual names |
 | [D-1205e871-1967-4cdf-8be0-ba8a820e740e](decisions-details.md#d-1205e871-1967-4cdf-8be0-ba8a820e740e) | BC32 to BC40 turn the owner's development priorities into tickets |
+| [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f) | Working-time notes on the weekly review, worked out in the browser, advice only |
 | [D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe) | Questions the law leaves open are company choices on Settings → Company choices, defaulting to the careful reading; they advise and never block |
