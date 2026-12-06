@@ -2166,6 +2166,71 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/diary:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSiteDiary
+      summary: A site's diary for one day (BC7 first slice, ADR 0051).
+      description: >-
+        The stored entry (weather and note) and the day's time sessions at the site, each with the worker's name and
+        employer that day; a session belongs to the local day it started, at the site of its start or the site linked to
+        it later. The browser adds work orders, photos and snags from their own routes and labels what was not recorded.
+        Administrators read every site; a supervisor a site they supervise on that day, and 404 for any other site or
+        day. Workers get 403. 422 for a day after today. Advice only: nothing here blocks other work.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The day's diary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteDiaryDay' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: writeSiteDiary
+      summary: Write the weather and note of a site's day, for today or the six days before. Needs a connection.
+      description: >-
+        Same access as reading. `version` is the version the writer saw, 0 when there was no entry. Sending what is
+        stored again changes nothing and answers 200 as a replay; another change against an older version is 409
+        stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
+        weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
+        holds the weather and the note's length, never its text.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [date, version, note]
+              properties:
+                date: { type: string, format: date }
+                version: { type: integer, minimum: 0 }
+                weather: { $ref: '#/components/schemas/DiaryWeather' }
+                note: { type: string, maxLength: 1000 }
+      responses:
+        '200':
+          description: Written, or a replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entry, replayed]
+                properties:
+                  entry: { $ref: '#/components/schemas/SiteDiaryEntry' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/snags:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -8357,6 +8422,46 @@ components:
             sizeBytes: { type: integer }
             createdAt: { type: string, format: date-time }
         replayed: { type: boolean }
+    DiaryWeather:
+      description: The day's weather, picked from a fixed list; null while nobody recorded it.
+      type: [string, 'null']
+      enum: [dry, rain, wind, frost, snow, heat, null]
+    SiteDiaryEntry:
+      type: object
+      required: [weather, note, version, updatedByName, updatedAt]
+      properties:
+        weather: { $ref: '#/components/schemas/DiaryWeather' }
+        note: { type: string, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string, description: The member who last changed it. }
+        updatedAt: { type: string, format: date-time, description: When Flie received the change. }
+    SiteDiaryDay:
+      type: object
+      required: [worksiteId, siteLabel, date, entry, sessions, canWrite]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        entry:
+          oneOf:
+            - { $ref: '#/components/schemas/SiteDiaryEntry' }
+            - { type: 'null' }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, employerName, startedAt, endedAt, workedMs, breakMs]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              employerName: { type: [string, 'null'] }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              workedMs: { type: integer, minimum: 0 }
+              breakMs: { type: integer, minimum: 0 }
+        canWrite:
+          type: boolean
+          description: Whether the caller may still write this day's entry (active site, today or the six days before).
     SentCrewMessage:
       type: object
       required:

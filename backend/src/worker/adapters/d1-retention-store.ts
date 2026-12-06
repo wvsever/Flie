@@ -60,6 +60,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
   'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
+  'site-diary': 'SELECT 1 FROM site_diary_entries r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
@@ -143,6 +144,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Site diary entries (BC7) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM site_diary_entries t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
@@ -747,6 +750,8 @@ export class D1RetentionStore implements RetentionStore {
     const messages = (date: string, max: string): string =>
       `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
     const messageLimit = Math.max(1, Math.floor(limit / 4));
+    const diaries = (date: string, max: string): string =>
+      `SELECT id FROM site_diary_entries WHERE diary_date < ${date} ORDER BY diary_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -806,6 +811,16 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM crew_messages WHERE id IN (${messages('?1', '?2')})`)
         .bind(beforeDate, messageLimit),
+      // Site diary entries (ADR 0051): one row each, with their audit events first.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'site-diary'
+             AND resource_id IN (${diaries('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM site_diary_entries WHERE id IN (${diaries('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -815,7 +830,9 @@ export class D1RetentionStore implements RetentionStore {
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
       crewMessages: changes(results[11]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
+      siteDiaryEntries: changes(results[13]),
+      auditEvents:
+        (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]) + changes(results[12]),
     };
   }
 

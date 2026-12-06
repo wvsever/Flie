@@ -34,7 +34,16 @@ const SCREENS: Readonly<
   },
   supervisor: {
     who: /Sam Supervisor/,
-    paths: ['/', '/timesheets', '/sites', `/sites/${HARBOUR}`, '/obligations', '/trips'],
+    paths: [
+      '/',
+      '/timesheets',
+      '/sites',
+      `/sites/${HARBOUR}`,
+      // The site diary (BC7, ADR 0051).
+      `/sites/${HARBOUR}/diary`,
+      '/obligations',
+      '/trips',
+    ],
   },
   worker: { who: /Robin Worker/, paths: ['/', '/trips'] },
 };

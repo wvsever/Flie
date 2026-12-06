@@ -136,6 +136,14 @@ async function fixture(): Promise<void> {
         ),
       ];
     }),
+    // A site diary entry written in Robin's member account (BC7, ADR 0051), as if Robin had
+    // been the site's supervisor that day, and one by the administrator, which stays out.
+    env.DB.prepare(
+      "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-01', 'rain', 'Roof tiles delivered (demo)', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-02', NULL, 'Admin only (demo)', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, DEMO.admin, at, at),
     // A snag Robin recorded (BC19), named a party for and photographed.
     env.DB.prepare(
       "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
@@ -220,6 +228,7 @@ describe('personal data export', () => {
         'safetyQualifications',
         'sessions',
         'shifts',
+        'siteDiaryEntries',
         'siteLinks',
         'snagChanges',
         'snagPhotos',
@@ -247,6 +256,7 @@ describe('personal data export', () => {
     const text = JSON.stringify(data);
     expect(text).not.toContain(KIM);
     expect(text).not.toContain('Kim only');
+    expect(text).not.toContain('Admin only');
     expect(text).not.toContain('id_hash');
     expect(text).not.toContain('oidc_subject');
     expect(data.sections['officialIdentifiers']?.[0]?.['nationalNumber']).toBe('•••••••8901');
