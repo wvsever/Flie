@@ -88,3 +88,17 @@ The project owner has no human legal adviser. Everything below is an AI reading 
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist.
 
 The terms set under the GIPOD decree, named above as still unknown, are now read in its implementing decree of 9 December 2016 ([legal sources](../legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016)). Ground works on the road go into GIPOD at the latest four weeks before for category 2 (more than 3 m² or 10 m), the working day before for category 3, two or six months before for category 1, and by the first working day after an urgent start (arts. 3/1 and 3/7). Other works on the road that last more than a day, need a signalling permit and take a lane or close a street go in four weeks before (art. 3/4). There is no fine where the permits allow an earlier start. An optional GIPOD reference per Flemish permit is proposed in [BC16](../belgian-construction-plan.md#ticket-bc16) and awaits the owner.
+
+## Update, 6 December 2026: a signalling authorisation kind (proposed)
+
+A research note and a proposal, from the saved copies ([analysis](../legal-analysis-2026-12-05.md#roads-pipelines-and-transport), [legal sources](../legal-sources.md#regional-permits-and-road-works-flanders-brussels-and-wallonia)). It is an AI reading, changes no decision, and nothing here is built.
+
+The update above names a "signalling permit", but the list of kinds in the decision has none; today the office can only record it as *other*. The proposal is a kind *signalling authorisation*, with a note that depends on the day and, as text, on the region:
+
+- **Flanders and Brussels, until 31 May 2027.** Whoever carries out works on the public road signals them. Priority, prohibition, mandatory and parking signs and temporary lane markings need an authorisation: from the mayor or a delegate, or for a motorway from the minister or a delegate (Road Code of 1 December 1975, art. 78.1.1). The authorisation must be at the works and is shown on every request of the competent authority (ministerial decree of 7 May 1999, art. 1.2.1). The signs go when the works end (art. 78.1.2).
+- **Wallonia.** Art. 78 of the Road Code was repealed there in 2019 and the 1999 decree from 1 March 2021. The government decree of 16 December 2020 applies: the authorisation is shown on every request of the competent authority, and the signalling is checked daily and after weather that can disturb it, such as a storm or snow.
+- **From 1 June 2027.** The federal Code of the public road (royal decree of 3 June 2024) and the Brussels code enter into force and repeal the 1975 Road Code. Works signalling then leaves federal law, and the regional rules that replace art. 78 in Flanders and Brussels are not saved. From that day the note for those regions reads "rule not recorded".
+
+The crew's view on Today would show the kind like any other permit; the screen still never presents itself as the authorisation. Flie decides no region, counts no term and blocks nothing ([D-935cac80-74d5-4432-a859-66e6421db681](../decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)).
+
+**Not verifiable from the copies.** The header of the saved 1975 Road Code still names 1 September 2026 as its repeal date for Brussels and Wallonia, while the saved federal and Brussels codes give 1 June 2027; the Walloon government decree of 17 July 2025 that the header cites is not saved. A person should confirm the dates before any note ships.

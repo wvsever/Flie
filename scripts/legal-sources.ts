@@ -543,7 +543,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2019-02-14-stamps',
     title:
-      'PC 124 collective agreement of 14 February 2019 (151099/CO/124) on loyalty stamps and bad-weather stamps paid by the Constructiv subsistence fund',
+      'PC 124 collective agreement of 14 February 2019 (151099/CO/124) amending, for foreign employers, the agreement of 12 September 2013 on loyalty stamps and bad-weather stamps',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
     how: 'fetch',
     sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',

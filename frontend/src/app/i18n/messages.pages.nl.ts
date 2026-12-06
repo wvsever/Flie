@@ -2050,7 +2050,7 @@ export const pagesNl: PageMessages = {
   'siteSafety.decreeAsks':
     'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
   'safety.refresher.source':
-    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026; ze bindt de werkgevers van PC 124 vijftien dagen na de bekendmaking in het Belgisch Staatsblad (wet van 5 december 1968, art. 26); datum van bekendmaking niet vastgelegd; of een koninklijk besluit ze algemeen verbindend verklaarde, is niet vastgelegd; AI-lezing, geen juridisch advies.',
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026 en algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026 (Belgisch Staatsblad van 28 september 2026); voor arbeiders van werkgevers van PC 124; het besluit vermeldt zelf geen datum van inwerkingtreding; AI-lezing, geen juridisch advies.',
   'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
   'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
   'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',

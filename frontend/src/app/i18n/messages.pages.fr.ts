@@ -2078,7 +2078,7 @@ export const pagesFr: PageMessages = {
   'siteSafety.decreeAsks':
     'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 ; elle lie les employeurs de la CP 124 quinze jours après sa publication au Moniteur belge (loi du 5 décembre 1968, art. 26) ; date de publication non enregistrée ; son extension par arrêté royal n’est pas enregistrée ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; l’arrêté ne mentionne pas lui-même de date d’entrée en vigueur ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',

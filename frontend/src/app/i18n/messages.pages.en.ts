@@ -2023,7 +2023,7 @@ export const pagesEn = {
   'siteSafety.decreeAsks':
     'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
   'safety.refresher.source':
-    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026; it binds PC 124 employers fifteen days after its notice in the Belgian Gazette (Act of 5 December 1968, art. 26); notice date not recorded; whether a royal decree made it generally binding is not recorded; AI reading, not legal advice.',
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the decree states no date of its own from which it applies; AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
