@@ -41,8 +41,11 @@ export interface ApplicabilityInput {
   /** The working day in Europe/Brussels. */
   readonly date: LocalDate;
   /**
-   * The CIaO start for construction and concrete, configured per installation. RSZ announces
-   * 1 April 2027; the instrument setting it is not confirmed, so it is never hard-coded.
+   * The CIaO start for construction and concrete, configured per installation. In law the
+   * registration at each arrival and departure applies from 1 January 2027 (Programme Act of
+   * 30 May 2026, arts. 129 and 131; royal decree of 16 September 2026, art. 8); 1 April 2027 is
+   * only the date RSZ announces for its CIaO service, found in no legal text. What RSZ expects
+   * between the two is open, so the company chooses the date and it is never hard-coded.
    */
   readonly ciaoStartDate: LocalDate | null;
 }

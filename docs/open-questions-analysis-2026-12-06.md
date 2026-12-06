@@ -325,6 +325,8 @@ No project page states ten years as the current VAT retention period, so nothing
 - **D-L's wording** and the deployment guide paragraph it asks for: the `eu` jurisdiction as a GDPR choice.
 - **`scripts/legal-sources.ts`**: the old Civil Code's description could add "repealed from 1 September 2027 for later contracts"; not wrong as it stands.
 
+*Follow-up, 6 December 2026:* a later change on the same day did all of the above except the `docs/legal-sources.md` additions. The code comment now gives 1 January 2027 as the legal start and 1 April 2027 as RSZ's service date, and the test names no longer present 1 April 2027 as a start; the prior-notice hint names asbestos removal and the first use of biological agents in English, Dutch and French and says once that other cases are unknown, with FOD WASO as the next step. Dated notes were added, without rewriting the accepted text, to ADRs 0017, 0038, 0041 and 0042, D-bf59c872, BC3, questions 8, 11 and 13 for RSZ, Q-ffecc6f5's question, the 5 December analysis (art. 49 and D-L) and owner item 60; the old Civil Code's description in `scripts/legal-sources.ts` now names the repeal.
+
 ## Checks made while writing this page
 
 Before keeping a quote, this page checked it against the text extracted from the file in `legal-sources/` (HTML tags removed, PDFs through `pdftotext`, accents and case ignored). All 106 checks matched; seven only after the caveats above (a sentence split by the two-column layout, Justel footnote markers, placeholders for accented letters).

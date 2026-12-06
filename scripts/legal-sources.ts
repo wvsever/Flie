@@ -735,7 +735,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'civil-code-1804-contracts-part',
     title:
-      'Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim, Justel consolidated text',
+      'Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032154/justel',
     how: 'browser',
     sha256: '010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d',

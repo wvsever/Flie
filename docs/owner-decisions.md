@@ -63,7 +63,7 @@ Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-rea
 - [ ] **57.** D-G: No regional rule; records only, as D-659ee5a9 says.
 - [ ] **58.** D-J: Withholding checks kept 7 years by default; evidence optional.
 - [ ] **59.** D-K: Decided receipts get their own retention, 8 years by default.
-- [ ] **60.** D-L: Flie is not the invoice archive; the install guide sets Cloudflare's EU location at creation. *Before the first company installs.*
+- [ ] **60.** D-L: Flie is not the invoice archive; the install guide sets Cloudflare's EU location at creation, as a data-protection choice under GDPR chapter V rather than a VAT rule ([reading of 6 December 2026](open-questions-analysis-2026-12-06.md#where-invoices-may-be-stored)). *Before the first company installs.*
 - [ ] **61.** D-M: Agency workers in the payroll file: the existing company setting answers it.
 - [x] **62.** D-N: accepted on 6 December 2026 with the refinements of the law reading: cite by the date the contract was concluded, Book 7 from 1 September 2027 ([D-3d147970-9957-4d08-84c1-506cae6512f2](decisions-details.md#d-3d147970-9957-4d08-84c1-506cae6512f2)).
 - [ ] **63.** D-O: Before launch, a shared phone works only through the foreman's entry; badges wait for a company's request.
