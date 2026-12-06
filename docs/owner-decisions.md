@@ -54,16 +54,16 @@ Full texts in the [analysis](open-questions-analysis-2026-12-05.md#decisions-rea
 - [x] **49.** D-P: declined on 5 December 2026; the BC tickets are built to their full depth ([D-e93d06d7-c357-412e-bac6-2054e437c246](decisions-details.md#d-e93d06d7-c357-412e-bac6-2054e437c246)). This changes how items 54 and 55 read: D-A and D-C (providers off, official route until a simulation run) were written under D-P and can now be decided on their own merits.
 - [x] **50.** D-H: declined on 5 December 2026; Flie may suggest withholding amounts, never pay or file them ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
 - [x] **51.** D-I: declined on 5 December 2026; Flie may suggest pay amounts, never pay or file them ([D-bf59c872-9df9-4bde-b484-8a3a0a404375](decisions-details.md#d-bf59c872-9df9-4bde-b484-8a3a0a404375)).
-- [ ] **52.** D-F: Count subcontractors at every level for the "one single subcontractor" exemption; a new rule version where some unknowns become required. *Before the declaration-of-works rule is released.*
+- [x] **52.** D-F: moved to the company's administrator on 6 December 2026, default = careful reading (count subcontractors at every level); version 3 of the declaration of works follows the choice ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [ ] **53.** D-E: The Welfare Act's "other works" (art. 6ter) are the notices in other safety decrees. *Before the declaration-of-works rule is released.*
 - [ ] **54.** D-A: Official attendance providers are off in the 2027 release, with RSZ's free services linked; drop the CIAW items made moot by ADR 0020.
-- [ ] **55.** D-C: Agency and posted workers go by the official route until a simulation run.
+- [x] **55.** D-C: moved to the company's administrator on 6 December 2026, default = careful reading (RSZ's own service, outside Flie, until a simulation run); shown as advice ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [ ] **56.** D-D: The cleaning registration keeps 1 September 2024, after the owner saves the royal decree of 15 May 2024.
 - [ ] **57.** D-G: No regional rule; records only, as D-659ee5a9 says.
-- [ ] **58.** D-J: Withholding checks kept 7 years by default; evidence optional.
-- [ ] **59.** D-K: Decided receipts get their own retention, 8 years by default.
-- [ ] **60.** D-L: Flie is not the invoice archive; the install guide sets Cloudflare's EU location at creation. *Before the first company installs.*
-- [ ] **61.** D-M: Agency workers in the payroll file: the existing company setting answers it.
+- [x] **58.** D-J: moved to the company's administrator on 6 December 2026, default = careful reading (7 years, evidence optional, a reminder when the company asks for it) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
+- [x] **59.** D-K: moved to the company's administrator on 6 December 2026, default = careful reading (the built 7 years under Settings, Record retention, shown on Company choices) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
+- [x] **60.** D-L: moved to the company's administrator on 6 December 2026, default off (Flie holds working copies); switched on, Flie keeps the invoice files it stores for the seven years of VAT Code art. 60. The install guide recommends the EU jurisdiction at creation because of the GDPR ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
+- [x] **61.** D-M: moved to the company's administrator on 6 December 2026, default = careful reading (left out; the existing Settings, Payroll file, shown on Company choices) ([D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe), [ADR 0045](adr/0045-company-choices.md)).
 - [ ] **62.** D-N: Cite building-contract law by the contract's date (new Book 7 from 1 September 2027), after saving the Law of 22 July 2026.
 - [ ] **63.** D-O: Before launch, a shared phone works only through the foreman's entry; badges wait for a company's request.
 - [ ] **64.** D-Q: Close the demo sign-in question, stating the Microsoft work-account limit.

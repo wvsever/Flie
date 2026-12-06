@@ -59,6 +59,10 @@ One fact is not stored where the rule needs it: a site's activity is read today 
   - A day before version 2, and a kept evaluation going stale on a changed fact or version.
   - API tests that a supervisor sees only supervised sites and a worker is refused.
 
+## Update: version 3 follows the company's choice (6 December 2026)
+
+What "one single subcontractor" counts is now a company choice ([ADR 0045](0045-company-choices.md)): every level by default, the careful reading of art. 30bis, § 1, 4°, or direct subcontractors only. Version 3, from 6 December 2026, decides one direct subcontractor with its own below €5,000 by that choice instead of keeping it unknown; version 2 keeps the days before. The open point below is answered per company until RSZ answers.
+
 ## Open points
 
 - **What "één enkel onderaannemer" counts.** The contractor's direct subcontractors or every subcontractor in the chain ([Q-411eada9-d388-4d58-9c13-15f98b6c0d40](../open-questions-details.md#q-411eada9-d388-4d58-9c13-15f98b6c0d40)). To be asked of RSZ ([question 14](../questions-for-rsz.md#declaration-of-works)) and kept unknown until answered.

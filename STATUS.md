@@ -68,6 +68,8 @@
 - The [company deployment guide](docs/company-deployment.md#operator-checklist-from-a-fresh-account-to-a-pilot-crew) has an operator checklist.
 - A [public demo installation](docs/deployment.md#public-demo-installation) lets reviewers try each role with one click on invented data that resets every night. It runs on Cloudflare's free products only, with no photo storage and no payment method, and can show the realistic demo company, rebuilt every morning.
 
+- Administrators answer the questions the law leaves open on **Settings → Company choices** ([ADR 0045](docs/adr/0045-company-choices.md)): who counts as "one single subcontractor" for the declaration of works, where agency and posted workers' official attendance is registered, how long withholding checks are kept and whether evidence is asked on each, and whether Flie keeps invoice files as the company's archive. Each starts on the careful reading and says the law, who can answer it and who last changed it. The declaration-of-works advice, the withholding form's reminder and the official attendance page follow the choices; nothing is refused because of one. With the invoice archive on, approved receipts are kept seven years from 1 January after the year they were paid, through retention and erasure. Not yet: an export of all invoices for a period, regional permit fields and deleting withholding checks after the chosen years.
+
 ### Belgian government services
 
 - The official Belgian web service contracts are listed in a [source manifest](docs/belgium-sources.md), and local probes show both government signatures can be made in a Worker ([BE1](docs/implementation-plan.md#ticket-be1)); no adapter exists yet.

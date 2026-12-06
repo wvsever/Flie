@@ -135,7 +135,11 @@ export interface ExpenseReceiptStore {
   staleReservations(before: string, limit: number): Promise<ExpenseReceipt[]>;
   deleteReservation(id: string): Promise<void>;
   /** Decided receipts whose decision is older than the instant, oldest first. */
-  expired(before: string, limit: number): Promise<ExpenseReceipt[]>;
+  /**
+   * Decided receipts decided before the instant, except those the company's invoice archive
+   * keeps after the given day (ADR 0045).
+   */
+  expired(before: string, today: LocalDate, limit: number): Promise<ExpenseReceipt[]>;
   /** Deletes receipts with their audit events (their objects were deleted first by the caller). */
   deleteReceipts(ids: readonly string[]): Promise<void>;
 }
@@ -659,7 +663,8 @@ export async function sweepReceiptReservations(
 /**
  * Deletes decided receipts, image and record, after 31 December of the year that is the
  * receipt period (its own setting under Record retention, not the photos') after the year of the
- * decision, in the company's time zone. A receipt waiting for a decision is never deleted here.
+ * decision, in the company's time zone. A receipt waiting for a decision is never deleted here,
+ * nor one the company's invoice archive keeps until a later day (ADR 0045).
  * Objects go first, so a failure leaves the records for the next run. Safe to repeat.
  */
 export async function sweepExpiredReceipts(
@@ -671,11 +676,16 @@ export async function sweepExpiredReceipts(
     deps.retention.getPolicy(),
     deps.companyTimeZone(),
   ]);
-  const cutoff = receiptCutoffDay(localDateIn(new Date(now), timeZone), policy.receiptYears);
+  const day = localDateIn(new Date(now), timeZone);
+  const cutoff = receiptCutoffDay(day, policy.receiptYears);
   const before = startOfLocalDay(cutoff, timeZone);
   let removed = 0;
   while (removed < maxPerRun) {
-    const batch = await deps.expenseReceipts.expired(before, Math.min(100, maxPerRun - removed));
+    const batch = await deps.expenseReceipts.expired(
+      before,
+      day,
+      Math.min(100, maxPerRun - removed),
+    );
     if (batch.length === 0) break;
     for (const receipt of batch)
       if (receipt.objectKey !== null) await deps.objects.delete(receipt.objectKey);

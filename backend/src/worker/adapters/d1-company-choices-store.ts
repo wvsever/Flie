@@ -1,0 +1,172 @@
+import type {
+  ChoiceChangeView,
+  CompanyChoicesStore,
+  CompanyChoicesView,
+} from '../../application/company-choices';
+import {
+  DEFAULT_CHOICES,
+  INVOICE_ARCHIVE_YEARS,
+  type AgencyAttendance,
+  type ChoiceCard,
+  type CompanyChoiceValues,
+  type SubcontractorCounting,
+  type WithholdingEvidence,
+} from '../../domain/company-choices';
+
+interface Row {
+  subcontractor_counting: string;
+  subcontractor_counting_changed_at: string | null;
+  subcontractor_counting_by: string | null;
+  agency_attendance: string;
+  agency_attendance_changed_at: string | null;
+  agency_attendance_by: string | null;
+  withholding_years: number;
+  withholding_evidence: string;
+  withholding_changed_at: string | null;
+  withholding_by: string | null;
+  invoice_archive: number;
+  invoice_archive_changed_at: string | null;
+  invoice_archive_by: string | null;
+  version: number;
+}
+
+/** The column prefix of each card's change stamp. */
+const STAMP: Readonly<Record<ChoiceCard, string>> = {
+  subcontractorCounting: 'subcontractor_counting',
+  agencyAttendance: 'agency_attendance',
+  withholding: 'withholding',
+  invoiceArchive: 'invoice_archive',
+};
+
+const change = (at: string | null, by: string | null): ChoiceChangeView | null =>
+  at === null ? null : { at, byName: by };
+
+/** The company's choices in D1 (ADR 0045): one row, each card's last change, every save audited. */
+export class D1CompanyChoicesStore implements CompanyChoicesStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async get(): Promise<CompanyChoicesView | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT c.subcontractor_counting, c.subcontractor_counting_changed_at,
+           u1.display_name AS subcontractor_counting_by,
+           c.agency_attendance, c.agency_attendance_changed_at, u2.display_name AS agency_attendance_by,
+           c.withholding_years, c.withholding_evidence, c.withholding_changed_at,
+           u3.display_name AS withholding_by,
+           c.invoice_archive, c.invoice_archive_changed_at, u4.display_name AS invoice_archive_by,
+           c.version
+         FROM company_choices c
+         LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
+         LEFT JOIN users u2 ON u2.id = c.agency_attendance_changed_by
+         LEFT JOIN users u3 ON u3.id = c.withholding_changed_by
+         LEFT JOIN users u4 ON u4.id = c.invoice_archive_changed_by
+         WHERE c.id = 1`,
+      )
+      .first<Row>();
+    if (row === null) return null;
+    // The table's checks allow only known values; anything else reads as the default.
+    return {
+      subcontractorCounting:
+        row.subcontractor_counting === 'direct-only'
+          ? 'direct-only'
+          : DEFAULT_CHOICES.subcontractorCounting,
+      agencyAttendance:
+        row.agency_attendance === 'flie' ? 'flie' : DEFAULT_CHOICES.agencyAttendance,
+      withholdingYears: row.withholding_years,
+      withholdingEvidence:
+        row.withholding_evidence === 'every-check'
+          ? 'every-check'
+          : DEFAULT_CHOICES.withholdingEvidence,
+      invoiceArchive: row.invoice_archive === 1,
+      changes: {
+        subcontractorCounting: change(
+          row.subcontractor_counting_changed_at,
+          row.subcontractor_counting_by,
+        ),
+        agencyAttendance: change(row.agency_attendance_changed_at, row.agency_attendance_by),
+        withholding: change(row.withholding_changed_at, row.withholding_by),
+        invoiceArchive: change(row.invoice_archive_changed_at, row.invoice_archive_by),
+      },
+      version: row.version,
+    };
+  }
+
+  async save(
+    values: CompanyChoiceValues,
+    changed: readonly ChoiceCard[],
+    expectedVersion: number,
+    actorId: string,
+    now: string,
+  ): Promise<boolean> {
+    const binds: (string | number)[] = [
+      values.subcontractorCounting satisfies SubcontractorCounting,
+      values.agencyAttendance satisfies AgencyAttendance,
+      values.withholdingYears,
+      values.withholdingEvidence satisfies WithholdingEvidence,
+      values.invoiceArchive ? 1 : 0,
+    ];
+    // Column names come from the fixed table above, never from the request.
+    const stamps = changed.map(
+      (card) => `${STAMP[card]}_changed_at = ?, ${STAMP[card]}_changed_by = ?`,
+    );
+    const stampBinds = changed.flatMap(() => [now, actorId]);
+    const write =
+      expectedVersion === 0
+        ? this.db
+            .prepare(
+              `INSERT INTO company_choices (id, subcontractor_counting, agency_attendance,
+                 withholding_years, withholding_evidence, invoice_archive, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+            )
+            .bind(...binds, now)
+        : this.db
+            .prepare(
+              `UPDATE company_choices SET subcontractor_counting = ?, agency_attendance = ?,
+                 withholding_years = ?, withholding_evidence = ?, invoice_archive = ?,
+                 version = version + 1, updated_at = ?
+               WHERE id = 1 AND version = ?`,
+            )
+            .bind(...binds, now, expectedVersion);
+    const statements = [
+      write,
+      // Runs only after a write that matched; changes() of the stamp below is not read.
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'company-choices.update', 'company-choices', '1', ?,
+             json_object('changed', json(?), 'subcontractorCounting', ?, 'agencyAttendance', ?,
+               'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?)
+           WHERE changes() = 1`,
+        )
+        .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),
+    ];
+    if (stamps.length > 0)
+      statements.push(
+        this.db
+          .prepare(
+            `UPDATE company_choices SET ${stamps.join(', ')}
+             WHERE id = 1 AND updated_at = ? AND version = ?`,
+          )
+          .bind(...stampBinds, now, expectedVersion + 1),
+      );
+    // Turning the archive on keeps the invoice files already stored: each approved receipt with
+    // its image until 31 December of the seventh year after the year it was spent.
+    if (values.invoiceArchive && changed.includes('invoiceArchive'))
+      statements.push(
+        this.db
+          .prepare(
+            `UPDATE expense_receipts
+             SET archive_until = printf('%04d-12-31', CAST(substr(spent_on, 1, 4) AS INTEGER) + ?)
+             WHERE state = 'approved' AND object_key IS NOT NULL AND archive_until IS NULL
+               AND EXISTS (SELECT 1 FROM company_choices
+                 WHERE id = 1 AND updated_at = ? AND version = ? AND invoice_archive = 1)`,
+          )
+          .bind(INVOICE_ARCHIVE_YEARS, now, expectedVersion + 1),
+      );
+    const [result] = await this.db.batch(statements);
+    return (result?.meta.changes ?? 0) === 1;
+  }
+}

@@ -22,7 +22,7 @@ test('every screen fits the viewport and passes an automated accessibility scan'
   await expectNoAxeViolations(page);
 
   await signInAs(page, /Alex Admin/);
-  for (const path of ['/', '/people', '/settings']) {
+  for (const path of ['/', '/people', '/settings', '/settings/choices']) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.waitForLoadState('networkidle');
@@ -78,6 +78,16 @@ test('an administrator reaches the withholding checks from the Dossier in More',
   await page.getByRole('link', { name: 'Withholding checks' }).click();
   await expect(page).toHaveURL(/\/withholding-checks$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
+});
+
+test('an administrator reaches the company choices from Settings in More', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('button', { name: 'More' }).click();
+  await nav.getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.getByRole('link', { name: 'Company choices' }).click();
+  await expect(page).toHaveURL(/\/settings\/choices$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Company choices' })).toBeVisible();
 });
 
 test('a supervisor finds Obligations in the tab bar, a worker does not', async ({ browser }) => {

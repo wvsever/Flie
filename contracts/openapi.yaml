@@ -5071,6 +5071,62 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /company-choices:
+    get:
+      operationId: getCompanyChoices
+      summary: The company's answers to questions the law leaves open (administrators and supervisors, ADR 0045).
+      description: >-
+        Each choice has the careful reading as its default and changes advice, wording and defaults only; the
+        invoice archive, once switched on, also keeps the invoice files Flie stores for the legal period. A
+        supervisor reads every change without who made it (byName null).
+      responses:
+        '200':
+          description: The choices; every default and version 0 until an administrator saves them.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyChoices' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: updateCompanyChoices
+      summary: Change the company's choices (administrators).
+      description: >-
+        version is the one read (0 before the first save); otherwise 409 stale-version. Sending the values already
+        stored changes nothing and answers the stored choices, so a retried save is safe. Each save is audited
+        (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
+        of approved receipts already stored; turning it off changes no period already set.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                [
+                  subcontractorCounting,
+                  agencyAttendance,
+                  withholdingYears,
+                  withholdingEvidence,
+                  invoiceArchive,
+                  version,
+                ]
+              properties:
+                subcontractorCounting: { type: string, enum: [every-level, direct-only] }
+                agencyAttendance: { type: string, enum: [rsz-service, flie] }
+                withholdingYears: { type: integer, minimum: 1, maximum: 30 }
+                withholdingEvidence: { type: string, enum: [optional, every-check] }
+                invoiceArchive: { type: boolean }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved, or already stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CompanyChoices' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /payroll-policy:
     get:
       operationId: getPayrollPolicy
@@ -6822,6 +6878,51 @@ components:
         What the payroll file does with a day whose engagement is with a temporary work agency: leave-out (the
         default) leaves it out and lists it as paid by the agency, mark includes it with the agency named in an
         extra agency column and lists it, include includes it like any other day.
+    CompanyChoiceChange:
+      type: [object, 'null']
+      required: [at, byName]
+      properties:
+        at: { type: string, format: date-time }
+        byName:
+          type: [string, 'null']
+          description: The member who changed it, as named now; null for a supervisor.
+    CompanyChoices:
+      type: object
+      required:
+        [
+          subcontractorCounting,
+          agencyAttendance,
+          withholdingYears,
+          withholdingEvidence,
+          invoiceArchive,
+          changes,
+          version,
+        ]
+      properties:
+        subcontractorCounting:
+          type: string
+          enum: [every-level, direct-only]
+          description: >-
+            Who counts for the "one single subcontractor" exemption of the declaration of works; version 3 of the rule
+            reads it.
+        agencyAttendance:
+          type: string
+          enum: [rsz-service, flie]
+          description: How agency and posted workers' official attendance is registered; advice only.
+        withholdingYears: { type: integer, minimum: 1, maximum: 30 }
+        withholdingEvidence: { type: string, enum: [optional, every-check] }
+        invoiceArchive:
+          type: boolean
+          description: Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60).
+        changes:
+          type: object
+          required: [subcontractorCounting, agencyAttendance, withholding, invoiceArchive]
+          properties:
+            subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            agencyAttendance: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
+        version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
       required: [agencyWorkers, version]
@@ -6880,6 +6981,10 @@ components:
           type: [string, 'null']
           enum: [client, main-contractor, subcontractor, null]
           description: The company's own role in the project's chain; null when the chain does not record it.
+        subcontractorCounting:
+          type: string
+          enum: [every-level, direct-only]
+          description: The company's counting choice (ADR 0045); absent from a record kept before it was read.
     KeptEvaluation:
       type: object
       required:

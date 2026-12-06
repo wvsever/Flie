@@ -1114,3 +1114,17 @@ Peppol is required for invoices to Belgian businesses and to government, and opt
 **Affected tickets** — BC32 to BC40; their remaining slices come from BC1–BC10, BC13, BC15, BC16, BC18, BC19, BC21–BC31, BE1–BE3, B3 and B4.
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc32)
+
+## D-b0225e02-f75a-4b79-926b-7bbb27b191fe
+
+**Questions the law leaves open are company choices, defaulting to the careful reading**
+
+**Status** — Decided by the project owner on 6 December 2026 and built locally with synthetic data ([ADR 0045](adr/0045-company-choices.md)).
+
+**Decision and reason** — The owner wrote: "I cannot decide for the construction company. Can we add a configuration page where the administrator can configure these questions", and for invoices: "Flie can be the invoice archive if the company wants this." Items 52, 55, 58, 59, 60 and 61 of [decisions awaiting the owner](owner-decisions.md#3-decisions-from-the-open-questions-analysis) depend on the company's own situation and advisers, and the law reading of 6 December 2026 found no saved text that settles them. They move to the company's administrator on **Settings → Company choices**. Each starts on the careful reading, marked as the default; each card says the question, what the law says with its article, who can answer it (accountant, social secretariat, RSZ, a lawyer) and when it last changed and by whom. A choice changes advice, wording and defaults only and never blocks a user action ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); the invoice archive, switched on by the company itself, keeps the invoice files Flie stores for the legal period.
+
+**What stays with the owner** — Questions about Flie's own wording, rule catalogue or installation guide: items 53, 54, 56, 62, 64, 65 and 66, and the storage-location part of 60, which is set when the installation is created.
+
+**Alternatives considered** — The owner deciding each item for every company, as the analysis proposed (D-F, D-C, D-J, D-K, D-L, D-M); rejected because the answer differs per company and needs its own advisers.
+
+**Affected tickets** — BC1 and BC2 (declaration of works, version 3), BC3 (withholding checks), BC14 (receipts), BC15 (agency workers), BE2 (official attendance). Items 57 and 63 are follow-ups: the regional permit fields need a site-permit change, and the shared phone needs foreman crew entry (C1), which does not exist yet.
