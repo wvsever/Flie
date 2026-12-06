@@ -277,7 +277,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'income-tax-code-1992',
-    title: 'Income Tax Code 1992 (arts. 400 to 408); Justel stopped updating this text in 2002',
+    title:
+      'Income Tax Code 1992, Justel page: title and list of amending acts only, no article text (Justel stopped updating it in 2002)',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1992/04/10/1992041050/justel',
     how: 'browser',
     sha256: 'd00a164f3271f1c98929c4d26f03a489d52a9861f5d982f5cba69c0e9f05faca',
