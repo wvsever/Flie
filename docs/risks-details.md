@@ -108,7 +108,7 @@ Close a risk only with a dated test or operating result and the residual exposur
 
 **Statutory adapters later than the legal change**
 
-**Failure and consequence** — The Belgian construction rules change on 1 April 2027 before an adapter is qualified, and a company assumes Flie covers the obligation
+**Failure and consequence** — The Belgian construction rules change on 1 January 2027 in law (RSZ's service on 1 April 2027) before an adapter is qualified, and a company assumes Flie covers the obligation
 
 **Mitigation and verification** — Start authority onboarding early under BE1. Until BE3 evidence exists, label the product as internal timekeeping only in the app, README and release notes and point to the official channel.
 

@@ -72,9 +72,6 @@ Still needs portal access or a person:
 - the CIaO activity codes and the live remark list (`/refData`, behind a token);
 - the release 2.0.0 contract the manual mentions;
 - whether an address-only CIaO registration raises remark `CIAO_25`;
-- the CIAW "too late to cancel" boundary and its remark list;
-- whether the CIAW endpoints accept the X.509 profile without the STS;
-- whether the GlobalSign certificate's key is exportable;
 - permitted simulation identities (INSZ, company and declaration numbers) for both services;
 - what RSZ expects of construction companies between 1 January 2027, when the royal decree of 16 September 2026 brings articles 124 to 131 into force, and 1 April 2027, when RSZ says CIaO for construction starts.
 
@@ -87,6 +84,8 @@ Still needs portal access or a person:
 **Progress** — 5 December 2026: the whole table of contents of the Gazette of 25 September 2026 was read. The royal decree of 16 September 2026 is its only act on attendance registration, and no text read names 1 April 2027. The legal start for construction is 1 January 2027 (art. 8); 1 April 2027 stays RSZ's announcement, and what RSZ expects in between is still [question 5](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work). The start stays a configured value. The cleaning start is a separate question, [Q-89d39355-56ff-4e16-8cec-2414df53de89](#q-89d39355-56ff-4e16-8cec-2414df53de89).
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#belgian-adapter-onboarding): RSZ's pages are unchanged and still name 1 April 2027. The analysis proposes shipping the 2027 release with the official attendance providers disabled, withdrawing the CIAW items (moot since ADR 0020) and leaving the simulation items to a pilot company; the proposal awaits the owner.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#belgian-adapter-onboarding): partly settled. The Programme Act of 30 May 2026 (arts. 129 and 131) caps the legal start at 1 January 2027 and the royal decree of 16 September 2026 (art. 8) brings it into force that day, when registration in advance ends; no saved text names 1 April 2027 or a tolerance. Credentials, mandates and simulation identities are in no law. The owner accepted D-A the same day with this refinement ([D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc](decisions-details.md#d-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc)): providers stay off in the 2027 release, and the three CIAW items are dropped from the list above. The question stays open for the simulation items and RSZ's answer to question 5.
 
 ## Q-03a6f092-d9fd-4839-86f5-ff32343595e3
 
@@ -230,6 +229,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#catena-transition-and-migration): the desk part is answered on paper. The analysis first proposed no Catena integration; at the owner's request D-B was rewritten the same day as an adapter that is off by default and qualified by a company in simulation ([ADR 0043](adr/0043-catena-adapter.md), accepted by the owner the same day). The question narrows to what that run must show: the token endpoint, the scope on the technical user, real errors, and whether a migrated declaration keeps its number.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#catena-transition-and-migration): partly settled. The instrument is art. 30bis, § 7, of the Act of 1969 with arts. 30 and 31 of the royal decree of 27 December 2007, unchanged; RSZ sets the form, so no legal text sets a transition date and 1 April 2027 is administrative. From 1 January 2027, § 7/1 keeps declaration data at most three years after the works, which does not obviously fit RSZ's migration of declarations that ended less than ten years ago (a point for question 11). Status unchanged.
+
 ## Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2
 
 **Withholding and payroll rule qualification**
@@ -248,6 +249,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#collective-agreements-and-joint-committees-act-of-5-december-1968): two parts of the resolution are now read. CBA effective dates: an agreement made in the joint committee binds every employer in its scope fifteen days after its Gazette notice, unless a written individual contract departs from it, and a royal decree making it generally binding reaches back at most one year (Act of 5 December 1968, arts. 26 and 32). Non-PC 124 scope: the construction committee covers manual workers in the listed trades, and electricians, metal joinery, woodworking and cleaning have their own committees ([joint committee scopes](legal-sources.md#joint-committee-scopes-royal-decrees-of-4-march-1975-18-may-1973-5-july-1978-13-march-1985-and-9-february-1971)). The Gazette notice dates and the committee for white-collar staff are not recorded; [BC29](belgian-construction-plan.md#ticket-bc29) and [BC30](belgian-construction-plan.md#ticket-bc30) are proposed. Status unchanged.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#withholding-and-payroll-rule-qualification): partly settled. Rates, bases, the cap at the debts with a twenty-day certificate (not for the RSVZ part), the 50% total via art. 15/1, § 1, 5°, partial payments, joint liability and the fines are in the texts; an agency supplying workers is a subcontractor. Advances, credit notes, rounding, the RSVZ account and its 30 October 2026 start are not. Status unchanged.
+
 ## Q-2e38058d-46b4-4c66-8a65-cbe618dfcb2d
 
 **Regional scope, permits and inspection evidence**
@@ -263,6 +266,8 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#regional-scope-permits-and-inspection-evidence): the analysis proposes closing the question on the owner's decision of 3 December 2026 (records, no rule) and opening a narrow question only when a pilot asks for one rule; the proposal awaits the owner.
 
 **Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016): the Flemish implementing decrees now read answer part of the regional evidence: the GIPOD terms (four weeks before category 2 ground works and works on the road with hindrance, the working day before category 3, the first working day after urgent ones), the KLIP implementing decree (registration only; plan validity and keeping plans on site still unread), the Flemish due-diligence data list and Mijn VerbouwPremie, and the Brussels premium annex from the Gazette images. Specialist validation is still missing. Status unchanged.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#regional-scope-permits-and-inspection-evidence): not settleable from texts. New single duties were read (the permit and file on site in Brussels and Wallonia, start letters, Walloon siting, on-site KLIP documents in Flanders from 8 September 2026); most bind the permit holder, and none obliges Flie to ship a rule. Status unchanged.
 
 ## Q-1e2239fa-9b6d-4828-ac8c-46e2c6a8b879
 
@@ -300,7 +305,7 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 
 **Question** — Customers without a Google or Microsoft account sign in with a code by email from an OIDC provider ([ADR 0029](adr/0029-customer-access.md)). Can a company's provider send those codes to its customers in production within its free tier, or does it need its own mail service, and with what sending limits, deliverability and cost? Does the provider restrict sign-up by outside people?
 
-**Status** — Open. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
+**Status** — Closed on 6 December 2026. **Owner** — Identity/deployment maintainer. **Milestone** — Before BC18's first slice is released.
 
 **Evidence that closes it** — The provider's current terms and limits for its built-in email sender versus a custom mail provider, a staging run that sends a code to a synthetic customer address, and the recorded cost at an expected number of customers. The hosted demo's Auth0 set-up ([D-37b57347-eaf2-4818-bcbb-54f3466608a2](decisions-details.md#d-37b57347-eaf2-4818-bcbb-54f3466608a2)) shows the flow works, not that it suits production.
 
@@ -309,6 +314,10 @@ Still open: the statute's wording, simulation evidence for each operation, remar
 **Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#email-code-sign-in-for-customers-in-production)'s recommendation, recorded as [D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34). The question stays open until its own evidence is in.
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#email-code-sign-in-for-customers): Auth0's free plan, as read today, covers 25,000 monthly active users with passwordless sign-in, and its built-in sender is not for production. The analysis proposes recording the cost and deferring the staging run; the proposal awaits the owner.
+
+**Progress, 6 December 2026** — On 2 December 2026 the operator received an Auth0 email code for the hosted demo in a Gmail inbox (not spam), sent by Auth0's built-in sender on the free plan ([evidence](test-and-release-evidence-details.md#ev-c6322b48-19aa-4e89-ad15-395f5e37f8f7)). This shows the demo recipe works end to end at no cost, but the built-in sender is not for production and is rate-limited, and delivery through a company's own mail service and to non-Gmail inboxes is untested.
+
+**Answer** — Closed 6 December 2026 by [D-7939d0ee-060e-4b35-89c6-fbf92a18659d](decisions-details.md#d-7939d0ee-060e-4b35-89c6-fbf92a18659d). Email codes are an optional recipe each company chooses at installation, and any cost (an identity provider plan beyond its free tier, a production mail service, a domain) is the company's. The default stays Google or Microsoft plus the read-only link ([D-17374edc-ec2e-496e-ad5b-818fef495b34](decisions-details.md#d-17374edc-ec2e-496e-ad5b-818fef495b34)). The project runs no staging test of its own; the figures, the recipe's status and the advice to turn off self sign-up are in the [company deployment guide](company-deployment.md#email-codes-for-customers). Untested: a production mail service and non-Gmail inboxes, which a company checks in its own staging installation.
 
 ## Q-f4b4d169-ee6c-44d2-82ee-fdc4e852498b
 
@@ -325,6 +334,8 @@ Which legal instrument, in which version and from which effective date, sets the
 **Progress** — 5 December 2026 ([legal sources](legal-sources.md#joint-liability-up-the-chain-act-of-27-june-1969)). From 1 January 2027, art. 12, § 4 of the Act of 27 June 1969 lets only a party that can be held jointly liable consult RSZ's debt database, about a company it has or considers a contract with; each consultation must be justifiable and RSZ keeps the login data for five years. A check in Flie could therefore name the contract or project it was made for. Art. 42 gives RSZ's limitation (three years, ten after fraud), not how long the company keeps its checks, so the retention part stays open; [question 17](questions-for-rsz.md#withholding-on-invoices) asks RSZ.
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#withholding-checks-freshness-evidence-and-retention): RSZ's questions and answers say no copy of a consultation needs to be kept, and from 1 January 2027 RSZ keeps the login data five years for proof; no text sets the payer's own retention. The analysis proposes a company-set default of 7 years; the proposal awaits the owner.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#withholding-checks-freshness-evidence-and-retention): partly settled. The test is the moment of payment and each database has probative force; no text requires a kept copy, but RSZ and RSVZ may ask for documents afterwards (royal decree of 27 December 2007, art. 23; art. 53bis/2). No text sets a retention period; the tax fine's period (art. 354) is not saved. Status unchanged.
 
 ## Q-98da0e39-f7df-4816-8979-129e392d5f4f
 
@@ -351,6 +362,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#the-agencys-number-on-official-registrations): art. 6 of the Dimona decree, read today, supports RSZ's statement that the link is taken from Dimona, and the Programme Act of 30 May 2026 leaves art. 31octies unchanged. The analysis proposes that agency and posted workers are not sent through Flie until a pilot's simulation run; the proposal awaits the owner.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#the-agencys-number-on-official-registrations): not settled. The duty is the user's (Welfare Act art. 31octies) and the employer is the agency (Act of 24 July 1987, art. 7), but art. 7, 2°, of the royal decree of 11 February 2014 asks for the number of "the undertaking for which the employee performs work", which can be read as the user. The texts support D-C's "nothing sent until a simulation run". Status unchanged.
+
 ## Q-b0111698-54a8-4b51-91eb-30d7aa7f7e0d
 
 **Agency workers in the payroll file**
@@ -364,6 +377,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Owner direction** — 3 December 2026: the project owner followed the [analysis](open-questions-analysis-2026-12-03.md#agency-workers-in-the-payroll-file)'s recommendation, recorded as [D-2c7cdeae-f0df-4b54-be57-f22be8c64ba7](decisions-details.md#d-2c7cdeae-f0df-4b54-be57-f22be8c64ba7). The question stays open until its own evidence is in.
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#agency-workers-in-the-payroll-file): the company setting of D-2c7cdeae is built. The analysis proposes closing the question on it, with each company confirming its value with its own payroll office at installation; the proposal awaits the owner.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#agency-workers-in-the-payroll-file): partly settled. The agency employs, pays and keeps the pay documents (Act of 24 July 1987, arts. 7, 8 and 10; royal decree of 8 August 1980), so leaving agency workers out of the payroll file fits the law, while the user still reports the hours to the agency (arts. 17 and 19). What a payroll office accepts stays open. Status unchanged.
 
 ## Q-d19990ae-18a6-4a67-94b8-1743ee9b496e
 
@@ -389,6 +404,8 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#one-single-subcontractor): art. 30bis, § 1, 4° (a subcontractor at any stage, directly or indirectly) and § 9 (written about the works) support counting every level, though no text says so in terms. The analysis proposes that reading, which makes the unclear case required; the proposal awaits the owner.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#one-single-subcontractor): not settled. The Act (art. 30bis, § 9 with § 1, 4°) speaks of the works and of subcontractors at any stage; the decree's art. 31 speaks of contractors who call on one subcontractor, which can be read as direct only. Counting every level (D-F) stays the careful reading, not a rule one can quote. Status unchanged.
+
 ## Q-a60cf873-cba4-479e-a0d7-af88cf7784fb
 
 **How long receipt photos must be kept as bookkeeping supporting documents**
@@ -409,13 +426,15 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026 (reference text next to work orders and photos)** — The owner accepted the [ADR 0012 amendment](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026) (checklist item 26), and it is built locally: **Settings** shows the reference text on the periods read in the law under **Keep accepted work orders for** and **Keep photos for (days)**, as under the receipt setting. It is advice only; no default changes and any period can be saved. Still open: whether an accepted work order or a photo is a document under VAT Code art. 60, § 4, and which transactions carry fifteen or twenty-five years (royal decree no. 3, arts. 6 and 9, not read).
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#how-long-receipt-photos-are-kept): the period is settled at seven years (VAT Code art. 60, § 4, restored retroactively from ten; Economic Law Code art. III.86; Income Tax Code art. 315), so the built seven-year default fits and eight is a margin. A photo in Flie has no legal presumption of being a faithful copy (art. XII.25); whether the tax administration accepts it is unknown. Status unchanged.
+
 ## Q-ffecc6f5-561d-4cf0-9a89-9155f2253d13
 
 **What the Law of 22 July 2026 changes in building contracts**
 
 **Question** — Justel lists a Law of 22 July 2026 (Gazette 23 September 2026) that amends Civil Code arts. 1787 to 1799, arts. 5 and 6 of the Breyne Act and arts. 3 and 7 of the Act of 31 May 2017 on ten-year liability insurance. The copies in `legal-sources/` predate it ([legal sources](legal-sources.md#housing-contracts-and-ten-year-insurance-breyne-act-civil-code-act-of-31-may-2017)). What does it change, and from when? The royal decrees under the Breyne Act (the renovation threshold, price revision and security amounts) were not read either.
 
-**Status** — Open, recorded on 5 December 2026. **Owner** — Product lead. **Milestone** — Before any contract, acceptance or quotation feature cites these articles.
+**Status** — Closed on 6 December 2026 (recorded on 5 December 2026). **Owner** — Product lead. **Milestone** — Before any contract, acceptance or quotation feature cites these articles.
 
 **Next step** — The owner saves the Law of 22 July 2026 and the current consolidated texts in a browser and adds them with `node scripts/legal-sources.ts add`; then a person rechecks every article reference in the construction plan and [REG-600e2dda-9c52-4d23-9743-554e20fddcca](regulations-details.md#reg-600e2dda-9c52-4d23-9743-554e20fddcca).
 
@@ -425,13 +444,17 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026, second reading** — [legal sources](legal-sources.md#breyne-guarantees-and-acceptance-royal-decree-of-21-october-1971): the royal decree under the Breyne Act named in the question is now read (text to 28 September 2012): renovation is covered only in a contract that transfers ownership, with works of at least 80% of the sale price and above €18,600 (art. 1, § 5); the 5% deposit and the completion guarantee are proved within 30 days (arts. 3 and 4). The Law of 22 July 2026 and any later version of the decree are still not saved. Status unchanged.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#what-the-law-of-22-july-2026-changes): the published text (Gazette of 23 September 2026) is saved and read: in force 1 September 2027 (art. 50); arts. 1787 to 1799 and 2270 are repealed, not amended (art. 45); the transitional rule (art. 49) goes by the date of the legal act, unless the parties agree otherwise. Amendments and subcontracts across the date are unknown; old art. 1793's written consent for extras has no Book 7 counterpart found.
+
+**Answer** — Closed 6 December 2026 by [D-3d147970-9957-4d08-84c1-506cae6512f2](decisions-details.md#d-3d147970-9957-4d08-84c1-506cae6512f2). Flie cites building-contract law by the date the contract was concluded and states no legal effect of a signature, acceptance or handover.
+
 ## Q-89d39355-56ff-4e16-8cec-2414df53de89
 
 **The start date of the cleaning presence registration**
 
 **Question** — Flie's cleaning rule version and ADRs 0017 and 0025 start the cleaning presence registration on 1 September 2024. Art. 48 of the Programme Act of 26 December 2022 says the chapter "treedt in werking op de door de Koning bepaalde datum, en uiterlijk op 1 januari 2024" ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). Which instrument set the date, and is 1 September 2024 the date the duty applied, a practical start announced by RSZ, or a mistake? Art. 49 of the same act, on a date still to be set, will also remove the declaration thresholds for cleaning.
 
-**Status** — Open, recorded on 5 December 2026. **Owner** — Compliance lead. **Milestone** — Before the cleaning rule is described as validated in a release.
+**Status** — Closed on 6 December 2026 (recorded on 5 December 2026). **Owner** — Compliance lead. **Milestone** — Before the cleaning rule is described as validated in a release.
 
 **Next step** — Find the royal decree that set the date on Justel, or ask RSZ ([question 15](questions-for-rsz.md#cleaning)). Until then the code is not changed and the cleaning rule version's start is treated as unverified in the register.
 
@@ -440,6 +463,10 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#the-start-of-the-cleaning-registration): an official deliberation of the Information Security Committee names the royal decree of 15 May 2024 executing arts. 24, 25, 31 and 37 of the Programme Act; the decree itself is not read and its Gazette date (3 June 2024) comes from a secondary source. The analysis proposes that the owner saves the Gazette copy and then closes the question; that awaits the owner.
 
 **Progress, 5 December 2026, later** — The project owner saved the royal decree of 15 May 2024 (`cleaning-attendance-royal-decree-2024`, Gazette of 3 June 2024, no. 2024200512). Its art. 13 brings it into force on 1 September 2024, the date Flie's cleaning rule uses, so no code change is needed. It executes arts. 24, 25, 31 and 37 (the means of registration, the data and their timing), not art. 48, so it records when the registration could be made as the Act requires rather than a date set under art. 48 ([legal sources](legal-sources.md#cleaning-presence-registration-programme-act-of-26-december-2022)). The question stays open for the owner's decision D-D ([checklist item 56](owner-decisions.md#3-decisions-from-the-open-questions-analysis)) and a specialist's confirmation.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#the-start-of-the-cleaning-registration): settled as far as a desk review can. Justel's notes under Social Penal Code arts. 137/3 and 137/4 give 1 January 2024 for the chapter, no decree was made under art. 48, and the royal decree of 15 May 2024 made the registration possible from 1 September 2024 (art. 13). Art. 49 is still not in force.
+
+**Answer** — Closed 6 December 2026 by [D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2](decisions-details.md#d-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2). The chapter was in force on 1 January 2024; the registration could be made as specified from 1 September 2024, the date Flie's cleaning rule uses. No rule version changes.
 
 ## Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d
 
@@ -455,16 +482,22 @@ The simulation run should therefore register a synthetic agency worker twice, wi
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#where-invoices-may-be-stored): art. 60 § 2 and FOD Financiën's e-invoicing page ask for full online access in Belgium, not Belgian disks. The analysis proposes that Flie is not the legal invoice archive and that the deployment guide recommends Cloudflare's `eu` jurisdiction, which can only be set at creation; the proposal awaits the owner.
 
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#where-invoices-may-be-stored): partly settled. VAT Code art. 60, § 2, asks for full online access from Belgium, no notice and no EU location; art. 315 of the Income Tax Code fixes a place at the taxpayer's premises unless the administration allows otherwise, and art. 315bis is not saved. The `eu` jurisdiction is a GDPR choice. Status unchanged.
+
 ## Q-98f06965-9fd5-424c-9d6c-6769fd087803
 
 **Which works the Welfare Act's prior declaration covers**
 
 **Question** — Art. 30bis, § 1, 1°, b) of the Act of 27 June 1969 adds to the declaration of works "de andere werken die het voorwerp moeten zijn van een voorafgaande aangifte" under the Welfare Act, and § 9 denies them the thresholds. Flie's rule reads these as the sites that need a prior notice under art. 45 of the royal decree of 25 January 2001. The Welfare Act's own *voorafgaande aangifte* is art. 6ter, whose third paragraph lets the King name the cases where it is required for safety and health ([legal sources](legal-sources.md#the-prior-notice-for-construction-sites)). Does any royal decree under art. 6ter exist, and which works does it name?
 
-**Status** — Open, recorded on 5 December 2026. **Owner** — Compliance lead. **Milestone** — Before the declaration-of-works rule ([ADR 0042](adr/0042-declaration-of-works-rule.md)) is described as checked by a specialist.
+**Status** — Closed on 6 December 2026 (recorded on 5 December 2026). **Owner** — Compliance lead. **Milestone** — Before the declaration-of-works rule ([ADR 0042](adr/0042-declaration-of-works-rule.md)) is described as checked by a specialist.
 
 **Next step** — Search Justel for decrees executing art. 6ter, or a specialist's reading. Until then the rule keeps its reading, which can only say "required" more often.
 
 **Evidence that closes it** — The decree and its effective date, or a specialist's written reading that none exists, recorded in [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819).
 
 **Progress, 5 December 2026** — [analysis](open-questions-analysis-2026-12-05.md#works-covered-by-the-welfare-acts-prior-declaration): the explanatory memorandum of the Act of 8 December 2013 (Chamber DOC 53 3053/001) names the notices meant: hyperbaric work, ionising radiation in a controlled zone, hydrogen cyanide and asbestos, and listed biological agents. No decree titled as executing art. 6ter was found. The analysis proposes closing on that reading; the proposal awaits the owner.
+
+**Progress, 6 December 2026** — [reading of the saved law texts](open-questions-analysis-2026-12-06.md#works-covered-by-the-welfare-acts-prior-declaration): partly settled. Art. 6ter only enables the King, and no decree under it is saved; art. 30bis, § 7, c), makes whoever owes the welfare notice the declarant for b) works. The memorandum's five cases are examples ("bijvoorbeeld"); the saved Code confirms current notices only for asbestos (art. VI.3-27) and biological agents (art. VII.1-77).
+
+**Answer** — Closed 6 December 2026 by [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed). The "other works" are read as the prior notices of other safety rules; hyperbaric work, ionising radiation and hydrogen cyanide are shown as unknown with a next step. Not validated by a specialist.
