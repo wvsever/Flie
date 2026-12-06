@@ -28,7 +28,7 @@ A research note ([legal analysis, 6 December 2026](../legal-analysis-2026-12-06.
 
 ## Amendment: the catch-up rest ledger (6 December 2026)
 
-Status: proposed on 6 December 2026 for the second slice of [BC22](../belgian-construction-plan.md#ticket-bc22) and built locally with synthetic data at the project owner's request ("go on with BC22"); awaiting the owner's acceptance ([checklist item 121](../owner-decisions.md)). Nothing here has been validated by a specialist.
+Status: proposed on 6 December 2026 for the second slice of [BC22](../belgian-construction-plan.md#ticket-bc22) and built locally with synthetic data at the project owner's request ("go on with BC22"); accepted by the project owner on 6 December 2026 (checklist item 121). Nothing here has been validated by a specialist.
 
 The Labour Act gives catch-up rest for Sunday work within the six days after (art. 16), and the Public Holidays Act for work on a public holiday within the six weeks after (art. 11, read in the saved copy `public-holidays-act-1974` on 6 December 2026); in both, a full day for more than four hours of work and at least half a day otherwise. The first slice named these on one week; nothing kept track of whether the rest was given.
 
@@ -41,7 +41,7 @@ Not in this slice: each worker's own catch-up rest on Today, which would be off 
 
 ## Amendment: the company's working-time arrangements (6 December 2026)
 
-Status: proposed on 6 December 2026 for the third slice of [BC22](../belgian-construction-plan.md#ticket-bc22) and built locally with synthetic data at the project owner's request ("go ahead with the derogations"); awaiting the owner's acceptance ([checklist item 138](../owner-decisions.md)). Nothing here has been validated by a specialist.
+Status: proposed on 6 December 2026 for the third slice of [BC22](../belgian-construction-plan.md#ticket-bc22) and built locally with synthetic data at the project owner's request ("go ahead with the derogations"); accepted by the project owner on 6 December 2026 (checklist item 138). Nothing here has been validated by a specialist.
 
 The first slice said once that Flie does not know the derogations a company relies on, so every week above 8 or 40 hours read "check whether a derogation applies", even for a company with a recorded 9-hour day or a worker with a signed overtime agreement. The ticket asks for those derogations as company choices that change the wording, never the hours. The Labour Act was read again on 6 December 2026 in the saved copy `labour-act-1971`: art. 20, § 1 lets the daily limit rise to 9 hours where the week has a half or a whole rest day besides Sunday; art. 25bis lets a worker, at their own request and in writing, work voluntary overtime up to 360 hours a calendar year. Royal decree no. 213, art. 7, § 2 lets a construction worker agree in writing, voluntarily, to Saturday hours, at most 96 a year, the agreement kept on site.
 
