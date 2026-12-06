@@ -2,9 +2,13 @@ import { describe, expect, it } from 'vitest';
 import {
   readCheckedOn,
   readCriteria,
+  readDayPassReference,
+  readDayPassesPerYear,
   readExceptionReason,
   readFact,
+  readFirstRegistration,
   readSourceUrl,
+  readWithdrawalReason,
   ruleInForce,
   isFuel,
   type ZoneRule,
@@ -20,6 +24,7 @@ const rule = (id: string, effectiveFrom: string, recordedAt: string): ZoneRule =
   sourceUrl: 'https://city.example.invalid/lez',
   sourceCheckedOn: '2026-11-01',
   criteria: [],
+  dayPassesPerYear: null,
   recordedBy: 'admin',
   recordedAt,
 });
@@ -142,5 +147,107 @@ describe('the other fields', () => {
     expect(readExceptionReason('  Day permit P-1 ')).toBe('Day permit P-1');
     expect(readExceptionReason('ok')).toBeNull();
     expect(readExceptionReason('x'.repeat(501))).toBeNull();
+  });
+});
+
+// ADR 0035 amendment of 5 December 2026: weight classes, day passes and the first registration.
+describe('N1 weight classes in a criterion', () => {
+  it('splits vans by class, and stores every class as no class named', () => {
+    expect(
+      readCriteria([
+        {
+          fuel: 'diesel',
+          categories: ['n1'],
+          access: 'minimum',
+          minimumEuro: 'euro-5',
+          n1Classes: ['iii', 'ii'],
+        },
+        {
+          fuel: 'diesel',
+          categories: ['n1'],
+          access: 'minimum',
+          minimumEuro: 'euro-6',
+          n1Classes: ['i'],
+        },
+        { fuel: 'petrol', categories: ['n1'], access: 'allowed', n1Classes: ['i', 'ii', 'iii'] },
+      ]),
+    ).toEqual([
+      {
+        fuel: 'diesel',
+        categories: ['n1'],
+        access: 'minimum',
+        minimumEuro: 'euro-5',
+        n1Classes: ['ii', 'iii'],
+      },
+      {
+        fuel: 'diesel',
+        categories: ['n1'],
+        access: 'minimum',
+        minimumEuro: 'euro-6',
+        n1Classes: ['i'],
+      },
+      { fuel: 'petrol', categories: ['n1'], access: 'allowed', minimumEuro: null },
+    ]);
+  });
+
+  it('refuses a class covered twice, classes beside other categories and unknown classes', () => {
+    expect(
+      readCriteria([
+        { fuel: 'diesel', categories: ['m1', 'n1'], access: 'banned' },
+        { fuel: 'diesel', categories: ['n1'], access: 'allowed', n1Classes: ['i'] },
+      ]),
+    ).toEqual({ field: 'criteria', reason: 'overlapping-criteria' });
+    expect(
+      readCriteria([
+        { fuel: 'diesel', categories: ['m1', 'n1'], access: 'banned', n1Classes: ['i'] },
+      ]),
+    ).toEqual({ field: 'criteria.n1Classes', reason: 'only-for-n1' });
+    expect(
+      readCriteria([{ fuel: 'diesel', categories: ['n1'], access: 'banned', n1Classes: ['iv'] }]),
+    ).toEqual({ field: 'criteria.n1Classes', reason: 'unknown-value' });
+    expect(
+      readCriteria([{ fuel: 'diesel', categories: ['n1'], access: 'banned', n1Classes: [] }]),
+    ).toEqual({ field: 'criteria.n1Classes', reason: 'unknown-value' });
+  });
+});
+
+describe('day passes and the first registration', () => {
+  it('takes a number of passes per year from 0 to 366, or none', () => {
+    expect(readDayPassesPerYear(undefined)).toEqual({ value: null });
+    expect(readDayPassesPerYear(null)).toEqual({ value: null });
+    expect(readDayPassesPerYear(12)).toEqual({ value: 12 });
+    expect(readDayPassesPerYear(0)).toEqual({ value: 0 });
+    expect(readDayPassesPerYear(367)).toBeNull();
+    expect(readDayPassesPerYear(2.5)).toBeNull();
+    expect(readDayPassesPerYear('12')).toBeNull();
+  });
+
+  it('takes an optional reference of up to 100 characters', () => {
+    expect(readDayPassReference(undefined)).toEqual({ value: null });
+    expect(readDayPassReference('   ')).toEqual({ value: null });
+    expect(readDayPassReference(' DP-1 ')).toEqual({ value: 'DP-1' });
+    expect(readDayPassReference('x'.repeat(101))).toBeNull();
+    expect(readDayPassReference(5)).toBeNull();
+  });
+
+  it('takes an optional withdrawal reason of at most 200 characters', () => {
+    expect(readWithdrawalReason(undefined)).toEqual({ value: null });
+    expect(readWithdrawalReason(null)).toEqual({ value: null });
+    expect(readWithdrawalReason('   ')).toEqual({ value: null });
+    expect(readWithdrawalReason(' Wrong van ')).toEqual({ value: 'Wrong van' });
+    expect(readWithdrawalReason('x'.repeat(200))).toEqual({ value: 'x'.repeat(200) });
+    expect(readWithdrawalReason('x'.repeat(201))).toBeNull();
+    expect(readWithdrawalReason(true)).toBeNull();
+  });
+
+  it('takes a first registration from 1900 to today', () => {
+    expect(readFirstRegistration(undefined, '2026-12-05')).toEqual({ value: undefined });
+    expect(readFirstRegistration(null, '2026-12-05')).toEqual({ value: null });
+    expect(readFirstRegistration('2014-05-12', '2026-12-05')).toEqual({ value: '2014-05-12' });
+    expect(readFirstRegistration('2026-12-06', '2026-12-05')).toEqual({
+      field: 'firstRegisteredOn',
+      reason: 'in-the-future',
+    });
+    expect(readFirstRegistration('1899-12-31', '2026-12-05')).toMatchObject({ reason: 'date' });
   });
 });

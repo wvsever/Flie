@@ -32,8 +32,14 @@ const ITEM = {
   clientReference: 'flie-probe-1',
 } as const;
 
-async function rsaKeys(): Promise<CryptoKeyPair> {
-  return (await crypto.subtle.generateKey(
+let keyPair: Promise<CryptoKeyPair> | undefined;
+
+/**
+ * One synthetic RSA key pair for the whole file. Making an RSA key searches for large primes,
+ * which takes a varying and, on a busy machine, long time; no test needs a key of its own.
+ */
+function rsaKeys(): Promise<CryptoKeyPair> {
+  keyPair ??= crypto.subtle.generateKey(
     {
       name: 'RSASSA-PKCS1-v1_5',
       modulusLength: 2048,
@@ -42,8 +48,16 @@ async function rsaKeys(): Promise<CryptoKeyPair> {
     },
     true,
     ['sign', 'verify'],
-  )) as CryptoKeyPair;
+  ) as Promise<CryptoKeyPair>;
+  return keyPair;
 }
+
+/**
+ * The measurement signs 100 envelopes on purpose, half of them with 200 registrations, and its
+ * time follows the machine's load rather than the code: 0.4 s on an idle 4-core machine, several
+ * seconds while other checks share it.
+ */
+const MEASUREMENT_TIMEOUT_MS = 30_000;
 
 function bytes(base64Text: string): Uint8Array {
   return Uint8Array.from(atob(base64Text), (c) => c.charCodeAt(0));
@@ -138,40 +152,44 @@ describe('CIAW WS-Security probe (BE1)', () => {
     expect(await verifies(keys.publicKey, signed.signatureValue, signed.signedInfo)).toBe(true);
   });
 
-  it('measures signing time inside the runtime', async () => {
-    const keys = await rsaKeys();
-    const certificateDer = await syntheticCertificate(keys, 'Synthetic Test Company', NOW);
-    const rounds = 50;
-    let started = performance.now();
-    for (let i = 0; i < rounds; i += 1) {
-      await signStsRequest({
-        privateKey: keys.privateKey,
-        certificateDer,
-        expeditorNumber: EXPEDITOR,
-        now: NOW,
-      });
-    }
-    const sts = (performance.now() - started) / rounds;
-    const items = Array.from({ length: 200 }, (_, i) => ({
-      ...ITEM,
-      clientReference: `flie-probe-${i}`,
-    }));
-    started = performance.now();
-    for (let i = 0; i < rounds; i += 1) {
-      await signRegisterPresences({
-        privateKey: keys.privateKey,
-        assertionXml: ASSERTION,
-        assertionId: ASSERTION_ID,
-        now: NOW,
-        items,
-      });
-    }
-    const register = (performance.now() - started) / rounds;
-    // Recorded in docs/test-and-release-evidence-details.md under Belgian activation.
-    console.log(`BE1 CIAW STS request: ${sts.toFixed(3)} ms per signed envelope (workerd clock)`);
-    console.log(
-      `BE1 CIAW registerPresences x200: ${register.toFixed(3)} ms per signed envelope (workerd clock)`,
-    );
-    expect(sts).toBeGreaterThanOrEqual(0);
-  });
+  it(
+    'measures signing time inside the runtime',
+    async () => {
+      const keys = await rsaKeys();
+      const certificateDer = await syntheticCertificate(keys, 'Synthetic Test Company', NOW);
+      const rounds = 50;
+      let started = performance.now();
+      for (let i = 0; i < rounds; i += 1) {
+        await signStsRequest({
+          privateKey: keys.privateKey,
+          certificateDer,
+          expeditorNumber: EXPEDITOR,
+          now: NOW,
+        });
+      }
+      const sts = (performance.now() - started) / rounds;
+      const items = Array.from({ length: 200 }, (_, i) => ({
+        ...ITEM,
+        clientReference: `flie-probe-${i}`,
+      }));
+      started = performance.now();
+      for (let i = 0; i < rounds; i += 1) {
+        await signRegisterPresences({
+          privateKey: keys.privateKey,
+          assertionXml: ASSERTION,
+          assertionId: ASSERTION_ID,
+          now: NOW,
+          items,
+        });
+      }
+      const register = (performance.now() - started) / rounds;
+      // Recorded in docs/test-and-release-evidence-details.md under Belgian activation.
+      console.log(`BE1 CIAW STS request: ${sts.toFixed(3)} ms per signed envelope (workerd clock)`);
+      console.log(
+        `BE1 CIAW registerPresences x200: ${register.toFixed(3)} ms per signed envelope (workerd clock)`,
+      );
+      expect(sts).toBeGreaterThanOrEqual(0);
+    },
+    MEASUREMENT_TIMEOUT_MS,
+  );
 });

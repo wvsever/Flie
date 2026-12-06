@@ -148,6 +148,9 @@ export type RouteId =
   | 'worksite.lowEmissionZone.set'
   | 'lowEmissionExceptions.list'
   | 'lowEmissionExceptions.create'
+  | 'lowEmissionDayPasses.list'
+  | 'lowEmissionDayPasses.create'
+  | 'lowEmissionDayPass.withdraw'
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
@@ -216,6 +219,7 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  | 'me.sitePermits'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -416,6 +420,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/low-emission-exceptions',
     methods: { GET: 'lowEmissionExceptions.list', POST: 'lowEmissionExceptions.create' },
   },
+  {
+    path: '/low-emission-day-passes',
+    methods: { GET: 'lowEmissionDayPasses.list', POST: 'lowEmissionDayPasses.create' },
+  },
+  // A pass recorded by mistake is withdrawn, never deleted (ADR 0035 note of 5 December 2026).
+  { path: '/low-emission-day-passes/:id', methods: { PATCH: 'lowEmissionDayPass.withdraw' } },
   { path: '/me/day', methods: { GET: 'me.day' } },
   { path: '/site-labels', methods: { GET: 'siteLabels.list' } },
   { path: '/me/time', methods: { GET: 'me.time' } },
@@ -505,6 +515,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permits/:id',
     methods: { PATCH: 'sitePermit.update', DELETE: 'sitePermit.remove' },
   },
+  // The crew's view of today's sites' permits (ADR 0036 amendment of 5 December 2026).
+  { path: '/me/site-permits', methods: { GET: 'me.sitePermits' } },
   {
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },

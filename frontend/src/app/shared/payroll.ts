@@ -4,11 +4,36 @@
  * server, so the same week and mapping always give the same file.
  */
 import { ABSENCE_CATEGORIES, type AbsenceCategory } from './absences';
+import type { DayOff } from './calendar';
+import { notHolidayDayOn, type NamedDay } from './holiday-days';
 import { mondayOf, shiftDays } from './today';
 
-export const PAYROLL_KINDS = ['worked', ...ABSENCE_CATEGORIES] as const;
+/**
+ * `public-holiday` and `rest-day` are days of an approved holiday that the company calendar marks
+ * as such (ADR 0024 and ADR 0023, amendments of 5 December 2026): art. 68 of the royal decree of
+ * 30 March 1967 does not count them as holiday days, and payroll tells them apart by code.
+ */
+export const PAYROLL_KINDS = [
+  'worked',
+  ...ABSENCE_CATEGORIES,
+  'public-holiday',
+  'rest-day',
+] as const;
 export type PayrollKind = (typeof PAYROLL_KINDS)[number];
 export type PayrollCodes = Readonly<Record<PayrollKind, string | null>>;
+
+/** The message key that names a kind of line on screen. */
+export function payrollKindLabel(
+  kind: PayrollKind,
+):
+  | 'payroll.kind.worked'
+  | 'payroll.kind.public-holiday'
+  | 'payroll.kind.rest-day'
+  | `absence.category.${AbsenceCategory}` {
+  return kind === 'worked' || kind === 'public-holiday' || kind === 'rest-day'
+    ? `payroll.kind.${kind}`
+    : `absence.category.${kind}`;
+}
 
 export interface PayrollMapping {
   readonly version: number;
@@ -47,6 +72,11 @@ export interface PayrollWorker {
   readonly absences: readonly PayrollAbsenceDay[];
   /** Engagements overlapping the week, ended ones included; never two on one day. */
   readonly engagements: readonly PayrollEngagement[];
+  /**
+   * The company's mark as a blue-collar worker of a PC 124 employer (ADR 0039), as recorded now;
+   * absent from weeks read before the mark was sent, which then read as not marked.
+   */
+  readonly pc124BlueCollar?: boolean;
 }
 
 /**
@@ -66,6 +96,8 @@ export interface PayrollWeek {
   /** The company's choice in force when the week was read. */
   readonly agencyWorkers: AgencyPayrollChoice;
   readonly workers: readonly PayrollWorker[];
+  /** The company's days off that touch the week (ADR 0033); absent from older answers. */
+  readonly daysOff?: readonly DayOff[];
 }
 
 /** One line of the payroll file: one worker, one day, one kind of hours. */
@@ -81,6 +113,11 @@ export interface PayrollLine {
   readonly wholeDay: boolean;
   /** The agency that pays the day, when the company chose to mark such lines; otherwise null. */
   readonly agency: string | null;
+  /**
+   * The calendar's public holiday or collective rest day on a holiday line's day, written in the
+   * `day_off` column so the payroll office sees why the line has its kind; otherwise null.
+   */
+  readonly dayOff: NamedDay | null;
 }
 
 export interface PayrollTotal {
@@ -116,8 +153,21 @@ export interface AgencyWorker {
   readonly minutes: number | null;
 }
 
+/**
+ * A collective rest day inside an approved holiday of a worker the company has not marked as a
+ * PC 124 blue-collar worker: it stays a holiday line, and the screen names it once so the payroll
+ * office can decide (ADR 0024 amendment). Flie decides no coverage.
+ */
+export interface RestDayKept {
+  readonly workerName: string;
+  readonly date: string;
+  readonly name: string;
+}
+
 export interface PayrollFile {
   readonly lines: readonly PayrollLine[];
+  /** Rest days kept as holiday lines because the worker is not marked as PC 124 blue-collar. */
+  readonly restDaysKept: readonly RestDayKept[];
   readonly missing: readonly MissingKind[];
   /** Workers with time this week that is not approved; none of their lines are in the file. */
   readonly heldBack: readonly PayrollWorker[];
@@ -183,6 +233,35 @@ function agencyDays(worker: PayrollWorker, monday: string): string[] {
 const agencyOnly = (worker: PayrollWorker): boolean =>
   worker.engagements.length > 0 && worker.engagements.every((e) => e.temporaryAgency);
 
+/**
+ * The kind of line a day of approved holiday gets (ADR 0024, amendment "days that are not holiday
+ * days"): a public holiday in the company calendar is a public-holiday line for everyone; a
+ * collective rest day is a rest-day line for a worker the company marked as a blue-collar worker
+ * of a PC 124 employer, and stays a holiday line for anyone else; a building-holiday day stays a
+ * holiday line, since it is annual holiday. The minutes stay those approved.
+ */
+export function holidayLine(
+  week: Pick<PayrollWeek, 'daysOff'>,
+  worker: Pick<PayrollWorker, 'pc124BlueCollar'>,
+  date: string,
+): { readonly kind: PayrollKind; readonly dayOff: NamedDay | null } {
+  const dayOff = notHolidayDayOn(week.daysOff ?? [], date);
+  if (dayOff === null) return { kind: 'holiday', dayOff };
+  if (dayOff.kind === 'public-holiday') return { kind: 'public-holiday', dayOff };
+  return { kind: worker.pc124BlueCollar === true ? 'rest-day' : 'holiday', dayOff };
+}
+
+/** The line kind of one approved absence day: its category, or for holiday as above. */
+function absenceLine(
+  week: PayrollWeek,
+  worker: PayrollWorker,
+  day: Pick<PayrollAbsenceDay, 'category' | 'date'>,
+): { readonly kind: PayrollKind; readonly dayOff: NamedDay | null } {
+  return day.category === 'holiday'
+    ? holidayLine(week, worker, day.date)
+    : { kind: day.category, dayOff: null };
+}
+
 const exportable = (week: PayrollWeek): PayrollWorker[] =>
   week.workers.filter((worker) => worker.timesheet !== 'not-approved');
 
@@ -197,6 +276,7 @@ interface DayEntry {
   wholeDay: boolean;
   /** The engagement with a temporary work agency that covers the day, which pays it. */
   agency: PayrollEngagement | null;
+  dayOff: NamedDay | null;
 }
 
 /**
@@ -218,23 +298,32 @@ function minutesByDay(week: PayrollWeek): DayEntry[] {
             minutes,
             wholeDay: false,
             agency: agencyOn(worker, date),
+            dayOff: null,
           });
       });
     }
     // Two part-day requests of the same kind on one day become one line.
     const absence = new Map<
       string,
-      { date: string; kind: AbsenceCategory; minutes: number; wholeDay: boolean }
+      {
+        date: string;
+        kind: PayrollKind;
+        minutes: number;
+        wholeDay: boolean;
+        dayOff: NamedDay | null;
+      }
     >();
     for (const day of worker.absences) {
-      const key = `${day.date}|${day.category}`;
+      const { kind, dayOff } = absenceLine(week, worker, day);
+      const key = `${day.date}|${kind}`;
       const whole = day.startsAt === '00:00' && day.endsAt === '24:00';
       const seen = absence.get(key);
       absence.set(key, {
         date: day.date,
-        kind: day.category,
+        kind,
         minutes: (seen?.minutes ?? 0) + day.minutes,
         wholeDay: seen === undefined ? whole : seen.wholeDay && whole,
+        dayOff,
       });
     }
     for (const entry of [...absence.values()].sort(
@@ -280,10 +369,16 @@ export function buildPayrollFile(week: PayrollWeek): PayrollFile {
       minutes: entry.minutes,
       wholeDay: entry.wholeDay,
       agency: week.agencyWorkers === 'mark' ? (entry.agency?.employerName ?? null) : null,
+      dayOff: entry.dayOff,
     });
   }
   return {
     lines,
+    restDaysKept: lines.flatMap((line) =>
+      line.kind === 'holiday' && line.dayOff?.kind === 'rest-day'
+        ? [{ workerName: line.workerName, date: line.date, name: line.dayOff.name }]
+        : [],
+    ),
     missing: PAYROLL_KINDS.flatMap((kind) => {
       const seen = missing.get(kind);
       return seen === undefined
@@ -334,10 +429,16 @@ export function expectedTotals(week: PayrollWeek): PayrollTotal[] {
         if (skip(worker, plusDays(week.week, day))) worked -= minutes;
       });
     if (worked !== 0) totals.push({ workerId: worker.workerId, kind: 'worked', minutes: worked });
-    for (const kind of ABSENCE_CATEGORIES) {
-      const minutes = worker.absences
-        .filter((day) => day.category === kind && !skip(worker, day.date))
-        .reduce((sum, day) => sum + day.minutes, 0);
+    // Approved leave by the kind its days are exported as: a holiday's public holidays and, for a
+    // PC 124 blue-collar worker, its rest days move to their own kind with the same minutes.
+    const leave = new Map<PayrollKind, number>();
+    for (const day of worker.absences) {
+      if (skip(worker, day.date)) continue;
+      const { kind } = absenceLine(week, worker, day);
+      leave.set(kind, (leave.get(kind) ?? 0) + day.minutes);
+    }
+    for (const kind of PAYROLL_KINDS) {
+      const minutes = leave.get(kind) ?? 0;
       if (minutes > 0) totals.push({ workerId: worker.workerId, kind, minutes });
     }
   }
@@ -416,6 +517,7 @@ export const PAYROLL_CSV_HEADER = [
   'whole_day',
   'mapping_version',
   'format_name',
+  'day_off',
 ] as const;
 
 /**
@@ -446,6 +548,7 @@ export function payrollCsv(
         line.wholeDay ? 'yes' : 'no',
         mapping?.version ?? '',
         mapping?.formatName ?? '',
+        line.dayOff === null ? '' : `${line.dayOff.kind}: ${line.dayOff.name}`,
         ...(marked ? [line.agency ?? ''] : []),
       ]
         .map(csvField)
@@ -527,6 +630,8 @@ export interface PeriodFile {
   /** Weeks with a kind without a code, or no mapping in force: in the file with empty codes. */
   readonly withoutCode: readonly string[];
   readonly lines: number;
+  /** Rest days inside the period kept as holiday lines (see `RestDayKept`). */
+  readonly restDaysKept: readonly RestDayKept[];
 }
 
 /** The month's file has the same shape as any period's. */
@@ -544,6 +649,7 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
   const notReady: string[] = [];
   const withoutCode: string[] = [];
   const parts: string[] = [];
+  const restDaysKept: RestDayKept[] = [];
   let header: string | null = null;
   let count = 0;
   for (const week of weeks) {
@@ -554,6 +660,9 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
     }
     const lines = file.lines.filter((line) => line.date >= period.from && line.date <= period.to);
     if (lines.length === 0) continue;
+    restDaysKept.push(
+      ...file.restDaysKept.filter((day) => day.date >= period.from && day.date <= period.to),
+    );
     if (week.mapping === null || lines.some((line) => line.code === ''))
       withoutCode.push(week.week);
     count += lines.length;
@@ -565,7 +674,7 @@ export function periodPayrollFile(period: PayPeriod, weeks: readonly PayrollWeek
   }
   const csv =
     notReady.length > 0 || header === null ? null : `${[header, ...parts].join('\r\n')}\r\n`;
-  return { csv, notReady, withoutCode, lines: count };
+  return { csv, notReady, withoutCode, lines: count, restDaysKept };
 }
 
 /** The payroll file of a whole month (`YYYY-MM`): the period from its first to its last day. */

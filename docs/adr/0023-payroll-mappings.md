@@ -89,6 +89,6 @@ The royal decree of 10 June 2001 defines the working-time terms social security 
 
 ## Amendment: public holidays and rest days inside a holiday (5 December 2026)
 
-Status: decided by the project owner on 5 December 2026 ([D-77d4c828-59f9-4b07-99e7-8f5228b28db8](../decisions-details.md#d-77d4c828-59f9-4b07-99e7-8f5228b28db8)). Nothing is built yet.
+Status: decided by the project owner on 5 December 2026 ([D-77d4c828-59f9-4b07-99e7-8f5228b28db8](../decisions-details.md#d-77d4c828-59f9-4b07-99e7-8f5228b28db8)). Built locally with synthetic data on 5 December 2026 with the [ADR 0024 amendment](0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026); see its implementation note. The file has a new column after `format_name`, `day_off`, that names the calendar day on those lines; `agency`, when used, stays last.
 
 The file gains two line kinds, *public holiday* and *rest day*, which a mapping version can give a code like any other kind. They are used only for days of an approved holiday, as the [ADR 0024 amendment](0024-absence-requests.md#proposed-amendment-days-that-are-not-holiday-days-5-december-2026) sets out: a public holiday in the company calendar for every worker, a collective rest day only for a worker the company has marked as a blue-collar worker of a PC 124 employer. The approved minutes move from the holiday line to the new kind, so totals still reconcile. A kind without a code in the version in force keeps an empty code and never holds the file back. Flie computes no amount for these days.

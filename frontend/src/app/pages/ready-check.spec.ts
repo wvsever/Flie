@@ -99,8 +99,15 @@ describe('ReadyCheckSection', () => {
     );
     expect(items).toEqual([
       'Gap Mill Road: no declaration of works recorded for this day, so its obligations cannot be decided. Record the declaration on the site page. Open the site',
-      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask your adviser whether one applies, and record the reference in the dossier. Open the dossier',
+      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Ask for this person’s Limosa receipt before the first day, and record its reference in the dossier. If no receipt is shown before work starts, your company reports this person’s identity data itself. Open the dossier',
     ]);
+    // The rest is said once under the list (ADR 0032 amendment of 5 December 2026).
+    const notes = [...root.querySelectorAll('.notes li')].map((note) => note.textContent.trim());
+    expect(notes).toHaveLength(3);
+    expect(notes[0]).toContain('workers of subcontractors further down');
+    expect(notes[1]).toContain('with RSVZ in place of RSZ');
+    expect(notes[2]).toContain('does not cover construction work');
+    expect(text()).not.toContain('not required');
     expect(root.querySelector('.items a')?.getAttribute('href')).toBe('/sites/s2');
     expect(text()).toContain('Ready: Ana (synthetic), Ben (synthetic).');
     expect(text()).toContain('Sites ready: Harbour Lane.');
@@ -121,6 +128,7 @@ describe('ReadyCheckSection', () => {
     await settle(fixture);
     expect(root.querySelector('[aria-pressed="true"]')?.textContent.trim()).toBe('Today');
     expect(text()).toContain('1 gaps and 0 open questions.');
+    expect(root.querySelector('.notes')).toBeNull();
     expect(text()).toContain('Ready: Ana (synthetic), Piotr (synthetic), Ben (synthetic).');
     http.verify();
   });
@@ -159,6 +167,9 @@ describe('ReadyCheckSection', () => {
       validFrom: shiftDays(TOMORROW, -10),
       validUntil: shiftDays(TOMORROW, -3),
       conditions: null,
+      noticePostedOn: null,
+      startLetterSentOn: null,
+      mustStartBy: null,
       version: 1,
     };
     answer(TOMORROW, [a1], undefined, [container]);
@@ -206,6 +217,44 @@ describe('ReadyCheckSection', () => {
     // Only the site has a link: the dossier and Workers are the office's pages.
     expect(links).toEqual(['/sites/s2']);
     expect(text()).toContain('Piotr (synthetic)');
+    http.verify();
+  });
+
+  it('tells the company to declare when it is the posted worker’s employer, and asks for an A1 apart', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    const posted = worker('w2', 'Piotr (synthetic)', 'posted');
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+      readyAnswer({
+        date: TOMORROW,
+        shifts: [shift('w2', 'Piotr (synthetic)', 's1', 'Harbour Lane', TOMORROW)],
+        workers: [
+          {
+            ...posted,
+            engagements: posted.engagements.map((engagement) => ({
+              ...engagement,
+              ownCompany: true,
+            })),
+          },
+        ],
+        worksites: [worksite('s1', 'Harbour Lane')],
+      }),
+    );
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    const items = [...root.querySelectorAll('.items li')].map((item) =>
+      item.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(items).toEqual([
+      'Not decided Piotr (synthetic): posted to Belgium, with no current Limosa declaration recorded. Your company is this person’s employer. Make the Limosa declaration before the work starts, and record its reference in the dossier. Open the dossier',
+      'Not decided Piotr (synthetic): posted to Belgium, with no current A1 certificate recorded. Ask your adviser whether one applies, and record the reference in the dossier. Open the dossier',
+    ]);
+    // Only the exemptions note: the others concern another employer's worker.
+    const notes = [...root.querySelectorAll('.notes li')].map((note) => note.textContent.trim());
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toContain('set the engagement to exempt in the dossier');
     http.verify();
   });
 

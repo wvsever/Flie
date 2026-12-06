@@ -88,12 +88,23 @@ describe('the customer boundary (BC18, ADR 0029)', () => {
     const fixture = await customerFixture();
     const staff = ROUTE_TABLE.filter((entry) => !isCustomerRoute(entry.route));
     expect(staff.length).toBeGreaterThan(100);
+    // Over 200 routes, each asked twice: sent all at once rather than one by one, because on a
+    // busy machine every sequential request waits for a core and the test passed its time limit.
+    // Every one of them is refused or public, and the session is checked afterwards, so their
+    // order does not matter.
+    const answers = await Promise.all(
+      staff.map(async (entry) => {
+        const path = concretePath(entry.path, fixture);
+        const body = entry.method === 'GET' ? undefined : {};
+        const [asCustomer, anonymous] = await Promise.all([
+          call(path, { method: entry.method, body, cookie: fixture.cookie }),
+          call(path, { method: entry.method, body, cookie: null }),
+        ]);
+        return { entry, asCustomer, anonymous };
+      }),
+    );
     const succeeded: RouteId[] = [];
-    for (const entry of staff) {
-      const path = concretePath(entry.path, fixture);
-      const body = entry.method === 'GET' ? undefined : {};
-      const asCustomer = await call(path, { method: entry.method, body, cookie: fixture.cookie });
-      const anonymous = await call(path, { method: entry.method, body, cookie: null });
+    for (const { entry, asCustomer, anonymous } of answers) {
       const label = `${entry.method} ${entry.path} (${entry.route})`;
       expect(asCustomer.status, label).toBe(anonymous.status);
       if (asCustomer.status >= 200 && asCustomer.status < 300) succeeded.push(entry.route);

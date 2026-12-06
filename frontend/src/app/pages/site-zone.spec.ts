@@ -12,6 +12,7 @@ const zone = (id: string, state: 'active' | 'archived', sites: string[]): LowEmi
   id,
   name: `Zone ${id} (synthetic)`,
   state,
+  region: null,
   version: 1,
   rules: [],
   worksiteIds: sites,

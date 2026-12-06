@@ -394,7 +394,7 @@ interface Plan {
 
           <flie-ready-check />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
-          <flie-absence-review (changed)="reload()" />
+          <flie-absence-review [workers]="workers()" (changed)="reload()" />
           <flie-plan-safety [shifts]="plan()?.shifts ?? []" />
           <flie-plan-zones
             [shifts]="plan()?.shifts ?? []"

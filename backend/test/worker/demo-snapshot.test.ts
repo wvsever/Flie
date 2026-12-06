@@ -48,7 +48,15 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('the public demo snapshot', () => {
+/**
+ * Most tests here load the whole public demo company (about 4,000 rows in some 70 statements)
+ * once or twice, and one compares about 11,000 local times with the time-zone database. Each
+ * takes 0.1 to 0.25 s on an idle 4-core machine; while other checks share the machine they took
+ * several times that and passed the default 5 s, so the file allows 20 s.
+ */
+const SNAPSHOT_TIMEOUT_MS = 20_000;
+
+describe('the public demo snapshot', { timeout: SNAPSHOT_TIMEOUT_MS }, () => {
   it('moves by whole weeks and never past today', () => {
     expect(shiftDays('2026-11-30', '2026-11-30')).toBe(0);
     expect(shiftDays('2026-11-30', '2026-12-06')).toBe(0);

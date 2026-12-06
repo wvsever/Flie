@@ -160,6 +160,8 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 
 **Progress:** 5 December 2026. Accepted by the owner and built locally ([ADR 0037 amendment](adr/0037-expense-receipts.md#proposed-amendment-a-retention-setting-for-decided-receipts-5-december-2026)): decided receipts have their own retention setting under **Settings → Record retention**, whole years from 1 to 30, seven by default and counted to 31 December after the year of the decision, with a reference text that keeps the paper with the accounts and leaves to the accountant whether a photo is a kept document; work-order photos keep 730 days.
 
+**Progress:** 5 December 2026. Accepted by the owner and built locally ([ADR 0012 amendment](adr/0012-record-retention.md#proposed-amendment-the-periods-read-in-the-law-shown-next-to-each-setting-5-december-2026)): the same reference text is shown as advice under accepted work orders and photo retention. No default changes and nothing blocks; whether those records are documents under VAT Code art. 60, § 4 stays with the accountant.
+
 ## REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d
 
 **Customer signatures on completed work**
@@ -183,3 +185,143 @@ See [Belgian attendance](belgium.md) for owning specification and primary source
 **Scope:** what a region requires of the contractor when its customer applies for a renovation premium: the invoice's contents, a contractor's attestation or technical annex, quotations and photos, and the application deadline, by region and date ([BC17](belgian-construction-plan.md#ticket-bc17)). Flie can show the office what the customer will need from it; it never applies for a premium, computes an amount or tells a customer that works qualify. **Instruments read on 5 December 2026** ([legal sources](legal-sources.md#renovation-premiums-what-the-contractor-supplies-brussels-wallonia-flanders)): Brussels, government decree of 31 March 2022 and ministerial decree of the same date (invoice items, art. 1, 9°; contractor's attestation, art. 1, 4°; application within 12 months of the final invoice, arts. 12 and 13); Wallonia, government decree of 4 April 2019, art. 9, § 2 (technical annex signed by the contractor, quotation, invoices, photos); Flanders, the *Energiebesluit* of 19 November 2010 for network operator premiums up to 28 February 2026. **Status:** unknown. The Brussels list of eligible works and amounts is an image missing from the copy; the Walloon copy ends applications on 30 September 2026 and a newer version may exist; current Flemish premiums were not read. No rule ships until each region's current instrument, effective date and form are recorded. **Evidence:** the current texts and the administrations' attestation models.
 
 **Progress:** 5 December 2026, second reading ([legal sources](legal-sources.md#mijn-verbouwpremie-besluit-vlaamse-codex-wonen-van-2021)). Brussels annex I of 1 January 2023 is now read from the Gazette page images (codes, units, R values, linked codes); whether it was replaced since is unknown. Flanders: Mijn VerbouwPremie and the *aanpassingspremie* are read (Besluit Vlaamse Codex Wonen, arts. 5.186 to 5.207, versions to 1 January 2026): invoices in the applicant's name, at most two years old, showing the nature and extent of the works, and an inspection attestation for electrical works. The two gaps in the Status above (the Brussels image and the Flemish premiums) are answered; the Walloon copy still ends applications on 30 September 2026. Status unchanged: no rule ships until each region's current version and form are recorded.
+
+## Research candidates added on 5 December 2026
+
+The entries below come from a review of the register that listed areas still without their own entry, some overlapping entries above. Each is a **research candidate**: the instruments it names come from that review or from general knowledge, and none has been read in a saved copy. No rule, warning or deadline ships from them until the instrument, the effective date and any official form are recorded as for the entries above. Wherever an entry would advise, it is advice with its source; it never blocks recording hours. Legal effective dates and service dates are kept apart in [regulatory dates](regulatory-dates.md).
+
+## REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66
+
+**Occupational medical surveillance (P0)**
+
+**Scope:** which workers need prior and periodic health assessments, and when, so that the plan can show *fitness status unknown or expired* for a worker on work that requires it. **Possible Flie function:** per worker, the result category the employer receives (fit, fit with restrictions the worker agrees to share, not fit) with the date of the assessment and the next due date; reminders to the office. **Never:** diagnoses, examination results or the medical dossier, which stay with the prevention service; only the minimum the employer is lawfully told. **Instruments to read:** Code of well-being at work, Book I, Title 4 (health surveillance of workers), and the rules on safety functions and vigilance functions relevant to construction. **Overlap:** [REG-1f24a830-60a9-4314-9290-4bfaa728e3d2](#reg-1f24a830-60a9-4314-9290-4bfaa728e3d2) mentions fitness requirements; this entry owns them. **Tests:** worker with no record, expired record, restriction kept private from supervisors, export by role. **Status:** wording read on 5 December 2026 (note below); no rule yet, and an ADR is needed before one is built.
+
+**Progress:** 5 December 2026 ([legal sources](legal-sources.md#health-surveillance-of-workers-welfare-at-work-code-book-i-title-4)). Read: Welfare at Work Code, arts. I.4-1 to I.4-13, I.4-25 to I.4-34, I.4-46 to I.4-52 and I.4-69 to I.4-71/4, and annex I.4-5 (text to 3 June 2026). Surveillance is compulsory for a safety function, a function with increased vigilance or an activity with a defined risk, as the employer's risk analysis decides. A prior assessment is due before the work starts, the first periodic one after 12 months, then the annex frequency (for example 24 months for a safety function, 12 for asbestos or noise ≥ 87 dB(A)), and a return-to-work examination within ten working days after an absence of four weeks or more. The employer receives an assessment form that may contain no diagnosis, only one of a closed set of decisions (arts. I.4-47 to I.4-49). It keeps a named list with the date of the last assessment for five years, and the forms of the last three years. A worker who evades an examination, or who is declared unfit for a safety function, may not be put to work there (arts. I.4-12 and I.4-69). The occupational physician can set a shorter frequency, so Flie should take the next due date from the occupational health service and treat its own computed date only as a default. Reintegration (arts. I.4-71/1 onwards) was not read in detail.
+
+## REG-96ac678f-1845-4ae9-9916-89baa3ad985f
+
+**KBO registration of working partners and helpers (P0)**
+
+**Scope:** from 1 July 2024, a company carrying out declaration-of-works works registers its working partners (*werkende vennoten*) in the KBO before they start, and a self-employed person carrying out such works registers their helpers; assisting spouses are excluded (see the progress note). **Possible Flie function:** a Ready-to-start item ([BC11](belgian-construction-plan.md#ticket-bc11)) for a person recorded as a working partner or helper: the KBO registration date and evidence, and a warning when it is missing or later than the first planned day. Flie never files the registration. **Instruments to read:** the act that created the duty and its implementing decree; the RSVZ and FPS Economy guidance. **Overlap:** [REG-780d9ef1-f339-41fe-8732-1c158757b304](#reg-780d9ef1-f339-41fe-8732-1c158757b304) names the duty in its scope; this entry owns it. **Tests:** partner registered before, on and after the first planned day; employee (not concerned); assisting spouse (not concerned); company outside declaration-of-works works; unknown status. **Status:** wording and date read on 5 December 2026 (note below); no rule yet, and an ADR is needed before one is built.
+
+**Progress:** 5 December 2026 ([legal sources](legal-sources.md#working-partners-and-helpers-in-the-kbo-programme-act-of-22-december-2023-arts-65-to-78)). Read: royal decree no. 38, arts. 6, 7, 7bis, 17bis and 23bis/1 to 23bis/3, inserted by the Programme Act of 22 December 2023, arts. 65 to 78, and the Economic Law Code, arts. I.4, III.18 and III.29. The duty applies to companies subject to Belgian corporate or non-resident tax, and to self-employed persons, that carry out works within art. 30bis, § 1, 1°, a), of the Act of 27 June 1969. It requires name, first name, national register or bis number, and start and end dates, entered electronically before the activity starts, with the end reported within fifteen days. In force 1 July 2024 (art. 77; Justel footnotes). Fines are €500 to €4,000 per infringement, with directors jointly liable. **Correction:** helpers exclude the persons of arts. 7 and 7bis, so assisting spouses are not covered; this entry's first version listed them.
+
+## REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4
+
+**Construction Products Regulation (EU) 2024/3110 (P1)**
+
+**Scope:** the revised European framework for CE marking, declarations of performance and conformity and the product information that suppliers provide, applied in phases alongside Regulation (EU) No 305/2011. **Possible Flie function:** attach the supplier's declaration of performance or conformity to a delivery on a work order and reuse it in the handover dossier ([BC9](belgian-construction-plan.md#ticket-bc9)). The duties mostly fall on manufacturers and distributors, so Flie keeps documents; it does not assess conformity. **Instruments to read:** Regulation (EU) 2024/3110 (its application and transition articles), the remaining parts of Regulation 305/2011 and the FPS Economy guidance. **Tests:** delivery with and without a declaration, product under the old and new regime, document reused at handover. **Status:** research candidate; dates of application not read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-construction-products-regulation-2024-3110`, `eu-construction-products-regulation-305-2011`.
+
+## REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7
+
+**Electrical installations: AREI / RGIE (P1)**
+
+**Scope:** inspection certificates (*keuringsverslag*, *procès-verbal de contrôle*) by an accredited body before commissioning, at sale and after changes, and the one-line diagrams and plans an installation needs. **Possible Flie function:** record per site the inspection, its body, date, result and the next due date; attach the report to the handover dossier. **Instruments to read:** the royal decree of 8 September 2019 (Book 1, low and very low voltage) and its transitional rules. **Overlap:** [REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b) records the Flemish premium's need for an inspection attestation. **Tests:** new installation, change to an existing one, failed inspection with a re-inspection date. **Status:** research candidate; nothing read; no rule.
+
+## REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46
+
+**Gas installations (P1)**
+
+**Scope:** inspection and commissioning documents for new and changed gas installations, which differ by region and by network operator and refer to standards (NBN) that are not freely published. **Possible Flie function:** record the inspection or conformity certificate per site with its issuer and date. **Instruments to read:** the regional rules and network operator conditions for commissioning; which standards are referenced and whether their text may be cited. **Tests:** region unknown, missing certificate at handover. **Status:** research candidate; nothing read; no rule. Paid standards are not copied into Flie.
+
+## REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8
+
+**Chemicals: REACH and CLP (P1)**
+
+**Scope:** safety data sheets from suppliers, labelling, and the employer's inventory and risk assessment of hazardous substances on site. **Possible Flie function:** a company list of products with their current safety data sheet, linked to the sites where they are used, and shown to the crew in their language where the supplier provides one. **Instruments to read:** Regulation (EC) No 1907/2006 (REACH), Regulation (EC) No 1272/2008 (CLP) and Code of well-being at work, Book VI (chemical agents). **Tests:** product without a sheet, superseded sheet, site list for an inspector. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-reach-regulation-1907-2006`, and on 6 December 2026 `eu-clp-regulation-1272-2008` as plain text.
+
+## REG-1cc2f949-a294-424f-92f2-1da01744e317
+
+**Flanders: soil movement (grondverzet) (P1)**
+
+**Scope:** the technical report and soil management report for excavated soil above set volumes, transport with a transport document, and soil management organisations. **Possible Flie function:** per site in Flanders, record the technical report reference, the soil management organisation and each transport document; show what is missing before ground works start. **Instruments to read:** the Soil Decree of 27 October 2006 and VLAREBO (Flemish government decree of 14 December 2007), chapter on the use of excavated soil. **Overlap:** [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](#reg-21d350fa-36ce-433c-9ee8-9e67afa27362) (regional environment) and [BC27](belgian-construction-plan.md#ticket-bc27) (ground works). **Tests:** below and above the volume threshold, transport without a document, site outside Flanders. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `flemish-soil-decree-2006`, `flemish-vlarebo-2007`.
+
+## REG-a72cab9c-7b96-411c-93f5-a0770ae45bca
+
+**Wallonia: soil and excavated soil traceability (Walterre) (P1)**
+
+**Scope:** the Walloon rules on managing and tracing excavated soil, with Walterre as the traceability body, kept separate from the Flemish catalogue. **Possible Flie function:** as for Flanders, a per-site record of the quality control and transport documents, with Walloon terms and forms. **Instruments to read:** the Walloon soil decree of 1 March 2018 and the government decree on the management and traceability of soil, and Walterre's procedures. **Tests:** site in Wallonia, transport between regions. **Status:** research candidate; nothing read; no rule.
+
+## REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a
+
+**Brussels: construction and demolition waste (P1)**
+
+**Scope:** waste sorting on site, evidence of disposal by an authorised collector and any authorisations a Brussels site needs. **Possible Flie function:** per site in Brussels, record waste streams and disposal evidence for the handover dossier. **Instruments to read:** the Brussels ordinance of 14 June 2012 on waste and its implementing decree (Brudalex). **Overlap:** the Flemish rules are read under [legal sources](legal-sources.md#construction-waste-and-asbestos-in-flanders-vlarema-and-the-materials-decree). **Tests:** site in Brussels, missing disposal evidence. **Status:** research candidate; nothing read; no rule.
+
+## REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740
+
+**Asbestos by region (P1)**
+
+**Scope:** asbestos inventories before demolition or renovation, removal plans and permits, notifications, the competence of the removal company and disposal evidence, which differ between Flanders, Brussels and Wallonia and sit beside the federal worker-protection rules. **Possible Flie function:** per site, record whether an inventory exists, its reference and date, and the removal company's competence; warn when asbestos works are planned without them. **Instruments to read:** each region's asbestos and materials rules; Code of well-being at work, Book VI, Title 3 (asbestos). **Overlap:** the Flemish VLAREMA reading in [legal sources](legal-sources.md#construction-waste-and-asbestos-in-flanders-vlarema-and-the-materials-decree) and the prior notice of [BC23](belgian-construction-plan.md#ticket-bc23); this entry owns the regional asbestos catalogue. **Tests:** each region, building date unknown, inventory missing, works not concerned. **Status:** research candidate; only the Flemish texts named above are read; no rule.
+
+## REG-4819b631-7f3c-4896-8dbc-69b6f477665c
+
+**Energy performance: EPB / PEB (P1)**
+
+**Scope:** the documents, declarations and deadlines of each region's energy performance rules, where the contractor supplies technical data to the EPB reporter or certifier. **Possible Flie function:** per site, a list of the technical sheets and photos the reporter asks for, collected during the works. Flie does not calculate energy performance. **Instruments to read:** the Flemish Energy Decree and Energy Order, the Brussels COBRACE and the Walloon PEB decree. **Overlap:** [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](#reg-21d350fa-36ce-433c-9ee8-9e67afa27362). **Tests:** each region, works not concerned. **Status:** research candidate; nothing read; no rule.
+
+## REG-632154b9-1590-46b5-90ea-d48b126b1246
+
+**Fire safety (P1)**
+
+**Scope:** basic fire safety standards for buildings, inspections and certificates the contractor contributes to, and fire precautions during works such as hot work permits. **Possible Flie function:** record per site the certificates and hot work permits with their dates. **Instruments to read:** the royal decree of 7 July 1994 (basic standards), municipal fire regulations, and the well-being rules on fire prevention at work. **Tests:** hot work without a permit, certificate missing at handover. **Status:** research candidate; nothing read; no rule.
+
+## REG-156e4988-c82a-4661-955d-4c6d0841d0a4
+
+**F-gases: Regulation (EU) 2024/573 (P1)**
+
+**Scope:** refrigeration, air conditioning and heat pump installations: technician and company certification, leak checks, records and placing-on-the-market restrictions. **Possible Flie function:** record the technician's and company's certificates (as qualifications under [BC8](belgian-construction-plan.md#ticket-bc8)) and per installation the leak checks and their next due dates. **Instruments to read:** Regulation (EU) 2024/573 and the regional certification rules. **Tests:** technician without a valid certificate, overdue leak check. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-f-gas-regulation-2024-573`.
+
+## REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4
+
+**Mandatory professional liability insurance (P1)**
+
+**Scope:** which construction professions must hold professional liability insurance, what must be shown to the customer and when; separate from the ten-year insurance already read. **Possible Flie function:** a company insurance dossier with the insurer, policy and validity, shown in quotations where required ([BC24](belgian-construction-plan.md#ticket-bc24)). **Instruments to read:** the Act of 9 May 2019 on liability insurance in construction and its scope. **Overlap:** [REG-600e2dda-9c52-4d23-9743-554e20fddcca](#reg-600e2dda-9c52-4d23-9743-554e20fddcca) owns contracts and ten-year insurance. **Tests:** profession in and out of scope, expired policy. **Status:** research candidate; nothing read; no rule.
+
+## REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067
+
+**Road transport and tachographs (P2)**
+
+**Scope:** driving and rest times, tachographs and the exemptions for vehicles that carry a craftsman's own materials and equipment within a set distance. **Possible Flie function:** per vehicle ([E3](implementation-plan.md#ticket-e3)), whether a tachograph applies or which exemption the company relies on. Flie does not record driving times. **Instruments to read:** Regulation (EC) No 561/2006, Regulation (EU) No 165/2014 and the Belgian implementing rules on exemptions. **Tests:** light van, heavy vehicle, exempt use. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-driving-times-regulation-561-2006`, `eu-tachograph-regulation-165-2014`.
+
+## REG-dc47db23-f224-4393-98da-28d731891051
+
+**Dangerous goods by road: ADR (P2)**
+
+**Scope:** transport documents and equipment when a company carries gas cylinders, fuel or other dangerous goods to sites, and the exemptions for small quantities and transport ancillary to the main activity. **Possible Flie function:** a per-vehicle note of which goods are carried and which exemption applies. **Instruments to read:** the ADR agreement (chapter 1.1.3 exemptions) and its Belgian transposition. **Tests:** quantity under and above the exemption. **Status:** research candidate; nothing read; no rule.
+
+## REG-7fa5f48d-be81-400a-8c53-247abdcbb326
+
+**Protected buildings and heritage (P2)**
+
+**Scope:** additional permits and conditions for works on protected monuments or in protected areas, by region. **Possible Flie function:** a site marked as protected, with the heritage permit and its conditions recorded like other permits ([BC16](belgian-construction-plan.md#ticket-bc16)). **Instruments to read:** the Flemish Immovable Heritage Decree of 12 July 2013, the Brussels Planning Code (CoBAT) and the Walloon Heritage Code. **Tests:** protected site without a permit, condition with a deadline. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): Flanders only: `flemish-heritage-decree-2013`, `flemish-heritage-government-decree-2014`.
+
+## REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc
+
+**Municipal noise and working-hour limits (P2)**
+
+**Scope:** municipal police regulations that limit noisy works or working hours by place and day, on top of the federal ban read in the Act of 6 April 1960 ([REG-780d9ef1-f339-41fe-8732-1c158757b304](#reg-780d9ef1-f339-41fe-8732-1c158757b304)). **Possible Flie function:** a planning note per site entered by the company from its permit or municipality; Flie ships no municipal catalogue. **Instruments to read:** examples of municipal regulations and any regional noise rules for construction sites. **Tests:** work planned outside allowed hours, site without a note. **Status:** research candidate; nothing read; no rule.
+
+## REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c
+
+**Water management and groundwater extraction (P2)**
+
+**Scope:** permits or notifications for dewatering (*bemaling*, *rabattement de nappe*) and discharge of pumped water, by region and volume. **Possible Flie function:** per site, the dewatering permit or notification and its conditions, recorded like other permits. **Instruments to read:** the regional environmental permit classifications for groundwater extraction and discharge (in Flanders, VLAREM) and Brussels and Walloon equivalents. **Tests:** each region, volume under and above the threshold. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): on 6 December 2026, `flemish-vlarem-ii-1995` as plain text (Flanders; rubric 53 of the classification list).
+
+## REG-8e5fec06-2c21-4866-a437-72607cea98c9
+
+**Machinery: Directive 2006/42/EC and Regulation (EU) 2023/1230 (P2)**
+
+**Scope:** CE marking, declarations of conformity and instructions for machinery the company buys or modifies, as the new Machinery Regulation replaces the directive; the employer's duties for work equipment sit in the Code of well-being at work, Book IV. **Possible Flie function:** per machine, the declaration of conformity, instructions and inspection dates, linked to the qualified operators of [BC8](belgian-construction-plan.md#ticket-bc8). **Instruments to read:** Regulation (EU) 2023/1230 (its date of application), Directive 2006/42/EC and Book IV. **Tests:** machine without a declaration, overdue inspection. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-machinery-regulation-2023-1230`, `eu-machinery-directive-2006-42`.
+
+## REG-e969177c-6815-4727-8dd5-6e1d6b6f2274
+
+**EU AI Act: Regulation (EU) 2024/1689 (P2)**
+
+**Scope:** whether any Flie function, or the AI agent each company uses to deploy and operate Flie, falls under the AI Act, in particular the high-risk category for AI used to manage workers, and the transparency duties. Flie's own decisions on hours, approvals and planning are made by people and fixed rules, not AI. **Possible Flie function:** none; this is governance of the project. Record in an ADR which features use AI, if any, and why they are or are not in scope. **Instruments to read:** Regulation (EU) 2024/1689, its staged application dates and any later amendment. **Tests:** not applicable; a documented assessment. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-ai-act-regulation-2024-1689`.
+
+## REG-08eb28ef-900f-4ffa-bde0-51784be06bad
+
+**EU Cyber Resilience Act: Regulation (EU) 2024/2847 (P2)**
+
+**Scope:** whether Flie, as free and open-source software published without a hosted service or support, is a product with digital elements placed on the market, and what that means for the project and for companies that deploy it; vulnerability handling and reporting duties are reflected in [SECURITY](../SECURITY.md). **Possible Flie function:** none; an applicability assessment recorded in an ADR. **Instruments to read:** Regulation (EU) 2024/2847, its provisions on free and open-source software and open-source stewards, and its staged dates. **Tests:** not applicable; a documented assessment. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): `eu-cyber-resilience-act-2024-2847`.

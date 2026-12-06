@@ -10,7 +10,9 @@ import { Api, ApiError } from '../api/api';
 import type {
   EuroStandard,
   Fuel,
+  LezRegion,
   LowEmissionZone,
+  N1Class,
   VehicleCategory,
   Worksite,
   ZoneAccess,
@@ -20,9 +22,22 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { holdFocus } from '../shared/focus';
-import { EURO_STANDARDS, FUELS, VEHICLE_CATEGORIES } from '../shared/low-emission';
+import {
+  EURO_STANDARDS,
+  FUELS,
+  N1_CLASSES,
+  REGIONS,
+  VEHICLE_CATEGORIES,
+} from '../shared/low-emission';
 import { localToday } from '../shared/today';
-import { categoryKey, criterionText, euroLabel, fuelKey } from './low-emission-text';
+import {
+  categoryKey,
+  criterionText,
+  euroLabel,
+  fuelKey,
+  n1ClassLabel,
+  regionKey,
+} from './low-emission-text';
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'zone-in-use': 'zones.error.inUse',
@@ -32,6 +47,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'sourceTitle:length': 'zones.error.title',
   'sourceCheckedOn:in-the-future': 'zones.error.checkedOn',
   'criteria.minimumEuro:minimum-with-access': 'zones.error.minimum',
+  'dayPassesPerYear:range': 'zones.error.passes',
   'name:length': 'zones.error.name',
 };
 
@@ -40,6 +56,8 @@ interface CriterionDraft {
   readonly categories: readonly VehicleCategory[];
   readonly access: ZoneAccess;
   readonly minimumEuro: EuroStandard;
+  /** Used only when the criterion is for vans (N1) alone; all three means no split. */
+  readonly n1Classes: readonly N1Class[];
 }
 
 interface VersionDraft {
@@ -48,6 +66,8 @@ interface VersionDraft {
   readonly sourceUrl: string;
   readonly sourceCheckedOn: string;
   readonly criteria: readonly CriterionDraft[];
+  /** Day passes per vehicle and year as read in the source; empty when not recorded. */
+  readonly dayPassesPerYear: string;
 }
 
 const newCriterion = (): CriterionDraft => ({
@@ -55,7 +75,12 @@ const newCriterion = (): CriterionDraft => ({
   categories: ['m1', 'n1'],
   access: 'minimum',
   minimumEuro: 'euro-6',
+  n1Classes: N1_CLASSES,
 });
+
+/** Whether a criterion is for vans alone, so it may name weight classes. */
+const vansOnly = (criterion: CriterionDraft): boolean =>
+  criterion.categories.length === 1 && criterion.categories[0] === 'n1';
 
 const ACCESS: readonly ZoneAccess[] = ['allowed', 'banned', 'minimum'];
 const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
@@ -147,6 +172,19 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
               (input)="name.set($any($event.target).value)"
             />
           </div>
+          <div class="field">
+            <label class="field-label" for="zone-region">{{ i18n.t('zones.region') }}</label>
+            <select id="zone-region" (change)="region.set($any($event.target).value)">
+              <option value="" [selected]="region() === ''">
+                {{ i18n.t('zones.regionUnknown') }}
+              </option>
+              @for (option of regions; track option) {
+                <option [value]="option" [selected]="region() === option">
+                  {{ i18n.t(regionKey(option)) }}
+                </option>
+              }
+            </select>
+          </div>
           <button type="submit" class="btn btn-primary" [disabled]="busy() || name().trim() === ''">
             {{ i18n.t('zones.addButton') }}
           </button>
@@ -172,6 +210,13 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                     : i18n.t('zones.sites', { sites: siteNames(zone) })
                 }}
               </p>
+              <p class="muted small">
+                {{
+                  zone.region === null
+                    ? i18n.t('zones.noRegion')
+                    : i18n.t('zones.regionIs', { region: i18n.t(regionKey(zone.region)) })
+                }}
+              </p>
             </div>
             <div class="row-actions">
               <button
@@ -189,6 +234,30 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
               </button>
             </div>
           </div>
+
+          @if (zone.state === 'active') {
+            <div class="form-row">
+              <div class="field grow">
+                <label class="field-label" [for]="'region-' + zone.id">{{
+                  i18n.t('zones.region')
+                }}</label>
+                <select
+                  [id]="'region-' + zone.id"
+                  [disabled]="busy()"
+                  (change)="setRegion(zone, $any($event.target).value)"
+                >
+                  <option value="" [selected]="zone.region === null">
+                    {{ i18n.t('zones.regionUnknown') }}
+                  </option>
+                  @for (option of regions; track option) {
+                    <option [value]="option" [selected]="zone.region === option">
+                      {{ i18n.t(regionKey(option)) }}
+                    </option>
+                  }
+                </select>
+              </div>
+            </div>
+          }
 
           <h4>{{ i18n.t('zones.versions') }}</h4>
           <ol class="versions">
@@ -208,6 +277,13 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                   @for (criterion of rule.criteria; track $index) {
                     <li>{{ criterionText(i18n, criterion) }}</li>
                   }
+                  <li>
+                    {{
+                      rule.dayPassesPerYear === null
+                        ? i18n.t('zones.passesUnknown')
+                        : i18n.t('zones.passesPerYear', { count: rule.dayPassesPerYear })
+                    }}
+                  </li>
                 </ul>
               </li>
             } @empty {
@@ -274,6 +350,25 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                       [value]="draft().sourceUrl"
                       (input)="edit({ sourceUrl: $any($event.target).value })"
                     />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="rule-passes">{{
+                      i18n.t('zones.dayPasses')
+                    }}</label>
+                    <input
+                      id="rule-passes"
+                      type="number"
+                      inputmode="numeric"
+                      min="0"
+                      max="366"
+                      step="1"
+                      aria-describedby="rule-passes-hint"
+                      [value]="draft().dayPassesPerYear"
+                      (input)="edit({ dayPassesPerYear: $any($event.target).value })"
+                    />
+                    <p id="rule-passes-hint" class="muted small">
+                      {{ i18n.t('zones.dayPassesHint') }}
+                    </p>
                   </div>
 
                   <h5>{{ i18n.t('zones.criteria') }}</h5>
@@ -350,6 +445,26 @@ const accessKey = (access: ZoneAccess): MessageKey => `zones.access.${access}`;
                           </label>
                         }
                       </div>
+                      @if (vansOnly(criterion)) {
+                        <div
+                          class="checks"
+                          role="group"
+                          [attr.aria-label]="i18n.t('zones.n1Classes')"
+                        >
+                          @for (option of classes; track option) {
+                            <label>
+                              <input
+                                type="checkbox"
+                                [checked]="criterion.n1Classes.includes(option)"
+                                (change)="toggleClass(n, option, $any($event.target).checked)"
+                              />
+                              {{
+                                i18n.t('emissions.n1ClassOption', { n1Class: n1ClassLabel(option) })
+                              }}
+                            </label>
+                          }
+                        </div>
+                      }
                       @if (draft().criteria.length > 1) {
                         <button
                           type="button"
@@ -393,7 +508,12 @@ export class LowEmissionZones implements OnInit {
   protected readonly fuels = FUELS;
   protected readonly categories = VEHICLE_CATEGORIES;
   protected readonly euros = EURO_STANDARDS;
+  protected readonly classes = N1_CLASSES;
+  protected readonly regions = REGIONS;
   protected readonly access = ACCESS;
+  protected readonly regionKey = regionKey;
+  protected readonly n1ClassLabel = n1ClassLabel;
+  protected readonly vansOnly = vansOnly;
   protected readonly fuelKey = fuelKey;
   protected readonly categoryKey = categoryKey;
   protected readonly accessKey = accessKey;
@@ -405,6 +525,7 @@ export class LowEmissionZones implements OnInit {
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   protected readonly name = signal('');
+  protected readonly region = signal<LezRegion | ''>('');
   /** The zone whose "add a version" form is open; one at a time. */
   protected readonly openZone = signal<string | null>(null);
   protected readonly draft = signal<VersionDraft>(this.emptyDraft());
@@ -415,7 +536,12 @@ export class LowEmissionZones implements OnInit {
       draft.sourceCheckedOn !== '' &&
       draft.sourceTitle.trim().length >= 3 &&
       draft.sourceUrl.trim().startsWith('https://') &&
-      draft.criteria.every((criterion) => criterion.categories.length > 0)
+      draft.criteria.every(
+        (criterion) =>
+          criterion.categories.length > 0 &&
+          (!vansOnly(criterion) || criterion.n1Classes.length > 0),
+      ) &&
+      (draft.dayPassesPerYear === '' || /^\d{1,3}$/.test(draft.dayPassesPerYear))
     );
   });
 
@@ -430,6 +556,7 @@ export class LowEmissionZones implements OnInit {
       sourceUrl: '',
       sourceCheckedOn: this.today,
       criteria: [newCriterion()],
+      dayPassesPerYear: '',
     };
   }
 
@@ -493,6 +620,13 @@ export class LowEmissionZones implements OnInit {
     });
   }
 
+  protected toggleClass(index: number, n1Class: N1Class, checked: boolean): void {
+    const current = this.draft().criteria[index]?.n1Classes ?? [];
+    this.editCriterion(index, {
+      n1Classes: N1_CLASSES.filter((c) => (c === n1Class ? checked : current.includes(c))),
+    });
+  }
+
   protected addCriterion(): void {
     this.draft.update((draft) => ({ ...draft, criteria: [...draft.criteria, newCriterion()] }));
   }
@@ -506,8 +640,12 @@ export class LowEmissionZones implements OnInit {
 
   protected async create(): Promise<void> {
     await this.run('zones.added', async () => {
-      await this.api.send('POST', '/low-emission-zones', { name: this.name().trim() });
+      await this.api.send('POST', '/low-emission-zones', {
+        name: this.name().trim(),
+        region: this.region() === '' ? null : this.region(),
+      });
       this.name.set('');
+      this.region.set('');
     });
   }
 
@@ -524,11 +662,25 @@ export class LowEmissionZones implements OnInit {
           categories: criterion.categories,
           access: criterion.access,
           minimumEuro: criterion.access === 'minimum' ? criterion.minimumEuro : null,
+          // Every class is the same as none named.
+          ...(vansOnly(criterion) && criterion.n1Classes.length < N1_CLASSES.length
+            ? { n1Classes: criterion.n1Classes }
+            : {}),
         })),
+        dayPassesPerYear: draft.dayPassesPerYear === '' ? null : Number(draft.dayPassesPerYear),
       });
       this.openZone.set(null);
       this.draft.set(this.emptyDraft());
     });
+  }
+
+  protected async setRegion(zone: LowEmissionZone, value: string): Promise<void> {
+    await this.run('zones.regionSaved', () =>
+      this.api.send('PATCH', `/low-emission-zones/${zone.id}`, {
+        region: value === '' ? null : value,
+        version: zone.version,
+      }),
+    );
   }
 
   protected async setState(zone: LowEmissionZone): Promise<void> {

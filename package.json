@@ -47,7 +47,7 @@
     "rehearse:demo": "node scripts/demo-data.ts --rehearse",
     "demo:export": "node scripts/demo-export.ts",
     "e2e:demo": "playwright test -c playwright.demo.config.ts --trace off",
-    "demo:snapshot": "node scripts/demo-data.ts --snapshot database/seed/demo-company.sql"
+    "demo:snapshot": "npm run build -w frontend && node scripts/demo-data.ts --snapshot database/seed/demo-company.sql"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

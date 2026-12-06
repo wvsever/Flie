@@ -786,12 +786,18 @@ export type EuroStandard =
   | 'euro-6d'
   | 'euro-7';
 export type ZoneAccess = 'allowed' | 'banned' | 'minimum';
+/** The N1 weight class by reference mass: I up to 1,305 kg, II up to 1,760 kg, III above. */
+export type N1Class = 'i' | 'ii' | 'iii';
+/** The region whose instrument a zone follows; it names the table an estimate is read from. */
+export type LezRegion = 'flanders' | 'brussels' | 'wallonia';
 
 /** What a vehicle's papers say; each null until an administrator records it. */
 export interface EmissionFacts {
   readonly fuel: Fuel | null;
   readonly category: VehicleCategory | null;
   readonly euroStandard: EuroStandard | null;
+  readonly n1Class: N1Class | null;
+  readonly firstRegisteredOn: string | null;
 }
 
 export interface ZoneCriterion {
@@ -799,6 +805,8 @@ export interface ZoneCriterion {
   readonly categories: readonly VehicleCategory[];
   readonly access: ZoneAccess;
   readonly minimumEuro: EuroStandard | null;
+  /** Only on a criterion for vans (N1) alone; absent, it covers every class. */
+  readonly n1Classes?: readonly N1Class[];
 }
 
 export interface ZoneRule {
@@ -809,6 +817,8 @@ export interface ZoneRule {
   readonly sourceUrl: string;
   readonly sourceCheckedOn: string;
   readonly criteria: readonly ZoneCriterion[];
+  /** Day passes per vehicle and calendar year as the office read it; null when not recorded. */
+  readonly dayPassesPerYear: number | null;
   readonly recordedAt: string;
 }
 
@@ -816,6 +826,7 @@ export interface LowEmissionZone {
   readonly id: string;
   readonly name: string;
   readonly state: RecordState;
+  readonly region: LezRegion | null;
   readonly version: number;
   readonly rules: readonly ZoneRule[];
   readonly worksiteIds: readonly string[];
@@ -830,6 +841,19 @@ export interface ZoneException {
   readonly ruleId: string;
   readonly reason: string;
   readonly recordedAt: string;
+}
+
+/** A day pass the company bought for a vehicle in a zone; Flie does not confirm it. */
+export interface DayPass {
+  readonly id: string;
+  readonly vehicleId: string;
+  readonly zoneId: string;
+  readonly date: string;
+  readonly reference: string | null;
+  readonly recordedAt: string;
+  /** Set once an administrator withdrew the pass; the list holds passes not withdrawn only. */
+  readonly withdrawnAt?: string | null;
+  readonly withdrawalReason?: string | null;
 }
 
 export interface VehicleAssignment {

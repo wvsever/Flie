@@ -30,6 +30,8 @@ describe('reading a payroll mapping', () => {
           'family-event': null,
           training: null,
           'other-leave': null,
+          'public-holiday': null,
+          'rest-day': null,
         },
       },
     });
@@ -41,6 +43,8 @@ describe('reading a payroll mapping', () => {
       'family-event',
       'training',
       'other-leave',
+      'public-holiday',
+      'rest-day',
     ]);
   });
 

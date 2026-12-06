@@ -17,6 +17,8 @@ export const REFERENCE_MAPPING: PayrollMapping = {
     training: 'EX-500',
     'unpaid-leave': 'EX-600',
     'other-leave': null,
+    'public-holiday': null,
+    'rest-day': null,
   },
   createdAt: '2026-05-20T09:00:00.000Z',
 };

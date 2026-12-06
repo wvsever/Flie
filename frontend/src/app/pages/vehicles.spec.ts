@@ -26,6 +26,8 @@ const VAN: VehicleView = {
   fuel: 'diesel',
   category: 'n1',
   euroStandard: 'euro-4',
+  n1Class: null,
+  firstRegisteredOn: null,
   lastReading: 1042,
   assignments: [
     {
@@ -87,6 +89,8 @@ describe('Vehicles', () => {
     await render([VAN]);
     expect(root.textContent).toContain('Emissions: Diesel · Van (N1) · Euro 4');
     type('#euro-v1', 'euro-6d-temp');
+    type('#class-v1', 'ii');
+    type('#registered-v1', '2020-10-01');
     await settle(fixture);
     root
       .querySelector<HTMLButtonElement>('button[aria-label="Save the emissions of Van 1 (demo)"]')
@@ -96,6 +100,8 @@ describe('Vehicles', () => {
       fuel: 'diesel',
       category: 'n1',
       euroStandard: 'euro-6d-temp',
+      n1Class: 'ii',
+      firstRegisteredOn: '2020-10-01',
       version: 1,
     });
     request.flush({});
