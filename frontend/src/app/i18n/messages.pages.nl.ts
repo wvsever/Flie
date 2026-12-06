@@ -288,6 +288,32 @@ export const pagesNl: PageMessages = {
     'Een deel van deze week is op werven waar je geen ploegleider bent; een beheerder keurt die goed.',
   'time.handIn': 'Deze week indienen',
   'time.handedIn': 'Week ingediend om na te kijken.',
+  'plan.catchUpRestLink': 'Inhaalrust voor zondags- en feestdagwerk',
+  'plan.catchUpRest': 'Inhaalrustdag (telt als rust gegeven voor zondags- of feestdagwerk)',
+  'plan.catchUpRestShort': 'Inhaalrust',
+  'catchUp.back': 'Planning',
+  'catchUp.title': 'Inhaalrust',
+  'catchUp.intro':
+    'Rust verschuldigd voor zondags- en feestdagwerk in de geregistreerde tijd van de laatste zes weken, met de dag waartegen ze gegeven moet zijn. Een geplande afwezigheid gemarkeerd als inhaalrustdag, of een goedgekeurde aanvraag voor inhaalrust, telt als gegeven. Alleen advies: niets wordt geweigerd, betaald of aangegeven.',
+  'catchUp.summary': 'Te laat: {overdue} · Open: {open} · Gegeven: {granted}',
+  'catchUp.none': 'Geen zondags- of feestdagwerk geregistreerd in de laatste zes weken.',
+  'catchUp.loading': 'De geregistreerde tijd wordt gelezen…',
+  'catchUp.workedSunday': '{day}: {hours} zondagsarbeid',
+  'catchUp.workedHoliday': '{day}: {hours} gewerkt op {name}',
+  'catchUp.owedSundayFull':
+    'Als de zondagsarbeid toegestaan was, een volle dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
+  'catchUp.owedSundayHalf':
+    'Als de zondagsarbeid toegestaan was, minstens een halve dag inhaalrust tegen {date} (Arbeidswet, art. 16).',
+  'catchUp.owedHolidayFull': 'Een volle dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
+  'catchUp.owedHolidayHalf':
+    'Minstens een halve dag inhaalrust tegen {date} (Feestdagenwet, art. 11).',
+  'catchUp.next':
+    'Plan een afwezigheid op de planning en vink Inhaalrustdag aan, of keur de aanvraag voor inhaalrust van de werknemer goed.',
+  'catchUp.open': 'Open',
+  'catchUp.overdue': 'Te laat',
+  'catchUp.granted': 'Gegeven op {date}',
+  'catchUp.source':
+    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213.',
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
   'workingTime.title': 'Opmerkingen over arbeidstijd',
   'workingTime.intro':

@@ -10,6 +10,11 @@ export interface Absence extends TimeRange {
   /** The approved absence request this day comes from (ADR 0024); null when entered on the plan. */
   readonly requestId: string | null;
   readonly category: AbsenceCategory | null;
+  /**
+   * Marked by the administrator as a catch-up rest day (BC22, ADR 0044 amendment); the
+   * working-time ledger counts it as rest granted. Changes no payroll kind.
+   */
+  readonly catchUpRest: boolean;
 }
 
 export interface ScheduleRevision {

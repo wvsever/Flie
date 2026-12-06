@@ -46,6 +46,8 @@ interface PlanAbsence {
   /** Set when the absence is a day of an approved time-off request (ADR 0024). */
   readonly requestId: string | null;
   readonly category: AbsenceCategory | null;
+  /** Marked as a catch-up rest day (BC22, ADR 0044 amendment); absent from an older server. */
+  readonly catchUpRest?: boolean;
 }
 interface Plan {
   readonly shifts: PlanShift[];
@@ -389,6 +391,9 @@ interface Plan {
             </div>
             <p class="small calendar-link">
               <a routerLink="/plan/calendar">{{ i18n.t('plan.calendarLink') }}</a>
+            </p>
+            <p class="small calendar-link">
+              <a routerLink="/plan/catch-up-rest">{{ i18n.t('plan.catchUpRestLink') }}</a>
             </p>
           </section>
 
@@ -750,6 +755,14 @@ interface Plan {
                       (input)="reason.set($any($event.target).value)"
                     />
                   </div>
+                  <label class="choice">
+                    <input
+                      type="checkbox"
+                      [checked]="catchUpRest()"
+                      (change)="catchUpRest.set($any($event.target).checked)"
+                    />
+                    <span>{{ i18n.t('plan.catchUpRest') }}</span>
+                  </label>
                 }
                 <button type="submit" class="btn btn-primary" [disabled]="busy() || !canAdd()">
                   {{ i18n.t('plan.addButton') }}
@@ -820,6 +833,8 @@ export class PlanPage implements OnInit {
   protected readonly startsAt = signal('07:00');
   protected readonly endsAt = signal('15:30');
   protected readonly reason = signal('');
+  /** Whether a new absence is a catch-up rest day for the working-time ledger (BC22). */
+  protected readonly catchUpRest = signal(false);
   /** The days off on the form's date, which may lie outside the week on screen (BC12). */
   protected readonly formDaysOff = signal<CalendarEntry[]>([]);
   protected readonly dayOffReason = signal('');
@@ -940,9 +955,13 @@ export class PlanPage implements OnInit {
 
   /** The free-text reason of an absence entered here, or the category of a request's day. */
   protected absenceLabel(absence: PlanAbsence): string {
-    return absence.category === null
-      ? absence.reason
-      : this.i18n.t(`absence.category.${absence.category}`);
+    const label =
+      absence.category === null
+        ? absence.reason
+        : this.i18n.t(`absence.category.${absence.category}`);
+    return absence.catchUpRest === true
+      ? `${this.i18n.t('plan.catchUpRestShort')}${label === '' ? '' : ` · ${label}`}`
+      : label;
   }
 
   /** After a request is approved or cancelled, its days appear on or leave the plan. */
@@ -1010,7 +1029,10 @@ export class PlanPage implements OnInit {
                   ? { dayOffReason: this.dayOffReason().trim() }
                   : {}),
               }
-            : { reason: this.reason().trim() }),
+            : {
+                reason: this.reason().trim(),
+                ...(this.catchUpRest() ? { catchUpRest: true } : {}),
+              }),
         }),
       shift ? 'plan.shiftAdded' : 'plan.absenceAdded',
     );

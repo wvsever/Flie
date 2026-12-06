@@ -246,3 +246,109 @@ export function weekNotes(input: {
 
   return notes;
 }
+
+/** One worker's recorded time per day for a week, as the weekly review lists it. */
+export interface WeekTotals {
+  readonly monday: string;
+  readonly rows: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    /** Monday to Sunday. */
+    readonly dailyMs: readonly number[];
+  }[];
+}
+
+/** A day the company gave as catch-up rest: a marked planned absence or approved request. */
+export interface RestDay {
+  readonly workerId: string;
+  readonly date: string;
+}
+
+export type RestState = 'granted' | 'open' | 'overdue';
+
+/** Catch-up rest owed for one day of Sunday or public-holiday work. */
+export interface RestOwed {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly kind: 'sunday' | 'public-holiday';
+  /** The day worked. */
+  readonly date: string;
+  readonly holidayName: string | null;
+  readonly ms: number;
+  /** A full day for more than four hours of work, otherwise at least half a day. */
+  readonly fullDay: boolean;
+  readonly dueBy: string;
+  /** The rest day counted for it, or null. */
+  readonly grantedOn: string | null;
+  readonly state: RestState;
+}
+
+/**
+ * The catch-up rest ledger (BC22, ADR 0044 amendment of 6 December 2026): per day of Sunday
+ * work, a rest day within the six days after (Labour Act, art. 16); per day of work on a public
+ * holiday, a rest day within the six weeks after (Public Holidays Act, art. 11); in both, a full
+ * day for more than four hours and at least half a day otherwise. Each rest day of the worker
+ * after the day worked and by the due day counts once, the earliest due first. Whether the Sunday
+ * work was allowed at all, and any other rule a derogation sets, is not known to Flie.
+ */
+export function catchUpLedger(input: {
+  readonly weeks: readonly WeekTotals[];
+  readonly holidays: ReadonlyMap<string, string>;
+  readonly restDays: readonly RestDay[];
+  readonly today: string;
+}): RestOwed[] {
+  const owed: Omit<RestOwed, 'grantedOn' | 'state'>[] = [];
+  for (const week of input.weeks) {
+    for (const row of week.rows) {
+      row.dailyMs.forEach((ms, offset) => {
+        if (ms <= 0) return;
+        const date = shiftDays(week.monday, offset);
+        const base = {
+          workerId: row.workerId,
+          workerName: row.workerName,
+          date,
+          ms,
+          fullDay: ms > SUNDAY_HALF_DAY_MS,
+        };
+        if (offset === 6)
+          owed.push({ ...base, kind: 'sunday', holidayName: null, dueBy: shiftDays(date, 6) });
+        const name = input.holidays.get(date);
+        if (name !== undefined)
+          owed.push({
+            ...base,
+            kind: 'public-holiday',
+            holidayName: name,
+            dueBy: shiftDays(date, 42),
+          });
+      });
+    }
+  }
+  const used = new Set<RestDay>();
+  const rest = [...input.restDays].sort((a, b) => a.date.localeCompare(b.date));
+  const byDue = [...owed].sort(
+    (a, b) => a.dueBy.localeCompare(b.dueBy) || a.date.localeCompare(b.date),
+  );
+  const granted = new Map<(typeof owed)[number], string>();
+  for (const item of byDue) {
+    const day = rest.find(
+      (r) =>
+        !used.has(r) && r.workerId === item.workerId && r.date > item.date && r.date <= item.dueBy,
+    );
+    if (day === undefined) continue;
+    used.add(day);
+    granted.set(item, day.date);
+  }
+  return owed
+    .map((item) => {
+      const grantedOn = granted.get(item) ?? null;
+      const state: RestState =
+        grantedOn !== null ? 'granted' : item.dueBy < input.today ? 'overdue' : 'open';
+      return { ...item, grantedOn, state };
+    })
+    .sort(
+      (a, b) =>
+        Number(a.state === 'granted') - Number(b.state === 'granted') ||
+        a.dueBy.localeCompare(b.dueBy) ||
+        a.workerName.localeCompare(b.workerName),
+    );
+}

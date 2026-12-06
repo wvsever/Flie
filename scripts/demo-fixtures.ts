@@ -259,6 +259,8 @@ export interface DemoText {
   };
   readonly returnNote: string;
   readonly paperSheet: string;
+  /** The reason of a planned catch-up rest day (BC22). */
+  readonly catchUpRest: string;
   readonly noPhone: string;
   readonly reopenReason: string;
   readonly addBreak: string;
@@ -439,6 +441,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       email: 'jan.peeters@example.invalid',
     },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
+    catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
     addBreak: 'Middagpauze vergeten te registreren; bevestigd door de werknemer.',
@@ -606,6 +609,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       email: 'luc.lambert@example.invalid',
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
+    catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',
     addBreak: 'Pause de midi oubliée ; confirmée par l’ouvrier.',
