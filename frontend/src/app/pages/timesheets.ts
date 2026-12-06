@@ -238,6 +238,11 @@ import { arrangementsFor, totalsNotes, type Arrangement } from '../shared/workin
         <p class="muted">
           {{ admin() ? i18n.t('timesheets.hintAdmin') : i18n.t('timesheets.hintSupervisor') }}
         </p>
+        @if (admin()) {
+          <p class="small">
+            <a routerLink="/yearly-hours">{{ i18n.t('timesheets.yearlyLink') }}</a>
+          </p>
+        }
       </header>
 
       <div class="sheet-toolbar">

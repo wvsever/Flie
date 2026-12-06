@@ -314,6 +314,27 @@ export const pagesNl: PageMessages = {
   'catchUp.granted': 'Gegeven op {date}',
   'catchUp.source':
     'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213.',
+  'timesheets.yearlyLink': 'Uren per jaar (bouw): zaterdaguren en uren boven de grenzen',
+  'arrangements.yearlyLink':
+    'Uren per jaar (bouw): de tellingen van koninklijk besluit nr. 213 voor dit jaar',
+  'yearly.back': 'Uren',
+  'yearly.title': 'Uren per jaar (bouw)',
+  'yearly.intro':
+    'Alleen advies, voor een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Een geregistreerde 9-urendag verhoogt de daggrens. Niets wordt betaald, geweigerd of aangegeven.',
+  'yearly.year': 'Jaar',
+  'yearly.loading': 'De geregistreerde tijd van het jaar wordt gelezen…',
+  'yearly.summary':
+    'Medewerkers: {workers} · Boven 96 zaterdaguren: {saturday} · Boven 130 uur: {union} · Boven 180 uur: {extra}',
+  'yearly.none': 'Dit jaar geen geregistreerde tijd boven de grenzen of op zaterdag.',
+  'yearly.saturday': 'Zaterdaguren: {hours} van 96',
+  'yearly.counted': 'Uren boven de grenzen, zaterdagen inbegrepen: {hours} van 180',
+  'yearly.aboveSaturday': 'Boven de 96 zaterdaguren per jaar.',
+  'yearly.aboveExtra': 'Boven de 180 uur per jaar.',
+  'yearly.aboveUnion':
+    'Boven 130 uur: voor de eerste 130 uur is het voorafgaand akkoord van de vakbondsafvaardiging nodig, of, waar er geen is, wordt de voorzitter van het paritair comité ingelicht; boven 130 uur gelden de voorwaarden van § 2.',
+  'yearly.longDays': 'Meer dan 1:30 boven de daggrens op: {dates}',
+  'yearly.source':
+    'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, zoals het project het las; niet nagekeken door een specialist.',
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
   'workingTime.title': 'Opmerkingen over arbeidstijd',
   'workingTime.intro':

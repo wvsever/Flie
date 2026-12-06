@@ -43,6 +43,9 @@ const MAX_REFERENCE = 160;
         </p>
         <h1>{{ i18n.t('arrangements.title') }}</h1>
         <p class="muted">{{ i18n.t('arrangements.intro') }}</p>
+        <p class="small">
+          <a routerLink="/yearly-hours">{{ i18n.t('arrangements.yearlyLink') }}</a>
+        </p>
       </header>
       @if (notice(); as notice) {
         <p

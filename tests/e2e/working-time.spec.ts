@@ -27,3 +27,18 @@ test('an administrator records a worker’s Saturday agreement under Settings', 
   await expect(row).toContainText('Saturday agreement · Kim Roofer (demo, no login)');
   await expectNoAxeViolations(page);
 });
+
+// BC22, ADR 0044: the yearly counts of royal decree no. 213, art. 7, worked out in the browser.
+test('an administrator reads the yearly hours of royal decree no. 213 from Hours', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/timesheets');
+  await page.getByRole('link', { name: /^Yearly hours \(construction\)/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Yearly hours (construction)');
+  await expect(
+    page.getByText('Royal decree no. 213 of 26 September 1983, art. 7, as read by the project'),
+  ).toBeVisible();
+  await expect(page.getByLabel('Year')).toBeVisible();
+  await expectNoAxeViolations(page);
+});

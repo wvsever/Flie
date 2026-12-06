@@ -31,6 +31,12 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
   },
+  // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
+  // from Hours and from the working-time arrangements.
+  {
+    path: 'yearly-hours',
+    loadComponent: () => import('./yearly-hours').then((m) => m.YearlyHoursPage),
+  },
   // The invoices for a period, for an inspector's request (ADR 0045 amendment), linked from the
   // invoice archive card and from the receipts page.
   {

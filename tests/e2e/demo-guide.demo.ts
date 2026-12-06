@@ -410,6 +410,18 @@ test('Kevin Vermeulen reads the working-time arrangements and the notes they wor
   await expect(notes).toContainText('Het zaterdagakkoord van de werknemer vanaf');
 });
 
+test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/timesheets');
+  await page.getByRole('link', { name: /^Uren per jaar \(bouw\)/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uren per jaar (bouw)');
+  // Gent: last Saturday worked and a 13-hour Thursday last week.
+  const ruben = page.locator('li[data-worker]').filter({ hasText: 'Ruben François' });
+  await expect(ruben).toContainText('Zaterdaguren');
+  await expect(ruben).toContainText('van 96');
+  await expect(page.getByText('Koninklijk besluit nr. 213 van 26 september 1983')).toBeVisible();
+});
+
 test('Kevin Vermeulen sees who and what is not ready to start', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/plan');

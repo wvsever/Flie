@@ -321,6 +321,28 @@ export const pagesFr: PageMessages = {
   'catchUp.granted': 'Accordé le {date}',
   'catchUp.source':
     'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213.',
+  'timesheets.yearlyLink':
+    'Heures par an (construction) : heures du samedi et heures au-delà des limites',
+  'arrangements.yearlyLink':
+    'Heures par an (construction) : les compteurs de l’arrêté royal n° 213 pour cette année',
+  'yearly.back': 'Heures',
+  'yearly.title': 'Heures par an (construction)',
+  'yearly.intro':
+    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Une journée de 9 heures enregistrée relève la limite du jour. Rien n’est payé, refusé ni déclaré.',
+  'yearly.year': 'Année',
+  'yearly.loading': 'Lecture du temps enregistré de l’année…',
+  'yearly.summary':
+    'Travailleurs : {workers} · Au-delà de 96 heures du samedi : {saturday} · Au-delà de 130 heures : {union} · Au-delà de 180 heures : {extra}',
+  'yearly.none': 'Aucun temps enregistré au-delà des limites ou le samedi cette année.',
+  'yearly.saturday': 'Heures du samedi : {hours} sur 96',
+  'yearly.counted': 'Heures au-delà des limites, samedis compris : {hours} sur 180',
+  'yearly.aboveSaturday': 'Au-delà des 96 heures du samedi par an.',
+  'yearly.aboveExtra': 'Au-delà des 180 heures par an.',
+  'yearly.aboveUnion':
+    'Au-delà de 130 heures : les 130 premières heures demandent l’accord préalable de la délégation syndicale ou, à défaut, l’information du président de la commission paritaire ; au-delà de 130 heures, les conditions du § 2 s’appliquent.',
+  'yearly.longDays': 'Plus de 1:30 au-delà de la limite du jour le : {dates}',
+  'yearly.source':
+    'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
   'workingTime.title': 'Remarques sur le temps de travail',
   'workingTime.intro':

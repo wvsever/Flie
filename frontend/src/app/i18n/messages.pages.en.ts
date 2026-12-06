@@ -313,6 +313,27 @@ export const pagesEn = {
   'catchUp.granted': 'Given on {date}',
   'catchUp.source':
     'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213.',
+  'timesheets.yearlyLink': 'Yearly hours (construction): Saturday hours and hours above the limits',
+  'arrangements.yearlyLink':
+    'Yearly hours (construction): the counts of royal decree no. 213 for this year',
+  'yearly.back': 'Hours',
+  'yearly.title': 'Yearly hours (construction)',
+  'yearly.intro':
+    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. A recorded 9-hour day raises the day limit. Nothing is paid, refused or filed.',
+  'yearly.year': 'Year',
+  'yearly.loading': 'Reading the recorded time of the year…',
+  'yearly.summary':
+    'Workers: {workers} · Above 96 Saturday hours: {saturday} · Above 130 hours: {union} · Above 180 hours: {extra}',
+  'yearly.none': 'No recorded time above the limits or on Saturdays this year.',
+  'yearly.saturday': 'Saturday hours: {hours} of 96',
+  'yearly.counted': 'Hours above the limits, Saturdays included: {hours} of 180',
+  'yearly.aboveSaturday': 'Above the 96 Saturday hours a year.',
+  'yearly.aboveExtra': 'Above the 180 hours a year.',
+  'yearly.aboveUnion':
+    "Above 130 hours: the first 130 hours need the union delegation's prior agreement, or the joint committee's chair informed where there is none; beyond 130 the conditions of § 2 apply.",
+  'yearly.longDays': 'More than 1:30 above the day limit on: {dates}',
+  'yearly.source':
+    'Royal decree no. 213 of 26 September 1983, art. 7, as read by the project; not checked by a specialist.',
   'workingTime.hint': 'Working-time notes from the daily totals: {count}',
   'workingTime.title': 'Working-time notes',
   'workingTime.intro':
