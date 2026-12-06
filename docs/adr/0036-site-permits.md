@@ -89,7 +89,7 @@ A research note. It records facts and changes no decision; nothing here has been
 
 The terms set under the GIPOD decree, named above as still unknown, are now read in its implementing decree of 9 December 2016 ([legal sources](../legal-sources.md#gipod-terms-flemish-government-decree-of-9-december-2016)). Ground works on the road go into GIPOD at the latest four weeks before for category 2 (more than 3 m² or 10 m), the working day before for category 3, two or six months before for category 1, and by the first working day after an urgent start (arts. 3/1 and 3/7). Other works on the road that last more than a day, need a signalling permit and take a lane or close a street go in four weeks before (art. 3/4). There is no fine where the permits allow an earlier start. An optional GIPOD reference per Flemish permit is proposed in [BC16](../belgian-construction-plan.md#ticket-bc16) and awaits the owner.
 
-## Update, 5 December 2026 (third reading): road signalling, Flanders only
+## Update, 5 December 2026 (third reading): road signalling, Flanders and Brussels until 31 May 2027
 
 A research note. It records facts and changes no decision; nothing here has been validated by a specialist. Accepted as a note by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6).
 
