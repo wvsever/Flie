@@ -241,9 +241,7 @@ describe('the declaration of works, version 2', () => {
 
 describe('the declaration of works, version 3', () => {
   async function chooseCounting(subcontractorCounting: string): Promise<void> {
-    const current = await json<Record<string, unknown>>(
-      await call('/api/v1/company-choices', { cookie: admin }),
-    );
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
     const saved = await call('/api/v1/company-choices', {
       method: 'PUT',
       cookie: admin,
