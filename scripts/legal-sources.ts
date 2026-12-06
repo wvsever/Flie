@@ -543,7 +543,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2019-02-14-stamps',
     title:
-      'PC 124 collective agreement of 14 February 2019 on loyalty stamps and bad-weather stamps (151099/CO/124)',
+      'PC 124 collective agreement of 14 February 2019 (151099/CO/124) on loyalty stamps and bad-weather stamps paid by the Constructiv subsistence fund',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
     how: 'fetch',
     sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',
@@ -1643,15 +1643,6 @@ const SOURCES: readonly LegalSource[] = [
     how: 'fetch',
     ext: 'json',
     sha256: 'd12c08219b56046011ac75a4283de5df75ace73db321dfa0dadb09081a531bec',
-  },
-  {
-    id: 'pc124-bad-weather-stamps-cao-2019',
-    title:
-      'PC 124 CAO of 14 February 2019 (151099/CO/124) on loyalty stamps and bad-weather stamps paid by the Constructiv subsistence fund',
-    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2019-002082.pdf',
-    how: 'fetch',
-    ext: 'pdf',
-    sha256: '55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c',
   },
   {
     id: 'constructiv-statutes-cao-2016',
