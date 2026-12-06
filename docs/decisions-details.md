@@ -1508,3 +1508,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC2, BC4, BC6, BC9, BC10, BC15, BC16, BC17, BC19, BC21, BC22, BC24, BC25 and BC27.
 
 **Owning detail** — [owner checklist](owner-decisions.md), [construction plan](belgian-construction-plan.md#delivery-queue)
+
+## D-ac12cbf8-9919-4d87-a227-52458de63124
+
+**BC23 first slice: prior notice and coordination facts per site, advice in the browser**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) and built locally with synthetic data ([ADR 0046](adr/0046-site-coordination.md)). Not validated by a specialist.
+
+**Decision and reason** — Administrators record per site the facts the royal decree of 25 January 2001 turns on (expected start, surface, annex V works, the risk activities of art. 26, § 1, expected working days, peak crew, man-days, number of contractors) and what the company did (the prior notice sent with its reference, the coordinator appointed with the coordinator's company). The site page works out in the browser whether a prior notice appears to be needed and by which days to send and post it (arts. 45 and 46), and whether an execution coordinator appears to be needed before the start and who appoints (arts. 4decies, 4undecies, 15 and 16), each with its article; a missing fact reads unknown. The server keeps the facts, their version and their audit and decides nothing from them. The slice qualifies for the agent's acceptance because it keeps no person's name, changes no sign-in, session or security rule, spends nothing, sends nothing and blocks nothing.
+
+**Alternatives considered** — Counting the days, crew and companies from the plan and the chain in this slice; deferred to keep the slice small. Recording the coordinator's name and contact details as annex II lists them; left to the owner, as personal data.
+
+**Affected tickets** — BC23; later BC11 (gaps in the ready-to-start check) and ADR 0042's prior-notice fact.
+
+**Owning detail** — [ADR 0046](adr/0046-site-coordination.md), [construction plan](belgian-construction-plan.md#ticket-bc23)

@@ -4845,6 +4845,68 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/coordination:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteCoordination
+      summary: A site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. Without saved
+        facts every field is null and the version 0. The browser works out from them whether a prior notice and an
+        execution coordinator appear to be needed (royal decree of 25 January 2001), as advice only.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setWorksiteCoordination
+      summary: Saves a site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators only (403 otherwise); an unknown site 404. Every fact is optional and null clears it; a
+        field left out keeps its value. Sent against the version read (0 before the first save); another version
+        answers 409 stale-version, an archived site 409 site-archived. The same facts again change nothing. Flie
+        decides nothing from these facts on the server and refuses nothing because of them. The audit event says
+        whether a notice and a coordinator are recorded, never the reference, the company or the dates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 0 }
+                startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                surface: { $ref: '#/components/schemas/SiteSurface' }
+                annexV: { type: [boolean, 'null'] }
+                riskActivities:
+                  type: [array, 'null']
+                  items: { $ref: '#/components/schemas/RiskActivity' }
+                workingDays: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
+                peakWorkers: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
+                manDays: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
+                contractors: { type: [integer, 'null'], minimum: 1, maximum: 999 }
+                noticeSentOn:
+                  { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                noticeReference: { type: [string, 'null'], maxLength: 60 }
+                coordinatorAppointedOn:
+                  oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                coordinatorCompany: { type: [string, 'null'], maxLength: 120 }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /workers/{id}/safety-profile:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -6852,6 +6914,72 @@ components:
       description: Whether a site is a temporary or mobile construction site; unknown until recorded.
       type: string
       enum: ['yes', 'no', unknown]
+    SiteSurface:
+      description: The construction's total surface, below 500 m² or not (BC23); null when not recorded.
+      type: [string, 'null']
+      enum: [under-500, 500-or-more, null]
+    RiskActivity:
+      description: One of the ten activities of art. 26, § 1, of the royal decree of 25 January 2001, in its order.
+      type: string
+      enum:
+        [
+          burial-sinking-falling,
+          chemical-biological,
+          ionising-radiation,
+          high-voltage-or-pressure,
+          drowning,
+          underground-tunnel,
+          diving,
+          overpressure,
+          explosives,
+          heavy-prefabricated,
+        ]
+    SiteCoordination:
+      description: >-
+        A site's prior notice and safety coordination facts as recorded (BC23, ADR 0046). Null means not recorded;
+        riskActivities [] means none of them.
+      type: object
+      required:
+        [
+          worksiteId,
+          startsOn,
+          surface,
+          annexV,
+          riskActivities,
+          workingDays,
+          peakWorkers,
+          manDays,
+          contractors,
+          noticeSentOn,
+          noticeReference,
+          coordinatorAppointedOn,
+          coordinatorCompany,
+          version,
+        ]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        surface: { $ref: '#/components/schemas/SiteSurface' }
+        annexV: { type: [boolean, 'null'] }
+        riskActivities:
+          { type: [array, 'null'], items: { $ref: '#/components/schemas/RiskActivity' } }
+        workingDays: { type: [integer, 'null'] }
+        peakWorkers: { type: [integer, 'null'] }
+        manDays: { type: [integer, 'null'] }
+        contractors:
+          description: Contractors expected on the site, the company included.
+          type: [integer, 'null']
+        noticeSentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        noticeReference: { type: [string, 'null'] }
+        coordinatorAppointedOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        coordinatorCompany:
+          description: The execution coordinator's company, never a person's name.
+          type: [string, 'null']
+        version:
+          description: 0 until the facts are first saved.
+          type: integer
+          minimum: 0
     SiteTemporaryMobile:
       type: object
       required: [worksiteId, answer]

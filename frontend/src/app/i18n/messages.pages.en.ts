@@ -2196,6 +2196,88 @@ export const pagesEn = {
   'siteSafety.lawUnknown':
     'Record whether this is a temporary or mobile construction site, to see whether the royal decree asks for basic safety training.',
   'siteSafety.due': 'Due',
+  // Prior notice and safety coordination per site (BC23, ADR 0046).
+  'coordination.title': 'Prior notice and safety coordination',
+  'coordination.hint':
+    'Advice from the royal decree of 25 January 2001 on temporary or mobile construction sites, worked out from the facts recorded here. Days are calendar days. Flie files nothing, decides nothing and blocks nothing, and no specialist has checked this reading.',
+  'coordination.notice.title': 'Prior notice to the labour inspection',
+  'coordination.notice.likelyRisk':
+    'A prior notice appears to be needed: a risk activity on a site of more than five working days (art. 45, 1°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'A prior notice appears to be needed: the expected size of art. 26, § 2 (art. 45, 2°). Send it by {sendBy} and post a copy on site by {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'From the facts recorded, the site meets neither ground of art. 45 for a prior notice.',
+  'coordination.notice.unknown':
+    'Unknown whether a prior notice is needed (art. 45): a fact that decides it is not recorded.',
+  'coordination.notice.recorded': 'Prior notice recorded as sent on {date}.',
+  'coordination.notice.recordedWithReference':
+    'Prior notice recorded as sent on {date}, reference {reference}.',
+  'coordination.notice.late':
+    'Recorded as sent fewer than 15 days before the expected start. Art. 47 allows a communication with the same data, at the latest on the first day, only for unforeseen and urgent works or when the time between the order and the start does not allow 15 days.',
+  'coordination.notice.urgent':
+    'For unforeseen and urgent works, or when the order leaves less than 15 days, a communication with the same data at the latest on the first day replaces it, posted on site the same day (art. 47).',
+  'coordination.coordinator.title': 'Safety coordinator for the execution',
+  'coordination.coordinator.needed':
+    'A coordinator appears to be needed: two or more contractors (arts. 4 and 4septiesdecies). Works may start only after the appointment, so before {date} (arts. 4undecies and 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'A coordinator appears to be needed: two or more contractors (arts. 4 and 4septiesdecies). Works may start only after the appointment (arts. 4undecies and 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'With one contractor recorded, the decree asks for no coordinator.',
+  'coordination.coordinator.oneMore':
+    'As soon as another contractor is called in, a coordinator has to be appointed (arts. 4nonies and 14).',
+  'coordination.coordinator.unknown':
+    'Unknown whether a coordinator is needed: the number of contractors is not recorded (arts. 4 and 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coordinator recorded as appointed on {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coordinator recorded as appointed on {date} ({company}).',
+  'coordination.coordinator.late':
+    'Recorded as appointed after the expected start: works may start only after the appointment, save force majeure (arts. 4undecies and 16, § 2).',
+  'coordination.appointer.principal':
+    'The principal appoints, from 500 m² or for annex V works (art. 15).',
+  'coordination.appointer.execution-management':
+    'Below 500 m², the management in charge of controlling the execution appoints, such as an architect who controls it, or failing one the management in charge of execution, such as the contractor (art. 4decies).',
+  'coordination.appointer.unknown':
+    'Who appoints is unknown until the surface and annex V are recorded (arts. 4decies and 15).',
+  'coordination.records':
+    'With a coordinator, the safety and health plan or, on smaller sites, a written agreement (arts. 26 to 29), the coordination journal (arts. 31 to 33) and the post-intervention file (arts. 34 and 43) are records the company keeps or contributes to.',
+  'coordination.missing': 'Not recorded, so shown as unknown: {facts}.',
+  'coordination.unknownDay': 'an unknown day',
+  'coordination.unknown': 'Unknown',
+  'coordination.yes': 'Yes',
+  'coordination.no': 'No',
+  'coordination.fact.startsOn': 'Expected first working day',
+  'coordination.fact.surface': 'Surface of the construction',
+  'coordination.fact.annexV': 'Annex V works',
+  'coordination.fact.riskActivities': 'Risk activities (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Expected working days',
+  'coordination.fact.peakWorkers': 'Most workers at the same time',
+  'coordination.fact.manDays': 'Expected man-days',
+  'coordination.fact.contractors': 'Contractors on the site, yours included',
+  'coordination.fact.noticeSentOn': 'Prior notice sent on',
+  'coordination.fact.noticeReference': 'Notice reference',
+  'coordination.fact.coordinatorAppointedOn': 'Coordinator appointed on',
+  'coordination.fact.coordinatorCompany': 'Coordinator’s company',
+  'coordination.surface.under-500': 'Below 500 m²',
+  'coordination.surface.500-or-more': '500 m² or more',
+  'coordination.annexVHint':
+    'Annex V: building or demolishing bridges, tunnels, viaducts, aqueducts, water towers, towers, pylons or factory chimneys.',
+  'coordination.risk.none': 'None of them',
+  'coordination.risk.some': 'One or more',
+  'coordination.risk.which': 'Which activities',
+  'coordination.risk.burial-sinking-falling':
+    'Risk of burial, sinking or falling, such as trenches deeper than 1.20 m, work near quicksand or silt, or a fall of 5 m or more',
+  'coordination.risk.chemical-biological': 'Chemical or biological agents with a particular risk',
+  'coordination.risk.ionising-radiation': 'Ionising radiation with controlled or supervised zones',
+  'coordination.risk.high-voltage-or-pressure':
+    'Near high-voltage lines or cables, or pipes at 15 bar or more',
+  'coordination.risk.drowning': 'Risk of drowning',
+  'coordination.risk.underground-tunnel': 'Underground and tunnel works',
+  'coordination.risk.diving': 'Diving',
+  'coordination.risk.overpressure': 'Work under overpressure',
+  'coordination.risk.explosives': 'Use of explosives',
+  'coordination.risk.heavy-prefabricated': 'Assembling or dismantling heavy prefabricated elements',
+  'coordination.save': 'Save',
+  'coordination.saved': 'Saved.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',

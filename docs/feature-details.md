@@ -708,7 +708,7 @@ From recorded and approved time and the plan, show each worker's hours against t
 
 **Prior notice and safety coordination per site**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly implemented: first slice done locally, 6 December 2026 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent): administrators record the facts per site and the site page advises the notice days and whether a coordinator is needed, with the article, as advice; supervisors read it, workers see nothing. Not yet: counting days, crew and companies from the plan and the chain, annex II prefill, and gaps in the ready-to-start check. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
 
 Per site, record the facts that decide a prior notice and a safety coordinator (surface, risk activities, the notice sent, the coordinator appointed), count planned days, peak crew, man-days and companies on site from the plan and the chain, and advise when a prior notice is likely needed and by which day to send and post it (royal decree of 25 January 2001, arts. 45 and 46: sent at least 15 calendar days and posted at least 10 calendar days before the works start), whether a coordinator is needed before work starts and who appoints one (art. 4decies), and which safety records the company keeps. Advice only; missing facts show unknown.
 

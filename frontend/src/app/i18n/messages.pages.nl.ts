@@ -2224,6 +2224,91 @@ export const pagesNl: PageMessages = {
   'siteSafety.lawUnknown':
     'Vul in of dit een tijdelijke of mobiele bouwplaats is, om te zien of het koninklijk besluit de basisveiligheidsopleiding vraagt.',
   'siteSafety.due': 'Te volgen',
+  // Voorafgaande kennisgeving en veiligheidscoördinatie per werf (BC23, ADR 0046).
+  'coordination.title': 'Voorafgaande kennisgeving en veiligheidscoördinatie',
+  'coordination.hint':
+    'Advies uit het koninklijk besluit van 25 januari 2001 betreffende de tijdelijke of mobiele bouwplaatsen, berekend uit de feiten die hier zijn ingevuld. Dagen zijn kalenderdagen. Flie dient niets in, beslist niets en blokkeert niets, en geen specialist heeft deze lezing nagekeken.',
+  'coordination.notice.title': 'Voorafgaande kennisgeving aan de arbeidsinspectie',
+  'coordination.notice.likelyRisk':
+    'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'Volgens de ingevulde feiten voldoet de werf aan geen van beide gronden van art. 45 voor een voorafgaande kennisgeving.',
+  'coordination.notice.unknown':
+    'Onbekend of een voorafgaande kennisgeving nodig is (art. 45): een feit dat het beslist, is niet ingevuld.',
+  'coordination.notice.recorded': 'Voorafgaande kennisgeving genoteerd als verstuurd op {date}.',
+  'coordination.notice.recordedWithReference':
+    'Voorafgaande kennisgeving genoteerd als verstuurd op {date}, referentie {reference}.',
+  'coordination.notice.late':
+    'Genoteerd als verstuurd minder dan 15 dagen voor de verwachte start. Art. 47 laat een mededeling met dezelfde gegevens, uiterlijk op de eerste dag, alleen toe voor onvoorziene en dringende werken of als de tijd tussen de opdracht en de start geen 15 dagen toelaat.',
+  'coordination.notice.urgent':
+    'Voor onvoorziene en dringende werken, of als de opdracht minder dan 15 dagen laat, vervangt een mededeling met dezelfde gegevens uiterlijk op de eerste dag ze, dezelfde dag op de werf uitgehangen (art. 47).',
+  'coordination.coordinator.title': 'Coördinator-verwezenlijking',
+  'coordination.coordinator.needed':
+    'Een coördinator lijkt nodig: twee of meer aannemers (art. 4 en 4septiesdecies). De werken mogen pas starten na de aanstelling, dus vóór {date} (art. 4undecies en 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'Een coördinator lijkt nodig: twee of meer aannemers (art. 4 en 4septiesdecies). De werken mogen pas starten na de aanstelling (art. 4undecies en 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'Met één aannemer ingevuld vraagt het besluit geen coördinator.',
+  'coordination.coordinator.oneMore':
+    'Zodra een bijkomende aannemer wordt ingeschakeld, moet een coördinator worden aangesteld (art. 4nonies en 14).',
+  'coordination.coordinator.unknown':
+    'Onbekend of een coördinator nodig is: het aantal aannemers is niet ingevuld (art. 4 en 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coördinator genoteerd als aangesteld op {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coördinator genoteerd als aangesteld op {date} ({company}).',
+  'coordination.coordinator.late':
+    'Genoteerd als aangesteld na de verwachte start: de werken mogen pas starten na de aanstelling, behalve bij overmacht (art. 4undecies en 16, § 2).',
+  'coordination.appointer.principal':
+    'De opdrachtgever stelt aan, vanaf 500 m² of voor werken van bijlage V (art. 15).',
+  'coordination.appointer.execution-management':
+    'Onder 500 m² stelt de bouwdirectie belast met de controle op de uitvoering aan, zoals een architect die de uitvoering controleert, of bij ontstentenis de bouwdirectie belast met de uitvoering, zoals de aannemer (art. 4decies).',
+  'coordination.appointer.unknown':
+    'Wie aanstelt, is onbekend tot de oppervlakte en bijlage V zijn ingevuld (art. 4decies en 15).',
+  'coordination.records':
+    'Met een coördinator zijn het veiligheids- en gezondheidsplan of, op kleinere werven, een schriftelijke overeenkomst (art. 26 tot 29), het coördinatiedagboek (art. 31 tot 33) en het postinterventiedossier (art. 34 en 43) documenten die het bedrijf bijhoudt of waaraan het bijdraagt.',
+  'coordination.missing': 'Niet ingevuld, dus getoond als onbekend: {facts}.',
+  'coordination.unknownDay': 'een onbekende dag',
+  'coordination.unknown': 'Onbekend',
+  'coordination.yes': 'Ja',
+  'coordination.no': 'Nee',
+  'coordination.fact.startsOn': 'Verwachte eerste werkdag',
+  'coordination.fact.surface': 'Oppervlakte van het bouwwerk',
+  'coordination.fact.annexV': 'Werken van bijlage V',
+  'coordination.fact.riskActivities': 'Risicovolle werkzaamheden (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Verwachte werkdagen',
+  'coordination.fact.peakWorkers': 'Meeste werknemers tegelijk',
+  'coordination.fact.manDays': 'Verwachte mandagen',
+  'coordination.fact.contractors': 'Aannemers op de werf, uw bedrijf inbegrepen',
+  'coordination.fact.noticeSentOn': 'Voorafgaande kennisgeving verstuurd op',
+  'coordination.fact.noticeReference': 'Referentie van de kennisgeving',
+  'coordination.fact.coordinatorAppointedOn': 'Coördinator aangesteld op',
+  'coordination.fact.coordinatorCompany': 'Bedrijf van de coördinator',
+  'coordination.surface.under-500': 'Kleiner dan 500 m²',
+  'coordination.surface.500-or-more': '500 m² of meer',
+  'coordination.annexVHint':
+    'Bijlage V: het bouwen of afbreken van bruggen, tunnels, viaducten, aquaducten, watertorens, torens, pylonen of fabrieksschouwen.',
+  'coordination.risk.none': 'Geen ervan',
+  'coordination.risk.some': 'Eén of meer',
+  'coordination.risk.which': 'Welke werkzaamheden',
+  'coordination.risk.burial-sinking-falling':
+    'Gevaar van bedelving, wegzinken of vallen, zoals sleuven dieper dan 1,20 m, werken bij drijfzand of slib, of een valhoogte van 5 m of meer',
+  'coordination.risk.chemical-biological':
+    'Chemische of biologische agentia met een bijzonder risico',
+  'coordination.risk.ionising-radiation':
+    'Ioniserende stralingen met gecontroleerde of bewaakte zones',
+  'coordination.risk.high-voltage-or-pressure':
+    'Bij hoogspanningslijnen of -kabels, of leidingen van 15 bar of meer',
+  'coordination.risk.drowning': 'Risico op verdrinking',
+  'coordination.risk.underground-tunnel': 'Ondergrondse werken en tunnelwerken',
+  'coordination.risk.diving': 'Werken met duikuitrusting',
+  'coordination.risk.overpressure': 'Werken onder overdruk',
+  'coordination.risk.explosives': 'Gebruik van springstoffen',
+  'coordination.risk.heavy-prefabricated':
+    'Montage of demontage van zware geprefabriceerde elementen',
+  'coordination.save': 'Opslaan',
+  'coordination.saved': 'Opgeslagen.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',

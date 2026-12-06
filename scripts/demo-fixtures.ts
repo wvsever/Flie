@@ -315,6 +315,8 @@ export interface DemoText {
     /** A signalling authorisation for the parking-ban street (ADR 0036 update of 6 December 2026). */
     readonly signallingConditions: string;
   };
+  /** The execution coordinator's company at a site with a recorded appointment (BC23, ADR 0046). */
+  readonly coordinatorCompany: string;
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
@@ -496,6 +498,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       planningConditions: 'Werfafsluiting langs de straatkant. Geen werken op zon- en feestdagen.',
       signallingConditions: 'Borden C3 en F45 aan beide kanten van de werf (demo).',
     },
+    coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -670,6 +673,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         'Clôture de chantier côté rue. Pas de travaux les dimanches et jours fériés.',
       signallingConditions: 'Panneaux C3 et F45 des deux côtés du chantier (démo).',
     },
+    coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
     withholdingFacades: 'Façades Exemple (démo)',
     receipts: {
       parking: 'Parking près du chantier (démo)',

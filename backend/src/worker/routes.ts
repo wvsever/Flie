@@ -55,6 +55,9 @@ export type RouteId =
   | 'worksite.safety.get'
   | 'worksite.safetyRequirements.set'
   | 'worksite.temporaryMobile.set'
+  // Prior notice and safety coordination facts per site (BC23, ADR 0046).
+  | 'worksite.coordination.get'
+  | 'worksite.coordination.set'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -334,6 +337,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'worksite.safetyRequirements.set' },
   },
   { path: '/worksites/:id/temporary-mobile', methods: { PUT: 'worksite.temporaryMobile.set' } },
+  {
+    path: '/worksites/:id/coordination',
+    methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
+  },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
