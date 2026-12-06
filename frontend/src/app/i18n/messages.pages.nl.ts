@@ -1452,7 +1452,7 @@ export const pagesNl: PageMessages = {
   'projectScope.valueHint':
     'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag. Splits één opdracht niet over meerdere projecten.',
   'projectScope.priorNoticeHint':
-    'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, of voor asbestverwijdering. Niet zeker: laat het niet vastgelegd.',
+    'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, voor asbestverwijdering, of voor het eerste gebruik van biologische agentia van groep 2 tot 4. Of ander werk, zoals werk onder overdruk of met ioniserende straling, een kennisgeving vraagt, is onbekend: vraag het aan de FOD WASO. Niet zeker: laat het niet vastgelegd.',
   'projectScope.role': 'Je bedrijf is',
   'projectScope.levels': 'Onderaanneming onder je bedrijf',
   'projectScope.priorNotice':

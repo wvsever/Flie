@@ -1432,7 +1432,7 @@ export const pagesEn = {
   'projectScope.valueHint':
     'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
-    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, or for asbestos removal. Not sure: leave it not recorded.',
+    'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, for asbestos removal, or for the first use of biological agents of groups 2 to 4. Whether other work, such as hyperbaric work or ionising radiation, needs a notice is unknown: ask FOD WASO. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
   'projectScope.levels': 'Subcontracting below your company',
   'projectScope.priorNotice': 'The works need a prior notice under the Welfare Act',

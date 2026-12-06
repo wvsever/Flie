@@ -245,7 +245,7 @@ describe('what decides whether anything is sent', () => {
     expect(await rows()).toBe(0);
   });
 
-  it('sends a CIAW presence until 31 March from an administrator, for today only', async () => {
+  it('sends a CIAW presence before the configured CIaO start from an administrator, for today only', async () => {
     now = '2027-03-31T05:00:00.000Z';
     const presence = {
       id: crypto.randomUUID(),
