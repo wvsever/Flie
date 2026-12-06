@@ -1900,14 +1900,6 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'b632e0141a947b43f6185e7240bca557a0b4328e66bc5338ec384d63539b864b',
   },
-  {
-    id: 'various-provisions-act-2025-12-18',
-    title: 'Act of 18 December 2025 on various provisions (arts. 91, 96 and 97 on retention), as published',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2025/12/18/2025009647/justel',
-    how: 'fetch',
-    ext: 'html',
-    sha256: '7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f',
-  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
