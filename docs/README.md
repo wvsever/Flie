@@ -72,6 +72,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |
 | Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
 | Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
+| Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

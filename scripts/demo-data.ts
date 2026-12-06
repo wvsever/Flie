@@ -2522,6 +2522,60 @@ async function sitePermits(): Promise<number> {
   return permits.length;
 }
 
+/**
+ * Prior notice and safety coordination per site (BC23, ADR 0046): the Bruges house, under
+ * 500 m², gets roof work with a fall of 5 m or more over eight working days and one
+ * subcontractor, starting in three weeks, with nothing done yet, so its page advises the notice
+ * days and a coordinator before the start. The Ghent flats, from 500 m², have a notice and a
+ * coordinator recorded, so both read as done. Leuven records the crew and duration but not the
+ * risk activities, so its prior notice reads unknown. Invented references only; nothing is sent.
+ */
+async function siteCoordination(): Promise<string[]> {
+  const sites: [SiteKey, Record<string, unknown>][] = [
+    [
+      'bruges',
+      {
+        startsOn: addDays(today, 21),
+        surface: 'under-500',
+        annexV: false,
+        riskActivities: ['burial-sinking-falling'],
+        workingDays: 8,
+        peakWorkers: 4,
+        contractors: 2,
+      },
+    ],
+    [
+      'ghent',
+      {
+        startsOn: addDays(thisMonday, -21),
+        surface: '500-or-more',
+        annexV: false,
+        riskActivities: ['heavy-prefabricated'],
+        workingDays: 120,
+        peakWorkers: 12,
+        manDays: 900,
+        contractors: 4,
+        noticeSentOn: addDays(thisMonday, -40),
+        noticeReference: 'SYNTH-NOTICE-0001',
+        coordinatorAppointedOn: addDays(thisMonday, -60),
+        coordinatorCompany: text.coordinatorCompany,
+      },
+    ],
+    ['leuven', { workingDays: 12, peakWorkers: 3, contractors: 1 }],
+  ];
+  const states: string[] = [];
+  for (const [site, facts] of sites) {
+    const saved = await api<{ version: number }>(
+      'admin',
+      'PUT',
+      `/worksites/${siteIds[site]}/coordination`,
+      { ...facts, version: 0 },
+    );
+    states.push(`${site}:${String(saved.version)}`);
+  }
+  return states;
+}
+
 async function regionsAndScope(): Promise<number> {
   let recorded = 0;
   for (const [site, region] of Object.entries(SITE_REGION) as [SiteKey, string][]) {
@@ -2884,6 +2938,9 @@ const DATE_COLUMNS = new Set([
   'notice_posted_on',
   'start_letter_sent_on',
   'must_start_by',
+  // Prior notice and coordination per site (BC23, ADR 0046).
+  'notice_sent_on',
+  'coordinator_appointed_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -3097,6 +3154,7 @@ async function main(): Promise<void> {
     const agency = await agencyInvoices();
     const safe = await safety();
     const permits = await sitePermits();
+    const coordinated = await siteCoordination();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -3286,6 +3344,10 @@ async function main(): Promise<void> {
       [
         'vehicle papers, with a van planned after its inspection certificate ended',
         papers.papers === 3 && papers.after > 0,
+      ],
+      [
+        'prior notice and coordination facts at three sites: advice due, done, and unknown',
+        coordinated.join() === 'bruges:1,ghent:1,leuven:1',
       ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

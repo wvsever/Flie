@@ -29,6 +29,7 @@ import { SiteDeclarations } from './site-declarations';
 import { SiteDossierCard } from './site-dossier';
 import { SiteRegionCard } from './site-region';
 import { SiteSafetyCard } from './site-safety';
+import { SiteCoordinationCard } from './site-coordination';
 import { SiteZoneCard } from './site-zone';
 import { SiteSnags } from './site-snags';
 import { SitePermits } from './site-permits';
@@ -49,6 +50,7 @@ import { localToday } from '../shared/today';
     SiteQr,
     SiteRegionCard,
     SiteSafetyCard,
+    SiteCoordinationCard,
     SiteZoneCard,
     SiteSnags,
     SiteWorkOrders,
@@ -112,6 +114,11 @@ import { localToday } from '../shared/today';
             [siteId]="site.id"
             [canManage]="admin() && site.state === 'active'"
             [open]="site.state === 'active'"
+          />
+
+          <flie-site-coordination
+            [siteId]="site.id"
+            [canManage]="admin() && site.state === 'active'"
           />
 
           <flie-site-dossier [siteId]="site.id" />

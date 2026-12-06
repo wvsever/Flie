@@ -2260,6 +2260,90 @@ export const pagesFr: PageMessages = {
   'siteSafety.lawUnknown':
     'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
+  // Avis préalable et coordination de sécurité par chantier (BC23, ADR 0046).
+  'coordination.title': 'Avis préalable et coordination de sécurité',
+  'coordination.hint':
+    'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',
+  'coordination.notice.title': 'Avis préalable à l’inspection du travail',
+  'coordination.notice.likelyRisk':
+    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'D’après les faits enregistrés, le chantier ne remplit aucun des deux motifs de l’art. 45 pour un avis préalable.',
+  'coordination.notice.unknown':
+    'On ne sait pas si un avis préalable est nécessaire (art. 45) : un fait qui le décide n’est pas enregistré.',
+  'coordination.notice.recorded': 'Avis préalable enregistré comme envoyé le {date}.',
+  'coordination.notice.recordedWithReference':
+    'Avis préalable enregistré comme envoyé le {date}, référence {reference}.',
+  'coordination.notice.late':
+    'Enregistré comme envoyé moins de 15 jours avant le début prévu. L’art. 47 n’admet une communication avec les mêmes données, au plus tard le premier jour, que pour des travaux imprévus et urgents ou quand le délai entre la commande et le début ne permet pas 15 jours.',
+  'coordination.notice.urgent':
+    'Pour des travaux imprévus et urgents, ou si la commande laisse moins de 15 jours, une communication avec les mêmes données au plus tard le premier jour le remplace, affichée sur le chantier le même jour (art. 47).',
+  'coordination.coordinator.title': 'Coordinateur-réalisation',
+  'coordination.coordinator.needed':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation, donc avant le {date} (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'Avec un seul entrepreneur enregistré, l’arrêté ne demande pas de coordinateur.',
+  'coordination.coordinator.oneMore':
+    'Dès qu’un entrepreneur supplémentaire intervient, un coordinateur doit être désigné (art. 4nonies et 14).',
+  'coordination.coordinator.unknown':
+    'On ne sait pas si un coordinateur est nécessaire : le nombre d’entrepreneurs n’est pas enregistré (art. 4 et 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coordinateur enregistré comme désigné le {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coordinateur enregistré comme désigné le {date} ({company}).',
+  'coordination.coordinator.late':
+    'Enregistré comme désigné après le début prévu : les travaux ne peuvent commencer qu’après la désignation, sauf force majeure (art. 4undecies et 16, § 2).',
+  'coordination.appointer.principal':
+    'Le maître d’ouvrage désigne, à partir de 500 m² ou pour les ouvrages de l’annexe V (art. 15).',
+  'coordination.appointer.execution-management':
+    'Sous 500 m², le maître d’œuvre chargé du contrôle de l’exécution désigne, comme un architecte qui la contrôle, ou à défaut le maître d’œuvre chargé de l’exécution, comme l’entrepreneur (art. 4decies).',
+  'coordination.appointer.unknown':
+    'On ne sait pas qui désigne tant que la superficie et l’annexe V ne sont pas enregistrées (art. 4decies et 15).',
+  'coordination.records':
+    'Avec un coordinateur, le plan de sécurité et de santé ou, sur les plus petits chantiers, un accord écrit (art. 26 à 29), le journal de coordination (art. 31 à 33) et le dossier d’intervention ultérieure (art. 34 et 43) sont des documents que l’entreprise tient ou auxquels elle contribue.',
+  'coordination.missing': 'Non enregistré, donc affiché comme inconnu : {facts}.',
+  'coordination.unknownDay': 'un jour inconnu',
+  'coordination.unknown': 'Inconnu',
+  'coordination.yes': 'Oui',
+  'coordination.no': 'Non',
+  'coordination.fact.startsOn': 'Premier jour de travail prévu',
+  'coordination.fact.surface': 'Superficie de l’ouvrage',
+  'coordination.fact.annexV': 'Ouvrages de l’annexe V',
+  'coordination.fact.riskActivities': 'Activités à risque (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Jours ouvrables prévus',
+  'coordination.fact.peakWorkers': 'Le plus de travailleurs en même temps',
+  'coordination.fact.manDays': 'Hommes-jours prévus',
+  'coordination.fact.contractors': 'Entrepreneurs sur le chantier, le vôtre compris',
+  'coordination.fact.noticeSentOn': 'Avis préalable envoyé le',
+  'coordination.fact.noticeReference': 'Référence de l’avis',
+  'coordination.fact.coordinatorAppointedOn': 'Coordinateur désigné le',
+  'coordination.fact.coordinatorCompany': 'Entreprise du coordinateur',
+  'coordination.surface.under-500': 'Moins de 500 m²',
+  'coordination.surface.500-or-more': '500 m² ou plus',
+  'coordination.annexVHint':
+    'Annexe V : construire ou démolir des ponts, tunnels, viaducs, aqueducs, châteaux d’eau, tours, pylônes ou cheminées d’usine.',
+  'coordination.risk.none': 'Aucune',
+  'coordination.risk.some': 'Une ou plusieurs',
+  'coordination.risk.which': 'Quelles activités',
+  'coordination.risk.burial-sinking-falling':
+    'Risque d’ensevelissement, d’enlisement ou de chute, comme des tranchées de plus de 1,20 m, un travail près de sables mouvants ou de vase, ou une chute de 5 m ou plus',
+  'coordination.risk.chemical-biological':
+    'Agents chimiques ou biologiques présentant un risque particulier',
+  'coordination.risk.ionising-radiation':
+    'Rayonnements ionisants avec zones contrôlées ou surveillées',
+  'coordination.risk.high-voltage-or-pressure':
+    'À proximité de lignes ou câbles à haute tension, ou de conduites de 15 bar ou plus',
+  'coordination.risk.drowning': 'Risque de noyade',
+  'coordination.risk.underground-tunnel': 'Travaux souterrains et de tunnels',
+  'coordination.risk.diving': 'Travaux en plongée',
+  'coordination.risk.overpressure': 'Travaux en surpression',
+  'coordination.risk.explosives': 'Utilisation d’explosifs',
+  'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
+  'coordination.save': 'Enregistrer',
+  'coordination.saved': 'Enregistré.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',

@@ -2114,3 +2114,22 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Not changed:** the 2024 cleaning start. Fable reads the chapter as in force on 1 January 2024, but the owner accepted 1 September 2024 for the registration (checklist item 56).
 - **Not built:** Fable's proposals for the below-threshold-direct-only path and a `person-on-site` duty under CIAW.
 - **Not proven:** a lawyer's reading, the French legal terms against authentic texts, physical phones and a deployed installation.
+
+## EV-922f6cb7-1b8d-4169-a303-07955bbf5f13
+
+**Prior notice and safety coordination**
+
+**Gate** — BC23 ([ADR 0046](adr/0046-site-coordination.md), accepted by the agent on 6 December 2026)
+
+**Required evidence** — Facts per site recorded only by administrators against a version and audited without the reference, company or dates; read by the site's supervisor, refused to workers and other supervisors; the advice on the prior notice (arts. 45 to 47) and the coordinator (arts. 4decies, 4undecies, 15 and 16) worked out in the browser, with unknown for a missing fact; nothing refused or filed.
+
+**Owner** — Engineering
+
+**Results: first slice, 6 December 2026** — Local only, synthetic data, migration 0079. Linux container, Node 22.
+
+- **Rules:** `frontend/src/app/pages/site-coordination-rules.spec.ts`, 13 tests: the ticket's 180 m² roof site with a first day on 20 January 2027 gives "send by 5 January, post by 10 January" on ground 1° and a coordinator before 20 January appointed by the execution management; five working days or fewer, no risk activity and a small size give no notice; risk activities not recorded give unknown and name the fact; more than 30 days with more than 20 workers, or more than 500 man-days, give ground 2°; man-days are asked only when days times crew could pass 500; from 500 m² or annex V the principal appoints; one contractor gives no coordinator; recorded notices and appointments clear the advice, and late ones are marked.
+- **Screen:** `frontend/src/app/pages/site-coordination.spec.ts`, 4 tests: the advice with its articles, unknown with the missing fact, both cleared once recorded, and the form sending the facts with the version read.
+- **API:** `backend/test/worker/site-coordination-api.test.ts`, 8 tests: unknown before the first save, save with version 1, fields kept or cleared, risk activities in the decree's order, audit without reference, company or dates, stale version 409, replay without a change, 16 invalid bodies with the field named, unknown site 404, archived site 409 for a change, supervisor reads own site and gets 404 for another, workers 403, supervisors and workers refused every change, anonymous 401. `backend/test/domain/site-coordination.test.ts`, 5 tests. `backend/test/worker/retention-ended-api.test.ts`: the facts go with an archived site.
+- **Browser:** `tests/e2e/site-coordination.spec.ts`, 2 tests on mobile and desktop Chromium: the office records the ticket's example, sees the two days and the coordinator, passes Axe, and recording the notice and the appointment clears both; the supervisor reads without a form; a worker's request answers 403.
+- **Demo:** `npm run demo:snapshot` passes "prior notice and coordination facts at three sites: advice due, done, and unknown".
+- **Full check:** `CHECK_PORT_OFFSET=100 npm run check` on 6 December 2026: every step passed (backend 863 and 21 tests, frontend 782 tests, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB on the build of the demo snapshot) except the browser tests, where the supervisor's site page overflowed by 73 px on desktop because of the new card's fact list (`tests/e2e/site-dossier.spec.ts`), and `tests/e2e/photos.spec.ts` failed once offline. After the list was made to wrap, `npm run e2e` passed 260 of 260, the photo test included.
