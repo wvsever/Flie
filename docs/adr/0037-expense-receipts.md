@@ -111,3 +111,7 @@ Status: proposed on 6 December 2026, approved by the project owner for building 
 ## Note: workers hand in receipts only when the company chooses (6 December 2026)
 
 A company choice, off by default ([ADR 0045 amendment of 6 December 2026](0045-company-choices.md#amendment-what-a-workers-phone-shows-6-december-2026)): with it off, a worker's Today has no Expenses card and `/expense-receipts` offers no new receipt. Receipts waiting on the phone, waiting for a decision or rejected keep the card, and a rejected one can still be corrected. The server accepts a receipt or correction whatever the choice, so a queued one is never refused.
+
+## Note, 6 December 2026 (fifth reading): copies under Book 8 of the Civil Code
+
+An AI reading of `civil-code-book-8-evidence-2019` (Justel text to 29 March 2024), not legal advice ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)). Art. 8.25: a copy made by a qualified electronic archiving service under Book XII, title 2 of the Economic Law Code has the same evidential value as the private original, which then need not be produced. Flie is not such a service, so its photo of a receipt is a working copy, and the page's advice to keep the paper or the original with the accounts stands. Justel lists an Act of 22 July 2026 amending arts. 8.11 and 8.35 that the saved copy does not show; art. 8.25 is not among them. No change.
