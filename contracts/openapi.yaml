@@ -4129,8 +4129,10 @@ paths:
                   type: string
                   description: >-
                     JSON with id (uuid), worksiteId (uuid), workOrderId (uuid or null), spentOn (date, not later
-                    than today and at most 366 days ago), amountCents (1 to 10,000,000), category and an optional
-                    note (at most 200 characters).
+                    than today and at most 366 days ago), amountCents (1 to 10,000,000), category, an optional
+                    note (at most 200 characters) and, optionally, supplierName (at most 120 characters) and
+                    invoiceNumber (at most 60 characters), each trimmed, one line without control characters, blank
+                    as null (ADR 0037 amendment of 6 December 2026). A submission without them is accepted as before.
                 image: { type: string, format: binary }
       responses:
         '200':
@@ -4176,7 +4178,8 @@ paths:
         The reader's own assignment periods within the days a receipt may cover (from today minus 366 days to
         today), each cut to the days an engagement also ran, so the phone offers the sites of the day the person
         paid, also offline. Empty without an active worker record. The server checks the chosen day again when the
-        receipt arrives.
+        receipt arrives. askInvoiceFields says whether the form asks for the supplier and the invoice number
+        (company choice workerInvoiceFields, off by default).
       responses:
         '200':
           description: The periods, latest first.
@@ -4184,10 +4187,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [from, to, periods]
+                required: [from, to, askInvoiceFields, periods]
                 properties:
                   from: { type: string, format: date }
                   to: { type: string, format: date }
+                  askInvoiceFields: { type: boolean }
                   periods:
                     type: array
                     items:
@@ -4270,8 +4274,11 @@ paths:
         A supervisor of the receipt's site today, or an administrator. A rejection needs a reason, which the worker
         sees; a rejected receipt adds no cost. Nobody but an administrator decides their own receipt (403). The same
         decision sent again answers 200 with replayed true; a decided receipt is 409 already-decided, another version
-        409 version-mismatch. Anyone who may not see the receipt gets 404. Audited (expense-receipt.approved or
-        expense-receipt.rejected).
+        409 version-mismatch. Anyone who may not see the receipt gets 404. An approval may fill in or correct
+        supplierName and invoiceNumber, and nothing else (ADR 0037 amendment of 6 December 2026): a field left out
+        keeps the worker's value, null or blank clears it; with a rejection either field is 422 approve-only.
+        Audited (expense-receipt.approved or expense-receipt.rejected); an approval that changed a field records it
+        under corrected with its value before and after.
       requestBody:
         required: true
         content:
@@ -4283,6 +4290,14 @@ paths:
                 decision: { type: string, enum: [approve, reject] }
                 reason: { type: string, maxLength: 300 }
                 version: { type: integer, minimum: 1 }
+                supplierName:
+                  type: [string, 'null']
+                  maxLength: 120
+                  description: Approvals only. The supplier's name as on the receipt.
+                invoiceNumber:
+                  type: [string, 'null']
+                  maxLength: 60
+                  description: Approvals only. The invoice or receipt number as printed.
       responses:
         '200':
           description: The decided receipt.
@@ -5137,7 +5152,8 @@ paths:
         version is the one read (0 before the first save); otherwise 409 stale-version. Sending the values already
         stored changes nothing and answers the stored choices, so a retried save is safe. Each save is audited
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
-        of approved receipts already stored; turning it off changes no period already set.
+        of approved receipts already stored; turning it off changes no period already set. A body without
+        workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves.
       requestBody:
         required: true
         content:
@@ -5159,6 +5175,7 @@ paths:
                 withholdingYears: { type: integer, minimum: 1, maximum: 30 }
                 withholdingEvidence: { type: string, enum: [optional, every-check] }
                 invoiceArchive: { type: boolean }
+                workerInvoiceFields: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -6960,6 +6977,7 @@ components:
           withholdingYears,
           withholdingEvidence,
           invoiceArchive,
+          workerInvoiceFields,
           changes,
           version,
         ]
@@ -6979,14 +6997,27 @@ components:
         invoiceArchive:
           type: boolean
           description: Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60).
+        workerInvoiceFields:
+          type: boolean
+          description: >-
+            Whether the worker's receipt form asks for the supplier and the invoice number. Off by default: the office
+            fills them in at review. The server accepts them from a phone either way.
         changes:
           type: object
-          required: [subcontractorCounting, agencyAttendance, withholding, invoiceArchive]
+          required:
+            [
+              subcontractorCounting,
+              agencyAttendance,
+              withholding,
+              invoiceArchive,
+              workerInvoiceFields,
+            ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
             agencyAttendance: { $ref: '#/components/schemas/CompanyChoiceChange' }
             withholding: { $ref: '#/components/schemas/CompanyChoiceChange' }
             invoiceArchive: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            workerInvoiceFields: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     PayrollPolicy:
       type: object
@@ -8499,6 +8530,8 @@ components:
           amountCents,
           worksiteLabel,
           projectLabel,
+          supplierName,
+          invoiceNumber,
           hasFile,
           contentType,
           sizeBytes,
@@ -8515,6 +8548,8 @@ components:
         amountCents: { type: integer }
         worksiteLabel: { type: string }
         projectLabel: { type: [string, 'null'] }
+        supplierName: { type: [string, 'null'], maxLength: 120 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
         hasFile: { type: boolean }
         contentType: { type: [string, 'null'], enum: [image/webp, image/jpeg, image/png, null] }
         sizeBytes: { type: [integer, 'null'] }
@@ -8537,6 +8572,8 @@ components:
           amountCents,
           category,
           note,
+          supplierName,
+          invoiceNumber,
           hasImage,
           state,
           decisionReason,
@@ -8563,6 +8600,14 @@ components:
           type: string
           enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
         note: { type: [string, 'null'] }
+        supplierName:
+          type: [string, 'null']
+          maxLength: 120
+          description: The supplier on the receipt, typed by the worker or the approver; optional.
+        invoiceNumber:
+          type: [string, 'null']
+          maxLength: 60
+          description: The invoice or receipt number printed on it; optional.
         hasImage: { type: boolean }
         state: { type: string, enum: [submitted, approved, rejected] }
         decisionReason: { type: [string, 'null'] }
@@ -8623,6 +8668,8 @@ components:
           type: string
           enum: [parking, fuel, toll, public-transport, small-material, tools, meal, other]
         note: { type: [string, 'null'], maxLength: 200 }
+        supplierName: { type: [string, 'null'], maxLength: 120 }
+        invoiceNumber: { type: [string, 'null'], maxLength: 60 }
     ExpenseReceiptResult:
       type: object
       required: [receipt, replayed]

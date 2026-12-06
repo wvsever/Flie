@@ -18,6 +18,8 @@ const invoice = (overrides: Partial<InvoiceFile> = {}): InvoiceFile => ({
   amountCents: 1250,
   worksiteLabel: 'Harbour Lane 12 (demo)',
   projectLabel: 'Harbour renovation (demo)',
+  supplierName: 'Quayside Parking (demo)',
+  invoiceNumber: 'QP-0042',
   hasFile: true,
   contentType: 'image/jpeg',
   sizeBytes: 3,
@@ -72,6 +74,8 @@ describe('invoices for a period', () => {
         submitterName: '=HYPERLINK("x")',
         archiveUntil: null,
         projectLabel: null,
+        supplierName: null,
+        invoiceNumber: null,
       }),
       null,
     );
@@ -96,11 +100,15 @@ describe('invoices for a period', () => {
         'no',
         'no-file-kept',
         '',
+        '',
+        '',
       ]
         .map((field) => `"${field}"`)
         .join(','),
     );
-    expect(lines[2]).toContain(`"${ABC_SHA256}","${ABC_SHA256}","yes","","2033-12-31"`);
+    expect(lines[2]).toContain(
+      `"${ABC_SHA256}","${ABC_SHA256}","yes","","2033-12-31","Quayside Parking (demo)","QP-0042"`,
+    );
     expect(lines[3]).toContain('"no","hash-mismatch"');
   });
 });

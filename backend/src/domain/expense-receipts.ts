@@ -25,6 +25,13 @@ export type ExpenseDecision = 'approve' | 'reject';
 export const AMOUNT_MAX_CENTS = 10_000_000;
 export const NOTE_MAX = 200;
 export const REASON_MAX = 300;
+/**
+ * The supplier's name and the invoice number printed on the receipt (ADR 0037 amendment of
+ * 6 December 2026): optional, so an export of the invoices for a period can list them for an
+ * inspector (VAT Code art. 60). Never required; nothing blocks without them.
+ */
+export const SUPPLIER_NAME_MAX = 120;
+export const INVOICE_NUMBER_MAX = 60;
 /** A receipt may be recorded up to a year after the day it was paid, never for a later day. */
 export const SPENT_ON_MAX_AGE_DAYS = 366;
 /** Receipts waiting for a decision that one person may hold at once, so a phone cannot flood the review. */
@@ -92,6 +99,40 @@ export interface ReceiptDetails {
   readonly amountCents: number;
   readonly category: ExpenseCategory;
   readonly note: string | null;
+  /** The supplier on the receipt, when the worker or the approver typed it. */
+  readonly supplierName: string | null;
+  /** The invoice or receipt number printed on it, when typed. */
+  readonly invoiceNumber: string | null;
+}
+
+/** The two invoice fields an approver may fill in or correct at approval. */
+export type InvoiceFieldName = 'supplierName' | 'invoiceNumber';
+export const INVOICE_FIELDS: readonly InvoiceFieldName[] = ['supplierName', 'invoiceNumber'];
+const INVOICE_FIELD_MAX: Readonly<Record<InvoiceFieldName, number>> = {
+  supplierName: SUPPLIER_NAME_MAX,
+  invoiceNumber: INVOICE_NUMBER_MAX,
+};
+
+// C0 and C1 control characters, and the line and paragraph separators: one line of text only.
+// eslint-disable-next-line no-control-regex
+const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
+
+/**
+ * One optional invoice field as sent: absent, null or blank is null; otherwise trimmed, one line
+ * without control characters, at most its length.
+ */
+export function readInvoiceField(
+  body: Readonly<Record<string, unknown>>,
+  field: InvoiceFieldName,
+): { value: string | null } | DetailsProblem {
+  const raw = body[field] ?? null;
+  if (raw === null) return { value: null };
+  if (typeof raw !== 'string') return { field, reason: 'text' };
+  const value = raw.trim();
+  if (value === '') return { value: null };
+  if (CONTROL.test(value)) return { field, reason: 'control' };
+  if (value.length > INVOICE_FIELD_MAX[field]) return { field, reason: 'too-long' };
+  return { value };
 }
 
 export type DetailsProblem = { readonly field: string; readonly reason: string };
@@ -131,17 +172,40 @@ export function readReceiptDetails(
   if (rawNote !== null && typeof rawNote !== 'string') return { field: 'note', reason: 'text' };
   const note = rawNote === null || rawNote.trim() === '' ? null : rawNote.trim();
   if (note !== null && note.length > NOTE_MAX) return { field: 'note', reason: 'too-long' };
-  return { worksiteId, workOrderId, spentOn, amountCents: amount, category, note };
+  // Optional; an older queued submission without them reads as null.
+  const supplier = readInvoiceField(body, 'supplierName');
+  if (!('value' in supplier)) return supplier;
+  const invoice = readInvoiceField(body, 'invoiceNumber');
+  if (!('value' in invoice)) return invoice;
+  return {
+    worksiteId,
+    workOrderId,
+    spentOn,
+    amountCents: amount,
+    category,
+    note,
+    supplierName: supplier.value,
+    invoiceNumber: invoice.value,
+  };
 }
 
-export function sameDetails(a: ReceiptDetails, b: ReceiptDetails): boolean {
+/**
+ * Whether a resent submission asks the same as the stored one. An approver may have filled in or
+ * corrected the invoice fields at approval, so an approved receipt is compared without them.
+ */
+export function sameDetails(
+  a: ReceiptDetails & { readonly state?: ExpenseReceiptState },
+  b: ReceiptDetails,
+): boolean {
   return (
     a.worksiteId === b.worksiteId &&
     a.workOrderId === b.workOrderId &&
     a.spentOn === b.spentOn &&
     a.amountCents === b.amountCents &&
     a.category === b.category &&
-    a.note === b.note
+    a.note === b.note &&
+    (a.state === 'approved' ||
+      (a.supplierName === b.supplierName && a.invoiceNumber === b.invoiceNumber))
   );
 }
 
@@ -149,9 +213,17 @@ export interface DecisionInput {
   readonly decision: ExpenseDecision;
   readonly reason: string | null;
   readonly version: number;
+  /**
+   * The invoice fields the approver sets at approval (ADR 0037 amendment of 6 December 2026):
+   * only those sent; null clears one. Empty for a rejection.
+   */
+  readonly invoiceFields: Partial<Record<InvoiceFieldName, string | null>>;
 }
 
-/** A decision as sent: a rejection needs a reason, an approval may carry one. */
+/**
+ * A decision as sent: a rejection needs a reason, an approval may carry one, and an approval may
+ * set the supplier's name and the invoice number; a rejection may not.
+ */
 export function readDecision(
   body: Readonly<Record<string, unknown>>,
 ): DecisionInput | DetailsProblem {
@@ -166,7 +238,15 @@ export function readDecision(
   const reason = raw === null || raw.trim() === '' ? null : raw.trim();
   if (reason !== null && reason.length > REASON_MAX) return { field: 'reason', reason: 'too-long' };
   if (decision === 'reject' && reason === null) return { field: 'reason', reason: 'required' };
-  return { decision, reason, version };
+  const invoiceFields: Partial<Record<InvoiceFieldName, string | null>> = {};
+  for (const field of INVOICE_FIELDS) {
+    if (!(field in body)) continue;
+    if (decision === 'reject') return { field, reason: 'approve-only' };
+    const read = readInvoiceField(body, field);
+    if (!('value' in read)) return read;
+    invoiceFields[field] = read.value;
+  }
+  return { decision, reason, version, invoiceFields };
 }
 
 /** Only a receipt waiting for a decision can be decided; an approval is final. */
@@ -211,12 +291,16 @@ export function resubmittable(state: ExpenseReceiptState): boolean {
   return state === 'rejected';
 }
 
-/** What a resubmission asked, in a fixed order, so a resend can be told from a different one. */
+/**
+ * What a resubmission asked, in a fixed order, so a resend can be told from a different one. The
+ * invoice fields join only when one is set, so a resubmission recorded before they existed, or
+ * queued without them, keeps its fingerprint.
+ */
 export function resubmissionFingerprint(
   details: ReceiptDetails,
   imageSha256: string | null,
 ): string {
-  return JSON.stringify([
+  const base = [
     details.worksiteId,
     details.workOrderId,
     details.spentOn,
@@ -224,7 +308,12 @@ export function resubmissionFingerprint(
     details.category,
     details.note,
     imageSha256,
-  ]);
+  ];
+  return JSON.stringify(
+    details.supplierName === null && details.invoiceNumber === null
+      ? base
+      : [...base, details.supplierName, details.invoiceNumber],
+  );
 }
 
 /** One period in which a person worked on a site, as far as a receipt is concerned. */

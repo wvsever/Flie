@@ -2259,6 +2259,8 @@ export const pagesEn = {
   'expenseReceipts.site': 'Site',
   'expenseReceipts.workOrder': 'Work order (optional)',
   'expenseReceipts.noWorkOrder': 'No work order',
+  'expenseReceipts.supplier': 'Supplier (optional)',
+  'expenseReceipts.invoiceNumber': 'Invoice number (optional)',
   'expenseReceipts.note': 'Note (optional)',
   'expenseReceipts.submit': 'Submit receipt',
   'expenseReceipts.noSite':
@@ -2519,6 +2521,13 @@ export const pagesEn = {
   'choices.archive.who': 'Your accountant.',
   'choices.archive.export':
     'For an inspector’s request, export the invoices of a period: every file as stored, with an index of the SHA-256 recorded at upload and the one computed now. It exports what Flie holds whether this is on or off; only with it on are approved receipts kept for the legal period.',
+  'choices.workerFields.title': 'Receipts: supplier and invoice number from workers',
+  'choices.workerFields.question':
+    'Does the receipt form on a worker’s phone ask for the supplier and the invoice number?',
+  'choices.workerFields.off': 'No: the form stays short; the office fills them in at review',
+  'choices.workerFields.on': 'Yes: workers may type them, never required',
+  'choices.workerFields.note':
+    'Either way the office can fill in or correct both at approval, and they appear in the accountant’s file and in the invoices for a period. A worker’s screens stay simple unless the company needs more.',
   'choices.archive.exportLink': 'Invoices for a period',
   'choices.receipts.title': 'How long decided expense receipts are kept',
   'choices.receipts.question': 'How many years are decided receipts and their photos kept?',
@@ -2576,6 +2585,12 @@ export const pagesEn = {
     'the file differs from the one sent: its SHA-256 does not match',
   'invoiceExport.problem.file-missing': 'the file is missing from storage',
   'invoiceExport.problem.no-file-kept': 'no file is kept for this receipt',
+  'invoiceExport.listTitle': 'The invoices in this export, as in index.csv',
+  'invoiceExport.paidOn': 'Paid on',
+  'invoiceExport.paidBy': 'Paid by',
+  'invoiceExport.amount': 'Amount',
+  'invoiceExport.supplier': 'Supplier',
+  'invoiceExport.invoiceNumber': 'Invoice number',
   'invoiceExport.problem.no-hash-recorded': 'no SHA-256 was recorded when it was sent',
   'invoiceExport.offline': 'The export stopped: no connection. Try again when you are online.',
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',

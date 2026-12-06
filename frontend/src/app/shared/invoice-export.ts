@@ -84,6 +84,9 @@ export const INVOICE_CSV_COLUMNS = [
   'match',
   'problem',
   'archiveUntil',
+  // Added at the end so the columns before them keep their place (ADR 0037 amendment).
+  'supplierName',
+  'invoiceNumber',
 ] as const;
 
 /**
@@ -116,6 +119,8 @@ export function invoicesCsv(checked: readonly CheckedInvoice[]): string {
         problem === null ? 'yes' : 'no',
         problem ?? '',
         invoice.archiveUntil ?? '',
+        invoice.supplierName ?? '',
+        invoice.invoiceNumber ?? '',
       ]
         .map(csvField)
         .join(','),

@@ -2323,6 +2323,8 @@ export const pagesFr: PageMessages = {
   'expenseReceipts.site': 'Chantier',
   'expenseReceipts.workOrder': 'Bon de travail (facultatif)',
   'expenseReceipts.noWorkOrder': 'Aucun bon de travail',
+  'expenseReceipts.supplier': 'Fournisseur (facultatif)',
+  'expenseReceipts.invoiceNumber': 'Numéro de facture (facultatif)',
   'expenseReceipts.note': 'Remarque (facultatif)',
   'expenseReceipts.submit': 'Envoyer le ticket',
   'expenseReceipts.noSite':
@@ -2593,6 +2595,14 @@ export const pagesFr: PageMessages = {
   'choices.archive.who': 'Votre comptable.',
   'choices.archive.export':
     'Pour une demande d’un contrôleur, exportez les factures d’une période : chaque fichier tel que conservé, avec un index de l’empreinte SHA-256 enregistrée à l’envoi et de celle calculée maintenant. L’export contient ce que Flie détient, que ce choix soit activé ou non ; seulement activé, les tickets approuvés sont conservés pendant la durée légale.',
+  'choices.workerFields.title': 'Tickets : fournisseur et numéro de facture par les travailleurs',
+  'choices.workerFields.question':
+    'Le formulaire de ticket sur le téléphone d’un travailleur demande-t-il le fournisseur et le numéro de facture ?',
+  'choices.workerFields.off':
+    'Non : le formulaire reste court ; le bureau les complète lors du contrôle',
+  'choices.workerFields.on': 'Oui : les travailleurs peuvent les saisir, jamais obligatoires',
+  'choices.workerFields.note':
+    'Dans les deux cas, le bureau peut compléter ou corriger les deux lors de l’approbation, et ils figurent dans le fichier du comptable et dans les factures d’une période. Les écrans d’un travailleur restent simples, sauf si l’entreprise a besoin de plus.',
   'choices.archive.exportLink': 'Factures d’une période',
   'choices.receipts.title': 'Durée de conservation des tickets de frais décidés',
   'choices.receipts.question':
@@ -2653,6 +2663,12 @@ export const pagesFr: PageMessages = {
     'le fichier diffère de celui envoyé : son empreinte SHA-256 ne correspond pas',
   'invoiceExport.problem.file-missing': 'le fichier manque dans le stockage',
   'invoiceExport.problem.no-file-kept': 'aucun fichier n’est conservé pour ce ticket',
+  'invoiceExport.listTitle': 'Les factures de cet export, comme dans index.csv',
+  'invoiceExport.paidOn': 'Payé le',
+  'invoiceExport.paidBy': 'Payé par',
+  'invoiceExport.amount': 'Montant',
+  'invoiceExport.supplier': 'Fournisseur',
+  'invoiceExport.invoiceNumber': 'Numéro de facture',
   'invoiceExport.problem.no-hash-recorded':
     'aucune empreinte SHA-256 n’a été enregistrée à l’envoi',
   'invoiceExport.offline': 'L’export s’est arrêté : pas de connexion. Réessayez une fois en ligne.',

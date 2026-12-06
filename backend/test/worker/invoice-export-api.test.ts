@@ -118,6 +118,9 @@ describe('the invoices for a period', () => {
       category: 'parking',
       amountCents: 1250,
       worksiteLabel: 'Harbour Lane 12 (demo)',
+      // Optional invoice fields (ADR 0037 amendment of 6 December 2026): none typed here.
+      supplierName: null,
+      invoiceNumber: null,
       hasFile: true,
       contentType: 'image/jpeg',
       sizeBytes: JPEG.byteLength,

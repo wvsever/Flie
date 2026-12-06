@@ -24,6 +24,23 @@ import { localToday, shiftDays } from '../shared/today';
 const REFUSALS = ['already-decided', 'version-mismatch'];
 
 /**
+ * The invoice fields an approval sends: only those the approver changed, trimmed, blank as none.
+ * The server checks them again and records each change in the approval's audit event.
+ */
+export function invoiceChanges(
+  receipt: Pick<ExpenseReceipt, 'supplierName' | 'invoiceNumber'>,
+  draft: { readonly supplierName: string; readonly invoiceNumber: string },
+): { supplierName?: string | null; invoiceNumber?: string | null } {
+  const typed = (text: string): string | null => (text.trim() === '' ? null : text.trim());
+  const supplierName = typed(draft.supplierName);
+  const invoiceNumber = typed(draft.invoiceNumber);
+  return {
+    ...(supplierName === receipt.supplierName ? {} : { supplierName }),
+    ...(invoiceNumber === receipt.invoiceNumber ? {} : { invoiceNumber }),
+  };
+}
+
+/**
  * One earlier rejection of a receipt sent again (ADR 0037 amendment), for the reviewer and the
  * worker alike: what was claimed then, and who rejected it for what reason.
  */
@@ -38,11 +55,19 @@ export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
   });
 }
 
+/** The supplier and invoice number as typed in the review, before they are sent. */
+interface InvoiceDraft {
+  readonly supplierName: string;
+  readonly invoiceNumber: string;
+}
+
 /**
  * Receipts to decide and account for (BC14, ADR 0037), for supervisors and administrators: every
  * receipt waiting on their sites, and the decided ones paid in the period. The photo is fetched
- * only when asked for. A rejection needs a reason, which the worker sees. The cost per project and
- * the accountant's CSV file are made here from the approved receipts the server returned.
+ * only when asked for. A rejection needs a reason, which the worker sees. The approver may fill in
+ * or correct the supplier and invoice number at approval (ADR 0037 amendment of 6 December 2026);
+ * only what changed is sent and the server audits it. The cost per project and the accountant's
+ * CSV file are made here from the approved receipts the server returned.
  */
 @Component({
   selector: 'flie-receipt-review',
@@ -151,6 +176,32 @@ export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
                   · {{ receipt.note }}
                 }
               </span>
+              <div class="form-row" data-invoice-fields>
+                <div class="field grow">
+                  <label class="field-label" [for]="'supplier-' + receipt.id">{{
+                    i18n.t('expenseReceipts.supplier')
+                  }}</label>
+                  <input
+                    [id]="'supplier-' + receipt.id"
+                    maxlength="120"
+                    autocomplete="off"
+                    [value]="draft(receipt).supplierName"
+                    (input)="edit(receipt, 'supplierName', value($event))"
+                  />
+                </div>
+                <div class="field grow">
+                  <label class="field-label" [for]="'invoice-' + receipt.id">{{
+                    i18n.t('expenseReceipts.invoiceNumber')
+                  }}</label>
+                  <input
+                    [id]="'invoice-' + receipt.id"
+                    maxlength="60"
+                    autocomplete="off"
+                    [value]="draft(receipt).invoiceNumber"
+                    (input)="edit(receipt, 'invoiceNumber', value($event))"
+                  />
+                </div>
+              </div>
               @if (receipt.submittedAt) {
                 <span class="row-meta">
                   {{ i18n.t('expenseReceipts.sentAt', { date: sentOn(receipt.submittedAt) }) }}
@@ -244,6 +295,9 @@ export function rejectionLine(i18n: I18n, rejection: ReceiptRejection): string {
                 <span class="badge">{{ i18n.t(stateKey(receipt.state)) }}</span>
                 {{ receipt.projectLabel ?? i18n.t('expenseReceipts.noProject') }} ·
                 {{ receipt.worksiteLabel }}
+                @if (invoiceLine(receipt); as line) {
+                  · {{ line }}
+                }
                 @if (receipt.state === 'rejected') {
                   ·
                   {{
@@ -277,6 +331,8 @@ export class ReceiptReview implements OnInit {
   protected readonly shown = signal<string | null>(null);
   protected readonly rejecting = signal<string | null>(null);
   protected readonly reason = signal('');
+  /** Supplier and invoice number typed per waiting receipt, until it is decided. */
+  private readonly drafts = signal<ReadonlyMap<string, InvoiceDraft>>(new Map());
   protected readonly admin = computed(() => this.session.isAdmin());
 
   private readonly receipts = computed(() => this.list()?.receipts ?? []);
@@ -317,6 +373,29 @@ export class ReceiptReview implements OnInit {
 
   protected history(rejection: ReceiptRejection): string {
     return rejectionLine(this.i18n, rejection);
+  }
+
+  /** What the review shows in the two fields: what was typed here, else the receipt's own. */
+  protected draft(receipt: ExpenseReceipt): InvoiceDraft {
+    return (
+      this.drafts().get(receipt.id) ?? {
+        supplierName: receipt.supplierName ?? '',
+        invoiceNumber: receipt.invoiceNumber ?? '',
+      }
+    );
+  }
+
+  protected edit(receipt: ExpenseReceipt, field: keyof InvoiceDraft, text: string): void {
+    const next = new Map(this.drafts());
+    next.set(receipt.id, { ...this.draft(receipt), [field]: text });
+    this.drafts.set(next);
+  }
+
+  /** The supplier and invoice number of a decided receipt, when it has them. */
+  protected invoiceLine(receipt: ExpenseReceipt): string {
+    return [receipt.supplierName, receipt.invoiceNumber]
+      .filter((part): part is string => part !== null && part !== '')
+      .join(' · ');
   }
 
   protected imageUrl(receipt: ExpenseReceipt): string {
@@ -360,9 +439,12 @@ export class ReceiptReview implements OnInit {
       await this.api.send('POST', `/expense-receipts/${receipt.id}/decision`, {
         decision,
         version: receipt.version,
-        ...(decision === 'reject' ? { reason } : {}),
+        ...(decision === 'reject' ? { reason } : invoiceChanges(receipt, this.draft(receipt))),
       });
       this.rejecting.set(null);
+      const left = new Map(this.drafts());
+      left.delete(receipt.id);
+      this.drafts.set(left);
       this.message.set({
         text: this.i18n.t(
           decision === 'approve' ? 'expenseReceipts.approved' : 'expenseReceipts.rejected',

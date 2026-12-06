@@ -208,6 +208,35 @@ const KNOWN_REFUSALS = [
                   </select>
                 </div>
               }
+              @if (askInvoiceFields()) {
+                <!-- Only when the company switched it on under Company choices (off by default). -->
+                <div class="form-row">
+                  <div class="field grow">
+                    <label class="field-label" for="receipt-supplier">{{
+                      i18n.t('expenseReceipts.supplier')
+                    }}</label>
+                    <input
+                      id="receipt-supplier"
+                      maxlength="120"
+                      autocomplete="off"
+                      [value]="supplierName()"
+                      (input)="supplierName.set(value($event))"
+                    />
+                  </div>
+                  <div class="field grow">
+                    <label class="field-label" for="receipt-invoice">{{
+                      i18n.t('expenseReceipts.invoiceNumber')
+                    }}</label>
+                    <input
+                      id="receipt-invoice"
+                      maxlength="60"
+                      autocomplete="off"
+                      [value]="invoiceNumber()"
+                      (input)="invoiceNumber.set(value($event))"
+                    />
+                  </div>
+                </div>
+              }
               <div class="field">
                 <label class="field-label" for="receipt-note">{{
                   i18n.t('expenseReceipts.note')
@@ -380,6 +409,10 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
   private readonly chosenSite = signal<string | null>(null);
   protected readonly workOrderId = signal<string | null>(null);
   protected readonly note = signal('');
+  protected readonly supplierName = signal('');
+  protected readonly invoiceNumber = signal('');
+  /** Whether the company asks workers for the supplier and invoice number; off by default. */
+  protected readonly askInvoiceFields = computed(() => this.periods()?.askInvoiceFields === true);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
@@ -560,6 +593,8 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     this.chosenSite.set(receipt.worksiteId);
     this.workOrderId.set(receipt.workOrderId);
     this.note.set(receipt.note ?? '');
+    this.supplierName.set(receipt.supplierName ?? '');
+    this.invoiceNumber.set(receipt.invoiceNumber ?? '');
     this.message.set(null);
     setTimeout(() => document.getElementById('receipt-amount')?.focus(), 0);
   }
@@ -569,6 +604,8 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     this.photo.set(null);
     this.amount.set('');
     this.note.set('');
+    this.supplierName.set('');
+    this.invoiceNumber.set('');
     this.spentOn.set(this.today());
     this.workOrderId.set(null);
     this.message.set(null);
@@ -635,6 +672,7 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
         amountCents,
         category: this.category(),
         note: this.note().trim() === '' ? null : this.note().trim(),
+        ...this.invoiceFields(correcting),
       };
       // A correction keeps the photo already sent unless a new one was taken.
       await (correcting === null
@@ -657,6 +695,8 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
       this.photo.set(null);
       this.amount.set('');
       this.note.set('');
+      this.supplierName.set('');
+      this.invoiceNumber.set('');
       this.workOrderId.set(null);
       this.message.set({
         text: this.i18n.t(
@@ -668,6 +708,27 @@ export default class ExpenseReceipts implements OnInit, OnDestroy {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /**
+   * The supplier and invoice number to send: typed when the company asks for them; otherwise none
+   * on a new receipt, and on a correction the ones it already had, so nothing typed earlier is lost.
+   */
+  private invoiceFields(correcting: ExpenseReceipt | null): {
+    supplierName?: string | null;
+    invoiceNumber?: string | null;
+  } {
+    const typed = (text: string): string | null => (text.trim() === '' ? null : text.trim());
+    if (this.askInvoiceFields())
+      return {
+        supplierName: typed(this.supplierName()),
+        invoiceNumber: typed(this.invoiceNumber()),
+      };
+    if (correcting === null) return {};
+    return {
+      supplierName: correcting.supplierName ?? null,
+      invoiceNumber: correcting.invoiceNumber ?? null,
+    };
   }
 
   protected describe(action: OutboxAction): string {

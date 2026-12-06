@@ -17,7 +17,24 @@ describe('company choices', () => {
       withholdingYears: 7,
       withholdingEvidence: 'optional',
       invoiceArchive: false,
+      workerInvoiceFields: false,
     });
+  });
+
+  it('keeps the current worker invoice fields when a body leaves the choice out', () => {
+    const older: Record<string, unknown> = { ...DEFAULT_CHOICES };
+    delete older['workerInvoiceFields'];
+    expect(readChoiceValues(older, { ...DEFAULT_CHOICES, workerInvoiceFields: true })).toEqual({
+      ok: true,
+      values: { ...DEFAULT_CHOICES, workerInvoiceFields: true },
+    });
+    expect(readChoiceValues({ ...older, workerInvoiceFields: 'on' })).toEqual({
+      ok: false,
+      field: 'workerInvoiceFields',
+    });
+    expect(
+      changedCards(DEFAULT_CHOICES, { ...DEFAULT_CHOICES, workerInvoiceFields: true }),
+    ).toEqual(['workerInvoiceFields']);
   });
 
   it('reads valid values and names the first field that is not', () => {

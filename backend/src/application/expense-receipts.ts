@@ -32,11 +32,13 @@ import {
   stateAfter,
   type ExpenseCategory,
   type ExpenseReceiptState,
+  type InvoiceFieldName,
   type ReceiptDetails,
 } from '../domain/expense-receipts';
 import { isLocalDate, localDateIn, startOfLocalDay, type LocalDate } from '../domain/dates';
 import { addDays } from '../domain/timesheets';
 import { hasPermission } from '../domain/roles';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { newObjectKey } from './object-keys';
 import type { PhotoDeps } from './photos';
@@ -131,7 +133,8 @@ export interface ExpenseReceiptStore {
   markSubmitted(id: string, actorId: string, at: string): Promise<void>;
   /**
    * Records a decision while the receipt is still waiting at `expectedVersion`, with its audit
-   * event, in one batch. False when it changed meanwhile.
+   * event, in one batch. False when it changed meanwhile. An approval may set the invoice fields
+   * in `corrections`; the audit event records each one changed with its value before and after.
    */
   decide(
     id: string,
@@ -140,6 +143,7 @@ export interface ExpenseReceiptStore {
     reason: string | null,
     actorId: string,
     at: string,
+    corrections: readonly InvoiceFieldCorrection[],
   ): Promise<boolean>;
   /** The resubmission sent under this client mutation id, if any. */
   findResubmission(
@@ -162,6 +166,13 @@ export interface ExpenseReceiptStore {
   expired(before: string, today: LocalDate, limit: number): Promise<ExpenseReceipt[]>;
   /** Deletes receipts with their audit events (their objects were deleted first by the caller). */
   deleteReceipts(ids: readonly string[]): Promise<void>;
+}
+
+/** An invoice field an approver changed at approval, with its value before and after. */
+export interface InvoiceFieldCorrection {
+  readonly field: InvoiceFieldName;
+  readonly from: string | null;
+  readonly to: string | null;
 }
 
 /** A new image for a receipt, stored before the record points to it. */
@@ -202,6 +213,8 @@ export interface ExpenseReceiptView {
   readonly amountCents: number;
   readonly category: ExpenseCategory;
   readonly note: string | null;
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasImage: boolean;
   readonly state: Exclude<ExpenseReceiptState, 'reserved'>;
   readonly decisionReason: string | null;
@@ -240,6 +253,8 @@ function view(row: ExpenseReceiptRow, actor: Actor): ExpenseReceiptView {
     amountCents: row.amountCents,
     category: row.category,
     note: row.note,
+    supplierName: row.supplierName,
+    invoiceNumber: row.invoiceNumber,
     hasImage: row.objectKey !== null,
     state: row.state === 'reserved' ? 'submitted' : row.state,
     decisionReason: row.decisionReason,
@@ -478,6 +493,9 @@ export interface InvoiceFile {
   readonly amountCents: number;
   readonly worksiteLabel: string;
   readonly projectLabel: string | null;
+  /** The supplier's name and invoice number, when the worker or the approver typed them. */
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasFile: boolean;
   readonly contentType: PhotoType | null;
   readonly sizeBytes: number | null;
@@ -576,6 +594,8 @@ export async function readReceiptImage(
 /**
  * Approves or rejects a waiting receipt against the version the reviewer saw. A supervisor of the
  * receipt's site today or an administrator decides; nobody but an administrator decides their own.
+ * An approval may fill in or correct the supplier's name and the invoice number, and only those
+ * (ADR 0037 amendment of 6 December 2026); its audit event records what changed.
  * The same decision sent again answers the stored receipt as a replay.
  */
 export async function decideReceipt(
@@ -597,12 +617,20 @@ export async function decideReceipt(
     receipt.state === stateAfter(input.decision) &&
     receipt.decidedBy === me.userId &&
     receipt.decisionReason === input.reason &&
-    receipt.version === input.version + 1
+    receipt.version === input.version + 1 &&
+    Object.entries(input.invoiceFields).every(
+      ([field, value]) => receipt[field as InvoiceFieldName] === value,
+    )
   )
     return ok({ receipt: view(receipt, me), replayed: true });
   if (!decidable(receipt.state)) return fail({ kind: 'conflict', reason: 'already-decided' });
   if (receipt.version !== input.version)
     return fail({ kind: 'conflict', reason: 'version-mismatch' });
+  const corrections = Object.entries(input.invoiceFields).flatMap(([name, to]) => {
+    const field = name as InvoiceFieldName;
+    const from = receipt[field];
+    return from === to ? [] : [{ field, from, to: to ?? null }];
+  });
   const decided = await deps.expenseReceipts.decide(
     receipt.id,
     input.version,
@@ -610,6 +638,7 @@ export async function decideReceipt(
     input.reason,
     me.userId,
     new Date(deps.clock.now()).toISOString(),
+    corrections,
   );
   if (!decided) return fail({ kind: 'conflict', reason: 'version-mismatch' });
   const stored = await deps.expenseReceipts.get(receipt.id);
@@ -718,6 +747,11 @@ export async function resubmitReceipt(
 export interface ReceiptSites {
   readonly from: LocalDate;
   readonly to: LocalDate;
+  /**
+   * Whether the company asks workers for the supplier and the invoice number on the form (company
+   * choice, off by default). The server accepts them either way.
+   */
+  readonly askInvoiceFields: boolean;
   readonly periods: readonly {
     readonly worksiteId: string;
     readonly worksiteLabel: string;
@@ -734,12 +768,14 @@ export interface ReceiptSites {
 export async function receiptSites(
   deps: ExpenseReceiptDeps,
   actor: Actor | null,
+  choices: CompanyChoicesStore,
 ): Promise<Result<ReceiptSites>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const to = await today(deps);
   const from = addDays(to, -SPENT_ON_MAX_AGE_DAYS);
+  const askInvoiceFields = (await currentChoices(choices)).workerInvoiceFields;
   const worker = await deps.store.findWorkerByUser(actor.userId);
-  if (worker === null || !worker.active) return ok({ from, to, periods: [] });
+  if (worker === null || !worker.active) return ok({ from, to, askInvoiceFields, periods: [] });
   const [assignments, engagements] = await Promise.all([
     deps.store.listAssignmentsForWorker(worker.id),
     deps.store.listEngagements(worker.id),
@@ -755,6 +791,7 @@ export async function receiptSites(
   return ok({
     from,
     to,
+    askInvoiceFields,
     periods: periods.map((period) => ({
       worksiteId: period.worksiteId,
       worksiteLabel: labels.get(period.worksiteId) ?? '',

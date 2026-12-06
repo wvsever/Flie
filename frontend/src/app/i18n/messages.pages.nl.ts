@@ -2290,6 +2290,8 @@ export const pagesNl: PageMessages = {
   'expenseReceipts.site': 'Werf',
   'expenseReceipts.workOrder': 'Werkbon (optioneel)',
   'expenseReceipts.noWorkOrder': 'Geen werkbon',
+  'expenseReceipts.supplier': 'Leverancier (optioneel)',
+  'expenseReceipts.invoiceNumber': 'Factuurnummer (optioneel)',
   'expenseReceipts.note': 'Opmerking (optioneel)',
   'expenseReceipts.submit': 'Bonnetje indienen',
   'expenseReceipts.noSite':
@@ -2556,6 +2558,14 @@ export const pagesNl: PageMessages = {
   'choices.archive.who': 'Uw boekhouder.',
   'choices.archive.export':
     'Voor een vraag van een controleur exporteert u de facturen van een periode: elk bestand zoals bewaard, met een index van de SHA-256 die bij het verzenden werd vastgelegd en die van nu. De export bevat wat Flie heeft, of dit nu aan of uit staat; alleen als het aan staat, worden goedgekeurde bonnen de wettelijke termijn bewaard.',
+  'choices.workerFields.title': 'Bonnetjes: leverancier en factuurnummer door werknemers',
+  'choices.workerFields.question':
+    'Vraagt het bonnetjesformulier op de telefoon van een werknemer naar de leverancier en het factuurnummer?',
+  'choices.workerFields.off':
+    'Nee: het formulier blijft kort; het kantoor vult ze in bij de controle',
+  'choices.workerFields.on': 'Ja: werknemers mogen ze invullen, nooit verplicht',
+  'choices.workerFields.note':
+    'Hoe dan ook kan het kantoor beide invullen of verbeteren bij de goedkeuring, en ze staan in het bestand voor de boekhouder en in de facturen van een periode. De schermen van een werknemer blijven eenvoudig, tenzij het bedrijf meer nodig heeft.',
   'choices.archive.exportLink': 'Facturen van een periode',
   'choices.receipts.title': 'Hoe lang besliste onkostenbonnen bewaard worden',
   'choices.receipts.question': 'Hoeveel jaar worden besliste bonnen en hun foto’s bewaard?',
@@ -2615,6 +2625,12 @@ export const pagesNl: PageMessages = {
     'het bestand verschilt van het verzonden bestand: de SHA-256 komt niet overeen',
   'invoiceExport.problem.file-missing': 'het bestand ontbreekt in de opslag',
   'invoiceExport.problem.no-file-kept': 'voor deze bon wordt geen bestand bewaard',
+  'invoiceExport.listTitle': 'De facturen in deze export, zoals in index.csv',
+  'invoiceExport.paidOn': 'Betaald op',
+  'invoiceExport.paidBy': 'Betaald door',
+  'invoiceExport.amount': 'Bedrag',
+  'invoiceExport.supplier': 'Leverancier',
+  'invoiceExport.invoiceNumber': 'Factuurnummer',
   'invoiceExport.problem.no-hash-recorded': 'bij het verzenden werd geen SHA-256 vastgelegd',
   'invoiceExport.offline':
     'De export is gestopt: geen verbinding. Probeer opnieuw als u online bent.',
