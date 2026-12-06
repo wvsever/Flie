@@ -20,6 +20,8 @@ const invoice = (overrides: Partial<InvoiceFile>): InvoiceFile => ({
   amountCents: 1250,
   worksiteLabel: 'Harbour Lane 12 (demo)',
   projectLabel: null,
+  supplierName: null,
+  invoiceNumber: null,
   hasFile: true,
   contentType: 'image/jpeg',
   sizeBytes: 3,
@@ -136,7 +138,7 @@ describe('InvoiceExportPage', () => {
     const list = http.expectOne('/api/v1/expense-receipts/invoices?from=2026-03-01&to=2026-03-31');
     list.flush(
       page([
-        invoice({ id: A }),
+        invoice({ id: A, supplierName: 'Quayside Parking (demo)', invoiceNumber: 'QP-0042' }),
         invoice({ id: B, spentOn: '2026-03-05', submitterName: 'Lee Janssens (demo)' }),
         invoice({ id: C, spentOn: '2026-03-07', hasFile: false, contentType: null }),
       ]),
@@ -156,6 +158,8 @@ describe('InvoiceExportPage', () => {
     expect(zip).toContain(`"${ABC_SHA256}","${ABC_SHA256}","yes"`);
     expect(zip).toContain('"no","hash-mismatch"');
     expect(zip).toContain('"no","no-file-kept"');
+    // The supplier and invoice number close each line of the index (ADR 0037 amendment).
+    expect(zip).toContain('"Quayside Parking (demo)","QP-0042"');
 
     expect(text()).toContain('Invoices listed: 3; files in the zip: 2.');
     const problems = root.querySelector('[data-problems]');
@@ -165,6 +169,12 @@ describe('InvoiceExportPage', () => {
     expect(problems?.textContent).toContain('its SHA-256 does not match');
     expect(problems?.textContent).toContain('no file is kept for this receipt');
     expect(root.querySelector('[data-all-match]')).toBeNull();
+    // Every invoice listed on screen too, with its supplier and invoice number.
+    const rows = [...root.querySelectorAll('[data-invoice-list] tbody tr')].map((row) =>
+      row.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toContain('Quayside Parking (demo)QP-0042');
   });
 
   it('follows the pages and flags a file storage no longer has', async () => {

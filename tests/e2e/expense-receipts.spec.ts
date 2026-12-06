@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
@@ -19,6 +20,11 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   await signInAs(worker, /Robin Worker/);
   await worker.getByRole('link', { name: 'Add a receipt' }).click();
   await expect(worker.getByRole('heading', { level: 1 })).toHaveText('Expense receipts');
+  // With the company's default choice the worker's form stays short: no supplier or invoice
+  // number (decision of 6 December 2026; the office fills them in at review).
+  await expect(worker.getByLabel('Amount in euro')).toBeVisible();
+  await expect(worker.getByLabel('Supplier (optional)')).toHaveCount(0);
+  await expect(worker.getByLabel('Invoice number (optional)')).toHaveCount(0);
 
   await workerContext.setOffline(true);
   await worker
@@ -101,10 +107,21 @@ test('a worker submits a receipt offline, it arrives once on reconnect, a reject
   await expect(resent).toContainText('Sent again');
   await expect(resent).toContainText('€12.80');
   await expect(resent).toContainText('Private trip (demo)');
+  // The approver fills in the supplier and invoice number at approval (ADR 0037 amendment).
+  const invoiceNumber = `QP-${String(Date.now())}`;
+  await resent.getByLabel('Supplier (optional)').fill('Quayside Parking (demo)');
+  await resent.getByLabel('Invoice number (optional)').fill(invoiceNumber);
+  await expectNoAxeViolations(reviewer);
   await resent.getByRole('button', { name: 'Approve' }).click();
-  await expect(reviewer.getByRole('region', { name: 'Receipts of your sites' })).toContainText(
-    'Approved the receipt of Robin Worker (demo)',
-  );
+  const reviewed = reviewer.getByRole('region', { name: 'Receipts of your sites' });
+  await expect(reviewed).toContainText('Approved the receipt of Robin Worker (demo)');
+  await expect(reviewed).toContainText(`Quayside Parking (demo) · ${invoiceNumber}`);
+  // The accountant's file ends each line with them.
+  const csv = reviewer.waitForEvent('download');
+  await reviewer.getByRole('button', { name: /Download for the accountant/ }).click();
+  const content = await readFile(await (await csv).path(), 'utf8');
+  expect(content.split('\r\n')[0]?.endsWith('"supplierName","invoiceNumber"')).toBe(true);
+  expect(content).toContain(`"Quayside Parking (demo)","${invoiceNumber}"`);
   await again.close();
   await workerContext.close();
 });

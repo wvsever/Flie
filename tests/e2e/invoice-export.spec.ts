@@ -59,7 +59,13 @@ test('an administrator downloads the invoices of a period, each file checked aga
     const response = await fetch(`/api/v1/expense-receipts/${id}/decision`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ decision: 'approve', version: 1 }),
+      // The approver fills in the supplier and invoice number (ADR 0037 amendment).
+      body: JSON.stringify({
+        decision: 'approve',
+        version: 1,
+        supplierName: 'Quayside Parking (demo)',
+        invoiceNumber: 'QP-E2E-1',
+      }),
     });
     return response.status;
   }, receipt.id);
@@ -98,6 +104,10 @@ test('an administrator downloads the invoices of a period, each file checked aga
   expect(text).toContain('index.csv');
   expect(text).toContain(`invoices/${today}_${receipt.id}.png`);
   expect(text).toContain(`"${receipt.sha256}","${receipt.sha256}","yes"`);
+  expect(text).toContain('"Quayside Parking (demo)","QP-E2E-1"');
+  await expect(
+    page.locator('[data-invoice-list] tr').filter({ hasText: 'QP-E2E-1' }),
+  ).toContainText('Quayside Parking (demo)');
   await expect(
     page.getByText(/Downloaded flie-invoices-.*Invoices listed: \d+; files in the zip: \d+/),
   ).toBeVisible();

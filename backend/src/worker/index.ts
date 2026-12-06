@@ -1548,7 +1548,7 @@ async function readReceiptForm(
 
 const EXPENSE_RECEIPT_HANDLERS = {
   'expenseReceipts.sites': siteRead(
-    (c) => expenseReceipts.receiptSites(c.sites, c.actor),
+    (c) => expenseReceipts.receiptSites(c.sites, c.actor, new D1CompanyChoicesStore(c.env.DB)),
     (sites) => sites,
   ),
   'expenseReceipts.mine': siteRead(

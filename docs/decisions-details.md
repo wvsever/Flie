@@ -1271,3 +1271,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Alternatives considered** — The owner deciding each item for every company, as the analysis proposed (D-F, D-C, D-J, D-K, D-L, D-M); rejected because the answer differs per company and needs its own advisers.
 
 **Affected tickets** — BC1 and BC2 (declaration of works, version 3), BC3 (withholding checks), BC14 (receipts), BC15 (agency workers), BE2 (official attendance). Items 57 and 63 are follow-ups: the regional permit fields need a site-permit change, and the shared phone needs foreman crew entry (C1), which does not exist yet.
+
+## D-202fa24b-790d-4354-9839-317ad5d5c98f
+
+**A worker's screens stay simple; extra fields or features for workers are off by default**
+
+**Status** — Decided by the project owner on 6 December 2026.
+
+**Decision and reason** — The owner wrote: "Make sure the page for the worker stays simple and the administrator can add more functionality if required. The important feature for the worker is the check in and checkout." The rule: the worker's screens stay simple; check-in and check-out are the worker's main task. Extra fields or features for workers are off by default and switched on by the company's administrator on **Settings → Company choices** (or the relevant setting) when the company needs them. The office's screens may show more.
+
+**First application** — The supplier's name and invoice number on an expense receipt ([ADR 0037 amendment of 6 December 2026](adr/0037-expense-receipts.md#proposed-amendment-supplier-and-invoice-number-on-a-receipt-6-december-2026)): the worker's receipt form does not ask for them unless the administrator switches on **Receipts: supplier and invoice number from workers** on Company choices ([ADR 0045](adr/0045-company-choices.md#implementation-note-supplier-and-invoice-number-6-december-2026)); the office fills them in at approval either way. Today and the check-in and check-out flow are unchanged.
+
+**Alternatives considered** — Showing the two optional fields on every worker's form, as first proposed; rejected because every extra field on the phone distracts from the worker's main task.
+
+**Affected tickets** — BC14 (receipts) and any later ticket that adds a field or feature to a worker's screen.

@@ -90,3 +90,4 @@
 | [D-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f](decisions-details.md#d-92c3cd6e-1682-4e1a-a626-cc6c0c6d0b5f) | Working-time notes on the weekly review, worked out in the browser, advice only |
 | [D-9ba4e45b-8fba-48c1-b259-b890187c1eac](decisions-details.md#d-9ba4e45b-8fba-48c1-b259-b890187c1eac) | Microsoft work or school sign-in is not guaranteed; the sign-in page and demo guide say so, and the demo question closes on recorded evidence (D-Q) |
 | [D-b0225e02-f75a-4b79-926b-7bbb27b191fe](decisions-details.md#d-b0225e02-f75a-4b79-926b-7bbb27b191fe) | Questions the law leaves open are company choices on Settings → Company choices, defaulting to the careful reading; they advise and never block |
+| [D-202fa24b-790d-4354-9839-317ad5d5c98f](decisions-details.md#d-202fa24b-790d-4354-9839-317ad5d5c98f) | A worker's screens stay simple; extra fields or features for workers are off by default and switched on by the administrator |

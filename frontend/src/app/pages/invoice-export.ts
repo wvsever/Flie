@@ -23,6 +23,8 @@ interface Outcome {
   readonly count: number;
   readonly files: number;
   readonly problems: readonly CheckedInvoice[];
+  /** Every invoice in the export, by day and id, as the index lists them. */
+  readonly invoices: readonly InvoiceFile[];
 }
 
 /**
@@ -40,6 +42,19 @@ interface Outcome {
   styles: `
     .problems {
       padding-inline-start: 1.25rem;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th,
+    td {
+      text-align: start;
+      padding: 0.25rem 0.5rem;
+      border-bottom: 1px solid var(--border, #d0d5dd);
     }
   `,
   template: `
@@ -130,6 +145,12 @@ interface Outcome {
                   <li>
                     {{ i18n.formatLocalDate(item.invoice.spentOn) }} ·
                     {{ item.invoice.submitterName }} · {{ euro(item.invoice.amountCents) }} ·
+                    @if (item.invoice.supplierName) {
+                      {{ item.invoice.supplierName }} ·
+                    }
+                    @if (item.invoice.invoiceNumber) {
+                      {{ item.invoice.invoiceNumber }} ·
+                    }
                     {{ i18n.t(problemKey(item)) }}
                     <span class="muted small">({{ item.invoice.id }})</span>
                   </li>
@@ -137,6 +158,35 @@ interface Outcome {
               </ul>
             </div>
           }
+          <div class="table-scroll">
+            <table data-invoice-list>
+              <caption class="small">
+                {{
+                  i18n.t('invoiceExport.listTitle')
+                }}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ i18n.t('invoiceExport.paidOn') }}</th>
+                  <th scope="col">{{ i18n.t('invoiceExport.paidBy') }}</th>
+                  <th scope="col">{{ i18n.t('invoiceExport.amount') }}</th>
+                  <th scope="col">{{ i18n.t('invoiceExport.supplier') }}</th>
+                  <th scope="col">{{ i18n.t('invoiceExport.invoiceNumber') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (invoice of outcome.invoices; track invoice.id) {
+                  <tr>
+                    <td>{{ i18n.formatLocalDate(invoice.spentOn) }}</td>
+                    <td>{{ invoice.submitterName }}</td>
+                    <td>{{ euro(invoice.amountCents) }}</td>
+                    <td>{{ invoice.supplierName ?? '' }}</td>
+                    <td>{{ invoice.invoiceNumber ?? '' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
       </section>
     </div>
@@ -207,6 +257,9 @@ export class InvoiceExportPage implements OnInit {
         count: checked.length,
         files: entries.length - 1,
         problems: checked.filter((item) => item.problem !== null),
+        invoices: checked
+          .map((item) => item.invoice)
+          .sort((a, b) => a.spentOn.localeCompare(b.spentOn) || a.id.localeCompare(b.id)),
       });
     } catch (error: unknown) {
       this.error.set(this.failure(error));

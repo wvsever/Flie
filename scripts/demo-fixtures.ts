@@ -320,6 +320,12 @@ export interface DemoText {
     /** A receipt rejected for its amount and sent again corrected (ADR 0037 amendment). */
     readonly meal: string;
     readonly wrongAmount: string;
+    /**
+     * Invented suppliers the office fills in at approval (ADR 0037 amendment of 6 December 2026);
+     * no real company.
+     */
+    readonly parkingSupplier: string;
+    readonly materialSupplier: string;
   };
 }
 
@@ -487,6 +493,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       rejected: 'Tanken met de eigen wagen wordt via de kilometervergoeding betaald.',
       meal: 'Broodjes voor de ploeg tijdens de stortdag (demo)',
       wrongAmount: 'Het bedrag klopt niet met het bonnetje op de foto.',
+      parkingSupplier: 'Parking Voorbeeldkaai (demo)',
+      materialSupplier: 'Bouwmarkt Voorbeeld (demo)',
     },
   },
   fr: {
@@ -654,6 +662,8 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       rejected: 'Le carburant de la voiture personnelle passe par l’indemnité kilométrique.',
       meal: 'Sandwichs pour l’équipe le jour du coulage (démo)',
       wrongAmount: 'Le montant ne correspond pas au ticket sur la photo.',
+      parkingSupplier: 'Parking Quai Exemple (démo)',
+      materialSupplier: 'Brico Exemple (démo)',
     },
   },
 };

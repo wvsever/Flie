@@ -1533,8 +1533,10 @@ async function lowEmissionZone(): Promise<number> {
 /**
  * Expense receipts (BC14, ADR 0037): approved, rejected with a reason and waiting, and one
  * rejected for its amount and sent again corrected, waiting with its history (ADR 0037
- * amendment). Built with a generated photo; a snapshot holds the receipts without photos, since
- * the public demo has no storage.
+ * amendment). The approved ones get an invented supplier and invoice number from the office at
+ * approval; workers are not asked for them by default (ADR 0037 amendment of 6 December 2026).
+ * Built with a generated photo; a snapshot holds the receipts without photos, since the public
+ * demo has no storage.
  */
 async function expenseReceipts(): Promise<number> {
   type Decision = 'approve' | 'reject' | 'correct' | null;
@@ -1546,6 +1548,11 @@ async function expenseReceipts(): Promise<number> {
     ['e6', 1, 480, 'public-transport', 'ticket', null],
     ['e1', 3, 3_850, 'meal', 'meal', 'correct'],
   ];
+  /** What the office types from the photo at approval; invented, no real company. */
+  const invoiceFields: Partial<Record<string, { supplierName: string; invoiceNumber: string }>> = {
+    parking: { supplierName: text.receipts.parkingSupplier, invoiceNumber: 'PVK-2026-0412' },
+    material: { supplierName: text.receipts.materialSupplier, invoiceNumber: 'BV-118204' },
+  };
   let receipts = 0;
   for (const [key, back, amountCents, category, note, decision] of planned) {
     // The latest workday at least `back` days ago on which the person works on a site.
@@ -1589,7 +1596,7 @@ async function expenseReceipts(): Promise<number> {
         decision: decision === 'approve' ? 'approve' : 'reject',
         version: 1,
         ...(decision === 'approve'
-          ? {}
+          ? (invoiceFields[note] ?? {})
           : { reason: decision === 'reject' ? text.receipts.rejected : text.receipts.wrongAmount }),
       });
     }
@@ -1841,6 +1848,8 @@ async function companyChoices(): Promise<{
       withholdingYears: 10,
       withholdingEvidence: 'every-check',
       invoiceArchive: false,
+      // A worker's receipt form stays short: the office fills in supplier and invoice number.
+      workerInvoiceFields: false,
       version: 0,
     },
   );
@@ -2849,7 +2858,13 @@ async function main(): Promise<void> {
     const keptRows = yesterdays.sites.flatMap((site) => site.kept);
     const receiptStates = (
       await api<{
-        receipts: { state: string; decisionReason: string | null; rejections: unknown[] }[];
+        receipts: {
+          state: string;
+          decisionReason: string | null;
+          rejections: unknown[];
+          supplierName: string | null;
+          invoiceNumber: string | null;
+        }[];
       }>('admin', 'GET', `/expense-receipts?from=${addDays(today, -30)}&to=${today}`)
     ).receipts;
     const houseVisits = (
@@ -3007,6 +3022,9 @@ async function main(): Promise<void> {
       [
         'expense receipts: approved, rejected with a reason, waiting, and one sent again corrected',
         receipts === 6 &&
+          receiptStates.some(
+            (r) => r.state === 'approved' && r.supplierName !== null && r.invoiceNumber !== null,
+          ) &&
           receiptStates.some((r) => r.state === 'approved') &&
           receiptStates.some((r) => r.state === 'rejected' && r.decisionReason !== null) &&
           receiptStates.some((r) => r.state === 'submitted') &&

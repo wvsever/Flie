@@ -58,6 +58,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   withholdingYears: view.withholdingYears,
   withholdingEvidence: view.withholdingEvidence,
   invoiceArchive: view.invoiceArchive,
+  workerInvoiceFields: view.workerInvoiceFields,
 });
 
 export async function getCompanyChoices(
@@ -94,9 +95,9 @@ export async function updateCompanyChoices(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'required' });
-  const read = readChoiceValues(body);
-  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: 'range' });
   const current = await currentChoices(deps.choices);
+  const read = readChoiceValues(body, values(current));
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: 'range' });
   const changed = changedCards(values(current), read.values);
   if (changed.length === 0) return ok(current);
   if (!(await deps.choices.save(read.values, changed, version, actor.userId, deps.clock.now())))

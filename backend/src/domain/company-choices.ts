@@ -29,16 +29,27 @@ export interface CompanyChoiceValues {
   readonly withholdingEvidence: WithholdingEvidence;
   /** Whether Flie keeps the invoice files it stores as the company's archive (VAT Code art. 60). */
   readonly invoiceArchive: boolean;
+  /**
+   * Whether the worker's receipt form asks for the supplier's name and the invoice number. Off by
+   * default: a worker's screens stay simple and the office fills them in at review (decision of
+   * 6 December 2026). The server accepts them from a phone either way.
+   */
+  readonly workerInvoiceFields: boolean;
 }
 
 /** The cards whose last change is recorded; the withholding card holds two values. */
 export type ChoiceCard =
-  'subcontractorCounting' | 'agencyAttendance' | 'withholding' | 'invoiceArchive';
+  | 'subcontractorCounting'
+  | 'agencyAttendance'
+  | 'withholding'
+  | 'invoiceArchive'
+  | 'workerInvoiceFields';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
   'withholding',
   'invoiceArchive',
+  'workerInvoiceFields',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -60,6 +71,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   withholdingYears: 7,
   withholdingEvidence: 'optional',
   invoiceArchive: false,
+  workerInvoiceFields: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -69,15 +81,20 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     agencyAttendance: null,
     withholding: null,
     invoiceArchive: null,
+    workerInvoiceFields: null,
   },
   version: 0,
 };
 
 type Field = keyof CompanyChoiceValues;
 
-/** The values a body names, or the first field that is missing or out of range. */
+/**
+ * The values a body names, or the first field that is missing or out of range. A body without
+ * `workerInvoiceFields`, from a page saved before that choice existed, keeps the current value.
+ */
 export function readChoiceValues(
   body: Readonly<Record<string, unknown>>,
+  current: CompanyChoiceValues = DEFAULT_CHOICES,
 ):
   | { readonly ok: true; readonly values: CompanyChoiceValues }
   | { readonly ok: false; readonly field: Field } {
@@ -100,6 +117,8 @@ export function readChoiceValues(
     return { ok: false, field: 'withholdingEvidence' };
   const archive = body['invoiceArchive'];
   if (typeof archive !== 'boolean') return { ok: false, field: 'invoiceArchive' };
+  const workerFields = body['workerInvoiceFields'] ?? current.workerInvoiceFields;
+  if (typeof workerFields !== 'boolean') return { ok: false, field: 'workerInvoiceFields' };
   return {
     ok: true,
     values: {
@@ -108,6 +127,7 @@ export function readChoiceValues(
       withholdingYears: years,
       withholdingEvidence: evidence as WithholdingEvidence,
       invoiceArchive: archive,
+      workerInvoiceFields: workerFields,
     },
   };
 }
@@ -127,6 +147,7 @@ export function changedCards(
   )
     changed.push('withholding');
   if (before.invoiceArchive !== after.invoiceArchive) changed.push('invoiceArchive');
+  if (before.workerInvoiceFields !== after.workerInvoiceFields) changed.push('workerInvoiceFields');
   return changed;
 }
 

@@ -22,7 +22,11 @@ export interface WithholdingRetentionPreview {
   readonly deletable: readonly number[];
 }
 export type ChoiceCard =
-  'subcontractorCounting' | 'agencyAttendance' | 'withholding' | 'invoiceArchive';
+  | 'subcontractorCounting'
+  | 'agencyAttendance'
+  | 'withholding'
+  | 'invoiceArchive'
+  | 'workerInvoiceFields';
 
 export interface ChoiceChange {
   readonly at: string;
@@ -36,6 +40,8 @@ export interface CompanyChoices {
   readonly withholdingYears: number;
   readonly withholdingEvidence: WithholdingEvidence;
   readonly invoiceArchive: boolean;
+  /** Whether the worker's receipt form asks for the supplier and invoice number; off by default. */
+  readonly workerInvoiceFields: boolean;
   readonly changes: Readonly<Record<ChoiceCard, ChoiceChange | null>>;
   readonly version: number;
 }
@@ -61,6 +67,11 @@ const EVIDENCE: readonly Option<WithholdingEvidence>[] = [
 const ARCHIVE: readonly Option<boolean>[] = [
   { value: false, label: 'choices.archive.off', isDefault: true },
   { value: true, label: 'choices.archive.on', isDefault: false },
+];
+/** A worker's screens stay simple unless the company asks for more (decision of 6 December 2026). */
+const WORKER_FIELDS: readonly Option<boolean>[] = [
+  { value: false, label: 'choices.workerFields.off', isDefault: true },
+  { value: true, label: 'choices.workerFields.on', isDefault: false },
 ];
 
 /**
@@ -303,6 +314,32 @@ const ARCHIVE: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('invoiceArchive') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-worker-fields">
+            <h2 id="choice-worker-fields">{{ i18n.t('choices.workerFields.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.workerFields.question') }}</legend>
+              @for (option of workerFields; track option.value) {
+                <label class="choice">
+                  <input
+                    type="radio"
+                    name="workerInvoiceFields"
+                    [value]="option.value"
+                    [checked]="draftWorkerFields() === option.value"
+                    (change)="draftWorkerFields.set(option.value)"
+                  />
+                  <span
+                    >{{ i18n.t(option.label) }}
+                    @if (option.isDefault) {
+                      <span class="badge">{{ i18n.t('choices.default') }}</span>
+                    }
+                  </span>
+                </label>
+              }
+            </fieldset>
+            <p class="muted small">{{ i18n.t('choices.workerFields.note') }}</p>
+            <p class="muted small" data-changed>{{ changed('workerInvoiceFields') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -365,6 +402,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly agency = AGENCY;
   protected readonly evidence = EVIDENCE;
   protected readonly archive = ARCHIVE;
+  protected readonly workerFields = WORKER_FIELDS;
 
   protected readonly stored = signal<CompanyChoices | null>(null);
   protected readonly draftCounting = signal<SubcontractorCounting>('every-level');
@@ -372,6 +410,7 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftYears = signal(7);
   protected readonly draftEvidence = signal<WithholdingEvidence>('optional');
   protected readonly draftArchive = signal(false);
+  protected readonly draftWorkerFields = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -445,6 +484,7 @@ export class CompanyChoicesPage implements OnInit {
     this.draftYears.set(choices.withholdingYears);
     this.draftEvidence.set(choices.withholdingEvidence);
     this.draftArchive.set(choices.invoiceArchive);
+    this.draftWorkerFields.set(choices.workerInvoiceFields);
   }
 
   private text(error: unknown): string {
@@ -472,6 +512,7 @@ export class CompanyChoicesPage implements OnInit {
           withholdingYears: this.draftYears(),
           withholdingEvidence: this.draftEvidence(),
           invoiceArchive: this.draftArchive(),
+          workerInvoiceFields: this.draftWorkerFields(),
           version: current.version,
         }),
       );

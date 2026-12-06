@@ -27,6 +27,9 @@ interface Row {
   invoice_archive: number;
   invoice_archive_changed_at: string | null;
   invoice_archive_by: string | null;
+  worker_invoice_fields: number;
+  worker_invoice_fields_changed_at: string | null;
+  worker_invoice_fields_by: string | null;
   version: number;
 }
 
@@ -36,6 +39,7 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   agencyAttendance: 'agency_attendance',
   withholding: 'withholding',
   invoiceArchive: 'invoice_archive',
+  workerInvoiceFields: 'worker_invoice_fields',
 };
 
 const change = (at: string | null, by: string | null): ChoiceChangeView | null =>
@@ -57,12 +61,15 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            c.withholding_years, c.withholding_evidence, c.withholding_changed_at,
            u3.display_name AS withholding_by,
            c.invoice_archive, c.invoice_archive_changed_at, u4.display_name AS invoice_archive_by,
+           c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
+           u5.display_name AS worker_invoice_fields_by,
            c.version
          FROM company_choices c
          LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
          LEFT JOIN users u2 ON u2.id = c.agency_attendance_changed_by
          LEFT JOIN users u3 ON u3.id = c.withholding_changed_by
          LEFT JOIN users u4 ON u4.id = c.invoice_archive_changed_by
+         LEFT JOIN users u5 ON u5.id = c.worker_invoice_fields_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
@@ -81,6 +88,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
           ? 'every-check'
           : DEFAULT_CHOICES.withholdingEvidence,
       invoiceArchive: row.invoice_archive === 1,
+      workerInvoiceFields: row.worker_invoice_fields === 1,
       changes: {
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
@@ -89,6 +97,10 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         agencyAttendance: change(row.agency_attendance_changed_at, row.agency_attendance_by),
         withholding: change(row.withholding_changed_at, row.withholding_by),
         invoiceArchive: change(row.invoice_archive_changed_at, row.invoice_archive_by),
+        workerInvoiceFields: change(
+          row.worker_invoice_fields_changed_at,
+          row.worker_invoice_fields_by,
+        ),
       },
       version: row.version,
     };
@@ -107,6 +119,7 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       values.withholdingYears,
       values.withholdingEvidence satisfies WithholdingEvidence,
       values.invoiceArchive ? 1 : 0,
+      values.workerInvoiceFields ? 1 : 0,
     ];
     // Column names come from the fixed table above, never from the request.
     const stamps = changed.map(
@@ -118,15 +131,16 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         ? this.db
             .prepare(
               `INSERT INTO company_choices (id, subcontractor_counting, agency_attendance,
-                 withholding_years, withholding_evidence, invoice_archive, version, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+                 withholding_years, withholding_evidence, invoice_archive, worker_invoice_fields,
+                 version, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...binds, now)
         : this.db
             .prepare(
               `UPDATE company_choices SET subcontractor_counting = ?, agency_attendance = ?,
                  withholding_years = ?, withholding_evidence = ?, invoice_archive = ?,
-                 version = version + 1, updated_at = ?
+                 worker_invoice_fields = ?, version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
             .bind(...binds, now, expectedVersion);
@@ -138,7 +152,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'company-choices.update', 'company-choices', '1', ?,
              json_object('changed', json(?), 'subcontractorCounting', ?, 'agencyAttendance', ?,
-               'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?)
+               'withholdingYears', ?, 'withholdingEvidence', ?, 'invoiceArchive', ?,
+               'workerInvoiceFields', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, JSON.stringify(changed), ...binds),

@@ -11,11 +11,13 @@ const DEFAULTS: CompanyChoices = {
   withholdingYears: 7,
   withholdingEvidence: 'optional',
   invoiceArchive: false,
+  workerInvoiceFields: false,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
     withholding: null,
     invoiceArchive: null,
+    workerInvoiceFields: null,
   },
   version: 0,
 };
@@ -75,6 +77,7 @@ describe('CompanyChoicesPage', () => {
       'Official attendance of agency and posted workers',
       'Withholding checks: how long, and evidence',
       'Invoices: Flie as the company’s archive',
+      'Receipts: supplier and invoice number from workers',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -90,6 +93,11 @@ describe('CompanyChoicesPage', () => {
     expect(root.textContent).toContain('Not changed yet: Flie uses the default.');
     expect(root.textContent).toContain('Now: 7 years after the year of the decision.');
     expect(root.textContent).toContain('Now: Leave them out and list them as paid by the agency');
+    // A worker's form stays short by default (decision of 6 December 2026).
+    expect(radio('workerInvoiceFields', 'false').checked).toBe(true);
+    expect(radio('workerInvoiceFields', 'false').closest('label')?.textContent).toContain(
+      'default',
+    );
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
       '/settings/invoices',
@@ -100,6 +108,7 @@ describe('CompanyChoicesPage', () => {
     await render();
     radio('subcontractorCounting', 'direct-only').click();
     radio('invoiceArchive', 'true').click();
+    radio('workerInvoiceFields', 'true').click();
     fixture.detectChanges();
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
       'Keep paper originals',
@@ -113,6 +122,7 @@ describe('CompanyChoicesPage', () => {
       withholdingYears: 7,
       withholdingEvidence: 'optional',
       invoiceArchive: true,
+      workerInvoiceFields: true,
       version: 0,
     });
     request.flush({

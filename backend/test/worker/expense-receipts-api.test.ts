@@ -787,6 +787,8 @@ describe('retention and erasure', () => {
       expect.objectContaining({
         id: receipt.id,
         amountCents: 1250,
+        supplierName: null,
+        invoiceNumber: null,
         state: 'submitted',
         download: `/api/v1/expense-receipts/${receipt.id}/image`,
       }),
@@ -813,7 +815,7 @@ describe('retention and erasure', () => {
       await env.FILES.put(key, JPEG);
       const decided = state === 'submitted' ? null : at;
       await env.DB.prepare(
-        "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, note, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-03-03', 900, 'parking', 'Note (synthetic)', ?, 'image/jpeg', ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, note, supplier_name, invoice_number, object_key, content_type, size_bytes, sha256, state, decision_reason, decided_by, decided_at, created_at, submitted_at) VALUES (?, ?, ?, '2026-03-03', 900, 'parking', 'Note (synthetic)', 'Quayside Parking (synthetic)', 'QP-0042', ?, 'image/jpeg', ?, ?, ?, ?, ?, ?, ?, ?)",
       )
         .bind(
           crypto.randomUUID(),
@@ -844,16 +846,259 @@ describe('retention and erasure', () => {
     });
     expect(response.status, await response.clone().text()).toBe(200);
     const rows = await env.DB.prepare(
-      'SELECT state, object_key, note, amount_cents FROM expense_receipts WHERE submitted_by = ?',
+      'SELECT state, object_key, note, amount_cents, supplier_name, invoice_number FROM expense_receipts WHERE submitted_by = ?',
     )
       .bind(userId)
       .all();
+    // The supplier and invoice number describe the purchase, not the person: they stay with the cost.
     expect(rows.results).toEqual([
-      { state: 'approved', object_key: null, note: null, amount_cents: 900 },
+      {
+        state: 'approved',
+        object_key: null,
+        note: null,
+        amount_cents: 900,
+        supplier_name: 'Quayside Parking (synthetic)',
+        invoice_number: 'QP-0042',
+      },
     ]);
     for (const key of keys) expect(await env.FILES.get(key)).toBeNull();
     expect(
       await env.DB.prepare('SELECT count(*) AS n FROM expense_receipt_rejections').first('n'),
     ).toBe(0);
+  });
+});
+
+describe('the supplier and invoice number (ADR 0037 amendment of 6 December 2026)', () => {
+  const SUPPLIER = 'Quayside Parking BV (synthetic)';
+  type WithInvoice = Receipt & { supplierName: string | null; invoiceNumber: string | null };
+
+  async function auditOf(id: string, action: string): Promise<Record<string, unknown>> {
+    const row = await env.DB.prepare(
+      'SELECT metadata FROM audit_events WHERE resource_id = ? AND action = ?',
+    )
+      .bind(id, action)
+      .first<{ metadata: string }>();
+    return JSON.parse(row?.metadata ?? '{}') as Record<string, unknown>;
+  }
+
+  it('are optional, trimmed, and a resend with or without them is a replay of the same receipt', async () => {
+    const id = crypto.randomUUID();
+    const withFields = (): FormData =>
+      form({ id, supplierName: `  ${SUPPLIER} `, invoiceNumber: ' QP-2026-0042 ' });
+    const first = await call('/api/v1/expense-receipts', {
+      method: 'POST',
+      cookie: robin,
+      body: withFields(),
+    });
+    expect(await created(first)).toMatchObject({
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-2026-0042',
+    });
+    const again = await call('/api/v1/expense-receipts', {
+      method: 'POST',
+      cookie: robin,
+      body: withFields(),
+    });
+    expect((await json<Outcome>(again)).replayed).toBe(true);
+    // Another supplier under the same id is another receipt.
+    const other = await call('/api/v1/expense-receipts', {
+      method: 'POST',
+      cookie: robin,
+      body: form({ id, supplierName: 'Other (synthetic)', invoiceNumber: 'QP-2026-0042' }),
+    });
+    expect(await reason(other)).toBe('mutation-reused');
+
+    // An older queued submission carries neither field: it is stored and replayed as before.
+    const older = crypto.randomUUID();
+    const plain = await created(
+      await call('/api/v1/expense-receipts', {
+        method: 'POST',
+        cookie: robin,
+        body: form({ id: older }),
+      }),
+    );
+    expect(plain).toMatchObject({ supplierName: null, invoiceNumber: null });
+    const replay = await call('/api/v1/expense-receipts', {
+      method: 'POST',
+      cookie: robin,
+      body: form({ id: older, supplierName: '', invoiceNumber: null }),
+    });
+    expect(replay.status).toBe(200);
+    expect((await json<Outcome>(replay)).replayed).toBe(true);
+  });
+
+  it('refuses text that is too long, not a string or holds control characters', async () => {
+    for (const [field, value, why] of [
+      ['supplierName', 'S'.repeat(121), 'too-long'],
+      ['invoiceNumber', '9'.repeat(61), 'too-long'],
+      ['supplierName', 'Line\nbreak (synthetic)', 'control'],
+      ['invoiceNumber', 'QP\u00070042', 'control'],
+      ['supplierName', 42, 'text'],
+    ] as const) {
+      const response = await submit(robin, { [field]: value });
+      expect(response.status).toBe(422);
+      expect(await json(response)).toMatchObject({ field, reason: why });
+    }
+    // At the limits, accepted.
+    expect(
+      (await submit(robin, { supplierName: 'S'.repeat(120), invoiceNumber: '9'.repeat(60) }))
+        .status,
+    ).toBe(201);
+  });
+
+  it('the approver fills them in or corrects them at approval, audited; nobody else and not by rejecting', async () => {
+    const receipt = await created(await submit(robin, { invoiceNumber: 'QP-42' }));
+    const decision = (cookie: string, body: Record<string, unknown>) =>
+      call(`/api/v1/expense-receipts/${receipt.id}/decision`, { method: 'POST', cookie, body });
+    // The worker decides nothing; a supervisor of another site does not see it.
+    expect(
+      (await decision(robin, { decision: 'approve', version: 1, supplierName: SUPPLIER })).status,
+    ).toBe(403);
+    expect(
+      (await decision(alex, { decision: 'approve', version: 1, supplierName: SUPPLIER })).status,
+    ).toBe(404);
+    const rejecting = await decision(sam, {
+      decision: 'reject',
+      reason: 'No (synthetic)',
+      version: 1,
+      supplierName: SUPPLIER,
+    });
+    expect(rejecting.status).toBe(422);
+    expect(await json(rejecting)).toMatchObject({ field: 'supplierName', reason: 'approve-only' });
+    const invalid = await decision(sam, {
+      decision: 'approve',
+      version: 1,
+      invoiceNumber: 'x'.repeat(61),
+    });
+    expect(await json(invalid)).toMatchObject({ field: 'invoiceNumber', reason: 'too-long' });
+
+    const body = {
+      decision: 'approve',
+      version: 1,
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-2026-0042',
+    };
+    const approved = await decision(sam, body);
+    expect(approved.status).toBe(200);
+    expect((await json<{ receipt: WithInvoice }>(approved)).receipt).toMatchObject({
+      state: 'approved',
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-2026-0042',
+    });
+    expect(await auditOf(receipt.id, 'expense-receipt.approved')).toEqual({
+      version: 2,
+      corrected: {
+        supplierName: { from: null, to: SUPPLIER },
+        invoiceNumber: { from: 'QP-42', to: 'QP-2026-0042' },
+      },
+    });
+    // The same approval again is a replay; other values on it are not.
+    expect((await json<Outcome>(await decision(sam, body))).replayed).toBe(true);
+    expect(await reason(await decision(sam, { ...body, invoiceNumber: 'QP-9' }))).toBe(
+      'already-decided',
+    );
+
+    const listed = await json<{ receipts: WithInvoice[] }>(await review(sam));
+    expect(listed.receipts.find((item) => item.id === receipt.id)).toMatchObject({
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-2026-0042',
+    });
+    const page = await json<{ invoices: { id: string; supplierName: string | null }[] }>(
+      await call(`/api/v1/expense-receipts/invoices?from=${today()}&to=${today()}`, {
+        cookie: admin,
+      }),
+    );
+    expect(page.invoices.find((item) => item.id === receipt.id)).toMatchObject({
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-2026-0042',
+    });
+  });
+
+  it("a resent first submission after the approver's correction is still a replay", async () => {
+    const id = crypto.randomUUID();
+    const sent = (): Promise<Response> =>
+      call('/api/v1/expense-receipts', { method: 'POST', cookie: robin, body: form({ id }) });
+    const receipt = await created(await sent());
+    expect(
+      (
+        await call(`/api/v1/expense-receipts/${id}/decision`, {
+          method: 'POST',
+          cookie: sam,
+          body: { decision: 'approve', version: receipt.version, supplierName: SUPPLIER },
+        })
+      ).status,
+    ).toBe(200);
+    const again = await sent();
+    expect(again.status).toBe(200);
+    expect((await json<Outcome>(again)).replayed).toBe(true);
+  });
+
+  it('an approval without them keeps what the worker typed and records no correction', async () => {
+    const receipt = await created(await submit(robin, { supplierName: SUPPLIER }));
+    const approved = await decide(sam, receipt, 'approve');
+    expect((await json<{ receipt: WithInvoice }>(approved)).receipt).toMatchObject({
+      supplierName: SUPPLIER,
+      invoiceNumber: null,
+    });
+    expect(await auditOf(receipt.id, 'expense-receipt.approved')).toEqual({ version: 2 });
+    const exported = await json<{ sections: Record<string, Record<string, unknown>[]> }>(
+      await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin }),
+    );
+    expect(exported.sections['expenseReceipts']).toEqual([
+      expect.objectContaining({ id: receipt.id, supplierName: SUPPLIER, invoiceNumber: null }),
+    ]);
+  });
+
+  it('a resubmission may set them; its resend with or without them stays one replay', async () => {
+    const send = (receipt: Pick<Receipt, 'id' | 'version'>, fields: Record<string, unknown>) =>
+      call(`/api/v1/expense-receipts/${receipt.id}/resubmission`, {
+        method: 'POST',
+        cookie: robin,
+        body: {
+          version: receipt.version,
+          worksiteId: HARBOUR,
+          spentOn: today(),
+          amountCents: 1250,
+          category: 'parking',
+          note: null,
+          ...fields,
+        },
+      });
+    const rejected = async (): Promise<Receipt> =>
+      (
+        await json<Outcome>(
+          await decide(sam, await created(await submit(robin)), 'reject', 'No ticket (synthetic)'),
+        )
+      ).receipt;
+
+    const one = await rejected();
+    const fields = {
+      mutationId: crypto.randomUUID(),
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-7',
+    };
+    const first = await send(one, fields);
+    expect(first.status).toBe(200);
+    expect((await json<{ receipt: WithInvoice }>(first)).receipt).toMatchObject({
+      state: 'submitted',
+      supplierName: SUPPLIER,
+      invoiceNumber: 'QP-7',
+    });
+    expect((await json<Outcome>(await send(one, fields))).replayed).toBe(true);
+    expect(await reason(await send(one, { ...fields, invoiceNumber: 'QP-8' }))).toBe(
+      'mutation-reused',
+    );
+
+    // Queued before the fields existed: no keys at all, replayed as before.
+    const two = await rejected();
+    const older = { mutationId: crypto.randomUUID() };
+    expect((await send(two, older)).status).toBe(200);
+    expect((await json<Outcome>(await send(two, older))).replayed).toBe(true);
+    expect((await json<Outcome>(await send(two, { ...older, supplierName: null }))).replayed).toBe(
+      true,
+    );
+    expect(await reason(await send(two, { ...older, supplierName: SUPPLIER }))).toBe(
+      'mutation-reused',
+    );
   });
 });

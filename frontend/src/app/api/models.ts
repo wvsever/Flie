@@ -1134,6 +1134,9 @@ export interface ExpenseReceipt {
   readonly amountCents: number;
   readonly category: ExpenseCategory;
   readonly note: string | null;
+  /** The supplier on the receipt and its invoice number, optional (ADR 0037 amendment). */
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasImage: boolean;
   readonly state: 'submitted' | 'approved' | 'rejected';
   readonly decisionReason: string | null;
@@ -1172,6 +1175,11 @@ export interface ReceiptSitePeriod {
 export interface ReceiptSites {
   readonly from: string;
   readonly to: string;
+  /**
+   * Whether the company asks workers for the supplier and invoice number (a company choice, off
+   * by default). Absent in a copy this phone kept from before the choice existed: not asked.
+   */
+  readonly askInvoiceFields?: boolean;
   readonly periods: readonly ReceiptSitePeriod[];
 }
 
@@ -1195,6 +1203,8 @@ export interface InvoiceFile {
   readonly amountCents: number;
   readonly worksiteLabel: string;
   readonly projectLabel: string | null;
+  readonly supplierName: string | null;
+  readonly invoiceNumber: string | null;
   readonly hasFile: boolean;
   readonly contentType: 'image/webp' | 'image/jpeg' | 'image/png' | null;
   readonly sizeBytes: number | null;

@@ -13,6 +13,7 @@ const DEFAULTS = {
   withholdingYears: 7,
   withholdingEvidence: 'optional',
   invoiceArchive: false,
+  workerInvoiceFields: false,
 };
 
 let admin = '';
@@ -40,6 +41,7 @@ describe('company choices (ADR 0045)', () => {
         agencyAttendance: null,
         withholding: null,
         invoiceArchive: null,
+        workerInvoiceFields: null,
       },
       version: 0,
     });
@@ -75,6 +77,7 @@ describe('company choices (ADR 0045)', () => {
       ['withholdingYears', 31],
       ['withholdingEvidence', 'always'],
       ['invoiceArchive', 1],
+      ['workerInvoiceFields', 'yes'],
     ] as const)
       expect(
         await problem(await choices(admin, { ...DEFAULTS, [field]: value, version: 0 })),
@@ -138,6 +141,7 @@ describe('company choices (ADR 0045)', () => {
         withholdingYears: 10,
         withholdingEvidence: 'every-check',
         invoiceArchive: 0,
+        workerInvoiceFields: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -146,8 +150,34 @@ describe('company choices (ADR 0045)', () => {
         withholdingYears: 10,
         withholdingEvidence: 'every-check',
         invoiceArchive: 0,
+        workerInvoiceFields: 0,
       },
     ]);
+  });
+
+  it('asks workers for the invoice fields only once switched on, and keeps it from an older page', async () => {
+    const employee = await signIn(DEMO.employee);
+    const sites = async () =>
+      (
+        await json<{ askInvoiceFields: boolean }>(
+          await call('/api/v1/expense-receipts/sites', { cookie: employee }),
+        )
+      ).askInvoiceFields;
+    // Off by default: a worker's form stays as it was (decision of 6 December 2026).
+    expect(await sites()).toBe(false);
+    const on = await choices(admin, { ...DEFAULTS, workerInvoiceFields: true, version: 0 });
+    expect(on.status).toBe(200);
+    expect(await json(on)).toMatchObject({
+      workerInvoiceFields: true,
+      changes: { workerInvoiceFields: { byName: expect.any(String) as unknown } },
+    });
+    expect(await sites()).toBe(true);
+    // A page saved before the choice existed sends no value for it: the stored one stays.
+    const older: Record<string, unknown> = { ...DEFAULTS };
+    delete older['workerInvoiceFields'];
+    const saved = await choices(admin, { ...older, withholdingYears: 9, version: 1 });
+    expect(await json(saved)).toMatchObject({ workerInvoiceFields: true, version: 2 });
+    expect(await sites()).toBe(true);
   });
 });
 

@@ -40,6 +40,8 @@ const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
   amountCents: 1250,
   category: 'parking',
   note: null,
+  supplierName: null,
+  invoiceNumber: null,
   hasImage: true,
   state: 'submitted',
   decisionReason: null,
@@ -70,7 +72,11 @@ const SITES: ReceiptSites = {
   ],
 };
 
-async function render(role: 'employee' | 'supervisor', mine: ExpenseReceipt[] = []) {
+async function render(
+  role: 'employee' | 'supervisor',
+  mine: ExpenseReceipt[] = [],
+  sites: ReceiptSites = SITES,
+) {
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),
@@ -86,7 +92,7 @@ async function render(role: 'employee' | 'supervisor', mine: ExpenseReceipt[] = 
   fixture.detectChanges();
   await settle(fixture);
   http.expectOne('/api/v1/me/day').flush(DAY);
-  http.expectOne('/api/v1/expense-receipts/sites').flush(SITES);
+  http.expectOne('/api/v1/expense-receipts/sites').flush(sites);
   http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: mine });
   await settle(fixture);
   http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
@@ -151,6 +157,11 @@ describe('ExpenseReceipts', () => {
       category: 'parking',
     });
     expect(action?.body['image']).toBeInstanceOf(Blob);
+    // The company did not ask for the supplier and invoice number: the form and body stay as before.
+    expect(root.querySelector('#receipt-supplier')).toBeNull();
+    expect(root.querySelector('#receipt-invoice')).toBeNull();
+    expect(action?.body).not.toHaveProperty('supplierName');
+    expect(action?.body).not.toHaveProperty('invoiceNumber');
     const sent = http.expectOne('/api/v1/expense-receipts');
     expect(sent.request.body).toBeInstanceOf(FormData);
     sent.flush(
@@ -161,6 +172,40 @@ describe('ExpenseReceipts', () => {
     http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: [receipt({})] });
     await settle(fixture);
     expect(outbox.actions()).toEqual([]);
+  });
+
+  it('asks for the supplier and invoice number only when the company switched it on', async () => {
+    const { fixture, root, outbox, http } = await render('employee', [], {
+      ...SITES,
+      askInvoiceFields: true,
+    });
+    const page = fixture.componentInstance as unknown as { photo: { set(blob: Blob): void } };
+    page.photo.set(new Blob([new Uint8Array([0xff, 0xd8, 0xff])], { type: 'image/jpeg' }));
+    const type = (selector: string, text: string): void => {
+      const input = root.querySelector<HTMLInputElement>(selector);
+      if (input === null) throw new Error(`no ${selector}`);
+      input.value = text;
+      input.dispatchEvent(new Event('input'));
+    };
+    expect(root.querySelector('#receipt-supplier')?.hasAttribute('required')).toBe(false);
+    type('#receipt-amount', '12,50');
+    type('#receipt-supplier', '  Quayside Parking (demo) ');
+    root.querySelector<HTMLButtonElement>('#receipt-submit')?.click();
+    await settle(fixture);
+    const [action] = outbox.actions();
+    expect(action?.body).toMatchObject({
+      supplierName: 'Quayside Parking (demo)',
+      invoiceNumber: null,
+    });
+    const sent = http.expectOne('/api/v1/expense-receipts');
+    const form = sent.request.body as FormData;
+    expect(JSON.parse(form.get('receipt') as string)).toMatchObject({
+      supplierName: 'Quayside Parking (demo)',
+    });
+    sent.flush({ receipt: receipt({ id: action?.id ?? '' }), replayed: false });
+    await settle(fixture);
+    http.expectOne('/api/v1/expense-receipts/mine').flush({ receipts: [] });
+    await settle(fixture);
   });
 
   it('offers the sites of the chosen day, and none on a day without', async () => {
@@ -191,6 +236,7 @@ describe('ExpenseReceipts', () => {
       version: 2,
       amountCents: 4120,
       category: 'fuel',
+      invoiceNumber: 'QP-0042',
     });
     const { fixture, root, text, outbox, http } = await render('employee', [rejected]);
     root.querySelector<HTMLButtonElement>('#receipt-correct-r1')?.click();
@@ -213,6 +259,9 @@ describe('ExpenseReceipts', () => {
       amountCents: 4210,
       category: 'fuel',
       spentOn: '2026-12-01',
+      // Not asked on this phone: the correction keeps what the receipt already had.
+      supplierName: null,
+      invoiceNumber: 'QP-0042',
     });
     expect(action?.body['image']).toBeUndefined();
     expect(text()).toContain('the rejection stays in its history');
@@ -286,6 +335,12 @@ describe('ExpenseReceipts', () => {
       .flush(list);
     await settle(fixture);
     expect(text()).toContain('To decide (1)');
+    // The approver may fill in the supplier and invoice number; only what changed is sent.
+    const supplier = root.querySelector<HTMLInputElement>('#supplier-r1');
+    if (supplier === null) throw new Error('no supplier field');
+    supplier.value = 'Quayside Parking (demo)';
+    supplier.dispatchEvent(new Event('input'));
+    await settle(fixture);
     expect(text()).toContain('Harbour Lane renovation (demo): €42.00');
     // The invoices for a period are for administrators only (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')).toBeNull();
@@ -295,7 +350,11 @@ describe('ExpenseReceipts', () => {
     button('Approve')?.click();
     await settle(fixture);
     const decision = http.expectOne('/api/v1/expense-receipts/r1/decision');
-    expect(decision.request.body).toEqual({ decision: 'approve', version: 1 });
+    expect(decision.request.body).toEqual({
+      decision: 'approve',
+      version: 1,
+      supplierName: 'Quayside Parking (demo)',
+    });
     decision.flush({ receipt: receipt({ state: 'approved', version: 2 }), replayed: false });
     await settle(fixture);
     http
