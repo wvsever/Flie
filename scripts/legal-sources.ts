@@ -3300,6 +3300,57 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0',
   },
+  {
+    id: 'civil-code-book-5-obligations-2022',
+    title: 'Civil Code Book 5 (obligations), act of 28 April 2022, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/04/28/2022A32058/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: 'b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1',
+  },
+  {
+    id: 'civil-code-book-6-extracontractual-liability-2024',
+    title: 'Civil Code Book 6 (extracontractual liability), act of 7 February 2024',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/02/07/2024001600/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde',
+  },
+  {
+    id: 'civil-code-book-8-evidence-2019',
+    title: 'Civil Code Book 8 (evidence), act of 13 April 2019, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2019/04/13/2019A12168/justel',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c',
+  },
+  {
+    id: 'fps-economy-index-i-2021-price-revision-guide',
+    title:
+      'FPS Economy guide on applying the Mercuriale Index I 2021 in a price revision formula (guidance, not law)',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Entreprises/Mercuriale-Hoe-de-index-I-2021-toepassen-in-een-prijsherzieningsformule.pdf',
+    how: 'browser',
+    ext: 'pdf',
+    sha256: '03b9b6fa6091cb8ae9476e03c78210267779fe20ff80e2e2292800d90e3a0303',
+  },
+  {
+    id: 'fps-employment-labour-inspection-offices',
+    title:
+      'FPS Employment contact page for the labour inspection (Toezicht op de Sociale Wetten), with the regional directorates and addresses (not law)',
+    url: 'https://werk.belgie.be/nl/contact/arbeidsinspectie',
+    how: 'fetch',
+    ext: 'html',
+    sha256: '2ec4756f69d8a853c21324f2116f393b839e5b6140dd8983e959adb4447e4078',
+  },
+  {
+    id: 'gazette-1999-05-21-works-signalling-annexes',
+    title:
+      'Official Gazette of 21 May 1999, with the ministerial decree of 7 May 1999 on signalling works and obstacles on the public road and its annexes (pp. 17823 to 17830)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1999/05/21_1.pdf',
+    how: 'fetch',
+    ext: 'pdf',
+    sha256: 'eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
