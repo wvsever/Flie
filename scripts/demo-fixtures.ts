@@ -732,3 +732,34 @@ export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',
   fr: 'Envoyé au couvreur',
 };
+
+/**
+ * The site diary (BC7, ADR 0051): the supervisor's notes on the two last working days at the
+ * Mechelen flats, latest first, with the weather picked from the diary's list. Invented; no
+ * person is named.
+ */
+export const DIARY_NOTES: Record<
+  DemoLanguage,
+  readonly { readonly weather: 'rain' | 'frost'; readonly note: string }[]
+> = {
+  nl: [
+    {
+      weather: 'rain',
+      note: 'Bekisting van de oostgevel afgewerkt. Na de middag regen: metselwerk buiten stilgelegd, binnen verder aan de leidingen.',
+    },
+    {
+      weather: 'frost',
+      note: 'Ochtendvorst: betonstort uitgesteld tot morgen. Leveringsbon van de stenen nog niet ontvangen.',
+    },
+  ],
+  fr: [
+    {
+      weather: 'rain',
+      note: 'Coffrage de la façade est terminé. Pluie l’après-midi : maçonnerie extérieure arrêtée, suite des conduites à l’intérieur.',
+    },
+    {
+      weather: 'frost',
+      note: 'Gel le matin : coulage du béton reporté à demain. Bon de livraison des briques pas encore reçu.',
+    },
+  ],
+};
