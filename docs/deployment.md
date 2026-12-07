@@ -140,6 +140,15 @@ The notes are deleted after 30 days.
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the first-download check, the smoke test and the Playwright browser tests. The first-download check (`npm run check:bundle`, also part of `npm run check`) reads the built `index.html` and fails when the scripts and stylesheets it loads before the first screen pass 300 kB uncompressed, which a phone must parse however it was sent, or 90 kB with Brotli, roughly what is sent over the network; Angular's own budget only warns. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
 
+The repository checks (`npm run check:repo`) are:
+
+- `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
+- `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
+- `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
+- `check:release-notes`: every feature in the [release notes](release-notes.md) has the status its **Status** line gives, every done or partly done feature is listed, every Status line starts with Implemented, Partly, Planned or Declined, and every `npm run` command in the operator pages exists in `package.json`.
+
+`.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME`, `PUBLIC_URL`, `OIDC_ISSUER` and `OIDC_CLIENT_ID`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets. Restrict both environments to the `main` branch, and import the branch rules in [repository protection](repository-protection.md) so `main` only changes through reviewed pull requests.
+
 ### Manual browser regression tests
 
 The optional `.github/workflows/browser-regression.yml` workflow is separate from required CI. After it reaches the default branch, open **Actions → Browser Regression Tests → Run workflow**, select the branch containing the fix and choose:
@@ -160,15 +169,6 @@ E2E_REGRESSION=1 npm run e2e -- tests/e2e/overview.spec.ts --grep="each person o
 ```
 
 This is a diagnostic run, not a substitute for passing required CI. Do not mask intermittent failures by increasing retries or disabling assertions.
-
-The repository checks (`npm run check:repo`) are:
-
-- `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
-- `check:secrets`: no private keys, common token formats, credentials in URLs, hard-coded secret assignments or forbidden file types (`.env`, `.dev.vars`, certificates, databases, filled-in Wrangler configs). Enable GitHub secret scanning and push protection as well; this check does not replace them.
-- `check:licenses`: runtime dependencies use permissive licences. Development tools may use only the reviewed exceptions in [ADR 0003](adr/0003-scaffold-toolchain.md).
-- `check:release-notes`: every feature in the [release notes](release-notes.md) has the status its **Status** line gives, every done or partly done feature is listed, every Status line starts with Implemented, Partly, Planned or Declined, and every `npm run` command in the operator pages exists in `package.json`.
-
-`.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME`, `PUBLIC_URL`, `OIDC_ISSUER` and `OIDC_CLIENT_ID`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets. Restrict both environments to the `main` branch, and import the branch rules in [repository protection](repository-protection.md) so `main` only changes through reviewed pull requests.
 
 ## Migrations and rollback
 
