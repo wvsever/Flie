@@ -12,6 +12,10 @@
  * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
  * kinds; never the issuer, reference or reason for an exemption. An administrator, who reads the
  * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048).
+ * The planned sites' prior notice and coordination facts (BC23, ADR 0046 amendment of
+ * 7 December 2026) come without the notice's reference, the coordinator's company or any linked
+ * person: the browser needs only what decides and dates the advice, and whether a notice and an
+ * appointment are recorded.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import { isActiveOn, isLocalDate } from '../domain/dates';
@@ -25,6 +29,7 @@ import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import type { FirstSiteDay, SafetyStore, SiteRequirements, SiteTemporaryMobile } from './safety';
 import { fail, ok, type Result } from './result';
+import type { SiteCoordinationStore } from './site-coordination';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
 
@@ -33,6 +38,7 @@ export interface ReadyCheckDeps extends SiteDeps {
   readonly dossier: DossierStore;
   readonly permits: SitePermitStore;
   readonly safety: SafetyStore;
+  readonly coordination: SiteCoordinationStore;
 }
 
 /** The dossier kinds the check reads. */
@@ -85,6 +91,21 @@ export interface ReadySafetyRecord {
   readonly validUntil: string | null;
 }
 
+/** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
+export interface ReadyCoordination {
+  readonly worksiteId: string;
+  readonly startsOn: string | null;
+  readonly surface: string | null;
+  readonly annexV: boolean | null;
+  readonly riskActivities: readonly string[] | null;
+  readonly workingDays: number | null;
+  readonly peakWorkers: number | null;
+  readonly manDays: number | null;
+  readonly contractors: number | null;
+  readonly noticeSentOn: string | null;
+  readonly coordinatorAppointedOn: string | null;
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -105,6 +126,8 @@ export interface ReadyCheckAnswer {
     /** The planned workers' first day on a construction site, for the first month. */
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
+  /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
+  readonly coordination: readonly ReadyCoordination[];
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -157,6 +180,7 @@ export async function readyCheckInputs(
     requirements,
     answers,
     firstSiteDays,
+    coordination,
   ] = await Promise.all([
     deps.store.listWorkers(),
     deps.store.listEngagements(),
@@ -168,6 +192,7 @@ export async function readyCheckInputs(
     siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listRequirements(),
     siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listTemporaryMobile(),
     workerIds.size === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays([...workerIds]),
+    deps.coordination.listForSites(siteIds),
   ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
@@ -228,5 +253,18 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays,
     },
+    coordination: coordination.map((facts) => ({
+      worksiteId: facts.worksiteId,
+      startsOn: facts.startsOn,
+      surface: facts.surface,
+      annexV: facts.annexV,
+      riskActivities: facts.riskActivities,
+      workingDays: facts.workingDays,
+      peakWorkers: facts.peakWorkers,
+      manDays: facts.manDays,
+      contractors: facts.contractors,
+      noticeSentOn: facts.noticeSentOn,
+      coordinatorAppointedOn: facts.coordinatorAppointedOn,
+    })),
   });
 }

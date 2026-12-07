@@ -1387,7 +1387,11 @@ const SITE_PERMIT_HANDLERS = {
   'readyCheck.get': siteRead(
     (c) =>
       readyCheckInputs(
-        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        {
+          ...c.sites,
+          permits: new D1SitePermitStore(c.env.DB),
+          coordination: new D1SiteCoordinationStore(c.env.DB),
+        },
         c.actor,
         c.url.searchParams.get('date'),
       ),

@@ -20,6 +20,12 @@ import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
+import {
+  coordinatorAdvice,
+  noticeAdvice,
+  type CoordinatorAdvice,
+  type SiteCoordination,
+} from './site-coordination-rules';
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -45,7 +51,11 @@ export type ReadyCode =
   // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
   | 'permit-ended'
   // An own worker planned on a site outside Belgium with no Belgian A1 that day (BC28, ADR 0048).
-  | 'a1-abroad';
+  | 'a1-abroad'
+  // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
+  // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
+  | 'prior-notice-missing'
+  | 'coordinator-missing';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -68,6 +78,8 @@ export interface ReadyItem {
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
   readonly country?: string;
+  /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
+  readonly appointer?: CoordinatorAdvice['appointer'];
 }
 
 export interface ReadyCheck {
@@ -115,7 +127,25 @@ export interface ReadyCheckAnswer {
   readonly permits: readonly SitePermit[];
   /** The planned workers' safety records (kind and days only) and the planned sites' requirements. */
   readonly safety: ReadySafety;
+  /** The planned sites' coordination facts (BC23); never the reference, company or person. */
+  readonly coordination?: readonly ReadyCoordination[];
 }
+
+/** A planned site's prior notice and coordination facts, as the check reads them (BC23). */
+export type ReadyCoordination = Pick<
+  SiteCoordination,
+  | 'worksiteId'
+  | 'startsOn'
+  | 'surface'
+  | 'annexV'
+  | 'riskActivities'
+  | 'workingDays'
+  | 'peakWorkers'
+  | 'manDays'
+  | 'contractors'
+  | 'noticeSentOn'
+  | 'coordinatorAppointedOn'
+>;
 
 /** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
 export interface ReadySafety {
@@ -139,6 +169,8 @@ export interface ReadyInputs {
   readonly safety?: ReadySafety;
   /** The permits recorded per site (BC16); absent where they could not be read. */
   readonly permits?: readonly SitePermit[];
+  /** The planned sites' coordination facts (BC23); a site without any gives no item. */
+  readonly coordination?: readonly ReadyCoordination[];
 }
 
 const current = (document: ReadyDocument, date: string): boolean => {
@@ -239,6 +271,37 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
     });
   }
   items.push(...permitItems(worksiteId, name, inputs));
+  items.push(...coordinationItems(worksiteId, name, inputs));
+  return items;
+}
+
+/**
+ * BC23, ADR 0046 amendment of 7 December 2026: a site planned that day, whose recorded first
+ * working day is that day or earlier (or not recorded), and whose recorded facts make the site
+ * page's advice say that a prior notice or an execution coordinator appears to be needed, with
+ * none recorded, is a gap. The same advice as on the site page, from the typed facts; an unknown
+ * there gives nothing here, since the site page already lists what is missing. A site whose
+ * recorded start is later gives nothing yet: its page shows the days still ahead.
+ */
+function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const recorded = inputs.coordination?.find((entry) => entry.worksiteId === worksiteId);
+  if (recorded === undefined) return [];
+  if (recorded.startsOn !== null && recorded.startsOn > inputs.date) return [];
+  const facts: SiteCoordination = {
+    ...recorded,
+    noticeReference: null,
+    coordinatorCompany: null,
+    coordinatorWorkerId: null,
+    coordinatorMemberId: null,
+    coordinatorName: null,
+    version: 0,
+  };
+  const base = { subject: 'site', id: worksiteId, name, kind: 'gap' } as const;
+  const items: ReadyItem[] = [];
+  if (noticeAdvice(facts).state === 'likely') items.push({ ...base, code: 'prior-notice-missing' });
+  const coordinator = coordinatorAdvice(facts);
+  if (coordinator.state === 'needed')
+    items.push({ ...base, code: 'coordinator-missing', appointer: coordinator.appointer });
   return items;
 }
 

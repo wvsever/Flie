@@ -1,4 +1,5 @@
 import { RECEIPT_YEARS_DEFAULT } from '../../domain/expense-receipts';
+import { COORDINATOR_LINK_DAYS } from '../../domain/retention';
 import { DEFAULT_CHOICES } from '../../domain/company-choices';
 import { CHECK_HELD } from './d1-withholding-check-store';
 import type { LocalDate } from '../../domain/dates';
@@ -89,6 +90,7 @@ interface PolicyRow {
   official_submission_years: number | null;
   mileage_years: number | null;
   receipt_years: number;
+  coordinator_link_days: number;
   version: number;
 }
 
@@ -481,7 +483,7 @@ export class D1RetentionStore implements RetentionStore {
     const row = (
       await this.db
         .prepare(
-          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, version FROM retention_policy WHERE id = 1',
+          'SELECT time_record_years, plan_years, work_order_years, audit_years, ended_record_years, official_submission_years, mileage_years, receipt_years, coordinator_link_days, version FROM retention_policy WHERE id = 1',
         )
         .all<PolicyRow>()
     ).results[0];
@@ -495,6 +497,7 @@ export class D1RetentionStore implements RetentionStore {
           officialSubmissionYears: null,
           mileageYears: null,
           receiptYears: RECEIPT_YEARS_DEFAULT,
+          coordinatorLinkDays: COORDINATOR_LINK_DAYS,
           version: 0,
         }
       : {
@@ -506,6 +509,7 @@ export class D1RetentionStore implements RetentionStore {
           officialSubmissionYears: row.official_submission_years,
           mileageYears: row.mileage_years,
           receiptYears: row.receipt_years,
+          coordinatorLinkDays: row.coordinator_link_days,
           version: row.version,
         };
   }
@@ -525,21 +529,22 @@ export class D1RetentionStore implements RetentionStore {
       years.officialSubmissionYears,
       years.mileageYears,
       years.receiptYears,
+      years.coordinatorLinkDays,
     ];
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
               `INSERT INTO retention_policy (id, time_record_years, plan_years, work_order_years, audit_years, ended_record_years,
-                 official_submission_years, mileage_years, receipt_years, version, updated_by, updated_at)
-               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
+                 official_submission_years, mileage_years, receipt_years, coordinator_link_days, version, updated_by, updated_at)
+               VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT DO NOTHING`,
             )
             .bind(...values, actorId, at)
         : this.db
             .prepare(
               `UPDATE retention_policy SET time_record_years = ?, plan_years = ?, work_order_years = ?, audit_years = ?,
                  ended_record_years = ?, official_submission_years = ?, mileage_years = ?, receipt_years = ?,
-                 version = version + 1,
+                 coordinator_link_days = ?, version = version + 1,
                  updated_by = ?, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
@@ -552,7 +557,7 @@ export class D1RetentionStore implements RetentionStore {
            SELECT ?, ?, 'retention-policy.update', 'retention-policy', '1', ?,
              json_object('timeRecordYears', ?, 'planYears', ?, 'workOrderYears', ?, 'auditYears', ?,
                'endedRecordYears', ?, 'officialSubmissionYears', ?, 'mileageYears', ?,
-               'receiptYears', ?)
+               'receiptYears', ?, 'coordinatorLinkDays', ?)
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, at, ...values),

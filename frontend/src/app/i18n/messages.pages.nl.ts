@@ -1126,6 +1126,10 @@ export const pagesNl: PageMessages = {
   'settings.recordYears': 'Tijdsregistraties bewaren',
   'settings.recordNotSet': 'Niet ingesteld: alles bewaren',
   'settings.receiptYears': 'Besliste onkostenbonnen bewaren',
+  'settings.coordinatorLinkDays':
+    'Koppeling van de coördinator van een werf aan een persoon in Flie wissen, dagen na het archiveren van de werf',
+  'settings.coordinatorLinkHint':
+    'Van 1 tot 365 dagen; 365 tot je het wijzigt. Een langere termijn kan niet. Het bedrijf van de coördinator en de data blijven bij de werf. Wie de persoon wist, wist de koppeling meteen.',
   'settings.receiptHint':
     'Geteld vanaf het jaar van de beslissing, tot 31 december: met zeven jaar blijft een bonnetje dat in 2026 beslist is bewaard tot 31 december 2033. Bonnetjes die op een beslissing wachten, worden nooit verwijderd. Foto’s hebben hun eigen termijn onder Fotoruimte.',
   'settings.retentionLaw':
@@ -1134,7 +1138,7 @@ export const pagesNl: PageMessages = {
     'Flie bewaart een werkkopie van een bonnetje. Het is niet je factuurarchief: bewaar het papier of het origineel zoals voorheen bij je boekhouding. Valt je boekjaar niet samen met het kalenderjaar, kies dan acht jaar. Bonnetjes voor zo’n gebouw moeten soms vijftien of vijfentwintig jaar bewaard worden; geef die aan je boekhouder voor Flie ze verwijdert.',
   'settings.recordYearsOption': '{years} jaar',
   'settings.recordUnsetHint':
-    'Behalve onkostenbonnen wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
+    'Behalve onkostenbonnen en de koppeling van een werfcoördinator aan een persoon wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
     'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
   'settings.planYears': 'Vroegere planning bewaren',
@@ -2384,6 +2388,17 @@ export const pagesNl: PageMessages = {
   'coordination.person.hint':
     'Alleen als de coördinator al een werknemer of gebruiker in Flie is. De werfleider ziet de naam, om te weten wie te contacteren. Wie de persoon wist, verwijdert de koppeling; het bedrijf blijft.',
   'coordination.person.contact': 'Te contacteren coördinator op de werf: {name}.',
+  'coordination.derived.title': 'Uit de planning en de projectketen',
+  'coordination.derived.hint':
+    'In je browser berekend uit de diensten die op deze werf gepland zijn van {from} tot {to} en uit de bedrijven in de keten van het project. De planning bevat alleen je eigen ploeg, dus werknemers van andere bedrijven tellen niet mee. Het advies hierboven blijft de getypte cijfers gebruiken.',
+  'coordination.derived.plan': '{derived} uit de planning · {typed} getypt',
+  'coordination.derived.chain': '{derived} uit de keten · {typed} getypt',
+  'coordination.derived.differs':
+    'Verschilt van de getypte cijfers: {facts}. Controleer wat juist is en verbeter het formulier zo nodig.',
+  'coordination.derived.same':
+    'Waar beide bekend zijn, komen de planning en de keten overeen met de getypte cijfers.',
+  'coordination.derived.nothingPlanned':
+    'In die periode is niets op deze werf gepland, dus de planning geeft nog geen cijfers.',
   'siteDossier.title': 'Papieren in het dossier',
   'siteDossier.hint':
     'Het kantoor houdt het dossier bij. Referenties en kopieën worden hier niet getoond. Vraag het kantoor om een document in te vullen of te verbeteren.',
@@ -2691,6 +2706,10 @@ export const pagesNl: PageMessages = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'gepland op een werf in {country}, zonder A1-attest van België dat voor deze dag geldig is ingevuld. Vraag je sociaal secretariaat of adviseur of er een nodig is, en vul het in het dossier in met België als land van afgifte.',
+  'ready.code.prior-notice-missing':
+    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
+  'ready.code.coordinator-missing':
+    'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
   // Expense receipts by photo (BC14, ADR 0037).

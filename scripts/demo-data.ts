@@ -2586,7 +2586,10 @@ async function permitReminders(container: string): Promise<number> {
  * subcontractor, starting in three weeks, with nothing done yet, so its page advises the notice
  * days and a coordinator before the start. The Ghent flats, from 500 m², have a notice and a
  * coordinator recorded, so both read as done. Leuven records the crew and duration but not the
- * risk activities, so its prior notice reads unknown. Invented references only; nothing is sent.
+ * risk activities, so its prior notice reads unknown; it started two weeks ago with a second
+ * contractor and no coordinator recorded, so its page, with the figures the plan and the school's
+ * chain give beside the typed ones, and the ready-to-start check show the coordinator as a gap
+ * (ADR 0046 amendment of 7 December 2026). Invented references only; nothing is sent.
  * Mechelen, with its roofer and electrician, has the administrator recorded as its coordinator
  * by a link to his member record (ADR 0046 amendment of 6 December 2026), so its supervisor
  * sees whom to contact.
@@ -2622,7 +2625,12 @@ async function siteCoordination(): Promise<string[]> {
         coordinatorCompany: text.coordinatorCompany,
       },
     ],
-    ['leuven', { workingDays: 12, peakWorkers: 3, contractors: 1 }],
+    // Under way for two weeks with a second contractor and no coordinator recorded: the site page
+    // and the ready-to-start check show the gap (ADR 0046 amendment of 7 December 2026).
+    [
+      'leuven',
+      { startsOn: addDays(thisMonday, -14), workingDays: 12, peakWorkers: 3, contractors: 2 },
+    ],
     [
       'mechelen',
       {
@@ -2643,6 +2651,34 @@ async function siteCoordination(): Promise<string[]> {
     states.push(`${site}:${String(saved.version)}`);
   }
   return states;
+}
+
+/**
+ * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
+ * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
+ * when neither does, as on a weekend.
+ */
+async function coordinationGap(): Promise<boolean> {
+  for (const date of [today, addDays(today, 1)]) {
+    const answer = await api<{
+      shifts: { worksiteId: string }[];
+      coordination: {
+        worksiteId: string;
+        contractors: number | null;
+        coordinatorAppointedOn: string | null;
+        noticeReference?: unknown;
+      }[];
+    }>('admin', 'GET', `/ready-check?date=${date}`);
+    if (!answer.shifts.some((shift) => shift.worksiteId === siteIds.leuven)) continue;
+    return answer.coordination.some(
+      (facts) =>
+        facts.worksiteId === siteIds.leuven &&
+        facts.contractors === 2 &&
+        facts.coordinatorAppointedOn === null &&
+        !('noticeReference' in facts),
+    );
+  }
+  return true;
 }
 
 async function regionsAndScope(): Promise<number> {
@@ -3253,6 +3289,7 @@ async function main(): Promise<void> {
     const { recorded: permits, container } = await sitePermits();
     const reminded = await permitReminders(container);
     const coordinated = await siteCoordination();
+    const coordinationGapShown = await coordinationGap();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -3461,6 +3498,10 @@ async function main(): Promise<void> {
       [
         'prior notice and coordination facts at four sites: advice due, done, unknown, and a linked coordinator',
         coordinated.join() === 'bruges:1,ghent:1,leuven:1,mechelen:1',
+      ],
+      [
+        "the ready-to-start check reads Leuven's coordination facts for its coordinator gap",
+        coordinationGapShown,
       ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

@@ -1113,6 +1113,10 @@ export const pagesEn = {
   'settings.recordYears': 'Keep time records for',
   'settings.recordNotSet': 'Not set: keep everything',
   'settings.receiptYears': 'Keep decided expense receipts for',
+  'settings.coordinatorLinkDays':
+    'Unlink a site’s coordinator from a person in Flie, days after the site is archived',
+  'settings.coordinatorLinkHint':
+    'From 1 to 365 days; 365 until you change it. A longer period is not offered. The coordinator’s company and the dates stay with the site. Erasing the person clears the link at once.',
   'settings.receiptHint':
     'Counted from the year it was decided, to 31 December: with seven years, a receipt decided in 2026 is kept until 31 December 2033. Receipts waiting for a decision are never deleted. Photos have their own period under Photo storage.',
   'settings.retentionLaw':
@@ -1121,7 +1125,7 @@ export const pagesEn = {
     'Flie keeps a working copy of a receipt. It is not your invoice archive: keep the paper or the original with your accounts as before. If your financial year is not the calendar year, set eight years. Receipts for such a building may need fifteen or twenty-five years; give those to your accountant before Flie deletes them.',
   'settings.recordYearsOption': '{years} year(s)',
   'settings.recordUnsetHint':
-    'Apart from expense receipts, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
+    'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
     'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
   'settings.planYears': 'Keep past plans for',
@@ -2353,6 +2357,17 @@ export const pagesEn = {
   'coordination.person.hint':
     'Only when the coordinator is already a worker or member in Flie. The site’s supervisor sees the name, to know whom to contact. Erasing the person removes the link; the company stays.',
   'coordination.person.contact': 'Coordinator to contact on site: {name}.',
+  'coordination.derived.title': 'From the plan and the project chain',
+  'coordination.derived.hint':
+    'Worked out in your browser from the shifts planned on this site from {from} to {to} and from the companies in the project’s chain. The plan holds your own crew only, so other companies’ workers are not counted. The advice above keeps using the typed figures.',
+  'coordination.derived.plan': '{derived} from the plan · {typed} typed',
+  'coordination.derived.chain': '{derived} from the chain · {typed} typed',
+  'coordination.derived.differs':
+    'Differs from the typed figures: {facts}. Check which is right and correct the form if needed.',
+  'coordination.derived.same':
+    'Where both are known, the plan and the chain match the typed figures.',
+  'coordination.derived.nothingPlanned':
+    'Nothing is planned on this site in that period, so the plan gives no figures yet.',
   'siteDossier.title': 'Papers on file',
   'siteDossier.hint':
     'The office keeps the dossier. References and copies are not shown here. Ask the office to record or correct a paper.',
@@ -2651,6 +2666,10 @@ export const pagesEn = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
+  'ready.code.prior-notice-missing':
+    'the facts recorded for this site make a prior notice to the labour inspection appear to be needed (royal decree of 25 January 2001, art. 45), and none is recorded. Check the facts on the site page, send the notice if it applies and record its day. Where 15 days were not possible, art. 47 asks for a communication with the same data at the latest on the first day.',
+  'ready.code.coordinator-missing':
+    'two or more contractors are recorded for this site, so an execution safety coordinator appears to be needed before works start (arts. 4undecies and 16), and no appointment is recorded. Record the appointment on the site page.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
   // Expense receipts by photo (BC14, ADR 0037).

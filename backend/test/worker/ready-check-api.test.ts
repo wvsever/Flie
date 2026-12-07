@@ -274,6 +274,46 @@ describe('the ready-to-start check reads', () => {
     expect(office.safety.requirements).toHaveLength(2);
   });
 
+  it("gives the planned sites' coordination facts, without the reference, the company or the person (BC23)", async () => {
+    const facts = (site: string, appointed: string | null) =>
+      env.DB.prepare(
+        `INSERT INTO site_coordination (worksite_id, starts_on, surface, risk_activities, working_days,
+           contractors, notice_reference, coordinator_appointed_on, coordinator_company,
+           coordinator_worker_id, updated_at)
+         VALUES (?, ?, 'under-500', '["burial-sinking-falling"]', 8, 2, 'PN-DEMO-7', ?,
+           'Example Safety Coordination (demo)', ?, '2026-12-01T08:00:00Z')`,
+      ).bind(site, tomorrow(), appointed, KIM);
+    await env.DB.batch([facts(SITE.harbour, null), facts(SITE.yard, today())]);
+    await plan(ROBIN, SITE.harbour);
+    await plan(KIM, SITE.yard);
+    await publish();
+    type WithFacts = Answer & { coordination: Record<string, unknown>[] };
+    const office = await json<WithFacts>(await read(admin));
+    expect(office.coordination.map((entry) => entry['worksiteId']).sort()).toEqual(
+      [SITE.harbour, SITE.yard].sort(),
+    );
+    expect(office.coordination.find((entry) => entry['worksiteId'] === SITE.harbour)).toEqual({
+      worksiteId: SITE.harbour,
+      startsOn: tomorrow(),
+      surface: 'under-500',
+      annexV: null,
+      riskActivities: ['burial-sinking-falling'],
+      workingDays: 8,
+      peakWorkers: null,
+      manDays: null,
+      contractors: 2,
+      noticeSentOn: null,
+      coordinatorAppointedOn: null,
+    });
+    for (const answer of [office, await json<WithFacts>(await read(supervisor))]) {
+      const text = JSON.stringify(answer.coordination);
+      for (const hidden of ['PN-DEMO-7', 'Example Safety', KIM]) expect(text).not.toContain(hidden);
+    }
+    // The supervisor reads the facts of their own planned site only.
+    const own = await json<WithFacts>(await read(supervisor));
+    expect(own.coordination.map((entry) => entry['worksiteId'])).toEqual([SITE.harbour]);
+  });
+
   it('refuses workers, anonymous callers and any day but today or tomorrow', async () => {
     expect((await read(employee)).status).toBe(403);
     expect((await call(`/api/v1/ready-check?date=${tomorrow()}`)).status).toBe(401);

@@ -66,6 +66,9 @@ test('the office records the facts, sees the notice days and the coordinator, an
   await expect(card).toContainText('post a copy on site by 10 Jan 2027');
   await expect(card).toContainText('so before 20 Jan 2027');
   await expect(card).toContainText('art. 4decies');
+  // ADR 0046 amendment of 7 December 2026: the plan's and the chain's figures beside the typed ones.
+  await expect(card).toContainText('From the plan and the project chain');
+  await expect(card).toContainText('8 typed');
   await expectNoAxeViolations(page);
 
   await card.getByLabel('Prior notice sent on').fill('2027-01-04');
@@ -95,6 +98,7 @@ test('the supervisor reads the facts and the advice without a form; a worker see
   await expect(card).toContainText('reference SYNTH-NOTICE-E2E');
   await expect(card).toContainText('Coordinator to contact on site: Kim Roofer (demo, no login).');
   await expect(card.getByRole('button', { name: 'Save' })).toHaveCount(0);
+  await expect(card).not.toContainText('From the plan and the project chain');
 
   const context = await browser.newContext();
   const worker = await context.newPage();
