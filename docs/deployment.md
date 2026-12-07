@@ -163,6 +163,27 @@ The repository checks (`npm run check:repo`) are:
 
 `.github/workflows/deploy.yml` deploys only when a maintainer starts it manually from `main`. Staging and production are separate jobs, each bound to a GitHub environment of the same name. Before first use, give each environment required reviewers, the variables `D1_DATABASE_ID`, `R2_BUCKET_NAME`, `PUBLIC_URL`, `OIDC_ISSUER` and `OIDC_CLIENT_ID`, and the secrets `CLOUDFLARE_API_TOKEN` (scoped to Workers, D1 and R2 for that account) and `CLOUDFLARE_ACCOUNT_ID`. The job renders `private-deployments/wrangler.jsonc` from the template, applies D1 migrations, deploys, and checks `/api/v1/health` and a JSON 404. Pull requests never reach these secrets. Restrict both environments to the `main` branch, and import the branch rules in [repository protection](repository-protection.md) so `main` only changes through reviewed pull requests.
 
+### Manual browser regression tests
+
+The optional `.github/workflows/browser-regression.yml` workflow is separate from required CI. After it reaches the default branch, open **Actions → Browser Regression Tests → Run workflow**, select the branch containing the fix and choose:
+
+| Input | Default | Meaning |
+|---|---|---|
+| `test_file` | `tests/e2e/overview.spec.ts` | An existing browser spec under `tests/e2e`, from the repository root |
+| `test_filter` | Empty | Optional Playwright grep expression matching the test title |
+| `repetitions` | 10 | Integer from 1 to 50, per selected test and profile |
+| `browser_profile` | `both` | Both Chromium projects, or `mobile-chromium` or `desktop-chromium` alone |
+
+For the worker compliance navigation regression, use the default file, filter `each person on site`, 10 repetitions and both profiles: 20 test instances. No retries are allowed; one failed instance fails the job. The runner builds the frontend and starts the same local Worker and synthetic D1/R2 test environment as regular browser CI; it uses no production credentials, deploys nothing and has a 30-minute job limit. The HTML report and any failure screenshots and traces are available in the `browser-regression-report` artifact for seven days. The workflow token is read-only and inputs are passed as shell arguments, not interpolated into shell code.
+
+The equivalent local command after installing dependencies, building the frontend and installing Chromium is:
+
+```sh
+E2E_REGRESSION=1 npm run e2e -- tests/e2e/overview.spec.ts --grep="each person on site" --repeat-each=10 --retries=0 --trace=retain-on-failure
+```
+
+This is a diagnostic run, not a substitute for passing required CI. Do not mask intermittent failures by increasing retries or disabling assertions.
+
 ## Migrations and rollback
 
 Migrations in `database/migrations` are applied in order and never edited after they reach `main`. A release must work with both the previous and the new schema, because migrations run before the new Worker is live and a rollback restores old code without reverting the schema. Use expand, migrate and contract:

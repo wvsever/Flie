@@ -22,6 +22,7 @@ export default defineConfig({
   outputDir: 'test-results/e2e',
   use: {
     trace: 'off',
+    screenshot: process.env['E2E_REGRESSION'] === '1' ? 'only-on-failure' : 'off',
     // Installing the service worker fetches every script again in each new browser context,
     // about a third of the suite's CPU. Files that test offline use turn it on with
     // `test.use({ serviceWorkers: 'allow' })`.
