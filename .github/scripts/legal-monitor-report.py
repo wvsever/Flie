@@ -100,7 +100,9 @@ def main():
     # Fingerprint deliberately excludes timestamps, download errors and raw publisher text.
     fingerprint_rows = [{key: row[key] for key in ("id", "outcome", "sha256", "previousSha256")
                          if key in row} for row in actionable]
-    fingerprint = hashlib.sha256(json.dumps(fingerprint_rows, sort_keys=True).encode()).hexdigest()
+    discovered = {key: value for key, value in new_links.items() if value}
+    fingerprint = hashlib.sha256(json.dumps({"sources": fingerprint_rows, "discovered": discovered},
+                                             sort_keys=True).encode()).hexdigest()
     report = {
         "status": "UNREVIEWED_NOT_LEGAL_ADVICE",
         "checkedAt": registered["checkedAt"],
@@ -112,14 +114,14 @@ def main():
         "newDiscoveryLinks": new_links,
         "discoveryLinks": discovery_links,
         "candidateHashes": candidate_hashes,
-        "actionableCount": len(actionable),
+        "actionableCount": len(actionable) + sum(map(len, discovered.values())),
         "fingerprint": fingerprint,
     }
     (root / "monitor-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n",
                                               encoding="utf-8")
     # Keep PR payload small and free of untrusted website content, redirect URLs and query strings.
     pr_report = {"status": report["status"], "checkedAt": report["checkedAt"],
-                 "fingerprint": fingerprint, "actionableCount": len(actionable),
+                 "fingerprint": fingerprint, "actionableCount": report["actionableCount"],
                  "review": actionable,
                  "newDiscoveryLinkCounts": {key: len(value) for key, value in new_links.items()}}
     (root / "review-pr.json").write_text(json.dumps(pr_report, indent=2, ensure_ascii=False) + "\n",
