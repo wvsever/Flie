@@ -1,8 +1,8 @@
 import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
-  COORDINATOR_LINK_DAYS,
   firstKeptWeek,
   INVITATION_GRACE_DAYS,
+  isCoordinatorLinkDays,
   KEPT_REVISIONS,
   planTimeRetention,
   recordCutoffs,
@@ -57,7 +57,8 @@ export async function updateRetentionPolicy(
   >;
   const current = await deps.retention.getPolicy();
   const years: {
-    -readonly [K in Exclude<keyof RetentionYears, 'receiptYears'>]: number | null;
+    -readonly [K in Exclude<keyof RetentionYears, 'receiptYears' | 'coordinatorLinkDays'>]:
+      number | null;
   } = {
     timeRecordYears: current.timeRecordYears,
     planYears: current.planYears,
@@ -88,11 +89,18 @@ export async function updateRetentionPolicy(
       return fail({ kind: 'invalid', field: 'receiptYears', reason: 'range' });
     receiptYears = body['receiptYears'];
   }
+  // A coordinator's link to a person (ADR 0012 amendment of 7 December 2026): always set.
+  let coordinatorLinkDays = current.coordinatorLinkDays;
+  if ('coordinatorLinkDays' in body) {
+    if (!isCoordinatorLinkDays(body['coordinatorLinkDays']))
+      return fail({ kind: 'invalid', field: 'coordinatorLinkDays', reason: 'range' });
+    coordinatorLinkDays = body['coordinatorLinkDays'];
+  }
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
   const saved = await deps.retention.savePolicy(
-    { ...years, receiptYears },
+    { ...years, receiptYears, coordinatorLinkDays },
     version,
     actor.userId,
     new Date(deps.clock.now()).toISOString(),
@@ -422,9 +430,11 @@ export async function retentionMaintenance(
   const projectLinks = await deps.retention.deleteSpentProjectLinks(graceStart, graceDate, 500);
   // Read-only snag links (BC19) alike: 30 days after they end or their site was archived.
   const snagLinks = await deps.retention.deleteSpentSnagLinks(graceStart, graceDate, 500);
-  // A coordinator's link to a person in Flie (BC23) a year after the site was archived.
+  // A coordinator's link to a person in Flie (BC23) the chosen days after the site was archived,
+  // a year until the company chooses (ADR 0012 amendment of 7 December 2026).
+  const linkDays = (await deps.retention.getPolicy()).coordinatorLinkDays;
   const coordinatorLinks = await deps.retention.clearSpentCoordinatorLinks(
-    new Date(Date.parse(now) - COORDINATOR_LINK_DAYS * 86_400_000).toISOString(),
+    new Date(Date.parse(now) - linkDays * 86_400_000).toISOString(),
     now,
     500,
   );

@@ -8,9 +8,19 @@ import {
   signal,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { Member, Worker } from '../api/models';
+import type { ChainParty, Member, Worker } from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
+import { CompanyProfile } from '../company/company.service';
+import { localToday } from '../shared/today';
+import {
+  chainCompanies,
+  compareFigures,
+  planFigures,
+  planWindows,
+  type PlanFigures,
+  type PlannedDay,
+} from './site-coordination-plan';
 import {
   coordinatorAdvice,
   noticeAdvice,
@@ -82,6 +92,9 @@ function draftOf(facts: SiteCoordination): Draft {
  * only: nothing is filed, decided or refused. The site's supervisor reads it; workers see none.
  * The coordinator may be linked to a worker or member already in Flie (ADR 0046 amendment of
  * 6 December 2026); the supervisor then sees that person's name, to know whom to contact.
+ * For an administrator, the card also works out the working days, peak crew, man-days and the
+ * companies from the plan and the project chain, beside the typed figures, and says where they
+ * differ (amendment of 7 December 2026); the advice keeps reading the typed facts.
  */
 @Component({
   selector: 'flie-site-coordination',
@@ -140,6 +153,18 @@ function draftOf(facts: SiteCoordination): Draft {
         }
         @if (coordinator().state === 'needed' || coordinator().state === 'recorded') {
           <p class="small muted">{{ i18n.t('coordination.records') }}</p>
+        }
+
+        @if (derived(); as derived) {
+          <h3 class="small">{{ i18n.t('coordination.derived.title') }}</h3>
+          <p class="small muted">{{ derived.hint }}</p>
+          <dl class="facts small" data-derived>
+            @for (row of derived.rows; track row.label) {
+              <dt>{{ row.label }}</dt>
+              <dd>{{ row.value }}</dd>
+            }
+          </dl>
+          <p class="small" data-advice="derived">{{ derived.verdict }}</p>
         }
 
         @if (missing(); as missing) {
@@ -367,6 +392,8 @@ export class SiteCoordinationCard {
   readonly siteId = input.required<string>();
   /** An administrator on an open site may record the facts. */
   readonly canManage = input(false);
+  /** The site's project, whose chain counts the companies; null without one. */
+  readonly projectId = input<string | null>(null);
 
   protected readonly activities = RISK_ACTIVITIES;
   protected readonly countFields = COUNT_FIELDS;
@@ -376,6 +403,10 @@ export class SiteCoordinationCard {
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   private readonly workers = signal<readonly Worker[]>([]);
   private readonly members = signal<readonly Member[]>([]);
+  private readonly company = inject(CompanyProfile);
+  /** What the plan and the chain say, for an administrator; null until read or when unreadable. */
+  private readonly plan = signal<{ figures: PlanFigures; from: string; to: string } | null>(null);
+  private readonly companies = signal<number | null>(null);
 
   /**
    * Who the coordinator may be linked to: workers and members not erased, a member who is also a
@@ -477,6 +508,46 @@ export class SiteCoordinationCard {
     }
   });
 
+  /**
+   * The figures from the plan and the chain beside the typed ones, for an administrator: each
+   * line reads "from the plan · typed", and one sentence says which differ (ADR 0046 amendment of
+   * 7 December 2026). The advice above keeps reading the typed facts.
+   */
+  protected readonly derived = computed(() => {
+    const facts = this.facts();
+    const plan = this.plan();
+    if (facts === null || plan === null || !this.canManage()) return null;
+    // A site with nothing planned in the period has no figures from the plan, not zeros.
+    const planned = plan.figures.workingDays > 0;
+    const compared = compareFigures(facts, planned ? plan.figures : null, this.companies());
+    const shown = (value: number | null): string =>
+      value === null ? this.i18n.t('coordination.unknown') : String(value);
+    const rows = compared.map((row) => ({
+      label: this.i18n.t(this.factKey(row.fact)),
+      value: this.i18n.t(
+        row.fact === 'contractors' ? 'coordination.derived.chain' : 'coordination.derived.plan',
+        { derived: shown(row.derived), typed: shown(row.typed) },
+      ),
+    }));
+    const differing = compared.filter((row) => row.differs);
+    const list = new Intl.ListFormat(this.i18n.locale(), { type: 'conjunction' }).format(
+      differing.map((row) => this.i18n.t(this.factKey(row.fact)).toLowerCase()),
+    );
+    return {
+      hint: this.i18n.t('coordination.derived.hint', {
+        from: this.i18n.formatLocalDate(plan.from),
+        to: this.i18n.formatLocalDate(plan.to),
+      }),
+      rows,
+      verdict: [
+        ...(planned ? [] : [this.i18n.t('coordination.derived.nothingPlanned')]),
+        differing.length > 0
+          ? this.i18n.t('coordination.derived.differs', { facts: list })
+          : this.i18n.t('coordination.derived.same'),
+      ].join(' '),
+    };
+  });
+
   /** The facts that would decide or date the advice and are not recorded, as one list. */
   protected readonly missing = computed(() => {
     const facts = [...new Set([...this.notice().missing, ...this.coordinator().missing])];
@@ -533,6 +604,49 @@ export class SiteCoordinationCard {
     effect(() => {
       if (this.canManage()) void this.loadPeople();
     });
+    effect(() => {
+      const facts = this.facts();
+      if (this.canManage() && facts !== null)
+        void this.loadFigures(facts.worksiteId, facts.startsOn, this.projectId());
+    });
+  }
+
+  /**
+   * Reads the plan from the site's expected start, or today, for about six months, and the
+   * project's chain; both are administrator reads. A failed read leaves that figure unknown.
+   */
+  private async loadFigures(
+    siteId: string,
+    startsOn: string | null,
+    projectId: string | null,
+  ): Promise<void> {
+    // From the recorded start when it has passed, else from today: shifts may be planned before a
+    // start typed for later, and none can be planned in the past from now on.
+    const today = localToday(this.company.timeZone());
+    const windows = planWindows(startsOn !== null && startsOn < today ? startsOn : today);
+    const [plans, chain] = await Promise.all([
+      Promise.all(
+        windows.map((window) =>
+          this.api.get<{ shifts: PlannedDay[] }>(`/plan?from=${window.from}&to=${window.to}`),
+        ),
+      ).catch(() => null),
+      projectId === null
+        ? Promise.resolve(null)
+        : this.api.get<{ parties: ChainParty[] }>(`/projects/${projectId}/chain`).catch(() => null),
+    ]);
+    this.companies.set(chain === null ? null : chainCompanies(chain.parties));
+    this.plan.set(
+      plans === null
+        ? null
+        : {
+            figures: planFigures(
+              plans.flatMap((plan) => plan.shifts),
+              siteId,
+            ),
+            from: windows[0]?.from ?? '',
+            to: windows[windows.length - 1]?.to ?? '',
+          },
+    );
   }
 
   /** The people an administrator may link the coordinator to; only loaded for the form. */

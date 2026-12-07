@@ -5626,7 +5626,7 @@ paths:
       summary: How long time records, plans, accepted work orders and audit events are kept (administrators).
       responses:
         '200':
-          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed.
+          description: The policy. Each period is null until an administrator chooses it, and while it is null nothing of that kind is deleted; receiptYears is always set, 7 until changed, and coordinatorLinkDays, 365 until changed.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RetentionPolicy' }
@@ -5646,6 +5646,8 @@ paths:
         vehicle trips dated more than that many years ago, with their corrections and audit events. With receiptYears (1 to 30, never null, 7 by
         default) it deletes approved and rejected expense receipts after 31 December of the year that many years after the year of their decision,
         in the company's time zone, with their photo, rejection history and audit events; a waiting receipt is never deleted by age.
+        With coordinatorLinkDays (1 to 365, never null, 365 by default) it clears a site coordinator's link to a worker or member
+        that many days after the site was archived, keeping the coordinator's company and dates (ADR 0012 amendment of 7 December 2026).
         null stops deletion of that kind. A field left out
         keeps its saved value. version is the one read (0 before the first save); otherwise 409 version-mismatch.
       requestBody:
@@ -5664,6 +5666,7 @@ paths:
                 officialSubmissionYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 mileageYears: { type: [integer, 'null'], minimum: 1, maximum: 30 }
                 receiptYears: { type: integer, minimum: 1, maximum: 30 }
+                coordinatorLinkDays: { type: integer, minimum: 1, maximum: 365 }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -6165,7 +6168,18 @@ paths:
               schema:
                 type: object
                 required:
-                  [date, plan, unpublished, shifts, workers, documents, worksites, permits, safety]
+                  [
+                    date,
+                    plan,
+                    unpublished,
+                    shifts,
+                    workers,
+                    documents,
+                    worksites,
+                    permits,
+                    safety,
+                    coordination,
+                  ]
                 properties:
                   date: { type: string, format: date }
                   plan: { type: string, enum: [draft, published] }
@@ -6255,6 +6269,47 @@ paths:
                             kinds:
                               { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
                             version: { type: integer }
+                  coordination:
+                    description: >-
+                      The planned sites' prior notice and coordination facts, where any were saved (BC23, ADR 0046 amendment
+                      of 7 December 2026): what decides and dates the advice and whether a notice and an appointment are
+                      recorded, never the notice's reference, the coordinator's company or a linked person.
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        [
+                          worksiteId,
+                          startsOn,
+                          surface,
+                          annexV,
+                          riskActivities,
+                          workingDays,
+                          peakWorkers,
+                          manDays,
+                          contractors,
+                          noticeSentOn,
+                          coordinatorAppointedOn,
+                        ]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        startsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        surface: { $ref: '#/components/schemas/SiteSurface' }
+                        annexV: { type: [boolean, 'null'] }
+                        riskActivities:
+                          {
+                            type: [array, 'null'],
+                            items: { $ref: '#/components/schemas/RiskActivity' },
+                          }
+                        workingDays: { type: [integer, 'null'] }
+                        peakWorkers: { type: [integer, 'null'] }
+                        manDays: { type: [integer, 'null'] }
+                        contractors: { type: [integer, 'null'] }
+                        noticeSentOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                        coordinatorAppointedOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
                   abroad:
                     type: object
                     description: >-
@@ -8459,6 +8514,7 @@ components:
           officialSubmissionYears,
           mileageYears,
           receiptYears,
+          coordinatorLinkDays,
           version,
         ]
       properties:
@@ -8476,6 +8532,13 @@ components:
             maximum: 30,
             description: Whole years after the year a receipt was decided; 7 until an administrator changes it.,
           }
+        coordinatorLinkDays:
+          description: >-
+            Days after a site was archived that its coordinator's link to a worker or member is kept (ADR 0012 amendment
+            of 7 December 2026); 365 until an administrator changes it.
+          type: integer
+          minimum: 1
+          maximum: 365
         version: { type: integer, minimum: 0 }
     OdometerUnit:
       type: string

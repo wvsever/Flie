@@ -25,6 +25,12 @@ import { getWorksite, type SiteDeps } from './sites';
 export interface SiteCoordinationStore {
   /** The stored facts, or null when none were ever saved. */
   get(worksiteId: string): Promise<SiteCoordination | null>;
+  /**
+   * The saved facts of these sites, without the linked person or their name, for the
+   * ready-to-start check (ADR 0046 amendment of 7 December 2026). Sites without saved facts are
+   * left out.
+   */
+  listForSites(worksiteIds: readonly string[]): Promise<readonly SiteCoordination[]>;
   /** Whether a worker or member record exists and is not erased, so a coordinator may name it. */
   linkable(kind: 'worker' | 'member', id: string): Promise<boolean>;
   /**

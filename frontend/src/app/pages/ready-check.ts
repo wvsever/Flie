@@ -291,6 +291,10 @@ export class ReadyCheckSection {
           }),
           date: item.endedOn === undefined ? '' : this.i18n.formatLocalDate(item.endedOn),
         });
+      case 'coordinator-missing':
+        return `${this.i18n.t('ready.code.coordinator-missing')} ${this.i18n.t(
+          `coordination.appointer.${item.appointer ?? 'unknown'}` as MessageKey,
+        )}`;
       default:
         return this.i18n.t(`ready.code.${item.code}` as MessageKey);
     }

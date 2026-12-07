@@ -9,6 +9,11 @@ export interface RetentionPolicy extends RecordYears {
    * Always set: seven until an administrator chooses another period.
    */
   readonly receiptYears: number;
+  /**
+   * Days after a site was archived that its coordinator's link to a person is kept (ADR 0012
+   * amendment of 7 December 2026). Always set: 365 until an administrator chooses another.
+   */
+  readonly coordinatorLinkDays: number;
   /** 0 before the first save. */
   readonly version: number;
 }

@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { SiteCoordinationCard } from './site-coordination';
 import type { SiteCoordination } from './site-coordination-rules';
@@ -172,5 +173,104 @@ describe('SiteCoordinationCard', () => {
       coordinatorMemberId: null,
     });
     expect(JSON.stringify(request.request.body)).not.toContain('Kim');
+  });
+});
+
+// ADR 0046 amendment of 7 December 2026: figures from the plan and the chain beside the typed ones.
+describe('SiteCoordinationCard figures from the plan and the chain', () => {
+  it('shows an administrator what the plan and the chain say, and which typed figures differ', async () => {
+    TestBed.configureTestingModule({
+      imports: [SiteCoordinationCard],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(SiteCoordinationCard);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.componentRef.setInput('projectId', 'p1');
+    fixture.componentRef.setInput('canManage', true);
+    fixture.detectChanges();
+    await settle(fixture);
+    // Started on 20 January: the plan is read from then on.
+    http.expectOne('/api/v1/worksites/s1/coordination').flush({ ...ROOF, startsOn: '2026-01-20' });
+    await settle(fixture);
+    const plans = http.match((request) => request.url.startsWith('/api/v1/plan?'));
+    // Three windows of 63 days from the typed start.
+    expect(plans.map((request) => request.request.url)).toEqual([
+      '/api/v1/plan?from=2026-01-20&to=2026-03-23',
+      '/api/v1/plan?from=2026-03-24&to=2026-05-25',
+      '/api/v1/plan?from=2026-05-26&to=2026-07-27',
+    ]);
+    const shift = (workerId: string, date: string, worksiteId = 's1') => ({
+      workerId,
+      worksiteId,
+      date,
+    });
+    plans[0]?.flush({
+      shifts: [
+        shift('w1', '2026-01-20'),
+        shift('w2', '2026-01-20'),
+        shift('w1', '2026-01-21'),
+        shift('w3', '2026-01-21', 's2'),
+      ],
+    });
+    plans[1]?.flush({ shifts: [shift('w1', '2026-04-01')] });
+    plans[2]?.flush({ shifts: [] });
+    http.expectOne('/api/v1/projects/p1/chain').flush({
+      parties: [
+        { id: 'c', role: 'client', name: 'Client (demo)', companyNumber: null, ownCompany: false },
+        { id: 'm', role: 'main-contractor', name: 'Us', companyNumber: null, ownCompany: true },
+        { id: 's', role: 'subcontractor', name: 'Roofer', companyNumber: null, ownCompany: false },
+      ],
+    });
+    http.expectOne('/api/v1/workers').flush({ workers: [] });
+    http.expectOne('/api/v1/members').flush({ members: [] });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    const rows = [...root.querySelectorAll('[data-derived] dd')].map((dd) => dd.textContent.trim());
+    // Three days, two workers at most, four man-days; two companies, as typed.
+    expect(rows).toEqual([
+      '3 from the plan · 8 typed',
+      '2 from the plan · 4 typed',
+      '4 from the plan · Unknown typed',
+      '2 from the chain · 2 typed',
+    ]);
+    expect(advice(root, 'derived')).toBe(
+      'Differs from the typed figures: expected working days and most workers at the same time. Check which is right and correct the form if needed.',
+    );
+    // The advice keeps reading the typed facts.
+    expect(advice(root, 'notice')).toContain('art. 45, 1°');
+  });
+
+  it('reads the plan from today for a start typed later, and says when nothing is planned', async () => {
+    TestBed.configureTestingModule({
+      imports: [SiteCoordinationCard],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(SiteCoordinationCard);
+    fixture.componentRef.setInput('siteId', 's1');
+    fixture.componentRef.setInput('canManage', true);
+    fixture.detectChanges();
+    await settle(fixture);
+    http.expectOne('/api/v1/worksites/s1/coordination').flush({ ...ROOF, startsOn: '2999-01-01' });
+    await settle(fixture);
+    const today = localToday('Europe/Brussels');
+    const plans = http.match((request) => request.url.startsWith('/api/v1/plan?'));
+    expect(plans[0]?.request.url).toBe(`/api/v1/plan?from=${today}&to=${shiftDays(today, 62)}`);
+    for (const plan of plans) plan.flush({ shifts: [] });
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect([...root.querySelectorAll('[data-derived] dd')][0]?.textContent.trim()).toBe(
+      'Unknown from the plan · 8 typed',
+    );
+    // No project: the companies are unknown too.
+    expect(advice(root, 'derived')).toContain('Nothing is planned on this site');
+    expect(advice(root, 'derived')).not.toContain('Differs');
+  });
+
+  it('shows a supervisor no figures from the plan or the chain', async () => {
+    const { root, http } = await render(ROOF, false);
+    expect(http.match((request) => request.url.startsWith('/api/v1/plan'))).toEqual([]);
+    expect(root.querySelector('[data-derived]')).toBeNull();
   });
 });

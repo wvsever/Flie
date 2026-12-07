@@ -125,13 +125,19 @@ test('records are kept until an administrator chooses each period, which can be 
   ];
   for (const label of labels) await expect(form().getByLabel(label)).toHaveValue('');
   await expect(form()).toContainText(
-    'Apart from expense receipts, nothing is deleted until you choose a period.',
+    'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period.',
   );
   await expect(form()).toContainText('A week that is not approved is never deleted.');
   await expect(form()).toContainText('Open work is never deleted.');
   // Decided expense receipts have a period of their own, seven years, with the reference text.
   const receipts = () => form().getByLabel('Keep decided expense receipts for');
   await expect(receipts()).toHaveValue('7');
+  // ADR 0012 amendment of 7 December 2026: a site coordinator's link, 365 days by default.
+  await expect(
+    form().getByLabel(
+      'Unlink a site’s coordinator from a person in Flie, days after the site is archived',
+    ),
+  ).toHaveValue('365');
   await expect(receipts()).toHaveAccessibleDescription(
     /kept until 31 December 2033.*It is not your invoice archive: keep the paper or the original with your accounts as before\..*set eight years\..*fifteen or twenty-five years/,
   );

@@ -108,6 +108,7 @@ const UNSET = {
   officialSubmissionYears: null,
   mileageYears: null,
   receiptYears: 7,
+  coordinatorLinkDays: 365,
 };
 
 let admin = '';

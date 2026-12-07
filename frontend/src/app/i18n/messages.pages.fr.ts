@@ -1158,6 +1158,10 @@ export const pagesFr: PageMessages = {
   'settings.recordYears': 'Conserver les relevés de temps',
   'settings.recordNotSet': 'Non défini : tout conserver',
   'settings.receiptYears': 'Conserver les notes de frais décidées',
+  'settings.coordinatorLinkDays':
+    'Délier le coordinateur d’un chantier d’une personne dans Flie, jours après l’archivage du chantier',
+  'settings.coordinatorLinkHint':
+    'De 1 à 365 jours ; 365 tant que vous ne le changez pas. Une durée plus longue n’est pas proposée. L’entreprise du coordinateur et les dates restent avec le chantier. Effacer la personne supprime le lien aussitôt.',
   'settings.receiptHint':
     'Compté à partir de l’année de la décision, jusqu’au 31 décembre : avec sept ans, un ticket décidé en 2026 est conservé jusqu’au 31 décembre 2033. Les tickets en attente de décision ne sont jamais supprimés. Les photos ont leur propre durée sous Stockage des photos.',
   'settings.retentionLaw':
@@ -1166,7 +1170,7 @@ export const pagesFr: PageMessages = {
     'Flie conserve une copie de travail d’un ticket. Ce n’est pas votre archive de factures : gardez le papier ou l’original avec votre comptabilité, comme avant. Si votre exercice comptable ne correspond pas à l’année civile, choisissez huit ans. Les tickets relatifs à un tel bâtiment peuvent devoir être conservés quinze ou vingt-cinq ans ; remettez-les à votre comptable avant que Flie ne les supprime.',
   'settings.recordYearsOption': '{years} an(s)',
   'settings.recordUnsetHint':
-    "Hormis les notes de frais, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
+    "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
     "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
   'settings.planYears': 'Conserver les plannings passés',
@@ -2430,6 +2434,17 @@ export const pagesFr: PageMessages = {
   'coordination.person.hint':
     'Seulement si le coordinateur est déjà un travailleur ou un membre dans Flie. Le chef de chantier voit le nom, pour savoir qui contacter. Effacer la personne retire le lien ; l’entreprise reste.',
   'coordination.person.contact': 'Coordinateur à contacter sur le chantier : {name}.',
+  'coordination.derived.title': 'D’après le planning et la chaîne du projet',
+  'coordination.derived.hint':
+    'Calculé dans votre navigateur à partir des services planifiés sur ce chantier du {from} au {to} et des entreprises de la chaîne du projet. Le planning ne contient que votre propre équipe : les travailleurs des autres entreprises ne sont pas comptés. Le conseil ci-dessus continue d’utiliser les chiffres saisis.',
+  'coordination.derived.plan': '{derived} d’après le planning · {typed} saisi',
+  'coordination.derived.chain': '{derived} d’après la chaîne · {typed} saisi',
+  'coordination.derived.differs':
+    'Diffère des chiffres saisis : {facts}. Vérifiez lequel est juste et corrigez le formulaire si besoin.',
+  'coordination.derived.same':
+    'Là où les deux sont connus, le planning et la chaîne correspondent aux chiffres saisis.',
+  'coordination.derived.nothingPlanned':
+    'Rien n’est planifié sur ce chantier pendant cette période : le planning ne donne pas encore de chiffres.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -2749,6 +2764,10 @@ export const pagesFr: PageMessages = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.code.prior-notice-missing':
+    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
+  'ready.code.coordinator-missing':
+    'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   'ready.months.title': 'Mois sur des chantiers à l’étranger',

@@ -1,7 +1,8 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import worker from '../../src/worker/index';
 import { D1RetentionStore } from '../../src/worker/adapters/d1-retention-store';
-import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+import { call, DEMO, json, resetDatabase, signIn, workerEnv } from '../support/api';
 
 // BC23, ADR 0046: prior notice and safety coordination facts per site. Administrators record
 // them; the site's supervisor reads them; workers see nothing. The server keeps the facts and
@@ -391,6 +392,64 @@ describe("the coordinator's link to a person in Flie", () => {
         version: 2,
       },
     ]);
+  });
+
+  it('keeps the link the days the company chose under Record retention (ADR 0012 amendment of 7 December 2026)', async () => {
+    const putPolicy = (cookie: string, body: Record<string, unknown>): Promise<Response> =>
+      call('/api/v1/retention-policy', { method: 'PUT', cookie, body });
+    expect(await json(await call('/api/v1/retention-policy', { cookie: admin }))).toMatchObject({
+      coordinatorLinkDays: 365,
+      version: 0,
+    });
+    expect((await putPolicy(supervisor, { coordinatorLinkDays: 30, version: 0 })).status).toBe(403);
+    expect((await putPolicy(employee, { coordinatorLinkDays: 30, version: 0 })).status).toBe(403);
+    for (const value of [0, 366, 30.5, '30', null, true]) {
+      const refused = await putPolicy(admin, { coordinatorLinkDays: value, version: 0 });
+      expect(refused.status).toBe(422);
+      expect(await json(refused)).toMatchObject({ field: 'coordinatorLinkDays' });
+    }
+    // Archived 40 days ago: kept under the default year, cleared once the company chose 30 days.
+    const archivedAt = new Date(Date.now() - 40 * 86_400_000).toISOString();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE worksites SET updated_at = ? WHERE id = ?').bind(
+        archivedAt,
+        SITE.archived,
+      ),
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', ?, ?)",
+      ).bind(SITE.archived, KIM, archivedAt),
+    ]);
+    const linked = async (): Promise<unknown> =>
+      env.DB.prepare('SELECT coordinator_worker_id FROM site_coordination WHERE worksite_id = ?')
+        .bind(SITE.archived)
+        .first('coordinator_worker_id');
+    const nightly = (): Promise<void> =>
+      worker.scheduled(
+        { cron: '17 3 * * *', scheduledTime: Date.now(), noRetry: () => undefined },
+        workerEnv(),
+      );
+    await nightly();
+    expect(await linked()).toBe(KIM);
+    const saved = await putPolicy(admin, { coordinatorLinkDays: 30, version: 0 });
+    expect(await json(saved)).toMatchObject({
+      coordinatorLinkDays: 30,
+      receiptYears: 7,
+      version: 1,
+    });
+    // Another period saved later keeps the chosen days.
+    expect(await json(await putPolicy(admin, { planYears: 2, version: 1 }))).toMatchObject({
+      coordinatorLinkDays: 30,
+    });
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'retention-policy.update' ORDER BY rowid",
+    ).all<{ metadata: string }>();
+    expect(
+      audit.results.map(
+        (row) => (JSON.parse(row.metadata) as { coordinatorLinkDays: number }).coordinatorLinkDays,
+      ),
+    ).toEqual([30, 30]);
+    await nightly();
+    expect(await linked()).toBeNull();
   });
 
   it('deletes a former worker who is both linked as coordinator and named in a lending note', async () => {

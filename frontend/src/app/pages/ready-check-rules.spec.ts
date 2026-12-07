@@ -590,3 +590,83 @@ describe('readyCheck for sites outside Belgium', () => {
     expect(readyCheck(abroad()).abroadMonths).toBeUndefined();
   });
 });
+
+// BC23, ADR 0046 amendment of 7 December 2026: the site page's advice, as gaps on the day.
+describe('readyCheck and prior notice and coordination', () => {
+  /** The ticket's roof site: a fall risk for 8 days, two contractors, below 500 m². */
+  const roof = {
+    worksiteId: 's1',
+    startsOn: DAY,
+    surface: 'under-500',
+    annexV: false,
+    riskActivities: ['burial-sinking-falling'],
+    workingDays: 8,
+    peakWorkers: 4,
+    manDays: null,
+    contractors: 2,
+    noticeSentOn: null,
+    coordinatorAppointedOn: null,
+  } as const;
+
+  it('reports a prior notice and a coordinator that appear needed and are not recorded', () => {
+    // Started earlier, or with no start recorded: the site is planned, so works are under way.
+    for (const startsOn of ['2026-11-20', null])
+      expect(
+        readyCheck(inputs({ coordination: [{ ...roof, startsOn }] })).items.map((i) => i.code),
+      ).toEqual(['prior-notice-missing', 'coordinator-missing']);
+    const check = readyCheck(inputs({ coordination: [roof] }));
+    expect(check.items).toEqual([
+      {
+        subject: 'site',
+        id: 's1',
+        name: 'Harbour Lane',
+        kind: 'gap',
+        code: 'prior-notice-missing',
+      },
+      {
+        subject: 'site',
+        id: 's1',
+        name: 'Harbour Lane',
+        kind: 'gap',
+        code: 'coordinator-missing',
+        appointer: 'execution-management',
+      },
+    ]);
+    expect(check.readySites).toEqual([]);
+  });
+
+  it('clears each once it is recorded', () => {
+    const check = readyCheck(
+      inputs({
+        coordination: [
+          { ...roof, noticeSentOn: '2026-11-18', coordinatorAppointedOn: '2026-11-30' },
+        ],
+      }),
+    );
+    expect(check.items).toEqual([]);
+    expect(check.readySites).toEqual(['Harbour Lane']);
+  });
+
+  it('gives nothing where the advice is unknown or not indicated, or nothing was recorded', () => {
+    for (const coordination of [
+      [],
+      [{ ...roof, riskActivities: null, contractors: null }],
+      [{ ...roof, riskActivities: [], contractors: 1 }],
+      [{ ...roof, worksiteId: 's2' }],
+      // A recorded start after the day: the site page shows the days still ahead.
+      [{ ...roof, startsOn: '2026-12-05' }],
+    ])
+      expect(readyCheck(inputs({ coordination })).items).toEqual([]);
+  });
+
+  it('says nothing for a site outside Belgium', () => {
+    const check = readyCheck(
+      inputs({
+        worksites: [worksite('s1', 'Breda works', { country: 'NL', region: null })],
+        compliance: compliance([site('s1', 'Breda works', null)]),
+        coordination: [roof],
+      }),
+    );
+    expect(check.items.filter((item) => item.subject === 'site')).toEqual([]);
+  });
+});
