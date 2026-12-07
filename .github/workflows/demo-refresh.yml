@@ -67,7 +67,6 @@ jobs:
             done
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "deploy=$([ -n "$sha" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           upgrade=true
           if [ -n "$sha" ] && headers=$(curl --fail --silent --show-error --max-time 10 -D - -o /dev/null "${PUBLIC_URL%/}/api/v1/health"); then
             if grep -qi "^x-flie-release: $sha" <<< "$headers"; then upgrade=false; fi
@@ -82,8 +81,10 @@ jobs:
               if ! grep -qi '^x-flie-release:' <<< "$headers"; then reload=true; fi
             fi
           fi
-          if [ "$EVENT" = workflow_run ] && [ "$upgrade" = false ]; then
+          if [ -z "$sha" ] || { [ "$EVENT" = workflow_run ] && [ "$upgrade" = false ]; }; then
             echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
           fi
           echo "reload=$reload" >> "$GITHUB_OUTPUT"
           if [ -z "$sha" ]; then echo "No eligible revision; Cloudflare is unchanged."; fi
