@@ -76,7 +76,29 @@ describe('GitHub Actions demo reviewer', () => {
     expect((await exchange(token)).status).toBe(401);
   });
 
+  it('accepts the immutable GitHub subject used for new repositories', async () => {
+    const token = await signed({
+      repository_owner_id: '67890',
+      sub: 'repo:example@67890/flie@12345:environment:demo',
+    });
+    expect((await exchange(token)).status).toBe(204);
+    expect((await exchange(token)).status).toBe(401);
+  });
+
   it.each([
+    {
+      repository_owner_id: '67890',
+      sub: 'repo:example@67890/flie@99999:environment:demo',
+    },
+    {
+      repository_owner_id: '67890',
+      sub: 'repo:example@99999/flie@12345:environment:demo',
+    },
+    {
+      repository_owner_id: '67890',
+      sub: 'repo:example@67890/flie@12345:environment:production',
+    },
+    { sub: 'repo:example@67890/flie@12345:environment:demo' },
     { repository: 'other/flie' },
     { repository_id: '99999' },
     { ref: 'refs/heads/feature' },
