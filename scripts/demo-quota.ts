@@ -52,4 +52,6 @@ try {
   console.warn('::warning::Analytics unavailable; skipping demo refresh, allowing bounded smoke.');
 }
 const output = process.env['GITHUB_OUTPUT'];
-if (output) appendFileSync(output, `refresh=${String(allowRefresh)}\nsmoke=${String(allowSmoke)}\n`);
+if (output) {
+  appendFileSync(output, `refresh=${String(allowRefresh)}\nsmoke=${String(allowSmoke)}\n`);
+}
