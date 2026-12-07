@@ -6,7 +6,6 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 |---|---|
 | [GIPOD user registration timing](lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b.json) | PROPOSED |
 | [GIPOD update after a change in information](lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac.json) | PROPOSED |
-
 | [Default risk transfer on delivery (Civil Code article 5.80)](lk-8279c7d1-cdda-4fbb-875e-55f904d51832.json) | PROPOSED |
 | [Force majeure destruction before delivery](lk-af0d49c6-b8ab-4955-ae9a-81c826d25305.json) | PROPOSED |
 | [Book 7 transition: legal acts and facts after commencement](lk-5c060fc2-3025-4538-8985-d561027aa259.json) | PROPOSED |
