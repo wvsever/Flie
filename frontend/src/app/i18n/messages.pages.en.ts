@@ -187,7 +187,7 @@ export const pagesEn = {
   'officialIds.badPostCode': 'Enter a Belgian post code of 4 digits.',
   'officialIds.badCoordinates': 'Enter a latitude from −90 to 90 and a longitude from −180 to 180.',
   'ciaw.instruction':
-    'Register each planned worker’s daily presence in Checkinatwork, the government’s online service, every working day before work begins.',
+    'Register in Checkinatwork, the government’s online service, the daily presence of each planned worker and of anyone else who enters the site on your instruction, each day before they enter the site.',
   'ciaw.open': 'Open Checkinatwork',
   'ciaw.note':
     'Opens the official service in a new tab, where you sign in with the company’s secured access. Flie sends nothing there, keeps no result and does not register anyone.',
@@ -314,26 +314,29 @@ export const pagesEn = {
   'catchUp.open': 'Open',
   'catchUp.overdue': 'Overdue',
   'catchUp.granted': 'Given on {date}',
+  'catchUp.unsettled': 'Not settled',
   'catchUp.source':
-    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first.',
+    'Labour Act of 16 March 1971, art. 16, and Public Holidays Act of 4 January 1974, art. 11, as read by the project; not checked by a specialist. Flie does not know whether a derogation or a sector agreement sets another rule, and does not count construction catch-up rest under royal decree no. 213. When the contract was suspended, for example by illness, rest for holiday work is due within six weeks after the suspension ends, and before the end of a notice period (Public Holidays Act, art. 11); Flie does not see this, so check an overdue line first. For a part-time worker the rest equals the time actually worked on the holiday (royal decree of 18 April 1974, art. 1bis). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (Public Holidays Act, art. 13 § 3).',
   'timesheets.yearlyLink': 'Yearly hours (construction): Saturday hours and hours above the limits',
   'arrangements.yearlyLink':
     'Yearly hours (construction): the counts of royal decree no. 213 for this year',
   'yearly.back': 'Hours',
   'yearly.title': 'Yearly hours (construction)',
   'yearly.intro':
-    'Advice only, for a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Whether Saturday hours count toward the first 130 hours is not settled by the texts read; Flie counts them. Nothing is paid, refused or filed.',
+    'Advice only, for the blue-collar workers of a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Saturday hours are deducted from the 180 (art. 7 § 2); the text does not count them among the first 130 extra hours, and Flie does not either. Nothing is paid, refused or filed.',
   'yearly.year': 'Year',
   'yearly.loading': 'Reading the recorded time of the year…',
   'yearly.summary':
-    'Workers: {workers} · Above 96 Saturday hours: {saturday} · Above 130 hours: {union} · Above 180 hours: {extra}',
+    'Workers: {workers} · Above 96 Saturday hours: {saturday} · Above 130 extra hours: {union} · Above 180 hours: {extra}',
   'yearly.none': 'No recorded time above the limits or on Saturdays this year.',
   'yearly.saturday': 'Saturday hours: {hours} of 96',
   'yearly.counted': 'Hours above the limits, Saturdays included: {hours} of 180',
   'yearly.aboveSaturday': 'Above the 96 Saturday hours a year.',
   'yearly.aboveExtra': 'Above the 180 hours a year.',
+  'yearly.firstUnion':
+    "The first 130 extra hours need the prior agreement of the majority of the union delegation, or the joint committee's chair informed where there is none (art. 7 § 1).",
   'yearly.aboveUnion':
-    "Above 130 hours: the first 130 hours need the prior agreement of the majority of the union delegation, or the joint committee's chair informed where there is none; beyond 130, § 2, fourth to sixth paragraphs, apply (majority of the delegation, or an accession protocol countersigned by the regional union secretaries).",
+    'Above 130 extra hours: for the hours beyond 130, § 2, fourth to sixth paragraphs, apply (majority of the delegation, or an accession protocol countersigned by the regional union secretaries).',
   'yearly.longDays': 'More than 1:30 above the day limit on: {dates}',
   'yearly.source':
     'Royal decree no. 213 of 26 September 1983, art. 7, as read by the project; not checked by a specialist.',
@@ -356,7 +359,7 @@ export const pagesEn = {
   'workingTime.night': 'Work between 20:00 and 06:00 on {days} (art. 35)',
   'workingTime.open': '{day}: a session is still open, so its time is not counted',
   'workingTime.next.ceiling':
-    'Above this ceiling only for work to deal with an accident that happened or threatens, urgent work on machines or equipment, or work that by its nature cannot be interrupted (art. 27 § 1). Check the entries.',
+    'Above this ceiling only for work to deal with an accident that happened or threatens or urgent work on machines or equipment (art. 26 § 1, 1° and 2°, and § 2), or, for work that by its nature cannot be interrupted, up to 12 hours a day and 50 a week, 56 when no day is above 8 hours (art. 27 §§ 1 and 2). A royal decree may allow more than 50 hours in a sector (§ 3). Check the entries.',
   'workingTime.next.derogation':
     'Check whether a derogation applies, such as a sector agreement or the work rules.',
   'workingTime.next.break': 'A break is due once work goes beyond six hours. Check the entries.',
@@ -365,9 +368,11 @@ export const pagesEn = {
   'workingTime.next.sundayHalf':
     'Sunday work is allowed only in the cases the Act lists; if one applies, at least half a day of catch-up rest is due by {date} (art. 16).',
   'workingTime.next.holiday':
-    'Work on a public holiday is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10); if it was, catch-up rest is due within six weeks, by {date} (art. 11).',
+    'Work on a public holiday is allowed only where Sunday work is (Public Holidays Act, arts. 4 and 10); if it was, catch-up rest is due within six weeks, by {date} (art. 11). The employer tells the official the King designates within eight days after the holiday, and before the rest is given (art. 13 § 3).',
+  'workingTime.next.holidayReplaced':
+    'This holiday fell on a Sunday or a usual day off and is replaced by another day (Public Holidays Act, art. 6); whether the art. 11 rest is owed for this day or for the replacement day is not settled by the texts read.',
   'workingTime.next.night':
-    'Hours between 20:00 and 06:00 are night work (art. 35). They and the timetable must be set through the work-rules procedure (art. 36); a regime with night work needs a collective agreement or that procedure (art. 38). Young workers may not work at night, apart from the exceptions of art. 34bis. In the distribution sector and related sectors named in art. 35 § 5, night work runs from 23:00 to 06:00 (art. 35 § 2).',
+    'Since 1 June 2026: hours between 20:00 and 06:00 are night work (art. 35). They and the timetable must be set through the work-rules procedure (art. 36); a regime with night work needs a collective agreement or that procedure (art. 38). Young workers may not work at night, apart from the exceptions of art. 34bis. In the distribution sector and related sectors named in art. 35 § 5, night work runs from 23:00 to 06:00 (art. 35 § 2).',
   'workingTime.next.open': 'Add the missing stop below, or ask the worker to stop the session.',
   'workingTime.arrangementsLink': 'Working-time arrangements',
   'workingTime.dayNine':
@@ -375,11 +380,11 @@ export const pagesEn = {
   'workingTime.companyWeek': "{hours} this week, above the company's normal week of {normal}",
   'workingTime.saturday': '{day}: {hours} of Saturday work',
   'workingTime.next.overtime':
-    "The worker's voluntary overtime agreement from {date} applies if the extra hours were at the worker's request (art. 25bis): at most 360 hours a year, which Flie does not count.",
+    "The worker's voluntary overtime agreement from {date} applies if the extra hours were at the worker's request (art. 25bis): since 1 April 2026, at most 360 hours a calendar year, which Flie does not count.",
   'workingTime.next.companyWeek':
     "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
   'workingTime.next.saturday':
-    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
+    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work for blue-collar workers in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
   'workingTime.next.saturdayAgreement':
     "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count. It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.back': 'Settings',
@@ -404,9 +409,9 @@ export const pagesEn = {
   'arrangements.hint.nine-hour-day':
     'Days of up to 9 hours, where the week has a half or a whole rest day besides Sunday (Labour Act, art. 20 § 1). Notes start above 9 hours.',
   'arrangements.hint.overtime-agreement':
-    "The worker's written agreement to work voluntary overtime, at most 360 hours a year (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
+    "The worker's written agreement to work voluntary overtime, at most 360 hours a calendar year since 1 April 2026 (Labour Act, art. 25bis). The notes above 8 and 40 hours name it.",
   'arrangements.hint.saturday-agreement':
-    "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, construction). It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
+    "The worker's written, voluntary agreement to work on Saturdays, kept on site, at most 96 hours a year (royal decree no. 213, art. 7 § 2, blue-collar workers in construction). It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.worker': 'Worker',
   'arrangements.workerChoose': 'Choose a worker',
   'arrangements.unknownWorker': 'a former worker',
@@ -650,6 +655,8 @@ export const pagesEn = {
   'compliance.reason.activity-not-covered': 'The declared activity is not covered by this rule.',
   'compliance.reason.below-threshold':
     'The recorded total of the works on the site is below the threshold. Check it is the whole site’s amount, not only your contract.',
+  'compliance.reason.below-declaration-threshold':
+    'The contract value of the works entrusted to your company is below the amount from which they are declared (royal decree of 27 December 2007, art. 31).',
   'compliance.reason.before-cleaning-start': 'Before the start date for cleaning.',
   'compliance.reason.before-ciao-start':
     'Before 1 January 2027: until then the law registers presence each day, not each arrival and departure (royal decree of 16 September 2026, art. 8).',
@@ -662,7 +669,7 @@ export const pagesEn = {
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
-    'The works need a prior notice under the Welfare Act. Flie then treats the exemption below the thresholds as not applying (art. 30bis, § 9); the texts read do not settle this.',
+    'The works need a prior notice under the Welfare Act. The Act removes the exemption only for ‘other works’ than works in immovable property (art. 30bis, § 9, third paragraph); for construction works it does not say. Flie shows the declaration as required to be on the careful side. The prior notice itself stays due (royal decree of 25 January 2001, arts. 45 and 46).',
   'compliance.reason.engaged-subcontractor':
     'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
   'compliance.reason.no-subcontractor':
@@ -670,7 +677,7 @@ export const pagesEn = {
   'compliance.reason.contract-role-unknown':
     'The project does not record whether the company is main contractor or subcontractor.',
   'compliance.reason.contract-role-conflict':
-    'The chain marks the company as the client. A client that builds for its own account, or to sell the property, is treated as a contractor and declares the works (art. 30bis, § 7); otherwise the contractor declares. Correct the chain or ask your adviser.',
+    'The chain marks the company as the client. Whoever carries out works itself for its own account, or does or orders works for its own account in order to sell the property, is treated as the contractor and declares the works (art. 30bis, § 7, fifth paragraph); otherwise the contractor declares. Correct the chain or ask your adviser.',
   'compliance.reason.contract-value-unknown':
     'The project has no contract value excluding VAT recorded.',
   'compliance.reason.subcontractors-unknown':
@@ -700,7 +707,7 @@ export const pagesEn = {
     'No version of this rule has been checked for this day.',
   'compliance.reason.other': 'No explanation is available for this result.',
   'compliance.action.register-ciaw-before-work':
-    'register each worker in Checkinatwork every working day before work begins',
+    'make sure every person who enters the site on your instruction is registered in Checkinatwork each day before entering it',
   'compliance.action.provide-registration-means':
     'make sure each person on the site can register and does so',
   'compliance.action.register-arrival-departure':
@@ -723,6 +730,8 @@ export const pagesEn = {
     'Listed from assignments: someone working here without an assignment is not shown.',
   'personDuties.unknown': 'not known yet: {obligations}',
   'personDuties.noDuty': 'No personal registration under the recorded rules.',
+  'personDuties.ciawOwnDuty':
+    'Until 31 December 2026 each person who comes to a site under CIAW must also register their own presence immediately and daily (Welfare Act, art. 31sexies, § 1), unless the registration is made elsewhere than on the site (§ 3). Flie asks workers for no CIAW step: the company registers them in Checkinatwork before they enter.',
   'personDuties.action.register-arrival-departure':
     'registers every arrival and departure personally (CIaO)',
   'personDuties.action.register-start-end-breaks':
@@ -804,11 +813,11 @@ export const pagesEn = {
     'The work changed after the customer saw it. Ask them to sign again.',
   'signature.refused.already-signed': 'This version of the work is already signed.',
   'signature.refused.other': 'The signature was refused.',
-  'compliance.timing.before-work-each-day': 'Due: each working day, before work begins.',
+  'compliance.timing.before-work-each-day': 'Due: each day, before entering the site.',
   'compliance.timing.in-real-time':
     'Due: when it happens. Flie sends a registration only up to 10 minutes after the tap.',
-  'compliance.timing.fifteen-days-before-works-start':
-    'Due: before the works start (Act of 27 June 1969, art. 30bis, § 7). RSZ’s page asks for at least 15 calendar days before on a construction site; not verified in a saved text.',
+  'compliance.timing.before-works-start':
+    'Due: before the works start (Act of 27 June 1969, art. 30bis, § 7). Where the site needs a prior notice, that notice is due at least 15 calendar days before the works start, or on the first day for urgent works (royal decree of 25 January 2001, arts. 46 and 47).',
   'myDuties.realTime':
     'Register at the moment itself. Flie sends a registration only up to 10 minutes after the tap; a later one is not sent.',
   'copy.show': 'Copy for the customer',
@@ -1036,7 +1045,7 @@ export const pagesEn = {
     'Replacement day for {name} added on {date}. The plan shows it as a day off.',
   'replacement.noticeTitle': 'Notice of replacement days',
   'replacement.deadline':
-    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules. Without work rules, also send a copy to the labour inspectorate (art. 13 § 3).',
+    'Sign, date and post the notice in the workplace by {date}, before 15 December (Act of 4 January 1974, art. 13), and attach a copy to the work rules. Without work rules, also send a copy to the official the King designates (art. 13 § 3); the texts read do not name the service.',
   'replacement.deadlinePassed':
     'The notice was due by {date} (before 15 December, art. 13). You can still print and post it.',
   'replacement.noticeOpen':
@@ -1618,7 +1627,7 @@ export const pagesEn = {
     'The declaration of works reads these facts, with the chain of companies below when it is recorded. Until one is recorded, a rule that needs it stays unknown.',
   'projectScope.value': 'Contract value excluding VAT (€)',
   'projectScope.valueHint':
-    'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount. Do not split one job into several projects.',
+    'The total of every contract you have for the works on this site, excluding VAT; for ongoing work without a fixed end, the yearly amount (RSZ’s guidance). Do not split one job into several projects.',
   'projectScope.priorNoticeHint':
     'Yes for a site of more than 30 working days with more than 20 workers at once, or more than 500 man-days, for high-risk work over more than five working days, for asbestos removal, or for the first use of biological agents of groups 2 to 4. Hyperbaric work and work with ionising radiation are high-risk work (art. 26). Whether other work needs a notice is unknown: ask FOD WASO. Not sure: leave it not recorded.',
   'projectScope.role': 'Your company is',
@@ -1941,8 +1950,7 @@ export const pagesEn = {
     'As you read it in the source. Leave it empty when the source gives no number: Flie then shows the limit as unknown.',
   'zones.error.passes': 'Give a number of day passes from 0 to 366, or leave it empty.',
   'planZones.estimate': 'estimated {euro} from its first registration date ({table})',
-  'planZones.estimate.allRegions':
-    'the Flemish, Brussels and Walloon tables agree',
+  'planZones.estimate.allRegions': 'the Flemish, Brussels and Walloon tables agree',
   'planZones.estimate.flanders': 'Flemish table',
   'planZones.estimate.brussels': 'Brussels table',
   'planZones.estimate.wallonia': 'Walloon table',
@@ -2198,35 +2206,41 @@ export const pagesEn = {
   'safety.exemptionChoice.other-training':
     'Certificate showing the knowledge was gained through another training (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.experience':
-    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+    'At least five years’ experience of work on temporary or mobile construction sites in the last ten (art. 50bis § 2), needs proof',
   'safety.exemptionChoice.established-abroad':
-    'Employer or self-employed established in another EU member state who can show that comparable basic safety training conditions set there are met (art. 50septies), needs proof',
+    'Employer or self-employed established in another EU member state who can show that comparable basic safety training conditions set in another EU member state are met (art. 50septies), needs proof',
   'safety.law.citation':
     'Royal decree of 25 January 2001, arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023',
   'safety.lack.none': '{kind}: not recorded',
   'safety.lack.ended': '{kind}: ended on {date}',
   'safety.lack.future': '{kind}: valid only from {date}',
   'safety.lack.due':
-    '{kind}: training due by {date}, within a month of the first day on a construction site',
+    '{kind}: training due by {date}, within a month of the first day on a construction site known to Flie; if the worker started on construction sites earlier, the month has already passed',
   'safety.lack.dueFirst':
-    '{kind}: site information needed before the first day; training due within one month of the first day on a construction site, before the start if possible',
+    '{kind}: site information needed before the first day; training due within one month of the first day on a construction site known to Flie, before the start if possible',
   'siteSafety.decreeAsks':
-    'The royal decree asks for this on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
+    'The royal decree asks for this for workers carrying out construction work on a temporary or mobile construction site: {kind} ({citation}). AI reading of the saved text, not legal advice. A warning never blocks.',
   'safety.refresher.source':
-    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the agreement takes effect on 1 April 2026 (art. 5) and the decree states no date of its own; AI reading, not legal advice.',
+    'Source: PC 124 collective agreement of 12 May 2022, art. 11/1, added by the agreement of 19 March 2026 and made generally binding by the royal decree of 3 September 2026 (Belgian Gazette of 28 September 2026); for blue-collar workers of PC 124 employers; the agreement takes effect on 1 April 2026 (art. 5), binding from that day (Act of 5 December 1968, art. 32); AI reading, not legal advice.',
   'safety.refresher.past': 'PC 124 refresher due since {date}.',
   'safety.refresher.soon': 'PC 124 refresher due within 30 days, by {date}.',
   'safety.refresher.later': 'PC 124 refresher due by {date}.',
   'safety.refresher.unknown-entry':
     'First PC 124 refresher due: unknown, depends on when the worker entered the sector (by 31 December 2035 at the latest if before 1 April 2026, otherwise ten years after entry).',
   'safety.refresher.not-known': 'PC 124 refresher: not known to apply.',
+  'safety.refresher.not-art6':
+    'PC 124 refresher: unknown, the recorded exemption ground is not one of art. 6 of the PC 124 agreement.',
+  'safety.refresher.assumed':
+    'Assumes the earlier training counts under art. 6 (Constructiv-issued or validated); the agreement does not say how a training before 1 April 2022 is counted.',
+  'safety.refresher.newVca':
+    'A new VCA diploma counts as the refresher (art. 11/1 § 4); record it as a training with its date.',
   'safety.sectorEntry': 'Entered the construction sector on (optional)',
   'safety.pc124': 'PC 124 blue-collar worker',
   'safety.profileHint':
     'Mark a PC 124 blue-collar worker to see when the sector’s refresher is due. Your company’s record; Flie does not check it.',
   'safety.profile': 'PC 124 refresher',
   'safety.exemptionChoice.sector-experience':
-    'Five years in the sector in the last ten (PC 124 agreement, art. 6, as amended on 14 September 2023), needs proof',
+    'At least five years in the sector in the last ten (PC 124 agreement, art. 6, as amended on 14 September 2023), needs proof',
   'safety.exemptionChoice.constructiv':
     'Constructiv attestation or validated training (PC 124 agreement, art. 6), needs proof',
   'safety.exemptionChoice.vca-certificate':
@@ -2234,8 +2248,8 @@ export const pagesEn = {
   'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
   'safety.noFixedDate':
     'no fixed date in the royal decree; repeat regularly unless the employer can show the knowledge stays current through regular or continuing training and information, and practical experience',
-  'safety.lack.infoFirst': '{kind}: exempt, but site information needed before the first day',
-  'safety.lack.info': '{kind}: exempt, but site information needed before the first day ({date})',
+  'safety.lack.infoFirst': '{kind}: site information needed before the first day',
+  'safety.lack.info': '{kind}: site information needed before the first day ({date})',
   'safety.refused.too-many':
     'This worker already has 30 current safety records. Withdraw one first.',
   'safety.refused.label': 'Give the course a name.',

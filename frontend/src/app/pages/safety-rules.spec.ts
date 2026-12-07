@@ -284,7 +284,7 @@ describe('exemptions from basic safety training', () => {
     ]);
   });
 
-  it('still asks for site information before the first day under every exemption ground', () => {
+  it('still asks for site information before the first day, for every worker covered', () => {
     const abroad = record({
       kind: 'basic-safety',
       obtainedOn: '2026-01-01',
@@ -304,9 +304,18 @@ describe('exemptions from basic safety training', () => {
     expect(lacking(['basic-safety'], [experienced], '2026-12-07', '2026-12-07')).toEqual([
       { kind: 'basic-safety', why: 'info', on: '2026-12-07' },
     ]);
-    // A trained worker needs no extra step here.
+    // Art. 50bis § 4 says "in elk geval ... de werknemers": a trained worker needs it too.
     const trained = record({ kind: 'basic-safety', obtainedOn: '2026-01-01' });
-    expect(lacking(['basic-safety'], [trained], '2026-12-07', '2026-12-07')).toEqual([]);
+    expect(lacking(['basic-safety'], [trained], '2026-12-07', '2026-12-07')).toEqual([
+      { kind: 'basic-safety', why: 'info', on: '2026-12-07' },
+    ]);
+    expect(lacking(['basic-safety'], [trained], '2026-12-07', null)).toEqual([
+      { kind: 'basic-safety', why: 'info', on: null },
+    ]);
+    expect(lacking(['basic-safety'], [trained], '2026-12-08', '2026-12-07')).toEqual([]);
+    // Other kinds ask for no site information.
+    const height = record({ kind: 'work-at-height', obtainedOn: '2026-01-01' });
+    expect(lacking(['work-at-height'], [height], '2026-12-07', '2026-12-07')).toEqual([]);
   });
 });
 
@@ -366,30 +375,65 @@ describe('the PC 124 refresher', () => {
     ).toEqual({ state: 'later', on: '2036-04-01' });
   });
 
-  it('reads a training before 1 April 2022 as met through art. 6, so § 3 sets the first date', () => {
+  it('counts § 3 only for an art. 6 ground, unknown for any other exemption ground', () => {
+    for (const ground of ['vca-certificate', 'constructiv', 'sector-experience'] as const)
+      expect(
+        pc124Refresher(
+          [{ ...exempt, exemptionGround: ground }],
+          { ...pc124, sectorEntryOn: '2010-09-01' },
+          '2026-12-08',
+        ),
+      ).toEqual({ state: 'later', on: '2035-12-31' });
+    for (const ground of ['other-training', 'experience', 'established-abroad', null] as const) {
+      const other = { ...exempt, exemptionGround: ground };
+      expect(pc124Refresher([other], pc124, '2026-12-08')).toEqual({ state: 'not-art6' });
+      expect(
+        pc124Refresher([other], { ...pc124, sectorEntryOn: '2010-09-01' }, '2026-12-08'),
+      ).toEqual({ state: 'not-art6' });
+    }
+    // A chapter II training still sets its own date beside such an exemption.
+    const other = { ...exempt, exemptionGround: 'other-training' as const };
+    expect(pc124Refresher([other, trained], pc124, '2026-12-08')).toEqual({
+      state: 'later',
+      on: '2033-03-02',
+    });
+  });
+
+  it('assumes a training before 1 April 2022 counts under art. 6, and says so', () => {
     // Trained in 2014: not overdue now; by 31 December 2035 for an entry before 1 April 2026.
     const old = record({ kind: 'basic-safety', obtainedOn: '2014-05-02' });
-    expect(pc124Refresher([old], pc124, '2026-12-08')).toEqual({ state: 'unknown-entry' });
+    expect(pc124Refresher([old], pc124, '2026-12-08')).toEqual({
+      state: 'unknown-entry',
+      assumed: true,
+    });
     expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2014-04-01' }, '2026-12-08')).toEqual({
       state: 'later',
       on: '2035-12-31',
+      assumed: true,
     });
     expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2026-03-31' }, '2026-12-08')).toEqual({
       state: 'later',
       on: '2035-12-31',
+      assumed: true,
     });
     expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2026-04-01' }, '2026-12-08')).toEqual({
       state: 'later',
       on: '2036-04-01',
+      assumed: true,
     });
     const lastDayBefore = record({ kind: 'basic-safety', obtainedOn: '2022-03-31' });
     expect(
       pc124Refresher([lastDayBefore], { ...pc124, sectorEntryOn: '2010-01-01' }, '2026-12-08'),
-    ).toEqual({ state: 'later', on: '2035-12-31' });
+    ).toEqual({ state: 'later', on: '2035-12-31', assumed: true });
     expect(pc124Refresher([old], { ...pc124, sectorEntryOn: '2010-01-01' }, '2036-01-01')).toEqual({
       state: 'past',
       on: '2035-12-31',
+      assumed: true,
     });
+    // An art. 6 exemption beside it needs no assumption.
+    expect(
+      pc124Refresher([old, exempt], { ...pc124, sectorEntryOn: '2010-01-01' }, '2026-12-08'),
+    ).toEqual({ state: 'later', on: '2035-12-31' });
   });
 
   it('keeps the day when adding years, and 28 February for 29 February', () => {

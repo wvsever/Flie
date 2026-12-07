@@ -362,6 +362,18 @@ describe('CalendarPage', () => {
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
       '2027-08-16',
     );
+    // The binding day for 15 August 2027 comes before the holiday: it is named as the PC 124 day,
+    // not warned about as "not after the holiday" (Fable review, 7 December 2026).
+    [...(section?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((b) => b.getAttribute('aria-label')?.startsWith('Use the PC 124 day: Assumption Day'))
+      ?.click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
+      '2027-08-13',
+    );
+    expect(root.querySelector('#replacement-hint-2027-08-15')?.textContent).toContain(
+      'The day the royal decree sets for PC 124.',
+    );
     expect(root.querySelector('[data-rest-days="decree"]')?.textContent).toContain('2 Nov 2027');
     expect(root.querySelector('[data-rest-days="agreement"]')).toBeNull();
   });

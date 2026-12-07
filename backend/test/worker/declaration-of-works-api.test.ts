@@ -104,7 +104,7 @@ describe('the declaration of works, version 2', () => {
     expect(await json(no)).toMatchObject({ priorNotice: false });
     expect(await declaration()).toMatchObject({
       state: 'not-applicable',
-      reason: 'below-threshold',
+      reason: 'below-declaration-threshold',
     });
 
     await patchProject({ priorNotice: true });
@@ -112,7 +112,7 @@ describe('the declaration of works, version 2', () => {
       state: 'required',
       reason: 'prior-notice-works',
       nextAction: 'declare-works-before-start',
-      timing: 'fifteen-days-before-works-start',
+      timing: 'before-works-start',
     });
 
     await patchProject({ priorNotice: false, contractValueExclVatEur: 30_000 });
@@ -141,7 +141,7 @@ describe('the declaration of works, version 2', () => {
       name: 'Synthetic Builders',
       ownCompany: true,
     });
-    expect(await declaration()).toMatchObject({ reason: 'below-threshold' });
+    expect(await declaration()).toMatchObject({ reason: 'below-declaration-threshold' });
 
     // One direct subcontractor below €5,000: still exempt.
     const direct = await addParty({ role: 'subcontractor', parentId: own, name: 'Roofer (synth)' });

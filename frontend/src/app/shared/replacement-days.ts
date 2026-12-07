@@ -75,6 +75,27 @@ export function replacesHoliday(entry: CalendarEntry, holidayDate: string): bool
 }
 
 /**
+ * The statutory holidays of `years` that another day replaces (Act of 4 January 1974, art. 6,
+ * `public-holidays-act-1974`: "Wanneer een feestdag met een zondag of een gewone inactiviteitsdag
+ * samenvalt, wordt hij door een gewone activiteitsdag vervangen"): those on a Sunday, and those
+ * a replacement entry in `entries` names, which covers a usual day off the administrator handled.
+ * Art. 11 gives catch-up rest for work on "een feestdag" and no text read says whether that is the
+ * original date or the replacement day, so the working-time pages show such work as not settled
+ * (Fable review, 7 December 2026).
+ */
+export function replacedHolidayDates(
+  years: Iterable<number>,
+  entries: readonly CalendarEntry[],
+): Set<string> {
+  const replaced = new Set<string>();
+  for (const year of years)
+    for (const { date } of belgianPublicHolidays(year))
+      if (weekday(date) === SUNDAY || entries.some((entry) => replacesHoliday(entry, date)))
+        replaced.add(date);
+  return replaced;
+}
+
+/**
  * The public holidays of `year` that fall on a Sunday or on one of the company's usual days off,
  * each with the replacement day already added or the default one suggested. A suggestion skips
  * Sundays, usual days off, other public holidays, every day the calendar already marks off and

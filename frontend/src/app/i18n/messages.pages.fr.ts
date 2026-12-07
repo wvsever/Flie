@@ -188,7 +188,7 @@ export const pagesFr: PageMessages = {
   'officialIds.badPostCode': 'Indiquez un code postal belge de 4 chiffres.',
   'officialIds.badCoordinates': 'Indiquez une latitude de −90 à 90 et une longitude de −180 à 180.',
   'ciaw.instruction':
-    'Enregistrez la présence journalière de chaque travailleur planifié dans Checkinatwork, le service en ligne de l’administration, chaque jour de travail avant le début du travail.',
+    'Enregistrez dans Checkinatwork, le service en ligne de l’administration, la présence journalière de chaque travailleur planifié et de toute autre personne qui entre sur le chantier pour votre compte, chaque jour avant d’y entrer.',
   'ciaw.open': 'Ouvrir Checkinatwork',
   'ciaw.note':
     'Ouvre le service officiel dans un nouvel onglet, où vous vous connectez avec l’accès sécurisé de l’entreprise. Flie n’y envoie rien, ne garde aucun résultat et n’enregistre personne.',
@@ -322,8 +322,9 @@ export const pagesFr: PageMessages = {
   'catchUp.open': 'Ouvert',
   'catchUp.overdue': 'En retard',
   'catchUp.granted': 'Accordé le {date}',
+  'catchUp.unsettled': 'Non réglé',
   'catchUp.source':
-    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213. Si le contrat a été suspendu, par exemple pour maladie, le repos pour le travail un jour férié est dû dans les six semaines qui suivent la fin de la suspension, et avant la fin d’un préavis (loi sur les jours fériés, art. 11) ; Flie ne le voit pas, vérifiez donc d’abord une ligne en retard.',
+    'Loi sur le travail du 16 mars 1971, art. 16, et loi sur les jours fériés du 4 janvier 1974, art. 11, telles que le projet les a lues ; non vérifié par un spécialiste. Flie ne sait pas si une dérogation ou un accord sectoriel fixe une autre règle, et ne compte pas le repos compensatoire de la construction de l’arrêté royal n° 213. Si le contrat a été suspendu, par exemple pour maladie, le repos pour le travail un jour férié est dû dans les six semaines qui suivent la fin de la suspension, et avant la fin d’un préavis (loi sur les jours fériés, art. 11) ; Flie ne le voit pas, vérifiez donc d’abord une ligne en retard. Pour un travailleur à temps partiel, le repos est égal à la durée réelle du travail presté le jour férié (arrêté royal du 18 avril 1974, art. 1bis). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (loi sur les jours fériés, art. 13 § 3).',
   'timesheets.yearlyLink':
     'Heures par an (construction) : heures du samedi et heures au-delà des limites',
   'arrangements.yearlyLink':
@@ -331,18 +332,20 @@ export const pagesFr: PageMessages = {
   'yearly.back': 'Heures',
   'yearly.title': 'Heures par an (construction)',
   'yearly.intro':
-    'Conseil uniquement, pour une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Si les heures du samedi comptent dans les 130 premières heures n’est pas réglé par les textes lus ; Flie les compte. Rien n’est payé, refusé ni déclaré.',
+    'Conseil uniquement, pour les ouvriers d’une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Les heures du samedi sont déduites des 180 (art. 7 § 2) ; le texte ne les compte pas parmi les 130 premières heures supplémentaires, et Flie non plus. Rien n’est payé, refusé ni déclaré.',
   'yearly.year': 'Année',
   'yearly.loading': 'Lecture du temps enregistré de l’année…',
   'yearly.summary':
-    'Travailleurs : {workers} · Au-delà de 96 heures du samedi : {saturday} · Au-delà de 130 heures : {union} · Au-delà de 180 heures : {extra}',
+    'Travailleurs : {workers} · Au-delà de 96 heures du samedi : {saturday} · Au-delà de 130 heures supplémentaires : {union} · Au-delà de 180 heures : {extra}',
   'yearly.none': 'Aucun temps enregistré au-delà des limites ou le samedi cette année.',
   'yearly.saturday': 'Heures du samedi : {hours} sur 96',
   'yearly.counted': 'Heures au-delà des limites, samedis compris : {hours} sur 180',
   'yearly.aboveSaturday': 'Au-delà des 96 heures du samedi par an.',
   'yearly.aboveExtra': 'Au-delà des 180 heures par an.',
+  'yearly.firstUnion':
+    'Les 130 premières heures supplémentaires demandent l’accord préalable de la majorité de la délégation syndicale, ou à défaut l’information du président de la commission paritaire (art. 7 § 1).',
   'yearly.aboveUnion':
-    'Au-delà de 130 heures : les 130 premières heures demandent l’accord préalable de la majorité de la délégation syndicale, ou à défaut l’information du président de la commission paritaire ; au-delà de 130, le § 2, alinéas 4 à 6, s’applique (majorité de la délégation, ou protocole d’adhésion contresigné par les secrétaires syndicaux régionaux).',
+    'Au-delà de 130 heures supplémentaires : pour les heures au-delà de 130, le § 2, alinéas 4 à 6, s’applique (majorité de la délégation, ou protocole d’adhésion contresigné par les secrétaires syndicaux régionaux).',
   'yearly.longDays': 'Plus de 1:30 au-delà de la limite du jour le : {dates}',
   'yearly.source':
     'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
@@ -365,7 +368,7 @@ export const pagesFr: PageMessages = {
   'workingTime.night': 'Travail entre 20 et 6 heures le {days} (art. 35)',
   'workingTime.open': '{day} : une session est encore ouverte, son temps n’est donc pas compté',
   'workingTime.next.ceiling':
-    'Au-delà de ce plafond uniquement pour des travaux en cas d’accident survenu ou imminent, des travaux urgents à effectuer aux machines ou au matériel, ou des travaux qui, par leur nature, ne peuvent être interrompus (art. 27 § 1). Vérifiez les enregistrements.',
+    'Au-delà de ce plafond uniquement pour des travaux en cas d’accident survenu ou imminent ou des travaux urgents à effectuer aux machines ou au matériel (art. 26 § 1, 1° et 2°, et § 2), ou, pour des travaux qui, par leur nature, ne peuvent être interrompus, jusqu’à 12 heures par jour et 50 par semaine, 56 lorsqu’aucun jour ne dépasse 8 heures (art. 27 §§ 1 et 2). Un arrêté royal peut permettre plus de 50 heures par semaine dans un secteur (§ 3). Vérifiez les enregistrements.',
   'workingTime.next.derogation':
     'Vérifiez si une dérogation s’applique, comme un accord sectoriel ou le règlement de travail.',
   'workingTime.next.break':
@@ -375,9 +378,11 @@ export const pagesFr: PageMessages = {
   'workingTime.next.sundayHalf':
     'Le travail du dimanche n’est permis que dans les cas que la loi énumère ; si l’un s’applique, au moins une demi-journée de repos compensatoire est due au plus tard le {date} (art. 16).',
   'workingTime.next.holiday':
-    'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11).',
+    'Le travail un jour férié n’est permis que là où le travail du dimanche l’est (loi sur les jours fériés, art. 4 et 10) ; si c’était le cas, un repos compensatoire est dû dans les six semaines, au plus tard le {date} (art. 11). L’employeur avertit le fonctionnaire désigné par le Roi au plus tard huit jours après le jour férié, et avant que le repos soit accordé (art. 13 § 3).',
+  'workingTime.next.holidayReplaced':
+    'Ce jour férié tombait un dimanche ou un jour habituel d’inactivité et est remplacé par un autre jour (loi sur les jours fériés, art. 6) ; si le repos de l’art. 11 est dû pour ce jour ou pour le jour de remplacement n’est pas réglé par les textes lus.',
   'workingTime.next.night':
-    'Les heures entre 20 et 6 heures sont du travail de nuit (art. 35). Elles et l’horaire sont fixés par la procédure du règlement de travail (art. 36) ; un régime avec prestations de nuit demande une CCT ou cette procédure (art. 38). Les jeunes travailleurs ne peuvent pas travailler la nuit, sauf dans les exceptions de l’art. 34bis. Dans le secteur de la distribution et les secteurs apparentés visés à l’art. 35 § 5, le travail de nuit est celui effectué entre 23 et 6 heures (art. 35 § 2).',
+    'Depuis le 1er juin 2026 : les heures entre 20 et 6 heures sont du travail de nuit (art. 35). Elles et l’horaire sont fixés par la procédure du règlement de travail (art. 36) ; un régime avec prestations de nuit demande une CCT ou cette procédure (art. 38). Les jeunes travailleurs ne peuvent pas travailler la nuit, sauf dans les exceptions de l’art. 34bis. Dans le secteur de la distribution et les secteurs apparentés visés à l’art. 35 § 5, le travail de nuit est celui effectué entre 23 et 6 heures (art. 35 § 2).',
   'workingTime.next.open':
     'Ajoutez ci-dessous la fin manquante, ou demandez au travailleur d’arrêter la session.',
   'workingTime.arrangementsLink': 'Régimes de temps de travail',
@@ -387,11 +392,11 @@ export const pagesFr: PageMessages = {
     '{hours} cette semaine, au-delà de la semaine normale de l’entreprise de {normal}',
   'workingTime.saturday': '{day} : {hours} de travail le samedi',
   'workingTime.next.overtime':
-    'L’accord d’heures supplémentaires volontaires du travailleur depuis le {date} s’applique si les heures ont été prestées à sa demande (art. 25bis) : au plus 360 heures par an, que Flie ne compte pas.',
+    'L’accord d’heures supplémentaires volontaires du travailleur depuis le {date} s’applique si les heures ont été prestées à sa demande (art. 25bis) : depuis le 1er avril 2026, au plus 360 heures par année civile, que Flie ne compte pas.',
   'workingTime.next.companyWeek':
     'Dans les 40 heures de la loi. Vérifiez comment le règlement de travail ou l’accord sectoriel compense ces heures ; Flie ne calcule aucune rémunération.',
   'workingTime.next.saturday':
-    'Dans la construction (CP 124), l’arrêté royal n° 213, art. 7 § 2, permet le travail du samedi dans trois cas, sans préjudice d’autres dérogations permises par la loi (loi du 6 avril 1960, art. 5). Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
+    'Dans la construction (CP 124), l’arrêté royal n° 213, art. 7 § 2, permet le travail du samedi des ouvriers dans trois cas, sans préjudice d’autres dérogations permises par la loi (loi du 6 avril 1960, art. 5). Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
   'workingTime.next.saturdayAgreement':
     'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas. Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.back': 'Paramètres',
@@ -417,9 +422,9 @@ export const pagesFr: PageMessages = {
   'arrangements.hint.nine-hour-day':
     'Des journées jusqu’à 9 heures, lorsque la semaine compte un demi-jour ou un jour de repos en plus du dimanche (loi sur le travail, art. 20, § 1). Les remarques commencent au-delà de 9 heures.',
   'arrangements.hint.overtime-agreement':
-    'L’accord écrit du travailleur pour prester des heures supplémentaires volontaires, au plus 360 heures par an (loi sur le travail, art. 25bis). Les remarques au-delà de 8 et 40 heures le mentionnent.',
+    'L’accord écrit du travailleur pour prester des heures supplémentaires volontaires, au plus 360 heures par année civile depuis le 1er avril 2026 (loi sur le travail, art. 25bis). Les remarques au-delà de 8 et 40 heures le mentionnent.',
   'arrangements.hint.saturday-agreement':
-    'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, construction). Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
+    'L’accord écrit et volontaire du travailleur pour travailler le samedi, conservé sur le chantier, au plus 96 heures par an (arrêté royal n° 213, art. 7, § 2, ouvriers de la construction). Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.worker': 'Travailleur',
   'arrangements.workerChoose': 'Choisissez un travailleur',
   'arrangements.unknownWorker': 'un ancien travailleur',
@@ -669,6 +674,8 @@ export const pagesFr: PageMessages = {
     'L’activité déclarée n’est pas couverte par cette règle.',
   'compliance.reason.below-threshold':
     'Le total enregistré des travaux sur le chantier est inférieur au seuil. Vérifiez qu’il s’agit du montant de tout le chantier, pas seulement de votre contrat.',
+  'compliance.reason.below-declaration-threshold':
+    'La valeur des travaux confiés à votre entreprise est inférieure au montant à partir duquel ils sont déclarés (arrêté royal du 27 décembre 2007, art. 31).',
   'compliance.reason.before-cleaning-start': 'Avant la date de début pour le nettoyage.',
   'compliance.reason.before-ciao-start':
     'Avant le 1er janvier 2027 : jusque-là, la loi enregistre la présence par jour, et non chaque arrivée et chaque départ (arrêté royal du 16 septembre 2026, art. 8).',
@@ -681,7 +688,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
-    'Les travaux exigent une notification préalable selon la loi sur le bien-être. Flie n’applique alors pas l’exemption sous les seuils (art. 30bis, § 9) ; les textes lus ne le tranchent pas.',
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être. La loi ne supprime l’exemption que pour les « autres travaux » que les travaux immobiliers (art. 30bis, § 9, alinéa 3) ; pour les travaux de construction, elle ne le dit pas. Flie affiche la déclaration comme obligatoire par prudence. La notification préalable elle-même reste due (arrêté royal du 25 janvier 2001, art. 45 et 46).',
   'compliance.reason.engaged-subcontractor':
     'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
   'compliance.reason.no-subcontractor':
@@ -689,7 +696,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Le projet n’indique pas si l’entreprise est entrepreneur principal ou sous-traitant.',
   'compliance.reason.contract-role-conflict':
-    'La chaîne désigne l’entreprise comme maître d’ouvrage. Un maître d’ouvrage qui construit pour son propre compte, ou pour aliéner le bien, est assimilé à un entrepreneur et déclare les travaux (art. 30bis, § 7) ; sinon, l’entrepreneur déclare. Corrigez la chaîne ou demandez à votre conseiller.',
+    'La chaîne désigne l’entreprise comme maître d’ouvrage. Celui qui exécute lui-même des travaux pour son propre compte, ou qui exécute ou fait exécuter des travaux pour son propre compte afin d’aliéner le bien, est assimilé à l’entrepreneur et déclare les travaux (art. 30bis, § 7, alinéa 5) ; sinon, l’entrepreneur déclare. Corrigez la chaîne ou demandez à votre conseiller.',
   'compliance.reason.contract-value-unknown':
     'Le projet n’a pas de valeur du contrat hors TVA enregistrée.',
   'compliance.reason.subcontractors-unknown':
@@ -719,7 +726,7 @@ export const pagesFr: PageMessages = {
     'Aucune version de cette règle n’a été vérifiée pour ce jour.',
   'compliance.reason.other': 'Aucune explication n’est disponible pour ce résultat.',
   'compliance.action.register-ciaw-before-work':
-    'enregistrez chaque travailleur dans Checkinatwork chaque jour de travail avant le début du travail',
+    'veillez à ce que chaque personne qui entre sur le chantier pour votre compte soit enregistrée dans Checkinatwork chaque jour avant d’y entrer',
   'compliance.action.provide-registration-means':
     'veillez à ce que chaque personne sur le chantier puisse s’enregistrer et le fasse',
   'compliance.action.register-arrival-departure':
@@ -743,6 +750,8 @@ export const pagesFr: PageMessages = {
     'D’après les affectations : une personne qui travaille ici sans affectation n’apparaît pas.',
   'personDuties.unknown': 'pas encore connu : {obligations}',
   'personDuties.noDuty': 'Aucun enregistrement personnel selon les règles enregistrées.',
+  'personDuties.ciawOwnDuty':
+    'Jusqu’au 31 décembre 2026, chaque personne qui se présente sur un chantier soumis à CIAW doit aussi enregistrer elle-même sa présence immédiatement et quotidiennement (loi sur le bien-être, art. 31sexies, § 1), sauf si l’enregistrement se fait ailleurs que sur le chantier (§ 3). Flie ne demande aux travailleurs aucune étape pour CIAW : l’entreprise les enregistre dans Checkinatwork avant qu’ils n’y entrent.',
   'personDuties.action.register-arrival-departure':
     'enregistre elle-même chaque arrivée et chaque départ (CIaO)',
   'personDuties.action.register-start-end-breaks':
@@ -826,11 +835,11 @@ export const pagesFr: PageMessages = {
   'signature.refused.already-signed': 'Cette version du travail est déjà signée.',
   'signature.refused.other': 'La signature a été refusée.',
   'compliance.timing.before-work-each-day':
-    'Échéance : chaque jour de travail, avant le début du travail.',
+    'Échéance : chaque jour, avant d’entrer sur le chantier.',
   'compliance.timing.in-real-time':
     'Échéance : au moment même. Flie n’envoie un enregistrement que jusqu’à 10 minutes après le geste.',
-  'compliance.timing.fifteen-days-before-works-start':
-    'Échéance : avant le début des travaux (loi du 27 juin 1969, art. 30bis, § 7). La page de l’ONSS demande au moins 15 jours calendrier avant sur un chantier ; non vérifié dans un texte conservé.',
+  'compliance.timing.before-works-start':
+    'Échéance : avant le début des travaux (loi du 27 juin 1969, art. 30bis, § 7). Si le chantier exige une notification préalable, elle est due au moins 15 jours calendrier avant le début des travaux, ou le premier jour pour des travaux urgents (arrêté royal du 25 janvier 2001, art. 46 et 47).',
   'myDuties.realTime':
     'Enregistrez au moment même. Flie n’envoie un enregistrement que jusqu’à 10 minutes après le geste ; un enregistrement plus tardif n’est pas envoyé.',
   'copy.show': 'Copie pour le client',
@@ -1065,7 +1074,7 @@ export const pagesFr: PageMessages = {
     'Jour de remplacement de {name} ajouté le {date}. Le planning l’affiche comme jour de congé.',
   'replacement.noticeTitle': 'Avis des jours de remplacement',
   'replacement.deadline':
-    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail. Sans règlement de travail, envoyez aussi une copie à l’inspection (art. 13 § 3).',
+    'Signez, datez et affichez l’avis dans l’entreprise au plus tard le {date}, avant le 15 décembre (loi du 4 janvier 1974, art. 13), et joignez-en une copie au règlement de travail. Sans règlement de travail, envoyez aussi une copie au fonctionnaire désigné par le Roi (art. 13 § 3) ; les textes lus ne nomment pas le service.',
   'replacement.deadlinePassed':
     'L’avis devait être affiché au plus tard le {date} (avant le 15 décembre, art. 13). Vous pouvez encore l’imprimer et l’afficher.',
   'replacement.noticeOpen':
@@ -1665,7 +1674,7 @@ export const pagesFr: PageMessages = {
     'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
   'projectScope.value': 'Valeur du contrat hors TVA (€)',
   'projectScope.valueHint':
-    'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel. Ne divisez pas une même commande en plusieurs projets.',
+    'Le total de tous vos contrats pour les travaux de ce chantier, hors TVA ; pour des travaux continus sans fin fixée, le montant annuel (indication de l’ONSS). Ne divisez pas une même commande en plusieurs projets.',
   'projectScope.priorNoticeHint':
     'Oui pour un chantier de plus de 30 jours ouvrables avec plus de 20 travailleurs en même temps, ou de plus de 500 hommes-jours, pour des travaux à risque accru pendant plus de cinq jours ouvrables, pour un enlèvement d’amiante, ou pour la première utilisation d’agents biologiques des groupes 2 à 4. Les travaux en milieu hyperbare et sous rayonnements ionisants sont des travaux à risque accru (art. 26). On ne sait pas si d’autres travaux demandent une notification : demandez-le au SPF Emploi. En cas de doute : laissez-le non enregistré.',
   'projectScope.role': 'Votre entreprise est',
@@ -1996,8 +2005,7 @@ export const pagesFr: PageMessages = {
     'Tel que vous le lisez dans la source. Laissez vide si la source ne donne pas de nombre : Flie affiche alors la limite comme inconnue.',
   'zones.error.passes': 'Indiquez un nombre de pass journaliers de 0 à 366, ou laissez vide.',
   'planZones.estimate': 'estimé {euro} d’après sa date de première immatriculation ({table})',
-  'planZones.estimate.allRegions':
-    'les tableaux flamand, bruxellois et wallon concordent',
+  'planZones.estimate.allRegions': 'les tableaux flamand, bruxellois et wallon concordent',
   'planZones.estimate.flanders': 'tableau flamand',
   'planZones.estimate.brussels': 'tableau bruxellois',
   'planZones.estimate.wallonia': 'tableau wallon',
@@ -2255,35 +2263,41 @@ export const pagesFr: PageMessages = {
   'safety.exemptionChoice.other-training':
     'Attestation que les connaissances ont été acquises par une autre formation (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.experience':
-    'Cinq ans d’expérience sur chantier au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
+    'Au moins cinq ans d’expérience de travaux sur des chantiers temporaires ou mobiles au cours des dix dernières années (art. 50bis, § 2), preuve nécessaire',
   'safety.exemptionChoice.established-abroad':
-    'Employeur ou indépendant établi dans un autre État membre de l’UE qui peut démontrer que des conditions comparables de formation de base à la sécurité fixées dans cet État sont remplies (art. 50septies), preuve requise',
+    'Employeur ou indépendant établi dans un autre État membre de l’UE qui peut démontrer que des conditions comparables de formation de base à la sécurité fixées dans un autre État membre de l’UE sont remplies (art. 50septies), preuve requise',
   'safety.law.citation':
     'Arrêté royal du 25 janvier 2001, art. 50bis à 50septies, insérés par l’arrêté royal du 7 avril 2023, en vigueur le 15 avril 2023',
   'safety.lack.none': '{kind} : non enregistré',
   'safety.lack.ended': '{kind} : expiré le {date}',
   'safety.lack.future': '{kind} : valable seulement à partir du {date}',
   'safety.lack.due':
-    '{kind} : formation à suivre au plus tard le {date}, dans le mois qui suit le premier jour sur un chantier',
+    '{kind} : formation à suivre au plus tard le {date}, dans le mois qui suit le premier jour sur un chantier connu de Flie ; si le travailleur a commencé plus tôt sur des chantiers, le mois est déjà écoulé',
   'safety.lack.dueFirst':
-    '{kind} : informations sur le chantier nécessaires avant le premier jour ; formation à suivre dans le mois qui suit le premier jour sur un chantier, si possible avant le début',
+    '{kind} : informations sur le chantier nécessaires avant le premier jour ; formation à suivre dans le mois qui suit le premier jour sur un chantier connu de Flie, si possible avant le début',
   'siteSafety.decreeAsks':
-    'L’arrêté royal le demande sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
+    'L’arrêté royal le demande pour les travailleurs qui effectuent des travaux de construction sur un chantier temporaire ou mobile : {kind} ({citation}). Lecture par IA du texte enregistré, pas un avis juridique. Un avertissement ne bloque jamais.',
   'safety.refresher.source':
-    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; la CCT entre en vigueur le 1er avril 2026 (art. 5) et l’arrêté ne mentionne pas lui-même de date d’entrée en vigueur ; lecture par IA, pas un avis juridique.',
+    'Source : CCT de la CP 124 du 12 mai 2022, art. 11/1, inséré par la CCT du 19 mars 2026 et rendue obligatoire par l’arrêté royal du 3 septembre 2026 (Moniteur belge du 28 septembre 2026) ; pour les ouvriers des employeurs de la CP 124 ; la CCT entre en vigueur le 1er avril 2026 (art. 5) et lie à partir de ce jour (loi du 5 décembre 1968, art. 32) ; lecture par IA, pas un avis juridique.',
   'safety.refresher.past': 'Recyclage CP 124 à suivre depuis le {date}.',
   'safety.refresher.soon': 'Recyclage CP 124 à suivre dans les 30 jours, au plus tard le {date}.',
   'safety.refresher.later': 'Recyclage CP 124 à suivre au plus tard le {date}.',
   'safety.refresher.unknown-entry':
     'Premier recyclage CP 124 à suivre : inconnu, dépend de la date d’entrée dans le secteur (au plus tard le 31 décembre 2035 si elle précède le 1er avril 2026, sinon dix ans après l’entrée).',
   'safety.refresher.not-known': 'Recyclage CP 124 : pas connu comme applicable.',
+  'safety.refresher.not-art6':
+    'Recyclage CP 124 : inconnu, le motif de dispense enregistré n’est pas un motif de l’art. 6 de la CCT CP 124.',
+  'safety.refresher.assumed':
+    'Suppose que la formation antérieure relève de l’art. 6 (délivrée ou validée par Constructiv) ; la CCT ne dit pas comment compter une formation antérieure au 1er avril 2022.',
+  'safety.refresher.newVca':
+    'Un nouveau diplôme VCA vaut recyclage (art. 11/1 § 4) ; enregistrez-le comme formation avec sa date.',
   'safety.sectorEntry': 'Entré dans le secteur de la construction le (facultatif)',
   'safety.pc124': 'Ouvrier relevant de la CP 124',
   'safety.profileHint':
     'Indiquez un ouvrier relevant de la CP 124 pour voir quand le recyclage du secteur est à suivre. Une donnée de votre entreprise ; Flie ne la vérifie pas.',
   'safety.profile': 'Recyclage CP 124',
   'safety.exemptionChoice.sector-experience':
-    'Cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6, modifié le 14 septembre 2023), preuve nécessaire',
+    'Au moins cinq ans dans le secteur au cours des dix dernières années (CCT CP 124, art. 6, modifié le 14 septembre 2023), preuve nécessaire',
   'safety.exemptionChoice.constructiv':
     'Attestation de Constructiv ou formation validée (CCT CP 124, art. 6), preuve nécessaire',
   'safety.exemptionChoice.vca-certificate':
@@ -2292,9 +2306,9 @@ export const pagesFr: PageMessages = {
   'safety.noFixedDate':
     'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut démontrer que les connaissances restent à jour par une formation et une information régulières ou continues, et l’expérience pratique',
   'safety.lack.infoFirst':
-    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour',
+    '{kind} : informations sur le chantier nécessaires avant le premier jour',
   'safety.lack.info':
-    '{kind} : dispensé, mais informations sur le chantier nécessaires avant le premier jour ({date})',
+    '{kind} : informations sur le chantier nécessaires avant le premier jour ({date})',
   'safety.refused.too-many':
     'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
   'safety.refused.label': 'Donnez un nom à la formation.',

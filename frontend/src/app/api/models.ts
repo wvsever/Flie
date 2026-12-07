@@ -552,8 +552,7 @@ export interface ComplianceEvaluation {
   readonly timing?: ComplianceTiming;
 }
 
-export type ComplianceTiming =
-  'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
+export type ComplianceTiming = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
 
 export interface ComplianceRule {
   readonly obligation: ObligationId;

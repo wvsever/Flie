@@ -307,10 +307,13 @@ export class CalendarReplacements {
   protected hint(row: HolidayReplacement): string {
     const day = this.chosen(row);
     if (day === '') return this.i18n.t('replacement.noSuggestion');
+    // The royal decree of 7 September 2026 sets some PC 124 days before the holiday (13 August
+    // 2027 for 15 August, `pc124-public-holidays-replacement-2027-2028-gazette`, annex art. 2), so
+    // the binding day is named before the "not after the holiday" warning.
+    if (day === row.pc124) return this.i18n.t('replacement.pc124Chosen');
     if (day <= row.date) return this.i18n.t('replacement.beforeHoliday');
     if (isOffDay(day, this.usualDaysOff(), this.entries()))
       return this.i18n.t('replacement.notWorkingDay');
-    if (day === row.pc124) return this.i18n.t('replacement.pc124Chosen');
     return day === row.suggested
       ? this.i18n.t('replacement.suggested')
       : this.i18n.t('replacement.otherDay');

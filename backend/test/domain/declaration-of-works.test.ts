@@ -80,7 +80,7 @@ describe('version 2 of the declaration of works', () => {
       state: 'required',
       reason: 'threshold-reached',
       nextAction: 'declare-works-before-start',
-      timing: 'fifteen-days-before-works-start',
+      timing: 'before-works-start',
     });
     expect(company({ subcontractors: 'several', contractValueExclVatEur: null })).toMatchObject({
       state: 'required',
@@ -101,7 +101,7 @@ describe('version 2 of the declaration of works', () => {
     });
     expect(company({ priorNotice: false })).toMatchObject({
       state: 'not-applicable',
-      reason: 'below-threshold',
+      reason: 'below-declaration-threshold',
       nextAction: null,
     });
     // Above the threshold the prior notice does not matter.
