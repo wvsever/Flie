@@ -21,11 +21,11 @@ function analytics(requests = 0, rowsRead = 0, rowsWritten = 0, reads = 0, write
   };
 }
 
-test('small usage is allowed', () => {
+await test('small usage is allowed', () => {
   assert.equal(evaluateDemoBudget(analytics(500, 3000, 100, 20, 1)).allowed, true);
 });
 
-test('each threshold blocks optional work, including exact equality', () => {
+await test('each threshold blocks optional work, including exact equality', () => {
   for (const sample of [
     analytics(10000),
     analytics(0, 500000),
@@ -37,7 +37,7 @@ test('each threshold blocks optional work, including exact equality', () => {
   }
 });
 
-test('missing, erroneous and invalid analytics cannot authorize a refresh', () => {
+await test('missing, erroneous and invalid analytics cannot authorize a refresh', () => {
   assert.throws(() => evaluateDemoBudget({}));
   assert.throws(() => evaluateDemoBudget({ ...analytics(), errors: ['unavailable'] }));
   assert.throws(() => evaluateDemoBudget(analytics(-1)));
