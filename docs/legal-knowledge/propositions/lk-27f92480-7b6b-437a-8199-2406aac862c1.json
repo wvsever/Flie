@@ -23,9 +23,19 @@
     "text": "Maintain a stop command until specifically reset; require a suitable reset action which permits but does not itself trigger restart, and prevent actuation without a stop command.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Emergency stop command has been given.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Maintain the stop command until specifically reset; reset may only permit restart.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
