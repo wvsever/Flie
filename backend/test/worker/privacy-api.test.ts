@@ -80,6 +80,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO agency_invoice_lines (id, employer_id, week_start, worker_id, invoice_reference, invoiced_minutes, created_at, updated_at) VALUES (?, '4e1b0c3a-6d2f-4a8b-9c7e-1f2a3b4c5d09', '2026-06-01', ?, 'SYNTH-INV-1', 2400, ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // An invoice line billing Robin's approved week (B3, ADR 0059).
+    env.DB.prepare(
+      "INSERT INTO invoices (id, kind, project_id, bill_to_name, state, created_by, created_at, updated_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c01', 'invoice', '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01', 'Example Client (demo)', 'draft', ?, ?, ?)",
+    ).bind(DEMO.admin, at, at),
+    env.DB.prepare(
+      "INSERT INTO invoice_lines (id, invoice_id, position, kind, description, quantity_thousandths, unit, unit_price_cents, net_cents, tax_label, tax_rate_basis_points, source_kind, source_id, source_key, source_quantity, source_revision, created_at) VALUES (?, '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c01', 1, 'labour', 'Labour (demo)', 7000, 'hour', 4500, 31500, '21%', 2100, 'approved-week', ?, ?, 420, 1, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, `${ROBIN}/2026-06-01`, at),
     // A dossier document (BC4, ADR 0031): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
@@ -195,6 +202,9 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at) VALUES (?, ?, ?, '2026-06-02', '07:00', '15:00', 'Kim only (demo)', ?, ?)",
     ).bind(crypto.randomUUID(), KIM, HARBOUR, DEMO.admin, at),
+    env.DB.prepare(
+      "INSERT INTO invoice_lines (id, invoice_id, position, kind, description, quantity_thousandths, unit, unit_price_cents, net_cents, tax_label, tax_rate_basis_points, source_kind, source_id, source_key, source_quantity, source_revision, created_at) VALUES (?, '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c01', 2, 'labour', 'Kim only (demo)', 1000, 'hour', 4500, 4500, '21%', 2100, 'approved-week', ?, ?, 60, 1, ?)",
+    ).bind(crypto.randomUUID(), KIM, `${KIM}/2026-06-01`, at),
   ]);
 }
 
@@ -227,6 +237,7 @@ describe('personal data export', () => {
         'crewMessagesSent',
         'dossierDocuments',
         'engagements',
+        'invoicedTime',
         'lendingNotes',
         'materials',
         'member',

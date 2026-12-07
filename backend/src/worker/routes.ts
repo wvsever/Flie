@@ -48,6 +48,18 @@ export type RouteId =
   | 'agencyInvoiceLines.create'
   | 'agencyInvoiceLine.update'
   | 'agencyInvoiceLine.decide'
+  | 'invoices.list'
+  | 'invoices.create'
+  | 'invoice.get'
+  | 'invoice.update'
+  | 'invoice.discard'
+  | 'invoice.issue'
+  | 'invoice.lines.add'
+  | 'invoice.line.remove'
+  | 'project.billable'
+  | 'invoiceTaxCodes.create'
+  | 'invoiceTaxCode.update'
+  | 'invoiceSettings.save'
   | 'engagement.posting.set'
   | 'safety.get'
   | 'safetyQualifications.create'
@@ -343,6 +355,17 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
   { path: '/agency-invoice-lines/:id', methods: { PATCH: 'agencyInvoiceLine.update' } },
   { path: '/agency-invoice-lines/:id/decision', methods: { PUT: 'agencyInvoiceLine.decide' } },
+  // Invoices and credit notes to customers (B3, ADR 0059), for administrators only.
+  { path: '/invoices', methods: { GET: 'invoices.list', POST: 'invoices.create' } },
+  { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
+  { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
+  { path: '/invoices/:id/issue', methods: { POST: 'invoice.issue' } },
+  { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
+  { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
+  { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
+  { path: '/invoice-tax-codes', methods: { POST: 'invoiceTaxCodes.create' } },
+  { path: '/invoice-tax-codes/:id', methods: { PATCH: 'invoiceTaxCode.update' } },
+  { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
   { path: '/safety', methods: { GET: 'safety.get' } },
   { path: '/safety-qualifications', methods: { POST: 'safetyQualifications.create' } },
   { path: '/safety-qualifications/:id', methods: { PATCH: 'safetyQualification.update' } },

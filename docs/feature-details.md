@@ -354,6 +354,8 @@ Compare estimated and actual labour, material and machine costs by project, task
 
 **Progress billing and credits**
 
+**Status** — Partly implemented in B3's first slice, locally, 7 December 2026 ([ADR 0059](adr/0059-invoices.md), accepted by the agent): administrators draft invoices per project from approved hours, material bookings, accepted work orders, progress claims on the contract value and typed lines, issue them with a gap-free number given once, correct them with credit notes, and print or export them as CSV. Peppol and delivery (B4), payments, partial credits and quotation links (B1) are not built.
+
 Draft fixed-price, time-and-materials and progress invoices. Link a signed work-order revision, accepted quantities and previously billed amounts. Export a draft for accounting or enable a separately qualified invoicing adapter.
 
 **Delivery tickets** [B3](commercial-and-hosting-options.md#ticket-b3). [Specification](commercial-and-hosting-options.md).

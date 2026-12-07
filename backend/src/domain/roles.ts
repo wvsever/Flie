@@ -16,6 +16,7 @@ export type Permission =
   | 'sites:manage'
   | 'sites:read-supervised'
   | 'workers:manage'
+  | 'invoices:manage'
   | 'assignments:read-own';
 
 const GRANTS: Readonly<Record<Role, readonly Permission[]>> = {
@@ -31,6 +32,8 @@ const GRANTS: Readonly<Record<Role, readonly Permission[]>> = {
     'customers:manage',
     'sites:manage',
     'workers:manage',
+    // Invoices to customers and their rates (B3, ADR 0059).
+    'invoices:manage',
   ],
 };
 

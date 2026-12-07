@@ -796,3 +796,53 @@ export const DIARY_NOTES: Record<
     },
   ],
 };
+
+/**
+ * Invoices to the house's homeowner (B3, ADR 0059): the company's own seller details and tax
+ * codes, typed as an office would, and the wording of its lines. Invented: an example address,
+ * a placeholder VAT number and bank account, and tax codes that are the demo company's entries,
+ * not a statement of Belgian VAT law.
+ */
+export const INVOICE_TEXT: Record<
+  DemoLanguage,
+  {
+    readonly sellerAddress: string;
+    readonly vatNumber: string;
+    readonly bankAccount: string;
+    readonly customerAddress: string;
+    readonly standardRate: string;
+    readonly reducedRate: string;
+    readonly reducedNote: string;
+    readonly progress: readonly [string, string, string];
+    readonly labour: string;
+    readonly skip: string;
+    readonly creditNote: string;
+  }
+> = {
+  nl: {
+    sellerAddress: 'Voorbeeldstraat 1\n9999 Voorbeeldstad (demo)',
+    vatNumber: 'BE0000000000 (demo)',
+    bankAccount: 'BE00 0000 0000 0000 (demo)',
+    customerAddress: 'Klantenlaan 2\n9999 Voorbeeldstad (demo)',
+    standardRate: '21% (demo)',
+    reducedRate: '6% renovatie (demo)',
+    reducedNote: 'Verlaagd tarief voor renovatie: voorwaarden nakijken met de boekhouder (demo).',
+    progress: ['Vorderingsstaat 1', 'Vorderingsstaat 2', 'Vorderingsstaat 3'],
+    labour: 'Regiewerk dakherstelling',
+    skip: 'Container afval, één lediging',
+    creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
+  },
+  fr: {
+    sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
+    vatNumber: 'BE0000000000 (démo)',
+    bankAccount: 'BE00 0000 0000 0000 (démo)',
+    customerAddress: 'Avenue des Clients 2\n9999 Villexemple (démo)',
+    standardRate: '21 % (démo)',
+    reducedRate: '6 % rénovation (démo)',
+    reducedNote: 'Taux réduit pour rénovation : vérifier les conditions avec le comptable (démo).',
+    progress: ['État d’avancement 1', 'État d’avancement 2', 'État d’avancement 3'],
+    labour: 'Travaux en régie, réparation de toiture',
+    skip: 'Conteneur à déchets, une vidange',
+    creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
+  },
+};

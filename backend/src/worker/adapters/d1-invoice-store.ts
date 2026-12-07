@@ -1,0 +1,894 @@
+import type {
+  AddLineOutcome,
+  ApprovedWeekFacts,
+  BillableSources,
+  BillingProject,
+  BookingFacts,
+  Cap,
+  Invoice,
+  InvoiceLine,
+  InvoiceLineView,
+  InvoiceSettings,
+  InvoiceStore,
+  InvoiceSummary,
+  Issue,
+  TaxCode,
+  WorkOrderFacts,
+} from '../../application/invoice-ports';
+import {
+  MAX_LINES,
+  type InvoiceKind,
+  type InvoiceState,
+  type LineKind,
+  type SourceKind,
+} from '../../domain/invoices';
+
+interface InvoiceRow {
+  id: string;
+  kind: InvoiceKind;
+  project_id: string;
+  credits_invoice_id: string | null;
+  bill_to_name: string;
+  bill_to_address: string;
+  bill_to_vat_number: string | null;
+  customer_reference: string | null;
+  note: string | null;
+  payment_term_days: number | null;
+  state: InvoiceState;
+  number: string | null;
+  issued_on: string | null;
+  due_on: string | null;
+  issued_at: string | null;
+  net_cents: number | null;
+  tax_cents: number | null;
+  gross_cents: number | null;
+  seller_name: string | null;
+  seller_address: string | null;
+  seller_vat_number: string | null;
+  seller_bank_account: string | null;
+  version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+interface LineRow {
+  id: string;
+  invoice_id: string;
+  position: number;
+  kind: LineKind;
+  description: string;
+  quantity_thousandths: number;
+  unit: string;
+  unit_price_cents: number;
+  net_cents: number;
+  tax_code_id: string | null;
+  tax_label: string;
+  tax_rate_basis_points: number;
+  tax_note: string | null;
+  source_kind: SourceKind | null;
+  source_id: string | null;
+  source_key: string | null;
+  source_quantity: number | null;
+  source_revision: number | null;
+  credits_line_id: string | null;
+  released_by_line_id: string | null;
+  created_at: string;
+}
+
+const toInvoice = (r: InvoiceRow): Invoice => ({
+  id: r.id,
+  kind: r.kind,
+  projectId: r.project_id,
+  creditsInvoiceId: r.credits_invoice_id,
+  billToName: r.bill_to_name,
+  billToAddress: r.bill_to_address,
+  billToVatNumber: r.bill_to_vat_number,
+  customerReference: r.customer_reference,
+  note: r.note,
+  paymentTermDays: r.payment_term_days,
+  state: r.state,
+  number: r.number,
+  issuedOn: r.issued_on,
+  dueOn: r.due_on,
+  issuedAt: r.issued_at,
+  netCents: r.net_cents,
+  taxCents: r.tax_cents,
+  grossCents: r.gross_cents,
+  sellerName: r.seller_name,
+  sellerAddress: r.seller_address,
+  sellerVatNumber: r.seller_vat_number,
+  sellerBankAccount: r.seller_bank_account,
+  version: r.version,
+  createdAt: r.created_at,
+  updatedAt: r.updated_at,
+});
+
+const toLine = (r: LineRow): InvoiceLine => ({
+  id: r.id,
+  invoiceId: r.invoice_id,
+  position: r.position,
+  kind: r.kind,
+  description: r.description,
+  quantityThousandths: r.quantity_thousandths,
+  unit: r.unit,
+  unitPriceCents: r.unit_price_cents,
+  netCents: r.net_cents,
+  taxCodeId: r.tax_code_id,
+  taxLabel: r.tax_label,
+  taxRateBasisPoints: r.tax_rate_basis_points,
+  taxNote: r.tax_note,
+  sourceKind: r.source_kind,
+  sourceId: r.source_id,
+  sourceKey: r.source_key,
+  sourceQuantity: r.source_quantity,
+  sourceRevision: r.source_revision,
+  creditsLineId: r.credits_line_id,
+  releasedByLineId: r.released_by_line_id,
+  createdAt: r.created_at,
+});
+
+interface TaxRow {
+  id: string;
+  label: string;
+  rate_basis_points: number;
+  invoice_note: string | null;
+  active: number;
+  version: number;
+}
+
+const toTax = (r: TaxRow): TaxCode => ({
+  id: r.id,
+  label: r.label,
+  rateBasisPoints: r.rate_basis_points,
+  invoiceNote: r.invoice_note,
+  active: r.active === 1,
+  version: r.version,
+});
+
+/** The invoice number that bills a source while no issued credit note released it. */
+const BILLED_ON = (kind: string, key: string): string => `(
+  SELECT COALESCE(i.number, 'draft') FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+  WHERE l.source_kind = '${kind}' AND l.source_key = ${key} AND l.released_by_line_id IS NULL
+  LIMIT 1)`;
+
+/** The project a work order's site belongs to. */
+const ORDER_PROJECT = `(SELECT s.project_id FROM worksites s WHERE s.id = o.worksite_id)`;
+
+/**
+ * Invoices and credit notes (B3, ADR 0059). Every change writes an audit event in the same batch
+ * with the kind, state, version and number only: no customer, amount, description or worker.
+ */
+export class D1InvoiceStore implements InvoiceStore {
+  constructor(
+    private readonly db: D1Database,
+    private readonly newId: () => string = () => crypto.randomUUID(),
+  ) {}
+
+  async list(): Promise<InvoiceSummary[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT i.*, p.label AS project_label, c.number AS credits_invoice_number,
+           (SELECT COUNT(*) FROM invoice_lines l WHERE l.invoice_id = i.id) AS line_count
+         FROM invoices i JOIN projects p ON p.id = i.project_id
+           LEFT JOIN invoices c ON c.id = i.credits_invoice_id
+         ORDER BY i.state = 'issued', i.issued_at DESC, i.created_at DESC LIMIT 1000`,
+      )
+      .all<
+        InvoiceRow & {
+          project_label: string;
+          credits_invoice_number: string | null;
+          line_count: number;
+        }
+      >();
+    return rows.results.map((r) => ({
+      ...toInvoice(r),
+      projectLabel: r.project_label,
+      creditsInvoiceNumber: r.credits_invoice_number,
+      lineCount: r.line_count,
+    }));
+  }
+
+  async get(id: string): Promise<Invoice | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM invoices WHERE id = ?')
+      .bind(id)
+      .first<InvoiceRow>();
+    return row === null ? null : toInvoice(row);
+  }
+
+  async lines(invoiceId: string): Promise<InvoiceLineView[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT l.*, c.invoice_id AS credited_invoice_id, ci.number AS credited_number,
+           ci.state AS credited_state
+         FROM invoice_lines l
+           LEFT JOIN invoice_lines c ON c.credits_line_id = l.id
+           LEFT JOIN invoices ci ON ci.id = c.invoice_id
+         WHERE l.invoice_id = ? ORDER BY l.position`,
+      )
+      .bind(invoiceId)
+      .all<
+        LineRow & {
+          credited_invoice_id: string | null;
+          credited_number: string | null;
+          credited_state: InvoiceState | null;
+        }
+      >();
+    return rows.results.map((r) => ({
+      ...toLine(r),
+      creditedBy:
+        r.credited_invoice_id === null
+          ? null
+          : {
+              invoiceId: r.credited_invoice_id,
+              number: r.credited_number,
+              state: r.credited_state ?? 'draft',
+            },
+    }));
+  }
+
+  async getLine(id: string): Promise<InvoiceLine | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM invoice_lines WHERE id = ?')
+      .bind(id)
+      .first<LineRow>();
+    return row === null ? null : toLine(row);
+  }
+
+  async creditNotesOf(
+    invoiceId: string,
+  ): Promise<{ id: string; number: string | null; state: InvoiceState }[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, number, state FROM invoices WHERE credits_invoice_id = ? ORDER BY created_at`,
+      )
+      .bind(invoiceId)
+      .all<{ id: string; number: string | null; state: InvoiceState }>();
+    return rows.results;
+  }
+
+  async previousProgress(
+    projectId: string,
+    invoiceId: string,
+    before: string | null,
+  ): Promise<number> {
+    const row = await this.db
+      .prepare(
+        `SELECT COALESCE(SUM(l.source_quantity), 0) AS claimed
+         FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+         WHERE l.source_kind = 'progress' AND l.source_key = ?1 AND l.released_by_line_id IS NULL
+           AND i.id <> ?2 AND i.state = 'issued' AND (?3 IS NULL OR i.issued_at < ?3)`,
+      )
+      .bind(projectId, invoiceId, before)
+      .first<{ claimed: number }>();
+    return row?.claimed ?? 0;
+  }
+
+  async wasRemoved(
+    action: 'invoice.discarded' | 'invoice.line-removed',
+    id: string,
+  ): Promise<boolean> {
+    const row = await this.db
+      .prepare('SELECT 1 AS found FROM audit_events WHERE action = ? AND resource_id = ? LIMIT 1')
+      .bind(action, id)
+      .first<{ found: number }>();
+    return row !== null;
+  }
+
+  async project(id: string): Promise<BillingProject | null> {
+    const row = await this.db
+      .prepare(
+        'SELECT id, label, contract_value_excl_vat_cents AS value FROM projects WHERE id = ?',
+      )
+      .bind(id)
+      .first<{ id: string; label: string; value: number | null }>();
+    return row === null ? null : { id: row.id, label: row.label, contractValueCents: row.value };
+  }
+
+  async booking(id: string): Promise<BookingFacts | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT m.id, m.item, m.quantity_thousandths, m.unit, ${ORDER_PROJECT} AS project_id,
+           EXISTS (SELECT 1 FROM work_order_materials r WHERE r.reverses_id = m.id) AS reversed
+         FROM work_order_materials m JOIN work_orders o ON o.id = m.work_order_id
+         WHERE m.id = ? AND m.reverses_id IS NULL`,
+      )
+      .bind(id)
+      .first<{
+        id: string;
+        item: string;
+        quantity_thousandths: number;
+        unit: string;
+        project_id: string | null;
+        reversed: number;
+      }>();
+    return row === null
+      ? null
+      : {
+          id: row.id,
+          item: row.item,
+          quantityThousandths: row.quantity_thousandths,
+          unit: row.unit,
+          projectId: row.project_id,
+          reversed: row.reversed === 1,
+        };
+  }
+
+  async workOrder(id: string): Promise<WorkOrderFacts | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT o.id, o.title, o.state, ${ORDER_PROJECT} AS project_id,
+           (SELECT MAX(g.order_version) FROM work_order_signatures g WHERE g.work_order_id = o.id)
+             AS signed_version
+         FROM work_orders o WHERE o.id = ?`,
+      )
+      .bind(id)
+      .first<{
+        id: string;
+        title: string;
+        state: string;
+        project_id: string | null;
+        signed_version: number | null;
+      }>();
+    return row === null
+      ? null
+      : {
+          id: row.id,
+          title: row.title,
+          state: row.state,
+          projectId: row.project_id,
+          signedVersion: row.signed_version,
+        };
+  }
+
+  async approvedWeek(workerId: string, weekStart: string): Promise<ApprovedWeekFacts | null> {
+    const row = await this.db
+      .prepare(
+        `SELECT t.snapshot,
+           (SELECT MAX(a.sequence) FROM timesheet_approvals a
+            WHERE a.worker_id = t.worker_id AND a.week_start = t.week_start) AS sequence
+         FROM timesheets t WHERE t.worker_id = ? AND t.week_start = ? AND t.state = 'approved'`,
+      )
+      .bind(workerId, weekStart)
+      .first<{ snapshot: string | null; sequence: number | null }>();
+    if (row === null) return null;
+    return { approvedMinutes: approvedMinutes(row.snapshot), sequence: row.sequence ?? 1 };
+  }
+
+  async billable(projectId: string): Promise<Omit<BillableSources, 'project'>> {
+    // Time at the project's sites: a start recorded there, linked there later, or added there.
+    const atProject = `(
+      EXISTS (SELECT 1 FROM time_events e JOIN worksites s ON s.id = e.worksite_id
+              WHERE e.worker_id = t.worker_id AND s.project_id = ?1
+                AND e.occurred_at >= t.week_start AND e.occurred_at < date(t.week_start, '+8 days'))
+      OR EXISTS (SELECT 1 FROM time_events e JOIN time_corrections k ON k.event_id = e.id
+                   JOIN worksites s ON s.id = k.worksite_id
+                 WHERE e.worker_id = t.worker_id AND s.project_id = ?1
+                   AND e.occurred_at >= t.week_start AND e.occurred_at < date(t.week_start, '+8 days'))
+      OR EXISTS (SELECT 1 FROM time_adjustments d JOIN worksites s ON s.id = d.worksite_id
+                 WHERE d.worker_id = t.worker_id AND s.project_id = ?1 AND d.kind = 'add'
+                   AND d.occurred_at >= t.week_start AND d.occurred_at < date(t.week_start, '+8 days')))`;
+    const [weeks, materials, orders, progress] = await this.db.batch([
+      this.db
+        .prepare(
+          `SELECT t.worker_id, w.display_name, t.week_start, t.snapshot,
+             (SELECT COALESCE(SUM(l.source_quantity), 0) FROM invoice_lines l
+              WHERE l.source_kind = 'approved-week' AND l.source_key = t.worker_id || '/' || t.week_start
+                AND l.released_by_line_id IS NULL) AS billed
+           FROM timesheets t JOIN workers w ON w.id = t.worker_id
+           WHERE t.state = 'approved' AND ${atProject}
+           ORDER BY t.week_start DESC, w.display_name LIMIT 300`,
+        )
+        .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT m.id, m.work_order_id, o.title, m.item, m.quantity_thousandths, m.unit, m.booked_at,
+             EXISTS (SELECT 1 FROM work_order_materials r WHERE r.reverses_id = m.id) AS reversed,
+             ${BILLED_ON('material-booking', 'm.id')} AS billed_on
+           FROM work_order_materials m JOIN work_orders o ON o.id = m.work_order_id
+           WHERE m.reverses_id IS NULL AND ${ORDER_PROJECT} = ?1
+           ORDER BY m.booked_at DESC LIMIT 500`,
+        )
+        .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT o.id, o.title, o.planned_on, o.state,
+             (SELECT MAX(g.order_version) FROM work_order_signatures g WHERE g.work_order_id = o.id)
+               AS signed_version,
+             ${BILLED_ON('work-order', 'o.id')} AS billed_on
+           FROM work_orders o
+           WHERE o.state = 'accepted' AND ${ORDER_PROJECT} = ?1
+           ORDER BY o.planned_on DESC LIMIT 300`,
+        )
+        .bind(projectId),
+      this.db
+        .prepare(
+          `SELECT COALESCE(SUM(source_quantity), 0) AS claimed FROM invoice_lines
+           WHERE source_kind = 'progress' AND source_key = ?1 AND released_by_line_id IS NULL`,
+        )
+        .bind(projectId),
+    ]);
+    type WeekRow = {
+      worker_id: string;
+      display_name: string;
+      week_start: string;
+      snapshot: string | null;
+      billed: number;
+    };
+    type MaterialRow = {
+      id: string;
+      work_order_id: string;
+      title: string;
+      item: string;
+      quantity_thousandths: number;
+      unit: string;
+      booked_at: string;
+      reversed: number;
+      billed_on: string | null;
+    };
+    type OrderRow = {
+      id: string;
+      title: string;
+      planned_on: string;
+      state: string;
+      signed_version: number | null;
+      billed_on: string | null;
+    };
+    return {
+      weeks: ((weeks?.results ?? []) as WeekRow[]).map((r) => ({
+        workerId: r.worker_id,
+        workerName: r.display_name,
+        weekStart: r.week_start,
+        approvedMinutes: approvedMinutes(r.snapshot),
+        billedMinutes: r.billed,
+      })),
+      materials: ((materials?.results ?? []) as MaterialRow[]).map((r) => ({
+        id: r.id,
+        workOrderId: r.work_order_id,
+        workOrderTitle: r.title,
+        item: r.item,
+        quantityThousandths: r.quantity_thousandths,
+        unit: r.unit,
+        bookedAt: r.booked_at,
+        reversed: r.reversed === 1,
+        billedOn: r.billed_on,
+      })),
+      workOrders: ((orders?.results ?? []) as OrderRow[]).map((r) => ({
+        id: r.id,
+        title: r.title,
+        plannedOn: r.planned_on,
+        state: r.state,
+        signedVersion: r.signed_version,
+        billedOn: r.billed_on,
+      })),
+      progressClaimedCents: ((progress?.results ?? []) as { claimed: number }[])[0]?.claimed ?? 0,
+    };
+  }
+
+  /** An audit event about an invoice, written only when the statement before it changed a row. */
+  private audit(
+    actorId: string,
+    action: string,
+    resourceType: 'invoice' | 'invoice-line' | 'invoice-tax-code' | 'invoice-settings',
+    resourceId: string,
+    now: string,
+    metadata: Readonly<Record<string, string | number | null>>,
+  ): D1PreparedStatement {
+    return this.db
+      .prepare(
+        `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+         SELECT ?, ?, ?, ?, ?, ?, ? WHERE changes() >= 1`,
+      )
+      .bind(this.newId(), actorId, action, resourceType, resourceId, now, JSON.stringify(metadata));
+  }
+
+  async create(actorId: string, invoice: Invoice, now: string): Promise<'created' | 'duplicate'> {
+    try {
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO invoices (id, kind, project_id, credits_invoice_id, bill_to_name, bill_to_address,
+               bill_to_vat_number, customer_reference, note, payment_term_days, state, created_by,
+               version, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, 1, ?, ?)`,
+          )
+          .bind(
+            invoice.id,
+            invoice.kind,
+            invoice.projectId,
+            invoice.creditsInvoiceId,
+            invoice.billToName,
+            invoice.billToAddress,
+            invoice.billToVatNumber,
+            invoice.customerReference,
+            invoice.note,
+            invoice.paymentTermDays,
+            actorId,
+            now,
+            now,
+          ),
+        this.audit(actorId, 'invoice.created', 'invoice', invoice.id, now, {
+          kind: invoice.kind,
+          version: 1,
+        }),
+      ]);
+      return 'created';
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
+      throw error;
+    }
+  }
+
+  async update(
+    actorId: string,
+    invoice: Invoice,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const [updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE invoices SET bill_to_name = ?, bill_to_address = ?, bill_to_vat_number = ?,
+             customer_reference = ?, note = ?, payment_term_days = ?, version = version + 1, updated_at = ?
+           WHERE id = ? AND version = ? AND state = 'draft'`,
+        )
+        .bind(
+          invoice.billToName,
+          invoice.billToAddress,
+          invoice.billToVatNumber,
+          invoice.customerReference,
+          invoice.note,
+          invoice.paymentTermDays,
+          now,
+          invoice.id,
+          expectedVersion,
+        ),
+      this.audit(actorId, 'invoice.changed', 'invoice', invoice.id, now, {
+        kind: invoice.kind,
+        version: expectedVersion + 1,
+      }),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+
+  async discard(
+    actorId: string,
+    id: string,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const draft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft')`;
+    // A draft credit note's lines go too; the lines they named were never released by a draft.
+    const [, deleted] = await this.db.batch([
+      this.db
+        .prepare(`DELETE FROM invoice_lines WHERE invoice_id = ?1 AND ${draft}`)
+        .bind(id, expectedVersion),
+      this.db
+        .prepare(`DELETE FROM invoices WHERE id = ?1 AND version = ?2 AND state = 'draft'`)
+        .bind(id, expectedVersion),
+      this.audit(actorId, 'invoice.discarded', 'invoice', id, now, { version: expectedVersion }),
+    ]);
+    return (deleted?.meta.changes ?? 0) === 1;
+  }
+
+  async addLine(
+    actorId: string,
+    line: InvoiceLine,
+    expectedVersion: number,
+    cap: Cap | null,
+    now: string,
+  ): Promise<AddLineOutcome> {
+    // One statement checks the draft's version and, for a capped source, what is billed already;
+    // SQLite runs a batch as one transaction, so two requests cannot both pass the same cap.
+    const capped =
+      cap === null
+        ? '1'
+        : `(SELECT COALESCE(SUM(source_quantity), 0) FROM invoice_lines
+            WHERE source_kind = ?22 AND source_key = ?23 AND released_by_line_id IS NULL) + ?24 <= ?25`;
+    try {
+      const [inserted] = await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO invoice_lines (id, invoice_id, position, kind, description, quantity_thousandths,
+               unit, unit_price_cents, net_cents, tax_code_id, tax_label, tax_rate_basis_points, tax_note,
+               source_kind, source_id, source_key, source_quantity, source_revision, credits_line_id,
+               created_at)
+             SELECT ?1, ?2, (SELECT COALESCE(MAX(position), 0) + 1 FROM invoice_lines WHERE invoice_id = ?2),
+               ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19
+             WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ?2 AND version = ?20 AND state = 'draft')
+               AND (SELECT COUNT(*) FROM invoice_lines WHERE invoice_id = ?2) < ?21
+               AND ${capped}`,
+          )
+          .bind(
+            line.id,
+            line.invoiceId,
+            line.kind,
+            line.description,
+            line.quantityThousandths,
+            line.unit,
+            line.unitPriceCents,
+            line.netCents,
+            line.taxCodeId,
+            line.taxLabel,
+            line.taxRateBasisPoints,
+            line.taxNote,
+            line.sourceKind,
+            line.sourceId,
+            line.sourceKey,
+            line.sourceQuantity,
+            line.sourceRevision,
+            line.creditsLineId,
+            now,
+            expectedVersion,
+            MAX_LINES,
+            ...(cap === null ? [] : [cap.kind, cap.key, line.sourceQuantity ?? 0, cap.cap]),
+          ),
+        this.db
+          .prepare(
+            `UPDATE invoices SET version = version + 1, updated_at = ?
+             WHERE id = ? AND version = ? AND changes() = 1`,
+          )
+          .bind(now, line.invoiceId, expectedVersion),
+        this.audit(actorId, 'invoice.line-added', 'invoice-line', line.id, now, {
+          invoice: line.invoiceId,
+          kind: line.kind,
+          version: expectedVersion + 1,
+        }),
+      ]);
+      if ((inserted?.meta.changes ?? 0) === 1) return 'added';
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) {
+        if (/invoice_lines\.id\b/.test(error.message) || (await this.getLine(line.id)) !== null)
+          return 'duplicate-id';
+        return 'already-billed';
+      }
+      throw error;
+    }
+    const invoice = await this.get(line.invoiceId);
+    return invoice === null || invoice.version !== expectedVersion || invoice.state !== 'draft'
+      ? 'stale'
+      : 'over-cap';
+  }
+
+  async removeLine(
+    actorId: string,
+    invoiceId: string,
+    lineId: string,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const [deleted] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM invoice_lines WHERE id = ?1 AND invoice_id = ?2
+             AND EXISTS (SELECT 1 FROM invoices WHERE id = ?2 AND version = ?3 AND state = 'draft')`,
+        )
+        .bind(lineId, invoiceId, expectedVersion),
+      this.db
+        .prepare(
+          `UPDATE invoices SET version = version + 1, updated_at = ?
+           WHERE id = ? AND version = ? AND changes() = 1`,
+        )
+        .bind(now, invoiceId, expectedVersion),
+      this.audit(actorId, 'invoice.line-removed', 'invoice-line', lineId, now, {
+        invoice: invoiceId,
+        version: expectedVersion + 1,
+      }),
+    ]);
+    return (deleted?.meta.changes ?? 0) === 1;
+  }
+
+  async issue(
+    actorId: string,
+    issue: Issue,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const series = issue.kind;
+    const prefix = issue.kind === 'credit-note' ? 'C' : '';
+    const isDraft = `EXISTS (SELECT 1 FROM invoices WHERE id = ?3 AND version = ?4 AND state = 'draft')`;
+    const results = await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO invoice_number_series (series, year, last_number) VALUES (?, ?, 0)
+           ON CONFLICT (series, year) DO NOTHING`,
+        )
+        .bind(series, issue.year),
+      // The series moves on only if this very draft, at this version, is still to be issued.
+      this.db
+        .prepare(
+          `UPDATE invoice_number_series SET last_number = last_number + 1
+           WHERE series = ?1 AND year = ?2 AND ${isDraft}`,
+        )
+        .bind(series, issue.year, issue.invoiceId, expectedVersion),
+      this.db
+        .prepare(
+          `UPDATE invoices SET state = 'issued', number_year = ?1,
+             number_sequence = (SELECT last_number FROM invoice_number_series WHERE series = ?2 AND year = ?1),
+             number = ?3 || ?17 || '-' || printf('%04d',
+               (SELECT last_number FROM invoice_number_series WHERE series = ?2 AND year = ?1)),
+             issued_on = ?4, due_on = ?5, issued_by = ?6, issued_at = ?7,
+             net_cents = ?8, tax_cents = ?9, gross_cents = ?10,
+             seller_name = ?11, seller_address = ?12, seller_vat_number = ?13, seller_bank_account = ?14,
+             version = version + 1, updated_at = ?7
+           WHERE id = ?15 AND version = ?16 AND state = 'draft' AND changes() = 1`,
+        )
+        .bind(
+          issue.year,
+          series,
+          prefix,
+          issue.issuedOn,
+          issue.dueOn,
+          actorId,
+          now,
+          issue.netCents,
+          issue.taxCents,
+          issue.grossCents,
+          issue.seller.sellerName,
+          issue.seller.sellerAddress,
+          issue.seller.sellerVatNumber,
+          issue.seller.sellerBankAccount,
+          issue.invoiceId,
+          expectedVersion,
+          // Bound as text: a number would print as "2026.0" when joined to text.
+          String(issue.year),
+        ),
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT ?, ?, 'invoice.issued', 'invoice', id, ?, json_object('kind', kind, 'number', number,
+             'version', version)
+           FROM invoices WHERE id = ? AND changes() = 1`,
+        )
+        .bind(this.newId(), actorId, now, issue.invoiceId),
+      // A credit note, once issued, releases the lines it corrects: their sources may be billed again.
+      this.db
+        .prepare(
+          `UPDATE invoice_lines SET released_by_line_id = (
+             SELECT c.id FROM invoice_lines c WHERE c.credits_line_id = invoice_lines.id AND c.invoice_id = ?1)
+           WHERE released_by_line_id IS NULL AND id IN (
+             SELECT c.credits_line_id FROM invoice_lines c WHERE c.invoice_id = ?1 AND c.credits_line_id IS NOT NULL)
+             AND EXISTS (SELECT 1 FROM invoices WHERE id = ?1 AND state = 'issued' AND version = ?2 + 1
+               AND issued_at = ?3)`,
+        )
+        .bind(issue.invoiceId, expectedVersion, now),
+    ]);
+    return (results[2]?.meta.changes ?? 0) === 1;
+  }
+
+  async taxCodes(): Promise<TaxCode[]> {
+    const rows = await this.db
+      .prepare('SELECT * FROM invoice_tax_codes ORDER BY active DESC, label LIMIT 200')
+      .all<TaxRow>();
+    return rows.results.map(toTax);
+  }
+
+  async taxCode(id: string): Promise<TaxCode | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM invoice_tax_codes WHERE id = ?')
+      .bind(id)
+      .first<TaxRow>();
+    return row === null ? null : toTax(row);
+  }
+
+  async createTaxCode(
+    actorId: string,
+    code: TaxCode,
+    now: string,
+  ): Promise<'created' | 'duplicate'> {
+    try {
+      await this.db.batch([
+        this.db
+          .prepare(
+            `INSERT INTO invoice_tax_codes (id, label, rate_basis_points, invoice_note, active, version, created_at, updated_at)
+             VALUES (?, ?, ?, ?, 1, 1, ?, ?)`,
+          )
+          .bind(code.id, code.label, code.rateBasisPoints, code.invoiceNote, now, now),
+        this.audit(actorId, 'invoice-tax-code.created', 'invoice-tax-code', code.id, now, {
+          version: 1,
+        }),
+      ]);
+      return 'created';
+    } catch (error: unknown) {
+      if (error instanceof Error && /UNIQUE|PRIMARY KEY/i.test(error.message)) return 'duplicate';
+      throw error;
+    }
+  }
+
+  async updateTaxCode(
+    actorId: string,
+    code: TaxCode,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean> {
+    const [updated] = await this.db.batch([
+      this.db
+        .prepare(
+          `UPDATE invoice_tax_codes SET label = ?, rate_basis_points = ?, invoice_note = ?, active = ?,
+             version = version + 1, updated_at = ?
+           WHERE id = ? AND version = ?`,
+        )
+        .bind(
+          code.label,
+          code.rateBasisPoints,
+          code.invoiceNote,
+          code.active ? 1 : 0,
+          now,
+          code.id,
+          expectedVersion,
+        ),
+      this.audit(actorId, 'invoice-tax-code.changed', 'invoice-tax-code', code.id, now, {
+        version: expectedVersion + 1,
+      }),
+    ]);
+    return (updated?.meta.changes ?? 0) === 1;
+  }
+
+  async settings(): Promise<InvoiceSettings | null> {
+    const row = await this.db.prepare('SELECT * FROM invoice_settings WHERE id = 1').first<{
+      seller_name: string;
+      seller_address: string;
+      seller_vat_number: string | null;
+      seller_bank_account: string | null;
+      version: number;
+    }>();
+    return row === null
+      ? null
+      : {
+          sellerName: row.seller_name,
+          sellerAddress: row.seller_address,
+          sellerVatNumber: row.seller_vat_number,
+          sellerBankAccount: row.seller_bank_account,
+          version: row.version,
+        };
+  }
+
+  async saveSettings(
+    actorId: string,
+    settings: InvoiceSettings,
+    expectedVersion: number | null,
+    now: string,
+  ): Promise<boolean> {
+    const write =
+      expectedVersion === null
+        ? this.db
+            .prepare(
+              `INSERT INTO invoice_settings (id, seller_name, seller_address, seller_vat_number, seller_bank_account, version, updated_at)
+               VALUES (1, ?, ?, ?, ?, 1, ?) ON CONFLICT (id) DO NOTHING`,
+            )
+            .bind(
+              settings.sellerName,
+              settings.sellerAddress,
+              settings.sellerVatNumber,
+              settings.sellerBankAccount,
+              now,
+            )
+        : this.db
+            .prepare(
+              `UPDATE invoice_settings SET seller_name = ?, seller_address = ?, seller_vat_number = ?,
+                 seller_bank_account = ?, version = version + 1, updated_at = ?
+               WHERE id = 1 AND version = ?`,
+            )
+            .bind(
+              settings.sellerName,
+              settings.sellerAddress,
+              settings.sellerVatNumber,
+              settings.sellerBankAccount,
+              now,
+              expectedVersion,
+            );
+    const [written] = await this.db.batch([
+      write,
+      this.audit(actorId, 'invoice-settings.changed', 'invoice-settings', '1', now, {
+        version: settings.version,
+      }),
+    ]);
+    return (written?.meta.changes ?? 0) === 1;
+  }
+}
+
+/** Approved minutes from a week's approval snapshot, rounded once as the T3 export does. */
+function approvedMinutes(snapshot: string | null): number {
+  const totalMs = (JSON.parse(snapshot ?? '{}') as { totalMs?: number }).totalMs ?? 0;
+  return Math.round(totalMs / 60_000);
+}

@@ -66,6 +66,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
 | Advice before a payment decision | [docs/adr/0053-advice-before-a-payment.md](adr/0053-advice-before-a-payment.md) |
+| Invoices decision | [docs/adr/0059-invoices.md](adr/0059-invoices.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |

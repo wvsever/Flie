@@ -23,6 +23,8 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
+  // Invoices and credit notes to customers (B3, ADR 0059).
+  { path: 'invoices', loadChildren: () => import('./invoices.routes') },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
   // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
   {
