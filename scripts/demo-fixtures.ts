@@ -764,6 +764,40 @@ export const SNAGS: Record<
   ],
 };
 
+/**
+ * Ground works at the Bruges house (BC27, ADR 0057): a drain trench to the street, the office's
+ * plan request reference, the worker's notes on two cables and pipes, and the organisation the
+ * office told. Invented: the reference has no real KLIP format and the network is fictitious.
+ */
+export const GROUND_WORKS: Record<
+  DemoLanguage,
+  {
+    readonly title: string;
+    readonly description: string;
+    readonly reference: string;
+    readonly waterNote: string;
+    readonly telecomNote: string;
+    readonly toldWhom: string;
+  }
+> = {
+  nl: {
+    title: 'Sleuf voor de afvoer naar de straat',
+    description: 'Met de minigraver, 60 cm diep, van de achtergevel tot de rooilijn.',
+    reference: 'DEMO-KLIP-0001',
+    waterNote: 'Waterleiding 40 cm naast de plaats op het plan. Met de hand vrijgelegd.',
+    telecomNote: 'Oranje mantelbuis op 50 cm diepte, niet op de plannen.',
+    toldWhom: 'Voorbeeld Waternet (demo), storingslijn',
+  },
+  fr: {
+    title: 'Tranchée pour l’évacuation vers la rue',
+    description: 'À la mini-pelle, 60 cm de profondeur, de la façade arrière à l’alignement.',
+    reference: 'DEMO-KLIP-0001',
+    waterNote: 'Conduite d’eau à 40 cm de l’endroit indiqué sur le plan. Dégagée à la main.',
+    telecomNote: 'Gaine orange à 50 cm de profondeur, absente des plans.',
+    toldWhom: 'Réseau d’eau Exemple (démo), ligne de dépannage',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',

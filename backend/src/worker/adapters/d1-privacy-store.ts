@@ -177,6 +177,32 @@ const SECTIONS: readonly {
           FROM snag_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
   },
   {
+    // Unexpected cables or pipes the person recorded on site (BC27, ADR 0057).
+    name: 'groundFindingsRecorded',
+    by: 'user',
+    sql: `SELECT f.id, f.work_order_id AS workOrderId, s.label AS worksite, f.installation, f.situation,
+            f.offset_cm AS offsetCm, f.damaged, f.note, f.recorded_at AS recordedAt
+          FROM ground_findings f JOIN worksites s ON s.id = f.worksite_id
+          WHERE f.recorded_by = ?1 ORDER BY f.recorded_at`,
+  },
+  {
+    // Whom the person, for the office, recorded telling about a finding, and when.
+    name: 'groundFindingReports',
+    by: 'user',
+    sql: `SELECT c.id, c.finding_id AS findingId, c.told_whom AS toldWhom, c.told_at AS toldAt,
+            c.occurred_at AS occurredAt
+          FROM ground_finding_changes c WHERE c.actor_user_id = ?1 AND c.action = 'report' ORDER BY c.occurred_at`,
+  },
+  {
+    // Photos of findings the person took (BC27); they are erased with the person.
+    name: 'groundFindingPhotos',
+    by: 'user',
+    sql: `SELECT id, finding_id AS findingId, content_type AS contentType, size_bytes AS sizeBytes, sha256,
+            state, created_at AS createdAt,
+            '/api/v1/ground-findings/' || finding_id || '/photos/' || id AS download
+          FROM ground_finding_photos WHERE uploader_user_id = ?1 ORDER BY created_at`,
+  },
+  {
     // Materials the person booked or reversed on work orders (E1, ADR 0026).
     name: 'materials',
     by: 'user',
@@ -537,6 +563,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       .prepare(
         `SELECT id, object_key FROM work_order_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM snag_photos WHERE uploader_user_id = ?1
+         UNION ALL SELECT id, object_key FROM ground_finding_photos WHERE uploader_user_id = ?1
          UNION ALL SELECT id, object_key FROM expense_receipts
            WHERE submitted_by = ?1 AND object_key IS NOT NULL
              -- An approved receipt the company's invoice archive keeps stays (ADR 0045).
@@ -563,6 +590,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
         .bind(id, kind);
     const snagPhotos = this.db
       .prepare('DELETE FROM snag_photos WHERE uploader_user_id = ?1')
+      .bind(u);
+    const findingPhotos = this.db
+      .prepare('DELETE FROM ground_finding_photos WHERE uploader_user_id = ?1')
       .bind(u);
     const statements = [
       bump('worker', 'workers', w),
@@ -638,6 +668,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db.prepare('DELETE FROM dossier_documents WHERE worker_id = ?1').bind(w),
       // Photos of snags they took (BC19, ADR 0040); the snags themselves stay, signed by the label.
       snagPhotos,
+      // Photos of ground findings they took (BC27, ADR 0057); the findings stay under the label.
+      findingPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
@@ -691,7 +723,8 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       memberLabel: name(14),
       photosDeleted:
         (results[9]?.meta.changes ?? 0) +
-        (results[statements.indexOf(snagPhotos)]?.meta.changes ?? 0),
+        (results[statements.indexOf(snagPhotos)]?.meta.changes ?? 0) +
+        (results[statements.indexOf(findingPhotos)]?.meta.changes ?? 0),
     };
   }
 }

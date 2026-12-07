@@ -20,6 +20,8 @@ interface Row {
   version: number;
   created_at: string;
   updated_at: string;
+  ground_works: number;
+  ground_findings_open: number;
 }
 
 interface ChangeRow {
@@ -32,7 +34,10 @@ interface ChangeRow {
   occurred_at: string;
 }
 
-const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name
+const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assignee_name,
+  -- Ground works and utility plans (BC27, ADR 0057): the office's mark and open findings.
+  EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1) AS ground_works,
+  (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.told_at IS NULL) AS ground_findings_open
   FROM work_orders o
   JOIN worksites s ON s.id = o.worksite_id
   LEFT JOIN workers w ON w.id = o.assignee_worker_id`;
@@ -51,6 +56,8 @@ const toOrder = (r: Row): WorkOrder => ({
   version: r.version,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
+  groundWorks: r.ground_works === 1,
+  groundFindingsOpen: r.ground_findings_open,
 });
 
 export class D1WorkOrderStore implements WorkOrderStore {

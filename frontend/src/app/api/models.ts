@@ -470,6 +470,10 @@ export interface WorkOrder {
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
+  /** Marked as mechanical ground works by the office (BC27, ADR 0057). */
+  readonly groundWorks?: boolean;
+  /** Findings of unexpected cables or pipes nobody is recorded as told about yet. */
+  readonly groundFindingsOpen?: number;
 }
 
 export interface WorkOrderOutcome {

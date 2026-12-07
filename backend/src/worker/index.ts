@@ -69,6 +69,8 @@ import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
+import * as groundWorks from '../application/ground-works';
+import { D1GroundWorksStore } from './adapters/d1-ground-works-store';
 import * as projectLinks from '../application/project-links';
 import { D1ProjectLinkStore } from './adapters/d1-project-link-store';
 import * as snagLinks from '../application/snag-links';
@@ -249,6 +251,7 @@ interface Context {
     CrewMessageDeps &
     SiteDiaryDeps &
     SnagDeps &
+    groundWorks.GroundWorksDeps &
     PhotoDeps &
     MaterialDeps &
     ChainDeps &
@@ -914,6 +917,66 @@ const SITE_HANDLERS = {
       bytes,
     );
     return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  // Ground works and utility plans (BC27, ADR 0057): records only, no rule.
+  'workOrder.groundWorks.get': siteRead(
+    (c) => groundWorks.readGroundWorksPage(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'workOrder.groundWorks.put': siteMutation((c, b) =>
+    groundWorks.saveGroundWorks(c.sites, c.actor, id(c), b),
+  ),
+  'workOrder.groundFindings.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await groundWorks.recordFinding(c.sites, c.actor, id(c), body);
+      // A replay answers 200 with the stored finding, so a resend from the outbox is safe.
+      return respond(
+        c,
+        result,
+        (value) => value.finding,
+        result.ok && result.value.replayed ? 200 : 201,
+      );
+    }),
+  'groundFinding.report': siteMutation(async (c, b) => {
+    const result = await groundWorks.reportFinding(c.sites, c.actor, id(c), b);
+    return result.ok ? { ok: true, value: result.value.finding } : result;
+  }),
+  'groundFinding.photo.put': async (c) => {
+    if (demoRestricted(c.demo)) return demoDisabled(c);
+    if (c.env.FILES === undefined) return noPhotoStorage(c);
+    const tooLarge = (): Response =>
+      problemResponse(
+        { status: 413, title: 'Content Too Large', extensions: { field: 'body', reason: 'size' } },
+        c.requestId,
+      );
+    if (Number(c.request.headers.get('content-length') ?? '0') > PHOTO_MAX_BYTES) return tooLarge();
+    const bytes = new Uint8Array(await c.request.arrayBuffer());
+    if (bytes.byteLength > PHOTO_MAX_BYTES) return tooLarge();
+    const contentType = (c.request.headers.get('content-type') ?? '').split(';')[0]?.trim() ?? null;
+    const result = await groundWorks.uploadFindingPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+      contentType,
+      bytes,
+    );
+    return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
+  },
+  'groundFinding.photo.get': async (c) => {
+    const result = await groundWorks.readFindingPhoto(
+      c.sites,
+      c.actor,
+      id(c),
+      c.params['photoId'] ?? '',
+    );
+    if (!result.ok) return respond(c, result, () => null);
+    return photoResponse(
+      c,
+      result.value.photo.contentType,
+      result.value.photo.sizeBytes,
+      result.value.object.body,
+    );
   },
   'snag.photo.get': async (c) => {
     const result = await snags.readSnagPhoto(c.sites, c.actor, id(c), c.params['photoId'] ?? '');
@@ -2597,6 +2660,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     crewMessages: new D1CrewMessageStore(env.DB),
     siteDiary: new D1SiteDiaryStore(env.DB),
     snags: new D1SnagStore(env.DB),
+    groundWorks: new D1GroundWorksStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
     expenseReceipts: new D1ExpenseReceiptStore(env.DB),
@@ -2763,9 +2827,17 @@ export default {
     const result = await photos.photoMaintenance(siteDeps(env, deps), now);
     // Snag photos (BC19) follow the same retention, on accepted snags.
     const snagPhotos = await snags.snagPhotoMaintenance(siteDeps(env, deps), now);
+    // Photos of ground findings (BC27) follow the photo retention of their accepted work order.
+    const findingPhotos = await groundWorks.findingPhotoMaintenance(siteDeps(env, deps), now);
     // Counts only: never photo ids, keys or personal data.
     console.log(
-      JSON.stringify({ level: 'info', message: 'photo maintenance', ...result, snagPhotos }),
+      JSON.stringify({
+        level: 'info',
+        message: 'photo maintenance',
+        ...result,
+        snagPhotos,
+        findingPhotos,
+      }),
     );
     // Expense receipts (BC14, ADR 0037): their own period in whole years under Record retention.
     const receipts = await expenseReceipts.receiptMaintenance(siteDeps(env, deps), now);

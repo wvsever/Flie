@@ -2421,6 +2421,218 @@ paths:
         '413': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/ground-works:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getGroundWorks
+      summary: A work order's ground-works record and findings of unexpected cables or pipes (BC27, ADR 0057).
+      description: >-
+        Records only: no rule is applied and nothing is blocked; Flie calls no KLIP or operator service. Administrators,
+        the site's supervisor today and the order's assignee see it; anyone else gets 404. canEdit is true for
+        administrators, who type the record; canReport for administrators and the site's supervisor, who record whom
+        the office told.
+      responses:
+        '200':
+          description: The page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [workOrder, record, findings, canEdit, canReport]
+                properties:
+                  workOrder:
+                    type: object
+                    required: [id, title, worksiteId, worksiteLabel, plannedOn, state]
+                    properties:
+                      id: { type: string, format: uuid }
+                      title: { type: string }
+                      worksiteId: { type: string, format: uuid }
+                      worksiteLabel: { type: string }
+                      plannedOn: { type: string, format: date }
+                      state: { type: string }
+                  record:
+                    oneOf:
+                      - $ref: '#/components/schemas/GroundWorks'
+                      - type: 'null'
+                  findings: { type: array, items: { $ref: '#/components/schemas/GroundFinding' } }
+                  canEdit: { type: boolean }
+                  canReport: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveGroundWorks
+      summary: Save the office's "mechanical ground works" mark, KLIP request reference and days. Administrators only.
+      description: >-
+        version is the record's version the administrator saw, 0 when there is none; an older one is 409 stale-version,
+        and the same values sent again return the record unchanged. Days are local dates no later than today; the plans
+        cannot be received before the request (422 future or before-request). The reference is kept as typed, at most
+        40 characters; its format is not validated. The audit event says which fields are set, never their values.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version, flagged]
+              properties:
+                version: { type: integer, minimum: 0 }
+                flagged: { type: boolean }
+                klipReference: { type: [string, 'null'], maxLength: 40 }
+                requestedOn: { type: [string, 'null'], format: date }
+                plansReceivedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundWorks' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /work-orders/{id}/ground-findings:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: recordGroundFinding
+      summary: Record a cable or pipe the plans did not show, or not where they showed it; sent from the phone's outbox.
+      description: >-
+        Anyone who sees the work order records one (an assignee whose worker record is inactive gets 404). The id is
+        chosen by the browser and is the mutation id: the same finding again answers 200, different content under the
+        same id 409 mutation-reused. The time recorded is when the server received it; no location is kept beyond the
+        order's site. offsetCm applies only to situation elsewhere (422 not-elsewhere). 409 too-many-findings (50 per
+        order).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, installation, situation]
+              properties:
+                id: { type: string, format: uuid }
+                installation:
+                  { type: string, enum: [electricity, gas, water, sewer, telecom, other, unknown] }
+                situation: { type: string, enum: [not-on-plan, elsewhere] }
+                offsetCm: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+                damaged: { type: boolean }
+                note: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '200':
+          description: A replay of the same finding.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /ground-findings/{id}/report:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: reportGroundFinding
+      summary: Record which organisation the office told about a finding, and when. Administrators and the site's supervisor.
+      description: >-
+        toldWhom names an organisation or service, never a person (at most 200 characters); toldAt is an instant no
+        later than a few minutes from now (422 future). A later report corrects an earlier one. A repeated mutationId
+        returns the finding as it is; the id used by someone else or for something else is 409 mutation-reused; an
+        older version is 409 stale-version. The assignee gets 403; anyone who does not see the order 404.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [mutationId, version, toldWhom, toldAt]
+              properties:
+                mutationId: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                toldWhom: { type: string, minLength: 1, maxLength: 200 }
+                toldAt: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Recorded, or a replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GroundFinding' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /ground-findings/{id}/photos/{photoId}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - name: photoId
+        in: path
+        required: true
+        description: Chosen by the client, so a retried upload finds the same photo.
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getGroundFindingPhoto
+      summary: A finding photo's bytes, with the access of its work order.
+      description: Served with Cache-Control private, no-store and nosniff. Anyone who may not see the order gets 404.
+      responses:
+        '200':
+          description: The image.
+          content:
+            image/webp: { schema: { type: string, format: binary } }
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: putGroundFindingPhoto
+      summary: Upload a photo of a finding under the work-order photo rules (ADR 0010).
+      description: >-
+        The body is the image, at most 2 MiB, WebP, JPEG or PNG matching the Content-Type header (422 otherwise; 413
+        when the declared length is too large). A repeat returns 200 with replayed true; the same id with other bytes is
+        409 mutation-reused. Other 409 reasons are too-many-photos (6 per finding) and storage-budget, shared with the
+        other photos. A demo installation answers 403 demo-disabled; one without photo storage 503.
+      requestBody:
+        required: true
+        content:
+          image/webp: { schema: { type: string, format: binary } }
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [photo, replayed]
+                properties:
+                  photo:
+                    type: object
+                    required: [id, findingId, contentType, sizeBytes, createdAt]
+                    properties:
+                      id: { type: string, format: uuid }
+                      findingId: { type: string, format: uuid }
+                      contentType: { type: string }
+                      sizeBytes: { type: integer }
+                      createdAt: { type: string, format: date-time }
+                  replayed: { type: boolean }
+        '200':
+          description: A replay of the same upload.
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/official:
     get:
       operationId: getSiteOfficialStatus
@@ -7072,6 +7284,83 @@ components:
         version: { type: integer, minimum: 1 }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
+        groundWorks:
+          type: boolean
+          description: Marked as mechanical ground works by the office (BC27, ADR 0057).
+        groundFindingsOpen:
+          type: integer
+          minimum: 0
+          description: Findings of unexpected cables or pipes on this order with nobody recorded as told yet.
+    GroundWorks:
+      type: object
+      description: The office's ground-works record of a work order, typed by hand (BC27, ADR 0057). Not checked against KLIP.
+      required:
+        [
+          workOrderId,
+          flagged,
+          klipReference,
+          requestedOn,
+          plansReceivedOn,
+          version,
+          updatedByName,
+          updatedAt,
+        ]
+      properties:
+        workOrderId: { type: string, format: uuid }
+        flagged: { type: boolean }
+        klipReference: { type: [string, 'null'], maxLength: 40 }
+        requestedOn: { type: [string, 'null'], format: date }
+        plansReceivedOn: { type: [string, 'null'], format: date }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string }
+        updatedAt: { type: string, format: date-time }
+    GroundFinding:
+      type: object
+      description: A cable or pipe found on site that the plans did not show, or not where they showed it (BC27, ADR 0057).
+      required:
+        [
+          id,
+          workOrderId,
+          worksiteId,
+          installation,
+          situation,
+          offsetCm,
+          damaged,
+          note,
+          recordedBy,
+          recordedByName,
+          recordedAt,
+          toldWhom,
+          toldAt,
+          toldByName,
+          version,
+          photos,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workOrderId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        installation:
+          { type: string, enum: [electricity, gas, water, sewer, telecom, other, unknown] }
+        situation: { type: string, enum: [not-on-plan, elsewhere] }
+        offsetCm: { type: [integer, 'null'], minimum: 0, maximum: 10000 }
+        damaged: { type: boolean }
+        note: { type: [string, 'null'], maxLength: 1000 }
+        recordedBy: { type: string, format: uuid }
+        recordedByName: { type: string }
+        recordedAt: { type: string, format: date-time }
+        toldWhom: { type: [string, 'null'], maxLength: 200 }
+        toldAt: { type: [string, 'null'], format: date-time }
+        toldByName: { type: [string, 'null'] }
+        version: { type: integer, minimum: 1 }
+        photos:
+          type: array
+          items:
+            type: object
+            required: [id, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              createdAt: { type: string, format: date-time }
     Dashboard:
       type: object
       required: [asOf, workingNow, pendingSites, awaitingApproval, awaitingAcceptance]

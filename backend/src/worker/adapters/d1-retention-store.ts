@@ -154,6 +154,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
   OR EXISTS (SELECT 1 FROM snag_links t WHERE t.worksite_id = s.id)
+  -- Ground findings (BC27) go with their work order, which keeps the site already.
+  OR EXISTS (SELECT 1 FROM ground_findings t WHERE t.worksite_id = s.id)
   -- Expense receipts (BC14) keep their site until the photo retention period removes them.
   OR EXISTS (SELECT 1 FROM expense_receipts t WHERE t.worksite_id = s.id)
   -- An earlier rejection may name another site than its receipt does now (ADR 0037 amendment).
@@ -916,7 +918,11 @@ export class D1RetentionStore implements RetentionStore {
     const rows = await this.db
       .prepare(
         `SELECT w.id,
-           (SELECT json_group_array(p.object_key) FROM work_order_photos p WHERE p.work_order_id = w.id) AS keys,
+           (SELECT json_group_array(k.object_key) FROM (
+              SELECT p.object_key FROM work_order_photos p WHERE p.work_order_id = w.id
+              -- Photos of ground findings (BC27, ADR 0057) go with the order they belong to.
+              UNION ALL SELECT q.object_key FROM ground_finding_photos q
+                JOIN ground_findings f ON f.id = q.finding_id WHERE f.work_order_id = w.id) k) AS keys,
            EXISTS (SELECT 1 FROM work_order_materials m WHERE m.work_order_id = w.id) AS materials
          FROM work_orders w WHERE w.state = 'accepted' AND w.updated_at < ?
            AND NOT EXISTS (SELECT 1 FROM snags n WHERE n.work_order_id = w.id)
@@ -992,12 +998,24 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_materials WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM signature_emails WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_signatures WHERE work_order_id IN (${orders})`),
+      // Ground works and utility plans (BC27, ADR 0057): the office's record and the findings,
+      // with their photos and history; their audit events are the order's, deleted above.
+      bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
+      bind(
+        `DELETE FROM ground_finding_photos WHERE finding_id IN (
+           SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
+      ),
+      bind(
+        `DELETE FROM ground_finding_changes WHERE finding_id IN (
+           SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
+      ),
+      bind(`DELETE FROM ground_findings WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_order_changes WHERE work_order_id IN (${orders})`),
       // An expense receipt (BC14, ADR 0037) keeps its site and amount; only the order goes.
       bind(`UPDATE expense_receipts SET work_order_id = NULL WHERE work_order_id IN (${orders})`),
       bind(`DELETE FROM work_orders WHERE id IN (${orders})`),
     ]);
-    const [auditEvents, , photos, materials, , signatures, history, , workOrders] =
+    const [auditEvents, , photos, materials, , signatures, , , , , history, , workOrders] =
       results.map(changes);
     return {
       workOrders: workOrders ?? 0,

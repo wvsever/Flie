@@ -158,7 +158,9 @@ export class D1PhotoStore implements PhotoStore {
         `SELECT COALESCE(SUM(size_bytes), 0)
            + (SELECT COALESCE(SUM(size_bytes), 0) FROM expense_receipts) AS bytes,
            COUNT(*) AS n FROM (
-             SELECT size_bytes FROM work_order_photos UNION ALL SELECT size_bytes FROM snag_photos)`,
+             SELECT size_bytes FROM work_order_photos UNION ALL SELECT size_bytes FROM snag_photos
+             -- Photos of ground findings (BC27, ADR 0057).
+             UNION ALL SELECT size_bytes FROM ground_finding_photos)`,
       )
       .all<{ bytes: number; n: number }>();
     return { bytes: rows.results[0]?.bytes ?? 0, count: rows.results[0]?.n ?? 0 };

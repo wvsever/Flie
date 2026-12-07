@@ -165,6 +165,24 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // A water pipe Robin found where the plans did not show it (BC27, ADR 0057), with a photo,
+    // and whom Robin's account recorded telling, as if Robin had been the site's supervisor.
+    env.DB.prepare(
+      "INSERT INTO ground_findings (id, work_order_id, worksite_id, installation, situation, offset_cm, damaged, note, recorded_by, recorded_at, told_whom, told_at, version, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000f001', ?, ?, 'water', 'elsewhere', 40, 0, NULL, ?, ?, 'Example Water Network (demo)', ?, 2, ?)",
+    ).bind(order, HARBOUR, DEMO.employee, at, at, at),
+    env.DB.prepare(
+      "INSERT INTO ground_finding_changes (id, finding_id, action, actor_user_id, told_whom, told_at, version_after, occurred_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000f001', 'report', ?, 'Example Water Network (demo)', ?, 2, ?)",
+    ).bind(crypto.randomUUID(), DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO ground_finding_photos (id, finding_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000f001', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'b'.repeat(64),
+      at,
+      at,
+    ),
     // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
     // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
@@ -243,6 +261,9 @@ describe('personal data export', () => {
         'snagChanges',
         'snagPhotos',
         'snagsRecorded',
+        'groundFindingsRecorded',
+        'groundFindingReports',
+        'groundFindingPhotos',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',

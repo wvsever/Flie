@@ -196,6 +196,13 @@ export type RouteId =
   | 'snag.act'
   | 'snag.photo.get'
   | 'snag.photo.put'
+  // Ground works and utility plans (BC27, ADR 0057): records only, no rule.
+  | 'workOrder.groundWorks.get'
+  | 'workOrder.groundWorks.put'
+  | 'workOrder.groundFindings.create'
+  | 'groundFinding.report'
+  | 'groundFinding.photo.get'
+  | 'groundFinding.photo.put'
   | 'worksite.snagLinks.list'
   | 'worksite.snagLinks.create'
   | 'snagLink.revoke'
@@ -399,6 +406,20 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
+  },
+  // Ground works and utility plans (BC27, ADR 0057).
+  {
+    path: '/work-orders/:id/ground-works',
+    methods: { GET: 'workOrder.groundWorks.get', PUT: 'workOrder.groundWorks.put' },
+  },
+  {
+    path: '/work-orders/:id/ground-findings',
+    methods: { POST: 'workOrder.groundFindings.create' },
+  },
+  { path: '/ground-findings/:id/report', methods: { POST: 'groundFinding.report' } },
+  {
+    path: '/ground-findings/:id/photos/:photoId',
+    methods: { GET: 'groundFinding.photo.get', PUT: 'groundFinding.photo.put' },
   },
   {
     path: '/worksites/:id/snag-links',
