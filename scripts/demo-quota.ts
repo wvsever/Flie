@@ -1,9 +1,8 @@
 /** Account-wide UTC-day analytics guard for optional demo work. No Cloudflare writes. */
 import { appendFileSync } from 'node:fs';
-
 import { evaluateDemoBudget, type Analytics } from './demo-quota-policy.ts';
 
-const query = `query DemoBudget($account: string!, $day: Date!, $start: string!, $end: string!) {
+const query = `query DemoBudget($account: string!, $day: Date!, $start: Time!, $end: Time!) {
   viewer {
     accounts(filter: { accountTag: $account }) {
       workersInvocationsAdaptive(limit: 10000, filter: { datetime_geq: $start, datetime_leq: $end }) {
@@ -44,13 +43,13 @@ let allowSmoke = true;
 try {
   allowRefresh = await measure();
   allowSmoke = allowRefresh;
-  if (!allowRefresh) console.warn('::warning::Demo budget threshold reached; skipping optional work.');
+  if (!allowRefresh) {
+    console.warn('::warning::Demo budget threshold reached; skipping optional work.');
+  }
 } catch {
   // Analytics can lag or require a separate read-only token. Never reset data blind.
   // The essential smoke test is small and bounded; health/deployment remain independent.
-  console.warn(
-    '::warning::Cloudflare analytics unavailable; skipping data refresh, allowing bounded smoke only.',
-  );
+  console.warn('::warning::Analytics unavailable; skipping demo refresh, allowing bounded smoke.');
 }
 const output = process.env['GITHUB_OUTPUT'];
 if (output) appendFileSync(output, `refresh=${String(allowRefresh)}\nsmoke=${String(allowSmoke)}\n`);

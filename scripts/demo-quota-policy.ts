@@ -20,8 +20,9 @@ function total(rows: MetricRow[], key: keyof MetricRow['sum']): number {
   if (!Array.isArray(rows) || rows.length >= 10000) throw new Error('Incomplete analytics');
   return rows.reduce((sum, row) => {
     const value = row.sum[key];
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0)
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
       throw new Error('Invalid analytics');
+    }
     return sum + value;
   }, 0);
 }
@@ -34,13 +35,15 @@ export function evaluateDemoBudget(result: Analytics): {
   if (!rows || result.errors?.length) throw new Error('Analytics unavailable');
   const kv = rows.kvOperationsAdaptiveGroups;
   if (!Array.isArray(kv) || kv.length >= 10000) throw new Error('Incomplete KV analytics');
+  const reads = kv.filter((row) => row.dimensions?.actionType === 'read');
+  const writes = kv.filter((row) => row.dimensions?.actionType !== 'read');
   const usage = {
     requests: total(rows.workersInvocationsAdaptive, 'requests'),
     rowsRead: total(rows.d1AnalyticsAdaptiveGroups, 'rowsRead'),
     rowsWritten: total(rows.d1AnalyticsAdaptiveGroups, 'rowsWritten'),
-    kvReads: total(kv.filter((row) => row.dimensions?.actionType === 'read'), 'requests'),
+    kvReads: total(reads, 'requests'),
     // Conservatively count all non-read operations towards the write threshold.
-    kvWrites: total(kv.filter((row) => row.dimensions?.actionType !== 'read'), 'requests'),
+    kvWrites: total(writes, 'requests'),
   };
   const allowed =
     usage.requests < 10000 &&
