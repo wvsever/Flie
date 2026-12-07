@@ -8,6 +8,8 @@ The owner checklist stays the record of each item; this page only gathers what t
 
 Later on 6 December 2026 the [fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved) read 74 more saved texts. The lines they settle are ticked below with a dated note, and the texts that reading asks for are added (items 160 to 170). The list was then checked against the open checklist items and the fifth reading's *Still unknown* list, and six more were added (items 171 to 176).
 
+A line that names a source id is also recorded without a copy in the download script, with a [status](legal-sources.md#authority-and-status) and a day before which it is not searched again; `node scripts/legal-sources.ts list` shows which are due. When such a text is saved, change its status as well as ticking the line.
+
 ## From Justel, in a browser
 
 - [ ] The implementing decree Justel lists under the royal decree of 16 December 1981 on bad-weather wages. Unblocks [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](open-questions-details.md#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c), BC6 (item 142).
@@ -25,6 +27,7 @@ Later on 6 December 2026 the [fifth reading](legal-analysis-2026-12-06.md#fifth-
 - [ ] The Social Criminal Code articles with the sanctions for a missing Limosa declaration and a missing client report (Programme Act of 27 December 2006, arts. 141 and 155). ADR 0032, BC11 (item 172).
 - [ ] The royal decree that sets the unemployment wage ceiling, which caps "normal wage" after the first seven days under the royal decree of 3 May 1999, and its current amount (the RVA site gives it, *not law*). BC6, BC42 (item 173).
 - [ ] The legal basis of price revision in public works (*from memory*: royal decree of 14 January 2013, art. 38/7); the saved FPS Economy guide names none. BC10 (item 174).
+- [ ] The text that starts the RSVZ withholding (art. 15/1 of royal decree no. 38) on 30 October 2026 and brings it in by the size of the debt; only RSVZ's page states the date and the phases, and no saved text sets them, so it may not exist. Recorded as `rsvz-withholding-start-2026-10-30`, EXISTENCE_UNCONFIRMED, not searched again before 6 January 2027. [REG-d2071c64-671b-403c-ba2f-cf46b0781181](regulations-details.md#reg-d2071c64-671b-403c-ba2f-cf46b0781181), [Q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2](open-questions-details.md#q-2ffb14ef-fc73-495c-8462-aa9e766ff9c2).
 - Optional: a fresh copy of royal decree no. 213 of 26 September 1983 (the saved one stops at 10 January 2022). BC12, BC22 (item 81).
 
 ## Waiting for publication
@@ -39,7 +42,7 @@ Check the Belgian Gazette, Justel or the region's site now and then; until publi
 - [ ] The Flemish special technical provisions on opening a gas meter (art. 72 of the Flemish government decree of 29 May 2026). Under art. 75 the Flemish ministers for energy and for environment set them, so they are a ministerial text, not an operator document; the Gazette or Codex Vlaanderen. No saved text shows them adopted. BC40 (item 117).
 - [ ] Consolidated copies of Civil Code Books 5 and 8 with the changes of the Act of 22 July 2026 (arts. 5.11, 5.74, 5.80, 5.89, 5.160, 8.11 and 8.35), which take effect on 1 September 2027; Justel. The saved copies stop in 2024. REG-50f8ba6a, BC43 (item 160).
 - [ ] The Brussels Code of Air, Climate and Energy Management, consolidated after Constitutional Court ruling 174/2025, and the government decree of 25 January 2018 consolidated with the change of 17 September 2026. ADR 0035 (item 85).
-- [ ] The Walloon government decree and ministerial decree for the renovation premiums planned from 1 October 2026 (Wallex or the Gazette). BC17 (items 114, 128). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* the saved ministerial decree of 10 November 2026 is a two-article correction, not this regime.
+- [ ] The Walloon government decree and ministerial decree for the renovation premiums planned from 1 October 2026 (Wallex or the Gazette). BC17 (items 114, 128). Recorded as `walloon-housing-premiums-regime-2026-10-01`, PENDING_PUBLICATION, recheck due since 6 December 2026. *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* the saved ministerial decree of 10 November 2026 is a two-article correction, not this regime.
 - [ ] Any replacement of Brussels renovation-premium annex I after 20 January 2023, and the annex with the Z supplementary premiums. BC17 (item 114).
 - [ ] The Flemish ministerial decree on works signalling and the C3 disc (arts. 5 and 52 of the Flemish traffic regulation of 19 July 2024), from Codex Vlaanderen. BC16 (item 130). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* the Justel copy of the regulation, to 10 July 2026, shows none.
 - [ ] The Council of State's outcome on the appeal against the Flemish low-emission amendment of 28 November 2025 (G/A 247.278). ADR 0035 (item 87).
@@ -51,7 +54,7 @@ Check the Belgian Gazette, Justel or the region's site now and then; until publi
 - [ ] RSZ's Checkinatwork page on who registers presence, which Flie cites for agency workers. ADR 0038.
 - [ ] The base PC 124 working-time agreements of 22 December 2005 (78810/CO/124) and 27 November 2008 (91407/CO/124), from the FOD WASO agreement search. BC5, BC22 (item 82). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* the saved agreements of 12 June 2014 and 26 June 2023 amend both, and the 2014 one sets the overtime recovery year, so the base texts are needed to read them whole.
 - [ ] Baremas A and B as deposited with FOD WASO under art. 4 of the 2019 travel agreement (only union copies are saved). BC5, BC29, BC30 (items 82, 133). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* the scales in the saved 2014 travel agreement are official but ended on 30 November 2019.
-- [ ] Any PC 124 decision on the building holiday, from the FOD WASO agreement search; it may not exist. BC12 (item 81).
+- [ ] Any PC 124 decision on the building holiday, from the FOD WASO agreement search; it may not exist. BC12 (item 81). Recorded as `pc124-building-holiday-2027`, EXISTENCE_UNCONFIRMED, not searched again before 6 January 2027.
 - [ ] RSVZ's instructions for the client's report on a posted self-employed person (Programme Act of 27 December 2006, art. 155), *not law*. ADR 0032 (item 84).
 - [ ] The RVA's instructions for the construction electronic application for bad-weather and economic-unemployment notices, *not law*. BC6, BC42 (item 105).
 - [ ] Constructiv's list of recognised basic safety trainings, *not law*. ADR 0039 (item 89).
