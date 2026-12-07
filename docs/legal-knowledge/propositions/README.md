@@ -99,5 +99,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Article 6(3) non-high-risk AI provider registration](lk-9fe92d7b-bf77-436e-a0cc-695692491875.json) | PROPOSED |
 | [High-risk AI quality management integration with sectoral system](lk-e037d084-0516-4ccd-80c2-62a243b5c544.json) | PROPOSED |
 | [High-risk AI human oversight: override and safe interruption](lk-ee4e19a5-f825-4235-ad51-65e974d3039a.json) | PROPOSED |
+| [AI Act personal non-professional deployer scope](lk-1f61bce9-8e17-4bcc-a84a-7718ab7ce0d4.json) | PROPOSED |
+| [High-risk AI without training techniques: test dataset scope](lk-258c5c53-e10e-43ba-ade5-fcbe0531ca38.json) | PROPOSED |
+| [High-risk AI testing before market placement or use](lk-33dc535b-f958-4ccc-a8f2-4c1460202898.json) | PROPOSED |
+| [AI Act provider and deployer role distinction](lk-4314e1fc-2020-46c9-9843-733b425552a1.json) | PROPOSED |
+| [High-risk AI dataset representativeness and completeness](lk-6c5dc037-b705-427f-8f03-b11022e533e9.json) | PROPOSED |
+| [High-risk AI training and validation data governance](lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3.json) | PROPOSED |
+| [AI Act preserves more favourable worker protections](lk-d79877b2-90cf-4e27-a8bc-b3272a854925.json) | PROPOSED |
+| [AI Act open-source system scope exception](lk-de944847-848f-4f34-9630-0632961e3cc5.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
