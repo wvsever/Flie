@@ -96,10 +96,14 @@ def main():
         if id_ in old_links:
             new_links[id_] = sorted(set(links) - set(old_links[id_]))
     actionable = [r for r in review if r["outcome"] in
-                  ("CHANGED_UNREVIEWED", "CANDIDATE_NEW_OR_CHANGED", "RECHECK_DUE")]
+                  ("CHANGED_UNREVIEWED", "CANDIDATE_NEW_OR_CHANGED", "CANDIDATE_UNCHANGED", "RECHECK_DUE")]
     # Fingerprint deliberately excludes timestamps, download errors and raw publisher text.
     fingerprint_rows = [{key: row[key] for key in ("id", "outcome", "sha256", "previousSha256")
                          if key in row} for row in actionable]
+    # An unregistered candidate remains actionable even if its bytes are unchanged since the last run.
+    for row in fingerprint_rows:
+        if row["outcome"].startswith("CANDIDATE_"):
+            row["outcome"] = "CANDIDATE_UNREVIEWED"
     discovered = {key: value for key, value in new_links.items() if value}
     fingerprint = hashlib.sha256(json.dumps({"sources": fingerprint_rows, "discovered": discovered},
                                              sort_keys=True).encode()).hexdigest()
