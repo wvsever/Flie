@@ -1,4 +1,5 @@
 import type {
+  CrewEmployer,
   CrewMember,
   CrewMessage,
   CrewMessageStore,
@@ -134,6 +135,41 @@ export class D1CrewMessageStore implements CrewMessageStore {
       .bind(date, worksiteId)
       .all<{ worker_id: string; user_id: string | null }>();
     return rows.results.map((row) => ({ workerId: row.worker_id, userId: row.user_id }));
+  }
+
+  async crewEmployersOn(worksiteId: string, date: LocalDate): Promise<CrewEmployer[]> {
+    // The crew as crewOn finds it, each with the employer of the engagement in force that day
+    // (the latest to start, should two overlap).
+    const rows = await this.db
+      .prepare(
+        `SELECT w.id AS worker_id, w.user_id, em.id AS employer_id, em.display_name,
+                em.own_company, em.temporary_agency
+         FROM workers w
+         JOIN employers em ON em.id = (SELECT e.employer_id FROM engagements e
+           WHERE e.worker_id = w.id AND e.starts_on <= ?1 AND (e.ends_on IS NULL OR e.ends_on >= ?1)
+           ORDER BY e.starts_on DESC, e.id LIMIT 1)
+         WHERE w.active = 1 AND EXISTS (SELECT 1 FROM assignments a
+           WHERE a.worker_id = w.id AND a.worksite_id = ?2
+             AND a.starts_on <= ?1 AND (a.ends_on IS NULL OR a.ends_on >= ?1))
+         ORDER BY w.id LIMIT 500`,
+      )
+      .bind(date, worksiteId)
+      .all<{
+        worker_id: string;
+        user_id: string | null;
+        employer_id: string;
+        display_name: string;
+        own_company: number;
+        temporary_agency: number;
+      }>();
+    return rows.results.map((row) => ({
+      workerId: row.worker_id,
+      userId: row.user_id,
+      employerId: row.employer_id,
+      employerName: row.display_name,
+      ownCompany: row.own_company === 1,
+      temporaryAgency: row.temporary_agency === 1,
+    }));
   }
 
   async create(message: NewCrewMessage): Promise<'created' | 'duplicate-id'> {

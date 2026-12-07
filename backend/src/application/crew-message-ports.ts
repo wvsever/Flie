@@ -38,6 +38,17 @@ export interface CrewMember {
   readonly userId: string | null;
 }
 
+/**
+ * A crew member's employer on a day, for the sender's art. 31 note (BC26, ADR 0047 amendment of
+ * 7 December 2026). The same people `crewOn` returns, each with the engagement in force then.
+ */
+export interface CrewEmployer extends CrewMember {
+  readonly employerId: string;
+  readonly employerName: string;
+  readonly ownCompany: boolean;
+  readonly temporaryAgency: boolean;
+}
+
 /** Persistence for crew messages. Every send and confirmation is audited in the same batch. */
 export interface CrewMessageStore {
   get(id: string): Promise<CrewMessage | null>;
@@ -49,6 +60,8 @@ export interface CrewMessageStore {
   countForSiteDay(worksiteId: string, date: LocalDate): Promise<number>;
   /** The site's crew on a day, the same people Today counts as on the site. */
   crewOn(worksiteId: string, date: LocalDate): Promise<CrewMember[]>;
+  /** The same crew with each member's employer that day. */
+  crewEmployersOn(worksiteId: string, date: LocalDate): Promise<CrewEmployer[]>;
   /** Inserts the message, its versions and recipients; 'duplicate-id' when the id exists. */
   create(message: NewCrewMessage): Promise<'created' | 'duplicate-id'>;
   /**

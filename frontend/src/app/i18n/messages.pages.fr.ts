@@ -867,6 +867,17 @@ export const pagesFr: PageMessages = {
   'chain.note': 'Pourquoi non requise (facultatif)',
   'chain.save': 'Enregistrer',
   'chain.cancel': 'Annuler',
+  'chain.clause':
+    'Ce contrat écrit détermine les instructions qu’une entreprise peut donner aux travailleurs de l’autre',
+  'chain.clauseOn': 'Contrat signé le (facultatif)',
+  'chain.clauseReference': 'Référence du contrat (facultatif)',
+  'chain.clauseNone': 'Clause d’instructions : non enregistrée.',
+  'chain.clauseRecorded': 'Clause d’instructions : enregistrée.',
+  'chain.clauseRecordedWith': 'Clause d’instructions : enregistrée ({details}).',
+  'chain.recordClause': 'Enregistrer la clause d’instructions',
+  'chain.recordClauseFor': 'Enregistrer la clause d’instructions pour {name}',
+  'chain.clauseHint':
+    'Donner des instructions aux travailleurs d’un autre employeur n’est permis que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Cochez la clause sur un contrat auquel votre entreprise est partie, et un message à l’équipe adressé aux travailleurs de cette entreprise n’affiche plus la remarque. Flie ne lit aucun contrat et ne décide rien ; ceci n’a pas été vérifié par un spécialiste.',
   'chain.recordDeclaration': 'Enregistrer la déclaration',
   'chain.add': 'Ajouter une entreprise',
   'chain.role': 'Rôle',
@@ -2071,6 +2082,8 @@ export const pagesFr: PageMessages = {
   'crewMessages.removeTranslation': 'Retirer',
   'crewMessages.removeTranslationFor': 'Retirer la version en {language}',
   'crewMessages.addTranslation': 'Ajouter une version dans une autre langue',
+  'crewMessages.instructionsNote':
+    'Destinataires qui travaillent ce jour-là pour une autre entreprise : {count} ({employers}). Aucun contrat de la chaîne du projet de ce chantier auquel votre entreprise est partie n’indique qu’il détermine les instructions que vous pouvez leur donner. Les instructions aux travailleurs d’un autre employeur ne sont permises que si un contrat écrit entre les deux entreprises les détermine expressément et en détail ; les obligations en matière de bien-être au travail, comme les consignes de sécurité, sont exceptées (loi du 24 juillet 1987, art. 31). Un administrateur peut enregistrer la clause dans la chaîne du projet sous Chantiers. Vous pouvez quand même envoyer le message ; Flie ne décide rien, et ceci n’a pas été vérifié par un spécialiste.',
   'crewMessages.translateHint':
     'Tapez ou collez chaque version vous-même, ou faites-la vérifier par quelqu’un qui parle la langue. Si ce navigateur a un traducteur intégré, il peut proposer une version sur cet appareil ; relisez-la et corrigez-la avant l’envoi. Un message envoyé ne peut plus être modifié.',
   'crewMessages.duplicateLanguage': 'Chaque langue ne peut avoir qu’une version.',

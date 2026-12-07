@@ -852,6 +852,17 @@ export const pagesNl: PageMessages = {
   'chain.note': 'Waarom niet verplicht (optioneel)',
   'chain.save': 'Bewaren',
   'chain.cancel': 'Annuleren',
+  'chain.clause':
+    'Deze schriftelijke overeenkomst bepaalt welke instructies de ene onderneming aan de werknemers van de andere mag geven',
+  'chain.clauseOn': 'Overeenkomst ondertekend op (optioneel)',
+  'chain.clauseReference': 'Referentie van de overeenkomst (optioneel)',
+  'chain.clauseNone': 'Instructieclausule: niet vastgelegd.',
+  'chain.clauseRecorded': 'Instructieclausule: vastgelegd.',
+  'chain.clauseRecordedWith': 'Instructieclausule: vastgelegd ({details}).',
+  'chain.recordClause': 'Instructieclausule vastleggen',
+  'chain.recordClauseFor': 'Instructieclausule vastleggen voor {name}',
+  'chain.clauseHint':
+    'Instructies geven aan werknemers van een andere werkgever mag alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Vink de clausule aan op een overeenkomst waarbij uw onderneming partij is, en een ploegbericht aan de werknemers van die onderneming toont de opmerking niet meer. Flie leest geen overeenkomst en beslist niets; dit is niet door een specialist nagekeken.',
   'chain.recordDeclaration': 'Aangifte vastleggen',
   'chain.add': 'Bedrijf toevoegen',
   'chain.role': 'Rol',
@@ -2043,6 +2054,8 @@ export const pagesNl: PageMessages = {
   'crewMessages.removeTranslation': 'Verwijderen',
   'crewMessages.removeTranslationFor': 'De versie in het {language} verwijderen',
   'crewMessages.addTranslation': 'Een versie in een andere taal toevoegen',
+  'crewMessages.instructionsNote':
+    'Ontvangers die die dag voor een andere onderneming werken: {count} ({employers}). Geen overeenkomst in de ketting van het project van deze werf waarbij uw onderneming partij is, vermeldt dat ze de instructies bepaalt die u hun mag geven. Instructies aan werknemers van een andere werkgever mogen alleen als een schriftelijke overeenkomst tussen beide ondernemingen ze uitdrukkelijk en gedetailleerd bepaalt; de verplichtingen inzake welzijn op het werk, zoals veiligheidsinstructies, vallen erbuiten (wet van 24 juli 1987, art. 31). Een beheerder kan de clausule vastleggen in de ketting van het project onder Werven. U kunt het bericht toch versturen; Flie beslist niets, en dit is niet door een specialist nagekeken.',
   'crewMessages.translateHint':
     'Typ of plak elke versie zelf, of laat ze nakijken door iemand die de taal spreekt. Heeft deze browser een ingebouwde vertaler, dan kan die op dit toestel een versie voorstellen; lees en verbeter ze voor je verstuurt. Een verstuurd bericht kan niet meer veranderen.',
   'crewMessages.duplicateLanguage': 'Elke taal kan maar één versie hebben.',

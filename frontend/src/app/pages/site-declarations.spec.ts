@@ -202,6 +202,9 @@ describe('SiteDeclarations', () => {
       declarationReference: 'SYNTH30B0000A',
       declaredOn: '2026-11-20',
       declarationNote: null,
+      instructionsClause: false,
+      instructionsClauseOn: null,
+      instructionsClauseReference: null,
       version: 1,
     };
     // Another project's contract is never used.

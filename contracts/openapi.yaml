@@ -2166,6 +2166,49 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/crew-messages/crew:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readCrewMessageCrew
+      summary: The crew a message would reach today or tomorrow, with employers (BC26, ADR 0047 amendment).
+      description: >-
+        For the sender's art. 31 note (Act of 24 July 1987): one entry per worker a message sent now would reach,
+        except the caller, with the employer of their engagement that day but not who they are, and whether the site's project chain records the
+        instructions clause on a contract the company itself is party to (false without a project, a chain or the
+        company in it). The chain itself is not returned. The browser decides whether to show the note; nothing here
+        blocks a message. The same senders as the messages: administrators for every site, a supervisor for a site
+        they supervise today, 404 otherwise; workers get 403. 422 for a day other than today or tomorrow.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { $ref: '#/components/schemas/LocalDate' }
+      responses:
+        '200':
+          description: The crew and the clause.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, crew, instructionsClauseRecorded]
+                properties:
+                  date: { $ref: '#/components/schemas/LocalDate' }
+                  crew:
+                    type: array
+                    items:
+                      type: object
+                      required: [employerId, employerName, ownCompany, temporaryAgency]
+                      properties:
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        ownCompany: { type: boolean }
+                        temporaryAgency: { type: boolean }
+                  instructionsClauseRecorded: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/diary:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -7275,6 +7318,15 @@ components:
             of 4 December 2026).
         declaredOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
         declarationNote: { type: [string, 'null'], maxLength: 160 }
+        instructionsClause:
+          type: boolean
+          description: >-
+            Ticked by an administrator: the written contract with the party that hired this one lists the
+            instructions the user company may give the other company's workers (Act of 24 July 1987, art. 31; ADR
+            0047 amendment of 7 December 2026). Ignored for the client. Unticking clears the day and the reference.
+        instructionsClauseOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        instructionsClauseReference: { type: [string, 'null'], maxLength: 40 }
     DossierDocumentInput:
       type: object
       properties:
@@ -7530,6 +7582,9 @@ components:
           declarationReference,
           declaredOn,
           declarationNote,
+          instructionsClause,
+          instructionsClauseOn,
+          instructionsClauseReference,
           version,
         ]
       properties:
@@ -7550,6 +7605,11 @@ components:
         declarationReference: { type: [string, 'null'] }
         declaredOn: { type: [string, 'null'] }
         declarationNote: { type: [string, 'null'] }
+        instructionsClause:
+          type: boolean
+          description: What an administrator recorded (art. 31); false for the client. Flie reads no contract.
+        instructionsClauseOn: { type: [string, 'null'] }
+        instructionsClauseReference: { type: [string, 'null'] }
         version: { type: integer, minimum: 1 }
     MaterialUnit:
       type: string

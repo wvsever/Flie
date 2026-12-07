@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
-import type { SentCrewMessage } from '../api/models';
+import type { CrewEmployers, SentCrewMessage } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { must } from '../testing/must';
 import { settle } from '../testing/settle';
@@ -237,5 +237,75 @@ describe('SiteCrewMessages', () => {
       .flush({ status: 409, reason: 'no-crew' }, { status: 409, statusText: 'Conflict' });
     await settle(fixture);
     expect(root.textContent).toContain('Nobody else is assigned to this site that day.');
+  });
+
+  // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 note, advice only.
+  describe("the note on instructions to another company's workers", () => {
+    const member = (employerName: string, kind: 'own' | 'agency' | 'other') => ({
+      employerId: `e-${employerName}`,
+      employerName,
+      ownCompany: kind === 'own',
+      temporaryAgency: kind === 'agency',
+    });
+    const CREW: CrewEmployers = {
+      date: '2026-06-01',
+      crew: [
+        member('Example Plastering', 'other'),
+        member('Flie Demo', 'own'),
+        member('Example Plastering', 'other'),
+        member('Example Agency', 'agency'),
+      ],
+      instructionsClauseRecorded: false,
+    };
+
+    function crewRead(answer: CrewEmployers | 404, day?: string): void {
+      const request = http.expectOne(
+        (r) =>
+          r.url.startsWith('/api/v1/worksites/s1/crew-messages/crew?date=') &&
+          (day === undefined || r.url.endsWith(day)),
+      );
+      if (answer === 404) request.flush({ status: 404 }, { status: 404, statusText: 'Not Found' });
+      else request.flush(answer);
+    }
+
+    const notes = () => root.querySelectorAll('[data-testid=instructions-note]');
+
+    it('shows the note once, with the safety exception, and still sends', async () => {
+      await render([]);
+      crewRead(CREW);
+      await settle(fixture);
+      expect(notes().length).toBe(1);
+      const text = notes()[0]?.textContent ?? '';
+      expect(text).toContain('another company that day: 2 (Example Plastering)');
+      expect(text).toContain('such as safety instructions, are excepted');
+      expect(text).toContain('art. 31');
+      expect(text).not.toContain('Example Agency');
+      type('#crew-message-body', 'Start with the north wall.');
+      await settle(fixture);
+      expect(button('Send to the crew').disabled).toBe(false);
+      button('Send to the crew').click();
+      await settle(fixture);
+      http.expectOne((r) => r.method === 'POST');
+    });
+
+    it('shows nothing once the clause is recorded', async () => {
+      await render([]);
+      crewRead({ ...CREW, instructionsClauseRecorded: true });
+      await settle(fixture);
+      expect(notes().length).toBe(0);
+    });
+
+    it('reads the crew of the day chosen, and says nothing when refused', async () => {
+      await render([]);
+      crewRead(CREW);
+      await settle(fixture);
+      must(root.querySelectorAll<HTMLInputElement>('input[name=crew-message-day]')[1]).click();
+      await settle(fixture);
+      expect(notes().length).toBe(0);
+      crewRead(404);
+      await settle(fixture);
+      expect(notes().length).toBe(0);
+      expect(root.querySelector('form')).not.toBeNull();
+    });
   });
 });

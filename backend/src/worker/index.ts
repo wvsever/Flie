@@ -851,6 +851,10 @@ const SITE_HANDLERS = {
         result.ok && result.value.replayed ? 200 : 201,
       );
     }),
+  'worksite.crewMessages.crew': siteRead(
+    (c) => crewMessages.readCrewEmployers(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
   'me.crewMessages': siteRead(
     (c) => crewMessages.myMessages(c.sites, c.actor),
     (messages) => ({ messages }),

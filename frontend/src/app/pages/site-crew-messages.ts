@@ -9,7 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { Api, ApiError } from '../api/api';
-import type { CrewMessageKind, SentCrewMessage } from '../api/models';
+import type { CrewEmployers, CrewMessageKind, SentCrewMessage } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import type { PageKey } from '../i18n/messages';
@@ -26,6 +26,7 @@ import {
 import { browserTranslator, canSuggest, suggestTranslation } from '../shared/browser-translator';
 import { localToday, shiftDays } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
+import { instructionsNote } from './instructions-note';
 
 interface Draft {
   readonly key: number;
@@ -46,7 +47,9 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
  * send an instruction or safety note to the crew of today or tomorrow, with versions in other
  * languages they type themselves or that the browser's built-in translator suggests on the device
  * for them to check (ADR 0034 amendment), and see who confirmed in which language. Hidden from
- * anyone the server refuses.
+ * anyone the server refuses. When the day's crew includes another company's workers and the
+ * site's chain records no instructions clause, the form shows the art. 31 note once before
+ * sending (BC26, ADR 0047 amendment of 7 December 2026); it never blocks the message.
  */
 @Component({
   selector: 'flie-site-crew-messages',
@@ -302,6 +305,16 @@ const OWN_REASONS: Readonly<Record<string, PageKey>> = {
                 </button>
               </div>
             }
+            @if (instructions(); as note) {
+              <p class="notice small" role="note" data-testid="instructions-note">
+                {{
+                  i18n.t('crewMessages.instructionsNote', {
+                    count: note.workers,
+                    employers: note.employers.join(', '),
+                  })
+                }}
+              </p>
+            }
             <label class="choice">
               <input
                 type="checkbox"
@@ -366,6 +379,10 @@ export class SiteCrewMessages {
       .filter((language): language is MessageLanguage => isMessageLanguage(language)),
   );
   private sendId: string = crypto.randomUUID();
+  /** The crew the chosen day's message would reach, with employers; null until read or refused. */
+  private readonly crew = signal<CrewEmployers | null>(null);
+  /** The art. 31 note, worked out in the browser (ADR 0047 amendment of 7 December 2026). */
+  protected readonly instructions = computed(() => instructionsNote(this.crew()));
 
   /** A language given twice, or an empty translation: shown before sending, checked again by the server. */
   protected readonly problem = computed<PageKey | null>(() => {
@@ -380,6 +397,11 @@ export class SiteCrewMessages {
     effect(() => {
       const siteId = this.siteId();
       untracked(() => void this.load(siteId));
+    });
+    effect(() => {
+      const siteId = this.siteId();
+      const tomorrow = this.tomorrow();
+      untracked(() => void this.loadCrew(siteId, tomorrow));
     });
     // Ask the browser which translations it could suggest; one without a translator offers none.
     effect(() => {
@@ -410,6 +432,21 @@ export class SiteCrewMessages {
     } catch (error: unknown) {
       if (error instanceof ApiError && (error.status === 403 || error.status === 404))
         this.allowed.set(false);
+    }
+  }
+
+  /** Reads the crew of the chosen day; a refusal or failure shows no note, as advice only. */
+  private async loadCrew(siteId: string, tomorrow: boolean): Promise<void> {
+    this.crew.set(null);
+    const today = localToday(this.company.timeZone());
+    const date = tomorrow ? shiftDays(today, 1) : today;
+    try {
+      const read = await this.api.get<CrewEmployers>(
+        `/worksites/${siteId}/crew-messages/crew?date=${date}`,
+      );
+      if (this.siteId() === siteId && this.tomorrow() === tomorrow) this.crew.set(read);
+    } catch {
+      // Nothing to say: the note is advice, and the send itself is checked by the server.
     }
   }
 
