@@ -90,5 +90,14 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Book 7 enactment: default risk allocation for contributions in ownership](lk-f9547b27-8111-4f15-b752-f041d732adba.json) | PROPOSED |
 | [Professional insurance compensation fund joint contribution obligation](lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548.json) | PROPOSED |
 | [Professional insurance architect settlement offer ceiling](lk-ed3839c4-8dd3-45a6-b4f3-534907370e31.json) | PROPOSED |
+| [High-risk AI instructions: human oversight and log mechanisms](lk-114e576b-95e3-44c8-9d69-bb2584b846f1.json) | PROPOSED |
+| [Public-sector high-risk AI deployer registration](lk-30e0bb45-74ae-4ade-b87c-72aee7e4906d.json) | PROPOSED |
+| [High-risk AI biometric identification: separate verification](lk-33e253fc-cbd0-4af6-9aa4-c5178a805c80.json) | PROPOSED |
+| [High-risk AI provider documented quality management system](lk-3c7f54e5-29ba-4d4e-8608-1b78ec404371.json) | PROPOSED |
+| [Annex III high-risk AI provider EU database registration](lk-7f7242d5-01bc-45fb-994e-988bf2f2c450.json) | PROPOSED |
+| [High-risk AI quality management proportionate to provider size](lk-8b8b2f3b-c3a2-4719-8be3-3fb26d3ff2b0.json) | PROPOSED |
+| [Article 6(3) non-high-risk AI provider registration](lk-9fe92d7b-bf77-436e-a0cc-695692491875.json) | PROPOSED |
+| [High-risk AI quality management integration with sectoral system](lk-e037d084-0516-4ccd-80c2-62a243b5c544.json) | PROPOSED |
+| [High-risk AI human oversight: override and safe interruption](lk-ee4e19a5-f825-4235-ad51-65e974d3039a.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
