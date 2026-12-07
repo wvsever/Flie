@@ -219,6 +219,11 @@ export const AUDIT_RECORD_TYPES = [
   'vehicle-paper',
   // Lending notes (BC26, ADR 0047 amendment): their events go once the note is deleted.
   'lending-note',
+  // Quotations (B1, ADR 0058): never deleted in the first slice, so their events stay; once a
+  // later slice deletes them, the events go with them after the audit period.
+  'quotation-tax-code',
+  'quotation',
+  'quotation-revision',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

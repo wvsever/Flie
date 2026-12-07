@@ -23,3 +23,4 @@
 | [EV-9e4825ea-c177-467e-a9a0-e2dd715c9347](test-and-release-evidence-details.md#ev-9e4825ea-c177-467e-a9a0-e2dd715c9347) | Fable review of the older legal wording |
 | [EV-45f9f156-15b4-400f-87aa-cd176fd8d870](test-and-release-evidence-details.md#ev-45f9f156-15b4-400f-87aa-cd176fd8d870) | Joint committee per staff group (BC29, first slice) |
 | [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
+| [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |

@@ -2024,6 +2024,96 @@ async function lendingChain(): Promise<number> {
 }
 
 /**
+ * An itemised quotation for the house renovation (B1, ADR 0058): the company's own two tax codes
+ * (the demo company's entries, not rates Flie ships), version 1 with labour, materials, machine
+ * hours and a lump sum, sent and accepted, so it is the project budget; then an amendment in
+ * draft that adds a wall to tile with no cost estimate yet, so the margin shows unknown while the
+ * accepted version stays as it was. Invented amounts; nothing is sent to anyone.
+ */
+async function quotation(): Promise<{ revisions: number; budget: boolean }> {
+  const code = async (label: string, rateBasisPoints: number): Promise<string> => {
+    const id = randomUUID();
+    await api('admin', 'POST', '/tax-codes', { id, label, rateBasisPoints });
+    return id;
+  };
+  const standard = await code(text.quotation.standardTax, 2100);
+  const renovation = await code(text.quotation.renovationTax, 600);
+  const id = randomUUID();
+  const first = randomUUID();
+  await api('admin', 'POST', '/quotations', {
+    id,
+    revisionId: first,
+    projectId: projectIds.house,
+    title: text.quotation.title,
+  });
+  const line = (
+    kind: string,
+    description: string,
+    quantityThousandths: number,
+    unit: string,
+    unitPriceCents: number,
+    unitCostCents: number | null,
+    taxCodeId: string,
+  ): Record<string, unknown> => ({
+    id: randomUUID(),
+    kind,
+    description,
+    quantityThousandths,
+    unit,
+    unitPriceCents,
+    unitCostCents,
+    taxCodeId,
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${first}`, {
+    version: 1,
+    lines: [
+      line('labour', text.quotation.tiler, 40_000, 'hour', 4500, 3200, renovation),
+      line('material', text.quotation.tiles, 18_500, 'square-metre', 3995, 2750, renovation),
+      line('material', text.quotation.adhesive, 12_000, 'bag', 1999, 1420, renovation),
+      line('machine', text.quotation.excavator, 6_000, 'hour', 6500, 4800, standard),
+      line('other', text.quotation.skip, 1_000, 'lump-sum', 35_000, 29_000, standard),
+    ],
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${first}/state`, {
+    version: 2,
+    state: 'in-review',
+  });
+  await api('admin', 'PUT', `/quotation-revisions/${first}/state`, {
+    version: 3,
+    state: 'accepted',
+  });
+  const second = randomUUID();
+  const { revision } = await api<{ revision: { lines: Record<string, unknown>[] } }>(
+    'admin',
+    'POST',
+    `/quotations/${id}/revisions`,
+    { id: second, basedOnId: first },
+  );
+  await api('admin', 'PUT', `/quotation-revisions/${second}`, {
+    version: 1,
+    lines: [
+      ...revision.lines.map((each) => ({
+        id: each['id'],
+        kind: each['kind'],
+        description: each['description'],
+        quantityThousandths: each['quantityThousandths'],
+        unit: each['unit'],
+        unitPriceCents: each['unitPriceCents'],
+        unitCostCents: each['unitCostCents'],
+        taxCodeId: each['taxCodeId'],
+      })),
+      line('labour', text.quotation.extraWall, 8_000, 'hour', 4500, null, renovation),
+    ],
+  });
+  const detail = await api<{ budgetRevisionId: string | null; revisions: unknown[] }>(
+    'admin',
+    'GET',
+    `/quotations/${id}`,
+  );
+  return { revisions: detail.revisions.length, budget: detail.budgetRevisionId === first };
+}
+
+/**
  * A lending note (BC26, ADR 0047 amendment of 6 December 2026): the office recorded that one of
  * the Leuven crew is lent to the school's main contractor, by an invented company number, with
  * an invented permission reference, for this week and the next. The Plan page reads the question
@@ -3234,6 +3324,7 @@ async function main(): Promise<void> {
     const chained = await projectChain();
     const lending = await lendingChain();
     const lent = await lendingNote();
+    const quoted = await quotation();
     const withholding = await withholdingChecks();
     const choices = await companyChoices();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
@@ -3422,6 +3513,10 @@ async function main(): Promise<void> {
       ['a project chain with a declaration recorded', chained === 4],
       ['the school chain without the company, so the plan asks about lending', lending === 2],
       ['a lending note that answers the question for one Leuven worker', lent === 1],
+      [
+        'a quotation for the house: version 1 accepted as the budget, version 2 in draft',
+        quoted.revisions === 2 && quoted.budget,
+      ],
       [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&

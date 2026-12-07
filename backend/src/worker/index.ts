@@ -146,6 +146,8 @@ import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { sendPermitReminders } from '../application/site-permit-reminders';
 import * as lendingNotes from '../application/lending-notes';
+import * as quotations from '../application/quotations';
+import { D1QuotationStore } from './adapters/d1-quotation-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
 import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
@@ -1395,6 +1397,55 @@ const SITE_PERMIT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Itemised quotations and tax codes (B1, ADR 0058); administrators only. */
+function quotationDeps(c: Context): quotations.QuotationDeps {
+  return {
+    quotations: new D1QuotationStore(c.env.DB),
+    sites: c.sites.store,
+    clock: c.sites.clock,
+    newId: () => crypto.randomUUID(),
+  };
+}
+
+const QUOTATION_HANDLERS = {
+  'taxCodes.list': siteRead(
+    (c) => quotations.listTaxCodes(quotationDeps(c), c.actor),
+    (value) => value,
+  ),
+  'taxCodes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.addTaxCode(quotationDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'taxCode.update': siteMutation((c, b) =>
+    quotations.updateTaxCode(quotationDeps(c), c.actor, id(c), b),
+  ),
+  'quotations.list': siteRead(
+    (c) => quotations.listQuotations(quotationDeps(c), c.actor),
+    (value) => value,
+  ),
+  'quotations.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.addQuotation(quotationDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'quotation.get': siteRead(
+    (c) => quotations.getQuotation(quotationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.revisions.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await quotations.amendQuotation(quotationDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'quotationRevision.save': siteMutation((c, b) =>
+    quotations.saveDraft(quotationDeps(c), c.actor, id(c), b),
+  ),
+  'quotationRevision.move': siteMutation((c, b) =>
+    quotations.moveRevision(quotationDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** Lending notes (BC26, ADR 0047 amendment); administrators only. */
 function lendingNoteDeps(c: Context): lendingNotes.LendingNoteDeps {
   return { notes: new D1LendingNoteStore(c.env.DB), sites: c.sites.store, clock: c.sites.clock };
@@ -2473,6 +2524,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_PERMIT_HANDLERS,
   ...VEHICLE_PAPER_HANDLERS,
   ...LENDING_NOTE_HANDLERS,
+  ...QUOTATION_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,

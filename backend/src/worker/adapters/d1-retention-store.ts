@@ -72,6 +72,9 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
+  'quotation-tax-code': 'SELECT 1 FROM quotation_tax_codes r WHERE r.id = a.resource_id',
+  quotation: 'SELECT 1 FROM quotations r WHERE r.id = a.resource_id',
+  'quotation-revision': 'SELECT 1 FROM quotation_revisions r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -400,6 +403,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   {
@@ -419,6 +423,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        -- 5 December 2026), so the project and its chain stay until the check's own years have
        -- passed and the nightly run deleted it (ADR 0045).
        AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
      LIMIT ?3)`,
   },
   // Vehicle assignments (E3) ended before the cutoff, once no trip of that worker on that
