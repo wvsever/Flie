@@ -14,7 +14,7 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 | `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 5 | 5 | 5 |
 | `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 25 | 20 | 20 |
 | `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 25 | 20 | 20 |
-| `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 2 | 2 | 20 |
+| `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 20 | 20 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 1 | 1 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
 | `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 2 | 2 | 20 |
@@ -105,7 +105,7 @@ PR #49 merged after applicable CI passed. This follow-up adds 17 unreviewed prop
 
 ## CLP general provisions — stage 4
 
-PR #58 merged after applicable CI passed. This follow-up adds 23 unreviewed research propositions. Total proposed records: 85; distinct assigned passages cited: 74 of 185. The first four packages now have at least one proposition or source-reference record per passage; not exhaustive signal coverage. The consolidated-text disclaimer is editorial metadata rather than legislation. Digital labelling requirements require verification of applicable amendment dates and delegated acts. All packages remain partial. New records await CI.
+PR #58 merged after applicable CI passed. This follow-up adds 23 unreviewed research propositions. Total proposed records: 85; distinct assigned passages cited: 74 of 185. The first four packages now have at least one proposition or source-reference record per passage; not exhaustive signal coverage. The consolidated-text disclaimer is editorial metadata rather than legislation. Digital labelling requirements require verification of applicable amendment dates and delegated acts. All packages remain partial. New records passed legal-only CI in PR #68 before merge.
 
 - [CLP consolidated source: authenticity limitation](lk-8c640d01-7b2c-4c8f-a5e3-bde730bb2c00.json) — `p-f6d19ee175f54fe6a7e9e417`
 - [CLP Article 2(1)–(2): hazard class and category](lk-8c640d02-7b2c-4c8f-a5e3-bde730bb2c01.json) — `p-d0f41771cba642cd320a7318`
@@ -130,3 +130,26 @@ PR #58 merged after applicable CI passed. This follow-up adds 23 unreviewed rese
 - [CLP Article 53(1 bis): delegated updates to digital-only elements](lk-8c640d15-7b2c-4c8f-a5e3-bde730bb2c14.json) — `p-62660646f15f6b6f60ffef7f`
 - [CLP Article 53 bis(5): delegated act notification](lk-8c640d16-7b2c-4c8f-a5e3-bde730bb2c15.json) — `p-697d41d78b35dd2bd4e7e01d`
 - [CLP Article 53 quater: separate delegated acts](lk-8c640d17-7b2c-4c8f-a5e3-bde730bb2c16.json) — `p-f01d0bc336557be37a09f500`
+
+## CLP historical amendments and Annex I — stage 5
+
+PR #68 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 103; distinct assigned passages cited: 92 of 185. The fifth package now has passage-level coverage. Historical amending provisions are recorded as references, not current standalone obligations; consult current REACH and CLP before approval. All packages remain partial. New records await CI.
+
+- [CLP Article 54 bis(2): review of child-resistant closures and tactile warnings](lk-a25f1701-2c90-48a5-b773-9ca730bb2c00.json) — `p-8330f25225d6739af46d0eea`
+- [CLP Article 55: historical replacement of Directive 67/548/EEC classification references](lk-a25f1702-2c90-48a5-b773-9ca730bb2c01.json) — `p-5457510f14e543213f60909c`
+- [CLP Article 55(10): historical substance labelling transition](lk-a25f1703-2c90-48a5-b773-9ca730bb2c02.json) — `p-1cd1b79f31a302e70d33f118`
+- [CLP Article 57(10): historical REACH Annex XVII Note A amendment](lk-a25f1704-2c90-48a5-b773-9ca730bb2c03.json) — `p-819b30785f3a1a5b4a6ef9ef`
+- [CLP Article 57(10): historical REACH restriction appendices terminology](lk-a25f1705-2c90-48a5-b773-9ca730bb2c04.json) — `p-d0654686ded04695f919c3bc`
+- [CLP Article 58(2): historical REACH SDS amendment](lk-a25f1706-2c90-48a5-b773-9ca730bb2c05.json) — `p-7d4bb60f106fa2493facdbb0`
+- [CLP Article 58(4): REACH SVHC classification cross-references](lk-a25f1707-2c90-48a5-b773-9ca730bb2c06.json) — `p-cac0acf8927b933acbf310ff`
+- [CLP Article 58(11): historical REACH registration classification documentation](lk-a25f1708-2c90-48a5-b773-9ca730bb2c07.json) — `p-af85fbf5cd35ef00768025fa`
+- [CLP Article 59(2): REACH SDS on request for certain nonclassified mixtures](lk-a25f1709-2c90-48a5-b773-9ca730bb2c08.json) — `p-3b756b376540ea2314d4a727`
+- [CLP Article 59(2)(c): public-sale SDS request exception in REACH](lk-a25f170a-2c90-48a5-b773-9ca730bb2c09.json) — `p-533c4bf280d2c64e3ed39a0a`
+- [CLP Annex I 1.1.0: supply chain cooperation](lk-a25f170b-2c90-48a5-b773-9ca730bb2c0a.json) — `p-16b522b7b7ce0d12b6b758a8`
+- [CLP Annex I 1.1.2.2.2: general cutoffs in the absence of specific limits](lk-a25f170c-2c90-48a5-b773-9ca730bb2c0b.json) — `p-098f60dc1bdf30e7d9ec3775`
+- [CLP Annex I 1.1.3.2: production-batch bridging principle](lk-a25f170d-2c90-48a5-b773-9ca730bb2c0c.json) — `p-7dbab6f529329960ebc55b17`
+- [CLP Annex I 1.2.1.2: hazard pictogram design](lk-a25f170e-2c90-48a5-b773-9ca730bb2c0d.json) — `p-7fa81318c8693592641c1c14`
+- [CLP Annex I 1.3.4: qualifying massive metal and alloy SDS information](lk-a25f170f-2c90-48a5-b773-9ca730bb2c0e.json) — `p-868dfc31b3a11cf9e21e67c9`
+- [CLP Annex I 1.4.1: workplace safety conditions for alternative chemical names](lk-a25f1710-2c90-48a5-b773-9ca730bb2c0f.json) — `p-6ae08652bf14fa74f23b7ef7`
+- [CLP Annex I 1.5.2.1.1: limited small-package label derogation](lk-a25f1711-2c90-48a5-b773-9ca730bb2c10.json) — `p-3511dbd00ad5bf8f8be37f67`
+- [CLP Annex I 1.5.2.1.2: precautionary statement derogation for small packages](lk-a25f1712-2c90-48a5-b773-9ca730bb2c11.json) — `p-c859798c1e2c414a4bada513`
