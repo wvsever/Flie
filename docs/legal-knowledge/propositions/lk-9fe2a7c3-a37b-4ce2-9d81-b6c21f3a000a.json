@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
+  "kind": "definition",
+  "title": "F-gas mixture GWP calculation",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "quote": "Het GWP van een mengsel wordt berekend als een gewogen gemiddelde, afgeleid van de som van de massafracties van de individuele stoffen vermenigvuldigd met het GWP ervan, tenzij anders is aangegeven, met inbegrip van stoffen die geen gefluoreerde broeikasgassen zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-e518f234a01eae22fa00e0f9",
+      "versionId": "",
+      "quote": "Alleen emissieve componenten die in grote lijnen dezelfde functie vervullen, zijn relevant voor de berekening van het GWP."
+    }
+  ],
+  "actor": {
+    "text": "Person calculating refrigerant mixture GWP",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Verify Annex IV category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
