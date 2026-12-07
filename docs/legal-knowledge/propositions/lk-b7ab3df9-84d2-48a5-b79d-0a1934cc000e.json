@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000e",
+  "kind": "threshold",
+  "title": "Parking floor protection type threshold",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-5058ee12799d18401111187b",
+      "versionId": "",
+      "quote": "In de parkings met een totale oppervlakte groter dan 250 m2 (*), moet één van deze beveiligingstypes worden toegepast op iedere parkeerbouwlaag, zoals aangegeven in onderstaande tabel:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-5058ee12799d18401111187b",
+      "versionId": "",
+      "quote": "(*) Voor de parkings zonder autolift, wordt deze grens verhoogd tot 625 m2 op voorwaarde dat geen enkel punt van de parking zich verder dan 45 m van de ingang van de parking bestemd voor de tussenkomst van de brandweer (cf. punt 7.2 van de bijlage 1) bevindt."
+    }
+  ],
+  "actor": {
+    "text": "Parking buildings covered by section 3.3.1",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Apply a listed protection type on each parking floor when total area exceeds 250 m2, subject to the 625 m2 threshold for qualifying parking without car lifts.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Threshold 625 m2 if no car lift and every point is within 45 m of the designated fire brigade entrance.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images must be consulted in the authentic publication. Not a design certificate.",
+    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
+  ],
+  "review": null
+}
