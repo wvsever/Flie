@@ -135,5 +135,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [High-risk AI fundamental rights impact assessment scope](lk-95a12817-e47d-4c29-b1cc-aeab99352692.json) | PROPOSED |
 | [Fundamental rights impact assessment first use and updating](lk-c2d1f4ac-5441-4a03-ac30-9d8ec3575c7d.json) | PROPOSED |
 | [Fundamental rights impact assessment notification to market surveillance](lk-4fbbdb83-e95a-4326-9873-ebf875114dda.json) | PROPOSED |
+| [AI Act common specifications presumption of conformity](lk-0c26251e-7ec6-4d8b-85b9-7ecfef01be70.json) | PROPOSED |
+| [AI Act notified body impartiality procedures](lk-102370fb-8323-43c7-8b89-b60d57e888dd.json) | PROPOSED |
+| [AI Act predetermined learning changes are not substantial modifications](lk-1ea156e9-1177-4a46-8f83-188ee5d44b39.json) | PROPOSED |
+| [AI Act new conformity assessment after substantial modification](lk-31ed54ca-9be3-4ba7-8c28-18054461fc01.json) | PROPOSED |
+| [AI Act sectoral conformity assessment for Annex I section A systems](lk-40d13dc1-cc2a-453c-8e14-8dc6c7f84c31.json) | PROPOSED |
+| [AI Act notified body organisational and cybersecurity requirements](lk-86fa04f3-e09f-4ae1-b0fa-8b29d923078e.json) | PROPOSED |
+| [AI Act justification of alternative technical solutions](lk-cda1c713-e2f0-457f-b333-2b98739a5ce8.json) | PROPOSED |
+| [AI Act harmonised standards presumption of conformity](lk-dbff6e2b-2209-4bf8-ac8f-b88488a2e47c.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
