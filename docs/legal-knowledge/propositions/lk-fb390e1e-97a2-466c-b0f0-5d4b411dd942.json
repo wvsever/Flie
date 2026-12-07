@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-fb390e1e-97a2-466c-b0f0-5d4b411dd942",
+  "kind": "obligation",
+  "title": "CLP Annex I 3.4.2.1.1.1: respiratory sensitiser category",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-eaaa084eba524abb879fbe98",
+      "versionId": "",
+      "quote": "Inhalatieallergenen worden in categorie 1 ingedeeld als er onvoldoende gegevens voor een nadere indeling in een van de subcategorieën zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-eaaa084eba524abb879fbe98",
+      "versionId": "",
+      "quote": "Als er wel voldoende gegevens zijn, worden inhalatieallergenen aan de hand van een verfijnde beoordeling overeenkomstig 3.4.2.1.1.3 ingedeeld in subcategorie 1A (sterke allergenen) of 1B (overige inhalatieallergenen)."
+    }
+  ],
+  "actor": {
+    "text": "Competent classifier of identified respiratory sensitisers.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Classify in category 1 if evidence insufficient for subcategorisation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Respiratory sensitiser identified; insufficient data to distinguish subcategories.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "With sufficient data, refine assessment for category 1A or 1B.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Do not classify an unknown substance as sensitiser merely because data missing.",
+    "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  ],
+  "review": null
+}

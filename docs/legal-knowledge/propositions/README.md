@@ -9,6 +9,10 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [AREI amendment removes specified domestic residual-current device sealing provisions](lk-e0c63463-fbd7-47a2-88d4-2771dc654a1a.json) | PROPOSED |
 | [AREI conforming installation conformity report records endorsed plans and next visit deadline](lk-a62370e4-d3c4-482a-80c2-9dc1af0c6d85.json) | PROPOSED |
 | [AREI conforming periodic control report records renewed endorsement of plans](lk-89db9ef0-f44c-46c7-b113-9d57d2f00aa9.json) | PROPOSED |
+| [Guaranteed wages when construction work already started is interrupted by bad weather](lk-368b19e2-0ae9-4bf8-9d4f-760ca1b92c75.json) | PROPOSED |
+| [Conditional employer half-payment for unworked bad-weather hours](lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d.json) | PROPOSED |
+| [Employer or delegate decides weather-related work suspension](lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd.json) | PROPOSED |
+| [Weather interruption: resumption, availability and reasonable alternative tasks](lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e.json) | PROPOSED |
 | [AI literacy support measures](lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0.json) | PROPOSED |
 | [Professional liability insurance for construction intellectual services](lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12.json) | PROPOSED |
 | [Base decree employee dangerous-goods training records](lk-15e82393-53b2-415a-a750-9630c41d047e.json) | PROPOSED |
@@ -39,5 +43,15 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Book 7 Act commencement and enumerated early articles](lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b.json) | PROPOSED |
 | [Default Peppol structured invoice format and network](lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59.json) | PROPOSED |
 | [Professional insurance three-year cessation tail](lk-ee26f0d0-675e-4045-af0a-640105c83707.json) | PROPOSED |
+| [DPIA trigger: public-access biometric identification](lk-ee2fdccf-2707-4742-9e85-d90d6bc56818.json) | PROPOSED |
+| [DPIA trigger: third-party data for refusal or termination of services](lk-c1f62b96-9e66-4f21-a493-e8c95417569e.json) | PROPOSED |
+| [DPIA trigger: automated health data from active implantable medical device](lk-51fb1c50-2f4e-43bd-a840-994e2016a668.json) | PROPOSED |
+| [DPIA trigger: large-scale third-party data analysis or prediction](lk-0c30a70d-b226-4898-bf95-6765cbe23d9b.json) | PROPOSED |
+| [DPIA trigger: systematic exchange of sensitive data among controllers](lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3.json) | PROPOSED |
+| [DPIA trigger: large-scale connected-sensor data analysis](lk-9cc308c2-6940-439e-bc0b-caa4951d488a.json) | PROPOSED |
+| [DPIA trigger: communications or location data not strictly necessary for requested service](lk-573e3c92-f3ac-4383-9f73-841c575b00a9.json) | PROPOSED |
+| [DPIA trigger: large-scale systematic automated behaviour monitoring](lk-e21cfd72-188c-456c-ab96-95b1081397e3.json) | PROPOSED |
+| [DPIA list is not exhaustive](lk-3f57af74-06d6-482e-9566-c7792ef97b34.json) | PROPOSED |
+| [Belgian DPA Decision 01/2019 commencement](lk-9cd4c355-ef74-4eb4-b2c6-3d860faef08d.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.

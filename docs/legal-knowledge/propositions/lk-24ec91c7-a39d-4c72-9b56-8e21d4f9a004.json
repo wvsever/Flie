@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-24ec91c7-a39d-4c72-9b56-8e21d4f9a004",
+  "kind": "deadline",
+  "title": "Actively exploited vulnerability reporting",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-033a198a79f41609190697cb",
+      "versionId": "",
+      "quote": "Een fabrikant doet tegelijkertijd aan het overeenkomstig lid 7 van dit artikel als coördinator aangewezen CSIRT en aan Enisa melding van elke actief uitgebuite kwetsbaarheid in het product met digitale elementen waarvan hij kennis krijgt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-033a198a79f41609190697cb",
+      "versionId": "",
+      "quote": "De fabrikant doet van die actief uitgebuite kwetsbaarheid melding via het op grond van artikel 16 opgerichte centrale meldingsplatform."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-033a198a79f41609190697cb",
+      "versionId": "",
+      "quote": "zonder onnodige vertraging en in elk geval binnen 24 uur nadat de fabrikant er kennis van heeft gekregen"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-033a198a79f41609190697cb",
+      "versionId": "",
+      "quote": "tenzij de relevante informatie reeds is verstrekt, een kwetsbaarheidsmelding, zonder onnodige vertraging en in elk geval binnen 72 uur"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-033a198a79f41609190697cb",
+      "versionId": "",
+      "quote": "tenzij de relevante informatie reeds is verstrekt, een eindverslag, uiterlijk 14 dagen nadat een corrigerende of risicobeperkende maatregel beschikbaar is"
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer of product with digital elements",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "action": {
+    "text": "Notify coordinating CSIRT and ENISA through the central platform when aware of actively exploited vulnerability.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Awareness of active exploitation; not every vulnerability.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "72-hour notification and final report qualified where relevant information already provided.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Early warning within 24 hours of awareness; notification within 72 hours; final report within 14 days of remedy or mitigation availability.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check Article 2 scope, commercial activity/open-source exclusions and Article 71 application dates; no determination of Flie applicability. https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
