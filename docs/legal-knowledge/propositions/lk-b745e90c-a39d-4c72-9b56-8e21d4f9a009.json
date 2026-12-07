@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-b745e90c-a39d-4c72-9b56-8e21d4f9a009",
+  "kind": "threshold",
+  "title": "Daily driving time",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-d4f7fe687f7fd7a1768902ed",
+      "versionId": "",
+      "quote": "De dagelijkse rijtijd mag niet meer bedragen dan negen uur."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-d4f7fe687f7fd7a1768902ed",
+      "versionId": "",
+      "quote": "De dagelijkse rijtijd mag echter worden verlengd tot ten hoogste tien uur, doch niet meer dan twee keer in een week."
+    }
+  ],
+  "actor": {
+    "text": "Driver subject to the regulation",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Limit daily driving time to nine hours, with limited extension.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Up to ten hours at most twice per week.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Check Articles 2–3, Belgian Article 13 derogations, AETR and later amendments; driving time is distinct from working time. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
