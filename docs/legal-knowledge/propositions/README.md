@@ -80,5 +80,15 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Base dangerous-goods decree tank inspection negative result notice and repeat inspection](lk-9617c33c-aec5-4780-a530-76ea183da52f.json) | PROPOSED |
 | [Base dangerous-goods decree recognised institution notification duty](lk-a3f6ad49-ff9b-4373-906b-a6e3a8bdf7ac.json) | PROPOSED |
 | [Ten-year construction liability insurance public-official exception](lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df.json) | PROPOSED |
+| [Book 7: receipt and acceptance in two-stage construction handover](lk-2bd51a70-5039-4be9-8c11-bcb8be5f963d.json) | PROPOSED |
+| [Book 7: rebuttable presumption of acceptance of separate design and supervision services](lk-b8d14490-bbca-47bc-9537-ff4cd8117cc7.json) | PROPOSED |
+| [Book 7: scope and lawful subject of settlement agreements](lk-89538ccb-d10c-4c98-9af7-4a43e0734165.json) | PROPOSED |
+| [Book 7: settlement of civil claim does not prevent criminal proceedings](lk-3d215e39-0f10-40df-af6a-9c13d01216db.json) | PROPOSED |
+| [Book 7: restrictions on avoidance of settlement](lk-fac24a10-fd84-4bfc-83cb-12d07c9df8b1.json) | PROPOSED |
+| [Book 7: strict interpretation of settled dispute and waiver](lk-5fcdab4b-d78d-4c58-b2f4-7291c08e087e.json) | PROPOSED |
+| [Book 7: settlement dissolution and price reduction by notification](lk-c2893cd9-dc89-4fc6-9344-1278f41ee3bc.json) | PROPOSED |
+| [Book 7 enactment: default risk allocation for contributions in ownership](lk-f9547b27-8111-4f15-b752-f041d732adba.json) | PROPOSED |
+| [Professional insurance compensation fund joint contribution obligation](lk-8f886b24-61e7-48f6-8c7c-441b7dc1f548.json) | PROPOSED |
+| [Professional insurance architect settlement offer ceiling](lk-ed3839c4-8dd3-45a6-b4f3-534907370e31.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
