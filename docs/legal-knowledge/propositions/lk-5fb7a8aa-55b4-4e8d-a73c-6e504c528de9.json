@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-5fb7a8aa-55b4-4e8d-a73c-6e504c528de9",
+  "kind": "obligation",
+  "title": "Monthly EPB-related records from permitting authorities",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-214b4d1298619976687b3c3d",
+      "versionId": "1443348",
+      "quote": "Iedere overheid die bevoegd is om omgevingsvergunningen voor stedenbouwkundige handelingen te verlenen of meldingen te registreren, bezorgt het VEKA maandelijks en elektronisch een lijst van de gemelde, vergunde, geschorste en vernietigde gestarte en voltooide werken, wijzigingen of handelingen waarvoor EPB-eisen gelden."
+    }
+  ],
+  "actor": {
+    "text": "Authority competent to issue urban planning environmental permits or register notifications",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Send VEKA an electronic list of the relevant EPB-subject works, modifications or acts with the statuses identified in the source.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Works, modifications or acts subject to EPB requirements.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Monthly.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Article 11.1.14 §2: public authority duty, not a contractor's filing duty; exact data exchange format and municipal additional requirements require separate verification.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

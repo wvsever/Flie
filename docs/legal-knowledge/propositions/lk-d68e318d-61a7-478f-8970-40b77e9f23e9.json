@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-d68e318d-61a7-478f-8970-40b77e9f23e9",
+  "kind": "financial",
+  "title": "Network liability aggregate compensation cap",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ef313a77c9eba4eba35507b0",
+      "versionId": "1540833",
+      "quote": "De gezamenlijke toepassing van verschillende aansprakelijkheidsgronden kan nooit leiden tot een hogere vergoeding dan de integrale herstelling van de geleden schade. De vergoeding is beperkt tot 2.000.000 euro per incident, voor het geheel van de schadegevallen. Als het totale bedrag van de schadevergoedingen dat maximumbedrag overschrijdt, is de schadevergoeding die verschuldigd is aan elke netgebruiker naar evenredigheid beperkt. Dit maximumbedrag geldt niet voor schade aan personen."
+    }
+  ],
+  "actor": {
+    "text": "Network users claiming compensation under the referenced liability provisions",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Limit aggregate compensation to full restoration of damage and allocate the incident cap proportionally when exceeded.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The incident cap does not apply to personal injury.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "EUR 2,000,000 per incident across all damage claims.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Article 4.1.11/2: verify referenced subsections and contractual derogations; not a universal damages cap.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
