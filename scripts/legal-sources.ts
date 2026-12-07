@@ -5035,6 +5035,28 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1',
   },
+  {
+    id: 'constructiv-basic-safety-training-faq',
+    title:
+      'Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)',
+    url: 'https://constructiv.be/fr/bien-etre/faq-bien-etre/faq-formation-de-base-en-securite/',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1c333f775ad2b2c479d2fcfc9aa71bc741f4bcb43a057bd398464600f19f6bea',
+  },
+  {
+    id: 'brussels-roadworks-decree-2019-gazette-annexes',
+    title:
+      'Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'rsvz-withholding-start-2026-10-30',
