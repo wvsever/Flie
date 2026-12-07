@@ -151,5 +151,11 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [AI Act provider notice after notified body designation change](lk-a84479d9-f4a4-4db4-b4b5-c42086ea1bf9.json) | PROPOSED |
 | [AI Act notifying authority report after designation change](lk-772d24cb-39c4-42a8-93a4-21de704c7a6a.json) | PROPOSED |
 | [AI Act provisional certificate validity extension after designation withdrawal](lk-2ddde947-71e2-4c7f-9f2b-152efb399388.json) | PROPOSED |
+| [Base dangerous-goods decree: recognised institution eligibility](lk-6b944d97-9101-4808-9d6f-279a57e2ff05.json) | PROPOSED |
+| [Base dangerous-goods decree: accreditation where required by RID or ADR](lk-66b6b989-f49e-417b-9638-6ab7eb597cdc.json) | PROPOSED |
+| [Base dangerous-goods decree: authorisation application contents](lk-78eaecac-d5e8-4bc8-ac87-b578658131ef.json) | PROPOSED |
+| [Base dangerous-goods decree: accreditation-based presumption of technical competence](lk-37826276-e920-4e51-94a9-6d3b1341cd2e.json) | PROPOSED |
+| [Base dangerous-goods decree: vehicle inspection document issuance timing](lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95.json) | PROPOSED |
+| [Base dangerous-goods decree: archived type approval fees](lk-9b22d210-aeb7-4e4e-babb-3a929e9d9a95.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
