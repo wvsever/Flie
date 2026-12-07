@@ -74,7 +74,9 @@ def acquire(source, output, hosts):
             ext = "html"
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)
-            if (title and BLOCK_PAGE.search(title.group(1))) or (\n                len(data) < 12000 and BLOCK_PAGE.search(head)\n            ):
+            if (title and BLOCK_PAGE.search(title.group(1))) or (
+                len(data) < 12000 and BLOCK_PAGE.search(head)
+            ):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")
             if re.search(rb"cf-chl-|challenge-platform|<title>\\s*(403|404|503)", data, re.I):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")

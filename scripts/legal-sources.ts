@@ -5484,12 +5484,17 @@ async function monitor(output: string): Promise<void> {
       for (;;) {
         const part = await reader.read();
         if (part.done) break;
-        size += part.value.length;
+        const chunk: unknown = part.value;
+        if (!(chunk instanceof Uint8Array)) {
+          await reader.cancel();
+          return { ...base, outcome: 'REJECTED', reason: 'unexpected response chunk' };
+        }
+        size += chunk.length;
         if (size > maxBytes) {
           await reader.cancel();
           return { ...base, outcome: 'MANUAL_REVIEW', reason: 'size limit' };
         }
-        chunks.push(part.value);
+        chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
       if (ext === 'pdf' && !Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-')))
