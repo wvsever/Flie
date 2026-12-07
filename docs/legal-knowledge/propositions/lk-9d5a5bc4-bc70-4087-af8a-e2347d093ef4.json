@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9d5a5bc4-bc70-4087-af8a-e2347d093ef4",
+  "kind": "threshold",
+  "title": "REACH Annex XVII appendix 16: polymer solubility test",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-88cc053aced62055cc98f4f6",
+      "versionId": "",
+      "quote": "temperatuur 20 °C"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-88cc053aced62055cc98f4f6",
+      "versionId": "",
+      "quote": "pH 7"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-88cc053aced62055cc98f4f6",
+      "versionId": "",
+      "quote": "duur van de test: 24 uur"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-88cc053aced62055cc98f4f6",
+      "versionId": "",
+      "quote": "Slagingscriterium: oplosbaarheid > 2 g/l."
+    }
+  ],
+  "actor": {
+    "text": "Actor testing solubility for entry 78.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Apply the specified solubility test conditions and pass criterion.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Temperature 20°C.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "pH 7.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Test duration 24 hours.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Solubility greater than 2 g/L.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Appendix 16; read full dosage, particle size preparation, representative material requirements and allowed OECD guidelines. Passing a valid test is required to support the corresponding entry 78 exclusion.",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+  ],
+  "review": null
+}
