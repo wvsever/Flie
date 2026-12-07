@@ -13,3 +13,7 @@ Use the authoritative extraction implementation to establish exact passage ident
 ## Additional disputed industrial-building reference
 
 The second CI run rejected the quotation for fire-brigade staging positions in section 8.1.1 (`p-27d6753db17f3229c5b9ca96`), despite its appearance in the archived HTML. The proposed JSON has been withdrawn until the official extractor's exact output can be verified. Investigate the requirement for safe, suitable and continuously accessible staging positions near industrial buildings. This is not a validated proposition.
+
+## Re-extraction diagnostic follow-up
+
+PR #120 re-extracted the archived source using the official Python validator. The diagnostic confirmed the original parking passage IDs for the protection threshold, threshold exception, automatic detection and sprinkler design. The four withdrawn propositions are resubmitted for validation, with shorter contiguous quotation fragments where earlier exact matching failed. The staging reference is also resubmitted, but its original full quotation was not found by the diagnostic. Do not treat the resubmitted propositions as reviewed or the notes as executable legal rules. The temporary diagnostics have been removed from the proposed changes; successful unmodified CI remains a prerequisite to merge.
