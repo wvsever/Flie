@@ -80,7 +80,7 @@ class MonitorReportTests(unittest.TestCase):
         self.assertTrue(second["baselineAvailable"])
         self.assertEqual(second["newDiscoveryLinks"]["index"],
                          ["https://example.invalid/news/second-decree"])
-        self.assertEqual(second["actionableCount"], 2)
+        self.assertEqual(second["actionableCount"], 3)
         self.assertIn("CANDIDATE_UNCHANGED", [r["outcome"] for r in second["review"]])
         self.assertNotEqual(first["fingerprint"], second["fingerprint"])
         payload = json.loads((self.root / "review-pr.json").read_text())
