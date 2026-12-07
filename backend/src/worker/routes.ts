@@ -247,6 +247,10 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'welcomeRecords.create'
+  | 'welcomeRecord.remove'
+  | 'workstationSheet.save'
+  | 'workstationSheet.remove'
   | 'lendingNotes.list'
   | 'lendingNotes.create'
   | 'lendingNote.update'
@@ -465,6 +469,13 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056).
+  { path: '/welcome-records', methods: { POST: 'welcomeRecords.create' } },
+  { path: '/welcome-records/:id', methods: { DELETE: 'welcomeRecord.remove' } },
+  {
+    path: '/workstation-sheets/:id',
+    methods: { PUT: 'workstationSheet.save', DELETE: 'workstationSheet.remove' },
+  },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {

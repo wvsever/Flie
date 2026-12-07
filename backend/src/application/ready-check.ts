@@ -27,12 +27,14 @@ import type { FirstSiteDay, SafetyStore, SiteRequirements, SiteTemporaryMobile }
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
+import type { WelcomeStore } from './welcome';
 
 export interface ReadyCheckDeps extends SiteDeps {
   readonly planning: PlanningStore;
   readonly dossier: DossierStore;
   readonly permits: SitePermitStore;
   readonly safety: SafetyStore;
+  readonly welcome: WelcomeStore;
 }
 
 /** The dossier kinds the check reads. */
@@ -85,6 +87,35 @@ export interface ReadySafetyRecord {
   readonly validUntil: string | null;
 }
 
+/**
+ * A planned worker's engagement that day with its welcome (BC44, ADR 0056): who organised it,
+ * who accompanied the newcomer and the day. The workstation sheet of an agency engagement goes to
+ * administrators only (`sheet` is absent for a supervisor). Whether a welcome is missing is
+ * worked out in the browser.
+ */
+export interface ReadyWelcome {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly startsOn: string;
+  /** The employer is a temporary work agency (ADR 0038). */
+  readonly agency: boolean;
+  readonly record: {
+    readonly id: string;
+    readonly welcomedOn: string;
+    readonly accompaniedById: string | null;
+    readonly accompaniedByName: string;
+    readonly organiserName: string;
+    readonly recordedAt: string;
+    readonly version: number;
+  } | null;
+  readonly sheet?: {
+    readonly sheetNumber: string;
+    readonly sheetDate: string | null;
+    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
+    readonly version: number;
+  } | null;
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -105,6 +136,8 @@ export interface ReadyCheckAnswer {
     /** The planned workers' first day on a construction site, for the first month. */
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
+  /** The planned workers' engagements that day with their welcome (BC44, ADR 0056). */
+  readonly welcome: readonly ReadyWelcome[];
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -172,6 +205,21 @@ export async function readyCheckInputs(
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
   const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
+  const agencies = new Set(employers.filter((e) => e.temporaryAgency).map((e) => e.id));
+
+  // BC44, ADR 0056: each planned worker's engagement that day, with its welcome and, for an
+  // administrator, an agency engagement's workstation sheet.
+  const covering = engagements.filter(
+    (engagement) => workerIds.has(engagement.workerId) && isActiveOn(engagement, date),
+  );
+  const coveringIds = covering.map((engagement) => engagement.id);
+  const agencyIds = covering
+    .filter((engagement) => agencies.has(engagement.employerId))
+    .map((engagement) => engagement.id);
+  const [welcomes, sheets] = await Promise.all([
+    deps.welcome.forEngagements(coveringIds),
+    admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
+  ]);
 
   return ok({
     date,
@@ -228,5 +276,44 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays,
     },
+    welcome: covering.map((engagement) => {
+      const record = welcomes.find((each) => each.engagementId === engagement.id);
+      const agency = agencies.has(engagement.employerId);
+      const sheet = sheets.find((each) => each.engagementId === engagement.id);
+      return {
+        workerId: engagement.workerId,
+        engagementId: engagement.id,
+        startsOn: engagement.startsOn,
+        agency,
+        record:
+          record === undefined
+            ? null
+            : {
+                id: record.id,
+                welcomedOn: record.welcomedOn,
+                accompaniedById: record.accompaniedByWorkerId,
+                accompaniedByName:
+                  record.accompaniedByWorkerId === null
+                    ? ''
+                    : (workerName.get(record.accompaniedByWorkerId) ?? ''),
+                organiserName: record.organiserName,
+                recordedAt: record.recordedAt,
+                version: record.version,
+              },
+        ...(admin && agency
+          ? {
+              sheet:
+                sheet === undefined
+                  ? null
+                  : {
+                      sheetNumber: sheet.sheetNumber,
+                      sheetDate: sheet.sheetDate,
+                      healthSurveillance: sheet.healthSurveillance,
+                      version: sheet.version,
+                    },
+            }
+          : {}),
+      };
+    }),
   });
 }

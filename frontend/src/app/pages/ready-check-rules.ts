@@ -20,6 +20,7 @@ import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
+import { shiftDays } from '../shared/today';
 
 /** A planned shift as `GET /plan` returns it. */
 export interface PlannedShift {
@@ -45,7 +46,12 @@ export type ReadyCode =
   // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
   | 'permit-ended'
   // An own worker planned on a site outside Belgium with no Belgian A1 that day (BC28, ADR 0048).
-  | 'a1-abroad';
+  | 'a1-abroad'
+  // A new engagement with no welcome recorded (BC44, ADR 0056); for an agency engagement, its
+  // workstation sheet not recorded, and health surveillance recorded as unknown.
+  | 'welcome-missing'
+  | 'sheet-missing'
+  | 'health-surveillance-unknown';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -102,6 +108,44 @@ export type ReadyDocument = Pick<
   readonly issuingCountry?: string | null;
 };
 
+/**
+ * A planned worker's engagement that day with its welcome (BC44, ADR 0056). `sheet` is an agency
+ * engagement's workstation sheet, read by administrators only: absent for a supervisor.
+ */
+export interface ReadyWelcome {
+  readonly workerId: string;
+  readonly engagementId: string;
+  readonly startsOn: string;
+  readonly agency: boolean;
+  readonly record: {
+    readonly id: string;
+    readonly welcomedOn: string;
+    readonly accompaniedById: string | null;
+    readonly accompaniedByName: string;
+    readonly organiserName: string;
+    readonly recordedAt: string;
+    readonly version: number;
+  } | null;
+  readonly sheet?: {
+    readonly sheetNumber: string;
+    readonly sheetDate: string | null;
+    readonly healthSurveillance: 'yes' | 'no' | 'unknown';
+    readonly version: number;
+  } | null;
+}
+
+/**
+ * An engagement that started at most this many days before the checked day is new, so its
+ * worker is a newcomer to welcome (the agent's choice, ADR 0056; whether a worker returning after
+ * a long gap is a beginner is not decided). Older engagements raise nothing.
+ */
+export const NEW_ENGAGEMENT_DAYS = 30;
+
+/** Whether a planned worker's engagement that day is new enough to need a welcome. */
+export function isNewcomer(entry: Pick<ReadyWelcome, 'startsOn'>, date: string): boolean {
+  return entry.startsOn <= date && entry.startsOn >= shiftDays(date, -NEW_ENGAGEMENT_DAYS);
+}
+
 /** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
 export interface ReadyCheckAnswer {
   readonly date: string;
@@ -115,6 +159,8 @@ export interface ReadyCheckAnswer {
   readonly permits: readonly SitePermit[];
   /** The planned workers' safety records (kind and days only) and the planned sites' requirements. */
   readonly safety: ReadySafety;
+  /** The planned workers' engagements that day with their welcome (BC44, ADR 0056). */
+  readonly welcome?: readonly ReadyWelcome[];
 }
 
 /** What the safety gaps read (BC8, ADR 0039): never an issuer, reference or reason. */
@@ -139,6 +185,8 @@ export interface ReadyInputs {
   readonly safety?: ReadySafety;
   /** The permits recorded per site (BC16); absent where they could not be read. */
   readonly permits?: readonly SitePermit[];
+  /** The planned workers' engagements with their welcome (BC44); none read, none checked. */
+  readonly welcome?: readonly ReadyWelcome[];
 }
 
 const current = (document: ReadyDocument, date: string): boolean => {
@@ -335,6 +383,24 @@ function safetyItems(
   return items;
 }
 
+/**
+ * A newcomer without a welcome recorded (BC44, ADR 0056): one gap, advice only. For an agency
+ * engagement read by an administrator, the workstation sheet not recorded is a gap too, and
+ * health surveillance recorded as unknown stays an open question. Nothing is held.
+ */
+function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  const entry = inputs.welcome?.find((each) => each.workerId === workerId);
+  if (entry === undefined || !isNewcomer(entry, inputs.date)) return [];
+  const base = { subject: 'worker', id: workerId, name } as const;
+  const items: ReadyItem[] = [];
+  if (entry.record === null) items.push({ ...base, kind: 'gap', code: 'welcome-missing' });
+  if (entry.agency && entry.sheet === null)
+    items.push({ ...base, kind: 'gap', code: 'sheet-missing' });
+  if (entry.agency && entry.sheet?.healthSurveillance === 'unknown')
+    items.push({ ...base, kind: 'unknown', code: 'health-surveillance-unknown' });
+  return items;
+}
+
 /** Each planned worker and site once, in the order first planned, with what is not ready. */
 export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const shifts = inputs.shifts.filter((shift) => shift.date === inputs.date);
@@ -352,6 +418,7 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
       ...workerItems(id, name, inputs),
       ...safetyItems(id, name, shifts, inputs),
       ...abroadItems(id, name, shifts, inputs),
+      ...welcomeItems(id, name, inputs),
     ];
     if (found.length === 0) readyWorkers.push(name);
     items.push(...found);

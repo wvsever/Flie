@@ -148,6 +148,8 @@ import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
 import { sendPermitReminders } from '../application/site-permit-reminders';
 import * as lendingNotes from '../application/lending-notes';
+import * as welcome from '../application/welcome';
+import { D1WelcomeStore } from './adapters/d1-welcome-store';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
 import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
@@ -1452,11 +1454,37 @@ const SITE_PERMIT_HANDLERS = {
   'readyCheck.get': siteRead(
     (c) =>
       readyCheckInputs(
-        { ...c.sites, permits: new D1SitePermitStore(c.env.DB) },
+        {
+          ...c.sites,
+          permits: new D1SitePermitStore(c.env.DB),
+          welcome: new D1WelcomeStore(c.env.DB),
+        },
         c.actor,
         c.url.searchParams.get('date'),
       ),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056). */
+function welcomeDeps(c: Context): welcome.WelcomeDeps {
+  return { ...c.sites, welcome: new D1WelcomeStore(c.env.DB) };
+}
+
+const WELCOME_HANDLERS = {
+  'welcomeRecords.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await welcome.recordWelcome(welcomeDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'welcomeRecord.remove': siteMutation((c, b) =>
+    welcome.withdrawWelcome(welcomeDeps(c), c.actor, id(c), b),
+  ),
+  'workstationSheet.save': siteMutation((c, b) =>
+    welcome.saveWorkstationSheet(welcomeDeps(c), c.actor, id(c), b),
+  ),
+  'workstationSheet.remove': siteMutation((c, b) =>
+    welcome.removeWorkstationSheet(welcomeDeps(c), c.actor, id(c), b),
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -2560,6 +2588,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_PERMIT_HANDLERS,
   ...VEHICLE_PAPER_HANDLERS,
   ...LENDING_NOTE_HANDLERS,
+  ...WELCOME_HANDLERS,
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,

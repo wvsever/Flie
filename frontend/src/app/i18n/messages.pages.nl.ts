@@ -2814,6 +2814,57 @@ export const pagesNl: PageMessages = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'gepland op een werf in {country}, zonder A1-attest van België dat voor deze dag geldig is ingevuld. Vraag je sociaal secretariaat of adviseur of er een nodig is, en vul het in het dossier in met België als land van afgifte.',
+  'ready.code.welcome-missing':
+    'nieuwe werknemer: onthaal niet geregistreerd. Vul hieronder in wie hem of haar begeleidt en dat de informatie en instructies gegeven zijn. Planning en tijdregistratie gaan zonder door.',
+  'ready.code.sheet-missing':
+    'uitzendkracht: het nummer van de werkpostfiche is niet ingevuld. Vul het hieronder in.',
+  'ready.code.health-surveillance-unknown':
+    'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
+  'welcome.title': 'Onthaal van nieuwe werknemers',
+  'welcome.hint':
+    'Voor een tewerkstelling die de laatste 30 dagen begon. De codex over het welzijn op het werk vraagt de werkgever een nieuwe werknemer te onthalen, een ervaren collega aan te wijzen die hem of haar begeleidt en de informatie en instructies te geven. Alleen advies: niets wordt tegengehouden.',
+  'welcome.for': 'Onthaal van {name}',
+  'welcome.recorded':
+    'Onthaald op {date}, georganiseerd door {organiser}, begeleid door {colleague}.',
+  'welcome.colleagueGone': 'een voormalige werknemer',
+  'welcome.print': 'Verklaring afdrukken',
+  'welcome.withdraw': 'Intrekken',
+  'welcome.confirmWithdraw':
+    'Het onthaal van {name} intrekken? Doe dit alleen voor een onthaal dat per vergissing is geregistreerd.',
+  'welcome.statementTitle': 'Onthaal van een nieuwe werknemer',
+  'welcome.statementBody':
+    '{organiser} organiseerde het onthaal van {name} op {date}. {colleague}, een ervaren werknemer, werd aangewezen om hem of haar te begeleiden. De informatie en instructies werden gegeven.',
+  'welcome.statementStart': 'Eerste dag van de tewerkstelling: {date}.',
+  'welcome.statementSheet':
+    'Werkpostfiche nr. {number} van {date}. Gezondheidstoezicht van toepassing: {health}.',
+  'welcome.statementRecorded': 'Geregistreerd in Flie op {date}.',
+  'welcome.statementSign': 'Handtekening van {organiser}:',
+  'welcome.statementModel':
+    'Opgemaakt uit wat in Flie is geregistreerd; niet het model van de FOD WASO. Een bedrijf dat het model niet gebruikt, is verantwoordelijk voor de overeenstemming met de inhoud ervan (codex over het welzijn op het werk, art. I.1-5, § 2). Of een elektronische verklaring onder de naam van de organisator volstaat, is niet bevestigd.',
+  'welcome.missing': 'Onthaal niet geregistreerd.',
+  'welcome.colleague': 'Ervaren collega die begeleidt',
+  'welcome.pick': 'Kies een collega',
+  'welcome.day': 'Dag van het onthaal',
+  'welcome.given': 'De informatie en instructies werden gegeven',
+  'welcome.organiserHint':
+    'Jij wordt geregistreerd als organisator, en de verklaring draagt jouw naam.',
+  'welcome.save': 'Onthaal registreren',
+  'welcome.sheetHint':
+    'Uitzendkracht: vul het nummer en de datum van de werkpostfiche in, nooit de inhoud. De fiche, of een register met het nummer ervan, kan als onthaaldocument dienen.',
+  'welcome.sheetNumber': 'Nummer van de werkpostfiche',
+  'welcome.sheetDate': 'Datum van de fiche',
+  'welcome.health': 'Gezondheidstoezicht van toepassing',
+  'welcome.health.unknown': 'Onbekend',
+  'welcome.health.yes': 'Ja',
+  'welcome.health.no': 'Nee',
+  'welcome.saveSheet': 'Fiche bewaren',
+  'welcome.exists':
+    'Voor deze tewerkstelling is al een onthaal geregistreerd. Open de controle opnieuw.',
+  'welcome.colleagueInactive': 'Die collega is niet meer actief. Kies een andere.',
+  'welcome.erased': 'De gegevens van deze werknemer zijn gewist.',
+  'welcome.stale':
+    'Iemand heeft dit intussen gewijzigd. Open de controle opnieuw en probeer nog eens.',
+  'welcome.notAgency': 'Deze tewerkstelling is niet bij een uitzendbureau.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
   // Expense receipts by photo (BC14, ADR 0037).

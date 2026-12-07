@@ -88,6 +88,17 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO lending_notes (id, worker_id, borrower_company_number, starts_on, ends_on, reference_kind, reference, created_at, updated_at) VALUES (?, ?, '0812345603', '2026-06-08', '2026-06-12', 'notice', 'SYNTH-NOTICE-1', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // Robin's welcome and a workstation sheet on Robin's engagement (BC44, ADR 0056), and a
+    // welcome Robin organised as Kim's accompanying colleague.
+    env.DB.prepare(
+      "INSERT INTO welcome_records (id, engagement_id, accompanied_by_worker_id, welcomed_on, organiser_user_id, created_at, updated_at) VALUES (?, '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e01', '2026-01-05', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), DEMO.admin, at, at),
+    env.DB.prepare(
+      "INSERT INTO workstation_sheets (engagement_id, sheet_number, health_surveillance, created_at, updated_at) VALUES ('6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', 'SYNTH-WS-1', 'unknown', ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO welcome_records (id, engagement_id, accompanied_by_worker_id, welcomed_on, organiser_user_id, created_at, updated_at) VALUES (?, '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f03', ?, '2026-01-05', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, DEMO.employee, at, at),
     // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
@@ -277,6 +288,10 @@ describe('personal data export', () => {
         'expenseReceipts',
         'expenseReceiptRejections',
         'siteCoordinatorLinks',
+        'welcomeRecords',
+        'workstationSheets',
+        'welcomesAccompanied',
+        'welcomesOrganised',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);

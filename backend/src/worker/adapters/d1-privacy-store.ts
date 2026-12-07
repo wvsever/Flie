@@ -342,6 +342,41 @@ const SECTIONS: readonly {
           WHERE n.worker_id = ?1 ORDER BY n.starts_on`,
   },
   {
+    // Their welcome as a new worker (BC44, ADR 0056): the day, the colleague and the organiser.
+    name: 'welcomeRecords',
+    by: 'worker',
+    sql: `SELECT r.id, e.starts_on AS engagementStartsOn, r.welcomed_on AS welcomedOn,
+            c.display_name AS accompaniedBy, u.display_name AS organiser, r.created_at AS recordedAt
+          FROM welcome_records r JOIN engagements e ON e.id = r.engagement_id
+            LEFT JOIN workers c ON c.id = r.accompanied_by_worker_id
+            LEFT JOIN users u ON u.id = r.organiser_user_id
+          WHERE e.worker_id = ?1 ORDER BY r.welcomed_on`,
+  },
+  {
+    // Their workstation sheets as an agency worker (BC44): number, date and the yes/no/unknown.
+    name: 'workstationSheets',
+    by: 'worker',
+    sql: `SELECT e.starts_on AS engagementStartsOn, s.sheet_number AS sheetNumber,
+            s.sheet_date AS sheetDate, s.health_surveillance AS healthSurveillance,
+            s.created_at AS createdAt, s.updated_at AS updatedAt
+          FROM workstation_sheets s JOIN engagements e ON e.id = s.engagement_id
+          WHERE e.worker_id = ?1 ORDER BY e.starts_on`,
+  },
+  {
+    // Welcomes where they were the accompanying colleague (BC44): the day only.
+    name: 'welcomesAccompanied',
+    by: 'worker',
+    sql: `SELECT id, welcomed_on AS welcomedOn FROM welcome_records
+          WHERE accompanied_by_worker_id = ?1 ORDER BY welcomed_on`,
+  },
+  {
+    // Welcomes they organised (BC44): the day and when they recorded it.
+    name: 'welcomesOrganised',
+    by: 'user',
+    sql: `SELECT id, welcomed_on AS welcomedOn, created_at AS recordedAt FROM welcome_records
+          WHERE organiser_user_id = ?1 ORDER BY welcomed_on`,
+  },
+  {
     // Safety qualifications (BC8, ADR 0039): references and days, withdrawn ones too.
     name: 'safetyQualifications',
     by: 'worker',
@@ -675,6 +710,18 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
       // reference stay as the company's own record until their retention period ends.
       this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
+      // Their welcome and workstation sheets (BC44, ADR 0056) go with them. A welcome where they
+      // accompanied or organised stays, naming them by the label.
+      this.db
+        .prepare(
+          'DELETE FROM welcome_records WHERE engagement_id IN (SELECT id FROM engagements WHERE worker_id = ?1)',
+        )
+        .bind(w),
+      this.db
+        .prepare(
+          'DELETE FROM workstation_sheets WHERE engagement_id IN (SELECT id FROM engagements WHERE worker_id = ?1)',
+        )
+        .bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events. Earlier rejections
       // of any of them go too: they say what the person once claimed and why it was refused.
