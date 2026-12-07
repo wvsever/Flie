@@ -77,7 +77,7 @@ const MAIL_KEYS: Readonly<Record<PermitMailState, MessageKey>> = {
           (submit)="$event.preventDefault(); save()"
         >
           <h2 id="permit-email-heading">{{ i18n.t('permitReminders.settingTitle') }}</h2>
-          <p class="notice" data-mail-state [class.notice-error]="mailState() !== 'configured'">
+          <p class="notice" data-mail-state [class.notice-pending]="mailState() !== 'configured'">
             {{ i18n.t(mailKey()) }}
           </p>
           <label class="choice">

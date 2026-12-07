@@ -41,6 +41,16 @@ import {
       padding: 0;
       list-style: none;
     }
+
+    /* A line to act on before paying stands apart from the information lines. */
+    .advice-warning {
+      background: var(--warn-soft);
+    }
+
+    /* Company names are long: on a phone the company takes the whole row, the day the next. */
+    .company-field {
+      flex: 2 1 16rem;
+    }
   `,
   template: `
     <div class="page">
@@ -67,7 +77,7 @@ import {
         >
           <h2 id="payment-heading">{{ i18n.t('paymentAdvice.paymentTitle') }}</h2>
           <div class="form-row">
-            <div class="field grow">
+            <div class="field company-field">
               <label class="field-label" for="payment-company">{{
                 i18n.t('paymentAdvice.company')
               }}</label>
@@ -112,7 +122,11 @@ import {
           </h2>
           <ul class="advice" aria-live="polite">
             @for (line of advice.lines; track line.kind) {
-              <li class="small notice" [attr.data-advice]="line.kind">
+              <li
+                class="small notice"
+                [class.advice-warning]="line.warning"
+                [attr.data-advice]="line.kind"
+              >
                 @if (line.warning) {
                   <span class="badge" data-status="pending">{{
                     i18n.t('paymentAdvice.beforePaying')

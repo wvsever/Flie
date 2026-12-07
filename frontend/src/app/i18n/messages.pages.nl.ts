@@ -3028,6 +3028,7 @@ export const pagesNl: PageMessages = {
   'withholding.beforePayment':
     'Vóór een betaling: wat je controles zeggen op de dag dat je betaalt',
   'paymentAdvice.title': 'Vóór een betaling',
+  'paymentAdvice.titleFor': 'Vóór een betaling aan {name}',
   'paymentAdvice.hint':
     'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
   'paymentAdvice.never':

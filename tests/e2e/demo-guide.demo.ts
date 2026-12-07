@@ -635,7 +635,7 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   await expect(page.getByText('Uw bedrijf bewaart controles 10 jaar')).toBeVisible();
 
   // Before a payment (ADR 0053): advice from the recorded checks, worked out in the browser.
-  await page.getByRole('link', { name: /^Vóór een betaling/ }).click();
+  await page.getByRole('link', { name: /^Vóór een betaling: / }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Vóór een betaling' })).toBeVisible();
   const payment = page.getByRole('form', { name: 'De betaling' });
   await payment.getByLabel('Bedrijf dat je betaalt').selectOption('0203040596');

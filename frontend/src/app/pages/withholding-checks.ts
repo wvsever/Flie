@@ -181,6 +181,14 @@ const STATUS: Readonly<Record<Freshness, string>> = {
                   >
                     {{ i18n.t('withholding.record') }}
                   </button>
+                  <a
+                    class="btn btn-secondary"
+                    routerLink="/withholding-checks/before-payment"
+                    [queryParams]="{ number: line.companyNumber }"
+                    [attr.aria-label]="i18n.t('paymentAdvice.titleFor', { name: label(line) })"
+                  >
+                    {{ i18n.t('paymentAdvice.title') }}
+                  </a>
                   @if (line.latest !== null) {
                     <button
                       type="button"

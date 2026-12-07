@@ -168,6 +168,13 @@ test('before a payment, the office sees what its checks say about the day it pay
     page.getByRole('form', { name: 'Record a check' }).getByLabel('Company number'),
   ).toHaveValue(new RegExp(number.slice(0, 4)));
   expect(sent).toEqual([]);
+
+  // Each company on the list opens the page with itself chosen.
+  await page.getByRole('link', { name: `Before a payment to ${name}` }).click();
+  await expect(page).toHaveURL(/\/withholding-checks\/before-payment\?number=/);
+  await expect(
+    page.getByRole('region', { name: `Paying ${name}` }).locator('[data-advice="obligation"]'),
+  ).toBeVisible();
 });
 
 test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {

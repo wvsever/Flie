@@ -64,11 +64,17 @@ const read = async <T>(promise: Promise<T>): Promise<T | null> => {
       border: 1px solid var(--muted);
       border-radius: 8px;
     }
+    /* The day on its own row, then the previous and next day side by side, on any width. */
     .day-nav {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 0.5rem;
-      align-items: end;
+      max-width: 28rem;
+    }
+    .day-nav .field {
+      grid-column: 1 / -1;
+      order: -1;
+      margin: 0;
     }
     .note {
       white-space: pre-line;

@@ -3066,6 +3066,7 @@ export const pagesFr: PageMessages = {
   'withholding.beforePayment':
     'Avant un paiement : ce que disent vos contrôles le jour où vous payez',
   'paymentAdvice.title': 'Avant un paiement',
+  'paymentAdvice.titleFor': 'Avant un paiement à {name}',
   'paymentAdvice.hint':
     'Choisissez l’entreprise que vous allez payer, ou que vous avez payée, et le jour du paiement. Flie montre ce que vos contrôles de retenue enregistrés disent de ce jour. Rien n’est enregistré ici.',
   'paymentAdvice.never':

@@ -2978,6 +2978,7 @@ export const pagesEn = {
   // Advice before a payment to a counterparty (BC3, ADR 0053).
   'withholding.beforePayment': 'Before a payment: what your checks say on the day you pay',
   'paymentAdvice.title': 'Before a payment',
+  'paymentAdvice.titleFor': 'Before a payment to {name}',
   'paymentAdvice.hint':
     'Choose the company you are about to pay, or paid, and the day of the payment. Flie shows what your recorded withholding checks say about that day. Nothing is saved here.',
   'paymentAdvice.never':
