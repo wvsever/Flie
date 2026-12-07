@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-681d55c9-644d-421d-91ba-2b4826fbc67c",
+  "kind": "obligation",
+  "title": "Gas boiler-room manual emergency shutoff",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "4.5.2.4 Bovendien, moet het mogelijk zijn om de energietoevoer (elektrisch en brandstof) manueel uit te schakelen via een bediening gelegen buiten het stooklokaal."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "De kraan van de gasmeter of tussengasmeter kan de functie van deze sectioneerkraan vervullen indien aan bovenstaande voorwaarden voldaan is."
+    }
+  ],
+  "actor": {
+    "text": "Covered boiler-room installation; explicit duty-holder not stated.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Provide a way to manually disconnect electricity and fuel using a control outside the boiler room.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "A gas-meter or intermediate gas-meter valve may serve as the sectioning valve if the preceding conditions are met.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read alongside chapter 4.2 and 4.5: gas-fired boiler rooms with aggregate combustion input >=75 kW; scope and valve details require separate verification. The archived distance wording lacks a unit; do not infer one.",
+    "Archived source wording only. Verify authentic publication, later amendments, effective dates, related provisions and actual applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

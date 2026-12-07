@@ -13,6 +13,11 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Conditional employer half-payment for unworked bad-weather hours](lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d.json) | PROPOSED |
 | [Employer or delegate decides weather-related work suspension](lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd.json) | PROPOSED |
 | [Weather interruption: resumption, availability and reasonable alternative tasks](lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e.json) | PROPOSED |
+| [Brussels LEZ day pass purchase and conditional late regularisation](lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2.json) | PROPOSED |
+| [Brussels LEZ vehicle registration and conditional late application](lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93.json) | PROPOSED |
+| [Brussels LEZ caregiver derogation limited to one vehicle](lk-cb899fc2-d11a-45b7-9615-fec267c135f9.json) | PROPOSED |
+| [Brussels LEZ annex correction for specified heavy vehicle category](lk-87dcd732-4c20-456a-a0dc-d63b93e96314.json) | PROPOSED |
+| [Brussels LEZ parental derogation for specified disability card holder](lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85.json) | PROPOSED |
 | [AREI Book 3 temporary high-voltage overhead line supports exempt from foundation wording](lk-9bed14c9-598c-49b5-8af1-fb73b030dc49.json) | PROPOSED |
 | [AREI Book 3 mechanical stability rules distinguish overhead line categories](lk-bdfb1dde-98cc-4345-8cea-a84ef6ab5ed7.json) | PROPOSED |
 | [AREI Book 3 aerodynamic coefficient and associated table amendments](lk-90619c70-a9c9-454c-afb2-0fc26dcd3739.json) | PROPOSED |
