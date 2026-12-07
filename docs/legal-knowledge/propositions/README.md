@@ -13,6 +13,11 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Conditional employer half-payment for unworked bad-weather hours](lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d.json) | PROPOSED |
 | [Employer or delegate decides weather-related work suspension](lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd.json) | PROPOSED |
 | [Weather interruption: resumption, availability and reasonable alternative tasks](lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e.json) | PROPOSED |
+| [Brussels LEZ day pass purchase and conditional late regularisation](lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2.json) | PROPOSED |
+| [Brussels LEZ vehicle registration and conditional late application](lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93.json) | PROPOSED |
+| [Brussels LEZ caregiver derogation limited to one vehicle](lk-cb899fc2-d11a-45b7-9615-fec267c135f9.json) | PROPOSED |
+| [Brussels LEZ annex correction for specified heavy vehicle category](lk-87dcd732-4c20-456a-a0dc-d63b93e96314.json) | PROPOSED |
+| [Brussels LEZ parental derogation for specified disability card holder](lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85.json) | PROPOSED |
 | [Brussels LEZ authority designation changes to Atlas.brussels fiscal services](lk-79580889-f2a1-4f41-9581-ad14854a4f64.json) | PROPOSED |
 | [Brussels LEZ article 7 terminology amended in Dutch and French](lk-017923ae-3e37-4479-a166-ff289ba72610.json) | PROPOSED |
 

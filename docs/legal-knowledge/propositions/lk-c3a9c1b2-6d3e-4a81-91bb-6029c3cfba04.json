@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-c3a9c1b2-6d3e-4a81-91bb-6029c3cfba04",
+  "kind": "obligation",
+  "title": "GNSS altitude correction provenance",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-d2707f26376a4ac5a9525ff7",
+      "versionId": "",
+      "quote": "Indien de hoogte slechts is gemeten met een GNSS, worden de hoogtegegevens van de GNSS gecontroleerd op consistentie en eventueel gecorrigeerd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-d2707f26376a4ac5a9525ff7",
+      "versionId": "",
+      "quote": "Metingen die meer dan 40 m afwijken van de hoogte die wordt weergegeven op de topografische kaart, worden handmatig gecorrigeerd. De oorspronkelijke en niet-gecorrigeerde gegevens worden bewaard en de gecorrigeerde gegevens worden gemarkeerd."
+    }
+  ],
+  "actor": {
+    "text": "RDE procedure using only GNSS altitude",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Check GNSS altitude against suitable terrain model or topographic map, correct readings diverging by more than 40 m from the map, retain uncorrected originals and mark corrections.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidation of 13 August 2026. Technical approval or laboratory procedure, not a routine construction fleet obligation. Verify precise annex, tables, vehicle category, cited instruments, exceptions, transitional measures and authentic publications before applying.",
+    "No final applicability or effective period established; not executable. Empty claim arrays are not proof that no conditions or exceptions exist."
+  ],
+  "review": null
+}

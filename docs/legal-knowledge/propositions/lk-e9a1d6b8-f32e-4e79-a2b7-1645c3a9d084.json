@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e9a1d6b8-f32e-4e79-a2b7-1645c3a9d084",
+  "kind": "obligation",
+  "title": "RDE test recording completeness",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b32f06a56dc2f1015e39adb6",
+      "versionId": "",
+      "quote": "De bemonstering, meting en registratie van parameters wordt voortgezet gedurende de gehele test van het voertuig op de weg."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b32f06a56dc2f1015e39adb6",
+      "versionId": "",
+      "quote": "Bij de registratie van de parameters moeten de gegevens voor meer dan 99 % compleet zijn."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b32f06a56dc2f1015e39adb6",
+      "versionId": "",
+      "quote": "De meting en de registratie van gegevens mogen worden onderbroken gedurende minder dan 1 % van de totale duur van de rit, maar niet langer dan een aaneengesloten duur van 30 s, en uitsluitend in het geval van onbedoeld signaalverlies of voor onderhoud van het PEMS."
+    }
+  ],
+  "actor": {
+    "text": "RDE testing procedure",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Maintain sufficiently complete measurement data during the road test.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Only unintended signal loss or PEMS maintenance; total interruptions below 1% of journey duration and no continuous interruption exceeding 30 seconds.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Data completeness strictly greater than 99%.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Technical type-approval/test requirement, not a routine construction fleet operator obligation. Check the actual annex and referenced provisions, vehicle category, transitional dates and authentic amending texts. Mechanical article labels are not annex identifiers.",
+    "Unreviewed research; no effective period or final applicability decision asserted."
+  ],
+  "review": null
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+  "kind": "obligation",
+  "title": "Automatic cutoff of gas-fired boiler room energy supply",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "quote": "4.5 Stooklokalen met verbrandingstoestellen met een gecumuleerd verbrandingsdebiet groter dan of gelijk aan 75 kW"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "quote": "4.5.2 Stooklokalen die gevoed worden met gasvormige brandstof"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "quote": "4.5.2.1 De energietoevoer (elektrisch en brandstof) van het stooklokaal is uitgerust met een automatische uitschakeling."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "quote": "De automatische uitschakeling van de brandstoftoevoer wordt verzekerd door een magneetafsluiter die zich bevindt:"
+    }
+  ],
+  "actor": {
+    "text": "Covered gas-fired boiler room installation; specific duty-holder not stated.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "Equip electricity and fuel supply with automatic shutdown, including solenoid cutoff of fuel supply.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Gas-fired boiler rooms in the scope of chapter 4.5.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Aggregate combustion input at least 75 kW.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Chapter 4.5.2.1; verify annex scope, valve placement (at gas inlet in room or outdoors) and associated technical conditions.",
+    "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

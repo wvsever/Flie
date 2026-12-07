@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9d842d55-f914-4555-907d-9084fca6c153",
+  "kind": "obligation",
+  "title": "Automatic shutdown and opening of motorised ventilation dampers",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "4.5.2.3 De automatische uitschakeling van de energietoevoer en de opening van de eventuele gemotoriseerde verluchtingskleppen wordt als volgt bevolen:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "- automatisch bij de detectie van een gaslek in het stooklokaal ;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "- automatisch bij de detectie van een brand in het stooklokaal;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-78eef66e950c559626319777",
+      "versionId": "",
+      "quote": "- automatisch bij een defect aan de energiebron, de voeding of de bediening (toestel met positieve veiligheid)."
+    }
+  ],
+  "actor": {
+    "text": "Covered gas boiler room safety installation; specific duty-holder not stated.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "Automatically shut off energy supply and open any motorised ventilation dampers on the specified trigger events.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Detection of gas leak, detection of fire, or defect in energy source, supply or control.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Chapter 4.5.2.3; see chapter 4.5 for aggregate input >=75 kW and chapter 4.2 for annex scope. Not a complete fire-safety design specification.",
+    "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
