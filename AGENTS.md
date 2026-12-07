@@ -48,6 +48,8 @@ Generate each new governance register ID independently as the existing category 
 
 Maintain the [feature index](docs/features.md) and its companion details when product scope changes. Use a stable FEAT-prefixed UUID v4 per capability. Link the delivery tickets and include an observable acceptance scenario.
 
+When researching legal wording, start at the [legal knowledge index](docs/legal-knowledge/README.md), select only relevant source and passage references, then read the original version and surrounding text. Mechanical article labels and topic links are navigation aids, not proof of legal applicability. Regenerate the derived index when changing the legal source archive or regulatory source references.
+
 ## Belgian expansion research
 
 BC1–BC21 are the approved direction of the project, built in the plan's order and through its gates. For that work, read [construction expansion](docs/belgian-construction-plan.md), [regulatory register](docs/regulations.md) and [integration register](docs/government-integrations.md). The existing next task and accepted decisions remain in force. Maintain the new index/details registers with UUID v4 IDs and source/effective-date evidence. Do not treat research candidates as binding law: build a rule only after its legal instrument, effective date and official contract are recorded, and show what could not be validated as unknown. Record each ticket's architecture in an ADR. Keep frontend-first previews, server-side integrity checks, separate internal and official time, and no live filings or payments without explicit authorisation.

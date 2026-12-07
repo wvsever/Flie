@@ -1,0 +1,15 @@
+# ADR 0054 — Offline legal knowledge navigation
+
+Status: accepted by the agent on 2026-12-07; requested by the owner. This is repository research infrastructure, not an application or compliance-rule change.
+
+## Context and decision
+
+The source register contains 484 records, including 482 archived copies. Its long analysis page is expensive for agents to navigate, and article-level references are dispersed through regulatory notes. Keep the existing source register, original archived bytes, SHA-256 hashes, reviewed analysis and regulatory IDs as the authorities for their respective roles. Add a derived, offline index with one page per source, topic pages linking literal source-ID mentions, a machine-readable locator index and an extraction coverage report. Use the existing source manifest and Python's standard library with Poppler for PDF extraction. Keep the mechanically generated navigation documents in version control specifically so future agents can open them on GitHub without rerunning extraction; they are research indexes, not compiled application outputs. Avoid storing a second full corpus or creating a paid search service.
+
+A passage ID binds the source ID, exact archived hash and extraction range. Publisher article-version IDs and recorded dates are preserved for Codex JSON. HTML/PDF/DOCX/plain-text structure is best-effort; do not infer missing paragraph numbers, effective dates, amendments or legal applicability. Low-text PDFs, failed extraction and missing copies remain visible, rather than silently dropping sources. The topic mapping is explicit-reference-only, not a complete semantic classification.
+
+## Acceptance and consequences
+
+Every registered source receives a navigation page. Verify archive hashes before extracting; keep deterministic outputs, test representative source formats and ensure obsolete or stale output is rejected. GitHub CI checks regeneration without repository write access. Regenerate on archive or relevant regulatory-register changes. Source and legal rule validation remain independent. Future agents must read the source passage before relying on its wording, and record legal interpretations in the existing regulatory register. The [agent workflow](../legal-knowledge/README.md) is the owning operational documentation.
+
+Alternatives rejected for this slice: manually indexing hundreds of files (high ongoing maintenance), vector-only retrieval (poor exact legal citations and external cost), automatically inferred legal relationships (unverified semantic conclusions). Visual review/OCR and verified amendment mapping are separate future research tasks.

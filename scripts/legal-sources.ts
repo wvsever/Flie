@@ -5328,6 +5328,21 @@ function skipped(source: LegalSource, day: string): boolean {
   );
 }
 
+/** Machine-readable archive metadata for the offline legal knowledge index. */
+function manifest(): void {
+  console.log(
+    JSON.stringify(
+      SOURCES.map((source) => {
+        const copy = localCopy(source.id);
+        return {
+          ...source,
+          file: copy === undefined ? undefined : source.id + extname(copy),
+        };
+      }),
+    ),
+  );
+}
+
 function list(): void {
   const day = today();
   const waiting: LegalSource[] = [];
@@ -5974,13 +5989,14 @@ function verify(): number {
 
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'list') list();
+else if (command === 'manifest') manifest();
 else if (command === 'fetch') process.exitCode = (await fetchAll(rest)) === 0 ? 0 : 1;
 else if (command === 'monitor' && rest[0] !== undefined) await monitor(rest[0]);
 else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
 else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
 else {
   console.error(
-    'Usage: node scripts/legal-sources.ts list | fetch [id...] | monitor <review-directory> | add <id> <file> | verify',
+    'Usage: node scripts/legal-sources.ts list | manifest | fetch [id...] | monitor <review-directory> | add <id> <file> | verify',
   );
   process.exitCode = 2;
 }
