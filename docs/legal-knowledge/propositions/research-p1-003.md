@@ -12,8 +12,8 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 |---|---|---:|---:|---:|
 | `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 3 | 3 | 20 |
 | `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 2 | 2 | 5 |
-| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 6 | 4 | 20 |
-| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 3 | 2 | 20 |
+| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 11 | 8 | 20 |
+| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 7 | 6 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 1 | 1 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 1 | 1 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
@@ -47,3 +47,17 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 - [CLP Annex IV: precautionary statement wording deviations](lk-4a22d2bf-4e6b-421b-8c6c-048f36a7ecbe.json) — `p-d888a7efaf28becda4cd1329`
 
 All records have review: null. No generated index, regulatory register, runtime logic or compliance block is changed. Full repository CI not yet verified.
+
+## Follow-up research — 2026-12-07
+
+The 22 initial JSON records were reformatted after the Prettier failure. Nine further CLP records address scope, mixture information, testing, misleading labels, UFI, notification, enforcement and advertising. All packages remain partial; 31 propositions cite 27 distinct passages. Exact-quotation CI remains pending.
+
+- [CLP Article 1(3): waste scope exclusion](lk-5b6d6712-6af2-45f1-bc82-7f6d80b28f98.json) — `p-cd0ed5b48853f9812d028a62`
+- [CLP Article 7(3): human testing prohibited](lk-6657f59b-51fc-4a61-9854-35db33bf0875.json) — `p-d224a5b69edafa126119f40c`
+- [CLP Article 6(1): collect available mixture information](lk-2146c591-86a3-4f4d-bb7e-b8a22603cf15.json) — `p-2fcf2474fc30d3ef177f06b1`
+- [CLP Article 25(4): misleading non-hazard claims on packaging](lk-b1c6319a-3ba1-4ae3-96bb-563c1ea22d51.json) — `p-5a02a2746f02d8be13946bee`
+- [CLP Article 25(7): UFI in supplementary label information](lk-c8d19b0f-f8af-4532-b875-948d31bfc008.json) — `p-5a02a2746f02d8be13946bee`
+- [CLP Article 40(3): classification notification after market placement](lk-ef4a8212-e69d-4899-b891-98123fe3dbe3.json) — `p-0d44584979085b2f27959d15`
+- [CLP Article 46(1): official market surveillance](lk-9dd5d82c-665a-4dda-8f4e-7dc5a87eef20.json) — `p-cee1b2c2d9fe09880a8882ad`
+- [CLP Article 47: national sanctions](lk-93d91742-6a36-499a-8be8-12d09a0a9fee.json) — `p-070686edd77c030f5e4166b6`
+- [CLP Article 48(3): misleading advertising](lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0.json) — `p-f43a0c95a98b8c43f1f48643`
