@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-60e6d09b-9478-4269-a4fa-f5815f5f00a9",
+  "kind": "reference",
+  "title": "EPB declarant S-level deviation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "1.8. Afwijking bij niet-conformiteit met de EPB-eisen op het vlak van het S-peil"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "Als in de EPB-aangifte wordt opgegeven dat niet voldaan is aan een of meer eisen met betrekking tot het S-peil, wordt voor elke overschrijding de overeenkomstige afwijking op het vlak van het S-peil, uitgedrukt in kWh, als volgt bepaald:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "(Saangifte-Seis)Abol,aangifte"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "Saangifte de in de EPB-aangifte vermelde waarde van het S-peil, in kWh/m²;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "Seis de maximaal toegestane waarde van het S-peil voor de betreffende bestemming, in kWh/m²;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-038f77b021a70c7b45a68ea0",
+      "versionId": "1490045",
+      "quote": "Abol,aangifte de in de EPB-aangifte vermelde equivalente boloppervlakte die hoort bij het betreffende S-peil, in m²."
+    }
+  ],
+  "actor": {
+    "text": "Authority calculating administrative fine for EPB declarant",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+  },
+  "action": {
+    "text": "Determine S-level exceedance deviation in kWh as declared minus maximum S-level multiplied by declared equivalent sphere area.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+  },
+  "conditions": [
+    {
+      "text": "EPB declaration indicates one or more unmet S-level requirements.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Annex part 1 section 1.8; verify original mathematical notation and applicable fine multiplier.",
+    "Archived wording only; verify authentic publication, operative dates, cross-references, calculation notation, units and implementing provisions. Evidence extraction preserves flattened text, not mathematical layout. Independent legal and technical review required; not an executable rule."
+  ],
+  "review": null
+}
