@@ -77,6 +77,20 @@ async function borrowerProblem(
   return employer.ownCompany ? 'own-company' : null;
 }
 
+/** Only an own employee is lent (art. 32): an engagement with the own company on the first day. */
+async function ownEmployeeOn(
+  deps: LendingNoteDeps,
+  workerId: string,
+  day: LendingNote['startsOn'],
+): Promise<boolean> {
+  const engagements = await deps.sites.listEngagements(workerId);
+  const inForce = engagements.find(
+    (each) => each.startsOn <= day && (each.endsOn === null || each.endsOn >= day),
+  );
+  const employer = inForce === undefined ? null : await deps.sites.getEmployer(inForce.employerId);
+  return employer?.ownCompany === true;
+}
+
 /** Every note; administrators only. */
 export async function listLendingNotes(
   deps: LendingNoteDeps,
@@ -117,15 +131,8 @@ export async function addLendingNote(
   const worker = UUID.test(workerId) ? await deps.sites.getWorker(workerId) : null;
   if (worker === null) return fail({ kind: 'not-found' });
   if (worker.erased) return fail({ kind: 'conflict', reason: 'worker-erased' });
-  // Only an own employee is lent (art. 32): an engagement with the own company on the first day.
-  const engagements = await deps.sites.listEngagements(workerId);
-  const inForce = engagements.find(
-    (each) =>
-      each.startsOn <= read.fields.startsOn &&
-      (each.endsOn === null || each.endsOn >= read.fields.startsOn),
-  );
-  const employer = inForce === undefined ? null : await deps.sites.getEmployer(inForce.employerId);
-  if (employer?.ownCompany !== true) return fail({ kind: 'conflict', reason: 'not-own-employee' });
+  if (!(await ownEmployeeOn(deps, workerId, read.fields.startsOn)))
+    return fail({ kind: 'conflict', reason: 'not-own-employee' });
   const borrower = await borrowerProblem(deps, read.fields);
   if (borrower !== null) return fail({ kind: 'conflict', reason: borrower });
   if ((await deps.notes.countForWorker(workerId)) >= NOTES_PER_WORKER)
@@ -156,6 +163,13 @@ export async function updateLendingNote(
     return fail({ kind: 'invalid', field: 'workerId', reason: 'not-allowed' });
   const read = readLendingNote(body, current);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  // A new first day must still fall within an engagement with the own company, as on creation.
+  if (
+    current.workerId !== null &&
+    read.fields.startsOn !== current.startsOn &&
+    !(await ownEmployeeOn(deps, current.workerId, read.fields.startsOn))
+  )
+    return fail({ kind: 'conflict', reason: 'not-own-employee' });
   if (read.fields.borrowerEmployerId !== current.borrowerEmployerId) {
     const borrower = await borrowerProblem(deps, read.fields);
     if (borrower !== null) return fail({ kind: 'conflict', reason: borrower });

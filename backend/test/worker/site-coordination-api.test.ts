@@ -393,6 +393,40 @@ describe("the coordinator's link to a person in Flie", () => {
     ]);
   });
 
+  it('deletes a former worker who is both linked as coordinator and named in a lending note', async () => {
+    const formerId = crypto.randomUUID();
+    const note = crypto.randomUUID();
+    const old = '2020-01-01T00:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, 'Alex Former (demo)', NULL, 0, ?, ?)",
+      ).bind(formerId, old, old),
+      env.DB.prepare(
+        "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', ?, ?)",
+      ).bind(SITE.harbour, formerId, old),
+      env.DB.prepare(
+        "INSERT INTO lending_notes (id, worker_id, borrower_company_number, starts_on, ends_on, created_at, updated_at) VALUES (?, ?, '0812345603', '2019-06-03', '2019-06-07', ?, ?)",
+      ).bind(note, formerId, old, old),
+    ]);
+    const store = new D1RetentionStore(env.DB);
+    await store.deleteEndedRecords('2024-01-01', '2024-01-01T00:00:00.000Z', 50);
+    expect(
+      await env.DB.prepare('SELECT count(*) AS n FROM workers WHERE id = ?')
+        .bind(formerId)
+        .first('n'),
+    ).toBe(0);
+    expect(
+      await env.DB.prepare('SELECT worker_id FROM lending_notes WHERE id = ?').bind(note).first(),
+    ).toEqual({ worker_id: null });
+    expect(
+      await env.DB.prepare(
+        'SELECT coordinator_worker_id FROM site_coordination WHERE worksite_id = ?',
+      )
+        .bind(SITE.harbour)
+        .first(),
+    ).toEqual({ coordinator_worker_id: null });
+  });
+
   it('lets ended-record retention delete a linked former worker, clearing the link first', async () => {
     const formerId = crypto.randomUUID();
     const old = '2020-01-01T00:00:00.000Z';

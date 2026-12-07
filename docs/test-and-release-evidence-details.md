@@ -2097,6 +2097,12 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Full check:** `CHECK_PORT_OFFSET=100 npm run check` passed every step in 704 s with 4 jobs: format, lint, type checks, repository checks, backend 451 unit tests, 887 in workerd and 21 on Node.js, Angular 806, workloads 2, build, bundle 299.07 of 300.00 kB (80.93 kB with Brotli), smoke 14/14, backup rehearsal 18/18, bootstrap rehearsal 10/10, Node.js host rehearsal 15/15, demo browser tests 25 and browser tests 268. A first run failed on two lint errors in the new spec, fixed before this run.
 - **Not proven:** a specialist's reading of art. 32 and of the five-year default; physical phones and a deployed installation.
 
+**Review of the merged BC23, BC26, BC28 and BC45 slices, 7 December 2026** — An independent read of the routes, retention, erasure, export, audit and browser rules of these slices. Local only, synthetic data.
+
+- **Fixed:** a correction (`PATCH /lending-notes/{id}`) could move a note's first day to a day without an engagement with the own company, which creation refuses (ADR 0047 amendment: the server checks the engagement on the first day). A new first day is now checked the same way (409 `not-own-employee`). `lending-notes-api.test.ts` adds 1 test, which failed before the fix (200 instead of 409) and passes after it.
+- **Added regression test:** `site-coordination-api.test.ts`: a former worker who is both linked as a site's coordinator and named in a lending note is deleted by the ended-record run in one batch, with both links cleared. It passed without a code change.
+- **Full check:** `CHECK_PORT_OFFSET=100 npm run check` passed every step in 425 s with 4 jobs: backend 476 unit tests, 918 in workerd and 21 on Node.js, Angular 123 files, e2e 282 passed, smoke, bundle, backup, bootstrap and Node.js host rehearsals.
+
 ## EV-e28486dc-ee38-47f8-a479-e5399065b5a4
 
 **Belgian crews working abroad**
