@@ -34,13 +34,13 @@ test('a worker hands in the week, an administrator approves and exports it, then
     worker.waitForResponse(timeEvent),
     card.getByRole('button', { name: 'Start work' }).click(),
   ]);
-  expect(started.ok(), await started.text()).toBe(true);
+  expect(started.ok(), `HTTP ${started.status()}`).toBe(true);
   await expect(card.getByRole('status').first()).toContainText('Working since');
   const [stopped] = await Promise.all([
     worker.waitForResponse(timeEvent),
     card.getByRole('button', { name: 'Stop work' }).click(),
   ]);
-  expect(stopped.ok(), await stopped.text()).toBe(true);
+  expect(stopped.ok(), `HTTP ${stopped.status()}`).toBe(true);
   await expect(card.getByRole('status').first()).toContainText('You are not working.');
   // Today offers "Hand in this week" only from the last planned day, Friday without a plan
   // (decision of 6 December 2026). Earlier in the week the test hands in through the request the
