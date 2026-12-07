@@ -115,5 +115,10 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Structured e-invoice VAT rounding: original explanatory report and repeal marker](lk-ad49bad6-2270-4b3b-b268-50cc670ed884.json) | PROPOSED |
 | [Book 7: expiry of client right for stability-threatening defects](lk-b44c371c-9b96-4f90-bd7f-118fcb32e420.json) | PROPOSED |
 | [Book 7: other conformity defects remain subject to general contract provisions](lk-d301834d-c711-4cd7-884a-a63e6df79f18.json) | PROPOSED |
+| [Book 7: judicial termination of sequestration](lk-172709be-0dd8-4438-a9f1-5e76e73dce22.json) | PROPOSED |
+| [Structured invoice infringements and existing invoice penalties: explanatory report](lk-483ce8a9-c6d3-4f83-893b-5fae7fc8550f.json) | PROPOSED |
+| [Structured invoicing for intra-VAT-unit transactions: explanatory report](lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad.json) | PROPOSED |
+| [Private-customer invoicing scope and tax chargeability under amended Royal Decree no. 1](lk-8a3cc658-5185-4cf5-8127-a0fc990bc731.json) | PROPOSED |
+| [Book 7: sequestration handover following attachment release or forced sale](lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
