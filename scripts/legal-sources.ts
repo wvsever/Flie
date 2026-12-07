@@ -5417,6 +5417,8 @@ async function monitor(output: string): Promise<void> {
   const maxBytes = 16 * 1024 * 1024;
   const secretPattern =
     /AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY/i;
+  const challengePattern =
+    /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i;
   type Observation = Record<string, unknown> & { outcome: string };
   async function check(source: LegalSource): Promise<Observation> {
     const references = sections
@@ -5494,12 +5496,7 @@ async function monitor(output: string): Promise<void> {
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
       if (ext !== 'pdf') {
         const raw = new TextDecoder().decode(bytes);
-        if (
-          /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i.test(
-            raw,
-          ) ||
-          secretPattern.test(raw)
-        )
+        if (challengePattern.test(raw) || secretPattern.test(raw))
           return {
             ...base,
             outcome: 'MANUAL_REVIEW',
@@ -5518,7 +5515,11 @@ async function monitor(output: string): Promise<void> {
         ext = 'txt';
       }
       if (bytes.length < 100 || secretPattern.test(new TextDecoder().decode(bytes)))
-        return { ...base, outcome: 'MANUAL_REVIEW', reason: 'short response or possible credential' };
+        return {
+          ...base,
+          outcome: 'MANUAL_REVIEW',
+          reason: 'short response or possible credential',
+        };
       const hash = sha256(bytes);
       if (hash === source.sha256) return { ...base, outcome: 'UNCHANGED', sha256: hash };
       const file = `${source.id}.${hash}.${ext}`;
