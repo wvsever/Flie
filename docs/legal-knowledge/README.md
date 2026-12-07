@@ -34,4 +34,6 @@ Topic links are based on literal source-ID mentions only, not inferred relations
 
 ## Maintenance
 
+Architecture: [ADR 0054](../adr/0054-legal-knowledge-navigation.md).
+
 Regenerate and commit the derived indexes whenever archived sources, source metadata or relevant regulatory-register links change. The read-only GitHub workflow runs synthetic tests and checks deterministic regeneration; stale indexes must be updated, not hand-edited. The checked-in navigation artifacts contain locators and limited headings, not a second complete copy of the archived corpus. Poppler upgrades may change line ordering; review the resulting locator diff and regenerate deliberately. Original bytes and hashes remain unchanged.
