@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e",
+  "kind": "threshold",
+  "title": "F-gas leak-check quantity trigger",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "quote": "Exploitanten en fabrikanten van apparatuur die 5 ton of meer CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 1 kg of meer van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen, die niet in schuimen zijn opgenomen, zorgen ervoor dat de apparatuur op lekkage wordt gecontroleerd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "quote": "Hermetisch gesloten apparatuur wordt niet op lekken gecontroleerd, mits die is geëtiketteerd als hermetisch gesloten apparatuur"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "quote": "Een elektrische schakelinrichting wordt niet op lekken gecontroleerd mits die voldoet aan een van de volgende voorwaarden:"
+    }
+  ],
+  "actor": {
+    "text": "Operators and manufacturers of covered equipment",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Ensure leak checks when applicable gas mass/CO2-equivalent threshold is reached.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Covered equipment under Article 5(2)–(3), gases not in foams.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Labelled hermetically sealed equipment and electrical switchgear may qualify for exemptions; verify complete criteria before use.",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Check gas annex classification, equipment category, role, exemptions and implementing/national rules. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}

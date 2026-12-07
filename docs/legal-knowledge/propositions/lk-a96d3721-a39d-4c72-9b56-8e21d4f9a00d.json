@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d",
+  "kind": "deadline",
+  "title": "Post-repair F-gas verification",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-eb099de30b055b5ccf975f9e",
+      "versionId": "",
+      "quote": "Indien apparatuur uit hoofde van artikel 5, lid 1, op lekken moet worden gecontroleerd, zorgen de exploitanten van de apparatuur ervoor dat, wanneer een lek in de apparatuur is gerepareerd, de apparatuur op z’n vroegst nadat een bedrijfstijd van 24 uur is verstreken maar in elk geval binnen één maand na de reparatie door een overeenkomstig artikel 10 gecertificeerde natuurlijke persoon wordt gecontroleerd om na te gaan of de reparatie doeltreffend is geweest."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-eb099de30b055b5ccf975f9e",
+      "versionId": "",
+      "quote": "Voor mobiele apparatuur zoals bedoeld in artikel 5, lid 3, punten a), b) en c), kan direct na een reparatie een lekcontrole worden uitgevoerd."
+    }
+  ],
+  "actor": {
+    "text": "Operator of equipment requiring leak checks under Article 5(1)",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Ensure certified natural person checks effectiveness of repair.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Equipment subject to leak-check requirement and repaired leak.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Specified mobile equipment may be checked immediately after repair.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Earliest after 24 operating hours; within one month after repair.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check gas annex classification, equipment category, role, exemptions and implementing/national rules. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
