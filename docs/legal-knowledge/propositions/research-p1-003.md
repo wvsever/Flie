@@ -16,7 +16,7 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 | `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 25 | 20 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 20 | 20 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 17 | 17 | 20 |
-| `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
+| `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 18 | 18 | 20 |
 | `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 2 | 2 | 20 |
 | `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 1 | 1 | 20 |
 | `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 2 | 2 | 20 |
@@ -156,7 +156,7 @@ PR #68 merged after applicable CI passed. This follow-up adds 18 unreviewed rese
 
 ## CLP Annex I physical hazard communication — stage 6
 
-PR #77 merged after applicable CI passed. This follow-up adds 16 unreviewed research records. Total proposed records: 119; distinct assigned passages cited: 108 of 185. Sixth package: 17 of 20 cited. The three remaining passages in this package are fragmented classification-flowchart text: `p-85ec190a4ed9eb6bfb672011`, `p-325b2021f8614df776c9d2d8`, `p-f21a9d19179ea3f962bc47a2`. They are not represented as standalone propositions; consult the original diagrams and a qualified chemical classification specialist. No experimental procedures or executable chemical classification rules are derived. All packages remain partial. New records await CI.
+PR #77 merged after applicable CI passed. This follow-up adds 16 unreviewed research records. Total proposed records: 119; distinct assigned passages cited: 108 of 185. Sixth package: 17 of 20 cited. The three remaining passages in this package are fragmented classification-flowchart text: `p-85ec190a4ed9eb6bfb672011`, `p-325b2021f8614df776c9d2d8`, `p-f21a9d19179ea3f962bc47a2`. They are not represented as standalone propositions; consult the original diagrams and a qualified chemical classification specialist. No experimental procedures or executable chemical classification rules are derived. All packages remain partial. New records passed legal-only CI in PR #87 before merge.
 
 - [CLP Annex I 1.6: digital-only supplementary information](lk-b36e2801-4b91-4a63-a6b2-7ca830bc2d00.json) — `p-a2526581a2cfc5e15500786a`
 - [CLP Annex I 2.1.2: specialist explosive hazard classification](lk-b36e2802-4b91-4a63-a6b2-7ca830bc2d01.json) — `p-af061e7486246415e5db77f0`
@@ -174,3 +174,25 @@ PR #77 merged after applicable CI passed. This follow-up adds 16 unreviewed rese
 - [CLP Annex I 2.8.3: self-reactive hazard communication](lk-b36e280e-4b91-4a63-a6b2-7ca830bc2d0d.json) — `p-fc8669b6ef85d0eb21d5dd64`
 - [CLP Annex I 2.11.1.2: self-heating process](lk-b36e280f-4b91-4a63-a6b2-7ca830bc2d0e.json) — `p-5e823a935fd3f5fe7d933645`
 - [CLP Annex I 2.11.3: self-heating hazard communication](lk-b36e2810-4b91-4a63-a6b2-7ca830bc2d0f.json) — `p-e572a08f56d58ff7b4922165`
+
+## CLP Annex I physical and health hazard communication — stage 7
+
+PR #87 merged after applicable CI passed. This follow-up adds 17 unreviewed research records. Total proposed records: 136; distinct assigned passages cited: 125 of 185. Seventh package: 18 of 20 cited. The remaining two passages in this package are fragmented classification-flowchart text: `p-ef12c4e7bbed36a5c72d6f8a`, `p-71ff443ac773630b30a32dbc`. They remain outstanding for original-diagram and specialist review. No experimental procedures, toxicity calculations or executable chemical classification rules are derived. All packages remain partial. New records await CI.
+
+- [CLP Annex I 2.12.1: water-reactive hazard concept](lk-c47f3901-5a92-4b74-b7c3-6db941cd3e00.json) — `p-123eb55f38a8f8051976a6b6`
+- [CLP Annex I 2.14.1: oxidising solid concept](lk-c47f3902-5a92-4b74-b7c3-6db941cd3e01.json) — `p-7335a09750685a3b206c495c`
+- [CLP Annex I 2.14.3: oxidising solid label elements](lk-c47f3903-5a92-4b74-b7c3-6db941cd3e02.json) — `p-c8aedc3091adc5e3fb52947f`
+- [CLP Annex I 2.14.4.3: existing experience in oxidising hazard assessment](lk-c47f3904-5a92-4b74-b7c3-6db941cd3e03.json) — `p-aa26902f8ad12e68300d6829`
+- [CLP Annex I 2.15.2.2: organic peroxide hazard types](lk-c47f3905-5a92-4b74-b7c3-6db941cd3e04.json) — `p-98d75ac565ee3794e32b435b`
+- [CLP Annex I 2.15.3: organic peroxide hazard communication](lk-c47f3906-5a92-4b74-b7c3-6db941cd3e05.json) — `p-58e21344c233abde8bba2a84`
+- [CLP Annex I 2.16.3: metal corrosion label cross-reference](lk-c47f3907-5a92-4b74-b7c3-6db941cd3e06.json) — `p-01ada545e75ab6959d61d9e9`
+- [CLP Annex I table 2.17.2: desensitised explosives hazard labels](lk-c47f3908-5a92-4b74-b7c3-6db941cd3e07.json) — `p-8fe3897055308980fe61eea9`
+- [CLP Annex I 3.1.1: acute toxicity exposure routes](lk-c47f3909-5a92-4b74-b7c3-6db941cd3e08.json) — `p-53729d3a4c72322de6127b47`
+- [CLP Annex I 3.1.3.2: multiple acute toxicity exposure routes](lk-c47f390a-5a92-4b74-b7c3-6db941cd3e09.json) — `p-3efd81747f64b514160325d5`
+- [CLP Annex I 3.1.3.3: acute toxicity mixture evidence](lk-c47f390b-5a92-4b74-b7c3-6db941cd3e0a.json) — `p-ae97b754e397babd9922e77b`
+- [CLP Annex I 3.1.3.6.2: specialist expertise for acute toxicity estimation](lk-c47f390c-5a92-4b74-b7c3-6db941cd3e0b.json) — `p-a13fccc208ec2f4e8fd96137`
+- [CLP Annex I 3.1.4.2: acute toxicity route-specific SDS and label communication](lk-c47f390d-5a92-4b74-b7c3-6db941cd3e0c.json) — `p-cfed5fd737d229a8cd0eb885`
+- [CLP Annex I 3.2.2: skin corrosion category granularity](lk-c47f390e-5a92-4b74-b7c3-6db941cd3e0d.json) — `p-347eab8a29d66e35e443bd1a`
+- [CLP Annex I 3.2.2.2.7: skin hazard weight of evidence](lk-c47f390f-5a92-4b74-b7c3-6db941cd3e0e.json) — `p-36233dfcfcf3440177e16d5c`
+- [CLP Annex I 3.3.1.1: serious eye damage and irritation](lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f.json) — `p-2feeb3bed86c4ad02a9375ae`
+- [CLP Annex I 3.3.1.2: eye hazard evidence priority](lk-c47f3911-5a92-4b74-b7c3-6db941cd3e10.json) — `p-dc72c750215c3aa09ca7d180`
