@@ -5415,8 +5415,10 @@ async function monitor(output: string): Promise<void> {
   const regulatory = readFileSync(join(repoRoot, 'docs', 'regulations-details.md'), 'utf8');
   const sections = regulatory.split(/^#{1,6} /m);
   const maxBytes = 16 * 1024 * 1024;
-  const secretPattern = /AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY/i;
-  async function check(source: LegalSource): Promise<Record<string, unknown>> {
+  const secretPattern =
+    /AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY/i;
+  type Observation = Record<string, unknown> & { outcome: string };
+  async function check(source: LegalSource): Promise<Observation> {
     const references = sections
       .filter((section) => section.includes(source.id))
       .map((section) => section.split('\n')[0] ?? '')
@@ -5440,7 +5442,10 @@ async function monitor(output: string): Promise<void> {
       const original = new URL(source.url);
       if (original.protocol !== 'https:' || original.username || original.password)
         return { ...base, outcome: 'MANUAL_REVIEW', reason: 'unsafe source URL' };
-      if (original.hostname === 'www.ejustice.just.fgov.be' || original.hostname === 'ejustice.just.fgov.be')
+      if (
+        original.hostname === 'www.ejustice.just.fgov.be' ||
+        original.hostname === 'ejustice.just.fgov.be'
+      )
         return { ...base, outcome: 'MANUAL_REVIEW', reason: 'Gazette or Justel browser access' };
       const host = original.hostname.replace(/^www\./, '');
       const signal = AbortSignal.timeout(30_000);
@@ -5490,10 +5495,16 @@ async function monitor(output: string): Promise<void> {
       if (ext !== 'pdf') {
         const raw = new TextDecoder().decode(bytes);
         if (
-          /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i.test(raw) ||
+          /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i.test(
+            raw,
+          ) ||
           secretPattern.test(raw)
         )
-          return { ...base, outcome: 'MANUAL_REVIEW', reason: 'possible challenge or embedded credential' };
+          return {
+            ...base,
+            outcome: 'MANUAL_REVIEW',
+            reason: 'possible challenge or embedded credential',
+          };
       }
       if (ext === 'fisconet') {
         const html = fisconetHtml(bytes);
@@ -5521,13 +5532,13 @@ async function monitor(output: string): Promise<void> {
       };
     }
   }
-  const results: Record<string, unknown>[] = [];
+  const results: Observation[] = [];
   for (let index = 0; index < SOURCES.length; index += 4) {
     results.push(...(await Promise.all(SOURCES.slice(index, index + 4).map(check))));
   }
   const counts: Record<string, number> = {};
   for (const result of results) {
-    const outcome = String(result['outcome']);
+    const outcome = result.outcome;
     counts[outcome] = (counts[outcome] ?? 0) + 1;
   }
   writeFileSync(
