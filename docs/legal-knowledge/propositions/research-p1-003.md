@@ -10,11 +10,11 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 
 | Package ID | Status | Propositions | Distinct cited assigned passages | Assigned passages |
 |---|---|---:|---:|---:|
-| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 3 | 3 | 20 |
+| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 7 | 6 | 20 |
 | `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 2 | 2 | 5 |
-| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 11 | 8 | 20 |
-| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 7 | 6 | 20 |
-| `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 1 | 1 | 20 |
+| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 16 | 11 | 20 |
+| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 11 | 9 | 20 |
+| `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 2 | 2 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 1 | 1 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
 | `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 2 | 2 | 20 |
@@ -46,11 +46,11 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 - [CLP Annex I 4.4.4.3: mixture labelling transition](lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9.json) — `p-7b78ec5238529ccc199054db`
 - [CLP Annex IV: precautionary statement wording deviations](lk-4a22d2bf-4e6b-421b-8c6c-048f36a7ecbe.json) — `p-d888a7efaf28becda4cd1329`
 
-All records have review: null. No generated index, regulatory register, runtime logic or compliance block is changed. Full repository CI not yet verified.
+All records have review: null. No generated index, regulatory register, runtime logic or compliance block is changed. PR #35 legal-only CI passed before merge.
 
 ## Follow-up research — 2026-12-07
 
-The 22 initial JSON records were reformatted after the Prettier failure. Nine further CLP records address scope, mixture information, testing, misleading labels, UFI, notification, enforcement and advertising. All packages remain partial; 31 propositions cite 27 distinct passages. Exact-quotation CI remains pending.
+The 22 initial JSON records were reformatted after the Prettier failure. Nine further CLP records address scope, mixture information, testing, misleading labels, UFI, notification, enforcement and advertising. All packages remain partial; 31 propositions cite 27 distinct passages. Exact-quotation CI passed in PR #35.
 
 - [CLP Article 1(3): waste scope exclusion](lk-5b6d6712-6af2-45f1-bc82-7f6d80b28f98.json) — `p-cd0ed5b48853f9812d028a62`
 - [CLP Article 7(3): human testing prohibited](lk-6657f59b-51fc-4a61-9854-35db33bf0875.json) — `p-d224a5b69edafa126119f40c`
@@ -61,3 +61,22 @@ The 22 initial JSON records were reformatted after the Prettier failure. Nine fu
 - [CLP Article 46(1): official market surveillance](lk-9dd5d82c-665a-4dda-8f4e-7dc5a87eef20.json) — `p-cee1b2c2d9fe09880a8882ad`
 - [CLP Article 47: national sanctions](lk-93d91742-6a36-499a-8be8-12d09a0a9fee.json) — `p-070686edd77c030f5e4166b6`
 - [CLP Article 48(3): misleading advertising](lk-0513a29d-97ed-4dda-acbd-f8cf84db48a0.json) — `p-f43a0c95a98b8c43f1f48643`
+
+## Further research — 2026-12-07
+
+PR #35 merged after all applicable CI checks, including exact-quotation validation, passed. This follow-up adds 14 unreviewed propositions. Total proposed records: 45; distinct assigned passages cited: 37 of 185. All ten packages remain partial. New records await CI.
+
+- [AI Act Article 91(5): response to Commission information request](lk-b87a07ef-9814-4a88-bd18-a1f171080457.json) — `p-b3e2c4cd4d17aeef6c453263`
+- [AI Act Article 92(5): access for model evaluation](lk-5ec93463-6ec5-479b-94ad-2dff0fd30cb1.json) — `p-d7e412bc38fb3a779b6a83d2`
+- [AI Act Article 99(1): sanctions and SME viability](lk-18fdf557-2657-48f6-8972-8d9937567685.json) — `p-6c6a5d40187010a5cd1bc5ac`
+- [AI Act Article 111(4): synthetic content systems transition](lk-125e3268-f612-4694-9b06-826db98c575c.json) — `p-7e5599173ccdfa0a72c39cdf`
+- [CLP Article 2(18): placing on the market](lk-3864d79a-ea03-4a8f-8fd3-c3f12ae7701e.json) — `p-42af2978fd14645258f6be37`
+- [CLP Article 2(19): downstream user](lk-5c83a5c2-1632-4c0a-a59a-3bd14e637470.json) — `p-42af2978fd14645258f6be37`
+- [CLP Article 23(a)–(b): specific gas cylinder label provisions](lk-a9cdff64-1731-4ad8-a9af-643555c3f871.json) — `p-be0633f716eaf9637aada202`
+- [CLP Article 24(1): alternative chemical name request](lk-cd44e6a1-f3d9-4c5c-bcb9-6d3ec23201db.json) — `p-9cc939fa2516b7c405892521`
+- [CLP Article 24(2): reduced fee for SMEs](lk-4584f54b-746d-46c1-8d37-88473ea92f65.json) — `p-9cc939fa2516b7c405892521`
+- [CLP Article 29(1)–(2): limited package space](lk-436e2368-90e7-48d3-9143-a31557510b3f.json) — `p-9c820443c607e016e306e9c1`
+- [CLP Article 29(4 bis): alternative UFI placement](lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3.json) — `p-9c820443c607e016e306e9c1`
+- [CLP Article 45(2): confidentiality of emergency information](lk-dc4f3e7d-b6f8-4423-9e0a-4b9ccb3f5222.json) — `p-99796f89d9645b00f7d54345`
+- [CLP Article 50(2)(a): ECHA guidance to industry](lk-bc5cccf1-13df-4b26-9522-05d24aa62d1e.json) — `p-cc5a4867d6917a053ceb2a27`
+- [CLP Article 62: historical application dates](lk-f24a24d5-ea1f-48dc-8fa4-b8d7725058de.json) — `p-999d4913b9797b9ff332b9ae`
