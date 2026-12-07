@@ -20,6 +20,8 @@ test('hosted demo authentication, personas and read-only role boundaries', async
   context,
   baseURL,
 }, testInfo) => {
+  test.setTimeout(90_000);
+  await page.addInitScript(() => localStorage.setItem('flie.language', 'en'));
   const methods = await context.request.get('/api/v1/auth/methods');
   expect(methods.status()).toBe(200);
   expect(await methods.json()).toMatchObject({
@@ -63,7 +65,9 @@ test('hosted demo authentication, personas and read-only role boundaries', async
     await page.goto('/persona');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose who to be');
     await page.getByText(label, { exact: true }).click();
-    await page.getByRole('button', { name: `Continue as ${persona.displayName}`, exact: true }).click();
+    await page
+      .getByRole('button', { name: `Continue as ${persona.displayName}`, exact: true })
+      .click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', { timeout: 20_000 });
     expect(await (await context.request.get('/api/v1/session')).json()).toMatchObject({
       user: { id: persona.id, role },

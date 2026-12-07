@@ -54,6 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AUTODEPLOY: ${{ vars.DEMO_AUTODEPLOY }}
           EVENT: ${{ github.event_name }}
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
         run: |
           set -euo pipefail
           sha=""
@@ -67,7 +68,16 @@ jobs:
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "deploy=$([ -n "$sha" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "reload=$([ -n "$sha" ] && [ "$EVENT" != workflow_run ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          reload=false
+          if [ -n "$sha" ]; then
+            if [ "$EVENT" != workflow_run ]; then
+              reload=true
+            elif headers=$(curl --fail --silent --show-error --max-time 10 -D - -o /dev/null "${PUBLIC_URL%/}/api/v1/health"); then
+              # First upgrade from a demo without a release marker: repair its seed once.
+              if ! grep -qi '^x-flie-release:' <<< "$headers"; then reload=true; fi
+            fi
+          fi
+          echo "reload=$reload" >> "$GITHUB_OUTPUT"
           if [ -z "$sha" ]; then echo "No eligible revision; Cloudflare is unchanged."; fi
       - if: steps.pick.outputs.deploy == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,6 +115,7 @@ jobs:
           DEMO_CI_REPOSITORY: ${{ github.repository }}
           DEMO_CI_REPOSITORY_ID: ${{ github.repository_id }}
           DEMO_CI_ACCESS: ${{ vars.DEMO_CI_ACCESS }}
+          DEMO_RELEASE_SHA: ${{ steps.pick.outputs.sha }}
       # The build uses the latest schema; bring the demo's database up to it first.
       - name: Apply database migrations
         if: steps.pick.outputs.deploy == 'true'
@@ -115,6 +126,8 @@ jobs:
       - name: Verify health
         if: steps.pick.outputs.deploy == 'true'
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}" --demo "${{ vars.DEMO_SIGN_IN || 'reviewer' }}"
+        env:
+          DEMO_RELEASE_SHA: ${{ steps.pick.outputs.sha }}
       # Images first, so no photo record ever points at a missing image.
       - name: Upload the demo photos to Workers KV
         if: steps.pick.outputs.reload == 'true' && vars.KV_NAMESPACE_ID != ''

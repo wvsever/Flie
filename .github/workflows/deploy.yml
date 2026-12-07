@@ -111,6 +111,7 @@ jobs:
           DEMO_CI_REPOSITORY: ${{ github.repository }}
           DEMO_CI_REPOSITORY_ID: ${{ github.repository_id }}
           DEMO_CI_ACCESS: ${{ vars.DEMO_CI_ACCESS }}
+          DEMO_RELEASE_SHA: ${{ github.sha }}
       # The realistic company (scripts/demo-data.ts), built locally and loaded over the seed.
       - name: Build the realistic demo company
         if: inputs.reload_demo_data
@@ -136,6 +137,8 @@ jobs:
         run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
       - name: Verify health
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}" --demo "${{ vars.DEMO_SIGN_IN || 'reviewer' }}"
+        env:
+          DEMO_RELEASE_SHA: ${{ github.sha }}
       - name: Install Chromium for live demo tests
         if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
         run: npx playwright install --with-deps chromium

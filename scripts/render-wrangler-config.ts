@@ -115,9 +115,16 @@ const ciRepository =
 const ciRepositoryId = ciRepository === '' ? '' : (process.env['DEMO_CI_REPOSITORY_ID'] ?? '').trim();
 if (
   ciRepository !== '' &&
-  (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ciRepository) || !/^[0-9]+$/.test(ciRepositoryId))
+  (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ciRepository) ||
+    !/^[0-9]+$/.test(ciRepositoryId))
 ) {
   console.error('Demo CI access needs a valid repository name and numeric repository ID.');
+  process.exit(2);
+}
+
+const releaseSha = target === 'demo' ? (process.env['DEMO_RELEASE_SHA'] ?? '').trim() : '';
+if (releaseSha !== '' && !/^[0-9a-f]{40}$/.test(releaseSha)) {
+  console.error('DEMO_RELEASE_SHA must be a full Git commit SHA.');
   process.exit(2);
 }
 
@@ -136,6 +143,7 @@ const rendered = template
   .replaceAll('<demo-mode>', demoMode)
   .replaceAll('<demo-ci-repository>', ciRepository)
   .replaceAll('<demo-ci-repository-id>', ciRepositoryId)
+  .replaceAll('<demo-release-sha>', releaseSha)
   // The value sits inside a JSON string, so escape it as one.
   .replaceAll(`<${target}-oidc-providers>`, JSON.stringify(providers).slice(1, -1));
 if (rendered.includes(`<${target}-`)) {

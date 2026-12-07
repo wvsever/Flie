@@ -33,7 +33,8 @@ export function githubReviewerId(
   const manual = workflow === `${repository}/.github/workflows/deploy.yml@refs/heads/main`;
   if (
     !(
-      (refresh && (event === 'workflow_run' || event === 'schedule' || event === 'workflow_dispatch')) ||
+      (refresh &&
+        (event === 'workflow_run' || event === 'schedule' || event === 'workflow_dispatch')) ||
       (manual && event === 'workflow_dispatch')
     )
   )

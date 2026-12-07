@@ -182,7 +182,7 @@ try {
       database
         .prepare(`PRAGMA foreign_key_list(${quote(table)})`)
         .all()
-        .map((row) => String(row['table']))
+        .flatMap((row) => (typeof row['table'] === 'string' ? [row['table']] : []))
         .filter((parent) => parent !== table && tables.includes(parent)),
     ]),
   );
@@ -211,6 +211,8 @@ const output = [
   'PRAGMA defer_foreign_keys = TRUE;',
   ...ordered.toReversed().map((table) => `DELETE FROM ${quote(table)};`),
   ...ordered.flatMap((table) => kept.filter((row) => row.table === table).map((row) => row.sql)),
+  // Receipt images are not part of the work-order photo bundle. Keep the receipt, not a broken link.
+  'UPDATE expense_receipts SET object_key = NULL, content_type = NULL, size_bytes = NULL, sha256 = NULL;',
   '',
 ].join('\n');
 // Rehearse the exact file against the migrated schema, first on an empty database

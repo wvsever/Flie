@@ -1798,6 +1798,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       { status: report.status, checks: report.checks, apiVersion: API_VERSION },
       report.status === 'ok' ? 200 : 503,
       context.requestId,
+      context.demo !== 'none' && /^[0-9a-f]{40}$/.test(context.env.DEMO_RELEASE_SHA ?? '')
+        ? { 'x-flie-release': context.env.DEMO_RELEASE_SHA ?? '' }
+        : {},
     );
   },
 
