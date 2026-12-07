@@ -5,6 +5,10 @@
  * a fresh check is a record of what a person read, not a clearance.
  */
 
+/** The official service a person consults; Flie fetches nothing from it. */
+export const WITHHOLDING_SERVICE =
+  'https://www.socialsecurity.be/site_nl/employer/applics/30bis/general/invoice.htm';
+
 export type CheckOutcome = 'obligation' | 'no-obligation' | 'unavailable';
 export const CHECK_OUTCOMES: readonly CheckOutcome[] = [
   'obligation',

@@ -55,6 +55,9 @@ export type RouteId =
   | 'worksite.safety.get'
   | 'worksite.safetyRequirements.set'
   | 'worksite.temporaryMobile.set'
+  // Prior notice and safety coordination facts per site (BC23, ADR 0046).
+  | 'worksite.coordination.get'
+  | 'worksite.coordination.set'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -113,6 +116,10 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  // The joint committee per staff group, from a date (BC29, ADR 0050).
+  | 'jointCommittees.list'
+  | 'jointCommittees.add'
+  | 'jointCommittee.remove'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -176,6 +183,8 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.diary.get'
+  | 'worksite.diary.write'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -226,7 +235,16 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'lendingNotes.list'
+  | 'lendingNotes.create'
+  | 'lendingNote.update'
+  | 'lendingNote.remove'
+  | 'vehiclePapers.list'
+  | 'vehiclePapers.create'
+  | 'vehiclePaper.update'
+  | 'vehiclePaper.remove'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -334,6 +352,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'worksite.safetyRequirements.set' },
   },
   { path: '/worksites/:id/temporary-mobile', methods: { PUT: 'worksite.temporaryMobile.set' } },
+  {
+    path: '/worksites/:id/coordination',
+    methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
+  },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
@@ -359,6 +381,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
+  {
+    path: '/worksites/:id/diary',
+    methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
   {
     path: '/worksites/:id/snags',
@@ -414,6 +441,21 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicles/:id/assignments', methods: { POST: 'vehicle.assignments.create' } },
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
+  // Lending notes (BC26, ADR 0047 amendment): administrators only.
+  { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
+  {
+    path: '/lending-notes/:id',
+    methods: { PATCH: 'lendingNote.update', DELETE: 'lendingNote.remove' },
+  },
+  // A vehicle's papers (BC45, ADR 0049): typed end dates, never copies.
+  {
+    path: '/vehicle-papers',
+    methods: { GET: 'vehiclePapers.list', POST: 'vehiclePapers.create' },
+  },
+  {
+    path: '/vehicle-papers/:id',
+    methods: { PATCH: 'vehiclePaper.update', DELETE: 'vehiclePaper.remove' },
+  },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },
@@ -496,6 +538,11 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  {
+    path: '/joint-committees',
+    methods: { GET: 'jointCommittees.list', POST: 'jointCommittees.add' },
+  },
+  { path: '/joint-committees/:id', methods: { DELETE: 'jointCommittee.remove' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',
@@ -542,6 +589,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  // The permit reminders the nightly run e-mailed (BC16, ADR 0052), for administrators.
+  { path: '/site-permit-reminders', methods: { GET: 'sitePermitReminders.list' } },
   // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
   {
     path: '/withholding-checks',

@@ -115,6 +115,68 @@ test('a check names the project it is for, filled in from the link, and is advis
   await expect(advice).toHaveCount(0);
 });
 
+test('before a payment, the office sees what its checks say about the day it pays, and nothing is saved', async ({
+  page,
+}) => {
+  // BC3, ADR 0053: advice in the browser from the recorded checks; no block, no amount.
+  await signInAs(page, /Alex Admin/);
+  const number = companyNumber();
+  const name = `Scaffolds ${test.info().project.name} ${number} (demo)`;
+  await page.goto(`/withholding-checks?${new URLSearchParams({ number, name }).toString()}`);
+  const form = page.getByRole('form', { name: 'Record a check' });
+  await form.getByLabel('What the service reported').selectOption('obligation');
+  await form.getByRole('button', { name: 'Save the check' }).click();
+  await expect(form.getByRole('status')).toContainText('Check recorded.');
+
+  await page
+    .getByRole('link', { name: 'Before a payment: what your checks say on the day you pay' })
+    .click();
+  await expect(page).toHaveURL(/\/withholding-checks\/before-payment$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Before a payment' })).toBeVisible();
+  await expect(page.getByRole('note')).toContainText(
+    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+  );
+  const sent: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') sent.push(`${request.method()} ${request.url()}`);
+  });
+
+  const payment = page.getByRole('form', { name: 'The payment' });
+  await payment.getByLabel('Company you pay').selectOption({
+    label: `${name} (${number.slice(0, 4)}.${number.slice(4, 7)}.${number.slice(7)})`,
+  });
+  const advice = page.getByRole('region', { name: `Paying ${name}` });
+  await expect(advice.locator('[data-advice="obligation"]')).toContainText(
+    'The latest check reported an obligation to withhold. Flie computes no amount',
+  );
+  await expect(advice).toContainText('(the day of payment) by Alex Admin (demo)');
+  await expectNoAxeViolations(page);
+
+  // A payment made before the check: no check was known that day.
+  const yesterday = await page.evaluate(() => {
+    const day = new Date(Date.now() - 86_400_000);
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(day);
+  });
+  await payment.getByLabel('Day of payment').fill(yesterday);
+  await expect(advice.locator('[data-advice]')).toHaveText([
+    /No withholding check is recorded for this company on or before this day/,
+    /Checks recorded after this day: 1\./,
+  ]);
+  await advice.getByRole('link', { name: `Record a check for ${name}` }).click();
+  await expect(page).toHaveURL(/\/withholding-checks\?number=/);
+  await expect(
+    page.getByRole('form', { name: 'Record a check' }).getByLabel('Company number'),
+  ).toHaveValue(new RegExp(number.slice(0, 4)));
+  expect(sent).toEqual([]);
+
+  // Each company on the list opens the page with itself chosen.
+  await page.getByRole('link', { name: `Before a payment to ${name}` }).click();
+  await expect(page).toHaveURL(/\/withholding-checks\/before-payment\?number=/);
+  await expect(
+    page.getByRole('region', { name: `Paying ${name}` }).locator('[data-advice="obligation"]'),
+  ).toBeVisible();
+});
+
 test('supervisors and workers are refused, on the page and by the server', async ({ browser }) => {
   for (const who of [/Sam Supervisor/, /Robin Worker/]) {
     const context = await browser.newContext();
@@ -143,6 +205,9 @@ test('supervisors and workers are refused, on the page and by the server', async
     await page.goto('/withholding-checks');
     await expect(page).not.toHaveURL(/withholding-checks/);
     await expect(page.getByRole('heading', { name: 'Withholding checks' })).toHaveCount(0);
+    await page.goto('/withholding-checks/before-payment');
+    await expect(page).not.toHaveURL(/withholding-checks/);
+    await expect(page.getByRole('heading', { name: 'Before a payment' })).toHaveCount(0);
     await context.close();
   }
 });

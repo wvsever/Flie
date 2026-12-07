@@ -111,7 +111,8 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
                 (item.reason ?? '') +
                 (item.label ?? '') +
                 (item.site ?? '') +
-                (item.permitKind ?? '')
+                (item.permitKind ?? '') +
+                (item.country ?? '')
             ) {
               <li class="small">
                 <span
@@ -136,6 +137,11 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
               }
               <li>{{ i18n.t('ready.limosa.exemptions') }}</li>
             </ul>
+          }
+          @if (check.abroadSites?.length) {
+            <p class="small">
+              {{ i18n.t('ready.abroad', { names: (check.abroadSites ?? []).join(', ') }) }}
+            </p>
           }
           @if (check.readyWorkers.length > 0) {
             <p class="small">
@@ -239,6 +245,13 @@ export class ReadyCheckSection {
         return this.tomorrow()
           ? this.i18n.t('ready.code.limosa-missing')
           : `${this.i18n.t('ready.code.limosa-missing')} ${this.i18n.t('ready.limosa.today')}`;
+      case 'a1-abroad':
+        return this.i18n.t('ready.code.a1-abroad', {
+          country:
+            new Intl.DisplayNames([this.i18n.locale()], { type: 'region' }).of(
+              item.country ?? 'BE',
+            ) ?? '',
+        });
       case 'qualification-ended':
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',

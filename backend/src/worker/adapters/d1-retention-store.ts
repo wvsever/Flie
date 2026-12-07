@@ -13,6 +13,7 @@ import type {
   DeletedEndedRecords,
   DeletedSubmissions,
   DeletedTrips,
+  DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedPlans,
   DeletedTime,
@@ -60,6 +61,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'low-emission-exception': 'SELECT 1 FROM low_emission_exceptions r WHERE r.id = a.resource_id',
   'low-emission-day-pass': 'SELECT 1 FROM low_emission_day_passes r WHERE r.id = a.resource_id',
   'crew-message': 'SELECT 1 FROM crew_messages r WHERE r.id = a.resource_id',
+  'site-diary': 'SELECT 1 FROM site_diary_entries r WHERE r.id = a.resource_id',
   'calendar-entry': 'SELECT 1 FROM calendar_entries r WHERE r.id = a.resource_id',
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
@@ -68,6 +70,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
+  'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
+  'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -143,6 +147,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM visits t WHERE t.worksite_id = s.id)
   -- Crew messages (BC20) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
+  -- Site diary entries (BC7) go under plan retention first; a later one keeps the site.
+  OR EXISTS (SELECT 1 FROM site_diary_entries t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
@@ -234,15 +240,40 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
+  // which go under their own period (deleteOldLendingNotes).
+  {
+    sql: `UPDATE lending_notes SET worker_id = NULL WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  // A former worker deleted next takes a site coordinator's link to them along (BC23); the
+  // company and the dates stay.
+  {
+    sql: `UPDATE site_coordination SET coordinator_worker_id = NULL, version = version + 1
+     WHERE coordinator_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'workers',
     sql: `DELETE FROM workers WHERE id IN (
      SELECT w.id FROM workers w
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
   // Customer visits go before their site: flags and history first, then the visit.
@@ -255,7 +286,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM visit_changes t WHERE t.visit_id = visits.id)`,
   },
   // Site permits (BC16, ADR 0036) whose last day is before the cutoff day; a site keeps the
-  // permits still in their period, and goes once none is left.
+  // permits still in their period, and goes once none is left. Their e-mailed reminders
+  // (ADR 0052) go first, with any whose permit is already gone.
+  {
+    sql: `DELETE FROM site_permit_reminders WHERE permit_id IN (
+     SELECT p.id FROM site_permits p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     OR NOT EXISTS (SELECT 1 FROM site_permits p WHERE p.id = site_permit_reminders.permit_id)`,
+  },
   {
     count: 'sitePermits',
     sql: `DELETE FROM site_permits WHERE id IN (
@@ -295,6 +332,13 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
      LIMIT ?3)`,
   },
+  // Its prior notice and coordination facts (BC23, ADR 0046) go with it.
+  {
+    sql: `DELETE FROM site_coordination WHERE worksite_id IN (
+     SELECT s.id FROM worksites s
+     WHERE s.state = 'archived' AND s.updated_at < ?2 AND NOT ${SITE_REFERENCED}
+     LIMIT ?3)`,
+  },
   {
     count: 'worksites',
     sql: `DELETE FROM worksites WHERE id IN (
@@ -306,6 +350,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM worksite_safety_requirements t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM worksite_temporary_mobile t WHERE t.worksite_id = s.id)
        AND NOT EXISTS (SELECT 1 FROM site_permits t WHERE t.worksite_id = s.id)
+       AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.worksite_id = s.id)
      LIMIT ?3)`,
   },
   // A customer deactivated before the cutoff goes with everything held about them: their
@@ -387,6 +432,22 @@ const ENDED_DELETES: readonly EndedDelete[] = [
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
   },
+  // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
+  // paper of an archived vehicle that goes next: they describe the vehicle, not a person.
+  {
+    sql: `DELETE FROM vehicle_papers WHERE id IN (
+     SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM vehicle_papers WHERE vehicle_id IN (
+     SELECT v.id FROM vehicles v
+     WHERE v.state = 'archived' AND v.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+     LIMIT ?3)`,
+  },
   {
     count: 'vehicles',
     sql: `DELETE FROM vehicles WHERE id IN (
@@ -396,6 +457,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_exceptions t WHERE t.vehicle_id = v.id)
        AND NOT EXISTS (SELECT 1 FROM low_emission_day_passes t WHERE t.vehicle_id = v.id)
+       AND NOT EXISTS (SELECT 1 FROM vehicle_papers t WHERE t.vehicle_id = v.id)
      LIMIT ?3)`,
   },
 ];
@@ -560,6 +622,22 @@ export class D1RetentionStore implements RetentionStore {
            LIMIT ?3)`,
       )
       .bind(beforeIso, beforeDate, limit)
+      .run();
+    return changes(result);
+  }
+
+  async clearSpentCoordinatorLinks(beforeIso: string, now: string, limit: number): Promise<number> {
+    const result = await this.db
+      .prepare(
+        `UPDATE site_coordination SET coordinator_worker_id = NULL, coordinator_user_id = NULL,
+           version = version + 1, updated_at = ?3
+         WHERE worksite_id IN (
+           SELECT c.worksite_id FROM site_coordination c JOIN worksites s ON s.id = c.worksite_id
+           WHERE s.state = 'archived' AND s.updated_at < ?1
+             AND (c.coordinator_worker_id IS NOT NULL OR c.coordinator_user_id IS NOT NULL)
+           LIMIT ?2)`,
+      )
+      .bind(beforeIso, limit, now)
       .run();
     return changes(result);
   }
@@ -747,6 +825,8 @@ export class D1RetentionStore implements RetentionStore {
     const messages = (date: string, max: string): string =>
       `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
     const messageLimit = Math.max(1, Math.floor(limit / 4));
+    const diaries = (date: string, max: string): string =>
+      `SELECT id FROM site_diary_entries WHERE diary_date < ${date} ORDER BY diary_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -806,6 +886,16 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM crew_messages WHERE id IN (${messages('?1', '?2')})`)
         .bind(beforeDate, messageLimit),
+      // Site diary entries (ADR 0051): one row each, with their audit events first.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'site-diary'
+             AND resource_id IN (${diaries('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM site_diary_entries WHERE id IN (${diaries('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -815,7 +905,9 @@ export class D1RetentionStore implements RetentionStore {
       revisions: deletedRevisions ?? 0,
       absenceRequests: changes(results[7]),
       crewMessages: changes(results[11]),
-      auditEvents: (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]),
+      siteDiaryEntries: changes(results[13]),
+      auditEvents:
+        (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]) + changes(results[12]),
     };
   }
 
@@ -1113,6 +1205,21 @@ export class D1RetentionStore implements RetentionStore {
       this.db.prepare(`DELETE FROM withholding_checks WHERE id IN (${old})`).bind(beforeIso, limit),
     ]);
     return { checks: changes(checks), auditEvents: changes(auditEvents) };
+  }
+
+  async deleteOldLendingNotes(beforeDay: string, limit: number): Promise<DeletedLendingNotes> {
+    // Nothing refers to a note but its audit events, which go with it.
+    const old = `SELECT n.id FROM lending_notes n
+      WHERE n.ends_on < ?1 ORDER BY n.ends_on, n.id LIMIT ?2`;
+    const [auditEvents, notes] = await this.db.batch([
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'lending-note' AND resource_id IN (${old})`,
+        )
+        .bind(beforeDay, limit),
+      this.db.prepare(`DELETE FROM lending_notes WHERE id IN (${old})`).bind(beforeDay, limit),
+    ]);
+    return { notes: changes(notes), auditEvents: changes(auditEvents) };
   }
 
   async recordRecordsSweep(record: RecordsSweepRecord, at: string): Promise<void> {

@@ -23,7 +23,7 @@ A national number is a national identification number under Article 87 of the GD
   - Without the key a national number can be neither stored nor read, and the routes answer 503 `official-id-key-missing`.
   - This is encryption at rest with a platform primitive, not authentication cryptography. D1 encrypts its storage too; this layer keeps the number unreadable in database exports, backups, Time Travel and to anyone with database access but not the secret.
 - **Checked on entry, by the server.**
-  - National number: 11 digits whose check digits match, for births before or after 2000. BIS numbers use the same rule.
+  - National number: 11 digits whose check digits match, for births before or after 2000. BIS numbers use the same rule. *Note, 6 December 2026 (fifth reading):* no saved text confirms that a BIS number uses the same check digits; the Crossroads Bank Act leaves its format to the King (art. 8, § 1, 2°), and that royal decree is not saved. The check stays as built and is marked not verified ([note below](#note-6-december-2026-fifth-reading-the-crossroads-bank-act)).
   - Enterprise number: 10 digits starting with 0 or 1, with the check of its last two digits.
   - Foreign VAT number: at most 30 characters.
   - Coordinates: WGS84.
@@ -57,7 +57,17 @@ An AI reading of the saved copies `national-register-act-1983` (text to 3 April 
 - **Constraint (stated here, already kept by the code).** The national number is never a sign-in key, a search key, an export field or a payroll column. Today the full number is read in one place only, the adapter's internal read (`D1OfficialContexts`); a person's export shows whether one is held and its last four digits; the payroll file has no such column. A future change that needs the number elsewhere needs a new ADR.
 - **Gap for BE3: posted workers.** Art. 7, second paragraph, lets the number of the L1 receipt replace the national number for a foreign worker or self-employed person who must be reported to Limosa. Flie accepts only an 11-digit national or BIS number. Whether the CIaO contract accepts an L1 number is not in these texts. Proposed, not built.
 - **Gap for BE3: self-employed people.** Art. 8, 5°, identifies the principal of a self-employed person by enterprise number or, for a natural person, by national number. Flie's employer identifier accepts an enterprise or a foreign VAT number only. Proposed, not built.
-- **Still unknown.** The Act of 15 January 1990 (Crossroads Bank), which defines the BIS number, is not saved.
+- **Still unknown.** The Act of 15 January 1990 (Crossroads Bank), which defines the BIS number, is not saved. *Out of date since the fifth reading (6 December 2026): the Act is saved; see the note below.*
+
+## Note, 6 December 2026 (fifth reading): the Crossroads Bank Act
+
+An AI reading of the saved copy `crossroads-bank-act-1990` (Justel text to 8 July 2026), not legal advice ([fifth reading](../legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)). It changes no decision and no code.
+
+- **The BIS number is defined.** Art. 8, § 1: data processed under the Act use only the National Register number or, for a person not in the National Register, "het identificatienummer van de Kruispuntbank, vastgesteld op de wijze bepaald door de Koning". The royal decree that sets that format is not saved.
+- **Its use is free.** Art. 8, § 2: "Het gebruik van het onder § 1, 2°, bedoelde identificatienummer van de Kruispuntbank is vrij." The purpose ban and the penalties of the National Register Act (art. 8, § 8 and art. 13, in the third-reading note above) concern the National Register number. The GDPR still applies to a BIS number.
+- **Flie keeps the stricter rule by choice.** Both numbers stay under the same purpose lock: never a sign-in key, search key, export field or payroll column. Nothing changes in the code.
+- **Check digits: not verified.** The line above that BIS numbers use the national number's check rule rests on no saved text. It stays as built; a valid BIS number that the check refuses would show the rule is wrong.
+- **Proposed, not built:** the privacy inventory could list as a candidate the employer's duty to inform its workers of the Act's privacy rules (art. 27). Whether Flie's payroll file or official-attendance data are "sociale gegevens van persoonlijke aard" is for the company's adviser.
 
 ## Amendment: filled in from what Flie holds (4 December 2026)
 

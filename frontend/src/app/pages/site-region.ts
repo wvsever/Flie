@@ -11,13 +11,17 @@ import { Api, ApiError } from '../api/api';
 import type { SiteRegion, Worksite } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import { regionKey } from './compliance-summary';
+import { A1_COUNTRIES } from './dossier-rules';
 
 /** Kept here, not with the models, so it loads with the site page only. */
 const SITE_REGIONS: readonly SiteRegion[] = ['flanders', 'brussels', 'wallonia'];
+const BELGIUM = 'BE';
 
 /**
- * The site's region, for administrators (BC1, ADR 0025 second amendment). Regional rules read
- * it and stay unknown until it is recorded; the server checks the value.
+ * Where the site is, for administrators: its country (BC28, ADR 0048), Belgium unless recorded
+ * otherwise, and for a site in Belgium its region (BC1, ADR 0025 second amendment). Regional
+ * rules read the region and stay unknown until it is recorded; the ready-to-start check reads
+ * the country. A site outside Belgium has no region. The server checks both values.
  */
 @Component({
   selector: 'flie-site-region',
@@ -28,22 +32,32 @@ const SITE_REGIONS: readonly SiteRegion[] = ['flanders', 'brussels', 'wallonia']
       <p class="muted small">{{ i18n.t('region.hint') }}</p>
       <form class="form" (submit)="$event.preventDefault(); save()">
         <div class="field">
-          <label class="field-label" for="site-region">{{ i18n.t('region.label') }}</label>
-          <select id="site-region" (change)="choice.set($any($event.target).value)">
-            <option value="" [selected]="choice() === ''">{{ i18n.t('region.unknown') }}</option>
-            @for (region of regions; track region) {
-              <option [value]="region" [selected]="choice() === region">
-                {{ i18n.t(regionKey(region)) }}
+          <label class="field-label" for="site-country">{{ i18n.t('region.country') }}</label>
+          <select id="site-country" (change)="pickCountry($any($event.target).value)">
+            @for (code of countries(); track code) {
+              <option [value]="code" [selected]="country() === code">
+                {{ countryName(code) }}
               </option>
             }
           </select>
         </div>
+        @if (country() === belgium) {
+          <div class="field">
+            <label class="field-label" for="site-region">{{ i18n.t('region.label') }}</label>
+            <select id="site-region" (change)="choice.set($any($event.target).value)">
+              <option value="" [selected]="choice() === ''">{{ i18n.t('region.unknown') }}</option>
+              @for (region of regions; track region) {
+                <option [value]="region" [selected]="choice() === region">
+                  {{ i18n.t(regionKey(region)) }}
+                </option>
+              }
+            </select>
+          </div>
+        } @else {
+          <p class="muted small">{{ i18n.t('region.abroad') }}</p>
+        }
         <div class="row-actions">
-          <button
-            type="submit"
-            class="btn btn-primary"
-            [disabled]="busy() || choice() === (site().region ?? '')"
-          >
+          <button type="submit" class="btn btn-primary" [disabled]="busy() || unchanged()">
             {{ i18n.t('region.save') }}
           </button>
         </div>
@@ -61,15 +75,41 @@ export class SiteRegionCard {
   readonly saved = output<Worksite>();
   protected readonly regions = SITE_REGIONS;
   protected readonly regionKey = regionKey;
+  protected readonly belgium = BELGIUM;
   /** The chosen region, '' for not recorded. */
   protected readonly choice = signal<SiteRegion | ''>('');
+  protected readonly country = signal(BELGIUM);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
   constructor() {
     effect(() => {
       this.choice.set(this.site().region ?? '');
+      this.country.set(this.site().country);
     });
+  }
+
+  /** Belgium first, then the other countries by name in the current language. */
+  protected countries(): readonly string[] {
+    const others = A1_COUNTRIES.filter((code) => code !== BELGIUM);
+    const names = new Map(others.map((code) => [code, this.countryName(code)]));
+    return [
+      BELGIUM,
+      ...[...others].sort((a, b) => (names.get(a) ?? a).localeCompare(names.get(b) ?? b)),
+    ];
+  }
+
+  protected countryName(code: string): string {
+    return new Intl.DisplayNames([this.i18n.locale()], { type: 'region' }).of(code) ?? code;
+  }
+
+  protected pickCountry(code: string): void {
+    this.country.set(code);
+    if (code !== BELGIUM) this.choice.set('');
+  }
+
+  protected unchanged(): boolean {
+    return this.country() === this.site().country && this.choice() === (this.site().region ?? '');
   }
 
   protected async save(): Promise<void> {
@@ -77,13 +117,21 @@ export class SiteRegionCard {
     this.message.set(null);
     try {
       const choice = this.choice();
+      const country = this.country();
       const site = await this.api.send<Worksite>('PATCH', `/worksites/${this.site().id}`, {
-        region: choice === '' ? null : choice,
+        ...(country === this.site().country ? {} : { country }),
+        region: country !== BELGIUM || choice === '' ? null : choice,
         version: this.site().version,
       });
       this.saved.emit(site);
       this.message.set({
-        text: this.i18n.t(site.region === null ? 'region.cleared' : 'region.saved'),
+        text: this.i18n.t(
+          site.country !== BELGIUM
+            ? 'region.savedAbroad'
+            : site.region === null
+              ? 'region.cleared'
+              : 'region.saved',
+        ),
         error: false,
       });
     } catch (error: unknown) {

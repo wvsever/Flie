@@ -17,6 +17,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks',
     loadComponent: () => import('./withholding-checks').then((m) => m.WithholdingChecks),
   },
+  // Advice before a payment to a counterparty (BC3, ADR 0053), linked from the withholding checks.
+  {
+    path: 'withholding-checks/before-payment',
+    loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
+  },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
   // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
@@ -30,6 +35,17 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/working-time',
     loadComponent: () =>
       import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
+  },
+  // The joint committee per staff group, from a date (BC29, ADR 0050), linked from Settings.
+  {
+    path: 'settings/joint-committee',
+    loadComponent: () => import('./joint-committees').then((m) => m.JointCommittees),
+  },
+  // Permit expiry reminders by e-mail (BC16, ADR 0052), linked from the permit reminder card
+  // on Settings.
+  {
+    path: 'settings/permit-reminders',
+    loadComponent: () => import('./permit-reminders').then((m) => m.PermitRemindersPage),
   },
   // The yearly counts of royal decree no. 213, art. 7 for construction (BC22, ADR 0044), linked
   // from Hours and from the working-time arrangements.

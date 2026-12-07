@@ -13,11 +13,12 @@ import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { ProjectChain } from './project-chain';
 import { ProjectScope } from './project-scope';
+import { SitePermitReminder } from './site-permit-reminder';
 
 /** Administrators manage projects and sites; supervisors see the sites they supervise today. */
 @Component({
   selector: 'flie-sites',
-  imports: [RouterLink, ProjectChain, ProjectScope],
+  imports: [RouterLink, ProjectChain, ProjectScope, SitePermitReminder],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page-split page-split-form">
@@ -27,6 +28,12 @@ import { ProjectScope } from './project-scope';
           <p class="muted">{{ i18n.t('sites.supervisedOnly') }}</p>
         }
       </header>
+
+      <!-- Supervisors: the permits ending soon on their own sites (administrators see it on the
+           Overview). -->
+      @if (!admin()) {
+        <flie-site-permit-reminder />
+      }
 
       @if (error(); as error) {
         <p class="notice notice-error" role="alert">{{ error }}</p>

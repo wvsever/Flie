@@ -19,6 +19,7 @@ import { DossierReminder } from './dossier-reminder';
 import { ObligationsSummary } from './obligations-summary';
 import { ReadyReminder } from './ready-reminder';
 import { SitePermitReminder } from './site-permit-reminder';
+import { VehiclePaperReminder } from './vehicle-paper-reminder';
 
 /** What needs attention now, for supervisors and administrators. Every figure is as of one time. */
 @Component({
@@ -30,6 +31,7 @@ import { SitePermitReminder } from './site-permit-reminder';
     ReadyReminder,
     RouterLink,
     SitePermitReminder,
+    VehiclePaperReminder,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
@@ -165,6 +167,7 @@ import { SitePermitReminder } from './site-permit-reminder';
       @if (session.isAdmin()) {
         <flie-dossier-reminder />
         <flie-site-permit-reminder />
+        <flie-vehicle-paper-reminder />
       }
       <flie-ready-reminder />
       @if (refusals(); as alerts) {

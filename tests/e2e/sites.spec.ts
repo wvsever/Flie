@@ -42,6 +42,18 @@ test('a supervisor sees only the site they supervise, with its crew from two emp
   await expect(page.getByRole('alert')).toContainText('Page not found');
 });
 
+test('the site page has a button for each of its cards, which moves focus to that card', async ({
+  page,
+}) => {
+  await signInAs(page, /Sam Supervisor/);
+  await page.goto('/sites');
+  await page.getByRole('link', { name: 'Harbour Lane 12 (demo)' }).first().click();
+  const jumps = page.getByRole('navigation', { name: 'On this page' });
+  await jumps.getByRole('button', { name: 'Permits' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Permits' })).toBeFocused();
+  await expectNoAxeViolations(page);
+});
+
 test('an administrator creates a site, assigns a worker and the worker sees it today', async ({
   page,
   browser,

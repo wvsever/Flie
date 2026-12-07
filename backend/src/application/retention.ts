@@ -1,5 +1,6 @@
 import { localDateIn, startOfLocalDay } from '../domain/dates';
 import {
+  COORDINATOR_LINK_DAYS,
   firstKeptWeek,
   INVITATION_GRACE_DAYS,
   KEPT_REVISIONS,
@@ -9,6 +10,7 @@ import {
 } from '../domain/retention';
 import { isReceiptYears } from '../domain/expense-receipts';
 import { checkCutoffDay } from '../domain/withholding-checks';
+import { lendingNoteCutoff } from '../domain/lending-notes';
 import { hasPermission } from '../domain/roles';
 import { weekStart } from '../domain/timesheets';
 import type { Actor, Clock } from './identity-ports';
@@ -199,6 +201,8 @@ export const SUBMISSIONS_PER_SWEEP = 100;
 export const TRIPS_PER_SWEEP = 100;
 /** Withholding checks deleted per run, each with its one audit event (ADR 0045). */
 export const WITHHOLDING_CHECKS_PER_SWEEP = 100;
+/** Lending notes deleted per run, each with its few audit events (BC26). */
+export const LENDING_NOTES_PER_SWEEP = 100;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -322,8 +326,14 @@ export async function sweepOldRecords(
     startOfLocalDay(checkCutoffDay(today, withholdingCheckYears), timeZone),
     WITHHOLDING_CHECKS_PER_SWEEP,
   );
+  // Lending notes (BC26) whose last day is before the ended-record cutoff, or five years back
+  // while that period is unset: a note about a person always has a period.
+  const lendingNotes = await deps.retention.deleteOldLendingNotes(
+    lendingNoteCutoff(today, years.endedRecordYears),
+    LENDING_NOTES_PER_SWEEP,
+  );
   if (noPeriods) {
-    if (withholdingChecks.checks === 0) return null;
+    if (withholdingChecks.checks === 0 && lendingNotes.notes === 0) return null;
     const record: RecordsSweepRecord = {
       ended: null,
       officialSubmissions: null,
@@ -333,6 +343,7 @@ export async function sweepOldRecords(
       snags: null,
       audit: null,
       withholdingChecks,
+      lendingNotes,
       years: { ...years, withholdingCheckYears },
     };
     await deps.retention.recordRecordsSweep(record, now);
@@ -346,7 +357,8 @@ export async function sweepOldRecords(
       (plans?.absences ?? 0) +
       (plans?.revisions ?? 0) +
       (plans?.absenceRequests ?? 0) +
-      (plans?.crewMessages ?? 0) >
+      (plans?.crewMessages ?? 0) +
+      (plans?.siteDiaryEntries ?? 0) >
       0 ||
     (workOrders?.workOrders ?? 0) > 0 ||
     (workOrders?.materials ?? 0) > 0 ||
@@ -382,6 +394,7 @@ export async function sweepOldRecords(
     snags,
     audit,
     withholdingChecks,
+    lendingNotes,
     years: { ...years, withholdingCheckYears },
   };
   await deps.retention.recordRecordsSweep(record, now);
@@ -397,6 +410,7 @@ export async function retentionMaintenance(
   invitations: number;
   projectLinks: number;
   snagLinks: number;
+  coordinatorLinks: number;
   time: SweepRecord | null;
   records: RecordsSweepRecord | null;
 }> {
@@ -408,6 +422,12 @@ export async function retentionMaintenance(
   const projectLinks = await deps.retention.deleteSpentProjectLinks(graceStart, graceDate, 500);
   // Read-only snag links (BC19) alike: 30 days after they end or their site was archived.
   const snagLinks = await deps.retention.deleteSpentSnagLinks(graceStart, graceDate, 500);
+  // A coordinator's link to a person in Flie (BC23) a year after the site was archived.
+  const coordinatorLinks = await deps.retention.clearSpentCoordinatorLinks(
+    new Date(Date.parse(now) - COORDINATOR_LINK_DAYS * 86_400_000).toISOString(),
+    now,
+    500,
+  );
   const time = await sweepOldTime(deps, now);
   // A night that deleted time records has used most of its row budget; the other sweeps wait for
   // a night without, so one run never does both at full size. A worker blocked by an unapproved
@@ -418,6 +438,7 @@ export async function retentionMaintenance(
     invitations,
     projectLinks,
     snagLinks,
+    coordinatorLinks,
     time,
     records: timeDeleted ? null : await sweepOldRecords(deps, now),
   };

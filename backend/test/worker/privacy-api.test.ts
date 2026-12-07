@@ -84,6 +84,10 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO dossier_documents (id, worker_id, kind, reference, issuing_country, valid_from, valid_until, created_at, updated_at) VALUES (?, ?, 'a1', 'SYNTH-A1-1', 'PL', '2026-05-01', '2026-10-31', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // A lending note (BC26, ADR 0047 amendment): Robin lent to a company by its number.
+    env.DB.prepare(
+      "INSERT INTO lending_notes (id, worker_id, borrower_company_number, starts_on, ends_on, reference_kind, reference, created_at, updated_at) VALUES (?, ?, '0812345603', '2026-06-08', '2026-06-12', 'notice', 'SYNTH-NOTICE-1', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     // A safety qualification (BC8, ADR 0039): a reference and its days, never a copy.
     env.DB.prepare(
       "INSERT INTO safety_qualifications (id, worker_id, kind, issuer, reference, obtained_on, valid_until, created_at, updated_at) VALUES (?, ?, 'work-at-height', 'Synthetic Training Centre', 'SYNTH-H-1', '2026-02-01', '2029-01-31', ?, ?)",
@@ -136,6 +140,14 @@ async function fixture(): Promise<void> {
         ),
       ];
     }),
+    // A site diary entry written in Robin's member account (BC7, ADR 0051), as if Robin had
+    // been the site's supervisor that day, and one by the administrator, which stays out.
+    env.DB.prepare(
+      "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-01', 'rain', 'Roof tiles delivered (demo)', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, '2026-06-02', NULL, 'Admin only (demo)', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, DEMO.admin, at, at),
     // A snag Robin recorded (BC19), named a party for and photographed.
     env.DB.prepare(
       "INSERT INTO snags (id, worksite_id, location, description, state, version, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'Hall (demo)', 'Paint chipped (demo)', 'open', 2, ?, ?, ?)",
@@ -171,6 +183,11 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO expense_receipt_rejections (receipt_id, round, worksite_id, spent_on, amount_cents, category, decision_reason, decided_by, decided_at, mutation_id, request_sha256, resubmitted_at) SELECT id, 1, worksite_id, spent_on, 1520, category, 'Wrong amount (demo)', ?, ?, ?, ?, ? FROM expense_receipts WHERE submitted_by = ?",
     ).bind(DEMO.supervisor, at, crypto.randomUUID(), 'f'.repeat(64), at, DEMO.employee),
+    // Robin is linked as the execution coordinator of the harbour site (BC23, ADR 0046
+    // amendment of 6 December 2026).
+    env.DB.prepare(
+      "INSERT INTO site_coordination (worksite_id, coordinator_company, coordinator_appointed_on, coordinator_worker_id, updated_at) VALUES (?, 'Example Safety Coordination (demo)', '2026-05-20', ?, ?)",
+    ).bind(HARBOUR, ROBIN, at),
     // Kim's records, which must not appear in Robin's export.
     env.DB.prepare(
       "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, 1, 'start', ?, ?, ?, ?)",
@@ -210,6 +227,7 @@ describe('personal data export', () => {
         'crewMessagesSent',
         'dossierDocuments',
         'engagements',
+        'lendingNotes',
         'materials',
         'member',
         'officialIdentifiers',
@@ -220,6 +238,7 @@ describe('personal data export', () => {
         'safetyQualifications',
         'sessions',
         'shifts',
+        'siteDiaryEntries',
         'siteLinks',
         'snagChanges',
         'snagPhotos',
@@ -236,9 +255,18 @@ describe('personal data export', () => {
         'tripCorrections',
         'expenseReceipts',
         'expenseReceiptRejections',
+        'siteCoordinatorLinks',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
+    expect(data.sections['siteCoordinatorLinks']).toEqual([
+      {
+        worksite: 'Harbour Lane 12 (demo)',
+        coordinatorCompany: 'Example Safety Coordination (demo)',
+        appointedOn: '2026-05-20',
+        updatedAt: '2026-06-01T08:00:00.000Z',
+      },
+    ]);
     expect(data.sections['trips']?.[0]).toMatchObject({
       recordedEndReading: 1042,
       endReading: 1024,
@@ -247,6 +275,7 @@ describe('personal data export', () => {
     const text = JSON.stringify(data);
     expect(text).not.toContain(KIM);
     expect(text).not.toContain('Kim only');
+    expect(text).not.toContain('Admin only');
     expect(text).not.toContain('id_hash');
     expect(text).not.toContain('oidc_subject');
     expect(data.sections['officialIdentifiers']?.[0]?.['nationalNumber']).toBe('•••••••8901');

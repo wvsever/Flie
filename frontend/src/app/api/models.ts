@@ -94,6 +94,27 @@ export interface Employer {
   readonly version: number;
 }
 
+/** The reference a lending note may hold (Act of 24 July 1987, art. 32, § 1). */
+export type LendingReferenceKind = 'permission' | 'notice';
+
+/**
+ * A lending note (BC26, ADR 0047 amendment): an own worker lent to another company. A link to the
+ * worker's record, the borrower, the days and an optional reference; administrators only.
+ */
+export interface LendingNote {
+  readonly id: string;
+  /** Null once the person was erased. */
+  readonly workerId: string | null;
+  readonly borrowerEmployerId: string | null;
+  /** Ten digits, without dots. */
+  readonly borrowerCompanyNumber: string | null;
+  readonly startsOn: string;
+  readonly endsOn: string;
+  readonly referenceKind: LendingReferenceKind | null;
+  readonly reference: string | null;
+  readonly version: number;
+}
+
 export type AgencyDecision = 'open' | 'accepted' | 'disputed';
 
 /** The hours an agency's invoice lists for one worker and week, typed by hand (BC15, ADR 0038). */
@@ -318,6 +339,8 @@ export interface Worksite {
   readonly officialAttendanceUrl: string | null;
   /** Null until an administrator records it; regional rules stay unknown until then. */
   readonly region: SiteRegion | null;
+  /** The site's country as an ISO code, 'BE' unless recorded otherwise (BC28, ADR 0048). */
+  readonly country: string;
   readonly state: RecordState;
   readonly version: number;
 }

@@ -63,6 +63,9 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as siteDiary from '../application/site-diary';
+import type { SiteDiaryDeps } from '../application/site-diary';
+import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
@@ -141,10 +144,19 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { sendPermitReminders } from '../application/site-permit-reminders';
+import * as lendingNotes from '../application/lending-notes';
+import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
+import * as vehiclePapers from '../application/vehicle-papers';
+import { D1VehiclePaperStore } from './adapters/d1-vehicle-paper-store';
+import * as siteCoordination from '../application/site-coordination';
+import { D1SiteCoordinationStore } from './adapters/d1-site-coordination-store';
 import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
+import * as jointCommittees from '../application/joint-committees';
+import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
   listSignatures,
@@ -233,6 +245,7 @@ interface Context {
     WorkOrderDeps &
     VisitDeps &
     CrewMessageDeps &
+    SiteDiaryDeps &
     SnagDeps &
     PhotoDeps &
     MaterialDeps &
@@ -845,6 +858,16 @@ const SITE_HANDLERS = {
   'me.crewMessage.confirm': siteMutation((c, b) =>
     crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
   ),
+  // The site diary (BC7 first slice, ADR 0051).
+  'worksite.diary.get': siteRead(
+    (c) => siteDiary.readDiaryDay(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
+  'worksite.diary.write': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteDiary.writeDiaryEntry(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value);
+    }),
   'worksite.snags.list': siteRead(
     (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
     (value) => value,
@@ -1344,7 +1367,17 @@ const SITE_PERMIT_HANDLERS = {
     (value) => value,
   ),
   'sitePermitSettings.get': siteRead(
-    (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
+    (c) =>
+      sitePermits.getSitePermitSettings(
+        sitePermitDeps(c),
+        c.actor,
+        // A demo never sends, whatever its configuration says (ADR 0052).
+        demoRestricted(c.demo) ? 'demo' : c.sites.mail === null ? 'not-configured' : 'configured',
+      ),
+    (value) => value,
+  ),
+  'sitePermitReminders.list': siteRead(
+    (c) => sitePermits.listPermitReminders(sitePermitDeps(c), c.actor),
     (value) => value,
   ),
   'sitePermitSettings.update': siteMutation((c, b) =>
@@ -1359,6 +1392,73 @@ const SITE_PERMIT_HANDLERS = {
         c.url.searchParams.get('date'),
       ),
     (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Lending notes (BC26, ADR 0047 amendment); administrators only. */
+function lendingNoteDeps(c: Context): lendingNotes.LendingNoteDeps {
+  return { notes: new D1LendingNoteStore(c.env.DB), sites: c.sites.store, clock: c.sites.clock };
+}
+
+const LENDING_NOTE_HANDLERS = {
+  'lendingNotes.list': siteRead(
+    (c) => lendingNotes.listLendingNotes(lendingNoteDeps(c), c.actor),
+    (value) => value,
+  ),
+  'lendingNotes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await lendingNotes.addLendingNote(lendingNoteDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'lendingNote.update': siteMutation((c, b) =>
+    lendingNotes.updateLendingNote(lendingNoteDeps(c), c.actor, id(c), b),
+  ),
+  'lendingNote.remove': siteMutation((c, b) =>
+    lendingNotes.removeLendingNote(lendingNoteDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** A vehicle's papers (BC45, ADR 0049); the reminder period is the site permits' (ADR 0036). */
+function vehiclePaperDeps(c: Context): vehiclePapers.VehiclePaperDeps {
+  const permits = new D1SitePermitStore(c.env.DB);
+  return {
+    papers: new D1VehiclePaperStore(c.env.DB),
+    vehicles: new D1VehicleStore(c.env.DB),
+    reminderDays: async () => (await permits.settings())?.reminderDays ?? null,
+    clock: c.sites.clock,
+  };
+}
+
+const VEHICLE_PAPER_HANDLERS = {
+  'vehiclePapers.list': siteRead(
+    (c) => vehiclePapers.listVehiclePapers(vehiclePaperDeps(c), c.actor),
+    (value) => value,
+  ),
+  'vehiclePapers.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await vehiclePapers.addVehiclePaper(vehiclePaperDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'vehiclePaper.update': siteMutation((c, b) =>
+    vehiclePapers.updateVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+  'vehiclePaper.remove': siteMutation((c, b) =>
+    vehiclePapers.removeVehiclePaper(vehiclePaperDeps(c), c.actor, id(c), b),
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Prior notice and safety coordination facts per site (BC23, ADR 0046). */
+function siteCoordinationDeps(c: Context): siteCoordination.SiteCoordinationDeps {
+  return { ...c.sites, coordination: new D1SiteCoordinationStore(c.env.DB) };
+}
+
+const SITE_COORDINATION_HANDLERS = {
+  'worksite.coordination.get': siteRead(
+    (c) => siteCoordination.readSiteCoordination(siteCoordinationDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'worksite.coordination.set': siteMutation((c, b) =>
+    siteCoordination.saveSiteCoordination(siteCoordinationDeps(c), c.actor, id(c), b),
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
@@ -1431,6 +1531,28 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
     }),
   'workingTimeArrangement.remove': siteRead(
     (c) => workingTimeArrangements.removeArrangement(arrangementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The joint committee per staff group, from a date (BC29, ADR 0050). */
+function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
+  return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
+}
+
+const JOINT_COMMITTEE_HANDLERS = {
+  'jointCommittees.list': siteRead(
+    (c) => jointCommittees.listJointCommittees(jointCommitteeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'jointCommittees.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await jointCommittees.addJointCommittee(jointCommitteeDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'jointCommittee.remove': siteRead(
+    (c) => jointCommittees.removeJointCommittee(jointCommitteeDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -2349,8 +2471,12 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
 
   ...SITE_HANDLERS,
   ...SITE_PERMIT_HANDLERS,
+  ...VEHICLE_PAPER_HANDLERS,
+  ...LENDING_NOTE_HANDLERS,
+  ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
 
@@ -2444,6 +2570,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
+    siteDiary: new D1SiteDiaryStore(env.DB),
     snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
@@ -2626,6 +2753,18 @@ export default {
     const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
       customerDeps(env.DB, deps),
     );
+    // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
+    // end is reminded of first. Counts only in the log.
+    const nightlySites = siteDeps(env, deps);
+    const permitReminders = await sendPermitReminders({
+      permits: new D1SitePermitStore(env.DB),
+      store: nightlySites.store,
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+    });
+    console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({
@@ -2637,6 +2776,7 @@ export default {
         invitations: kept.invitations,
         projectLinks: kept.projectLinks,
         snagLinks: kept.snagLinks,
+        coordinatorLinks: kept.coordinatorLinks,
         timeEvents: kept.time?.events ?? null,
         timesheets: kept.time?.timesheets ?? null,
         blockedWorkers: kept.time?.blockedWorkers ?? null,

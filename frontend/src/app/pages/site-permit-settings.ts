@@ -1,15 +1,21 @@
 import { ChangeDetectionStrategy, Component, inject, signal, type OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
 
 interface Settings {
   readonly reminderDays: number;
+  readonly emailReminders: boolean;
   readonly version: number;
 }
 
-/** How many days before a site permit's last day the Overview reminds the office (BC16). */
+/**
+ * How many days before a site permit's last day the Overview reminds the office (BC16), with a
+ * link to the e-mail reminders (ADR 0052).
+ */
 @Component({
   selector: 'flie-site-permit-settings',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form
@@ -44,6 +50,17 @@ interface Settings {
         >
           {{ busy() ? i18n.t('common.saving') : i18n.t('common.save') }}
         </button>
+        <p class="small">
+          <a routerLink="/settings/permit-reminders">{{ i18n.t('permitReminders.title') }}</a>
+          <span class="muted">
+            ·
+            {{
+              settings()?.emailReminders
+                ? i18n.t('permitReminders.linkOn')
+                : i18n.t('permitReminders.linkOff')
+            }}</span
+          >
+        </p>
       }
       @if (message(); as message) {
         <p class="notice" [class.notice-error]="message.error" role="status">{{ message.text }}</p>

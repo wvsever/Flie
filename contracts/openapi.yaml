@@ -2166,6 +2166,71 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/diary:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSiteDiary
+      summary: A site's diary for one day (BC7 first slice, ADR 0051).
+      description: >-
+        The stored entry (weather and note) and the day's time sessions at the site, each with the worker's name and
+        employer that day; a session belongs to the local day it started, at the site of its start or the site linked to
+        it later. The browser adds work orders, photos and snags from their own routes and labels what was not recorded.
+        Administrators read every site; a supervisor a site they supervise on that day, and 404 for any other site or
+        day. Workers get 403. 422 for a day after today. Advice only: nothing here blocks other work.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The day's diary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteDiaryDay' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: writeSiteDiary
+      summary: Write the weather and note of a site's day, for today or the six days before. Needs a connection.
+      description: >-
+        Same access as reading. `version` is the version the writer saw, 0 when there was no entry. Sending what is
+        stored again changes nothing and answers 200 as a replay; another change against an older version is 409
+        stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
+        weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
+        holds the weather and the note's length, never its text.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [date, version, note]
+              properties:
+                date: { type: string, format: date }
+                version: { type: integer, minimum: 0 }
+                weather: { $ref: '#/components/schemas/DiaryWeather' }
+                note: { type: string, maxLength: 1000 }
+      responses:
+        '200':
+          description: Written, or a replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entry, replayed]
+                properties:
+                  entry: { $ref: '#/components/schemas/SiteDiaryEntry' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/snags:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4617,6 +4682,63 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /joint-committees:
+    get:
+      operationId: listJointCommittees
+      summary: The joint committee per staff group, from a date (administrators, BC29).
+      description: >-
+        Company settings: the joint committee the company's social secretariat uses for manual
+        workers and for other staff, each from a date. No worker or engagement is named. The
+        browser words its advice from them; nothing reads them to refuse a request.
+      responses:
+        '200':
+          description: The values, by staff group and start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [committees]
+                properties:
+                  committees:
+                    type: array
+                    items: { $ref: '#/components/schemas/JointCommittee' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addJointCommittee
+      summary: Record the joint committee of a staff group from a date (administrators, BC29).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A staff group has one value per start date (409
+        date-taken). An empty or null committee records that none is stated from that date; "PC
+        124" is read as 124.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, staffGroup, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                staffGroup: { type: string, enum: [manual, other] }
+                committee: { type: [string, 'null'], maxLength: 12 }
+                startsOn: { type: string, format: date }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Recorded. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /joint-committees/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeJointCommittee
+      summary: Remove a dated joint committee value (administrators, BC29).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /me/schedule:
     get:
       operationId: mySchedule
@@ -4841,6 +4963,74 @@ paths:
                 properties:
                   worksiteId: { type: string, format: uuid }
                   answer: { $ref: '#/components/schemas/TemporaryMobile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/coordination:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getWorksiteCoordination
+      summary: A site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators, or a supervisor of the site today; another site answers 404 and a worker 403. Without saved
+        facts every field is null and the version 0. A supervisor reads the linked coordinator's name but never the
+        worker or member identifier, which reads as null (ADR 0046 amendment of 6 December 2026). The browser works out from them whether a prior notice and an
+        execution coordinator appear to be needed (royal decree of 25 January 2001), as advice only.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: setWorksiteCoordination
+      summary: Saves a site's prior notice and safety coordination facts (BC23, ADR 0046).
+      description: >-
+        Administrators only (403 otherwise); an unknown site 404. Every fact is optional and null clears it; a
+        field left out keeps its value. Sent against the version read (0 before the first save); another version
+        answers 409 stale-version, an archived site 409 site-archived. The same facts again change nothing. Flie
+        decides nothing from these facts on the server and refuses nothing because of them. The audit event says
+        whether a notice and a coordinator are recorded and a person is linked, never the reference, the company,
+        the dates or the person. coordinatorWorkerId or coordinatorMemberId links the coordinator to one worker or
+        member record that exists and is not erased (422 unknown-person otherwise, 422 one-person when both are sent
+        set); one sent alone replaces a stored link of the other kind.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 0 }
+                startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                surface: { $ref: '#/components/schemas/SiteSurface' }
+                annexV: { type: [boolean, 'null'] }
+                riskActivities:
+                  type: [array, 'null']
+                  items: { $ref: '#/components/schemas/RiskActivity' }
+                workingDays: { type: [integer, 'null'], minimum: 1, maximum: 3650 }
+                peakWorkers: { type: [integer, 'null'], minimum: 1, maximum: 10000 }
+                manDays: { type: [integer, 'null'], minimum: 1, maximum: 1000000 }
+                contractors: { type: [integer, 'null'], minimum: 1, maximum: 999 }
+                noticeSentOn:
+                  { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                noticeReference: { type: [string, 'null'], maxLength: 60 }
+                coordinatorAppointedOn:
+                  oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                coordinatorCompany: { type: [string, 'null'], maxLength: 120 }
+                coordinatorWorkerId: { type: [string, 'null'], format: uuid }
+                coordinatorMemberId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteCoordination' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
@@ -5593,6 +5783,210 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /lending-notes:
+    get:
+      operationId: listLendingNotes
+      summary: Every lending note (BC26, ADR 0047 amendment; administrators).
+      description: >-
+        Notes that an own worker is lent to another company, by first day. Supervisors and workers, the lent worker
+        included, get 403; the person sees their notes in their own data export. A link to the worker's record, the
+        borrower, the days and a reference only. Flie decides nothing from a note and files nothing.
+      responses:
+        '200':
+          description: The notes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes]
+                properties:
+                  notes: { type: array, items: { $ref: '#/components/schemas/LendingNote' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addLendingNote
+      summary: Record that an own worker is lent to another company (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same worker and days answers 200 with the stored note, and an id
+        reused for another note is 409 mutation-reused. Exactly one of borrowerEmployerId and borrowerCompanyNumber
+        (a Belgian company number, stored as 10 digits). An unknown worker is 404; a worker without an engagement with the
+        own company on the first day is 409 not-own-employee, an erased one 409 worker-erased; the own company as borrower
+        is 409 own-company, an unknown employer 409 unknown-employer, and more than 100 notes for one worker 409
+        too-many-notes. A reference needs its kind. Audited without the worker, borrower, days or reference.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, startsOn, endsOn]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                borrowerEmployerId: { type: [string, 'null'], format: uuid }
+                borrowerCompanyNumber: { type: [string, 'null'] }
+                startsOn: { type: string, format: date }
+                endsOn: { type: string, format: date }
+                referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNoteAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNoteAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /lending-notes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateLendingNote
+      summary: Correct a lending note against its version (administrators).
+      description: >-
+        Fields left out keep their value; naming one kind of borrower clears the other. The worker cannot change:
+        another worker is another note (422 on workerId). A stale version is 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                borrowerEmployerId: { type: [string, 'null'], format: uuid }
+                borrowerCompanyNumber: { type: [string, 'null'] }
+                startsOn: { type: string, format: date }
+                endsOn: { type: string, format: date }
+                referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: The note as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LendingNote' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeLendingNote
+      summary: Remove a lending note against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers:
+    get:
+      operationId: listVehiclePapers
+      summary: Every vehicle's papers, with the reminder period (BC45, ADR 0049; administrators).
+      description: >-
+        The inspection certificate's and exceptional-transport authorisations' end dates the office typed, by vehicle and
+        last day, and the company's reminder period, which is the site permits' setting. Supervisors and workers get 403.
+        A reference and dates only, never a copy; Flie computes no interval and asks no inspection station or authority.
+      responses:
+        '200':
+          description: The papers, and how many days before a last day the Overview reminds.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [papers, reminderDays]
+                properties:
+                  papers: { type: array, items: { $ref: '#/components/schemas/VehiclePaper' } }
+                  reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addVehiclePaper
+      summary: Record a paper for an active vehicle (administrators).
+      description: >-
+        The browser chooses the id; the same id for the same vehicle and kind answers 200 with the stored paper, and an id
+        reused for another paper is 409 mutation-reused. An unknown vehicle is 404, an archived one 409 vehicle-archived,
+        and more than 50 papers on one vehicle 409 too-many-papers. A category is accepted for an exceptional-transport
+        authorisation only. Audited without the reference, category or date.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, vehicleId, kind, validUntil]
+              properties:
+                id: { type: string, format: uuid }
+                vehicleId: { type: string, format: uuid }
+                kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaperAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /vehicle-papers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateVehiclePaper
+      summary: Correct or renew a paper against its version (administrators).
+      description: >-
+        Fields left out keep their value. A later validUntil is audited as an extension. The vehicle and kind cannot
+        change; another kind is another paper.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer }
+                reference: { type: [string, 'null'], maxLength: 40 }
+                category: { type: [integer, 'null'], minimum: 1, maximum: 4 }
+                validUntil: { type: string, format: date }
+      responses:
+        '200':
+          description: The paper as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VehiclePaper' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeVehiclePaper
+      summary: Remove a paper against its version (administrators). The audit trail keeps that it existed.
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /me/site-permits:
     get:
       operationId: listMySitePermits
@@ -5621,26 +6015,38 @@ paths:
   /site-permit-settings:
     get:
       operationId: getSitePermitSettings
-      summary: How many days before a permit's last day the Overview reminds the office (administrators).
+      summary: The permit reminder settings and whether e-mail can leave at all (administrators).
+      description: >-
+        How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
+        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        provider; a demo answers `demo` and never sends.
       responses:
         '200':
-          description: The setting; version 0 and 14 days until first saved.
+          description: The settings; version 0, 14 days and no e-mail until first saved.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SitePermitSettings' }
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/SitePermitSettings' }
+                  - type: object
+                    required: [mail]
+                    properties:
+                      mail: { type: string, enum: [configured, not-configured, demo] }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updateSitePermitSettings
-      summary: Change the reminder period against its version (administrators). Audited.
+      summary: Change the reminder period or e-mail reminders against the version (administrators). Audited.
+      description: A field left out keeps its value; at least one of them is required.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [reminderDays, version]
+              required: [version]
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                emailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -5651,6 +6057,27 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permit-reminders:
+    get:
+      operationId: listSitePermitReminders
+      summary: The permit reminders the nightly run e-mailed, newest first (administrators; BC16, ADR 0052).
+      description: >-
+        At most 100, for permits that still exist. Each names the permit, its site, kind and the last day it reminded
+        of, and the provider's answer. No address and no permit text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
     get:
       operationId: getReadyCheckInputs
@@ -5722,6 +6149,12 @@ paths:
                         label: { type: [string, 'null'] }
                         validFrom: { type: string, format: date }
                         validUntil: { type: [string, 'null'], format: date }
+                        issuingCountry:
+                          type: [string, 'null']
+                          description: >-
+                            For an A1 entry, to administrators only: the issuing country, so the check can ask
+                            whether an own worker planned on a site outside Belgium has a Belgian A1 that day (BC28,
+                            ADR 0048). Absent for a supervisor and for other kinds.
                   worksites: { type: array, items: { $ref: '#/components/schemas/Worksite' } }
                   permits: { type: array, items: { $ref: '#/components/schemas/SitePermit' } }
                   safety:
@@ -6264,6 +6697,7 @@ components:
           longitude,
           officialAttendanceUrl,
           region,
+          country,
           state,
           version,
         ]
@@ -6286,6 +6720,12 @@ components:
           description: >-
             The site's region; null until an administrator records it, and regional rules stay unknown until then
             (ADR 0025, second amendment).
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            The country the site lies in, as an ISO 3166 code; BE unless recorded otherwise (BC28, ADR 0048). A
+            site outside Belgium has no region.
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     WorksiteWrite:
@@ -6307,7 +6747,15 @@ components:
         region:
           type: [string, 'null']
           enum: [flanders, brussels, wallonia, null]
-          description: null clears it; else 422 with field region and reason unknown-region.
+          description: >-
+            null clears it; else 422 with field region and reason unknown-region, or reason outside-belgium for a
+            site whose country is not BE.
+        country:
+          type: string
+          pattern: '^[A-Z]{2}$'
+          description: >-
+            BE by default. A country of the EU, the EEA, Switzerland or the United Kingdom; else 422 with field
+            country and reason unknown-country. Recording another country than BE clears the region (ADR 0048).
         state: { $ref: '#/components/schemas/RecordState' }
         version: { type: integer }
     SiteRole:
@@ -6852,6 +7300,90 @@ components:
       description: Whether a site is a temporary or mobile construction site; unknown until recorded.
       type: string
       enum: ['yes', 'no', unknown]
+    SiteSurface:
+      description: The construction's total surface, below 500 m² or not (BC23); null when not recorded.
+      type: [string, 'null']
+      enum: [under-500, 500-or-more, null]
+    RiskActivity:
+      description: One of the ten activities of art. 26, § 1, of the royal decree of 25 January 2001, in its order.
+      type: string
+      enum:
+        [
+          burial-sinking-falling,
+          chemical-biological,
+          ionising-radiation,
+          high-voltage-or-pressure,
+          drowning,
+          underground-tunnel,
+          diving,
+          overpressure,
+          explosives,
+          heavy-prefabricated,
+        ]
+    SiteCoordination:
+      description: >-
+        A site's prior notice and safety coordination facts as recorded (BC23, ADR 0046). Null means not recorded;
+        riskActivities [] means none of them.
+      type: object
+      required:
+        [
+          worksiteId,
+          startsOn,
+          surface,
+          annexV,
+          riskActivities,
+          workingDays,
+          peakWorkers,
+          manDays,
+          contractors,
+          noticeSentOn,
+          noticeReference,
+          coordinatorAppointedOn,
+          coordinatorCompany,
+          coordinatorWorkerId,
+          coordinatorMemberId,
+          coordinatorName,
+          version,
+        ]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        surface: { $ref: '#/components/schemas/SiteSurface' }
+        annexV: { type: [boolean, 'null'] }
+        riskActivities:
+          { type: [array, 'null'], items: { $ref: '#/components/schemas/RiskActivity' } }
+        workingDays: { type: [integer, 'null'] }
+        peakWorkers: { type: [integer, 'null'] }
+        manDays: { type: [integer, 'null'] }
+        contractors:
+          description: Contractors expected on the site, the company included.
+          type: [integer, 'null']
+        noticeSentOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        noticeReference: { type: [string, 'null'] }
+        coordinatorAppointedOn:
+          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        coordinatorCompany:
+          description: The execution coordinator's company, never a person's name.
+          type: [string, 'null']
+        coordinatorWorkerId:
+          description: >-
+            Optionally, the coordinator as a worker already in Flie (ADR 0046 amendment of 6 December 2026). Null
+            for a supervisor, who reads only the name.
+          type: [string, 'null']
+          format: uuid
+        coordinatorMemberId:
+          description: Optionally, the coordinator as a member already in Flie. Null for a supervisor.
+          type: [string, 'null']
+          format: uuid
+        coordinatorName:
+          description: >-
+            The linked worker's or member's display name, so the site knows whom to contact; null without a link.
+            Cleared when the person is erased and a year after the site was archived.
+          type: [string, 'null']
+        version:
+          description: 0 until the facts are first saved.
+          type: integer
+          minimum: 0
     SiteTemporaryMobile:
       type: object
       required: [worksiteId, answer]
@@ -7338,6 +7870,20 @@ components:
         startsOn: { type: string, format: date }
         endsOn: { type: string, format: date }
         origin: { type: string, description: Where the dates come from. }
+    JointCommittee:
+      type: object
+      required: [id, staffGroup, committee, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        staffGroup:
+          type: string
+          enum: [manual, other]
+          description: Workers who mainly do manual work, or other staff.
+        committee:
+          type: [string, 'null']
+          pattern: '^[1-9][0-9]{0,2}([.][0-9]{2})?$'
+          description: The number as the social secretariat writes it; null when none is stated from this date.
+        startsOn: { type: string, format: date }
     WorkingTimeArrangementKind:
       type: string
       enum: [normal-week, nine-hour-day, overtime-agreement, saturday-agreement]
@@ -8357,6 +8903,46 @@ components:
             sizeBytes: { type: integer }
             createdAt: { type: string, format: date-time }
         replayed: { type: boolean }
+    DiaryWeather:
+      description: The day's weather, picked from a fixed list; null while nobody recorded it.
+      type: [string, 'null']
+      enum: [dry, rain, wind, frost, snow, heat, null]
+    SiteDiaryEntry:
+      type: object
+      required: [weather, note, version, updatedByName, updatedAt]
+      properties:
+        weather: { $ref: '#/components/schemas/DiaryWeather' }
+        note: { type: string, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string, description: The member who last changed it. }
+        updatedAt: { type: string, format: date-time, description: When Flie received the change. }
+    SiteDiaryDay:
+      type: object
+      required: [worksiteId, siteLabel, date, entry, sessions, canWrite]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        entry:
+          oneOf:
+            - { $ref: '#/components/schemas/SiteDiaryEntry' }
+            - { type: 'null' }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, employerName, startedAt, endedAt, workedMs, breakMs]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              employerName: { type: [string, 'null'] }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              workedMs: { type: integer, minimum: 0 }
+              breakMs: { type: integer, minimum: 0 }
+        canWrite:
+          type: boolean
+          description: Whether the caller may still write this day's entry (active site, today or the six days before).
     SentCrewMessage:
       type: object
       required:
@@ -8574,6 +9160,72 @@ components:
         startLetterSentOn: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         mustStartBy: { $ref: '#/components/schemas/SitePermitOfficeDate' }
         version: { type: integer }
+    LendingReferenceKindOrNull:
+      type: [string, 'null']
+      enum: [permission, notice, null]
+      description: The official's prior permission, or the user's notice (Act of 24 July 1987, art. 32, § 1).
+    LendingNote:
+      type: object
+      required:
+        [
+          id,
+          workerId,
+          borrowerEmployerId,
+          borrowerCompanyNumber,
+          startsOn,
+          endsOn,
+          referenceKind,
+          reference,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        workerId:
+          type: [string, 'null']
+          format: uuid
+          description: The lent worker's record; null once the person was erased.
+        borrowerEmployerId: { type: [string, 'null'], format: uuid }
+        borrowerCompanyNumber: { type: [string, 'null'], description: Ten digits. }
+        startsOn: { type: string, format: date }
+        endsOn: { type: string, format: date }
+        referenceKind: { $ref: '#/components/schemas/LendingReferenceKindOrNull' }
+        reference: { type: [string, 'null'] }
+        version: { type: integer }
+    LendingNoteAnswer:
+      type: object
+      required: [note]
+      properties:
+        note: { $ref: '#/components/schemas/LendingNote' }
+    VehiclePaperKind:
+      type: string
+      enum: [inspection-certificate, exceptional-transport]
+    VehiclePaper:
+      type: object
+      required: [id, vehicleId, kind, reference, category, validUntil, version]
+      properties:
+        id: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/VehiclePaperKind' }
+        reference: { type: [string, 'null'] }
+        category:
+          {
+            type: [integer, 'null'],
+            description: The category an exceptional-transport authorisation states; never read by Flie.,
+          }
+        validUntil:
+          {
+            type: string,
+            format: date,
+            description: The last day it is valid,
+            as typed from the paper.,
+          }
+        version: { type: integer }
+    VehiclePaperAnswer:
+      type: object
+      required: [paper, replayed]
+      properties:
+        paper: { $ref: '#/components/schemas/VehiclePaper' }
+        replayed: { type: boolean }
     SitePermitOfficeDate:
       type: [string, 'null']
       format: date
@@ -8600,10 +9252,46 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, version]
+      required: [reminderDays, emailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        emailReminders:
+          { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
         version: { type: integer, description: 0 until first saved. }
+    SitePermitReminder:
+      type: object
+      required:
+        [
+          id,
+          permitId,
+          worksiteId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        permitId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SitePermitKind' }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     WithholdingCheckOutcome:
       type: string
       enum: [obligation, no-obligation, unavailable]

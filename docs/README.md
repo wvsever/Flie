@@ -65,10 +65,18 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Safety qualifications decision | [docs/adr/0039-safety-qualifications.md](adr/0039-safety-qualifications.md) |
 | Expense receipts decision | [docs/adr/0037-expense-receipts.md](adr/0037-expense-receipts.md) |
 | Counterparty withholding checks decision | [docs/adr/0041-counterparty-withholding-checks.md](adr/0041-counterparty-withholding-checks.md) |
+| Advice before a payment decision | [docs/adr/0053-advice-before-a-payment.md](adr/0053-advice-before-a-payment.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |
 | Company choices decision | [docs/adr/0045-company-choices.md](adr/0045-company-choices.md) |
+| Joint committee per staff group decision | [docs/adr/0050-joint-committee-per-staff-group.md](adr/0050-joint-committee-per-staff-group.md) |
+| Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
+| Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
+| Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |
+| Crews abroad decision | [docs/adr/0048-crews-abroad.md](adr/0048-crews-abroad.md) |
+| Vehicle papers decision | [docs/adr/0049-vehicle-papers.md](adr/0049-vehicle-papers.md) |
+| Prior notice and safety coordination decision | [docs/adr/0046-site-coordination.md](adr/0046-site-coordination.md) |
 | API contract | [contracts/openapi.yaml](../contracts/openapi.yaml) |
 | Data model | [docs/data-model.md](data-model.md) |
 | Security and privacy | [SECURITY.md](../SECURITY.md) |

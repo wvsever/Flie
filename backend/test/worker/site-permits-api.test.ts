@@ -421,7 +421,9 @@ describe('the reminder setting', () => {
     const path = '/api/v1/site-permit-settings';
     expect(await json(await call(path, { cookie: admin }))).toEqual({
       reminderDays: 14,
+      emailReminders: false,
       version: 0,
+      mail: 'not-configured',
     });
     const saved = await call(path, {
       method: 'PUT',
@@ -429,7 +431,7 @@ describe('the reminder setting', () => {
       body: { reminderDays: 7, version: 0 },
     });
     expect(saved.status).toBe(200);
-    expect(await json(saved)).toEqual({ reminderDays: 7, version: 1 });
+    expect(await json(saved)).toEqual({ reminderDays: 7, emailReminders: false, version: 1 });
     const stale = await call(path, {
       method: 'PUT',
       cookie: admin,

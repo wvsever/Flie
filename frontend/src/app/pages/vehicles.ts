@@ -17,6 +17,10 @@ import { holdFocus } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { LowEmissionZones } from './low-emission-zones';
 import { VehicleEmissions } from './vehicle-emissions';
+import { VehiclePapers } from './vehicle-papers';
+import type { VehiclePaper, VehiclePaperAnswer } from './vehicle-paper-rules';
+
+const NO_PAPERS: readonly VehiclePaper[] = [];
 
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
   'overlapping-vehicle-assignment': 'vehicles.error.overlapping',
@@ -37,7 +41,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
  */
 @Component({
   selector: 'flie-vehicles',
-  imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions],
+  imports: [EndDate, LowEmissionZones, RouterLink, VehicleEmissions, VehiclePapers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .vehicle-row {
@@ -175,6 +179,12 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     }
                   </span>
                   <flie-vehicle-emissions [vehicle]="vehicle" (saved)="reload()" />
+                  <flie-vehicle-papers
+                    [vehicle]="vehicle"
+                    [papers]="papersOf(vehicle.id)"
+                    [reminderDays]="reminderDays()"
+                    (saved)="reload()"
+                  />
                   <ul class="vehicle-assignments">
                     @for (assignment of vehicle.assignments; track assignment.id) {
                       <li>
@@ -283,6 +293,9 @@ export class Vehicles implements OnInit {
   protected readonly today = localToday(this.company.timeZone());
   protected readonly vehicles = signal<readonly VehicleView[]>([]);
   private readonly workers = signal<readonly Worker[]>([]);
+  /** Every vehicle's papers (BC45, ADR 0049) and the reminder period they share with permits. */
+  private readonly papers = signal<readonly VehiclePaper[]>([]);
+  protected readonly reminderDays = signal(14);
   protected readonly activeWorkers = computed(() =>
     this.workers().filter((worker) => worker.active && !worker.erased),
   );
@@ -306,15 +319,29 @@ export class Vehicles implements OnInit {
 
   private async load(): Promise<void> {
     try {
-      const [{ vehicles }, { workers }] = await Promise.all([
+      const [{ vehicles }, { workers }, papers] = await Promise.all([
         this.api.get<{ vehicles: VehicleView[] }>('/vehicles'),
         this.api.get<{ workers: Worker[] }>('/workers'),
+        this.api.get<VehiclePaperAnswer>('/vehicle-papers'),
       ]);
       this.vehicles.set(vehicles);
       this.workers.set(workers);
+      this.papers.set(papers.papers);
+      this.reminderDays.set(papers.reminderDays);
     } catch (error: unknown) {
       this.fail(error);
     }
+  }
+
+  private readonly papersByVehicle = computed(() => {
+    const byVehicle = new Map<string, VehiclePaper[]>();
+    for (const paper of this.papers())
+      byVehicle.set(paper.vehicleId, [...(byVehicle.get(paper.vehicleId) ?? []), paper]);
+    return byVehicle;
+  });
+
+  protected papersOf(vehicleId: string): readonly VehiclePaper[] {
+    return this.papersByVehicle().get(vehicleId) ?? NO_PAPERS;
   }
 
   protected draft(vehicleId: string): { workerId: string; startsOn: string } {

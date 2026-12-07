@@ -13,6 +13,13 @@ export const TIME_RECORD_YEARS_RANGE = [1, 30] as const;
 /** Spent invitations and their state stay visible this long before they are deleted. */
 export const INVITATION_GRACE_DAYS = 30;
 
+/**
+ * A site's link from its coordinator to a person in Flie (BC23, ADR 0046 amendment of
+ * 6 December 2026) is cleared this long after the site was archived; the coordinator's company
+ * and the dates stay with the site under ended-record retention.
+ */
+export const COORDINATOR_LINK_DAYS = 365;
+
 /** The same calendar day `years` earlier; 29 February becomes 28 February. */
 export function yearsBefore(date: LocalDate, years: number): LocalDate {
   const [y, m, d] = date.split('-').map(Number) as [number, number, number];
@@ -191,6 +198,8 @@ export const AUDIT_RECORD_TYPES = [
   'low-emission-day-pass',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
+  // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.
+  'site-diary',
   'calendar-entry',
   // Snags (BC19): their events go with the snag under work-order retention.
   'snag',
@@ -206,6 +215,10 @@ export const AUDIT_RECORD_TYPES = [
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // A vehicle's papers (BC45, ADR 0049): their events go once the paper itself is deleted.
+  'vehicle-paper',
+  // Lending notes (BC26, ADR 0047 amendment): their events go once the note is deleted.
+  'lending-note',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

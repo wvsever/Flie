@@ -1,0 +1,265 @@
+import { env } from 'cloudflare:workers';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
+
+// BC7 site diary, first slice (ADR 0051): administrators read and write every site's diary, a
+// supervisor that of a site they supervise on the diary's day; workers get 403 and everyone
+// else 404. The server returns the stored weather and note and the day's time sessions; the
+// browser assembles the rest.
+
+const SITE = {
+  harbour: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01',
+  yard: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02',
+  depot: '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b03',
+};
+const WORKER = {
+  robin: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e02',
+  kim: '5f2c1d4b-7e3a-4b9c-8d1f-2a3b4c5d6e03',
+};
+
+interface Entry {
+  weather: string | null;
+  note: string;
+  version: number;
+  updatedByName: string;
+  updatedAt: string;
+}
+interface Day {
+  worksiteId: string;
+  siteLabel: string;
+  date: string;
+  entry: Entry | null;
+  sessions: {
+    workerId: string;
+    workerName: string;
+    employerName: string | null;
+    startedAt: string;
+    endedAt: string | null;
+    workedMs: number;
+    breakMs: number;
+  }[];
+  canWrite: boolean;
+}
+interface Written {
+  entry: Entry;
+  replayed: boolean;
+}
+
+/** The company's day, offset by whole days, in Europe/Brussels as the demo company is. */
+function localDay(offset = 0): string {
+  const date = new Date(Date.now() + offset * 86_400_000);
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(date);
+}
+
+let admin = '';
+let sam = '';
+let robin = '';
+
+beforeEach(async () => {
+  await resetDatabase();
+  [admin, sam, robin] = await Promise.all([
+    signIn(DEMO.admin),
+    signIn(DEMO.supervisor),
+    signIn(DEMO.employee),
+  ]);
+});
+
+let sequence = 0;
+async function event(
+  workerId: string,
+  type: string,
+  at: string,
+  site: string | null,
+): Promise<string> {
+  const id = crypto.randomUUID();
+  sequence += 1;
+  await env.DB.prepare(
+    'INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  )
+    .bind(id, workerId, sequence, type, at, at, site, DEMO.admin)
+    .run();
+  return id;
+}
+
+function read(cookie: string, date: string | null, site = SITE.harbour): Promise<Response> {
+  const query = date === null ? '' : `?date=${date}`;
+  return call(`/api/v1/worksites/${site}/diary${query}`, { cookie });
+}
+
+function write(
+  cookie: string,
+  body: Record<string, unknown>,
+  site = SITE.harbour,
+): Promise<Response> {
+  return call(`/api/v1/worksites/${site}/diary`, { method: 'PUT', cookie, body });
+}
+
+describe('reading a site diary', () => {
+  it("returns the day's sessions at the site with names and employers, and no entry yet", async () => {
+    const day = localDay(-1);
+    // Robin works at the harbour with a break; Kim starts without a site, linked to it later;
+    // Kim's session at the yard and Robin's the day before are not part of this day.
+    await event(WORKER.robin, 'start', `${day}T06:00:00.000Z`, SITE.harbour);
+    await event(WORKER.robin, 'break', `${day}T10:00:00.000Z`, null);
+    await event(WORKER.robin, 'resume', `${day}T10:30:00.000Z`, null);
+    await event(WORKER.robin, 'stop', `${day}T14:30:00.000Z`, null);
+    const pending = await event(WORKER.kim, 'start', `${day}T07:00:00.000Z`, null);
+    await event(WORKER.kim, 'stop', `${day}T11:00:00.000Z`, null);
+    await env.DB.prepare(
+      "INSERT INTO time_corrections (id, event_id, kind, worksite_id, actor_user_id, created_at) VALUES (?, ?, 'link-site', ?, ?, ?)",
+    )
+      .bind(crypto.randomUUID(), pending, SITE.harbour, DEMO.supervisor, `${day}T12:00:00.000Z`)
+      .run();
+    await event(WORKER.kim, 'start', `${day}T12:00:00.000Z`, SITE.yard);
+    await event(WORKER.kim, 'stop', `${day}T15:00:00.000Z`, null);
+
+    const response = await read(sam, day);
+    expect(response.status).toBe(200);
+    const diary = await json<Day>(response);
+    expect(diary).toMatchObject({
+      worksiteId: SITE.harbour,
+      siteLabel: 'Harbour Lane 12 (demo)',
+      date: day,
+      entry: null,
+      canWrite: true,
+    });
+    expect(diary.sessions).toEqual([
+      {
+        workerId: WORKER.robin,
+        workerName: 'Robin Worker (demo)',
+        employerName: 'Flie Demo',
+        startedAt: `${day}T06:00:00.000Z`,
+        endedAt: `${day}T14:30:00.000Z`,
+        workedMs: 8 * 3_600_000,
+        breakMs: 1_800_000,
+      },
+      {
+        workerId: WORKER.kim,
+        workerName: 'Kim Roofer (demo, no login)',
+        employerName: 'Example Roofing Subcontractor (demo)',
+        startedAt: `${day}T07:00:00.000Z`,
+        endedAt: `${day}T11:00:00.000Z`,
+        workedMs: 4 * 3_600_000,
+        breakMs: 0,
+      },
+    ]);
+    const yard = await json<Day>(await read(admin, day, SITE.yard));
+    expect(yard.sessions.map((s) => s.workedMs)).toEqual([3 * 3_600_000]);
+  });
+
+  it('answers 404 for another site, an unknown or malformed id and a day before the supervision', async () => {
+    expect((await read(sam, localDay(), SITE.yard)).status).toBe(404);
+    expect((await read(sam, localDay(), crypto.randomUUID())).status).toBe(404);
+    expect((await read(sam, localDay(), 'not-a-site')).status).toBe(404);
+    // Sam supervises the harbour from 5 January 2026.
+    expect((await read(sam, '2026-01-04')).status).toBe(404);
+    expect((await read(sam, '2026-01-05')).status).toBe(200);
+    expect((await read(admin, localDay(), SITE.yard)).status).toBe(200);
+  });
+
+  it('forbids workers and refuses a day after today or no day', async () => {
+    expect((await read(robin, localDay())).status).toBe(403);
+    expect((await call(`/api/v1/worksites/${SITE.harbour}/diary`, {})).status).toBe(401);
+    expect((await read(admin, localDay(1))).status).toBe(422);
+    expect((await read(admin, null)).status).toBe(422);
+    expect((await read(admin, '2026-02-30')).status).toBe(422);
+  });
+
+  it('shows an archived site to administrators, who can no longer write to it', async () => {
+    const diary = await json<Day>(await read(admin, localDay(), SITE.depot));
+    expect(diary.canWrite).toBe(false);
+    const refused = await write(
+      admin,
+      { date: localDay(), version: 0, note: 'Late note' },
+      SITE.depot,
+    );
+    expect(refused.status).toBe(409);
+  });
+});
+
+describe('writing a site diary entry', () => {
+  it('stores the weather and note under a version, and answers a repeat as a replay', async () => {
+    const date = localDay();
+    const first = await write(sam, {
+      date,
+      version: 0,
+      weather: 'rain',
+      note: '  Formwork east wall.  ',
+    });
+    expect(first.status).toBe(200);
+    const created = await json<Written>(first);
+    expect(created).toMatchObject({
+      replayed: false,
+      entry: {
+        weather: 'rain',
+        note: 'Formwork east wall.',
+        version: 1,
+        updatedByName: 'Sam Supervisor (demo)',
+      },
+    });
+    const again = await json<Written>(
+      await write(sam, { date, version: 0, weather: 'rain', note: 'Formwork east wall.' }),
+    );
+    expect(again).toMatchObject({ replayed: true, entry: { version: 1 } });
+
+    // A change made against the version before is stale; against the current one it applies.
+    const stale = await write(admin, { date, version: 0, weather: 'wind', note: '' });
+    expect(stale.status).toBe(409);
+    expect((await json<{ reason: string }>(stale)).reason).toBe('stale-version');
+    const changed = await json<Written>(
+      await write(admin, { date, version: 1, weather: 'wind', note: 'Crane stopped at 14:00.' }),
+    );
+    expect(changed.entry).toMatchObject({
+      weather: 'wind',
+      version: 2,
+      updatedByName: 'Alex Admin (demo)',
+    });
+    const diary = await json<Day>(await read(sam, date));
+    expect(diary.entry).toMatchObject({ weather: 'wind', note: 'Crane stopped at 14:00.' });
+
+    // The audit trail holds the weather and the note's length, never its text.
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE resource_type = 'site-diary' ORDER BY occurred_at",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(2);
+    expect(audit.results.map((r) => r.metadata).join()).not.toContain('Crane');
+    expect(JSON.parse(audit.results[1]?.metadata ?? '{}')).toMatchObject({
+      date,
+      weather: 'wind',
+      noteLength: 23,
+      version: 2,
+    });
+  });
+
+  it('refuses other sites, workers, old days, empty first entries and bad values', async () => {
+    const date = localDay();
+    expect((await write(sam, { date, version: 0, note: 'x' }, SITE.yard)).status).toBe(404);
+    expect((await write(sam, { date, version: 0, note: 'x' }, crypto.randomUUID())).status).toBe(
+      404,
+    );
+    expect((await write(robin, { date, version: 0, note: 'x' })).status).toBe(403);
+    const old = await write(admin, { date: localDay(-7), version: 0, note: 'x' });
+    expect(old.status).toBe(422);
+    expect((await json<{ reason: string }>(old)).reason).toBe('diary-window');
+    expect((await write(admin, { date: localDay(-6), version: 0, note: 'x' })).status).toBe(200);
+    expect((await write(admin, { date: localDay(1), version: 0, note: 'x' })).status).toBe(422);
+    expect((await write(admin, { date, version: 0, note: '  ' })).status).toBe(422);
+    expect((await write(admin, { date, version: 0, weather: 'sunny', note: '' })).status).toBe(422);
+    expect((await write(admin, { date, version: 0, note: 'x'.repeat(1001) })).status).toBe(422);
+    expect((await write(admin, { date, version: -1, note: 'x' })).status).toBe(422);
+    expect(
+      (await env.DB.prepare('SELECT count(*) AS n FROM site_diary_entries').first<{ n: number }>())
+        ?.n,
+    ).toBe(1);
+  });
+
+  it('lists the entries a member last changed in their data export', async () => {
+    await write(sam, { date: localDay(), version: 0, weather: 'dry', note: 'Scaffold inspected.' });
+    const exported = await json<{
+      sections: { siteDiaryEntries: { worksite: string; weather: string; note: string }[] };
+    }>(await call(`/api/v1/privacy/export?userId=${DEMO.supervisor}`, { cookie: admin }));
+    expect(exported.sections.siteDiaryEntries).toMatchObject([
+      { worksite: 'Harbour Lane 12 (demo)', weather: 'dry', note: 'Scaffold inspected.' },
+    ]);
+  });
+});

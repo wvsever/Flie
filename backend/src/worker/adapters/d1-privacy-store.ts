@@ -73,6 +73,15 @@ const SECTIONS: readonly {
           WHERE m.sent_by = ?1 ORDER BY m.message_date, m.sent_at`,
   },
   {
+    // Site diary entries the person last changed (BC7, ADR 0051): the site, day, weather and note.
+    name: 'siteDiaryEntries',
+    by: 'user',
+    sql: `SELECT d.id, s.label AS worksite, d.diary_date AS date, d.weather, d.note,
+            d.updated_at AS updatedAt
+          FROM site_diary_entries d JOIN worksites s ON s.id = d.worksite_id
+          WHERE d.updated_by = ?1 ORDER BY d.diary_date, d.updated_at`,
+  },
+  {
     name: 'rateLimitRefusals',
     by: 'user',
     sql: `SELECT minute FROM rate_limit_refusals WHERE kind = 'mutation' AND subject = ?1 ORDER BY minute`,
@@ -301,6 +310,18 @@ const SECTIONS: readonly {
           FROM dossier_documents WHERE worker_id = ?1 ORDER BY valid_from`,
   },
   {
+    // Lending notes about them (BC26, ADR 0047 amendment): the borrowing company, the days and
+    // the permission or notice reference the company recorded.
+    name: 'lendingNotes',
+    by: 'worker',
+    sql: `SELECT n.id, m.display_name AS borrowerEmployer,
+            n.borrower_company_number AS borrowerCompanyNumber, n.starts_on AS startsOn,
+            n.ends_on AS endsOn, n.reference_kind AS referenceKind, n.reference,
+            n.created_at AS createdAt, n.updated_at AS updatedAt
+          FROM lending_notes n LEFT JOIN employers m ON m.id = n.borrower_employer_id
+          WHERE n.worker_id = ?1 ORDER BY n.starts_on`,
+  },
+  {
     // Safety qualifications (BC8, ADR 0039): references and days, withdrawn ones too.
     name: 'safetyQualifications',
     by: 'worker',
@@ -325,6 +346,17 @@ const SECTIONS: readonly {
           FROM audit_events
           WHERE actor_user_id = ?1 OR resource_id IN (?1, ?2) OR resource_id LIKE ?2 || '/%'
           ORDER BY occurred_at LIMIT 10000`,
+  },
+  {
+    // Sites whose execution coordinator is linked to them (BC23, ADR 0046 amendment of
+    // 6 December 2026): the site, the coordinator's company and the day of the appointment.
+    name: 'siteCoordinatorLinks',
+    by: 'both',
+    sql: `SELECT s.label AS worksite, c.coordinator_company AS coordinatorCompany,
+            c.coordinator_appointed_on AS appointedOn, c.updated_at AS updatedAt
+          FROM site_coordination c JOIN worksites s ON s.id = c.worksite_id
+          WHERE c.coordinator_user_id = ?1 OR c.coordinator_worker_id = ?2
+          ORDER BY s.label`,
   },
   {
     // Expense receipts the person submitted (BC14, ADR 0037), with the decision and the link to
@@ -614,6 +646,9 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       snagPhotos,
       this.db.prepare('DELETE FROM safety_qualifications WHERE worker_id = ?1').bind(w),
       this.db.prepare('DELETE FROM worker_safety_profiles WHERE worker_id = ?1').bind(w),
+      // Lending notes (BC26, ADR 0047 amendment): the link to them goes; the company, days and
+      // reference stay as the company's own record until their retention period ends.
+      this.db.prepare('UPDATE lending_notes SET worker_id = NULL WHERE worker_id = ?1').bind(w),
       // Expense receipts (BC14, ADR 0037): an approved one stays a project cost under the label,
       // without its photo or note; the others go, with their audit events. Earlier rejections
       // of any of them go too: they say what the person once claimed and why it was refused.
@@ -644,6 +679,15 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE submitted_by = ?1`,
         )
         .bind(u),
+      // A site coordinator's link to them (BC23, ADR 0046 amendment of 6 December 2026) goes;
+      // the coordinator's company and the dates stay with the site.
+      this.db
+        .prepare(
+          `UPDATE site_coordination SET coordinator_worker_id = NULL, coordinator_user_id = NULL,
+             version = version + 1, updated_at = ?3
+           WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
+        )
+        .bind(w, u, at),
     ];
     const results = await this.db.batch(statements);
     const name = (index: number): string | null =>

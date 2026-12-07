@@ -43,7 +43,9 @@ export type ReadyCode =
   | 'no-ciao-link'
   | 'obligation-unknown'
   // A permit recorded for the site ended before the day, with no later one (BC16, ADR 0036).
-  | 'permit-ended';
+  | 'permit-ended'
+  // An own worker planned on a site outside Belgium with no Belgian A1 that day (BC28, ADR 0048).
+  | 'a1-abroad';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -64,6 +66,8 @@ export interface ReadyItem {
   readonly permitKind?: SitePermitKind;
   /** For limosa-missing: the company itself is the employer, so it declares. */
   readonly ownCompany?: boolean;
+  /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
+  readonly country?: string;
 }
 
 export interface ReadyCheck {
@@ -72,6 +76,11 @@ export interface ReadyCheck {
   /** Planned people and sites with nothing to report, by name. */
   readonly readyWorkers: readonly string[];
   readonly readySites: readonly string[];
+  /**
+   * Planned sites outside Belgium (BC28, ADR 0048): the catalogue's rules are written for sites
+   * in Belgium, so the check shows none of its items for them and says so once.
+   */
+  readonly abroadSites?: readonly string[];
 }
 
 /** A planned worker as the check reads them: whether active, and the engagement on the day. */
@@ -88,7 +97,10 @@ export interface ReadyWorker {
 export type ReadyDocument = Pick<
   DossierDocument,
   'workerId' | 'kind' | 'label' | 'validFrom' | 'validUntil'
->;
+> & {
+  /** For an A1 entry, to administrators only (BC28, ADR 0048): the issuing country. */
+  readonly issuingCountry?: string | null;
+};
 
 /** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
 export interface ReadyCheckAnswer {
@@ -120,7 +132,8 @@ export interface ReadyInputs {
   readonly shifts: readonly PlannedShift[];
   readonly workers: readonly ReadyWorker[];
   readonly documents: readonly ReadyDocument[];
-  readonly worksites: readonly Pick<Worksite, 'id' | 'officialAttendanceUrl'>[];
+  readonly worksites: readonly (Pick<Worksite, 'id' | 'officialAttendanceUrl'> &
+    Partial<Pick<Worksite, 'country'>>)[];
   readonly compliance: ComplianceOverview;
   /** Safety qualifications and site requirements (BC8, ADR 0039); none read, none checked. */
   readonly safety?: ReadySafety;
@@ -182,6 +195,9 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
   if (site === undefined || worksite === undefined)
     return [{ ...base, kind: 'gap', code: 'site-closed' }];
   const items: ReadyItem[] = [];
+  // BC28, ADR 0048: the catalogue's rules are written for sites in Belgium; a site abroad gets
+  // none of its items, only the company's own records below, and the page says so once.
+  const abroad = (worksite.country ?? BELGIUM) !== BELGIUM;
   const company = site.evaluations.filter((evaluation) => evaluation.party === 'company');
   // ADR 0042: no declaration is expected where the declaration of works is not applicable, such
   // as works below the thresholds; anything else, unknown included, leaves the gap.
@@ -189,6 +205,7 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
     (evaluation) => evaluation.obligation === 'declaration-of-works',
   );
   const notExpected = site.inputs.declarationId === null && declaration?.state === 'not-applicable';
+  if (abroad) return [...permitItems(worksiteId, name, inputs)];
   if (site.inputs.declarationId === null && !notExpected)
     items.push({ ...base, kind: 'gap', code: 'no-declaration' });
   const ciao = company.some(
@@ -221,19 +238,65 @@ function siteItems(worksiteId: string, name: string, inputs: ReadyInputs): Ready
       action: evaluation.nextAction,
     });
   }
-  // A site with no permit recorded gives nothing: Flie does not decide whether one is needed.
-  for (const gap of permitGaps(inputs.permits ?? [], [
-    { worksiteId, worksiteLabel: name, date: inputs.date },
-  ]))
-    items.push({
-      ...base,
-      kind: 'gap',
-      code: 'permit-ended',
-      permitKind: gap.kind,
-      label: gap.label ?? '',
-      endedOn: gap.endedOn,
-    });
+  items.push(...permitItems(worksiteId, name, inputs));
   return items;
+}
+
+/** A site with no permit recorded gives nothing: Flie does not decide whether one is needed. */
+function permitItems(worksiteId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
+  return permitGaps(inputs.permits ?? [], [
+    { worksiteId, worksiteLabel: name, date: inputs.date },
+  ]).map((gap) => ({
+    subject: 'site',
+    id: worksiteId,
+    name,
+    kind: 'gap',
+    code: 'permit-ended',
+    permitKind: gap.kind,
+    label: gap.label ?? '',
+    endedOn: gap.endedOn,
+  }));
+}
+
+const BELGIUM = 'BE';
+
+/**
+ * An own worker planned on a site outside Belgium with no A1 certificate issued by Belgium valid
+ * that day (BC28, ADR 0048): one open question per worker and country, never a gap or a block.
+ * Flie decides no applicable law; the office asks its adviser or social secretariat. Where the
+ * answer does not say who issued a recorded A1 (a supervisor's view), nothing is decided.
+ */
+function abroadItems(
+  workerId: string,
+  name: string,
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): ReadyItem[] {
+  const worker = inputs.workers.find((candidate) => candidate.id === workerId);
+  const engagement =
+    worker?.active === true ? currentEngagement(worker.engagements, inputs.date) : null;
+  if (engagement?.ownCompany !== true) return [];
+  const countries = new Set<string>();
+  for (const shift of shifts) {
+    if (shift.workerId !== workerId) continue;
+    const country = inputs.worksites.find((site) => site.id === shift.worksiteId)?.country;
+    if (country !== undefined && country !== BELGIUM) countries.add(country);
+  }
+  if (countries.size === 0) return [];
+  const a1 = inputs.documents.filter(
+    (document) =>
+      document.workerId === workerId && document.kind === 'a1' && current(document, inputs.date),
+  );
+  if (a1.some((document) => document.issuingCountry === undefined)) return [];
+  if (a1.some((document) => document.issuingCountry === BELGIUM)) return [];
+  return [...countries].map((country) => ({
+    subject: 'worker',
+    id: workerId,
+    name,
+    kind: 'unknown',
+    code: 'a1-abroad',
+    country,
+  }));
 }
 
 /**
@@ -285,7 +348,11 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   const readyWorkers: string[] = [];
   const readySites: string[] = [];
   for (const [id, name] of workers) {
-    const found = [...workerItems(id, name, inputs), ...safetyItems(id, name, shifts, inputs)];
+    const found = [
+      ...workerItems(id, name, inputs),
+      ...safetyItems(id, name, shifts, inputs),
+      ...abroadItems(id, name, shifts, inputs),
+    ];
     if (found.length === 0) readyWorkers.push(name);
     items.push(...found);
   }
@@ -296,7 +363,13 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
   }
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
-  return { date: inputs.date, items, readyWorkers, readySites };
+  const abroadSites = [...sites]
+    .filter(([id]) => {
+      const country = inputs.worksites.find((site) => site.id === id)?.country;
+      return country !== undefined && country !== BELGIUM;
+    })
+    .map(([, name]) => name);
+  return { date: inputs.date, items, readyWorkers, readySites, abroadSites };
 }
 
 /** How many gaps and open questions a check found. */

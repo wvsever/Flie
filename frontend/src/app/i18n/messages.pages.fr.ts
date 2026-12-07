@@ -439,6 +439,67 @@ export const pagesFr: PageMessages = {
   'arrangements.periodRunning': 'Du {from} au {until}',
   'arrangements.source':
     'Loi sur le travail du 16 mars 1971, art. 19, 20 et 25bis, et arrêté royal n° 213, art. 7, tels que le projet les a lus ; non vérifié par un spécialiste.',
+  'committees.back': 'Paramètres',
+  'committees.title': 'Commission paritaire',
+  'committees.linkHint':
+    'la commission qu’utilise votre secrétariat social, par groupe de personnel',
+  'committees.intro':
+    'La commission paritaire qu’utilise votre secrétariat social pour les ouvriers et pour le reste du personnel, chacune à partir d’une date. Flie ne décide d’aucune commission, ne lit aucune donnée de l’ONSS et ne bloque rien ; aucun travailleur n’est nommé ici.',
+  'committees.todayTitle': 'En vigueur aujourd’hui',
+  'committees.todayNone':
+    '{group} : non renseigné. Votre secrétariat social connaît la commission qu’il utilise.',
+  'committees.todayCleared':
+    '{group} : aucune indiquée depuis le {from}. Votre secrétariat social connaît la commission qu’il utilise.',
+  'committees.todayValue': '{group} : commission paritaire {committee}, depuis le {from}',
+  'committees.notConstruction':
+    'Les notes construction de Flie sont écrites pour la commission paritaire 124 (construction) et peuvent ne pas s’appliquer à ces travailleurs.',
+  'committees.group.manual': 'Ouvriers',
+  'committees.group.other': 'Autre personnel',
+  'committees.listTitle': 'Valeurs enregistrées',
+  'committees.none': 'Rien d’enregistré.',
+  'committees.committeeShown': 'commission paritaire {committee}',
+  'committees.notStated': 'aucune indiquée',
+  'committees.since': 'À partir du {from}',
+  'committees.remove': 'Supprimer',
+  'committees.removeOne': 'Supprimer {name}, {from}',
+  'committees.addTitle': 'Enregistrer une valeur',
+  'committees.group': 'Groupe de personnel',
+  'committees.committee': 'Commission paritaire (facultatif)',
+  'committees.committeeHint':
+    'Le numéro qu’utilise votre secrétariat social, par exemple 124. Laissez vide pour indiquer qu’aucune n’est donnée à partir de cette date.',
+  'committees.from': 'À partir du',
+  'committees.add': 'Enregistrer',
+  'committees.added': '{name} enregistrée.',
+  'committees.removed': '{name} supprimée.',
+  'committees.dateTaken':
+    'Ce groupe de personnel a déjà une valeur à cette date. Supprimez-la d’abord pour la changer.',
+  'committees.numberFormat':
+    'Tapez le numéro comme l’écrit votre secrétariat social, par exemple 124 ou 149.01, ou laissez vide.',
+  'committees.helpTitle': 'Quelle commission ?',
+  'committees.helpIntro':
+    'Flie ne décide d’aucune commission. Votre secrétariat social connaît la commission qu’il utilise pour votre entreprise. Voici les articles de compétence et les règles de frontière tels que le projet les a lus.',
+  'committees.helpMore': 'Les règles de compétence et la liste pour intempéries',
+  'committees.help.constructionTitle': 'Construction',
+  'committees.help.scope':
+    'Arrêté royal du 4 mars 1975, art. 1 : la commission de la construction est compétente pour les travailleurs qui effectuent principalement un travail manuel, et leurs employeurs, dans les métiers énumérés, entre autres terrassement, maçonnerie, toiture, menuiserie, peinture, carrelage, chauffage, sanitaire, échafaudage et démolition. Ses conventions collectives sont enregistrées sous le numéro 124 (par exemple 156421/CO/124) ; l’arrêté lui-même ne mentionne pas le numéro.',
+  'committees.help.office':
+    'Les employés ne relèvent pas de la commission de la construction (même article).',
+  'committees.help.electricians':
+    'Électriciens (arrêté royal du 13 mars 1985, art. 1, 1) : la sous-commission des électriciens exclut les entreprises qui relèvent de la commission de la construction. L’installation électrique dans les bâtiments n’est pas dans la liste de la construction ; la pose de conduites souterraines comme des câbles électriques l’est.',
+  'committees.help.metal':
+    'Menuiserie métallique (arrêté royal du 5 juillet 1978, art. 1, § 1, 1) : elle reste à la commission des constructions métalliques, sauf pour les entreprises qui placent plus de la moitié de leur production annuelle avec leur propre personnel, quand le placement prend plus de 35 % des heures de leurs travailleurs. Le texte ne nomme pas la commission dont relèvent ces entreprises.',
+  'committees.help.wood':
+    'Placement d’éléments en bois (arrêté royal du 18 mai 1973, art. 1, 3°) : les travailleurs qui placent des éléments de construction en bois issus du travail du bois reçoivent les conditions de travail de la commission de la construction.',
+  'committees.help.cleaning':
+    'Nettoyage (arrêté royal du 9 février 1971, art. 1) : la commission du nettoyage n’est pas compétente pour les travaux de construction.',
+  'committees.help.otherTitle': 'Autre personnel',
+  'committees.help.other':
+    'Flie ne nomme aucune commission pour le reste du personnel. L’arrêté royal du 4 novembre 1974 décrit une commission auxiliaire pour les employés qui ne relèvent d’aucune commission propre, et ne nomme pas la construction. Votre secrétariat social confirme la commission applicable.',
+  'committees.help.weatherTitle': 'Salaire en cas d’intempéries',
+  'committees.help.weather':
+    'L’arrêté royal du 16 décembre 1981, art. 1, vise les ouvriers des employeurs de la construction dont l’activité normale figure sur sa liste, entre autres terrassement, fondations, routes et pavage, maçonnerie, béton et égouts, démolition, asphalte, échafaudage, conduites souterraines, clôtures, rejointoiement et toiture. La peinture, le carrelage, la menuiserie et le sanitaire ou le chauffage n’y figurent pas. Flie ne compare pas cette liste à votre activité.',
+  'committees.source':
+    'Arrêtés royaux du 4 mars 1975, 18 mai 1973, 5 juillet 1978, 13 mars 1985, 9 février 1971, 4 novembre 1974 et 16 décembre 1981, tels que le projet les a lus ; non vérifié par un spécialiste.',
   'corrections.open': 'Corriger',
   'corrections.entries': 'Enregistrements de la semaine',
   'corrections.added': 'ajouté par un vérificateur',
@@ -1587,14 +1648,18 @@ export const pagesFr: PageMessages = {
   'scope.changed.priorNotice': 'notification préalable',
   'compliance.changed': 'Modifié depuis sa conservation : {facts}.',
   'compliance.changedRule': 'La règle ou son résultat a changé depuis sa conservation.',
-  'region.title': 'Région',
+  'region.title': 'Pays et région',
   'region.hint':
     'Une règle régionale ne s’applique qu’une fois la région du chantier enregistrée. D’ici là, elle reste inconnue.',
   'region.label': 'Région de ce chantier',
   'region.unknown': 'Non enregistrée',
-  'region.save': 'Enregistrer la région',
+  'region.save': 'Enregistrer',
   'region.saved': 'Région enregistrée.',
   'region.cleared': 'Région supprimée.',
+  'region.country': 'Pays de ce chantier',
+  'region.abroad':
+    'Un chantier hors de Belgique n’a pas de région belge. Les obligations de Flie sont écrites pour des chantiers en Belgique, aucune n’est donc affichée ; le contrôle prêt à démarrer demande si un certificat A1 belge est renseigné pour vos propres travailleurs planifiés ici.',
+  'region.savedAbroad': 'Pays enregistré.',
   'projectScope.title': 'Contrat et chaîne',
   'projectScope.hint':
     'La déclaration de travaux lit ces données, ainsi que la chaîne d’entreprises ci-dessous si elle est enregistrée. Tant qu’une donnée n’est pas enregistrée, une règle qui en a besoin reste inconnue.',
@@ -2259,6 +2324,97 @@ export const pagesFr: PageMessages = {
   'siteSafety.lawUnknown':
     'Indiquez s’il s’agit d’un chantier temporaire ou mobile, pour savoir si l’arrêté royal demande la formation de base en sécurité.',
   'siteSafety.due': 'À suivre',
+  // Avis préalable et coordination de sécurité par chantier (BC23, ADR 0046).
+  'coordination.title': 'Avis préalable et coordination de sécurité',
+  'coordination.hint':
+    'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',
+  'coordination.notice.title': 'Avis préalable à l’inspection du travail',
+  'coordination.notice.likelyRisk':
+    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.likelySize':
+    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+  'coordination.notice.notIndicated':
+    'D’après les faits enregistrés, le chantier ne remplit aucun des deux motifs de l’art. 45 pour un avis préalable.',
+  'coordination.notice.unknown':
+    'On ne sait pas si un avis préalable est nécessaire (art. 45) : un fait qui le décide n’est pas enregistré.',
+  'coordination.notice.recorded': 'Avis préalable enregistré comme envoyé le {date}.',
+  'coordination.notice.recordedWithReference':
+    'Avis préalable enregistré comme envoyé le {date}, référence {reference}.',
+  'coordination.notice.late':
+    'Enregistré comme envoyé moins de 15 jours avant le début prévu. L’art. 47 n’admet une communication avec les mêmes données, au plus tard le premier jour, que pour des travaux imprévus et urgents ou quand le délai entre la commande et le début ne permet pas 15 jours.',
+  'coordination.notice.urgent':
+    'Pour des travaux imprévus et urgents, ou si la commande laisse moins de 15 jours, une communication avec les mêmes données au plus tard le premier jour le remplace, affichée sur le chantier le même jour (art. 47).',
+  'coordination.coordinator.title': 'Coordinateur-réalisation',
+  'coordination.coordinator.needed':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation, donc avant le {date} (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.neededNoDate':
+    'Un coordinateur semble nécessaire : deux entrepreneurs ou plus (art. 4 et 4septiesdecies). Les travaux ne peuvent commencer qu’après la désignation (art. 4undecies et 16). {appointer}',
+  'coordination.coordinator.notIndicated':
+    'Avec un seul entrepreneur enregistré, l’arrêté ne demande pas de coordinateur.',
+  'coordination.coordinator.oneMore':
+    'Dès qu’un entrepreneur supplémentaire intervient, un coordinateur doit être désigné (art. 4nonies et 14).',
+  'coordination.coordinator.unknown':
+    'On ne sait pas si un coordinateur est nécessaire : le nombre d’entrepreneurs n’est pas enregistré (art. 4 et 4septiesdecies). {appointer}',
+  'coordination.coordinator.recorded': 'Coordinateur enregistré comme désigné le {date}.',
+  'coordination.coordinator.recordedWithCompany':
+    'Coordinateur enregistré comme désigné le {date} ({company}).',
+  'coordination.coordinator.late':
+    'Enregistré comme désigné après le début prévu : les travaux ne peuvent commencer qu’après la désignation, sauf force majeure (art. 4undecies et 16, § 2).',
+  'coordination.appointer.principal':
+    'Le maître d’ouvrage désigne, à partir de 500 m² ou pour les ouvrages de l’annexe V (art. 15).',
+  'coordination.appointer.execution-management':
+    'Sous 500 m², le maître d’œuvre chargé du contrôle de l’exécution désigne, comme un architecte qui la contrôle, ou à défaut le maître d’œuvre chargé de l’exécution, comme l’entrepreneur (art. 4decies).',
+  'coordination.appointer.unknown':
+    'On ne sait pas qui désigne tant que la superficie et l’annexe V ne sont pas enregistrées (art. 4decies et 15).',
+  'coordination.records':
+    'Avec un coordinateur, le plan de sécurité et de santé ou, sur les plus petits chantiers, un accord écrit (art. 26 à 29), le journal de coordination (art. 31 à 33) et le dossier d’intervention ultérieure (art. 34 et 43) sont des documents que l’entreprise tient ou auxquels elle contribue.',
+  'coordination.missing': 'Non enregistré, donc affiché comme inconnu : {facts}.',
+  'coordination.unknownDay': 'un jour inconnu',
+  'coordination.unknown': 'Inconnu',
+  'coordination.yes': 'Oui',
+  'coordination.no': 'Non',
+  'coordination.fact.startsOn': 'Premier jour de travail prévu',
+  'coordination.fact.surface': 'Superficie de l’ouvrage',
+  'coordination.fact.annexV': 'Ouvrages de l’annexe V',
+  'coordination.fact.riskActivities': 'Activités à risque (art. 26, § 1)',
+  'coordination.fact.workingDays': 'Jours ouvrables prévus',
+  'coordination.fact.peakWorkers': 'Le plus de travailleurs en même temps',
+  'coordination.fact.manDays': 'Hommes-jours prévus',
+  'coordination.fact.contractors': 'Entrepreneurs sur le chantier, le vôtre compris',
+  'coordination.fact.noticeSentOn': 'Avis préalable envoyé le',
+  'coordination.fact.noticeReference': 'Référence de l’avis',
+  'coordination.fact.coordinatorAppointedOn': 'Coordinateur désigné le',
+  'coordination.fact.coordinatorCompany': 'Entreprise du coordinateur',
+  'coordination.surface.under-500': 'Moins de 500 m²',
+  'coordination.surface.500-or-more': '500 m² ou plus',
+  'coordination.annexVHint':
+    'Annexe V : construire ou démolir des ponts, tunnels, viaducs, aqueducs, châteaux d’eau, tours, pylônes ou cheminées d’usine.',
+  'coordination.risk.none': 'Aucune',
+  'coordination.risk.some': 'Une ou plusieurs',
+  'coordination.risk.which': 'Quelles activités',
+  'coordination.risk.burial-sinking-falling':
+    'Risque d’ensevelissement, d’enlisement ou de chute, comme des tranchées de plus de 1,20 m, un travail près de sables mouvants ou de vase, ou une chute de 5 m ou plus',
+  'coordination.risk.chemical-biological':
+    'Agents chimiques ou biologiques présentant un risque particulier',
+  'coordination.risk.ionising-radiation':
+    'Rayonnements ionisants avec zones contrôlées ou surveillées',
+  'coordination.risk.high-voltage-or-pressure':
+    'À proximité de lignes ou câbles à haute tension, ou de conduites de 15 bar ou plus',
+  'coordination.risk.drowning': 'Risque de noyade',
+  'coordination.risk.underground-tunnel': 'Travaux souterrains et de tunnels',
+  'coordination.risk.diving': 'Travaux en plongée',
+  'coordination.risk.overpressure': 'Travaux en surpression',
+  'coordination.risk.explosives': 'Utilisation d’explosifs',
+  'coordination.risk.heavy-prefabricated': 'Montage ou démontage d’éléments préfabriqués lourds',
+  'coordination.save': 'Enregistrer',
+  'coordination.saved': 'Enregistré.',
+  'coordination.person': 'Coordinateur dans Flie (facultatif)',
+  'coordination.person.none': 'Personne n’est lié',
+  'coordination.person.workers': 'Travailleurs',
+  'coordination.person.members': 'Membres',
+  'coordination.person.hint':
+    'Seulement si le coordinateur est déjà un travailleur ou un membre dans Flie. Le chef de chantier voit le nom, pour savoir qui contacter. Effacer la personne retire le lien ; l’entreprise reste.',
+  'coordination.person.contact': 'Coordinateur à contacter sur le chantier : {name}.',
   'siteDossier.title': 'Documents au dossier',
   'siteDossier.hint':
     'Le bureau tient le dossier. Les références et les copies ne sont pas affichées ici. Demandez au bureau d’enregistrer ou de corriger un document.',
@@ -2281,6 +2437,50 @@ export const pagesFr: PageMessages = {
   'planSafety.item': '{name} à {site} le {date}',
   'planSafety.itemDays': '{name} à {site} : {days} jours planifiés, du {from} au {to}',
   'planSafety.open': 'Enregistrez-la pour {name} dans le dossier',
+  'planLending.title': "Vos travailleurs sur le projet d'une autre entreprise",
+  'planLending.question': "{name} est-il mis à disposition d'une autre entreprise ?",
+  'planLending.item':
+    "Planifié à {site} le {date} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.itemDays':
+    "Planifié à {site} : {days} jours, du {from} au {to} ; la chaîne d'entreprises enregistrée pour son projet ne comprend pas votre entreprise.",
+  'planLending.hint':
+    "Mettre vos propres travailleurs à la disposition d'une autre entreprise demande l'autorisation préalable du fonctionnaire désigné par le Roi ou, dans deux cas limités, un avertissement de l'utilisateur au moins 24 heures à l'avance, et un écrit signé avant le début de la mise à disposition (loi du 24 juillet 1987, art. 32). Si votre entreprise travaille sur ce projet, ajoutez-la à la chaîne ; si le travailleur est mis à disposition, enregistrez une note de mise à disposition. Flie ne décide rien, ne déclare rien et ne bloque jamais le planning ; ceci n'a pas été vérifié par un spécialiste.",
+  'planLending.answered': 'Répondu : une note de mise à disposition couvre chaque jour planifié.',
+  'planLending.partly':
+    '{open} des {days} jours planifiés ne sont pas couverts par une note de mise à disposition.',
+  'planLending.record': 'Enregistrer une note de mise à disposition',
+  'planLending.recordFor': 'Enregistrer une note de mise à disposition pour {name}',
+  'planLending.change': 'Corriger',
+  'planLending.changeFor': 'Corriger la note de mise à disposition de {name}',
+  'planLending.remove': 'Supprimer',
+  'planLending.removeFor': 'Supprimer la note de mise à disposition de {name}',
+  'planLending.confirmRemove':
+    "Supprimer cette note de mise à disposition ? Le journal d'audit garde la trace de son existence.",
+  'planLending.borrower': 'Entreprise utilisatrice',
+  'planLending.byNumber': "Une autre entreprise, par numéro d'entreprise",
+  'planLending.companyNumber': "Numéro d'entreprise",
+  'planLending.startsOn': 'Premier jour',
+  'planLending.endsOn': 'Dernier jour',
+  'planLending.referenceKind': 'Référence',
+  'planLending.kind.none': 'Pas encore de référence',
+  'planLending.kind.permission': 'Autorisation préalable',
+  'planLending.kind.notice': "Avertissement de l'utilisateur",
+  'planLending.reference': 'Numéro de référence',
+  'planLending.save': 'Enregistrer la note',
+  'planLending.saved': 'Note de mise à disposition enregistrée.',
+  'planLending.removed': 'Note de mise à disposition supprimée.',
+  'planLending.note': 'Mis à disposition de {company} du {from} au {to}.',
+  'planLending.noteKind': '{kind}, sans référence.',
+  'planLending.noteReference': '{kind} : {reference}.',
+  'planLending.numbered': "numéro d'entreprise {number}",
+  'planLending.notOwnEmployee':
+    "Ce travailleur n'a pas d'engagement avec votre entreprise le premier jour ; l'entreprise ne peut donc pas le mettre à disposition.",
+  'planLending.ownCompany': 'Choisissez une autre entreprise que la vôtre.',
+  'planLending.tooMany':
+    'Ce travailleur a déjà 100 notes de mise à disposition. Supprimez-en d’anciennes d’abord.',
+  'planLending.noteHint':
+    "Une note de mise à disposition enregistre l'entreprise utilisatrice, le premier et le dernier jour et, si vous l'avez, la référence de l'autorisation préalable du fonctionnaire ou de l'avertissement de l'utilisateur (art. 32, § 1). Elle répond à cette question pour les jours qu'elle couvre. Flie ne vérifie aucune autorisation et ne garde aucune copie de l'écrit demandé par l'art. 32, § 2. Seuls les administrateurs voient ces notes ; le travailleur les retrouve dans l'export de ses données personnelles.",
+  'planLending.openChain': 'Ouvrir les chaînes des projets dans Chantiers',
   'mySafety.title': 'Mes qualifications de sécurité',
   'mySafety.hint':
     'Telles que votre entreprise les a enregistrées. Demandez au bureau si quelque chose est faux ou manque.',
@@ -2401,16 +2601,94 @@ export const pagesFr: PageMessages = {
   'sitePermits.openSite': 'Ouvrir le chantier',
   'sitePermits.settingsTitle': 'Rappels d’autorisations',
   'sitePermits.settingsHint':
-    'Combien de jours avant le dernier jour d’une autorisation la Vue d’ensemble le rappelle au bureau.',
+    'Combien de jours avant le dernier jour d’une autorisation ou d’un document de véhicule la Vue d’ensemble le rappelle au bureau.',
+  // A vehicle's papers (BC45, ADR 0049).
+  'vehiclePapers.summary': 'Documents : {status}',
+  'vehiclePapers.noCertificate': 'aucun certificat de contrôle technique enregistré',
+  'vehiclePapers.certificateUntil': 'certificat de contrôle technique jusqu’au {date}',
+  'vehiclePapers.certificateEnded': 'certificat de contrôle technique expiré le {date}',
+  'vehiclePapers.hint':
+    'Saisissez les dates imprimées sur les documents. Flie garde une référence et des dates, jamais une copie, et ne calcule aucun délai de contrôle ni aucune validité : les régions ont modifié les règles et les textes lus mélangent leurs versions. La Vue d’ensemble vous le rappelle avant qu’un document expire et le Planning signale un véhicule planifié après l’expiration de son certificat ; rien ne bloque un trajet. Non vérifié par un spécialiste.',
+  'vehiclePapers.kind': 'Document',
+  'vehiclePapers.kind.inspection-certificate': 'Certificat de contrôle technique',
+  'vehiclePapers.kind.exceptional-transport': 'Autorisation de transport exceptionnel',
+  'vehiclePapers.withCategory': '{kind}, catégorie {category}',
+  'vehiclePapers.validUntil': 'Valable jusqu’au',
+  'vehiclePapers.reference': 'Référence (facultatif)',
+  'vehiclePapers.category': 'Catégorie (facultatif)',
+  'vehiclePapers.noCategory': 'Non indiquée',
+  'vehiclePapers.categoryOption': 'Catégorie {category}',
+  'vehiclePapers.categoryHint':
+    'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  'vehiclePapers.item': '{name}, jusqu’au {date}',
+  'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
+  'vehiclePapers.state.valid': 'Valable',
+  'vehiclePapers.state.ending': 'Expire bientôt',
+  'vehiclePapers.state.ended': 'Expiré',
+  'vehiclePapers.add': 'Enregistrer le document',
+  'vehiclePapers.addFor': 'Enregistrer un document pour {vehicle}',
+  'vehiclePapers.save': 'Enregistrer le document',
+  'vehiclePapers.saveFor': 'Enregistrer le document de {vehicle}',
+  'vehiclePapers.change': 'Modifier',
+  'vehiclePapers.changeFor': 'Modifier {name} de {vehicle}',
+  'vehiclePapers.remove': 'Supprimer',
+  'vehiclePapers.removeFor': 'Supprimer {name} de {vehicle}',
+  'vehiclePapers.confirmRemove':
+    'Supprimer « {name} » ? À faire seulement pour un document enregistré par erreur.',
+  'vehiclePapers.saved': 'Document enregistré.',
+  'vehiclePapers.removed': 'Document supprimé.',
+  'vehiclePapers.archived': 'Ce véhicule est archivé ; n’y enregistrez pas de nouveau document.',
+  'vehiclePapers.tooMany':
+    'Ce véhicule a déjà 50 documents enregistrés. Supprimez d’abord les anciens.',
+  'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
+  'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
+  'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
+  'vehiclePapers.notesTitle':
+    'Véhicules planifiés après l’expiration de leur certificat de contrôle',
+  'vehiclePapers.note':
+    '{vehicle} : certificat de contrôle technique expiré le {date}, et le véhicule est planifié le {dates} avec {names}. Enregistrez le nouveau certificat dans Véhicules, ou planifiez un autre véhicule.',
+  'vehiclePapers.notesHint':
+    'Calculé à partir des dates de fin saisies dans Véhicules, pour la semaine affichée. Simple conseil : le planning est tout de même publié et aucun trajet n’est bloqué.',
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Rappels d’autorisations par e-mail',
+  'permitReminders.linkHint': 'un e-mail au bureau avant la fin d’une autorisation',
+  'permitReminders.back': 'Paramètres',
+  'permitReminders.intro':
+    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
+  'permitReminders.settingTitle': 'Écrire au bureau',
+  'permitReminders.enable': 'Écrire au bureau avant la fin d’une autorisation',
+  'permitReminders.enableHint':
+    'Une fois par autorisation et par dernier jour, au plus {days} jours à l’avance, comme réglé dans Paramètres. Une autorisation prolongée donne un nouveau rappel.',
+  'permitReminders.mail.configured':
+    'Un fournisseur d’e-mail est configuré : les rappels vont à l’adresse d’où votre installation envoie.',
+  'permitReminders.mail.notConfigured':
+    'Aucun fournisseur d’e-mail n’est configuré pour cette installation : rien n’est envoyé. La Vue d’ensemble liste toujours les autorisations qui se terminent bientôt. La personne qui gère l’installation peut en configurer un (guide d’installation, fournisseur d’e-mail).',
+  'permitReminders.mail.demo':
+    'Ceci est une démo : elle n’envoie jamais d’e-mail. La liste ci-dessous est inventée.',
+  'permitReminders.saved': 'Rappels par e-mail enregistrés.',
+  'permitReminders.logTitle': 'Rappels envoyés',
+  'permitReminders.none': 'Aucun rappel n’a été envoyé.',
+  'permitReminders.sent': 'Envoyé le {when}.',
+  'permitReminders.pending': 'En cours d’envoi.',
+  'permitReminders.failed':
+    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante tant que l’autorisation n’est pas terminée.',
+  'permitReminders.failure.unauthorized': 'le fournisseur d’e-mail a refusé la clé.',
+  'permitReminders.failure.rejected': 'le fournisseur d’e-mail a refusé le message.',
+  'permitReminders.failure.rate-limited': 'la limite du fournisseur d’e-mail était atteinte.',
+  'permitReminders.failure.unavailable': 'le fournisseur d’e-mail était injoignable.',
+  'permitReminders.advice':
+    'Flie ne sait pas si une autorisation est nécessaire, ni si elle est encore valable auprès de l’autorité. Rien ici n’empêche la planification ou le travail.',
+  'permitReminders.linkOn': 'e-mail activé',
+  'permitReminders.linkOff': 'e-mail désactivé',
   // Les dates de suivi du bureau et la vue de l’équipe sur Aujourd’hui (modification de l’ADR 0036, 5 décembre 2026).
   'sitePermits.officeDates': 'Dates pour votre propre suivi (facultatif)',
   'sitePermits.officeDatesHint':
     'Utile pour un permis d’urbanisme ou d’environnement, renseigné comme autre autorisation. Les explications ci-dessous sont une lecture par IA des textes régionaux, pas un avis juridique. Flie ne calcule aucun délai à partir de ces dates, ne dit jamais qu’un permis peut être utilisé, et une date vide ne donne aucun avertissement.',
   'sitePermits.noticePostedOn': 'Avis affiché le',
   'sitePermits.noticePostedHint':
-    'Bruxelles et Wallonie : sur le chantier avant le début des travaux et pendant toute leur durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
+    'Bruxelles : sur le chantier au moins huit jours avant l’ouverture du chantier et pendant toute la durée des travaux (arrêté du Gouvernement du 8 septembre 2011, art. 4). Wallonie : sur le chantier avant l’ouverture du chantier et pendant toute sa durée. Flandre : dans les dix jours de la réception de la décision, pendant trente jours, et la date est encodée dans l’omgevingsloket ; le permis ne peut normalement être utilisé qu’après trente-cinq jours à compter du premier jour d’affichage sans notification d’un recours suspensif. Gardez une photo datée de l’affiche.',
   'sitePermits.startLetterSentOn': 'Lettre de début envoyée le',
   'sitePermits.startLetterHint':
     'Bruxelles : au moins huit jours avant le début, par lettre recommandée. Wallonie : quinze jours avant le début. Flandre : rien trouvé dans les textes lus.',
@@ -2443,6 +2721,11 @@ export const pagesFr: PageMessages = {
     'Pour un permis d’urbanisme : à Bruxelles et en Wallonie, le permis et tout son dossier, ou une copie certifiée conforme, doivent se trouver sur le lieu des travaux. Un permis bruxellois de chantier sur la voie publique est présenté sur demande avec ses modifications, ses conditions particulières et l’avis de démarrage. Pour la Flandre, aucune obligation de ce type n’a été trouvée dans les textes lus ; les conditions du permis ou d’autres règles peuvent tout de même l’exiger.',
   'ready.code.permit-ended':
     'l’autorisation « {name} » renseignée pour ce chantier a expiré le {date} et aucune autorisation ultérieure n’est renseignée. Prolongez l’autorisation sur la page du chantier, ou déplacez le poste.',
+  // Sites outside Belgium (BC28, ADR 0048).
+  'ready.code.a1-abroad':
+    'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
@@ -2665,6 +2948,7 @@ export const pagesFr: PageMessages = {
   'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
   'choices.title': 'Choix de l’entreprise',
   'choices.linkHint': 'questions que la loi laisse ouvertes, tranchées pour votre entreprise',
+  'settings.pages': 'Autres réglages',
   'choices.intro':
     'La loi laisse certaines questions ouvertes, et seule votre entreprise peut y répondre, avec les personnes nommées sur chaque carte. Flie part de la lecture prudente, indiquée comme valeur par défaut. Un choix modifie les conseils, les textes et les valeurs par défaut de Flie ; il n’empêche jamais personne de travailler. Rien sur cette page n’est un avis juridique.',
   'choices.back': 'Retour aux paramètres',
@@ -2784,6 +3068,43 @@ export const pagesFr: PageMessages = {
     'Votre entreprise demande la preuve du service à chaque contrôle. Vous pouvez quand même enregistrer sans elle.',
   'withholding.keptYears':
     'Votre entreprise conserve les contrôles {years} ans (Choix de l’entreprise) : jusqu’au 31 décembre de l’année située autant d’années après le contrôle, puis le nettoyage de nuit les supprime.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment':
+    'Avant un paiement : ce que disent vos contrôles le jour où vous payez',
+  'paymentAdvice.title': 'Avant un paiement',
+  'paymentAdvice.titleFor': 'Avant un paiement à {name}',
+  'paymentAdvice.hint':
+    'Choisissez l’entreprise que vous allez payer, ou que vous avez payée, et le jour du paiement. Flie montre ce que vos contrôles de retenue enregistrés disent de ce jour. Rien n’est enregistré ici.',
+  'paymentAdvice.never':
+    'Un conseil seulement. Flie ne bloque ni n’effectue aucun paiement, ne dit jamais qu’un paiement est autorisé et ne calcule aucun montant à retenir.',
+  'paymentAdvice.paymentTitle': 'Le paiement',
+  'paymentAdvice.company': 'Entreprise que vous payez',
+  'paymentAdvice.chooseCompany': 'Choisissez une entreprise',
+  'paymentAdvice.day': 'Jour du paiement',
+  'paymentAdvice.badDay': 'Choisissez le jour du paiement.',
+  'paymentAdvice.adviceFor': 'Payer {name}',
+  'paymentAdvice.beforePaying': 'Avant de payer',
+  'paymentAdvice.line.none':
+    'Aucun contrôle de retenue n’est enregistré pour cette entreprise à cette date ou avant, donc Flie ne peut pas dire si vous devez retenir. Consultez le service officiel et enregistrez ce qu’il indique.',
+  'paymentAdvice.line.stale':
+    'Le dernier contrôle est, à cette date, plus ancien que la période de {days} jours choisie par votre entreprise. Contrôlez à nouveau le jour où vous payez.',
+  'paymentAdvice.line.other-day':
+    'Le dernier contrôle date d’un jour antérieur. La loi regarde les dettes de l’entreprise le jour de chaque paiement : un contrôle le jour où vous payez est le choix prudent.',
+  'paymentAdvice.line.obligation':
+    'Le dernier contrôle indiquait une obligation de retenue. Flie ne calcule aucun montant : convenez de la retenue avec votre comptable.',
+  'paymentAdvice.line.unavailable':
+    'Lors du dernier contrôle, le service n’a pas répondu. Ce n’est pas « pas d’obligation » : contrôlez à nouveau.',
+  'paymentAdvice.line.same-day':
+    'Un contrôle ce jour-là indiquait pas d’obligation de retenue. C’est ce qui a été enregistré, pas une autorisation.',
+  'paymentAdvice.line.later':
+    'Contrôles enregistrés après ce jour : {count}. Ils ne montrent pas les dettes de ce jour.',
+  'paymentAdvice.age.same': 'le jour du paiement',
+  'paymentAdvice.age.one': '1 jour avant le paiement',
+  'paymentAdvice.age.many': '{count} jours avant le paiement',
+  'paymentAdvice.record': 'Enregistrer un contrôle pour {name}',
+  'paymentAdvice.staleSetting':
+    'Votre entreprise considère un contrôle comme périmé après {days} jours. Modifiez-le sous Contrôles de retenue ; c’est votre choix, pas un délai légal.',
+  'paymentAdvice.back': 'Retour aux contrôles de retenue',
   'signIn.microsoftHint':
     "Un compte Microsoft professionnel ou scolaire peut nécessiter l'accord de votre organisation. Si la connexion est refusée, utilisez Google ou un code par e-mail.",
   'invoiceExport.title': 'Factures d’une période',
@@ -2828,4 +3149,54 @@ export const pagesFr: PageMessages = {
     'aucune empreinte SHA-256 n’a été enregistrée à l’envoi',
   'invoiceExport.offline': 'L’export s’est arrêté : pas de connexion. Réessayez une fois en ligne.',
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
+  // The site diary (BC7, ADR 0051).
+  'sites.diary': 'Journal de chantier',
+  'sites.jumpTo': 'Sur cette page',
+  'diary.back': 'Retour au chantier',
+  'diary.title': 'Journal de chantier',
+  'diary.dayNav': 'Choisir le jour',
+  'diary.previous': 'Jour précédent',
+  'diary.next': 'Jour suivant',
+  'diary.day': 'Jour',
+  'diary.entryTitle': 'Météo et note',
+  'diary.weather': 'Météo',
+  'diary.notRecorded': 'Non enregistré',
+  'diary.weather.dry': 'Sec',
+  'diary.weather.rain': 'Pluie',
+  'diary.weather.wind': 'Vent fort',
+  'diary.weather.frost': 'Gel',
+  'diary.weather.snow': 'Neige',
+  'diary.weather.heat': 'Chaleur',
+  'diary.note': 'Note du jour',
+  'diary.noteHint':
+    'Ce qui s’est passé sur le chantier : travaux faits, visites, problèmes. N’écrivez rien sur la santé de quelqu’un.',
+  'diary.save': 'Enregistrer',
+  'diary.saved': 'Enregistré.',
+  'diary.noNote': 'Aucune note écrite.',
+  'diary.readOnly':
+    'Une note peut être écrite pour aujourd’hui et les six jours précédents, sur un chantier actif.',
+  'diary.lastChanged': 'Modifié en dernier par {name}, {when}.',
+  'diary.crewTitle': 'Équipe et heures',
+  'diary.noTime': 'Aucun temps enregistré sur ce chantier ce jour-là.',
+  'diary.total': 'Personnes : {people} · heures travaillées : {hours}',
+  'diary.noEmployer': 'Aucun employeur enregistré',
+  'diary.employerLine': 'personnes : {people}, heures : {hours}',
+  'diary.notCheckedOut': 'travail non terminé',
+  'diary.assignedWithoutTime': 'Affectés au chantier, aucun temps enregistré ici : {names}.',
+  'diary.workTitle': 'Travaux',
+  'diary.workOrdersUnread': 'Les bons de travail n’ont pas pu être lus.',
+  'diary.noWorkOrders': 'Aucun bon de travail prévu ce jour-là.',
+  'diary.photosUnread': 'Les photos n’ont pas pu être lues.',
+  'diary.noPhotos': 'Aucune photo prise sur les bons de travail du jour.',
+  'diary.photos': 'Photos prises sur les bons de travail du jour : {count}.',
+  'diary.snagsUnread': 'Les réserves n’ont pas pu être lues.',
+  'diary.noSnags': 'Aucune réserve enregistrée ce jour-là.',
+  'diary.snags': 'Réserves enregistrées ce jour-là : {count}.',
+  'diary.deliveries': 'Quantités et livraisons : non enregistrées dans Flie.',
+  'diary.advice':
+    'Assemblé à partir de ce que Flie a enregistré. C’est une aide au travail, pas un journal de chantier officiel ; ce qui manque est indiqué comme non enregistré.',
+  'diary.error.stale':
+    'Quelqu’un a modifié la note de ce jour entre-temps. Rouvrez le jour pour la voir.',
+  'diary.error.window':
+    'Une note ne peut être écrite que pour aujourd’hui et les six jours précédents.',
 };
