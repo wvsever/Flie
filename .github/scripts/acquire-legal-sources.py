@@ -32,7 +32,8 @@ SECRET = re.compile(
 )
 BLOCK_PAGE = re.compile(
     r"access denied|request blocked|verify (?:that )?you are human|"
-    r"just a moment|enable javascript and cookies to continue|captcha challenge",
+    r"just a moment|enable javascript and cookies to continue|captcha challenge|"
+    r"javascript is disabled|verify that you.re not a robot|verify you.re not a robot",
     re.IGNORECASE,
 )
 
@@ -73,7 +74,7 @@ def acquire(source, output, hosts):
             ext = "html"
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)
-            if title and BLOCK_PAGE.search(title.group(1)):
+            if (title and BLOCK_PAGE.search(title.group(1))) or (\n                len(data) < 12000 and BLOCK_PAGE.search(head)\n            ):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")
             if re.search(rb"cf-chl-|challenge-platform|<title>\\s*(403|404|503)", data, re.I):
                 return dict(result, outcome="REJECTED", reason="access challenge or error page")
