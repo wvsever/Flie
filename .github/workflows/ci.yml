@@ -50,6 +50,9 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Fast demo quota policy tests
+        run: node --test scripts/demo-quota.spec.ts
+
       - name: Documentation, secret and licence checks
         run: npm run check:repo
 
