@@ -6188,6 +6188,26 @@ paths:
                             kinds:
                               { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
                             version: { type: integer }
+                  abroad:
+                    type: object
+                    description: >-
+                      Administrators only (BC28, ADR 0048 amendment of 7 December 2026): for each own worker planned that
+                      day on a site outside Belgium, the days planned (draft plan) or worked (a start in a week approved
+                      now) on any site outside Belgium from `from`, the first day of the month 23 months before the day's,
+                      with the site's country only. The browser counts the months. Absent for a supervisor.
+                    required: [from, days]
+                    properties:
+                      from: { type: string, format: date }
+                      days:
+                        type: array
+                        items:
+                          type: object
+                          required: [workerId, country, date, source]
+                          properties:
+                            workerId: { type: string, format: uuid }
+                            country: { type: string, pattern: '^[A-Z]{2}$' }
+                            date: { type: string, format: date }
+                            source: { type: string, enum: [planned, worked] }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
@@ -7088,6 +7108,7 @@ components:
               [
                 worksiteId,
                 worksiteLabel,
+                country,
                 projectId,
                 projectLabel,
                 inputs,
@@ -7098,6 +7119,13 @@ components:
             properties:
               worksiteId: { type: string, format: uuid }
               worksiteLabel: { type: string }
+              country:
+                type: string
+                pattern: '^[A-Z]{2}$'
+                description: >-
+                  The site's country, BE unless recorded otherwise (BC28, ADR 0048 amendment of 7 December 2026). The
+                  catalogue's rules are written for sites in Belgium: a site elsewhere has no evaluations, for the
+                  company or for the people on it, and keeping one is 422 worksiteId outside-belgium.
               projectId: { type: [string, 'null'], format: uuid }
               projectLabel: { type: [string, 'null'] }
               inputs: { $ref: '#/components/schemas/ComplianceInputs' }

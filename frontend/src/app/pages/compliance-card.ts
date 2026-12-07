@@ -64,6 +64,9 @@ const REASONS: readonly string[] = [
   'prior-notice-unknown',
 ];
 
+/** A site outside Belgium; an answer without a country is from a Belgian site. */
+const abroad = (site: SiteCompliance): boolean => (site.country ?? 'BE') !== 'BE';
+
 /**
  * The owner's obligations per project and site (BC1, ADR 0025), on the Obligations page, whose
  * heading (#obligations-heading) names it. The server decides each one
@@ -278,6 +281,9 @@ const REASONS: readonly string[] = [
             </ul>
           </div>
         }
+        @if (abroadSites(); as names) {
+          <p class="small" role="note">{{ i18n.t('compliance.abroad', { names }) }}</p>
+        }
         <div class="projects">
           @for (project of projects(); track project.projectId) {
             <div class="project">
@@ -358,7 +364,9 @@ const REASONS: readonly string[] = [
               </div>
             </div>
           } @empty {
-            <p class="muted">{{ i18n.t('compliance.noSites') }}</p>
+            @if (abroadSites() === '') {
+              <p class="muted">{{ i18n.t('compliance.noSites') }}</p>
+            }
           }
         </div>
         <details class="sources">
@@ -405,7 +413,26 @@ export class ComplianceCard implements OnInit {
     const overview = this.overview();
     return overview === null
       ? []
-      : groupByProject(overview.sites, new Intl.Collator(this.i18n.locale()));
+      : groupByProject(
+          overview.sites.filter((site) => !abroad(site)),
+          new Intl.Collator(this.i18n.locale()),
+        );
+  });
+
+  /**
+   * Sites outside Belgium (BC28, ADR 0048 amendment of 7 December 2026): the server evaluates no
+   * Belgian rule for them, so they are named once instead of listed with empty obligations.
+   */
+  protected readonly abroadSites = computed(() => {
+    const overview = this.overview();
+    if (overview === null) return '';
+    const names = new Intl.DisplayNames([this.i18n.locale()], { type: 'region' });
+    const collator = new Intl.Collator(this.i18n.locale());
+    return overview.sites
+      .filter(abroad)
+      .map((site) => `${site.worksiteLabel} (${names.of(site.country ?? 'BE') ?? ''})`)
+      .sort((a, b) => collator.compare(a, b))
+      .join(', ');
   });
 
   /** The unknowns that come from the installation, said once for every site. */

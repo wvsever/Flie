@@ -623,6 +623,8 @@ export const pagesEn = {
   'compliance.noProject': 'Sites without a project',
   'compliance.counts': '{required} required, {unknown} not decided yet',
   'compliance.noSites': 'No active sites to check.',
+  'compliance.abroad':
+    'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so Belgian rules are not evaluated for these sites, and Flie checks no rule of the country where the work is done.',
   'compliance.next': 'Next:',
   'compliance.toDecide': 'To decide:',
   'compliance.installation': 'For the whole installation',
@@ -2653,6 +2655,14 @@ export const pagesEn = {
     'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
+  'ready.months.title': 'Months on sites abroad',
+  'ready.months.line':
+    '{name} in {country}: months with a day planned or worked there since {from}: {count} (still ahead: {ahead}).',
+  'ready.months.limit':
+    'Regulation (EC) No 883/2004, art. 12, keeps a posted worker under the sending country’s social security if the foreseen duration of the work is no more than {months} months, and not when sent to replace another posted person.',
+  'ready.months.unknown': 'The limit for a posting is unknown here: its text is not saved in Flie.',
+  'ready.months.how':
+    'Flie counts calendar months with a planned day, or a day worked in an approved week, on a site in that country. It does not know where one posting starts or ends and decides nothing: ask your social secretariat or adviser. This is not the 24 months of a Limosa declaration, which is for work done in Belgium.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Expense receipts to review',
   'expenseReceipts.cardTitle': 'Expenses',

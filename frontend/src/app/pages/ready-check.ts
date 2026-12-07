@@ -17,7 +17,13 @@ import { localToday, shiftDays } from '../shared/today';
 import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
 import { loadReadyCheck } from './ready-check-load';
-import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rules';
+import {
+  A1_POSTING_MONTHS,
+  readyCounts,
+  type AbroadMonths,
+  type ReadyCheck,
+  type ReadyItem,
+} from './ready-check-rules';
 
 /**
  * The ready-to-start check (BC11, ADR 0032): for today or tomorrow, each planned worker and site
@@ -143,6 +149,18 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
               {{ i18n.t('ready.abroad', { names: (check.abroadSites ?? []).join(', ') }) }}
             </p>
           }
+          @if (check.abroadMonths?.length) {
+            <p class="small">
+              <strong>{{ i18n.t('ready.months.title') }}</strong>
+            </p>
+            <ul class="small notes">
+              @for (entry of check.abroadMonths; track entry.workerId + entry.country) {
+                <li>{{ monthsText(entry) }}</li>
+              }
+            </ul>
+            <p class="small">{{ limitText() }}</p>
+            <p class="small muted">{{ i18n.t('ready.months.how') }}</p>
+          }
           @if (check.readyWorkers.length > 0) {
             <p class="small">
               {{ i18n.t('ready.readyWorkers', { names: check.readyWorkers.join(', ') }) }}
@@ -246,12 +264,7 @@ export class ReadyCheckSection {
           ? this.i18n.t('ready.code.limosa-missing')
           : `${this.i18n.t('ready.code.limosa-missing')} ${this.i18n.t('ready.limosa.today')}`;
       case 'a1-abroad':
-        return this.i18n.t('ready.code.a1-abroad', {
-          country:
-            new Intl.DisplayNames([this.i18n.locale()], { type: 'region' }).of(
-              item.country ?? 'BE',
-            ) ?? '',
-        });
+        return this.i18n.t('ready.code.a1-abroad', { country: this.countryName(item.country) });
       case 'qualification-ended':
         return this.i18n.t('ready.code.qualification-ended', {
           label: item.label ?? '',
@@ -281,6 +294,34 @@ export class ReadyCheckSection {
       default:
         return this.i18n.t(`ready.code.${item.code}` as MessageKey);
     }
+  }
+
+  /** BC28, ADR 0048 amendment: one line per own worker and country planned abroad that day. */
+  protected monthsText(entry: AbroadMonths): string {
+    return this.i18n.t('ready.months.line', {
+      name: entry.name,
+      country: this.countryName(entry.country),
+      from: new Intl.DateTimeFormat(this.i18n.locale(), {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(`${entry.from}T00:00:00Z`)),
+      count: entry.months.length,
+      ahead: entry.ahead,
+    });
+  }
+
+  /** The 24 months of art. 12 only where its text is saved; otherwise the limit is unknown. */
+  protected limitText(): string {
+    return A1_POSTING_MONTHS === null
+      ? this.i18n.t('ready.months.unknown')
+      : this.i18n.t('ready.months.limit', { months: A1_POSTING_MONTHS });
+  }
+
+  private countryName(country: string | undefined): string {
+    return (
+      new Intl.DisplayNames([this.i18n.locale()], { type: 'region' }).of(country ?? 'BE') ?? ''
+    );
   }
 
   protected link(item: ReadyItem): string {

@@ -640,6 +640,8 @@ export const pagesFr: PageMessages = {
   'compliance.noProject': 'Chantiers sans projet',
   'compliance.counts': '{required} obligatoires, {unknown} pas encore déterminées',
   'compliance.noSites': 'Aucun chantier actif à vérifier.',
+  'compliance.abroad':
+    'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; les règles belges ne sont donc pas évaluées pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   'compliance.next': 'Étape suivante :',
   'compliance.toDecide': 'Pour décider :',
   'compliance.installation': 'Pour toute l’installation',
@@ -2726,6 +2728,15 @@ export const pagesFr: PageMessages = {
     'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
+  'ready.months.title': 'Mois sur des chantiers à l’étranger',
+  'ready.months.line':
+    '{name} ({country}) : mois avec un jour planifié ou travaillé dans ce pays depuis {from} : {count} (encore à venir : {ahead}).',
+  'ready.months.limit':
+    'Selon le règlement (CE) n° 883/2004, art. 12, un travailleur détaché reste soumis à la sécurité sociale du pays d’envoi si la durée prévisible du travail n’excède pas {months} mois, et pas s’il est envoyé en remplacement d’une autre personne détachée.',
+  'ready.months.unknown':
+    'La limite d’un détachement est inconnue ici : son texte n’est pas conservé dans Flie.',
+  'ready.months.how':
+    'Flie compte les mois civils avec un jour planifié, ou un jour travaillé dans une semaine approuvée, sur un chantier de ce pays. Flie ne sait pas où un détachement commence ou se termine et ne décide rien : demandez à votre secrétariat social ou à votre conseiller. Ce ne sont pas les 24 mois d’une déclaration Limosa, qui concerne le travail effectué en Belgique.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Notes de frais à examiner',
   'expenseReceipts.cardTitle': 'Frais',
