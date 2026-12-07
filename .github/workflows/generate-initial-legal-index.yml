@@ -1,0 +1,70 @@
+# One-time generation of navigation documents on the owner-authorised feature branch.
+# Removed before opening the PR. Normal CI uses a read-only token.
+name: Generate initial legal knowledge index
+
+on:
+  push:
+    branches:
+      - docs/legal-knowledge-index
+    paths:
+      - .github/workflows/generate-initial-legal-index.yml
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: github.actor == 'wvsever' && github.ref == 'refs/heads/docs/legal-knowledge-index'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Check out approved branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install locked development tools
+        run: npm ci
+
+      - name: Ensure PDF text extractor is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
+
+      - name: Test extraction and generate the index
+        run: |
+          python3 scripts/test-legal-index.py
+          npx prettier --write scripts/legal-sources.ts
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          cat docs/legal-knowledge/generated/coverage.json
+          du -sh docs/legal-knowledge/generated
+          python3 scripts/legal-index.py --check
+
+      - name: Validate generated documentation
+        run: |
+          git add -- docs/legal-knowledge/generated/ scripts/legal-sources.ts
+          npm run check:repo
+          git diff --cached --stat | tail -n 8
+
+      - name: Commit only validated navigation documents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate navigation indexes for all registered legal sources"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/docs/legal-knowledge-index
