@@ -251,6 +251,16 @@ export type RouteId =
   | 'welcomeRecord.remove'
   | 'workstationSheet.save'
   | 'workstationSheet.remove'
+  // Itemised quotations and tax codes (B1, ADR 0058): administrators only.
+  | 'taxCodes.list'
+  | 'taxCodes.create'
+  | 'taxCode.update'
+  | 'quotations.list'
+  | 'quotations.create'
+  | 'quotation.get'
+  | 'quotation.revisions.create'
+  | 'quotationRevision.save'
+  | 'quotationRevision.move'
   | 'lendingNotes.list'
   | 'lendingNotes.create'
   | 'lendingNote.update'
@@ -476,6 +486,14 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/workstation-sheets/:id',
     methods: { PUT: 'workstationSheet.save', DELETE: 'workstationSheet.remove' },
   },
+  // Itemised quotations (B1, ADR 0058): administrators only.
+  { path: '/tax-codes', methods: { GET: 'taxCodes.list', POST: 'taxCodes.create' } },
+  { path: '/tax-codes/:id', methods: { PATCH: 'taxCode.update' } },
+  { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
+  { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
+  { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
+  { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
   { path: '/lending-notes', methods: { GET: 'lendingNotes.list', POST: 'lendingNotes.create' } },
   {

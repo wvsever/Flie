@@ -26,3 +26,4 @@
 | [EV-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8](test-and-release-evidence-details.md#ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8) | Working hours from the work rules in planning (BC41, first slice) |
 | [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
 | [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](test-and-release-evidence-details.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
+| [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |

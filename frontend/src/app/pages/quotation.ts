@@ -1,0 +1,775 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import type { Project } from '../api/models';
+import { CompanyProfile } from '../company/company.service';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { formatEuro } from '../shared/expense-receipts';
+import { holdFocus } from '../shared/focus';
+import {
+  amountText,
+  formatRate,
+  LINE_KINDS,
+  lineNetCents,
+  parseAmountCents,
+  QUOTATION_UNITS,
+  quantityText,
+  quotationTotals,
+  type LineKind,
+  type QuotationDetail,
+  type QuotationUnit,
+  type RevisionView,
+  type TaxCode,
+  type TotalsLine,
+} from '../shared/quotations';
+import { parseQuantity } from './materials';
+
+/** A line as typed: text fields stay text until saved. */
+interface EditLine {
+  readonly id: string;
+  readonly kind: LineKind;
+  readonly description: string;
+  readonly quantity: string;
+  readonly unit: QuotationUnit;
+  readonly price: string;
+  readonly cost: string;
+  readonly taxCodeId: string;
+}
+
+type Parsed = TotalsLine & {
+  readonly id: string;
+  readonly kind: LineKind;
+  readonly description: string;
+  readonly unit: QuotationUnit;
+};
+
+/**
+ * One quotation, for administrators (B1, ADR 0058): its versions, the shown version's lines and
+ * totals, and the moves a version can make. A draft is edited here and its totals are worked out
+ * while typing, by the rule the server applies again on save. A sent, accepted or rejected
+ * version is read only; an accepted one is the project budget and is amended into a new draft.
+ * The customer copy leaves out cost rates and margins and is printed from the browser.
+ */
+@Component({
+  selector: 'flie-quotation',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .quote-line {
+      display: grid;
+      gap: 0.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      margin: 0 0 1rem;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .quote-line legend {
+      font-weight: 600;
+    }
+    .quote-line .wide {
+      grid-column: 1 / -1;
+    }
+    .quote-line .field {
+      margin: 0;
+    }
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .quote-table th,
+    .quote-table td {
+      padding: 0.25rem 0.375rem;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: top;
+    }
+    .quote-table .num {
+      text-align: end;
+      white-space: nowrap;
+    }
+    .quote-versions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quote-totals dt {
+      font-weight: 600;
+    }
+    .quote-totals dd {
+      margin: 0 0 0.5rem;
+    }
+    @media print {
+      body.printing-quotation * {
+        visibility: hidden;
+      }
+      body.printing-quotation .quote-copy,
+      body.printing-quotation .quote-copy * {
+        visibility: visible;
+      }
+      body.printing-quotation .quote-copy {
+        position: absolute;
+        inset: 0 0 auto 0;
+        border: 0;
+        color: #000;
+        background: #fff;
+      }
+      body.printing-quotation .quote-copy .no-print {
+        display: none;
+      }
+    }
+  `,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <p class="small">
+          <a routerLink="/quotations">← {{ i18n.t('quotes.back') }}</a>
+        </p>
+        <h1>{{ shown()?.title ?? i18n.t('quotes.title') }}</h1>
+        @if (project(); as project) {
+          <p class="muted">{{ project.label }}</p>
+        }
+      </header>
+      @if (notice(); as notice) {
+        <p
+          id="quote-notice"
+          tabindex="-1"
+          class="notice"
+          [class.notice-error]="notice.error"
+          [attr.role]="notice.error ? 'alert' : 'status'"
+        >
+          {{ notice.text }}
+        </p>
+      }
+      @if (detail(); as detail) {
+        <section class="card" [attr.aria-label]="i18n.t('quotes.versions')">
+          <h2>{{ i18n.t('quotes.versions') }}</h2>
+          <div class="quote-versions">
+            @for (revision of detail.revisions; track revision.id) {
+              <button
+                type="button"
+                class="btn"
+                [class.btn-primary]="revision.id === shown()?.id"
+                [class.btn-secondary]="revision.id !== shown()?.id"
+                [attr.aria-pressed]="revision.id === shown()?.id"
+                (click)="show(revision.id)"
+              >
+                {{ versionLabel(revision) }}
+              </button>
+            }
+          </div>
+          @if (shown(); as shown) {
+            <p class="small" data-version-status>{{ statusText(shown) }}</p>
+          }
+        </section>
+      }
+      @if (shown(); as shown) {
+        @if (shown.state === 'draft') {
+          <section class="card" [attr.aria-label]="i18n.t('quotes.editTitle')">
+            <h2>{{ i18n.t('quotes.editTitle') }}</h2>
+            <form class="form" (submit)="$event.preventDefault(); save()">
+              <div class="field">
+                <label class="field-label" for="quote-edit-title">{{
+                  i18n.t('quotes.titleField')
+                }}</label>
+                <input
+                  id="quote-edit-title"
+                  maxlength="120"
+                  required
+                  autocomplete="off"
+                  [value]="title()"
+                  (input)="title.set($any($event.target).value); dirty.set(true)"
+                />
+              </div>
+              @for (line of lines(); track line.id; let i = $index) {
+                <fieldset class="quote-line" [attr.data-line]="i + 1">
+                  <legend>{{ i18n.t('quotes.line', { number: i + 1 }) }}</legend>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-kind-' + i">{{
+                      i18n.t('quotes.kind')
+                    }}</label>
+                    <select
+                      [id]="'line-kind-' + i"
+                      (change)="edit(i, 'kind', $any($event.target).value)"
+                    >
+                      @for (kind of kinds; track kind) {
+                        <option [value]="kind" [selected]="kind === line.kind">
+                          {{ kindLabel(kind) }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                  <div class="field wide">
+                    <label class="field-label" [for]="'line-description-' + i">{{
+                      i18n.t('quotes.description')
+                    }}</label>
+                    <input
+                      [id]="'line-description-' + i"
+                      maxlength="200"
+                      autocomplete="off"
+                      [value]="line.description"
+                      (input)="edit(i, 'description', $any($event.target).value)"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-quantity-' + i">{{
+                      i18n.t('quotes.quantity')
+                    }}</label>
+                    <input
+                      [id]="'line-quantity-' + i"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      [value]="line.quantity"
+                      (input)="edit(i, 'quantity', $any($event.target).value)"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-unit-' + i">{{
+                      i18n.t('quotes.unit')
+                    }}</label>
+                    <select
+                      [id]="'line-unit-' + i"
+                      (change)="edit(i, 'unit', $any($event.target).value)"
+                    >
+                      @for (unit of units; track unit) {
+                        <option [value]="unit" [selected]="unit === line.unit">
+                          {{ unitLabel(unit) }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-price-' + i">{{
+                      i18n.t('quotes.unitPrice')
+                    }}</label>
+                    <input
+                      [id]="'line-price-' + i"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      [value]="line.price"
+                      (input)="edit(i, 'price', $any($event.target).value)"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-cost-' + i">{{
+                      i18n.t('quotes.unitCost')
+                    }}</label>
+                    <input
+                      [id]="'line-cost-' + i"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      [value]="line.cost"
+                      (input)="edit(i, 'cost', $any($event.target).value)"
+                    />
+                  </div>
+                  <div class="field">
+                    <label class="field-label" [for]="'line-tax-' + i">{{
+                      i18n.t('quotes.taxCode')
+                    }}</label>
+                    <select
+                      [id]="'line-tax-' + i"
+                      (change)="edit(i, 'taxCodeId', $any($event.target).value)"
+                    >
+                      @for (code of codesFor(line); track code.id) {
+                        <option [value]="code.id" [selected]="code.id === line.taxCodeId">
+                          {{ code.label }} · {{ rate(code.rateBasisPoints) }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+                  <p class="field wide small" [attr.data-line-amount]="i + 1">
+                    {{ lineAmount(i) }}
+                  </p>
+                  <div class="wide">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      [attr.aria-label]="i18n.t('quotes.removeLineOne', { number: i + 1 })"
+                      (click)="removeLine(i)"
+                    >
+                      {{ i18n.t('quotes.removeLine') }}
+                    </button>
+                  </div>
+                </fieldset>
+              }
+              <div class="form-row">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy() || taxCodes().length === 0"
+                  (click)="addLine()"
+                >
+                  {{ i18n.t('quotes.addLine') }}
+                </button>
+                <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                  {{ i18n.t('common.save') }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy() || dirty() || shown.lines.length === 0"
+                  (click)="move('in-review')"
+                >
+                  {{ i18n.t('quotes.send') }}
+                </button>
+              </div>
+              @if (dirty()) {
+                <p class="muted small">{{ i18n.t('quotes.unsaved') }}</p>
+              }
+              @if (taxCodes().length === 0) {
+                <p class="muted small">{{ i18n.t('quotes.needTaxCode') }}</p>
+              }
+            </form>
+          </section>
+        } @else {
+          <section class="card" [attr.aria-label]="i18n.t('quotes.linesTitle')">
+            <h2>{{ i18n.t('quotes.linesTitle') }}</h2>
+            <div class="table-scroll">
+              <table class="quote-table" data-quote-lines>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('quotes.description') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.quantity') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.unitPrice') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.unitCost') }}</th>
+                    <th scope="col">{{ i18n.t('quotes.taxCode') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.amount') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (line of shown.lines; track line.id) {
+                    <tr>
+                      <td>{{ kindLabel(line.kind) }} · {{ line.description }}</td>
+                      <td class="num">{{ quantity(line.quantityThousandths, line.unit) }}</td>
+                      <td class="num">{{ euro(line.unitPriceCents) }}</td>
+                      <td class="num">
+                        {{ line.unitCostCents === null ? '—' : euro(line.unitCostCents) }}
+                      </td>
+                      <td>{{ line.taxLabel }} · {{ rate(line.taxRateBasisPoints) }}</td>
+                      <td class="num">{{ euro(line.netCents) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <div class="form-row">
+              @if (shown.state === 'in-review') {
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="busy()"
+                  (click)="move('accepted')"
+                >
+                  {{ i18n.t('quotes.accept') }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  (click)="move('rejected')"
+                >
+                  {{ i18n.t('quotes.reject') }}
+                </button>
+              } @else if (!hasOpen()) {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="busy()"
+                  (click)="amend(shown)"
+                >
+                  {{ i18n.t('quotes.amend') }}
+                </button>
+              }
+            </div>
+          </section>
+        }
+        <section class="card" [attr.aria-label]="i18n.t('quotes.totalsTitle')">
+          <h2>{{ i18n.t('quotes.totalsTitle') }}</h2>
+          <dl class="quote-totals" data-totals>
+            <dt>{{ i18n.t('quotes.net') }}</dt>
+            <dd data-total="net">{{ euro(totals().netCents) }}</dd>
+            @for (group of totals().byTaxCode; track group.taxCodeId) {
+              <dt>
+                {{
+                  i18n.t('quotes.taxOn', {
+                    label: group.label,
+                    rate: rate(group.rateBasisPoints),
+                    base: euro(group.baseCents),
+                  })
+                }}
+              </dt>
+              <dd>{{ euro(group.taxCents) }}</dd>
+            }
+            <dt>{{ i18n.t('quotes.gross') }}</dt>
+            <dd data-total="gross">{{ euro(totals().grossCents) }}</dd>
+            <dt>{{ i18n.t('quotes.cost') }}</dt>
+            <dd data-total="cost">
+              {{
+                totals().costCents === null
+                  ? i18n.t('quotes.costUnknown')
+                  : euro(totals().costCents ?? 0)
+              }}
+            </dd>
+            <dt>{{ i18n.t('quotes.margin') }}</dt>
+            <dd data-total="margin">
+              {{
+                totals().marginCents === null
+                  ? i18n.t('quotes.costUnknown')
+                  : euro(totals().marginCents ?? 0)
+              }}
+            </dd>
+          </dl>
+          <p class="muted small">{{ i18n.t('quotes.roundingRule') }}</p>
+          <p class="muted small">{{ i18n.t('quotes.costsPrivate') }}</p>
+        </section>
+        @if (shown.state !== 'draft') {
+          <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">
+            <h2>{{ company.name() }} · {{ i18n.t('quotes.copyTitle') }}</h2>
+            <p>
+              <strong>{{ shown.title }}</strong>
+              @if (project(); as project) {
+                · {{ project.label }}
+              }
+            </p>
+            <p class="small">{{ versionLabel(shown) }}</p>
+            <div class="table-scroll">
+              <table class="quote-table" data-customer-copy>
+                <thead>
+                  <tr>
+                    <th scope="col">{{ i18n.t('quotes.description') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.quantity') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.unitPrice') }}</th>
+                    <th scope="col">{{ i18n.t('quotes.taxCode') }}</th>
+                    <th scope="col" class="num">{{ i18n.t('quotes.amount') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (line of shown.lines; track line.id) {
+                    <tr>
+                      <td>{{ line.description }}</td>
+                      <td class="num">{{ quantity(line.quantityThousandths, line.unit) }}</td>
+                      <td class="num">{{ euro(line.unitPriceCents) }}</td>
+                      <td>{{ line.taxLabel }} · {{ rate(line.taxRateBasisPoints) }}</td>
+                      <td class="num">{{ euro(line.netCents) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            <p>
+              {{ i18n.t('quotes.net') }}: {{ euro(totals().netCents) }} ·
+              {{ i18n.t('quotes.taxTotal') }}: {{ euro(totals().taxCents) }} ·
+              <strong>{{ i18n.t('quotes.gross') }}: {{ euro(totals().grossCents) }}</strong>
+            </p>
+            <button type="button" class="btn btn-secondary no-print" (click)="print()">
+              {{ i18n.t('quotes.print') }}
+            </button>
+          </article>
+        }
+      }
+    </div>
+  `,
+})
+export class QuotationPage implements OnInit {
+  readonly id = input.required<string>();
+  protected readonly i18n = inject(I18n);
+  protected readonly company = inject(CompanyProfile);
+  private readonly api = inject(Api);
+  protected readonly kinds = LINE_KINDS;
+  protected readonly units = QUOTATION_UNITS;
+  protected readonly detail = signal<QuotationDetail | null>(null);
+  protected readonly project = signal<Project | null>(null);
+  protected readonly taxCodes = signal<TaxCode[]>([]);
+  protected readonly shownId = signal<string | null>(null);
+  protected readonly title = signal('');
+  protected readonly lines = signal<EditLine[]>([]);
+  protected readonly dirty = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly notice = signal<{ text: string; error: boolean } | null>(null);
+
+  protected readonly shown = computed<RevisionView | null>(() => {
+    const revisions = this.detail()?.revisions ?? [];
+    return revisions.find((each) => each.id === this.shownId()) ?? revisions.at(-1) ?? null;
+  });
+
+  protected readonly hasOpen = computed(() =>
+    (this.detail()?.revisions ?? []).some(
+      (each) => each.state === 'draft' || each.state === 'in-review',
+    ),
+  );
+
+  /** Each typed line, read as the server would, or null while it cannot be read. */
+  private readonly parsed = computed<(Parsed | null)[]>(() => {
+    const codes = new Map(this.taxCodes().map((code) => [code.id, code]));
+    return this.lines().map((line) => {
+      const quantityThousandths = parseQuantity(line.quantity);
+      const unitPriceCents = parseAmountCents(line.price);
+      const unitCostCents = line.cost.trim() === '' ? null : parseAmountCents(line.cost);
+      const code = codes.get(line.taxCodeId);
+      if (
+        quantityThousandths === null ||
+        unitPriceCents === null ||
+        (line.cost.trim() !== '' && unitCostCents === null) ||
+        code === undefined ||
+        line.description.trim() === ''
+      )
+        return null;
+      return {
+        id: line.id,
+        kind: line.kind,
+        description: line.description.trim(),
+        unit: line.unit,
+        quantityThousandths,
+        unitPriceCents,
+        unitCostCents,
+        taxCodeId: code.id,
+        taxLabel: code.label,
+        taxRateBasisPoints: code.rateBasisPoints,
+      };
+    });
+  });
+
+  /** A draft's totals while typing; a sent version's as the server computed them. */
+  protected readonly totals = computed(() => {
+    const shown = this.shown();
+    if (shown === null) return quotationTotals([]);
+    if (shown.state !== 'draft') return shown.computed;
+    return quotationTotals(this.parsed().filter((line): line is Parsed => line !== null));
+  });
+
+  ngOnInit(): void {
+    void this.load();
+  }
+
+  protected show(id: string): void {
+    this.shownId.set(id);
+    this.reset();
+  }
+
+  protected versionLabel(revision: RevisionView): string {
+    return this.i18n.t('quotes.versionState', {
+      number: revision.number,
+      state: this.i18n.t(`quotes.state.${revision.state}` as MessageKey),
+    });
+  }
+
+  protected statusText(revision: RevisionView): string {
+    if (this.detail()?.budgetRevisionId === revision.id) return this.i18n.t('quotes.isBudget');
+    if (revision.state === 'accepted') return this.i18n.t('quotes.wasBudget');
+    if (revision.state === 'in-review') return this.i18n.t('quotes.inReviewHint');
+    if (revision.state === 'rejected') return this.i18n.t('quotes.rejectedHint');
+    return this.i18n.t('quotes.draftHint');
+  }
+
+  protected kindLabel(kind: LineKind): string {
+    return this.i18n.t(`quotes.kind.${kind}` as MessageKey);
+  }
+
+  protected unitLabel(unit: QuotationUnit): string {
+    return unit === 'hour' || unit === 'day' || unit === 'lump-sum'
+      ? this.i18n.t(`quotes.unit.${unit}` as MessageKey)
+      : this.i18n.t(`materials.unit.${unit}` as MessageKey);
+  }
+
+  protected euro(cents: number): string {
+    return formatEuro(cents, this.i18n.locale());
+  }
+
+  protected rate(basisPoints: number): string {
+    return formatRate(basisPoints, this.i18n.locale());
+  }
+
+  protected quantity(thousandths: number, unit: QuotationUnit): string {
+    const number = new Intl.NumberFormat(this.i18n.locale(), { maximumFractionDigits: 3 });
+    return `${number.format(thousandths / 1000)} ${this.unitLabel(unit)}`;
+  }
+
+  /** Active codes, and the line's own code when it was archived after it was chosen. */
+  protected codesFor(line: EditLine): TaxCode[] {
+    return this.taxCodes().filter((code) => !code.archived || code.id === line.taxCodeId);
+  }
+
+  protected lineAmount(index: number): string {
+    const line = this.parsed()[index];
+    if (line === null || line === undefined) return this.i18n.t('quotes.lineIncomplete');
+    return this.i18n.t('quotes.lineAmount', {
+      amount: this.euro(lineNetCents(line.quantityThousandths, line.unitPriceCents)),
+    });
+  }
+
+  protected edit(index: number, field: keyof EditLine, value: string): void {
+    this.lines.update((lines) =>
+      lines.map((line, at) => (at === index ? { ...line, [field]: value } : line)),
+    );
+    this.dirty.set(true);
+  }
+
+  protected addLine(): void {
+    const code = this.taxCodes().find((each) => !each.archived);
+    this.lines.update((lines) => [
+      ...lines,
+      {
+        id: crypto.randomUUID(),
+        kind: 'labour',
+        description: '',
+        quantity: '1',
+        unit: 'hour',
+        price: '',
+        cost: '',
+        taxCodeId: code?.id ?? '',
+      },
+    ]);
+    this.dirty.set(true);
+  }
+
+  protected removeLine(index: number): void {
+    this.lines.update((lines) => lines.filter((_, at) => at !== index));
+    this.dirty.set(true);
+  }
+
+  protected async save(): Promise<void> {
+    const shown = this.shown();
+    if (shown === null) return;
+    const parsed = this.parsed();
+    const bad = parsed.findIndex((line) => line === null);
+    if (bad >= 0) {
+      this.notice.set({
+        text: this.i18n.t('quotes.lineInvalid', { number: bad + 1 }),
+        error: true,
+      });
+      return;
+    }
+    const lines = parsed.flatMap((line) =>
+      line === null
+        ? []
+        : [
+            {
+              id: line.id,
+              kind: line.kind,
+              description: line.description,
+              quantityThousandths: line.quantityThousandths,
+              unit: line.unit,
+              unitPriceCents: line.unitPriceCents,
+              unitCostCents: line.unitCostCents,
+              taxCodeId: line.taxCodeId,
+            },
+          ],
+    );
+    await this.run(async () => {
+      await this.api.send('PUT', `/quotation-revisions/${shown.id}`, {
+        version: shown.version,
+        title: this.title().trim(),
+        lines,
+      });
+      return this.i18n.t('quotes.saved');
+    });
+  }
+
+  protected async move(state: 'in-review' | 'accepted' | 'rejected'): Promise<void> {
+    const shown = this.shown();
+    if (shown === null) return;
+    if (state === 'accepted' && !window.confirm(this.i18n.t('quotes.confirmAccept'))) return;
+    await this.run(async () => {
+      await this.api.send('PUT', `/quotation-revisions/${shown.id}/state`, {
+        version: shown.version,
+        state,
+      });
+      return this.i18n.t(`quotes.moved.${state}` as MessageKey);
+    });
+  }
+
+  protected async amend(base: RevisionView): Promise<void> {
+    const id = crypto.randomUUID();
+    await this.run(async () => {
+      await this.api.send('POST', `/quotations/${this.id()}/revisions`, { id, basedOnId: base.id });
+      this.shownId.set(id);
+      return this.i18n.t('quotes.amended');
+    });
+  }
+
+  protected print(): void {
+    document.body.classList.add('printing-quotation');
+    window.print();
+    document.body.classList.remove('printing-quotation');
+  }
+
+  /** The form shows the shown draft as stored. */
+  private reset(): void {
+    const shown = this.shown();
+    this.title.set(shown?.title ?? '');
+    this.lines.set(
+      (shown?.lines ?? []).map((line) => ({
+        id: line.id,
+        kind: line.kind,
+        description: line.description,
+        quantity: quantityText(line.quantityThousandths),
+        unit: line.unit,
+        price: amountText(line.unitPriceCents),
+        cost: line.unitCostCents === null ? '' : amountText(line.unitCostCents),
+        taxCodeId: line.taxCodeId,
+      })),
+    );
+    this.dirty.set(false);
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const [detail, codes, projects] = await Promise.all([
+        this.api.get<QuotationDetail>(`/quotations/${this.id()}`),
+        this.api.get<{ taxCodes: TaxCode[] }>('/tax-codes'),
+        this.api.get<{ projects: Project[] }>('/projects'),
+      ]);
+      this.detail.set(detail);
+      this.taxCodes.set(codes.taxCodes);
+      this.project.set(
+        projects.projects.find((each) => each.id === detail.quotation.projectId) ?? null,
+      );
+      if (this.shownId() === null) {
+        const open = detail.revisions.find(
+          (each) => each.state === 'draft' || each.state === 'in-review',
+        );
+        this.shownId.set(open?.id ?? detail.revisions.at(-1)?.id ?? null);
+      }
+      // What is being typed stays after a refused save.
+      if (!this.dirty()) this.reset();
+    } catch (error: unknown) {
+      this.fail(error);
+    }
+  }
+
+  private async run(action: () => Promise<string>): Promise<void> {
+    const restore = holdFocus(() => document.getElementById('quote-notice'));
+    this.busy.set(true);
+    try {
+      this.notice.set({ text: await action(), error: false });
+      this.dirty.set(false);
+    } catch (error: unknown) {
+      this.fail(error);
+    } finally {
+      this.busy.set(false);
+    }
+    await this.load();
+    restore();
+  }
+
+  private fail(error: unknown): void {
+    let key: MessageKey = 'error.generic';
+    if (error instanceof ApiError) {
+      if (error.reason === 'stale-version') key = 'quotes.error.stale';
+      else if (error.reason === 'version-open') key = 'quotes.error.open';
+      else if (error.reason === 'no-lines') key = 'quotes.error.noLines';
+      else if (error.status === 422) key = 'quotes.error.invalid';
+      else key = error.messageKey();
+    }
+    this.notice.set({ text: this.i18n.t(key), error: true });
+  }
+}

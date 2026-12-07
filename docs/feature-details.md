@@ -340,6 +340,8 @@ Prepare itemised quotations with labour, materials, machine hours, quantities, u
 
 **Acceptance scenario** — An amendment preserves the accepted version. Role checks prevent workers from reading cost rates or margins. Recompute and test rounding from line to total.
 
+**Status** — Partly implemented in B1, first slice ([ADR 0058](adr/0058-itemised-quotations.md)), locally, 7 December 2026. Administrators open **Quotations** under **More**, start a quotation for a project, enter lines of labour, material, machine hours and other work with a quantity, unit, price, their own cost and one of the company's own tax codes, and see the line amounts, tax per code, totals, cost and margin while typing. They send a version for review, print a customer copy without costs, and record that the customer accepted or refused it; the accepted version is frozen and is the project budget, and amending it makes a new draft while the API test shows the accepted version unchanged field by field. The server recomputes every amount by the same rule (each line rounded half up to a cent, tax once per code); unit tests compare both implementations with an exact reference over every half-cent boundary and 200-line versions. Supervisors and workers get 403 on every quotation route, reads included. Not yet: discounts, VAT treatment (BC10), contract checks (BC24), a customer's signature, e-mail and retention by period.
+
 ## FEAT-4f82a403-7774-4a27-9983-3d509255bdc9
 
 **Job costs and margins**

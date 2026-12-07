@@ -6047,6 +6047,265 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /tax-codes:
+    get:
+      operationId: listTaxCodes
+      summary: The company's own tax codes for quotation lines (B1, ADR 0058; administrators).
+      description: >-
+        Labels with the rate an administrator typed, in hundredths of a percent. Flie ships no rate. Supervisors and
+        workers get 403.
+      responses:
+        '200':
+          description: The codes, active ones first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCodes]
+                properties:
+                  taxCodes: { type: array, items: { $ref: '#/components/schemas/TaxCode' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addTaxCode
+      summary: Record a tax code (administrators).
+      description: >-
+        The browser chooses the id; the same id with the same label and rate answers 200 with the stored code, and an
+        id reused for another code is 409 mutation-reused. The label and rate never change afterwards.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, label, rateBasisPoints]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCodeAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCodeAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /tax-codes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: updateTaxCode
+      summary: Archive or restore a tax code against its version (administrators).
+      description: >-
+        Only `archived` changes; a different label or rate is 422 not-allowed (another rate is another code). An
+        archived code stays on the lines that already name it but cannot be chosen for a new or changed line.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, archived]
+              properties:
+                version: { type: integer }
+                archived: { type: boolean }
+      responses:
+        '200':
+          description: The code as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaxCode' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotations:
+    get:
+      operationId: listQuotations
+      summary: Every quotation with its versions and stored totals, without lines (B1, ADR 0058; administrators).
+      description: >-
+        Supervisors and workers get 403: quotations hold the company's cost rates and margins. `budgetRevisionId` is
+        the accepted version with the highest number, the quotation's part of the project budget.
+      responses:
+        '200':
+          description: The quotations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quotations]
+                properties:
+                  quotations:
+                    { type: array, items: { $ref: '#/components/schemas/QuotationSummary' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addQuotation
+      summary: Start a quotation for a project with an empty first draft (administrators).
+      description: >-
+        The browser chooses both ids; the same request again answers 200 with the stored quotation, and an id reused
+        for another quotation is 409 mutation-reused. An unknown project is 404, an archived one 409 project-archived,
+        and more than 50 quotations for one project 409 too-many-quotations.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, revisionId, projectId, title]
+              properties:
+                id: { type: string, format: uuid }
+                revisionId: { type: string, format: uuid }
+                projectId: { type: string, format: uuid }
+                title: { type: string, minLength: 1, maxLength: 120 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationAnswer' }
+        '201':
+          description: Started.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotation
+      summary: One quotation with every version, its lines and recomputed totals (administrators).
+      responses:
+        '200':
+          description: The quotation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quotation, budgetRevisionId, revisions]
+                properties:
+                  quotation: { $ref: '#/components/schemas/Quotation' }
+                  budgetRevisionId: { type: [string, 'null'], format: uuid }
+                  revisions:
+                    { type: array, items: { $ref: '#/components/schemas/QuotationRevisionView' } }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/revisions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: amendQuotation
+      summary: Amend a quotation into a new draft (administrators).
+      description: >-
+        Copies the lines of `basedOnId` into a new draft with the next number; each copy names the line it came from in
+        `sourceLineId`. The version it is based on is never changed. 409 version-open while a draft or a sent version
+        exists, 409 too-many-versions after 50. The same id and base again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, basedOnId]
+              properties:
+                id: { type: string, format: uuid }
+                basedOnId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionAnswer' }
+        '201':
+          description: The new draft.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionAnswer' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveQuotationDraft
+      summary: Save a draft's title and all its lines against its version (administrators).
+      description: >-
+        Replaces every line. The server copies each line's tax code label and rate and recomputes each amount and the
+        totals; amounts or tax fields sent by the browser are ignored. A line id that belongs to another version is
+        409 mutation-reused, a version no longer a draft 409 not-a-draft, a stale version 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, lines]
+              properties:
+                version: { type: integer }
+                title: { type: string, minLength: 1, maxLength: 120 }
+                lines:
+                  type: array
+                  maxItems: 200
+                  items: { $ref: '#/components/schemas/QuotationLineInput' }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/QuotationRevisionView' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}/state:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: moveQuotationRevision
+      summary: Send a draft for review, or record that the customer accepted or refused it (administrators).
+      description: >-
+        draft → in-review stores the recomputed totals (409 no-lines for an empty draft); in-review → accepted freezes
+        the version as the quotation's part of the project budget; in-review → rejected. Any other move is 409
+        invalid-transition. The same move against the same version again answers 200 with `replayed: true`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, state]
+              properties:
+                version: { type: integer }
+                state: { type: string, enum: [in-review, accepted, rejected] }
+      responses:
+        '200':
+          description: The version as stored.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/QuotationRevisionView'
+                  - type: object
+                    required: [replayed]
+                    properties:
+                      replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /lending-notes:
     get:
       operationId: listLendingNotes
@@ -9687,6 +9946,164 @@ components:
       type: [string, 'null']
       enum: [permission, notice, null]
       description: The official's prior permission, or the user's notice (Act of 24 July 1987, art. 32, § 1).
+    TaxCode:
+      type: object
+      required: [id, label, rateBasisPoints, archived, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string, description: The company's own label. }
+        rateBasisPoints:
+          { type: integer, minimum: 0, maximum: 10000, description: Hundredths of a percent. }
+        archived: { type: boolean }
+        version: { type: integer }
+    TaxCodeAnswer:
+      type: object
+      required: [taxCode, replayed]
+      properties:
+        taxCode: { $ref: '#/components/schemas/TaxCode' }
+        replayed: { type: boolean }
+    Quotation:
+      type: object
+      required: [id, projectId, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+    QuotationStoredTotals:
+      type: [object, 'null']
+      description: Totals stored when the version was sent; null on a draft. Euro cents.
+      required: [netCents, taxCents, grossCents, costCents]
+      properties:
+        netCents: { type: integer }
+        taxCents: { type: integer }
+        grossCents: { type: integer }
+        costCents: { type: [integer, 'null'] }
+    QuotationRevision:
+      type: object
+      required:
+        [
+          id,
+          quotationId,
+          number,
+          basedOnId,
+          title,
+          state,
+          version,
+          createdBy,
+          createdAt,
+          sentAt,
+          decidedAt,
+          decidedBy,
+          totals,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        quotationId: { type: string, format: uuid }
+        number: { type: integer, minimum: 1, maximum: 50 }
+        basedOnId: { type: [string, 'null'], format: uuid }
+        title: { type: string }
+        state: { type: string, enum: [draft, in-review, accepted, rejected] }
+        version: { type: integer }
+        createdBy: { type: string, format: uuid }
+        createdAt: { type: string, format: date-time }
+        sentAt: { type: [string, 'null'], format: date-time }
+        decidedAt: { type: [string, 'null'], format: date-time }
+        decidedBy: { type: [string, 'null'], format: uuid }
+        totals: { $ref: '#/components/schemas/QuotationStoredTotals' }
+    QuotationSummary:
+      allOf:
+        - $ref: '#/components/schemas/Quotation'
+        - type: object
+          required: [revisions, budgetRevisionId]
+          properties:
+            revisions: { type: array, items: { $ref: '#/components/schemas/QuotationRevision' } }
+            budgetRevisionId: { type: [string, 'null'], format: uuid }
+    QuotationAnswer:
+      type: object
+      required: [quotation, replayed]
+      properties:
+        quotation: { $ref: '#/components/schemas/QuotationSummary' }
+        replayed: { type: boolean }
+    QuotationLineInput:
+      type: object
+      required: [id, kind, description, quantityThousandths, unit, unitPriceCents, taxCodeId]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [labour, material, machine, other] }
+        description: { type: string, minLength: 1, maxLength: 200 }
+        quantityThousandths: { type: integer, minimum: 1, maximum: 1000000000 }
+        unit:
+          type: string
+          enum:
+            [
+              piece,
+              metre,
+              square-metre,
+              cubic-metre,
+              kilogram,
+              tonne,
+              litre,
+              bag,
+              roll,
+              box,
+              pack,
+              hour,
+              day,
+              lump-sum,
+            ]
+        unitPriceCents: { type: integer, minimum: 0, maximum: 1000000000 }
+        unitCostCents: { type: [integer, 'null'], minimum: 0, maximum: 1000000000 }
+        taxCodeId: { type: string, format: uuid }
+    QuotationLine:
+      description: >-
+        One line of one version; B3 links invoice lines to an accepted version's lines by id. netCents is quantity ×
+        unit price ÷ 1000 rounded half up.
+      allOf:
+        - $ref: '#/components/schemas/QuotationLineInput'
+        - type: object
+          required: [revisionId, position, sourceLineId, taxLabel, taxRateBasisPoints, netCents]
+          properties:
+            revisionId: { type: string, format: uuid }
+            position: { type: integer, minimum: 1, maximum: 200 }
+            sourceLineId: { type: [string, 'null'], format: uuid }
+            taxLabel: { type: string }
+            taxRateBasisPoints: { type: integer }
+            netCents: { type: integer }
+    QuotationTotals:
+      type: object
+      description: Rounded lines added up; tax rounded half up once per tax code; gross = net + tax. Euro cents.
+      required: [netCents, taxCents, grossCents, costCents, marginCents, byTaxCode]
+      properties:
+        netCents: { type: integer }
+        taxCents: { type: integer }
+        grossCents: { type: integer }
+        costCents: { type: [integer, 'null'] }
+        marginCents: { type: [integer, 'null'] }
+        byTaxCode:
+          type: array
+          items:
+            type: object
+            required: [taxCodeId, label, rateBasisPoints, baseCents, taxCents]
+            properties:
+              taxCodeId: { type: string, format: uuid }
+              label: { type: string }
+              rateBasisPoints: { type: integer }
+              baseCents: { type: integer }
+              taxCents: { type: integer }
+    QuotationRevisionView:
+      allOf:
+        - $ref: '#/components/schemas/QuotationRevision'
+        - type: object
+          required: [lines, computed]
+          properties:
+            lines: { type: array, items: { $ref: '#/components/schemas/QuotationLine' } }
+            computed: { $ref: '#/components/schemas/QuotationTotals' }
+    QuotationRevisionAnswer:
+      type: object
+      required: [revision, replayed]
+      properties:
+        revision: { $ref: '#/components/schemas/QuotationRevisionView' }
+        replayed: { type: boolean }
     LendingNote:
       type: object
       required:

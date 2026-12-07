@@ -50,6 +50,7 @@ test('an administrator reaches every destination from the tab bar and its More m
     'People',
     'Dossier',
     'Customers',
+    'Quotations',
     'Payroll export',
     'Vehicles',
     'Official attendance',
@@ -78,6 +79,15 @@ test('an administrator reaches the withholding checks from the Dossier in More',
   await page.getByRole('link', { name: 'Withholding checks' }).click();
   await expect(page).toHaveURL(/\/withholding-checks$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Withholding checks' })).toBeVisible();
+});
+
+test('an administrator reaches the quotations from More', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await nav.getByRole('button', { name: 'More' }).click();
+  await nav.getByRole('link', { name: 'Quotations', exact: true }).click();
+  await expect(page).toHaveURL(/\/quotations$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Quotations' })).toBeVisible();
 });
 
 test('an administrator reaches the company choices from Settings in More', async ({ page }) => {

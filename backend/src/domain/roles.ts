@@ -13,6 +13,8 @@ export type Permission =
   | 'members:manage'
   | 'invitations:manage'
   | 'customers:manage'
+  /** Quotations, their cost rates and margins, and tax codes (B1, ADR 0058). */
+  | 'quotations:manage'
   | 'sites:manage'
   | 'sites:read-supervised'
   | 'workers:manage'
@@ -29,6 +31,7 @@ const GRANTS: Readonly<Record<Role, readonly Permission[]>> = {
     'members:manage',
     'invitations:manage',
     'customers:manage',
+    'quotations:manage',
     'sites:manage',
     'workers:manage',
   ],

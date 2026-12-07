@@ -226,6 +226,11 @@ export const AUDIT_RECORD_TYPES = [
   // events go once the record, which goes with its engagement, is deleted.
   'welcome-record',
   'workstation-sheet',
+  // Quotations (B1, ADR 0058): never deleted in the first slice, so their events stay; once a
+  // later slice deletes them, the events go with them after the audit period.
+  'quotation-tax-code',
+  'quotation',
+  'quotation-revision',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

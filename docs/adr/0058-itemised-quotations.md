@@ -1,0 +1,58 @@
+# ADR 0058 — Itemised quotations, versions and the project budget
+
+Status: accepted by the agent on 7 December 2026 for the first slice of ticket [B1](../commercial-and-hosting-options.md#ticket-b1) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally with synthetic data; nothing is deployed. Register entry: [D-95bf27ec-6d38-47f7-8251-9e29a63142f1](../decisions-details.md#d-95bf27ec-6d38-47f7-8251-9e29a63142f1).
+
+None of the owner's exceptions applies: nothing is deployed, paid, filed or sent; sign-in, sessions and personal-data handling are unchanged (a quotation holds member ids and company figures only, no customer contact data); no legal rule becomes a block; and no owner decision is reversed.
+
+## Context
+
+B1 asks for itemised quotations with labour, materials, machine hours, quantities, units and tax codes, versioned, sent for review, and the accepted one frozen as the project budget. Its acceptance: an amendment preserves the accepted version; workers cannot read cost rates or margins; rounding is recomputed and tested from line to total. Three later tickets read what this builds: B2 compares the budget with actual costs, B3 invoices against accepted quantities and links invoice lines to quotation lines, and BC10 and BC24 add Belgian VAT treatment, extras and private-customer contract checks to the quotation page. Projects already exist ([ADR 0030](0030-project-chain.md) hangs the chain on them); the materials ledger ([ADR 0026](0026-materials-ledger.md)) fixed quantities as whole thousandths and a unit list; customer signatures ([ADR 0027](0027-customer-signatures.md)) bind a snapshot to the version a customer confirmed.
+
+The codebase has three roles. Only administrators manage company records, customers and money; there is no separate office role.
+
+## Decision
+
+- **A quotation is a series of versions.** A quotation belongs to one project; a project may have several (a main job and, later, extras). Each version has a number from 1, a title, a state and lines. The states are *draft*, *in review* (sent), *accepted* and *rejected*. A draft may be sent; a sent version may be accepted or rejected; nothing else moves. At most one version per quotation is open (draft or in review), enforced by a partial unique index.
+- **Only a draft changes.** Saving a draft replaces its title and all its lines in one batch against its version number. A sent, accepted or rejected version is never written again: every update statement names `state = 'draft'` or `state = 'in-review'`, a line is inserted only while its version is a draft, and an API test compares the accepted version before and after an amendment field by field.
+- **An amendment is a new draft.** It copies the lines of the version it starts from (normally the accepted one, or a rejected one) under new ids; each copy names the line it came from in `sourceLineId`, so B2, B3 and BC10 can follow a line across versions. A line id that belongs to another version cannot be reused (`409 mutation-reused`).
+- **The budget.** The accepted version with the highest number is the quotation's part of the project budget (`budgetRevisionId` on every read); the project's budget is the sum of its quotations' budgets before tax, worked out in the browser. An earlier accepted version stays as it was and is shown as superseded. No state is written to the earlier version, so "frozen" stays true.
+- **Lines.** Each line has a kind (labour, material, machine, other), a description (1 to 200 characters), a quantity in whole thousandths (as [ADR 0026](0026-materials-ledger.md)), a unit, a price per unit and an optional cost per unit in whole euro cents, and a tax code. The units are the materials ledger's eleven plus *hour*, *day* and *lump sum*: machine hours are a machine line in hours. Discount lines, negative amounts, price revisions and texts per line are not in this slice.
+- **Tax codes are the company's own.** An administrator records a label and a rate in hundredths of a percent (0 to 100%). Flie ships no rate: the regulations register does not record the standard VAT rate's instrument and effective date, and BC10 will add the VAT treatment of each line with its sources. A code's label and rate never change once made; another rate is another code, and the old one is archived (it stays on lines that already name it, but cannot be chosen for a new or changed line). Each line also copies the label and rate when it is saved, so a frozen version reads on its own. The demo company's two codes are the demo company's entries, labelled as such.
+- **One rounding rule, in the browser and on the server.** (1) Each line's amount is quantity × unit price ÷ 1000, rounded half up to a whole cent; its cost the same from the cost per unit. (2) The rounded line amounts are added per tax code, and each code's tax is that sum × rate ÷ 10,000, rounded half up once. (3) Net is the sum of the rounded lines, tax the sum of the per-code taxes, gross is net plus tax. Amounts are never negative, so half up and half away from zero agree. Products are worked out with BigInt; a line is capped at €100,000,000 and a version at 200 lines, so every total is a safe integer. Cost and margin (net minus cost) are known only when every line has a cost; otherwise they show *unknown*. The browser shows the totals while a draft is typed; the server ignores any amount or tax field sent, recomputes each line on save, and stores the version's net, tax, gross and cost when it is sent. Tests compare both implementations with an exact reference over every half-cent boundary and 50 random versions of 200 lines.
+- **Who.** A new permission, `quotations:manage`, granted to administrators only. Supervisors and workers get `403` on every quotation and tax-code route, reads included, so no cost rate or margin reaches them; anonymous requests get `401`. A later supervisor view of an accepted version without costs would be a separate route with its own serialisation.
+- **Concurrency and replays.** The browser chooses the ids of a quotation, its first version, an amendment, a tax code and every line. The same creation again answers `200` with what is stored and `replayed: true`; an id reused for something else is `409 mutation-reused`. Saving and moving carry the version number read; a stale one is `409 stale-version`, and the save's batch is rolled back as a whole (a guard statement breaks a CHECK when the version check changed nothing). Repeating the same move against the same version answers the stored version with `replayed: true`.
+- **Sending to the customer** is a status and a printable page only: once sent, the quotation page shows a customer copy without costs or margins that the browser prints. Flie sends no e-mail and asks nothing of the customer; the administrator records the customer's answer. A customer's signature on a quotation, as [ADR 0027](0027-customer-signatures.md) does for work orders, is not in this slice.
+- **Audit.** Each change writes an audit event naming the record and its version (and the number of lines for a save), never an amount, rate or text.
+- **Retention.** Quotations are commercial records that later invoicing will rely on, so this slice deletes none. A project with a quotation is not deleted by the nightly run ([ADR 0012](0012-record-retention.md)) until a later slice sets a period for quotations; their audit events follow their records. Rows hold member ids only, so erasing a person leaves the quotation with the neutral member label. Quotations are company records, not about a person, and are not in a person's data export.
+- **Limits.** 50 quotations per project, 50 versions per quotation, 200 lines per version.
+
+### The accepted-quotation line, for B3, BC10 and BC24
+
+`backend/src/domain/quotations.ts` exports the types and the rounding functions; keep them stable.
+
+```ts
+interface QuotationLine {
+  id: string; // stable for the life of the version; invoice lines link to it
+  revisionId: string;
+  position: number; // 1, 2, 3 … as shown
+  sourceLineId: string | null; // the line of the earlier version it was copied from
+  kind: 'labour' | 'material' | 'machine' | 'other';
+  description: string;
+  quantityThousandths: number;
+  unit: QuotationUnit; // materials units + 'hour' | 'day' | 'lump-sum'
+  unitPriceCents: number;
+  unitCostCents: number | null; // administrators only
+  taxCodeId: string;
+  taxLabel: string; // copied when saved
+  taxRateBasisPoints: number; // copied when saved; 2100 is 21%
+  netCents: number; // lineNetCents(quantityThousandths, unitPriceCents)
+}
+```
+
+An accepted version is read with `GET /api/v1/quotations/{id}`: `budgetRevisionId` names it, and its `lines` and `computed` totals (`QuotationTotals`: net, tax, gross, cost, margin and the subtotal per tax code) are final. A later slice that needs only the budget may add a narrower read; it must not change these shapes. BC10 attaches VAT treatment per line and extras as further quotations or versions of a project; BC24 attaches its checks to the quotation page and its project facts; neither needs a change here.
+
+## Consequences
+
+Migration `0093_quotations.sql` adds four tables (tax codes, quotations, versions, lines). An administrator has **Quotations** under **More**, with each project's quotations and budget, a form to start one and the tax codes, and a page per quotation with its versions, a line editor for the draft, live totals with cost and margin, the moves, and a printable customer copy. Worker screens are unchanged. The first download is unchanged at 299.07 kB; both pages are lazily loaded administrator routes and their words are in the page catalogues.
+
+Not in this slice: discounts and negative lines, VAT treatment and statements (BC10), contract checks (BC24), a customer's signature or acceptance in the customer area, sending by e-mail, a supervisor's view without costs, deleting or retaining quotations by period, comparing with actual costs (B2) and invoicing (B3).

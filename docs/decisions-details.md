@@ -1612,3 +1612,17 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC27, BC11.
 
 **Owning detail** — [ADR 0057](adr/0057-ground-works-and-utility-plans.md).
+
+## D-95bf27ec-6d38-47f7-8251-9e29a63142f1
+
+**B1 first slice: itemised quotations as versions per project, one rounding rule in browser and server, the accepted version frozen as the budget, administrators only, no tax rate shipped**
+
+**Status** — Accepted by the agent on 7 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. None of the owner's exceptions applies: nothing deployed, paid, filed or sent; no change to sign-in, sessions or personal-data handling; no legal rule turned into a block.
+
+**Decision and reason** — A quotation is a series of numbered versions on one project; only a draft changes, a sent version is accepted or refused, and an amendment copies lines into a new draft, each copy naming its source line. The accepted version with the highest number is the quotation's part of the project budget, so no earlier version is ever written again. Money is whole cents and quantities whole thousandths; each line is rounded half up to a cent and tax is rounded once per tax code on the sum of its lines, the same in the browser (for display) and on the server (which recomputes and stores the totals). Tax codes are the company's own labels and rates, because the regulations register records no instrument and effective date for the standard VAT rate; BC10 adds VAT treatment with its sources. Cost rates and margins belong to the company's commercial position, so every quotation route is for administrators only.
+
+**Alternatives considered** — Rounding tax per line, refused: it drifts from the total a customer or accountant recomputes. Editing lines one by one with a version per line, refused for this slice: a whole-draft save against one version is simpler to keep consistent and to replay. A supervisor view without costs, deferred: no ticket asks for it yet. Shipping Belgian VAT rates, refused until BC10 records their sources.
+
+**Affected tickets** — B1; later B2, B3, BC10 and BC24 read the accepted-quotation line shape documented in the ADR.
+
+**Owning detail** — [ADR 0058](adr/0058-itemised-quotations.md).

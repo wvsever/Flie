@@ -21,6 +21,7 @@
 - Members, roles, invitations and company settings ([I1](docs/implementation-plan.md#ticket-i1)), and projects, worksites, workers, subcontractors and dated assignments ([I2](docs/implementation-plan.md#ticket-i2)), work locally in English, Dutch and French.
 - Production sign-in needs an identity provider of the company's choice. `npm run bootstrap:admin` invites the first administrator without SQL.
 - Sign-in steps and changes are rate-limited, and phones keep refused work to send later. Administrators see on the Overview when a limit was hit in the last day.
+- On **Quotations** under **More**, administrators prepare itemised quotations per project (labour, materials, machine hours and other lines, with quantities, units, the company's own tax codes and cost estimates), send a version for review with a printable customer copy without costs, record the customer's answer, and amend an accepted version into a new draft; the accepted version is frozen as the project budget, the server recomputes every amount by one rounding rule, and supervisors and workers are refused ([B1](docs/commercial-and-hosting-options.md#ticket-b1), first slice, [ADR 0058](docs/adr/0058-itemised-quotations.md)).
 
 ### Time
 

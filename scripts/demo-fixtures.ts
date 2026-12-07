@@ -346,6 +346,22 @@ export interface DemoText {
   readonly coordinatorCompany: string;
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
+  /**
+   * An itemised quotation for the house renovation (B1, ADR 0058): its title, the company's own
+   * tax code labels (the rates are the demo company's own entries, not law) and the lines'
+   * descriptions. Invented.
+   */
+  readonly quotation: {
+    readonly title: string;
+    readonly standardTax: string;
+    readonly renovationTax: string;
+    readonly tiler: string;
+    readonly tiles: string;
+    readonly adhesive: string;
+    readonly excavator: string;
+    readonly skip: string;
+    readonly extraWall: string;
+  };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
     readonly parking: string;
@@ -540,6 +556,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     coordinatorCompany: 'Veiligheidscoördinatie Voorbeeld (demo)',
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
+    quotation: {
+      title: 'Badkamer en keuken vernieuwen (demo)',
+      standardTax: 'Normaal tarief (demo)',
+      renovationTax: 'Renovatietarief (demo)',
+      tiler: 'Tegelzetter, per uur (demo)',
+      tiles: 'Vloertegels 60 × 60 (demo)',
+      adhesive: 'Tegellijm, zakken van 25 kg (demo)',
+      excavator: 'Minigraver met bestuurder (demo)',
+      skip: 'Container puin, forfait (demo)',
+      extraWall: 'Extra wand betegelen (demo)',
+    },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
       fuel: 'Tanken met de eigen wagen (demo)',
@@ -728,6 +755,17 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     coordinatorCompany: 'Coordination Sécurité Exemple (démo)',
     withholdingFacades: 'Façades Exemple (démo)',
+    quotation: {
+      title: 'Rénovation salle de bains et cuisine (démo)',
+      standardTax: 'Taux normal (démo)',
+      renovationTax: 'Taux rénovation (démo)',
+      tiler: 'Carreleur, à l’heure (démo)',
+      tiles: 'Carrelage de sol 60 × 60 (démo)',
+      adhesive: 'Colle à carrelage, sacs de 25 kg (démo)',
+      excavator: 'Mini-pelle avec conducteur (démo)',
+      skip: 'Conteneur gravats, forfait (démo)',
+      extraWall: 'Carreler un mur supplémentaire (démo)',
+    },
     receipts: {
       parking: 'Parking près du chantier (démo)',
       fuel: 'Plein avec la voiture personnelle (démo)',

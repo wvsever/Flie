@@ -23,6 +23,12 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
+  // Itemised quotations (B1, ADR 0058); one quotation is linked from the list.
+  { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
+  {
+    path: 'quotations/:id',
+    loadComponent: () => import('./quotation').then((m) => m.QuotationPage),
+  },
   { path: 'settings', loadComponent: () => import('./settings').then((m) => m.Settings) },
   // Questions the law leaves open, answered by the company (ADR 0045), linked from Settings.
   {
