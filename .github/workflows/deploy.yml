@@ -77,11 +77,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: demo
+    permissions:
+      contents: read
+      checks: read
+      id-token: write
     env:
       WRANGLER_SEND_METRICS: 'false'
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
+      - name: Require CI on the requested revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+          test "$conclusion" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -98,11 +108,9 @@ jobs:
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
           DEMO_SIGN_IN: ${{ vars.DEMO_SIGN_IN }}
           OIDC_PROVIDERS: ${{ vars.OIDC_PROVIDERS }}
-      - name: Apply database migrations
-        run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
-      - name: Load the synthetic demo company
-        if: inputs.reload_demo_data
-        run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file database/seed/demo.sql
+          DEMO_CI_REPOSITORY: ${{ github.repository }}
+          DEMO_CI_REPOSITORY_ID: ${{ github.repository_id }}
+          DEMO_CI_ACCESS: ${{ vars.DEMO_CI_ACCESS }}
       # The realistic company (scripts/demo-data.ts), built locally and loaded over the seed.
       - name: Build the realistic demo company
         if: inputs.reload_demo_data
@@ -115,6 +123,8 @@ jobs:
           fi
         env:
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
+      - name: Apply database migrations
+        run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
       # Images first, so no photo record ever points at a missing image.
       - name: Upload the demo photos to Workers KV
         if: inputs.reload_demo_data && vars.KV_NAMESPACE_ID != ''
@@ -126,6 +136,22 @@ jobs:
         run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc
       - name: Verify health
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}" --demo "${{ vars.DEMO_SIGN_IN || 'reviewer' }}"
+      - name: Install Chromium for live demo tests
+        if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        run: npx playwright install --with-deps chromium
+      - name: Test hosted demo as each persona
+        if: vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        run: npx playwright test -c playwright.live.config.ts
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+      - name: Publish hosted demo screenshots
+        if: always() && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hosted-demo-screenshots
+          path: test-results/hosted-demo/
+          retention-days: 7
+          if-no-files-found: ignore
 
   production:
     if: inputs.target == 'production' && github.ref == 'refs/heads/main'

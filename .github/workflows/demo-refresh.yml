@@ -25,6 +25,7 @@ permissions:
   contents: read
   # To read whether CI passed on the commit before deploying it.
   checks: read
+  id-token: write
 
 concurrency:
   group: deploy-demo
@@ -101,6 +102,9 @@ jobs:
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
           DEMO_SIGN_IN: ${{ vars.DEMO_SIGN_IN }}
           OIDC_PROVIDERS: ${{ vars.OIDC_PROVIDERS }}
+          DEMO_CI_REPOSITORY: ${{ github.repository }}
+          DEMO_CI_REPOSITORY_ID: ${{ github.repository_id }}
+          DEMO_CI_ACCESS: ${{ vars.DEMO_CI_ACCESS }}
       # The build uses the latest schema; bring the demo's database up to it first.
       - name: Apply database migrations
         if: steps.pick.outputs.deploy == 'true'
@@ -118,3 +122,19 @@ jobs:
       - name: Load the realistic demo company
         if: steps.pick.outputs.reload == 'true'
         run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
+      - name: Install Chromium for live demo tests
+        if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        run: npx playwright install --with-deps chromium
+      - name: Test hosted demo as each persona
+        if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        run: npx playwright test -c playwright.live.config.ts
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+      - name: Publish hosted demo screenshots
+        if: always() && steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hosted-demo-screenshots
+          path: test-results/hosted-demo/
+          retention-days: 7
+          if-no-files-found: ignore

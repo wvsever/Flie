@@ -65,7 +65,12 @@
       // environments keep the plain Worker, without it.
       "main": "../backend/src/worker/demo-entry.ts",
       "workers_dev": true,
-      "vars": { "DEMO_MODE": "<demo-mode>", "OIDC_PROVIDERS": "<demo-oidc-providers>" },
+      "vars": {
+        "DEMO_MODE": "<demo-mode>",
+        "OIDC_PROVIDERS": "<demo-oidc-providers>",
+        "DEMO_CI_REPOSITORY": "<demo-ci-repository>",
+        "DEMO_CI_REPOSITORY_ID": "<demo-ci-repository-id>",
+      },
       "d1_databases": [
         {
           "binding": "DB",
