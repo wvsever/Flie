@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+  "kind": "prohibition",
+  "title": "Closed distribution network operator storage and charging restrictions",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-83e0d08655584ec53710c2f2",
+      "versionId": "1424828",
+      "quote": "De beheerder van een gesloten distributienet kan activiteiten inzake levering of productie van elektriciteit en aardgas ondernemen, mits zijn net minder dan 100 000 achterliggende afnemers bedient."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-83e0d08655584ec53710c2f2",
+      "versionId": "1424828",
+      "quote": "Gesloten distributienetbeheerders mogen geen elektriciteitsopslagfaciliteiten bezitten, ontwikkelen, beheren of exploiteren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-83e0d08655584ec53710c2f2",
+      "versionId": "1424828",
+      "quote": "Gesloten distributienetbeheerders mogen geen oplaadpunten voor elektrische voertuigen bezitten, ontwikkelen, beheren of exploiteren, behalve als ze zelf particuliere oplaadpunten bezitten die uitsluitend voor eigen verbruik bestemd zijn."
+    }
+  ],
+  "actor": {
+    "text": "Closed distribution network operator",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "May undertake electricity and gas production or supply if network serves fewer than 100,000 downstream customers; must not own, develop, manage or operate electricity storage facilities or EV charging points.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Private charging points solely for own consumption excepted from charging-point prohibition.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Fewer than 100,000 downstream customers for supply/production activities.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Article 4.6.4. Verify network classification and scope of private charging exception; distinguish operator from independent site user.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
