@@ -13,5 +13,50 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Conditional employer half-payment for unworked bad-weather hours](lk-c22ab872-6239-4cd7-83e4-885f6a4e9a1d.json) | PROPOSED |
 | [Employer or delegate decides weather-related work suspension](lk-f68b8a13-c7c5-4c7b-8bc5-20b97b19e0bd.json) | PROPOSED |
 | [Weather interruption: resumption, availability and reasonable alternative tasks](lk-0644e5e9-19fc-4cca-9af0-314d7f0a862e.json) | PROPOSED |
+| [Brussels LEZ day pass purchase and conditional late regularisation](lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2.json) | PROPOSED |
+| [Brussels LEZ vehicle registration and conditional late application](lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93.json) | PROPOSED |
+| [Brussels LEZ caregiver derogation limited to one vehicle](lk-cb899fc2-d11a-45b7-9615-fec267c135f9.json) | PROPOSED |
+| [Brussels LEZ annex correction for specified heavy vehicle category](lk-87dcd732-4c20-456a-a0dc-d63b93e96314.json) | PROPOSED |
+| [Brussels LEZ parental derogation for specified disability card holder](lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85.json) | PROPOSED |
+| [DPIA trigger: large-scale third-party data analysis or prediction](lk-0c30a70d-b226-4898-bf95-6765cbe23d9b.json) | PROPOSED |
+| [AI literacy support measures](lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0.json) | PROPOSED |
+| [Professional liability insurance for construction intellectual services](lk-0e7bd236-9ef8-4412-b086-0ee2765d4a12.json) | PROPOSED |
+| [Base decree employee dangerous-goods training records](lk-15e82393-53b2-415a-a750-9630c41d047e.json) | PROPOSED |
+| [Global worksite professional insurance option](lk-16dc3810-a96d-4289-b17c-1d82ea145608.json) | PROPOSED |
+| [AI transparency notice timing](lk-258bfc23-7e84-48b6-bffa-7a165907375f.json) | PROPOSED |
+| [Base decree repeal of 1998 rail dangerous-goods decree](lk-3b0bee40-9023-42bb-ada9-ae3ab3a61933.json) | PROPOSED |
+| [DPIA list is not exhaustive](lk-3f57af74-06d6-482e-9566-c7792ef97b34.json) | PROPOSED |
+| [Provider retention of high-risk AI logs](lk-43d1c2f8-674e-4b72-999b-bc955423dce0.json) | PROPOSED |
+| [AI Act right to lodge market surveillance complaint](lk-478e7d38-77f0-4a0e-badb-0e5c681c1467.json) | PROPOSED |
+| [DPIA trigger: automated health data from active implantable medical device](lk-51fb1c50-2f4e-43bd-a840-994e2016a668.json) | PROPOSED |
+| [DPIA trigger: communications or location data not strictly necessary for requested service](lk-573e3c92-f3ac-4383-9f73-841c575b00a9.json) | PROPOSED |
+| [High-risk AI human oversight by design](lk-58fc3037-dff6-4e9a-b62b-33bb70e90b1c.json) | PROPOSED |
+| [Technical Peppol capability despite agreed alternative](lk-5a1874a9-333b-46fc-bd3d-f98ec5c0298d.json) | PROPOSED |
+| [Book 7 transition: legal acts and facts after commencement](lk-5c060fc2-3025-4538-8985-d561027aa259.json) | PROPOSED |
+| [Surveyor insurance cancellation notice](lk-69ff8703-6f35-467e-831f-accd937bb11b.json) | PROPOSED |
+| [Deployer assigns competent human oversight](lk-6d8938bc-ef31-4dbf-8414-93e773ec8bbb.json) | PROPOSED |
+| [Tariff bureau application after three insurer refusals](lk-73a58596-6c29-4f6e-86e2-2560537d7ab7.json) | PROPOSED |
+| [Base decree derogation permit copy with transport document](lk-78394054-3e98-4fb9-bac2-8d407293bf87.json) | PROPOSED |
+| [Employer notice before high-risk AI use at work](lk-7cd7f37c-b53a-405b-9c08-0466ceaf97e1.json) | PROPOSED |
+| [Default risk transfer on delivery (Civil Code article 5.80)](lk-8279c7d1-cdda-4fbb-875e-55f904d51832.json) | PROPOSED |
+| [Surveyor service contract council contact information](lk-84de28ce-e750-4067-979b-662591f31b3c.json) | PROPOSED |
+| [Public official professional insurance exception](lk-953caae6-39e6-4933-a536-a3f703db20ad.json) | PROPOSED |
+| [AI interaction disclosure by design](lk-99f839a8-a882-40be-ae63-1b2d08ed4c06.json) | PROPOSED |
+| [Base decree derogation validity](lk-9a4707f0-0ed6-4566-92bf-43de1de3d48c.json) | PROPOSED |
+| [Employer insurance for employee construction professionals](lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08.json) | PROPOSED |
+| [DPIA trigger: large-scale connected-sensor data analysis](lk-9cc308c2-6940-439e-bc0b-caa4951d488a.json) | PROPOSED |
+| [Belgian DPA Decision 01/2019 commencement](lk-9cd4c355-ef74-4eb4-b2c6-3d860faef08d.json) | PROPOSED |
+| [Annual or project-specific professional insurance policy](lk-aaa10c49-510d-4fe9-93a5-b041a083a2bf.json) | PROPOSED |
+| [High-risk AI provider post-market monitoring system](lk-ad638e3a-43b9-4c10-bf87-b5e13ae7c521.json) | PROPOSED |
+| [Force majeure destruction before delivery](lk-af0d49c6-b8ab-4955-ae9a-81c826d25305.json) | PROPOSED |
+| [DPIA trigger: third-party data for refusal or termination of services](lk-c1f62b96-9e66-4f21-a493-e8c95417569e.json) | PROPOSED |
+| [Agreed European-standard alternative to Peppol](lk-c3344835-16b1-417e-99c4-cffb595d03d0.json) | PROPOSED |
+| [Base decree transport scope and handling activities](lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9.json) | PROPOSED |
+| [Book 7 Act commencement and enumerated early articles](lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b.json) | PROPOSED |
+| [DPIA trigger: systematic exchange of sensitive data among controllers](lk-d89e89c3-6805-4aed-9243-c8c5e8f2d7d3.json) | PROPOSED |
+| [DPIA trigger: large-scale systematic automated behaviour monitoring](lk-e21cfd72-188c-456c-ab96-95b1081397e3.json) | PROPOSED |
+| [Default Peppol structured invoice format and network](lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59.json) | PROPOSED |
+| [Professional insurance three-year cessation tail](lk-ee26f0d0-675e-4045-af0a-640105c83707.json) | PROPOSED |
+| [DPIA trigger: public-access biometric identification](lk-ee2fdccf-2707-4742-9e85-d90d6bc56818.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
