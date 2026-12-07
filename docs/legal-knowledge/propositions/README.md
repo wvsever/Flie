@@ -143,5 +143,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [AI Act notified body organisational and cybersecurity requirements](lk-86fa04f3-e09f-4ae1-b0fa-8b29d923078e.json) | PROPOSED |
 | [AI Act justification of alternative technical solutions](lk-cda1c713-e2f0-457f-b333-2b98739a5ce8.json) | PROPOSED |
 | [AI Act harmonised standards presumption of conformity](lk-dbff6e2b-2209-4bf8-ac8f-b88488a2e47c.json) | PROPOSED |
+| [AI Act single application for multi-sector designated assessment body](lk-585359bd-3389-4275-9dba-6d3e0132eb13.json) | PROPOSED |
+| [AI Act notification application authority](lk-794265fe-3a4b-49ac-b097-2f38ff22d953.json) | PROPOSED |
+| [AI Act notification evidence without accreditation certificate](lk-52e03f80-81eb-4adc-821f-c6b3216c494b.json) | PROPOSED |
+| [AI Act notified body application documentation updates](lk-b974373d-f36c-4c27-a199-13ee2161d335.json) | PROPOSED |
+| [AI Act notified body cessation and certificate transition](lk-c14026fc-4498-4e31-b35f-8bf7bf933662.json) | PROPOSED |
+| [AI Act provider notice after notified body designation change](lk-a84479d9-f4a4-4db4-b4b5-c42086ea1bf9.json) | PROPOSED |
+| [AI Act notifying authority report after designation change](lk-772d24cb-39c4-42a8-93a4-21de704c7a6a.json) | PROPOSED |
+| [AI Act provisional certificate validity extension after designation withdrawal](lk-2ddde947-71e2-4c7f-9f2b-152efb399388.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
