@@ -140,6 +140,27 @@ The notes are deleted after 30 days.
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. In one job it installs with `npm ci`, then runs `npm audit --audit-level=high`, format, lint, type checks, the repository checks, both unit suites, the build, the first-download check, the smoke test and the Playwright browser tests. The first-download check (`npm run check:bundle`, also part of `npm run check`) reads the built `index.html` and fails when the scripts and stylesheets it loads before the first screen pass 300 kB uncompressed, which a phone must parse however it was sent, or 90 kB with Brotli, roughly what is sent over the network; Angular's own budget only warns. If browser tests fail, it uploads their report. Each unit suite fails when a test fails or when it finds no tests. The workflow uses no secrets, its token can only read contents, and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
 
+### Manual browser regression tests
+
+The optional `.github/workflows/browser-regression.yml` workflow is separate from required CI. After it reaches the default branch, open **Actions → Browser Regression Tests → Run workflow**, select the branch containing the fix and choose:
+
+| Input | Default | Meaning |
+|---|---|---|
+| `test_file` | `tests/e2e/overview.spec.ts` | An existing browser spec under `tests/e2e`, from the repository root |
+| `test_filter` | Empty | Optional Playwright grep expression matching the test title |
+| `repetitions` | 10 | Integer from 1 to 50, per selected test and profile |
+| `browser_profile` | `both` | Both Chromium projects, or `mobile-chromium` or `desktop-chromium` alone |
+
+For the worker compliance navigation regression, use the default file, filter `each person on site`, 10 repetitions and both profiles: 20 test instances. No retries are allowed; one failed instance fails the job. The runner builds the frontend and starts the same local Worker and synthetic D1/R2 test environment as regular browser CI; it uses no production credentials, deploys nothing and has a 30-minute job limit. The HTML report and any failure screenshots and traces are available in the `browser-regression-report` artifact for seven days. The workflow token is read-only and inputs are passed as shell arguments, not interpolated into shell code.
+
+The equivalent local command after installing dependencies, building the frontend and installing Chromium is:
+
+```sh
+E2E_REGRESSION=1 npm run e2e -- tests/e2e/overview.spec.ts --grep="each person on site" --repeat-each=10 --retries=0 --trace=retain-on-failure
+```
+
+This is a diagnostic run, not a substitute for passing required CI. Do not mask intermittent failures by increasing retries or disabling assertions.
+
 The repository checks (`npm run check:repo`) are:
 
 - `check:docs`: relative links and anchors resolve; every register row has a unique `PREFIX-<uuid v4>` ID with exactly one matching heading on its details page, and no heading lacks a row.
