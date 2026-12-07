@@ -1,0 +1,113 @@
+# Targeted repeated browser tests on a GitHub-hosted runner, using synthetic data.
+# This is an optional diagnostic; the required CI workflow remains unchanged.
+name: Browser Regression Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_file:
+        description: Test file under tests/e2e (relative path from repository root)
+        required: true
+        default: tests/e2e/overview.spec.ts
+        type: string
+      test_filter:
+        description: Optional Playwright grep expression for the test title
+        required: false
+        default: ''
+        type: string
+      repetitions:
+        description: Repetitions per selected test and browser profile (1-50)
+        required: true
+        default: 10
+        type: number
+      browser_profile:
+        description: Chromium browser profiles to exercise
+        required: true
+        default: both
+        type: choice
+        options:
+          - both
+          - mobile-chromium
+          - desktop-chromium
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    name: Repeat selected browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      E2E_REGRESSION: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate selection
+        env:
+          TEST_FILE: ${{ inputs.test_file }}
+          REPETITIONS: ${{ inputs.repetitions }}
+          BROWSER_PROFILE: ${{ inputs.browser_profile }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$TEST_FILE" =~ ^tests/e2e/[a-zA-Z0-9_/-]+\.spec\.ts$ || ! -f "$TEST_FILE" ]]; then
+            echo "Select an existing .spec.ts file under tests/e2e." >&2
+            exit 1
+          fi
+          if [[ ! "$REPETITIONS" =~ ^([1-9]|[1-4][0-9]|50)$ ]]; then
+            echo "Repetitions must be an integer from 1 to 50." >&2
+            exit 1
+          fi
+          case "$BROWSER_PROFILE" in
+            both|mobile-chromium|desktop-chromium) ;;
+            *) echo "Invalid browser profile." >&2; exit 1 ;;
+          esac
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependency tree
+        run: npm ci
+
+      - name: Build the frontend for the local Worker
+        run: npm run build -w frontend
+
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run selected browser tests without retries
+        env:
+          TEST_FILE: ${{ inputs.test_file }}
+          TEST_FILTER: ${{ inputs.test_filter }}
+          REPETITIONS: ${{ inputs.repetitions }}
+          BROWSER_PROFILE: ${{ inputs.browser_profile }}
+        run: |
+          set -euo pipefail
+          # Playwright file arguments are regular expressions, not literal file paths.
+          file_pattern="${TEST_FILE//./\\.}$"
+          args=("$file_pattern" "--repeat-each=$REPETITIONS" --retries=0 --trace=retain-on-failure)
+          if [[ -n "$TEST_FILTER" ]]; then
+            args+=("--grep=$TEST_FILTER")
+          fi
+          if [[ "$BROWSER_PROFILE" != both ]]; then
+            args+=("--project=$BROWSER_PROFILE")
+          fi
+          npm run e2e -- "${args[@]}"
+
+      - name: Keep the regression report and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-regression-report
+          path: |
+            playwright-report/
+            test-results/e2e/
+          retention-days: 7
+          if-no-files-found: warn
