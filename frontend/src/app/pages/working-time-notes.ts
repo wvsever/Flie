@@ -8,6 +8,7 @@ import type { MessageKey } from '../i18n/messages';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
 import { shiftDays } from '../shared/today';
+import { arrangementsWithWorkRules } from '../shared/work-rules';
 import {
   arrangementsFor,
   weekNotes,
@@ -118,8 +119,9 @@ export class WorkingTimeNotes {
           : Promise.resolve({ entries: [] as CalendarEntry[] }),
         // The company's arrangements word the notes; supervisors get the company's choices only,
         // and without them the notes keep their general next step.
-        this.api
-          .get<{ arrangements: Arrangement[] }>('/working-time/arrangements')
+        // The work rules' normal weekly hours count as the company's normal week (BC41).
+        arrangementsWithWorkRules(this.api)
+          .then((arrangements) => ({ arrangements }))
           .catch(() => ({ arrangements: [] as Arrangement[] })),
       ]);
       const holidays = new Map<string, string>();

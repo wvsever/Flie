@@ -35,6 +35,10 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
           <span class="muted"> · {{ i18n.t('arrangements.linkHint') }}</span>
         </p>
         <p>
+          <a routerLink="/settings/work-rules">{{ i18n.t('workRules.title') }}</a>
+          <span class="muted"> · {{ i18n.t('workRules.linkHint') }}</span>
+        </p>
+        <p>
           <a routerLink="/settings/joint-committee">{{ i18n.t('committees.title') }}</a>
           <span class="muted"> · {{ i18n.t('committees.linkHint') }}</span>
         </p>

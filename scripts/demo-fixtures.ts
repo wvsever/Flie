@@ -279,6 +279,8 @@ export interface DemoText {
   /** Saturday work entered from the week sheet, and where the agreements are kept (BC22). */
   readonly saturdaySheet: string;
   readonly saturdayAgreementKept: string;
+  /** Where the work rules are kept, for the hours they state (BC41). */
+  readonly workRulesKept: string;
   readonly overtimeAgreementKept: string;
   readonly noPhone: string;
   readonly reopenReason: string;
@@ -474,6 +476,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
     saturdaySheet: 'Zaterdagvoormiddag, ingevoerd van het weekblad.',
     saturdayAgreementKept: 'Getekend exemplaar in de werfkeet in Gent',
+    workRulesKept: 'Arbeidsreglement op kantoor en in elke werfkeet',
     overtimeAgreementKept: 'Personeelsdossier, map op kantoor',
     noPhone: 'Werkt zonder smartphone; ingegeven door de werfleider.',
     reopenReason: 'Middagpauze op vrijdag ontbreekt.',
@@ -654,6 +657,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
     saturdaySheet: 'Samedi matin, encodé depuis la feuille de semaine.',
     saturdayAgreementKept: 'Exemplaire signé dans la baraque de chantier à Gand',
+    workRulesKept: 'Règlement de travail au bureau et dans chaque baraque de chantier',
     overtimeAgreementKept: 'Dossier du personnel, classeur au bureau',
     noPhone: 'Travaille sans smartphone ; encodé par le chef de chantier.',
     reopenReason: 'La pause de midi du vendredi manque.',

@@ -155,6 +155,8 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
+import * as workRulesHours from '../application/work-rules-hours';
+import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
@@ -1535,6 +1537,28 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** The hours the company's work rules state, from a date (BC41, ADR 0054). */
+function workRulesDeps(c: Context): workRulesHours.WorkRulesHoursDeps {
+  return { workRules: new D1WorkRulesHoursStore(c.env.DB), clock: c.sites.clock };
+}
+
+const WORK_RULES_HOURS_HANDLERS = {
+  'workRulesHours.list': siteRead(
+    (c) => workRulesHours.listWorkRulesHours(workRulesDeps(c), c.actor),
+    (value) => value,
+  ),
+  'workRulesHours.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await workRulesHours.addWorkRulesHours(workRulesDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'workRulesHours.remove': siteRead(
+    (c) => workRulesHours.removeWorkRulesHours(workRulesDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The joint committee per staff group, from a date (BC29, ADR 0050). */
 function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
   return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
@@ -2476,6 +2500,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...WORK_RULES_HOURS_HANDLERS,
   ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };

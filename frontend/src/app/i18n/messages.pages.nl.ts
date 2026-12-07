@@ -430,6 +430,68 @@ export const pagesNl: PageMessages = {
   'arrangements.periodRunning': '{from} tot {until}',
   'arrangements.source':
     'Arbeidswet van 16 maart 1971, art. 19, 20 en 25bis, en koninklijk besluit nr. 213, art. 7, zoals het project ze las; niet nagekeken door een specialist.',
+  'workRules.back': 'Instellingen',
+  'workRules.title': 'Uren in het arbeidsreglement',
+  'workRules.linkHint':
+    'de dagen en uren die je arbeidsreglement vermeldt, nagekeken op de planning',
+  'workRules.intro':
+    'Typ één keer de uren die je arbeidsreglement vermeldt. Sinds 1 juni 2026 mag het arbeidsreglement in plaats van vaste uren een kader vermelden: de dagen van de week, een dagelijks tijdvenster, minimum- en maximumuren per dag, en normale en maximale uren per week (Arbeidsreglementenwet, art. 6, § 1, 1°). De planning toont dan een rustige opmerking bij een shift daarbuiten. Optioneel: zonder gegevens verschijnt geen opmerking.',
+  'workRules.fixedHint':
+    'Vermeldt je arbeidsreglement vaste uren, vink dan de dagen aan en vul begin en einde in als tijdvenster. Vaste uren die van dag tot dag verschillen kunnen nog niet ingevuld worden.',
+  'workRules.todayTitle': 'Vandaag van kracht',
+  'workRules.todayNone': 'Geen uren ingevuld. De planning toont geen opmerkingen.',
+  'workRules.todayCleared': 'Geen uren vermeld sinds {from}. De planning toont geen opmerkingen.',
+  'workRules.since': 'vanaf {from}',
+  'workRules.notStated': 'Geen uren vermeld',
+  'workRules.minDaily': 'minstens {hours} u per dag',
+  'workRules.maxDaily': 'hoogstens {hours} u per dag',
+  'workRules.normalWeekly': 'normaal {hours} u per week',
+  'workRules.maxWeekly': 'hoogstens {hours} u per week',
+  'workRules.listTitle': 'Uren vanaf een datum',
+  'workRules.none': 'Nog niets ingevuld.',
+  'workRules.remove': 'Verwijderen',
+  'workRules.removeOne': 'De uren vanaf {from} verwijderen',
+  'workRules.addTitle': 'De uren vanaf een datum invullen',
+  'workRules.from': 'Vanaf',
+  'workRules.days': 'Dagen van de week',
+  'workRules.windowStart': 'Vroegste begin',
+  'workRules.windowEnd': 'Laatste einde',
+  'workRules.minDailyLabel': 'Minimumuren per dag (optioneel)',
+  'workRules.maxDailyLabel': 'Maximumuren per dag (optioneel)',
+  'workRules.normalWeeklyLabel': 'Normale uren per week (optioneel)',
+  'workRules.normalWeeklyHint':
+    'Onder 40 gebruiken de arbeidstijdopmerkingen op Uren dit ook als normale week van het bedrijf.',
+  'workRules.maxWeeklyLabel': 'Maximumuren per week (optioneel)',
+  'workRules.reference': 'Waar het arbeidsreglement ligt (optioneel)',
+  'workRules.add': 'De uren bewaren',
+  'workRules.clear': 'Geen uren vermeld vanaf deze datum',
+  'workRules.clearHint':
+    'Stopt de opmerkingen vanaf de datum hierboven; eerdere uren blijven zoals ze waren.',
+  'workRules.added': 'De uren vanaf {from} zijn bewaard.',
+  'workRules.cleared': 'Vastgelegd dat vanaf {from} geen uren vermeld zijn.',
+  'workRules.removed': 'De uren vanaf {from} zijn verwijderd.',
+  'workRules.dateTaken':
+    'Er beginnen al uren op die datum. Verwijder ze eerst en vul dan de nieuwe in.',
+  'workRules.invalid':
+    'Kijk de dagen, het tijdvenster en de uren na: het venster eindigt na het begin, en een maximum ligt niet onder het minimum of de normale uren.',
+  'workRules.noDays': 'Vink minstens één dag aan.',
+  'workRules.source':
+    'Flie legt de geplande shifts naast wat je invulde. Het leest of beoordeelt je arbeidsreglement niet, stelt geen wijziging op of in en beslist over geen afwijking; niet nagekeken door een specialist.',
+  'planWorkRules.title': 'Uren in je arbeidsreglement',
+  'planWorkRules.allClear':
+    'De geplande shifts van deze week vallen binnen de uren van je arbeidsreglement.',
+  'planWorkRules.day': '{name}, {date} {time}: {weekday} valt buiten je arbeidsreglement',
+  'planWorkRules.early': '{name}, {date} {time}: begint vóór {limit}',
+  'planWorkRules.late': '{name}, {date} {time}: eindigt na {limit}',
+  'planWorkRules.dailyMax': '{name}, {date}: {hours} u gepland, boven {limit} u',
+  'planWorkRules.weeklyMax': '{name}, deze week: {hours} u gepland, boven {limit} u',
+  'planWorkRules.next':
+    'Buiten de uren van je arbeidsreglement: een rooster daarbuiten vraagt een wijziging van het arbeidsreglement (Arbeidsreglementenwet art. 11 en 12) of een afwijking.',
+  'planWorkRules.reminder':
+    'Een werkgever die op de plaats van de werken geen arbeidsreglement ter beschikking heeft, kan zich niet beroepen op de afwijkingen van de uren van de wet van 6 april 1960 (art. 5, derde lid). Een afdruk van de uren die Flie vastlegde vervangt het arbeidsreglement niet.',
+  'planWorkRules.planned':
+    'Geplande tijd loopt van begin tot einde, zonder pauzes. Enkel advies: de planning wordt gewoon gepubliceerd.',
+  'planWorkRules.settingsLink': 'Uren in het arbeidsreglement',
   'committees.back': 'Instellingen',
   'committees.title': 'Paritair comité',
   'committees.linkHint': 'het comité dat je sociaal secretariaat gebruikt, per personeelsgroep',

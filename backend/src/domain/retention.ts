@@ -215,6 +215,9 @@ export const AUDIT_RECORD_TYPES = [
   // Working-time arrangements (BC22, ADR 0044): their events go once the arrangement is removed
   // and the audit period has passed.
   'working-time-arrangement',
+  // The work rules' hours (BC41, ADR 0054): their events go once the value is removed and the
+  // audit period has passed.
+  'work-rules-hours',
   // A vehicle's papers (BC45, ADR 0049): their events go once the paper itself is deleted.
   'vehicle-paper',
   // Lending notes (BC26, ADR 0047 amendment): their events go once the note is deleted.

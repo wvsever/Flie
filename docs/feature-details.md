@@ -846,7 +846,7 @@ Record the company's contractor recognitions, and on a public project show the c
 
 **Working hours from the work rules in planning**
 
-**Status** — Planned: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Partly implemented: proposed on 5 December 2026 from a third reading of the texts in `legal-sources/` and accepted by the project owner on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). First slice built locally on 7 December 2026 with synthetic data ([ADR 0054](adr/0054-work-rules-hours-in-planning.md), accepted by the agent; [EV-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8](test-and-release-evidence-details.md#ev-20e5db37-fd53-4b7e-8c1e-9d35c3e09ae8)): the work rules' hours from a date under Settings and notes on the Plan page, advice only. Not built: fixed hours per day, a note below the daily minimum and the six-month suggestion. Nothing validated by a specialist.
 
 An administrator may type the work rules' hours once, as fixed hours or as the framework the work rules may state since 1 June 2026 (Act of 18 May 2026, art. 2). The plan then shows a quiet note on a shift outside those hours, and a one-time suggestion of the framework the last months' shifts fit. It reminds the office of the hours or framework the work rules state (Work Rules Act art. 6, § 1, 1°) and adds one optional form. Advice only: Flie judges no work rules, files nothing and refuses no shift.
 

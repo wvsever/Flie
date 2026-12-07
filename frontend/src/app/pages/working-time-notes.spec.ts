@@ -21,6 +21,7 @@ describe('WorkingTimeNotes (BC22)', () => {
     current: object[],
     before: object[] | 'not-found',
     arrangements: object[] = [],
+    workRules: object[] = [],
   ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -39,6 +40,7 @@ describe('WorkingTimeNotes (BC22)', () => {
       previous.flush({ error: 'not-found' }, { status: 404, statusText: 'Not Found' });
     else previous.flush({ entries: before, voided: [] });
     http.expectOne('/api/v1/working-time/arrangements').flush({ arrangements });
+    http.expectOne('/api/v1/working-time/work-rules').flush({ workRules });
     await settle(fixture);
     await settle(fixture);
     return fixture.nativeElement as HTMLElement;
@@ -108,6 +110,41 @@ describe('WorkingTimeNotes (BC22)', () => {
     expect(root.textContent).toContain(
       "the worker's voluntary written agreement, signed by worker",
     );
+  });
+
+  it('takes the normal weekly hours of the work rules as the company week (BC41)', async () => {
+    // Monday to Thursday 07:00–16:30 with a 30-minute break: 36 hours, above a 34-hour week.
+    const days = ['04', '05', '06', '07'].flatMap((day) => [
+      entry('start', `2027-01-${day}T06:00:00Z`),
+      entry('break', `2027-01-${day}T11:00:00Z`),
+      entry('resume', `2027-01-${day}T11:30:00Z`),
+      entry('stop', `2027-01-${day}T15:30:00Z`),
+    ]);
+    const root = await render(
+      days,
+      [],
+      [],
+      [
+        {
+          id: crypto.randomUUID(),
+          startsOn: '2026-06-01',
+          hours: {
+            days: [1, 2, 3, 4, 5],
+            windowStart: '06:00',
+            windowEnd: '19:00',
+            minDailyMinutes: null,
+            maxDailyMinutes: null,
+            normalWeeklyMinutes: 34 * 60,
+            maxWeeklyMinutes: null,
+          },
+          reference: null,
+        },
+      ],
+    );
+    const kinds = [...root.querySelectorAll('[data-note]')].map((li) =>
+      li.getAttribute('data-note'),
+    );
+    expect(kinds).toContain('company-week');
   });
 
   it('says there is nothing to note for an ordinary week', async () => {

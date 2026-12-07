@@ -22,6 +22,7 @@ import { PlanZones } from './plan-zones';
 import { ReadyCheckSection } from './ready-check';
 import { SitePermitGaps } from './site-permit-gaps';
 import { PlanVehiclePapers } from './plan-vehicle-papers';
+import { PlanWorkRules } from './plan-work-rules';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 
 interface PlanShift {
@@ -68,6 +69,7 @@ interface Plan {
     PlanLending,
     PlanSafety,
     PlanVehiclePapers,
+    PlanWorkRules,
     PlanZones,
     ReadyCheckSection,
     RouterLink,
@@ -409,6 +411,7 @@ interface Plan {
           </section>
 
           <flie-ready-check />
+          <flie-plan-work-rules [shifts]="plan()?.shifts ?? []" [week]="week()" />
           <flie-site-permit-gaps [shifts]="plan()?.shifts ?? []" />
           <flie-absence-review [workers]="workers()" (changed)="reload()" />
           <flie-plan-safety [shifts]="plan()?.shifts ?? []" />

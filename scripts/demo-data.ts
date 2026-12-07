@@ -1430,6 +1430,31 @@ async function jointCommittee(): Promise<void> {
   });
 }
 
+/** Next week's Saturday, planned outside the hours the work rules state (BC41). */
+const workRulesSaturday = addDays(thisMonday, 12);
+
+/**
+ * The work rules state a framework from 1 June 2026 (BC41, ADR 0054): Monday to Friday,
+ * 06:00–19:00, 4 to 9 hours a day, 40 normal and 45 at most a week. The plan then notes next
+ * Saturday's shift; normal weekly hours of 40 leave the working-time notes as they were.
+ */
+async function workRulesHours(): Promise<void> {
+  await api('admin', 'POST', '/working-time/work-rules', {
+    id: randomUUID(),
+    startsOn: '2026-06-01',
+    hours: {
+      days: [1, 2, 3, 4, 5],
+      windowStart: '06:00',
+      windowEnd: '19:00',
+      minDailyMinutes: 4 * 60,
+      maxDailyMinutes: 9 * 60,
+      normalWeeklyMinutes: 40 * 60,
+      maxWeeklyMinutes: 45 * 60,
+    },
+    reference: text.workRulesKept,
+  });
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1482,6 +1507,18 @@ async function plan(): Promise<number> {
     });
     shifts += 1;
   }
+  // Next Saturday the Gent worker is planned for a delivery, a day the work rules leave out
+  // (BC41): the plan notes it and still publishes.
+  await api('admin', 'POST', '/plan/shifts', {
+    id: randomUUID(),
+    workerId: workerOf(SATURDAY_WORK.key),
+    worksiteId: siteIds.ghent,
+    date: workRulesSaturday,
+    startsAt: '07:00',
+    endsAt: '15:00',
+    note: '',
+  });
+  shifts += 1;
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
   // A change after publishing: next Thursday one worker starts later, for a delivery.
   if (helpShift !== null && helpDay !== null) {
@@ -3223,6 +3260,7 @@ async function main(): Promise<void> {
     await catchUpRest();
     await workingTimeArrangements();
     await jointCommittee();
+    await workRulesHours();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const papers = await vehiclePapers();
@@ -3402,7 +3440,26 @@ async function main(): Promise<void> {
       committees.committees.some((c) => c.staffGroup === 'manual' && c.committee === '124') &&
       !committees.committees.some((c) => c.staffGroup === 'other');
 
+    // The work rules' hours: a framework in force and next Saturday planned outside it (BC41).
+    const workRules = await api<{ workRules: { hours: { days: number[] } | null }[] }>(
+      'admin',
+      'GET',
+      '/working-time/work-rules',
+    );
+    const saturdayPlan = await api<{ shifts: { workerId: string; date: string }[] }>(
+      'admin',
+      'GET',
+      `/plan?from=${workRulesSaturday}&to=${workRulesSaturday}`,
+    );
+    const workRulesNote =
+      workRules.workRules.some((w) => w.hours !== null && !w.hours.days.includes(6)) &&
+      saturdayPlan.shifts.some((s) => s.workerId === workerOf(SATURDAY_WORK.key));
+
     const checks: [string, boolean][] = [
+      [
+        'work rules hours: Monday to Friday recorded, next Saturday planned outside them',
+        workRulesNote,
+      ],
       [
         'joint committee: 124 for manual workers this year, nothing recorded for other staff',
         committeeRecorded,

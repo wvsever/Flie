@@ -116,6 +116,9 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  | 'workRulesHours.list'
+  | 'workRulesHours.add'
+  | 'workRulesHours.remove'
   // The joint committee per staff group, from a date (BC29, ADR 0050).
   | 'jointCommittees.list'
   | 'jointCommittees.add'
@@ -538,6 +541,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  // The hours the company's work rules state (BC41, ADR 0054).
+  {
+    path: '/working-time/work-rules',
+    methods: { GET: 'workRulesHours.list', POST: 'workRulesHours.add' },
+  },
+  { path: '/working-time/work-rules/:id', methods: { DELETE: 'workRulesHours.remove' } },
   {
     path: '/joint-committees',
     methods: { GET: 'jointCommittees.list', POST: 'jointCommittees.add' },

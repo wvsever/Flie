@@ -36,6 +36,11 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () =>
       import('./working-time-arrangements').then((m) => m.WorkingTimeArrangements),
   },
+  // The hours the work rules state (BC41, ADR 0054), linked from Settings and from the Plan notes.
+  {
+    path: 'settings/work-rules',
+    loadComponent: () => import('./work-rules-hours').then((m) => m.WorkRulesHoursPage),
+  },
   // The joint committee per staff group, from a date (BC29, ADR 0050), linked from Settings.
   {
     path: 'settings/joint-committee',

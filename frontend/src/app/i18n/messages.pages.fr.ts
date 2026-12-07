@@ -437,6 +437,70 @@ export const pagesFr: PageMessages = {
   'arrangements.periodRunning': 'Du {from} au {until}',
   'arrangements.source':
     'Loi sur le travail du 16 mars 1971, art. 19, 20 et 25bis, et arrêté royal n° 213, art. 7, tels que le projet les a lus ; non vérifié par un spécialiste.',
+  'workRules.back': 'Paramètres',
+  'workRules.title': 'Horaires du règlement de travail',
+  'workRules.linkHint':
+    'les jours et heures que votre règlement de travail mentionne, comparés au planning',
+  'workRules.intro':
+    'Saisissez une fois les horaires que mentionne votre règlement de travail. Depuis le 1er juin 2026, le règlement de travail peut mentionner un cadre au lieu d’horaires fixes : les jours de la semaine, une plage journalière, les durées journalières minimale et maximale, et les durées hebdomadaires normale et maximale (loi sur les règlements de travail, art. 6, § 1er, 1°). Le planning affiche alors une remarque discrète sur un service en dehors. Facultatif : sans données, aucune remarque n’apparaît.',
+  'workRules.fixedHint':
+    'Si votre règlement de travail mentionne des horaires fixes, cochez leurs jours et saisissez leur début et leur fin comme plage. Des horaires fixes qui changent d’un jour à l’autre ne peuvent pas encore être saisis.',
+  'workRules.todayTitle': 'En vigueur aujourd’hui',
+  'workRules.todayNone': 'Aucun horaire saisi. Le planning n’affiche aucune remarque.',
+  'workRules.todayCleared':
+    'Aucun horaire mentionné depuis le {from}. Le planning n’affiche aucune remarque.',
+  'workRules.since': 'à partir du {from}',
+  'workRules.notStated': 'Aucun horaire mentionné',
+  'workRules.minDaily': 'au moins {hours} h par jour',
+  'workRules.maxDaily': 'au plus {hours} h par jour',
+  'workRules.normalWeekly': 'normalement {hours} h par semaine',
+  'workRules.maxWeekly': 'au plus {hours} h par semaine',
+  'workRules.listTitle': 'Horaires à partir d’une date',
+  'workRules.none': 'Rien n’est encore saisi.',
+  'workRules.remove': 'Supprimer',
+  'workRules.removeOne': 'Supprimer les horaires à partir du {from}',
+  'workRules.addTitle': 'Saisir les horaires à partir d’une date',
+  'workRules.from': 'À partir du',
+  'workRules.days': 'Jours de la semaine',
+  'workRules.windowStart': 'Début au plus tôt',
+  'workRules.windowEnd': 'Fin au plus tard',
+  'workRules.minDailyLabel': 'Heures minimales par jour (facultatif)',
+  'workRules.maxDailyLabel': 'Heures maximales par jour (facultatif)',
+  'workRules.normalWeeklyLabel': 'Heures normales par semaine (facultatif)',
+  'workRules.normalWeeklyHint':
+    'En dessous de 40, les remarques sur le temps de travail dans Heures l’utilisent aussi comme semaine normale de l’entreprise.',
+  'workRules.maxWeeklyLabel': 'Heures maximales par semaine (facultatif)',
+  'workRules.reference': 'Où le règlement de travail est conservé (facultatif)',
+  'workRules.add': 'Enregistrer les horaires',
+  'workRules.clear': 'Aucun horaire mentionné à partir de cette date',
+  'workRules.clearHint':
+    'Arrête les remarques à partir de la date ci-dessus ; les horaires antérieurs restent tels quels.',
+  'workRules.added': 'Horaires à partir du {from} enregistrés.',
+  'workRules.cleared': 'Enregistré qu’aucun horaire n’est mentionné à partir du {from}.',
+  'workRules.removed': 'Horaires à partir du {from} supprimés.',
+  'workRules.dateTaken':
+    'Des horaires commencent déjà à cette date. Supprimez-les d’abord, puis saisissez les nouveaux.',
+  'workRules.invalid':
+    'Vérifiez les jours, la plage et les heures : la plage finit après son début, et un maximum n’est pas inférieur au minimum ou aux heures normales.',
+  'workRules.noDays': 'Cochez au moins un jour.',
+  'workRules.source':
+    'Flie compare les services planifiés à ce que vous avez saisi. Il ne lit ni ne juge votre règlement de travail, ne rédige ni ne dépose aucune modification et ne décide d’aucune dérogation ; non vérifié par un spécialiste.',
+  'planWorkRules.title': 'Horaires de votre règlement de travail',
+  'planWorkRules.allClear':
+    'Les services planifiés cette semaine sont dans les horaires de votre règlement de travail.',
+  'planWorkRules.day':
+    '{name}, {date} {time} : le {weekday} est en dehors de votre règlement de travail',
+  'planWorkRules.early': '{name}, {date} {time} : commence avant {limit}',
+  'planWorkRules.late': '{name}, {date} {time} : finit après {limit}',
+  'planWorkRules.dailyMax': '{name}, {date} : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.weeklyMax': '{name}, cette semaine : {hours} h planifiées, au-delà de {limit} h',
+  'planWorkRules.next':
+    'En dehors des horaires de votre règlement de travail : un horaire en dehors demande une modification du règlement de travail (loi sur les règlements de travail, art. 11 et 12) ou une dérogation.',
+  'planWorkRules.reminder':
+    'Un employeur qui n’a pas de règlement de travail disponible sur le lieu des travaux ne peut pas invoquer les dérogations aux horaires de la loi du 6 avril 1960 (art. 5, alinéa 3). Une impression des horaires enregistrés par Flie ne remplace pas le règlement de travail.',
+  'planWorkRules.planned':
+    'Le temps planifié va du début à la fin, sans pauses. Simple conseil : le planning se publie quand même.',
+  'planWorkRules.settingsLink': 'Horaires du règlement de travail',
   'committees.back': 'Paramètres',
   'committees.title': 'Commission paritaire',
   'committees.linkHint':
