@@ -15,7 +15,7 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 | `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 25 | 20 | 20 |
 | `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 25 | 20 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 20 | 20 | 20 |
-| `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 1 | 1 | 20 |
+| `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 17 | 17 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
 | `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 2 | 2 | 20 |
 | `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 1 | 1 | 20 |
@@ -133,7 +133,7 @@ PR #58 merged after applicable CI passed. This follow-up adds 23 unreviewed rese
 
 ## CLP historical amendments and Annex I — stage 5
 
-PR #68 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 103; distinct assigned passages cited: 92 of 185. The fifth package now has passage-level coverage. Historical amending provisions are recorded as references, not current standalone obligations; consult current REACH and CLP before approval. All packages remain partial. New records await CI.
+PR #68 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 103; distinct assigned passages cited: 92 of 185. The fifth package now has passage-level coverage. Historical amending provisions are recorded as references, not current standalone obligations; consult current REACH and CLP before approval. All packages remain partial. New records passed legal-only CI in PR #77 before merge.
 
 - [CLP Article 54 bis(2): review of child-resistant closures and tactile warnings](lk-a25f1701-2c90-48a5-b773-9ca730bb2c00.json) — `p-8330f25225d6739af46d0eea`
 - [CLP Article 55: historical replacement of Directive 67/548/EEC classification references](lk-a25f1702-2c90-48a5-b773-9ca730bb2c01.json) — `p-5457510f14e543213f60909c`
@@ -153,3 +153,24 @@ PR #68 merged after applicable CI passed. This follow-up adds 18 unreviewed rese
 - [CLP Annex I 1.4.1: workplace safety conditions for alternative chemical names](lk-a25f1710-2c90-48a5-b773-9ca730bb2c0f.json) — `p-6ae08652bf14fa74f23b7ef7`
 - [CLP Annex I 1.5.2.1.1: limited small-package label derogation](lk-a25f1711-2c90-48a5-b773-9ca730bb2c10.json) — `p-3511dbd00ad5bf8f8be37f67`
 - [CLP Annex I 1.5.2.1.2: precautionary statement derogation for small packages](lk-a25f1712-2c90-48a5-b773-9ca730bb2c11.json) — `p-c859798c1e2c414a4bada513`
+
+## CLP Annex I physical hazard communication — stage 6
+
+PR #77 merged after applicable CI passed. This follow-up adds 16 unreviewed research records. Total proposed records: 119; distinct assigned passages cited: 108 of 185. Sixth package: 17 of 20 cited. The three remaining passages in this package are fragmented classification-flowchart text: `p-85ec190a4ed9eb6bfb672011`, `p-325b2021f8614df776c9d2d8`, `p-f21a9d19179ea3f962bc47a2`. They are not represented as standalone propositions; consult the original diagrams and a qualified chemical classification specialist. No experimental procedures or executable chemical classification rules are derived. All packages remain partial. New records await CI.
+
+- [CLP Annex I 1.6: digital-only supplementary information](lk-b36e2801-4b91-4a63-a6b2-7ca830bc2d00.json) — `p-a2526581a2cfc5e15500786a`
+- [CLP Annex I 2.1.2: specialist explosive hazard classification](lk-b36e2802-4b91-4a63-a6b2-7ca830bc2d01.json) — `p-af061e7486246415e5db77f0`
+- [CLP Annex I 2.1.3: residual explosive hazard communication](lk-b36e2803-4b91-4a63-a6b2-7ca830bc2d02.json) — `p-8bc4cbeed7cc705d50e9d44d`
+- [CLP Annex I 2.2.2: flammable gas classification categories](lk-b36e2804-4b91-4a63-a6b2-7ca830bc2d03.json) — `p-1a032ab79d82a6c1291dbfad`
+- [CLP Annex I 2.2.2 Note 1: aerosol classification distinction](lk-b36e2805-4b91-4a63-a6b2-7ca830bc2d04.json) — `p-de78adbbe8eade8c11b8dcde`
+- [CLP Annex I 2.2.3: pyrophoric and unstable gas hazard communication](lk-b36e2806-4b91-4a63-a6b2-7ca830bc2d05.json) — `p-b9f32303ba317c6b5d178d25`
+- [CLP Annex I 2.3.1: aerosol container definition](lk-b36e2807-4b91-4a63-a6b2-7ca830bc2d06.json) — `p-cc4160d7eda824e8e866f0e6`
+- [CLP Annex I 2.3.2 Note 2: separate aerosol hazard class](lk-b36e2808-4b91-4a63-a6b2-7ca830bc2d07.json) — `p-312eef302c7457957e00a00d`
+- [CLP Annex I 2.3.3: aerosol hazard label table](lk-b36e2809-4b91-4a63-a6b2-7ca830bc2d08.json) — `p-9450bee8bf190384c3f5d481`
+- [CLP Annex I 2.5.3: gas pressure pictogram precedence](lk-b36e280a-4b91-4a63-a6b2-7ca830bc2d09.json) — `p-ebdce219fbc1a91526b9598b`
+- [CLP Annex I 2.6.4.1: flammable liquid classification data](lk-b36e280b-4b91-4a63-a6b2-7ca830bc2d0a.json) — `p-129f4bb15bc0e6fb0abfdb24`
+- [CLP Annex I 2.7.1.1: flammable solid definition](lk-b36e280c-4b91-4a63-a6b2-7ca830bc2d0b.json) — `p-7ccb5f2ed6c288a8b4239b1a`
+- [CLP Annex I 2.8.2.3: self-reactive hazard types](lk-b36e280d-4b91-4a63-a6b2-7ca830bc2d0c.json) — `p-fcea58a5d5161bddbcda9896`
+- [CLP Annex I 2.8.3: self-reactive hazard communication](lk-b36e280e-4b91-4a63-a6b2-7ca830bc2d0d.json) — `p-fc8669b6ef85d0eb21d5dd64`
+- [CLP Annex I 2.11.1.2: self-heating process](lk-b36e280f-4b91-4a63-a6b2-7ca830bc2d0e.json) — `p-5e823a935fd3f5fe7d933645`
+- [CLP Annex I 2.11.3: self-heating hazard communication](lk-b36e2810-4b91-4a63-a6b2-7ca830bc2d0f.json) — `p-e572a08f56d58ff7b4922165`
