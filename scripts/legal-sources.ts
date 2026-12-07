@@ -4710,6 +4710,17 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'ffb74485f40bbf3674a0f1d53cced9df5da3ebf7b93e9c917f47cb10b18dd675',
   },
+  {
+    id: 'embuild-antwerpen-rsvz-withholding-2026-10-30',
+    title:
+      'Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)',
+    url: 'https://embuildantwerpen.be/uitbreiding-van-de-inhoudingsplicht-voor-sociale-schulden-naar-zelfstandige-aannemers-en-onderaannemers-vanaf-30-oktober-2026/',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: '1f355055bb659095818c307b55b2a37460abff5a70f4492a26b495d20e018237',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'rsvz-withholding-start-2026-10-30',
