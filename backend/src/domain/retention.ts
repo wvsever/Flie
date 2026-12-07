@@ -231,6 +231,10 @@ export const AUDIT_RECORD_TYPES = [
   'quotation-tax-code',
   'quotation',
   'quotation-revision',
+  // Invoices (B3, ADR 0059): an issued invoice is never deleted by Flie, so its events stay; a
+  // discarded draft's and a removed line's events go after the audit period.
+  'invoice',
+  'invoice-line',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

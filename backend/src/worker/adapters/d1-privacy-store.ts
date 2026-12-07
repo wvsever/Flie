@@ -321,6 +321,18 @@ const SECTIONS: readonly {
           WHERE l.worker_id = ?1 ORDER BY l.week_start, l.created_at`,
   },
   {
+    // Invoices to customers (B3, ADR 0059): the approved minutes of this person's weeks that an
+    // invoice line bills, the invoice's number and state, and whether a credit note released it.
+    name: 'invoicedTime',
+    by: 'worker',
+    sql: `SELECT l.id, substr(l.source_key, length(l.source_id) + 2) AS weekStart,
+            l.source_quantity AS minutes, i.kind, i.state, i.number, i.issued_on AS issuedOn,
+            l.released_by_line_id IS NOT NULL AS released
+          FROM invoice_lines l JOIN invoices i ON i.id = l.invoice_id
+          WHERE l.source_kind = 'approved-week' AND l.source_id = ?1
+          ORDER BY weekStart, l.created_at`,
+  },
+  {
     // The dossier (BC4, ADR 0031): the documents recorded for this person, withdrawn ones too.
     name: 'dossierDocuments',
     by: 'worker',

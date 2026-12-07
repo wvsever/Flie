@@ -143,6 +143,8 @@ import {
   type AgencyInvoiceDeps,
 } from '../application/agency-invoices';
 import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
+import * as invoices from '../application/invoices';
+import { D1InvoiceStore } from './adapters/d1-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
@@ -261,6 +263,7 @@ interface Context {
     ChainDeps &
     DossierDeps &
     AgencyInvoiceDeps &
+    invoices.InvoiceDeps &
     safety.SafetyDeps &
     SignatureDeps &
     PlanningDeps &
@@ -678,6 +681,43 @@ const SITE_HANDLERS = {
     }),
   'agencyInvoiceLine.update': siteMutation((c, b) => changeInvoiceLine(c.sites, c.actor, id(c), b)),
   'agencyInvoiceLine.decide': siteMutation((c, b) => decideInvoiceLine(c.sites, c.actor, id(c), b)),
+  'invoices.list': siteRead(
+    (c) => invoices.listInvoices(c.sites, c.actor),
+    (value) => value,
+  ),
+  'invoices.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.createInvoice(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoice.get': siteRead(
+    (c) => invoices.readInvoice(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoice.update': siteMutation((c, b) => invoices.updateInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.discard': siteMutation((c, b) => invoices.discardInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.issue': siteMutation((c, b) => invoices.issueInvoice(c.sites, c.actor, id(c), b)),
+  'invoice.lines.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.addInvoiceLine(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoice.line.remove': siteMutation((c, b) =>
+    invoices.removeInvoiceLine(c.sites, c.actor, id(c), c.params['lineId'] ?? '', b),
+  ),
+  'project.billable': siteRead(
+    (c) => invoices.readBillable(c.sites, c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoiceTaxCodes.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await invoices.addTaxCode(c.sites, c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'invoiceTaxCode.update': siteMutation((c, b) =>
+    invoices.updateTaxCode(c.sites, c.actor, id(c), b),
+  ),
+  'invoiceSettings.save': siteMutation((c, b) => invoices.saveInvoiceSettings(c.sites, c.actor, b)),
   'safety.get': siteRead(
     (c) => safety.readSafety(c.sites, c.actor),
     (value) => value,
@@ -2748,6 +2788,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     chain: new D1ChainStore(env.DB),
     dossier: new D1DossierStore(env.DB),
     agencyInvoices: new D1AgencyInvoiceStore(env.DB),
+    invoices: new D1InvoiceStore(env.DB),
     safety: new D1SafetyStore(env.DB),
     signatures: new D1SignatureStore(env.DB),
     mail: mailSender(env),

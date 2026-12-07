@@ -27,3 +27,4 @@
 | [EV-9dc75697-383f-44ae-a119-06dc4d8de17a](test-and-release-evidence-details.md#ev-9dc75697-383f-44ae-a119-06dc4d8de17a) | Permit reminders by e-mail |
 | [EV-13ca5cdf-784f-4a5d-a1b7-e550a78319cd](test-and-release-evidence-details.md#ev-13ca5cdf-784f-4a5d-a1b7-e550a78319cd) | Welcome record and workstation sheet (BC44, first slice) |
 | [EV-cef7a05c-3210-4126-918e-3e32140919b2](test-and-release-evidence-details.md#ev-cef7a05c-3210-4126-918e-3e32140919b2) | Itemised quotations (B1, first slice) |
+| [EV-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9](test-and-release-evidence-details.md#ev-0530e7e4-63bd-4c17-9c7d-f011b82ed9d9) | Invoices: progress claims, credit notes and gap-free numbers (B3, first slice) |

@@ -1,0 +1,174 @@
+import { expect, test } from './fixtures';
+import { expectNoAxeViolations, signInAs } from './support';
+
+// B3, ADR 0059: two progress claims and a correcting credit note, each approved hour billed once
+// and each number given once. Synthetic data only; nothing is sent anywhere.
+const HARBOUR_PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
+
+test('an administrator bills two progress claims and corrects one with a credit note', async ({
+  page,
+}) => {
+  await signInAs(page, /Alex Admin/);
+  const tag = `${test.info().project.name} ${String(Date.now())}`;
+  const workerName = `Jo ${tag} (demo)`;
+  // A contract value on the project, a worker with eight approved hours there last week.
+  await page.evaluate(
+    async ([project, site, worker]) => {
+      const send = async (method: string, path: string, body: unknown): Promise<unknown> => {
+        const response = await fetch(`/api/v1${path}`, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!response.ok) throw new Error(`${path}: ${String(response.status)}`);
+        return response.json();
+      };
+      const { projects } = (await (await fetch('/api/v1/projects')).json()) as {
+        projects: { id: string; version: number }[];
+      };
+      const version = projects.find((p) => p.id === project)?.version;
+      await send('PATCH', `/projects/${project}`, { version, contractValueExclVatEur: 120000 });
+      const { id: employerId } = (await send('POST', '/employers', {
+        displayName: `Own crew ${worker}`,
+      })) as { id: string };
+      const { id: workerId } = (await send('POST', '/workers', {
+        displayName: worker,
+        employerId,
+        startsOn: '2026-01-05',
+      })) as { id: string };
+      const now = new Date();
+      now.setUTCDate(now.getUTCDate() - 7 - ((now.getUTCDay() + 6) % 7));
+      const week = now.toISOString().slice(0, 10);
+      const tuesday = new Date(Date.parse(week) + 86_400_000).toISOString().slice(0, 10);
+      for (const [type, time] of [
+        ['start', '07:00'],
+        ['stop', '15:00'],
+      ] as const)
+        await send('POST', '/timesheets/corrections', {
+          id: crypto.randomUUID(),
+          workerId,
+          kind: 'add',
+          type,
+          occurredAt: `${tuesday}T${time}:00.000Z`,
+          worksiteId: type === 'start' ? site : null,
+          reason: 'Paper week sheet (demo)',
+        });
+      const { timesheets } = (await (await fetch(`/api/v1/timesheets?week=${week}`)).json()) as {
+        timesheets: { workerId: string; revision: string }[];
+      };
+      const revision = timesheets.find((row) => row.workerId === workerId)?.revision;
+      await send('POST', '/timesheets/approve', { workerId, week, revision });
+    },
+    [HARBOUR_PROJECT, HARBOUR_SITE, workerName] as const,
+  );
+
+  // The page is in the administrator's menu.
+  await page.goto('/invoices');
+  await expect(page.getByRole('heading', { level: 1, name: 'Invoices' })).toBeVisible();
+  await expect(page.getByText('Add your seller details and at least one tax code')).toBeVisible();
+  await page.getByLabel('Company name').fill('Flie Demo Builders');
+  await page.getByLabel('Your VAT number').fill('BE0000000000 (demo)');
+  await page.getByRole('button', { name: 'Save your details' }).click();
+  await expect(page.getByLabel('Company name')).toHaveValue('Flie Demo Builders');
+  await page.getByLabel('Label').fill('21% (demo)');
+  await page.getByLabel('Rate in %').fill('21');
+  await page.getByRole('button', { name: 'Add tax code' }).click();
+  await expect(page.getByText('21% (demo) ·')).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  /** Starts a draft for Harbour Lane and opens it. */
+  const startDraft = async (): Promise<void> => {
+    await page.goto('/invoices');
+    await page.getByLabel('Project').selectOption({ label: 'Harbour Lane renovation (demo)' });
+    await page.getByLabel('Customer', { exact: true }).fill('Example Client NV (demo)');
+    await page.getByLabel('Address').first().fill('2 Client Road\n9999 Exampletown');
+    await page.getByLabel('Payment term in days').fill('30');
+    await page.getByRole('button', { name: 'Start the draft' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Invoice (draft, no number yet)' }),
+    ).toBeVisible();
+  };
+  const addProgress = async (share: string): Promise<void> => {
+    await page.getByLabel('What to bill').selectOption('progress');
+    await page.getByLabel('Share of the contract value').fill(share);
+    await page.getByRole('button', { name: 'Add line' }).click();
+  };
+  const issue = async (): Promise<string> => {
+    page.once('dialog', (dialog) => void dialog.accept());
+    await page.getByRole('button', { name: 'Issue with the next number' }).click();
+    await expect(page.getByRole('status')).toContainText('Flie has not sent it to anyone');
+    return (await page.getByRole('heading', { level: 1 }).textContent()) ?? '';
+  };
+
+  // Claim 1: 30% and five of the eight approved hours.
+  await startDraft();
+  await addProgress('30%');
+  await expect(page.getByText('Progress claim: 30% · €36,000.00')).toBeVisible();
+  await page.getByLabel('What to bill').selectOption('labour');
+  const weekOption = page.getByLabel('Worker and week').locator('option', { hasText: workerName });
+  await page
+    .getByLabel('Worker and week')
+    .selectOption((await weekOption.getAttribute('value')) ?? '');
+  await page.getByLabel('Hours to bill').fill('5');
+  await page.getByLabel('Hourly rate in euro').fill('45');
+  await page.getByRole('button', { name: 'Add line' }).click();
+  await expect(page.getByText(/· €225\.00$/)).toBeVisible();
+  const sheet = page.locator('.invoice-doc');
+  await expect(sheet).toContainText('Total including tax€43,832.25');
+  await expectNoAxeViolations(page);
+  const first = await issue();
+  expect(first).toMatch(/^Invoice \d{4}-0001$/);
+
+  // Claim 2: 25%; only three hours are left to bill.
+  await startDraft();
+  await addProgress('25%');
+  await expect(sheet).toContainText('Claimed on earlier invoices€36,000.00');
+  await page.getByLabel('What to bill').selectOption('labour');
+  const week = page.getByLabel('Worker and week');
+  await expect(week.locator('option', { hasText: workerName })).toContainText('3:00 not billed');
+  await page.getByLabel('Hours to bill').fill('4');
+  await page.getByLabel('Hourly rate in euro').fill('45');
+  await page.getByRole('button', { name: 'Add line' }).click();
+  await expect(page.getByRole('alert')).toContainText('more than is left to bill');
+  await page.getByLabel('Hours to bill').fill('3');
+  await page.getByLabel('Hourly rate in euro').fill('45');
+  await page.getByRole('button', { name: 'Add line' }).click();
+  await expect(page.getByText(/· €135\.00$/)).toBeVisible();
+  const second = await issue();
+  expect(second).toMatch(/^Invoice \d{4}-0002$/);
+
+  // A correcting credit note for the three hours, which frees them again.
+  await page.getByRole('button', { name: 'Correct with a credit note' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Credit note (draft, no number yet)' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: /^Credit Labour, week of/ }).click();
+  await expect(page.getByText(/· -€135\.00$/).first()).toBeVisible();
+  const credit = await issue();
+  expect(credit).toMatch(/^Credit note C\d{4}-0001$/);
+  await expect(sheet).toContainText(/Corrects invoice \d{4}-0002\./);
+  await expectNoAxeViolations(page);
+
+  // Back on the list: three numbers, no gap; the corrected hours are billable again.
+  await page.getByRole('link', { name: 'All invoices' }).click();
+  await expect(page.getByRole('link', { name: /^Invoice \d{4}-0001$/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Invoice \d{4}-0002$/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Credit note C\d{4}-0001$/ })).toBeVisible();
+  await startDraft();
+  await page.getByLabel('What to bill').selectOption('labour');
+  await expect(
+    page.getByLabel('Worker and week').locator('option', { hasText: workerName }),
+  ).toContainText('3:00 not billed');
+});
+
+test('workers and supervisors have no invoices page or menu entry', async ({ page }) => {
+  for (const who of [/Robin Worker/, /Sam Supervisor/]) {
+    await signInAs(page, who);
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.getByRole('link', { name: 'Invoices' })).toHaveCount(0);
+    const status = await page.evaluate(async () => (await fetch('/api/v1/invoices')).status);
+    expect(status).toBe(404);
+    await page.context().clearCookies();
+  }
+});

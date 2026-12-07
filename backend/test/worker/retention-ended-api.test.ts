@@ -413,6 +413,26 @@ describe('retention of ended and archived records', () => {
     expect(await exists('projects', old.project)).toBe(true);
   });
 
+  it('keeps an archived project that an invoice names', async () => {
+    // B3, ADR 0059: Flie deletes no invoice, so the project an invoice was drafted for stays.
+    await setEndedYears(admin, 1);
+    const old = await former(addDays(cutoff(), -10));
+    await env.DB.prepare(
+      "INSERT INTO invoices (id, kind, project_id, bill_to_name, state, created_by, created_at, updated_at) VALUES (?, 'invoice', ?, 'Example Client (demo)', 'draft', ?, ?, ?)",
+    )
+      .bind(
+        crypto.randomUUID(),
+        old.project,
+        DEMO.admin,
+        on(addDays(cutoff(), -40)),
+        on(addDays(cutoff(), -40)),
+      )
+      .run();
+    await runMaintenance();
+    expect(await exists('worksites', old.site)).toBe(false);
+    expect(await exists('projects', old.project)).toBe(true);
+  });
+
   it('is safe to repeat: a second run finds nothing more', async () => {
     await setEndedYears(admin, 1);
     await former(addDays(cutoff(), -5));

@@ -34,6 +34,7 @@ import {
   SNAG_LINK_LABEL,
   SNAGS,
   FIRST_NAMES,
+  INVOICE_TEXT,
   SITES,
   SURNAMES,
   TEXT,
@@ -2540,6 +2541,138 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
 }
 
 /**
+ * Invoices to the house's homeowner (B3, ADR 0059): the company's seller details and two tax
+ * codes of its own, two progress claims on the contract value with approved hours and a skip,
+ * the second claim corrected by a credit note, and a third claim left as a draft. Numbers are
+ * given once and in order; nothing is sent anywhere. Returns the numbers given.
+ */
+async function invoices(): Promise<{ readonly issued: string[]; readonly drafts: number }> {
+  const wording = INVOICE_TEXT[language];
+  await api('admin', 'PUT', '/invoice-settings', {
+    version: null,
+    sellerName: text.company,
+    sellerAddress: wording.sellerAddress,
+    sellerVatNumber: wording.vatNumber,
+    sellerBankAccount: wording.bankAccount,
+  });
+  const taxCode = async (label: string, rate: number, note: string | null): Promise<string> =>
+    (
+      await api<{ taxCode: { id: string } }>('admin', 'POST', '/invoice-tax-codes', {
+        id: randomUUID(),
+        label,
+        rateBasisPoints: rate,
+        invoiceNote: note,
+      })
+    ).taxCode.id;
+  const standard = await taxCode(wording.standardRate, 2100, null);
+  const reduced = await taxCode(wording.reducedRate, 600, wording.reducedNote);
+
+  const project = projectIds.house;
+  const draft = async (): Promise<{ id: string; version: number }> => {
+    const { invoice } = await api<{ invoice: { id: string; version: number } }>(
+      'admin',
+      'POST',
+      '/invoices',
+      {
+        id: randomUUID(),
+        projectId: project,
+        billToName: text.customer,
+        billToAddress: wording.customerAddress,
+        paymentTermDays: 30,
+      },
+    );
+    return invoice;
+  };
+  const line = async (
+    invoice: { id: string; version: number },
+    body: Record<string, unknown>,
+  ): Promise<string> => {
+    const added = await api<{ line: { id: string }; invoice: { version: number } }>(
+      'admin',
+      'POST',
+      `/invoices/${invoice.id}/lines`,
+      { id: randomUUID(), version: invoice.version, ...body },
+    );
+    invoice.version = added.invoice.version;
+    return added.line.id;
+  };
+  const issue = async (invoice: { id: string; version: number }): Promise<string> => {
+    const { invoice: issued } = await api<{ invoice: { number: string } }>(
+      'admin',
+      'POST',
+      `/invoices/${invoice.id}/issue`,
+      { version: invoice.version },
+    );
+    return issued.number;
+  };
+  const progress = (
+    invoice: { id: string; version: number },
+    claim: number,
+    bp: number,
+  ): Promise<string> =>
+    line(invoice, {
+      kind: 'progress',
+      description: wording.progress[claim] ?? wording.progress[0],
+      basisPoints: bp,
+      taxCodeId: reduced,
+    });
+
+  const sources = await api<{
+    weeks: {
+      workerId: string;
+      weekStart: string;
+      approvedMinutes: number;
+      billedMinutes: number;
+    }[];
+  }>('admin', 'GET', `/projects/${project}/billable`);
+  const week = sources.weeks.find((w) => w.approvedMinutes - w.billedMinutes >= 120);
+  if (week === undefined) throw new Error('no approved week at the house to bill');
+
+  const issued: string[] = [];
+  const first = await draft();
+  await progress(first, 0, 2000);
+  await line(first, {
+    kind: 'labour',
+    workerId: week.workerId,
+    week: week.weekStart,
+    minutes: Math.min(480, week.approvedMinutes - week.billedMinutes),
+    unitPriceCents: 4_850,
+    description: wording.labour,
+    taxCodeId: reduced,
+  });
+  await line(first, {
+    kind: 'other',
+    description: wording.skip,
+    quantityThousandths: 1_000,
+    unit: 'piece',
+    unitPriceCents: 32_500,
+    taxCodeId: standard,
+  });
+  issued.push(await issue(first));
+
+  const second = await draft();
+  const claimed = await progress(second, 1, 2500);
+  issued.push(await issue(second));
+  const { invoice: credit } = await api<{ invoice: { id: string; version: number } }>(
+    'admin',
+    'POST',
+    '/invoices',
+    {
+      id: randomUUID(),
+      kind: 'credit-note',
+      creditsInvoiceId: second.id,
+      note: wording.creditNote,
+    },
+  );
+  await line(credit, { kind: 'credit', creditsLineId: claimed });
+  issued.push(await issue(credit));
+
+  const third = await draft();
+  await progress(third, 2, 1500);
+  return { issued, drafts: 1 };
+}
+
+/**
  * Safety qualifications (BC8, ADR 0039): Rijwoning Brugge requires basic safety training and
  * working at height, as the company's own choice. Dries holds both, his height training ending
  * in three weeks; one roofer's height training ended last month; the other roofer is exempt from
@@ -3307,6 +3440,9 @@ const DATE_COLUMNS = new Set([
   // Ground works and utility plans (BC27, ADR 0057): the office's request and receipt days.
   'requested_on',
   'plans_received_on',
+  // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
+  'issued_on',
+  'due_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -3314,6 +3450,8 @@ const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
   'audit_events.metadata': 'audit',
   // A week's audit events name it as `<workerId>/<week start>`; retention matches on it.
   'audit_events.resource_id': 'week-suffix',
+  // An invoice line billing approved hours names the week the same way (B3, ADR 0059).
+  'invoice_lines.source_key': 'week-suffix',
 };
 /** `_at` columns that hold a local clock time (HH:MM), which never moves. */
 const CLOCK_TIMES = new Set([
@@ -3527,6 +3665,7 @@ async function main(): Promise<void> {
       await api<{ country: string }>('admin', 'GET', `/worksites/${abroad.site}`)
     ).country;
     const agency = await agencyInvoices();
+    const billed = await invoices();
     const safe = await safety();
     const { recorded: permits, container } = await sitePermits();
     const reminded = await permitReminders(container);
@@ -3718,6 +3857,14 @@ async function main(): Promise<void> {
       ['a start without a site today', working === 0 || dashboard.pendingSites.length > 0],
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
+      [
+        'two progress claims, the second corrected by a credit note, numbered in order, and a draft',
+        billed.issued.length === 3 &&
+          /^\d{4}-0001$/.test(billed.issued[0] ?? '') &&
+          /^\d{4}-0002$/.test(billed.issued[1] ?? '') &&
+          /^C\d{4}-0001$/.test(billed.issued[2] ?? '') &&
+          billed.drafts === 1,
+      ],
       ['a project chain with a declaration recorded', chained === 4],
       ['the school chain without the company, so the plan asks about lending', lending === 2],
       ['a lending note that answers the question for one Leuven worker', lent === 1],

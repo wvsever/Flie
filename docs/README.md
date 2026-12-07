@@ -68,6 +68,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Advice before a payment decision | [docs/adr/0053-advice-before-a-payment.md](adr/0053-advice-before-a-payment.md) |
 | Working hours from the work rules decision | [docs/adr/0054-work-rules-hours-in-planning.md](adr/0054-work-rules-hours-in-planning.md) |
 | Itemised quotations decision | [docs/adr/0058-itemised-quotations.md](adr/0058-itemised-quotations.md) |
+| Invoices decision | [docs/adr/0059-invoices.md](adr/0059-invoices.md) |
 | Declaration of works rule decision | [docs/adr/0042-declaration-of-works-rule.md](adr/0042-declaration-of-works-rule.md) |
 | Catena adapter decision | [docs/adr/0043-catena-adapter.md](adr/0043-catena-adapter.md) |
 | Working-time advice decision | [docs/adr/0044-working-time-advice.md](adr/0044-working-time-advice.md) |

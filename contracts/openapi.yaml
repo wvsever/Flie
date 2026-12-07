@@ -1422,6 +1422,395 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices:
+    get:
+      operationId: listInvoices
+      summary: Every invoice and credit note, the company's tax codes and the seller details (B3, ADR 0059).
+      description: >-
+        Administrators only; anyone else gets 404. Drafts carry no totals: the browser computes them with the
+        documented rounding rule, and the server recomputes them when the invoice is issued.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoices, taxCodes, settings]
+                properties:
+                  invoices:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Invoice'
+                        - type: object
+                          required: [projectLabel, creditsInvoiceNumber, lineCount]
+                          properties:
+                            projectLabel: { type: string }
+                            creditsInvoiceNumber: { type: [string, 'null'] }
+                            lineCount: { type: integer }
+                  taxCodes: { type: array, items: { $ref: '#/components/schemas/InvoiceTaxCode' } }
+                  settings:
+                    oneOf:
+                      - $ref: '#/components/schemas/InvoiceSettings'
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: createInvoice
+      summary: Starts a draft invoice for a project, or a draft credit note for an issued invoice (B3, ADR 0059).
+      description: >-
+        Administrators only; anyone else gets 404, as does an unknown project or invoice. A credit note takes the
+        credited invoice's project and customer (409 not-issued, not-an-invoice). The id is chosen by the client:
+        the same request again answers 200, another body 409 mutation-reused. Nothing is sent to anyone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, format: uuid }
+                kind: { type: string, enum: [invoice, credit-note] }
+                projectId: { type: string, format: uuid }
+                creditsInvoiceId: { type: string, format: uuid }
+                billToName: { type: string, minLength: 1, maxLength: 120 }
+                billToAddress: { type: string, maxLength: 300 }
+                billToVatNumber: { type: [string, 'null'], maxLength: 30 }
+                customerReference: { type: [string, 'null'], maxLength: 80 }
+                note: { type: [string, 'null'], maxLength: 1000 }
+                paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoice, replayed]
+                properties:
+                  invoice: { $ref: '#/components/schemas/Invoice' }
+                  replayed: { type: boolean }
+        '201':
+          description: Created as a draft.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [invoice, replayed]
+                properties:
+                  invoice: { $ref: '#/components/schemas/Invoice' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getInvoice
+      summary: One invoice with its lines, project, credited invoice and credit notes (B3, ADR 0059).
+      description: >-
+        Administrators only. previousProgressCents is the progress claimed on the project's other issued invoices
+        that no credit note released, issued before this one.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '404': { $ref: '#/components/responses/Problem' }
+    patch:
+      operationId: updateInvoice
+      summary: Changes a draft's customer, reference, note or payment term (B3, ADR 0059).
+      description: >-
+        Against the version read (409 stale-version); the same request again answers 200; 409 issued once issued.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                billToName: { type: string, minLength: 1, maxLength: 120 }
+                billToAddress: { type: string, maxLength: 300 }
+                billToVatNumber: { type: [string, 'null'], maxLength: 30 }
+                customerReference: { type: [string, 'null'], maxLength: 80 }
+                note: { type: [string, 'null'], maxLength: 1000 }
+                paymentTermDays: { type: [integer, 'null'], minimum: 0, maximum: 365 }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Invoice' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/discard:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: discardInvoice
+      summary: Deletes a draft and its lines, which frees what they billed (B3, ADR 0059).
+      description: >-
+        Against the version read (409 stale-version); 409 issued for an issued invoice, which Flie never deletes.
+        The same request again, after the draft went, answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Discarded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [discarded]
+                properties:
+                  discarded: { type: boolean, enum: [true] }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/issue:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: issueInvoice
+      summary: Numbers and freezes a draft (B3, ADR 0059).
+      description: >-
+        Against the version read (409 stale-version). The server recomputes every total, dates the invoice today in
+        the company's time zone, copies the seller details (409 seller-missing) and gives it the next number of its
+        series and year in one batch, so no number is used twice or skipped. 409 no-lines for an empty draft. A
+        repeated or concurrent request for the same version answers 200 with the invoice as issued and uses no second
+        number. A credit note's issue releases the lines it corrects. Issuing sends nothing to anyone and says
+        nothing about legal validity.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Issued.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceDetail' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/lines:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addInvoiceLine
+      summary: Adds a line to a draft (B3, ADR 0059).
+      description: >-
+        Against the draft's version (409 stale-version). The server works out quantity, unit and net from the
+        record billed: labour from an approved week (409 week-not-approved; the minutes may be split over lines up
+        to the approved minutes, 409 over-cap), material from a booking not reversed (409 reversed), fixed from an
+        accepted work order (409 order-not-accepted) or typed, progress as basisPoints or amountCents of the
+        project's contract value (409 no-contract-value, over-cap), other as typed (a negative price allowed). A
+        booking or order is billed on one line not credited (409 already-billed). A credit note takes only credit
+        lines, each copying one line of the credited invoice negated, once (409 already-credited). The id is
+        chosen by the client: the same request again answers 200, another body 409 mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, version, kind]
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer, minimum: 1 }
+                kind: { type: string, enum: [labour, material, fixed, progress, other, credit] }
+                description: { type: string, minLength: 1, maxLength: 200 }
+                taxCodeId: { type: string, format: uuid }
+                unitPriceCents: { type: integer }
+                quantityThousandths: { type: integer, minimum: 1 }
+                unit: { type: string, minLength: 1, maxLength: 20 }
+                workerId: { type: string, format: uuid }
+                week: { $ref: '#/components/schemas/LocalDate' }
+                minutes: { type: integer, minimum: 1 }
+                bookingId: { type: string, format: uuid }
+                workOrderId: { type: [string, 'null'], format: uuid }
+                basisPoints: { type: integer, minimum: 1, maximum: 10000 }
+                amountCents: { type: integer, minimum: 1 }
+                creditsLineId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceLineAdded' }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceLineAdded' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/lines/{lineId}/remove:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - { name: lineId, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: removeInvoiceLine
+      summary: Removes a line from a draft (B3, ADR 0059).
+      description: >-
+        Against the draft's version (409 stale-version); the same request again, once the line is gone, answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The draft as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Invoice' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/billable:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getBillable
+      summary: What a project offers to bill (B3, ADR 0059).
+      description: >-
+        Administrators only. Approved weeks of workers with time at the project's sites and the minutes already
+        billed, material bookings with their reversal and the invoice that bills them, accepted work orders with
+        the version the customer signed, the contract value and the progress claimed on lines not credited.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '404': { $ref: '#/components/responses/Problem' }
+  /invoice-tax-codes:
+    post:
+      operationId: addInvoiceTaxCode
+      summary: Adds one of the company's own tax codes (B3, ADR 0059).
+      description: >-
+        Administrators only. A label, a rate in hundredths of a percent and an optional statement to print; Flie
+        ships no rate and no statement. The same request again answers 200.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, label, rateBasisPoints]
+              properties:
+                id: { type: string, format: uuid }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCode, replayed]
+                properties:
+                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [taxCode, replayed]
+                properties:
+                  taxCode: { $ref: '#/components/schemas/InvoiceTaxCode' }
+                  replayed: { type: boolean }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-tax-codes/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    patch:
+      operationId: changeInvoiceTaxCode
+      summary: Changes or switches off a tax code (B3, ADR 0059).
+      description: >-
+        Against the version read (409 stale-version). Lines already added keep the label and rate they were added
+        with.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              properties:
+                version: { type: integer, minimum: 1 }
+                label: { type: string, minLength: 1, maxLength: 40 }
+                rateBasisPoints: { type: integer, minimum: 0, maximum: 10000 }
+                invoiceNote: { type: [string, 'null'], maxLength: 300 }
+                active: { type: boolean }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceTaxCode' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-settings:
+    put:
+      operationId: saveInvoiceSettings
+      summary: The seller details printed on invoices issued from now on (B3, ADR 0059).
+      description: >-
+        Administrators only, against the version read (null before the first save; 409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, sellerName]
+              properties:
+                version: { type: [integer, 'null'], minimum: 1 }
+                sellerName: { type: string, minLength: 1, maxLength: 120 }
+                sellerAddress: { type: string, maxLength: 300 }
+                sellerVatNumber: { type: [string, 'null'], maxLength: 30 }
+                sellerBankAccount: { type: [string, 'null'], maxLength: 40 }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSettings' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /safety:
     get:
       operationId: getSafety
@@ -7182,6 +7571,119 @@ components:
         temporaryAgency:
           description: Never true for the company itself (409 own-company).
           type: boolean
+        version: { type: integer }
+    Invoice:
+      type: object
+      description: An invoice or credit note (B3, ADR 0059). Amounts in cents; number, dates and totals only once issued.
+      required:
+        [id, kind, projectId, creditsInvoiceId, billToName, billToAddress, state, number, version]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [invoice, credit-note] }
+        projectId: { type: string, format: uuid }
+        creditsInvoiceId: { type: [string, 'null'], format: uuid }
+        billToName: { type: string }
+        billToAddress: { type: string }
+        billToVatNumber: { type: [string, 'null'] }
+        customerReference: { type: [string, 'null'] }
+        note: { type: [string, 'null'] }
+        paymentTermDays: { type: [integer, 'null'] }
+        state: { type: string, enum: [draft, issued] }
+        number: { type: [string, 'null'] }
+        issuedOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        dueOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        issuedAt: { type: [string, 'null'], format: date-time }
+        netCents: { type: [integer, 'null'] }
+        taxCents: { type: [integer, 'null'] }
+        grossCents: { type: [integer, 'null'] }
+        sellerName: { type: [string, 'null'] }
+        sellerAddress: { type: [string, 'null'] }
+        sellerVatNumber: { type: [string, 'null'] }
+        sellerBankAccount: { type: [string, 'null'] }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    InvoiceLine:
+      type: object
+      description: >-
+        One line (B3, ADR 0059). Quantity in thousandths, prices in cents, net recomputed by the server. sourceKind
+        and sourceKey name what the line bills (approved-week, material-booking, work-order, progress), so it is
+        billed once; a later kind (an accepted quotation line, B1) is added without changing this shape.
+      required:
+        [
+          id,
+          invoiceId,
+          position,
+          kind,
+          description,
+          quantityThousandths,
+          unit,
+          unitPriceCents,
+          netCents,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        position: { type: integer }
+        kind: { type: string, enum: [labour, material, fixed, progress, other, credit] }
+        description: { type: string }
+        quantityThousandths: { type: integer }
+        unit: { type: string }
+        unitPriceCents: { type: integer }
+        netCents: { type: integer }
+        taxCodeId: { type: [string, 'null'] }
+        taxLabel: { type: string }
+        taxRateBasisPoints: { type: integer }
+        taxNote: { type: [string, 'null'] }
+        sourceKind: { type: [string, 'null'] }
+        sourceId: { type: [string, 'null'] }
+        sourceKey: { type: [string, 'null'] }
+        sourceQuantity: { type: [integer, 'null'] }
+        sourceRevision: { type: [integer, 'null'] }
+        creditsLineId: { type: [string, 'null'] }
+        releasedByLineId: { type: [string, 'null'] }
+        creditedBy: { type: [object, 'null'] }
+    InvoiceLineAdded:
+      type: object
+      required: [line, invoice, replayed]
+      properties:
+        line: { $ref: '#/components/schemas/InvoiceLine' }
+        invoice: { $ref: '#/components/schemas/Invoice' }
+        replayed: { type: boolean }
+    InvoiceDetail:
+      type: object
+      required: [invoice, lines, project, credited, creditNotes]
+      properties:
+        invoice: { $ref: '#/components/schemas/Invoice' }
+        lines: { type: array, items: { $ref: '#/components/schemas/InvoiceLine' } }
+        project:
+          type: object
+          required: [id, label, contractValueCents, previousProgressCents]
+          properties:
+            id: { type: string, format: uuid }
+            label: { type: string }
+            contractValueCents: { type: [integer, 'null'] }
+            previousProgressCents: { type: integer }
+        credited: { type: [object, 'null'] }
+        creditNotes: { type: array, items: { type: object } }
+    InvoiceTaxCode:
+      type: object
+      required: [id, label, rateBasisPoints, invoiceNote, active, version]
+      properties:
+        id: { type: string, format: uuid }
+        label: { type: string }
+        rateBasisPoints: { type: integer }
+        invoiceNote: { type: [string, 'null'] }
+        active: { type: boolean }
+        version: { type: integer }
+    InvoiceSettings:
+      type: object
+      required: [sellerName, sellerAddress, sellerVatNumber, sellerBankAccount, version]
+      properties:
+        sellerName: { type: string }
+        sellerAddress: { type: string }
+        sellerVatNumber: { type: [string, 'null'] }
+        sellerBankAccount: { type: [string, 'null'] }
         version: { type: integer }
     AgencyInvoiceLine:
       type: object
