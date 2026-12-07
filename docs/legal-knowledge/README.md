@@ -60,3 +60,23 @@ jq '.passages[] | select(.article == "Art. 30bis") | {id, locator, text}' \
 ```
 
 The runtime validator checks exact equality with the committed index rows, contiguous block coverage, source integrity, IDs and text/block consistency. The JSON Schema is the published interchange contract; no separate JSON Schema library is required by this initial implementation. Future work: OCR with page-level provenance, reliable PDF table extraction, broader formats when present, cross-version article identifiers, reviewed semantic rules and a production search API. No generated document is a legal conclusion.
+
+## Legal knowledge research candidates
+
+The same six export jobs scan the structured passage text for multilingual (Dutch, French, German and English) lexical signals of obligations, prohibitions, exceptions, definitions, deadlines, thresholds, financial opportunities, amendment wording and article references. A separate coverage job validates all six candidate manifests against the committed source and passage indexes and checks for missing or duplicate sources and candidates. The [candidate JSON schema](candidate.schema.json) is versioned independently of the document schema.
+
+Each candidate stores an exact signal and surrounding context, Unicode code-point offsets into the normalized passage, the original source hash and locator, article/paragraph/version metadata, source authority and status. Candidate IDs bind the version-specific passage and signal offsets; they are not permanent legal-rule IDs. Reference and amendment candidates are unresolved wording, not verified legal edges. Financial wording is not evidence of eligibility. Negation, actor, conditions, exemptions, dates, numeric units, applicability and language require review against the original. No candidate can become an executable rule automatically; all are UNREVIEWED.
+
+Run a local single-shard extraction after the document export:
+
+```bash
+python3 scripts/test-legal-knowledge.py
+python3 scripts/legal-json.py
+python3 scripts/legal-knowledge.py extract \
+  --input dist/legal-json/shard-0-of-1 \
+  --output dist/knowledge-shards/legal-knowledge-shard-0
+python3 scripts/legal-knowledge.py aggregate \
+  --input dist/knowledge-shards --output dist/knowledge-coverage --shards 1
+```
+
+The [workflow](../../.github/workflows/legal-json.yml) publishes six candidate JSONL artifacts and one coverage artifact with per-source counts and a Markdown summary. Review candidates by category and passage ID, then record reviewed interpretation in the existing regulatory register. The output is heuristic research triage, not a complete semantic extraction, legal advice, current-law verification or proof that an unflagged passage contains no obligation. No external model, deployment, application code or paid service is involved. AI-assisted interpretation can be added later as a separately reviewed layer. Normal CI adds only fast synthetic tests.

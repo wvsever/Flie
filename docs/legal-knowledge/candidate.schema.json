@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flie unreviewed legal knowledge candidate 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "kind",
+    "signalLanguage",
+    "reviewStatus",
+    "method",
+    "sourceId",
+    "sourceSha256",
+    "passageId",
+    "authority",
+    "sourceStatus",
+    "extractionStatus",
+    "article",
+    "paragraph",
+    "versionId",
+    "versionStart",
+    "versionEnd",
+    "locator",
+    "start",
+    "end",
+    "signal",
+    "contextStart",
+    "contextEnd",
+    "context"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^k-[a-f0-9]{32}$"
+    },
+    "kind": {
+      "enum": [
+        "obligation",
+        "prohibition",
+        "exception",
+        "definition",
+        "deadline",
+        "threshold",
+        "financial",
+        "amendment",
+        "reference"
+      ]
+    },
+    "signalLanguage": {
+      "enum": ["nl", "fr", "de", "en", "und"]
+    },
+    "reviewStatus": {
+      "const": "UNREVIEWED"
+    },
+    "method": {
+      "const": "LEXICAL_SIGNAL"
+    },
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "passageId": {
+      "type": "string",
+      "pattern": "^p-[a-f0-9]{24}$"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "sourceStatus": {
+      "type": "string"
+    },
+    "extractionStatus": {
+      "enum": ["EXTRACTED", "EXTRACTED_WITH_GAPS", "MANUAL_REVIEW", "NO_COPY"]
+    },
+    "article": {
+      "type": "string"
+    },
+    "paragraph": {
+      "type": "string"
+    },
+    "versionId": {
+      "type": "string"
+    },
+    "versionStart": {
+      "type": "string"
+    },
+    "versionEnd": {
+      "type": "string"
+    },
+    "locator": {
+      "type": "string"
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "signal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contextStart": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "contextEnd": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "context": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
