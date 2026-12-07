@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-0ac29d84-a39d-4c72-9b56-8e21d4f9a00a",
+  "kind": "threshold",
+  "title": "Weekly and two-week driving time",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-d4f7fe687f7fd7a1768902ed",
+      "versionId": "",
+      "quote": "De wekelijkse rijtijd mag niet meer bedragen dan 56 uur, waarbij de maximale wekelijkse arbeidstijd als gedefinieerd in Richtlijn 2002/15/EG niet mag worden overschreden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-d4f7fe687f7fd7a1768902ed",
+      "versionId": "",
+      "quote": "De totale bij elkaar opgetelde rijtijd gedurende twee opeenvolgende weken mag niet meer bedragen dan 90 uur."
+    }
+  ],
+  "actor": {
+    "text": "Driver subject to the regulation",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Keep driving within weekly and two-week limits, without exceeding working-time limit.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Maximum 56 hours per week and 90 hours over two consecutive weeks.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check Articles 2–3, Belgian Article 13 derogations, AETR and later amendments; driving time is distinct from working time. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
