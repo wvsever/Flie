@@ -103,6 +103,7 @@ describe('the e-mail reminder setting', () => {
     expect(await json(await call(path, { cookie: admin }))).toEqual({
       reminderDays: 14,
       emailReminders: false,
+      vehiclePaperEmailReminders: false,
       version: 0,
       mail: 'not-configured',
     });
@@ -110,11 +111,17 @@ describe('the e-mail reminder setting', () => {
       mail: 'configured',
     });
     const saved = await settings({ emailReminders: true, version: 0 });
-    expect(await json(saved)).toEqual({ reminderDays: 14, emailReminders: true, version: 1 });
+    expect(await json(saved)).toEqual({
+      reminderDays: 14,
+      emailReminders: true,
+      vehiclePaperEmailReminders: false,
+      version: 1,
+    });
     // A field left out keeps its value.
     expect(await json(await settings({ reminderDays: 5, version: 1 }))).toEqual({
       reminderDays: 5,
       emailReminders: true,
+      vehiclePaperEmailReminders: false,
       version: 2,
     });
     expect((await settings({ emailReminders: false, version: 1 })).status).toBe(409);
@@ -125,8 +132,8 @@ describe('the e-mail reminder setting', () => {
       "SELECT metadata FROM audit_events WHERE action = 'site-permit-settings.update' ORDER BY rowid",
     ).all<{ metadata: string }>();
     expect(audit.results.map((row) => JSON.parse(row.metadata) as unknown)).toEqual([
-      { reminderDays: 14, emailReminders: true },
-      { reminderDays: 5, emailReminders: true },
+      { reminderDays: 14, emailReminders: true, vehiclePaperEmailReminders: false },
+      { reminderDays: 5, emailReminders: true, vehiclePaperEmailReminders: false },
     ]);
   });
 

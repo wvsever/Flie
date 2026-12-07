@@ -113,7 +113,12 @@ function deps(permits: SitePermitStore, mail: MockMailSender | null): PermitRemi
   };
 }
 
-const ON: SitePermitSettings = { reminderDays: 14, emailReminders: true, version: 1 };
+const ON: SitePermitSettings = {
+  reminderDays: 14,
+  emailReminders: true,
+  vehiclePaperEmailReminders: false,
+  version: 1,
+};
 
 describe('sendPermitReminders', () => {
   it('does nothing while off, and nothing without a provider (as in a demo)', async () => {

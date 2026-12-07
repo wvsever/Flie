@@ -2635,6 +2635,9 @@ export const pagesFr: PageMessages = {
   'vehiclePapers.categoryOption': 'Catégorie {category}',
   'vehiclePapers.categoryHint':
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
   'vehiclePapers.state.valid': 'Valable',
@@ -2667,15 +2670,22 @@ export const pagesFr: PageMessages = {
   'sitePermits.reminderDays': 'Jours avant le dernier jour',
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Rappels d’autorisations par e-mail',
-  'permitReminders.linkHint': 'un e-mail au bureau avant la fin d’une autorisation',
+  'permitReminders.title': 'Rappels par e-mail',
+  'permitReminders.linkHint':
+    'un e-mail au bureau avant la fin d’une autorisation ou d’un document de véhicule',
   'permitReminders.back': 'Paramètres',
   'permitReminders.intro':
-    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
+    'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation ou document de véhicule dont le dernier jour tombe dans le délai de rappel sans document ultérieur du même type enregistré. Simple conseil : il reprend ce que le bureau a enregistré.',
   'permitReminders.settingTitle': 'Écrire au bureau',
   'permitReminders.enable': 'Écrire au bureau avant la fin d’une autorisation',
   'permitReminders.enableHint':
     'Une fois par autorisation et par dernier jour, au plus {days} jours à l’avance, comme réglé dans Paramètres. Une autorisation prolongée donne un nouveau rappel.',
+  'permitReminders.enablePapers': 'Écrire au bureau avant la fin d’un document de véhicule',
+  'permitReminders.enablePapersHint':
+    'Un certificat de contrôle technique ou une autorisation de transport exceptionnel d’un véhicule actif, une fois par document et par dernier jour, au plus {days} jours à l’avance. L’e-mail nomme le véhicule, le document et son dernier jour ; jamais la plaque ni qui le conduit.',
+  'permitReminders.papersLogTitle': 'Rappels de documents de véhicule envoyés',
+  'permitReminders.papersAdvice':
+    'Flie reprend la date recopiée du document : il ne calcule aucun délai de contrôle ni aucune validité, et ne bloque aucun trajet.',
   'permitReminders.mail.configured':
     'Un fournisseur d’e-mail est configuré : les rappels vont à l’adresse d’où votre installation envoie.',
   'permitReminders.mail.notConfigured':
@@ -2683,12 +2693,12 @@ export const pagesFr: PageMessages = {
   'permitReminders.mail.demo':
     'Ceci est une démo : elle n’envoie jamais d’e-mail. La liste ci-dessous est inventée.',
   'permitReminders.saved': 'Rappels par e-mail enregistrés.',
-  'permitReminders.logTitle': 'Rappels envoyés',
+  'permitReminders.logTitle': 'Rappels d’autorisations envoyés',
   'permitReminders.none': 'Aucun rappel n’a été envoyé.',
   'permitReminders.sent': 'Envoyé le {when}.',
   'permitReminders.pending': 'En cours d’envoi.',
   'permitReminders.failed':
-    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante tant que l’autorisation n’est pas terminée.',
+    'Non envoyé le {when} : {reason} Flie réessaie la nuit suivante jusqu’à ce que le dernier jour soit passé.',
   'permitReminders.failure.unauthorized': 'le fournisseur d’e-mail a refusé la clé.',
   'permitReminders.failure.rejected': 'le fournisseur d’e-mail a refusé le message.',
   'permitReminders.failure.rate-limited': 'la limite du fournisseur d’e-mail était atteinte.',

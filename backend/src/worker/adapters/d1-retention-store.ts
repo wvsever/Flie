@@ -433,7 +433,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      LIMIT ?3)`,
   },
   // A vehicle's papers (BC45, ADR 0049) whose last day is before the cutoff day, and every
-  // paper of an archived vehicle that goes next: they describe the vehicle, not a person.
+  // paper of an archived vehicle that goes next: they describe the vehicle, not a person. Their
+  // e-mailed reminders (ADR 0049 amendment of 7 December 2026) go first, with any whose paper
+  // is already gone.
+  {
+    sql: `DELETE FROM vehicle_paper_reminders WHERE paper_id IN (
+     SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)
+     OR NOT EXISTS (SELECT 1 FROM vehicle_papers p WHERE p.id = vehicle_paper_reminders.paper_id)`,
+  },
   {
     sql: `DELETE FROM vehicle_papers WHERE id IN (
      SELECT p.id FROM vehicle_papers p WHERE p.valid_until < ?1 ORDER BY p.valid_until, p.id LIMIT ?3)`,

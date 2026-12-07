@@ -2566,6 +2566,9 @@ export const pagesEn = {
   'vehiclePapers.categoryOption': 'Category {category}',
   'vehiclePapers.categoryHint':
     'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
   'vehiclePapers.state.valid': 'Valid',
@@ -2595,27 +2598,34 @@ export const pagesEn = {
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Permit reminders by e-mail',
-  'permitReminders.linkHint': 'an e-mail to the office before a site permit ends',
+  'permitReminders.title': 'Reminders by e-mail',
+  'permitReminders.linkHint':
+    'an e-mail to the office before a site permit or a vehicle paper ends',
   'permitReminders.back': 'Settings',
   'permitReminders.intro':
-    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
+    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit or vehicle paper whose last day comes within the reminder period with no later one of the same kind recorded. Advice only: it repeats what the office recorded.',
   'permitReminders.settingTitle': 'E-mail the office',
   'permitReminders.enable': 'E-mail the office before a permit ends',
   'permitReminders.enableHint':
     'Sent once per permit and last day, at most {days} days ahead, as set under Settings. Extending a permit gives one new reminder.',
+  'permitReminders.enablePapers': 'E-mail the office before a vehicle paper ends',
+  'permitReminders.enablePapersHint':
+    'An inspection certificate or exceptional-transport authorisation of an active vehicle, once per paper and last day, at most {days} days ahead. The e-mail names the vehicle, the paper and its last day; never the plate or who drives it.',
+  'permitReminders.papersLogTitle': 'Vehicle paper reminders sent',
+  'permitReminders.papersAdvice':
+    'Flie repeats the date typed from the paper: it works out no inspection interval or validity, and blocks no trip.',
   'permitReminders.mail.configured':
     'A mail provider is set up: reminders go to the address your installation sends from.',
   'permitReminders.mail.notConfigured':
     'No mail provider is set up for this installation, so nothing is sent. The Overview still lists permits ending soon. Whoever runs the installation can set one up (deployment guide, mail provider).',
   'permitReminders.mail.demo': 'This is a demo: it never sends e-mail. The list below is invented.',
   'permitReminders.saved': 'E-mail reminders saved.',
-  'permitReminders.logTitle': 'Reminders sent',
+  'permitReminders.logTitle': 'Permit reminders sent',
   'permitReminders.none': 'No reminder has been e-mailed.',
   'permitReminders.sent': 'E-mailed on {when}.',
   'permitReminders.pending': 'Being sent.',
   'permitReminders.failed':
-    'Not sent on {when}: {reason} Flie tries again the next night while the permit has not ended.',
+    'Not sent on {when}: {reason} Flie tries again the next night until the last day has passed.',
   'permitReminders.failure.unauthorized': 'the mail provider refused the key.',
   'permitReminders.failure.rejected': 'the mail provider refused the message.',
   'permitReminders.failure.rate-limited': 'the mail provider’s limit was reached.',

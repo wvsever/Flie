@@ -6061,7 +6061,8 @@ paths:
       summary: The permit reminder settings and whether e-mail can leave at all (administrators).
       description: >-
         How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
-        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        e-mails the company's own mailbox (BC16, ADR 0052) before a permit or a vehicle paper ends (BC45, ADR 0049
+        amendment of 7 December 2026), each with its own switch. `mail` says whether the installation configured a mail
         provider; a demo answers `demo` and never sends.
       responses:
         '200':
@@ -6090,6 +6091,7 @@ paths:
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
                 emailReminders: { type: boolean }
+                vehiclePaperEmailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -6119,6 +6121,28 @@ paths:
                   reminders:
                     type: array
                     items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+  /vehicle-paper-reminders:
+    get:
+      operationId: listVehiclePaperReminders
+      summary: The vehicle paper reminders the nightly run e-mailed, newest first (administrators; BC45).
+      description: >-
+        ADR 0049 amendment of 7 December 2026. At most 100, for papers that still exist. Each names the paper, its
+        vehicle, kind and the last day it reminded of, and the provider's answer. No address, reference, category or
+        text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/VehiclePaperReminder' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
@@ -9340,11 +9364,14 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, emailReminders, version]
+      required: [reminderDays, emailReminders, vehiclePaperEmailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
         emailReminders:
           { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
+        vehiclePaperEmailReminders:
+          type: boolean
+          description: The nightly run also e-mails it before a vehicle paper ends (BC45, ADR 0049 amendment).
         version: { type: integer, description: 0 until first saved. }
     SitePermitReminder:
       type: object
@@ -9369,6 +9396,40 @@ components:
         permitId: { type: string, format: uuid }
         worksiteId: { type: string, format: uuid }
         kind: { $ref: '#/components/schemas/SitePermitKind' }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    VehiclePaperReminder:
+      type: object
+      required:
+        [
+          id,
+          paperId,
+          vehicleId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        paperId: { type: string, format: uuid }
+        vehicleId: { type: string, format: uuid }
+        kind: { type: string, enum: [inspection-certificate, exceptional-transport] }
         validUntil: { type: string, format: date, description: The last day it reminded of. }
         sendKey: { type: string, description: The idempotency key given to the provider. }
         state: { type: string, enum: [pending, sent, failed] }
