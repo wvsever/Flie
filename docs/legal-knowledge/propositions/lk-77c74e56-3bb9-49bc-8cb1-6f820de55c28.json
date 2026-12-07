@@ -37,6 +37,22 @@
       "passageId": "p-2b875e301a928e0600cc0a97",
       "versionId": "",
       "quote": "De automatische uitschakeling van de brandstoftoevoer wordt verzekerd door een magneetafsluiter die zich bevindt:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "versionId": "",
+      "quote": "Voor de gebouwen waarvoor de aanvraag voor de bouw werd ingediend v��r 1 juli 2022, gelden de volgende afwijkende bepalingen:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "versionId": "",
+      "quote": "- Punten 4.5.2.1, 4.5.2.3 en 4.5.2.4: Enkel van toepassing op stooklokalen waarin ��n of meerdere verbrandingstoestellen ge�nstalleerd of gemoderniseerd werden vanaf 1 juli 2022;"
     }
   ],
   "actor": {
@@ -53,7 +69,12 @@
       "evidenceIds": ["e1", "e2", "e3", "e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For buildings whose building application was submitted before 1 July 2022, points 4.5.2.1, 4.5.2.3 and 4.5.2.4 apply only if one or more combustion appliances were installed or modernised from 1 July 2022.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -63,7 +84,8 @@
   ],
   "limitations": [
     "Chapter 4.5.2.1; verify annex scope, valve placement (at gas inlet in room or outdoors) and associated technical conditions.",
-    "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+    "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+    "Point 4.9 transition explicitly recorded. The index decodes this Latin-1 HTML as UTF-8, producing U+FFFD in accented words; compare the original wording before review."
   ],
   "review": null
 }
