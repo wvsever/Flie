@@ -128,5 +128,12 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Systemic-risk general-purpose AI model cybersecurity protection](lk-b9dc6208-6ab1-48cf-82e8-d328538580f0.json) | PROPOSED |
 | [General-purpose AI model copyright compliance policy](lk-c3ac503d-8ba1-4f60-b3bb-a74b9a318413.json) | PROPOSED |
 | [Systemic-risk general-purpose AI model serious incident reporting](lk-df07cc06-c735-4eab-bc9f-b394345598f2.json) | PROPOSED |
+| [High-risk AI supply chain written agreement](lk-a33e45bd-bd6d-44dd-9267-750e607f9105.json) | PROPOSED |
+| [High-risk AI deployer use of provider information for DPIA](lk-873324c6-b57f-4bb5-bbf2-4c8f78196032.json) | PROPOSED |
+| [High-risk AI decisions: notification to affected persons](lk-643557f0-8266-45f2-9aa4-aea1a8cd4aa6.json) | PROPOSED |
+| [High-risk AI deployer cooperation with authorities](lk-f9809a29-ef81-4a05-8d3b-9e86532a8643.json) | PROPOSED |
+| [High-risk AI fundamental rights impact assessment scope](lk-95a12817-e47d-4c29-b1cc-aeab99352692.json) | PROPOSED |
+| [Fundamental rights impact assessment first use and updating](lk-c2d1f4ac-5441-4a03-ac30-9d8ec3575c7d.json) | PROPOSED |
+| [Fundamental rights impact assessment notification to market surveillance](lk-4fbbdb83-e95a-4326-9873-ebf875114dda.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
