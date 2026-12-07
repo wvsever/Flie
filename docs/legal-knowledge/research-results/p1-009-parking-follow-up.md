@@ -9,3 +9,7 @@ The archived [Royal Decree of 7 July 1994](../../../legal-sources/fire-safety-ro
 - Section 3.3.4.1: investigate sprinkler design standards (NBN EN 12845, NFPA 13 or comparable good practice) and the restriction on mixing specifications.
 
 Use the authoritative extraction implementation to establish exact passage identifiers, verify the authentic consolidated text, consult omitted figures and standards, and submit new proposed JSON only after evidence validation. The batch remains partial.
+
+## Additional disputed industrial-building reference
+
+The second CI run rejected the quotation for fire-brigade staging positions in section 8.1.1 (`p-27d6753db17f3229c5b9ca96`), despite its appearance in the archived HTML. The proposed JSON has been withdrawn until the official extractor's exact output can be verified. Investigate the requirement for safe, suitable and continuously accessible staging positions near industrial buildings. This is not a validated proposition.
