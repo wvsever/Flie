@@ -882,7 +882,7 @@ An administrator opens **Settings → Company choices** and answers, per card: w
 
 **Economic unemployment notices and the monthly RVA message in PC 124**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist. Its design, [ADR 0055](adr/0055-economic-unemployment-pc124.md), is proposed on 7 December 2026 and waits for the owner ([owner item 179](owner-decisions.md#4-older-designs-still-marked-proposed)).
 
 On the Plan page the office marks days as "no work, economic reasons". The browser shows the last day the written notice can be given, the count against the four-week or three-month limit, the full work week needed before a new period, a printable notice and, on the first actual day each month, the message to the RVA with a field for its receipt number (royal decrees of 30 July 2010, arts. 2 to 5, and 13 March 2011, arts. 2 and 3; Employment Contracts Act, art. 51). Advice only: a late notice is shown, never refused; Flie sends nothing; workers see only "no work" as today.
 
