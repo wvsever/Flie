@@ -21,7 +21,9 @@ test('hosted demo authentication, personas and read-only role boundaries', async
   baseURL,
 }, testInfo) => {
   test.setTimeout(90_000);
-  await page.addInitScript(() => localStorage.setItem('flie.language', 'en'));
+  await page.addInitScript(() => {
+    localStorage.setItem('flie.language', 'en');
+  });
   const methods = await context.request.get('/api/v1/auth/methods');
   expect(methods.status()).toBe(200);
   expect(await methods.json()).toMatchObject({

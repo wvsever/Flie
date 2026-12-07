@@ -30,6 +30,8 @@ let privateKey: CryptoKey;
 
 beforeAll(async () => {
   const pair = await generateKeyPair('RS256', { extractable: true });
+  // jose returns a Web Crypto key; its TypeScript declaration is structurally compatible.
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
   privateKey = pair.privateKey;
   const jwk = { ...(await exportJWK(pair.publicKey)), kid: 'test-key', alg: 'RS256' };
   const keys = createLocalJWKSet({ keys: [jwk] });
@@ -92,6 +94,7 @@ describe('GitHub Actions demo reviewer', () => {
 
   it('refuses a signature from an untrusted key and a malformed token', async () => {
     const pair = await generateKeyPair('RS256');
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     expect((await exchange(await signed({}, pair.privateKey))).status).toBe(401);
     expect((await exchange('invalid')).status).toBe(401);
   });
