@@ -1,0 +1,311 @@
+# Legal research P3 — batch 011
+
+[Back to assignment index](README.md) · [Research protocol](../README.md)
+
+Batch identity: `rb-f3780a19594f305dbeea3839`
+Packages: 10. Research priority: Article references.
+
+Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-d9de6ff940d25560782f3b972fa27765
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-83bd8d66b02d7164efbc8af2`
+- `p-5e5fc5268100e13c40cc3148`
+- `p-9e22097e8a1db1e4a06f7140`
+- `p-aef0962568e07db87324f038`
+- `p-385fb748235fef859cffc5b2`
+- `p-2d38addec24fd62ae4e6ceb6`
+- `p-d6ee849dcd633806228bced3`
+- `p-e96015cebe287db853db2588`
+- `p-d67919ecee3558e367499a2a`
+- `p-dc88555836c15db2327c9721`
+- `p-61e16781b0dd0f7eda93262e`
+- `p-44849e3efcb7c61a2f614a21`
+- `p-6a16ab1ee73d81c9cefec5a6`
+- `p-87f743f094d7e2eb0fb40124`
+- `p-fa9d60435a13878ec5545c46`
+- `p-2a310ef4147487245e428703`
+- `p-5005ea844bf81044d80f3f87`
+- `p-ae3f325131faa68214604214`
+- `p-1a7789a63506edeb9833e0b6`
+- `p-1e69c87bed115e03eaf5a9b3`
+
+## rq-06413fd5faa08a61bf4a4b190814b00a
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 29
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9394ff9534c4234b8c88a434`
+- `p-de3f23b23aefda6a325e8669`
+- `p-4eadb79426f70d50695aa25c`
+- `p-3be37fe8d318094b3eb6b285`
+- `p-33aa0f1a8e0abe7401267136`
+- `p-e8e8ad12db72c133fe4a08f4`
+- `p-3e54a51851ca04201baee21d`
+- `p-8c63eada461a88632e0056c2`
+- `p-49041fa4362dc9863743682a`
+- `p-59736606896fc5b284c7a260`
+- `p-97e2e898c7614cae3c020f40`
+- `p-3d11709d28f66aadb70e7b01`
+- `p-2aafaa304f701fbe05eae401`
+- `p-e29217ce582b980ea13f2678`
+- `p-e87e8275531ddfa07544884c`
+- `p-05bd152b59ac465bac020be7`
+- `p-1c71fc17fc994ae64f990e9e`
+- `p-0889e61e9d9eb9aa19b556f4`
+- `p-53038904ae3ed1a2e64d0795`
+- `p-88efeef0648999822068ab12`
+
+## rq-9745d97fbeebdb17622e61769a410646
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-06e98f08af011158dcbcd225`
+- `p-5f55b0278c70c54f2d7909d7`
+- `p-c07c8ffbde4168f0df8f04c7`
+- `p-e68f5dee88768b24f2583436`
+- `p-d1c469c6587af2b12a81e5a4`
+- `p-7cf65eddd6ef23384d538859`
+- `p-293c5ad3ea4ae948ff32270f`
+- `p-9d3fc8f968acf69ff3990a5d`
+- `p-ff0f15a36ec0b5a096c3dfcb`
+- `p-6d4d4f834712c3396b00b5e8`
+- `p-e04ae331a74c6e06a7b970d5`
+- `p-7ff9b193f45a3cf96c6290db`
+- `p-5d3d20dbe6d13787c091b23d`
+- `p-6f61802173ef2376a0b6dd32`
+- `p-df1add3a1a9b777cbb0dce5d`
+- `p-adb0492ba83c579b91218eb5`
+- `p-7a6b3a92521817a6998db71f`
+- `p-091f2cbb033e69daf01bcf5f`
+- `p-2a3769da145e3e7ec711719e`
+- `p-96a32c9eafa2c468cc641349`
+
+## rq-dc4f9ef436c56845a044efd8d8c34503
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5af36b96e82dadebd35605eb`
+- `p-11dcd52568b9b8585b8b35a9`
+- `p-e3281e91f4067d5e7078b269`
+- `p-2ca1eb9b8ce2c7cef096cba9`
+- `p-32b0b14fbc64615be3792dbc`
+- `p-be0799a5331a483ce36c171e`
+- `p-6fc34a970760033eaa13d604`
+- `p-f8e4841e26f61d692e7076e2`
+- `p-e15c65576398bd03640e220e`
+- `p-481433d34d2f634a7b6edb6e`
+- `p-8c520d12c31575fec8510632`
+- `p-3873e36b71ece42eec4dea5c`
+- `p-8a55dd88b8e946c3df4e2be2`
+- `p-1738e583f1e8379ebf33c8fe`
+- `p-c33b2d6d483a692d56545a0c`
+- `p-33d0cb2114673d2e0317f8b3`
+- `p-bcafd6ee4e3bff6bf2c94b50`
+- `p-7fab63d6c8ab39e82b632836`
+- `p-683b343b1642b4c54ec45024`
+- `p-993b342f0413da1bdfa88b0d`
+
+## rq-131f7dfbd183a5d60dd9b49fec23c37d
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5c20310567620c84d049c0c6`
+- `p-96c495a811021d8c10587874`
+- `p-c35f513f36bce25ab1d3b5ce`
+- `p-a889d5bf80a971ed475275ae`
+- `p-49b5e728bcd59309b6cf1bdf`
+- `p-e9620636009eaac4449d28ba`
+- `p-aae54f5ae41c1e979c6a0622`
+- `p-b0eb01d70159bafe32ace7fe`
+- `p-b55cc61a6147e3322a50e4d1`
+- `p-7f17e71a628dd4f56de0e47d`
+- `p-f087d6bd40bd71aa217d0238`
+- `p-65fa56880ba1193199e5d133`
+- `p-ce289a8c65f644aa07002043`
+- `p-f3e3270558aba6e7250f0ec6`
+- `p-2621397991f8058ab3a0b619`
+- `p-f2466efe3b2dd363614e601a`
+- `p-e1429b617ba2241be55e9ff8`
+- `p-c9403951fc1a27bc989fe5e1`
+- `p-3dd0fa9986c203e51b9d518a`
+- `p-2c5982dddb26947a59876c2a`
+
+## rq-b59e15f1f7a62547d76148600303e9ba
+
+- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
+- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 10
+
+Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-485c9f953052d50560457691`
+- `p-2e7d49d400ab023fdeda6e5a`
+- `p-f7afafdbbcff952f358c5dec`
+
+## rq-d6ebb00ab52955b54b3856aff896570d
+
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 54
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d940ccc2e8bbec7c4a89f953`
+- `p-8cb5949fe85b407b5b8bffb1`
+- `p-6ac8791942535b44bc303c8d`
+- `p-bce4468fccda3f4118ead484`
+- `p-93acd87deb0bec8c4daaf9d1`
+- `p-928e766536d86e13f48bd8cd`
+- `p-6a4a9dc4d087f2df73c78327`
+- `p-64f1b94c24c9fd09be5fb5f5`
+- `p-cf2765246bd3fb9c534af65d`
+- `p-b3305feeb50e6518f6056a50`
+- `p-e2f1aff97edf899da074a0bc`
+- `p-ab924c3bc3bd68186b475f24`
+- `p-f61c4ddd877729dce7c44680`
+- `p-4e3bd7d4e9aed7bd6f187bf4`
+- `p-f42034704514d8ad920ce80c`
+- `p-be5c4af17a49840352d41c54`
+- `p-8aecfddcb084483782bf192d`
+- `p-d5364badd67d32d2338e9b24`
+- `p-407ee8cf6de882ee5e6d71f9`
+- `p-a5070b2b3b094122d148f994`
+
+## rq-4b9165a9b350af357a26b01cc2ec91de
+
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 49
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9fc6c20101fbbda87e218cf4`
+- `p-af3d7fe04b71d4c11029a9b8`
+- `p-4a646eeb23dddeca80ff00cd`
+- `p-df3e46349e8aa35f5ccde4e3`
+- `p-05e35bb6e888c7f12ee4581a`
+- `p-6f816c44d6676e82e4ba49bd`
+- `p-a341633b7a21ba695a8375b9`
+- `p-ee1f7e6bc37af7f0b6d0efb3`
+- `p-4c1d611ed2608abd3b27ca55`
+- `p-db13a6abf18103ef48bc0d44`
+- `p-93896e86bc0cc5e0954ca9cc`
+- `p-a5f1da3399d14121beac8825`
+- `p-ee1bdd9e38558f44d43d20a4`
+- `p-a87c8388203ec52fe11a37bc`
+- `p-bdcfb6465199ee48f71e5429`
+- `p-82ebe30365d8534eba7a0f4a`
+- `p-632a6211d8bd1f3e00a9dd76`
+- `p-ee5bfec3390607e8faf7d0ad`
+- `p-4e0f597f24af9aab7b508353`
+- `p-6f88fd5d654ada81ddcce2a7`
+
+## rq-3713dc91a630d50a22f4d19bc680d087
+
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 35
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ca7961a155f2406f4391bbf3`
+- `p-e8c01d0827c57fd8b78aba7a`
+- `p-518bfe127562a0f8ba4bdf57`
+- `p-5b766dfc2eecbeba0f2a0648`
+- `p-fe911db35345da732890acc8`
+- `p-eb4a13e4ca413e6b6991d2eb`
+- `p-19eda75318ccd7749eaf59f1`
+- `p-98c3dce2a8c913089bb95e55`
+- `p-bb963207c7ae29b7ee41f12d`
+- `p-99126ba83a18af11edc4ba13`
+- `p-8bb4d9d2897d06e0a24ed28c`
+- `p-e946d77818a0b9d24c918bfc`
+- `p-0550d51133397765c39fc4ca`
+- `p-a3e05ba7b925bc49c29f5849`
+- `p-0f3081541da470c2028571da`
+- `p-7d1c14c94a27bf476ac1cba9`
+- `p-0d262b314674cbccfcdb503c`
+- `p-666d452db2a1e0e9299d974d`
+- `p-4a163da13d73946d921495b3`
+- `p-733a3ddef1dbf5c3e502052f`
+
+## rq-ae97f94aa503a5a7dadba3968583a048
+
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 28
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9188d67d0f9eba4198e3b65c`
+- `p-17ed5f708023b731f9c32f54`
+- `p-820a72ef5e703146ba60cfa8`
+- `p-964ecd31950fe025a6d8b53e`
+- `p-8573d921568cc4ef6de3cd17`
+- `p-0216af6eade6e8acd5e9762e`
+- `p-8f633f162ebc2d7d6ae10c35`
+- `p-2ee17840536301fd50aebe6f`
+- `p-b5f15ed997a4bac521f05766`
+- `p-ce16facb8381b794c0bbd339`
+- `p-d6f9918e7ab17442f3eaa9f3`
+- `p-38daa3600abc367f7a750de1`
+- `p-8d2c7bfe851ca900e587b806`
+- `p-44561a79c68d5f6202c06770`
+- `p-c38c5911ef6dcdbdf8e03cdb`
+- `p-a4108ae0f699d92ff5f38e00`
+- `p-e8872ea437b2e3a1ee71805b`
+- `p-f255d67b2309d0b512ad7066`
+- `p-9bf144707323e209cdeeeb71`
+- `p-4ca87c75fa9adf0069af3ea7`
