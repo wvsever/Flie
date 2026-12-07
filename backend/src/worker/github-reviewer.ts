@@ -18,12 +18,20 @@ export function githubReviewerId(
   repository: string,
   repositoryId: string,
 ): string | null {
+  // New GitHub repositories use immutable subject claims (owner and repository IDs).
+  // The repository ID is pinned independently; the owner ID is signed by GitHub.
+  const [owner, name] = repository.split('/');
+  const ownerId = claims['repository_owner_id'];
+  const immutableSubject =
+    owner && name && typeof ownerId === 'string' && /^[0-9]+$/.test(ownerId)
+      ? `repo:${owner}@${ownerId}/${name}@${repositoryId}:environment:demo`
+      : null;
   if (
     claims['repository'] !== repository ||
     claims['repository_id'] !== repositoryId ||
     claims['ref'] !== 'refs/heads/main' ||
     claims['environment'] !== 'demo' ||
-    claims.sub !== `repo:${repository}:environment:demo` ||
+    (claims.sub !== `repo:${repository}:environment:demo` && claims.sub !== immutableSubject) ||
     claims.aud !== AUDIENCE
   )
     return null;
