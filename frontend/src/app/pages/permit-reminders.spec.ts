@@ -3,7 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { settle } from '../testing/settle';
-import { PermitRemindersPage, type PermitReminder } from './permit-reminders';
+import {
+  PermitRemindersPage,
+  type PermitReminder,
+  type VehiclePaperReminder,
+} from './permit-reminders';
 
 // BC16, ADR 0052: permit expiry reminders by e-mail, a sub-page of Settings; synthetic data.
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -13,6 +17,18 @@ const sent: PermitReminder = {
   worksiteId: HARBOUR,
   kind: 'container',
   validUntil: '2026-12-11',
+  state: 'sent',
+  failure: null,
+  attempts: 1,
+  updatedAt: '2026-12-04T03:17:00.000Z',
+};
+const VAN = '9d6e5b8f-2c7e-4f40-8b5d-6e7f8a9b0c12';
+const paperSent: VehiclePaperReminder = {
+  id: '77777777-7777-4777-8777-777777777777',
+  paperId: '88888888-8888-4888-8888-888888888888',
+  vehicleId: VAN,
+  kind: 'inspection-certificate',
+  validUntil: '2026-12-15',
   state: 'sent',
   failure: null,
   attempts: 1,
@@ -30,7 +46,11 @@ describe('PermitRemindersPage (BC16, ADR 0052)', () => {
   let fixture: ComponentFixture<PermitRemindersPage>;
   let http: HttpTestingController;
 
-  async function open(mail: string, emailReminders: boolean): Promise<void> {
+  async function open(
+    mail: string,
+    emailReminders: boolean,
+    vehiclePaperEmailReminders = false,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -40,10 +60,14 @@ describe('PermitRemindersPage (BC16, ADR 0052)', () => {
     await settle(fixture);
     http
       .expectOne('/api/v1/site-permit-settings')
-      .flush({ reminderDays: 14, emailReminders, version: 2, mail });
+      .flush({ reminderDays: 14, emailReminders, vehiclePaperEmailReminders, version: 2, mail });
     http.expectOne('/api/v1/site-permit-reminders').flush({ reminders: [sent, failed] });
     http.expectOne('/api/v1/worksites').flush({
       worksites: [{ id: HARBOUR, label: 'Harbour site (demo)', state: 'active' }],
+    });
+    http.expectOne('/api/v1/vehicle-paper-reminders').flush({ reminders: [paperSent] });
+    http.expectOne('/api/v1/vehicles').flush({
+      vehicles: [{ id: VAN, label: 'Van 1 (demo)', plate: null, state: 'active', version: 1 }],
     });
     await settle(fixture);
   }
@@ -80,10 +104,49 @@ describe('PermitRemindersPage (BC16, ADR 0052)', () => {
     root().querySelector('form')?.dispatchEvent(new Event('submit'));
     const request = http.expectOne('/api/v1/site-permit-settings');
     expect(request.request.method).toBe('PUT');
-    expect(request.request.body).toEqual({ emailReminders: true, version: 2 });
-    request.flush({ reminderDays: 14, emailReminders: true, version: 3 });
+    expect(request.request.body).toEqual({
+      emailReminders: true,
+      vehiclePaperEmailReminders: false,
+      version: 2,
+    });
+    request.flush({
+      reminderDays: 14,
+      emailReminders: true,
+      vehiclePaperEmailReminders: false,
+      version: 3,
+    });
     await settle(fixture);
     expect(root().textContent).toContain('E-mail reminders saved.');
+  });
+
+  it('lists the vehicle papers e-mailed and turns their own switch on (BC45)', async () => {
+    await open('configured', true, false);
+    const paperRows = [...root().querySelectorAll('li[data-paper-state]')].map((li) =>
+      li.textContent.replace(/\s+/g, ' ').trim(),
+    );
+    expect(paperRows).toHaveLength(1);
+    expect(paperRows[0]).toContain('Inspection certificate of Van 1 (demo) ends on');
+    expect(paperRows[0]).toContain('E-mailed on');
+    const box = root().querySelector<HTMLInputElement>('input[name="vehiclePaperEmailReminders"]');
+    if (box === null) throw new Error('checkbox');
+    expect(box.checked).toBe(false);
+    box.checked = true;
+    box.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    root().querySelector('form')?.dispatchEvent(new Event('submit'));
+    const request = http.expectOne('/api/v1/site-permit-settings');
+    expect(request.request.body).toEqual({
+      emailReminders: true,
+      vehiclePaperEmailReminders: true,
+      version: 2,
+    });
+    request.flush({
+      reminderDays: 14,
+      emailReminders: true,
+      vehiclePaperEmailReminders: true,
+      version: 3,
+    });
+    await settle(fixture);
   });
 
   it('says when nothing can be sent, as in a demo', async () => {

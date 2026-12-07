@@ -1652,7 +1652,11 @@ async function lowEmissionZone(): Promise<number> {
  * inspection station or road authority. Returns how many papers were recorded and how many
  * planned days fall after van 1's certificate ended.
  */
-async function vehiclePapers(): Promise<{ papers: number; after: number }> {
+async function vehiclePapers(): Promise<{
+  papers: number;
+  after: number;
+  van1: { paperId: string; vehicleId: string; validUntil: string };
+}> {
   const { vehicles: list } = await api<{ vehicles: { id: string; label: string }[] }>(
     'admin',
     'GET',
@@ -1698,9 +1702,14 @@ async function vehiclePapers(): Promise<{ papers: number; after: number }> {
       validUntil: addDays(today, 120),
     },
   ];
-  for (const paper of papers)
-    await api('admin', 'POST', '/vehicle-papers', { id: randomUUID(), ...paper });
-  return { papers: papers.length, after: days.filter((day) => day > ends).length };
+  const ids = papers.map(() => randomUUID());
+  for (const [index, paper] of papers.entries())
+    await api('admin', 'POST', '/vehicle-papers', { id: ids[index], ...paper });
+  return {
+    papers: papers.length,
+    after: days.filter((day) => day > ends).length,
+    van1: { paperId: ids[0] ?? '', vehicleId: idOf(text.vehicles.van1), validUntil: ends },
+  };
 }
 
 /**
@@ -2566,10 +2575,19 @@ async function sitePermits(): Promise<{ recorded: number; container: string }> {
  * Permit reminders by e-mail (BC16, ADR 0052): the office turned them on, and the log shows the
  * container permit at the Mechelen flats reminded once, fourteen days before it ends. The demo
  * never sends e-mail, so the row is written as the mock provider would have answered; its page
- * says the list is invented. No address is stored.
+ * says the list is invented. No address is stored. Vehicle paper reminders (BC45, ADR 0049
+ * amendment of 7 December 2026) are turned on too, and van 1's certificate shows as reminded last
+ * night, as the mock provider would have answered.
  */
-async function permitReminders(container: string): Promise<number> {
-  await api('admin', 'PUT', '/site-permit-settings', { emailReminders: true, version: 0 });
+async function permitReminders(
+  container: string,
+  van1: { paperId: string; vehicleId: string; validUntil: string },
+): Promise<{ permits: number; papers: number }> {
+  await api('admin', 'PUT', '/site-permit-settings', {
+    emailReminders: true,
+    vehiclePaperEmailReminders: true,
+    version: 0,
+  });
   const validUntil = addDays(thisMonday, 4);
   const at = `${addDays(validUntil, -14)}T03:17:00.000Z`;
   const sendKey = randomUUID();
@@ -2577,7 +2595,13 @@ async function permitReminders(container: string): Promise<number> {
     `INSERT INTO site_permit_reminders (id, permit_id, worksite_id, kind, valid_until, send_key, state, provider, provider_message_id, attempts, created_at, updated_at) VALUES ${row(randomUUID(), container, siteIds.mechelen, 'container', validUntil, sendKey, 'sent', 'mock', `mock-permit-reminder-${sendKey}`, 1, at, at)};`,
   ]);
   const log = await api<{ reminders: unknown[] }>('admin', 'GET', '/site-permit-reminders');
-  return log.reminders.length;
+  const paperAt = `${today}T03:17:00.000Z`;
+  const paperKey = randomUUID();
+  await executeSql('vehicle-paper-reminders', [
+    `INSERT INTO vehicle_paper_reminders (id, paper_id, vehicle_id, kind, valid_until, send_key, state, provider, provider_message_id, attempts, created_at, updated_at) VALUES ${row(randomUUID(), van1.paperId, van1.vehicleId, 'inspection-certificate', van1.validUntil, paperKey, 'sent', 'mock', `mock-vehicle-paper-reminder-${paperKey}`, 1, paperAt, paperAt)};`,
+  ]);
+  const paperLog = await api<{ reminders: unknown[] }>('admin', 'GET', '/vehicle-paper-reminders');
+  return { permits: log.reminders.length, papers: paperLog.reminders.length };
 }
 
 /**
@@ -3251,7 +3275,7 @@ async function main(): Promise<void> {
     const agency = await agencyInvoices();
     const safe = await safety();
     const { recorded: permits, container } = await sitePermits();
-    const reminded = await permitReminders(container);
+    const reminded = await permitReminders(container, papers.van1);
     const coordinated = await siteCoordination();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
@@ -3453,7 +3477,14 @@ async function main(): Promise<void> {
         'site permits, one ending this Friday before planned work, and a signalling authorisation',
         permits === 5,
       ],
-      ['permit reminders by e-mail turned on, with one reminder in the log', reminded === 1],
+      [
+        'permit reminders by e-mail turned on, with one reminder in the log',
+        reminded.permits === 1,
+      ],
+      [
+        'vehicle paper reminders by e-mail turned on, with van 1 reminded in the log',
+        reminded.papers === 1,
+      ],
       [
         'vehicle papers, with a van planned after its inspection certificate ended',
         papers.papers === 3 && papers.after > 0,

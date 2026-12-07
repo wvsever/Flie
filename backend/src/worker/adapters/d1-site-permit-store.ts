@@ -233,14 +233,21 @@ export class D1SitePermitStore implements SitePermitStore {
   async settings(): Promise<SitePermitSettings | null> {
     const row = await this.db
       .prepare(
-        'SELECT reminder_days, email_reminders, version FROM site_permit_settings WHERE id = 1',
+        `SELECT reminder_days, email_reminders, vehicle_paper_email_reminders, version
+         FROM site_permit_settings WHERE id = 1`,
       )
-      .first<{ reminder_days: number; email_reminders: number; version: number }>();
+      .first<{
+        reminder_days: number;
+        email_reminders: number;
+        vehicle_paper_email_reminders: number;
+        version: number;
+      }>();
     return row === null
       ? null
       : {
           reminderDays: row.reminder_days,
           emailReminders: row.email_reminders === 1,
+          vehiclePaperEmailReminders: row.vehicle_paper_email_reminders === 1,
           version: row.version,
         };
   }
@@ -252,31 +259,42 @@ export class D1SitePermitStore implements SitePermitStore {
     now: string,
   ): Promise<boolean> {
     const email = settings.emailReminders ? 1 : 0;
+    const papers = settings.vehiclePaperEmailReminders ? 1 : 0;
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO site_permit_settings (id, reminder_days, email_reminders, version, updated_at)
-               VALUES (1, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO site_permit_settings (id, reminder_days, email_reminders,
+                 vehicle_paper_email_reminders, version, updated_at)
+               VALUES (1, ?, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
-            .bind(settings.reminderDays, email, now)
+            .bind(settings.reminderDays, email, papers, now)
         : this.db
             .prepare(
               `UPDATE site_permit_settings
-               SET reminder_days = ?, email_reminders = ?, version = version + 1, updated_at = ?
+               SET reminder_days = ?, email_reminders = ?, vehicle_paper_email_reminders = ?,
+                 version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
-            .bind(settings.reminderDays, email, now, expectedVersion);
+            .bind(settings.reminderDays, email, papers, now, expectedVersion);
     const [result] = await this.db.batch([
       write,
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'site-permit-settings.update', 'site-permit-settings', '1', ?,
-             json_object('reminderDays', ?, 'emailReminders', json(?))
+             json_object('reminderDays', ?, 'emailReminders', json(?),
+               'vehiclePaperEmailReminders', json(?))
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, now, settings.reminderDays, email === 1 ? 'true' : 'false'),
+        .bind(
+          this.newId(),
+          actorId,
+          now,
+          settings.reminderDays,
+          email === 1 ? 'true' : 'false',
+          papers === 1 ? 'true' : 'false',
+        ),
     ]);
     return (result?.meta.changes ?? 0) === 1;
   }

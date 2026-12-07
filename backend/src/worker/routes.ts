@@ -245,6 +245,7 @@ export type RouteId =
   | 'vehiclePapers.create'
   | 'vehiclePaper.update'
   | 'vehiclePaper.remove'
+  | 'vehiclePaperReminders.list'
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
@@ -456,6 +457,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/vehicle-papers/:id',
     methods: { PATCH: 'vehiclePaper.update', DELETE: 'vehiclePaper.remove' },
   },
+  // Their e-mailed reminders (ADR 0049 amendment of 7 December 2026); administrators only.
+  { path: '/vehicle-paper-reminders', methods: { GET: 'vehiclePaperReminders.list' } },
   { path: '/me/trips', methods: { POST: 'me.trips.create' } },
   { path: '/trips', methods: { GET: 'trips.list', POST: 'trips.create' } },
   { path: '/trips/:id', methods: { GET: 'trip.get' } },

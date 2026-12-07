@@ -2588,6 +2588,9 @@ export const pagesNl: PageMessages = {
   'vehiclePapers.categoryOption': 'Categorie {category}',
   'vehiclePapers.categoryHint':
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
+  // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
+  'vehiclePapers.onBoardHint':
+    'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
   'vehiclePapers.state.valid': 'Geldig',
@@ -2619,15 +2622,22 @@ export const pagesNl: PageMessages = {
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
   // Permit reminders by e-mail (BC16, ADR 0052).
-  'permitReminders.title': 'Herinneringen voor vergunningen per e-mail',
-  'permitReminders.linkHint': 'een e-mail aan het kantoor voordat een vergunning afloopt',
+  'permitReminders.title': 'Herinneringen per e-mail',
+  'permitReminders.linkHint':
+    'een e-mail aan het kantoor voordat een vergunning of een voertuigdocument afloopt',
   'permitReminders.back': 'Instellingen',
   'permitReminders.intro':
-    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen latere vergunning van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
+    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning of elk voertuigdocument waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen later document van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
   'permitReminders.settingTitle': 'Het kantoor mailen',
   'permitReminders.enable': 'Het kantoor mailen voordat een vergunning afloopt',
   'permitReminders.enableHint':
     'Eén keer per vergunning en laatste dag, ten hoogste {days} dagen vooraf, zoals ingesteld onder Instellingen. Een verlengde vergunning geeft één nieuwe herinnering.',
+  'permitReminders.enablePapers': 'Het kantoor mailen voordat een voertuigdocument afloopt',
+  'permitReminders.enablePapersHint':
+    'Een keuringsbewijs of vergunning voor uitzonderlijk vervoer van een actief voertuig, één keer per document en laatste dag, ten hoogste {days} dagen vooraf. De e-mail noemt het voertuig, het document en de laatste dag; nooit de nummerplaat of wie ermee rijdt.',
+  'permitReminders.papersLogTitle': 'Verstuurde herinneringen voor voertuigdocumenten',
+  'permitReminders.papersAdvice':
+    'Flie herhaalt de datum die van het document werd overgetypt: het berekent geen keuringstermijn of geldigheid en blokkeert geen rit.',
   'permitReminders.mail.configured':
     'Er is een mailprovider ingesteld: herinneringen gaan naar het adres waarvan uw installatie verstuurt.',
   'permitReminders.mail.notConfigured':
@@ -2635,12 +2645,12 @@ export const pagesNl: PageMessages = {
   'permitReminders.mail.demo':
     'Dit is een demo: die verstuurt nooit e-mail. De lijst hieronder is verzonnen.',
   'permitReminders.saved': 'Herinneringen per e-mail opgeslagen.',
-  'permitReminders.logTitle': 'Verstuurde herinneringen',
+  'permitReminders.logTitle': 'Verstuurde herinneringen voor vergunningen',
   'permitReminders.none': 'Er is nog geen herinnering gemaild.',
   'permitReminders.sent': 'Gemaild op {when}.',
   'permitReminders.pending': 'Wordt verstuurd.',
   'permitReminders.failed':
-    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw zolang de vergunning niet afgelopen is.',
+    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw tot de laatste dag voorbij is.',
   'permitReminders.failure.unauthorized': 'de mailprovider weigerde de sleutel.',
   'permitReminders.failure.rejected': 'de mailprovider weigerde het bericht.',
   'permitReminders.failure.rate-limited': 'de limiet van de mailprovider was bereikt.',
