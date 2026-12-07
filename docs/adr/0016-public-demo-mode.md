@@ -87,3 +87,9 @@ Status: accepted by the project owner, 2 December 2026. [Decision](../decisions-
 - **Wording.** A provider entry may set `"kind": "email-code"`, which the sign-in page shows as **Sign in with a code by email**, translated; any other kind is refused and the list offers no provider, as for other configuration mistakes. The page's hint no longer names providers: *Sign in, then choose an invented person*.
 - **Privacy.** The [reviewer notice](../privacy-inventory.md#hosted-demo-reviewer-information) names the email provider as a recipient of the email address. No email address reaches Flie's database, logs or snapshots.
 
+
+## Amendment: passing-revision deployment and export integrity (7 December 2026)
+
+Status: accepted by the project owner in principle; implementation proposed for CI and hosted qualification. A successful main push CI triggers a code-only demo deployment; the scheduled or manual refresh also replaces the synthetic data. Both select the newest passing main revision. If none is available or automatic deployment is off, the workflow makes no remote changes. This prevents a migration or data import from an unverified revision while another Worker remains deployed.
+
+The export orders parent tables before children (reverse order for deletion), excludes all sign-in sessions and verifies its exact SQL twice against a fresh copy of the migrated schema with foreign-key checks enabled. CI rehearses exports with and without generated photos and runs the demo browser guide before permitting deployment. The remote import still needs qualification: on 6 December the refresh failed with a D1 foreign-key constraint, after applying migrations without deploying code. No claim is made that the remote failure is resolved until a new import passes.
