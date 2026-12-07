@@ -1,0 +1,86 @@
+"""Synthetic extraction and navigation regression tests, no network or legal assumptions."""
+import importlib.util
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+path = pathlib.Path(__file__).with_name("legal-index.py")
+spec = importlib.util.spec_from_file_location("legal_index", path)
+index = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = index
+spec.loader.exec_module(index)
+
+
+class LegalIndexTests(unittest.TestCase):
+    def source(self, **fields):
+        return dict(id="synthetic", title="Example", authority="LEGISLATION",
+                    status="VERIFIED", sha256="a" * 64, **fields)
+
+    def test_html_article_and_paragraph(self):
+        blocks = index.html_blocks("<head><title>hidden</title></head><p>Art. 30bis. § 1. First.</p>\n<p>§ 2. Second.</p><script>hidden</script><p>Art. 31. Last.</p>")
+        self.assertEqual(len(blocks), 3)
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual([(r["article"], r["paragraph"]) for r in rows],
+                         [("Art. 30bis", "§ 1"), ("Art. 30bis", "§ 2"), ("Art. 31", "")])
+        self.assertEqual(rows[1]["line"], 2)
+        self.assertEqual(rows, index.passages(self.source(), blocks))
+        self.assertNotEqual(rows[0]["id"], rows[1]["id"])
+
+    def test_multilingual_article_candidates(self):
+        for text, expected in [("Article premier. Le texte", "Art. premier"),
+                               ("Artikel 4.2.1. Tekst", "Art. 4.2.1"),
+                               ("Art. VI.3-27. Texte", "Art. VI.3-27"),
+                               ("Artikel 5 Absatz 2", "Art. 5")]:
+            row = index.passages(self.source(), [index.Block(text, "line 1")])[0]
+            self.assertEqual(row["article"], expected)
+
+    def test_versioned_json(self):
+        versions = [{"ArtikelVersie": {"ArtikelNummer": "2.", "Id": 10,
+                    "Tekst": "<p>§ 1. Old.</p>", "StartDatum": "2024-01-01"}},
+                    {"ArtikelVersie": {"ArtikelNummer": "2.", "Id": 11,
+                    "Tekst": "<p>§ 1. New.</p>", "StartDatum": "2026-01-01"}}]
+        raw = json.dumps({"Inhoud": {"ArtikelVersies": versions}}).encode()
+        blocks, _ = index.extract(pathlib.Path("test.json"), raw)
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual([r["versionId"] for r in rows], ["10", "11"])
+        self.assertEqual(rows[1]["versionStart"], "2026-01-01")
+        self.assertIn("/ArtikelVersies/1/", rows[1]["locator"])
+
+    def test_unnumbered_ranges_and_version_hash(self):
+        blocks = [index.Block(f"line {i}", f"text line {i}") for i in range(1, 44)]
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual([(r["firstBlock"], r["lastBlock"]) for r in rows], [(1, 20), (21, 40), (41, 43)])
+        self.assertTrue(all(r["kind"] == "text-range" for r in rows))
+        changed = dict(self.source(), sha256="b" * 64)
+        self.assertNotEqual(rows[0]["id"], index.passages(changed, blocks)[0]["id"])
+
+    def test_hash_guard_and_stale_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / "legal-sources").mkdir()
+            (root / "legal-sources/synthetic.txt").write_text("Art. 1. Text")
+            with self.assertRaisesRegex(ValueError, "hash differs"):
+                index.load_source(root, self.source(file="synthetic.txt"))
+            out = root / "generated"
+            files = {"sources/synthetic.md": "index\n"}
+            self.assertEqual(index.sync(files, out, True), 1)
+            self.assertEqual(index.sync(files, out, False), 0)
+            self.assertEqual(index.sync(files, out, True), 0)
+            (out / "extra.md").write_text("stale")
+            self.assertEqual(index.sync(files, out, True), 1)
+
+    def test_markdown_links_and_missing_copy(self):
+        source = self.source(file="synthetic.txt")
+        rows = index.passages(source, [index.Block("Art. 1. Text", "text line 1", line=1)])
+        markdown = index.source_md(source, rows, [], "EXTRACTED", [])
+        self.assertIn("../../../../legal-sources/synthetic.txt#L1", markdown)
+        self.assertIn(rows[0]["id"], markdown)
+        self.assertNotIn("<script>", index.md("<script>"))
+        missing = dict(self.source(), sha256=None)
+        self.assertEqual(index.load_source(pathlib.Path("."), missing)[2], "NO_COPY")
+
+
+if __name__ == "__main__":
+    unittest.main()
