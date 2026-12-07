@@ -10,8 +10,8 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 
 | Package ID | Status | Propositions | Distinct cited assigned passages | Assigned passages |
 |---|---|---:|---:|---:|
-| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 7 | 6 | 20 |
-| `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 2 | 2 | 5 |
+| `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 21 | 20 | 20 |
+| `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 5 | 5 | 5 |
 | `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 16 | 11 | 20 |
 | `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 11 | 9 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 2 | 2 | 20 |
@@ -64,7 +64,7 @@ The 22 initial JSON records were reformatted after the Prettier failure. Nine fu
 
 ## Further research — 2026-12-07
 
-PR #35 merged after all applicable CI checks, including exact-quotation validation, passed. This follow-up adds 14 unreviewed propositions. Total proposed records: 45; distinct assigned passages cited: 37 of 185. All ten packages remain partial. New records await CI.
+PR #35 merged after all applicable CI checks, including exact-quotation validation, passed. This follow-up adds 14 unreviewed propositions. Total proposed records: 45; distinct assigned passages cited: 37 of 185. All ten packages remain partial. New records passed legal-only CI in PR #49 before merge.
 
 - [AI Act Article 91(5): response to Commission information request](lk-b87a07ef-9814-4a88-bd18-a1f171080457.json) — `p-b3e2c4cd4d17aeef6c453263`
 - [AI Act Article 92(5): access for model evaluation](lk-5ec93463-6ec5-479b-94ad-2dff0fd30cb1.json) — `p-d7e412bc38fb3a779b6a83d2`
@@ -80,3 +80,25 @@ PR #35 merged after all applicable CI checks, including exact-quotation validati
 - [CLP Article 45(2): confidentiality of emergency information](lk-dc4f3e7d-b6f8-4423-9e0a-4b9ccb3f5222.json) — `p-99796f89d9645b00f7d54345`
 - [CLP Article 50(2)(a): ECHA guidance to industry](lk-bc5cccf1-13df-4b26-9522-05d24aa62d1e.json) — `p-cc5a4867d6917a053ceb2a27`
 - [CLP Article 62: historical application dates](lk-f24a24d5-ea1f-48dc-8fa4-b8d7725058de.json) — `p-999d4913b9797b9ff332b9ae`
+
+## AI Act passage coverage — stage 3
+
+PR #49 merged after applicable CI passed. This follow-up adds 17 unreviewed propositions. Total proposed records: 62; distinct assigned passages cited: 54 of 185. All 25 assigned AI Act passages now have at least one proposition, but individual signals and contextual requirements have not been exhaustively reviewed; packages remain partial. New records await CI.
+
+- [AI Act Article 96(1): Commission implementation guidance](lk-c3a69b64-a97d-4c44-8057-58bba823ed13.json) — `p-902b1ac3213d94b9b441aadf`
+- [AI Act Article 97(4)–(5): delegated act procedure](lk-c95a317c-eb18-4fe9-9895-cda5dfdd7319.json) — `p-3a2753de38821e73049f15fc`
+- [AI Act Article 101(2): hearing before GPAI fine decision](lk-81f357bb-c7b3-4f90-b2d7-ae8828dbbe88.json) — `p-c52f47c95c4965ea23f312d4`
+- [AI Act Article 112(1): annual review of high-risk list and prohibited practices](lk-0ed15721-2e5b-4fc6-8ca0-cf68b28ed9c1.json) — `p-d74437c90f0ce84590a81d82`
+- [AI Act Article 112(7): voluntary code evaluation](lk-2d3f0b77-3cb6-47c6-8865-44bcaf9a8299.json) — `p-d841741221fa117a454eddb1`
+- [AI Act Article 112(13): enforcement evaluation](lk-1b7d2947-2cfb-444d-b581-d9d2b96138bc.json) — `p-4e428ce07092f67101cb9e4e`
+- [AI Act Annex III point 5(b): creditworthiness use case](lk-b1c2a872-21cb-46f2-a8db-437bf1299c4e.json) — `p-d09b8586d756ea2887470eff`
+- [AI Act Annex III point 8(a): judicial assistance use case](lk-9fe07dd3-c251-41cb-af7d-5b18817fa268.json) — `p-5c22ea4e81264bdd1b658ec2`
+- [AI Act Annex IV point 1: technical documentation system identity](lk-129f8d3c-3bd3-4fcb-ade3-d2ae21a339a5.json) — `p-3f0e0d41ab3f9df350ba1d6f`
+- [AI Act Annex VIII section A: provider registration and maintenance](lk-dd1b76a7-b0d7-4937-8cb9-224e17d95a27.json) — `p-4503db820b44041184bcc409`
+- [AI Act Annex VIII section B: maintain Article 49(2) registration](lk-255f4b65-121b-48fc-9ac5-c722e33e6f15.json) — `p-6f317df9ab9c2a829dd3bb3f`
+- [AI Act Annex VIII section C: deployer registration](lk-2d57c69d-5e53-4549-a146-7c5c16b02637.json) — `p-95a20ac8d1bf378c82a952e6`
+- [AI Act Annex IX: registration of real-world tests](lk-4ae65d86-a4ce-4a43-91f9-5b7d6c6d18b1.json) — `p-673468fe55f099a96234de16`
+- [AI Act Annex XI section 1: GPAI model identity and acceptable use](lk-92346f8a-494a-4f5c-b839-c852bed74310.json) — `p-d714be66addf8037ce7cd502`
+- [AI Act Annex XIV point 1: scope of designated assessment bodies](lk-b685e735-2aa7-44bb-8e92-f249565beabc.json) — `p-116ddde568cb353d37df5cca`
+- [AI Act Annex XIV point 3(a): symbolic AI designation code](lk-624931e5-0cb1-44b4-a8e3-dc4f5da576d1.json) — `p-841bafb5c4bf97c0101e641f`
+- [AI Act Annex XIV point 4: designation application codes](lk-8f42c5f9-d7f5-4b9e-bf6e-e0570836463d.json) — `p-685424168ecb3d45d48f3775`
