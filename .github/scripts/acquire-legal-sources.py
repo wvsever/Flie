@@ -6,6 +6,7 @@ identity, completeness, dates and personal data before adding them to legal-sour
 """
 import concurrent.futures
 import hashlib
+import io
 import json
 import pathlib
 import re
@@ -13,6 +14,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -55,10 +57,15 @@ def acquire(source, output, hosts):
     if source["mode"] != "fetch":
         return dict(result, outcome="MANUAL_REVIEW")
     try:
-        req = urllib.request.Request(
-            source["url"],
-            headers={"User-Agent": "Flie-legal-source-acquisition/1.0", "Accept": "text/html,application/pdf,application/xhtml+xml"},
-        )
+        headers = {"User-Agent": "Flie-legal-source-acquisition/1.0", "Accept": "text/html,application/pdf,application/xhtml+xml"}
+        publisher = urllib.parse.urlsplit(source["url"])
+        if publisher.hostname == "publications.europa.eu" and publisher.path.startswith("/resource/celex/"):
+            # Official Publications Office REST interface (not the EUR-Lex browser).
+            headers.update({"Accept": "application/xhtml+xml", "Accept-Language": "eng",
+                            "Accept-Max-Cs-Size": str(LIMIT)})
+        if source.get("format") == "docx":
+            headers["Accept"] = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        req = urllib.request.Request(source["url"], headers=headers)
         with urllib.request.build_opener(Redirects(hosts)).open(req, timeout=25) as response:
             data = response.read(LIMIT + 1)
             final_url = response.geturl()
@@ -70,7 +77,19 @@ def acquire(source, output, hosts):
             return dict(result, outcome="REJECTED", reason="response too short")
         if data.startswith(b"%PDF-") and content_type in ("application/pdf", "application/octet-stream"):
             ext = "pdf"
+        elif source.get("format") == "docx" and content_type in (
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/octet-stream"
+        ) and zipfile.is_zipfile(io.BytesIO(data)):
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                names = set(archive.namelist())
+                if not {"[Content_Types].xml", "word/document.xml"} <= names or any(
+                    n.lower().endswith("vbaproject.bin") for n in names
+                ):
+                    return dict(result, outcome="REJECTED", reason="not a macro-free Word document")
+            ext = "docx"
         elif content_type in ("text/html", "application/xhtml+xml"):
+            if source.get("format") == "docx":
+                return dict(result, outcome="REJECTED", reason="expected Word document, received HTML")
             ext = "html"
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)
