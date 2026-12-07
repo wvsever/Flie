@@ -5653,6 +5653,152 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
   return problems;
 }
 
+/** A monitoring run never replaces an accepted copy, even when the publisher changes it. */
+async function monitor(output: string): Promise<void> {
+  const day = today();
+  mkdirSync(output, { recursive: true });
+  const regulatory = readFileSync(join(repoRoot, 'docs', 'regulations-details.md'), 'utf8');
+  const sections = regulatory.split(/^#{1,6} /m);
+  const maxBytes = 16 * 1024 * 1024;
+  const secretPattern =
+    /AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY/i;
+  const challengePattern =
+    /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i;
+  type Observation = Record<string, unknown> & { outcome: string };
+  async function check(source: LegalSource): Promise<Observation> {
+    const references = sections
+      .filter((section) => section.includes(source.id))
+      .map((section) => section.split('\n')[0] ?? '')
+      .filter((heading) => /REG-/i.test(heading));
+    const base = {
+      id: source.id,
+      authority: source.authority,
+      status: source.status,
+      previousSha256: source.sha256,
+      recheckAfter: source.recheckAfter,
+      effectiveFrom: source.effectiveFrom,
+      effectiveTo: source.effectiveTo,
+      potentialRegulatoryReferences: references,
+    };
+    if (skipped(source, day)) return { ...base, outcome: 'WAITING' };
+    if (WAITING.has(source.status)) return { ...base, outcome: 'RECHECK_DUE' };
+    if (source.status === 'SUPERSEDED') return { ...base, outcome: 'HISTORICAL' };
+    if (source.how !== 'fetch' || source.url === undefined || !WITH_COPY.has(source.status))
+      return { ...base, outcome: 'MANUAL_REVIEW' };
+    try {
+      const original = new URL(source.url);
+      if (original.protocol !== 'https:' || original.username || original.password)
+        return { ...base, outcome: 'MANUAL_REVIEW', reason: 'unsafe source URL' };
+      if (
+        original.hostname === 'www.ejustice.just.fgov.be' ||
+        original.hostname === 'ejustice.just.fgov.be'
+      )
+        return { ...base, outcome: 'MANUAL_REVIEW', reason: 'Gazette or Justel browser access' };
+      const host = original.hostname.replace(/^www\./, '');
+      const signal = AbortSignal.timeout(30_000);
+      let url = original;
+      let response: Response | undefined;
+      for (let redirects = 0; redirects < 5; redirects += 1) {
+        response = await fetch(url, { redirect: 'manual', signal });
+        if (response.status < 300 || response.status >= 400) break;
+        const location = response.headers.get('location');
+        await response.body?.cancel();
+        response = undefined;
+        if (location === null) break;
+        url = new URL(location, url);
+        if (
+          url.protocol !== 'https:' ||
+          url.hostname.replace(/^www\./, '') !== host ||
+          url.username ||
+          url.password
+        )
+          return { ...base, outcome: 'MANUAL_REVIEW', reason: 'publisher redirect' };
+      }
+      if (!response?.ok || response.body === null)
+        return { ...base, outcome: 'NOT_DOWNLOADED', httpStatus: response?.status };
+      let ext: string = source.ext ?? 'pdf';
+      const expected =
+        ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+      if (!(response.headers.get('content-type') ?? '').includes(expected)) {
+        await response.body.cancel();
+        return { ...base, outcome: 'REJECTED', reason: 'unexpected media type' };
+      }
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      const reader = response.body.getReader();
+      for (;;) {
+        const part = await reader.read();
+        if (part.done) break;
+        const chunk: unknown = part.value;
+        if (!(chunk instanceof Uint8Array)) {
+          await reader.cancel();
+          return { ...base, outcome: 'REJECTED', reason: 'unexpected response chunk' };
+        }
+        size += chunk.length;
+        if (size > maxBytes) {
+          await reader.cancel();
+          return { ...base, outcome: 'MANUAL_REVIEW', reason: 'size limit' };
+        }
+        chunks.push(chunk);
+      }
+      let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
+      if (ext === 'pdf' && !Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-')))
+        return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
+      if (ext !== 'pdf') {
+        const raw = new TextDecoder().decode(bytes);
+        if (challengePattern.test(raw) || secretPattern.test(raw))
+          return {
+            ...base,
+            outcome: 'MANUAL_REVIEW',
+            reason: 'possible challenge or embedded credential',
+          };
+      }
+      if (ext === 'fisconet') {
+        const html = fisconetHtml(bytes);
+        if (html === null) return { ...base, outcome: 'REJECTED', reason: 'no Fisconet document' };
+        bytes = html;
+        ext = 'html';
+      } else if (ext === 'eurlex-text' || ext === 'codex-text') {
+        const content =
+          ext === 'codex-text' ? codexText(bytes) : htmlToText(new TextDecoder().decode(bytes));
+        bytes = new TextEncoder().encode(content);
+        ext = 'txt';
+      }
+      if (bytes.length < 100 || secretPattern.test(new TextDecoder().decode(bytes)))
+        return {
+          ...base,
+          outcome: 'MANUAL_REVIEW',
+          reason: 'short response or possible credential',
+        };
+      const hash = sha256(bytes);
+      if (hash === source.sha256) return { ...base, outcome: 'UNCHANGED', sha256: hash };
+      const file = `${source.id}.${hash}.${ext}`;
+      writeFileSync(join(output, file), bytes);
+      return { ...base, outcome: 'CHANGED_UNREVIEWED', sha256: hash, bytes: bytes.length, file };
+    } catch (error) {
+      return {
+        ...base,
+        outcome: 'NOT_DOWNLOADED',
+        reason: error instanceof Error ? error.name : 'unknown error',
+      };
+    }
+  }
+  const results: Observation[] = [];
+  for (let index = 0; index < SOURCES.length; index += 4) {
+    results.push(...(await Promise.all(SOURCES.slice(index, index + 4).map(check))));
+  }
+  const counts: Record<string, number> = {};
+  for (const result of results) {
+    const outcome = result.outcome;
+    counts[outcome] = (counts[outcome] ?? 0) + 1;
+  }
+  writeFileSync(
+    join(output, 'registered-source-report.json'),
+    JSON.stringify({ checkedAt: new Date().toISOString(), counts, results }, null, 2) + '\n',
+  );
+  console.log(JSON.stringify(counts));
+}
+
 function add(id: string | undefined, file: string | undefined): number {
   const source = SOURCES.find((s) => s.id === id);
   if (source === undefined || file === undefined || !existsSync(file)) {
@@ -5829,11 +5975,12 @@ function verify(): number {
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'list') list();
 else if (command === 'fetch') process.exitCode = (await fetchAll(rest)) === 0 ? 0 : 1;
+else if (command === 'monitor' && rest[0] !== undefined) await monitor(rest[0]);
 else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
 else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
 else {
   console.error(
-    'Usage: node scripts/legal-sources.ts list | fetch [id...] | add <id> <file> | verify',
+    'Usage: node scripts/legal-sources.ts list | fetch [id...] | monitor <review-directory> | add <id> <file> | verify',
   );
   process.exitCode = 2;
 }
