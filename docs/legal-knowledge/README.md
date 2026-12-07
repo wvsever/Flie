@@ -104,3 +104,18 @@ python3 scripts/legal-review.py queue \
 For the second command the candidate folders must have names `legal-knowledge-shard-0`, etc. The queue checks all IDs/counts and retains missing/extraction-gap visibility via the upstream coverage report. A source change invalidates old proposition citations: re-extract and review the new version rather than replacing evidence silently. CI checks the authored records and exact quotations against archived sources; it cannot establish that the interpretation follows from the quotation.
 
 A proposition is PROPOSED until an independent reviewer explicitly records a research decision, checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
+
+## Research assignment Markdown
+
+Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
+
+The read-only structured legal documents workflow publishes fresh Markdown assignments in its legal-research-markdown artifact. Refresh the repository snapshot deliberately after corpus changes using the latest verified legal-review-packages artifact (or a local queue):
+
+```bash
+python3 scripts/legal-research-markdown.py \
+  --queue dist/legal-review \
+  --output docs/legal-knowledge/research
+python3 scripts/test-legal-research-markdown.py
+```
+
+The renderer verifies exact package, passage and candidate coverage against the upstream queue and current committed passage index. It does not alter source files, proposition records or agent progress. CI checks the generator with synthetic fixtures and generates current assignments without repository write access. If the committed snapshot differs from the current corpus, regenerate it before assigning affected packages.

@@ -33,3 +33,9 @@ Reuse the six structured export shards to produce deterministic multilingual lex
 Status: accepted by the agent on 2026-12-07; requested by the owner.
 
 Group unreviewed signals into bounded source-based work packages, preserving every candidate ID and original passage reference. Keep separately authored propositions in version control with stable UUIDs, independently cited actor/action/condition/exception/timing/quantity claims, and explicit limitations. Require exact quote and source-version verification in CI. A manual research review binds the proposition hash to a regulatory register entry and recorded checks; automated extraction never approves a claim. This is repository research infrastructure only, not a change to the application's compliance engine. The reviewed register and ADR 0025 remain the gate for executable rules. See [the review workflow](../legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions).
+
+## Amendment: research assignment navigation — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Publish compact priority-separated Markdown batches (at most ten review packages each) with stable package IDs, exact passage IDs, source hashes and direct source navigation. Retain the full machine-readable review queue as the authoritative generated dataset. Commit a deliberately refreshed navigation snapshot for agents to browse on GitHub, and render fresh Markdown in the read-only legal workflow. Do not commit full generated candidate text or mix mutable assignments and progress with generated pages. See the [research assignment index](../legal-knowledge/research/README.md).
