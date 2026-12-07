@@ -108,6 +108,11 @@ jobs:
         run: node scripts/demo-quota.ts
         env:
           CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+      - name: Record demo Worker CPU metrics
+        if: steps.pick.outputs.deploy == 'true'
+        run: node scripts/demo-cpu.ts
+        env:
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Build the realistic demo company
         if: steps.pick.outputs.reload == 'true' && steps.budget.outputs.refresh == 'true'
         run: |
