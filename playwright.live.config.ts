@@ -11,6 +11,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '*.live.ts',
   workers: 1,
+  timeout: 30_000,
+  expect: { timeout: 5_000 },
   retries: 0,
   forbidOnly: true,
   reporter: 'list',
@@ -18,6 +20,8 @@ export default defineConfig({
   use: {
     ...devices['Desktop Chrome'],
     baseURL: url.origin,
+    actionTimeout: 5_000,
+    navigationTimeout: 10_000,
     locale: 'en-GB',
     trace: 'off',
     video: 'off',
