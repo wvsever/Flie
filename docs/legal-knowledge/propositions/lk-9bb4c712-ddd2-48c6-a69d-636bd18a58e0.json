@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9bb4c712-ddd2-48c6-a69d-636bd18a58e0",
+  "kind": "reference",
+  "title": "EPC database access for energy expert and building owner",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-198001c87f135bd004c5b58f",
+      "versionId": "1504701",
+      "quote": "De energiedeskundige en de eigenaar van een gebouw waarvoor een energieprestatiecertificaat is opgesteld hebben alleen toegang tot de gegevens van hun eigen dossiers."
+    }
+  ],
+  "actor": {
+    "text": "Energy expert and owner of building with an EPC",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Access only their own dossiers in the EPC database.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Energy performance certificate has been drawn up for the building.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 11.2.3 §3: not a general authorisation for Flie to access government data; verify lawful access channels and identity.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
