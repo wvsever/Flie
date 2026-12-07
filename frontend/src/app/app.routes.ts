@@ -55,6 +55,12 @@ export const routes: Routes = [
         canActivateChild: [adminOnly],
         loadChildren: () => import('./pages/admin.routes').then((m) => m.ADMIN_ROUTES),
       },
+      // Ground works and utility plans of one work order (BC27, ADR 0057): from the worker's
+      // ground-works order on Today and from the site page's work orders.
+      {
+        path: 'work-orders/:id/ground-works',
+        loadComponent: () => import('./pages/ground-works'),
+      },
       // Expense receipts by photo (BC14, ADR 0037): from Today's card and the overview.
       {
         path: 'expense-receipts',

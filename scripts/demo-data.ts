@@ -30,6 +30,7 @@ import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
   DIARY_NOTES,
+  GROUND_WORKS,
   SNAG_LINK_LABEL,
   SNAGS,
   FIRST_NAMES,
@@ -2893,6 +2894,91 @@ async function snags(): Promise<number> {
 }
 
 /**
+ * Ground works at the Bruges house (BC27, ADR 0057): a drain trench for a worker who is at the
+ * house, marked by the office as mechanical ground works with an invented plan request reference,
+ * the day it was requested and the day the plans arrived. The worker recorded two findings: a
+ * water pipe 40 cm from where the plans showed it, which the office reported to an invented
+ * water network, and a telecom sleeve not on the plans, not yet reported. Records only; no
+ * photos, as the public demo has no storage.
+ */
+async function groundWorks(): Promise<{ findings: number; told: number }> {
+  const content = GROUND_WORKS[language];
+  // The latest working day, today at the latest, that the worker is at the house.
+  let date = today;
+  for (let tries = 0; tries < 20 && (!isWorkday(date) || siteFor('e1', date) !== 'bruges'); tries++)
+    date = addDays(date, -1);
+  if (siteFor('e1', date) !== 'bruges') throw new Error('No day at the Bruges house for e1.');
+  interface Order {
+    readonly id: string;
+    readonly version: number;
+  }
+  let order = (
+    await api<{ workOrder: Order }>('admin', 'POST', `/worksites/${siteIds.bruges}/work-orders`, {
+      id: randomUUID(),
+      title: content.title,
+      description: content.description,
+      plannedOn: date,
+    })
+  ).workOrder;
+  for (const [as, action, extra] of [
+    ['admin', 'assign', { workerId: workerOf('e1') }],
+    ['e1', 'start', {}],
+  ] as const) {
+    order = (
+      await api<{ workOrder: Order }>(as, 'POST', `/work-orders/${order.id}/actions`, {
+        mutationId: randomUUID(),
+        action,
+        version: order.version,
+        ...extra,
+      })
+    ).workOrder;
+  }
+  await api('admin', 'PUT', `/work-orders/${order.id}/ground-works`, {
+    version: 0,
+    flagged: true,
+    klipReference: content.reference,
+    requestedOn: addDays(date, -14),
+    plansReceivedOn: addDays(date, -7),
+  });
+  interface Finding {
+    readonly id: string;
+    readonly version: number;
+  }
+  const water = await api<Finding>('e1', 'POST', `/work-orders/${order.id}/ground-findings`, {
+    id: randomUUID(),
+    installation: 'water',
+    situation: 'elsewhere',
+    offsetCm: 40,
+    damaged: false,
+    note: content.waterNote,
+  });
+  await api('e1', 'POST', `/work-orders/${order.id}/ground-findings`, {
+    id: randomUUID(),
+    installation: 'telecom',
+    situation: 'not-on-plan',
+    damaged: false,
+    note: content.telecomNote,
+  });
+  const told = await api<{ toldWhom: string | null }>(
+    'admin',
+    'POST',
+    `/ground-findings/${water.id}/report`,
+    {
+      mutationId: randomUUID(),
+      version: water.version,
+      toldWhom: content.toldWhom,
+      toldAt: new Date(Date.now() - 60_000).toISOString(),
+    },
+  );
+  const page = await api<{ findings: unknown[] }>(
+    'admin',
+    'GET',
+    `/work-orders/${order.id}/ground-works`,
+  );
+  return { findings: page.findings.length, told: told.toldWhom === null ? 0 : 1 };
+}
+
+/**
  * A read-only snag link for the roofer at the Bruges house (BC19 second slice), opened twice and
  * then revoked: the office's list shows how it was used. A snapshot holds no working link, as it
  * holds no working project link; a link made locally works until it expires.
@@ -3035,6 +3121,9 @@ const DATE_COLUMNS = new Set([
   // Prior notice and coordination per site (BC23, ADR 0046).
   'notice_sent_on',
   'coordinator_appointed_on',
+  // Ground works and utility plans (BC27, ADR 0057): the office's request and receipt days.
+  'requested_on',
+  'plans_received_on',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -3092,7 +3181,10 @@ async function writeSnapshot(file: string): Promise<string> {
     ) as string[];
     const records = parts[index * 2 + 1]?.results ?? [];
     if (
-      (table === 'work_order_photos' || table === 'shared_photos' || table === 'snag_photos') &&
+      (table === 'work_order_photos' ||
+        table === 'shared_photos' ||
+        table === 'snag_photos' ||
+        table === 'ground_finding_photos') &&
       records.length > 0
     ) {
       throw new Error('A demo snapshot must not contain photos: the public demo has no storage.');
@@ -3256,6 +3348,7 @@ async function main(): Promise<void> {
     const visits = await customerVisits();
     const messaged = await crewMessages();
     const snagged = await snags();
+    const grounded = await groundWorks();
     const linkedSnags = await snagLink();
     const diaryEntries = await siteDiary();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
@@ -3474,6 +3567,10 @@ async function main(): Promise<void> {
       ],
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
+      [
+        'a ground-works order at the Bruges house with two findings, one reported',
+        grounded.findings === 2 && grounded.told === 1,
+      ],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
       ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
       [

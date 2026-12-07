@@ -11,6 +11,7 @@ import {
   type OnDestroy,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Assignment, WorkOrder, WorkOrderAction, WorkOrderOutcome } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -310,6 +311,7 @@ export class WorkOrderNote {
   selector: 'flie-my-work-orders',
   imports: [
     Icon,
+    RouterLink,
     WorkOrderMaterials,
     WorkOrderNote,
     WorkOrderPhotos,
@@ -364,6 +366,14 @@ export class WorkOrderNote {
                     </button>
                   </div>
                 </div>
+              }
+              @if (order.groundWorks) {
+                <!-- Only on an order the office marked as ground works (BC27, ADR 0057). -->
+                <p class="small">
+                  <a [routerLink]="['/work-orders', order.id, 'ground-works']">{{
+                    i18n.t('groundWorks.workerLink')
+                  }}</a>
+                </p>
               }
               @if (order.state !== 'draft') {
                 <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
@@ -595,6 +605,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
 @Component({
   selector: 'flie-site-work-orders',
   imports: [
+    RouterLink,
     WorkOrderMaterials,
     WorkOrderNote,
     WorkOrderPhotos,
@@ -640,6 +651,20 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                   ? i18n.t('workOrders.for', { name: order.assigneeName })
                   : i18n.t('workOrders.unassigned')
               }}
+            </p>
+            <!-- Ground works and utility plans (BC27, ADR 0057): the order's own page. -->
+            <p class="small">
+              <a [routerLink]="['/work-orders', order.id, 'ground-works']">{{
+                order.groundWorks
+                  ? i18n.t('groundWorks.siteLinkMarked')
+                  : i18n.t('groundWorks.siteLink')
+              }}</a>
+              @if (order.groundFindingsOpen) {
+                ·
+                <span class="badge" data-status="pending">{{
+                  i18n.t('groundWorks.openFindings', { count: order.groundFindingsOpen })
+                }}</span>
+              }
             </p>
             @if (isPending(order, 'return')) {
               <flie-work-order-note

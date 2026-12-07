@@ -14,6 +14,10 @@ export interface WorkOrder {
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
+  /** Marked as mechanical ground works by the office (BC27, ADR 0057); read-only here. */
+  readonly groundWorks: boolean;
+  /** Findings of unexpected cables or pipes the office has not yet recorded telling anyone. */
+  readonly groundFindingsOpen: number;
 }
 
 export interface WorkOrderChange {
@@ -28,7 +32,10 @@ export interface WorkOrderChange {
 }
 
 /** The stored fields a change writes; names are filled in on read. */
-export type WorkOrderFields = Omit<WorkOrder, 'worksiteLabel' | 'assigneeName'>;
+export type WorkOrderFields = Omit<
+  WorkOrder,
+  'worksiteLabel' | 'assigneeName' | 'groundWorks' | 'groundFindingsOpen'
+>;
 
 /** Persistence for work orders and their append-only history. */
 export interface WorkOrderStore {

@@ -776,7 +776,7 @@ Point out, from what Flie holds, when the company gives instructions to another 
 
 **Ground works and utility plans**
 
-**Status** — Planned: accepted by the project owner on 5 December 2026; proposed that day from a reading of the texts in `legal-sources/`; nothing built and nothing validated by a specialist.
+**Status** — Partly implemented: first slice done locally, 7 December 2026 ([ADR 0057](adr/0057-ground-works-and-utility-plans.md), accepted by the agent; migration `0092`): the office's record per work order (mechanical ground works, plan request reference, request and receipt days), a finding of an unexpected cable or pipe recorded offline by the assigned worker or a supervisor with photos, and whom the office told and when. Records only: no rule, no note on the ready-to-start check, nothing blocked, no KLIP service called. Accepted by the project owner on 5 December 2026; nothing validated by a specialist.
 
 Record per work order whether mechanical ground works are planned, the KLIP plan request and the day the plans arrived, and let a worker record offline a cable or pipe the plans did not show, with photos and whom the office told. Flanders first. The ready-to-start gap and regional deadlines are added only when a pilot company asks and a specialist validates them; until then these are records without a rule.
 
