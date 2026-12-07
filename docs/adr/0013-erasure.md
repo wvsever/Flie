@@ -31,3 +31,7 @@ A company may need to erase a former worker or member when there is no longer a 
 Free text written about a person, such as work-order descriptions, completion notes, shift notes and correction reasons, is not rewritten. An administrator who erased someone should review it. Erasing a member without a worker record is possible through the API but has no button yet. Label numbers come from a counter per kind that only goes up (`erasure_labels`, migration `0019`), because ended-record retention can later delete an erased worker without a login, and counting erased rows would then give a number out twice ([ADR 0012](0012-record-retention.md#amendment-ended-and-archived-records-30-november-2026)). Backups made before the erasure still hold the name until they expire; the backup runbook should say how long they are kept.
 
 Customers (BC18) are not people in this sense: they are erased separately, once deactivated, with `POST /customers/{id}/erase` and the name typed, as `Former customer N` from the same counter (migration `0040`); see [ADR 0029, "Ending access, export and erasure"](0029-customer-access.md) (accepted 3 December 2026).
+
+## Note: a new worker's welcome and the workstation sheet (7 December 2026)
+
+With [ADR 0056](0056-welcome-record.md) (BC44): erasing a worker deletes the welcome records and workstation sheets of their engagements. A welcome where they were the accompanying colleague or the organiser stays and names them by the neutral label. All four are in the person's data export.

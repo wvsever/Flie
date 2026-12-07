@@ -9,7 +9,14 @@ import {
   worker,
   worksite,
 } from '../testing/ready-check';
-import { readyCheck, readyCounts, type ReadyInputs } from './ready-check-rules';
+import { shiftDays } from '../shared/today';
+import {
+  NEW_ENGAGEMENT_DAYS,
+  readyCheck,
+  readyCounts,
+  type ReadyInputs,
+  type ReadyWelcome,
+} from './ready-check-rules';
 
 const inputs = (over: Partial<ReadyInputs> = {}): ReadyInputs => ({
   date: DAY,
@@ -500,5 +507,65 @@ describe('readyCheck for sites outside Belgium', () => {
       }),
     );
     expect(supervisor.items).toEqual([]);
+  });
+});
+
+describe('the welcome of a new worker (BC44, ADR 0056)', () => {
+  const entry = (over: Partial<ReadyWelcome> = {}): ReadyWelcome => ({
+    workerId: 'w1',
+    engagementId: 'g-w1',
+    startsOn: DAY,
+    agency: false,
+    record: null,
+    ...over,
+  });
+  const codes = (welcome: readonly ReadyWelcome[]) =>
+    readyCheck(inputs({ welcome })).items.map((item) => [item.kind, item.code]);
+
+  it('shows "welcome not recorded" as a gap for an engagement that started in the last 30 days', () => {
+    expect(codes([entry()])).toEqual([['gap', 'welcome-missing']]);
+    expect(codes([entry({ startsOn: shiftDays(DAY, -NEW_ENGAGEMENT_DAYS) })])).toEqual([
+      ['gap', 'welcome-missing'],
+    ]);
+    // An older engagement raises nothing: the worker is not a newcomer.
+    expect(codes([entry({ startsOn: shiftDays(DAY, -NEW_ENGAGEMENT_DAYS - 1) })])).toEqual([]);
+    expect(readyCheck(inputs({ welcome: [] })).readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('clears the line once a welcome is recorded', () => {
+    const record = {
+      id: 'r1',
+      welcomedOn: DAY,
+      accompaniedById: 'w2',
+      accompaniedByName: 'Ben (synthetic)',
+      organiserName: 'Sam (synthetic)',
+      recordedAt: `${DAY}T07:00:00Z`,
+      version: 1,
+    };
+    const check = readyCheck(inputs({ welcome: [entry({ record })] }));
+    expect(check.items).toEqual([]);
+    expect(check.readyWorkers).toEqual(['Ana (synthetic)']);
+  });
+
+  it('asks an administrator for an agency worker’s sheet and keeps health surveillance unknown', () => {
+    expect(codes([entry({ agency: true, sheet: null })])).toEqual([
+      ['gap', 'welcome-missing'],
+      ['gap', 'sheet-missing'],
+    ]);
+    const sheet = {
+      sheetNumber: 'SYNTH-WS-1',
+      sheetDate: null,
+      healthSurveillance: 'unknown' as const,
+      version: 1,
+    };
+    expect(codes([entry({ agency: true, sheet })])).toEqual([
+      ['gap', 'welcome-missing'],
+      ['unknown', 'health-surveillance-unknown'],
+    ]);
+    expect(codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'no' } })])).toEqual(
+      [['gap', 'welcome-missing']],
+    );
+    // A supervisor's answer has no sheet: nothing about it is shown.
+    expect(codes([entry({ agency: true })])).toEqual([['gap', 'welcome-missing']]);
   });
 });

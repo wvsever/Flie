@@ -219,6 +219,10 @@ export const AUDIT_RECORD_TYPES = [
   'vehicle-paper',
   // Lending notes (BC26, ADR 0047 amendment): their events go once the note is deleted.
   'lending-note',
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056): their
+  // events go once the record, which goes with its engagement, is deleted.
+  'welcome-record',
+  'workstation-sheet',
 ] as const;
 
 export type AuditRecordType = (typeof AUDIT_RECORD_TYPES)[number];

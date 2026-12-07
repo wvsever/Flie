@@ -2645,6 +2645,54 @@ export const pagesEn = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
+  'ready.code.welcome-missing':
+    'new worker: welcome not recorded. Record below who accompanies them and that the information and instructions were given. Planning and time recording go on without it.',
+  'ready.code.sheet-missing':
+    'agency worker: the workstation sheet’s number is not recorded. Record it below.',
+  'ready.code.health-surveillance-unknown':
+    'agency worker: whether health surveillance applies is recorded as unknown. Ask the agency or your prevention adviser; Flie does not decide it.',
+  'welcome.title': 'Welcome of new workers',
+  'welcome.hint':
+    'For an engagement that started in the last 30 days. The Code of well-being at work asks the employer to welcome a new worker, name an experienced colleague to accompany them and give the information and instructions. Advice only: nothing is held without it.',
+  'welcome.for': 'Welcome of {name}',
+  'welcome.recorded': 'Welcomed on {date}, organised by {organiser}, accompanied by {colleague}.',
+  'welcome.colleagueGone': 'a former worker',
+  'welcome.print': 'Print the statement',
+  'welcome.withdraw': 'Withdraw',
+  'welcome.confirmWithdraw':
+    'Withdraw the welcome recorded for {name}? Do this only for a welcome recorded by mistake.',
+  'welcome.statementTitle': 'Welcome of a new worker',
+  'welcome.statementBody':
+    '{organiser} organised the welcome of {name} on {date}. {colleague}, an experienced worker, was named to accompany them. The information and instructions were given.',
+  'welcome.statementStart': 'First day of the engagement: {date}.',
+  'welcome.statementSheet':
+    'Workstation sheet no. {number} of {date}. Health surveillance applies: {health}.',
+  'welcome.statementRecorded': 'Recorded in Flie on {date}.',
+  'welcome.statementSign': 'Signature of {organiser}:',
+  'welcome.statementModel':
+    'Prepared from what is recorded in Flie; not FOD WASO’s model. A company that does not use the model is responsible for matching its content (Code of well-being at work, art. I.1-5, § 2). Whether an electronic statement under the organiser’s name is enough has not been confirmed.',
+  'welcome.missing': 'Welcome not recorded.',
+  'welcome.colleague': 'Experienced colleague who accompanies them',
+  'welcome.pick': 'Choose a colleague',
+  'welcome.day': 'Day of the welcome',
+  'welcome.given': 'The information and instructions were given',
+  'welcome.organiserHint':
+    'You are recorded as the organiser, and the statement carries your name.',
+  'welcome.save': 'Record the welcome',
+  'welcome.sheetHint':
+    'Agency worker: record the workstation sheet’s number and date, never its content. The sheet, or a register with its number, may serve as the welcome document.',
+  'welcome.sheetNumber': 'Workstation sheet number',
+  'welcome.sheetDate': 'Date of the sheet',
+  'welcome.health': 'Health surveillance applies',
+  'welcome.health.unknown': 'Unknown',
+  'welcome.health.yes': 'Yes',
+  'welcome.health.no': 'No',
+  'welcome.saveSheet': 'Save the sheet',
+  'welcome.exists': 'A welcome is already recorded for this engagement. Open the check again.',
+  'welcome.colleagueInactive': 'That colleague is no longer active. Choose another.',
+  'welcome.erased': 'This worker’s data was erased.',
+  'welcome.stale': 'Someone changed this meanwhile. Open the check again and try once more.',
+  'welcome.notAgency': 'This engagement is not with a temporary work agency.',
   'ready.abroad':
     'Outside Belgium: {names}. Flie’s obligations are written for sites in Belgium, so none are shown for these sites, and Flie checks no rule of the country where the work is done.',
   // Expense receipts by photo (BC14, ADR 0037).

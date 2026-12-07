@@ -6098,7 +6098,18 @@ paths:
               schema:
                 type: object
                 required:
-                  [date, plan, unpublished, shifts, workers, documents, worksites, permits, safety]
+                  [
+                    date,
+                    plan,
+                    unpublished,
+                    shifts,
+                    workers,
+                    documents,
+                    worksites,
+                    permits,
+                    safety,
+                    welcome,
+                  ]
                 properties:
                   date: { type: string, format: date }
                   plan: { type: string, enum: [draft, published] }
@@ -6188,8 +6199,151 @@ paths:
                             kinds:
                               { type: array, items: { $ref: '#/components/schemas/SafetyKind' } }
                             version: { type: integer }
+                  welcome:
+                    type: array
+                    description: >-
+                      Each planned worker's engagement that day with its welcome (BC44, ADR 0056): who organised it, who
+                      accompanied the newcomer and the day. sheet is an agency engagement's workstation sheet, to
+                      administrators only (absent for a supervisor and for other engagements). Whether a welcome is
+                      missing is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required: [workerId, engagementId, startsOn, agency, record]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        engagementId: { type: string, format: uuid }
+                        startsOn: { type: string, format: date }
+                        agency: { type: boolean }
+                        record:
+                          oneOf:
+                            - type: 'null'
+                            - type: object
+                              required:
+                                [
+                                  id,
+                                  welcomedOn,
+                                  accompaniedById,
+                                  accompaniedByName,
+                                  organiserName,
+                                  recordedAt,
+                                  version,
+                                ]
+                              properties:
+                                id: { type: string, format: uuid }
+                                welcomedOn: { type: string, format: date }
+                                accompaniedById: { type: [string, 'null'], format: uuid }
+                                accompaniedByName: { type: string }
+                                organiserName: { type: string }
+                                recordedAt: { type: string, format: date-time }
+                                version: { type: integer }
+                        sheet:
+                          oneOf:
+                            - type: 'null'
+                            - $ref: '#/components/schemas/WorkstationSheet'
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /welcome-records:
+    post:
+      operationId: recordWelcome
+      summary: Record a new worker's welcome (BC44, ADR 0056; administrators and the site's supervisors).
+      description: >-
+        The experienced colleague who accompanies the newcomer and the day the information and instructions were given,
+        under the signed-in member's name as organiser. informationGiven must be true. The day is not after today and at
+        most 31 days before it. A supervisor may record it only for a worker planned today or tomorrow in the published
+        plan at a site they supervise, with a colleague planned there too; any other engagement is 404. The browser
+        chooses the id; the same request again answers 200 with the stored record, an id reused for another welcome is
+        409 mutation-reused, and a second welcome for one engagement 409 welcome-exists. An erased newcomer is 409
+        worker-erased, an inactive or erased colleague 409 colleague-inactive. Workers get 403. Audited without the
+        colleague or the day. Nothing is held because a welcome is missing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, engagementId, accompaniedByWorkerId, welcomedOn, informationGiven]
+              properties:
+                id: { type: string, format: uuid }
+                engagementId: { type: string, format: uuid }
+                accompaniedByWorkerId: { type: string, format: uuid }
+                welcomedOn: { type: string, format: date }
+                informationGiven: { type: boolean, enum: [true] }
+      responses:
+        '200':
+          description: A replay.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WelcomeAnswer' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WelcomeAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /welcome-records/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: withdrawWelcome
+      summary: Withdraw a welcome recorded by mistake, against its version (same scope as recording).
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Withdrawn. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /workstation-sheets/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: saveWorkstationSheet
+      summary: Record an agency engagement's workstation sheet (BC44, ADR 0056; administrators).
+      description: >-
+        The id is the engagement's. The sheet's identification number and optional date, never its content, and whether
+        health surveillance applies as yes, no or unknown (the default), never a health fact. version is the one read,
+        0 when none is recorded; the same request again answers 200 with the stored sheet, an older version is 409
+        stale-version. An engagement with an employer that is not a temporary work agency is 409 not-an-agency.
+        Supervisors and workers get 403. Audited without the number, date or answer.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, sheetNumber]
+              properties:
+                version: { type: integer, minimum: 0 }
+                sheetNumber: { type: string, minLength: 1, maxLength: 40 }
+                sheetDate: { type: [string, 'null'], format: date }
+                healthSurveillance: { type: string, enum: [yes, no, unknown] }
+      responses:
+        '200':
+          description: The sheet as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorkstationSheet' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWorkstationSheet
+      summary: Remove a workstation sheet recorded on the wrong engagement, against its version (administrators).
+      requestBody: { $ref: '#/components/requestBodies/Version' }
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
   /withholding-checks:
     get:
@@ -9196,6 +9350,37 @@ components:
       required: [note]
       properties:
         note: { $ref: '#/components/schemas/LendingNote' }
+    WelcomeRecord:
+      description: A new worker's welcome (BC44, ADR 0056). No free text, no copy of what was said.
+      type: object
+      required:
+        [id, engagementId, accompaniedByWorkerId, welcomedOn, organiserUserId, version, recordedAt]
+      properties:
+        id: { type: string, format: uuid }
+        engagementId: { type: string, format: uuid }
+        accompaniedByWorkerId: { type: [string, 'null'], format: uuid }
+        welcomedOn: { type: string, format: date }
+        organiserUserId: { type: string, format: uuid }
+        version: { type: integer }
+        recordedAt: { type: string, format: date-time }
+    WelcomeAnswer:
+      type: object
+      required: [welcome]
+      properties:
+        welcome: { $ref: '#/components/schemas/WelcomeRecord' }
+        replayed: { type: boolean }
+    WorkstationSheet:
+      description: >-
+        An agency engagement's workstation sheet (BC44, ADR 0056): its number and date, never its content, and whether
+        health surveillance applies as yes, no or unknown, never a health fact.
+      type: object
+      required: [sheetNumber, sheetDate, healthSurveillance, version]
+      properties:
+        engagementId: { type: string, format: uuid }
+        sheetNumber: { type: string, minLength: 1, maxLength: 40 }
+        sheetDate: { type: [string, 'null'], format: date }
+        healthSurveillance: { type: string, enum: [yes, no, unknown] }
+        version: { type: integer }
     VehiclePaperKind:
       type: string
       enum: [inspection-certificate, exceptional-transport]

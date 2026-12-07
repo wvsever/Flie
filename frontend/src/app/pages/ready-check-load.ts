@@ -1,11 +1,20 @@
 import type { Api } from '../api/api';
 import type { ComplianceOverview } from '../api/models';
-import { readyCheck, type ReadyCheck, type ReadyCheckAnswer } from './ready-check-rules';
+import {
+  readyCheck,
+  type ReadyCheck,
+  type ReadyCheckAnswer,
+  type ReadyWelcome,
+} from './ready-check-rules';
 
 export interface LoadedReadyCheck {
   readonly check: ReadyCheck;
   readonly plan: ReadyCheckAnswer['plan'];
   readonly unpublished: boolean;
+  /** The planned workers' engagements with their welcome (BC44, ADR 0056). */
+  readonly welcome: readonly ReadyWelcome[];
+  /** Everyone planned that day, by id and name, in planning order. */
+  readonly planned: readonly { readonly id: string; readonly name: string }[];
 }
 
 /**
@@ -28,8 +37,13 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       compliance,
       permits: answer.permits,
       safety: answer.safety,
+      welcome: answer.welcome ?? [],
     }),
     plan: answer.plan,
     unpublished: answer.unpublished,
+    welcome: answer.welcome ?? [],
+    planned: [
+      ...new Map(answer.shifts.map((shift) => [shift.workerId, shift.workerName])).entries(),
+    ].map(([id, name]) => ({ id, name })),
   };
 }

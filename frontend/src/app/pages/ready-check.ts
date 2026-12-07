@@ -17,7 +17,21 @@ import { localToday, shiftDays } from '../shared/today';
 import { lacksText } from './safety-text';
 import { permitName } from './site-permits';
 import { loadReadyCheck } from './ready-check-load';
-import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rules';
+import {
+  isNewcomer,
+  readyCounts,
+  type ReadyCheck,
+  type ReadyItem,
+  type ReadyWelcome,
+} from './ready-check-rules';
+import { ReadyWelcomeEntry } from './ready-welcome';
+
+/** Items about a newcomer's welcome (BC44): answered in the welcome list below, not elsewhere. */
+const WELCOME_CODES: ReadonlySet<string> = new Set([
+  'welcome-missing',
+  'sheet-missing',
+  'health-surveillance-unknown',
+]);
 
 /**
  * The ready-to-start check (BC11, ADR 0032): for today or tomorrow, each planned worker and site
@@ -30,7 +44,7 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
  */
 @Component({
   selector: 'flie-ready-check',
-  imports: [RouterLink],
+  imports: [RouterLink, ReadyWelcomeEntry],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     summary h2 {
@@ -52,6 +66,15 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
       margin: 0.5rem 0;
       display: grid;
       gap: 0.5rem;
+    }
+    .welcome {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+    .welcome h3 {
+      font-size: inherit;
+      margin: 0;
     }
   `,
   template: `
@@ -122,12 +145,26 @@ import { readyCounts, type ReadyCheck, type ReadyItem } from './ready-check-rule
                     i18n.t(item.kind === 'gap' ? 'ready.gap' : 'ready.unknown')
                   }}</span>&ngsp;<strong>{{ item.name }}</strong
                 >: {{ text(item) }}
-                @if (item.subject === 'site' || !published()) {
+                @if ((item.subject === 'site' || !published()) && !welcomeCode(item)) {
                   <a [routerLink]="link(item)">{{ i18n.t(linkKey(item)) }}</a>
                 }
               </li>
             }
           </ul>
+          @if (newcomers().length > 0) {
+            <section class="welcome" aria-labelledby="welcome-heading">
+              <h3 id="welcome-heading">{{ i18n.t('welcome.title') }}</h3>
+              <p class="small muted">{{ i18n.t('welcome.hint') }}</p>
+              @for (entry of newcomers(); track entry.engagementId) {
+                <flie-ready-welcome
+                  [entry]="entry"
+                  [name]="nameOf(entry.workerId)"
+                  [planned]="planned()"
+                  (changed)="load()"
+                />
+              }
+            </section>
+          }
           @if (limosa(); as limosa) {
             <p class="small">{{ i18n.t('ready.limosa.notes') }}</p>
             <ul class="small notes">
@@ -196,8 +233,20 @@ export class ReadyCheckSection {
       : { otherEmployer: items.some((item) => item.ownCompany !== true) };
   });
   protected readonly askOffice = computed(
-    () => this.check()?.items.some((item) => item.subject === 'worker') ?? false,
+    () =>
+      this.check()?.items.some((item) => item.subject === 'worker' && !this.welcomeCode(item)) ??
+      false,
   );
+  /** The planned workers' engagements with their welcome, and who is planned (BC44, ADR 0056). */
+  private readonly welcome = signal<readonly ReadyWelcome[]>([]);
+  protected readonly planned = signal<readonly { readonly id: string; readonly name: string }[]>(
+    [],
+  );
+  /** Newcomers planned that day, whose welcome is recorded or not. */
+  protected readonly newcomers = computed(() => {
+    const check = this.check();
+    return check === null ? [] : this.welcome().filter((entry) => isNewcomer(entry, check.date));
+  });
   private open = false;
 
   constructor() {
@@ -225,6 +274,8 @@ export class ReadyCheckSection {
     try {
       const loaded = await loadReadyCheck(this.api, date);
       this.check.set(loaded.check);
+      this.welcome.set(loaded.welcome);
+      this.planned.set(loaded.planned);
       this.unpublished.set(loaded.unpublished);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
@@ -281,6 +332,14 @@ export class ReadyCheckSection {
       default:
         return this.i18n.t(`ready.code.${item.code}` as MessageKey);
     }
+  }
+
+  protected welcomeCode(item: ReadyItem): boolean {
+    return WELCOME_CODES.has(item.code);
+  }
+
+  protected nameOf(workerId: string): string {
+    return this.planned().find((person) => person.id === workerId)?.name ?? '';
   }
 
   protected link(item: ReadyItem): string {

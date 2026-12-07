@@ -2719,6 +2719,54 @@ export const pagesFr: PageMessages = {
   // Sites outside Belgium (BC28, ADR 0048).
   'ready.code.a1-abroad':
     'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
+  'ready.code.welcome-missing':
+    'nouveau travailleur : accueil non enregistré. Indiquez ci-dessous qui l’accompagne et que les informations et instructions ont été données. Le planning et l’enregistrement du temps continuent sans cela.',
+  'ready.code.sheet-missing':
+    'intérimaire : le numéro de la fiche de poste de travail n’est pas renseigné. Renseignez-le ci-dessous.',
+  'ready.code.health-surveillance-unknown':
+    'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
+  'welcome.title': 'Accueil des nouveaux travailleurs',
+  'welcome.hint':
+    'Pour un engagement commencé dans les 30 derniers jours. Le code du bien-être au travail demande à l’employeur d’accueillir un nouveau travailleur, de désigner un collègue expérimenté pour l’accompagner et de donner les informations et instructions. Simple conseil : rien n’est bloqué.',
+  'welcome.for': 'Accueil de {name}',
+  'welcome.recorded': 'Accueilli le {date}, organisé par {organiser}, accompagné par {colleague}.',
+  'welcome.colleagueGone': 'un ancien travailleur',
+  'welcome.print': 'Imprimer la déclaration',
+  'welcome.withdraw': 'Retirer',
+  'welcome.confirmWithdraw':
+    'Retirer l’accueil enregistré pour {name} ? Faites-le uniquement pour un accueil enregistré par erreur.',
+  'welcome.statementTitle': 'Accueil d’un nouveau travailleur',
+  'welcome.statementBody':
+    '{organiser} a organisé l’accueil de {name} le {date}. {colleague}, travailleur expérimenté, a été désigné pour l’accompagner. Les informations et instructions ont été données.',
+  'welcome.statementStart': 'Premier jour de l’engagement : {date}.',
+  'welcome.statementSheet':
+    'Fiche de poste de travail n° {number} du {date}. Surveillance de santé applicable : {health}.',
+  'welcome.statementRecorded': 'Enregistré dans Flie le {date}.',
+  'welcome.statementSign': 'Signature de {organiser} :',
+  'welcome.statementModel':
+    'Établi à partir de ce qui est enregistré dans Flie ; ce n’est pas le modèle du SPF ETCS. Une entreprise qui n’utilise pas le modèle est responsable de la conformité à son contenu (code du bien-être au travail, art. I.1-5, § 2). Qu’une déclaration électronique sous le nom de l’organisateur suffise n’a pas été confirmé.',
+  'welcome.missing': 'Accueil non enregistré.',
+  'welcome.colleague': 'Collègue expérimenté qui l’accompagne',
+  'welcome.pick': 'Choisissez un collègue',
+  'welcome.day': 'Jour de l’accueil',
+  'welcome.given': 'Les informations et instructions ont été données',
+  'welcome.organiserHint':
+    'Vous êtes enregistré comme organisateur, et la déclaration porte votre nom.',
+  'welcome.save': 'Enregistrer l’accueil',
+  'welcome.sheetHint':
+    'Intérimaire : renseignez le numéro et la date de la fiche de poste de travail, jamais son contenu. La fiche, ou un registre avec son numéro, peut servir de document d’accueil.',
+  'welcome.sheetNumber': 'Numéro de la fiche de poste de travail',
+  'welcome.sheetDate': 'Date de la fiche',
+  'welcome.health': 'Surveillance de santé applicable',
+  'welcome.health.unknown': 'Inconnu',
+  'welcome.health.yes': 'Oui',
+  'welcome.health.no': 'Non',
+  'welcome.saveSheet': 'Enregistrer la fiche',
+  'welcome.exists': 'Un accueil est déjà enregistré pour cet engagement. Rouvrez le contrôle.',
+  'welcome.colleagueInactive': 'Ce collègue n’est plus actif. Choisissez-en un autre.',
+  'welcome.erased': 'Les données de ce travailleur ont été effacées.',
+  'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
+  'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
   'ready.abroad':
     'Hors de Belgique : {names}. Les obligations de Flie sont écrites pour des chantiers en Belgique ; aucune n’est donc affichée pour ces chantiers, et Flie ne contrôle aucune règle du pays où le travail est effectué.',
   // Expense receipts by photo (BC14, ADR 0037).

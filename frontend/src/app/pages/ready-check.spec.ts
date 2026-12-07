@@ -14,7 +14,7 @@ import {
   worksite,
 } from '../testing/ready-check';
 import { ReadyCheckSection } from './ready-check';
-import type { ReadyDocument, ReadySafety } from './ready-check-rules';
+import type { ReadyDocument, ReadySafety, ReadyWelcome } from './ready-check-rules';
 import type { SitePermit } from './site-permit-rules';
 
 const TODAY = localToday('Europe/Brussels');
@@ -329,5 +329,92 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
     expect(text()).not.toContain('declaration of works recorded');
+  });
+});
+
+// BC44, ADR 0056: a newcomer's first shift shows "welcome not recorded"; the supervisor picks
+// the accompanying colleague and ticks the statement, and the line clears with a statement.
+describe('ReadyCheckSection for a new worker', () => {
+  it('records the welcome, clears the line and offers the dated statement', async () => {
+    const { fixture, http, root, text, open } = await render();
+    await open();
+    const welcome = (record: ReadyWelcome['record']): ReadyWelcome[] => [
+      { workerId: 'w1', engagementId: 'g-w1', startsOn: TOMORROW, agency: false, record },
+      { workerId: 'w2', engagementId: 'g-w2', startsOn: '2026-01-01', agency: false, record: null },
+    ];
+    const reply = (record: ReadyWelcome['record']) => {
+      http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush(
+        readyAnswer({
+          date: TOMORROW,
+          plan: 'published',
+          shifts: [
+            shift('w1', 'Noa (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+            shift('w2', 'Ben (synthetic)', 's1', 'Harbour Lane', TOMORROW),
+          ],
+          workers: [
+            worker('w1', 'Noa (synthetic)', 'domestic'),
+            worker('w2', 'Ben (synthetic)', 'domestic'),
+          ],
+          worksites: [worksite('s1', 'Harbour Lane')],
+          welcome: welcome(record),
+        }),
+      );
+      http
+        .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+        .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    };
+    reply(null);
+    await settle(fixture);
+    expect(text()).toContain('Noa (synthetic): new worker: welcome not recorded.');
+    // The supervisor can fill this gap: no "ask the office" note for it.
+    expect(text()).not.toContain('ask them to fill a gap about a person');
+    expect(root.querySelectorAll('flie-ready-welcome')).toHaveLength(1);
+
+    const select = root.querySelector<HTMLSelectElement>('#welcome-colleague-g-w1');
+    if (select === null) throw new Error('no colleague select');
+    expect([...select.options].map((option) => option.textContent.trim())).toEqual([
+      'Choose a colleague',
+      'Ben (synthetic)',
+    ]);
+    select.value = 'w2';
+    select.dispatchEvent(new Event('change'));
+    const tick = root.querySelector<HTMLInputElement>('.welcome-entry input[type=checkbox]');
+    if (tick === null) throw new Error('no tick');
+    tick.checked = true;
+    tick.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    root.querySelector<HTMLFormElement>('.welcome-entry form')?.requestSubmit();
+    await settle(fixture);
+    const saved = http.expectOne('/api/v1/welcome-records');
+    expect(saved.request.method).toBe('POST');
+    expect(saved.request.body).toMatchObject({
+      engagementId: 'g-w1',
+      accompaniedByWorkerId: 'w2',
+      welcomedOn: TODAY,
+      informationGiven: true,
+    });
+    saved.flush({ welcome: {} }, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    reply({
+      id: 'r1',
+      welcomedOn: TODAY,
+      accompaniedById: 'w2',
+      accompaniedByName: 'Ben (synthetic)',
+      organiserName: 'Sam Supervisor (synthetic)',
+      recordedAt: `${TODAY}T07:00:00Z`,
+      version: 1,
+    });
+    await settle(fixture);
+    expect(text()).not.toContain('welcome not recorded');
+    expect(text()).toContain('Ready: Noa (synthetic), Ben (synthetic).');
+    expect(text()).toContain('organised by Sam Supervisor (synthetic), accompanied by Ben');
+    const statement = root.querySelector('.welcome-statement')?.textContent.replace(/\s+/g, ' ');
+    expect(statement).toContain('Sam Supervisor (synthetic) organised the welcome of Noa');
+    expect(statement).toContain('Signature of Sam Supervisor (synthetic):');
+    expect(statement).toContain('not FOD WASO’s model');
+    expect(
+      [...root.querySelectorAll('.welcome-entry button')].map((b) => b.textContent.trim()),
+    ).toEqual(['Print the statement', 'Withdraw']);
+    http.verify();
   });
 });

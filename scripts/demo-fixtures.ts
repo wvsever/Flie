@@ -208,6 +208,16 @@ export interface DemoText {
    */
   readonly upcomingWorker: string;
   /**
+   * New workers to welcome (BC44, ADR 0056): one of the company's own who starts today and an
+   * agency worker who starts today, with an invented workstation sheet number. Outside the name
+   * lists above.
+   */
+  readonly welcome: {
+    readonly newcomer: string;
+    readonly agencyWorker: string;
+    readonly sheetNumber: string;
+  };
+  /**
    * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
    * an invented street with an example postcode, and invented names.
    */
@@ -449,6 +459,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Hoogwerker (demo)',
     exemptNote: 'Adviseur: korte montage, zie dossier (demo)',
     upcomingWorker: 'Dries Hermans',
+    welcome: {
+      newcomer: 'Lotte Baert',
+      agencyWorker: 'Senne Coppens',
+      sheetNumber: 'DEMO-WPF-0001',
+    },
     abroad: {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
@@ -629,6 +644,11 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     endedQualification: 'Nacelle élévatrice (démo)',
     exemptNote: 'Conseiller : montage court, voir dossier (démo)',
     upcomingWorker: 'Quentin Lemaire',
+    welcome: {
+      newcomer: 'Manon Fontaine',
+      agencyWorker: 'Hugo Marchal',
+      sheetNumber: 'DEMO-FPT-0001',
+    },
     abroad: {
       site: 'Chantier Breda (démo, Pays-Bas)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',

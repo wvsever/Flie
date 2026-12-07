@@ -1430,6 +1430,59 @@ async function jointCommittee(): Promise<void> {
   });
 }
 
+/**
+ * New workers to welcome (BC44, ADR 0056): one of the company's own starts today at the Mechelen
+ * flats, and an agency worker starts today at the Leuven school, both planned on each working day
+ * of the fortnight before the plan is published. Their welcome is not recorded, so the
+ * ready-to-start check shows "welcome not recorded" for the office and for each site's supervisor,
+ * who can record it. The office recorded the agency worker's workstation sheet by an invented
+ * number with health surveillance left unknown, so the check keeps that question open. Nothing
+ * is sent anywhere. Returns the agency engagement, whose sheet is recorded once the plan exists.
+ */
+async function newcomers(): Promise<string> {
+  let agencyEngagement = '';
+  for (const [displayName, employerId, site] of [
+    [text.welcome.newcomer, employerIds.own, siteIds.mechelen],
+    [text.welcome.agencyWorker, agencyIds.employer, siteIds.leuven],
+  ] as const) {
+    const worker = await api<{ id: string; engagements: { id: string }[] }>(
+      'admin',
+      'POST',
+      '/workers',
+      { displayName, employerId, startsOn: today },
+    );
+    if (employerId === agencyIds.employer) agencyEngagement = worker.engagements[0]?.id ?? '';
+    await api('admin', 'POST', `/worksites/${site}/assignments`, {
+      workerId: worker.id,
+      siteRole: 'crew',
+      startsOn: today,
+    });
+    for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
+      if (!isWorkday(date)) continue;
+      await api('admin', 'POST', '/plan/shifts', {
+        id: randomUUID(),
+        workerId: worker.id,
+        worksiteId: site,
+        date,
+        startsAt: '07:30',
+        endsAt: '16:00',
+      });
+    }
+  }
+  return agencyEngagement;
+}
+
+/** The agency worker's workstation sheet: its number only, health surveillance unknown. */
+async function workstationSheet(engagementId: string): Promise<string> {
+  const sheet = await api<{ healthSurveillance: string }>(
+    'admin',
+    'PUT',
+    `/workstation-sheets/${engagementId}`,
+    { version: 0, sheetNumber: text.welcome.sheetNumber, healthSurveillance: 'unknown' },
+  );
+  return sheet.healthSurveillance;
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -3008,6 +3061,9 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // Crew messages (BC20).
   'message_date',
+  // A new worker's welcome and an agency worker's workstation sheet (BC44).
+  'welcomed_on',
+  'sheet_date',
   // Site diary entries (BC7).
   'diary_date',
   'valid_from',
@@ -3219,7 +3275,9 @@ async function main(): Promise<void> {
     const approvedWeeks = await timesheets();
     const orders = await workOrders();
     const daysOff = await companyCalendar();
+    const agencyEngagement = await newcomers();
     const shifts = await plan();
+    const sheetHealth = await workstationSheet(agencyEngagement);
     await catchUpRest();
     await workingTimeArrangements();
     await jointCommittee();
@@ -3423,6 +3481,10 @@ async function main(): Promise<void> {
       ['the school chain without the company, so the plan asks about lending', lending === 2],
       ['a lending note that answers the question for one Leuven worker', lent === 1],
       [
+        'two newcomers to welcome, an agency one with a sheet number and health surveillance unknown',
+        agencyEngagement !== '' && sheetHealth === 'unknown',
+      ],
+      [
         'withholding checks: one fresh for the flats project, one stale and a hired company never checked, both hired companies linked by a project',
         withholding.checks === 2 &&
           withholding.counterparties === 2 &&
@@ -3463,10 +3525,12 @@ async function main(): Promise<void> {
       ],
       [
         'the own crew employed in Belgium, for the ready-to-start check',
+        // Plus the own newcomer to welcome (BC44), engaged before the dossier is filled.
         domestic ===
           [...people.values()].filter(
             (p) => p.employer === 'own' && p.workerId !== null && !p.deactivated,
-          ).length,
+          ).length +
+            1,
       ],
       [
         'a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)',

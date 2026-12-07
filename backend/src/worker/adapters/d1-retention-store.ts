@@ -72,6 +72,8 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'withholding-check': 'SELECT 1 FROM withholding_checks r WHERE r.id = a.resource_id',
   'vehicle-paper': 'SELECT 1 FROM vehicle_papers r WHERE r.id = a.resource_id',
   'lending-note': 'SELECT 1 FROM lending_notes r WHERE r.id = a.resource_id',
+  'welcome-record': 'SELECT 1 FROM welcome_records r WHERE r.id = a.resource_id',
+  'workstation-sheet': 'SELECT 1 FROM workstation_sheets r WHERE r.engagement_id = a.resource_id',
 };
 const OCCURRENCES = AUDIT_OCCURRENCE_ACTIONS.map((action) => `'${action}'`).join(', ');
 /** 1 when the event may go: an occurrence, or about a record that no longer exists. */
@@ -204,6 +206,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT ${WORKER_HAS_OLD('a.worker_id')} AND NOT ${SITE_HAS_OLD('a.worksite_id')}
      LIMIT ?3)`,
   },
+  // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0056) go with
+  // their engagement, just before it.
+  ...['welcome_records', 'workstation_sheets'].map((table) => ({
+    sql: `DELETE FROM ${table} WHERE engagement_id IN (
+     SELECT e.id FROM engagements e
+     WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
+     LIMIT ?3)`,
+  })),
   {
     count: 'engagements',
     sql: `DELETE FROM engagements WHERE id IN (
@@ -261,6 +271,20 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
+     LIMIT ?3)`,
+  },
+  // A former worker deleted next takes their name off a welcome where they accompanied a
+  // newcomer (BC44); the newcomer's welcome and its day stay.
+  {
+    sql: `UPDATE welcome_records SET accompanied_by_worker_id = NULL WHERE accompanied_by_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+       AND NOT EXISTS (SELECT 1 FROM lending_notes t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_official_ids t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM dossier_documents t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM safety_qualifications t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM worker_safety_profiles t WHERE t.worker_id = w.id)
+       AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
   {

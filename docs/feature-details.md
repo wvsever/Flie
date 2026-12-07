@@ -908,7 +908,7 @@ On a public project a supervisor or the office records in one tap an event that 
 
 **Welcome record for a new worker and the agency worker's workstation sheet**
 
-**Status** — Planned: proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); nothing built and nothing validated by a specialist.
+**Status** — Partly implemented in BC44's first slice, locally ([ADR 0056](adr/0056-welcome-record.md), accepted by the agent on 7 December 2026): proposed on 6 December 2026 from a round-2 reading of the texts in `legal-sources/` and accepted by the project owner the same day ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)). The welcome line, the record, the printable statement and the agency worker's sheet number and flag are built with synthetic data; the first-aid card is not built. Nothing validated by a specialist.
 
 When a worker's first shift is planned, the ready-to-start check shows "welcome not recorded" until the office or supervisor names the accompanying colleague and records that the information and instructions were given; Flie prints the dated statement (Code of well-being at work, arts. I.2-11 and I.2-15). For an agency worker it records the workstation sheet's number and date, never its content (arts. X.2-3 and X.2-11). An optional first-aid and contacts card for workers is off by default. Planning is never held.
 
