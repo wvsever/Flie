@@ -497,7 +497,11 @@ export interface YearlyCount {
   readonly workerName: string;
   /** Time worked on Saturdays in the year (art. 7, § 2: at most 96 hours). */
   readonly saturdayMs: number;
-  /** Time above the art. 19 limits on the other days (art. 7, § 1). */
+  /**
+   * Time above the art. 19 limits on the other days (art. 7, § 1), counted against the first 130
+   * hours (§ 1, fifth para.: "de eerste 130 uren van de in het eerste lid bedoelde overschrijding";
+   * § 2 deducts Saturday hours from the 180 only).
+   */
   readonly extraMs: number;
   /** extraMs + saturdayMs, counted against the 180 hours (art. 7, § 2: Saturday hours are deducted). */
   readonly countedMs: number;

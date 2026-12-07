@@ -1000,10 +1000,10 @@ export const pagesEn = {
   'calendar.restDays.agreement.offer':
     "Further rest days of {year} in the sector's collective agreement of 2 July 2026, not yet entered: {dates}.",
   'calendar.restDays.agreement.hint':
-    'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice of the agreement of 2 July 2026 appeared in the Gazette of 17 August 2026, so it binds them from 1 September 2026; no royal decree making it generally binding is saved.',
+    'An agreement made in joint committee 124 binds employers who are members of a signatory organisation from its start (Act of 5 December 1968, art. 19). It binds the other PC 124 employers fifteen days after its notice in the Belgian Gazette, unless a written individual contract departs from it (arts. 25 and 26). The notice of the agreement of 2 July 2026 appeared in the Gazette of 17 August 2026 and the agreement enters into force on 1 November 2026 (its art. 19), so it binds them from 1 November 2026; no royal decree making it generally binding is saved.',
   'calendar.restDays.agreement.add': 'Add the {n} agreement rest days of {year}',
   'calendar.restDays.agreement.source':
-    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; Gazette notice of 17 August 2026, binding 15 days later',
+    'Collective agreement of 2 July 2026 on rest days, joint committee 124 (no. 200903/CO/124), art. 6; Gazette notice of 17 August 2026, in force 1 November 2026',
   'calendar.restDays.agreement.name': 'Rest day (agreement of 2 July 2026)',
   'calendar.restDaysAdded': 'Rest days added: {n}.',
   'replacement.jointCommittee':
@@ -1942,7 +1942,7 @@ export const pagesEn = {
   'zones.error.passes': 'Give a number of day passes from 0 to 366, or leave it empty.',
   'planZones.estimate': 'estimated {euro} from its first registration date ({table})',
   'planZones.estimate.allRegions':
-    'the Flemish and Walloon tables agree; the Brussels annex was not readable',
+    'the Flemish, Brussels and Walloon tables agree',
   'planZones.estimate.flanders': 'Flemish table',
   'planZones.estimate.brussels': 'Brussels table',
   'planZones.estimate.wallonia': 'Walloon table',
@@ -2123,7 +2123,7 @@ export const pagesEn = {
   'dossier.save': 'Save',
   'dossier.cancel': 'Cancel',
   'dossier.askAdviser':
-    'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (L-1). For an A1, ask your adviser.',
+    'Posted to Belgium, with no current {kinds} recorded. A Limosa declaration is due before a posted worker starts unless an exemption applies, and your company must report a worker who cannot show the receipt (the L-1 form). For an A1, ask your adviser.',
   'dossier.noWorkers': 'No one works for this company today or starts within 30 days.',
   'dossier.noRule':
     'Recorded by hand. Flie sends nothing and checks no reference with a government service.',
@@ -2931,7 +2931,7 @@ export const pagesEn = {
   'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
   'choices.archive.on': 'Yes: keep the invoice files in Flie for the seven-year VAT period',
   'choices.archive.onNote':
-    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file is itself the original.',
+    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. The VAT Code counts from the invoice’s date, so an invoice dated in a later year than its payment needs its own check. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file may be kept electronically (VAT Code art. 60 § 6).',
   'choices.archive.offNote':
     'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
   'choices.archive.who': 'Your accountant.',
@@ -3026,7 +3026,7 @@ export const pagesEn = {
   'invoiceExport.back': 'Back to company choices',
   'invoiceExport.archiveTitle': 'The invoice archive',
   'invoiceExport.archiveOn':
-    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the year they were paid.',
+    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the year they were paid. The VAT Code counts from the invoice’s date, so an invoice dated in a later year than its payment needs its own check.',
   'invoiceExport.archiveOff':
     'Flie is not your company’s invoice archive: approved receipts are kept as long as Record retention says, and the company keeps its archive elsewhere.',
   'invoiceExport.archiveNote':

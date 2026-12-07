@@ -335,7 +335,7 @@ describe('CalendarPage', () => {
     ]);
     expect(fromAgreement[0]?.origin).toContain('Collective agreement of 2 July 2026');
     expect(fromAgreement[0]?.origin).toContain(
-      'Gazette notice of 17 August 2026, binding 15 days later',
+      'Gazette notice of 17 August 2026, in force 1 November 2026',
     );
   });
 

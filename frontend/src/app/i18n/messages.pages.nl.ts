@@ -1010,10 +1010,10 @@ export const pagesNl: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.agreement.hint':
-    'Een cao gesloten in paritair comité 124 bindt werkgevers die lid zijn van een ondertekenende organisatie vanaf haar inwerkingtreding (wet van 5 december 1968, art. 19). De andere werkgevers van PC 124 bindt ze vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (art. 25 en 26). Het bericht over de cao van 2 juli 2026 verscheen in het Staatsblad van 17 augustus 2026, dus bindt ze hen vanaf 1 september 2026; er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
+    'Een cao gesloten in paritair comité 124 bindt werkgevers die lid zijn van een ondertekenende organisatie vanaf haar inwerkingtreding (wet van 5 december 1968, art. 19). De andere werkgevers van PC 124 bindt ze vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (art. 25 en 26). Het bericht over de cao van 2 juli 2026 verscheen in het Staatsblad van 17 augustus 2026 en de cao treedt in werking op 1 november 2026 (art. 19 van de cao), dus bindt ze hen vanaf 1 november 2026; er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
   'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
   'calendar.restDays.agreement.source':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bericht in het Staatsblad van 17 augustus 2026, bindend 15 dagen later',
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bericht in het Staatsblad van 17 augustus 2026, in werking op 1 november 2026',
   'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
   'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
   'replacement.jointCommittee':
@@ -1844,7 +1844,7 @@ export const pagesNl: PageMessages = {
   'emissions.summary': 'Uitstoot: {facts}',
   'emissions.notRecorded': 'niet ingevuld',
   'emissions.hint':
-    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse besluit laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; Flie legt geen CO2 vast, dus controleer dat zelf.',
+    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse decreet laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; Flie legt geen CO2 vast, dus controleer dat zelf.',
   'emissions.fuel': 'Brandstof',
   'emissions.category': 'Categorie',
   'emissions.euro': 'Euronorm',
@@ -1968,7 +1968,7 @@ export const pagesNl: PageMessages = {
   'zones.error.passes': 'Geef een aantal dagpassen van 0 tot 366, of laat het leeg.',
   'planZones.estimate': 'geschat {euro} uit de datum van eerste inschrijving ({table})',
   'planZones.estimate.allRegions':
-    'de Vlaamse en Waalse tabellen komen overeen; de Brusselse bijlage was niet leesbaar',
+    'de Vlaamse, Brusselse en Waalse tabellen komen overeen',
   'planZones.estimate.flanders': 'Vlaamse tabel',
   'planZones.estimate.brussels': 'Brusselse tabel',
   'planZones.estimate.wallonia': 'Waalse tabel',
@@ -2150,7 +2150,7 @@ export const pagesNl: PageMessages = {
   'dossier.save': 'Opslaan',
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
-    'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
+    'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (het formulier L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
   'dossier.noWorkers':
     'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
@@ -2979,7 +2979,7 @@ export const pagesNl: PageMessages = {
   'choices.archive.on':
     'Ja: de factuurbestanden in Flie bewaren gedurende de btw-termijn van zeven jaar',
   'choices.archive.onNote':
-    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, is zelf het origineel.',
+    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Het Btw-wetboek telt vanaf de datum van de factuur: een factuur die in een later jaar gedateerd is dan haar betaling, moet u apart nagaan. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
   'choices.archive.offNote':
     'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
   'choices.archive.who': 'Uw boekhouder.',
@@ -3076,7 +3076,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.back': 'Terug naar bedrijfskeuzes',
   'invoiceExport.archiveTitle': 'Het factuurarchief',
   'invoiceExport.archiveOn':
-    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden.',
+    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden. Het Btw-wetboek telt vanaf de datum van de factuur: een factuur die in een later jaar gedateerd is dan haar betaling, moet u apart nagaan.',
   'invoiceExport.archiveOff':
     'Flie is niet het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard zolang Bewaring van gegevens bepaalt, en het bedrijf bewaart zijn archief elders.',
   'invoiceExport.archiveNote':

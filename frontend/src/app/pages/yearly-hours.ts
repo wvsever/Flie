@@ -27,7 +27,8 @@ const PARALLEL_READS = 4;
 
 /**
  * The yearly counts of royal decree no. 213, art. 7 for administrators (BC22, ADR 0044): per
- * worker, the Saturday hours against 96, the hours above the art. 19 limits against 180 and 130,
+ * worker, the Saturday hours against 96, the hours above the art. 19 limits with the Saturday
+ * hours against 180, the hours above the art. 19 limits without them against 130,
  * and the days more than 1h30 above the day limit, from the recorded time of the chosen year.
  * Worked out in the browser; advice only, nothing is refused, paid or filed.
  */
@@ -74,7 +75,14 @@ const PARALLEL_READS = 4;
                 }
                 @if (count.countedMs > extraLimit) {
                   <span class="row-meta">{{ i18n.t('yearly.aboveExtra') }}</span>
-                } @else if (count.countedMs > unionLimit) {
+                }
+                <!-- Art. 7 § 1, fifth para.: the agreement is needed in advance for the first 130
+                  hours, so from the first extra hour; sixth para.: § 2 applies to the 50 beyond.
+                  Saturday hours (§ 2) are not counted among the 130. -->
+                @if (count.extraMs > 0) {
+                  <span class="row-meta">{{ i18n.t('yearly.firstUnion') }}</span>
+                }
+                @if (count.extraMs > unionLimit) {
                   <span class="row-meta">{{ i18n.t('yearly.aboveUnion') }}</span>
                 }
                 @if (count.longDays.length > 0) {
@@ -116,7 +124,9 @@ export class YearlyHoursPage implements OnInit {
           workers: counts.length,
           saturday: counts.filter((c) => c.saturdayMs > SATURDAY_YEAR_MS).length,
           extra: counts.filter((c) => c.countedMs > EXTRA_YEAR_MS).length,
-          union: counts.filter((c) => c.countedMs > UNION_AGREEMENT_MS).length,
+          // The 130 hours count the § 1 extra hours only, not Saturday hours (art. 7 § 1, fifth
+          // para., and § 2, second para., which deducts Saturday hours from the 180 only).
+          union: counts.filter((c) => c.extraMs > UNION_AGREEMENT_MS).length,
         };
   });
   /** Guards against an earlier year's reads finishing after a later choice. */

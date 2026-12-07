@@ -1026,10 +1026,10 @@ export const pagesFr: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Jours de repos supplémentaires de {year} dans la CCT du 2 juillet 2026 du secteur, pas encore encodés : {dates}.',
   'calendar.restDays.agreement.hint':
-    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). L’avis de la CCT du 2 juillet 2026 a paru au Moniteur du 17 août 2026 ; elle les lie donc depuis le 1er septembre 2026. Aucun arrêté royal la rendant obligatoire n’est conservé.',
+    'Une CCT conclue au sein de la commission paritaire 124 lie les employeurs membres d’une organisation signataire dès son entrée en vigueur (loi du 5 décembre 1968, art. 19). Elle lie les autres employeurs de la CP 124 quinze jours après sa publication au Moniteur belge, sauf si un contrat individuel écrit y déroge (art. 25 et 26). L’avis de la CCT du 2 juillet 2026 a paru au Moniteur du 17 août 2026 et la CCT entre en vigueur le 1er novembre 2026 (son art. 19) ; elle les lie donc depuis le 1er novembre 2026. Aucun arrêté royal la rendant obligatoire n’est conservé.',
   'calendar.restDays.agreement.add': 'Ajouter les {n} jours de repos de la CCT en {year}',
   'calendar.restDays.agreement.source':
-    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; avis au Moniteur du 17 août 2026, obligatoire 15 jours plus tard',
+    'CCT du 2 juillet 2026 sur les jours de repos, commission paritaire 124 (n° 200903/CO/124), art. 6 ; avis au Moniteur du 17 août 2026, en vigueur le 1er novembre 2026',
   'calendar.restDays.agreement.name': 'Jour de repos (CCT du 2 juillet 2026)',
   'calendar.restDaysAdded': 'Jours de repos ajoutés : {n}.',
   'replacement.jointCommittee':
@@ -1871,7 +1871,7 @@ export const pagesFr: PageMessages = {
   'emissions.summary': 'Émissions : {facts}',
   'emissions.notRecorded': 'non renseignées',
   'emissions.hint':
-    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. L’arrêté wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; Flie n’enregistre pas le CO2, vérifiez-le vous-même.',
+    'D’après le certificat d’immatriculation. Encodez un hybride selon son carburant thermique, comme la Flandre et Bruxelles le jugent. Le décret wallon admet un hybride émettant au maximum 50 g de CO2 par km, quel que soit son moteur ; Flie n’enregistre pas le CO2, vérifiez-le vous-même.',
   'emissions.fuel': 'Carburant',
   'emissions.category': 'Catégorie',
   'emissions.euro': 'Norme Euro',
@@ -1997,7 +1997,7 @@ export const pagesFr: PageMessages = {
   'zones.error.passes': 'Indiquez un nombre de pass journaliers de 0 à 366, ou laissez vide.',
   'planZones.estimate': 'estimé {euro} d’après sa date de première immatriculation ({table})',
   'planZones.estimate.allRegions':
-    'les tableaux flamand et wallon concordent ; l’annexe bruxelloise n’était pas lisible',
+    'les tableaux flamand, bruxellois et wallon concordent',
   'planZones.estimate.flanders': 'tableau flamand',
   'planZones.estimate.brussels': 'tableau bruxellois',
   'planZones.estimate.wallonia': 'tableau wallon',
@@ -2179,7 +2179,7 @@ export const pagesFr: PageMessages = {
   'dossier.save': 'Enregistrer',
   'dossier.cancel': 'Annuler',
   'dossier.askAdviser':
-    'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (L-1). Pour un A1, demandez à votre conseiller.',
+    'Détaché en Belgique, sans {kinds} valable renseigné. Une déclaration Limosa est due avant le début du travail d’un travailleur détaché, sauf dispense, et votre entreprise doit signaler un travailleur qui ne peut pas montrer l’accusé de réception (le formulaire L-1). Pour un A1, demandez à votre conseiller.',
   'dossier.noWorkers':
     'Personne ne travaille pour cette entreprise aujourd’hui ni ne commence dans les 30 jours.',
   'dossier.noRule':
@@ -3015,7 +3015,7 @@ export const pagesFr: PageMessages = {
   'choices.archive.on':
     'Oui : conserver les fichiers de factures dans Flie pendant la durée TVA de sept ans',
   'choices.archive.onNote':
-    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML est elle-même l’original.',
+    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Le Code TVA compte à partir de la date de la facture : une facture datée d’une année postérieure à son paiement doit être vérifiée à part. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
@@ -3113,7 +3113,7 @@ export const pagesFr: PageMessages = {
   'invoiceExport.back': 'Retour aux choix de l’entreprise',
   'invoiceExport.archiveTitle': 'L’archive des factures',
   'invoiceExport.archiveOn':
-    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement.',
+    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement. Le Code TVA compte à partir de la date de la facture : une facture datée d’une année postérieure à son paiement doit être vérifiée à part.',
   'invoiceExport.archiveOff':
     'Flie n’est pas l’archive des factures de votre entreprise : les tickets approuvés sont conservés aussi longtemps que le prévoit la Conservation des données, et l’entreprise conserve son archive ailleurs.',
   'invoiceExport.archiveNote':
