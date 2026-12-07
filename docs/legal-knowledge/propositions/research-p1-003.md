@@ -17,7 +17,7 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 20 | 20 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 17 | 17 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 18 | 18 | 20 |
-| `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 2 | 2 | 20 |
+| `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 20 | 20 | 20 |
 | `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 1 | 1 | 20 |
 | `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 2 | 2 | 20 |
 
@@ -177,7 +177,7 @@ PR #77 merged after applicable CI passed. This follow-up adds 16 unreviewed rese
 
 ## CLP Annex I physical and health hazard communication — stage 7
 
-PR #87 merged after applicable CI passed. This follow-up adds 17 unreviewed research records. Total proposed records: 136; distinct assigned passages cited: 125 of 185. Seventh package: 18 of 20 cited. The remaining two passages in this package are fragmented classification-flowchart text: `p-ef12c4e7bbed36a5c72d6f8a`, `p-71ff443ac773630b30a32dbc`. They remain outstanding for original-diagram and specialist review. No experimental procedures, toxicity calculations or executable chemical classification rules are derived. All packages remain partial. New records await CI.
+PR #87 merged after applicable CI passed. This follow-up adds 17 unreviewed research records. Total proposed records: 136; distinct assigned passages cited: 125 of 185. Seventh package: 18 of 20 cited. The remaining two passages in this package are fragmented classification-flowchart text: `p-ef12c4e7bbed36a5c72d6f8a`, `p-71ff443ac773630b30a32dbc`. They remain outstanding for original-diagram and specialist review. No experimental procedures, toxicity calculations or executable chemical classification rules are derived. All packages remain partial. New records passed legal-only CI in PR #97 before merge.
 
 - [CLP Annex I 2.12.1: water-reactive hazard concept](lk-c47f3901-5a92-4b74-b7c3-6db941cd3e00.json) — `p-123eb55f38a8f8051976a6b6`
 - [CLP Annex I 2.14.1: oxidising solid concept](lk-c47f3902-5a92-4b74-b7c3-6db941cd3e01.json) — `p-7335a09750685a3b206c495c`
@@ -196,3 +196,26 @@ PR #87 merged after applicable CI passed. This follow-up adds 17 unreviewed rese
 - [CLP Annex I 3.2.2.2.7: skin hazard weight of evidence](lk-c47f390f-5a92-4b74-b7c3-6db941cd3e0e.json) — `p-36233dfcfcf3440177e16d5c`
 - [CLP Annex I 3.3.1.1: serious eye damage and irritation](lk-c47f3910-5a92-4b74-b7c3-6db941cd3e0f.json) — `p-2feeb3bed86c4ad02a9375ae`
 - [CLP Annex I 3.3.1.2: eye hazard evidence priority](lk-c47f3911-5a92-4b74-b7c3-6db941cd3e10.json) — `p-dc72c750215c3aa09ca7d180`
+
+## CLP Annex I health hazard documentation — stage 8
+
+PR #97 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 154; distinct assigned passages cited: 143 of 185. Eighth package: 20 of 20 cited. Passage coverage is not exhaustive signal coverage. Specialist toxicological assessment is distinct from workplace risk assessment; no executable classification or exposure calculations are derived. All packages remain partial. New records await CI.
+
+- [CLP Annex I 3.3.3.3.4.1: special care for eye hazard mixtures](lk-d58a4a01-6b93-4c85-a8d4-5ec852de4f00.json) — `p-2badf32b04757d45c65b3390`
+- [CLP Annex I 3.4.2.2.1.3: skin sensitisation evidence](lk-d58a4a02-6b93-4c85-a8d4-5ec852de4f01.json) — `p-8a53c3f6ffdc59c8a3c98b38`
+- [CLP Annex I 3.5.2.3.2: mutagenicity hazard versus risk](lk-d58a4a03-6b93-4c85-a8d4-5ec852de4f02.json) — `p-cf4971b1c02682aa25ae24e1`
+- [CLP Annex I 3.5.2.3.9: expert assessment of mutagenicity](lk-d58a4a04-6b93-4c85-a8d4-5ec852de4f03.json) — `p-995baa8d6423291a42e6ed6c`
+- [CLP Annex I 3.5.3.2.1: mutagenicity mixture documentation](lk-d58a4a05-6b93-4c85-a8d4-5ec852de4f04.json) — `p-b6e34e5609c7452127ab8da1`
+- [CLP Annex I 3.6.2.1: route-specific carcinogenicity classification](lk-d58a4a06-6b93-4c85-a8d4-5ec852de4f05.json) — `p-bc5f88d469a28381fe10ce25`
+- [CLP Annex I 3.6.2.2.1: carcinogenicity evidence base](lk-d58a4a07-6b93-4c85-a8d4-5ec852de4f06.json) — `p-7363c0a6b8b5c2dfc4d226c4`
+- [CLP Annex I 3.6.3.2.1: carcinogenicity mixture documentation](lk-d58a4a08-6b93-4c85-a8d4-5ec852de4f07.json) — `p-04ec103901acc37c9a57af63`
+- [CLP Annex I 3.7.2.2.1: separate lactation hazard category](lk-d58a4a09-6b93-4c85-a8d4-5ec852de4f08.json) — `p-71addc032bbd9475a80661b9`
+- [CLP Annex I 3.7.2.5.2: reproductive toxicity screening evidence](lk-d58a4a0a-6b93-4c85-a8d4-5ec852de4f09.json) — `p-cde1d9f6a10e8af5c1ddb5c8`
+- [CLP Annex I 3.7.2.5.4: insufficient reproductive toxicity data](lk-d58a4a0b-6b93-4c85-a8d4-5ec852de4f0a.json) — `p-3d1711fb99f642d2a8ef4889`
+- [CLP Annex I 3.7.3.2.1: reproductive toxicity mixture documentation](lk-d58a4a0c-6b93-4c85-a8d4-5ec852de4f0b.json) — `p-6f1aec32addbfb9143dc49cb`
+- [CLP Annex I 3.8.2.1.7.1: single-exposure target organ evidence](lk-d58a4a0d-6b93-4c85-a8d4-5ec852de4f0c.json) — `p-50548e0219ee8fc038d705c8`
+- [CLP Annex I 3.8.2.1.10.2: human evidence priority](lk-d58a4a0e-6b93-4c85-a8d4-5ec852de4f0d.json) — `p-18da64ac599057b16c8e5fa2`
+- [CLP Annex I 3.8.4.1: single-exposure target organ label elements](lk-d58a4a0f-6b93-4c85-a8d4-5ec852de4f0e.json) — `p-dba3a405b9ff10781e7da85b`
+- [CLP Annex I 3.9.2.3: repeated-exposure expert assessment](lk-d58a4a10-6b93-4c85-a8d4-5ec852de4f0f.json) — `p-c1c902b8579efc06c042f9b6`
+- [CLP Annex I 3.9.2.9.2: relevance of repeated-exposure effects](lk-d58a4a11-6b93-4c85-a8d4-5ec852de4f10.json) — `p-ab5f781be78079bdecd9f9d5`
+- [CLP Annex I 3.9.2.9.5: duration context of classification guidance](lk-d58a4a12-6b93-4c85-a8d4-5ec852de4f11.json) — `p-ab48bd2ea9d138e753be331d`
