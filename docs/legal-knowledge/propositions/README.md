@@ -70,5 +70,15 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Structured e-invoice technical capability administrative fine schedule](lk-61500d54-6e57-4df6-aa6c-2dab83479fec.json) | PROPOSED |
 | [Structured e-invoicing decree commencement](lk-d7e5b888-c01e-4d13-b322-099301f2c4b0.json) | PROPOSED |
 | [Construction professional liability insurance act commencement](lk-8358b731-31ee-4504-bbce-3f9c6daf4210.json) | PROPOSED |
+| [Professional liability insurance statutory limits on exclusions](lk-0ad454e1-c9fc-4ed1-85db-21bbc30f5b48.json) | PROPOSED |
+| [Base dangerous-goods decree prohibition and permission conditions](lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262.json) | PROPOSED |
+| [Base dangerous-goods decree exceptional individual authorisations](lk-1a88e102-5e13-46b9-984f-b47ceea2d92a.json) | PROPOSED |
+| [Professional insurance criminal fine for specified non-architect professionals](lk-4dc44abd-3c08-42b0-8132-5d2065b715b3.json) | PROPOSED |
+| [Professional insurance administrative fine procedure decision after prosecution referral](lk-72120cff-50ba-4c97-a3db-e06d2dbf26e0.json) | PROPOSED |
+| [Professional insurance infringement report notification period](lk-79a455e3-dc0d-4c75-9c13-96a653825e52.json) | PROPOSED |
+| [Professional liability policy may exclude specified nonperformance losses](lk-8306a325-c983-4b9a-99d7-83de15fec9d4.json) | PROPOSED |
+| [Base dangerous-goods decree tank inspection negative result notice and repeat inspection](lk-9617c33c-aec5-4780-a530-76ea183da52f.json) | PROPOSED |
+| [Base dangerous-goods decree recognised institution notification duty](lk-a3f6ad49-ff9b-4373-906b-a6e3a8bdf7ac.json) | PROPOSED |
+| [Ten-year construction liability insurance public-official exception](lk-b66a8ac3-6eb5-4e49-8ff3-0ee6a49aa2df.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
