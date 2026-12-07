@@ -6,5 +6,10 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 |---|---|
 | [GIPOD user registration timing](lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b.json) | PROPOSED |
 | [GIPOD update after a change in information](lk-e2d3f586-9f82-42cc-b9fc-51af705c78ac.json) | PROPOSED |
+| [Brussels LEZ day pass purchase and conditional late regularisation](lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2.json) | PROPOSED |
+| [Brussels LEZ vehicle registration and conditional late application](lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93.json) | PROPOSED |
+| [Brussels LEZ caregiver derogation limited to one vehicle](lk-cb899fc2-d11a-45b7-9615-fec267c135f9.json) | PROPOSED |
+| [Brussels LEZ annex correction for specified heavy vehicle category](lk-87dcd732-4c20-456a-a0dc-d63b93e96314.json) | PROPOSED |
+| [Brussels LEZ parental derogation for specified disability card holder](lk-f7eb490d-7a29-4482-bb0b-ea7a73602d85.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
