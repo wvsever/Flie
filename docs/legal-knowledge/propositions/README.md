@@ -107,5 +107,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [High-risk AI training and validation data governance](lk-98b5fbe3-1c94-4ecf-8d94-8e7c7fd102d3.json) | PROPOSED |
 | [AI Act preserves more favourable worker protections](lk-d79877b2-90cf-4e27-a8bc-b3272a854925.json) | PROPOSED |
 | [AI Act open-source system scope exception](lk-de944847-848f-4f34-9630-0632961e3cc5.json) | PROPOSED |
+| [Book 7: construction-specific contractual scope](lk-075caa73-7776-484e-91f7-f97c601844ad.json) | PROPOSED |
+| [Book 7: hotel guest damage notification](lk-1a0e6b24-778e-44cf-8bc0-aad162799b18.json) | PROPOSED |
+| [2019 insurance amendment: closed structural shell definition](lk-53074c95-58c2-4970-970c-8e5bb341ef64.json) | PROPOSED |
+| [Book 7: liability for stability-threatening construction defects](lk-69ea994f-f521-46cf-bf77-f6f62635cc34.json) | PROPOSED |
+| [Book 7: clauses excluding or limiting stability-defect liability are void](lk-9d4086ee-0c64-492a-bce1-93bc9b313072.json) | PROPOSED |
+| [Structured e-invoice VAT rounding: original explanatory report and repeal marker](lk-ad49bad6-2270-4b3b-b268-50cc670ed884.json) | PROPOSED |
+| [Book 7: expiry of client right for stability-threatening defects](lk-b44c371c-9b96-4f90-bd7f-118fcb32e420.json) | PROPOSED |
+| [Book 7: other conformity defects remain subject to general contract provisions](lk-d301834d-c711-4cd7-884a-a63e6df79f18.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
