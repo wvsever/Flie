@@ -11,24 +11,35 @@
  * and the first and last day; never a reference, a country, a note or who checked it. Of the
  * safety records (BC8, ADR 0039) only the kind and its days, with the planned sites' required
  * kinds; never the issuer, reference or reason for an exemption. An administrator, who reads the
- * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048).
+ * whole dossier anyway, also gets an A1 entry's issuing country (BC28, ADR 0048), and, for each
+ * own worker planned that day on a site outside Belgium, the days planned or worked on sites
+ * outside Belgium since the window's first month (ADR 0048 amendment of 7 December 2026); the
+ * browser counts the months. A supervisor gets neither.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
-import { isActiveOn, isLocalDate } from '../domain/dates';
+import {
+  isActiveOn,
+  isLocalDate,
+  localDateIn,
+  startOfLocalDay,
+  type LocalDate,
+} from '../domain/dates';
 import { diffShifts, type PlannedShift } from '../domain/planning';
 import { hasPermission } from '../domain/roles';
 import type { SitePermit } from '../domain/site-permits';
-import type { Worksite } from '../domain/sites';
-import { addDays } from '../domain/timesheets';
+import { HOME_COUNTRY, type Worksite } from '../domain/sites';
+import { effectiveEvents } from '../domain/time';
+import { addDays, weekStart } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
 import type { FirstSiteDay, SafetyStore, SiteRequirements, SiteTemporaryMobile } from './safety';
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
-import { today, type SiteDeps } from './sites';
+import { today } from './sites';
+import type { TimesheetDeps } from './timesheets';
 
-export interface ReadyCheckDeps extends SiteDeps {
+export interface ReadyCheckDeps extends TimesheetDeps {
   readonly planning: PlanningStore;
   readonly dossier: DossierStore;
   readonly permits: SitePermitStore;
@@ -85,6 +96,17 @@ export interface ReadySafetyRecord {
   readonly validUntil: string | null;
 }
 
+/**
+ * A day an own worker was planned, or worked in a week approved now, on a site outside Belgium
+ * (BC28, ADR 0048 amendment of 7 December 2026). Only the country, never the site or the hours.
+ */
+export interface AbroadDay {
+  readonly workerId: string;
+  readonly country: string;
+  readonly date: string;
+  readonly source: 'planned' | 'worked';
+}
+
 export interface ReadyCheckAnswer {
   readonly date: string;
   /** Which plan was read: the draft (administrators) or the latest published one (supervisors). */
@@ -105,6 +127,79 @@ export interface ReadyCheckAnswer {
     /** The planned workers' first day on a construction site, for the first month. */
     readonly firstSiteDays: readonly FirstSiteDay[];
   };
+  /** Administrators only: the abroad days, from `from` on (ADR 0048 amendment). */
+  readonly abroad?: { readonly from: string; readonly days: readonly AbroadDay[] };
+}
+
+/** The first day of the month 23 months before the day's: 24 calendar months up to the day's. */
+export function abroadWindowStart(date: LocalDate): LocalDate {
+  const year = Number(date.slice(0, 4));
+  const month = Number(date.slice(5, 7)) - 23;
+  const shifted = new Date(Date.UTC(year, month - 1, 1));
+  return shifted.toISOString().slice(0, 10);
+}
+
+/**
+ * The days the given own workers were planned (draft plan, any day from the window's start on)
+ * or worked (an effective start in a week approved now, up to the checked day) on a site outside
+ * Belgium, by the site's country today. Five D1 reads whatever the window.
+ */
+async function abroadDays(
+  deps: ReadyCheckDeps,
+  workerIds: readonly string[],
+  date: LocalDate,
+): Promise<{ readonly from: string; readonly days: readonly AbroadDay[] }> {
+  const from = abroadWindowStart(date);
+  if (workerIds.length === 0) return { from, days: [] };
+  const sites = await deps.store.listWorksites();
+  const countryOf = new Map(
+    sites.filter((site) => site.country !== HOME_COUNTRY).map((site) => [site.id, site.country]),
+  );
+  if (countryOf.size === 0) return { from, days: [] };
+  const wanted = new Set(workerIds);
+  const zone = await deps.companyTimeZone();
+  const fromIso = startOfLocalDay(from, zone);
+  const toIso = startOfLocalDay(addDays(date, 1), zone);
+  const [shifts, starts, adjustments, weeks] = await Promise.all([
+    deps.planning.shiftsBetween(from, '9999-12-31'),
+    deps.time.startsBetweenFor(workerIds, fromIso, toIso),
+    Promise.all(workerIds.map((id) => deps.time.adjustmentsBetween(id, fromIso, toIso))),
+    deps.timesheets.approvedWeeks(workerIds, weekStart(from), weekStart(date)),
+  ]);
+  const seen = new Set<string>();
+  const days: AbroadDay[] = [];
+  const add = (day: AbroadDay): void => {
+    const key = `${day.workerId}|${day.country}|${day.date}|${day.source}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    days.push(day);
+  };
+  for (const shift of shifts) {
+    const country = countryOf.get(shift.worksiteId);
+    if (country !== undefined && wanted.has(shift.workerId))
+      add({ workerId: shift.workerId, country, date: shift.date, source: 'planned' });
+  }
+  // Only starts count: a session belongs to the day and site it started at, as in the review.
+  const effective = effectiveEvents(starts, adjustments.flat()).filter(
+    (event) => event.type === 'start',
+  );
+  const links = new Map(
+    (
+      await deps.time.siteLinksFor(
+        effective.filter((event) => event.worksiteId === null).map((event) => event.id),
+      )
+    ).map((link) => [link.eventId, link.worksiteId]),
+  );
+  const approved = new Set(weeks.map((week) => `${week.workerId}|${week.weekStart}`));
+  for (const event of effective) {
+    const site = event.worksiteId ?? links.get(event.id) ?? null;
+    const country = site === null ? undefined : countryOf.get(site);
+    if (country === undefined) continue;
+    const day = localDateIn(new Date(event.occurredAt), zone);
+    if (day < from || day > date || !approved.has(`${event.workerId}|${weekStart(day)}`)) continue;
+    add({ workerId: event.workerId, country, date: day, source: 'worked' });
+  }
+  return { from, days };
 }
 
 /** The ready-to-start check's reads for one day, today or tomorrow, within the caller's scope. */
@@ -172,6 +267,30 @@ export async function readyCheckInputs(
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
   const own = new Set(employers.filter((employer) => employer.ownCompany).map((e) => e.id));
+  // ADR 0048 amendment: for administrators, the months abroad of the own workers planned that
+  // day on a site outside Belgium. The browser counts them; a supervisor reads none of it.
+  const abroadSiteIds = new Set(
+    worksites.filter((site) => site.country !== HOME_COUNTRY).map((site) => site.id),
+  );
+  const ownAbroad = admin
+    ? [
+        ...new Set(
+          shifts
+            .filter(
+              (shift) =>
+                abroadSiteIds.has(shift.worksiteId) &&
+                engagements.some(
+                  (engagement) =>
+                    engagement.workerId === shift.workerId &&
+                    isActiveOn(engagement, date) &&
+                    own.has(engagement.employerId),
+                ),
+            )
+            .map((shift) => shift.workerId),
+        ),
+      ]
+    : [];
+  const abroad = admin ? await abroadDays(deps, ownAbroad, date) : null;
 
   return ok({
     date,
@@ -228,5 +347,6 @@ export async function readyCheckInputs(
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
       firstSiteDays,
     },
+    ...(abroad === null ? {} : { abroad }),
   });
 }

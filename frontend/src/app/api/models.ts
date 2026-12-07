@@ -569,6 +569,11 @@ export interface ComplianceRule {
 export interface SiteCompliance {
   readonly worksiteId: string;
   readonly worksiteLabel: string;
+  /**
+   * The site's country (BC28, ADR 0048 amendment of 7 December 2026); a site outside Belgium has
+   * no evaluations. Absent from an answer of an older server: Belgium.
+   */
+  readonly country?: string;
   readonly projectId: string | null;
   readonly projectLabel: string | null;
   readonly inputs: {

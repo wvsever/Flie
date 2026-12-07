@@ -2265,9 +2265,15 @@ async function dossier(): Promise<{ documents: number; domestic: number }> {
  * own workers planned there on each working day of the fortnight, in the draft the office
  * checks. One has an A1 certificate issued by Belgium recorded in the dossier, the other none,
  * so the ready-to-start check on the Plan page asks one question. Nothing is requested from any
- * service; the reference is synthetic.
+ * service; the reference is synthetic. Both worked there the last two weeks, entered by the
+ * office from a paper sheet and approved, so the check also counts their months abroad (ADR
+ * 0048 amendment of 7 December 2026).
  */
-async function crewAbroad(): Promise<{ readonly site: string; readonly shifts: number }> {
+async function crewAbroad(): Promise<{
+  readonly site: string;
+  readonly shifts: number;
+  readonly approvedWeeks: number;
+}> {
   const site = await api<{ id: string }>('admin', 'POST', '/worksites', {
     label: text.abroad.site,
     address: text.abroad.address,
@@ -2313,7 +2319,43 @@ async function crewAbroad(): Promise<{ readonly site: string; readonly shifts: n
       shifts += 1;
     }
   }
-  return { site: site.id, shifts };
+  let approvedWeeks = 0;
+  for (const week of [twoWeeksAgo, lastWeek]) {
+    for (const workerId of workers) {
+      for (let date = week; date < addDays(week, 7); date = addDays(date, 1)) {
+        if (!isWorkday(date)) continue;
+        for (const [type, minutes] of [
+          ['start', 7 * 60 + 30],
+          ['stop', 16 * 60],
+        ] as const)
+          await api('admin', 'POST', '/timesheets/corrections', {
+            id: randomUUID(),
+            workerId,
+            kind: 'add',
+            type,
+            occurredAt: instant(date, minutes),
+            ...(type === 'start' ? { worksiteId: site.id } : {}),
+            reason: text.abroad.sheet,
+          });
+      }
+    }
+    const { timesheets } = await api<{ timesheets: TimesheetRow[] }>(
+      'admin',
+      'GET',
+      `/timesheets?week=${week}`,
+    );
+    for (const workerId of workers) {
+      const found = timesheets.find((row) => row.workerId === workerId);
+      if (found === undefined) throw new Error(`no week ${week} abroad`);
+      await api('admin', 'POST', '/timesheets/approve', {
+        workerId,
+        week,
+        revision: found.revision,
+      });
+      approvedWeeks += 1;
+    }
+  }
+  return { site: site.id, shifts, approvedWeeks };
 }
 
 async function agencyInvoices(): Promise<{ readonly lines: number; readonly open: number }> {
@@ -3472,6 +3514,10 @@ async function main(): Promise<void> {
       [
         'a site in a Dutch town with two own workers planned, one with a Belgian A1 (BC28)',
         abroad.shifts > 0 && abroadCountry === 'NL',
+      ],
+      [
+        'their last two weeks there entered and approved, so the months abroad are counted (BC28)',
+        abroad.approvedWeeks === 4,
       ],
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],

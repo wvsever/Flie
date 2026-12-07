@@ -314,6 +314,13 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
         workers: [ownWorker('w1'), ownWorker('w2')],
         documents: [{ ...document({ workerId: 'w1', kind: 'a1', issuingCountry: 'BE' }) }],
         worksites: [worksite('s9', 'Breda works', { country: 'NL', region: null })],
+        abroad: {
+          from: '2025-01-01',
+          days: [
+            { workerId: 'w1', country: 'NL', date: '2025-03-10', source: 'worked' },
+            { workerId: 'w1', country: 'NL', date: TOMORROW, source: 'planned' },
+          ],
+        },
       }),
     );
     http
@@ -329,5 +336,15 @@ describe('ReadyCheckSection for a site outside Belgium', () => {
     ]);
     expect(text()).toContain('Outside Belgium: Breda works.');
     expect(text()).not.toContain('declaration of works recorded');
+    // ADR 0048 amendment of 7 December 2026: the months abroad, against art. 12's 24 months.
+    expect(text()).toContain('Months on sites abroad');
+    expect(text()).toContain(
+      'Ana (synthetic) in Netherlands: months with a day planned or worked there since January 2025: 2 (still ahead: 0).',
+    );
+    expect(text()).toContain(
+      'Ben (synthetic) in Netherlands: months with a day planned or worked there since January 2025: 0 (still ahead: 0).',
+    );
+    expect(text()).toContain('no more than 24 months');
+    expect(text()).toContain('This is not the 24 months of a Limosa declaration');
   });
 });

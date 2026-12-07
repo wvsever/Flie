@@ -327,4 +327,54 @@ describe('ComplianceCard', () => {
       'Region: Flanders · Project: contract value not shown to supervisors, main contractor, one level of subcontractors',
     );
   });
+
+  // BC28, ADR 0048 amendment of 7 December 2026: a site abroad has no Belgian evaluations.
+  it('names sites outside Belgium once instead of listing them', async () => {
+    const { fixture, root } = await render('admin');
+    fixture.componentInstance['overview'].set({
+      ...OVERVIEW,
+      sites: [
+        ...OVERVIEW.sites,
+        {
+          worksiteId: 's9',
+          worksiteLabel: 'Breda works',
+          country: 'NL',
+          people: [],
+          projectId: null,
+          projectLabel: null,
+          inputs,
+          kept: [],
+          evaluations: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    const text = root.textContent.replace(/\s+/g, ' ');
+    expect(text).toContain(
+      'Outside Belgium: Breda works (Netherlands). Flie’s obligations are written for sites in Belgium, so Belgian rules are not evaluated for these sites',
+    );
+    expect([...root.querySelectorAll('.site h4')].map((h) => h.textContent.trim())).not.toContain(
+      'Breda works',
+    );
+    // Only abroad: no "no active sites" line beside the note.
+    fixture.componentInstance['overview'].set({
+      ...OVERVIEW,
+      sites: [
+        {
+          worksiteId: 's9',
+          worksiteLabel: 'Breda works',
+          country: 'NL',
+          people: [],
+          projectId: null,
+          projectLabel: null,
+          inputs,
+          kept: [],
+          evaluations: [],
+        },
+      ],
+    });
+    await settle(fixture);
+    expect(root.textContent).toContain('Outside Belgium: Breda works (Netherlands).');
+    expect(root.textContent).not.toContain('No active sites to check.');
+  });
 });

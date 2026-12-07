@@ -9,7 +9,7 @@ import {
   worker,
   worksite,
 } from '../testing/ready-check';
-import { readyCheck, readyCounts, type ReadyInputs } from './ready-check-rules';
+import { A1_POSTING_MONTHS, readyCheck, readyCounts, type ReadyInputs } from './ready-check-rules';
 
 const inputs = (over: Partial<ReadyInputs> = {}): ReadyInputs => ({
   date: DAY,
@@ -500,5 +500,93 @@ describe('readyCheck for sites outside Belgium', () => {
       }),
     );
     expect(supervisor.items).toEqual([]);
+  });
+
+  // ADR 0048 amendment of 7 December 2026: the Limosa and posting questions are about work in
+  // Belgium, so a worker planned that day only abroad raises none of them.
+  it('raises no posting or Limosa question for a worker planned only abroad that day', () => {
+    const posted: ReadyInputs['workers'][number] = {
+      id: 'w2',
+      active: true,
+      engagements: [{ startsOn: '2026-01-01', endsOn: null, postingStatus: 'posted' }],
+    };
+    const unknown: ReadyInputs['workers'][number] = {
+      id: 'w1',
+      active: true,
+      engagements: [{ startsOn: '2026-01-01', endsOn: null, postingStatus: 'unknown' }],
+    };
+    const away = readyCheck(abroad({ workers: [unknown, posted], documents: [] }));
+    expect(away.items).toEqual([]);
+    // The same people also planned on a site in Belgium that day are asked as before.
+    const both = readyCheck(
+      abroad({
+        workers: [unknown, posted],
+        documents: [],
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Breda works'),
+          shift('w2', 'Ben (synthetic)', 's1', 'Breda works'),
+          shift('w1', 'Ana (synthetic)', 's2', 'Harbour Lane'),
+          shift('w2', 'Ben (synthetic)', 's2', 'Harbour Lane'),
+        ],
+        worksites: [
+          worksite('s1', 'Breda works', { country: 'NL', region: null }),
+          worksite('s2', 'Harbour Lane'),
+        ],
+        compliance: compliance([site('s1', 'Breda works', null), site('s2', 'Harbour Lane', 'd1')]),
+      }),
+    );
+    expect(both.items.map((item) => [item.id, item.code])).toEqual([
+      ['w1', 'posting-unknown'],
+      ['w2', 'limosa-missing'],
+      ['w2', 'posted-without'],
+    ]);
+  });
+
+  it('counts per own worker and country the months with a day planned or worked there', () => {
+    const check = readyCheck(
+      abroad({
+        abroad: {
+          from: '2025-01-01',
+          days: [
+            { workerId: 'w1', country: 'NL', date: '2025-03-10', source: 'worked' },
+            { workerId: 'w1', country: 'NL', date: '2025-03-11', source: 'planned' },
+            { workerId: 'w1', country: 'NL', date: DAY, source: 'planned' },
+            { workerId: 'w1', country: 'NL', date: '2027-02-01', source: 'planned' },
+            // Another country, another worker and a day before the window are not counted here.
+            { workerId: 'w1', country: 'DE', date: '2025-05-05', source: 'worked' },
+            { workerId: 'w2', country: 'NL', date: '2025-06-02', source: 'worked' },
+            { workerId: 'w1', country: 'NL', date: '2024-12-31', source: 'worked' },
+          ],
+        },
+        workers: [own('w1'), own('w2'), own('w3', false)],
+        shifts: [
+          shift('w1', 'Ana (synthetic)', 's1', 'Breda works'),
+          shift('w2', 'Ben (synthetic)', 's1', 'Breda works'),
+          shift('w3', 'Cas (synthetic)', 's1', 'Breda works'),
+        ],
+      }),
+    );
+    expect(check.abroadMonths).toEqual([
+      {
+        workerId: 'w1',
+        name: 'Ana (synthetic)',
+        country: 'NL',
+        from: '2025-01-01',
+        months: ['2025-03', DAY.slice(0, 7), '2027-02'],
+        ahead: 1,
+      },
+      {
+        workerId: 'w2',
+        name: 'Ben (synthetic)',
+        country: 'NL',
+        from: '2025-01-01',
+        months: ['2025-06'],
+        ahead: 0,
+      },
+    ]);
+    // The limit is the 24 months of art. 12, never the Limosa declaration's.
+    expect(A1_POSTING_MONTHS).toBe(24);
+    // Without the days (a supervisor's answer), nothing is counted.
+    expect(readyCheck(abroad()).abroadMonths).toBeUndefined();
   });
 });

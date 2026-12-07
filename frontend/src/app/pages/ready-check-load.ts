@@ -28,6 +28,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
       compliance,
       permits: answer.permits,
       safety: answer.safety,
+      ...(answer.abroad === undefined ? {} : { abroad: answer.abroad }),
     }),
     plan: answer.plan,
     unpublished: answer.unpublished,

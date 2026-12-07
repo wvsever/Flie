@@ -630,6 +630,8 @@ export const pagesNl: PageMessages = {
   'compliance.noProject': 'Werven zonder project',
   'compliance.counts': '{required} verplicht, {unknown} nog niet bepaald',
   'compliance.noSites': 'Geen actieve werven om na te kijken.',
+  'compliance.abroad':
+    'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus Belgische regels worden voor deze werven niet beoordeeld, en Flie controleert geen regel van het land waar het werk gebeurt.',
   'compliance.next': 'Volgende stap:',
   'compliance.toDecide': 'Om te bepalen:',
   'compliance.installation': 'Voor de hele installatie',
@@ -2693,6 +2695,15 @@ export const pagesNl: PageMessages = {
     'gepland op een werf in {country}, zonder A1-attest van België dat voor deze dag geldig is ingevuld. Vraag je sociaal secretariaat of adviseur of er een nodig is, en vul het in het dossier in met België als land van afgifte.',
   'ready.abroad':
     'Buiten België: {names}. De verplichtingen in Flie zijn geschreven voor werven in België, dus voor deze werven worden er geen getoond, en Flie controleert geen regel van het land waar het werk gebeurt.',
+  'ready.months.title': 'Maanden op werven in het buitenland',
+  'ready.months.line':
+    '{name} in {country}: maanden met een geplande of gewerkte dag daar sinds {from}: {count} (nog te komen: {ahead}).',
+  'ready.months.limit':
+    'Volgens Verordening (EG) nr. 883/2004, art. 12, blijft een gedetacheerde werknemer onder de sociale zekerheid van het zendende land als de te verwachten duur van het werk niet meer dan {months} maanden bedraagt, en niet als hij wordt uitgezonden om een andere gedetacheerde persoon te vervangen.',
+  'ready.months.unknown':
+    'De grens voor een detachering is hier onbekend: de tekst ervan is niet in Flie bewaard.',
+  'ready.months.how':
+    'Flie telt kalendermaanden met een geplande dag, of een dag gewerkt in een goedgekeurde week, op een werf in dat land. Flie weet niet waar een detachering begint of eindigt en beslist niets: vraag het je sociaal secretariaat of adviseur. Dit zijn niet de 24 maanden van een Limosa-melding, die gaat over werk in België.',
   // Expense receipts by photo (BC14, ADR 0037).
   'expenseReceipts.reviewLink': 'Onkostenbonnen om na te kijken',
   'expenseReceipts.cardTitle': 'Onkosten',

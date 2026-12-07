@@ -215,6 +215,8 @@ export interface DemoText {
     readonly site: string;
     readonly address: string;
     readonly workers: readonly [string, string];
+    /** Why the office entered the hours worked there in the last two weeks (ADR 0048 amendment). */
+    readonly sheet: string;
   };
   /**
    * Safety qualifications (BC8, ADR 0039): who issued the demo's training and why one roofer is
@@ -453,6 +455,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
       workers: ['Jens Verhoeven', 'Wout De Smet'],
+      sheet: 'Uren van het papieren blad op de werf in Breda (demo)',
     },
     safety: {
       issuer: 'Opleidingscentrum Voorbeeld (demo)',
@@ -633,6 +636,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       site: 'Chantier Breda (démo, Pays-Bas)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Pays-Bas',
       workers: ['Julien Lambert', 'Arnaud Simon'],
+      sheet: 'Heures de la feuille papier du chantier de Breda (démo)',
     },
     safety: {
       issuer: 'Centre de formation Exemple (démo)',

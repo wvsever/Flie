@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
-import { addDays } from '../../src/domain/timesheets';
+import { addDays, weekStart } from '../../src/domain/timesheets';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 // BC11, ADR 0032 amendment: what the ready-to-start check reads for one day. Administrators read
@@ -272,6 +272,84 @@ describe('the ready-to-start check reads', () => {
     const office = await json<typeof answer>(await read(admin));
     expect(office.safety.qualifications).toHaveLength(2);
     expect(office.safety.requirements).toHaveLength(2);
+  });
+
+  it('gives an administrator the days planned and worked abroad of own workers planned abroad (BC28, ADR 0048 amendment)', async () => {
+    const site = await json<{ version: number }>(
+      await call(`/api/v1/worksites/${SITE.harbour}`, { cookie: admin }),
+    );
+    const moved = await call(`/api/v1/worksites/${SITE.harbour}`, {
+      method: 'PATCH',
+      cookie: admin,
+      body: { version: site.version, country: 'NL' },
+    });
+    expect(moved.status, await moved.clone().text()).toBe(200);
+    await plan(ROBIN, SITE.harbour);
+    await plan(KIM, SITE.harbour, '13:00');
+    const approvedWeek = weekStart(addDays(today(), -60));
+    const openWeek = weekStart(addDays(today(), -30));
+    const at = (date: string): string => `${date}T07:00:00.000Z`;
+    const start = (id: string, date: string, worksiteId: string | null, sequence: number) =>
+      env.DB.prepare(
+        "INSERT INTO time_events (id, worker_id, sequence, event_type, occurred_at, received_at, worksite_id, recorded_by) VALUES (?, ?, ?, 'start', ?, ?, ?, ?)",
+      ).bind(id, ROBIN, sequence, at(date), at(date), worksiteId, DEMO.employee);
+    const linked = crypto.randomUUID();
+    const voided = crypto.randomUUID();
+    const shift = (date: string) =>
+      env.DB.prepare(
+        "INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at) VALUES (?, ?, ?, ?, '07:00', '15:00', ?, ?)",
+      ).bind(crypto.randomUUID(), ROBIN, SITE.harbour, date, DEMO.admin, at(date));
+    await env.DB.batch([
+      // Worked at the Dutch site in an approved week: counted.
+      start(crypto.randomUUID(), addDays(approvedWeek, 1), SITE.harbour, 1),
+      // At the Belgian site the next day: not abroad.
+      start(crypto.randomUUID(), addDays(approvedWeek, 2), SITE.yard, 2),
+      // Started without a site and linked to the Dutch one later: counted.
+      start(linked, addDays(approvedWeek, 3), null, 3),
+      env.DB.prepare(
+        "INSERT INTO time_corrections (id, event_id, kind, worksite_id, actor_user_id, reason, created_at) VALUES (?, ?, 'link-site', ?, ?, '', ?)",
+      ).bind(crypto.randomUUID(), linked, SITE.harbour, DEMO.admin, at(addDays(approvedWeek, 3))),
+      // Voided by the office: not counted.
+      start(voided, addDays(approvedWeek, 4), SITE.harbour, 4),
+      env.DB.prepare(
+        "INSERT INTO time_adjustments (id, worker_id, kind, event_type, occurred_at, worksite_id, target_event_id, reason, actor_user_id, created_at) VALUES (?, ?, 'void', NULL, ?, NULL, ?, 'Wrong day (demo)', ?, ?)",
+      ).bind(
+        crypto.randomUUID(),
+        ROBIN,
+        at(addDays(approvedWeek, 4)),
+        voided,
+        DEMO.admin,
+        at(addDays(approvedWeek, 4)),
+      ),
+      // In a week not approved: not counted.
+      start(crypto.randomUUID(), addDays(openWeek, 1), SITE.harbour, 5),
+      env.DB.prepare(
+        "INSERT INTO timesheets (worker_id, week_start, state, revision, approved_by, approved_at, snapshot, version, updated_at) VALUES (?, ?, 'approved', '1.1.1', ?, ?, '{}', 1, ?)",
+      ).bind(ROBIN, approvedWeek, DEMO.admin, at(approvedWeek), at(approvedWeek)),
+      // Planned there 400 days ago (in the window) and 800 days ago (before it).
+      shift(addDays(today(), -400)),
+      shift(addDays(today(), -800)),
+    ]);
+    const office = await json<Answer & { abroad: { from: string; days: unknown[] } }>(
+      await read(admin),
+    );
+    expect(office.abroad.from <= addDays(today(), -400)).toBe(true);
+    expect(office.abroad.from > addDays(today(), -800)).toBe(true);
+    expect(office.abroad.days).toEqual(
+      expect.arrayContaining([
+        { workerId: ROBIN, country: 'NL', date: tomorrow(), source: 'planned' },
+        { workerId: ROBIN, country: 'NL', date: addDays(today(), -400), source: 'planned' },
+        { workerId: ROBIN, country: 'NL', date: addDays(approvedWeek, 1), source: 'worked' },
+        { workerId: ROBIN, country: 'NL', date: addDays(approvedWeek, 3), source: 'worked' },
+      ]),
+    );
+    // Kim works for another employer: nothing of theirs; nothing outside the window, in Belgium,
+    // voided or in a week not approved.
+    expect(office.abroad.days).toHaveLength(4);
+    // A supervisor reads none of it.
+    await publish();
+    const crew = await json<Answer>(await read(supervisor));
+    expect(crew).not.toHaveProperty('abroad');
   });
 
   it('refuses workers, anonymous callers and any day but today or tomorrow', async () => {

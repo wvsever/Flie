@@ -29,6 +29,15 @@ export interface TimeStore {
   startsWithoutSiteBetweenForAll(fromIso: string, toIso: string): Promise<TimeEvent[]>;
   /** Each worker's last event and last start (one event when they are the same), in one query. */
   latestEventsForAll(): Promise<TimeEvent[]>;
+  /**
+   * The listed workers' recorded starts in [fromIso, toIso), in one query per 90 workers: for the
+   * months worked on sites abroad (BC28, ADR 0048 amendment), which read starts only.
+   */
+  startsBetweenFor(
+    workerIds: readonly string[],
+    fromIso: string,
+    toIso: string,
+  ): Promise<TimeEvent[]>;
   /** Inserts the event and its audit row atomically. */
   appendEvent(event: TimeEvent): Promise<AppendResult>;
   adjustmentsBetween(workerId: string, fromIso: string, toIso: string): Promise<Adjustment[]>;
@@ -100,6 +109,15 @@ export interface TimesheetStore {
     now: string,
     event?: ApprovalEvent,
   ): Promise<boolean>;
+  /**
+   * The listed workers' weeks starting in [fromWeek, toWeek] that are approved now (BC28, ADR 0048
+   * amendment), in one query per 90 workers.
+   */
+  approvedWeeks(
+    workerIds: readonly string[],
+    fromWeek: string,
+    toWeek: string,
+  ): Promise<{ readonly workerId: string; readonly weekStart: string }[]>;
   /** Every approval of the week, oldest first. */
   approvals(workerId: string, weekStart: string): Promise<TimesheetApproval[]>;
   getApproval(id: string): Promise<TimesheetApproval | null>;
