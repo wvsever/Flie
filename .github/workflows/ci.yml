@@ -213,10 +213,39 @@ jobs:
           node scripts/demo-export.ts --output demo-company.sql --photos demo-photos.json
           node scripts/demo-export.ts --output demo-company-no-photos.sql
 
+  legal_index:
+    name: Legal knowledge index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Ensure PDF text extractor is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
+
+      - name: Test legal source extraction
+        run: python3 scripts/test-legal-index.py
+
+      - name: Verify the generated navigation index
+        run: python3 scripts/legal-index.py --check
+
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [static, backend, frontend, operations, browser, demo-guide]
+    needs: [static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -230,10 +259,11 @@ jobs:
           OPERATIONS_RESULT: ${{ needs.operations.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
           DEMO_RESULT: ${{ needs.demo-guide.result }}
+          LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
         run: |
           set -euo pipefail
           failed=0
-          for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO; do
+          for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
             printf '%s: %s\n' "$job" "$result"
