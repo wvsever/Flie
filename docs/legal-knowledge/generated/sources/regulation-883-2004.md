@@ -1,0 +1,202 @@
+# Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)
+
+[Back to generated index](../README.md)
+
+- Source ID: regulation-883-2004
+- Authority: LEGISLATION
+- Registry status: VERIFIED
+- Extraction: EXTRACTED
+- SHA-256: 3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb
+- Recorded effective from: unknown
+- Recorded effective to: unknown
+- Recheck after: not recorded
+
+[Original archived file](../../../../legal-sources/regulation-883-2004.html)
+
+Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
+
+| Passage | Article context | Paragraph context | Heading / kind | Original locator |
+|---|---|---|---|---|
+| <a id="p-0c90e60084faaaf1377796fc"></a>p-0c90e60084faaaf1377796fc |  |  | text-range | [HTML line 9, block 1 — HTML line 102, block 20](../../../../legal-sources/regulation-883-2004.html#L9) |
+| <a id="p-a55b713b1e9a227bea60fd52"></a>p-a55b713b1e9a227bea60fd52 |  |  | text-range | [HTML line 107, block 21 — HTML line 210, block 40](../../../../legal-sources/regulation-883-2004.html#L107) |
+| <a id="p-454e38ee3ea2bf246000d097"></a>p-454e38ee3ea2bf246000d097 |  |  | text-range | [HTML line 215, block 41 — HTML line 317, block 60](../../../../legal-sources/regulation-883-2004.html#L215) |
+| <a id="p-03977fbbe2e325369a91e424"></a>p-03977fbbe2e325369a91e424 |  |  | text-range | [HTML line 324, block 61 — HTML line 378, block 71](../../../../legal-sources/regulation-883-2004.html#L324) |
+| <a id="p-ac15830d76dc2fd49eb069c9"></a>p-ac15830d76dc2fd49eb069c9 | Art. 1 |  | article-candidate | [HTML line 379, block 72 — HTML line 432, block 91](../../../../legal-sources/regulation-883-2004.html#L379) |
+| <a id="p-798648cdda0877be132ed77a"></a>p-798648cdda0877be132ed77a | Art. 1 |  | text-range | [HTML line 434, block 92 — HTML line 492, block 111](../../../../legal-sources/regulation-883-2004.html#L434) |
+| <a id="p-582f62f6ce19353abb0938bb"></a>p-582f62f6ce19353abb0938bb | Art. 1 |  | text-range | [HTML line 495, block 112 — HTML line 528, block 121](../../../../legal-sources/regulation-883-2004.html#L495) |
+| <a id="p-47420abef75c7c4b302d1bed"></a>p-47420abef75c7c4b302d1bed | Art. 2 |  | article-candidate | [HTML line 530, block 122 — HTML line 533, block 125](../../../../legal-sources/regulation-883-2004.html#L530) |
+| <a id="p-929d2bd098fc7acfa2684f06"></a>p-929d2bd098fc7acfa2684f06 | Art. 3 |  | article-candidate | [HTML line 534, block 126 — HTML line 581, block 145](../../../../legal-sources/regulation-883-2004.html#L534) |
+| <a id="p-55a6f46e3cbab5c871c0016f"></a>p-55a6f46e3cbab5c871c0016f | Art. 3 |  | text-range | [HTML line 583, block 146](../../../../legal-sources/regulation-883-2004.html#L583) |
+| <a id="p-c240dfd46170fda3830a8e61"></a>p-c240dfd46170fda3830a8e61 | Art. 4 |  | article-candidate | [HTML line 589, block 147 — HTML line 591, block 149](../../../../legal-sources/regulation-883-2004.html#L589) |
+| <a id="p-4ceef6b7cb9300d6b2e45deb"></a>p-4ceef6b7cb9300d6b2e45deb | Art. 5 |  | article-candidate | [HTML line 592, block 150 — HTML line 599, block 154](../../../../legal-sources/regulation-883-2004.html#L592) |
+| <a id="p-17d41be6ad4707e4204c7a1d"></a>p-17d41be6ad4707e4204c7a1d | Art. 6 |  | article-candidate | [HTML line 601, block 155 — HTML line 614, block 162](../../../../legal-sources/regulation-883-2004.html#L601) |
+| <a id="p-0bd5f6669a7e7b28cd140811"></a>p-0bd5f6669a7e7b28cd140811 | Art. 7 |  | article-candidate | [HTML line 615, block 163 — HTML line 617, block 165](../../../../legal-sources/regulation-883-2004.html#L615) |
+| <a id="p-a5d9ed0a8b6fb1ca10443433"></a>p-a5d9ed0a8b6fb1ca10443433 | Art. 8 |  | article-candidate | [HTML line 618, block 166 — HTML line 622, block 170](../../../../legal-sources/regulation-883-2004.html#L618) |
+| <a id="p-4a350068d53c1dc43f4b98a1"></a>p-4a350068d53c1dc43f4b98a1 | Art. 9 |  | article-candidate | [HTML line 628, block 171 — HTML line 632, block 175](../../../../legal-sources/regulation-883-2004.html#L628) |
+| <a id="p-c92d2e11ad459bfd1cc0185e"></a>p-c92d2e11ad459bfd1cc0185e | Art. 10 |  | article-candidate | [HTML line 638, block 176 — HTML line 646, block 180](../../../../legal-sources/regulation-883-2004.html#L638) |
+| <a id="p-104fc250d549b287976c612f"></a>p-104fc250d549b287976c612f | Art. 11 |  | article-candidate | [HTML line 647, block 181 — HTML line 675, block 194](../../../../legal-sources/regulation-883-2004.html#L647) |
+| <a id="p-aa0b61fbb52c8888be5777f8"></a>p-aa0b61fbb52c8888be5777f8 | Art. 12 |  | article-candidate | [HTML line 681, block 195 — HTML line 696, block 200](../../../../legal-sources/regulation-883-2004.html#L681) |
+| <a id="p-6ac6661fe02f41f701c7f4d5"></a>p-6ac6661fe02f41f701c7f4d5 | Art. 13 |  | article-candidate | [HTML line 697, block 201 — HTML line 740, block 218](../../../../legal-sources/regulation-883-2004.html#L697) |
+| <a id="p-5b99923963b30b8d530ff1fa"></a>p-5b99923963b30b8d530ff1fa | Art. 14 |  | article-candidate | [HTML line 741, block 219 — HTML line 753, block 226](../../../../legal-sources/regulation-883-2004.html#L741) |
+| <a id="p-4a8d6fb56a94de831b51dbd3"></a>p-4a8d6fb56a94de831b51dbd3 | Art. 15 |  | article-candidate | [HTML line 759, block 227 — HTML line 768, block 229](../../../../legal-sources/regulation-883-2004.html#L759) |
+| <a id="p-6d235efb2c29ecafcf0715d0"></a>p-6d235efb2c29ecafcf0715d0 | Art. 16 |  | article-candidate | [HTML line 776, block 230 — HTML line 797, block 239](../../../../legal-sources/regulation-883-2004.html#L776) |
+| <a id="p-a9b7fd32ca3f89f4e15f780f"></a>p-a9b7fd32ca3f89f4e15f780f | Art. 17 |  | article-candidate | [HTML line 798, block 240 — HTML line 800, block 242](../../../../legal-sources/regulation-883-2004.html#L798) |
+| <a id="p-13c26cfb7d8e0e8960474c7f"></a>p-13c26cfb7d8e0e8960474c7f | Art. 18 |  | article-candidate | [HTML line 801, block 243 — HTML line 812, block 249](../../../../legal-sources/regulation-883-2004.html#L801) |
+| <a id="p-60f0698ffd2944d0e88f6e44"></a>p-60f0698ffd2944d0e88f6e44 | Art. 19 |  | article-candidate | [HTML line 818, block 250 — HTML line 821, block 253](../../../../legal-sources/regulation-883-2004.html#L818) |
+| <a id="p-3ba9a3fc7521a5a4a06e0629"></a>p-3ba9a3fc7521a5a4a06e0629 | Art. 20 |  | article-candidate | [HTML line 822, block 254 — HTML line 827, block 259](../../../../legal-sources/regulation-883-2004.html#L822) |
+| <a id="p-896059878f26463354cbd02d"></a>p-896059878f26463354cbd02d | Art. 21 |  | article-candidate | [HTML line 828, block 260 — HTML line 833, block 265](../../../../legal-sources/regulation-883-2004.html#L828) |
+| <a id="p-2797635b6ed0a4d2c5741625"></a>p-2797635b6ed0a4d2c5741625 | Art. 22 |  | article-candidate | [HTML line 834, block 266 — HTML line 843, block 271](../../../../legal-sources/regulation-883-2004.html#L834) |
+| <a id="p-374b6605cbccd8ca084d9d81"></a>p-374b6605cbccd8ca084d9d81 | Art. 23 |  | article-candidate | [HTML line 844, block 272 — HTML line 846, block 274](../../../../legal-sources/regulation-883-2004.html#L844) |
+| <a id="p-db59a02e8f71929f25694083"></a>p-db59a02e8f71929f25694083 | Art. 24 |  | article-candidate | [HTML line 847, block 275 — HTML line 855, block 280](../../../../legal-sources/regulation-883-2004.html#L847) |
+| <a id="p-96543d6e7f05eedf59d52c1b"></a>p-96543d6e7f05eedf59d52c1b | Art. 25 |  | article-candidate | [HTML line 857, block 281 — HTML line 859, block 283](../../../../legal-sources/regulation-883-2004.html#L857) |
+| <a id="p-aa72922adda5a8f2022cdbd1"></a>p-aa72922adda5a8f2022cdbd1 | Art. 26 |  | article-candidate | [HTML line 860, block 284 — HTML line 862, block 286](../../../../legal-sources/regulation-883-2004.html#L860) |
+| <a id="p-57e9905e162de4a631bf165c"></a>p-57e9905e162de4a631bf165c | Art. 27 |  | article-candidate | [HTML line 863, block 287 — HTML line 869, block 293](../../../../legal-sources/regulation-883-2004.html#L863) |
+| <a id="p-636ed0eb3b53dc30b48d612f"></a>p-636ed0eb3b53dc30b48d612f | Art. 28 |  | article-candidate | [HTML line 870, block 294 — HTML line 889, block 303](../../../../legal-sources/regulation-883-2004.html#L870) |
+| <a id="p-422eb791247ea0babf4ee4eb"></a>p-422eb791247ea0babf4ee4eb | Art. 29 |  | article-candidate | [HTML line 890, block 304 — HTML line 893, block 307](../../../../legal-sources/regulation-883-2004.html#L890) |
+| <a id="p-c4859f50f4ac028425547269"></a>p-c4859f50f4ac028425547269 | Art. 30 |  | article-candidate | [HTML line 894, block 308 — HTML line 903, block 313](../../../../legal-sources/regulation-883-2004.html#L894) |
+| <a id="p-49942f8d549a8dc6843437c6"></a>p-49942f8d549a8dc6843437c6 | Art. 31 |  | article-candidate | [HTML line 904, block 314 — HTML line 906, block 316](../../../../legal-sources/regulation-883-2004.html#L904) |
+| <a id="p-b74aff00a61d48672c3c0e46"></a>p-b74aff00a61d48672c3c0e46 | Art. 32 |  | article-candidate | [HTML line 907, block 317 — HTML line 910, block 320](../../../../legal-sources/regulation-883-2004.html#L907) |
+| <a id="p-471104a54f6354cd31e92bd0"></a>p-471104a54f6354cd31e92bd0 | Art. 33 |  | article-candidate | [HTML line 911, block 321 — HTML line 914, block 324](../../../../legal-sources/regulation-883-2004.html#L911) |
+| <a id="p-e2e2c17ee7b743083509f189"></a>p-e2e2c17ee7b743083509f189 | Art. 34 |  | article-candidate | [HTML line 915, block 325 — HTML line 919, block 329](../../../../legal-sources/regulation-883-2004.html#L915) |
+| <a id="p-59d67f7fed3684d70bfefaf9"></a>p-59d67f7fed3684d70bfefaf9 | Art. 35 |  | article-candidate | [HTML line 920, block 330 — HTML line 930, block 336](../../../../legal-sources/regulation-883-2004.html#L920) |
+| <a id="p-32e1670e537f07085363062e"></a>p-32e1670e537f07085363062e | Art. 36 |  | article-candidate | [HTML line 931, block 337 — HTML line 960, block 346](../../../../legal-sources/regulation-883-2004.html#L931) |
+| <a id="p-cf6a911ea97ed19316678724"></a>p-cf6a911ea97ed19316678724 | Art. 37 |  | article-candidate | [HTML line 961, block 347 — HTML line 964, block 350](../../../../legal-sources/regulation-883-2004.html#L961) |
+| <a id="p-3920f4e93df21862e4cf7c88"></a>p-3920f4e93df21862e4cf7c88 | Art. 38 |  | article-candidate | [HTML line 965, block 351 — HTML line 967, block 353](../../../../legal-sources/regulation-883-2004.html#L965) |
+| <a id="p-0bc90c2c2e6b588c64464fed"></a>p-0bc90c2c2e6b588c64464fed | Art. 39 |  | article-candidate | [HTML line 968, block 354 — HTML line 978, block 359](../../../../legal-sources/regulation-883-2004.html#L968) |
+| <a id="p-d7dc6f3c1f790cda4afc8c6d"></a>p-d7dc6f3c1f790cda4afc8c6d | Art. 40 |  | article-candidate | [HTML line 980, block 360 — HTML line 990, block 367](../../../../legal-sources/regulation-883-2004.html#L980) |
+| <a id="p-20ed4fae519b6bc4bf11f0b2"></a>p-20ed4fae519b6bc4bf11f0b2 | Art. 41 |  | article-candidate | [HTML line 992, block 368 — HTML line 1001, block 373](../../../../legal-sources/regulation-883-2004.html#L992) |
+| <a id="p-1b7d034bccf97c53787c44ab"></a>p-1b7d034bccf97c53787c44ab | Art. 42 |  | article-candidate | [HTML line 1002, block 374 — HTML line 1006, block 378](../../../../legal-sources/regulation-883-2004.html#L1002) |
+| <a id="p-d940ef9a3bda27a9c3a5f276"></a>p-d940ef9a3bda27a9c3a5f276 | Art. 43 |  | article-candidate | [HTML line 1007, block 379 — HTML line 1016, block 384](../../../../legal-sources/regulation-883-2004.html#L1007) |
+| <a id="p-b247d6a8fb751e95a8f32e7a"></a>p-b247d6a8fb751e95a8f32e7a | Art. 44 |  | article-candidate | [HTML line 1017, block 385 — HTML line 1022, block 390](../../../../legal-sources/regulation-883-2004.html#L1017) |
+| <a id="p-7f5de076de9496b5ff11efcd"></a>p-7f5de076de9496b5ff11efcd | Art. 45 |  | article-candidate | [HTML line 1023, block 391 — HTML line 1025, block 393](../../../../legal-sources/regulation-883-2004.html#L1023) |
+| <a id="p-833fe9e9efe1edcd732b125e"></a>p-833fe9e9efe1edcd732b125e | Art. 46 |  | article-candidate | [HTML line 1026, block 394 — HTML line 1037, block 401](../../../../legal-sources/regulation-883-2004.html#L1026) |
+| <a id="p-33b5ce5473dcc20d61e4d272"></a>p-33b5ce5473dcc20d61e4d272 | Art. 47 |  | article-candidate | [HTML line 1038, block 402 — HTML line 1048, block 408](../../../../legal-sources/regulation-883-2004.html#L1038) |
+| <a id="p-815fef635ce73a06d4c5b43c"></a>p-815fef635ce73a06d4c5b43c | Art. 48 |  | article-candidate | [HTML line 1049, block 409 — HTML line 1055, block 415](../../../../legal-sources/regulation-883-2004.html#L1049) |
+| <a id="p-6ee9c33f156ca3de72b4a1ae"></a>p-6ee9c33f156ca3de72b4a1ae | Art. 49 |  | article-candidate | [HTML line 1056, block 416 — HTML line 1064, block 420](../../../../legal-sources/regulation-883-2004.html#L1056) |
+| <a id="p-d287d5095c8c6c6f4f8b2dc6"></a>p-d287d5095c8c6c6f4f8b2dc6 | Art. 50 |  | article-candidate | [HTML line 1065, block 421 — HTML line 1070, block 426](../../../../legal-sources/regulation-883-2004.html#L1065) |
+| <a id="p-a3271f7b24562d1cd9ae9a44"></a>p-a3271f7b24562d1cd9ae9a44 | Art. 51 |  | article-candidate | [HTML line 1071, block 427 — HTML line 1083, block 434](../../../../legal-sources/regulation-883-2004.html#L1071) |
+| <a id="p-eaa3883919fe6051eace7ba2"></a>p-eaa3883919fe6051eace7ba2 | Art. 52 |  | article-candidate | [HTML line 1089, block 435 — HTML line 1129, block 451](../../../../legal-sources/regulation-883-2004.html#L1089) |
+| <a id="p-e3827c516142acb5d2712fbd"></a>p-e3827c516142acb5d2712fbd | Art. 53 |  | article-candidate | [HTML line 1135, block 452 — HTML line 1150, block 460](../../../../legal-sources/regulation-883-2004.html#L1135) |
+| <a id="p-e0d84acc060f0edc954d021f"></a>p-e0d84acc060f0edc954d021f | Art. 54 |  | article-candidate | [HTML line 1152, block 461 — HTML line 1170, block 471](../../../../legal-sources/regulation-883-2004.html#L1152) |
+| <a id="p-a1da074d3a6eb23a34f1e835"></a>p-a1da074d3a6eb23a34f1e835 | Art. 55 |  | article-candidate | [HTML line 1171, block 472 — HTML line 1186, block 481](../../../../legal-sources/regulation-883-2004.html#L1171) |
+| <a id="p-5a0eefa1823cdefecbf71afa"></a>p-5a0eefa1823cdefecbf71afa | Art. 56 |  | article-candidate | [HTML line 1187, block 482 — HTML line 1229, block 494](../../../../legal-sources/regulation-883-2004.html#L1187) |
+| <a id="p-cb9c4ccf5c59c8d7f00e8b45"></a>p-cb9c4ccf5c59c8d7f00e8b45 | Art. 57 |  | article-candidate | [HTML line 1230, block 495 — HTML line 1250, block 506](../../../../legal-sources/regulation-883-2004.html#L1230) |
+| <a id="p-36de7599b5891942e8a06cc7"></a>p-36de7599b5891942e8a06cc7 | Art. 58 |  | article-candidate | [HTML line 1256, block 507 — HTML line 1259, block 510](../../../../legal-sources/regulation-883-2004.html#L1256) |
+| <a id="p-e73bc491f7e6e1b23348889b"></a>p-e73bc491f7e6e1b23348889b | Art. 59 |  | article-candidate | [HTML line 1260, block 511 — HTML line 1263, block 514](../../../../legal-sources/regulation-883-2004.html#L1260) |
+| <a id="p-8179167fad95146863480c64"></a>p-8179167fad95146863480c64 | Art. 60 |  | article-candidate | [HTML line 1264, block 515 — HTML line 1275, block 522](../../../../legal-sources/regulation-883-2004.html#L1264) |
+| <a id="p-cb0820a190bcc265e9200fe1"></a>p-cb0820a190bcc265e9200fe1 | Art. 61 |  | article-candidate | [HTML line 1276, block 523 — HTML line 1288, block 530](../../../../legal-sources/regulation-883-2004.html#L1276) |
+| <a id="p-fa26442a76c3dac2a4166ca1"></a>p-fa26442a76c3dac2a4166ca1 | Art. 62 |  | article-candidate | [HTML line 1290, block 531 — HTML line 1302, block 536](../../../../legal-sources/regulation-883-2004.html#L1290) |
+| <a id="p-130ecd3909defe9223dbfb50"></a>p-130ecd3909defe9223dbfb50 | Art. 63 |  | article-candidate | [HTML line 1308, block 537 — HTML line 1311, block 540](../../../../legal-sources/regulation-883-2004.html#L1308) |
+| <a id="p-06f6f4e7c6fcd6fcdf1585e4"></a>p-06f6f4e7c6fcd6fcdf1585e4 | Art. 64 |  | article-candidate | [HTML line 1317, block 541 — HTML line 1334, block 550](../../../../legal-sources/regulation-883-2004.html#L1317) |
+| <a id="p-982b17d48e7c0eaa396f3d53"></a>p-982b17d48e7c0eaa396f3d53 | Art. 65 |  | article-candidate | [HTML line 1335, block 551 — HTML line 1352, block 564](../../../../legal-sources/regulation-883-2004.html#L1335) |
+| <a id="p-dd1dc295ae6c1ddbd42b21de"></a>p-dd1dc295ae6c1ddbd42b21de | Art. 65 |  | article-candidate | [HTML line 1358, block 565 — HTML line 1374, block 572](../../../../legal-sources/regulation-883-2004.html#L1358) |
+| <a id="p-a50cf297494e61178b0e8cff"></a>p-a50cf297494e61178b0e8cff | Art. 66 |  | article-candidate | [HTML line 1375, block 573 — HTML line 1383, block 577](../../../../legal-sources/regulation-883-2004.html#L1375) |
+| <a id="p-38b83a31bc8b4c15f8abef73"></a>p-38b83a31bc8b4c15f8abef73 | Art. 67 |  | article-candidate | [HTML line 1384, block 578 — HTML line 1386, block 580](../../../../legal-sources/regulation-883-2004.html#L1384) |
+| <a id="p-894055ece231198342564d5f"></a>p-894055ece231198342564d5f | Art. 68 |  | article-candidate | [HTML line 1387, block 581 — HTML line 1413, block 593](../../../../legal-sources/regulation-883-2004.html#L1387) |
+| <a id="p-2c7368f3acdbe8c155b00ebb"></a>p-2c7368f3acdbe8c155b00ebb | Art. 68 |  | article-candidate | [HTML line 1419, block 594 — HTML line 1422, block 597](../../../../legal-sources/regulation-883-2004.html#L1419) |
+| <a id="p-ae289bfe2e6c6512be9b5b8a"></a>p-ae289bfe2e6c6512be9b5b8a | Art. 69 |  | article-candidate | [HTML line 1428, block 598 — HTML line 1437, block 603](../../../../legal-sources/regulation-883-2004.html#L1428) |
+| <a id="p-a7ceb554e9285ff927dc6292"></a>p-a7ceb554e9285ff927dc6292 | Art. 70 |  | article-candidate | [HTML line 1438, block 604 — HTML line 1467, block 619](../../../../legal-sources/regulation-883-2004.html#L1438) |
+| <a id="p-970f947035e3e3fb52957bf7"></a>p-970f947035e3e3fb52957bf7 | Art. 71 |  | article-candidate | [HTML line 1468, block 620 — HTML line 1499, block 627](../../../../legal-sources/regulation-883-2004.html#L1468) |
+| <a id="p-58f7a316097b461c66f5fb04"></a>p-58f7a316097b461c66f5fb04 | Art. 72 |  | article-candidate | [HTML line 1507, block 628 — HTML line 1536, block 637](../../../../legal-sources/regulation-883-2004.html#L1507) |
+| <a id="p-9b3aab188607f6b048e688eb"></a>p-9b3aab188607f6b048e688eb | Art. 73 |  | article-candidate | [HTML line 1538, block 638 — HTML line 1552, block 645](../../../../legal-sources/regulation-883-2004.html#L1538) |
+| <a id="p-6dcce622bb045c2f6f23396e"></a>p-6dcce622bb045c2f6f23396e | Art. 74 |  | article-candidate | [HTML line 1554, block 646 — HTML line 1576, block 656](../../../../legal-sources/regulation-883-2004.html#L1554) |
+| <a id="p-8a73771f051af01bd303e5e8"></a>p-8a73771f051af01bd303e5e8 | Art. 74 |  | article-candidate | [HTML line 1582, block 657 — HTML line 1586, block 661](../../../../legal-sources/regulation-883-2004.html#L1582) |
+| <a id="p-644ca7c8e6cb89d1dd9e6e48"></a>p-644ca7c8e6cb89d1dd9e6e48 | Art. 75 |  | article-candidate | [HTML line 1592, block 662 — HTML line 1632, block 674](../../../../legal-sources/regulation-883-2004.html#L1592) |
+| <a id="p-4d2d83056b6b62f29313c4d2"></a>p-4d2d83056b6b62f29313c4d2 | Art. 76 |  | article-candidate | [HTML line 1633, block 675 — HTML line 1649, block 687](../../../../legal-sources/regulation-883-2004.html#L1633) |
+| <a id="p-713e25923ecc624d59ac5f1b"></a>p-713e25923ecc624d59ac5f1b | Art. 77 |  | article-candidate | [HTML line 1650, block 688 — HTML line 1653, block 691](../../../../legal-sources/regulation-883-2004.html#L1650) |
+| <a id="p-09f50bfbd64fc87a05f5e38b"></a>p-09f50bfbd64fc87a05f5e38b | Art. 78 |  | article-candidate | [HTML line 1654, block 692 — HTML line 1659, block 697](../../../../legal-sources/regulation-883-2004.html#L1654) |
+| <a id="p-198b39d2f4a2bf9ede5e4dcb"></a>p-198b39d2f4a2bf9ede5e4dcb | Art. 79 |  | article-candidate | [HTML line 1660, block 698 — HTML line 1674, block 702](../../../../legal-sources/regulation-883-2004.html#L1660) |
+| <a id="p-42919a0984a34f964820bc19"></a>p-42919a0984a34f964820bc19 | Art. 80 |  | article-candidate | [HTML line 1676, block 703 — HTML line 1679, block 706](../../../../legal-sources/regulation-883-2004.html#L1676) |
+| <a id="p-7ea5fe659eb119c649a05efe"></a>p-7ea5fe659eb119c649a05efe | Art. 81 |  | article-candidate | [HTML line 1680, block 707 — HTML line 1682, block 709](../../../../legal-sources/regulation-883-2004.html#L1680) |
+| <a id="p-44de46e33e7bb52e60c19a35"></a>p-44de46e33e7bb52e60c19a35 | Art. 82 |  | article-candidate | [HTML line 1683, block 710 — HTML line 1685, block 712](../../../../legal-sources/regulation-883-2004.html#L1683) |
+| <a id="p-0f36a1509b0a669b0b164f53"></a>p-0f36a1509b0a669b0b164f53 | Art. 83 |  | article-candidate | [HTML line 1686, block 713 — HTML line 1688, block 715](../../../../legal-sources/regulation-883-2004.html#L1686) |
+| <a id="p-731535fef2d635642de36bec"></a>p-731535fef2d635642de36bec | Art. 84 |  | article-candidate | [HTML line 1689, block 716 — HTML line 1694, block 721](../../../../legal-sources/regulation-883-2004.html#L1689) |
+| <a id="p-92c9c61792ed9ec8389faf10"></a>p-92c9c61792ed9ec8389faf10 | Art. 85 |  | article-candidate | [HTML line 1695, block 722 — HTML line 1721, block 735](../../../../legal-sources/regulation-883-2004.html#L1695) |
+| <a id="p-9590f995ea69b53d327c22f1"></a>p-9590f995ea69b53d327c22f1 | Art. 86 |  | article-candidate | [HTML line 1723, block 736 — HTML line 1731, block 740](../../../../legal-sources/regulation-883-2004.html#L1723) |
+| <a id="p-69966260bb26725fd303a380"></a>p-69966260bb26725fd303a380 | Art. 87 |  | article-candidate | [HTML line 1732, block 741 — HTML line 1771, block 760](../../../../legal-sources/regulation-883-2004.html#L1732) |
+| <a id="p-ff869b55c86cbeb816e5eeac"></a>p-ff869b55c86cbeb816e5eeac | Art. 87 |  | article-candidate | [HTML line 1777, block 761 — HTML line 1781, block 765](../../../../legal-sources/regulation-883-2004.html#L1777) |
+| <a id="p-a7284eb6b8ad446ec605fc53"></a>p-a7284eb6b8ad446ec605fc53 | Art. 88 |  | article-candidate | [HTML line 1787, block 766 — HTML line 1789, block 768](../../../../legal-sources/regulation-883-2004.html#L1787) |
+| <a id="p-4ab449052cfc4d4d4bd17a68"></a>p-4ab449052cfc4d4d4bd17a68 | Art. 89 |  | article-candidate | [HTML line 1790, block 769 — HTML line 1792, block 771](../../../../legal-sources/regulation-883-2004.html#L1790) |
+| <a id="p-d7ea572abd5b675cd7f9026d"></a>p-d7ea572abd5b675cd7f9026d | Art. 90 |  | article-candidate | [HTML line 1793, block 772 — HTML line 1814, block 779](../../../../legal-sources/regulation-883-2004.html#L1793) |
+| <a id="p-53660ddec1f167ee7169e9b6"></a>p-53660ddec1f167ee7169e9b6 | Art. 91 |  | article-candidate | [HTML line 1817, block 780 — HTML line 1869, block 799](../../../../legal-sources/regulation-883-2004.html#L1817) |
+| <a id="p-3e63b912f51ab4ff9d2c1799"></a>p-3e63b912f51ab4ff9d2c1799 | Art. 91 |  | text-range | [HTML line 1870, block 800 — HTML line 1924, block 819](../../../../legal-sources/regulation-883-2004.html#L1870) |
+| <a id="p-025b5dc3a82aa2461ef71f85"></a>p-025b5dc3a82aa2461ef71f85 | Art. 91 |  | text-range | [HTML line 1925, block 820 — HTML line 1979, block 839](../../../../legal-sources/regulation-883-2004.html#L1925) |
+| <a id="p-94d000618a07267b4afbc96c"></a>p-94d000618a07267b4afbc96c | Art. 91 |  | text-range | [HTML line 1980, block 840 — HTML line 2034, block 859](../../../../legal-sources/regulation-883-2004.html#L1980) |
+| <a id="p-ebf7654ec9d5932dcd2df7f1"></a>p-ebf7654ec9d5932dcd2df7f1 | Art. 91 |  | text-range | [HTML line 2040, block 860 — HTML line 2095, block 879](../../../../legal-sources/regulation-883-2004.html#L2040) |
+| <a id="p-c75f831a78d8cea324a088e3"></a>p-c75f831a78d8cea324a088e3 | Art. 91 |  | text-range | [HTML line 2096, block 880 — HTML line 2150, block 899](../../../../legal-sources/regulation-883-2004.html#L2096) |
+| <a id="p-0438be7bb5b07cd66ddf4a87"></a>p-0438be7bb5b07cd66ddf4a87 | Art. 91 |  | text-range | [HTML line 2151, block 900 — HTML line 2162, block 909](../../../../legal-sources/regulation-883-2004.html#L2151) |
+| <a id="p-180c668173264ed70b313927"></a>p-180c668173264ed70b313927 | Art. 28 |  | article-candidate | [HTML line 2163, block 910 — HTML line 2170, block 912](../../../../legal-sources/regulation-883-2004.html#L2163) |
+| <a id="p-7efad56fdcc9020397a93477"></a>p-7efad56fdcc9020397a93477 | Art. 35 |  | article-candidate | [HTML line 2171, block 913 — HTML line 2178, block 915](../../../../legal-sources/regulation-883-2004.html#L2171) |
+| <a id="p-9a76badd419d7e73460d6d48"></a>p-9a76badd419d7e73460d6d48 | Art. 38 |  | article-candidate | [HTML line 2179, block 916 — HTML line 2180, block 917](../../../../legal-sources/regulation-883-2004.html#L2179) |
+| <a id="p-7a48a8fa6abfac382789a7a6"></a>p-7a48a8fa6abfac382789a7a6 | Art. 32 |  | article-candidate | [HTML line 2181, block 918 — HTML line 2182, block 919](../../../../legal-sources/regulation-883-2004.html#L2181) |
+| <a id="p-c354564884e72249bb3d6bbd"></a>p-c354564884e72249bb3d6bbd | Art. 39 |  | article-candidate | [HTML line 2183, block 920 — HTML line 2184, block 921](../../../../legal-sources/regulation-883-2004.html#L2183) |
+| <a id="p-0efd05f1d12d114fd8b92ad2"></a>p-0efd05f1d12d114fd8b92ad2 | Art. 32 |  | article-candidate | [HTML line 2185, block 922 — HTML line 2186, block 923](../../../../legal-sources/regulation-883-2004.html#L2185) |
+| <a id="p-70ec20c37ab3d773a45a20fc"></a>p-70ec20c37ab3d773a45a20fc | Art. 52 |  | article-candidate | [HTML line 2187, block 924 — HTML line 2188, block 925](../../../../legal-sources/regulation-883-2004.html#L2187) |
+| <a id="p-c40462c7e7b456075f8c2655"></a>p-c40462c7e7b456075f8c2655 | Art. 32 |  | article-candidate | [HTML line 2189, block 926 — HTML line 2192, block 929](../../../../legal-sources/regulation-883-2004.html#L2189) |
+| <a id="p-0c6f9af1383ecbbf7e6fa8dc"></a>p-0c6f9af1383ecbbf7e6fa8dc | Art. 7 |  | article-candidate | [HTML line 2193, block 930 — HTML line 2194, block 931](../../../../legal-sources/regulation-883-2004.html#L2193) |
+| <a id="p-eb4e29f7d5f4da64831a9d42"></a>p-eb4e29f7d5f4da64831a9d42 | Art. 7 |  | article-candidate | [HTML line 2195, block 932 — HTML line 2196, block 933](../../../../legal-sources/regulation-883-2004.html#L2195) |
+| <a id="p-28c8d5129b9f8cb7abe1d3e2"></a>p-28c8d5129b9f8cb7abe1d3e2 | Art. 45 |  | article-candidate | [HTML line 2197, block 934 — HTML line 2217, block 941](../../../../legal-sources/regulation-883-2004.html#L2197) |
+| <a id="p-fc572256d3396c6e72e7b7b0"></a>p-fc572256d3396c6e72e7b7b0 | Art. 41 |  | article-candidate | [HTML line 2218, block 942 — HTML line 2227, block 946](../../../../legal-sources/regulation-883-2004.html#L2218) |
+| <a id="p-d436a2cc693bb5caa8ae043c"></a>p-d436a2cc693bb5caa8ae043c | Art. 40 |  | article-candidate | [HTML line 2228, block 947 — HTML line 2245, block 956](../../../../legal-sources/regulation-883-2004.html#L2228) |
+| <a id="p-3eb05c9afb4eb37570d7b9d5"></a>p-3eb05c9afb4eb37570d7b9d5 | Art. 28 |  | article-candidate | [HTML line 2246, block 957 — HTML line 2247, block 958](../../../../legal-sources/regulation-883-2004.html#L2246) |
+| <a id="p-8f5bb0ca52bd6c5f7d15c005"></a>p-8f5bb0ca52bd6c5f7d15c005 | Art. 42 |  | article-candidate | [HTML line 2248, block 959 — HTML line 2249, block 960](../../../../legal-sources/regulation-883-2004.html#L2248) |
+| <a id="p-b6d904366813ce244797210d"></a>p-b6d904366813ce244797210d | Art. 29 |  | article-candidate | [HTML line 2250, block 961 — HTML line 2258, block 965](../../../../legal-sources/regulation-883-2004.html#L2250) |
+| <a id="p-2d4baa9c14febbf2178d4cd3"></a>p-2d4baa9c14febbf2178d4cd3 | Art. 19 |  | article-candidate | [HTML line 2259, block 966 — HTML line 2260, block 967](../../../../legal-sources/regulation-883-2004.html#L2259) |
+| <a id="p-ff1631f589e5b32f0ff4ed3d"></a>p-ff1631f589e5b32f0ff4ed3d | Art. 22 |  | article-candidate | [HTML line 2261, block 968 — HTML line 2275, block 973](../../../../legal-sources/regulation-883-2004.html#L2261) |
+| <a id="p-8eaf02186147234b8e3f0b8d"></a>p-8eaf02186147234b8e3f0b8d | Art. 43 |  | article-candidate | [HTML line 2276, block 974 — HTML line 2277, block 975](../../../../legal-sources/regulation-883-2004.html#L2276) |
+| <a id="p-0aa1b6c8c3ec831b97b13a69"></a>p-0aa1b6c8c3ec831b97b13a69 | Art. 35 |  | article-candidate | [HTML line 2278, block 976 — HTML line 2301, block 986](../../../../legal-sources/regulation-883-2004.html#L2278) |
+| <a id="p-3667181494e2ca4fe2b4797a"></a>p-3667181494e2ca4fe2b4797a | Art. 50 |  | article-candidate | [HTML line 2302, block 987 — HTML line 2303, block 988](../../../../legal-sources/regulation-883-2004.html#L2302) |
+| <a id="p-4691331c221fa8e0eac42a66"></a>p-4691331c221fa8e0eac42a66 | Art. 36 |  | article-candidate | [HTML line 2304, block 989 — HTML line 2305, block 990](../../../../legal-sources/regulation-883-2004.html#L2304) |
+| <a id="p-39d34bf9ede553f3f8fb872e"></a>p-39d34bf9ede553f3f8fb872e | Art. 31 |  | article-candidate | [HTML line 2306, block 991 — HTML line 2307, block 992](../../../../legal-sources/regulation-883-2004.html#L2306) |
+| <a id="p-c21594166ff6435fb38d4fe1"></a>p-c21594166ff6435fb38d4fe1 | Art. 34 |  | article-candidate | [HTML line 2308, block 993 — HTML line 2309, block 994](../../../../legal-sources/regulation-883-2004.html#L2308) |
+| <a id="p-40e1e01f31079b9565f6f0e5"></a>p-40e1e01f31079b9565f6f0e5 | Art. 33 |  | article-candidate | [HTML line 2310, block 995 — HTML line 2311, block 996](../../../../legal-sources/regulation-883-2004.html#L2310) |
+| <a id="p-5e93204aeaed15852c7a2851"></a>p-5e93204aeaed15852c7a2851 | Art. 37 |  | article-candidate | [HTML line 2312, block 997 — HTML line 2313, block 998](../../../../legal-sources/regulation-883-2004.html#L2312) |
+| <a id="p-df5216129bcc71b325d03edd"></a>p-df5216129bcc71b325d03edd | Art. 37 |  | article-candidate | [HTML line 2314, block 999 — HTML line 2315, block 1000](../../../../legal-sources/regulation-883-2004.html#L2314) |
+| <a id="p-235d16a3854abe7ee4adf667"></a>p-235d16a3854abe7ee4adf667 | Art. 34 |  | article-candidate | [HTML line 2316, block 1001 — HTML line 2317, block 1002](../../../../legal-sources/regulation-883-2004.html#L2316) |
+| <a id="p-fc8d42c0fe08d2073e8acb8c"></a>p-fc8d42c0fe08d2073e8acb8c | Art. 7 |  | article-candidate | [HTML line 2318, block 1003 — HTML line 2366, block 1022](../../../../legal-sources/regulation-883-2004.html#L2318) |
+| <a id="p-8706f7b9e816509b7b3b3191"></a>p-8706f7b9e816509b7b3b3191 | Art. 7 |  | text-range | [HTML line 2367, block 1023 — HTML line 2437, block 1042](../../../../legal-sources/regulation-883-2004.html#L2367) |
+| <a id="p-111505c2a75eaba332c4c543"></a>p-111505c2a75eaba332c4c543 | Art. 7 |  | text-range | [HTML line 2444, block 1043 — HTML line 2508, block 1062](../../../../legal-sources/regulation-883-2004.html#L2444) |
+| <a id="p-b0869adacdefd7954d3aa644"></a>p-b0869adacdefd7954d3aa644 | Art. 7 |  | text-range | [HTML line 2514, block 1063 — HTML line 2570, block 1082](../../../../legal-sources/regulation-883-2004.html#L2514) |
+| <a id="p-4a9fb7da5031d392d597c40d"></a>p-4a9fb7da5031d392d597c40d | Art. 7 |  | text-range | [HTML line 2576, block 1083 — HTML line 2619, block 1102](../../../../legal-sources/regulation-883-2004.html#L2576) |
+| <a id="p-3c47319dda0e17826301707f"></a>p-3c47319dda0e17826301707f | Art. 7 |  | text-range | [HTML line 2622, block 1103 — HTML line 2722, block 1122](../../../../legal-sources/regulation-883-2004.html#L2622) |
+| <a id="p-0093d07122df115891564eec"></a>p-0093d07122df115891564eec | Art. 7 |  | text-range | [HTML line 2725, block 1123 — HTML line 2790, block 1142](../../../../legal-sources/regulation-883-2004.html#L2725) |
+| <a id="p-188a53bab9fad63855f4e1c4"></a>p-188a53bab9fad63855f4e1c4 | Art. 7 |  | text-range | [HTML line 2793, block 1143 — HTML line 2858, block 1162](../../../../legal-sources/regulation-883-2004.html#L2793) |
+| <a id="p-9c6e5f10200f2ac20bdb6693"></a>p-9c6e5f10200f2ac20bdb6693 | Art. 7 |  | text-range | [HTML line 2861, block 1163 — HTML line 2926, block 1182](../../../../legal-sources/regulation-883-2004.html#L2861) |
+| <a id="p-1ad3f5c8737b94da0cb3c476"></a>p-1ad3f5c8737b94da0cb3c476 | Art. 7 |  | text-range | [HTML line 2929, block 1183 — HTML line 3014, block 1202](../../../../legal-sources/regulation-883-2004.html#L2929) |
+| <a id="p-790ba77ea7bcb462c924dae8"></a>p-790ba77ea7bcb462c924dae8 | Art. 7 |  | text-range | [HTML line 3017, block 1203 — HTML line 3119, block 1222](../../../../legal-sources/regulation-883-2004.html#L3017) |
+| <a id="p-519296c62fd06f5980ce2003"></a>p-519296c62fd06f5980ce2003 | Art. 7 |  | text-range | [HTML line 3122, block 1223 — HTML line 3185, block 1242](../../../../legal-sources/regulation-883-2004.html#L3122) |
+| <a id="p-8fdd1ae8540777970a225117"></a>p-8fdd1ae8540777970a225117 | Art. 7 |  | text-range | [HTML line 3188, block 1243 — HTML line 3249, block 1262](../../../../legal-sources/regulation-883-2004.html#L3188) |
+| <a id="p-f5b53be2a0ff102531dbadef"></a>p-f5b53be2a0ff102531dbadef | Art. 7 |  | text-range | [HTML line 3252, block 1263 — HTML line 3327, block 1282](../../../../legal-sources/regulation-883-2004.html#L3252) |
+| <a id="p-ed2a45c99e74206218152e49"></a>p-ed2a45c99e74206218152e49 | Art. 7 |  | text-range | [HTML line 3331, block 1283 — HTML line 3441, block 1302](../../../../legal-sources/regulation-883-2004.html#L3331) |
+| <a id="p-76a7227c2517cf422cd12c81"></a>p-76a7227c2517cf422cd12c81 | Art. 7 |  | text-range | [HTML line 3444, block 1303 — HTML line 3507, block 1322](../../../../legal-sources/regulation-883-2004.html#L3444) |
+| <a id="p-1a0661e1f5435434c1ef5dae"></a>p-1a0661e1f5435434c1ef5dae | Art. 7 |  | text-range | [HTML line 3510, block 1323 — HTML line 3601, block 1342](../../../../legal-sources/regulation-883-2004.html#L3510) |
+| <a id="p-a143f37c5f6b24c23c57d70d"></a>p-a143f37c5f6b24c23c57d70d | Art. 7 |  | text-range | [HTML line 3606, block 1343 — HTML line 3673, block 1362](../../../../legal-sources/regulation-883-2004.html#L3606) |
+| <a id="p-2bff73d2eed7b3f75becce8a"></a>p-2bff73d2eed7b3f75becce8a | Art. 7 |  | text-range | [HTML line 3678, block 1363 — HTML line 3759, block 1382](../../../../legal-sources/regulation-883-2004.html#L3678) |
+| <a id="p-7c5e0c529e8b179bcfec75cb"></a>p-7c5e0c529e8b179bcfec75cb | Art. 7 |  | text-range | [HTML line 3762, block 1383 — HTML line 3829, block 1402](../../../../legal-sources/regulation-883-2004.html#L3762) |
+| <a id="p-092d0c0dd7433e15c1b22a86"></a>p-092d0c0dd7433e15c1b22a86 | Art. 7 |  | text-range | [HTML line 3834, block 1403 — HTML line 3913, block 1422](../../../../legal-sources/regulation-883-2004.html#L3834) |
+| <a id="p-fd2292893c0facb7052ca3af"></a>p-fd2292893c0facb7052ca3af | Art. 7 |  | text-range | [HTML line 3914, block 1423 — HTML line 3965, block 1442](../../../../legal-sources/regulation-883-2004.html#L3914) |
+| <a id="p-339bb69162a1e5b3b8004119"></a>p-339bb69162a1e5b3b8004119 | Art. 7 |  | text-range | [HTML line 3967, block 1443 — HTML line 4030, block 1462](../../../../legal-sources/regulation-883-2004.html#L3967) |
+| <a id="p-2b5b920075aa1e9f1eb906a1"></a>p-2b5b920075aa1e9f1eb906a1 | Art. 7 |  | text-range | [HTML line 4033, block 1463 — HTML line 4080, block 1482](../../../../legal-sources/regulation-883-2004.html#L4033) |
+| <a id="p-bf92a1a8e34d54a71cadfb07"></a>p-bf92a1a8e34d54a71cadfb07 | Art. 7 |  | text-range | [HTML line 4081, block 1483 — HTML line 4134, block 1502](../../../../legal-sources/regulation-883-2004.html#L4081) |
+| <a id="p-97b2366d71b9151a0c11e562"></a>p-97b2366d71b9151a0c11e562 | Art. 7 |  | text-range | [HTML line 4135, block 1503 — HTML line 4192, block 1522](../../../../legal-sources/regulation-883-2004.html#L4135) |
+| <a id="p-f952859a185eb9dc2d63c001"></a>p-f952859a185eb9dc2d63c001 | Art. 7 |  | text-range | [HTML line 4193, block 1523 — HTML line 4252, block 1542](../../../../legal-sources/regulation-883-2004.html#L4193) |
+| <a id="p-85fe87102f440a9ac07b3909"></a>p-85fe87102f440a9ac07b3909 | Art. 7 |  | text-range | [HTML line 4258, block 1543 — HTML line 4306, block 1562](../../../../legal-sources/regulation-883-2004.html#L4258) |
+| <a id="p-808da5be94beafd8d95fffa7"></a>p-808da5be94beafd8d95fffa7 | Art. 7 |  | text-range | [HTML line 4307, block 1563 — HTML line 4367, block 1582](../../../../legal-sources/regulation-883-2004.html#L4307) |
+| <a id="p-3d13c90e1a0856b7d213e47d"></a>p-3d13c90e1a0856b7d213e47d | Art. 7 |  | text-range | [HTML line 4368, block 1583 — HTML line 4427, block 1602](../../../../legal-sources/regulation-883-2004.html#L4368) |
+| <a id="p-10c2df628ce1f9a7567d5f41"></a>p-10c2df628ce1f9a7567d5f41 | Art. 7 |  | text-range | [HTML line 4433, block 1603 — HTML line 4477, block 1622](../../../../legal-sources/regulation-883-2004.html#L4433) |
+| <a id="p-105511d659e6a0baef936308"></a>p-105511d659e6a0baef936308 | Art. 7 |  | text-range | [HTML line 4480, block 1623 — HTML line 4528, block 1642](../../../../legal-sources/regulation-883-2004.html#L4480) |
+| <a id="p-4a829b28905771b9304aa27e"></a>p-4a829b28905771b9304aa27e | Art. 7 |  | text-range | [HTML line 4530, block 1643 — HTML line 4580, block 1662](../../../../legal-sources/regulation-883-2004.html#L4530) |
+| <a id="p-97e486cfc6e458e9c7231bc2"></a>p-97e486cfc6e458e9c7231bc2 | Art. 7 |  | text-range | [HTML line 4583, block 1663 — HTML line 4629, block 1682](../../../../legal-sources/regulation-883-2004.html#L4583) |
+| <a id="p-d8ea6cb2fa823d23f14aa04e"></a>p-d8ea6cb2fa823d23f14aa04e | Art. 7 |  | text-range | [HTML line 4631, block 1683 — HTML line 4676, block 1702](../../../../legal-sources/regulation-883-2004.html#L4631) |
+| <a id="p-5fab51d9d91fb093c3ca0df8"></a>p-5fab51d9d91fb093c3ca0df8 | Art. 7 |  | text-range | [HTML line 4679, block 1703 — HTML line 4734, block 1719](../../../../legal-sources/regulation-883-2004.html#L4679) |
+| <a id="p-f0e7b2f50a5af39aa41809e6"></a>p-f0e7b2f50a5af39aa41809e6 | Art. 33 |  | article-candidate | [HTML line 4735, block 1720 — HTML line 4824, block 1739](../../../../legal-sources/regulation-883-2004.html#L4735) |
+| <a id="p-50c514dcc8d67ae55299552e"></a>p-50c514dcc8d67ae55299552e | Art. 33 |  | text-range | [HTML line 4827, block 1740 — HTML line 4929, block 1759](../../../../legal-sources/regulation-883-2004.html#L4827) |
+| <a id="p-83ea16cbd8d143d85934e78c"></a>p-83ea16cbd8d143d85934e78c | Art. 33 |  | text-range | [HTML line 4932, block 1760 — HTML line 5032, block 1779](../../../../legal-sources/regulation-883-2004.html#L4932) |
+| <a id="p-9a2a7f59311f9e9d909409a7"></a>p-9a2a7f59311f9e9d909409a7 | Art. 33 |  | text-range | [HTML line 5035, block 1780 — HTML line 5093, block 1799](../../../../legal-sources/regulation-883-2004.html#L5035) |
+| <a id="p-30880bebfb1f250aa3cfc932"></a>p-30880bebfb1f250aa3cfc932 | Art. 33 |  | text-range | [HTML line 5096, block 1800 — HTML line 5167, block 1819](../../../../legal-sources/regulation-883-2004.html#L5096) |
+| <a id="p-68a2a80cf49fb53181bc2e3c"></a>p-68a2a80cf49fb53181bc2e3c | Art. 33 |  | text-range | [HTML line 5176, block 1820 — HTML line 5230, block 1839](../../../../legal-sources/regulation-883-2004.html#L5176) |
+| <a id="p-8170318b09f7a89bbb51cbf3"></a>p-8170318b09f7a89bbb51cbf3 | Art. 33 |  | text-range | [HTML line 5232, block 1840 — HTML line 5295, block 1859](../../../../legal-sources/regulation-883-2004.html#L5232) |
+| <a id="p-772de7b7252f771753b7f622"></a>p-772de7b7252f771753b7f622 | Art. 33 |  | text-range | [HTML line 5298, block 1860 — HTML line 5392, block 1879](../../../../legal-sources/regulation-883-2004.html#L5298) |
+| <a id="p-dba6c11cb4190504848d0ec5"></a>p-dba6c11cb4190504848d0ec5 | Art. 33 |  | text-range | [HTML line 5393, block 1880 — HTML line 5473, block 1899](../../../../legal-sources/regulation-883-2004.html#L5393) |
+| <a id="p-c0284c38b22340aa9da82072"></a>p-c0284c38b22340aa9da82072 | Art. 33 |  | text-range | [HTML line 5476, block 1900 — HTML line 5563, block 1919](../../../../legal-sources/regulation-883-2004.html#L5476) |
+| <a id="p-6c7740f0cf50351456e52ec1"></a>p-6c7740f0cf50351456e52ec1 | Art. 33 |  | text-range | [HTML line 5566, block 1920 — HTML line 5569, block 1921](../../../../legal-sources/regulation-883-2004.html#L5566) |
