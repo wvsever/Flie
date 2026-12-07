@@ -27,3 +27,9 @@ The output is not lossless or legally reviewed: PDF geometry, scans, diagrams, l
 Status: accepted by the agent on 2026-12-07; requested by the owner.
 
 Reuse the six structured export shards to produce deterministic multilingual lexical candidates with exact text spans and source/version evidence. A final coverage job checks all candidate shards against the existing source and passage indexes. Keep outputs generated and unreviewed; never infer verified relationships, eligibility, numeric rules or legal applicability from a signal. No AI API, Cloudflare resources or application changes are required. The semantic review layer remains separate. See [candidate extraction](../legal-knowledge/README.md#legal-knowledge-research-candidates).
+
+## Amendment: authored legal research propositions and review queue — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Group unreviewed signals into bounded source-based work packages, preserving every candidate ID and original passage reference. Keep separately authored propositions in version control with stable UUIDs, independently cited actor/action/condition/exception/timing/quantity claims, and explicit limitations. Require exact quote and source-version verification in CI. A manual research review binds the proposition hash to a regulatory register entry and recorded checks; automated extraction never approves a claim. This is repository research infrastructure only, not a change to the application's compliance engine. The reviewed register and ADR 0025 remain the gate for executable rules. See [the review workflow](../legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions).
