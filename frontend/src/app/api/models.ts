@@ -623,6 +623,13 @@ export interface ChainParty {
   readonly declarationReference: string | null;
   readonly declaredOn: string | null;
   readonly declarationNote: string | null;
+  /**
+   * Ticked by an administrator: the written contract with the party that hired this one lists the
+   * instructions the user company may give the other's workers (art. 31, ADR 0047 amendment).
+   */
+  readonly instructionsClause: boolean;
+  readonly instructionsClauseOn: string | null;
+  readonly instructionsClauseReference: string | null;
   readonly version: number;
 }
 
@@ -1310,6 +1317,22 @@ export interface CrewMessageRecipient {
 }
 
 /** A message as its sender and the site's supervisors and administrators see it. */
+/**
+ * The crew a crew message would reach today or tomorrow, with employers, and whether the site's
+ * chain records the art. 31 instructions clause (BC26, ADR 0047 amendment of 7 December 2026).
+ */
+export interface CrewEmployers {
+  readonly date: string;
+  /** One entry per recipient: their employer that day, not who they are. */
+  readonly crew: readonly {
+    readonly employerId: string;
+    readonly employerName: string;
+    readonly ownCompany: boolean;
+    readonly temporaryAgency: boolean;
+  }[];
+  readonly instructionsClauseRecorded: boolean;
+}
+
 export interface SentCrewMessage {
   readonly id: string;
   readonly worksiteId: string;

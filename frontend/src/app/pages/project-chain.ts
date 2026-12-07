@@ -165,6 +165,67 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
                 </button>
               }
             }
+            @if (line.party.role !== 'client') {
+              <!-- Art. 31 of the Act of 24 July 1987 (ADR 0047 amendment of 7 December 2026). -->
+              <br />
+              <span [attr.data-testid]="'chain-clause-' + line.party.id">{{
+                clauseText(line.party)
+              }}</span>
+              @if (clauseEditing() === line.party.id) {
+                <form (submit)="saveClause($event, line.party)">
+                  <label class="check">
+                    <input
+                      type="checkbox"
+                      name="instructionsClause"
+                      [checked]="clause()"
+                      (change)="clause.set(checked($event))"
+                    />
+                    {{ i18n.t('chain.clause') }}
+                  </label>
+                  @if (clause()) {
+                    <label>
+                      <span>{{ i18n.t('chain.clauseOn') }}</span>
+                      <input
+                        type="date"
+                        name="instructionsClauseOn"
+                        [value]="clauseOn()"
+                        (input)="clauseOn.set(value($event))"
+                      />
+                    </label>
+                    <label>
+                      <span>{{ i18n.t('chain.clauseReference') }}</span>
+                      <input
+                        name="instructionsClauseReference"
+                        maxlength="40"
+                        [value]="clauseReference()"
+                        (input)="clauseReference.set(value($event))"
+                      />
+                    </label>
+                  }
+                  <div class="row-actions">
+                    <button type="submit" class="btn btn-primary" [disabled]="busy()">
+                      {{ i18n.t('chain.save') }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      (click)="clauseEditing.set(null)"
+                    >
+                      {{ i18n.t('chain.cancel') }}
+                    </button>
+                  </div>
+                </form>
+              } @else {
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [attr.aria-label]="i18n.t('chain.recordClauseFor', { name: line.party.name })"
+                  (click)="editClause(line.party)"
+                >
+                  {{ i18n.t('chain.recordClause') }}
+                </button>
+              }
+            }
           </li>
         } @empty {
           <li class="small muted">{{ i18n.t('chain.empty') }}</li>
@@ -234,6 +295,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
           i18n.t('chain.service')
         }}</a>
       </p>
+      <p class="small muted">{{ i18n.t('chain.clauseHint') }}</p>
       <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
       <p class="small muted">
         {{ i18n.t('chain.agencyGuidance') }}
@@ -278,6 +340,11 @@ export class ProjectChain {
   protected readonly reference = signal('');
   protected readonly declaredOn = signal('');
   protected readonly note = signal('');
+
+  protected readonly clauseEditing = signal<string | null>(null);
+  protected readonly clause = signal(false);
+  protected readonly clauseOn = signal('');
+  protected readonly clauseReference = signal('');
 
   /** Read only when opened: most administrators look at a few projects' chains. */
   protected opened(event: Event): void {
@@ -348,6 +415,40 @@ export class ProjectChain {
         ? this.i18n.t('chain.notRequiredPlain')
         : this.i18n.t('chain.notRequiredText', { note: party.declarationNote });
     return this.i18n.t('chain.status.not-declared');
+  }
+
+  /** What is recorded of the contract's instructions clause (art. 31). */
+  protected clauseText(party: ChainParty): string {
+    if (!party.instructionsClause) return this.i18n.t('chain.clauseNone');
+    const details = [
+      party.instructionsClauseOn === null
+        ? null
+        : this.i18n.formatLocalDate(party.instructionsClauseOn),
+      party.instructionsClauseReference,
+    ].filter((part): part is string => part !== null);
+    return details.length === 0
+      ? this.i18n.t('chain.clauseRecorded')
+      : this.i18n.t('chain.clauseRecordedWith', { details: details.join(' · ') });
+  }
+
+  protected editClause(party: ChainParty): void {
+    this.clauseEditing.set(party.id);
+    this.clause.set(party.instructionsClause);
+    this.clauseOn.set(party.instructionsClauseOn ?? '');
+    this.clauseReference.set(party.instructionsClauseReference ?? '');
+  }
+
+  protected async saveClause(event: Event, party: ChainParty): Promise<void> {
+    event.preventDefault();
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${party.id}`, {
+        version: party.version,
+        instructionsClause: this.clause(),
+        instructionsClauseOn: this.clause() ? this.clauseOn() : null,
+        instructionsClauseReference: this.clause() ? this.clauseReference() : null,
+      });
+      this.clauseEditing.set(null);
+    });
   }
 
   /**

@@ -1961,8 +1961,10 @@ const PROJECT_SCOPE: Partial<Record<ProjectKey, Record<string, unknown>>> = {
  * The chain of the flats project (BC2, ADR 0030): the client, the company as main contractor
  * with its own declaration recorded, and its two subcontractors, one declaration recorded and
  * one not yet. Appartementen Mechelen has no site declaration, so its card starts from the
- * company's reference and contract (ADR 0030 amendment of 4 December 2026). Synthetic company
- * numbers and references only; nothing is sent anywhere.
+ * company's reference and contract (ADR 0030 amendment of 4 December 2026). The electrician's
+ * contract records the art. 31 instructions clause (BC26, ADR 0047 amendment of 7 December
+ * 2026), so a crew message in Mechelen or Gent shows no note, while one in Brugge, whose project
+ * has no chain, does. Synthetic company numbers and references only; nothing is sent anywhere.
  */
 async function projectChain(): Promise<number> {
   const path = `/projects/${projectIds.flats}/chain`;
@@ -1998,6 +2000,9 @@ async function projectChain(): Promise<number> {
     name: text.electrician,
     companyNumber: '0102030439',
     contractValueExclVatCents: 9_200_000,
+    instructionsClause: true,
+    instructionsClauseOn: weeks[0],
+    instructionsClauseReference: 'SYN-EL-2026-01',
   });
   return 4;
 }
@@ -3049,6 +3054,8 @@ const DATE_COLUMNS = new Set([
   'source_checked_on',
   'day',
   'declared_on',
+  // The day a contract's art. 31 instructions clause was signed (BC26).
+  'instructions_clause_on',
   // Crew messages (BC20).
   'message_date',
   // Site diary entries (BC7).
@@ -3342,6 +3349,30 @@ async function main(): Promise<void> {
       }>('admin', 'GET', `/projects/${projectIds.house}/visits`)
     ).visits;
 
+    // The art. 31 note (ADR 0047 amendment of 7 December 2026), as the flats' supervisor's form
+    // reads it: Brugge's roofers with no clause recorded, Mechelen's electrician with one.
+    type CrewRead = {
+      crew: { ownCompany: boolean; temporaryAgency: boolean }[];
+      instructionsClauseRecorded: boolean;
+    };
+    const othersIn = (read: CrewRead): number =>
+      read.crew.filter((member) => !member.ownCompany && !member.temporaryAgency).length;
+    const brugesCrew = await api<CrewRead>(
+      'sup1',
+      'GET',
+      `/worksites/${siteIds.bruges}/crew-messages/crew?date=${today}`,
+    );
+    const mechelenCrew = await api<CrewRead>(
+      'sup1',
+      'GET',
+      `/worksites/${siteIds.mechelen}/crew-messages/crew?date=${today}`,
+    );
+    const instructionsNote =
+      othersIn(brugesCrew) > 0 &&
+      !brugesCrew.instructionsClauseRecorded &&
+      othersIn(mechelenCrew) > 0 &&
+      mechelenCrew.instructionsClauseRecorded;
+
     const leuvenMessages = (
       await api<{
         messages: {
@@ -3463,6 +3494,10 @@ async function main(): Promise<void> {
       ['work orders waiting for acceptance', dashboard.awaitingAcceptance.length >= 2],
       ['material booked, with one booking undone', materialRows >= 7],
       ['a project chain with a declaration recorded', chained === 4],
+      [
+        "the art. 31 note: Brugge's roofers without a clause, Mechelen's electrician with one",
+        instructionsNote,
+      ],
       ['the school chain without the company, so the plan asks about lending', lending === 2],
       ['a lending note that answers the question for one Leuven worker', lent === 1],
       [

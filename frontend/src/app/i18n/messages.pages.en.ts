@@ -846,6 +846,17 @@ export const pagesEn = {
   'chain.note': 'Why not required (optional)',
   'chain.save': 'Save',
   'chain.cancel': 'Cancel',
+  'chain.clause':
+    'This written contract lists the instructions one company may give the other’s workers',
+  'chain.clauseOn': 'Contract signed on (optional)',
+  'chain.clauseReference': 'Contract reference (optional)',
+  'chain.clauseNone': 'Instructions clause: not recorded.',
+  'chain.clauseRecorded': 'Instructions clause: recorded.',
+  'chain.clauseRecordedWith': 'Instructions clause: recorded ({details}).',
+  'chain.recordClause': 'Record the instructions clause',
+  'chain.recordClauseFor': 'Record the instructions clause for {name}',
+  'chain.clauseHint':
+    'Giving another employer’s workers instructions is allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). Tick the clause on a contract your company is party to, and a crew message to that company’s workers no longer shows the note. Flie reads no contract and decides nothing; this has not been checked by a specialist.',
   'chain.recordDeclaration': 'Record the declaration',
   'chain.add': 'Add a company',
   'chain.role': 'Role',
@@ -2018,6 +2029,8 @@ export const pagesEn = {
   'crewMessages.removeTranslation': 'Remove',
   'crewMessages.removeTranslationFor': 'Remove the version in {language}',
   'crewMessages.addTranslation': 'Add a version in another language',
+  'crewMessages.instructionsNote':
+    'Recipients who work for another company that day: {count} ({employers}). No contract your company is party to in this site’s project chain records that it lists the instructions you may give them. Instructions to another employer’s workers are allowed only where a written contract between the two companies lists them expressly and in detail; the duties of well-being at work, such as safety instructions, are excepted (Act of 24 July 1987, art. 31). An administrator can record the clause on the project’s chain under Sites. You can still send the message; Flie decides nothing, and this has not been checked by a specialist.',
   'crewMessages.translateHint':
     'Type or paste each version yourself, or have someone who speaks the language check it. Where this browser has a built-in translator, it can suggest a version on this device; read and correct it before sending. A message cannot be changed once sent.',
   'crewMessages.duplicateLanguage': 'Each language can have one version only.',

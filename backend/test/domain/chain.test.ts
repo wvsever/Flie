@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { chainProblem, readCompanyNumber, readParty } from '../../src/domain/chain';
+import {
+  chainProblem,
+  instructionsClauseRecorded,
+  readCompanyNumber,
+  readParty,
+} from '../../src/domain/chain';
 
 // BC2, ADR 0030: the chain of companies on a project. Synthetic numbers only.
 describe('the chain of companies on a project', () => {
@@ -80,5 +85,75 @@ describe('the chain of companies on a project', () => {
     // Moving a party under its own subcontractor would make it its own ancestor.
     const lower = { id: 't', parentId: 's', role: 'subcontractor' as const, ownCompany: false };
     expect(chainProblem({ ...sub, parentId: 't' }, [...chain, lower])).toBe('cycle');
+  });
+
+  // BC26, ADR 0047 amendment of 7 December 2026: the art. 31 instructions clause per contract.
+  it('reads the instructions clause of a contract, never the client', () => {
+    const base = { role: 'subcontractor', name: 'Plastering (synthetic)', parentId: 'p1' };
+    expect(readParty(base)).toMatchObject({
+      ok: true,
+      fields: { instructionsClause: false, instructionsClauseOn: null },
+    });
+    expect(
+      readParty({
+        ...base,
+        instructionsClause: true,
+        instructionsClauseOn: '2026-11-20',
+        instructionsClauseReference: '  Contract  SYN-7 ',
+      }),
+    ).toMatchObject({
+      ok: true,
+      fields: {
+        instructionsClause: true,
+        instructionsClauseOn: '2026-11-20',
+        instructionsClauseReference: 'Contract SYN-7',
+      },
+    });
+    // The day and the reference go with the tick.
+    const ticked = readParty({
+      ...base,
+      instructionsClause: true,
+      instructionsClauseOn: '2026-11-20',
+    });
+    if (!ticked.ok) throw new Error('expected the clause to be read');
+    const untick = readParty({ instructionsClause: false }, ticked.fields);
+    expect(untick).toMatchObject({
+      ok: true,
+      fields: { instructionsClause: false, instructionsClauseOn: null },
+    });
+    expect(readParty({ ...base, instructionsClause: 'yes' })).toMatchObject({
+      ok: false,
+      field: 'instructionsClause',
+    });
+    expect(readParty({ ...base, instructionsClauseOn: '20-11-2026' })).toMatchObject({
+      ok: false,
+      field: 'instructionsClauseOn',
+    });
+    expect(readParty({ ...base, instructionsClauseReference: 'x'.repeat(41) })).toMatchObject({
+      ok: false,
+      field: 'instructionsClauseReference',
+    });
+    expect(
+      readParty({ role: 'client', name: 'Owner (synthetic)', instructionsClause: true }),
+    ).toMatchObject({ ok: true, fields: { instructionsClause: false } });
+  });
+
+  it('counts the clause only on a contract the company itself is party to', () => {
+    const chain = [
+      { id: 'client', parentId: null, ownCompany: false, instructionsClause: false },
+      { id: 'own', parentId: 'client', ownCompany: true, instructionsClause: false },
+      { id: 'plaster', parentId: 'own', ownCompany: false, instructionsClause: false },
+      { id: 'deeper', parentId: 'plaster', ownCompany: false, instructionsClause: true },
+    ];
+    expect(instructionsClauseRecorded(chain)).toBe(false);
+    const tick = (id: string) =>
+      chain.map((party) => (party.id === id ? { ...party, instructionsClause: true } : party));
+    expect(instructionsClauseRecorded(tick('plaster'))).toBe(true);
+    expect(instructionsClauseRecorded(tick('own'))).toBe(true);
+    // Without the company in the chain, no contract is the company's.
+    expect(
+      instructionsClauseRecorded(tick('plaster').map((party) => ({ ...party, ownCompany: false }))),
+    ).toBe(false);
+    expect(instructionsClauseRecorded([])).toBe(false);
   });
 });

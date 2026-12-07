@@ -183,6 +183,7 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
   | 'me.crewMessages'
@@ -382,6 +383,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
   },
+  // The crew a message would reach, with employers, for the art. 31 note (ADR 0047 amendment).
+  { path: '/worksites/:id/crew-messages/crew', methods: { GET: 'worksite.crewMessages.crew' } },
   // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
   {
     path: '/worksites/:id/diary',
