@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-42f9a694-b225-4a23-a74e-fd06fcb02bfb",
+  "kind": "reference",
+  "title": "EPB reporter central heating generator efficiency deviation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "2.7.11. Opwekkers voor centrale verwarming"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "Als bij controle de vastgestelde waarde van het installatierendement kleiner blijkt dan in de EPB-aangifte is vermeld, wordt de overeenkomstige afwijking op het vlak van het installatierendement, uitgedrukt in m2, op de volgende wijze bepaald:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "(ηinst,aangifte – ηinst,vaststelling). Af,gross waarbij:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "1° ηinst,aangifte: de waarde van het installatierendement die in de EPB-aangifte vermeld is, (-);"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "2° ηinst,vaststelling: de waarde van het installatierendement die bij controle vastgesteld is, (-);"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-53ef370658e8681c41bc845a",
+      "versionId": "1490046",
+      "quote": "3° Af,gross: de in de EPB-aangifte vermelde brutovloeroppervlakte, in m2."
+    }
+  ],
+  "actor": {
+    "text": "Authority calculating administrative fine for EPB reporter",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+  },
+  "action": {
+    "text": "Calculate deviation in m2 from declared minus observed installation efficiency multiplied by declared gross floor area.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+  },
+  "conditions": [
+    {
+      "text": "Observed installation efficiency lower than declared.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Annex part 2 section 2.7.11; deviation is not itself monetary penalty.",
+    "Archived wording only; verify authentic publication, operative dates, cross-references, calculation notation, units and implementing provisions. Evidence extraction preserves flattened text, not mathematical layout. Independent legal and technical review required; not an executable rule."
+  ],
+  "review": null
+}

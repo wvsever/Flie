@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-0f0d7b26-29ae-4aab-8720-b8860302e7bf",
+  "kind": "exception",
+  "title": "Historical PV expansion certificate restriction",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-825cb6ff052f0bb67672f56b",
+      "versionId": "1490020",
+      "quote": "Bij productie-installaties voor fotovoltaïsche zonne-energie met startdatum vanaf 1 januari 2013 komen uitbreidingen die vanaf 1 september 2019 tot en met 31 december 2022 in dienst genomen zijn en die aangesloten zijn op hetzelfde toegangspunt, waarbij het gezamenlijke maximale vermogen van de omvormers van de installatie na de uitbreiding meer bedraagt dan 5 MW, niet in aanmerking voor het toekennen van groenestroomcertificaten, voor zover niet minstens 36 maanden verstreken zijn vanaf de ingebruikname van de installatie of de ingebruikname van de laatste uitbreiding op dat toegangspunt."
+    }
+  ],
+  "actor": {
+    "text": "Photovoltaic production installation owner or designated person",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Exclude covered expansion from green electricity certificates unless at least 36 months have elapsed since commissioning of installation or last expansion at same access point.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Original start date from 1 January 2013; expansion commissioned 1 September 2019 through 31 December 2022; same access point; combined maximum inverter power after expansion greater than 5 MW.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At least 36 months between specified commissioning events.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Combined maximum inverter power greater than 5 MW.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Article 7.1.1.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+    "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
