@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-f5a8b785-c3bf-46f5-b080-283ea53f1019",
+  "kind": "obligation",
+  "title": "Noncommunicating digital meter remediation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-b74e9acc42f2bdc05d22de71",
+      "versionId": "1504686",
+      "quote": "Een digitale meter wordt als niet-communicerend beschouwd als hij actief is maar niet op afstand uitleesbaar is door de distributienetbeheerder. Als de meter niet-communicerend is door een probleem in de digitale meter, lost de distributienetbeheerder het communicatieprobleem op eigen initiatief of op vraag van de netgebruiker op binnen een door de Vlaamse Regering bepaalde termijn. Indien de meter niet-communicerend is door de locatie van de digitale meter in het gebouw of door de ligging van het gebouw waarin de digitale meter is geplaatst, lost de distributienetbeheerder het communicatieprobleem op als de netgebruiker hem daarom verzoekt en op voorwaarde dat er een technisch en economisch haalbare oplossing is. De Vlaamse Regering kan criteria opleggen voor de evaluatie van de technische en economische haalbaarheid. De distributienetbeheerder zorgt er in alle gevallen voor dat nooit meer dan 6% van de geplaatste digitale meters voor aardgas of 3% van de geplaatste digitale meters voor elektriciteit niet-communicerend zijn."
+    }
+  ],
+  "actor": {
+    "text": "Distribution network operator",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Resolve communication defects caused by the digital meter on own initiative or user request within the government-set period; resolve location-caused defects on user request if a technically and economically feasible solution exists. Maintain the specified overall noncommunicating-meter limits.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Active meter not remotely readable by operator.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Location-caused defect remediation conditional on user request and technical and economic feasibility.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Meter-defect remediation within Flemish Government-defined period.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "No more than 6% of installed gas digital meters or 3% of installed electricity digital meters noncommunicating.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Article 4.1.22/3. Aggregate percentages are operator obligations, not individual service guarantees; verify delegated criteria.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}
