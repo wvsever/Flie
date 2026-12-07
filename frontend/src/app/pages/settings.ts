@@ -9,7 +9,7 @@ import { Api, ApiError } from '../api/api';
 import type { Company } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
-import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
+import { LANGUAGES, LANGUAGE_NAMES, type Language, type MessageKey } from '../i18n/messages';
 
 @Component({
   selector: 'flie-settings',
@@ -26,19 +26,20 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
     <div class="page page-split page-split-form">
       <header class="page-header">
         <h1>{{ i18n.t('settings.title') }}</h1>
-        <p>
-          <a routerLink="/settings/choices">{{ i18n.t('choices.title') }}</a>
-          <span class="muted"> · {{ i18n.t('choices.linkHint') }}</span>
-        </p>
-        <p>
-          <a routerLink="/settings/working-time">{{ i18n.t('arrangements.title') }}</a>
-          <span class="muted"> · {{ i18n.t('arrangements.linkHint') }}</span>
-        </p>
-        <p>
-          <a routerLink="/settings/joint-committee">{{ i18n.t('committees.title') }}</a>
-          <span class="muted"> · {{ i18n.t('committees.linkHint') }}</span>
-        </p>
       </header>
+      <nav class="card" aria-labelledby="settings-pages-heading">
+        <h2 id="settings-pages-heading">{{ i18n.t('settings.pages') }}</h2>
+        <ul class="rows">
+          @for (page of pages; track page.path) {
+            <li class="row">
+              <div class="row-main">
+                <a class="row-title" [routerLink]="page.path">{{ i18n.t(page.title) }}</a>
+                <span class="row-meta">{{ i18n.t(page.hint) }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      </nav>
       <!-- Laptops: the short company settings on the left, the record periods beside them. -->
       <div class="col col-side">
         <form class="card form" (submit)="save($event)">
@@ -107,6 +108,17 @@ import { LANGUAGES, LANGUAGE_NAMES, type Language } from '../i18n/messages';
 })
 export class Settings implements OnInit {
   protected readonly i18n = inject(I18n);
+  /** The pages that belong to Settings, linked in one place at the top. */
+  protected readonly pages: readonly { path: string; title: MessageKey; hint: MessageKey }[] = [
+    { path: '/settings/choices', title: 'choices.title', hint: 'choices.linkHint' },
+    { path: '/settings/working-time', title: 'arrangements.title', hint: 'arrangements.linkHint' },
+    { path: '/settings/joint-committee', title: 'committees.title', hint: 'committees.linkHint' },
+    {
+      path: '/settings/permit-reminders',
+      title: 'permitReminders.title',
+      hint: 'permitReminders.linkHint',
+    },
+  ];
   private readonly api = inject(Api);
   private readonly profile = inject(CompanyProfile);
 

@@ -445,6 +445,8 @@ test('Kevin Vermeulen reads the joint committee of the manual workers (BC29)', a
   const today = page.getByRole('region', { name: 'Vandaag van toepassing' });
   await expect(today.locator('li[data-group="manual"]')).toContainText('paritair comité 124');
   await expect(today.locator('li[data-group="other"]')).toContainText('niet ingevuld');
+  // The scope rules are folded away under the short introduction.
+  await page.getByText('De bevoegdheidsregels en de lijst voor slecht weer').click();
   await expect(page.getByText('Flie noemt geen comité voor ander personeel.')).toBeVisible();
 });
 

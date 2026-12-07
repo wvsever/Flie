@@ -11,6 +11,9 @@ test('an administrator records the joint committee of manual workers under Setti
   await page.getByRole('link', { name: 'Joint committee' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Joint committee');
   // The helper names no committee for other staff and blocks nothing.
+  // It is folded away under the short introduction, so the page ends near the form.
+  await expect(page.getByText('Flie names no committee for other staff.')).toBeHidden();
+  await page.getByText('The scope rules and the bad-weather list').click();
   await expect(page.getByText('Flie names no committee for other staff.')).toBeVisible();
 
   const from = testInfo.project.name === 'mobile-chromium' ? '2001-01-01' : '2001-01-02';

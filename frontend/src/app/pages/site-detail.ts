@@ -18,6 +18,7 @@ import {
 } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
+import type { MessageKey } from '../i18n/messages';
 import { Session } from '../session/session.service';
 import { EndDate } from '../shared/end-date';
 import { SiteQr } from '../shared/site-qr';
@@ -57,6 +58,20 @@ import { localToday } from '../shared/today';
     SitePermits,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    /* A long page on a phone: one tap to each card, wrapping chips that scroll with the page. */
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-top: 0.75rem;
+    }
+    .jump-links .btn {
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.875rem;
+    }
+  `,
   template: `
     <div class="page page-split">
       <a class="back-link" routerLink="/sites">← {{ i18n.t('sites.back') }}</a>
@@ -72,6 +87,13 @@ import { localToday } from '../shared/today';
               i18n.t('sites.diary')
             }}</a>
           </p>
+          <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
+            @for (jump of jumps(); track jump.id) {
+              <button type="button" class="btn btn-secondary" (click)="jumpTo(jump.id)">
+                {{ i18n.t(jump.label) }}
+              </button>
+            }
+          </nav>
           @if (site.state === 'archived') {
             <p>
               <span class="badge" data-status="archived">{{ i18n.recordState('archived') }}</span>
@@ -243,6 +265,36 @@ export class SiteDetail implements OnInit {
   readonly id = input.required<string>();
 
   protected readonly admin = computed(() => this.session.isAdmin());
+
+  /** The cards of this page, in order, each by its heading's id; a card not shown is skipped. */
+  protected readonly jumps = computed(() => {
+    const site = this.site();
+    if (site === null) return [];
+    const jumps: { id: string; label: MessageKey }[] = [
+      { id: 'crew-heading', label: 'sites.crew' },
+      { id: 'site-messages-heading', label: 'crewMessages.siteTitle' },
+      { id: 'site-safety-heading', label: 'siteSafety.title' },
+      { id: 'site-coordination-heading', label: 'coordination.title' },
+      { id: 'site-dossier-heading', label: 'siteDossier.title' },
+      { id: 'site-wo-heading', label: 'workOrders.title' },
+      { id: `snags-heading-${site.id}`, label: 'snags.title' },
+    ];
+    if (site.projectId !== null) jumps.push({ id: 'visits-heading', label: 'visits.title' });
+    jumps.push({ id: 'permits-heading', label: 'sitePermits.title' });
+    if (this.admin() && site.state === 'active') {
+      jumps.push({ id: 'assign-heading', label: 'sites.assign' });
+    }
+    return jumps;
+  });
+
+  /** Scrolls to a card and moves focus to its heading, so a screen reader continues there. */
+  protected jumpTo(id: string): void {
+    const heading = document.getElementById(id);
+    if (heading === null) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.scrollIntoView({ block: 'start' });
+    heading.focus({ preventScroll: true });
+  }
   protected readonly site = signal<Worksite | null>(null);
   protected readonly assignments = signal<Assignment[]>([]);
   protected readonly workers = signal<Worker[]>([]);

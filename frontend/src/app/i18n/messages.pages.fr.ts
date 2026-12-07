@@ -476,6 +476,7 @@ export const pagesFr: PageMessages = {
   'committees.helpTitle': 'Quelle commission ?',
   'committees.helpIntro':
     'Flie ne décide d’aucune commission. Votre secrétariat social connaît la commission qu’il utilise pour votre entreprise. Voici les articles de compétence et les règles de frontière tels que le projet les a lus.',
+  'committees.helpMore': 'Les règles de compétence et la liste pour intempéries',
   'committees.help.constructionTitle': 'Construction',
   'committees.help.scope':
     'Arrêté royal du 4 mars 1975, art. 1 : la commission de la construction est compétente pour les travailleurs qui effectuent principalement un travail manuel, et leurs employeurs, dans les métiers énumérés, entre autres terrassement, maçonnerie, toiture, menuiserie, peinture, carrelage, chauffage, sanitaire, échafaudage et démolition. Ses conventions collectives sont enregistrées sous le numéro 124 (par exemple 156421/CO/124) ; l’arrêté lui-même ne mentionne pas le numéro.',
@@ -2649,6 +2650,7 @@ export const pagesFr: PageMessages = {
   'sitePermits.settingsSaved': 'Rappel enregistré.',
   // Permit reminders by e-mail (BC16, ADR 0052).
   'permitReminders.title': 'Rappels d’autorisations par e-mail',
+  'permitReminders.linkHint': 'un e-mail au bureau avant la fin d’une autorisation',
   'permitReminders.back': 'Paramètres',
   'permitReminders.intro':
     'Chaque nuit, Flie peut écrire à la boîte de l’entreprise, l’adresse d’où votre installation envoie les e-mails, une seule fois pour chaque autorisation dont le dernier jour tombe dans le délai de rappel sans autorisation ultérieure du même type enregistrée. Simple conseil : il reprend ce que le bureau a enregistré.',
@@ -2943,6 +2945,7 @@ export const pagesFr: PageMessages = {
   'dossier.withholdingNone': 'Aucun contrôle de retenue enregistré.',
   'choices.title': 'Choix de l’entreprise',
   'choices.linkHint': 'questions que la loi laisse ouvertes, tranchées pour votre entreprise',
+  'settings.pages': 'Autres réglages',
   'choices.intro':
     'La loi laisse certaines questions ouvertes, et seule votre entreprise peut y répondre, avec les personnes nommées sur chaque carte. Flie part de la lecture prudente, indiquée comme valeur par défaut. Un choix modifie les conseils, les textes et les valeurs par défaut de Flie ; il n’empêche jamais personne de travailler. Rien sur cette page n’est un avis juridique.',
   'choices.back': 'Retour aux paramètres',
@@ -3145,6 +3148,7 @@ export const pagesFr: PageMessages = {
   'invoiceExport.failed': 'L’export s’est arrêté avant d’être complet. Réessayez.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Journal de chantier',
+  'sites.jumpTo': 'Sur cette page',
   'diary.back': 'Retour au chantier',
   'diary.title': 'Journal de chantier',
   'diary.dayNav': 'Choisir le jour',

@@ -160,16 +160,19 @@ const CONSTRUCTION_POINTS = [
       <section class="card" [attr.aria-label]="i18n.t('committees.helpTitle')">
         <h2>{{ i18n.t('committees.helpTitle') }}</h2>
         <p>{{ i18n.t('committees.helpIntro') }}</p>
-        <h3>{{ i18n.t('committees.help.constructionTitle') }}</h3>
-        <ul>
-          @for (point of constructionPoints; track point) {
-            <li>{{ i18n.t(helpKey(point)) }}</li>
-          }
-        </ul>
-        <h3>{{ i18n.t('committees.help.otherTitle') }}</h3>
-        <p>{{ i18n.t('committees.help.other') }}</p>
-        <h3>{{ i18n.t('committees.help.weatherTitle') }}</h3>
-        <p>{{ i18n.t('committees.help.weather') }}</p>
+        <details>
+          <summary>{{ i18n.t('committees.helpMore') }}</summary>
+          <h3>{{ i18n.t('committees.help.constructionTitle') }}</h3>
+          <ul>
+            @for (point of constructionPoints; track point) {
+              <li>{{ i18n.t(helpKey(point)) }}</li>
+            }
+          </ul>
+          <h3>{{ i18n.t('committees.help.otherTitle') }}</h3>
+          <p>{{ i18n.t('committees.help.other') }}</p>
+          <h3>{{ i18n.t('committees.help.weatherTitle') }}</h3>
+          <p>{{ i18n.t('committees.help.weather') }}</p>
+        </details>
       </section>
       <p class="muted small">{{ i18n.t('committees.source') }}</p>
     </div>

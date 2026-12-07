@@ -462,6 +462,7 @@ export const pagesEn = {
   'committees.helpTitle': 'Which committee?',
   'committees.helpIntro':
     'Flie decides no committee. Your social secretariat knows the committee it uses for your company. These are the scope articles and border rules as the project read them.',
+  'committees.helpMore': 'The scope rules and the bad-weather list',
   'committees.help.constructionTitle': 'Construction',
   'committees.help.scope':
     'Royal decree of 4 March 1975, art. 1: the construction committee covers the workers who mainly do manual work, and their employers, in the listed trades, among them ground works, masonry, roofing, joinery, painting, tiling, heating, sanitary work, scaffolding and demolition. Its collective agreements are registered under number 124 (for example 156421/CO/124); the decree itself does not show the number.',
@@ -2576,6 +2577,7 @@ export const pagesEn = {
   'sitePermits.settingsSaved': 'Reminder saved.',
   // Permit reminders by e-mail (BC16, ADR 0052).
   'permitReminders.title': 'Permit reminders by e-mail',
+  'permitReminders.linkHint': 'an e-mail to the office before a site permit ends',
   'permitReminders.back': 'Settings',
   'permitReminders.intro':
     'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
@@ -2861,6 +2863,7 @@ export const pagesEn = {
   'dossier.withholdingNone': 'No withholding check recorded.',
   'choices.title': 'Company choices',
   'choices.linkHint': 'questions the law leaves open, answered for your company',
+  'settings.pages': 'Other settings',
   'choices.intro':
     'The law leaves some questions open, and only your company can answer them, with the people named on each card. Flie starts from the careful reading, marked as the default. A choice changes Flie’s advice, wording and defaults; it never stops anyone from doing their work. Nothing on this page is legal advice.',
   'choices.back': 'Back to Settings',
@@ -3054,6 +3057,7 @@ export const pagesEn = {
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Site diary',
+  'sites.jumpTo': 'On this page',
   'diary.back': 'Back to the site',
   'diary.title': 'Site diary',
   'diary.dayNav': 'Choose the day',

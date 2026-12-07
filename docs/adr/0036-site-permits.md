@@ -209,3 +209,6 @@ An AI reading of the saved copies, not legal advice ([fifth reading](../legal-an
 
 **Not about safety coordination.** The saved Walloon decree of 16 July 2015 (`walloon-site-coordination-exemptions-decree-2015-07-16`) approves the road-works coordination commission's regulation on exemptions under the decree of 30 April 2009; its annex holds only a cross-reference, not the exemptions. It belongs to the Walloon road-works side of BC16 and BC27, not to [ADR 0046](0046-site-coordination.md).
 
+## Implementation note: the reminder on Sites for supervisors (7 December 2026)
+
+The reminder the Overview shows administrators, permits whose last day falls within the company's reminder period with no later permit of the same kind, is also shown to supervisors at the top of **Sites**. It is the same browser component and the same `GET /site-permits` request, which the server already limits to the supervisor's own active sites; no route, permission or stored data changes, and e-mail still goes only to the company's own sender address ([ADR 0052](0052-permit-reminders-by-email.md)).

@@ -468,6 +468,7 @@ export const pagesNl: PageMessages = {
   'committees.helpTitle': 'Welk comité?',
   'committees.helpIntro':
     'Flie beslist over geen enkel comité. Je sociaal secretariaat weet welk comité het voor je bedrijf gebruikt. Dit zijn de bevoegdheidsartikels en grensregels zoals het project ze las.',
+  'committees.helpMore': 'De bevoegdheidsregels en de lijst voor slecht weer',
   'committees.help.constructionTitle': 'Bouw',
   'committees.help.scope':
     'Koninklijk besluit van 4 maart 1975, art. 1: het comité voor het bouwbedrijf is bevoegd voor de werknemers die hoofdzakelijk handarbeid verrichten, en hun werkgevers, in de opgesomde vakken, onder meer grondwerken, metselwerk, dakwerken, schrijnwerk, schilderwerk, tegelwerk, verwarming, sanitair, stellingbouw en afbraak. Zijn collectieve arbeidsovereenkomsten zijn geregistreerd onder nummer 124 (bijvoorbeeld 156421/CO/124); het besluit zelf vermeldt het nummer niet.',
@@ -2615,6 +2616,7 @@ export const pagesNl: PageMessages = {
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
   // Permit reminders by e-mail (BC16, ADR 0052).
   'permitReminders.title': 'Herinneringen voor vergunningen per e-mail',
+  'permitReminders.linkHint': 'een e-mail aan het kantoor voordat een vergunning afloopt',
   'permitReminders.back': 'Instellingen',
   'permitReminders.intro':
     'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen latere vergunning van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
@@ -2906,6 +2908,7 @@ export const pagesNl: PageMessages = {
   'dossier.withholdingNone': 'Geen controle inhoudingsplicht vastgelegd.',
   'choices.title': 'Keuzes van het bedrijf',
   'choices.linkHint': 'vragen die de wet openlaat, beantwoord voor uw bedrijf',
+  'settings.pages': 'Andere instellingen',
   'choices.intro':
     'De wet laat enkele vragen open, en alleen uw bedrijf kan ze beantwoorden, met de mensen die op elke kaart staan. Flie vertrekt van de voorzichtige lezing, aangeduid als standaard. Een keuze verandert het advies, de woorden en de standaarden van Flie; ze houdt nooit iemand tegen in zijn werk. Niets op deze pagina is juridisch advies.',
   'choices.back': 'Terug naar Instellingen',
@@ -3107,6 +3110,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
   // The site diary (BC7, ADR 0051).
   'sites.diary': 'Werfdagboek',
+  'sites.jumpTo': 'Op deze pagina',
   'diary.back': 'Terug naar de werf',
   'diary.title': 'Werfdagboek',
   'diary.dayNav': 'Kies de dag',
