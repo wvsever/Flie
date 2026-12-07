@@ -103,3 +103,7 @@ The demo deployment jobs request short-lived GitHub OIDC identity and run Playwr
 ## Amendment: bounded hosted smoke and account quota guard (7 December 2026)
 
 Status: accepted by the project owner. Keep broad regression tests on GitHub runners; the hosted check is one read-only business smoke test with a 30-second timeout and no retries. Both demo workflows consult account-wide Cloudflare analytics before optional refresh and smoke; when metrics are unavailable, omit expensive refresh work and allow the bounded essential smoke. No new paid service. See [automated hosted demo verification](../deployment.md#automated-hosted-demo-verification). Live quota evidence remains pending.
+
+## Amendment: lightweight performance evidence (7 December 2026)
+
+Status: accepted by the agent on 7 December 2026. Record timings of existing deployment checks and the bounded browser smoke, plus read-only historical Worker CPU quantiles. No additional browser journeys, application requests, load tests or paid services. Keep quota decisions independent of CPU analytics availability. See [automated hosted demo verification](../deployment.md#automated-hosted-demo-verification). Live measurements for this change are pending.

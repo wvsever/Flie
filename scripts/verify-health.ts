@@ -22,9 +22,31 @@ if (
 }
 
 /** What a demo's sign-in methods must say, or null when they say it. */
+/** Time the existing health requests through the full body read, with no extra probes. */
+async function timedFetch(path: string): Promise<Response> {
+  const started = performance.now();
+  const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(10000) });
+  // These endpoints have small bodies. Reconstruct the response for the existing checks.
+  const body = await response.arrayBuffer();
+  if (demoFlag !== undefined) {
+    console.log(
+      'Hosted API timing:',
+      JSON.stringify({
+        path,
+        status: response.status,
+        durationMs: Math.round(performance.now() - started),
+      }),
+    );
+  }
+  return new Response(body, {
+    status: response.status,
+    headers: response.headers,
+  });
+}
+
 async function demoSignInProblem(): Promise<string | null> {
   if (demoFlag === undefined) return null;
-  const response = await fetch(`${base}/api/v1/auth/methods`);
+  const response = await timedFetch('/api/v1/auth/methods');
   const methods = (await response.json()) as {
     demo?: unknown;
     demoSignIn?: unknown;
@@ -40,12 +62,12 @@ async function demoSignInProblem(): Promise<string | null> {
 }
 
 async function attempt(): Promise<string | null> {
-  const health = await fetch(`${base}/api/v1/health`);
+  const health = await timedFetch('/api/v1/health');
   const body = (await health.json()) as { status?: unknown };
   if (health.status !== 200 || body.status !== 'ok') return `health returned HTTP ${health.status}`;
   if (release !== '' && health.headers.get('x-flie-release') !== release)
     return 'deployed release does not match the requested commit';
-  const missing = await fetch(`${base}/api/v1/__deployment_check__`);
+  const missing = await timedFetch('/api/v1/__deployment_check__');
   if (missing.status !== 404 || !(missing.headers.get('content-type') ?? '').includes('json')) {
     return `unknown API path returned HTTP ${missing.status}`;
   }
