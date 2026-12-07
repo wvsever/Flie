@@ -5,6 +5,8 @@ import pathlib
 import sys
 import tempfile
 import unittest
+import zipfile
+from unittest.mock import patch
 
 path = pathlib.Path(__file__).with_name("legal-index.py")
 spec = importlib.util.spec_from_file_location("legal_index", path)
@@ -55,6 +57,29 @@ class LegalIndexTests(unittest.TestCase):
         self.assertTrue(all(r["kind"] == "text-range" for r in rows))
         changed = dict(self.source(), sha256="b" * 64)
         self.assertNotEqual(rows[0]["id"], index.passages(changed, blocks)[0]["id"])
+
+    def test_pdf_pages_and_scans(self):
+        class Result:
+            stdout = ("Art. 1. This is a readable first page.\n§ 1. More text.\f"
+                      "\fArt. 2. Readable third page.\f").encode()
+        with patch.object(index.subprocess, "run", return_value=Result()):
+            blocks, notes = index.extract(pathlib.Path("test.pdf"), b"")
+        self.assertEqual([b.page for b in blocks], [1, 1, 3])
+        self.assertTrue(any("pages: 2." in n for n in notes))
+        self.assertEqual(index.passages(self.source(), blocks)[-1]["page"], 3)
+
+    def test_docx_paragraph_locations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.docx"
+            with zipfile.ZipFile(file, "w") as archive:
+                archive.writestr("word/document.xml",
+                    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                    '<w:body><w:p><w:r><w:t>Art. 4. Text</w:t></w:r></w:p>'
+                    '<w:p/><w:p><w:r><w:t>§ 2. Text</w:t></w:r></w:p></w:body></w:document>')
+            blocks, _ = index.extract(file, file.read_bytes())
+        self.assertEqual([b.where for b in blocks],
+                         ["DOCX document.xml paragraph 1", "DOCX document.xml paragraph 3"])
+        self.assertEqual(index.passages(self.source(), blocks)[1]["paragraph"], "§ 2")
 
     def test_hash_guard_and_stale_index(self):
         with tempfile.TemporaryDirectory() as tmp:
