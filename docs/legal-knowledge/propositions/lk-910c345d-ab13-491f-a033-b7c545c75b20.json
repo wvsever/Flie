@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+  "kind": "financial",
+  "title": "Antwerp LEZ paid admission fee schedule",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-86854c5b78ba029076c088af",
+      "versionId": "",
+      "quote": "Gewoon tarief 1 week 1 maand 4 maanden 1 jaar\n(in euro)\nTariefklasse A € 35 € 60 € 170 € 455\n(M1)\nTariefklasse B € 50 € 135 € 455 € 1.275\n(M2/N1)\nTariefklasse C € 60 € 175 € 630 € 1.815\n(M3/N2/N3)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "versionId": "",
+      "quote": "De tarieven in dit reglement zijn exclusief btw"
+    }
+  ],
+  "actor": {
+    "text": "Eligible paid-admission applicant.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Article 4 sets fees by class and admission duration; the stated amounts exclude VAT under Article 1.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Class A, 1 week / 1 month / 4 months / 1 year: EUR 35 / 60 / 170 / 455.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Class B, same periods: EUR 50 / 135 / 455 / 1275.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Class C, same periods: EUR 60 / 175 / 630 / 1815.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-edf0ec0c88b752d0b8626eefd8c175e0. Municipal decision 2025_GR_01030 of 15 December 2025. Only Antwerp LEZ, 2026–2027. Official five-page PDF visually cross-checked against the archived extraction.",
+    "Do not infer that any non-compliant vehicle may purchase this admission; Article 4 restricts eligibility. Table columns checked visually against official PDF page 2.",
+    "Independent review required. No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}
