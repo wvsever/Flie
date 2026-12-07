@@ -205,7 +205,7 @@ def validate(proposal, registry, indexed, topics, load_text):
                 or source.get("sha256") != e["sourceSha256"] or p["versionId"] != e["versionId"]):
             raise ValueError("stale or invalid evidence reference")
         if e["quote"] not in load_text(e["sourceId"], e["passageId"]):
-            raise ValueError(f"quotation absent from extracted passage: evidence={e['id']}, source={e['sourceId']}, passage={e['passageId']}, quote={e['quote']!r}, extracted={load_text(e['sourceId'], e['passageId'])!r}")
+            raise ValueError("quotation absent from extracted passage")
         evidence[e["id"]] = e
     used = set()
 
