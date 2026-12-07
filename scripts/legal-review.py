@@ -266,6 +266,25 @@ def check(root, output=None):
 
     report, seen = [], set()
     folder = root / "docs/legal-knowledge/propositions"
+    # TEMPORARY P1-009 diagnostic: remove before merging this branch.
+    sid = "fire-safety-royal-decree-1994"
+    source = registry[sid]
+    blocks, _, _ = index.load_source(root, source)
+    passage_text = {p["id"]: "\n".join(b.text for b in blocks[p["firstBlock"] - 1:p["lastBlock"]])
+                    for p in index.passages(source, blocks)}
+    for diagnostic_path in sorted(folder.glob("lk-17b9a2c6-*.json")):
+        for e in read(diagnostic_path)["evidence"]:
+            if e["quote"] not in passage_text.get(e["passageId"], ""):
+                matches = [pid for pid, value in passage_text.items() if e["quote"] in value]
+                print("P1-009 DIAGNOSTIC", diagnostic_path.stem, e["id"], "expected", e["passageId"], "actual", matches, flush=True)
+    for label, quote in [
+        ("parking-threshold", "In de parkings met een totale oppervlakte groter dan 250 m2"),
+        ("parking-exception", "Voor de parkings zonder autolift, wordt deze grens verhoogd tot 625 m2"),
+        ("parking-detection", "De parkeerbouwlagen zijn uitgerust met een automatische branddetectie- en alarminstallatie"),
+        ("parking-sprinkler", "De sprinklerinstallatie is ontworpen en uitgevoerd volgens de norm NBN EN 12845"),
+        ("staging", "In de nabijheid van het industriegebouw zijn één of meerdere veilige en doelmatige opstelplaatsen"),
+    ]:
+        print("P1-009 QUARANTINE", label, [pid for pid, value in passage_text.items() if quote in value], flush=True)
     for path in sorted(folder.glob("*.json")):
         proposal = read(path)
         pid = proposal["id"]
