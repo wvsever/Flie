@@ -46,7 +46,19 @@ class Redirects(urllib.request.HTTPRedirectHandler):
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         parsed = urllib.parse.urlsplit(newurl)
-        if parsed.scheme != "https" or parsed.hostname not in self.hosts:
+        origin = urllib.parse.urlsplit(req.full_url)
+        # Cellar advertises legacy HTTP manifestation URLs in its 303 Location.
+        # Upgrade only the same official publisher's resource endpoint; never
+        # send a request over HTTP or widen the allowlist for other publishers.
+        if (origin.scheme == "https" and origin.hostname == "publications.europa.eu"
+                and origin.path.startswith("/resource/")
+                and parsed.scheme == "http" and parsed.netloc == "publications.europa.eu"
+                and parsed.path.startswith("/resource/cellar/")):
+            parsed = parsed._replace(scheme="https")
+            newurl = urllib.parse.urlunsplit(parsed)
+        if (parsed.scheme != "https" or parsed.hostname not in self.hosts
+                or parsed.username is not None or parsed.password is not None
+                or parsed.port not in (None, 443)):
             raise ValueError("redirect outside the approved publisher hosts")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -109,7 +121,9 @@ def acquire(source, output, hosts):
                     bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
     except urllib.error.HTTPError as error:
         return dict(result, outcome="NOT_DOWNLOADED", reason="HTTP error", httpStatus=error.code)
-    except (OSError, ValueError, urllib.error.URLError) as error:
+    except ValueError:
+        return dict(result, outcome="NOT_DOWNLOADED", reason="invalid URL or publisher redirect rejected")
+    except (OSError, urllib.error.URLError) as error:
         return dict(result, outcome="NOT_DOWNLOADED", reason=type(error).__name__)
 
 
