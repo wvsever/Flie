@@ -9,6 +9,9 @@ on:
       - 'scripts/legal-sources.ts'
       - 'scripts/legal-index.py'
       - 'scripts/legal-json.py'
+      - 'scripts/legal-knowledge.py'
+      - 'scripts/test-legal-knowledge.py'
+      - 'docs/legal-knowledge/candidate.schema.json'
       - 'scripts/test-legal-json.py'
       - 'docs/legal-knowledge/generated/**'
       - 'docs/legal-knowledge/document.schema.json'
@@ -20,6 +23,9 @@ on:
       - 'scripts/legal-sources.ts'
       - 'scripts/legal-index.py'
       - 'scripts/legal-json.py'
+      - 'scripts/legal-knowledge.py'
+      - 'scripts/test-legal-knowledge.py'
+      - 'docs/legal-knowledge/candidate.schema.json'
       - 'docs/legal-knowledge/generated/**'
       - 'docs/legal-knowledge/document.schema.json'
       - '.github/workflows/legal-json.yml'
@@ -61,5 +67,43 @@ jobs:
         with:
           name: legal-json-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/legal-json/shard-${{ matrix.shard }}-of-6/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Extract legal research candidates
+        run: |
+          python3 scripts/legal-knowledge.py extract \
+            --input "${RUNNER_TEMP}/legal-json/shard-${{ matrix.shard }}-of-6" \
+            --output "${RUNNER_TEMP}/legal-knowledge"
+      - name: Keep candidate evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-knowledge-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/legal-knowledge/
+          retention-days: 7
+          if-no-files-found: error
+
+  knowledge_coverage:
+    name: Validate full legal knowledge coverage
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: legal-knowledge-shard-*
+          path: ${{ runner.temp }}/knowledge-shards
+      - name: Verify all shards and summarize coverage
+        run: |
+          python3 scripts/legal-knowledge.py aggregate \
+            --input "${RUNNER_TEMP}/knowledge-shards" \
+            --output "${RUNNER_TEMP}/knowledge-coverage" --shards 6
+          cat "${RUNNER_TEMP}/knowledge-coverage/README.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-knowledge-coverage
+          path: ${{ runner.temp }}/knowledge-coverage/
           retention-days: 7
           if-no-files-found: error

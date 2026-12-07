@@ -239,6 +239,9 @@ jobs:
       - name: Test structured legal document export
         run: python3 scripts/test-legal-json.py
 
+      - name: Test legal knowledge candidate extraction
+        run: python3 scripts/test-legal-knowledge.py
+
       - name: Verify the generated navigation index
         run: python3 scripts/legal-index.py --check
 
