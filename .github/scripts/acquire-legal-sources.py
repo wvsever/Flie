@@ -94,7 +94,8 @@ def acquire(source, output, hosts):
 def main():
     output = pathlib.Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
-    sources = json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]
+    manifest = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else MANIFEST
+    sources = json.loads(manifest.read_text(encoding="utf-8"))["sources"]
     ids = [source["id"] for source in sources]
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r"[a-z0-9-]+", id_) for id_ in ids):
         raise ValueError("invalid or duplicate candidate ID")
