@@ -4715,11 +4715,12 @@ const SOURCES: readonly LegalSource[] = [
     title:
       'Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)',
     url: 'https://embuildantwerpen.be/uitbreiding-van-de-inhoudingsplicht-voor-sociale-schulden-naar-zelfstandige-aannemers-en-onderaannemers-vanaf-30-oktober-2026/',
-    how: 'fetch',
+    how: 'browser',
     authority: 'SECONDARY',
     status: 'SECONDARY_SOURCE',
+    // Archive with the third-party Google Maps API key redacted before hashing.
     ext: 'html',
-    sha256: '1f355055bb659095818c307b55b2a37460abff5a70f4492a26b495d20e018237',
+    sha256: 'd63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc',
   },
   {
     id: 'rva-temporary-unemployment-wage-ceiling-t66',
