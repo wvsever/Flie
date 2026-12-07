@@ -138,18 +138,19 @@ The notes are deleted after 30 days.
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Ten jobs run in parallel on separate GitHub-hosted Ubuntu runners, each installing the locked dependency tree with `npm ci`:
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Eleven jobs run in parallel on separate GitHub-hosted Ubuntu runners, each installing the locked dependency tree with `npm ci`:
 
 | Job | Checks |
 |---|---|
 | Static and repository checks | Dependency audit, formatting, lint, type checks and repository checks |
 | Backend tests and cost workload | Backend unit and local D1/R2 tests, cost workload |
 | Angular unit tests | Frontend test suite |
+| Demo guide and export rehearsal | Synthetic browser walkthrough and hosted demo export rehearsal |
 | Build, smoke and operational rehearsals | PWA and Worker build, first-download size, local smoke test, backup and restore, first-administrator bootstrap |
 | Browser tests (mobile-chromium, shards 1/3, 2/3 and 3/3) | Mobile Chromium Playwright suite, split between three runners |
 | Browser tests (desktop-chromium, shards 1/3, 2/3 and 3/3) | Desktop Chromium Playwright suite, split between three runners |
 
-The browser jobs build the frontend independently and use separate local Worker servers and synthetic databases. Playwright assigns test groups to three shards per profile using its native `--shard` option; this preserves serial groups without duplicating tests. The matrix does not cancel the other shards when one fails. Failed browser jobs upload uniquely named reports and test results for seven days. Every existing CI check is retained. The final job, `Lint, test, build, smoke and browser tests`, runs after all ten jobs and fails unless every prerequisite succeeded (including all six browser shards); a failed, cancelled or skipped prerequisite must not satisfy the gate. Its name is unchanged to preserve the [required main-branch check](repository-protection.md). The workflow uses no secrets, its token can only read contents (the final gate has no permissions), and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
+The browser jobs build the frontend independently and use separate local Worker servers and synthetic databases. Playwright assigns test groups to three shards per profile using its native `--shard` option; this preserves serial groups without duplicating tests. The matrix does not cancel the other shards when one fails. Failed browser jobs upload uniquely named reports and test results for seven days. Every existing CI check is retained. The final job, `Lint, test, build, smoke and browser tests`, runs after all eleven jobs and fails unless every prerequisite succeeded (including all six browser shards and demo guide); a failed, cancelled or skipped prerequisite must not satisfy the gate. Its name is unchanged to preserve the [required main-branch check](repository-protection.md). The workflow uses no secrets, its token can only read contents (the final gate has no permissions), and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
 
 The first-download check (`npm run check:bundle`, also part of `npm run check`) reads the built `index.html` and fails when the scripts and stylesheets it loads before the first screen pass 300 kB uncompressed, which a phone must parse however it was sent, or 90 kB with Brotli, roughly what is sent over the network; Angular's own budget only warns. Each unit suite fails when a test fails or when it finds no tests.
 
@@ -311,3 +312,9 @@ The demo keeps its own Worker (the `demo` environment, whose entry is `backend/s
 - `oidc sign-in failed` (the page says sign-in could not be verified): the provider's OAuth error, such as `invalid_request` with *client_secret is missing* when the secret is absent, `invalid_client` with *The provided client secret is invalid* when it does not belong to that client id, or *The OAuth client was not found* when the client id is wrong. Flie sends the client id and secret in the request body to providers that support it, as Google and Microsoft do, because Google does not decode the form-encoded Basic header.
 
 The nightly reset and the morning refresh empty the reviewer tables, so every reviewer signs in again each day; reviewer records never enter the snapshot or `demo:export`. Invitations, photo uploads and live official attendance stay off. Google's and Microsoft's issuers get their own branded buttons, with their logos and colours as their sign-in guidelines give; the brand is read from the issuer, so any other provider keeps the app's button. The logos are those companies' trademarks, used only for signing in with them, and are not covered by the project's licence. Report a provider or hostname registration blocker instead of working around it, and never set `DEV_SIGN_IN` on a hosted demo.
+
+### Automated hosted demo verification
+
+A passing main CI run may deploy the synthetic demo automatically; the scheduled and manual refresh also rebuild its company. The first upgrade from a demo without a release marker also refreshes the data. If no passing revision exists or `DEMO_AUTODEPLOY=off`, automatic refresh makes no remote changes. Set `DEMO_CI_ACCESS=off` in the demo environment to disable the automated reviewer at the next deployment. Human provider sign-in is unchanged. The demo health response includes `X-Flie-Release` (the full deployed commit SHA), which the deployment checks before it runs Playwright. The hosted browser checks read synthetic business data, switch reviewer personas and publish screenshots as short-lived workflow artifacts. They never run on staging or production.
+
+For rollback, record the deployed commit from `X-Flie-Release` before changing the demo. Check migration compatibility before rolling back the Worker; do not roll back D1 by guessing. Run the existing health check with `DEMO_RELEASE_SHA` set to the expected restored commit and rerun the hosted browser suite. No automated data rollback is attempted after a failed browser test. The tests and remote import must pass before declaring the new demo qualified.

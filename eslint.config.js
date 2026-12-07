@@ -46,7 +46,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['playwright.config.ts', 'playwright.demo.config.ts'],
+    files: ['playwright.config.ts', 'playwright.demo.config.ts', 'playwright.live.config.ts'],
     languageOptions: {
       parserOptions: { projectService: false, project: './tests/e2e/tsconfig.json' },
     },

@@ -19,6 +19,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { repoRoot } from './lib.ts';
@@ -39,8 +40,12 @@ const SKIPPED_TABLES: ReadonlySet<string> = new Set([
   'auth_flows',
   'demo_sessions',
   'demo_reviewers',
+  'customer_sessions',
+  'customer_invitations',
+  'rate_limit_refusals',
   'invitations',
-  ...(options.photos === undefined ? ['work_order_photos'] : []),
+  'snag_photos',
+  ...(options.photos === undefined ? ['work_order_photos', 'shared_photos'] : []),
 ]);
 
 const backend = join(repoRoot, 'backend');
@@ -132,7 +137,7 @@ if (options.photos !== undefined) {
   }
 }
 
-const kept: string[] = [];
+const kept: { table: string; sql: string }[] = [];
 const counts = new Map<string, number>();
 for (const statement of statements) {
   const table = /^INSERT INTO "([^"]+)"/.exec(statement)?.[1];
@@ -145,19 +150,92 @@ for (const statement of statements) {
     if (key === undefined || target === undefined) continue; // a reservation without an image
     text = text.replace(`'${key}'`, `'${target}'`);
   }
-  kept.push(text);
+  kept.push({ table, sql: text });
   counts.set(table, (counts.get(table) ?? 0) + 1);
 }
 
 const quote = (name: string): string => `"${name.replaceAll('"', '""')}"`;
+// Parents must precede children when inserting; delete in the opposite order. Deferred
+// constraints are still needed for self-references and any future cyclic references.
+const schemaOutput = wrangler([
+  'd1',
+  'execute',
+  'DB',
+  '--json',
+  '--command',
+  "SELECT type, name, tbl_name, sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 ELSE 2 END, name",
+]);
+const schema =
+  (
+    JSON.parse(schemaOutput) as {
+      results: { type: string; name: string; tbl_name: string; sql: string }[];
+    }[]
+  )[0]?.results ?? [];
+const database = new DatabaseSync(':memory:');
+const ordered: string[] = [];
+try {
+  for (const entry of schema) {
+    if (tables.includes(entry.tbl_name)) database.exec(entry.sql);
+  }
+  const parents = new Map(
+    tables.map((table) => [
+      table,
+      database
+        .prepare(`PRAGMA foreign_key_list(${quote(table)})`)
+        .all()
+        .flatMap((row) => (typeof row['table'] === 'string' ? [row['table']] : []))
+        .filter((parent) => parent !== table && tables.includes(parent)),
+    ]),
+  );
+  const remaining = new Set(tables);
+  while (remaining.size > 0) {
+    const ready = [...remaining].filter((table) =>
+      (parents.get(table) ?? []).every((parent) => !remaining.has(parent)),
+    );
+    // The transaction's deferred checks handle cycles; replay below proves integrity.
+    if (ready.length === 0) {
+      ordered.push(...remaining);
+      break;
+    }
+    for (const table of ready) {
+      ordered.push(table);
+      remaining.delete(table);
+    }
+  }
+} catch (error) {
+  database.close();
+  throw error;
+}
+
 const output = [
   '-- Synthetic demo company for a hosted public demo (ADR 0016). Generated; do not commit.',
-  // Rows are deleted and inserted in any order; foreign keys are checked at the end.
   'PRAGMA defer_foreign_keys = TRUE;',
-  ...tables.map((table) => `DELETE FROM ${quote(table)};`),
-  ...kept,
+  ...ordered.toReversed().map((table) => `DELETE FROM ${quote(table)};`),
+  ...ordered.flatMap((table) => kept.filter((row) => row.table === table).map((row) => row.sql)),
+  // Receipt images are not part of the work-order photo bundle. Keep the receipt, not a broken link.
+  'UPDATE expense_receipts SET object_key = NULL, content_type = NULL, size_bytes = NULL, sha256 = NULL;',
   '',
 ].join('\n');
+// Rehearse the exact file against the migrated schema, first on an empty database
+// and again over populated data. Never upload an invalid or incomplete export.
+try {
+  database.exec('PRAGMA foreign_keys = ON');
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    database.exec('BEGIN');
+    database.exec(output);
+    const violations = database.prepare('PRAGMA foreign_key_check').all();
+    if (violations.length !== 0)
+      throw new Error(`Demo export has foreign key violations: ${JSON.stringify(violations)}`);
+    database.exec('COMMIT');
+    for (const [table, count] of counts) {
+      const actual = database.prepare(`SELECT COUNT(*) AS n FROM ${quote(table)}`).get()?.['n'];
+      if (actual !== count) throw new Error(`Demo export count mismatch in ${table}`);
+    }
+  }
+} finally {
+  database.close();
+}
+console.log('Demo export passed two SQLite replays and foreign key checks.');
 writeFileSync(options.output, output);
 if (options.photos !== undefined) {
   writeFileSync(options.photos, JSON.stringify(bulk));
