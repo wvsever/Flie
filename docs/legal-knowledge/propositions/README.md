@@ -58,5 +58,17 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Default Peppol structured invoice format and network](lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59.json) | PROPOSED |
 | [Professional insurance three-year cessation tail](lk-ee26f0d0-675e-4045-af0a-640105c83707.json) | PROPOSED |
 | [DPIA trigger: public-access biometric identification](lk-ee2fdccf-2707-4742-9e85-d90d6bc56818.json) | PROPOSED |
+| [AI Act workplace emotion inference prohibition](lk-3f80ff43-01cc-4550-81da-d9eb111bc910.json) | PROPOSED |
+| [AI Act social scoring prohibition](lk-86528e30-034f-40e3-91b6-8ccea68cf8ea.json) | PROPOSED |
+| [AI Act untargeted facial-image scraping prohibition](lk-ac340ba7-0c6e-4dd2-b3c9-1b2adeb7aed8.json) | PROPOSED |
+| [High-risk AI deployer use in accordance with instructions](lk-f5a0d003-dc57-4b78-b36b-d8fdf61614d0.json) | PROPOSED |
+| [High-risk AI deployer input data relevance and representativeness](lk-70b58898-5f13-44db-88a4-e6159ccc3de3.json) | PROPOSED |
+| [High-risk AI deployer log retention](lk-9ed323d4-0c3d-4470-bc2c-077c122342b4.json) | PROPOSED |
+| [High-risk AI serious incident reporting to market surveillance](lk-3cda3b61-f1c4-474f-8cea-5184bca443e5.json) | PROPOSED |
+| [AI Act accelerated serious incident reporting periods](lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f.json) | PROPOSED |
+| [AI Act affected person's right to individual decision explanation](lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127.json) | PROPOSED |
+| [Structured e-invoice technical capability administrative fine schedule](lk-61500d54-6e57-4df6-aa6c-2dab83479fec.json) | PROPOSED |
+| [Structured e-invoicing decree commencement](lk-d7e5b888-c01e-4d13-b322-099301f2c4b0.json) | PROPOSED |
+| [Construction professional liability insurance act commencement](lk-8358b731-31ee-4504-bbce-3f9c6daf4210.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
