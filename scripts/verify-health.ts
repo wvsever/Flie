@@ -12,6 +12,7 @@
 const base = (process.argv[2] ?? '').replace(/\/+$/, '');
 const demoFlag = process.argv[3];
 const demo = process.argv[4] ?? '';
+const release = process.env['DEMO_RELEASE_SHA'] ?? '';
 if (
   !/^https:\/\/[^/]+$/.test(base) ||
   (demoFlag !== undefined && (demoFlag !== '--demo' || !['reviewer', 'one-click'].includes(demo)))
@@ -42,6 +43,8 @@ async function attempt(): Promise<string | null> {
   const health = await fetch(`${base}/api/v1/health`);
   const body = (await health.json()) as { status?: unknown };
   if (health.status !== 200 || body.status !== 'ok') return `health returned HTTP ${health.status}`;
+  if (release !== '' && health.headers.get('x-flie-release') !== release)
+    return 'deployed release does not match the requested commit';
   const missing = await fetch(`${base}/api/v1/__deployment_check__`);
   if (missing.status !== 404 || !(missing.headers.get('content-type') ?? '').includes('json')) {
     return `unknown API path returned HTTP ${missing.status}`;
