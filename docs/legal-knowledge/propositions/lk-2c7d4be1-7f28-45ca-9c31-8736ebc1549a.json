@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-2c7d4be1-7f28-45ca-9c31-8736ebc1549a",
+  "kind": "definition",
+  "title": "Cold-start period in RDE testing",
+  "jurisdiction": "EU",
+  "regulatoryIds": [
+    "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-72f7d3a37f53e90162d34a75",
+      "versionId": "",
+      "quote": "„koudestartperiode”: de periode vanaf het begin van de test zoals gedefinieerd in punt 2.6.5 tot het moment dat het voertuig gedurende vijf minuten heeft gedraaid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-72f7d3a37f53e90162d34a75",
+      "versionId": "",
+      "quote": "Indien de temperatuur van de koelvloeistof is vastgesteld, eindigt de koudestartperiode zodra de koelvloeistof voor de eerste keer is opgelopen tot ten minste 70 °C, maar niet later dan vijf minuten na het starten van de motor."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-72f7d3a37f53e90162d34a75",
+      "versionId": "",
+      "quote": "Als de koelmiddeltemperatuur niet kan worden gemeten, mag op verzoek van de fabrikant en met goedkeuring van de goedkeuringsinstantie de motorolietemperatuur worden gebruikt in plaats van de koelmiddeltemperatuur;"
+    }
+  ],
+  "actor": {
+    "text": "Emission test procedure",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "End the cold-start period at the specified time or coolant threshold.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "If coolant temperature is determined, the first attainment of 70°C ends the period, capped at five minutes.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Oil temperature may substitute when coolant cannot be measured, at manufacturer request and approval-authority consent.",
+      "evidenceIds": [
+        "e3"
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Five-minute limit.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Technical type-approval/test requirement, not a routine construction fleet operator obligation. Check the actual annex and referenced provisions, vehicle category, transitional dates and authentic amending texts. Mechanical article labels are not annex identifiers.",
+    "Unreviewed research; no effective period or final applicability decision asserted."
+  ],
+  "review": null
+}
