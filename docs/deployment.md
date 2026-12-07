@@ -138,18 +138,19 @@ The notes are deleted after 30 days.
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Eight jobs run in parallel on separate GitHub-hosted Ubuntu runners, each installing the locked dependency tree with `npm ci`:
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`. Eleven jobs run in parallel on separate GitHub-hosted Ubuntu runners, each installing the locked dependency tree with `npm ci`:
 
 | Job | Checks |
 |---|---|
 | Static and repository checks | Dependency audit, formatting, lint, type checks and repository checks |
 | Backend tests and cost workload | Backend unit and local D1/R2 tests, cost workload |
 | Angular unit tests | Frontend test suite |
+| Demo guide and export rehearsal | Synthetic browser walkthrough and hosted demo export rehearsal |
 | Build, smoke and operational rehearsals | PWA and Worker build, first-download size, local smoke test, backup and restore, first-administrator bootstrap |
-| Browser tests (mobile-chromium, shard 1/2 and 2/2) | Mobile Chromium Playwright suite, split between two runners |
-| Browser tests (desktop-chromium, shard 1/2 and 2/2) | Desktop Chromium Playwright suite, split between two runners |
+| Browser tests (mobile-chromium, shards 1/3, 2/3 and 3/3) | Mobile Chromium Playwright suite, split between three runners |
+| Browser tests (desktop-chromium, shards 1/3, 2/3 and 3/3) | Desktop Chromium Playwright suite, split between three runners |
 
-The browser jobs build the frontend independently and use separate local Worker servers and synthetic databases. Playwright assigns test groups to two shards per profile using its native `--shard` option; this preserves serial groups without duplicating tests. The matrix does not cancel the other shards when one fails. Failed browser jobs upload uniquely named reports and test results for seven days. Every existing CI check is retained. The final job, `Lint, test, build, smoke and browser tests`, runs after all eight jobs and fails unless every prerequisite succeeded (including all four browser shards); a failed, cancelled or skipped prerequisite must not satisfy the gate. Its name is unchanged to preserve the [required main-branch check](repository-protection.md). The workflow uses no secrets, its token can only read contents (the final gate has no permissions), and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
+The browser jobs build the frontend independently and use separate local Worker servers and synthetic databases. Playwright assigns test groups to three shards per profile using its native `--shard` option; this preserves serial groups without duplicating tests. The matrix does not cancel the other shards when one fails. Failed browser jobs upload uniquely named reports and test results for seven days. Every existing CI check is retained. The final job, `Lint, test, build, smoke and browser tests`, runs after all eleven jobs and fails unless every prerequisite succeeded (including all six browser shards and demo guide); a failed, cancelled or skipped prerequisite must not satisfy the gate. Its name is unchanged to preserve the [required main-branch check](repository-protection.md). The workflow uses no secrets, its token can only read contents (the final gate has no permissions), and every action is pinned to a full commit SHA with the release tag in a comment. Update a pin only after reviewing the new release.
 
 The first-download check (`npm run check:bundle`, also part of `npm run check`) reads the built `index.html` and fails when the scripts and stylesheets it loads before the first screen pass 300 kB uncompressed, which a phone must parse however it was sent, or 90 kB with Brotli, roughly what is sent over the network; Angular's own budget only warns. Each unit suite fails when a test fails or when it finds no tests.
 
