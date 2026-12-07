@@ -120,5 +120,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Structured invoicing for intra-VAT-unit transactions: explanatory report](lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad.json) | PROPOSED |
 | [Private-customer invoicing scope and tax chargeability under amended Royal Decree no. 1](lk-8a3cc658-5185-4cf5-8127-a0fc990bc731.json) | PROPOSED |
 | [Book 7: sequestration handover following attachment release or forced sale](lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352.json) | PROPOSED |
+| [General-purpose AI integration documentation for downstream providers](lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4.json) | PROPOSED |
+| [Systemic-risk general-purpose AI model evaluation and mitigation](lk-4e113d42-9c4c-4c14-a1a0-c5e275ff6d11.json) | PROPOSED |
+| [General-purpose AI model provider technical documentation](lk-7715fa89-74a0-4b89-9d3c-3a18924edb52.json) | PROPOSED |
+| [Systemic-risk general-purpose AI model notification to Commission](lk-7d7bd264-efdd-47bc-9f31-c55003e7d967.json) | PROPOSED |
+| [General-purpose AI model public training-content summary](lk-8bc378f2-4c54-4700-9479-363532974e5a.json) | PROPOSED |
+| [Systemic-risk general-purpose AI model cybersecurity protection](lk-b9dc6208-6ab1-48cf-82e8-d328538580f0.json) | PROPOSED |
+| [General-purpose AI model copyright compliance policy](lk-c3ac503d-8ba1-4f60-b3bb-a74b9a318413.json) | PROPOSED |
+| [Systemic-risk general-purpose AI model serious incident reporting](lk-df07cc06-c735-4eab-bc9f-b394345598f2.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
