@@ -303,24 +303,21 @@ describe('ComplianceCard', () => {
 
   it('explains the declaration of works below its amount with the company’s own contract (art. 31)', async () => {
     const { fixture, root } = await render('admin');
-    const [site] = REGIONAL.sites;
     fixture.componentInstance['overview'].set({
       ...REGIONAL,
-      sites: [
-        {
-          ...site!,
-          evaluations: [
-            {
-              obligation: 'declaration-of-works',
-              ruleVersion: 3,
-              party: 'company',
-              state: 'not-applicable',
-              reason: 'below-declaration-threshold',
-              nextAction: null,
-            },
-          ],
-        },
-      ],
+      sites: REGIONAL.sites.map((site) => ({
+        ...site,
+        evaluations: [
+          {
+            obligation: 'declaration-of-works',
+            ruleVersion: 3,
+            party: 'company',
+            state: 'not-applicable',
+            reason: 'below-declaration-threshold',
+            nextAction: null,
+          },
+        ],
+      })),
     });
     await settle(fixture);
     const text = root.textContent;

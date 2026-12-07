@@ -5,6 +5,7 @@ import {
   missingAgreementRestDays,
   missingDecreeRestDays,
   noticeDeadline,
+  replacedHolidayDates,
   replacesHoliday,
   storeUsualDaysOff,
   storedUsualDaysOff,
@@ -37,6 +38,17 @@ describe('replacement days', () => {
       ['christmas', '2027-12-25', 'usual-day-off', '2027-12-27'],
     ]);
     expect(rows.every((r) => r.replacedBy === null)).toBe(true);
+  });
+
+  it('lists the holidays another day replaces: on a Sunday, or named by a replacement entry', () => {
+    // 15 August 2027 is a Sunday; 1 May 2027 is a Saturday, replaced here by a synthetic entry.
+    expect([...replacedHolidayDates([2027], [])]).toEqual(['2027-08-15']);
+    const added = entry({
+      startsOn: '2027-05-03',
+      endsOn: '2027-05-03',
+      origin: 'Replaces 2027-05-01 (synthetic)',
+    });
+    expect([...replacedHolidayDates([2027], [added])].sort()).toEqual(['2027-05-01', '2027-08-15']);
   });
 
   it('counts only Sunday when the company works on Saturdays', () => {

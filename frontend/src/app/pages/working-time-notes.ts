@@ -120,7 +120,9 @@ export class WorkingTimeNotes {
           ? this.api
               .get<{
                 entries: CalendarEntry[];
-              }>(`/calendar?from=${shiftDays(week, -REPLACEMENT_REACH)}&to=${shiftDays(sunday, REPLACEMENT_REACH)}`)
+              }>(
+                `/calendar?from=${shiftDays(week, -REPLACEMENT_REACH)}&to=${shiftDays(sunday, REPLACEMENT_REACH)}`,
+              )
               .catch(() => ({ entries: [] as CalendarEntry[] }))
           : Promise.resolve({ entries: [] as CalendarEntry[] }),
         // The company's arrangements word the notes; supervisors get the company's choices only,
