@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-3c2097a0-811d-4c95-8c64-3909a8b322a4",
+  "kind": "threshold",
+  "title": "CLP Annex VI Notes 8 and 9: formaldehyde release",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "versionId": "",
+      "quote": "De indeling van een mengsel als kankerverwekkend is van toepassing, tenzij kan worden aangetoond dat de theoretische maximumconcentratie van formaldehyde die kan vrijkomen uit het mengsel zoals het in de handel wordt gebracht, ongeacht de bron, lager is dan 0,1 %."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-20a09a9fee64c7c5c3456f6c",
+      "versionId": "",
+      "quote": "De indeling van een mengsel als mutageen is van toepassing, tenzij kan worden aangetoond dat de theoretische maximumconcentratie van formaldehyde die kan vrijkomen uit het mengsel zoals het in de handel wordt gebracht, ongeacht de bron, lager is dan 1 %."
+    }
+  ],
+  "actor": {
+    "text": "Classifier",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "For entries carrying the respective notes, carcinogenic or mutagenic mixture classification applies unless the specified theoretical maximum formaldehyde release concentration from the marketed mixture, irrespective of source, is shown to be below the relevant threshold.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Note 8: strictly below 0.1%; Note 9: strictly below 1%. Not workplace air limits.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Draft reading of archived CLP consolidated Dutch text of 1 July 2026; package rq-22841224c3fe06574c0d00e9255691e9. Verify authentic publication, amendments, referenced annexes, table columns and applicable notes.",
+    "Annex VI wording is not Article 62 despite inherited index labels. No automatic classification of mixtures, workplace exposure threshold, or executable rule. Verify precise substance identity, applicable entry notes, product-specific safety data sheets and role. Empty arrays do not establish absence of conditions or exceptions."
+  ],
+  "review": null
+}
