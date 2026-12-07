@@ -1,4 +1,5 @@
 # Offline document export. No Cloudflare, AI service, credentials or repository writes.
+# Authored propositions are validated by required CI; they do not change the export.
 name: Structured legal documents
 
 on:
@@ -7,6 +8,8 @@ on:
     paths:
       - 'legal-sources/**'
       - 'scripts/legal-sources.ts'
+      - 'docs/legal-sources.md'
+      - 'docs/regulations-details.md'
       - 'scripts/legal-index.py'
       - 'scripts/legal-json.py'
       - 'scripts/legal-knowledge.py'
@@ -15,7 +18,6 @@ on:
       - 'scripts/test-legal-research-markdown.py'
       - 'scripts/test-legal-review.py'
       - 'docs/legal-knowledge/proposition.schema.json'
-      - 'docs/legal-knowledge/propositions/**'
       - 'scripts/test-legal-knowledge.py'
       - 'docs/legal-knowledge/candidate.schema.json'
       - 'scripts/test-legal-json.py'
@@ -27,6 +29,8 @@ on:
     paths:
       - 'legal-sources/**'
       - 'scripts/legal-sources.ts'
+      - 'docs/legal-sources.md'
+      - 'docs/regulations-details.md'
       - 'scripts/legal-index.py'
       - 'scripts/legal-json.py'
       - 'scripts/legal-knowledge.py'
@@ -35,7 +39,6 @@ on:
       - 'scripts/test-legal-research-markdown.py'
       - 'scripts/test-legal-review.py'
       - 'docs/legal-knowledge/proposition.schema.json'
-      - 'docs/legal-knowledge/propositions/**'
       - 'scripts/test-legal-knowledge.py'
       - 'docs/legal-knowledge/candidate.schema.json'
       - 'docs/legal-knowledge/generated/**'
