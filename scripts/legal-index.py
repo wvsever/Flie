@@ -176,7 +176,8 @@ def passages(source, blocks):
         rows.append({"id": "p-" + sha(key.encode())[:24], "source": source["id"],
                      "sourceSha256": source["sha256"], "authority": source["authority"],
                      "status": source["status"], "article": article, "paragraph": paragraph,
-                     "kind": kind, "versionId": version, "versionStart": first.start,
+                     "kind": kind, "heading": first.text[:160] if first.heading else "",
+                     "versionId": version, "versionStart": first.start,
                      "versionEnd": first.end, "firstBlock": start + 1, "lastBlock": end,
                      "locator": locator, "page": first.page, "line": first.line})
 
@@ -270,7 +271,7 @@ def source_md(source, rows, notes, state, topics):
         out.extend("- " + md(note) for note in notes)
         out.append("")
     if rows:
-        out.extend(["| Passage | Article context | Paragraph context | Kind | Original locator |",
+        out.extend(["| Passage | Article context | Paragraph context | Heading / kind | Original locator |",
                     "|---|---|---|---|---|"])
         for row in rows:
             anchor, locator = row["id"], md(row["locator"])
@@ -281,7 +282,7 @@ def source_md(source, rows, notes, state, topics):
             version = ("; version " + md(row["versionId"]) + " (" + md(row["versionStart"] or "?") +
                        " to " + md(row["versionEnd"] or "?") + ")") if row["versionId"] else ""
             out.append(f'| <a id="{anchor}"></a>{anchor} | {md(row["article"])}{version} | '
-                       f'{md(row["paragraph"])} | {row["kind"]} | {locator} |')
+                       f'{md(row["paragraph"])} | {md(row["heading"]) or row["kind"]} | {locator} |')
     else:
         out.append("No machine-readable passages. Inspect the archived source or obtain the missing copy.")
     return "\n".join(out) + "\n"
@@ -383,12 +384,32 @@ def search(root, query, source_id, limit):
             segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
             text = " ".join(block.text for block in segment)
             if all(term in (row["article"] + " " + row["paragraph"] + " " + text).casefold() for term in terms):
-                print(jsonline({**row, "excerpt": text[:800]}))
+                positions = [text.casefold().find(term) for term in terms]
+                first_hit = min((p for p in positions if p >= 0), default=0)
+                offset = max(0, first_hit - 100)
+                print(jsonline({**row,
+                    "indexPath": f"docs/legal-knowledge/generated/sources/{source['id']}.md#{row['id']}",
+                    "excerpt": text[offset:offset + 800]}))
                 count += 1
                 if count >= limit:
                     return
     if not count:
         print("No matching extracted ranges; inspect original or broaden query.", file=sys.stderr)
+
+
+def show_passage(root, source_id, passage_id):
+    for source in manifest(root):
+        if source["id"] != source_id:
+            continue
+        blocks, _, _ = load_source(root, source)
+        for row in passages(source, blocks):
+            if row["id"] == passage_id:
+                print(jsonline(row))
+                for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
+                    print(f"{block.where}: {block.text}")
+                return 0
+        raise ValueError("passage not found for this source version; regenerate the index")
+    raise ValueError("unknown source ID")
 
 
 def main():
@@ -397,9 +418,14 @@ def main():
     modes.add_argument("--build", action="store_true")
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--search")
+    modes.add_argument("--passage")
     parser.add_argument("--source")
     parser.add_argument("--limit", type=int, default=30)
     args = parser.parse_args()
+    if args.passage is not None:
+        if not args.source:
+            parser.error("--passage requires --source")
+        return show_passage(ROOT, args.source, args.passage)
     if args.search is not None:
         if args.limit < 1:
             parser.error("--limit must be positive")
