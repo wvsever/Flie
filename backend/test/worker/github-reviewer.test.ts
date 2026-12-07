@@ -70,9 +70,7 @@ describe('GitHub Actions demo reviewer', () => {
     expect(
       await json(await call('/api/v1/session', { cookie, origin: HOST, env: CONFIG })),
     ).toMatchObject({ user: null, demo: { reviewer: true, personaVersion: 0 } });
-    expect((await call('/api/v1/members', { cookie, origin: HOST, env: CONFIG })).status).toBe(
-      401,
-    );
+    expect((await call('/api/v1/members', { cookie, origin: HOST, env: CONFIG })).status).toBe(401);
     expect((await exchange(token)).status).toBe(401);
   });
 
@@ -101,9 +99,7 @@ describe('GitHub Actions demo reviewer', () => {
   it('is absent outside the configured authenticated demo', async () => {
     const token = await signed();
     expect((await exchange(token, { ...CONFIG, DEMO_MODE: undefined })).status).toBe(404);
-    expect((await exchange(token, { ...CONFIG, DEMO_CI_REPOSITORY: undefined })).status).toBe(
-      404,
-    );
+    expect((await exchange(token, { ...CONFIG, DEMO_CI_REPOSITORY: undefined })).status).toBe(404);
   });
 
   it('refuses a cross-site request', async () => {

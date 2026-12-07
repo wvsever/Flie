@@ -165,11 +165,12 @@ const schemaOutput = wrangler([
   '--command',
   "SELECT type, name, tbl_name, sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 ELSE 2 END, name",
 ]);
-const schema = (
-  JSON.parse(schemaOutput) as {
-    results: { type: string; name: string; tbl_name: string; sql: string }[];
-  }[]
-)[0]?.results ?? [];
+const schema =
+  (
+    JSON.parse(schemaOutput) as {
+      results: { type: string; name: string; tbl_name: string; sql: string }[];
+    }[]
+  )[0]?.results ?? [];
 const database = new DatabaseSync(':memory:');
 const ordered: string[] = [];
 try {

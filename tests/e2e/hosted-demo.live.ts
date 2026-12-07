@@ -68,14 +68,15 @@ test('hosted demo authentication, personas and read-only role boundaries', async
     await page
       .getByRole('button', { name: `Continue as ${persona.displayName}`, exact: true })
       .click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', { timeout: 20_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', {
+      timeout: 20_000,
+    });
     expect(await (await context.request.get('/api/v1/session')).json()).toMatchObject({
       user: { id: persona.id, role },
     });
     if (role === 'employee')
       expect((await context.request.get('/api/v1/members')).status()).toBe(403);
-    if (role === 'admin')
-      expect((await context.request.get('/api/v1/members')).status()).toBe(200);
+    if (role === 'admin') expect((await context.request.get('/api/v1/members')).status()).toBe(200);
     await page.screenshot({ path: testInfo.outputPath(`${role}.png`), fullPage: true });
   }
   const replay = await context.request.post('/api/v1/demo/ci-sign-in', {

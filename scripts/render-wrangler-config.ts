@@ -112,11 +112,11 @@ const ciRepository =
   target === 'demo' && demoSignIn === 'reviewer' && process.env['DEMO_CI_ACCESS'] !== 'off'
     ? (process.env['DEMO_CI_REPOSITORY'] ?? '').trim()
     : '';
-const ciRepositoryId = ciRepository === '' ? '' : (process.env['DEMO_CI_REPOSITORY_ID'] ?? '').trim();
+const ciRepositoryId =
+  ciRepository === '' ? '' : (process.env['DEMO_CI_REPOSITORY_ID'] ?? '').trim();
 if (
   ciRepository !== '' &&
-  (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ciRepository) ||
-    !/^[0-9]+$/.test(ciRepositoryId))
+  (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ciRepository) || !/^[0-9]+$/.test(ciRepositoryId))
 ) {
   console.error('Demo CI access needs a valid repository name and numeric repository ID.');
   process.exit(2);

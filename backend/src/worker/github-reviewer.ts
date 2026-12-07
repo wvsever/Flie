@@ -31,13 +31,11 @@ export function githubReviewerId(
   const event = claims['event_name'];
   const refresh = workflow === `${repository}/.github/workflows/demo-refresh.yml@refs/heads/main`;
   const manual = workflow === `${repository}/.github/workflows/deploy.yml@refs/heads/main`;
-  if (
-    !(
-      (refresh &&
-        (event === 'workflow_run' || event === 'schedule' || event === 'workflow_dispatch')) ||
-      (manual && event === 'workflow_dispatch')
-    )
-  )
+  if (!(
+    (refresh &&
+      (event === 'workflow_run' || event === 'schedule' || event === 'workflow_dispatch')) ||
+    (manual && event === 'workflow_dispatch')
+  ))
     return null;
   return typeof claims.jti === 'string' && claims.jti.length > 0 && claims.jti.length <= 200
     ? claims.jti
