@@ -105,6 +105,17 @@ For the second command the candidate folders must have names `legal-knowledge-sh
 
 A proposition is PROPOSED until an independent reviewer explicitly records a research decision, checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
 
+## Measuring research progress
+
+The authored proposition directory is the source of truth for the number of committed proposition records. Its manually maintained README is a navigation aid and may lag behind concurrent research. GitHub's Contents API directory listing is limited to 1,000 entries; use Git tree traversal (and check the truncation flag), or count tracked files from a checked-out revision:
+
+```bash
+git ls-files 'docs/legal-knowledge/propositions/*.json' | wc -l
+python3 scripts/legal-review.py check --output dist/legal-research-status
+```
+
+The first command counts tracked JSON records, not verified legal interpretations. The second validates the evidence and produces `dist/legal-research-status/propositions.json`, with proposition counts by review status. Record the Git revision alongside any reported count. Do not equate proposition count with completed research packages: a package may produce zero or many propositions and requires a separate coverage report. Neither a passing evidence check nor a completed package is authorization to execute a legal rule.
+
 ## Research assignment Markdown
 
 Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
