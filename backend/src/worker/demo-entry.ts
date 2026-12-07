@@ -5,11 +5,13 @@
  * can run the authenticated shared demo.
  */
 import demoCompanySql from '../../../database/seed/demo-company.sql';
-import { markDemoEntry, registerDemoCompany } from './demo';
+import { markDemoEntry, registerDemoCiSignIn, registerDemoCompany } from './demo';
 import { snapshotStatements } from './demo-snapshot';
+import { exchangeGithubReviewer } from './github-reviewer';
 import worker from './index';
 
 markDemoEntry();
+registerDemoCiSignIn(exchangeGithubReviewer);
 registerDemoCompany((nowMs) => snapshotStatements(demoCompanySql, nowMs));
 
 export default worker;

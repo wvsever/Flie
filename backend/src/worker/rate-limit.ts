@@ -32,6 +32,7 @@ const AUTH_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'invitations.preview',
   'dev.signIn',
   'dev.reviewer',
+  'demo.ciSignIn',
   'customerInvitations.preview',
   'dev.customerSignIn',
   // Opening a read-only project link (BC18): a guessed token costs a request like a sign-in.

@@ -186,6 +186,30 @@ jobs:
             test-results/e2e/
           retention-days: 7
 
+  demo-guide:
+    name: Demo guide and export rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w frontend
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:demo
+      - name: Generate and rehearse the hosted demo export
+        run: |
+          node scripts/demo-data.ts --reset
+          node scripts/demo-export.ts --output demo-company.sql --photos demo-photos.json
+          node scripts/demo-export.ts --output demo-company-no-photos.sql
+
   legal_index:
     name: Legal knowledge index
     runs-on: ubuntu-24.04
@@ -218,7 +242,7 @@ jobs:
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [static, backend, frontend, operations, browser, legal_index]
+    needs: [static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -231,11 +255,12 @@ jobs:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
           OPERATIONS_RESULT: ${{ needs.operations.result }}
           BROWSER_RESULT: ${{ needs.browser.result }}
+          DEMO_RESULT: ${{ needs.demo-guide.result }}
           LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
         run: |
           set -euo pipefail
           failed=0
-          for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER LEGAL_INDEX; do
+          for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
             printf '%s: %s\n' "$job" "$result"
