@@ -37,3 +37,26 @@ Topic links are based on literal source-ID mentions only, not inferred relations
 Architecture: [ADR 0054](../adr/0054-legal-knowledge-navigation.md).
 
 Regenerate and commit the derived indexes whenever archived sources, source metadata or relevant regulatory-register links change. The read-only GitHub workflow runs synthetic tests and checks deterministic regeneration; stale indexes must be updated, not hand-edited. The checked-in navigation artifacts contain locators and limited headings, not a second complete copy of the archived corpus. Poppler upgrades may change line ordering; review the resulting locator diff and regenerate deliberately. Original bytes and hashes remain unchanged.
+
+## Structured document export
+
+The [JSON schema](document.schema.json) defines the first offline document contract. The exporter reuses the existing extraction and passage IDs; it does not replace the navigation index or reviewed register. It exports every registered source, including explicit placeholders for missing and manual-review sources.
+
+```bash
+python3 scripts/test-legal-json.py
+python3 scripts/legal-json.py
+python3 scripts/legal-json.py --shards 6 --shard 0
+```
+
+The default output is `dist/legal-json/shard-0-of-1/`, with one JSON file per source and a manifest of source hashes, output hashes, passage counts and extraction status. Each document includes source metadata, topic links, ordered passages with complete **extracted** text and block locators, and best-effort HTML/DOCX tables. Native Codex JSON retains its publisher structure, including future versions and date conditions. For PDF, text and layout-line locators are retained; table geometry, diagrams, OCR and annex completeness are not guaranteed. Missing and failed sources stay explicit. Extracted text is not a byte-identical transcription. Originals remain the evidence.
+
+A repeated local run checks source hashes and reuses matching output only when its checksum, source/index metadata and converter/tool fingerprint match. Use `--force` to rebuild. Shards partition by a stable hash of source ID; each writes its own directory. CI uses six independent shards on relevant legal changes or manual dispatch; download all six artifacts from the [Structured legal documents workflow](../../.github/workflows/legal-json.yml). Artifacts expire after seven days; regenerate locally at any time. Hosted runs start clean, so incremental reuse currently applies to persistent local output only. No Cloudflare storage, external AI or publication is required. Generated full text is deliberately not committed, avoiding a second permanent copy of the archive.
+
+Example local retrieval with jq:
+
+```bash
+jq '.passages[] | select(.article == "Art. 30bis") | {id, locator, text}' \
+  dist/legal-json/shard-0-of-1/documents/social-security-act-1969.json
+```
+
+The runtime validator checks exact equality with the committed index rows, contiguous block coverage, source integrity, IDs and text/block consistency. The JSON Schema is the published interchange contract; no separate JSON Schema library is required by this initial implementation. Future work: OCR with page-level provenance, reliable PDF table extraction, broader formats when present, cross-version article identifiers, reviewed semantic rules and a production search API. No generated document is a legal conclusion.
