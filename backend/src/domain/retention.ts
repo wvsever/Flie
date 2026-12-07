@@ -198,6 +198,8 @@ export const AUDIT_RECORD_TYPES = [
   'low-emission-day-pass',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
+  // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.
+  'site-diary',
   'calendar-entry',
   // Snags (BC19): their events go with the snag under work-order retention.
   'snag',

@@ -1,7 +1,18 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
 test.describe.configure({ mode: 'serial' });
+
+/** Friday to Sunday in the company's zone: Robin has no plan, so the button shows from Friday. */
+async function isHandInDay(page: Page): Promise<boolean> {
+  const weekday = await page.evaluate(() =>
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', weekday: 'short' }).format(
+      new Date(),
+    ),
+  );
+  return ['Fri', 'Sat', 'Sun'].includes(weekday);
+}
 
 test('a worker hands in the week, an administrator approves and exports it, then reopens it', async ({
   page,
@@ -18,8 +29,30 @@ test('a worker hands in the week, an administrator approves and exports it, then
   await expect(card.getByRole('status').first()).toContainText('Working since');
   await card.getByRole('button', { name: 'Stop work' }).click();
   await expect(card.getByRole('status').first()).toContainText('You are not working.');
-  await card.getByRole('button', { name: 'Hand in this week' }).click();
-  await expect(card).toContainText('Week handed in for review.');
+  // Today offers "Hand in this week" only from the last planned day, Friday without a plan
+  // (decision of 6 December 2026). Earlier in the week the test hands in through the request the
+  // button sends, so it passes on any day.
+  const handIn = card.getByRole('button', { name: 'Hand in this week' });
+  if (await isHandInDay(worker)) {
+    await handIn.click();
+    await expect(card).toContainText('Week handed in for review.');
+  } else {
+    await expect(handIn).toHaveCount(0);
+    const status = await worker.evaluate(async () => {
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
+        new Date(),
+      );
+      const day = new Date(`${today}T12:00:00Z`);
+      day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+      const response = await fetch('/api/v1/me/timesheets/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ week: day.toISOString().slice(0, 10) }),
+      });
+      return response.status;
+    });
+    expect(status).toBeLessThan(300);
+  }
   await worker.close();
 
   await signInAs(page, /Alex Admin/);

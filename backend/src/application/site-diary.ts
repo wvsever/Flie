@@ -1,0 +1,281 @@
+/**
+ * The site diary (BC7 first slice, ADR 0051).
+ *
+ * Who: an administrator reads and writes every site's diary; a supervisor the diary of a site
+ * they supervise on the diary's day. Workers are forbidden; anyone else, and any other site,
+ * gets not-found, so other ids reveal nothing. Derived from the session's role and assignments,
+ * never from the request body.
+ *
+ * What: the server returns the stored entry (weather and note) and the day's time sessions at
+ * the site with each worker's name and employer. The browser adds work orders, photos and snags
+ * from their own routes and words what was not recorded. Nothing here blocks other work.
+ */
+import { startOfLocalDay, type LocalDate } from '../domain/dates';
+import { hasPermission } from '../domain/roles';
+import {
+  isDiaryDay,
+  isEmptyDiary,
+  isWritableDay,
+  readDiaryContent,
+  sameDiaryContent,
+  sessionsAtSite,
+  type DiaryWeather,
+  type WorkerSession,
+} from '../domain/site-diary';
+import {
+  effectiveEvents,
+  sessions as toSessions,
+  type Adjustment,
+  type TimeEvent,
+} from '../domain/time';
+import { addDays } from '../domain/timesheets';
+import type { Actor } from './identity-ports';
+import { fail, ok, type Result } from './result';
+import type { DiaryEntry, SiteDiaryStore } from './site-diary-ports';
+import { today } from './sites';
+import type { TimeDeps } from './time';
+
+export interface SiteDiaryDeps extends TimeDeps {
+  readonly siteDiary: SiteDiaryStore;
+}
+
+/** The entry as the API returns it. */
+export interface DiaryEntryJson {
+  readonly weather: DiaryWeather | null;
+  readonly note: string;
+  readonly version: number;
+  readonly updatedByName: string;
+  readonly updatedAt: string;
+}
+
+/** One time session at the site on the day, for the browser to add up. */
+export interface DiarySession {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly employerName: string | null;
+  readonly startedAt: string;
+  readonly endedAt: string | null;
+  readonly workedMs: number;
+  readonly breakMs: number;
+}
+
+export interface DiaryDay {
+  readonly worksiteId: string;
+  readonly siteLabel: string;
+  readonly date: LocalDate;
+  readonly entry: DiaryEntryJson | null;
+  readonly sessions: readonly DiarySession[];
+  /** Whether the caller may still write this day's entry: the site is active and the day recent. */
+  readonly canWrite: boolean;
+}
+
+export interface DiaryWriteOutcome {
+  readonly entry: DiaryEntryJson;
+  /** True when the stored entry already said this; nothing changed. */
+  readonly replayed: boolean;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (body: unknown): Body =>
+  typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Body) : {};
+
+const entryJson = (entry: DiaryEntry): DiaryEntryJson => ({
+  weather: entry.weather,
+  note: entry.note,
+  version: entry.version,
+  updatedByName: entry.updatedByName,
+  updatedAt: entry.updatedAt,
+});
+
+interface Scope {
+  readonly actor: Actor;
+  readonly today: LocalDate;
+  readonly siteLabel: string;
+  readonly siteActive: boolean;
+}
+
+/**
+ * Whether the actor may read and write a site's diary for a day: an administrator for every
+ * site, a supervisor for a site they supervise on that day. The day is checked first, so a
+ * refused day says nothing about the site.
+ */
+async function diaryScope(
+  deps: SiteDiaryDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  date: unknown,
+): Promise<Result<Scope & { readonly date: LocalDate }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const admin = hasPermission(actor.role, 'sites:manage');
+  if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
+    return fail({ kind: 'forbidden' });
+  const now = await today(deps);
+  if (!isDiaryDay(date, now))
+    return fail({ kind: 'invalid', field: 'date', reason: 'not-after-today' });
+  const site = UUID.test(worksiteId) ? await deps.store.getWorksite(worksiteId) : null;
+  if (site === null) return fail({ kind: 'not-found' });
+  if (!admin) {
+    const supervised = await deps.store.worksiteIdsForUser(actor.userId, date, 'supervisor');
+    if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
+  }
+  return ok({
+    actor,
+    today: now,
+    date,
+    siteLabel: site.label,
+    siteActive: site.state === 'active',
+  });
+}
+
+function group<T extends { readonly workerId: string }>(items: readonly T[]): Map<string, T[]> {
+  const byWorker = new Map<string, T[]>();
+  for (const item of items) {
+    const list = byWorker.get(item.workerId);
+    if (list === undefined) byWorker.set(item.workerId, [item]);
+    else list.push(item);
+  }
+  return byWorker;
+}
+
+/**
+ * The day's sessions at the site from every worker's effective timeline, as the weekly review
+ * counts them: a session belongs to the local day it started, at the site of its start or the
+ * site linked to it later. Three D1 calls, however large the crew.
+ */
+async function daySessions(
+  deps: SiteDiaryDeps,
+  worksiteId: string,
+  date: LocalDate,
+): Promise<WorkerSession[]> {
+  const timeZone = await deps.companyTimeZone();
+  const from = startOfLocalDay(date, timeZone);
+  const to = startOfLocalDay(addDays(date, 1), timeZone);
+  // A day of margin either side, so a session crossing midnight is complete.
+  const readFrom = new Date(Date.parse(from) - 86_400_000).toISOString();
+  const readTo = new Date(Date.parse(to) + 86_400_000).toISOString();
+  const [allEvents, allAdjustments] = await Promise.all([
+    deps.time.eventsBetweenForAll(readFrom, readTo),
+    deps.time.adjustmentsBetweenForAll(readFrom, readTo),
+  ]);
+  const events = group<TimeEvent>(allEvents);
+  const adjustments = group<Adjustment>(allAdjustments);
+  const effective = new Map(
+    [...new Set([...events.keys(), ...adjustments.keys()])].map((workerId) => [
+      workerId,
+      effectiveEvents(events.get(workerId) ?? [], adjustments.get(workerId) ?? []),
+    ]),
+  );
+  const startIds = [...effective.values()]
+    .flat()
+    .filter((event) => event.type === 'start' && event.worksiteId === null)
+    .map((event) => event.id);
+  const links = new Map(
+    (startIds.length === 0 ? [] : await deps.time.siteLinksFor(startIds)).map((link) => [
+      link.eventId,
+      link.worksiteId,
+    ]),
+  );
+  const now = new Date(deps.clock.now()).toISOString();
+  const all: WorkerSession[] = [...effective.entries()].flatMap(([workerId, list]) =>
+    toSessions(list, now).map((session) => ({
+      ...session,
+      workerId,
+      worksiteId: session.worksiteId ?? links.get(session.startEventId) ?? null,
+    })),
+  );
+  return sessionsAtSite(all, worksiteId, from, to);
+}
+
+/** A site's diary for a day: the stored entry and the day's time sessions at the site. */
+export async function readDiaryDay(
+  deps: SiteDiaryDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  date: unknown,
+): Promise<Result<DiaryDay>> {
+  const scope = await diaryScope(deps, actor, worksiteId, date);
+  if (!scope.ok) return scope;
+  const day = scope.value.date;
+  const [entry, sessions] = await Promise.all([
+    deps.siteDiary.get(worksiteId, day),
+    daySessions(deps, worksiteId, day),
+  ]);
+  const people = new Map(
+    (await deps.siteDiary.people([...new Set(sessions.map((s) => s.workerId))], day)).map((p) => [
+      p.workerId,
+      p,
+    ]),
+  );
+  return ok({
+    worksiteId,
+    siteLabel: scope.value.siteLabel,
+    date: day,
+    entry: entry === null ? null : entryJson(entry),
+    sessions: sessions.map((session) => ({
+      workerId: session.workerId,
+      workerName: people.get(session.workerId)?.workerName ?? '',
+      employerName: people.get(session.workerId)?.employerName ?? null,
+      startedAt: session.startedAt,
+      endedAt: session.endedAt,
+      workedMs: session.workedMs,
+      breakMs: session.breakMs,
+    })),
+    canWrite: scope.value.siteActive && isWritableDay(day, scope.value.today),
+  });
+}
+
+/**
+ * Writes a site's diary entry for a day: the weather and the note. `version` is the version the
+ * writer saw, 0 when there was no entry. Sending what is stored again changes nothing and
+ * answers as a replay, so a retried request is safe; any other change against an older version
+ * is `stale-version`.
+ */
+export async function writeDiaryEntry(
+  deps: SiteDiaryDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  input: unknown,
+): Promise<Result<DiaryWriteOutcome>> {
+  const body = asBody(input);
+  const scope = await diaryScope(deps, actor, worksiteId, body['date']);
+  if (!scope.ok) return scope;
+  const { date } = scope.value;
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
+    return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
+  const content = readDiaryContent(body);
+  if (!content.ok) return fail({ kind: 'invalid', ...content.refusal });
+
+  const existing = await deps.siteDiary.get(worksiteId, date);
+  if (existing !== null && sameDiaryContent(existing, content.content))
+    return ok({ entry: entryJson(existing), replayed: true });
+  if (!isWritableDay(date, scope.value.today))
+    return fail({ kind: 'invalid', field: 'date', reason: 'diary-window' });
+  if (!scope.value.siteActive) return fail({ kind: 'conflict', reason: 'site-archived' });
+  if ((existing?.version ?? 0) !== version)
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  if (existing === null && isEmptyDiary(content.content))
+    return fail({ kind: 'invalid', field: 'note', reason: 'empty' });
+
+  const write = {
+    worksiteId,
+    date,
+    ...content.content,
+    actorUserId: scope.value.actor.userId,
+    at: new Date(deps.clock.now()).toISOString(),
+  };
+  const result =
+    existing === null
+      ? (await deps.siteDiary.create(write, deps.random.uuid())) === 'created'
+      : (await deps.siteDiary.update(write, version)) === 'updated';
+  const stored = await deps.siteDiary.get(worksiteId, date);
+  if (stored === null) return fail({ kind: 'not-found' });
+  if (!result) {
+    // Written at the same moment by another request: a replay if it says the same.
+    return sameDiaryContent(stored, content.content)
+      ? ok({ entry: entryJson(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'stale-version' });
+  }
+  return ok({ entry: entryJson(stored), replayed: false });
+}

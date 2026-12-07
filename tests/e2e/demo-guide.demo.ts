@@ -152,6 +152,33 @@ test('Tom Wouters finds the handover snags at Rijwoning Brugge, one to accept', 
   await expect(snags.locator('.snag-handover tbody tr')).toHaveCount(3);
 });
 
+test('Tom Wouters reads the site diary of the last working day at Appartementen Mechelen', async ({
+  page,
+}) => {
+  await signInAs(page, 'Tom Wouters');
+  await page.goto('/sites');
+  await page.getByRole('link', { name: /Appartementen Mechelen/ }).click();
+  await page.getByRole('link', { name: 'Werfdagboek' }).click();
+  await expect(page.getByRole('heading', { name: 'Werfdagboek', level: 1 })).toBeVisible();
+  const dayField = page.locator('#diary-date');
+  const before = page.getByRole('button', { name: /Dag ervoor/ });
+  const note = page.getByLabel('Notitie voor de dag');
+  // Step back to the last working day, at most a long weekend away.
+  for (let step = 0; step < 5; step += 1) {
+    const shown = await dayField.inputValue();
+    await before.click();
+    await expect(dayField).not.toHaveValue(shown);
+    await expect(before).toBeEnabled();
+    if ((await note.inputValue()) !== '') break;
+  }
+  await expect(note).toHaveValue(/Bekisting van de oostgevel/);
+  await expect(page.getByLabel('Weer', { exact: true })).toHaveValue('rain');
+  await expect(page.getByRole('region', { name: 'Ploeg en uren' })).toContainText('gewerkte uren');
+  await expect(page.getByRole('region', { name: 'Werk' })).toContainText(
+    'Hoeveelheden en leveringen: niet geregistreerd in Flie.',
+  );
+});
+
 test('Tom Wouters reads the validity of the papers on file at Rijwoning Brugge', async ({
   page,
 }) => {
@@ -410,6 +437,17 @@ test('Kevin Vermeulen reads the working-time arrangements and the notes they wor
   await expect(notes).toContainText('Het zaterdagakkoord van de werknemer vanaf');
 });
 
+test('Kevin Vermeulen reads the joint committee of the manual workers (BC29)', async ({ page }) => {
+  await signInAs(page, 'Kevin Vermeulen');
+  await page.goto('/settings');
+  await page.getByRole('link', { name: 'Paritair comité' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paritair comité');
+  const today = page.getByRole('region', { name: 'Vandaag van toepassing' });
+  await expect(today.locator('li[data-group="manual"]')).toContainText('paritair comité 124');
+  await expect(today.locator('li[data-group="other"]')).toContainText('niet ingevuld');
+  await expect(page.getByText('Flie noemt geen comité voor ander personeel.')).toBeVisible();
+});
+
 test('Kevin Vermeulen reads the yearly hours of royal decree no. 213 (BC22)', async ({ page }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/timesheets');
@@ -596,8 +634,20 @@ test('Kevin Vermeulen sees withholding checks as unknown, stale and checked; Tom
   ).toBeVisible();
   await expect(page.getByText('Uw bedrijf bewaart controles 10 jaar')).toBeVisible();
 
+  // Before a payment (ADR 0053): advice from the recorded checks, worked out in the browser.
+  await page.getByRole('link', { name: /^Vóór een betaling: / }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Vóór een betaling' })).toBeVisible();
+  const payment = page.getByRole('form', { name: 'De betaling' });
+  await payment.getByLabel('Bedrijf dat je betaalt').selectOption('0203040596');
+  await expect(page.locator('[data-advice]')).toHaveText([
+    /ouder dan de periode van 1 dagen/,
+    /De laatste controle meldde een inhoudingsplicht\. Flie berekent geen bedrag/,
+  ]);
+
   const tom = await browser.newPage();
   await signInAs(tom, 'Tom Wouters');
+  await tom.goto('/withholding-checks/before-payment');
+  await expect(tom.getByRole('heading', { name: 'Vóór een betaling' })).toHaveCount(0);
   await tom.goto('/withholding-checks');
   await expect(tom.getByRole('heading', { name: 'Controles inhoudingsplicht' })).toHaveCount(0);
   await tom.close();

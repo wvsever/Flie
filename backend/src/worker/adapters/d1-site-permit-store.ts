@@ -1,4 +1,10 @@
-import type { SitePermitSettings, SitePermitStore } from '../../application/site-permits';
+import type { MailFailure } from '../../application/mail-ports';
+import type {
+  PermitReminderRecord,
+  PermitReminderState,
+  SitePermitSettings,
+  SitePermitStore,
+} from '../../application/site-permits';
 import type { SitePermit, SitePermitKind } from '../../domain/site-permits';
 
 interface Row {
@@ -16,6 +22,38 @@ interface Row {
   must_start_by: string | null;
   version: number;
 }
+
+interface ReminderRow {
+  id: string;
+  permit_id: string;
+  worksite_id: string;
+  kind: SitePermitKind;
+  valid_until: string;
+  send_key: string;
+  state: PermitReminderState;
+  failure: MailFailure | null;
+  provider: string | null;
+  provider_message_id: string | null;
+  attempts: number;
+  created_at: string;
+  updated_at: string;
+}
+
+const toReminder = (r: ReminderRow): PermitReminderRecord => ({
+  id: r.id,
+  permitId: r.permit_id,
+  worksiteId: r.worksite_id,
+  kind: r.kind,
+  validUntil: r.valid_until,
+  sendKey: r.send_key,
+  state: r.state,
+  failure: r.failure,
+  provider: r.provider,
+  providerMessageId: r.provider_message_id,
+  attempts: r.attempts,
+  createdAt: r.created_at,
+  updatedAt: r.updated_at,
+});
 
 const toPermit = (r: Row): SitePermit => ({
   id: r.id,
@@ -182,48 +220,146 @@ export class D1SitePermitStore implements SitePermitStore {
         .prepare('DELETE FROM site_permits WHERE id = ? AND version = ?')
         .bind(permit.id, expectedVersion),
       this.audit(actorId, 'site-permit.removed', permit, now),
+      // Its e-mailed reminders (ADR 0052) go with it.
+      this.db
+        .prepare(
+          'DELETE FROM site_permit_reminders WHERE permit_id = ?1 AND NOT EXISTS (SELECT 1 FROM site_permits WHERE id = ?1)',
+        )
+        .bind(permit.id),
     ]);
     return (removed?.meta.changes ?? 0) === 1;
   }
 
   async settings(): Promise<SitePermitSettings | null> {
     const row = await this.db
-      .prepare('SELECT reminder_days, version FROM site_permit_settings WHERE id = 1')
-      .first<{ reminder_days: number; version: number }>();
-    return row === null ? null : { reminderDays: row.reminder_days, version: row.version };
+      .prepare(
+        'SELECT reminder_days, email_reminders, version FROM site_permit_settings WHERE id = 1',
+      )
+      .first<{ reminder_days: number; email_reminders: number; version: number }>();
+    return row === null
+      ? null
+      : {
+          reminderDays: row.reminder_days,
+          emailReminders: row.email_reminders === 1,
+          version: row.version,
+        };
   }
 
   async saveSettings(
     actorId: string,
-    reminderDays: number,
+    settings: Omit<SitePermitSettings, 'version'>,
     expectedVersion: number,
     now: string,
   ): Promise<boolean> {
+    const email = settings.emailReminders ? 1 : 0;
     const write =
       expectedVersion === 0
         ? this.db
             .prepare(
-              `INSERT INTO site_permit_settings (id, reminder_days, version, updated_at)
-               VALUES (1, ?, 1, ?) ON CONFLICT DO NOTHING`,
+              `INSERT INTO site_permit_settings (id, reminder_days, email_reminders, version, updated_at)
+               VALUES (1, ?, ?, 1, ?) ON CONFLICT DO NOTHING`,
             )
-            .bind(reminderDays, now)
+            .bind(settings.reminderDays, email, now)
         : this.db
             .prepare(
-              `UPDATE site_permit_settings SET reminder_days = ?, version = version + 1, updated_at = ?
+              `UPDATE site_permit_settings
+               SET reminder_days = ?, email_reminders = ?, version = version + 1, updated_at = ?
                WHERE id = 1 AND version = ?`,
             )
-            .bind(reminderDays, now, expectedVersion);
+            .bind(settings.reminderDays, email, now, expectedVersion);
     const [result] = await this.db.batch([
       write,
       this.db
         .prepare(
           `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
            SELECT ?, ?, 'site-permit-settings.update', 'site-permit-settings', '1', ?,
-             json_object('reminderDays', ?)
+             json_object('reminderDays', ?, 'emailReminders', json(?))
            WHERE changes() = 1`,
         )
-        .bind(this.newId(), actorId, now, reminderDays),
+        .bind(this.newId(), actorId, now, settings.reminderDays, email === 1 ? 'true' : 'false'),
     ]);
     return (result?.meta.changes ?? 0) === 1;
+  }
+
+  async reminders(limit: number): Promise<PermitReminderRecord[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT r.* FROM site_permit_reminders r
+         WHERE EXISTS (SELECT 1 FROM site_permits p WHERE p.id = r.permit_id)
+         ORDER BY r.updated_at DESC, r.id LIMIT ?`,
+      )
+      .bind(limit)
+      .all<ReminderRow>();
+    return rows.results.map(toReminder);
+  }
+
+  async reminderFor(permitId: string, validUntil: string): Promise<PermitReminderRecord | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM site_permit_reminders WHERE permit_id = ? AND valid_until = ?')
+      .bind(permitId, validUntil)
+      .first<ReminderRow>();
+    return row === null ? null : toReminder(row);
+  }
+
+  async claimReminder(record: PermitReminderRecord): Promise<boolean> {
+    const result = await this.db
+      .prepare(
+        `INSERT INTO site_permit_reminders (id, permit_id, worksite_id, kind, valid_until, send_key,
+           state, attempts, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, 'pending', 1, ?, ?)
+         ON CONFLICT (permit_id, valid_until) DO NOTHING`,
+      )
+      .bind(
+        record.id,
+        record.permitId,
+        record.worksiteId,
+        record.kind,
+        record.validUntil,
+        record.sendKey,
+        record.createdAt,
+        record.updatedAt,
+      )
+      .run();
+    return result.meta.changes === 1;
+  }
+
+  async retryReminder(
+    before: PermitReminderRecord,
+    sendKey: string,
+    now: string,
+  ): Promise<boolean> {
+    const result = await this.db
+      .prepare(
+        `UPDATE site_permit_reminders
+         SET send_key = ?, state = 'pending', failure = NULL, attempts = attempts + 1, updated_at = ?
+         WHERE id = ? AND state = ? AND send_key = ? AND updated_at = ?`,
+      )
+      .bind(sendKey, now, before.id, before.state, before.sendKey, before.updatedAt)
+      .run();
+    return result.meta.changes === 1;
+  }
+
+  async finishReminder(
+    id: string,
+    outcome:
+      | { readonly ok: true; readonly provider: string; readonly messageId: string }
+      | { readonly ok: false; readonly provider: string; readonly reason: MailFailure },
+    now: string,
+  ): Promise<void> {
+    await this.db
+      .prepare(
+        `UPDATE site_permit_reminders
+         SET state = ?, failure = ?, provider = ?, provider_message_id = ?, updated_at = ?
+         WHERE id = ?`,
+      )
+      .bind(
+        outcome.ok ? 'sent' : 'failed',
+        outcome.ok ? null : outcome.reason,
+        outcome.provider,
+        outcome.ok ? outcome.messageId.slice(0, 200) : null,
+        now,
+        id,
+      )
+      .run();
   }
 }

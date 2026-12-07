@@ -5,6 +5,7 @@
  * site with no permit recorded says nothing. Pure functions, no I/O.
  */
 import { isLocalDate, type LocalDate } from './dates';
+import { addDays } from './timesheets';
 
 export const SITE_PERMIT_KINDS = [
   'container',
@@ -186,4 +187,42 @@ export function changeAction(
   after: SitePermitFields,
 ): 'site-permit.extended' | 'site-permit.changed' {
   return after.validUntil > before.validUntil ? 'site-permit.extended' : 'site-permit.changed';
+}
+
+/** Two permits are of the same kind when the kind, and for another kind its name, match. */
+export function sameKind(a: SitePermitFields, b: SitePermitFields): boolean {
+  return kindKey(a) === kindKey(b);
+}
+
+const kindKey = (permit: SitePermitFields): string =>
+  permit.kind === 'other'
+    ? `other:${(permit.label ?? '').trim().toLocaleLowerCase()}`
+    : permit.kind;
+
+/**
+ * The permits the office is reminded of on `today` (ADR 0036, ADR 0052): those whose last day is
+ * today or within `reminderDays`, leaving out those a later permit of the same kind on the same
+ * site already continues; soonest first. The same rule as the Overview's reminder in the browser,
+ * kept here because the nightly e-mail runs without one.
+ */
+export function remindersDue(
+  permits: readonly SitePermit[],
+  today: LocalDate,
+  reminderDays: number,
+): SitePermit[] {
+  const horizon = addDays(today, reminderDays);
+  return permits
+    .filter((permit) => permit.validUntil >= today && permit.validUntil <= horizon)
+    .filter((permit) => {
+      const next = addDays(permit.validUntil, 1);
+      return !permits.some(
+        (other) =>
+          other.id !== permit.id &&
+          other.worksiteId === permit.worksiteId &&
+          sameKind(other, permit) &&
+          other.validFrom <= next &&
+          other.validUntil >= next,
+      );
+    })
+    .sort((a, b) => a.validUntil.localeCompare(b.validUntil) || a.id.localeCompare(b.id));
 }

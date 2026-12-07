@@ -2166,6 +2166,71 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/diary:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSiteDiary
+      summary: A site's diary for one day (BC7 first slice, ADR 0051).
+      description: >-
+        The stored entry (weather and note) and the day's time sessions at the site, each with the worker's name and
+        employer that day; a session belongs to the local day it started, at the site of its start or the site linked to
+        it later. The browser adds work orders, photos and snags from their own routes and labels what was not recorded.
+        Administrators read every site; a supervisor a site they supervise on that day, and 404 for any other site or
+        day. Workers get 403. 422 for a day after today. Advice only: nothing here blocks other work.
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The day's diary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SiteDiaryDay' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: writeSiteDiary
+      summary: Write the weather and note of a site's day, for today or the six days before. Needs a connection.
+      description: >-
+        Same access as reading. `version` is the version the writer saw, 0 when there was no entry. Sending what is
+        stored again changes nothing and answers 200 as a replay; another change against an older version is 409
+        stale-version. 409 site-archived; 422 for a day after today or more than six days ago (diary-window), an unknown
+        weather, a note longer than 1 000 characters, or a first entry with neither weather nor note. The audit event
+        holds the weather and the note's length, never its text.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [date, version, note]
+              properties:
+                date: { type: string, format: date }
+                version: { type: integer, minimum: 0 }
+                weather: { $ref: '#/components/schemas/DiaryWeather' }
+                note: { type: string, maxLength: 1000 }
+      responses:
+        '200':
+          description: Written, or a replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [entry, replayed]
+                properties:
+                  entry: { $ref: '#/components/schemas/SiteDiaryEntry' }
+                  replayed: { type: boolean }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/snags:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -4617,6 +4682,63 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /joint-committees:
+    get:
+      operationId: listJointCommittees
+      summary: The joint committee per staff group, from a date (administrators, BC29).
+      description: >-
+        Company settings: the joint committee the company's social secretariat uses for manual
+        workers and for other staff, each from a date. No worker or engagement is named. The
+        browser words its advice from them; nothing reads them to refuse a request.
+      responses:
+        '200':
+          description: The values, by staff group and start date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [committees]
+                properties:
+                  committees:
+                    type: array
+                    items: { $ref: '#/components/schemas/JointCommittee' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addJointCommittee
+      summary: Record the joint committee of a staff group from a date (administrators, BC29).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for
+        other content is 409 mutation-reused. A staff group has one value per start date (409
+        date-taken). An empty or null committee records that none is stated from that date; "PC
+        124" is read as 124.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, staffGroup, startsOn]
+              properties:
+                id: { type: string, format: uuid }
+                staffGroup: { type: string, enum: [manual, other] }
+                committee: { type: [string, 'null'], maxLength: 12 }
+                startsOn: { type: string, format: date }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Recorded. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /joint-committees/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeJointCommittee
+      summary: Remove a dated joint committee value (administrators, BC29).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /me/schedule:
     get:
       operationId: mySchedule
@@ -5893,26 +6015,38 @@ paths:
   /site-permit-settings:
     get:
       operationId: getSitePermitSettings
-      summary: How many days before a permit's last day the Overview reminds the office (administrators).
+      summary: The permit reminder settings and whether e-mail can leave at all (administrators).
+      description: >-
+        How many days before a permit's last day the Overview reminds the office, and whether the nightly run also
+        e-mails the company's own mailbox (BC16, ADR 0052). `mail` says whether the installation configured a mail
+        provider; a demo answers `demo` and never sends.
       responses:
         '200':
-          description: The setting; version 0 and 14 days until first saved.
+          description: The settings; version 0, 14 days and no e-mail until first saved.
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/SitePermitSettings' }
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/SitePermitSettings' }
+                  - type: object
+                    required: [mail]
+                    properties:
+                      mail: { type: string, enum: [configured, not-configured, demo] }
         '403': { $ref: '#/components/responses/Problem' }
     put:
       operationId: updateSitePermitSettings
-      summary: Change the reminder period against its version (administrators). Audited.
+      summary: Change the reminder period or e-mail reminders against the version (administrators). Audited.
+      description: A field left out keeps its value; at least one of them is required.
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [reminderDays, version]
+              required: [version]
               properties:
                 reminderDays: { type: integer, minimum: 1, maximum: 90 }
+                emailReminders: { type: boolean }
                 version: { type: integer }
       responses:
         '200':
@@ -5923,6 +6057,27 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /site-permit-reminders:
+    get:
+      operationId: listSitePermitReminders
+      summary: The permit reminders the nightly run e-mailed, newest first (administrators; BC16, ADR 0052).
+      description: >-
+        At most 100, for permits that still exist. Each names the permit, its site, kind and the last day it reminded
+        of, and the provider's answer. No address and no permit text. Supervisors and workers get 403.
+      responses:
+        '200':
+          description: The reminders.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reminders]
+                properties:
+                  reminders:
+                    type: array
+                    items: { $ref: '#/components/schemas/SitePermitReminder' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
   /ready-check:
     get:
       operationId: getReadyCheckInputs
@@ -7715,6 +7870,20 @@ components:
         startsOn: { type: string, format: date }
         endsOn: { type: string, format: date }
         origin: { type: string, description: Where the dates come from. }
+    JointCommittee:
+      type: object
+      required: [id, staffGroup, committee, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        staffGroup:
+          type: string
+          enum: [manual, other]
+          description: Workers who mainly do manual work, or other staff.
+        committee:
+          type: [string, 'null']
+          pattern: '^[1-9][0-9]{0,2}([.][0-9]{2})?$'
+          description: The number as the social secretariat writes it; null when none is stated from this date.
+        startsOn: { type: string, format: date }
     WorkingTimeArrangementKind:
       type: string
       enum: [normal-week, nine-hour-day, overtime-agreement, saturday-agreement]
@@ -8734,6 +8903,46 @@ components:
             sizeBytes: { type: integer }
             createdAt: { type: string, format: date-time }
         replayed: { type: boolean }
+    DiaryWeather:
+      description: The day's weather, picked from a fixed list; null while nobody recorded it.
+      type: [string, 'null']
+      enum: [dry, rain, wind, frost, snow, heat, null]
+    SiteDiaryEntry:
+      type: object
+      required: [weather, note, version, updatedByName, updatedAt]
+      properties:
+        weather: { $ref: '#/components/schemas/DiaryWeather' }
+        note: { type: string, maxLength: 1000 }
+        version: { type: integer, minimum: 1 }
+        updatedByName: { type: string, description: The member who last changed it. }
+        updatedAt: { type: string, format: date-time, description: When Flie received the change. }
+    SiteDiaryDay:
+      type: object
+      required: [worksiteId, siteLabel, date, entry, sessions, canWrite]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        siteLabel: { type: string }
+        date: { type: string, format: date }
+        entry:
+          oneOf:
+            - { $ref: '#/components/schemas/SiteDiaryEntry' }
+            - { type: 'null' }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [workerId, workerName, employerName, startedAt, endedAt, workedMs, breakMs]
+            properties:
+              workerId: { type: string, format: uuid }
+              workerName: { type: string }
+              employerName: { type: [string, 'null'] }
+              startedAt: { type: string, format: date-time }
+              endedAt: { type: [string, 'null'], format: date-time }
+              workedMs: { type: integer, minimum: 0 }
+              breakMs: { type: integer, minimum: 0 }
+        canWrite:
+          type: boolean
+          description: Whether the caller may still write this day's entry (active site, today or the six days before).
     SentCrewMessage:
       type: object
       required:
@@ -9043,10 +9252,46 @@ components:
         replayed: { type: boolean }
     SitePermitSettings:
       type: object
-      required: [reminderDays, version]
+      required: [reminderDays, emailReminders, version]
       properties:
         reminderDays: { type: integer, minimum: 1, maximum: 90 }
+        emailReminders:
+          { type: boolean, description: The nightly run e-mails the company mailbox (ADR 0052). }
         version: { type: integer, description: 0 until first saved. }
+    SitePermitReminder:
+      type: object
+      required:
+        [
+          id,
+          permitId,
+          worksiteId,
+          kind,
+          validUntil,
+          sendKey,
+          state,
+          failure,
+          provider,
+          providerMessageId,
+          attempts,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        permitId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        kind: { $ref: '#/components/schemas/SitePermitKind' }
+        validUntil: { type: string, format: date, description: The last day it reminded of. }
+        sendKey: { type: string, description: The idempotency key given to the provider. }
+        state: { type: string, enum: [pending, sent, failed] }
+        failure:
+          type: [string, 'null']
+          enum: [unauthorized, rejected, rate-limited, unavailable, null]
+        provider: { type: [string, 'null'] }
+        providerMessageId: { type: [string, 'null'] }
+        attempts: { type: integer, minimum: 1 }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
     WithholdingCheckOutcome:
       type: string
       enum: [obligation, no-obligation, unavailable]

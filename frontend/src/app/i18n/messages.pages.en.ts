@@ -424,6 +424,65 @@ export const pagesEn = {
   'arrangements.periodRunning': '{from} to {until}',
   'arrangements.source':
     'Labour Act of 16 March 1971, arts. 19, 20 and 25bis, and royal decree no. 213, art. 7, as read by the project; not checked by a specialist.',
+  'committees.back': 'Settings',
+  'committees.title': 'Joint committee',
+  'committees.linkHint': 'the committee your social secretariat uses, per staff group',
+  'committees.intro':
+    'The joint committee your social secretariat uses for manual workers and for other staff, each from a date. Flie decides no committee, reads no RSZ data and blocks nothing; nothing here names a worker.',
+  'committees.todayTitle': 'In force today',
+  'committees.todayNone':
+    '{group}: not recorded. Your social secretariat knows the committee it uses.',
+  'committees.todayCleared':
+    '{group}: none stated since {from}. Your social secretariat knows the committee it uses.',
+  'committees.todayValue': '{group}: joint committee {committee}, since {from}',
+  'committees.notConstruction':
+    "Flie's construction notes are written for joint committee 124 (construction) and may not apply to these workers.",
+  'committees.group.manual': 'Manual workers',
+  'committees.group.other': 'Other staff',
+  'committees.listTitle': 'Recorded values',
+  'committees.none': 'Nothing recorded yet.',
+  'committees.committeeShown': 'joint committee {committee}',
+  'committees.notStated': 'none stated',
+  'committees.since': 'From {from}',
+  'committees.remove': 'Remove',
+  'committees.removeOne': 'Remove {name}, {from}',
+  'committees.addTitle': 'Record a value',
+  'committees.group': 'Staff group',
+  'committees.committee': 'Joint committee (optional)',
+  'committees.committeeHint':
+    'The number your social secretariat uses, such as 124. Leave it empty to record that none is stated from this date.',
+  'committees.from': 'From',
+  'committees.add': 'Record',
+  'committees.added': '{name} recorded.',
+  'committees.removed': '{name} removed.',
+  'committees.dateTaken':
+    'This staff group already has a value from that date. Remove it first to change it.',
+  'committees.numberFormat':
+    'Type the number as your social secretariat writes it, such as 124 or 149.01, or leave it empty.',
+  'committees.helpTitle': 'Which committee?',
+  'committees.helpIntro':
+    'Flie decides no committee. Your social secretariat knows the committee it uses for your company. These are the scope articles and border rules as the project read them.',
+  'committees.help.constructionTitle': 'Construction',
+  'committees.help.scope':
+    'Royal decree of 4 March 1975, art. 1: the construction committee covers the workers who mainly do manual work, and their employers, in the listed trades, among them ground works, masonry, roofing, joinery, painting, tiling, heating, sanitary work, scaffolding and demolition. Its collective agreements are registered under number 124 (for example 156421/CO/124); the decree itself does not show the number.',
+  'committees.help.office':
+    'White-collar staff are not covered by the construction committee (same article).',
+  'committees.help.electricians':
+    "Electricians (royal decree of 13 March 1985, art. 1, 1): the electricians' sub-committee excludes companies under the construction committee. Electrical installation in buildings is not in the construction list; laying underground lines such as electrical cables is.",
+  'committees.help.metal':
+    "Metal joinery (royal decree of 5 July 1978, art. 1, § 1, 1): it stays with the metal committee, except for companies that place more than half of their yearly production with their own staff, where placing takes more than 35% of their workers' hours. The text does not name the committee those companies fall under.",
+  'committees.help.wood':
+    "Placing wooden items (royal decree of 18 May 1973, art. 1, 3°): workers who place wooden building items made in woodworking get the construction committee's working conditions.",
+  'committees.help.cleaning':
+    'Cleaning (royal decree of 9 February 1971, art. 1): the cleaning committee is not competent for construction work.',
+  'committees.help.otherTitle': 'Other staff',
+  'committees.help.other':
+    'Flie names no committee for other staff. The royal decree of 4 November 1974 describes an auxiliary committee for white-collar workers who fall under no committee of their own, and does not name construction. Your social secretariat confirms which committee applies.',
+  'committees.help.weatherTitle': 'Bad-weather wages',
+  'committees.help.weather':
+    'The royal decree of 16 December 1981, art. 1, covers manual workers of construction employers whose normal activity is on its list, among them ground works, foundations, roads and paving, masonry, concrete and sewers, demolition, asphalt, scaffolding, underground pipes, fences, pointing and roofing. Painting, tiling, joinery and sanitary or heating work are not listed. Flie does not compare this list with your activity.',
+  'committees.source':
+    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, as read by the project; not checked by a specialist.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',
@@ -2515,6 +2574,35 @@ export const pagesEn = {
     'Worked out from the end dates typed on Vehicles for the week on screen. Advice only: the plan still publishes and no trip is blocked.',
   'sitePermits.reminderDays': 'Days before the last day',
   'sitePermits.settingsSaved': 'Reminder saved.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Permit reminders by e-mail',
+  'permitReminders.back': 'Settings',
+  'permitReminders.intro':
+    'Each night Flie can e-mail the company’s own mailbox, the address your installation sends e-mail from, once for each site permit whose last day comes within the reminder period with no later permit of the same kind recorded. Advice only: it repeats what the office recorded.',
+  'permitReminders.settingTitle': 'E-mail the office',
+  'permitReminders.enable': 'E-mail the office before a permit ends',
+  'permitReminders.enableHint':
+    'Sent once per permit and last day, at most {days} days ahead, as set under Settings. Extending a permit gives one new reminder.',
+  'permitReminders.mail.configured':
+    'A mail provider is set up: reminders go to the address your installation sends from.',
+  'permitReminders.mail.notConfigured':
+    'No mail provider is set up for this installation, so nothing is sent. The Overview still lists permits ending soon. Whoever runs the installation can set one up (deployment guide, mail provider).',
+  'permitReminders.mail.demo': 'This is a demo: it never sends e-mail. The list below is invented.',
+  'permitReminders.saved': 'E-mail reminders saved.',
+  'permitReminders.logTitle': 'Reminders sent',
+  'permitReminders.none': 'No reminder has been e-mailed.',
+  'permitReminders.sent': 'E-mailed on {when}.',
+  'permitReminders.pending': 'Being sent.',
+  'permitReminders.failed':
+    'Not sent on {when}: {reason} Flie tries again the next night while the permit has not ended.',
+  'permitReminders.failure.unauthorized': 'the mail provider refused the key.',
+  'permitReminders.failure.rejected': 'the mail provider refused the message.',
+  'permitReminders.failure.rate-limited': 'the mail provider’s limit was reached.',
+  'permitReminders.failure.unavailable': 'the mail provider could not be reached.',
+  'permitReminders.advice':
+    'Flie does not know whether a permit is needed, nor whether one is still valid with the authority. Nothing here stops planning or work.',
+  'permitReminders.linkOn': 'e-mail is on',
+  'permitReminders.linkOff': 'e-mail is off',
   // The office's follow-up dates and the crew's view on Today (ADR 0036 amendment, 5 December 2026).
   'sitePermits.officeDates': 'Dates for your own follow-up (optional)',
   'sitePermits.officeDatesHint':
@@ -2887,6 +2975,42 @@ export const pagesEn = {
     'Your company asks for the service’s evidence on every check. You can still save without it.',
   'withholding.keptYears':
     'Your company keeps checks {years} years (Company choices): until 31 December of the year that many years after the check, then the nightly cleanup deletes them.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment': 'Before a payment: what your checks say on the day you pay',
+  'paymentAdvice.title': 'Before a payment',
+  'paymentAdvice.titleFor': 'Before a payment to {name}',
+  'paymentAdvice.hint':
+    'Choose the company you are about to pay, or paid, and the day of the payment. Flie shows what your recorded withholding checks say about that day. Nothing is saved here.',
+  'paymentAdvice.never':
+    'Advice only. Flie does not block or make a payment, never says a payment is cleared and computes no amount to withhold.',
+  'paymentAdvice.paymentTitle': 'The payment',
+  'paymentAdvice.company': 'Company you pay',
+  'paymentAdvice.chooseCompany': 'Choose a company',
+  'paymentAdvice.day': 'Day of payment',
+  'paymentAdvice.badDay': 'Choose the day of the payment.',
+  'paymentAdvice.adviceFor': 'Paying {name}',
+  'paymentAdvice.beforePaying': 'Before you pay',
+  'paymentAdvice.line.none':
+    'No withholding check is recorded for this company on or before this day, so Flie can’t tell whether you must withhold. Consult the official service and record what it shows.',
+  'paymentAdvice.line.stale':
+    'The latest check is older than your company’s stale period of {days} days on this day. Check again on the day you pay.',
+  'paymentAdvice.line.other-day':
+    'The latest check is from an earlier day. The law looks at the company’s debts on the day of each payment, so a check on the day you pay is the careful choice.',
+  'paymentAdvice.line.obligation':
+    'The latest check reported an obligation to withhold. Flie computes no amount: agree the withholding with your accountant.',
+  'paymentAdvice.line.unavailable':
+    'At the latest check the service gave no answer. That is not “no obligation”: check again.',
+  'paymentAdvice.line.same-day':
+    'A check on this day reported no obligation to withhold. This is what was recorded, not a clearance.',
+  'paymentAdvice.line.later':
+    'Checks recorded after this day: {count}. They do not show the debts on this day.',
+  'paymentAdvice.age.same': 'the day of payment',
+  'paymentAdvice.age.one': '1 day before the payment',
+  'paymentAdvice.age.many': '{count} days before the payment',
+  'paymentAdvice.record': 'Record a check for {name}',
+  'paymentAdvice.staleSetting':
+    'Your company treats a check as stale after {days} days. Change it on Withholding checks; it is your choice, not a legal period.',
+  'paymentAdvice.back': 'Back to withholding checks',
   'signIn.microsoftHint':
     "A work or school Microsoft account may need your organisation's approval. If it is refused, use Google or a code by email.",
   'invoiceExport.title': 'Invoices for a period',
@@ -2928,4 +3052,51 @@ export const pagesEn = {
   'invoiceExport.problem.no-hash-recorded': 'no SHA-256 was recorded when it was sent',
   'invoiceExport.offline': 'The export stopped: no connection. Try again when you are online.',
   'invoiceExport.failed': 'The export stopped before it was complete. Try again.',
+  // The site diary (BC7, ADR 0051).
+  'sites.diary': 'Site diary',
+  'diary.back': 'Back to the site',
+  'diary.title': 'Site diary',
+  'diary.dayNav': 'Choose the day',
+  'diary.previous': 'Day before',
+  'diary.next': 'Day after',
+  'diary.day': 'Day',
+  'diary.entryTitle': 'Weather and note',
+  'diary.weather': 'Weather',
+  'diary.notRecorded': 'Not recorded',
+  'diary.weather.dry': 'Dry',
+  'diary.weather.rain': 'Rain',
+  'diary.weather.wind': 'Strong wind',
+  'diary.weather.frost': 'Frost',
+  'diary.weather.snow': 'Snow',
+  'diary.weather.heat': 'Heat',
+  'diary.note': 'Note for the day',
+  'diary.noteHint':
+    'What happened on the site: work done, visits, problems. Do not write about anyone’s health.',
+  'diary.save': 'Save',
+  'diary.saved': 'Saved.',
+  'diary.noNote': 'No note written.',
+  'diary.readOnly': 'A note can be written for today and the six days before, on an active site.',
+  'diary.lastChanged': 'Last changed by {name}, {when}.',
+  'diary.crewTitle': 'Crew and hours',
+  'diary.noTime': 'No time recorded at this site on this day.',
+  'diary.total': 'People: {people} · hours worked: {hours}',
+  'diary.noEmployer': 'No employer recorded',
+  'diary.employerLine': 'people: {people}, hours: {hours}',
+  'diary.notCheckedOut': 'work not stopped',
+  'diary.assignedWithoutTime': 'Assigned to the site, no time recorded here: {names}.',
+  'diary.workTitle': 'Work',
+  'diary.workOrdersUnread': 'Work orders could not be read.',
+  'diary.noWorkOrders': 'No work order planned for this day.',
+  'diary.photosUnread': 'Photos could not be read.',
+  'diary.noPhotos': 'No photos taken on this day’s work orders.',
+  'diary.photos': 'Photos taken on this day’s work orders: {count}.',
+  'diary.snagsUnread': 'Snags could not be read.',
+  'diary.noSnags': 'No snag recorded on this day.',
+  'diary.snags': 'Snags recorded on this day: {count}.',
+  'diary.deliveries': 'Quantities and deliveries: not recorded in Flie.',
+  'diary.advice':
+    'Assembled from what Flie recorded. It is a working aid, not an official site journal, and missing items are shown as not recorded.',
+  'diary.error.stale':
+    'Someone changed this day’s note in the meantime. Open the day again to see it.',
+  'diary.error.window': 'A note can only be written for today and the six days before.',
 } as const;

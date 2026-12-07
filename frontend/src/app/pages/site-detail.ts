@@ -67,6 +67,11 @@ import { localToday } from '../shared/today';
         <header class="page-header">
           <h1>{{ site.label }}</h1>
           <p class="muted">{{ site.address || '—' }}</p>
+          <p>
+            <a class="btn" [routerLink]="['/sites', site.id, 'diary']">{{
+              i18n.t('sites.diary')
+            }}</a>
+          </p>
           @if (site.state === 'archived') {
             <p>
               <span class="badge" data-status="archived">{{ i18n.recordState('archived') }}</span>

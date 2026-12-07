@@ -1,0 +1,289 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  type OnInit,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, ApiError } from '../api/api';
+import { CompanyProfile } from '../company/company.service';
+import type { MessageKey } from '../i18n/messages';
+import { I18n } from '../i18n/i18n.service';
+import { localToday } from '../shared/today';
+import { formatCompanyNumber } from './chain';
+import { isDay, paymentAdvice, type AdviceKind } from './payment-advice-rules';
+import {
+  counterpartyLines,
+  readCompanyNumber,
+  type CheckOutcome,
+  type WithholdingListing,
+  WITHHOLDING_SERVICE,
+} from './withholding-check-rules';
+
+/**
+ * Advice before a payment to a counterparty (BC3, ADR 0053). The office chooses the company and
+ * the day it pays, or paid, and sees what its recorded withholding checks (ADR 0041) say about
+ * that day: no check, stale, an obligation reported, or no answer from the service. Worked out
+ * in the browser; nothing is stored, no payment is blocked or made, and no amount is computed.
+ */
+@Component({
+  selector: 'flie-payment-advice',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .advice {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    /* A line to act on before paying stands apart from the information lines. */
+    .advice-warning {
+      background: var(--warn-soft);
+    }
+
+    /* Company names are long: on a phone the company takes the whole row, the day the next. */
+    .company-field {
+      flex: 2 1 16rem;
+    }
+  `,
+  template: `
+    <div class="page">
+      <header class="page-header">
+        <h1>{{ i18n.t('paymentAdvice.title') }}</h1>
+        <p class="muted">{{ i18n.t('paymentAdvice.hint') }}</p>
+      </header>
+      <p class="notice" role="note">
+        {{ i18n.t('paymentAdvice.never') }}
+        <a [href]="service" target="_blank" rel="noopener noreferrer">{{
+          i18n.t('withholding.service')
+        }}</a>
+      </p>
+
+      @if (error(); as error) {
+        <p class="notice notice-error" role="alert">{{ error }}</p>
+      }
+
+      @if (listing() !== null) {
+        <form
+          class="card form"
+          aria-labelledby="payment-heading"
+          (submit)="$event.preventDefault()"
+        >
+          <h2 id="payment-heading">{{ i18n.t('paymentAdvice.paymentTitle') }}</h2>
+          <div class="form-row">
+            <div class="field company-field">
+              <label class="field-label" for="payment-company">{{
+                i18n.t('paymentAdvice.company')
+              }}</label>
+              <select id="payment-company" (change)="companyNumber.set($any($event.target).value)">
+                <option value="" [selected]="companyNumber() === ''">
+                  {{ i18n.t('paymentAdvice.chooseCompany') }}
+                </option>
+                @for (option of options(); track option.companyNumber) {
+                  <option
+                    [value]="option.companyNumber"
+                    [selected]="option.companyNumber === companyNumber()"
+                  >
+                    {{ option.label }}
+                  </option>
+                }
+              </select>
+            </div>
+            <div class="field grow">
+              <label class="field-label" for="payment-day">{{ i18n.t('paymentAdvice.day') }}</label>
+              <input
+                id="payment-day"
+                type="date"
+                required
+                [value]="paymentDay()"
+                (input)="paymentDay.set($any($event.target).value)"
+              />
+            </div>
+          </div>
+          @if (options().length === 0) {
+            <p class="muted small">{{ i18n.t('withholding.noCounterparties') }}</p>
+          }
+          @if (!dayValid()) {
+            <p class="small notice-error" role="status">{{ i18n.t('paymentAdvice.badDay') }}</p>
+          }
+        </form>
+      }
+
+      @if (advice(); as advice) {
+        <section class="card" aria-labelledby="advice-heading" data-payment-advice>
+          <h2 id="advice-heading">
+            {{ i18n.t('paymentAdvice.adviceFor', { name: chosenLabel() }) }}
+          </h2>
+          <ul class="advice" aria-live="polite">
+            @for (line of advice.lines; track line.kind) {
+              <li
+                class="small notice"
+                [class.advice-warning]="line.warning"
+                [attr.data-advice]="line.kind"
+              >
+                @if (line.warning) {
+                  <span class="badge" data-status="pending">{{
+                    i18n.t('paymentAdvice.beforePaying')
+                  }}</span>
+                }
+                {{ lineText(line.kind, advice.laterCount) }}
+              </li>
+            }
+          </ul>
+          @if (advice.latest; as latest) {
+            <p class="small" data-latest-check>
+              {{ i18n.t(outcomeKey(latest.outcome)) }} ·
+              {{
+                i18n.t('withholding.checkedWhen', {
+                  when: when(latest.checkedAt),
+                  age: age(advice.ageDays ?? 0),
+                  name: latest.checkedByName,
+                })
+              }}
+              @if (latest.evidenceReference !== null) {
+                · {{ i18n.t('withholding.evidenceShown', { evidence: latest.evidenceReference }) }}
+              }
+              @if (projectLabel(latest.projectId); as project) {
+                · {{ i18n.t('withholding.forProject', { project }) }}
+              }
+            </p>
+          }
+          <p class="small">
+            <a
+              routerLink="/withholding-checks"
+              [queryParams]="{ number: chosenNumber(), name: chosenName() }"
+              >{{ i18n.t('paymentAdvice.record', { name: chosenLabel() }) }}</a
+            >
+          </p>
+          <p class="small muted">
+            {{ i18n.t('paymentAdvice.staleSetting', { days: listing()?.staleAfterDays ?? 1 }) }}
+          </p>
+        </section>
+      }
+
+      <p class="small">
+        <a routerLink="/withholding-checks">{{ i18n.t('paymentAdvice.back') }}</a>
+      </p>
+    </div>
+  `,
+})
+export class PaymentAdvicePage implements OnInit {
+  protected readonly i18n = inject(I18n);
+  private readonly api = inject(Api);
+  private readonly company = inject(CompanyProfile);
+  protected readonly service = WITHHOLDING_SERVICE;
+  /** A company to advise on, from a link: bound from the query parameters, only to choose it. */
+  readonly number = input<string | undefined>(undefined);
+
+  protected readonly listing = signal<WithholdingListing | null>(null);
+  protected readonly error = signal<string | null>(null);
+  /** The chosen company's 10 digits; '' for none. */
+  protected readonly companyNumber = signal('');
+  /** The day of the payment, YYYY-MM-DD in the company's zone; today by default. */
+  protected readonly paymentDay = signal('');
+
+  /** Every counterparty the checks page lists, by name. */
+  protected readonly options = computed(() => {
+    const listing = this.listing();
+    if (listing === null) return [];
+    return counterpartyLines(listing, new Date())
+      .map((line) => ({
+        companyNumber: line.companyNumber,
+        name: line.name,
+        label:
+          line.name === null
+            ? formatCompanyNumber(line.companyNumber)
+            : `${line.name} (${formatCompanyNumber(line.companyNumber)})`,
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label));
+  });
+  protected readonly dayValid = computed(() => isDay(this.paymentDay()));
+  private readonly chosen = computed(
+    () => this.options().find((option) => option.companyNumber === this.companyNumber()) ?? null,
+  );
+  protected readonly advice = computed(() => {
+    const listing = this.listing();
+    const chosen = this.chosen();
+    if (listing === null || chosen === null || !this.dayValid()) return null;
+    return paymentAdvice(
+      listing.checks,
+      chosen.companyNumber,
+      this.paymentDay(),
+      listing.staleAfterDays,
+      this.company.timeZone(),
+    );
+  });
+
+  ngOnInit(): void {
+    this.paymentDay.set(localToday(this.company.timeZone()));
+    void this.load();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      const listing = await this.api.get<WithholdingListing>('/withholding-checks');
+      this.listing.set(listing);
+      const asked = readCompanyNumber(this.number() ?? '');
+      if (asked !== null && this.options().some((option) => option.companyNumber === asked))
+        this.companyNumber.set(asked);
+      this.error.set(null);
+    } catch (error: unknown) {
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  protected chosenNumber(): string {
+    return formatCompanyNumber(this.chosen()?.companyNumber ?? '');
+  }
+
+  protected chosenName(): string | null {
+    return this.chosen()?.name ?? null;
+  }
+
+  protected chosenLabel(): string {
+    const chosen = this.chosen();
+    return chosen === null ? '' : (chosen.name ?? formatCompanyNumber(chosen.companyNumber));
+  }
+
+  protected lineText(kind: AdviceKind, laterCount: number): string {
+    const key: MessageKey = `paymentAdvice.line.${kind}`;
+    return this.i18n.t(key, {
+      days: this.listing()?.staleAfterDays ?? 1,
+      count: laterCount,
+    });
+  }
+
+  protected outcomeKey(outcome: CheckOutcome): MessageKey {
+    return `withholding.outcome.${outcome}`;
+  }
+
+  protected projectLabel(projectId: string | null): string | null {
+    if (projectId === null) return null;
+    return this.listing()?.projects.find((project) => project.id === projectId)?.label ?? null;
+  }
+
+  protected when(at: string): string {
+    return new Intl.DateTimeFormat(this.i18n.locale(), {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: this.company.timeZone(),
+    }).format(new Date(at));
+  }
+
+  /** How long before the payment day the check was made, in calendar days. */
+  protected age(days: number): string {
+    if (days === 0) return this.i18n.t('paymentAdvice.age.same');
+    return days === 1
+      ? this.i18n.t('paymentAdvice.age.one')
+      : this.i18n.t('paymentAdvice.age.many', { count: days });
+  }
+}

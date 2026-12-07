@@ -63,6 +63,9 @@ import { D1VisitStore } from './adapters/d1-visit-store';
 import * as crewMessages from '../application/crew-messages';
 import type { CrewMessageDeps } from '../application/crew-messages';
 import { D1CrewMessageStore } from './adapters/d1-crew-message-store';
+import * as siteDiary from '../application/site-diary';
+import type { SiteDiaryDeps } from '../application/site-diary';
+import { D1SiteDiaryStore } from './adapters/d1-site-diary-store';
 import * as snags from '../application/snags';
 import type { SnagDeps } from '../application/snags';
 import { D1SnagStore } from './adapters/d1-snag-store';
@@ -141,6 +144,7 @@ import { D1AgencyInvoiceStore } from './adapters/d1-agency-invoice-store';
 import * as sitePermits from '../application/site-permits';
 import { readyCheckInputs } from '../application/ready-check';
 import { D1SitePermitStore } from './adapters/d1-site-permit-store';
+import { sendPermitReminders } from '../application/site-permit-reminders';
 import * as lendingNotes from '../application/lending-notes';
 import { D1LendingNoteStore } from './adapters/d1-lending-note-store';
 import * as vehiclePapers from '../application/vehicle-papers';
@@ -151,6 +155,8 @@ import * as withholdingChecks from '../application/withholding-checks';
 import { D1WithholdingCheckStore } from './adapters/d1-withholding-check-store';
 import * as workingTimeArrangements from '../application/working-time-arrangements';
 import { D1WorkingTimeArrangementStore } from './adapters/d1-working-time-arrangement-store';
+import * as jointCommittees from '../application/joint-committees';
+import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
   listSignatures,
@@ -239,6 +245,7 @@ interface Context {
     WorkOrderDeps &
     VisitDeps &
     CrewMessageDeps &
+    SiteDiaryDeps &
     SnagDeps &
     PhotoDeps &
     MaterialDeps &
@@ -851,6 +858,16 @@ const SITE_HANDLERS = {
   'me.crewMessage.confirm': siteMutation((c, b) =>
     crewMessages.confirmMessage(c.sites, c.actor, id(c), b),
   ),
+  // The site diary (BC7 first slice, ADR 0051).
+  'worksite.diary.get': siteRead(
+    (c) => siteDiary.readDiaryDay(c.sites, c.actor, id(c), c.url.searchParams.get('date')),
+    (value) => value,
+  ),
+  'worksite.diary.write': (c) =>
+    withJson(c, async (body) => {
+      const result = await siteDiary.writeDiaryEntry(c.sites, c.actor, id(c), body);
+      return respond(c, result, (value) => value);
+    }),
   'worksite.snags.list': siteRead(
     (c) => snags.listSiteSnags(c.sites, c.actor, id(c)),
     (value) => value,
@@ -1350,7 +1367,17 @@ const SITE_PERMIT_HANDLERS = {
     (value) => value,
   ),
   'sitePermitSettings.get': siteRead(
-    (c) => sitePermits.getSitePermitSettings(sitePermitDeps(c), c.actor),
+    (c) =>
+      sitePermits.getSitePermitSettings(
+        sitePermitDeps(c),
+        c.actor,
+        // A demo never sends, whatever its configuration says (ADR 0052).
+        demoRestricted(c.demo) ? 'demo' : c.sites.mail === null ? 'not-configured' : 'configured',
+      ),
+    (value) => value,
+  ),
+  'sitePermitReminders.list': siteRead(
+    (c) => sitePermits.listPermitReminders(sitePermitDeps(c), c.actor),
     (value) => value,
   ),
   'sitePermitSettings.update': siteMutation((c, b) =>
@@ -1504,6 +1531,28 @@ const WORKING_TIME_ARRANGEMENT_HANDLERS = {
     }),
   'workingTimeArrangement.remove': siteRead(
     (c) => workingTimeArrangements.removeArrangement(arrangementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** The joint committee per staff group, from a date (BC29, ADR 0050). */
+function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
+  return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
+}
+
+const JOINT_COMMITTEE_HANDLERS = {
+  'jointCommittees.list': siteRead(
+    (c) => jointCommittees.listJointCommittees(jointCommitteeDeps(c), c.actor),
+    (value) => value,
+  ),
+  'jointCommittees.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await jointCommittees.addJointCommittee(jointCommitteeDeps(c), c.actor, body);
+      // A replay answers 200 with the stored value, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'jointCommittee.remove': siteRead(
+    (c) => jointCommittees.removeJointCommittee(jointCommitteeDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -2427,6 +2476,7 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...WORKING_TIME_ARRANGEMENT_HANDLERS,
+  ...JOINT_COMMITTEE_HANDLERS,
   ...EXPENSE_RECEIPT_HANDLERS,
 };
 
@@ -2520,6 +2570,7 @@ function siteDeps(env: Env, deps: IdentityDeps): Context['sites'] {
     workOrders: new D1WorkOrderStore(env.DB),
     visits: new D1VisitStore(env.DB),
     crewMessages: new D1CrewMessageStore(env.DB),
+    siteDiary: new D1SiteDiaryStore(env.DB),
     snags: new D1SnagStore(env.DB),
     photos: new D1PhotoStore(env.DB),
     materials: new D1MaterialStore(env.DB),
@@ -2702,6 +2753,18 @@ export default {
     const customersDeactivated = await customers.deactivateCustomersWithoutAccess(
       customerDeps(env.DB, deps),
     );
+    // Permit expiry reminders by e-mail (BC16, ADR 0052), before retention, so a permit about to
+    // end is reminded of first. Counts only in the log.
+    const nightlySites = siteDeps(env, deps);
+    const permitReminders = await sendPermitReminders({
+      permits: new D1SitePermitStore(env.DB),
+      store: nightlySites.store,
+      clock: deps.clock,
+      random: webRandom,
+      mail: nightlySites.mail,
+      company: () => deps.store.getCompany(),
+    });
+    console.log(JSON.stringify({ level: 'info', message: 'permit reminders', ...permitReminders }));
     const kept = await retention.retentionMaintenance(siteDeps(env, deps), now);
     console.log(
       JSON.stringify({

@@ -6,7 +6,7 @@ The texts Flie still needs, in one list, as of 6 December 2026. Each line names 
 
 The owner checklist stays the record of each item; this page only gathers what to fetch. When a text is saved, Fable reviews the wording that depends on it ([D-d511adb2-9424-490a-a640-d6a153b274d6](decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)).
 
-Later on 6 December 2026 the [fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved) read 74 more saved texts. The lines they settle are ticked below with a dated note, and the texts that reading asks for are added (items 160 to 170).
+Later on 6 December 2026 the [fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved) read 74 more saved texts. The lines they settle are ticked below with a dated note, and the texts that reading asks for are added (items 160 to 170). The list was then checked against the open checklist items and the fifth reading's *Still unknown* list, and six more were added (items 171 to 176).
 
 ## From Justel, in a browser
 
@@ -21,6 +21,10 @@ Later on 6 December 2026 the [fifth reading](legal-analysis-2026-12-06.md#fifth-
 - [ ] A Brussels text with the works-signalling rules from 1 June 2027; it may not exist yet. BC16 (item 148).
 - [ ] The Programme Act of 22 December 1989, art. 160 (the part-time deviation document). ADR 0024's part-time hint ([Fable review](legal-sources.md#fable-review-6-december-2026)).
 - [ ] Art. 67ter of the Road Traffic Act of 16 March 1968 (a company names the driver of its vehicle on request). E3, ADR 0021 (item 167).
+- [ ] The royal decrees making National Labour Council agreements no. 68 (cameras) and no. 81 (online monitoring) generally binding; the saved agreements show none. Privacy, BE3 (item 171).
+- [ ] The Social Criminal Code articles with the sanctions for a missing Limosa declaration and a missing client report (Programme Act of 27 December 2006, arts. 141 and 155). ADR 0032, BC11 (item 172).
+- [ ] The royal decree that sets the unemployment wage ceiling, which caps "normal wage" after the first seven days under the royal decree of 3 May 1999, and its current amount (the RVA site gives it, *not law*). BC6, BC42 (item 173).
+- [ ] The legal basis of price revision in public works (*from memory*: royal decree of 14 January 2013, art. 38/7); the saved FPS Economy guide names none. BC10 (item 174).
 - Optional: a fresh copy of royal decree no. 213 of 26 September 1983 (the saved one stops at 10 January 2022). BC12, BC22 (item 81).
 
 ## Waiting for publication
@@ -53,6 +57,7 @@ Check the Belgian Gazette, Justel or the region's site now and then; until publi
 - [ ] Constructiv's list of recognised basic safety trainings, *not law*. ADR 0039 (item 89).
 - [ ] Fedris's and the insurers' electronic accident-declaration models, and FOD WASO's model with code tables under Codex art. II.1-6, § 1, 2°, c), *not law*. BC8 (items 108, 145). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* FOD WASO's model matters more than thought: a user who does not use it bears the responsibility for matching its content (Codex art. I.1-5, § 2).
 - [ ] Any instruction of the Flemish Social Inspection on art. 79/2 and its access-management manual, *not law*; they may not exist. BC4 (item 111).
+- [ ] A text saying which joint committee covers a construction company's white-collar staff, such as FOD WASO's page on the joint committees' scope, *not law*. The saved royal decree on joint committee 200 does not name construction. BC29 (items 107, 175).
 - [x] FOD WASO's list of regional offices of the labour-law inspection, for the address on the weekend notice, *not law*. BC22 (item 143). *Saved and read 6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* `fps-employment-labour-inspection-offices`; 8 regional directorates with addresses. The page does not say which service receives the notice.
 - [ ] The current Synergrid procedure G6/02 with form HAF 1001, *not law*. BC40 (item 117). *Corrected 6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* this line also named "Fluvius's special technical provisions"; they are ministerial provisions and now have their own line under [Waiting for publication](#waiting-for-publication).
 - [ ] The consolidated Brussels technical regulation for gas distribution (Brugel decision no. 80, as amended), Brugel's decision on Sibelga's 2024 proposal and Sibelga's gas connection rules (Sibelga refuses scripted downloads). BC40 (item 134).
@@ -65,6 +70,7 @@ Check the Belgian Gazette, Justel or the region's site now and then; until publi
 ## Optional
 
 - [ ] Regulation (EC) No 595/2009 in a consolidated version, from EUR-Lex. ADR 0035 (item 86).
+- [ ] Commission Implementing Regulation (EU) 2025/1706, for the date from which the new note 116 (Euro code on the certificate of conformity) applies, from EUR-Lex; the Act of 24 December 1970 on penalties for breaches of gas safety rules, from Justel; and a page of the vehicle registration service showing where the registration certificate gives the Euro standard, *not law*. ADR 0035, ADR 0049, BC40 (item 176).
 - [x] The annexes of the ministerial decree of 7 May 1999 on signalling (Gazette 21 May 1999, pp. 17823 to 17830), only for printed help. BC16 (item 148). *Saved and read 6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* `gazette-1999-05-21-works-signalling-annexes`; annexes 1 and 2 are images only.
 - [ ] ORES's current connection regulation, if the 2014 one was replaced, *not law*. BC40 (item 135). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* less needed now: the Walloon technical regulation of 12 July 2007, art. 98, holds the rule in law, and item 135 is ticked.
 - [ ] The authentic French texts of the Walloon decrees now saved only in Dutch translation, so that the French wording can be checked ([Fable review](legal-sources.md#fable-review-6-december-2026)). *6 December 2026 ([fifth reading](legal-analysis-2026-12-06.md#fifth-reading-texts-the-owner-saved)):* done for the planning code (CoDT, decree and regulatory parts), where the French showed that ADR 0036 had quoted the German-speaking Community's version. Still in Dutch only: the road decrees of 19 December 2007, 4 April 2019 and 17 July 2025 and the decree of 16 July 2015.

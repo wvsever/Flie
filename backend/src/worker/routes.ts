@@ -116,6 +116,10 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  // The joint committee per staff group, from a date (BC29, ADR 0050).
+  | 'jointCommittees.list'
+  | 'jointCommittees.add'
+  | 'jointCommittee.remove'
   | 'me.schedule'
   | 'photoPolicy.get'
   | 'photoPolicy.update'
@@ -179,6 +183,8 @@ export type RouteId =
   | 'visitFlag.resolve'
   | 'worksite.crewMessages.list'
   | 'worksite.crewMessages.create'
+  | 'worksite.diary.get'
+  | 'worksite.diary.write'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -229,6 +235,7 @@ export type RouteId =
   | 'sitePermit.remove'
   | 'sitePermitSettings.get'
   | 'sitePermitSettings.update'
+  | 'sitePermitReminders.list'
   | 'me.sitePermits'
   | 'lendingNotes.list'
   | 'lendingNotes.create'
@@ -374,6 +381,11 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worksites/:id/crew-messages',
     methods: { GET: 'worksite.crewMessages.list', POST: 'worksite.crewMessages.create' },
+  },
+  // The site diary (BC7 first slice, ADR 0051): one entry per site and day.
+  {
+    path: '/worksites/:id/diary',
+    methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
   {
     path: '/worksites/:id/snags',
@@ -526,6 +538,11 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  {
+    path: '/joint-committees',
+    methods: { GET: 'jointCommittees.list', POST: 'jointCommittees.add' },
+  },
+  { path: '/joint-committees/:id', methods: { DELETE: 'jointCommittee.remove' } },
   { path: '/me/schedule', methods: { GET: 'me.schedule' } },
   {
     path: '/me/absence-requests',
@@ -572,6 +589,8 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/site-permit-settings',
     methods: { GET: 'sitePermitSettings.get', PUT: 'sitePermitSettings.update' },
   },
+  // The permit reminders the nightly run e-mailed (BC16, ADR 0052), for administrators.
+  { path: '/site-permit-reminders', methods: { GET: 'sitePermitReminders.list' } },
   // Counterparty withholding checks (BC3, ADR 0041): append-only, so no PATCH or DELETE.
   {
     path: '/withholding-checks',

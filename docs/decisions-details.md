@@ -1519,6 +1519,51 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [owner checklist](owner-decisions.md), [construction plan](belgian-construction-plan.md#delivery-queue)
 
+## D-77a52e53-4be0-414a-bfd6-ca6cc01406c1
+
+**Advice before a payment to a counterparty, worked out in the browser from the recorded checks; nothing stored or blocked**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data. Its proposed amendment, payments recorded by hand, waits for the owner (item 177 on [decisions awaiting the owner](owner-decisions.md)).
+
+**Decision and reason** — An administrator chooses a counterparty and the day of a payment; the browser takes the latest withholding check on or before that day, in the company's time zone, and shows it with advice: no check, stale after the company's period counted in calendar days, from an earlier day (the law looks at the debts on the day of each payment), an obligation reported (no amount computed), or no answer from the service; a no-obligation check that day is stated as what was recorded, not a clearance. It reads only the existing listing and stores nothing, so it changes no personal-data handling, no server rule and no access.
+
+**Alternatives considered** — Recording payments by hand in this slice, which would store income data about sole traders and need retention, export and erasure rules that are the owner's to decide; a warning that blocks a payment or a *cleared* state, which [D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681) and ADR 0041 rule out; a legal freshness period, which no text sets.
+
+**Affected tickets** — BC3, BC34.
+
+**Owning detail** — [ADR 0053](adr/0053-advice-before-a-payment.md)
+
+## D-6692a7ea-d837-4084-8454-11fe8ab6c14e
+
+**BC29's company setting is accepted by the agent; the per-engagement worker category stays with the owner**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6) for [ADR 0050](adr/0050-joint-committee-per-staff-group.md); its amendment is proposed and waits for the owner ([owner checklist item 178](owner-decisions.md#4-older-designs-still-marked-proposed)).
+
+**Decision and reason** — [BC29](belgian-construction-plan.md#ticket-bc29) has two parts. The joint committee the social secretariat uses for manual workers and for other staff, each from a date, describes the company, names no person and blocks nothing, so the agent accepted and built it as the first slice: **Settings → Joint committee**, administrators only, with a helper that quotes the scope decrees and names no committee for other staff. Marking each engagement as manual or not records a new fact about a named worker, which point 3 of the rule and the precedent of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) keep for the owner; it is written as a proposed amendment and not built.
+
+**Conditions** — Advice only ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); Flie decides no committee and reads no RSZ data. The helper's wording is not yet reviewed by Fable ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6)).
+
+**Alternatives considered** — Leaving the whole ticket proposed, which would hold back a company setting that touches no personal data; building the per-engagement mark too, which the owner's rule does not let the agent accept alone.
+
+**Affected tickets** — BC29, and through it BC5, BC6, BC12, BC22 and ADR 0039's refresher.
+
+**Owning detail** — [ADR 0050](adr/0050-joint-committee-per-staff-group.md)
+
+## D-abd2c1ef-a27c-40f2-b2b0-543df39abbba
+
+**Permit expiry reminders by e-mail to the company's own mailbox**
+
+**Status** — Accepted by the agent on 6 December 2026 under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6); built locally with synthetic data and the mock mail provider.
+
+**Decision and reason** — When an administrator turns it on, the nightly run e-mails each site permit whose last day comes within the company's reminder period, with no later permit of the same kind recorded, once per permit and last day, to the sender address the installation already configured for its mail provider (ADR 0028). The office plans from its inbox, and the Overview only helps when someone opens Flie. Sending to the company's own mailbox adds no personal data and no processor: members have no address in Flie, the provider already receives that address, and the permit facts are company data. Each send is recorded before it leaves and the provider receives its key, so a repeated run sends nothing twice; a failure is retried on later nights. A demo never sends. Advice only: the e-mail says Flie does not know whether a permit is needed or still valid.
+
+**Alternatives considered** — E-mail to each administrator or a typed list of addresses, which would store members' addresses and send them to the provider, a change to personal-data handling left to the owner; one digest e-mail a night, which is harder to make idempotent per permit; a second cron, which the free tier allows but the existing nightly run makes unnecessary; working the selection out in the browser, which cannot run at night.
+
+**Affected tickets** — BC16.
+
+**Owning detail** — [ADR 0052](adr/0052-permit-reminders-by-email.md)
+
+
 ## D-ac12cbf8-9919-4d87-a227-52458de63124
 
 **BC23 first slice: prior notice and coordination facts per site, advice in the browser**

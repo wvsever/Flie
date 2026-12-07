@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   CREW_MESSAGES,
+  DIARY_NOTES,
   SNAG_LINK_LABEL,
   SNAGS,
   FIRST_NAMES,
@@ -1415,6 +1416,20 @@ async function workingTimeArrangements(): Promise<void> {
   });
 }
 
+/**
+ * The social secretariat uses the construction committee for manual workers from 1 January of
+ * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page shows the helper
+ * that names no committee for them.
+ */
+async function jointCommittee(): Promise<void> {
+  await api('admin', 'POST', '/joint-committees', {
+    id: randomUUID(),
+    staffGroup: 'manual',
+    committee: '124',
+    startsOn: `${today.slice(0, 4)}-01-01`,
+  });
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -2476,7 +2491,7 @@ async function safety(): Promise<{
  * crew of each site reads its permits on Today. Invented references only; nothing is requested
  * from any authority.
  */
-async function sitePermits(): Promise<number> {
+async function sitePermits(): Promise<{ recorded: number; container: string }> {
   const {
     authority,
     containerConditions,
@@ -2537,9 +2552,31 @@ async function sitePermits(): Promise<number> {
       mustStartBy: addDays(thisMonday, 96 * 7),
     },
   ];
-  for (const permit of permits)
-    await api('admin', 'POST', '/site-permits', { id: randomUUID(), authority, ...permit });
-  return permits.length;
+  const ids: string[] = [];
+  for (const permit of permits) {
+    const id = randomUUID();
+    ids.push(id);
+    await api('admin', 'POST', '/site-permits', { id, authority, ...permit });
+  }
+  return { recorded: permits.length, container: ids[0] ?? '' };
+}
+
+/**
+ * Permit reminders by e-mail (BC16, ADR 0052): the office turned them on, and the log shows the
+ * container permit at the Mechelen flats reminded once, fourteen days before it ends. The demo
+ * never sends e-mail, so the row is written as the mock provider would have answered; its page
+ * says the list is invented. No address is stored.
+ */
+async function permitReminders(container: string): Promise<number> {
+  await api('admin', 'PUT', '/site-permit-settings', { emailReminders: true, version: 0 });
+  const validUntil = addDays(thisMonday, 4);
+  const at = `${addDays(validUntil, -14)}T03:17:00.000Z`;
+  const sendKey = randomUUID();
+  await executeSql('permit-reminders', [
+    `INSERT INTO site_permit_reminders (id, permit_id, worksite_id, kind, valid_until, send_key, state, provider, provider_message_id, attempts, created_at, updated_at) VALUES ${row(randomUUID(), container, siteIds.mechelen, 'container', validUntil, sendKey, 'sent', 'mock', `mock-permit-reminder-${sendKey}`, 1, at, at)};`,
+  ]);
+  const log = await api<{ reminders: unknown[] }>('admin', 'GET', '/site-permit-reminders');
+  return log.reminders.length;
 }
 
 /**
@@ -2801,6 +2838,30 @@ async function crewMessages(): Promise<number> {
 }
 
 /**
+ * The site diary (BC7, ADR 0051): the Mechelen flats' supervisor writes the weather and a note
+ * for the two last working days before today, where the crew recorded time. The rest of each
+ * day's diary is assembled in the browser from what the generator already recorded. Returns the
+ * number of entries written.
+ */
+async function siteDiary(): Promise<number> {
+  const days: string[] = [];
+  for (let day = addDays(today, -1); days.length < 2; day = addDays(day, -1)) {
+    if (isWorkday(day)) days.push(day);
+  }
+  for (const [index, date] of days.entries()) {
+    const entry = DIARY_NOTES[language][index];
+    if (entry === undefined) throw new Error('Two demo diary notes expected.');
+    await api('sup1', 'PUT', `/worksites/${siteIds.mechelen}/diary`, {
+      date,
+      version: 0,
+      weather: entry.weather,
+      note: entry.note,
+    });
+  }
+  return days.length;
+}
+
+/**
  * Snags at the Bruges house's handover (BC19): one open for the roofer, one fixed and waiting
  * for acceptance, one accepted. Recorded by the administrator, who may act on every site, so the
  * list does not depend on who works there today. No photos: the public demo has no storage.
@@ -2947,6 +3008,8 @@ const DATE_COLUMNS = new Set([
   'declared_on',
   // Crew messages (BC20).
   'message_date',
+  // Site diary entries (BC7).
+  'diary_date',
   'valid_from',
   'valid_until',
   'checked_on',
@@ -3159,6 +3222,7 @@ async function main(): Promise<void> {
     const shifts = await plan();
     await catchUpRest();
     await workingTimeArrangements();
+    await jointCommittee();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
     const papers = await vehiclePapers();
@@ -3185,13 +3249,15 @@ async function main(): Promise<void> {
     ).country;
     const agency = await agencyInvoices();
     const safe = await safety();
-    const permits = await sitePermits();
+    const { recorded: permits, container } = await sitePermits();
+    const reminded = await permitReminders(container);
     const coordinated = await siteCoordination();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
     const snagged = await snags();
     const linkedSnags = await snagLink();
+    const diaryEntries = await siteDiary();
     await api('admin', 'POST', '/invitations', { displayName: invitedName, role: 'employee' });
     // A snapshot is replayed on later days, so it records nothing of today.
     const working = snapshotFile === undefined ? await today_() : 0;
@@ -3328,7 +3394,19 @@ async function main(): Promise<void> {
       ),
     );
 
+    // The joint committee: the construction committee for manual workers, none for other staff.
+    const committees = await api<{
+      committees: { staffGroup: string; committee: string | null }[];
+    }>('admin', 'GET', '/joint-committees');
+    const committeeRecorded =
+      committees.committees.some((c) => c.staffGroup === 'manual' && c.committee === '124') &&
+      !committees.committees.some((c) => c.staffGroup === 'other');
+
     const checks: [string, boolean][] = [
+      [
+        'joint committee: 124 for manual workers this year, nothing recorded for other staff',
+        committeeRecorded,
+      ],
       [
         'working-time arrangements: a Saturday worked under a recorded Saturday agreement',
         saturdayWorked && bothAgreements,
@@ -3374,6 +3452,7 @@ async function main(): Promise<void> {
         'site permits, one ending this Friday before planned work, and a signalling authorisation',
         permits === 5,
       ],
+      ['permit reminders by e-mail turned on, with one reminder in the log', reminded === 1],
       [
         'vehicle papers, with a van planned after its inspection certificate ended',
         papers.papers === 3 && papers.after > 0,
@@ -3396,6 +3475,7 @@ async function main(): Promise<void> {
       ['a completed order signed by the customer', signatures >= 1],
       ['three snags at the Bruges house, open, fixed and accepted', snagged === 3],
       ['a revoked snag link that showed the roofer only its own snag', linkedSnags === 1],
+      ['site diary notes on the two last working days at the Mechelen flats', diaryEntries === 2],
       [
         'people working now (on a working day during working hours)',
         working === 0 || dashboard.workingNow.length > 0,

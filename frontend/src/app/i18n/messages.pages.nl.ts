@@ -430,6 +430,65 @@ export const pagesNl: PageMessages = {
   'arrangements.periodRunning': '{from} tot {until}',
   'arrangements.source':
     'Arbeidswet van 16 maart 1971, art. 19, 20 en 25bis, en koninklijk besluit nr. 213, art. 7, zoals het project ze las; niet nagekeken door een specialist.',
+  'committees.back': 'Instellingen',
+  'committees.title': 'Paritair comité',
+  'committees.linkHint': 'het comité dat je sociaal secretariaat gebruikt, per personeelsgroep',
+  'committees.intro':
+    'Het paritair comité dat je sociaal secretariaat gebruikt voor arbeiders en voor ander personeel, elk vanaf een datum. Flie beslist over geen enkel comité, leest geen RSZ-gegevens en houdt niets tegen; hier staat geen enkele medewerker.',
+  'committees.todayTitle': 'Vandaag van toepassing',
+  'committees.todayNone':
+    '{group}: niet ingevuld. Je sociaal secretariaat weet welk comité het gebruikt.',
+  'committees.todayCleared':
+    '{group}: geen opgegeven sinds {from}. Je sociaal secretariaat weet welk comité het gebruikt.',
+  'committees.todayValue': '{group}: paritair comité {committee}, sinds {from}',
+  'committees.notConstruction':
+    'De bouwnotities van Flie zijn geschreven voor paritair comité 124 (bouw) en gelden misschien niet voor deze medewerkers.',
+  'committees.group.manual': 'Arbeiders',
+  'committees.group.other': 'Ander personeel',
+  'committees.listTitle': 'Ingevulde waarden',
+  'committees.none': 'Nog niets ingevuld.',
+  'committees.committeeShown': 'paritair comité {committee}',
+  'committees.notStated': 'geen opgegeven',
+  'committees.since': 'Vanaf {from}',
+  'committees.remove': 'Verwijderen',
+  'committees.removeOne': '{name}, {from} verwijderen',
+  'committees.addTitle': 'Een waarde invullen',
+  'committees.group': 'Personeelsgroep',
+  'committees.committee': 'Paritair comité (optioneel)',
+  'committees.committeeHint':
+    'Het nummer dat je sociaal secretariaat gebruikt, zoals 124. Laat leeg om vast te leggen dat er vanaf deze datum geen is opgegeven.',
+  'committees.from': 'Vanaf',
+  'committees.add': 'Invullen',
+  'committees.added': '{name} ingevuld.',
+  'committees.removed': '{name} verwijderd.',
+  'committees.dateTaken':
+    'Deze personeelsgroep heeft al een waarde vanaf die datum. Verwijder die eerst om ze te wijzigen.',
+  'committees.numberFormat':
+    'Typ het nummer zoals je sociaal secretariaat het schrijft, zoals 124 of 149.01, of laat het leeg.',
+  'committees.helpTitle': 'Welk comité?',
+  'committees.helpIntro':
+    'Flie beslist over geen enkel comité. Je sociaal secretariaat weet welk comité het voor je bedrijf gebruikt. Dit zijn de bevoegdheidsartikels en grensregels zoals het project ze las.',
+  'committees.help.constructionTitle': 'Bouw',
+  'committees.help.scope':
+    'Koninklijk besluit van 4 maart 1975, art. 1: het comité voor het bouwbedrijf is bevoegd voor de werknemers die hoofdzakelijk handarbeid verrichten, en hun werkgevers, in de opgesomde vakken, onder meer grondwerken, metselwerk, dakwerken, schrijnwerk, schilderwerk, tegelwerk, verwarming, sanitair, stellingbouw en afbraak. Zijn collectieve arbeidsovereenkomsten zijn geregistreerd onder nummer 124 (bijvoorbeeld 156421/CO/124); het besluit zelf vermeldt het nummer niet.',
+  'committees.help.office':
+    'Bedienden vallen niet onder het comité voor het bouwbedrijf (zelfde artikel).',
+  'committees.help.electricians':
+    'Elektriciens (koninklijk besluit van 13 maart 1985, art. 1, 1): het subcomité voor elektriciens sluit de ondernemingen uit die onder het comité voor het bouwbedrijf vallen. Elektrische installatie in gebouwen staat niet in de bouwlijst; het leggen van ondergrondse leidingen zoals elektrische kabels wel.',
+  'committees.help.metal':
+    'Metalen schrijnwerk (koninklijk besluit van 5 juli 1978, art. 1, § 1, 1): blijft bij het comité voor de metaalbouw, behalve voor ondernemingen die meer dan de helft van hun jaarproductie met eigen personeel plaatsen, waarbij het plaatsen meer dan 35% van de uren van hun werknemers inneemt. De tekst noemt niet het comité waaronder die ondernemingen vallen.',
+  'committees.help.wood':
+    'Houten elementen plaatsen (koninklijk besluit van 18 mei 1973, art. 1, 3°): werknemers die houten bouwelementen uit de houtbewerking plaatsen, krijgen de arbeidsvoorwaarden van het comité voor het bouwbedrijf.',
+  'committees.help.cleaning':
+    'Schoonmaak (koninklijk besluit van 9 februari 1971, art. 1): het comité voor de schoonmaak is niet bevoegd voor bouwwerk.',
+  'committees.help.otherTitle': 'Ander personeel',
+  'committees.help.other':
+    'Flie noemt geen comité voor ander personeel. Het koninklijk besluit van 4 november 1974 beschrijft een aanvullend comité voor bedienden die onder geen eigen comité vallen, en noemt de bouw niet. Je sociaal secretariaat bevestigt welk comité van toepassing is.',
+  'committees.help.weatherTitle': 'Loon bij slecht weer',
+  'committees.help.weather':
+    'Het koninklijk besluit van 16 december 1981, art. 1, geldt voor arbeiders van bouwwerkgevers wier normale activiteit op de lijst staat, onder meer grondwerken, funderingen, wegen en bestratingen, metsel-, beton- en rioleringswerken, afbraak, asfalt, stellingbouw, ondergrondse leidingen, afsluitingen, voegwerk en dakwerken. Schilderwerk, tegelwerk, schrijnwerk en sanitair of verwarming staan er niet op. Flie vergelijkt deze lijst niet met je activiteit.',
+  'committees.source':
+    'Koninklijke besluiten van 4 maart 1975, 18 mei 1973, 5 juli 1978, 13 maart 1985, 9 februari 1971, 4 november 1974 en 16 december 1981, zoals het project ze las; niet nagekeken door een specialist.',
   'corrections.open': 'Corrigeren',
   'corrections.entries': 'Registraties deze week',
   'corrections.added': 'toegevoegd door een nakijker',
@@ -2554,6 +2613,36 @@ export const pagesNl: PageMessages = {
     'Berekend uit de einddatums die bij Voertuigen zijn ingevuld, voor de getoonde week. Enkel advies: de planning wordt toch gepubliceerd en geen rit wordt tegengehouden.',
   'sitePermits.reminderDays': 'Dagen voor de laatste dag',
   'sitePermits.settingsSaved': 'Herinnering opgeslagen.',
+  // Permit reminders by e-mail (BC16, ADR 0052).
+  'permitReminders.title': 'Herinneringen voor vergunningen per e-mail',
+  'permitReminders.back': 'Instellingen',
+  'permitReminders.intro':
+    'Flie kan elke nacht de eigen mailbox van het bedrijf mailen, het adres waarvan uw installatie e-mail verstuurt, één keer voor elke vergunning waarvan de laatste dag binnen de herinneringstermijn valt en waarvoor geen latere vergunning van dezelfde soort geregistreerd is. Alleen advies: het herhaalt wat het kantoor registreerde.',
+  'permitReminders.settingTitle': 'Het kantoor mailen',
+  'permitReminders.enable': 'Het kantoor mailen voordat een vergunning afloopt',
+  'permitReminders.enableHint':
+    'Eén keer per vergunning en laatste dag, ten hoogste {days} dagen vooraf, zoals ingesteld onder Instellingen. Een verlengde vergunning geeft één nieuwe herinnering.',
+  'permitReminders.mail.configured':
+    'Er is een mailprovider ingesteld: herinneringen gaan naar het adres waarvan uw installatie verstuurt.',
+  'permitReminders.mail.notConfigured':
+    'Voor deze installatie is geen mailprovider ingesteld, dus er wordt niets verstuurd. Het Overzicht toont nog steeds de vergunningen die binnenkort aflopen. Wie de installatie beheert, kan er een instellen (installatiegids, mailprovider).',
+  'permitReminders.mail.demo':
+    'Dit is een demo: die verstuurt nooit e-mail. De lijst hieronder is verzonnen.',
+  'permitReminders.saved': 'Herinneringen per e-mail opgeslagen.',
+  'permitReminders.logTitle': 'Verstuurde herinneringen',
+  'permitReminders.none': 'Er is nog geen herinnering gemaild.',
+  'permitReminders.sent': 'Gemaild op {when}.',
+  'permitReminders.pending': 'Wordt verstuurd.',
+  'permitReminders.failed':
+    'Niet verstuurd op {when}: {reason} Flie probeert het de volgende nacht opnieuw zolang de vergunning niet afgelopen is.',
+  'permitReminders.failure.unauthorized': 'de mailprovider weigerde de sleutel.',
+  'permitReminders.failure.rejected': 'de mailprovider weigerde het bericht.',
+  'permitReminders.failure.rate-limited': 'de limiet van de mailprovider was bereikt.',
+  'permitReminders.failure.unavailable': 'de mailprovider was niet bereikbaar.',
+  'permitReminders.advice':
+    'Flie weet niet of een vergunning nodig is, en ook niet of ze nog geldig is bij de overheid. Niets hier houdt planning of werk tegen.',
+  'permitReminders.linkOn': 'e-mail staat aan',
+  'permitReminders.linkOff': 'e-mail staat uit',
   // De opvolgdata van het kantoor en de weergave voor de ploeg op Vandaag (ADR 0036-wijziging, 5 december 2026).
   'sitePermits.officeDates': 'Data voor je eigen opvolging (optioneel)',
   'sitePermits.officeDatesHint':
@@ -2935,6 +3024,43 @@ export const pagesNl: PageMessages = {
     'Uw bedrijf vraagt bij elke controle het bewijs van de dienst. U kunt ook zonder bewijs bewaren.',
   'withholding.keptYears':
     'Uw bedrijf bewaart controles {years} jaar (Keuzes van het bedrijf): tot 31 december van het jaar zoveel jaar na de controle, daarna verwijdert de nachtelijke opruiming ze.',
+  // Advice before a payment to a counterparty (BC3, ADR 0053).
+  'withholding.beforePayment':
+    'Vóór een betaling: wat je controles zeggen op de dag dat je betaalt',
+  'paymentAdvice.title': 'Vóór een betaling',
+  'paymentAdvice.titleFor': 'Vóór een betaling aan {name}',
+  'paymentAdvice.hint':
+    'Kies het bedrijf dat je gaat betalen of betaalde, en de dag van de betaling. Flie toont wat je vastgelegde controles inhoudingsplicht over die dag zeggen. Hier wordt niets opgeslagen.',
+  'paymentAdvice.never':
+    'Alleen advies. Flie blokkeert of doet geen betaling, zegt nooit dat een betaling vrijgegeven is en berekent geen in te houden bedrag.',
+  'paymentAdvice.paymentTitle': 'De betaling',
+  'paymentAdvice.company': 'Bedrijf dat je betaalt',
+  'paymentAdvice.chooseCompany': 'Kies een bedrijf',
+  'paymentAdvice.day': 'Dag van de betaling',
+  'paymentAdvice.badDay': 'Kies de dag van de betaling.',
+  'paymentAdvice.adviceFor': '{name} betalen',
+  'paymentAdvice.beforePaying': 'Vóór je betaalt',
+  'paymentAdvice.line.none':
+    'Voor dit bedrijf is op of vóór deze dag geen controle inhoudingsplicht vastgelegd, dus Flie kan niet zeggen of je moet inhouden. Raadpleeg de officiële dienst en leg vast wat die toont.',
+  'paymentAdvice.line.stale':
+    'De laatste controle is op deze dag ouder dan de periode van {days} dagen die je bedrijf koos. Controleer opnieuw op de dag dat je betaalt.',
+  'paymentAdvice.line.other-day':
+    'De laatste controle is van een eerdere dag. De wet kijkt naar de schulden van het bedrijf op de dag van elke betaling, dus een controle op de dag dat je betaalt is de voorzichtige keuze.',
+  'paymentAdvice.line.obligation':
+    'De laatste controle meldde een inhoudingsplicht. Flie berekent geen bedrag: spreek de inhouding af met je boekhouder.',
+  'paymentAdvice.line.unavailable':
+    'Bij de laatste controle gaf de dienst geen antwoord. Dat is geen “geen inhoudingsplicht”: controleer opnieuw.',
+  'paymentAdvice.line.same-day':
+    'Een controle op deze dag meldde geen inhoudingsplicht. Dat is wat werd vastgelegd, geen vrijgave.',
+  'paymentAdvice.line.later':
+    'Controles vastgelegd na deze dag: {count}. Ze tonen de schulden op deze dag niet.',
+  'paymentAdvice.age.same': 'de dag van de betaling',
+  'paymentAdvice.age.one': '1 dag vóór de betaling',
+  'paymentAdvice.age.many': '{count} dagen vóór de betaling',
+  'paymentAdvice.record': 'Controle vastleggen voor {name}',
+  'paymentAdvice.staleSetting':
+    'Je bedrijf vindt een controle verouderd na {days} dagen. Wijzig dat bij Controles inhoudingsplicht; het is je eigen keuze, geen wettelijke termijn.',
+  'paymentAdvice.back': 'Terug naar de controles inhoudingsplicht',
   'signIn.microsoftHint':
     'Voor een Microsoft-werk- of schoolaccount kan toestemming van je organisatie nodig zijn. Wordt de aanmelding geweigerd, gebruik dan Google of een code per e-mail.',
   'invoiceExport.title': 'Facturen van een periode',
@@ -2979,4 +3105,53 @@ export const pagesNl: PageMessages = {
   'invoiceExport.offline':
     'De export is gestopt: geen verbinding. Probeer opnieuw als u online bent.',
   'invoiceExport.failed': 'De export is gestopt voor hij klaar was. Probeer opnieuw.',
+  // The site diary (BC7, ADR 0051).
+  'sites.diary': 'Werfdagboek',
+  'diary.back': 'Terug naar de werf',
+  'diary.title': 'Werfdagboek',
+  'diary.dayNav': 'Kies de dag',
+  'diary.previous': 'Dag ervoor',
+  'diary.next': 'Dag erna',
+  'diary.day': 'Dag',
+  'diary.entryTitle': 'Weer en notitie',
+  'diary.weather': 'Weer',
+  'diary.notRecorded': 'Niet ingevuld',
+  'diary.weather.dry': 'Droog',
+  'diary.weather.rain': 'Regen',
+  'diary.weather.wind': 'Harde wind',
+  'diary.weather.frost': 'Vorst',
+  'diary.weather.snow': 'Sneeuw',
+  'diary.weather.heat': 'Hitte',
+  'diary.note': 'Notitie voor de dag',
+  'diary.noteHint':
+    'Wat er op de werf gebeurde: uitgevoerd werk, bezoeken, problemen. Schrijf niets over iemands gezondheid.',
+  'diary.save': 'Opslaan',
+  'diary.saved': 'Opgeslagen.',
+  'diary.noNote': 'Geen notitie geschreven.',
+  'diary.readOnly':
+    'Een notitie kan worden geschreven voor vandaag en de zes dagen ervoor, op een actieve werf.',
+  'diary.lastChanged': 'Laatst gewijzigd door {name}, {when}.',
+  'diary.crewTitle': 'Ploeg en uren',
+  'diary.noTime': 'Geen tijd geregistreerd op deze werf op deze dag.',
+  'diary.total': 'Personen: {people} · gewerkte uren: {hours}',
+  'diary.noEmployer': 'Geen werkgever geregistreerd',
+  'diary.employerLine': 'personen: {people}, uren: {hours}',
+  'diary.notCheckedOut': 'werk niet gestopt',
+  'diary.assignedWithoutTime': 'Ingedeeld op de werf, hier geen tijd geregistreerd: {names}.',
+  'diary.workTitle': 'Werk',
+  'diary.workOrdersUnread': 'De werkbonnen konden niet worden gelezen.',
+  'diary.noWorkOrders': 'Geen werkbon gepland voor deze dag.',
+  'diary.photosUnread': 'De foto’s konden niet worden gelezen.',
+  'diary.noPhotos': 'Geen foto’s genomen bij de werkbonnen van deze dag.',
+  'diary.photos': 'Foto’s genomen bij de werkbonnen van deze dag: {count}.',
+  'diary.snagsUnread': 'De opleverpunten konden niet worden gelezen.',
+  'diary.noSnags': 'Geen opleverpunt geregistreerd op deze dag.',
+  'diary.snags': 'Opleverpunten geregistreerd op deze dag: {count}.',
+  'diary.deliveries': 'Hoeveelheden en leveringen: niet geregistreerd in Flie.',
+  'diary.advice':
+    'Samengesteld uit wat Flie registreerde. Het is een werkhulpmiddel, geen officieel werfdagboek; wat ontbreekt staat als niet ingevuld.',
+  'diary.error.stale':
+    'Iemand heeft de notitie van deze dag intussen gewijzigd. Open de dag opnieuw om ze te zien.',
+  'diary.error.window':
+    'Een notitie kan alleen worden geschreven voor vandaag en de zes dagen ervoor.',
 };

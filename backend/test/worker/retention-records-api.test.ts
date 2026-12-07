@@ -321,6 +321,36 @@ describe('nightly sweep of plans, work orders and audit events', () => {
     });
   });
 
+  it('deletes site diary entries dated before the boundary day with their audit events', async () => {
+    const boundary = cutoff();
+    const entry = async (date: string): Promise<string> => {
+      const id = crypto.randomUUID();
+      await env.DB.prepare(
+        "INSERT INTO site_diary_entries (id, worksite_id, diary_date, weather, note, updated_by, created_at, updated_at) VALUES (?, ?, ?, 'rain', 'Concrete poured (demo)', ?, ?, ?)",
+      )
+        .bind(id, HARBOUR, date, DEMO.admin, on(date), on(date))
+        .run();
+      await audit('site-diary.write', 'site-diary', id, on(date));
+      return id;
+    };
+    const old = await entry(addDays(boundary, -1));
+    const kept = await entry(boundary);
+    await setPeriods(admin, { planYears: 1 });
+    await runMaintenance();
+
+    expect(await count('site_diary_entries', 'id = ?', old)).toBe(0);
+    expect(await count('site_diary_entries', 'id = ?', kept)).toBe(1);
+    expect(
+      await count('audit_events', "resource_type = 'site-diary' AND resource_id = ?", old),
+    ).toBe(0);
+    expect(
+      await count('audit_events', "resource_type = 'site-diary' AND resource_id = ?", kept),
+    ).toBe(1);
+    expect(await lastSweep()).toMatchObject({
+      plans: { siteDiaryEntries: 1, auditEvents: 1 },
+    });
+  });
+
   it('deletes accepted work orders past the period with photos, objects, history and audit events, and never open ones', async () => {
     const boundary = cutoff();
     const old = await workOrder('accepted', addDays(boundary, -1));
