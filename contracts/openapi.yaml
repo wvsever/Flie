@@ -704,6 +704,17 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /demo/ci-sign-in:
+    post:
+      operationId: githubDemoReviewerSignIn
+      summary: >-
+        Synthetic demo only, when explicitly configured: exchange a verified, single-use GitHub
+        Actions OIDC bearer token for a 15-minute reviewer session without a persona.
+      security: []
+      responses:
+        '204': { description: Reviewer session cookie set. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /demo/personas:
     get:
       operationId: listDemoPersonas

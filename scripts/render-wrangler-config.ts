@@ -106,6 +106,28 @@ if (kvNamespaceId !== '' && (target !== 'demo' || !/^[0-9a-f]{32}$/.test(kvNames
   process.exit(2);
 }
 
+// The CI reviewer is opt-in through trusted deployment configuration, never a provider
+// fallback. GitHub supplies both the human-readable repository and its immutable ID.
+const ciRepository =
+  target === 'demo' && demoSignIn === 'reviewer' && process.env['DEMO_CI_ACCESS'] !== 'off'
+    ? (process.env['DEMO_CI_REPOSITORY'] ?? '').trim()
+    : '';
+const ciRepositoryId =
+  ciRepository === '' ? '' : (process.env['DEMO_CI_REPOSITORY_ID'] ?? '').trim();
+if (
+  ciRepository !== '' &&
+  (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ciRepository) || !/^[0-9]+$/.test(ciRepositoryId))
+) {
+  console.error('Demo CI access needs a valid repository name and numeric repository ID.');
+  process.exit(2);
+}
+
+const releaseSha = target === 'demo' ? (process.env['DEMO_RELEASE_SHA'] ?? '').trim() : '';
+if (releaseSha !== '' && !/^[0-9a-f]{40}$/.test(releaseSha)) {
+  console.error('DEMO_RELEASE_SHA must be a full Git commit SHA.');
+  process.exit(2);
+}
+
 let template = readFileSync(join(repoRoot, 'infrastructure', 'wrangler.example.jsonc'), 'utf8');
 if (kvNamespaceId === '')
   template = template
@@ -119,6 +141,9 @@ const rendered = template
   .replaceAll(`<${target}-oidc-issuer-url>`, issuer)
   .replaceAll(`<${target}-oidc-client-id>`, clientId)
   .replaceAll('<demo-mode>', demoMode)
+  .replaceAll('<demo-ci-repository>', ciRepository)
+  .replaceAll('<demo-ci-repository-id>', ciRepositoryId)
+  .replaceAll('<demo-release-sha>', releaseSha)
   // The value sits inside a JSON string, so escape it as one.
   .replaceAll(`<${target}-oidc-providers>`, JSON.stringify(providers).slice(1, -1));
 if (rendered.includes(`<${target}-`)) {
