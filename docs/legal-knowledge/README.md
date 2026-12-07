@@ -80,3 +80,27 @@ python3 scripts/legal-knowledge.py aggregate \
 ```
 
 The [workflow](../../.github/workflows/legal-json.yml) publishes six candidate JSONL artifacts and one coverage artifact with per-source counts and a Markdown summary. Review candidates by category and passage ID, then record reviewed interpretation in the existing regulatory register. The output is heuristic research triage, not a complete semantic extraction, legal advice, current-law verification or proof that an unflagged passage contains no obligation. No external model, deployment, application code or paid service is involved. AI-assisted interpretation can be added later as a separately reviewed layer. Normal CI adds only fast synthetic tests.
+
+## From candidate signals to reviewed research propositions
+
+[Proposition schema](proposition.schema.json) and [authored propositions](propositions/README.md) define a separate review layer. The workflow now groups candidate IDs by version-bound passage, groups passages by source and research priority, and emits deterministic packages of at most 20 passages. Actionable signals come first, then structural signals, then references alone; explicit regulatory-topic links are hints, not legal classifications. Each passage retains every candidate ID, counts per category and one context example per category. Full source text and all signals remain in the existing artifacts. The final job checks the queue against corpus coverage and publishes a review-packages artifact.
+
+Agents should take one package, read the exact source passage and surrounding provisions, resolve references and exceptions, and author one JSON proposition per distinct research claim. Each actor, action, condition, exception, timing or quantity claim references one or more exact quotations in a version-bound passage. An empty array means nothing was recorded, not that no conditions or exceptions exist. Keep unverified effective periods and applicability in limitations. The checked-in examples are two draft readings of GIPOD articles 7 and 13, not legal certifications.
+
+```bash
+python3 scripts/test-legal-review.py
+python3 scripts/legal-review.py check
+```
+
+With local candidate shards and coverage output:
+
+```bash
+python3 scripts/legal-review.py queue \
+  --input dist/knowledge-shards \
+  --coverage dist/knowledge-coverage/coverage.json \
+  --output dist/legal-review
+```
+
+For the second command the candidate folders must have names `legal-knowledge-shard-0`, etc. The queue checks all IDs/counts and retains missing/extraction-gap visibility via the upstream coverage report. A source change invalidates old proposition citations: re-extract and review the new version rather than replacing evidence silently. CI checks the authored records and exact quotations against archived sources; it cannot establish that the interpretation follows from the quotation.
+
+A proposition is PROPOSED until an independent reviewer explicitly records a research decision, checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
