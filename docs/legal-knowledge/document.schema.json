@@ -22,12 +22,7 @@
     },
     "source": {
       "type": "object",
-      "required": [
-        "id",
-        "title",
-        "authority",
-        "status"
-      ],
+      "required": ["id", "title", "authority", "status"],
       "properties": {
         "id": {
           "type": "string"
@@ -59,20 +54,10 @@
     "extraction": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "indexStatus",
-        "reviewStatus",
-        "fingerprint",
-        "warnings"
-      ],
+      "required": ["indexStatus", "reviewStatus", "fingerprint", "warnings"],
       "properties": {
         "indexStatus": {
-          "enum": [
-            "EXTRACTED",
-            "EXTRACTED_WITH_GAPS",
-            "MANUAL_REVIEW",
-            "NO_COPY"
-          ]
+          "enum": ["EXTRACTED", "EXTRACTED_WITH_GAPS", "MANUAL_REVIEW", "NO_COPY"]
         },
         "reviewStatus": {
           "const": "UNREVIEWED"
@@ -214,19 +199,13 @@
     },
     "supplemental": {
       "type": "object",
-      "required": [
-        "tables",
-        "publisherStructure"
-      ],
+      "required": ["tables", "publisherStructure"],
       "properties": {
         "tables": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": [
-              "locator",
-              "rows"
-            ],
+            "required": ["locator", "rows"],
             "properties": {
               "locator": {
                 "type": "string"
@@ -237,17 +216,10 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "required": [
-                      "kind",
-                      "text",
-                      "colSpan"
-                    ],
+                    "required": ["kind", "text", "colSpan"],
                     "properties": {
                       "kind": {
-                        "enum": [
-                          "td",
-                          "th"
-                        ]
+                        "enum": ["td", "th"]
                       },
                       "text": {
                         "type": "string"
@@ -259,10 +231,7 @@
                         "type": "string"
                       },
                       "verticalMerge": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       }
                     }
                   }
@@ -272,10 +241,7 @@
           }
         },
         "publisherStructure": {
-          "type": [
-            "object",
-            "null"
-          ]
+          "type": ["object", "null"]
         }
       }
     }
