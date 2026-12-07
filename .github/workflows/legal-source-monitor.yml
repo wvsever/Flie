@@ -97,6 +97,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.LEGAL_MONITOR_CREATE_PRS == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    environment: legal-monitor-review
     steps:
       - name: Download metadata report
         env:
