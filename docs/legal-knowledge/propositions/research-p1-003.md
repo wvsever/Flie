@@ -12,8 +12,8 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 |---|---|---:|---:|---:|
 | `rq-6ff79e745d21830f7a316189ec0f1613` | PARTIAL | 21 | 20 | 20 |
 | `rq-c4baa2e736108b24d9b0a68bf912d2de` | PARTIAL | 5 | 5 | 5 |
-| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 16 | 11 | 20 |
-| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 11 | 9 | 20 |
+| `rq-526dfc666c974b8ff25e7de4f3ff75ae` | PARTIAL | 25 | 20 | 20 |
+| `rq-9275b463d9bb7a4f60c88bc488a91c97` | PARTIAL | 25 | 20 | 20 |
 | `rq-e498c8ba5e4db734645e3f3da6783f41` | PARTIAL | 2 | 2 | 20 |
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 1 | 1 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 1 | 1 | 20 |
@@ -83,7 +83,7 @@ PR #35 merged after all applicable CI checks, including exact-quotation validati
 
 ## AI Act passage coverage — stage 3
 
-PR #49 merged after applicable CI passed. This follow-up adds 17 unreviewed propositions. Total proposed records: 62; distinct assigned passages cited: 54 of 185. All 25 assigned AI Act passages now have at least one proposition, but individual signals and contextual requirements have not been exhaustively reviewed; packages remain partial. New records await CI.
+PR #49 merged after applicable CI passed. This follow-up adds 17 unreviewed propositions. Total proposed records: 62; distinct assigned passages cited: 54 of 185. All 25 assigned AI Act passages now have at least one proposition, but individual signals and contextual requirements have not been exhaustively reviewed; packages remain partial. New records passed legal-only CI in PR #58 before merge.
 
 - [AI Act Article 96(1): Commission implementation guidance](lk-c3a69b64-a97d-4c44-8057-58bba823ed13.json) — `p-902b1ac3213d94b9b441aadf`
 - [AI Act Article 97(4)–(5): delegated act procedure](lk-c95a317c-eb18-4fe9-9895-cda5dfdd7319.json) — `p-3a2753de38821e73049f15fc`
@@ -102,3 +102,31 @@ PR #49 merged after applicable CI passed. This follow-up adds 17 unreviewed prop
 - [AI Act Annex XIV point 1: scope of designated assessment bodies](lk-b685e735-2aa7-44bb-8e92-f249565beabc.json) — `p-116ddde568cb353d37df5cca`
 - [AI Act Annex XIV point 3(a): symbolic AI designation code](lk-624931e5-0cb1-44b4-a8e3-dc4f5da576d1.json) — `p-841bafb5c4bf97c0101e641f`
 - [AI Act Annex XIV point 4: designation application codes](lk-8f42c5f9-d7f5-4b9e-bf6e-e0570836463d.json) — `p-685424168ecb3d45d48f3775`
+
+## CLP general provisions — stage 4
+
+PR #58 merged after applicable CI passed. This follow-up adds 23 unreviewed research propositions. Total proposed records: 85; distinct assigned passages cited: 74 of 185. The first four packages now have at least one proposition or source-reference record per passage; not exhaustive signal coverage. The consolidated-text disclaimer is editorial metadata rather than legislation. Digital labelling requirements require verification of applicable amendment dates and delegated acts. All packages remain partial. New records await CI.
+
+- [CLP consolidated source: authenticity limitation](lk-8c640d01-7b2c-4c8f-a5e3-bde730bb2c00.json) — `p-f6d19ee175f54fe6a7e9e417`
+- [CLP Article 2(1)–(2): hazard class and category](lk-8c640d02-7b2c-4c8f-a5e3-bde730bb2c01.json) — `p-d0f41771cba642cd320a7318`
+- [CLP Article 5(6): non-chemically modified botanical extracts](lk-8c640d03-7b2c-4c8f-a5e3-bde730bb2c02.json) — `p-07d7406a6b0c7cd1a8f21cc5`
+- [CLP Article 8(5): quality assurance for new physical hazard tests](lk-8c640d04-7b2c-4c8f-a5e3-bde730bb2c03.json) — `p-754e66c1c353f928935e12d4`
+- [CLP Article 10(4): harmonised specific concentration limits](lk-8c640d05-7b2c-4c8f-a5e3-bde730bb2c04.json) — `p-3a9b38ee938a2e45c57ef8d8`
+- [CLP Article 16: deviation from inventory classification](lk-8c640d06-7b2c-4c8f-a5e3-bde730bb2c05.json) — `p-1a21edf7b5fa8e75da6b83c2`
+- [CLP Article 25(8): bespoke paint constituent concentration on label](lk-8c640d07-7b2c-4c8f-a5e3-bde730bb2c06.json) — `p-5f11788dd8c44567c7244e4c`
+- [CLP Article 27: hazard statement precedence](lk-8c640d08-7b2c-4c8f-a5e3-bde730bb2c07.json) — `p-245c0898b0b47fbb345ce186`
+- [CLP Article 28(3): precautionary statement count](lk-8c640d09-7b2c-4c8f-a5e3-bde730bb2c08.json) — `p-d146310f1f6688d219cf0aa9`
+- [CLP Article 34(1): historical safe-use communication study](lk-8c640d0a-7b2c-4c8f-a5e3-bde730bb2c09.json) — `p-f9b3eb0890d6a4a2a93ecf00`
+- [CLP Article 34 bis(1)–(2): physical label and digital-only exception](lk-8c640d0b-7b2c-4c8f-a5e3-bde730bb2c0a.json) — `p-cddf77ba4b912b95d2d944b5`
+- [CLP Article 34 bis(2): alternative free supply of digital-only label elements](lk-8c640d0c-7b2c-4c8f-a5e3-bde730bb2c0b.json) — `p-cddf77ba4b912b95d2d944b5`
+- [CLP Article 34 ter(1)(a)–(d): digital label availability and access](lk-8c640d0d-7b2c-4c8f-a5e3-bde730bb2c0c.json) — `p-a0ce4b941fde327e1fb87392`
+- [CLP Article 34 ter(1)(e)–(h): digital label usability](lk-8c640d0e-7b2c-4c8f-a5e3-bde730bb2c0d.json) — `p-a0ce4b941fde327e1fb87392`
+- [CLP Article 34 ter(2): digital label usage tracking](lk-8c640d0f-7b2c-4c8f-a5e3-bde730bb2c0e.json) — `p-a0ce4b941fde327e1fb87392`
+- [CLP Article 37(2 bis): notify intention to propose harmonised classification](lk-8c640d10-7b2c-4c8f-a5e3-bde730bb2c0f.json) — `p-4c4dc9f1932df812beb3db24`
+- [CLP Article 37(6): new information affecting harmonised classification](lk-8c640d11-7b2c-4c8f-a5e3-bde730bb2c10.json) — `p-6ead6c1fb244c1365c4f8521`
+- [CLP Article 39: classification notification chapter scope](lk-8c640d12-7b2c-4c8f-a5e3-bde730bb2c11.json) — `p-77476391c04b204e22e8cdb1`
+- [CLP Article 42(1)–(2): ECHA classification inventory](lk-8c640d13-7b2c-4c8f-a5e3-bde730bb2c12.json) — `p-14f259dea82b94150ee4ac28`
+- [CLP Article 52(1): safeguard measures despite formal compliance](lk-8c640d14-7b2c-4c8f-a5e3-bde730bb2c13.json) — `p-1114eb80c708a781ac40ae18`
+- [CLP Article 53(1 bis): delegated updates to digital-only elements](lk-8c640d15-7b2c-4c8f-a5e3-bde730bb2c14.json) — `p-62660646f15f6b6f60ffef7f`
+- [CLP Article 53 bis(5): delegated act notification](lk-8c640d16-7b2c-4c8f-a5e3-bde730bb2c15.json) — `p-697d41d78b35dd2bd4e7e01d`
+- [CLP Article 53 quater: separate delegated acts](lk-8c640d17-7b2c-4c8f-a5e3-bde730bb2c16.json) — `p-f01d0bc336557be37a09f500`
