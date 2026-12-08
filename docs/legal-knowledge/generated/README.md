@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 496. Passage ranges: 77397.
+Sources: 511. Passage ranges: 77929.
 
 ## Extraction status
 
-- EXTRACTED: 485
+- EXTRACTED: 500
 - EXTRACTED_WITH_GAPS: 8
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
@@ -100,6 +100,7 @@ Sources: 496. Passage ranges: 77397.
 | [PC 124 collective agreement of 16 July 2026 on flexi-jobs](sources/pc124-cao-2026-07-16-flexi-jobs.md) | VERIFIED | EXTRACTED_WITH_GAPS | 22 |
 | [PC 124 collective agreement of 15 October 2026 on flexi-jobs, replacing the agreement of 16 July 2026](sources/pc124-cao-2026-10-15-flexi-jobs.md) | VERIFIED | EXTRACTED | 22 |
 | [Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)](sources/pc124-deposit-notice-2026-04-01.md) | VERIFIED | EXTRACTED | 65 |
+| [PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028, Justel record](sources/pc124-public-holidays-replacement-decision-2026-07-02.md) | VERIFIED | EXTRACTED | 11 |
 | [PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022](sources/pc124-training-employment-cao-2021-12-16.md) | SUPERSEDED | EXTRACTED | 133 |
 | [PC 200 collective agreement of 20 February 2024 on the sector pension for white-collar staff in construction activity (186314/CO/200)](sources/pc200-cao-2024-02-20-construction-white-collar-pension.md) | VERIFIED | EXTRACTED | 8 |
 
@@ -109,6 +110,7 @@ Sources: 496. Passage ranges: 77397.
 |---|---|---|---:|
 | [Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-115.md) | VERIFIED | EXTRACTED | 47 |
 | [Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-174.md) | VERIFIED | EXTRACTED | 52 |
+| [Constitutional Court judgment 74/2026 of 18 June 2026 on consecutive shifts in art. 275^5 CIT 92](sources/constitutional-court-2026-074.md) | VERIFIED | EXTRACTED | 31 |
 | [Constitutional Court judgment 40/2026 of 2 April 2026 (extract), as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 94 to 103)](sources/constitutional-court-2026-40-gazette.md) | VERIFIED | EXTRACTED | 51 |
 
 ## FORM
@@ -154,6 +156,7 @@ Sources: 496. Passage ranges: 77397.
 | [Vlaanderen, non-residential renovation obligations (text-only snapshot, not law)](sources/flemish-nonresidential-renovation-obligation.md) | VERIFIED | EXTRACTED | 11 |
 | [Vlaanderen, Flemish rainwater regulation guidance (text-only snapshot, not law)](sources/flemish-rainwater-guidance.md) | VERIFIED | EXTRACTED | 2 |
 | [Vlaanderen, residential renovation obligations (text-only snapshot, not law)](sources/flemish-residential-renovation-obligation.md) | VERIFIED | EXTRACTED | 9 |
+| [FOD WASO, monitoring the hours of part-time workers (not law)](sources/fod-waso-part-time-monitoring.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD Financiën: tax withholding in the construction sector (guidance, not law)](sources/fod-withholding-construction.md) | VERIFIED | EXTRACTED | 23 |
 | [FOD Financiën: summary of the tax withholding (guidance, not law)](sources/fod-withholding-summary.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD WASO, asbestos regulation amendment, 30 December 2025 (text-only snapshot, not the decree)](sources/fps-asbestos-amendment-guidance.md) | VERIFIED | EXTRACTED | 2 |
@@ -251,6 +254,7 @@ Sources: 496. Passage ranges: 77397.
 | [Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 1840 |
 | [Brussels ministerial decree of 4 April 2019 delegating powers for arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 23 |
 | [Brussels ordinance of 14 June 2012 on waste, consolidated](sources/brussels-waste-ordinance-2012.md) | VERIFIED | EXTRACTED | 131 |
+| [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
 | [Civil Code Book 5 (obligations), act of 28 April 2022, consolidated](sources/civil-code-book-5-obligations-2022.md) | VERIFIED | EXTRACTED | 343 |
 | [Civil Code Book 6 (extracontractual liability), act of 7 February 2024](sources/civil-code-book-6-extracontractual-liability-2024.md) | VERIFIED | EXTRACTED | 137 |
@@ -340,6 +344,7 @@ Sources: 496. Passage ranges: 77397.
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1329 |
 | [Act of 16 November 2015 on various social provisions, chapter 2 on flexi-jobs](sources/flexi-job-act-2015-11-16.md) | VERIFIED | EXTRACTED | 92 |
+| [Act of 28 June 2026 with various provisions on flexi-jobs](sources/flexi-job-amendment-act-2026-06-28.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 29 November 2026 amending the royal decree of 30 August 2026 on the scope of flexi-jobs](sources/flexi-job-scope-amendment-royal-decree-2026-11-29.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 30 August 2026 executing art. 2 of the Act of 16 November 2015 on the scope of flexi-jobs](sources/flexi-job-scope-royal-decree-2026-08-30.md) | VERIFIED | EXTRACTED | 16 |
 | [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)](sources/foreign-workers-act-1999.md) | VERIFIED | EXTRACTED | 73 |
@@ -364,6 +369,10 @@ Sources: 496. Passage ranges: 77397.
 | [Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-02-08.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-09-28.md) | VERIFIED | EXTRACTED | 20 |
 | [Income Tax Code 1992, Justel page: title and list of amending acts only, no article text (Justel stopped updating it in 2002)](sources/income-tax-code-1992.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 83 |
+| [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
+| [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
 | [Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus](sources/income-tax-code-art-315.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
@@ -391,6 +400,7 @@ Sources: 496. Passage ranges: 77397.
 | [Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)](sources/night-work-royal-decree-1998-04-16.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)](sources/normal-wage-bad-weather-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act](sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction](sources/pc124-agency-work-binding-2015-10-26.md) | VERIFIED | EXTRACTED | 26 |
 | [Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023](sources/pc124-basic-safety-cao-binding-2023-02-17.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024](sources/pc124-basic-safety-cao-binding-2024-02-21.md) | VERIFIED | EXTRACTED | 14 |
@@ -427,6 +437,7 @@ Sources: 496. Passage ranges: 77397.
 | [Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day](sources/pc124-working-day-limits-cao-1997-gazette.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction](sources/pc124-working-day-limits-royal-decree-2002.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 4 November 1974 setting up the auxiliary joint committee for white-collar workers (PC 200), consolidated](sources/pc200-royal-decree-1974.md) | VERIFIED | EXTRACTED | 12 |
+| [Act of 15 July 2026 reforming personal income tax](sources/personal-income-tax-reform-act-2026-07-15.md) | VERIFIED | EXTRACTED | 158 |
 | [Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated](sources/pipelines-act-1965.md) | VERIFIED | EXTRACTED | 240 |
 | [Royal decree of 21 September 1988 on consultation and information duties for works near transport installations for gaseous and other products by pipeline, consolidated](sources/pipelines-works-royal-decree-1988.md) | VERIFIED | EXTRACTED | 25 |
 | [Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text](sources/posting-act-2002.md) | VERIFIED | EXTRACTED | 42 |
@@ -468,6 +479,7 @@ Sources: 496. Passage ranges: 77397.
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014, as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 37 and 38)](sources/royal-decree-2026-09-16.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text](sources/royal-decree-213-1983.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)](sources/royal-decree-38-1967.md) | VERIFIED | EXTRACTED | 272 |
+| [Royal decree of 25 November 2025 on the effect of the consumer price index on collecting self-employed contributions for 2026](sources/rsvz-index-royal-decree-2025-11-25.md) | VERIFIED | EXTRACTED | 11 |
 | [The text that starts the RSVZ withholding on 30 October 2026 and introduces it in phases by the size of the debt](sources/rsvz-withholding-start-2026-10-30.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, construction), Justel consolidated text](sources/rsz-royal-decree-1969.md) | VERIFIED | EXTRACTED | 193 |
 | [Royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA, consolidated](sources/rva-communications-royal-decree-2011.md) | VERIFIED | EXTRACTED | 20 |
@@ -482,7 +494,9 @@ Sources: 496. Passage ranges: 77397.
 | [Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text](sources/threshold-royal-decree-2016-02-15.md) | VERIFIED | EXTRACTED | 12 |
 | [Ministerial decree of 26 November 1991 laying down the implementing rules of the unemployment rules, including the control card, consolidated](sources/unemployment-ministerial-decree-1991.md) | VERIFIED | EXTRACTED | 184 |
 | [Royal decree of 25 November 1991 on unemployment rules, consolidated (temporary unemployment, notices by construction employers)](sources/unemployment-royal-decree-1991.md) | VERIFIED | EXTRACTED | 504 |
+| [Act of 21 December 2022 with various fiscal provisions](sources/various-fiscal-provisions-act-2022-12-21.md) | VERIFIED | EXTRACTED | 102 |
 | [Act of 12 May 2024 on various fiscal provisions](sources/various-fiscal-provisions-act-2024-05-12.md) | VERIFIED | EXTRACTED | 152 |
+| [Act of 10 February 2026 with various fiscal provisions (art. 35 amends art. 54 of the recovery code)](sources/various-fiscal-provisions-act-2026-02-10.md) | VERIFIED | EXTRACTED | 86 |
 | [Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)](sources/vat-act-2026-02-10.md) | VERIFIED | EXTRACTED | 39 |
 | [VAT Code, art. 48 (revision of deductions), FisconetPlus](sources/vat-code-art-48.md) | VERIFIED | EXTRACTED | 28 |
 | [VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus](sources/vat-code-art-49.md) | VERIFIED | EXTRACTED | 9 |
@@ -547,6 +561,7 @@ Sources: 496. Passage ranges: 77397.
 | [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text](sources/wellbeing-at-work-code-2017.md) | VERIFIED | EXTRACTED | 1987 |
 | [Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex](sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md) | VERIFIED | EXTRACTED | 147 |
 | [Royal decree of 20 December 2024 amending the KB/WIB 92 on the exemptions from paying over payroll withholding tax](sources/withholding-exemption-amendment-royal-decree-2024-12-20.md) | VERIFIED | EXTRACTED | 21 |
+| [Royal decree of 24 July 2026 amending the rules for applying payroll withholding tax](sources/withholding-rules-royal-decree-2026-07-24.md) | VERIFIED | EXTRACTED | 19 |
 | [Act of 8 April 1965 establishing work rules, Justel consolidated text](sources/work-rules-act-1965.md) | VERIFIED | EXTRACTED | 72 |
 | [Royal decree of 10 June 2001 on uniform definitions of working-time data for social security](sources/working-time-definitions-royal-decree-2001.md) | VERIFIED | EXTRACTED | 108 |
 
