@@ -5635,7 +5635,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'SECONDARY',
     status: 'SECONDARY_SOURCE',
     ext: 'html',
-    sha256: 'c0fe023b8ede6788b051620690c5c16f8b31c2dad76087ade7d186d34b9a9597',
+    sha256: '04fdfcd8f74411e5784e799027b9bea5c7803e3d3a2fd41fac19ee7bec3f0bd7',
   },
   {
     id: 'liantis-rsvz-withholding',
@@ -5645,7 +5645,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'SECONDARY',
     status: 'SECONDARY_SOURCE',
     ext: 'html',
-    sha256: '6b52ab939f1e920781d3995d1f2db9e541ca854ef7e34777bb0da861ede5c7bb',
+    sha256: '5a8b0c8ed229fd0e7bd923d9dcc887c898c850303ae3419881a296f2b7179748',
   },
   {
     id: 'oeccbb-inasti-withholding-2026-10-26',
@@ -5656,7 +5656,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'SECONDARY',
     status: 'SECONDARY_SOURCE',
     ext: 'html',
-    sha256: '782a1679d0dd6255155500aa945bc05cbceae647f4d9e7cfebaf31992a54802e',
+    sha256: '45be30dd6abe744e5c52aae9af78eeaa5e81119352eac6c7cbf6871f6fe70417',
   },
   {
     id: 'part-time-deviation-control-royal-decree-1990-03-08',
@@ -5751,7 +5751,7 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'SECONDARY',
     status: 'SECONDARY_SOURCE',
     ext: 'html',
-    sha256: '26ab51aa8a6c397f4e89e731b36a45a9b906194684047fd2983702d2b4a1463f',
+    sha256: 'e7370d55222777ff69caeb50f8d5eecd414b732e5eff444d9aeda2cbab011e9e',
   },
   {
     id: 'securex-withholding-construction-cleaning-faq',
