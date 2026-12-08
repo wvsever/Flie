@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068",
+  "kind": "obligation",
+  "title": "Guidance (circular 2026/C/65, not law): for structured e-invoices under VAT Code art. 53, § 2bis, VAT rounding follows the rules built into the European e-invoicing standard and its syntaxes (royal decree no. 8, art. 1, new fourth paragraph), replacing both the rounding method and the rounding level of the first to third paragraphs; the 8 July 2025 amendment to the third paragraph was repealed",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-7be29a94454daa8cd93fda1c",
+      "versionId": "",
+      "quote": "gelden voor krachtens artikel 53, § 2bis, van het Wetboek uitgereikte gestructureerde elektronische facturen de afrondingsregels die onderdeel uitmaken van in de in artikel 13ter van het koninklijk besluit nr. 1"
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-3ad57f798f800d9554a0d429",
+      "versionId": "",
+      "quote": "'Artikel 4 van het koninklijk besluit van 8 juli 2025 tot wijziging van de koninklijke besluiten nrs. 1, 8 en 44 met betrekking tot de belasting over de toegevoegde waarde wat gestructureerde elektronische facturen betreft wordt opgeheven.'"
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-fc238f2657e4633dc80711e6",
+      "versionId": "",
+      "quote": "wanneer het bedrag van de verschuldigde belasting een fractie van een euro met meer dan twee decimalen bevat, moet die fractie op de hogere of op de lagere cent worden afgerond, al naargelang de derde decimaal al dan niet vijf bereikt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-6c43ba119e032874bec3cd2b",
+      "versionId": "",
+      "quote": "de in het eerste lid van dat artikel bedoelde afronding van de verschuldigde btw moet worden verricht 'per stuk' (en dus per factuur) telkens wanneer het bedrag van de belasting moet worden vermeld op een factuur."
+    },
+    {
+      "id": "e5",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-6e8c5acf3ac53e710b00c5c1",
+      "versionId": "",
+      "quote": "Om die reden wordt zowel afgeweken van het eerste lid (afrondingswijze) als van het tweede en het derde lid (afrondingsniveau) van artikel 1 van het koninklijk besluit nr. 8, ook al wordt qua afrondingswijze binnen de voormelde Europese norm op dit moment ook voorzien dat wordt afgerond op twee decimalen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-6e8c5acf3ac53e710b00c5c1",
+      "versionId": "",
+      "quote": "om redenen van boekhoudorganisatie mag het verschuldigde btw-bedrag op de factuur met name worden afgerond per goed of per dienst, per tarief of anderszins."
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-circular-2026-c-65",
+      "sourceSha256": "4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230",
+      "passageId": "p-01ca55602f2ddb2e5fa8375c",
+      "versionId": "",
+      "quote": "Hoofdstuk 4 ('Gestructureerde elektronische facturen') van dat besluit treedt evenwel in werking op 01.01.2026."
+    }
+  ],
+  "actor": {
+    "text": "Supplier issuing structured electronic invoices under VAT Code art. 53, § 2bis.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Rounds the VAT stated on a structured e-invoice according to the rounding rules contained in the European e-invoicing standard and its syntaxes, not according to the general rounding method and level of royal decree no. 8.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "General rule for other invoices: round to the cent depending on whether the third decimal reaches five, per document (per invoice), with an optional deviation per item, per rate or otherwise for accounting reasons.",
+      "evidenceIds": ["e3", "e4", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Chapter 4 of the decree applies from 1 January 2026; the repeal of art. 4 of the royal decree of 8 July 2025 took effect on 31 December 2025 according to the circular (block outside this package).",
+      "evidenceIds": ["e2", "e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "The European standard currently also rounds to two decimals, according to the circular.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-965acff777a457c876d7632fb4f5394f (context passage p-6e8c5acf3ac53e710b00c5c1).",
+    "Circular 2026/C/65 of FPS Finance (5 June 2026) is administrative guidance (INSTRUCTION), not law. It comments on the royal decree of 17 December 2025 (archived separately as vat-royal-decree-2025-12-17, not re-read here); the decree governs, the circular only binds the administration as far as its own practice goes.",
+    "Related existing proposition lk-ad49bad6-2270-4b3b-b268-50cc670ed884 records the original explanatory report and repeal marker from the e-invoicing royal decree; this one records the administration's later explanation. The archived vat-royal-decree-8-art-1 holds the decree text and was not re-read here. The EN 16931 rounding rules themselves are not archived; Peppol BIS (peppol-bis-billing-3) requires amounts with at most two decimals (UBL-DT-01).",
+    "For Flie: an invoice export should compute VAT per the EN 16931/Peppol calculation rules, not per-line rounding of its own choosing.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
