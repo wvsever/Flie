@@ -4,13 +4,13 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 592. Passage ranges: 80346.
+Sources: 592. Passage ranges: 80410.
 
 ## Extraction status
 
-- EXTRACTED: 578
+- EXTRACTED: 579
 - EXTRACTED_WITH_GAPS: 9
-- MANUAL_REVIEW: 3
+- MANUAL_REVIEW: 2
 - NO_COPY: 2
 
 ## Regulatory topics
@@ -453,7 +453,7 @@ Sources: 592. Passage ranges: 80346.
 | [Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)](sources/mobility-allowance-ceiling-royal-decree-2024-05-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Flemish ministerial decree of 28 June 2022 on the rules and technical requirements for works under art. 5.189, par. 2 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2026.md) | VERIFIED | EXTRACTED | 23 |
-| [Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (excerpt: PDF pages 9 to 15, pp. 12065 to 12071; scanned image, no text layer)](sources/nar-cao-46-binding-gazette-1990-06-13.md) | VERIFIED | MANUAL_REVIEW | 0 |
+| [Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)](sources/nar-cao-46-binding-gazette-1990-06-13.md) | VERIFIED | EXTRACTED | 64 |
 | [Royal decree of 20 September 1998 making binding National Labour Council agreement no. 68 on camera surveillance at work](sources/nar-cao-68-binding-royal-decree-1998.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 12 June 2002 making binding National Labour Council agreement no. 81 on monitoring electronic online communication data](sources/nar-cao-81-binding-royal-decree-2002.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 8 August 1983 organising a National Register of natural persons, consolidated](sources/national-register-act-1983.md) | VERIFIED | EXTRACTED | 42 |

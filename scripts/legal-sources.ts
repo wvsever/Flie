@@ -133,7 +133,8 @@ interface LegalSource {
    * The copy is a page excerpt of a larger official file that is not archived, because the
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
-   * made with `scripts/legal-pdf-excerpt.py`.
+   * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
+   * plain-text OCR transcription of those pages saved as `.txt`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -2140,13 +2141,12 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'nar-cao-46-binding-gazette-1990-06-13',
     title:
-      'Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (excerpt: PDF pages 9 to 15, pp. 12065 to 12071; scanned image, no text layer)',
+      'Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/1990/06/13_1.pdf#Page9',
-    how: 'fetch',
+    how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
-    ext: 'pdf',
-    sha256: '60cc2663bce266f3c474d93fdd9fe1876bea1ae4cc2fefba72f283a996c1f8a7',
+    sha256: 'accec97b86626807bf31b47fa2297716aec81b86cd6ee6beb1e7676b242023c6',
     excerptOf: {
       originalSha256: '51064345612dd7badee65d6325b63d68f2ef78a860b7d636c3a1480c732a6dbe',
       pages: '9-15',
