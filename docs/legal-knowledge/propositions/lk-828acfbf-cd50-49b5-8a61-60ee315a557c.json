@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-828acfbf-cd50-49b5-8a61-60ee315a557c",
+  "kind": "financial",
+  "title": "RVA E21 guidance (French): without any prior communication of economic unemployment no benefits are paid, also after the 7 paid days, unless a good-faith late communication is still sent",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-construction-economic-unemployment-fr",
+      "sourceSha256": "8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d",
+      "passageId": "p-7409ced06e3d8766489f8aa1",
+      "versionId": "",
+      "quote": "Si vous n’avez pas envoyé de communication prévisionnelle à l'ONEM, les allocations ne peuvent pas être octroyées et cela vaut également pour la période qui suit la période de 7 jours couverte par une rémunération."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-construction-economic-unemployment-fr",
+      "sourceSha256": "8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d",
+      "passageId": "p-7409ced06e3d8766489f8aa1",
+      "versionId": "",
+      "quote": "La période à partir du 8ème jour de la suspension réelle ne peut être indemnisée que si, lorsque vous avez oublié de bonne foi d’envoyer une notification, vous envoyez (encore) une communication tardive."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-construction-economic-unemployment-fr",
+      "sourceSha256": "8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d",
+      "passageId": "p-e47bc3d693e96bef540935f5",
+      "versionId": "",
+      "quote": "La loi prévoit des sanctions salariales si une de ces communications ou les deux ne sont pas envoyées ou sont envoyées tardivement."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-construction-economic-unemployment-fr",
+      "sourceSha256": "8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d",
+      "passageId": "p-0cd27a55f138d1f736f7f73b",
+      "versionId": "",
+      "quote": "vous devez payer la rémunération normale pendant 7 jours à partir du premier jour de la suspension réelle de l’exécution du contrat de travail, sauf si la communication est régularisée."
+    }
+  ],
+  "actor": {
+    "text": "PC 124 employer that suspended manual workers for economic reasons without sending the prior communication (communication prévisionnelle) to the RVA.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, no temporary-unemployment benefits can be granted, also for the period after the 7 days covered by wage; from the 8th day of actual suspension, compensation is possible only if the employer, having forgotten in good faith, still sends a late communication.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Context: a late prior communication obliges the employer to pay the normal wage for 7 days from the first day of actual suspension, unless regularised.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "7 days of normal wage (late-communication sanction); compensation possible only from the 8th day of actual suspension.",
+      "evidenceIds": ["e2", "e4"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-93d48fbb0c43e6fd1be79c7bbf67fe19 (p-7409ced06e3d8766489f8aa1, p-e47bc3d693e96bef540935f5, p-0cd27a55f138d1f736f7f73b).",
+    "Source type: RVA/ONEM employer information sheet E21 (French version, 'Dernière mise à jour : 18.03.2025'); administrative guidance describing RVA practice, not legislation. The underlying royal decree of 30 July 2010 (PC 124) and art. 51 of the Employment Contracts Act of 3 July 1978 were not re-read in this batch.",
+    "Duplicate check: the other claims of this French E21 page are already covered by propositions on the Dutch E21 sheet (rva-infoblad-e21-construction-economic), e.g. lk-ecca8dbe-f091-47f9-ab08-c772da9457b6 (late prior communication) and lk-10bfa891-38fc-45d1-8197-ad9b8544843e (no communications at all); no existing proposition states the 'no prior communication' consequence for the period after the 7 paid days. The Dutch counterpart passage was not compared word for word.",
+    "Whether the employer also owes wage for the days after the 8th day when no benefits are paid is not stated in this passage.",
+    "For Flie: Flie does not file RVA communications, ASR declarations or control cards and must never claim an RVA filing or benefit entitlement; it may at most show the company's own temporary-unemployment days as unvalidated data.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

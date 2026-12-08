@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-00ca6925-c12f-4d2f-960b-8e49241dd029",
+  "kind": "obligation",
+  "title": "RVA T71 guidance: a worker with several employers completes one eC3.2 per employer that puts the worker on temporary unemployment",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-7c89d8c44b76954da957ad4d",
+      "versionId": "",
+      "quote": "Hoeveel kaarten moet u elke maand invullen?"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-db713606aad2a9c6e4dcf3ae",
+      "versionId": "",
+      "quote": "en u wordt tijdelijk werkloos gesteld door 1 enkele werkgever, moet u slechts 1 elektronische kaart invullen (de kaart voor de werkgever die u tijdelijk werkloos stelt)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-db713606aad2a9c6e4dcf3ae",
+      "versionId": "",
+      "quote": "en u wordt tijdelijk werkloos gesteld door die 2 werkgevers, dan moet u 2 elektronische kaarten invullen (1 voor elke werkgever)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-0e3a6e073025ba1f164f7af0",
+      "versionId": "",
+      "quote": "moet u altijd uw kaart invullen voor de werkgever die u in dienst heeft vanaf de 1ste dag van de maand"
+    }
+  ],
+  "actor": {
+    "text": "Worker usually employed by two or more employers (e.g. combining part-time jobs) who is put on temporary unemployment.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, completes one electronic control card for each employer that puts the worker on temporary unemployment, and none for an employer that does not.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "For a construction employer, the card is in any case completed from the first day of every month (separate proposition).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-7c89d8c44b76954da957ad4d, p-db713606aad2a9c6e4dcf3ae); context p-0e3a6e073025ba1f164f7af0.",
+    "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "The legislative basis (royal decree of 25 November 1991 on unemployment, arts. 71 and 71ter, and its ministerial decree) was not re-read in this batch; register REG-9275e5e6 records that art. 71, fifth paragraph and art. 71ter, § 4 impose the monthly electronic control duties on PC 124 workers.",
+    "The guidance does not say how the construction-sector monthly duty applies to the card for a non-construction second employer. No product behaviour for Flie beyond not assuming one card per worker.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
