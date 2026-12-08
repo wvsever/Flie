@@ -227,5 +227,251 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Flemish Energiebesluit: Renovation loan maximum baseline maturity](lk-67828a13-eab7-4b39-b465-256614a2f86c.json) | PROPOSED |
 | [Flemish Energiebesluit: Demolition and reconstruction premium budget constraint](lk-06218a2e-561e-4367-90d1-eaa3bea54e14.json) | PROPOSED |
 | [Flemish Energiebesluit: Demolition and reconstruction premium EPB recovery condition](lk-c91001ba-50d3-4b25-a13f-b06b9f739323.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 3 §2: competent registration commission for a contractor registration application](lk-7abe16ad-12d3-4320-8957-8c57b8fde550.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 5 §1: documents attached to a contractor registration application](lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 5 §1, last paragraphs: enterprise counter requests missing documents and sets the deadline](lk-ff882596-407a-477e-9f85-2c5ba683ca3f.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 6 §1: registered contractor notifies changes within fifteen days](lk-501f9038-4525-4a22-a716-02922e6dda1b.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 6 §2: continuation of a registered contractor's activities by spouse or heirs](lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 6 §3: sole trader converted to a one-partner company informs the commission](lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 12 §1: registration commission decides within two months](lk-dcdb6316-fba6-4206-8b72-2d640c025dd1.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 20 (art. 207 KB/WIB 92): paying the tax withholding on a contractor invoice](lk-3fbb504f-2837-42d4-8073-9408f80591ed.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 22 (art. 209 §1 KB/WIB 92): refund of the excess of tax withholding](lk-36750a22-4e33-4d3a-8128-0ffda935fb4e.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 23, first paragraph: paying the social-security withholding to RSZ](lk-04d6f150-79c4-439e-beda-f3322143847b.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 23, second paragraph: validity of the RSZ certificate under art. 30bis §4](lk-b2ea0eab-9db5-4de0-819a-5509c7a7b4c9.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 23, third to fifth paragraphs: information form with each social withholding payment](lk-49633d77-569c-4937-a61a-472a4634161d.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 26 §1: employer not considered an RSZ debtor for art. 30bis §3](lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 26 §2: PC 124 employer not considered a debtor towards a subsistence fund](lk-b62565af-c28c-4a48-b851-2e046f0a3d83.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 26 §3: components of an employer's own social debts](lk-65e66af8-a945-4c58-936c-c090480c630d.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 28: RSZ exemption from the surcharge on an unpaid art. 30bis withholding](lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 29: RSZ relief from the sum due for not declaring works (art. 30bis §8)](lk-d47495fe-b508-4f65-9416-4c7abe7e7631.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 30 §1: electronic declaration of works to RSZ and identification number](lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 31 (first publication): declaration-of-works exemption below EUR 25,000 without subcontractor](lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea.json) | PROPOSED |
+| [Royal decree 27 December 2007 arts. 32–33: transitional direct filing of registration applications](lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 36: pending registration and deregistration files under the 1998 rules](lk-2da9e444-dd7a-4d9d-aabb-d4b189b6e38b.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 38: declaration-of-works scope limited to PC 124 activities until 31 May 2009](lk-d7ba004e-0551-4aee-8c3c-6115901cfb4c.json) | PROPOSED |
+| [Royal decree 27 December 2007 art. 39: catch-up declaration for works under contracts dated before 1 June 2009](lk-df8ac719-5e87-4d95-aaa0-a832c2c29d7a.json) | PROPOSED |
+| [Royal decree 11 February 2014 on electronic presence registration: identity, publication and entry into force](lk-59078b8f-b92b-4cb5-9a19-69b68d3c0550.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 1: presence-registration database security, traceability and evidential value](lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 2: requirements for the on-site registration device](lk-226f7afc-847c-41d2-9a54-1ea9a2e4260e.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 2, last paragraph: data stored temporarily in a device are not proof of registration](lk-a0e51658-3309-4c6d-b596-b84d52da1b3d.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 3: accepted registration means on site](lk-d4842be8-5d62-4f06-96bf-ea0610b67846.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 4: registration transmitted and acknowledged when the person enters the workplace](lk-cea528cd-24b3-4235-8518-a8dad3138083.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 6: RSZ retains presence-registration data for seven years](lk-0c189256-cd1e-469b-989d-e667ebd481ed.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 7, 1° to 3°: identifiers in each presence registration](lk-36a64107-8337-4258-b03c-b88e9eb77551.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 7, 4°: registration time is RSZ's receipt timestamp](lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 8: information derived from the registration keys](lk-38d3de0b-d1fb-4004-ac00-42b3322d7405.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 9: registration by another method uses an RSZ electronic interface](lk-4b84b0ee-711f-4b89-ab06-e85701bca69e.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 10: anticipatory registration up to 31 calendar days, cancellable until end of day](lk-3a60caae-c47c-45de-9958-a4f762dd081d.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 11: equivalence guarantees for another automatic registration method](lk-179d1210-1833-41c0-93fc-18dbdd395a41.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 12: contractual reminder to subcontractors of the registration duty](lk-fff87989-8275-4cd8-a142-e807c5cdade3.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 13: registration through secured applications follows the federal user regulations](lk-56dbe30a-5d72-4170-8144-12602a9a96f3.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 14: contractors can consult who is registered on the site](lk-b06a29a0-359d-4faf-9976-0df1a477cfe5.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 15: notifying contractor ensures principal, architects and coordinator can register](lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 16: informing co-contractors of accepted registration means; device compatibility](lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4.json) | PROPOSED |
+| [Royal decree 11 February 2014, report to the King on art. 31ter: on-site system or remote/advance registration; RSZ as processor](lk-1c2f746c-6179-489c-ad7e-5c066a231edd.json) | PROPOSED |
+| [Royal decree 11 February 2014, report to the King: stated purpose of presence registration](lk-4796d439-699e-4730-8cd8-a89372cab81c.json) | PROPOSED |
+| [Royal decree 11 February 2014, report and Council of State advice: acknowledgement only for capable devices; no QR-code requirement; no employee anticipatory registration](lk-6716ad2a-845c-46bb-bf5f-4bd46a66ddd7.json) | PROPOSED |
+| [Royal decree 11 February 2014, Council of State advice of 9 December 2013: legal basis and scope of contractor duties](lk-b4fa1193-a6e3-4fda-9a6d-096117408cf2.json) | PROPOSED |
+| [Royal decree 20 December 2019 executing the Recovery Code: publication and legal basis](lk-13b1c926-bba4-4a4f-a08b-6c931c884baa.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 3: service to contact before designating which debt a payment settles](lk-fec37016-a404-47c5-b5a5-ef7c3a978014.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 3/5 §2: structured communication for paying payroll withholding tax](lk-0b2913c2-99fd-4c50-b5ab-d704a3a7dae3.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 3/13: effective date of direct-debit payments of VAT, withholding on movable income and payroll withholding](lk-9ad879c4-d71c-48da-af28-c73f5d7fd2e8.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 4: paying the tax withholding under art. 55 of the Recovery Code](lk-c72a7d90-6745-4c83-a9c3-2003abb2a8d7.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 6 §1: contractor's refund request for excess tax withholding](lk-b0ce378a-fcee-42ec-80e2-80a47157d01c.json) | PROPOSED |
+| [Royal decree 20 December 2019 art. 12: prior good-faith offences disregarded after four clean calendar years](lk-b0fc10b2-0065-42e5-afa8-65c686772a74.json) | PROPOSED |
+| [Amount withheld for RSVZ social debts is paid at the same time as the contractor and only by bank transfer to RSVZ](lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca.json) | PROPOSED |
+| [Data that must accompany a withholding transfer to RSVZ: enterprise number, invoice date, number, amount excluding VAT and an invoice copy](lk-35e6632a-8382-4615-93ea-23d3f29f188b.json) | PROPOSED |
+| [Report to the King: principals and contractors in construction and cleaning withhold 15% of an invoice for a (sub)contractor with self-employed social debts](lk-3a1a1a63-7bd5-411f-be27-e567c85388bf.json) | PROPOSED |
+| [Gazette of 25 September 2026 publishes the royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on site presence registration](lk-3c073326-274c-41a4-b7e3-217331ef2a2a.json) | PROPOSED |
+| [RSVZ refunds a withholding surplus within two months of a regular request, but the term cannot start during a judicial, criminal or inspection procedure](lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7.json) | PROPOSED |
+| [RSVZ is the GDPR controller for data processed under the withholding, fines and partner-and-helper register provisions of royal decree no. 38](lk-61c5a639-3a72-4ed2-9449-4723255d8915.json) | PROPOSED |
+| [Report to the King: RSVZ withholding database keeps personal data at most five years, including invoice data](lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7.json) | PROPOSED |
+| [RSVZ allocates a withheld amount to the social insurance funds holding the debts and forwards it within 10 working days](lk-c0967449-04f6-423b-aa68-e04ebfc27b0a.json) | PROPOSED |
+| [RSVZ withholding chapter: contractor, subcontractor and social debts defined by reference to art. 15/1 of royal decree no. 38](lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1.json) | PROPOSED |
+| [RSVZ notifies a contractor within two months when a withheld amount was not fully used, and refund requests use an RSVZ form](lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a.json) | PROPOSED |
+| [Constitutional Court ruling of 2 April 2026: new rules changing pay in running employment contracts and transitional law](lk-43218d36-d696-4c3b-9d16-15b0d64b8a8e.json) | PROPOSED |
+| [Royal Decree No. 38 art. 5quater: definition of student-self-employed](lk-6f12d3a4-b82e-4402-93ba-aed47985787a.json) | PROPOSED |
+| [Royal Decree No. 38 art. 7: persons not subject to the decree as helpers](lk-2b3e026e-6e17-49d9-a24c-2ea0dea21ef0.json) | PROPOSED |
+| [Royal Decree No. 38 art. 7bis: presumption of collaborating spouse subject as helper](lk-87a43556-2930-4502-ada4-793ffb2657f9.json) | PROPOSED |
+| [Royal Decree No. 38 art. 9: 'zelfstandige' includes the helper](lk-d0100d20-dad3-41c8-b21d-b1fe0554a100.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15 § 1: quarterly contributions and joint liability for helpers, partners and mandataries](lk-dd20b724-a06b-478a-a394-8896c48f6f83.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ withholding](lk-581d76b9-3466-41bc-acbe-1a7546151bda.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15/1: indexed de minimis threshold for social debts and power to raise it](lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15/1 § 6: client must withhold 15% when paying a contractor with self-employed social debts](lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15/1 § 6: contractor must withhold 15% when paying a subcontractor with self-employed social debts](lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c.json) | PROPOSED |
+| [Royal Decree No. 38 art. 15/1 § 7: private natural-person clients are outside the RSVZ withholding](lk-992775e4-4815-4629-b3a7-bc93de91c67d.json) | PROPOSED |
+| [Royal Decree No. 38 art. 16 § 2: limitation of claims for contributions and art. 17bis fines](lk-f5ea1535-450c-4b67-acc4-900c3fb2b308.json) | PROPOSED |
+| [Royal Decree No. 38 art. 17ter: procedure and notice deadline for art. 17bis fines on clients and contractors](lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0.json) | PROPOSED |
+| [Royal Decree No. 38 art. 17ter: art. 17bis fines are collected like social contributions and paid first](lk-280f773f-8df4-40e1-92cf-8b972eda32d4.json) | PROPOSED |
+| [Royal Decree No. 38 art. 17quinquies: five-year period to impose art. 17bis fines](lk-b88135bf-590c-478f-9612-ac5d8eb00da5.json) | PROPOSED |
+| [Royal Decree No. 38 art. 23bis §§ 1-2: duty to give RSVZ officials information and access to records](lk-dbd4ee15-a35c-431c-b390-693479cd6915.json) | PROPOSED |
+| [Royal Decree No. 38 art. 23bis/1: construction companies must register working partners in the KBO](lk-eaed5143-e23d-4a30-8b76-016ae9e6b671.json) | PROPOSED |
+| [Royal Decree No. 38 art. 23bis/2: self-employed construction contractors must register helpers in the KBO](lk-e56a6027-9a83-4511-8447-c6457d227bc3.json) | PROPOSED |
+| [RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026](lk-2927c93f-04ea-4a12-93be-570ac89d159b.json) | PROPOSED |
+| [RSVZ guidance: check Check Inhoudingsplicht before paying an invoice for covered works](lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d.json) | PROPOSED |
+| [RSVZ guidance: combined withholding percentages on an invoice and 50% cap](lk-62e29324-da47-4caf-824c-dee7f27924b9.json) | PROPOSED |
+| [RSVZ guidance: validity of Check Inhoudingsplicht status decisions](lk-6bdb671c-69a3-4af9-8d84-ae25cf578563.json) | PROPOSED |
+| [RSVZ guidance: self-employed withholding not applied when RSZ and tax withholding already apply](lk-7bf6e2df-63f8-4fa5-a723-f283d2872dd5.json) | PROPOSED |
+| [RSVZ guidance: what a contractor shown in red on Check Inhoudingsplicht should do](lk-d790b1d5-8125-4719-bb4d-1cdce045d4d4.json) | PROPOSED |
+| [RSVZ press release: 15% withholding on invoices for self-employed social debts in immovable works](lk-e89abbb2-1201-48ea-80f7-3e1f67de779b.json) | PROPOSED |
+| [Self-employed social debt for RSVZ withholding: content, exclusions and 2026 threshold](lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8.json) | PROPOSED |
+| [RSVZ withholding phase-in: warning letters from 1 October 2026, entry into force end of October](lk-e93bd9f2-6752-4fd0-bff9-e8e309675362.json) | PROPOSED |
+| [checkinhoudingsplicht.be statuses (green/grey/red) and their validity](lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5.json) | PROPOSED |
+| [Checkinatwork: who must be registered and shared responsibility for registration](lk-6f1e8371-5963-4952-b2ac-4af78d8e8180.json) | PROPOSED |
+| [Checkinatwork: employer or contractor ensures registration of employees and subcontractors](lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7.json) | PROPOSED |
+| [Checkinatwork: employees must make sure their presence is registered](lk-af846e3c-81c1-4ff1-96ce-6b2820d44329.json) | PROPOSED |
+| [Checkinatwork: self-employed subcontractors must be registered under the employee rules](lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6.json) | PROPOSED |
+| [Checkinatwork: user undertaking registers presence of temporary agency workers](lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd.json) | PROPOSED |
+| [CIaO: IN and OUT registration for cleaning and maintenance under a declaration of works](lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87.json) | PROPOSED |
+| [Invoice withholding for social and tax debts: check co-contractors and withhold if debts exist](lk-177442f5-965f-49d0-8615-f2000ddd5676.json) | PROPOSED |
+| [Withholding guidance: who is a principal (opdrachtgever) and a contractor (aannemer)](lk-1f4813a4-8299-4f50-bc48-7816f878108e.json) | PROPOSED |
+| [Scope of invoice withholding: immovable works, ready-mix concrete, security and meat sector; RSVZ part only for immovable works](lk-222ce3e8-f84f-4828-a605-1d25d3ba313a.json) | PROPOSED |
+| [Factors creating an RSZ social debt for invoice withholding](lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4.json) | PROPOSED |
+| [Factors creating a PDOK (construction fund) social debt for invoice withholding](lk-08fab884-fb5a-4549-81c3-2440e1767fe0.json) | PROPOSED |
+| [Undertakings to which the social-debt withholding criteria apply](lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7.json) | PROPOSED |
+| [When and how to consult withholding status: at contract and before every invoice payment](lk-33654d54-2488-4afc-979e-ba0b2b867810.json) | PROPOSED |
+| [BillRetainment access and use restrictions; no tax-side payment preparation](lk-f45d1b85-8dcf-4814-b437-3e7268af4f73.json) | PROPOSED |
+| [Withholding percentages: tax 15%, social 35% (RSZ/funds) and 15% (RSVZ)](lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248.json) | PROPOSED |
+| [50% overall cap and neutralisation of the RSVZ 15% in published status](lk-9416e834-8d1c-4d22-897a-88eddb4c3862.json) | PROPOSED |
+| [Monthly publication of withholding statuses on the Friday after the last Thursday](lk-09e26db0-f0bc-462c-b461-385608a7dcd6.json) | PROPOSED |
+| [Proof of consultation: no screenshot needed for social part; tax part requires an FOD Financiën certificate](lk-5e5dea03-dea9-439e-bda4-7d7273b4def7.json) | PROPOSED |
+| [Preparing and paying the social-part withholding with a unique structured communication](lk-7f247b86-362f-4f86-a85e-ba9ee726a18b.json) | PROPOSED |
+| [Withholding payment accounts and timing: immediately, together with the invoice payment](lk-a306012f-a61e-44cb-8120-efdb5cc5503b.json) | PROPOSED |
+| [RSVZ-related withholding paid to the RSZ 'Retenue Sociale Inhoudingen' account, not directly to RSVZ (RSZ FAQ)](lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755.json) | PROPOSED |
+| [Social-part limitation certificate for invoices above EUR 7,143 excl. VAT; none for RSVZ part](lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9.json) | PROPOSED |
+| [Tax-part limitation certificate: 20-day validity and 15% comparison](lk-3a795633-5e0a-42de-84ba-1a78e882d91f.json) | PROPOSED |
+| [Exemption from withholding for debtors with payment deferral or strictly respecting court-ordered terms](lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50.json) | PROPOSED |
+| [Social-part sanction: surcharge equal to the unpaid withholding, with possible full or 50% exemption](lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071.json) | PROPOSED |
+| [RSVZ part: administrative fine for not applying withholding, possibly leading to own withholding status](lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2.json) | PROPOSED |
+| [Social joint liability of principal and contractor for co-contractor's social debts, with caps](lk-c222a952-5f98-4c11-8c0d-0926ac62074e.json) | PROPOSED |
+| [Tax-part sanctions: fine of double the amount not withheld and joint liability](lk-11d64c79-134a-466e-877c-cc60acf721e9.json) | PROPOSED |
+| [Identifying the reporting institution from the withholding percentage and regularisation contacts](lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197.json) | PROPOSED |
+| [Act of 27 June 1969 applies to employees and employers bound by an employment contract (art. 1, § 1)](lk-cbb0edbb-19cd-4d64-be28-8eca53a05867.json) | PROPOSED |
+| [RSZ communicates the amount of its claim against a named employer to a requester with a legitimate interest (art. 12, § 1)](lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98.json) | PROPOSED |
+| [RSZ databases let principals and contractors check whether invoice withholding is required; debt certificate limits the withholding (art. 12, § 2)](lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784.json) | PROPOSED |
+| [Debts under a respected payment plan are disregarded when assessing social debts for the withholding databases (art. 12, § 3)](lk-9631fe56-5fad-4ded-a28e-4db3142ba139.json) | PROPOSED |
+| [Only parties that can be jointly liable may consult the RSZ withholding databases, and must be able to justify each consultation (art. 12, § 4, future law)](lk-2b09051b-99e8-4eef-9626-773bec983aac.json) | PROPOSED |
+| [RSZ logs each consulting undertaking's connection data for five years (art. 12, § 4, future law)](lk-0779cf71-3265-4015-9623-866e26f582de.json) | PROPOSED |
+| [Social security contributions are calculated on wages as defined by the Wage Protection Act, with listed exclusions (art. 14)](lk-da21432f-bb3d-45d2-b8de-f4257d203351.json) | PROPOSED |
+| [Employer must prove the reality of costs it bears when contested, otherwise RSZ may issue an additional declaration (art. 14, § 4)](lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc.json) | PROPOSED |
+| [Employer must register with RSZ and send the contribution declaration electronically within the term set by royal decree (art. 21)](lk-f94c098d-3b39-4c9e-93ba-138f5b78125b.json) | PROPOSED |
+| [Flexi-job wage and performance data due by the 5th day after payroll calculation (art. 21/1)](lk-6c692831-196c-4578-9d02-624ca5cb7e9e.json) | PROPOSED |
+| [Employer that stops employing insured staff for at least a calendar quarter must notify RSZ (art. 21bis)](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | PROPOSED |
+| [RSZ assesses contributions ex officio when the declaration is missing, incomplete or wrong (art. 22)](lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a.json) | PROPOSED |
+| [Part-time workers are presumed full-time when their work is not recorded or their schedules not published (art. 22ter)](lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8.json) | PROPOSED |
+| [Missing Dimona: RSZ charges a solidarity contribution of three times basic contributions on the minimum income, at least EUR 2,500 (art. 22quater)](lk-816f1422-2226-4581-b106-cc291c5ab98b.json) | PROPOSED |
+| [Employer withholds the employee contribution at each wage payment and pays it to RSZ quarterly (art. 23)](lk-c262bc5d-131c-4f9a-beb4-cc456398b539.json) | PROPOSED |
+| [Employer may not recover from the employee contributions it failed to withhold in time, and must make good the employee's loss (art. 26)](lk-f7cb73bd-ec84-418a-a547-8644c449450b.json) | PROPOSED |
+| [Late payment of contributions: surcharge up to 10% and 7% late-payment interest; fixed fee for late advances (art. 28)](lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b.json) | PROPOSED |
+| [Late, incomplete or incorrect contribution declaration incurs a fee set by royal decree (art. 29)](lk-bda29778-fa3e-451d-9818-d1842019ef25.json) | PROPOSED |
+| [Employer mandataries that breach their obligations owe RSZ a fixed fee (art. 30)](lk-89fd86ba-7db0-45dc-901f-e6a6d189e857.json) | PROPOSED |
+| [Art. 30bis definitions: works, principal, contractor and subcontractor for chain liability and declaration of works](lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5.json) | PROPOSED |
+| [Joint liability for a co-contractor's social debts when it had debts at contract conclusion, capped at the price excl. VAT (art. 30bis, § 3)](lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d.json) | PROPOSED |
+| [Who counts as a social debtor for art. 30bis; listing as debtor of a jointly liable party that does not pay within 30 days (art. 30bis, § 3)](lk-779d3696-bfdc-4084-9c84-e2ecd192aafc.json) | PROPOSED |
+| [Not a social debtor for art. 30bis: declarations sent, at most EUR 2,500 owed; PC 124 provisions paid; fund debts at most EUR 70 (art. 30bis, § 3/1)](lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437.json) | PROPOSED |
+| [Cascade joint liability up the chain when a subcontractor does not pay sums claimed (art. 30bis, § 3/2)](lk-576853eb-7578-416a-82ce-6e3451c8f949.json) | PROPOSED |
+| [35% withholding on each payment to a (sub)contractor with social debts at payment time, capped at the debts (art. 30bis, § 4)](lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f.json) | PROPOSED |
+| [Debt certificate for invoices of EUR 7,143 or more; 35% of the invoice if not supplied within a month (art. 30bis, § 4)](lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94.json) | PROPOSED |
+| [No art. 30bis withholding on payments to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate (art. 30bis, § 4)](lk-c0e7023b-c66d-43d7-90de-1431aba539ee.json) | PROPOSED |
+| [Surcharge equal to the amount not withheld and paid; reduction to 20% or exemption possible (art. 30bis, § 5)](lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f.json) | PROPOSED |
+| [Partners in a temporary or silent partnership are jointly liable among themselves for sums owed under art. 30bis (§ 6)](lk-118ac8a1-9d76-4463-944f-abb3d7fa735f.json) | PROPOSED |
+| [Declaration of works: contractor informs RSZ before works start, including subcontractors, start and end dates and cancellations (art. 30bis, § 7)](lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9.json) | PROPOSED |
+| [Persons treated as the declaring contractor: own-account developers and contractors, and persons required to give prior safety notice (art. 30bis, § 7)](lk-267340fe-3146-4f8f-91cf-41c97bdad85f.json) | PROPOSED |
+| [RSZ data from declarations of works kept at most three years after completion, proceedings or recovery (art. 30bis, § 7/1, future law)](lk-5ecbc2c1-e122-4669-ac15-610ec208a24b.json) | PROPOSED |
+| [5% of undeclared works excl. VAT owed by a contractor or subcontractor that breaches the declaration-of-works duty (art. 30bis, § 8)](lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1.json) | PROPOSED |
+| [The King may limit the declaration of works to works above set amounts; not for prior-notice works or, in the future text, cleaning and maintenance (art. 30bis, § 9)](lk-b916c4ee-7cab-41c8-958e-2950d84803c7.json) | PROPOSED |
+| [Art. 30bis does not apply to a natural-person principal having works done exclusively for private purposes, and survives insolvency (art. 30bis, §§ 10-11)](lk-d759add6-e4a3-47ae-84c4-dc734262c09b.json) | PROPOSED |
+| [Art. 30ter: joint liability for social debts in activities designated by the King, capped at the price excl. VAT](lk-309c8e54-e915-4a12-980f-9b952e00bf34.json) | PROPOSED |
+| [Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated activities](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | PROPOSED |
+| [Art. 30ter: prior notification of designated activities and 5% of undeclared activities (§§ 7-11)](lk-d51aaf86-8ee3-4e4d-b162-8b300497703b.json) | PROPOSED |
+| [Art. 30quinquies (future): joint liability and debtor thresholds for removal (verhuis) activities](lk-8fe7085e-fc02-442e-a434-30c69ddb54ab.json) | PROPOSED |
+| [Art. 30quinquies (future): 35% withholding, EUR 7,143 certificate and surcharge for removal activities](lk-d044b157-f963-4566-9f66-8510587dee8e.json) | PROPOSED |
+| [Art. 30quinquies (future): register removal activities before start in RSZ's system, with principal, workplace and subcontractor data](lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51.json) | PROPOSED |
+| [Art. 30quinquies (future): 5% of unregistered removal works; private-purpose principal excluded](lk-66525bae-6be6-4af1-891c-6fd250d5a6a2.json) | PROPOSED |
+| [RSZ recovers contributions and 30bis/30ter sums by enforcement order after a final formal notice with a one-month period (art. 40)](lk-55ed41b9-a90e-404b-9378-1ea1d08558bc.json) | PROPOSED |
+| [RSZ claims against employers and art. 30bis/30ter persons are time-barred after three years, ten in case of fraud (art. 42)](lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b.json) | PROPOSED |
+| [Voluntary extra benefits may not distinguish between employees of the same category; regulation with staff representatives above 20 employees (art. 45)](lk-1e726090-8493-47b8-870d-a33168998cd6.json) | PROPOSED |
+| [Social Penal Code art. 108 (new): criminal fine may be doubled for a repeat offence within three years (Act of 15 May 2024, art. 51)](lk-3fdbe3de-5f4b-4d85-9808-9691dbb646c0.json) | PROPOSED |
+| [Social Penal Code arts. 110/1 and 115/1 (new): knowingly and willingly committed level-4 infringements are an aggravating factor (Act of 15 May 2024, arts. 52 and 56)](lk-6890bb75-0889-4020-958f-b45d3035f6e9.json) | PROPOSED |
+| [Social Penal Code art. 163: unlawful wage deductions punished at level 3, fine multiplied by workers concerned (Act of 15 May 2024, art. 77)](lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63.json) | PROPOSED |
+| [Social Penal Code art. 164: level 3 for not giving a pay slip at each final wage payment or not informing the worker of daily and weekly working time performed (Act of 15 May 2024, art. 78)](lk-ba48a37d-152b-41f7-8455-d6961b84bf49.json) | PROPOSED |
+| [Social Penal Code art. 166/1 (new): failure to grant due eco-cheques on time punished at level 2 (Act of 15 May 2024, art. 80)](lk-c8bd5893-1177-4075-94ac-944be24cb219.json) | PROPOSED |
+| [Employment Contracts Act art. 39ter (replaced): EUR 1,800 employability budget for dismissed employees with a notice of at least 30 weeks (Act of 15 May 2024, art. 139)](lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1.json) | PROPOSED |
+| [Subcontracting-chain definitions and scope: construction (art. 30bis works), meat and removal sectors (Act of 15 May 2024, arts. 145-146)](lk-10096441-f577-4486-884b-4d409f9979d0.json) | PROPOSED |
+| [Act of 15 May 2024 art. 147: ban on subcontracting the whole contract (financial subcontracting)](lk-e664fe26-1f00-492b-8355-15b65f8a2cb6.json) | PROPOSED |
+| [Act of 15 May 2024 art. 148: maximum three subcontracting levels for removals](lk-4c2cd3bf-aef0-4848-892e-e2e00d2443e4.json) | PROPOSED |
+| [Act of 15 May 2024 art. 148: subcontractor informs its subcontractors in writing of its chain level](lk-ec13aac1-3100-4b87-9f74-b159bee0cd16.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/6 (inserted by Act of 15 May 2024 art. 150): removals chain-liability definitions](lk-b72da3c7-1787-403e-8da5-2afb7f553793.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/7 (Act of 15 May 2024 art. 151): removals joint wage liability governed only by section 1/2](lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/8 §§ 1-2: principal's joint wage liability and 65%/50% invoice withholding for listed removals contractor](lk-de295ba2-36d2-4202-ab97-a43c50bc7f52.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/8 §§ 3-5: contractor and intermediate contractor joint wage liability and withholding for listed removals subcontractor](lk-47955aa1-8f2f-41ad-8941-36955ab1ab04.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/9: removals contractors inform the principal and consult the wage-debt database before work starts](lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/10: listed removals contractor or subcontractor reports each new contract to social inspectors](lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba.json) | PROPOSED |
+| [Wage Protection Act art. 35/6/12: posting the art. 49/4 notice at the workplace (removals)](lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd.json) | PROPOSED |
+| [Wage Protection Act art. 35/8 (Act of 15 May 2024 art. 158): separate joint liability regime for employing illegally staying third-country nationals](lk-e22b8b97-01bc-4805-9ee9-706540ab60cd.json) | PROPOSED |
+| [Wage Protection Act art. 35/14: wage owed and wage-debt database (removals)](lk-8827a7f8-3633-4d43-bf57-c4f7810137f6.json) | PROPOSED |
+| [Wage Protection Act art. 35/15 § 3: restricted, logged consultation of the removals wage-debt database](lk-43826326-b270-4e54-a22a-4af35ab12520.json) | PROPOSED |
+| [Wage Protection Act art. 35/15 § 6: listed removals company informs its workers with a client list and signed receipt](lk-c8b88cce-5ca0-47d3-af0c-f76aff41e51b.json) | PROPOSED |
+| [Wage Protection Act art. 35/15 § 7: removal from the wage-debt database after proof of wage payment](lk-668e97c0-3392-4ded-8b0e-18cb31295646.json) | PROPOSED |
+| [Act of 15 May 2024 art. 182: electronic presence registration at removals workplaces](lk-a99add41-c04a-4106-b282-ef247833f08b.json) | PROPOSED |
+| [Act of 15 May 2024 art. 183: data recorded by removals presence registration](lk-f2675dda-baf9-4612-a238-8fd0d2d118bc.json) | PROPOSED |
+| [Act of 15 May 2024 art. 189 § 2: removals time registration at start, correction within 8 hours, cancellation same day](lk-2d92d993-d419-43b2-9f92-53cc9d051e5f.json) | PROPOSED |
+| [Act of 15 May 2024 art. 192: contractor provides and every chain party uses the removals registration system](lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0.json) | PROPOSED |
+| [Act of 15 May 2024 art. 193: responsibility for supply, placement and functioning of the removals registration device](lk-04e71ef5-bd9e-4821-beb2-6138f1276481.json) | PROPOSED |
+| [Act of 27 June 1969 art. 30quinquies §§ 1-2 (Act of 15 May 2024 art. 201): joint liability for social debts in removals](lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1.json) | PROPOSED |
+| [Art. 30quinquies § 3: cascading joint liability up the removals chain after 30 days](lk-61327fd3-8758-4ff7-8109-343267a227fe.json) | PROPOSED |
+| [Art. 30quinquies § 4: when an employer is not a social-debt debtor (removals)](lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4.json) | PROPOSED |
+| [Art. 30quinquies § 5: 35% withholding on payments to a removals (sub)contractor with social debts](lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38.json) | PROPOSED |
+| [Art. 30quinquies § 6: surcharge equal to the unpaid withholding, reduction and appeal (removals)](lk-0dae53ba-b891-4acc-917a-91bb5adc9269.json) | PROPOSED |
+| [Art. 30quinquies § 8: declaration of removals activities to RSZ before start](lk-97ef1089-7ae4-4f10-90ef-001d107603b8.json) | PROPOSED |
+| [Art. 30quinquies §§ 9-11: 5% sum for undeclared removals works, private-client exclusion and insolvency](lk-219f41cb-f037-4619-a0e1-71faa4b464fc.json) | PROPOSED |
+| [Act of 27 June 1969 art. 12 § 4 (Act of 15 May 2024 art. 202): restricted, logged consultation of RSZ debt databases](lk-1003630e-be6b-4083-b403-bde12e3a647f.json) | PROPOSED |
+| [Act of 27 June 1969 art. 30bis § 7/1 (Act of 15 May 2024 art. 203): declaration-of-works data retained at most three years](lk-e77c778a-4a46-495b-9a25-6b4567d86d1e.json) | PROPOSED |
+| [Act of 15 May 2024 art. 205: declaration of works for own-account contractors excludes public bodies and certain cleaning](lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925.json) | PROPOSED |
+| [Royal decree of 15 February 2016 preamble: legal basis and construction fair-competition motivation for the presence-registration threshold change](lk-0b368dc0-484d-4dcb-b7a1-ec681cc72079.json) | PROPOSED |
+| [Royal decree of 20 December 2024: identity, entry into force and purpose (payroll withholding-tax exemption formalities)](lk-ed008875-fa7a-4d00-ab7d-b2b846128301.json) | PROPOSED |
+| [KB/WIB 92 annex IIIbis (RD 20 December 2024 art. 2): overtime exemption codes 51/52 (immovable works) and 82/83 (road and rail works)](lk-7801bf03-6473-42f5-a903-064dd8a2c1dd.json) | PROPOSED |
+| [Report to the King (RD 20 December 2024): overtime exemption ceilings 180 h for immovable works with electronic presence registration and 280 h for imposed road/rail night or weekend works](lk-e927961f-d556-4427-b16d-c83243629466.json) | PROPOSED |
+| [RD 20 December 2024 art. 1 and report: shift-work-bis correction factor and natural-disaster withholding-tax exemption (30%)](lk-61d6d575-5b25-4439-83be-042bcd66f683.json) | PROPOSED |
+| [KB/WIB 92 annex IIIter VIII/1 (RD 20 December 2024 art. 3): nominative list for natural-disaster withholding-tax exemption](lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df.json) | PROPOSED |
+| [Limosa declaration (RSZ portal guidance): additional data for a posted employee, including PC 124 fidelity-stamp-equivalent question](lk-5549988b-fb42-4db1-8934-4b460a0652b0.json) | PROPOSED |
+| [Limosa self-employed construction: works on immovable property in scope](lk-88bfb069-9fc6-4654-89cf-681963ecfae8.json) | PROPOSED |
+| [Limosa self-employed construction: activities of other joint committees counted](lk-b5fd6e9b-9860-4351-823a-9b48f0683885.json) | PROPOSED |
+| [PC 124 agency work allowed only in three cases](lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5.json) | PROPOSED |
+| [PC 124 agency worker: 16-hour safety certificate and C3.2A document](lk-ead865ae-4144-42bb-9548-0e029e1a46fd.json) | PROPOSED |
+| [PC 124 agency work to replace an unfit permanent worker](lk-d9eacadf-df53-4e65-b61e-03662c16d2c8.json) | PROPOSED |
+| [PC 124 agency work for temporary workload increase needs union delegation consent](lk-2e855129-66b8-459f-a097-dd8b58d67281.json) | PROPOSED |
+| [PC 124 agency work for inflow requires prior information and consultation](lk-11177a4b-92b9-4ac8-8d68-ce708e0aed9d.json) | PROPOSED |
+| [PC 124 conditions on user undertakings and recognised construction agencies](lk-a4b22e9a-3809-4d73-8ef9-d658e546e175.json) | PROPOSED |
+| [PC 124 construction agency is a subcontractor for Art. 30bis and Art. 400 WIB withholding](lk-da0cd4b4-f880-4e12-8697-9271ec395743.json) | PROPOSED |
+| [PC 124 agency day-performance cap of 10 percent for undertakings with more than 10 workers](lk-c57b1226-2002-431e-b058-16c0da28ef1b.json) | PROPOSED |
+| [PC 124 agency work: no one-day contracts and 6-month cap for workload increase](lk-077899a7-dee1-4cd0-a5bf-de027c56ea6e.json) | PROPOSED |
+| [PC 124 user duties on agency worker safety, protective equipment and accident reporting](lk-ac3fabb5-fdee-4f2c-b0e9-cd1d858f80b6.json) | PROPOSED |
+| [PC 124 economic temporary unemployment: notification by posting or written notice](lk-a6280b58-3113-428d-9920-2a4757b43f3b.json) | PROPOSED |
+| [PC 124 economic temporary unemployment: notice periods](lk-742b6ea0-c85c-451b-a551-3b5b56f56587.json) | PROPOSED |
+| [PC 124 economic temporary unemployment: four-week maximum full suspension](lk-8635ea07-6f3a-409a-822e-9314a02154ac.json) | PROPOSED |
+| [PC 124 economic temporary unemployment: partial-work regime durations](lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771.json) | PROPOSED |
+| [PC 124 working-conditions CAO: dredging and ready-mix concrete supplementary agreements](lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88.json) | PROPOSED |
+| [PC 124 wage category II A](lk-e6c17041-c675-454d-a202-c4d5122f36b8.json) | PROPOSED |
+| [PC 124 category IV wage for operators of machines of at least 50 hp](lk-d8834d9f-1065-4251-bc28-88b037e5f2a0.json) | PROPOSED |
+| [PC 124 wage increases and indexation added to actual wages](lk-350a901b-b074-4ac6-b67f-f6455c9fae30.json) | PROPOSED |
+| [PC 124 wage payment timing and final pay on dismissal](lk-c6ec76a3-1089-4218-ad4f-398493c09b68.json) | PROPOSED |
+| [PC 124 equal pay for male and female workers](lk-e66b3a26-880c-4af4-9c13-94756f696d63.json) | PROPOSED |
+| [PC 124 travel between work sites paid as working time](lk-aca396ce-45e2-4e06-8d12-16ab43cf9217.json) | PROPOSED |
+| [PC 124 foreman (meestergast) minimum wage premium](lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0.json) | PROPOSED |
+| [PC 124 hazardous-work wage supplements paid only for time spent](lk-ee114bef-2619-46df-b06d-c72364bead7c.json) | PROPOSED |
+| [PC 124 hazardous-work supplement percentages (heights, trenches, demolition)](lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490.json) | PROPOSED |
+| [PC 124 unhealthy or arduous work supplements and compressed-air shifts](lk-4126323b-c74e-4de9-aa44-f19ca53a404e.json) | PROPOSED |
+| [PC 124 employer must provide rain and cold protective clothing](lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e.json) | PROPOSED |
+| [PC 124 tool wear allowance and tools supplied by shell-construction firms](lk-38f2bf6f-693c-4449-8968-15c819e9a432.json) | PROPOSED |
+| [PC 124 employer contribution to commuting costs and mobility allowance](lk-23236fa4-f425-4b38-80bf-a78114252b06.json) | PROPOSED |
+| [PC 124 commuting allowances: actual kilometres and 10 km exemption](lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260.json) | PROPOSED |
+| [PC 124 travel-cost reimbursement scales A and B](lk-8b66ad3e-e77a-4eea-9afc-831601c0d947.json) | PROPOSED |
+| [PC 124 mobility allowance rates per kilometre (2011-2012)](lk-fe18a541-36b3-48e0-8188-5f2ab590fd72.json) | PROPOSED |
+| [PC 124 quarterly written detail of daily kilometres and mobility allowance](lk-94d596fb-056f-43bc-9cf3-7ff96b214452.json) | PROPOSED |
+| [PC 124 board and lodging when daily return home is impossible](lk-0bf95f62-8143-420e-9109-e76652bd6e80.json) | PROPOSED |
+| [PC 124 board and lodging allowance amounts and quarterly indexation](lk-a82a0bfb-4ea3-432e-b293-e200488e98bd.json) | PROPOSED |
+| [PC 124 employer bears tachograph driver card cost with pro-rata repayment](lk-45a78abf-ab69-40f4-be77-e9fc063eab9c.json) | PROPOSED |
+| [PC 124 mobility scales A and B annexed for 2011 and 2012](lk-aeab4141-11d3-4367-9a17-29192da1327c.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
