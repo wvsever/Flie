@@ -968,7 +968,7 @@ Read on 5 December 2026 from `social-security-act-1969` (text to 2 July 2026) an
 
 ### Limosa (Programme Act (I) of 27 December 2006)
 
-Read on 5 December 2026 from `programme-act-2006-12-27` (Justel, text to 4 June 2024).
+Read on 5 December 2026 from `programme-act-2006-12-27` (Justel, text to 4 June 2024). *8 December 2026:* Justel's header 'Opheffing : 1 april 2007 (ART. 206)' marks the end of the temporary art. 206 under art. 207 (clinical-biology settlements); the Act itself is not repealed.
 
 - **Before work** (art. 139): the foreign employer declares a posted worker to RSZ before the work starts and receives a receipt; a longer posting is declared again before the declared end.
 - **The user's own report** (art. 141): the company where or for which a posted worker works, directly or through subcontracting, reports to RSZ, electronically and before the worker starts, the identity of each posted worker who cannot show the receipt. The King may exempt persons: the royal decree of 20 March 2007 lists the exemptions (art. 1) and the risk sectors, construction, meat and cleaning (art. 3). The 8-day exemption for assembly or first installation "geldt evenwel niet voor activiteiten in de bouwsector"; an urgent repair of a machine by its supplier's technicians, at most 5 days a calendar month, has no such exclusion; the company's own report is exempt only for a natural person "voor strikt private doeleinden" (art. 8).
@@ -998,6 +998,8 @@ Read on 5 December 2026 from `regulation-883-2004` (consolidated to 31 July 2019
 
 - **Who stays insured at home** (883/2004, art. 12): a posted worker for up to 24 months of foreseen work, not sent to replace another posted person; a self-employed person doing similar work, up to 24 months.
 - **Notice and statement** (987/2009, arts. 15 and 19): the employer informs the home institution, if possible beforehand; on request the institution states which legislation applies and until when. Such a document binds the other states' institutions until withdrawn (art. 5).
+
+*8 December 2026:* Regulation (EU) 2026/2359 (`regulation-2026-2359`) amends both Regulations and is in force from 1 November 2026, but its posting, A1 and unemployment changes (883/2004 art. 12; 987/2009 arts. 14 to 16) apply only from 2 November 2028, and a posting that started before then keeps the old art. 12 (883/2004 art. 87 ter(4)). The consolidations of 1 November 2026 (`regulation-883-2004-consolidated-2026-11-01`, `regulation-987-2009-consolidated-2026-11-01`) already print that 2028 wording; the wording of 987/2009 arts. 14 to 16 in force today is in `regulation-987-2009-consolidated-2018-01-01`, and `regulation-883-2004` stays right for today apart from art. 11(5) and the deleted art. 87 bis(2) ([REG-780d9ef1-f339-41fe-8732-1c158757b304](regulations-details.md#reg-780d9ef1-f339-41fe-8732-1c158757b304)).
 
 ### Dimona (royal decree of 5 November 2002)
 
