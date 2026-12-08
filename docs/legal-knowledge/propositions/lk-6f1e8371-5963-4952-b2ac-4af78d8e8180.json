@@ -29,6 +29,70 @@
       "passageId": "p-7d35d2d317a24334578231c6",
       "versionId": "",
       "quote": "Zij moeten onderling afspreken wie de registratie doet, en beide partijen kunnen controleren of de registratie gebeurd is."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "Via Checkinatwork registreren werkgevers en aannemers de aanwezigheid van hun eigen werknemers, van hun onderaannemers en van hun zelfstandige onderaannemers."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "De werknemers of zelfstandige onderaannemers kunnen zich ook zelf in het systeem aanmelden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "De registratie moet dagelijks gebeuren"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "de persoon die de werken uitvoert aan het werk gaat."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "op een werkplaats waarvan de totale kost gelijk is aan of hoger is dan een specifiek drempelbedrag"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "De werkplaatsen die vallen onder de verplichte aanwezigheidsregistratie via Checkinatwork moeten aangegeven zijn in de Aangifte van werken."
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "Dit geldt voor plaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan 500.000 euro."
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-checkinatwork-portal",
+      "sourceSha256": "02f190d403ca9a68fb8c722f79599d10db2fcfd2eae31a6267765321f77b386c",
+      "passageId": "p-acdc708404197f2bf4df9764",
+      "versionId": "",
+      "quote": "zal de registratieverplichting pas in werking treden op 1 april 2027."
     }
   ],
   "actor": {
@@ -36,13 +100,17 @@
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Ensure that everyone performing construction work or certain meat-sector work at a workplace is registered in Checkinatwork; agree between them who registers.",
-    "evidenceIds": ["e1", "e3"]
+    "text": "Ensure that everyone performing construction work or certain meat-sector work at a workplace is registered in Checkinatwork; agree between them who registers. RSZ's portal page (also guidance) adds that employers and contractors register their own employees, subcontractors and self-employed subcontractors, and that employees or self-employed subcontractors can also register themselves.",
+    "evidenceIds": ["e1", "e3", "e4", "e5"]
   },
   "conditions": [
     {
       "text": "Construction work or certain meat-sector work performed at a workplace.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "RSZ portal page (guidance): the site's total cost is at or above a specific threshold (amount not stated on that page), and sites under compulsory Checkinatwork registration must be notified in the declaration of works. Its notice of 30 July 2026 states, for the IN and OUT regime, sites with works of a total amount excluding VAT of at least 500,000 euro.",
+      "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
   "exceptions": [
@@ -51,11 +119,16 @@
       "evidenceIds": ["e1"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "RSZ portal page (guidance): registration must be made daily, before the person who carries out the works starts work. Its notice of 30 July 2026 says the IN and OUT obligation only takes effect on 1 April 2027.",
+      "evidenceIds": ["e6", "e7", "e11"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
-    "The page does not state the thresholds (e.g. worksite value) or timing of registration; those come from the legal texts and other pages.",
+    "The who-registers page does not state the threshold or the timing; the RSZ portal page rsz-checkinatwork-portal (also guidance, not law) gives daily registration before work starts, refers to a 'specific threshold' without the amount, and states 500,000 euro excluding VAT for the IN and OUT regime. The legal threshold is in the Welfare Act, art. 31bis (not re-read for this proposition). Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027; RSZ's Checkinatwork portal notice of 30 July 2026 (rsz-checkinatwork-portal, INSTRUCTION, guidance, not law) says the IN and OUT registration obligation will only take effect on 1 April 2027. No legal text setting 1 April 2027 was found; the notice does not amend art. 8.",
     "Both parties can check whether the registration was made; the page does not say how liability is divided if no one registers.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
