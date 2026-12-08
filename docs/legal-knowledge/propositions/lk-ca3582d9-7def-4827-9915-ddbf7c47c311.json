@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-ca3582d9-7def-4827-9915-ddbf7c47c311",
+  "kind": "financial",
+  "title": "Combined invoice withholding: RSZ/funds 35%, RSVZ 15%, together 50%; total across all regimes never exceeds 50% of the invoice excluding VAT",
+  "actor": {
+    "text": "Principal or contractor applying invoice withholding as indicated by the official online service.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Withhold 35% where only RSZ/OPOC/FSEG social debts exist, 15% where only self-employed social debts exist, and 50% where both apply (which implies no tax debts); the total of all withholdings never exceeds 50% of the invoice excluding VAT.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "35% / 15% / 50%; overall maximum 50% of the invoice excluding VAT.",
+      "evidenceIds": ["e1", "e2", "e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "INASTI/RSVZ web page (French), administrative guidance, not law. It names the Programme Act of 22 December 2023 (arts. 65 to 78) and royal decree no. 38 of 27 July 1967 as sources; read art. 15/1 and art. 17bis of royal decree no. 38 and the implementing royal decree of 17 July 2024 before relying on any element.",
+    "Embuild Antwerpen news item of 30 October 2026: a trade federation's secondary commentary, not law and not an official administrative position.",
+    "The register notes that no 50% cap appears in any law text read; the cap is described in guidance and follows from the exclusion of designated debtors. The online service, not Flie, indicates the percentage."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "quote": "Il existe uniquement une obligation de retenue pour des dettes sociales auprès de l’ONSS et/ou l’Office Patronal d’Organisation et de Contrôle des régimes de sécurité d’existence (OPOC) et/ou le Fonds de Sécurité d’Existence du Gardiennage (FSEG)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "quote": "Il existe uniquement une obligation de retenue pour des dettes sociales dans le cadre du statut social des travailleurs indépendants."
+    },
+    {
+      "id": "e3",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "quote": "Ce scénario implique qu’il n’y a pas de dettes fiscales."
+    },
+    {
+      "id": "e4",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "quote": "Le montant total des retenues sur la facture (tous régimes confondus) ne peut dès lors jamais excéder 50 % du montant total de la facture (hors TVA)."
+    },
+    {
+      "id": "e5",
+      "sourceId": "embuild-antwerpen-rsvz-withholding-2026-10-30",
+      "sourceSha256": "d63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc",
+      "passageId": "p-5b021e0f261028693e46417c",
+      "versionId": "",
+      "quote": "De gezamenlijke inhoudingen voor RSVZ-, RSZ- en fiscale schulden bedragen maximaal 50% van het bedrag exclusief btw."
+    }
+  ],
+  "review": null
+}

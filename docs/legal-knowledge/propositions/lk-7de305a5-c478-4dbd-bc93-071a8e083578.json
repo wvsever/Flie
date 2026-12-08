@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+  "kind": "threshold",
+  "title": "RSVZ withholding: social debts counted and the indexed threshold (€2,647.00 for 2026) below which no withholding obligation arises",
+  "actor": {
+    "text": "Contractor or subcontractor (sole trader or company) with self-employed social debts.",
+    "evidenceIds": ["e1", "e7"]
+  },
+  "action": {
+    "text": "Counted as social debts: payable self-employed contributions and accessories, administrative fines for failing to register active partners and helpers in the KBO or for failing to withhold, amounts owed as jointly liable (e.g. a company for its partners or directors), and the company's annual flat-rate contribution.",
+    "evidenceIds": ["e1", "e2", "e7"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Not counted: amounts whose total does not exceed the indexed threshold, amounts not yet due, and amounts under a duly respected payment plan.",
+      "evidenceIds": ["e3", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Introduction in stages, starting with the highest aggregated debts.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Threshold €2,647.00 for reference year 2026, indexed annually.",
+      "evidenceIds": ["e3", "e6"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "INASTI/RSVZ web page (French), administrative guidance, not law. It names the Programme Act of 22 December 2023 (arts. 65 to 78) and royal decree no. 38 of 27 July 1967 as sources; read art. 15/1 and art. 17bis of royal decree no. 38 and the implementing royal decree of 17 July 2024 before relying on any element.",
+    "Embuild Antwerpen news item of 30 October 2026: a trade federation's secondary commentary, not law and not an official administrative position.",
+    "The 30 October 2026 start comes from INASTI's and Embuild's pages; the instrument that sets it and the phased introduction was not found in the archive (see register REG-d2071c64).",
+    "The register records a base amount in royal decree no. 38 (indexed); the 2026 figure comes from the pages, not from a law text in the archive. Late and fictitious affiliation fines are to be added in a later phase according to INASTI. Flie should rely on the official status, not compute debts."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "REG-96ac678f-1845-4ae9-9916-89baa3ad985f"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "quote": "Les cotisations sociales exigibles en tant qu’indépendant (principal et accessoires) ainsi que les amendes administratives pour non-respect de l’obligation d’inscription des associés actifs et des aidants à la BCE et du non-respect de l’obligation de retenue."
+    },
+    {
+      "id": "e2",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "quote": "La cotisation annuelle forfaitaire ainsi que les accessoires dont la société est redevable."
+    },
+    {
+      "id": "e3",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "quote": "dans la mesure où la somme de ces montants ne dépasse pas un seuil indexé chaque année (fixé à 2.647,00 euros pour l'année de référence 2026)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "quote": "L’introduction de l’obligation de retenue se fera par étapes en fonction du montant de la dette sociale agrégée en commençant par les dettes sociales agrégées les plus élevées."
+    },
+    {
+      "id": "e5",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "quote": "dans la mesure où ces montants font l'objet d'un plan d'apurement dûment respecté"
+    },
+    {
+      "id": "e6",
+      "sourceId": "embuild-antwerpen-rsvz-withholding-2026-10-30",
+      "sourceSha256": "d63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc",
+      "passageId": "p-5b021e0f261028693e46417c",
+      "versionId": "",
+      "quote": "Voor deze nieuwe RSVZ-inhoudingsplicht geldt in 2026 een schuldendrempel van 2.647 euro."
+    },
+    {
+      "id": "e7",
+      "sourceId": "embuild-antwerpen-rsvz-withholding-2026-10-30",
+      "sourceSha256": "d63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc",
+      "passageId": "p-5b021e0f261028693e46417c",
+      "versionId": "",
+      "quote": "Een vennootschap kan dus inhoudingsplichtig worden door de schulden van haar zaakvoerder."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+  "kind": "obligation",
+  "title": "Cleaning registration device: online transmission, secured RSZ/BOSA channel, non-falsification; data stored temporarily in the device is not proof of registration",
+  "actor": {
+    "text": "Registration device used for cleaning presence registration under the decree.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must allow online electronic transmission of the art. 9 and 10 data, communicate only through a channel secured by RSZ or FOD BOSA identification and authentication, and guarantee non-falsification and security of the collected information.",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The device may be connected to a geolocation system (permission, not an obligation).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Data temporarily stored in the device do not constitute proof of correct registration of start, end and rest breaks.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Archived Justel consolidated text of the royal decree of 15 May 2024 (NUMAC 2024200512, Belgian Official Gazette 3 June 2024); its header and art. 13 state entry into force on 1 September 2024. Later amendments, the current consolidated version and current applicability were not verified.",
+    "The decree executes arts. 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (cleaning presence registration); the categories of persons in art. 23, 1°, 2° and 3° of that Act and the scope of the cleaning activities are defined in the Act, not in this source, and must be checked there. Do not transpose this decree to construction sites without a separate instrument.",
+    "The archived HTML renders some legacy-encoded characters (e.g. degree and section signs) as U+FFFD; quotes avoid or retain them exactly as extracted.",
+    "Relevant to offline design: the text says temporarily stored device data are not proof; it does not itself regulate later transmission of buffered data. Do not infer that an offline queue replayed later satisfies the obligation."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0",
+      "passageId": "p-273e8ffee38d7aad92867bb5",
+      "versionId": "",
+      "quote": "Het registratieapparaat maakt het mogelijk de gegevens online elektronisch door te sturen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0",
+      "passageId": "p-273e8ffee38d7aad92867bb5",
+      "versionId": "",
+      "quote": "Het apparaat in kwestie kan verbonden zijn met een systeem van geolokalisatie."
+    },
+    {
+      "id": "e3",
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0",
+      "passageId": "p-273e8ffee38d7aad92867bb5",
+      "versionId": "",
+      "quote": "Het apparaat communiceert uitsluitend via een toegangskanaal dat is beveiligd door de identificatie- en authenticatieprocedures van de Rijksdienst voor Sociale Zekerheid of van de Federale Overheidsdienst Beleid en Ondersteuning."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0",
+      "passageId": "p-273e8ffee38d7aad92867bb5",
+      "versionId": "",
+      "quote": "Het registratieapparaat moet de niet-falsificatie van de gegevens en de veiligheid van de via het registratiemiddel ingezamelde informatie garanderen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0",
+      "passageId": "p-273e8ffee38d7aad92867bb5",
+      "versionId": "",
+      "quote": "De gegevens die tijdelijk in het apparaat kunnen worden opgeslagen vormen geen bewijs van de correcte registratie van het begin en het einde van de activiteiten op de arbeidsplaats evenals de rustpauzes van een bepaalde persoon."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-1dfab1b2-2825-4be3-87a1-200acc7966b2",
+  "kind": "exception",
+  "title": "RSVZ withholding does not apply where the co-contractor is already designated for both RSZ/fund social debts and tax debts",
+  "actor": {
+    "text": "Principal or contractor paying a co-contractor already designated for RSZ/fund social debts and tax debts.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not apply RSVZ withholding; pays the withheld amounts only to RSZ and FOD Financiën.",
+    "evidenceIds": ["e1", "e2", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Both designations exist at the same time (RSZ and/or funds, and tax).",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "If the co-contractor stops showing red for RSZ and/or tax withholding, the RSVZ withholding can be activated.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "INASTI/RSVZ web page (French), administrative guidance, not law. It names the Programme Act of 22 December 2023 (arts. 65 to 78) and royal decree no. 38 of 27 July 1967 as sources; read art. 15/1 and art. 17bis of royal decree no. 38 and the implementing royal decree of 17 July 2024 before relying on any element.",
+    "The register records art. 15/1 of royal decree no. 38 as excluding debtors with a debt under art. 30bis or 30ter and under art. 55 of the Recovery Code; a Chamber member read this as requiring both. Verify against the law text."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9d1f1c72098520b1cefc4554",
+      "versionId": "",
+      "quote": "Une entreprise ne peut pas être désignée comme débitrice de dettes sociales dans le statut social des travailleurs indépendants si elle est déjà désignée en même temps comme débitrice de dettes sociales auprès de l'ONSS et/ou des Fonds (OPOC, FSEG) et de dettes fiscales auprès du SPF Finances."
+    },
+    {
+      "id": "e2",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9d1f1c72098520b1cefc4554",
+      "versionId": "",
+      "quote": "Vous pouvez alors seulement reverser le montant retenu sur facture à l'ONSS et au SPF Finances."
+    },
+    {
+      "id": "e3",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9d1f1c72098520b1cefc4554",
+      "versionId": "",
+      "quote": "Si votre cocontractant n'apparait plus en rouge pour l'obligation de retenue auprès de l'ONSS et/ou auprès du SPF Finances, l'obligation de retenue dans le cadre du statut social des travailleurs indépendants peut être activée."
+    },
+    {
+      "id": "e4",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "quote": "Une entreprise ne sera pas désignée comme débitrice de dettes sociales dans le statut social des travailleurs indépendants si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales auprès du SPF Finances."
+    }
+  ],
+  "review": null
+}

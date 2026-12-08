@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+  "kind": "financial",
+  "title": "RSVZ withholding sanction: administrative fine of 15% of the total invoice amount, capped at €10,578.23 for 2026, and possible red status of the defaulting company",
+  "actor": {
+    "text": "Principal, contractor or subcontractor that fails to apply a required RSVZ withholding (INASTI supervises).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "May be fined an administrative fine equal to 15% of the total invoice amount; the fine may in turn make the company show red in the Check withholding obligation service.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "15% of the total invoice amount, maximum €10,578.23 for 2026, indexed annually.",
+      "evidenceIds": ["e2", "e4"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "INASTI/RSVZ web page (French), administrative guidance, not law. It names the Programme Act of 22 December 2023 (arts. 65 to 78) and royal decree no. 38 of 27 July 1967 as sources; read art. 15/1 and art. 17bis of royal decree no. 38 and the implementing royal decree of 17 July 2024 before relying on any element.",
+    "Embuild Antwerpen news item of 30 October 2026: a trade federation's secondary commentary, not law and not an official administrative position.",
+    "The register's reading of art. 17bis § 1quinquies of royal decree no. 38 is a fine equal to the amount not withheld, capped at an indexed base amount; reconcile 'equal to the missed amount' with the pages' '15% of the total invoice' before use."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9abccf9af6f20288f620af35",
+      "versionId": "",
+      "quote": "L'INASTI est chargé de veiller au respect de cette nouvelle obligation."
+    },
+    {
+      "id": "e2",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9abccf9af6f20288f620af35",
+      "versionId": "",
+      "quote": "une amende administrative d'un montant équivalent à 15% du montant total de la facture peut être infligée au donneur d'ordre, entrepreneur ou sous-traitant n'ayant pas effectué la retenue sur facture avec un maximum de 10.578,23 euros pour 2026 (à indexer chaque année)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-9abccf9af6f20288f620af35",
+      "versionId": "",
+      "quote": "Cette amende peut avoir pour conséquence que votre société apparaitra en rouge"
+    },
+    {
+      "id": "e4",
+      "sourceId": "embuild-antwerpen-rsvz-withholding-2026-10-30",
+      "sourceSha256": "d63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc",
+      "passageId": "p-5b021e0f261028693e46417c",
+      "versionId": "",
+      "quote": "riskeert uw onderneming een administratieve geldboete van 15% van het totale factuurbedrag, met een maximum van 10.578,23 euro in 2026."
+    }
+  ],
+  "review": null
+}
