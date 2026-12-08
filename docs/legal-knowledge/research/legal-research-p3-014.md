@@ -2,316 +2,271 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-36380ee582684f3fb6f89bfd`
+Batch identity: `rb-9f375d5a923be2c455765eb2`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e468beffba595b16755ddca564d27e1f
+## rq-f10164cb14ade7c24ba0b1b32badfabf
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Source: [rva-infoblad-e21-construction-economic](../generated/sources/rva-infoblad-e21-construction-economic.md)
+- Archived SHA-256: `23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 3
 
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0b7a9620649d3fba8ed72e17`
-- `p-18a6c9a8ac592f57fd622684`
-- `p-e79646a0e2a75b6edae81e2e`
-- `p-5d959453f7cab7b537f9c2e0`
-- `p-c968ce51efdb2229950ef1cc`
-- `p-6ad45d2a8a5672b80fdb62c4`
-- `p-e89e2c2217a5708097e4d3e3`
-- `p-a9b78c4a28ffccb023929f54`
-- `p-f8758590a16a4641e0b20631`
-- `p-15112970e2b09bb85b733f6c`
-- `p-c572a8024acf176efb3a5d06`
-- `p-57a609ec04c1a888b9cf4890`
-- `p-58b81409cee25b0d4c08e582`
-- `p-392a606d7d2da12779b3b9f1`
-- `p-c92579c5e148b896ddd0c2bf`
-- `p-983fd9e316917b5b39805304`
-- `p-597e92c58a361c0bcaaaf0e3`
-- `p-cc7a0e744f760da2adaf6fe0`
-- `p-7ee82bf675eb553fe22b263d`
-- `p-25031aee02581756effd238e`
-
-## rq-9bc95d7df84678061efb960137b8ecfb
-
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-49750c41df18e486690dea3e`
-- `p-56ef9772534674be67adca13`
-- `p-f9373afb163cae12bef081ee`
-- `p-61ab496309dc54df71c7be54`
-- `p-42fe1551d46e8c17bd29e0a0`
-- `p-8656deff51f785a16e72e3d4`
-- `p-33d54494d48671aa1c47f521`
-- `p-9cdd30f779680d3ab6033f3e`
-- `p-21a44734d53f9a4743058aaa`
-- `p-2fb9ed7b9c3a81d96389655d`
-- `p-aed472441b2f91eebfcd1299`
-- `p-294c085880bad5279c401a83`
-- `p-0e5a990d3a474372ddb8b232`
-- `p-366c27092409ec55fde17112`
-- `p-82868714a79eab6b3db037b4`
-- `p-e90ac51bc163a489ac056455`
-- `p-2894bb43fed9ab4dffd6a76e`
-- `p-85607d021002caf5d163af74`
-- `p-002453e5e59501b1c69ba5b0`
-- `p-b3af76f18bcda433a2480da2`
+- `p-1a2f32fae52d9407e3dc0b94`
+- `p-cbed162168a88bd458e9c8fd`
+- `p-f5d704cd7d3c28466829bd67`
 
-## rq-ce360383c25240ef75fa9913b4488fdc
+## rq-346bfd39e31933b4e449cad3830fd677
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Source: [rva-infoblad-e29-construction-bad-weather](../generated/sources/rva-infoblad-e29-construction-bad-weather.md)
+- Archived SHA-256: `69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 3
 
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2be2ba4dae8c8948b1d8fe4f`
-- `p-96a50c4f40291a3332c8f098`
-- `p-51a4019b0855c4e25ba7219d`
-- `p-b5c78c37a7f6e849c665a572`
-- `p-1c8418d57d659b261990bdb2`
-- `p-20ee84867375061029ea0f66`
-- `p-d37240668ff825b09a7e91ce`
-- `p-a792d92ac42ba8159ef26924`
-- `p-7d06f98e58326ace38f0fa8a`
-- `p-bc60617f9b73de5640e9f8f7`
-- `p-605529a659812006b0cb54e0`
-- `p-a1b1e86a90b94ed025eb06d0`
-- `p-32fd83054b57e561b74ae892`
-- `p-2a3cdafc49a635ea3b7de903`
-- `p-e6142820a8d5c16f71b97202`
-- `p-f13496e837d563cc313653c0`
-- `p-bdf9a33f4a7128579a1a079a`
-- `p-8d23b9ff0dd8a54073676546`
-- `p-9bccc3917c0762e46b4b037d`
-- `p-6b22a87927cd505a937a3d86`
+- `p-d611d547ca9b9fea03aa5ab0`
+- `p-5ee73e4e6a6b4cb7f9a309bb`
+- `p-245f33a0fb74531f9c007ba6`
 
-## rq-11543675c1ab128fc092a0fc2d6a306a
+## rq-412af8a458d8e23d4bf1293edc2ecc8e
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-29cd8e834dfc71c7e1a90ca3`
-- `p-b50ff6003a30abaf7882105d`
-- `p-d57c3ca7742d064c053ee521`
-- `p-0b2fdd244be0c575ef641a4b`
-- `p-b9c8edbaf3ab5b7c27a2a54a`
-- `p-6174e4ff3795c46360016eb3`
-- `p-b29cf88716211690170b127e`
-- `p-956344d087f210715b4766fa`
-- `p-49b4984aa0701d94703309c4`
-- `p-272760a4740992a96812d71a`
-- `p-0820101e04b49db319ff5632`
-- `p-c2a28f6469356560e2461df0`
-- `p-e22f809694fa3517198c31ff`
-- `p-9f5be43fe57014d0dce3e94f`
-- `p-974bcfe99ff79d38e8d0b85f`
-- `p-5978d4e72d18ee309d658995`
-- `p-8c8a3b01de3da80c489e53c5`
-- `p-bd0d60ea34323f9a86625ceb`
-- `p-c917d24742eb9b9326f3d9ef`
-- `p-c5588392462a9dea6ba09610`
-
-## rq-9977ae24c93a3e5500f02d1f0eb36760
-
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3cbfb509860fc3fa49aebb6b`
-- `p-3265583087cc27982e4b2f8c`
-- `p-35bf5c0cb421b99248dfff61`
-- `p-77f01e3be6e73ec8d363d6ec`
-- `p-f111b6cde5f7ee1fe48ea4be`
-- `p-0fd1508f81da67b19dbf755f`
-- `p-6e303573950ab09ff9096e27`
-- `p-e0e66d658ac1d467a329734f`
-- `p-9eab03632a41c60c0d8d7f41`
-- `p-8a7a49bdc140e03c56767424`
-- `p-fd3df827c718ed3bbcfbb248`
-- `p-80c3fbcd1070b220773e85f6`
-- `p-7a80d31e2c7b461020f7ecfe`
-- `p-67eb5edc2721608cb23815f4`
-- `p-6990ad8c09d6ebb73e2b4ff1`
-- `p-d98ebb007273675add6b76fb`
-- `p-96a71af4bde4dc3752af7341`
-- `p-888c584b8aa8c1db66b30021`
-- `p-2a8380afe148dd87f508d443`
-- `p-1ee2ae6b22200c6ad057c0c8`
-
-## rq-91d62a685c678ad0b0b7c80cde8d0569
-
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 15
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-977a893ea2c6f894fd5e0a6e`
-- `p-6aba67d1b6b25826325e8b74`
-- `p-372eff048513144bfb73cd84`
-- `p-cd86f48fd4eff25c7d309897`
-- `p-20c4ef40ed914b607787d283`
-- `p-5e530d66130fbff37ba374e3`
-- `p-cf34630773a7a366b970c3f7`
-- `p-1b1d244964c072d9c121ce92`
-- `p-f4a8fd9f820797d657e666aa`
-
-## rq-1972fa8562eea0b1853aa6159876d575
-
-- Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
-- Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d53e42076a1d438d43add331`
-- `p-d5d5f6767db0f72258535099`
-- `p-b898e97265c8694de3e620e7`
-- `p-b87cdec89e56e0a08bd82462`
-- `p-12efa0a57e1be1d0aa94dcab`
-- `p-83d5f8b683a96fb93e7be36d`
-- `p-ae1e9889991d2ea5fa1c5623`
-- `p-adf8cd445b5793ef34ccfdc2`
-- `p-1c7209dca226514f8e8a3d65`
-- `p-e1f90aa5947fbc02dc4dd3a6`
-- `p-45be33ae096dd178611ac466`
-- `p-d9c7daf7a5710d6d64bb7bd2`
-- `p-a700792ba55658b28121cc80`
-- `p-01f355ff9393b8252cab1019`
-- `p-f026c95fbaccbcf3f3740c02`
-- `p-f44317f9c13717842f49b880`
-- `p-88e2ec85381d6f4ee9d12bec`
-- `p-6f8f74d669008e2c67ae80ac`
-- `p-d552ec4666873af1e35b3a36`
-- `p-d9ad8332ce87c830d22db669`
-
-## rq-a6ce3c81624817ebff099b1a30c4bf87
-
-- Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
-- Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 35
 
-Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-95fbebc445e1413100c5fa0e`
-- `p-c2d83af380b473adbdce9e1b`
-- `p-ca3d0aa2bc6ff3dc3c984d42`
-- `p-4f2c7acd46497f5830c6a18b`
-- `p-947cea77898d49958aee24c6`
-- `p-79fe547ed71c75817acf51e2`
-- `p-14c2349752953b82f8752a96`
-- `p-638906df8d1b006ada7e623b`
-- `p-e39af1f37324af9f3400134b`
-- `p-bacf8683910d5749eca62bf4`
-- `p-16cb955802ca20b7ae2d7d5b`
-- `p-93c3f2abe50dc7a809228620`
-- `p-cb3420afe49f534deecca9e4`
-- `p-f0c6410395d5f29797c851f3`
-- `p-9b6421d5d19ae8d5e916cc4c`
-- `p-ca064d090d1e3d00234953bf`
-- `p-91f2ca480014e4af36e796b6`
-- `p-b6c694d82076f69c07dc71f9`
-- `p-1dc395eabf3f2c8296a5adb9`
-- `p-292473e84b99ea6b00d6bbdc`
+- `p-58e97c0f2bbf656d8c799bcc`
+- `p-3323019416e906d6d87b9fa5`
+- `p-6d70ed70b7a2bddf0b8eb4d9`
+- `p-7ddd1e56b3675ff830e61af3`
+- `p-d6ac365693d3a81e8bf131c9`
+- `p-2eced098228ce3781abf2a1a`
+- `p-2da9d2b9494e57cf9ba99587`
+- `p-eb28c72a073247f857a9245d`
+- `p-b9eb71ed87f1c8c1975a4374`
+- `p-5876072fc5c420edd87d2224`
+- `p-e3eec33325796ce02194f1cd`
+- `p-9af6a3142ff68e0e3195c4ae`
+- `p-d45da8baab80d8234e6dd5cb`
+- `p-c62f102e5327f5af14128644`
+- `p-82eebe25116b190affd291f1`
+- `p-760d1866f36539e01e4d9ded`
+- `p-19efd0686875f015b197960f`
+- `p-e859766155201b9b683608a3`
+- `p-13dd7b93858294dd9be664d6`
+- `p-e559572e61460924a3ad07a6`
 
-## rq-e144d1dce5e917998eb3e1bee1ff8821
+## rq-641a673a2af1c06479dc3500fc14774a
 
-- Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
-- Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 57
 
-Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-54328e26f8c5f5eeced4336a`
-- `p-a25ca1dc7ede40bc17b5518a`
-- `p-935bc585d513ad41f4d0e95d`
-- `p-5a7970108f56a8bf428849ad`
-- `p-4fdadd023277946bea214c77`
-- `p-f53e39ee8acef959e4ab8843`
-- `p-a50925a5ac5e5f4eca6a3e89`
-- `p-d98e6ece7ac9216c70510151`
-- `p-ea78081ee86eb2aefae87e88`
-- `p-6d666803d2d24c4f6dc8d369`
-- `p-18b08dfce1907daa969b7dbc`
-- `p-39b0036224c24fe3e46cd17d`
-- `p-430f97f28b94b954065538c2`
-- `p-ea1a58badfaa4f98e8fc4c87`
-- `p-4eb5ef82b3f85dd5a6dd62ce`
-- `p-2eb5f99f460b7bdc3faef331`
-- `p-079b58e863d442824e2833e5`
-- `p-dd846d57ea767fb982582574`
-- `p-e15e48606ce77ff9a8dcd5e2`
-- `p-68af4666b113eecc416f972a`
+- `p-72aa764938108d883eb3af6e`
+- `p-bb6baf0566f684eaeef2d054`
+- `p-7e0cb1c62cbcf6ba2ec45e29`
+- `p-c211ce19babc3309280d9a90`
+- `p-2eb3cb971f971b309c65a6fa`
+- `p-d9eeddaaee57636a8a5d7ffa`
+- `p-d67367c72331c29bca1a8d11`
+- `p-36ffad23b2baa59529fedd74`
+- `p-3c10795cc53f11075bee003a`
+- `p-d1940a1d2797af94a9bae488`
+- `p-eebc9c938a0b9b75f145e49d`
+- `p-50dcfb9b071738ec5421f4fe`
+- `p-d2c301eed609b50e5d6431de`
+- `p-954b39e93e8fb68bf8421a4e`
+- `p-3654ebd1fdee8e8983b1961d`
+- `p-8b6a0c31386ce5dd72746892`
+- `p-1659265976e8c822d6f2d3e2`
+- `p-874a9f2b385e3940bd3667c8`
+- `p-d9b871c5b56a82e2d1cb08fc`
+- `p-98b1b7f2fa03bd7689ac0f99`
 
-## rq-ebcc609f5288850af6dff065dc71354b
+## rq-68c9072b9696ae0129ebf211ed8c3140
 
-- Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
-- Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Passages: 20; candidate signals: 41
 
-Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-94d5ad6ae5b88058edbe9410`
-- `p-8881315440d742f4bfe95c7a`
-- `p-92dd74a43c0e9dfe587778da`
-- `p-d3cfa16dedc9829cc8fc3012`
-- `p-f247e1779c97bf6574f7acfd`
-- `p-0fffab56f6c8758982a5c02b`
-- `p-e287476522d8097d5552494e`
-- `p-2d8c64e199667b75fc2b93c9`
-- `p-c01d6016091cdbc09638f6c3`
-- `p-4354cc07d9f506ab2132af49`
-- `p-86b8a28778da001d4911a19b`
-- `p-de2b2da54b7d7727b9a87ee1`
-- `p-ec56218ff3b2ef3571de3675`
-- `p-30cc16c83841819c2ed605a6`
-- `p-675918744460d75d33485098`
-- `p-74bd8b37bc203754fa4818fb`
-- `p-7923a086af1165197c53afde`
-- `p-50367b1c1969f5df9732e841`
-- `p-3470887bae744b2439b0c321`
-- `p-f80d129330c5a1eba447b446`
+- `p-a9a5002a57a3c1d865ed27bc`
+- `p-5440eedbdc4c04b48bc75f61`
+- `p-b90a68350ac47c5f7a7ded96`
+- `p-c2b84994bf92c15b1f92f623`
+- `p-ede672d4dbbf092fb26f550c`
+- `p-d67b873abadf33841d89f781`
+- `p-5fdd71dae1d6a37db1ca31d1`
+- `p-fa4a609e2fbf4df2a2ae3821`
+- `p-3d74306040330b5a3dba528a`
+- `p-05496d590511a6486a63bd8d`
+- `p-a71f82bd3849de776a360dda`
+- `p-ad94885eadd790de933548ef`
+- `p-29f80ccb0cdb10d96faaf519`
+- `p-be5e42e88e48561214c3935e`
+- `p-ae37d7671224c3668fa56b44`
+- `p-dbaeb7a6623f0a10db6592f7`
+- `p-da6c232331f949bd195b2431`
+- `p-c9f6d87eafbc2a83d8707da5`
+- `p-b5e629245f154bb3cdbf87c0`
+- `p-81cb9280437b0208354e3ece`
+
+## rq-b9ac5a7e778712b38e75a72d01edda7e
+
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 72
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e75929aa7d724b70b8e4d18e`
+- `p-4d6c4c0e402d9c3500cfd279`
+- `p-7a5e01943e62cc2afc041d19`
+- `p-011377660b06c2bb4fb92393`
+- `p-78d9b84d04c69e1e75adeb0f`
+- `p-1cd9582fd75ae6b05328703e`
+- `p-67c61ed99e1d27230cdbf110`
+- `p-4a8023cb06926508c38bb853`
+- `p-5fb8a971d25db9d54ee2b96f`
+- `p-2e0551f52879bb59d278345f`
+- `p-77ad4d0ba566a69524b338fa`
+- `p-1137812c133c4985a47ec933`
+- `p-47d60bc31e056494fb16cb3c`
+- `p-79fbb6cae8f41be62f15a669`
+- `p-524d9f3122d515ed434371a8`
+- `p-e67a48bd3d7a8c30f53d07e1`
+- `p-84ea6f57458d26c2bc5fd583`
+- `p-452362346e153752a1203164`
+- `p-216f699f9c628258f5af18e3`
+- `p-b2140cacc568b59bc5a530b2`
+
+## rq-26ecbca90d0c05cef2474bbc8627176d
+
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 17; candidate signals: 50
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7651352ca4f49745a1861ccb`
+- `p-8c7dbc176455c460da3c78f8`
+- `p-2b5eed69c73cc26c2618e7a0`
+- `p-241b991d17db85a646b2950a`
+- `p-a184e0c63e53578afa298e08`
+- `p-d2cc518a98e6765f13913147`
+- `p-004b1616554861b0854875ba`
+- `p-68f7c31700453a42eb9176a0`
+- `p-114333a0e050918ec60f96d0`
+- `p-10f9f39f11d6da00c25d57b2`
+- `p-fb921249b2d0aa3eb8fcc3d7`
+- `p-cf14c8ec0ce0166aac975fc1`
+- `p-93e37845c6f19767b48751bb`
+- `p-748ba8aabd7a1c7ec138e417`
+- `p-7cf94e8b525e3738189f030e`
+- `p-cb6c4b76f3baa0beb4d85de6`
+- `p-9174f470ce1c9a9a8dc745e1`
+
+## rq-7fa317a4c23c659f31722d0f04d25435
+
+- Source: [absences-resumption-royal-decree-1999](../generated/sources/absences-resumption-royal-decree-1999.md)
+- Archived SHA-256: `5fb774c7c48c1e03ffdbf2505acf989af3d8e52b49c50aa78ca4b9ea097d17b4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b18b651f23b8b33d99020740`
+- `p-135d07756544afe1390a6762`
+- `p-dd99af3c2fdd3c3d603b2cd2`
+- `p-f2eb87418509e86c8f926cc8`
+- `p-887890a35c3ac1b86cff47ee`
+
+## rq-a49b997f6c870f969c169a1554ddef9b
+
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 30
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-81999cd4365d82d70c686dd3`
+- `p-45c1af92d57528d80ae9c9a5`
+- `p-86273876d0597477973aa273`
+- `p-600d9d0ada3c48b703bbee96`
+- `p-8185822a908bc7e22a45c606`
+- `p-11e7dd3aff4b575c7af755d4`
+- `p-52fc0eb134b49eede743edf4`
+- `p-e639a78640296aa8fbdb6922`
+- `p-dc3f8f21c99dc1d50fcbd71e`
+- `p-0ad5aef87d19bbcf9d2fabfb`
+- `p-40d18bf5fe712b23e41187e6`
+- `p-127c9ecbaa7124430d8f5612`
+- `p-817661202079bb535495ccdd`
+- `p-4ca8d00da8507e0280ce2d2b`
+- `p-a5e28b1038a3cd8b42930cc4`
+- `p-ad57ac3dc673637635aacd72`
+- `p-0c283cdc0063b1fcf42f9577`
+- `p-79149387101701d4544feb11`
+- `p-f1fa640e9528b2542b5f049e`
+- `p-62d71eed1e0a64c3d695d67e`
+
+## rq-a215ccbd34b5d2aae0062d97080fc482
+
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 52
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-63224a6eba805ba3257f5b75`
+- `p-bbe24291ddf7960362303460`
+- `p-8b1eb9f7c7c4380ee0901068`
+- `p-936e0c5bb5e3dd7f9fde7d2c`
+- `p-d73ac4397e4e0c80ead390c0`
+- `p-d101bde6e282b76d3a822f24`
+- `p-250b9a53cf39ebf361e3976d`
+- `p-ea8f378d53a4d95e4ca9f26d`
+- `p-635dece37edd1ba79c69a3f3`
+- `p-579c11f2245f20510339a5fc`
+- `p-6ee590dbec949f5451d6fd3c`
+- `p-f74582756d59661f5b26cf04`
+- `p-0cdeada9c0b69d8bc7c95f07`
+- `p-929d8cdda5c954b83b8610b6`
+- `p-6b3303aa3cb9a6bc43d6b855`
+- `p-8ef56f1049f5575d2bd2d53c`
+- `p-ec9ce801f1ab72afe1d0c6b1`
+- `p-340e90e8b39dc0fc231d499d`
+- `p-5d49be1b79434c588ddd4dbb`
+- `p-4c227d81a5533893e2b54231`

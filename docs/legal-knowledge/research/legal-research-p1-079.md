@@ -2,307 +2,329 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-d9ce608b9e90f1f15e9bed47`
+Batch identity: `rb-7f543ff73cbbb4bcc5764bac`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-875588a91e659813741c5c7f8977ee70
+## rq-294c1b34fbdcf3b344f145678c4f00bc
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 136
+- Passages: 20; candidate signals: 41
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8a5f3a2cc3ea8788927837c9`
-- `p-1261021bc8b815740e90b0ee`
-- `p-0b8b0691d9a0ba5cd3fef67c`
-- `p-eaad6fa584a5ec9ba5ccd52e`
-- `p-17fe9237a77c4854ec9c37bd`
-- `p-e3990f9b8723454124d66b29`
-- `p-698e96a9ab81dd9972a75b8e`
-- `p-5d7b0a94ee7816fdba575410`
-- `p-9cac1cacd8b03481e385c979`
-- `p-de03d411192c9c9e5920699f`
-- `p-4847a8b5251c92e2c3d50136`
-- `p-d6ae9978963de262d479e314`
-- `p-30a93b8081a7e7fc36f82766`
-- `p-3262eaeeba0bd192449702e8`
-- `p-98d5a84e15f9e4cf7077ac81`
-- `p-f1812a8e4c031653ae769f61`
-- `p-4121b82a9214d1f148eceaa6`
-- `p-07f720f7444ed9e666935dab`
-- `p-346896aa71aa71403b360387`
-- `p-9bcb5b74ecde0710cca4e879`
+- `p-5b4b5f736ffe4578c775d502`
+- `p-7f4d82ba08ff0885e3a552fa`
+- `p-7335ecac626df40e46134a11`
+- `p-3408a1e7eafa1526ee984d36`
+- `p-ec3b35ae2e16ccf31566efb9`
+- `p-9e08546f788fa1df5a2c7238`
+- `p-8e37de9d85a6c2c16c09df3f`
+- `p-76ada976dabee51405961405`
+- `p-b9df34378171a26e81b9b36d`
+- `p-d2c6233d5f77b873cd28916e`
+- `p-8ad9fdb49a742c127a4ff560`
+- `p-dc4462bc08a3a56816a56b6d`
+- `p-24f668279eaf4fec55a4c517`
+- `p-8d24ae64f9ba17466c374641`
+- `p-515d005f67a20de721481dc4`
+- `p-1cc92e3b10b0afcd928cc46b`
+- `p-eec5be4ecb96c9ad0f1a2f03`
+- `p-68f0ed27a08d36da461b3456`
+- `p-4db4b968761c3ecc9a2c7450`
+- `p-22c71710b1590a91edb1af78`
 
-## rq-05a9423ff6d968a41f302e324707af5c
+## rq-8826e021a271aa861ead8cd6de6369e7
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 126
+- Passages: 20; candidate signals: 47
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c0e6c44e444cbc06b4bfb84f`
-- `p-6baa153717191771d7f9b5ac`
-- `p-015495651dc021c44ee4da19`
-- `p-c209f147cbf8dea9d09e9b2b`
-- `p-4f072568e6abf8d0b74ae5a0`
-- `p-a800ef30b415880ddc8f282c`
-- `p-8241c7aeb4570ed3873f061e`
-- `p-ca511cf32b30949be1bfd232`
-- `p-710ed55d1fc05cb698e4641e`
-- `p-8a7751303e0491dbc2023cdc`
-- `p-deb00e2033b38036e7c39b47`
-- `p-72bec86006af3c25e2848fec`
-- `p-dbce466a0edca7da1a94c827`
-- `p-2142716e6f30e7aca43cd300`
-- `p-f4d4d780ddd1ee27d945f745`
-- `p-30a56a6e396fb4340d7a517a`
-- `p-d09ef83ec9b5320932d80bcd`
-- `p-a18efd31237dd77921773f61`
-- `p-e79507e7c4ae1582d909d0a7`
-- `p-74b6f25b297220839dc27b35`
+- `p-9458720d0cad6ab57a354a06`
+- `p-2e0c265e7a6e6d00055b3dd8`
+- `p-1926c7e0198216170ba35b08`
+- `p-609d36ac5cc39c214bfb08da`
+- `p-508ee31959387dcf8bf1b521`
+- `p-9c53f5c95fcfaf584dbafa82`
+- `p-f306875d92221782b826f12f`
+- `p-161658459248d49218d28d1e`
+- `p-16812f29051c0beab89aacdb`
+- `p-b71954e9bee2ff5dd1f09b11`
+- `p-f4b225703cc9aa0a4195246c`
+- `p-307d0f253ad09d6c18eb8e82`
+- `p-e8a8efde66e8b64ed8fea2b2`
+- `p-78b791c4c8be022ff1785242`
+- `p-187b5bce5b12b75d2f750978`
+- `p-b12251f6ec8adad469def466`
+- `p-4f413e0598b86dc694f12ed4`
+- `p-89adb266b24b90d8eaf084f0`
+- `p-344d2acc6424eb3f1c86cf79`
+- `p-ae2463e9880941c278caabf4`
 
-## rq-225b692d7ac79347d37315b6a25814dc
+## rq-8d3da36a5c2f0b91ce9b70406ea19634
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 121
+- Passages: 20; candidate signals: 34
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ceb3a36ad3dcc7789a6c3efd`
-- `p-48c1538414e1b4f232c80bf3`
-- `p-07dedb2f94830bba6e2c4ef9`
-- `p-c61df8db3e37187892d39b5c`
-- `p-f4e3008d2aa4499b2a1d31f2`
-- `p-5138a6ad0053057706eb9219`
-- `p-60fdf7f73279193e47ddc915`
-- `p-c1212871f42c273adc8858d6`
-- `p-b2bd9acfdc7fce141f0e17f8`
-- `p-0ed5ad9d6200f2f6d00c4abb`
-- `p-62854e7836e1a037155e37cb`
-- `p-0dfa1ad32de96edc6fcc9c98`
-- `p-f5e95fcf2c27f60b4be2ae49`
-- `p-6755eb41cd3f63edabb55132`
-- `p-39949066daa60df7205b09cd`
-- `p-02c642e7e6c0a251e2c72b76`
-- `p-fc3f307197024d921f7c23d4`
-- `p-441e57a3e774ffe3579c32c6`
-- `p-93651fb76f39469d84d7680f`
-- `p-e90140a5bc1756b777c9704c`
+- `p-36f3df8fa4033bb7f3af6812`
+- `p-0852d0c945efa0be7ca642f6`
+- `p-35ade0d11276f3da02893ce9`
+- `p-5df3a91da09e0d979d427f31`
+- `p-829ca3649e674234ee115dee`
+- `p-6a0e8dc2d388c1e96d6eebae`
+- `p-53fa307dd9b3699b9ddc8455`
+- `p-fc1db2696423411006e8dbf1`
+- `p-84eb7b4590c1ff3a808764ec`
+- `p-c0d9427430b6e39a77dbe069`
+- `p-fb27d66f15459f211f53d530`
+- `p-e1f6467efd97af1250efb7fc`
+- `p-8e9d4f55fcf79480946d528c`
+- `p-34b8f2ab43a1c9302a97f33a`
+- `p-aa63193fe07f615443fa86ce`
+- `p-55a074a33655c49d2ee02076`
+- `p-8a5ec77aaf802dc63c922433`
+- `p-904ba7709dda41537db5430c`
+- `p-74cfb8c83c8af898d91723e8`
+- `p-e4124d749138c85e4a6fd344`
 
-## rq-26c7afb6b82445150174735933c3544d
+## rq-bc72a9e987d4fe9d535e777261c6080a
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 134
+- Passages: 20; candidate signals: 60
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6e7a119788177289c81e01e9`
-- `p-862df97d8e356571aca80b6e`
-- `p-b6bbf6531d9b3be97657436c`
-- `p-2a5744151fc09b318b06deb9`
-- `p-be26009cd4e4961e4d29dc94`
-- `p-2de3c227974f81dc5cbd3539`
-- `p-c05b79a82814b4ea696e0d38`
-- `p-c3b35c4da5fdf901645973af`
-- `p-f7db0fef467338ee35615a2a`
-- `p-0a18fd5a2ac843cd3e2fae9e`
-- `p-66e3edeaa4494528d56f57b2`
-- `p-14268e8dc211742b28386259`
-- `p-b471b9e85b93e89df137caff`
-- `p-71fc741fd9dd7eb3cdd54c31`
-- `p-4efba0f67f10af9e3cb19f8a`
-- `p-d2ea2e358de65787333ea738`
-- `p-7b3a8a0f2c9458049e697be8`
-- `p-609d97f89a4a97fcae9a9bd6`
-- `p-df7b882b55253ef331bcf385`
-- `p-f347f4d9c978225bb5f84c45`
+- `p-9d9dc958c24cb903852b390d`
+- `p-421d6cbc118a1d2de75973fb`
+- `p-4eefe0b798c79b585b67415c`
+- `p-1111fd2a12af1be82971b35b`
+- `p-9cff0aa0c3d45befff694916`
+- `p-975559fc4aeefe3e5820c880`
+- `p-cc78f48e3b8d4559095251f3`
+- `p-1e1668d43efa3294ea3ee530`
+- `p-9bfd65eb6f5f8b3d3fa720ef`
+- `p-ecddb88e991d4dbe6f430c20`
+- `p-1cd6af8dc25f36d5b355607b`
+- `p-dac1acae218525d6006261cf`
+- `p-368492b1da41bc471281ff82`
+- `p-efd7df57296b779da289922d`
+- `p-6409d65372d4509b5cf7256e`
+- `p-5063c2cda8ad283706394742`
+- `p-86e5888e29ca51610acedaab`
+- `p-43011e3edc0d34a1b7bfdd05`
+- `p-260b461e03c84b2eec721102`
+- `p-2cdc2a15101b456527e93e8e`
 
-## rq-5f000c3619240a7ff02e3fbb8ced1297
+## rq-a19f71bfb2353fc9cdf6c440f12fff30
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 177
+- Passages: 20; candidate signals: 54
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9e395649bd4345017163c52e`
-- `p-3ac10dcbeb5ab71e32070e86`
-- `p-acfb0264c0e946a059975656`
-- `p-81fa1225839c6d1357971b0c`
-- `p-71b1699804c4dcac164dd6e7`
-- `p-c85fe654f1935dac8ddbbca6`
-- `p-b591215f360045140b8a42da`
-- `p-db217918050594086af80d35`
-- `p-651bbd4b650592b46b5b4fb3`
-- `p-2a29819db2c3de16cb0397bb`
-- `p-ed295ad6a4ee4826a2a460d8`
-- `p-0e50af3d71091d6ad26c1007`
-- `p-e326c1bd5b693c3d3e1a7473`
-- `p-5f0faca7d8e843940af516c4`
-- `p-6664160ac24388cf20e44292`
-- `p-ed4cf9ee49fe549d2120c0ed`
-- `p-64afa111a91bbdd89e1196ea`
-- `p-3c19b2dd832f52fd0c9a128b`
-- `p-4c70b1d006fd690146261390`
-- `p-702b14c8188b4c3a1aacf08f`
+- `p-188d8e25c16e6961d869ba1a`
+- `p-7f590c72c314921548115c99`
+- `p-49db18e885282a32c4045b45`
+- `p-218b9b7685735a67eae0ecc0`
+- `p-3a0cd21369ac16ed250b8033`
+- `p-d42978a1f087f276132eb1d4`
+- `p-71cc945ee77eec835b18186a`
+- `p-218eb58a17cd769891fdada4`
+- `p-0de4d64cc9bdf3ee1c9c9a42`
+- `p-d8b216777d6a57d7bdd8d477`
+- `p-6e338d7dd521df5325c2b0a5`
+- `p-4e66e66d526f85f2d7468f0d`
+- `p-695ceeafbb8003c0a92496e5`
+- `p-31deaa9c5fe77dc36afc7578`
+- `p-1f7c9c33bd193121a65d8e33`
+- `p-0fab0d5602375a1aaa84d2dc`
+- `p-e3b511f3e8bded0b8b1b2584`
+- `p-a777649e57b629996a70e2a7`
+- `p-e4489060131b17592e300343`
+- `p-21b28765fd71589998f99a0c`
 
-## rq-981e1e991577dbef505d78dd8aa72cb7
+## rq-3bbb36bcb5d1053d4266ad364c46e1cb
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 37
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1b8ed03880c56f45a82da57e`
-- `p-060df6899f9573228d33eccc`
-- `p-8e1faba22ab27c63ddbd28ca`
-- `p-d2dbe986a47fd51d04932759`
-- `p-c4dc5337458b4429feeff0ef`
-- `p-d7a4f98d32367b7d14e5b22e`
-- `p-1934e4e97e6d27e36e47e846`
-- `p-b97975a73a5f6e3bca90ffc5`
-- `p-f4a1db1cb2ce5f944a4a9835`
-- `p-98ee308229cccbefd007d0b0`
-- `p-0d9119aba2da1a7d516eced9`
-- `p-cfbeadb69597f34e453526f7`
-- `p-def6f4c62b31934ac8aeb731`
-- `p-280e058dcdf10a89c21da0d4`
-- `p-ec963ac369c88a21e08fda1d`
-- `p-fcf9eeffe76a18f1c912467f`
-- `p-b060fc3c4c8842fc950e2498`
-- `p-83b14d4a791816c24f13bded`
-- `p-fff681fa6c376e57dc1070a5`
-- `p-d3ed9ca929a4bb2dabdda15c`
+- `p-f526eba37d8ffab264fc6f46`
+- `p-bf1b47e7ef840adbcaa66349`
+- `p-54a5bd2554a78bdd0e7f0b1c`
+- `p-f9fb10f1e3e08219f3e41c81`
+- `p-4a2fc2b0a87252a938eb9ad4`
+- `p-12d5ea81176ccf5cd56f1719`
+- `p-baa7246814e9a438595fa3b9`
+- `p-ecb222233da7a18ecb015523`
+- `p-9cb6be9a58efa360ed48daf1`
+- `p-572f98e7f93f53e03073c68a`
+- `p-c2299fb3f49a03d011abafa7`
+- `p-0757740560e4a7619726e12c`
+- `p-c80de41d10af3293dd2dcbae`
+- `p-4aeaca627ce4744b4b4277bc`
+- `p-da569a922f88b1773fe8e3f6`
+- `p-8790b82c208fcbcf94ab877b`
+- `p-5aa6d5319b61d86b85815926`
+- `p-b4597995bd96d75b208ca5a6`
+- `p-494c4c0c513b9ebdd58bcef6`
+- `p-406a8c8321bf296eb0375225`
 
-## rq-e084179f69a466322eb2273ec702ad3e
+## rq-ebb1530eb4bac7ff75dc223fea48f096
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 105
+- Passages: 20; candidate signals: 37
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9c92d00828a92e1a924c8a70`
-- `p-11bd72fb29c92efe1acbcf3a`
-- `p-d9ee134b8a88a358ac57096c`
-- `p-e249cbefecc0bc3241c05770`
-- `p-9d35c44fe2b96ba42ea3a2cb`
-- `p-cfa6faa61204ea74c9a00ce5`
-- `p-75f3bf0d6702d920b7c143b3`
-- `p-7fa17f25c69b06f49b3e18e2`
-- `p-bce2805ac9852a3a2f0d4354`
-- `p-196c8c1ea5a453fee0f548d0`
-- `p-054e10d2e8ffb5744a030b79`
-- `p-c55b9d9fcc004167f51b3c87`
-- `p-1dead1df2975673193cba4d0`
-- `p-e4d86e37b7d97d1567f5533e`
-- `p-a123eb0f3464e53b694472de`
-- `p-a47cd623258fffe94d045b07`
-- `p-7a108166025a0c99da4f5f90`
-- `p-06b96f6f112cc5194a622f67`
-- `p-483d388dbc536374ba114d15`
-- `p-d9eeb78b0020d6bc81ec1ba8`
+- `p-7092161ec63f90199ddea7d5`
+- `p-e883cf182650ba895a87cf23`
+- `p-d14bc45906dd7746318d0fe8`
+- `p-0fe4741f6beef2e9033e15ad`
+- `p-b4b858bd3d792b75befebdbd`
+- `p-9e61a5bce0b1ccc30e76113a`
+- `p-fda706a37f6bce5908d8dbc2`
+- `p-2fac2781995b20d44ec1be77`
+- `p-e393b4caebe76ba31d281581`
+- `p-9b604e5b1f1c0b1bdba72487`
+- `p-697e689136bc3811fa20698c`
+- `p-874aba393bb5bf67bb21fab4`
+- `p-d8bdc4b891ce8b874cbec670`
+- `p-145abaaa1715c10dc82d591a`
+- `p-02db2e97d81049b9126f7286`
+- `p-78afe8f1b35fb5ef045aa0f3`
+- `p-b40717bc7250153cd987255d`
+- `p-4aac447d9d3afb55857db8ca`
+- `p-5a4a04e8aeeb96b4082e0b5e`
+- `p-b4a69e3ac6e7cf97bcc084e0`
 
-## rq-21d4e5bb55ca7abb8ff83424ad6984f3
+## rq-294e87e81fe382e05cae856a2f108b96
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 143
+- Passages: 20; candidate signals: 44
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b442d7f95602fc57358b45c9`
-- `p-e81452d47df0b539db08a5be`
-- `p-8dd752881562e2fb4969e3d2`
-- `p-b2cd5d1f368c7139696587d8`
-- `p-05528fb9d30e33cb8802c28a`
-- `p-68982e5d1b88febc895be375`
-- `p-fe03cd4569d24403cd5ed74b`
-- `p-8ec6b34d4587be07ea7cad03`
-- `p-5403f7ad1f40d63374ca2e90`
-- `p-b786b6ae53ee5381445315b4`
-- `p-eac6df52253249bb18235007`
-- `p-6f364bc2a72ae91d46f97d60`
-- `p-25ee3fd48216d53d1bbc8a14`
-- `p-6ecccaf7f83f8108189dbff3`
-- `p-9d21fe7c9c992014c3fc66f2`
-- `p-3727ea71041c6efedb2b229b`
-- `p-48611f742163cc45ebc85cac`
-- `p-85e304212f385869dc5e5ff3`
-- `p-70e6b034a182ec8b5277bc78`
-- `p-bb91f6ed55f4cdc5f47e27bb`
+- `p-9019c80ed4cd08c3780dd51d`
+- `p-b3649ed824f8f98922289a5f`
+- `p-a899a59e0fa8c26e6394100e`
+- `p-fe292e56ae79621be99d91d9`
+- `p-5b6c0f4de7e56c853baae7c4`
+- `p-36fb6022347e9f6654a256c1`
+- `p-2b1dff5f3167fd26511016b2`
+- `p-298108235b2850c09b2da4c9`
+- `p-3bf9c9ac65327fb7bb2d9bef`
+- `p-44e2cb7b32d4b59da1223147`
+- `p-a55c06ec03ff64f69178e554`
+- `p-2c61f9f00b0cd6eb5a09e45c`
+- `p-5b229e895de015344e261189`
+- `p-e7118c02e8e6ad56d6edc81f`
+- `p-516c9f4d2a673e71b3beeb22`
+- `p-348d0f8167dc270910a61099`
+- `p-dbc7a75a70782d0f71c7edc5`
+- `p-0b9e1d55dc36414d56225f97`
+- `p-0ab5650741fb292734572459`
+- `p-9633af2ae57c4389539d0bce`
 
-## rq-e1279d0f130efdcc5329636b18e15039
+## rq-524b49bd205ec486db0d371458ea444f
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 20; candidate signals: 50
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8570c1348485bbb5715fb9ec`
-- `p-1459c0367d2506cff31218ce`
-- `p-9bce90d1d83e76fdcab6ad29`
-- `p-935d6ecb506116c88a83fd09`
-- `p-3510e8d61cd7c3dcc8cf01e4`
-- `p-6bd16e53a7ef76b59c53ff96`
-- `p-9f221693726ca0ee2ecfbe0e`
-- `p-fb0a392ad11f1612f02ff194`
-- `p-35edb1bf69889c5331b2f853`
-- `p-ae008a4f13c92912eeb01d14`
-- `p-e1129a990aaf95c3582fc549`
-- `p-b0fc5d43d00c7b7d45d39a2e`
-- `p-73cea6099c65273d8e6d19a3`
-- `p-4d90ddff22acfcb80ca899d1`
-- `p-ff909a30eb6cc72d634cd4ef`
-- `p-3b33b82e352d7bad146d199a`
-- `p-bb3dfcf23ab583c6d686b653`
-- `p-39a41999636070486699de14`
-- `p-d7a99a07da92cce69e81cc08`
-- `p-e39156c5bd160310b87cdaa9`
+- `p-14018ac5dec8f2d575368206`
+- `p-004eb2ade62dc90f0fc676d2`
+- `p-1508bc3b7a94a8f6456f2c5c`
+- `p-307c4f22bbd693ca661de65a`
+- `p-aa398b1f7e1c2bb5601eed7b`
+- `p-9ceee4b8fe924e42f3987f26`
+- `p-17ad8f1c1312123afe34ba72`
+- `p-92a7c87585a78ce829ca8453`
+- `p-b2e3e2c978f79227aa6f0f59`
+- `p-a2e39b82860975ec3c6b8a98`
+- `p-29f665247dd6d595eed23241`
+- `p-ef238d482050b125254394b6`
+- `p-03cd36195be82a15be08adba`
+- `p-b9ff6bea8141a2cec9e1897e`
+- `p-e8b54299f3a1384df8e298e0`
+- `p-385c504f999146238ee2d67e`
+- `p-7adc1665736900ca4fccb48a`
+- `p-ccb0f66b92576cd18996488d`
+- `p-331b2274535fbb4520fc2a3f`
+- `p-42346bc451cc6d84066dafe1`
 
-## rq-fa8b9c8bb5c9728e97d0f69157a282e5
+## rq-11ba9efd1e2caf6fe4afb1700dad08a3
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 97
+- Passages: 20; candidate signals: 43
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f1ede54ecc6e6599f4c2fe5e`
-- `p-dd72dd357494873d990f4dad`
-- `p-ea3485ee79e1ba05e819ffa2`
-- `p-6d757c85daaca4490889deba`
-- `p-849ec6b9d8d82f04635e8fff`
-- `p-da6185a5ae1022c61c9735cf`
-- `p-d7f9e343034c0b1156635627`
-- `p-c2d15151205b53e7faca3bb2`
-- `p-c767f97585f46e23d35ffa44`
-- `p-3e11a436676bc9aa15660dd4`
-- `p-aea43a23fb8154e24eb95671`
-- `p-3cbf7c1cc7436189aa0b2ace`
-- `p-a314cdc40fe1708cd7d4de94`
-- `p-6000e273c2d6a9b879f660ea`
-- `p-cadd9002a49b1f7b9e098454`
-- `p-a22af5ce7daacff8e3137353`
-- `p-48a580a4681ad926417cd08f`
-- `p-c2d4b818b0824351aec6dd9c`
-- `p-0d03d41464228d88b2ab6510`
-- `p-f03b19c9406a61dadc9b19aa`
+- `p-8b8d94daf02c3fa770fadd97`
+- `p-fe7223c8d77071559d2b125a`
+- `p-604229024e4224915f19692b`
+- `p-8a9c05863872fd03c8cd9894`
+- `p-d3888da469f4e3be5b7c1329`
+- `p-b8685eeb55de17fb2d2ed40d`
+- `p-5bc4d086a961c963c02852d6`
+- `p-ae73106a0ead3f8fcaf584de`
+- `p-35c8dbd653b321e47cb0392e`
+- `p-54d653da8be10204fbb416a2`
+- `p-9b4a71015967d83b174a0c62`
+- `p-cff4d4a12db6c73ffe66d99c`
+- `p-8c2c53fbedbcd5d454e70afc`
+- `p-dc59f818ffe4d33768c3e587`
+- `p-e8071f2906cef81ba7627fb7`
+- `p-0c9eb4e9cc72106238b48d0c`
+- `p-66f09c02d431be481a45ce4d`
+- `p-efa5f4c716360a6b7cdddc9f`
+- `p-debb82c73089bb9fb1cbd3f3`
+- `p-6a562c348923c13dbeef68c8`

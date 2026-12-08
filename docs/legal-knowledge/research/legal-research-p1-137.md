@@ -2,307 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7e7e99f37f3300398b8f19d9`
+Batch identity: `rb-463009aa85fe335af48e91df`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-384659f4181acb3b7c61432e86654cd9
+## rq-7b3df2f09291df3c5022beb4f02afe80
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-2016-fr](../generated/sources/walloon-planning-code-codt-2016-fr.md)
+- Archived SHA-256: `62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 126
+- Passages: 20; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-afc8c4e53d06ac4f3ba228d1`
-- `p-72fb089cecda7d2ce7061611`
-- `p-f522c9a6d85ff122750bbb73`
-- `p-56b5881fe2a2e930cac904c7`
-- `p-c6152f88bffcd5ffda79d8d1`
-- `p-eb4e9c8c69d37b437fd5613b`
-- `p-953c53fc777e7c60f28bd41a`
-- `p-ec7e65a9894ee46c29a00441`
-- `p-fb7dd78430316b73f51616a3`
-- `p-cf3a7de58bfa3334e25fdc96`
-- `p-5249d1935267bfc18bc82513`
-- `p-c5c35180526e1837b110f868`
-- `p-e058749784f1df1ff8c1cb04`
-- `p-5d15e21959ce41c9f16ede08`
-- `p-8446f4807c12058479cfcc9f`
-- `p-40d8cb95934c56d82cf980b0`
-- `p-a7061436a42b5ceef19f4d73`
-- `p-edbca89564bb8c9ffbed5ef0`
-- `p-b1ab318ed983c0ea2c0ad492`
-- `p-8d83178586682ba1a5a97622`
+- `p-cb696fbca9c2c1ef54573d36`
+- `p-4301292b77a60c997bfc4dd0`
+- `p-31c5a01430ae185926e6ef0d`
+- `p-09f7a48e8ec48fc47f8f2360`
+- `p-a1feb739336d1e3d28d8b5aa`
+- `p-e5721ab9f55f2f7d56f9507e`
+- `p-62af4d7fe0c43bd7241521e2`
+- `p-d9d5cc4f37d0cf52c0ed23ca`
+- `p-cff41a91d9b4c25409e2dea5`
+- `p-ad999394e1debbd7812951f8`
+- `p-0bb35846df81ccff4c2b83b4`
+- `p-ea301669b13f719b5d0ae306`
+- `p-90d5114e536b62491f46e9c8`
+- `p-09c3a41a770fd500575faead`
+- `p-4229ef6da87a04b29c30dbb8`
+- `p-99f657e9d61f78ae9642edeb`
+- `p-e250c4c71bdb49fc52899e9a`
+- `p-577599851e7b8f144143a379`
+- `p-1c8e63886be1da36b639ed2b`
+- `p-91389b305019b4d9fe91637b`
 
-## rq-246bf1541cd23ae883a58eab77b8df8f
+## rq-8938cfad186438358a574b1503e84d68
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-2016-fr](../generated/sources/walloon-planning-code-codt-2016-fr.md)
+- Archived SHA-256: `62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 184
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e6f9e3467c98fdaba7254da6`
-- `p-567794a3b78e991ed8d07754`
-- `p-375d6e59d77a9242a0eb90b1`
-- `p-c62b24cce9ce69cae87436ab`
-- `p-d4289258f8bf7edcc8a3ac94`
-- `p-17b21a94e936c5af51eafa64`
-- `p-780f918cd2e75cfeff07ba19`
-- `p-1d65f3824d3198db79d87acf`
-- `p-73151a3c85a5566e4b2e7747`
-- `p-9f23a2292d2ee1c2a660af76`
-- `p-13186146a4832771b84fc4ab`
-- `p-131ea15cd6086234d3a33c66`
-- `p-ebe14fbb335dbd76f360ce05`
-- `p-003132103f61f15511220149`
-- `p-6d8309b21591bb0f7ba89751`
-- `p-58de31bcffb2ed5b4dcd5952`
-- `p-6fc0538815d9184194210e75`
-- `p-6df42abafe2f8d2d928946b4`
-- `p-73bf1073de6638a778273e8e`
-- `p-9f885f522f92231c7b6bd2d5`
+- `p-926d470bdb9108f79e9ffea7`
+- `p-731d2536f08476571176df83`
+- `p-2ba36adbe7243dedbf2981fa`
+- `p-2958443ed5bcad86daacf9bc`
+- `p-96f3397799bde971225179a4`
+- `p-bd4b8b3c7148244ec8ff5371`
+- `p-957c4552a843c60ed8f337f7`
+- `p-950fd3c04721f6963bee780a`
+- `p-8d5c161a25b8f51bc1d6941f`
+- `p-7c32f1acad6990e55ffe866d`
+- `p-de30e1a3eadd70854266e2a7`
+- `p-61bdea21ec41d77ca9343ee7`
+- `p-3bbcc0b7ed971472c3daefcc`
+- `p-636d197d22f381d3069c8836`
+- `p-566ce1117bb3fe55f911ff92`
+- `p-f8f6ae5c5c6974b934f35d4f`
+- `p-38a55f973470537a10909696`
+- `p-de9c375cc48f52344dde9c97`
+- `p-b3f9358541820a0dfe2a3f35`
+- `p-2b143a50b89c7298977ce1f6`
 
-## rq-023dde1a96b769c49948f20d8c5adba4
+## rq-5989c82e7e4ece9a298f84bb060b70d6
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-2016-fr](../generated/sources/walloon-planning-code-codt-2016-fr.md)
+- Archived SHA-256: `62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 199
+- Passages: 12; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5168487cea54068dba23851c`
-- `p-0eb4e2f3683940b1f443430e`
-- `p-a2f152cefa822dbed2f9febc`
-- `p-781165168c7e9feb1ebf0fd4`
-- `p-e1b0b830c655dcfa2dc858e7`
-- `p-444cc8379a2434ca81c51635`
-- `p-e63d3be6e76b10429b7a6ba1`
-- `p-8c0fa8c50ee2c8a698e83a73`
-- `p-db82b8dd5987c5dc1e3e23a9`
-- `p-172dfb78f25121421f227964`
-- `p-7f35b97ea271157b3507c459`
-- `p-7d4030adb960650aa5fad7b9`
-- `p-8b21d4f4c03cfb9d568befe9`
-- `p-b1044e151274699912aabf66`
-- `p-ef7899966c58d1aa493917d0`
-- `p-2564cdcc07936731481e8e66`
-- `p-b31a925b41746abd60bed449`
-- `p-bd45e387f447a2c6a6cf308c`
-- `p-1e2af46655145e88c7d97c52`
-- `p-9e0d5e55f9a8d57f4dba471a`
+- `p-67767ccc1ebd2a56546aeec0`
+- `p-98e7058a5850aa86548b6670`
+- `p-06d302be12172a8e39e03c8e`
+- `p-8213333c6c339e50753d1032`
+- `p-12e756ba8426e5a599300bd3`
+- `p-be027c6f8aa5da6d3db78302`
+- `p-0660aec83c470ff35d9c825a`
+- `p-5a6f5d135f60d590c6eede1c`
+- `p-d990b5b72564f50dece67d7a`
+- `p-f9b311f0c65de6968740d56b`
+- `p-c1927426f364e3397aec0972`
+- `p-511a3ebc4a7eba8c5e43a5c8`
 
-## rq-d8b7e2f4a760d8aa97d41547fb92fd5d
+## rq-4fa53f9c406a46a0743b7974953cb120
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-regulatory-part-fr](../generated/sources/walloon-planning-code-codt-regulatory-part-fr.md)
+- Archived SHA-256: `8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 293
+- Passages: 20; candidate signals: 120
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-05d71f1acbda405449c8d28b`
-- `p-dbcda6f0047da9d41ba5a8b4`
-- `p-0aa1e0e35b7b5662ac9e66b6`
-- `p-bd3d113aaac180402c76ff4d`
-- `p-3831bd3c34dafebdc64fa084`
-- `p-ceb678efa4962108c682f6b4`
-- `p-e5f3e8da1b6d259b3e7ed0c8`
-- `p-c0b46e1515648c7df0bc547a`
-- `p-44b887d032e31005cb141bbe`
-- `p-fc9c5df4ca808e228ea731a6`
-- `p-d8e1d9c52896d0c4e64bf36a`
-- `p-47c3f31abcfe2d99e6c990df`
-- `p-e8631749f91e74ac862d6d8e`
-- `p-3c3473a33e17d8fbced3b9a7`
-- `p-127c20f120ef65ee65be7eaf`
-- `p-8aeade2d1d52f810a040564e`
-- `p-fb8b7225722972e389afada1`
-- `p-df982f54e8928f42741ee70d`
-- `p-ab5770fce8dd1819d4cd8f6d`
-- `p-a5361b41121a85382996bda8`
+- `p-bc4f0713754eb8500767b29d`
+- `p-9daed398f63ce6daa795a45a`
+- `p-64dcbd37fd5e80ab375f5faa`
+- `p-d6069e62b165e6ca61a65d00`
+- `p-b4d9cf31d76f1b1289ace386`
+- `p-6e069454ab1217c2bd8dee8b`
+- `p-47065f118a36f95ae938b9a0`
+- `p-9f3e705a6c24b2b127d53ff0`
+- `p-e43e7b5700f6f49946702f2a`
+- `p-e9085cbb70f9c41d45e7c05b`
+- `p-2f0424e218c0cda1948f2224`
+- `p-c58df39ef9273d5aabb52a12`
+- `p-3fca01458438320fa39981a4`
+- `p-fcd41a54ea1b337776d9e90b`
+- `p-f059b884f9b3240453fae7e2`
+- `p-c6f7828f0d390d681e65eb39`
+- `p-6ab1d4fe0adb1b4ef4ae560b`
+- `p-efaebd02dd640952af222091`
+- `p-6ae0eaee3a690ba0d88e5951`
+- `p-ed7c3d518c285ccb46a1e6af`
 
-## rq-54ebb68845fdfd3f0818b8b956d722a2
+## rq-b66d69c8fdfa02d96cc29f30ec351718
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-regulatory-part-fr](../generated/sources/walloon-planning-code-codt-regulatory-part-fr.md)
+- Archived SHA-256: `8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 271
+- Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-38dedbb9977b374c77f2cb76`
-- `p-5a931c7cd713b9bec39f6ac7`
-- `p-f7cfb87a0a8b644b8388f439`
-- `p-3af6fec77329fd383fe1d5f2`
-- `p-0624ba00c005055836e52b79`
-- `p-9679ad709e92cf45825ad136`
-- `p-63b0d57c8333f21869baa9c4`
-- `p-b617486203a75785a3e15b60`
-- `p-f9233393413926cd66b7fb97`
-- `p-a9e3104dcfbb7c7a43f13e7a`
-- `p-384b79a14856194fbd9f5bf2`
-- `p-bfb9cca08130b9a08a4928be`
-- `p-b21408e81dc80d988f1866d1`
-- `p-324c3ddfd727e3032ecc28ac`
-- `p-e798107c458ce61459b500d0`
-- `p-6481edc216971582f2089e4e`
-- `p-52373059b372c67c687793f4`
-- `p-566779e7870325b4e880314d`
-- `p-d4b461af1d871d64584378b2`
-- `p-84f3355fecdc5cc18998095e`
+- `p-f26552bec031404053c77e07`
+- `p-0a7fd1a93db9fc05b90d7daf`
+- `p-bee7e94a30d09505062f801f`
+- `p-be41f9fb517dcab8e4c39160`
+- `p-6f82341d0d05fd48a694d637`
+- `p-206905bde91779c01525fcb6`
+- `p-1b956df9e0e77289619e1fa5`
+- `p-5e7de987376bbd7698b89c7b`
+- `p-3d2bffcc7f77b8d2aac0d8cf`
+- `p-64641dc1db2b23db3197f059`
+- `p-615c2af6dcf6980ab84f776d`
+- `p-de85b14fbc55bde5754a483d`
+- `p-751a7003791dc970015e97d0`
+- `p-97178297be97077d598db763`
+- `p-8e2c58e6db57def5f3ee0233`
+- `p-91a99b338ede071e868d6981`
+- `p-0060ac7bcf34df38e4f2fcb9`
+- `p-fb19257cc59969479134c9da`
+- `p-274193d16b9598e2acf86cdf`
+- `p-f17e06aea4c3d233288b7841`
 
-## rq-7eb528364c8cad344bf47e4af01ff60a
+## rq-d4ed26c6f0fc04ec7057238217e946ef
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-regulatory-part-fr](../generated/sources/walloon-planning-code-codt-regulatory-part-fr.md)
+- Archived SHA-256: `8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 342
+- Passages: 20; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c7584b4a128d5252c06f4d5c`
-- `p-689774a33c4073f46b8ef9de`
-- `p-feefbece1dc5aff33779b526`
-- `p-8a05056ee7d94ae194f7cdc5`
-- `p-9002de3bd2b58f0b1831e0d8`
-- `p-39a4fc4aec1bd3aa283318f9`
-- `p-220b296ffb9298ceb029b99a`
-- `p-4562ad579305fe76679fc852`
-- `p-3e8d746682c606ef0d4c12fe`
-- `p-21cd211a67bb93f8167f9e30`
-- `p-ec52c262b0e02a026e736639`
-- `p-cd488661cb32670501d8fa39`
-- `p-e7725dbe54f5f364c6d7ba90`
-- `p-fcf0b2a216ad005f7c167d9f`
-- `p-3ae9b501fca1d62c60f4b68e`
-- `p-93535c3dad6facf0cf6d2157`
-- `p-21a2edc36b6b387ee54eed01`
-- `p-b63f2830d7ef2b098c4eac27`
-- `p-1f4e06900fa047a40a4e579e`
-- `p-c4f462bfe964b5ebd0619bd4`
+- `p-a129951e1e6958ced2e1759d`
+- `p-98db6ad2c3dfbcc5ec2b650d`
+- `p-ca54540db47169b8e912bdf9`
+- `p-45053659d0e8a837dfd01550`
+- `p-ef1159c30b54c887428bef6a`
+- `p-cc2f3631fa45e2e0dcd6ad0e`
+- `p-950f85fba690a65cbaca2190`
+- `p-2458b527d2d1af14d7465ee4`
+- `p-8d5bd40b952e766afd249ce9`
+- `p-79dae27589cd00cd5a7beb6d`
+- `p-9a7de04ea746941e93911b62`
+- `p-2bc8941b35df6c4eeb87db3c`
+- `p-ec3dcfea996c730d1a373e66`
+- `p-2ed2849036a9d014d3dcd04e`
+- `p-8a7f64e064f26c061f17ed65`
+- `p-54e7d55f727fc386b68d1b6c`
+- `p-cb26615ed0e7f64c243cfa0e`
+- `p-bf0ad328a8bd66eb4fc3e753`
+- `p-3bd150d5220c661f5a2e1984`
+- `p-84d4d4c3d4190a3a31166e50`
 
-## rq-1251347a47f567751e146c4bad4043d8
+## rq-d952efe788a9810ec3e895e02b731f6c
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-regulatory-part-fr](../generated/sources/walloon-planning-code-codt-regulatory-part-fr.md)
+- Archived SHA-256: `8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 414
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ecb1ad17db442f7273a6fd47`
-- `p-7e7260fd868402c24680a4aa`
-- `p-f19768bebb169d029d16ed6d`
-- `p-18a9e0e83963d60e7801ec55`
-- `p-647ee5c5476b60b7d51ee5fc`
-- `p-3dd10ff140752590a7568315`
-- `p-dacc6d71b76f798769500955`
-- `p-48ca84393a18a45f3c30e19b`
-- `p-8d92a5c72372cd4080050270`
-- `p-d74d1ab3be0fbcb8dd977089`
-- `p-61dfa45e4c6ab2f8836944db`
-- `p-3894ec92eae540159da0b559`
-- `p-f5e5332042dac3234aa5e35f`
-- `p-efb746265b40e4004178303a`
-- `p-e44540d0272a460fcab6efd5`
-- `p-a0990820e01110215ddebf11`
-- `p-069db74b9ab44afa1809b9f8`
-- `p-6622702612330db08bd01d13`
-- `p-1b94628ac7c577162291b190`
-- `p-aadfb57a0fddb33aa61e38c9`
+- `p-243424e64f10418d34e12e19`
+- `p-8c223f8ec0fdfd2a84f4f319`
+- `p-e06061e201064bb5573d9c7a`
+- `p-95230fbb507deb69c1b77327`
+- `p-646c29ce161bf9cf77806863`
+- `p-53f4e2307181c7deb167893c`
+- `p-d637d5262f5b18fc4ecdaee0`
+- `p-0a882ddd8c11bdcde67d1446`
+- `p-60b358ce8b59b82aa793d98e`
+- `p-6e0fc01b1b8e4b3d089ad8b0`
+- `p-00a2635f5c3c7e8484fecb64`
+- `p-3a2d7b4365873bf475885e0d`
+- `p-813c1ed290626d1552b6001b`
+- `p-2086eb460fa18271e5aa8e1a`
+- `p-0b2f5be0e2cd961c57fbf88b`
+- `p-a7cabbcf2538714c3e53464b`
+- `p-bdb46ea4bb3bc123170d6e4e`
+- `p-f8ed4542979b16a77540da68`
+- `p-339b85945d70a4fd8b175fb4`
+- `p-22bacba4fc5ce728a4679d34`
 
-## rq-0079768b32f551dc13c8a86814f5e35b
+## rq-7a3b6c035ab0b302b086aa3ec11c8983
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-planning-code-codt-regulatory-part-fr](../generated/sources/walloon-planning-code-codt-regulatory-part-fr.md)
+- Archived SHA-256: `8c6f2ea0f74bcc89e977884746588b9a204ca20c448fdb906013a623fe099179`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 302
+- Passages: 19; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-398436b5be1fbfdf4d633e56`
-- `p-15ad5b2b76e77c6f43227e50`
-- `p-fb531dd9a941e99494f74e28`
-- `p-5df2b38f8c9016148ae85fcc`
-- `p-e5198a2aa48205184c06c275`
-- `p-71525d48de4ec33eb81c454e`
-- `p-b3ad4191d08a64c4fe830da1`
-- `p-bc893b2c03c9f3cd29a502ab`
-- `p-66dcb2863418d84fe2858ab4`
-- `p-541775fd03610c59d0cbcda2`
-- `p-9a2ba1cde290fb4311928019`
-- `p-4d307c1bbb2ed6d8bdc42caa`
-- `p-6a8cfce670a1816e17da7722`
-- `p-bc57a3825dabb60cfbdacd00`
-- `p-cbc8e5cc4020642a6eac1fa8`
-- `p-650d05d1f0121f7e134a80ce`
-- `p-ee0012cf056fc5ed1288ce52`
-- `p-30d0bc0ecd0883ee059aa0c6`
-- `p-cf60100417d18a13ae04d701`
-- `p-caad8106e8db00b876875429`
+- `p-88bc25652290da0c3d188643`
+- `p-05961d9721cf1a5fbd5d6ac1`
+- `p-ff3b0ac6dcf2956a2f2ace10`
+- `p-846a57eb4d36ffab1894ee00`
+- `p-598720eacd7199ee32fce50b`
+- `p-62569181212a6b1824276e52`
+- `p-261c1c820eea410e73da1563`
+- `p-fd6498b49389230d7c13546a`
+- `p-d6c852d3f321ca29012e9b6a`
+- `p-f4a2cca4729288f8f1307b8f`
+- `p-1a7b74f6391abe85610688c8`
+- `p-027d06576765f1d0d16b13ac`
+- `p-896a1668ea1b7ece6cf06a3f`
+- `p-37c27b4317d267bc1f998df3`
+- `p-53e57f8382735bf7037f683f`
+- `p-99854c040d28351c47b606a8`
+- `p-21c765ae34baa8afa690a2d5`
+- `p-02afe51edc84a5987ff59729`
+- `p-0f8d19f3d58f96f2ac7833b7`
 
-## rq-815fb7e6963058bb55cb6b8ad2f24b57
+## rq-dc76968e4c87ded9775a2ac68401ad57
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-premiums-amendment-decree-2026-09-24](../generated/sources/walloon-premiums-amendment-decree-2026-09-24.md)
+- Archived SHA-256: `1c027335b20057d1d679a2b9b9e52df2100b5f9bb85f02c3dd6ccacb2d0add1c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 181
+- Passages: 11; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-36b868feb25272c67c404581`
-- `p-57f05c6447ae22cbdf38c500`
-- `p-6b317a56e619eef3d2d4385d`
-- `p-c51e5757e8d2cc6a0b67f683`
-- `p-3428d2d8e7a6217d870792a7`
-- `p-a94bd391a35753285590b3d2`
-- `p-4f2c4ea5c724e1c66f290784`
-- `p-c238dbb1496d2207b3f7414a`
-- `p-42e6ab1db88545a4ba0007c6`
-- `p-af23128ad365baed6e0b4188`
-- `p-a13447c45a3a22f21ae86af4`
-- `p-8cf012e10c665220da698809`
-- `p-76f0196701e09c3ad8a69148`
-- `p-df8a0d2902f55696da051841`
-- `p-bf6b30e3a2fb495e5b05921a`
-- `p-41f8046a1ccde902d733a7cc`
-- `p-6e831c44de7afefacf5daf2e`
-- `p-0f1eaeb25f086efd74f3bc5d`
-- `p-4ad1c457ef9ed9b7de5e7b2e`
-- `p-b1f940fe8b33fc1e708c0e30`
+- `p-05052de1b21f2f03171b8e88`
+- `p-ffd5ddfb6717ec4c0d05062b`
+- `p-caf531fa96d6e702cc014453`
+- `p-d649e72156f542a98abc325e`
+- `p-b6ad15d01c53304074b721f1`
+- `p-a8f9bec1eadc18c1f81eb241`
+- `p-793f3398539571543a4ac97f`
+- `p-b3e2eea095523bbb206b78aa`
+- `p-05e8ff19fc7963103afbf3d7`
+- `p-18d76c06bad22f0bb2293fdb`
+- `p-4cc64a80dda7eddbffece047`
 
-## rq-dd2fe99af78025c14b1dfe5ea7fbe49d
+## rq-7dd285dba5b2e8568de7b7d94bd76a4d
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-premiums-government-decree-2022-05-12](../generated/sources/walloon-premiums-government-decree-2022-05-12.md)
+- Archived SHA-256: `c9d4e4dd88e0cfa9181a36a8c1dd60b16ceaebb001854a256d896f3e6aed02e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 161
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-efaa018a2deea22c8b5016c4`
-- `p-b2fdbf4717309f59b70a077c`
-- `p-47a0a81c2fa049e187729d24`
-- `p-33388f66f58eecdc57a1b595`
-- `p-a867e0d0c2ddbb05e51fec34`
-- `p-cf8995058aa46d7fe4c75fd9`
-- `p-8ef5b79ddcfb124224a9b929`
-- `p-3e2d21ff1a5a0d57834e2503`
-- `p-059dddaee0fe0a3df9aabb5e`
-- `p-632b0abb285ac776e476f101`
-- `p-4e083cca4af808c4d7d36fb5`
-- `p-e81738405d8b025ee0df767f`
-- `p-9e67c9e03c525682ad1d01ba`
-- `p-833b5f3a5a2e37d277244db7`
-- `p-ff209017ff4ab16a05f90a29`
-- `p-b682ebab21fe192fd312ef75`
-- `p-5baaa96e4d90dca71f23867a`
-- `p-949ad276b8db51577fb6e2e7`
-- `p-33394d3c6af487e053825ed2`
-- `p-9605f77b476047cf63925c48`
+- `p-a901cc98c14a4f606bca6528`
+- `p-1a69d55357475dd1a5dce371`
+- `p-839bd2ee57f4479e4ef573b7`
+- `p-04200290ad55ec5e835a5c55`
+- `p-a4dcaa6a7753de68f1ac8577`
+- `p-ae80fd91d9b52b3662e03ed1`
+- `p-051d553a5e5cae7ef412226a`
+- `p-1a6dab15ea8d812050d9875f`
+- `p-60cdac2a4e35dadaeb38e86b`
+- `p-ec48187cbdae9491a12bf93e`
+- `p-8c386439145e256b737f1c98`
+- `p-01a3fea6c3605d839da40847`
+- `p-a40957ed30f27186e67c0ed1`
+- `p-1621f46edf45c2d5eaa5f058`
+- `p-94510ba077350b052dd38a8e`
+- `p-8ffe45573464ae995c72e6ec`
+- `p-dd5288039517c3e4ff17e6f3`
+- `p-515774d1dea4733663af5492`
+- `p-ded3ef8244b2bd4eabd0de11`
+- `p-d479658f9d35dfaeeae46c74`

@@ -2,284 +2,274 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-95148a90a3f755389b05c232`
+Batch identity: `rb-6cd9a0aaf9a8c9dee2545463`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-456a207b6bb5849d519e7213d2a04d9d
+## rq-57ffc6d5639050afac283a9382334d4c
 
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
+- Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
+- Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f2e9343a40ed691d60d7789f`
-- `p-80dde4245d60889c0e4a5940`
-- `p-a529e41bce7eba70a9df06a2`
-- `p-37b7255f773c11c7ee0b6894`
-- `p-2cded99262be4e7b6e5562f3`
-- `p-38d12e00c7db91321bbbb01f`
-- `p-6067e3bc05350b76f9ec45ce`
-- `p-29eac2ddaba1323c82422cb3`
-- `p-4661d2b67d76b55eec7a909e`
-- `p-dc6c2ec52bb3630e670dd296`
-- `p-68739c7edc52ab68bd9ab68d`
-- `p-bd0727ed5074c2330982ac79`
-- `p-472aadcf3e34cef033241fb9`
-- `p-26f7d1dada1f17c635440ac7`
-- `p-22d5d4bc94f2236cb2a128e4`
-- `p-bba50e4abfee56ed537f8706`
-- `p-409ffeb7fdc46e3aa890ee10`
-- `p-bc546b2ccb097245ffbf09eb`
-- `p-397c1e11c115bb1dcbc70871`
-- `p-cc2f3961dd1529939b78c844`
+- `p-1f2c237ccc5937bdbd354e90`
+- `p-1c5547fdbc996fa9645df38a`
+- `p-d02fc1e7d5f5b51d71b52338`
+- `p-f36d50889c68632e4cc5e8f0`
+- `p-faa0be7ac62da43bc2251521`
+- `p-e1eb58adff6de8a4b57d3e5a`
+- `p-1dd1b3f52bb52afa7f31593a`
+- `p-041a4bde82f483f62fa9f1f3`
+- `p-0ec6376ccad694564c0ce34b`
+- `p-1496d40caa27fc9423a72a3e`
+- `p-5ddf5a1cb28da3318118a100`
+- `p-34b476e993da8e10c26da20c`
+- `p-d419326cb3cb5e91b8642758`
+- `p-0f745686fb7deaf2023f8387`
+- `p-89f88e140f2e8b564cb98d25`
+- `p-5d55a1a1eb352249a025090d`
+- `p-5f5e7b408dc185af378eee1d`
+- `p-e6c2fbf8f6c87f65da3a80b4`
+- `p-0488b220de7d87f80ee58b00`
+- `p-bc3269321bde0de6ee7ac866`
 
-## rq-07f1332665bd82f6d63c22cd1c4e9529
+## rq-dcc2534597d7ec1db23de4f6d65b322e
 
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
+- Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
+- Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7c1d8a6dfaddac8315245b23`
+- `p-4e31919d191592a7537d39f6`
+- `p-7cdf43047d8f142bf3ecb46d`
+- `p-b5af3836daafcf25908b20e8`
+- `p-34eb6bb51b6ab55d2b974654`
+- `p-88555b714a033b64421a990a`
+- `p-d406643b06180d0e90053b8f`
+- `p-18c0fe1aa21242ad860fa3cc`
+- `p-9ce7e071c6502e462a059ee9`
+- `p-88298aa322549f288916341e`
+- `p-3b90f1364e25bdc87bb895d4`
+- `p-d8e8a95dbbba338147d70b70`
+- `p-d8bfaa42af3d6895e8bd790d`
+- `p-47e49daa55772bee8a32afbf`
+
+## rq-e6522dc48d3d96c209cb0cf5397d260d
+
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-90409752e8c5b7dcbd3d63db`
+- `p-484f1b260e5560317f8e864f`
+- `p-1612c51d50ded9e43db124d6`
+- `p-2db01cefd715db7f014a178e`
+- `p-6596791b919d2f539a48e13c`
+- `p-304c3ea640befd5c2a510131`
+- `p-95353c0bafd9ee7174b28f5e`
+- `p-5025356a6ad5a42083dd474c`
+- `p-87ed068f30b168d5e7e67216`
+- `p-4342571eca95653b2204064c`
+- `p-7e683ee6d27b5794cfe9f281`
+- `p-3104bafab950ba06e07fed74`
+- `p-375316d683949ac80d094a7a`
+- `p-b9ff6fd26371f98681115ba3`
+- `p-0bfe68df7d0c10c0429db4d3`
+- `p-d52ebce0bde8a19ea03ac8cf`
+- `p-7c47617d6ec4cedbf6cd674a`
+- `p-1b278a8a3a04906834576deb`
+- `p-3a254a0dc08807f36004184a`
+- `p-874f919be8788cc3b3b36041`
+
+## rq-7ee553c23878f608f83185210ef90206
+
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 22
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2b93756fc73ba0b2decc2103`
+- `p-001e4a06fcc6b31f413334ff`
+- `p-dea7c93bc162591984e30f05`
+- `p-a7053b6f849d798ce671e3f6`
+- `p-8bb25a63d08a41e3927bb02a`
+- `p-568f79d006be3aaf44949d2e`
+- `p-d2660b1df63e4e04ac2ed7e1`
+- `p-ea39ebc907ccff76ad43dba6`
+- `p-45cbadf68d89f67b25146f1a`
+- `p-b8749ff0e5f6ca8552a7fcab`
+- `p-b18340795e56ad625a163684`
+- `p-b27e7678ad765cd40414439f`
+- `p-01233bf118514cf0908e1b92`
+- `p-6288e5cf7331218aee73f7e0`
+- `p-7d2ae6a57ab0859cc2ef46e6`
+- `p-5a39afa42e8b53e000aecbed`
+- `p-95f394af64b02765374f692c`
+- `p-e20bde37c751de0b997c88d7`
+- `p-48fb8cfa8e0765de102314be`
+- `p-a9cfef29e3913ae28d84e8d2`
+
+## rq-82e730978769affd57a6c68eb40688c8
+
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-44b80f13faea945b7dd48227`
+- `p-5de30bf068699ea96e66a910`
+- `p-2f3187a5fd66c3e8481d8a15`
+- `p-7ae9de1cefa969227f084f52`
+- `p-4f993e3472222630b8ed7ede`
+- `p-d8bf0926ebde006cfc50e156`
+- `p-62ba3548d1c48b4e2af1d8fe`
+- `p-5834633fdb5bf9fa9639c8f1`
+- `p-27ef0d61aead892a0644391b`
+- `p-a02b8798e0f4eb00b1f09a7b`
+- `p-7b26b23cfda788dd27aeb7d0`
+- `p-fc54f347e9e8a99a10c0c35d`
+- `p-cfb2cfcac74700eddf4558f2`
+- `p-326af731b42c7ae83616bc4c`
+- `p-e7acaf94c8e8950f6194473a`
+- `p-d9ea9a782005994d20d4867a`
+- `p-c09cc3e996c01b1ccd90210a`
+- `p-d9a27a89d059d9b8b235d9f2`
+- `p-e14d393d728c1da79c7abcee`
+- `p-73dcbf7e67f620ae0f67326a`
+
+## rq-db6fa2a112144da0bdf14feb1ccf8bdc
+
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-352a56c45e1e1eaec7a2184b`
+- `p-b839ee11f8d7ce8f6ec8982e`
+- `p-e2684fd2b48b8e51161e92a3`
+- `p-6bebc8cbad77dc24c7ce1ed8`
+- `p-b2fcc6ba257b2d5cdba2464b`
+- `p-2bdd14294145f744641bfe83`
+- `p-d86d1fd7a3f4fc39145103f6`
+- `p-480a9a176e39d37e4a4d124b`
+- `p-0c3464775b181ade44ac6133`
+- `p-638595a189d93ad5c2c7036a`
+- `p-e14f8ae50152a6d34e012e5b`
+- `p-602b7b54e89056b1af93232d`
+- `p-f5a7cb0647b7bd8840c09023`
+- `p-d6056007d2d050f1f6c6a30b`
+- `p-6d9203121c353d9184c926f8`
+- `p-c3826fe938dee136c102049e`
+- `p-612e2828dbce547499bd7f1e`
+- `p-6e99602299f89c2d29fb47ff`
+- `p-08bda003df28abef065e441f`
+- `p-3a040d23dc243807a0e633e5`
+
+## rq-b2c650652afa1097999fea09347af21d
+
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 18; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d0aca6fc0e4d8c13ee7e9793`
+- `p-bc9662872db8b0d5d5326ca0`
+- `p-8dd0dc32be67a009d9dd1c7c`
+- `p-dba6969528bafca7355a69ae`
+- `p-0e1d40e36a2144cc164a44c4`
+- `p-245fbc14513889bea3e19ae5`
+- `p-d9abc87169d70904c1ef8285`
+- `p-1e57a480a2a1d68ad9a176ad`
+- `p-8e25a1cd1ab91b9219c334c8`
+- `p-90725dad6a3871a9e893b0e3`
+- `p-b13646de338eab8b82ed33c6`
+- `p-6b757d4846db502ea0116646`
+- `p-530b67f6299d50796182d61f`
+- `p-905130748d9c9a41016767c2`
+- `p-f726d48511f040d6cad4a90a`
+- `p-a3bff387588df5961ecfb7b0`
+- `p-966b31c11fef46ab03b7c58d`
+- `p-7bce20b0952eff98def583d0`
+
+## rq-2b09a173b1bc2ed31f9f0ed8aebad0c7
+
+- Source: [flemish-nonresidential-renovation-obligation](../generated/sources/flemish-nonresidential-renovation-obligation.md)
+- Archived SHA-256: `0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d0c55c26db7aed05cd9b23a3`
+
+## rq-c68cf0b15fba5fa6ae32c083f65a2d87
+
+- Source: [flemish-notification-acts-decree-2010-07-16](../generated/sources/flemish-notification-acts-decree-2010-07-16.md)
+- Archived SHA-256: `4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dbab86c7961e269291a0ac17`
-- `p-0df12fdc7b3b1c2202f9a55d`
-- `p-809f2cc4b7ba933dee684ab1`
-- `p-ed0ab2ed35f1afaec3a83f7b`
-- `p-9930ab0511f2d5e533cd7d5a`
-- `p-423a53bd58e58c4cfd374c4a`
-- `p-9079bc398816443cf56823a0`
-- `p-ed44014cb11ef8caf484dabb`
-- `p-1fcc3296e113f4628b9b407d`
-- `p-8e9d3554656d0d0a79abd0f9`
-- `p-60be53c0160709ea9a1751c6`
-- `p-d3daf9e6156ac956f2230777`
-- `p-30e073bc398c9af9e55c06bf`
-- `p-2a5a91d695373711405fb688`
-- `p-33abca544092245cea878e27`
-- `p-091b481ae119f453152fe841`
-- `p-9dfe2f1c0d565d386481eeb9`
-- `p-4359f19381ff4abda4cc253f`
-- `p-bcad28a36ebaeefcc7e0ed73`
-- `p-07cf220c57d7c666b443308c`
+- `p-c9b89f04b6eee1ffd0056a26`
+- `p-b952af8c5d0b1d0a3afcee09`
+- `p-e363e26891ddfb18e9248ee1`
+- `p-7972a4ff2e7e3acb3df57d8b`
+- `p-375aaa265ac8cf3039dde335`
+- `p-4a8fa66210f696033504f717`
+- `p-7cc1706f1d623f44e2ba8e86`
+- `p-c9de493660b476f1e0f28881`
+- `p-4e2a308ddba84d3b1e4f77d3`
+- `p-faca9d0c88ea1099bd6b3730`
+- `p-3418c190f7df04916ac1757f`
+- `p-526b0974a6bba5c3a338aafe`
+- `p-0a2c6eff9b36500b0b8491a0`
+- `p-c30044eab3d4c4ed95f5ee4f`
+- `p-182e77bb9ba758ff31d0b55a`
+- `p-0788669a07137ae2e9c9c4c6`
+- `p-07793acf7e50407d7cf18083`
+- `p-708a62c83f50514c785d0c9e`
+- `p-1bbedd8eb09e0228c8e33e59`
+- `p-41ea66e65c81b14daca68b97`
 
-## rq-1a296173bbc67942b84121e5cb997bef
+## rq-806306c8b5fabf6f5f6200000bed65c8
 
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
+- Source: [flemish-notification-acts-decree-2010-07-16](../generated/sources/flemish-notification-acts-decree-2010-07-16.md)
+- Archived SHA-256: `4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 12; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f268a21120436ae0d30ceb6a`
-- `p-a93087034d59d0ab454b15ec`
-- `p-2837997fe29b348bfcbcabe6`
-- `p-c8837ce96bb28c47cba22ab5`
-- `p-c4385e9c34533da6bdfff46e`
-- `p-2600d5a6f7e21b9d4230a927`
-- `p-5783b08c70d195ab13a3b81f`
-- `p-db0146f1cecbcdafc1b2d9b1`
-- `p-01e3f08347ac986a12f259b7`
-- `p-5aacd1f5ae36c97970079c65`
-- `p-cda5f74c0b8fef50791ab0ea`
-- `p-135aed3020735190a7c27d36`
-- `p-fda56fc67e1bde69dc46bd2f`
-- `p-d98ce624917695af3f3850c2`
-- `p-865015621a5d1133245c9fea`
-- `p-476d04ca7cfd0561cf3dce8b`
-- `p-8a079f935fda5a196a768afb`
-- `p-f7d24fd69c20041bfe9d5698`
-- `p-ed2adae70ff0a53091e896ab`
-- `p-e400fcef278ff2a79f386dae`
-
-## rq-ba8f86ca5bd3bae4a71c88f5bab1c5bd
-
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-900799538a30e357ad98befe`
-- `p-f7f3416435e9b0ff2996ee21`
-- `p-6213cfd48e784bd1ae8b260d`
-- `p-0083594035bb1ece0e9b2931`
-- `p-199e7ee7728e013c1e9386d0`
-- `p-5d43bf0f1762780be6be881a`
-- `p-b6ee8fa3002b0eec80575984`
-- `p-343aea54aae0f2f44d260766`
-- `p-eb0f9c6538a52903f53504bc`
-- `p-64c7a36ddcb0a3b9fac037f7`
-- `p-9fb950bd6248cdf795654000`
-- `p-10c2d87dd6e550dc5c073a78`
-- `p-2a6e690bc46c7b894c212c43`
-- `p-fd6e3aa8f952564458548adf`
-- `p-9e5f94995ef6d2db0d938b4e`
-- `p-000e4d75b7851ce3930663fb`
-- `p-909bc7a85f24fe841063fb66`
-- `p-eed481f7c137a61871b7b177`
-- `p-b77a4a4a314ddb1248194ae2`
-- `p-38ab6b538f5a6c4cb2b95b01`
-
-## rq-c380591cd15176e4c1346b7fb0651c02
-
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b9c850d20850b36ac049a267`
-- `p-ae8d9c7aa183f81a01ec1b62`
-- `p-16dacd0369d348a5f6251c0b`
-- `p-fc39bd9c7558c0acc6158a9d`
-- `p-82c403c59610e43dde3ebadc`
-- `p-257b301e10a97678b4aad431`
-- `p-29c2b0553a704ada9bf9db62`
-- `p-d17148b67f169f8a21e0d830`
-- `p-c5d856564c40b41f4787f0fc`
-- `p-27304a211036f3b04282f2a8`
-- `p-300279e8c714ad479250feb2`
-- `p-f1af326d6896db2ccd8e91c0`
-- `p-77a45d0ab37f29111c7c1f94`
-- `p-c61d752164ead1f688e2d92b`
-- `p-ea68b66dba85e0f0cf036376`
-- `p-e6bfc6c4b650017c8c526bb8`
-- `p-5862ef29ad652a7da23b15f1`
-- `p-83525b851ac2327b15067e13`
-- `p-118d9b4be1272740b5b2dcc8`
-- `p-248db60f8073c051f50cad93`
-
-## rq-f41177a1492483c94cae473edcee3720
-
-- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
-- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 50
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-07fa3825c22a3a51b5a877cd`
-- `p-63e74277a3281e7ca9c76fd8`
-- `p-d454eda4a2d407f40a7f2491`
-- `p-e35bf7e57a0d3c36cd39a4c5`
-- `p-f55f647332d75cbe4b16c046`
-- `p-b88e2b8cc4ca55965662485f`
-- `p-27be612202686564616a0db3`
-- `p-88482bc9764d504edca92984`
-- `p-958a8049b201b47f589f5f3e`
-- `p-1dad58483406944b77a7b395`
-- `p-10f3bc2bd880a46f97db3747`
-- `p-d8738df9766c082b450a3b99`
-- `p-819809ea0561a23b48c50a2c`
-- `p-eda2cf6cdfc3a09f5d36ef40`
-- `p-09d9f15f8ad8fdf0cc350a9b`
-
-## rq-27e8297e6a7952da2c59964643da7441
-
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f38c91906ef0fca42333a719`
-- `p-0e748b1bb6164254441439ce`
-- `p-866f20a837b0fe3cb965227d`
-- `p-c6e300ae9df18043000e9b62`
-- `p-77f1b04dbf2dc11dffafd171`
-- `p-9ebf4505bcaee99f76c08383`
-- `p-7934a942e012a0cb4fa2f732`
-- `p-166af796c055dedd7f99b82a`
-- `p-e4cc10806c2101401161b745`
-- `p-cbb4ba2a63d6784b2dbfdabe`
-- `p-c541a29eb1ed4647620baf8c`
-- `p-39ef149bfd36d9f0c4e1b8a0`
-- `p-6e5fadb2ebb5f77c2557de4f`
-- `p-3b4749bff8d940d64ebc7c31`
-- `p-b5c9073d61afd06ea705cf81`
-- `p-175bbad8204b5d4cea41270d`
-- `p-f4fa74c18343e54f963b757d`
-- `p-aef27079f9b3d05d081a739f`
-- `p-31f387e0d3b47336c7f42ee8`
-- `p-5cc45e254a124579a389f912`
-
-## rq-d91596196c177a17c0362fab169f76ee
-
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4abd2d8135e302324d56d00c`
-- `p-69d02a53abe9844e889a610e`
-- `p-c9344130e664c2601226a19d`
-- `p-bb85d793b43d03b2f06e3e53`
-- `p-4333129960bcf79241899034`
-- `p-e96920a30e7b4275ec360e7c`
-- `p-f77f0d34a82f74c438304a44`
-- `p-9ef74222df9a55fa93655ee0`
-- `p-90a45dd977fbad24daf4b3dd`
-- `p-61ad1f70e1323cc11e6a917b`
-- `p-8f5d2ffcb91bb51354e24fc9`
-- `p-2a725a92233cd1f108729050`
-- `p-d7fabd508c49ffbc74758a91`
-- `p-caaf6d07267f82acf38c96b3`
-- `p-5c3900c6bf13b16b112cfe6f`
-- `p-39d25dba56d032a2c6a83558`
-- `p-d09a3bd89837c4f3e7e85cb5`
-- `p-b64008ba6ae153429939bb03`
-- `p-75dd57024c792d2f638e034d`
-- `p-f959cc500167feb4e1e2a9fd`
-
-## rq-c3d5039742c18429d78241dcf65b59d5
-
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bc31ca9573a0bfb33e9d5d26`
-- `p-4f6e15fe00de1f803102957f`
-- `p-358fe29a9cb9c23808fb62b9`
-- `p-fc46e8bbaf1a5ebdc25585b9`
-- `p-52bb100df45a8d5fca9acac6`
-- `p-cd94979c85f08c7cd06fcd92`
-- `p-a88a983601806695dabe00bd`
-- `p-e5199118440c62f80b06ea05`
-- `p-4c8cd2491a0739d2e0dc4619`
-- `p-fdd2e33b99c4aafc0f03ce35`
-- `p-76de6e7c0333f4bf6d93b8c8`
-- `p-40e2e27e7431b3756fb5b42e`
-- `p-15cb848dd6c96b71a3768a0e`
-- `p-751eda7371b0ef0af4879ff4`
-- `p-e4ae660019f8ca19c8a5c5dc`
-- `p-ca14c92939d6a711ad5f1772`
-- `p-79555c7a9af8b5ae417c68ef`
-- `p-af9bc7f978bba2b2203cac7e`
-- `p-9cfd25dcccf568af239624bf`
-- `p-c795c132d8655f33f94e9231`
-
-## rq-f992de09ec29a43cdf2f7d1f34b1f23c
-
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5423c0a7a2f9965cfb422156`
-- `p-1bcd77df72b6cb8b95f988b7`
+- `p-3fb5bd4665cf8f495056cfd5`
+- `p-3a20ae331a7bbf33d59d26c1`
+- `p-7f9d687f5c3ab4e399864f0e`
+- `p-3c4d06c6f5c7accd9bc0d1bd`
+- `p-86073fe8e3689562f40791d8`
+- `p-1c4f8ad9b329d684021f5a98`
+- `p-28121f47017f1929937c67ed`
+- `p-d20a1328f259d44fccef0aa8`
+- `p-5b905c0fbb309477e42e9962`
+- `p-a8219cb7026ec4a6f73dd4ed`
+- `p-a4e4a1d6200559bdc61c2813`
+- `p-524a4db566aa5813a611e16a`

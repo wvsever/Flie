@@ -2,292 +2,250 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9a2ca6e4061ee102d892d7f2`
+Batch identity: `rb-7dd0690de84cfca6976adf84`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-79fb5ef8f5ad29c4992751aa9ceda321
+## rq-17f7d32bd50ac63025989f87bdd36ae8
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [mvp-technical-ministerial-decree-2022](../generated/sources/mvp-technical-ministerial-decree-2022.md)
+- Archived SHA-256: `56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 90
+- Passages: 5; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-42c8e023f893a2749fe02593`
-- `p-a514e24578aed4adfbe1eecf`
-- `p-693646ba411353af8f53357d`
-- `p-d366be9e2eaa8c6e2dfea556`
-- `p-9f73cddaf97e2fe0b62beba5`
-- `p-1f8d684b1eff3e931ea4053a`
-- `p-b53f540b097dfaea3bfb3692`
-- `p-f7c9c3cd28d1d8e2fcfd8a46`
-- `p-4d3cc8d4c7d076c12e25573c`
-- `p-547fe6500b55acaf9ba760a5`
-- `p-c9faba6655ada2982482704f`
-- `p-874426532a6b1fafebd749d5`
-- `p-61fcc159e358d4a319ffbb44`
-- `p-786cafd17b9a85fb46bc64f8`
-- `p-f87761847ad3575499adfa34`
-- `p-e3b593d63dcfe3c99f45bae5`
-- `p-600bc8fe60f80f9db1548183`
-- `p-add60e56b7bf423fbb068397`
-- `p-d34b96d371323ae958f715d4`
-- `p-da61ad052a841dc53f8a322d`
+- `p-5128848340b187c20b1d3ce3`
+- `p-030ef521b0b7da8f4b2f681b`
+- `p-c2908636beb497cb58d2d8cc`
+- `p-4eeeca8d999ebd87fa81786c`
+- `p-a6a3a09ca4e7b7fb470e58d3`
 
-## rq-659da362ed266cb35e235905a2fd35b9
+## rq-34279b6234ce3cfb2fd267e6c4d65b9e
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [mvp-technical-ministerial-decree-2026](../generated/sources/mvp-technical-ministerial-decree-2026.md)
+- Archived SHA-256: `905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
+- Passages: 4; candidate signals: 16
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ad824186f22202cae0ad4d51`
-- `p-91ca336f898d1309dc37b3c6`
-- `p-145af015f50c2b846f46d071`
-- `p-fc3a9502768c8b100693f879`
-- `p-f220f5c7f128c631956b2cda`
-- `p-66a1ec8a420b5b91584dcf33`
-- `p-ae8779dc25c0b4adcddaad6a`
-- `p-94f5c05ae0656c9f494f1443`
-- `p-7ca8cf1784f7e5a8fdca5010`
-- `p-49acd28e5b9ab201e88e2401`
-- `p-db317484bacce15e1444e876`
-- `p-451495f46411e70c7053a775`
-- `p-ed116c9de5de76434c28145d`
-- `p-d0eca7cccef9032ed4fb8ca0`
-- `p-807cc1441d20d77b54aacf99`
-- `p-f5ac3933e5bff1fc6d63969e`
-- `p-4639dc9fbbf5a4ce41d49c0a`
-- `p-5b3ce546fc68806f3a441570`
-- `p-c4cba4d9faaa8773bf0e4547`
-- `p-90d74e777d6d396cfcae833f`
+- `p-64acc00a6cb6cabdeb957933`
+- `p-cd8986e39e69cf8f96d9bad2`
+- `p-513ce14a605cc44ec0284e2d`
+- `p-ecff76706f78f9991acda914`
 
-## rq-e98bf417a31ca2205d59b16d0bdd628d
+## rq-264a5dc7518511e2ad0bd50f49588cd8
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
+- Passages: 20; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f95d1f164f52e5be384ec55c`
-- `p-5b34800a32d527c6eb797597`
-- `p-c614232537c68e4ef81e0f82`
-- `p-c49317550afbacaef5162ff7`
-- `p-f43dc0f373214818f5fb9c49`
-- `p-93c112a88912c5d94eb74b44`
-- `p-ef295a9a81008e652d719790`
-- `p-d2f1e064e42830a43ce243e0`
-- `p-84d1dd5a1ed0dfc0fe0f572e`
-- `p-1fafe2f78a23b33d5b92142d`
-- `p-0d7a28815f6213382ef475ef`
-- `p-6181108e8766bb6c8fe7cd24`
-- `p-010dd0236a64d9c09a98dfc6`
-- `p-c80fff2ceb43430d71b0e6a6`
-- `p-94fed5b7a59e9830e9b30740`
-- `p-e3c2d1bda6b2354af902dff5`
-- `p-b3b725230d26dbc8df0f3b77`
-- `p-0aa962a83e4b51226bb37faa`
-- `p-ef96d2db9f73d6c4b32e6317`
-- `p-a647ea1a1e91a46448a73b9c`
+- `p-2af6dfa72d5c78456cd02a1e`
+- `p-430631e9d11ecd9422ac8e63`
+- `p-9907479d44c8ac848e0d8b3c`
+- `p-b042ae19f40882675b2deb2b`
+- `p-412caf39088d5510b393717c`
+- `p-27fdeb832547885613d9f098`
+- `p-6aa5538278bfd55325720af0`
+- `p-eb3443a1e39e0fcbfb1d704f`
+- `p-d4faba3e7d8568a0631c0947`
+- `p-b1b894dd8d04ffe109eaf161`
+- `p-b32bf157e7a2034c0fa4d2e8`
+- `p-063a1f51d0015008a8ddfff5`
+- `p-a6dcc47bcdcca3f26d189d0d`
+- `p-974e03e8569f4e8b35e114eb`
+- `p-f45c32651524f0d1690fe85f`
+- `p-ac6f41ffaf6a316284fdf76f`
+- `p-75a19fac0dc7cea2afb945fc`
+- `p-12d4f8414ee5497e686f1ce5`
+- `p-aa10c562df934dfd7f4e3cc7`
+- `p-26007f2c3c2d262081f75bb2`
 
-## rq-34470a981cfc05416f1f739c6b395ea7
+## rq-5e9df052acc0a114b2d8d96eb1ae45c9
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 81
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-95b2a045c1ace91ab0ac2159`
-- `p-89d8ac88c232e05d48a5d32e`
-- `p-b601f9541df3cbfb722e0b31`
-- `p-80cfbebe20ce301393ac1bb3`
-- `p-9cf7aa43f099b0aed3b554f0`
-- `p-45872c99fe9e1f630ab5f401`
-- `p-af0882811cb0e349a2f2c61c`
-- `p-1c77f8cfffc2cd6cbca37e2b`
-- `p-0f64b4524c540085770e86c7`
-- `p-fd21821b9d84f0af9c602968`
-- `p-77df9294a8ae80d2b5d2a24d`
-- `p-937ca5d52f59930dbce3ae92`
-- `p-0a3b7bb1ccd2f74fa88a7b42`
-- `p-e8487d9a2dea5f7e7c1b66da`
-- `p-12712a6c9e23de6d3276bce0`
-- `p-22ed6b5cc1bd0c96110b68c3`
-- `p-cbc9eaa02a78641661cc7888`
-- `p-7b02e8faae158af5d26a9640`
-- `p-c04d8cb9651f170eacc6aa3f`
-- `p-6613fca1a4da6f5b3699b708`
+- `p-4f1771bb80b395f60ba27d8a`
+- `p-1456f3579ff2a478632dc92c`
+- `p-22f7811c7215ce88b077eaa4`
+- `p-16f22e68f61c28f7ae676606`
+- `p-728c42f239be521c865562fd`
+- `p-54cc80447ca1901c41db093c`
+- `p-f694d5b81af8a872792a3969`
+- `p-89d1f66458c6b28889c16e7a`
+- `p-0187be487c5186b3ce70c5f7`
+- `p-bdb7c371bbdd85b71909a12d`
+- `p-67a55d4d5b21edd59278263a`
+- `p-a5a4cfa9f3e82e6336d89c46`
+- `p-08335577982e8d36fa3c93c6`
+- `p-3658b20ebea3a667ba04421a`
+- `p-75fad07a9abd0eac9cb84303`
+- `p-f833bfac94260ffd2dc02151`
+- `p-5602acb4b04c73924e25b6e3`
+- `p-263c1809f781e5d300b2a932`
+- `p-c60d0cc7d3588e19239b6764`
+- `p-f6c2b17e6745f9a833369df0`
 
-## rq-726a9eb1bc2f56c73e9ba645c0e8479b
+## rq-6a0e52995dc96943468c118444f9f60c
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-99cb6f76546bb550f447f382`
-- `p-a01f84a2ef156f7dfafcf5af`
-- `p-cc3933abc4d02f78aa6d70f4`
-- `p-cd41158864a9c06e5c42b0a8`
-- `p-4b3fd2bdf70af1226cbb3f35`
-- `p-b411e7b8c53a3c70aa0db990`
-- `p-48425f3c91e5634f2631bb8e`
-- `p-76a8d427dfa981d23dab5dbe`
-- `p-952ee0ac7d63fa7d6c270b7b`
-- `p-4b50bcafde434c180a2bb3dc`
-- `p-57916093eae115780a5115b5`
-- `p-cdc7f3fe174462c882a20fe2`
-- `p-abf31dfe7c79a4653075c4cb`
-- `p-97a7fe4325a6c5ef52f512ac`
-- `p-5bc6ca419b5de0bc3c5589c9`
-- `p-a30e8406400ce401ad592046`
-- `p-868098c6b36d47c62c13ea4c`
-- `p-15fe817e26d12e7499313360`
-- `p-07584b8e55df43f3b0eb8f4b`
-- `p-8918ac31f03d230a990f10e2`
+- `p-e7a45e71836b8e18e62d674b`
+- `p-61c182e8c811c2877a14afbd`
+- `p-554f8bab44d9deaabffba2c6`
+- `p-592f16ee202bb201596634bd`
+- `p-166cc204e0899e5717534e28`
+- `p-d261a0ce400ccb335a1e9e39`
+- `p-f167c94b36d14016fa35734f`
+- `p-7d76ad75293ff76f4316ba4a`
+- `p-269b9632a5588b644ec8d5cf`
+- `p-6ce2a71480812fc572408ca9`
+- `p-bafd928d58b10ccbaa485c1f`
+- `p-819c7dab541423cbc8eb333a`
+- `p-d8a992b53d90a8d0e00b9176`
+- `p-94a41c1fbecaefd095892fac`
+- `p-2aeeb779193041f85013a0f9`
+- `p-a7e116f48da8d58732d66f48`
+- `p-95653b48f0b4e40dc6c9f062`
+- `p-8e153eb5c4c2fa814f9b4877`
+- `p-e514765c981ce1cf21ed03f6`
+- `p-f4ca795739bfc975246459b8`
 
-## rq-a41d7e04bbbbf8f00b5fa08e949b872a
+## rq-4ec3fbed8a52e72d781b364b4851e721
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 75
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-36dd0edf6e4af9d9a8ce9b83`
-- `p-c393c08b21194333576c68f4`
-- `p-a1815e14e2fa6ca4fda0fe20`
-- `p-36b0764f03ea7bd68916c42b`
-- `p-1ab7abc0a1dbe7655ddbd9a5`
-- `p-ef423af5246aee3405a27100`
-- `p-979bdaa5bf9bed98020ae17b`
-- `p-403d0f500bcda252e5dbd41a`
-- `p-07f37db99e100de42f7f5ff5`
-- `p-109c529bb8b4abe95b4dc4da`
-- `p-557ab57ebb49a58375857ce3`
-- `p-55ad432748fc3bfd6551aa3e`
-- `p-aab530b77954c36a0f6c1663`
-- `p-3d60703cccfafac25e01ebbc`
-- `p-c9e0b7e19a897412e1537fa4`
-- `p-ba28b07349fb8d77d9b0bc38`
-- `p-91e9bf31cc57b11dc916253f`
-- `p-bbf5a8fe7dfa6afcde4a9e7c`
-- `p-a744e2d1d7dd6b461031f7ea`
-- `p-676fc9455dbf2f3bf2411de1`
+- `p-bf8c7c67ad70dd7638bec176`
+- `p-8eb2acffa0ced3413ae1511b`
+- `p-b4c2ed2f7c7b36ef0f3ce141`
+- `p-405f26e94f8da6e4b3966087`
+- `p-d2f6952c84381519d35d4d2f`
+- `p-eabbe4e94f08e7b0360fb045`
+- `p-1e2c30b76c919bcae641eb3a`
+- `p-92ebbd807a573e28786e7610`
+- `p-9dd4e4c4064ebebf88978086`
+- `p-f0c63e5ce8e92f1f738382a1`
+- `p-26a1357eba4bb3cca8acd427`
+- `p-e7fbd21addcab8a3b8ce7881`
+- `p-ce6416a8ee8a1ae18a328cdb`
+- `p-92cc11971f45c9896b57d362`
+- `p-c62cad7a70e7e4bfce809cc9`
+- `p-f36b641f002e93ab122145d8`
+- `p-c1a17463938758367848922a`
+- `p-b243c098f67bbf8978e4c204`
+- `p-b616d54093c1ca962fe96682`
+- `p-d9dbb3a90b811531f9abb652`
 
-## rq-f27b8a2b5e06b17e885ad2b7c89f9224
+## rq-a1c3e1741f654e6ad6b050e2418154b4
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
+- Passages: 20; candidate signals: 118
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-65e39b4fce75a8b353bb0bc7`
-- `p-cc5ef8b2b4ed165ff6cbaac2`
-- `p-229d19c394d8a621d0662948`
-- `p-7acb0a5c7bc98aeb1f83c951`
-- `p-7914273c525b612174648a22`
-- `p-5282976d04ab5f9249f37cd7`
-- `p-5106b56c884a9c36034a646e`
-- `p-d51f767409ed340caaec95f5`
-- `p-418d3848d5332cf45878a9a9`
-- `p-1bd1652007ba15b5870d428f`
-- `p-33b5f46c5a92b063cb7988c0`
-- `p-c21cabcae94cfb6a441f5798`
-- `p-9a8960cdfd84aa7e6c9f0802`
-- `p-77381ed4ddb01770f7b05b6b`
-- `p-2a1dfe60a885a1b0ff39dcda`
-- `p-0ea90b2c1df8c83452f2785d`
-- `p-fac0d45bcee83f674831de33`
-- `p-f47aa965c36bf63297a0715a`
-- `p-647396993652867848b98780`
-- `p-f59d7d1ffea14988d5d3f683`
+- `p-dde48895465c1edc1bf6dae5`
+- `p-b4d5a117540266e31704cfc6`
+- `p-c3cfa7e991df25f646052bac`
+- `p-da460821a6ef7bd8ceb9dfa3`
+- `p-8a9610f89c3cbd73b3fc0c4d`
+- `p-4bd326b7bd4885eccf215b91`
+- `p-c38ba6044d6a8d9435e0a009`
+- `p-c07faa0462ff50617be59246`
+- `p-9aee78095940200355c2c701`
+- `p-43b6b5530a09c8dae6e62266`
+- `p-62bea19661abcae246b43c6e`
+- `p-f47c72a93136b42ea8aa253b`
+- `p-66523739b53979a9d6fe9e31`
+- `p-2df189aa0e435f77d2d9ef1d`
+- `p-962e1bc10d634959e1d0e5a1`
+- `p-dce75133bf5048d86ee1fa1a`
+- `p-e804d3e4733a7f871a44c5a1`
+- `p-6a568dc04b9b366a4d1bd524`
+- `p-138695c75d9716b6875fe09a`
+- `p-2bb2158972e9abbee89e030d`
 
-## rq-08d95f65406e5834de3d5294ba08b3ca
+## rq-f19a13f12b4197179eab407fa51b9ac6
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 12
+- Passages: 20; candidate signals: 110
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dd275b2b6f5f67c4307b11f2`
-- `p-0c627db89a376a86dfd3b0b2`
-- `p-dc6b42f55c0b4a944fe4ab0f`
-- `p-b372431a234937430a0447f8`
-- `p-d0be78e998226e00ece653cc`
+- `p-74f6ea406498d67e7088571b`
+- `p-12e29a511cc5fc53a9f5da48`
+- `p-9bb98087ea784b85274e7680`
+- `p-10ffbbab1c1f6c49001eecea`
+- `p-2f9ca5aeefd788a3ff215383`
+- `p-dfbde299ea804137a1d591a7`
+- `p-642eba4d57bf9c1d8f2cd621`
+- `p-decd56ecf62ad1ef214b7aeb`
+- `p-d38080f62bbd429fb3a29525`
+- `p-9dac1ca6e37b366ea7f21bfa`
+- `p-b437bd34946c3ff7b2fd4d39`
+- `p-4cf335eaf3761cf24abc79e9`
+- `p-22237da7d1bc970b4bad9082`
+- `p-3e56931c129aa21cdc0b316e`
+- `p-60d3ca0162820a8fb22442f2`
+- `p-ba6a0cbb4b4516e1cb61d956`
+- `p-c77c30827c443fddf28b42cf`
+- `p-b8614dc5b71d595161424522`
+- `p-626510ee3f7c746e19c44416`
+- `p-1557e1dccb4ef43b4d93daf5`
 
-## rq-b70ca788681905b40df24a38296acc67
+## rq-955d670da9f089595b6422a1769b78ac
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 2; candidate signals: 7
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-65ec5cacb31a9f32c8297797`
-- `p-0b1d3111eca3ea568d48f181`
-- `p-cd6b014d592bfacf679c9647`
-- `p-e46fe49d025e134e88def9f2`
-- `p-397f0e5cbecb7422ce770b37`
-- `p-5b1b37cb8359e4491c560fa6`
-- `p-03b3b6bcba7e03d785476ffd`
-- `p-45d9af97af2870f216c38241`
-- `p-78232d36b75de8bfc92afd9e`
-- `p-5bd98ba2ee0fd5f4252612f7`
-- `p-039c3140272bd8a4f1788fce`
-- `p-29ee700039f7f17fcf62b563`
-- `p-7c367e60e68ea079ca414dc2`
-- `p-238b453d60596a89e11fccc7`
-- `p-6ae75c8fc9e0f5bdad3b4388`
-- `p-80dfc4e7429931ce2672dc1a`
-- `p-a1ecbdb750bfa0fafbfc78b0`
-- `p-3fc22224053c28b59405f098`
-- `p-0e34395863b736e7eb8fa612`
-- `p-70d3124682bb9cba856d6f9b`
+- `p-89e9a1cf0601d726367c4f41`
+- `p-d00f7f60e86b39af7ed08870`
 
-## rq-1dbb95f625eecee8c6fd01c9a7ff24e0
+## rq-b13874a811fa357c5dd67f1c9a2c06aa
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [pipelines-works-royal-decree-1988](../generated/sources/pipelines-works-royal-decree-1988.md)
+- Archived SHA-256: `5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 10; candidate signals: 16
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7d5982f06b351034e4772dab`
-- `p-1e96febd12047f87cf475b8e`
-- `p-f68a8af3d80caba457ca3c09`
-- `p-7f0846c235af92d978c9f98b`
-- `p-c53bcc1adedd27f6d3e8864c`
-- `p-120b36f33b452572ed145a98`
-- `p-3dbae593106bf77dd346ef8b`
-- `p-a4b559d1e09575aa93f98d5d`
-- `p-e7e969fcb3930e0c156025a3`
-- `p-5700c6ac28238d0cabb89d9b`
-- `p-8b39cdcda1783b3e0adbba2b`
-- `p-e7fb186c11b8ddee78556908`
-- `p-7027da6229c57d29826b59ce`
-- `p-ec364eab3788bf1651827855`
-- `p-d33f57dc585af4e48d9d8d55`
-- `p-67215294298d9f727959ce94`
-- `p-fa58954d8a864b6247b331bb`
-- `p-aaca4c36bf60e4daf996aa6f`
-- `p-c7e40971f899372709f2ae74`
-- `p-19c777947922027fe031bf38`
+- `p-ccc3ecc76d9df12a177faa6a`
+- `p-597e73507e952574f7a5a86f`
+- `p-8fac3b515acc70e5b5587033`
+- `p-6894002f61d65fc9a92f7831`
+- `p-d706e4d2bb6c0e5462a4b30c`
+- `p-e2cbbd99ccae0ae2383355a6`
+- `p-d005a8d707b3a97f83022a68`
+- `p-c5b3530fa4aa01619f09f5fb`
+- `p-ed7f1e4b79e16e1e720b2187`
+- `p-cfa2db442a03726a42c2d2b1`

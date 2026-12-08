@@ -2,276 +2,261 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-b50e756a98178187fb316d46`
+Batch identity: `rb-70f94155aa8c9bc732b84d3c`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-0f782f58b74f76c99b2f39ecbcb636b7
+## rq-c52a57e7e8fcd2adaf16c1522e355521
 
-- Source: [walloon-housing-premiums-decree-2019](../generated/sources/walloon-housing-premiums-decree-2019.md)
-- Archived SHA-256: `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e`
+- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
+- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 95
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b2e8b8544041730713cf9fc7`
-- `p-5c758a26a44f1902f10e0344`
-- `p-16b6dc16b2217d6de4895f86`
-- `p-41085ddb874197141d561273`
-- `p-b2a49b8af40fd47b6438644d`
-- `p-edc0eca4af8687fbd8fafa9d`
-- `p-d484b4c36d492b923d636ab9`
-- `p-12c96a953d83f35e4b1a8152`
-- `p-14d1bdca628eab886715258d`
-- `p-d64cf6bfb8cd43acce762a1e`
-- `p-4bdbd7d2c7a6c2ad8684cb6b`
-- `p-02287e52ab1121ea07c2ff75`
-- `p-bf1dafb5fe647391f84479b2`
-- `p-d2cddb80de07e88ee3ce50dd`
-- `p-9dbec0a84d8675aaf198ebe7`
-- `p-58954e820bc6e1959d6fd2cc`
-- `p-d5ec940d53d7412335a447e5`
-- `p-1b41da4b90744ff259fd283e`
-- `p-374960d30b1da8180cbb8830`
-- `p-5a700d2c2ebca2eeffab37b5`
+- `p-32144bb31e431495f32265a0`
+- `p-b7cf1a382d673776905a545a`
+- `p-eea5d6daee70a402c9829434`
+- `p-5dc37856627af9f8458d7f6b`
+- `p-8ce2d6ff9295ce6c46265785`
+- `p-57d6d94f9174aeb46a60c6bb`
+- `p-5c17583640587fad0108a688`
+- `p-4bf77f0c0bc697250f6c9a19`
+- `p-88ddfbe16433b8ef042f89d1`
+- `p-7b0ecd3aef70c43c165a579c`
+- `p-196ba231ff2776f8ff7464c9`
+- `p-1a7e3f8355ddd7bc732e505d`
+- `p-8641a5f9ae78603b8bdd1174`
+- `p-a5bd2698295d0d7bd18ad4af`
+- `p-204ea51a4cf3855d0c3075ef`
+- `p-44bf4eea1fcc525e4591a3f0`
+- `p-6d04b0898d0b8a8dc270046b`
+- `p-047658248697cba5cc2584d3`
+- `p-9ee3ca1ea1c7d0805f2b875d`
+- `p-d5c14d4828a3ed1243c87973`
 
-## rq-c0de7e57e337f7064130275a808c01eb
+## rq-a033687b8999fa5c4892f3a7eff25bcf
 
-- Source: [walloon-housing-premiums-decree-2019](../generated/sources/walloon-housing-premiums-decree-2019.md)
-- Archived SHA-256: `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e`
+- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
+- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 132
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-52cccb7f42018c0eddfbd372`
-- `p-ab26d453e0a02fc957ea4cdf`
-- `p-24ef8997fe7198bb60647c3a`
-- `p-361764f32d9de6af06af6c84`
-- `p-4c6e567aa04849e2b2ac0889`
-- `p-54e5d561f0294a207ab810d9`
-- `p-fedeadad65f4aaf487a0b914`
-- `p-830a129d012bd05982eb2519`
-- `p-f3d0eea1f83b87f38259c0bf`
-- `p-77419045d226c617b08a8f0a`
-- `p-1ff4ebda158c5a8beb0f1202`
-- `p-087453ad7b4c2e8b07c4427c`
-- `p-05026fdead8f34a5f46b2122`
-- `p-d38a0fb981644cf100b12b7c`
-- `p-fffd893a9ab64350eda61bf3`
-- `p-66a9c55badfe0a491712d3a0`
-- `p-b3003c1b028b521185381e55`
-- `p-bdb864a2fd9cab83f9601a1a`
-- `p-cb222db67f4a5801f01f92a7`
-- `p-10e9714e9b211cf2db94d3c5`
+- `p-7e1ff674c1afd56b88c67bdb`
+- `p-fcd5aba9525d2da1d6d5b481`
+- `p-f81164e2a4a19d0b252ebff6`
+- `p-a95173a477b3507b6099b0ea`
+- `p-593560dad511068c151a46fc`
+- `p-7aba977a39a9fad969e5e7aa`
+- `p-03f1f0ae99dc4f082f2d9ddd`
+- `p-7b9432bbe56b68a21647e57e`
+- `p-792946ea2bfe7ac33e5968db`
+- `p-a57bd5360133d51ae244cc79`
+- `p-124decebd05ca93c915e98ee`
+- `p-4396b5c5df6197795f6b1b07`
+- `p-cd73eed20721d28cab278b83`
+- `p-969884a5ffa6f03d0d91e512`
+- `p-b459bea607fde327fc548a7e`
+- `p-c6e5fbd18ec1f2dd14becff7`
+- `p-1cedb6e1277ada58a97589c1`
+- `p-e222fbe9c0a10fbe898cbd43`
+- `p-24bae28d0195ff13280dccab`
+- `p-d888fad5926437d1f33f6ab5`
 
-## rq-ff95c924177e7d1a7f6e5eac5b5556e0
+## rq-7a37e4c34618ebbdefcffd117b84c3c5
 
-- Source: [walloon-housing-premiums-decree-2019](../generated/sources/walloon-housing-premiums-decree-2019.md)
-- Archived SHA-256: `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e`
+- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
+- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 36
+- Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c921eae8d1675970802c8075`
-- `p-06d889346cb55942564a7a6f`
-- `p-d87ac6d7f8f7ab71fe912488`
-- `p-ae1364a635b8510642df9dc9`
-- `p-cc667ab2e242dd02cd69cb88`
-- `p-0c7d3d10f796e2adcaf35f65`
-- `p-a3519eb655d2768cb417bf33`
+- `p-174bd27e1cf72f164088827c`
+- `p-595df1094d64d0d4532a9db0`
+- `p-905f7081788e998bcea76523`
+- `p-ece477149c3adf7765977add`
+- `p-0a1730d5370868a1e746e1a6`
+- `p-937180136ae8697add78baab`
+- `p-68a8ffea964e220b33b97eaf`
+- `p-b73cf41244df4488390df7bf`
+- `p-52bf71e7c2b7ad8366d126dc`
+- `p-7ac37c089a5624345252839d`
+- `p-e79bad598c23554431564df2`
+- `p-1dda7a021c18b3ce3497ca92`
+- `p-4fd131949978ec1c160b199e`
+- `p-7311f183d6cb4162a9ebd7ce`
+- `p-78a460ccc5bcbc675d53bafb`
+- `p-94570e988471ca7ce2273bf7`
+- `p-cb7a45bb66f036361516f013`
+- `p-38b84a6f77a9a2e5a7baf57c`
+- `p-092c5d6069285c7bb7c50dc1`
+- `p-a040d034d7b536c94a6d746a`
 
-## rq-cc14e16f2f8f81f2c5d4c4cd9acd2a8c
+## rq-de15115c5c1c6e05b35ae41d44a093c1
 
-- Source: [walloon-lez-decree-2019](../generated/sources/walloon-lez-decree-2019.md)
-- Archived SHA-256: `7e1eff116eb045fc94186257aa78ddcdae8885361b0730c282787325762a373b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 55
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5208bde6149c5422ea602051`
-- `p-6dcff1854485b1e67b53c674`
-- `p-064210a70d6b0ce72a3c5330`
-- `p-8e9c32aee8a77634bba4b94b`
-- `p-15dbc3b24a6a8237a92a807f`
-- `p-23e842f4e103f921d77a3b65`
-- `p-f81170c502dd6397f10f8861`
-- `p-4974392a8fdf2238a36c7a7b`
-- `p-bd57b795a8dfdc87dc7ef4ec`
-- `p-4ba1dc610d4a12e901495005`
-- `p-15043f0e7f9a152078410d61`
-- `p-648237c1dd378745557993c0`
-- `p-1cf6bbaffb31b78a09b2c153`
-
-## rq-4dfd4cd86d8dc0116bf530a8ca92ef61
-
-- Source: [walloon-lez-decree-2019-fr](../generated/sources/walloon-lez-decree-2019-fr.md)
-- Archived SHA-256: `ca98d62d640974555db113cc6e12cb57e98faafe6ceabda0518d5691a6046986`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 39
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8a7bf2646e9c0bdc8cf8cfff`
-- `p-f3338ee499dfa15da52577dc`
-- `p-8f0c0949c24438360ddd7fec`
-- `p-93a0206cb78a2966ce073cd2`
-- `p-d471e6af3fbc2002abe53381`
-- `p-ef29fa12840a8bf87774cb45`
-- `p-565dc409d46196041f2a20b1`
-- `p-47cb5cfff16e69e2ae54041a`
-- `p-4a86b270be517c70542c5b97`
-
-## rq-a5d98154a49d0c5d509a20be3e74c50b
-
-- Source: [walloon-peb-decree-2013](../generated/sources/walloon-peb-decree-2013.md)
-- Archived SHA-256: `e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 101
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ffb92735579e684f627b10d3`
-- `p-ea8123ca3ddffc3c530f04ec`
-- `p-dc9d8fcd91650bdd0c8e9d4b`
-- `p-20e393622d964d0a83b36a27`
-- `p-12066562d0c12c82a7235bd0`
-- `p-74c87560846ec36db086c689`
-- `p-38f52a8ddc054b2562d93afe`
-- `p-40d86160ad0570d656461c88`
-- `p-bf67d834ea6d4a3a0c694065`
-- `p-c283c4f3f2e7d930ff193637`
-- `p-15a0413223a2d66a6ba151a3`
-- `p-277634a1e3d47fb8cba48053`
-- `p-7666caa9fa07fa27466d7c1a`
-- `p-280d1c971feda744f4804b26`
-- `p-2e2f469f5efba483ad96bc20`
-- `p-5f126bef2cd287d5bdc5336c`
-- `p-07d00f9f4e147778c74fd46d`
-- `p-1b6db9fd23eca55ee0c70b87`
-- `p-99131e6a54aa2387444369a7`
-- `p-ce68711c6553b5531ad7c9ae`
-
-## rq-0794ab5c8a2d3ccf4ee3d22e84b64f1d
-
-- Source: [walloon-peb-decree-2013](../generated/sources/walloon-peb-decree-2013.md)
-- Archived SHA-256: `e0e4eb091cda2c7dc776e257c73f6b9350dde5ee1e40885e09142833e9049bd8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0fff51ad451b1ec8cd86114a`
-- `p-bfef9b5bcb731f17179c1c45`
-- `p-61abdc2150301549a670eab7`
-- `p-c582d8fef5467c58311770bc`
-- `p-b1590fbc16f0f4f57ad2b092`
-- `p-d996f9498c3e01f999b60d63`
-- `p-d4648038fdbe19319e9bdec8`
-- `p-e6f44f6905e2737ad1131353`
-- `p-c2bd4f52f8fc8b8bc5ced6e8`
-- `p-886e6f067d325585a54331b0`
-- `p-43b6dbdf355eb8c31458fb79`
-- `p-1182f6c2e7841f9ae93b0df5`
-- `p-f98a37e8ad231aa4c3c04986`
-- `p-54e9cd4bf86a18888e69c35a`
-- `p-4cec77889438df510641b200`
-- `p-8a5734789a9643412af3c29c`
-- `p-491737ab40ba4e747c6d6d9e`
-- `p-18ee7d2cdaf366d56dedfb68`
-- `p-4005bc70c8101e23a47bb3f2`
-- `p-a3a565564660d5ae9162935d`
-
-## rq-24a1e8d65e62ba663b4c13b78df25246
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e1eafa6c9210038d5278a66f`
-- `p-c456a9c1615ce0a7706a5a00`
-- `p-08507594a6b77866bc248e92`
-- `p-3d35b0b4261b384a9d3789fa`
-- `p-de48feb0ed8ac061180a7597`
-- `p-5b3de8298b89a085e3cf3a06`
-- `p-6a673c90279ebc810cb1db9c`
-- `p-1537b01dad0d80165b865a43`
-- `p-4e94931de3ae95890a78b84a`
-- `p-2871fc23b60e24e16da3edee`
-- `p-48d62626794f992b4ddc29d0`
-- `p-6762d3a40b4da8388b1adf61`
-- `p-f2161a3d53c058387285ea99`
-- `p-689fadac1dc442c9b9fae35d`
-- `p-e28f33d83007f4a556fcf177`
-- `p-729a5cdc580e0ad34648799d`
-- `p-ab9d407341f9e3291f10fa7c`
-- `p-89fc956ef94f281d93b45f1b`
-- `p-06890ed52e34f37d81b23504`
-- `p-a72da16352cf764ad45270a6`
-
-## rq-00f82629c3be178be6ce242570d9391c
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
+- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e326a44021173bb59b410b6a`
-- `p-b90f4f8c142c35e71089dfec`
-- `p-46ee24815abdfcf99708aa65`
-- `p-dafb322ff4d3817cc05f37be`
-- `p-a7cb5f2ac3848a302d968751`
-- `p-125119111f8d06e99af8ed4b`
-- `p-da745cd0216e9cde095dd3a9`
-- `p-3fc20179148ac0e33ffc7556`
-- `p-6b819d71c6843b66c840fcc0`
-- `p-9324da2c3e0763c89b0a6fb6`
-- `p-177522b15d6e39fcd0a0dc96`
-- `p-7387cde17b8ddec88a7d07c5`
-- `p-57064dfa4548d0411ccb8ce1`
-- `p-e671f972161a19a8eb27e65f`
-- `p-f2b2d32d189c8ce2f0d1dc57`
-- `p-347f50c0fdb8017b7ee94f0e`
-- `p-a65bcf7bc4e056df66b86324`
-- `p-0d05fbf7a763bfcb107d0fa0`
-- `p-45f6ec5ec7948bd3f4ae0c8a`
-- `p-0087ba34a0cb0d57b734e5ec`
+- `p-b6c911ada605dfb7b4dd3968`
+- `p-9c5ae94054959ca8f727060f`
+- `p-4e4b8153831fe536dc064fe9`
+- `p-e0a87d76c69db0f1c1ea1bb4`
+- `p-2944f67c56ccaa3d4f99a1e9`
+- `p-f360b1a16386fc5b8833982e`
+- `p-502a8e2720f04c360751768f`
+- `p-2bc8bb1bfab7a0aa463863d3`
+- `p-a53dbaa2d3915bdc8478f2e2`
+- `p-dd345e5765e0418a0e748125`
+- `p-8d8cca756766ee0682fd68f5`
+- `p-2c8b4fa2b56320a6afa77688`
+- `p-ecb4c08db7d33fef41a60ac6`
+- `p-63bf14953693de6088102aec`
+- `p-b77ac1223f9f5dcd865b2ad7`
+- `p-23dd915f33c4d8066732ffa0`
+- `p-22b9d79fc7c5711a4a96f441`
+- `p-eac640e6a501a04f28f0d0be`
+- `p-189cc9d765cf8c41568076bc`
+- `p-3e0108b720b2908068d39b37`
 
-## rq-b081790c6212fb3a940a981cc560f666
+## rq-4e7e22f613bf47620f5c4a14d5070886
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
+- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 69
+- Passages: 7; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4595e5aa1f0908c65b41a70b`
-- `p-5a9b178dff6a324105279f5f`
-- `p-74b573b6588831565f71805d`
-- `p-73ac7df1548f0427385e0724`
-- `p-ec384c856990ecb9b5543bd3`
-- `p-b1542855fa82f0825dc4bde8`
-- `p-55518420b05d764f45397fd8`
-- `p-f73660029e9b8430fd84ce9f`
-- `p-95201e9504a85cdf3c25f102`
-- `p-56e16f2ae0d7a7653ff531f0`
-- `p-30e7670b70ae3aa22e35e07e`
-- `p-411aabdfda3d1fe623810521`
-- `p-5402c7fa80163c9302dd481b`
-- `p-b0cbcb6661814e1fcbc9953b`
-- `p-def946fcb5dab26089b9ef99`
-- `p-5cb43977b2d1a89006a4b87b`
-- `p-1d567f3a397f10490c715025`
-- `p-4c1a98109f649cae8499a622`
-- `p-6d3c0f5de65c764f8037fbf8`
-- `p-6c1b2501be82cd8abd3608a2`
+- `p-b2cf504032a848094ae0180c`
+- `p-7ec7c09d5cd399fe738db055`
+- `p-8a009d808b43f4fb1721d970`
+- `p-1dae7109187579fdf7f6fceb`
+- `p-6f5a7d3511c47b6a91246e4b`
+- `p-2f934ac280db9fa2b32e0eda`
+- `p-3347ec3afe618f69ad86c237`
+
+## rq-216766ce4ed5bc7cc749ffd591e44f8b
+
+- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
+- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 56
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bea96af5bada3677ddad4c53`
+- `p-9add499e79fca9c9ddc07484`
+- `p-b0b187eb79492e1e00c5dbd7`
+- `p-449b8a253d62ae68b746f101`
+- `p-3a3718abd84a6d1f0a219444`
+- `p-699632d1b26cd63d3db4c99c`
+- `p-5bbc4b784641c801bd7e987b`
+- `p-9ec2059d1a2ef087414d1a2c`
+- `p-0b5add49cf7bc46a71e797bd`
+- `p-cea5c47c8dd002e6772deb4d`
+- `p-696b5e99c71a70edc6f60d37`
+- `p-2166faa657dace2dcccd87a7`
+- `p-c5981c65423195e56c3c9277`
+- `p-1206b65be970f04d3f061a3f`
+- `p-2c5a52b18030856f1c18767b`
+- `p-a0a1e0d209b0e48c2e905a1e`
+- `p-f94ad33ae0bd7db4e667186b`
+- `p-c4ff1ae4e90685dbc9582a6e`
+- `p-c539a44171a080966995fcc4`
+- `p-87fc31bd42327643e7953d71`
+
+## rq-d7c5d026e6a77ea658180448b8073334
+
+- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
+- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 102
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-af6dc1d5055a69b1f4426d3a`
+- `p-f646fb03753ac6d9fda60492`
+- `p-c36180163c89dc9bc8fe3862`
+- `p-1f3aeda4cf963cf01032f7a8`
+- `p-6718a86025728ed7b9420c49`
+- `p-692520c4551940610f8f79b1`
+- `p-64908e6d6c793104815fdcca`
+- `p-28a2799318ac3073d4b6a988`
+- `p-0676ab2ff21720e6fe9b6e6e`
+- `p-8ba029449523e9b5aad72abc`
+- `p-a3b611ef2a006de714224548`
+- `p-79c91353db83aceb316b4a61`
+- `p-eacd28d115750989af3d293a`
+- `p-843974ca46ad11f5a2b31159`
+- `p-3c4fa38992d0bf30ab28e3cc`
+- `p-338d32ed48f638792c491aa3`
+- `p-b03eb1351327424a04d44b0e`
+- `p-e9ef99be37047537ec613503`
+- `p-b8da5281d96a95417861c90b`
+- `p-8de18d24c3ebfed499b75aae`
+
+## rq-1af9b5d9869976501571e29cf9de1cc3
+
+- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
+- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 124
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0369eace5c5d6223d7b7cccd`
+- `p-be8dd1174233b80ad0bd0a5a`
+- `p-0872781f185ddbad4e2107b9`
+- `p-9ea844d37269a374b97995ea`
+- `p-d27fe2d53e57eb810eafce51`
+- `p-a812a70fd0faa8079d4e9214`
+- `p-cdb27db8cec0f6878d3eefdc`
+- `p-feda4880729267aacbd013f8`
+- `p-066ca7623262c3f43c8e4ce6`
+- `p-01a91e73c25f345f8a420354`
+- `p-68f803e141b406415c219f33`
+- `p-daccf0cb7e2657db9916762f`
+- `p-b52cb08bcdf0820be2ab5fc9`
+- `p-7581ab99f488e12bf2cdd249`
+- `p-948ba31ead883ce38531bb42`
+- `p-825b96195398292e33b87c4b`
+- `p-061b8a5dd8cc7c107e90a36c`
+- `p-c696257c0b650bf5f79dc836`
+- `p-2b557b142f8cfaa1ada797d5`
+- `p-70e9d5bce4b787b270be14a3`
+
+## rq-cd59cb9f825f8a7783592856faa48ea3
+
+- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
+- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 13
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7d51f5206cf513704ef0ef0a`
+- `p-e2548cf51c686089c1270e38`
+
+## rq-bf60a00a785aa992fa556e94f2724d7d
+
+- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
+- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-75c724f9b062bd23bb530fe9`

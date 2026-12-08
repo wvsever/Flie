@@ -2,264 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-3288f7a1c0f86f87cdb0e25e`
+Batch identity: `rb-e4a32bf4d46c50e7771c06b4`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-c29a7c4baf2976b1c45d109c4dd8d6c9
+## rq-10de8565361a6a58f7c43f61bd50396e
 
-- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
-- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 47
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-330a42464e9a81e8f596ff51`
-- `p-dae27d2b2835f9288379e32a`
-- `p-897f308689ee7fc211a79bdb`
-- `p-e819311dd864012cb18678d6`
-- `p-422b924502ecd666581f3726`
-- `p-dd0f7b86735b00e3ede8ca0c`
-- `p-b59897e82b77372e74efd0f5`
-- `p-7325709dc511e6b353936901`
-- `p-07708d842b3caf38623f0537`
-- `p-2e4811b5df874bb39778becf`
-- `p-9e40e5617baf027f7650aca2`
-- `p-51e4b0554b9a777d9bc0d04d`
-- `p-279dfc84af36a3ad8daa8a98`
-- `p-620f2e638757b575825b9282`
-- `p-12b433795ac0572d3d6357d3`
-- `p-7c42e8ee79bb69434299150f`
-- `p-f5368663565e752c9058d86d`
-- `p-613f7b99c2574f4ce885b33d`
-- `p-e31f633861c0837153508758`
-- `p-2bd05d1a94fd078f897b9842`
+- `p-8dd812b6f037d430d7e5b326`
+- `p-aa522474575226cda4b3ddad`
+- `p-cd257bf358d4ea6d2d76e095`
+- `p-86603d5e895aae249e7f49ff`
+- `p-995c681895e34cdc4d3e4ccc`
+- `p-a0534f85304cc207be8f5a75`
+- `p-be7b725fb4e7b09d040a87a5`
+- `p-db02ea1a499e27088e76c055`
+- `p-c484b63792f1c8081e0f21e5`
+- `p-2db58ef05c6876d511abd4fc`
+- `p-b2e423067ed0ac5a027d6f6c`
+- `p-11b8d98f5914a9bd1434a2fd`
+- `p-97f4911d60d638716ab15ee8`
+- `p-5f00ba9301a117df3aed48db`
+- `p-2a2ec87f58009560098854e8`
+- `p-a19fcf26c030ed9443b06c39`
+- `p-af197903785e51e38170b150`
+- `p-041f6576fd7ef848361202f9`
+- `p-5682468bb59560463679373a`
+- `p-e954494e6ae04219108bab87`
 
-## rq-115bb6d8c04c52ac8631db6d7c5e3e87
+## rq-5705dd4920e6fa481fb9ec600ffc2528
 
-- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
-- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d69be4ec75294a38ae90272c`
-- `p-87118839d02a893d09d1fe33`
-- `p-72248895191518327206ee67`
-- `p-2c2bea17a663b6ab564b6d45`
-- `p-1bb61bc59121d1554434762b`
-- `p-5a267ed9c0bc49212df1983b`
-- `p-ec942b7da81af09616be6777`
-- `p-390e9ef034a81628f34d40ab`
-- `p-fc0702a4293cb471e686e564`
-- `p-93bbd3d5aa41c671aa949cc1`
-- `p-81785aebd5657f284a4458bd`
-- `p-21e7bfcdf2d20523e76c6b84`
-- `p-aa21aa065bebf9ec6af92f31`
-- `p-f435b976c0768b7f7f9193aa`
-- `p-55846466dc07c0644f3fd667`
-- `p-473f91639f9be4983e58dcc9`
-- `p-49b988d2c176e9af5f622926`
-- `p-33ed266b048efc128c1c9eca`
-- `p-de6ca4bc41929ab02f60ef82`
-- `p-de012505f3a97dc99c26c2c4`
-
-## rq-83eca9be5a8b8fc3336f222b7e0a1c93
-
-- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
-- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 129
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f6f8a621b9d2a6b068702a36`
-- `p-2a6f55279e40b70f33866d67`
-- `p-a11574d2149afa86f0c4430f`
-- `p-e7ec5903e267bdeccab0c18c`
-- `p-91e17523abf00375935977fa`
-- `p-6af628efe49e0bbd53dfb359`
-- `p-8363fba96cb38cd32bd592c3`
-- `p-99e3eef37f1c437e07ceb8fe`
-- `p-97ef76e6d7bee5e8980722f7`
-- `p-baae330effe622dcc1d59cd0`
-- `p-07b3d2990cf0800dbe7b6f71`
-- `p-140429cdeb48216b26b267fa`
-- `p-45c406120bd821f8a5a285e7`
-- `p-b4052f233f16758b1d6c0ecc`
-- `p-fa5f6c1d291586724676f374`
-- `p-0b3aaa6fa0d645beb228238a`
-- `p-c3838846774bf0249ff59135`
-- `p-a23de48b22f3a18cfcd429b6`
-- `p-b82033424c8310bedcc9efd9`
-- `p-8b94f1bd4577afae4635a41f`
-
-## rq-8d72437fc980c7b94cae373fc7714539
-
-- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
-- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1aa67d533782f651b764ce90`
-- `p-b867092108bcb9249fc6ce92`
-- `p-4ce3ac4d49de08df4ec3c3d3`
-- `p-80cb02c96bd86a01976d4b3f`
-- `p-4d24a132b8da82b72e5e64e9`
-- `p-490163380b249c416e0416be`
-- `p-c0f849041a9d5b32313a966a`
-- `p-be7b0236c486c8500ab7e441`
-- `p-b65cbcbe0d8c01d2691a0cd6`
-- `p-a6d7229c011e22f66091e63e`
-- `p-baeec01ccdde9d276a8cb1da`
-- `p-2a31a584f4573ce60e450b40`
-- `p-61fa96a73ab94f3a3e1a2c40`
-- `p-ea2081118713809a8619c1b9`
-- `p-b1fa59721f72f48a62581212`
-- `p-5c18c09ac62a9e141dd09d8a`
-- `p-1e9d9a84d89d2e7d76b8f530`
-- `p-1ce3958394087ef721aa0646`
-- `p-78e8d2a482b47a5bee8e8d44`
-- `p-e15c874b234e62acde0b4fc8`
-
-## rq-debbbc49f00628b11b953d757d5a8964
-
-- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
-- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 47
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bd964f5a0d39677fbaa3bdf6`
-- `p-1b826b9ba6eb68fd353cfdef`
-- `p-604b6e53eeeb579a41618dc0`
-- `p-11afe722abf9e351aebda158`
-- `p-a93b8289a9fdd8bd129daeba`
-- `p-fcd5fba816247e35e85bd6a4`
-- `p-635b30516c69a6dd8afc3775`
-- `p-641982a5d1512ff5244398fa`
-- `p-9e6d8f19f142eb9ab10da9fe`
-- `p-70207474ae7c207e3cd24e7c`
-- `p-6798ee7459c92d9cceda2c2c`
-- `p-abda2d67c51bff9703e242a1`
-- `p-bcba1fe44210d8910c139894`
-- `p-aedf39f3131483fd8712e72f`
-- `p-2b60ffe9b3b9c53d7130fdf3`
-- `p-dfd24c63e2baac5876f79fc8`
-- `p-a09d4795f2fedbdc007f9955`
-- `p-e743645ebcdce557c471089d`
-
-## rq-006019e9383f7c290d6eaea52e25830d
-
-- Source: [rsz-withholding-overview](../generated/sources/rsz-withholding-overview.md)
-- Archived SHA-256: `40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-49530b685da9d5e9832473a1`
-- `p-27fb6b92e4068f5c0c987dd0`
-- `p-53e8d36f01716a4788dfa1a8`
-- `p-82b9a5a0e518d7cb514537fb`
-
-## rq-173b7545796bba9a6f456dcf1a9831c2
-
-- Source: [rva-construction-economic-unemployment-fr](../generated/sources/rva-construction-economic-unemployment-fr.md)
-- Archived SHA-256: `8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e145f8d37426938039e1ae2b`
-- `p-09a37e782e9271d35cbdfe4b`
-- `p-9b345f81300b0cb985097822`
-
-## rq-d1ff9b404b747d4fc0906cdd256a9a0d
-
-- Source: [social-documents-royal-decree-1980](../generated/sources/social-documents-royal-decree-1980.md)
-- Archived SHA-256: `89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96f22da698f53b809a57e492`
-- `p-359b8d440b61e7e17365c9bb`
-- `p-8384803b92496ebaa71c09d6`
-- `p-725985e6a0a560b8d39ca88d`
-- `p-0ee5fba7f5da219f758c8f37`
-- `p-e3b26bfaee3a4b8d59642e12`
-- `p-8e221a6f8c0c536c043c1fb9`
-- `p-5182f850573a5c64f0905014`
-- `p-f2f31fa1193600b8a2725369`
-- `p-742aa2a037e9d7e99c526cae`
-- `p-eb14a224bdfdc42fabdc7e7f`
-- `p-71e7d33f2123164fba734355`
-- `p-047494e5bd5135ed1e27d7a4`
-- `p-d87e140e171d874ffdbaab6a`
-- `p-2208dc3ff4f4eb6206dc9337`
-- `p-2daae62c908d993830b406c7`
-- `p-768a1d2a66f7d93d15ba96b3`
-- `p-e624ee78ef5b2021b8b6cf33`
-- `p-12fba3909b890de5037ffdae`
-- `p-0a08747f84ee8789f06bf1d8`
+- `p-62fa187cee8a4d27c5deef95`
+- `p-ec7b4a3a884f63b2633f4be1`
+- `p-6cefbd7fd41d8677d4e92d6c`
+- `p-74f881e549d3922124068196`
+- `p-1b4898db355f927794158aa4`
+- `p-9f6e85d420dae2ba1e2d6b35`
+- `p-203b0ebc9ac38436a376ddf0`
+- `p-7369a1e409ffde6eb13891e6`
+- `p-1a303dd8cc10f34cb5f9f8a0`
+- `p-3d3319a5fa855dae5357457c`
+- `p-152b4f7e8ac9d6c20551c26d`
+- `p-3f9c4be56a7cad73744b404a`
+- `p-89f7c66b6fb04a8f3ae179bb`
+- `p-b12a76e26ebe5960af3bd4b6`
+- `p-08d08433e9cfe26c9c881d8b`
+- `p-46219c9d9066564e8f0cdd1a`
+- `p-2cd7554cc13d74a3c20b4d98`
+- `p-ff04c1a061b3c065ae99ef1b`
+- `p-f8f21f06a0d86b82b67ffcf3`
+- `p-078f2da48b05ab9d4fcdc15c`
 
-## rq-5da7594a8722d9b0c0d399f8e3c796f9
+## rq-feba0c11aacaf7886e0794a7f49eb315
 
-- Source: [social-documents-royal-decree-1980](../generated/sources/social-documents-royal-decree-1980.md)
-- Archived SHA-256: `89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 24
+- Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e6c71dcfecf21bcea532604b`
-- `p-2790d19d7b8988a95d5e000d`
-- `p-6293074b7185dd3a44734c46`
-- `p-6c1e8dc0846142bbd01c0f80`
-- `p-7186d866681dd6cff7799eac`
-- `p-91d1346a07506f5295355532`
-- `p-814109ab2cb39ad9359d9a40`
-- `p-eec69824dbb5009ec0310eab`
-- `p-6ca1a3c2c354e1c67e6105f7`
-- `p-57894018f1b8f2749a9ebef5`
-- `p-38c54ecee3019747ef76cacb`
-- `p-551ec99eac6abd1bb89db45b`
+- `p-3bcc82e95fa301e3ef3223fb`
+- `p-dfec16bdaf7f50ac0f8ea005`
+- `p-8b8fd139134179948d876bb9`
+- `p-0b48f821d6aaa356dffd9dab`
+- `p-83496bcc10bd90254b12d251`
+- `p-c63af7fae97a041efd5e22b3`
+- `p-34eefb4dd7e265aa67646cdf`
+- `p-fc26ef34405156c5e0f2ba23`
+- `p-63e54b0425f007ca395160d6`
+- `p-d2e616de012902ba1c6a2027`
+- `p-9604ee926b31e74b603f7e3e`
+- `p-3ae84563f32cb389fcb38a90`
+- `p-edb97c048080dd34277e382d`
+- `p-331981c86b10a7833642b94f`
+- `p-0ab17d0fc1216c597085bb90`
+- `p-d74a6b51f0eef47f4111ac46`
+- `p-5798f1e53ac799264ae100b7`
+- `p-0887c7668774e3a15c7e9351`
+- `p-ce2c20f5c113fc8b58195e31`
+- `p-91428b45c593f410754f41b4`
 
-## rq-619e7b3acc138915ab87483608f698b3
+## rq-1139661df3bfc875d81cdeafca65f92e
 
-- Source: [social-documents-royal-decree-5-1978](../generated/sources/social-documents-royal-decree-5-1978.md)
-- Archived SHA-256: `ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bbf3f2e988ac627ec73ba156`
-- `p-c5dca2458a4482e66d25d1dc`
-- `p-fda89f44895d049a2f4d871f`
-- `p-777412400e79073247148379`
-- `p-9ad183b7f2ffcd6f68f57589`
-- `p-dded98fb9c911c25f7585058`
-- `p-3fb6cabcf431083bcf8cda52`
-- `p-a6a53c119fa67371fe0bb24d`
-- `p-238c9e1e6b40ba8c5d4aeba0`
-- `p-99dc3c419a78aaf744b81134`
-- `p-2721b2268f7c34ea0c131f7d`
-- `p-509c0bca5ea367f578f531a9`
-- `p-859bde77c9038cd1ac262028`
-- `p-6f302e56c5ba947440fb6038`
-- `p-ac8772c6d02ae5ade50bc24e`
-- `p-8608bee8695f0604e935fbdd`
-- `p-e5d4e4e148f7f3ff85e30d2d`
-- `p-c8304b6f37e2d8ddfc6cbb37`
-- `p-956fd913a727636424fd705a`
-- `p-f07fbe482408f100025284a1`
+- `p-7d1fbb952e0b80312a274209`
+- `p-f643040ab5be1060c4bae4cd`
+- `p-5388cb96591f83bcdcabe839`
+- `p-ee207eda0eff666e15470d1b`
+- `p-6570aeb7f0a72acac4cfa8fb`
+- `p-940f3f71b620c26744c2412e`
+- `p-dfa1627de0c03c61d54c110b`
+- `p-e6865bf6c6b7de26f25ff7a1`
+- `p-bd2b410e981b245b6425380e`
+- `p-210078366131519dfde52fa3`
+- `p-9f0a63d237fc8345a2b12063`
+- `p-bee3752da2eb2d2c7b00e427`
+- `p-875c10cb87c90db0956deb34`
+- `p-167f803475ada05874337d57`
+- `p-c447f6961c3269cc49ae51fd`
+- `p-9562b1f84944a4e65684e3e5`
+- `p-139101720f21bc2dae3d8ac1`
+- `p-7ecc928a37011d4b77fe9622`
+- `p-c42b42d745a495a7ed2f6368`
+- `p-bcfdc2ba9fad2eaff6fc190f`
+
+## rq-2a305ef140c05ec71b5a23d489c249cd
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 69
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1360337beda70a10ee1b8ff3`
+- `p-cde822df3ed761f805fa25cd`
+- `p-bbb49f10658b3c328a2df9db`
+- `p-ba5bd644e5e80c5ec4e6dce2`
+- `p-13de940f40ece251b9418456`
+- `p-9da41a0a2237e76c17492eb0`
+- `p-b33ead238582c9bea1282e5b`
+- `p-02aba59923e2937fd94a92a8`
+- `p-b1a43e00115e5c50c49a49ed`
+- `p-e1ff585b2107185cb8839ed1`
+- `p-c12f8a29884efc3d771c2b01`
+- `p-ad09d202a72b3935e1de767a`
+- `p-8ec57756a62cd8a255f3c2be`
+- `p-4640b23fc604340a57934096`
+- `p-f8103337e2d1f19342a6bd54`
+- `p-64db0d17bc7380dad34322fb`
+- `p-1781688f9be8f312439f4c9f`
+- `p-975ed342bedd669c7abe9b64`
+- `p-bac1320597a333039d4e3113`
+- `p-72c4c8a68212f55d602ed237`
+
+## rq-211d58dfde6e4d38dc6e5a37e30e80bf
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3e346586115911b23399b3d9`
+- `p-7d37951b7b0f093862c42c56`
+- `p-535a8ac05724e0bcd7e569b1`
+- `p-25e81545897204821e00f958`
+- `p-a8dcb34b30ef2d50517ba030`
+- `p-b935992906a75a2569f59a9e`
+- `p-8fb4cb36631706acd940bd76`
+- `p-84cc4890a05a5a0874c9f683`
+- `p-b8f6d2716d6ce41743216d2f`
+- `p-80309f5a5525fb2af45bb114`
+- `p-44606cedb17e83371eef6339`
+- `p-298b6ca34f0d0924059785cf`
+- `p-9599f1e58dd5eaef35ab687b`
+- `p-4c472e66c155779d4dfce9b7`
+- `p-2f6d9fd455522bdeaa834e1e`
+- `p-9203b576186a9387b3d5931c`
+- `p-717784905a9885dd21419706`
+- `p-71fc9efaf46247bab6c5e55e`
+- `p-e57b0cfb574f0470fc73882b`
+- `p-18e03c2b273e3d0b69610a69`
+
+## rq-2f06422211c6d16f92070513d946b7bd
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 46
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d473499a6c03dc4e0b05ebc3`
+- `p-ab4c20d85b0898a733ab9f7a`
+- `p-8f1e0650a6d6e7942b0808e1`
+- `p-506e42bf258c3f99ed5cbff4`
+- `p-dd6c33ce11006a6657a7fde1`
+- `p-07e7a838761db0473492d229`
+- `p-c398aae5624480152d2eedbf`
+- `p-57b8de68956ee30e98eab5aa`
+- `p-7c5fc575b795e254fa232797`
+- `p-5e60898be6c662515f7bd1ec`
+- `p-225a1defac729428a37b302a`
+- `p-f1dc99e48735603f8cde6fd1`
+- `p-111dec8474940ff957c37eef`
+- `p-332cc950adf905f16d48e263`
+- `p-023ecb00c328f6073c797b20`
+- `p-ee7b82bf22bbacb443ce03da`
+- `p-1c86bd3efc4dfe3a3daf1cb1`
+- `p-5677f79f37024e90d28c7027`
+- `p-320efd56aa7be3943e67e70c`
+- `p-ed9e804606354e92511efa5c`
+
+## rq-2e4377f114b0ff930307a6d666f03475
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c3c817b03a7faaad612b1768`
+- `p-1ce8160d01b6c964cb4b1e1f`
+- `p-fbb59652f18bc9473cc4aea6`
+- `p-a4de09d11f8961bcc6f9077c`
+- `p-49eaee378c91f0966646b93a`
+- `p-9a95dd59a63cddbb63b12111`
+- `p-af9d43af0981b7ae80b8b2e1`
+- `p-7b310473a88bf757cd4e7a2c`
+- `p-63b259bacea9623cb603a4d6`
+- `p-fb400176e2787898f37610b3`
+- `p-d084216b3ab6c8ecc163e6a6`
+- `p-86687d65f631f4b559a0f789`
+- `p-24961517e6b9a060b4d10291`
+- `p-82815fd6ab217dc06751c259`
+- `p-2be9157dd1fd987016f392e3`
+- `p-e9d4562abd68f5dc351d00be`
+- `p-1c17dd31bb2f30f208769514`
+- `p-4d8f25e1387d1b5361b44db2`
+- `p-7958c0ae0b13ab1c7254239c`
+- `p-cae210415b84372dcad94bec`
+
+## rq-94bf36d793ede3402162dcd1b3460338
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 34
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-86e64043ba809799f17e124b`
+- `p-1f9d3396df8771e019d567d5`
+- `p-4abcd0b37804fada9718d3e3`
+- `p-f9507b6aa1a4c56c3b82a2ba`
+- `p-378607f58cb09de76b59272e`
+- `p-dd9908ef4528b1a39a641bc5`
+- `p-f899331241c2e2c27279702f`
+- `p-2b496c9b5f4e482b05a8efed`
+- `p-032caa679cf388776cbfa70f`
+- `p-8869d8054229edc83a40dc10`
+- `p-fbda1d6307dcf8c4a955c2ca`
+- `p-609c2c77f5cd8dd79cbf20b1`
+- `p-3fea2383ae68dfacdb4c4795`
+- `p-7390bf6313f5b1031ef89046`
+- `p-49a0a3cf124b5290d38a1eda`
+- `p-dcd10077fdd07e79550b6658`
+- `p-532de74427b0224a0b4f423a`
+- `p-99e186888e25823fab6c1322`
+- `p-5299e57ecad7f56182a9120c`
+- `p-0d57c88b8bc789a6940a7401`
+
+## rq-ceb204ddc23e7896fb27ab628f8dddd5
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 33
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0ec4ee18bd6cd063c07558ef`
+- `p-c845c50932369197079f8dd7`
+- `p-6c519f403a2509d3cdcae2b0`
+- `p-d677b2b7268a2d1f19be8494`
+- `p-de1c2c65947b60128d45113f`
+- `p-49596d46cf3a3ffee4e17011`
+- `p-be0d5455f6b86649e68ddd5c`
+- `p-d8dd2addeb5bcbc45dea29da`
+- `p-343d5d00d924c293690e096b`
+- `p-24ee041140a1312033a31f20`
+- `p-76d3d6f5aa7bdfe8c6e074b4`
+- `p-2ae678eecad6bcc01e620771`
+- `p-fcacbca3e0235d9c05a6d977`
+- `p-f82361994cdd80084b1f216f`
+- `p-a6cd948e31a66038ac945ca1`
+- `p-61d13a8539e0210d2d323aba`
+- `p-058df231ffd950563ff6a5c8`
+- `p-2ddb1574a54de82fbecdb735`
+- `p-d3ef02fca9c7ed140d07c1b5`
+- `p-a9ec18149840a898744b093d`
