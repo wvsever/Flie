@@ -157,5 +157,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Base dangerous-goods decree: accreditation-based presumption of technical competence](lk-37826276-e920-4e51-94a9-6d3b1341cd2e.json) | PROPOSED |
 | [Base dangerous-goods decree: vehicle inspection document issuance timing](lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95.json) | PROPOSED |
 | [Base dangerous-goods decree: archived type approval fees](lk-9b22d210-aeb7-4e4e-babb-3a929e9d9a95.json) | PROPOSED |
+| [Archived dangerous-goods annex: internal inspection record retention](lk-12f0c281-ed6b-45e9-801d-deef7709f0b8.json) | PROPOSED |
+| [Archived dangerous-goods annex: external supervision frequency](lk-cf621860-e31f-46ec-906e-2966b0bdd132.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection authorisation prerequisites](lk-1bd5a3d8-2465-4473-808c-daf7e71adea4.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection authorisation dossier](lk-864272d3-0e10-4d82-86d8-40d917369d70.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection register retention](lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b.json) | PROPOSED |
+| [Archived dangerous-goods annex: authorised IBC owner annual oversight](lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC oversight deficiency follow-up](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
