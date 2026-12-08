@@ -207,3 +207,33 @@ Create a UUID v4 prefixed with lk- for each new proposition. Set review to null 
 | [Large nonresidential building renewable energy minimum](lk-1c323c32-ed27-4530-9779-860fbaf579cb.json) | PROPOSED |
 | [Nonresidential renovation duty demolition exception](lk-40c3d931-19f0-41ea-adb7-ebac009523b7.json) | PROPOSED |
 | [Residential renovation duty demolition exception](lk-f1adbd30-13a9-4b97-981c-b31c80bc39c1.json) | PROPOSED |
+| [Additional EPC label premium after transfer of property right](lk-868993a1-39db-4af6-9e3a-18e8ae77e4a6.json) | PROPOSED |
+| [End of new activation of legacy energy renovation vouchers](lk-e7710f92-976d-49bd-a0ed-c0575b44a61a.json) | PROPOSED |
+| [Energy policy agreement exclusion from specified nonresidential premiums](lk-8a207805-c6a5-40d9-a8b1-d133e7ee7708.json) | PROPOSED |
+| [Energy study-based nonresidential investment premium](lk-13191f90-2545-4234-8b76-3939aa3163b9.json) | PROPOSED |
+| [Asbestos and PV premium building age criteria](lk-7a8f38e6-1ed6-4974-a49f-555b269c0a4d.json) | PROPOSED |
+| [One simultaneous asbestos removal and PV installation premium per building](lk-c7d493eb-a2f0-470b-b261-d1cc759e1a75.json) | PROPOSED |
+| [PV roof-area exemption and notification for demolition without rebuilding](lk-9bdc2575-fa7c-43de-8b51-47b3ad95427a.json) | PROPOSED |
+| [PV deferral period under specified deed provision](lk-bcbc0c8e-60c4-46c7-b35f-3e559848f6b6.json) | PROPOSED |
+| [Withdrawal deadline for PV notification](lk-348f15c8-71c6-45fe-b160-e8e70b241133.json) | PROPOSED |
+| [Public-building PV roof-area exemption for demolition](lk-4354400c-19b3-443d-9342-64a43e2c2f20.json) | PROPOSED |
+| [Public-building PV deferral period under specified deed provision](lk-5acc0b01-5bae-490e-a5da-9defc81f61b2.json) | PROPOSED |
+| [Competence examination attendance prerequisite](lk-5b01a17a-0dd8-41f2-8d8f-98cfa7d2290b.json) | PROPOSED |
+| [Installer competence certificate validity and earliest renewal window](lk-d065dabd-af62-488d-a3a2-be7b2ee86c17.json) | PROPOSED |
+| [Owners association common-parts EPC duty](lk-d9b694cb-f646-494b-8b0f-d286ec9997c9.json) | PROPOSED |
+| [Common-parts EPC validity and supersession](lk-8700ac73-1006-4c1a-9724-6df7cf5ed00c.json) | PROPOSED |
+| [Private deed disclosure of nonresidential EPC](lk-a0162b6d-75ca-4ec7-b3c5-4607842e0218.json) | PROPOSED |
+| [Requested energy scan for qualifying household](lk-5ab65db4-6ec1-4b3f-97c0-5d39baa50c67.json) | PROPOSED |
+| [Emergency purchase dwelling loan ongoing conditions](lk-8f01a341-fbe6-4f83-8681-f8a35f528977.json) | PROPOSED |
+| [Green heat emissions measurement and report](lk-df5c6f8a-7dc0-49b0-b043-499c00fb0e24.json) | PROPOSED |
+| [Green heat project ranking weighting](lk-fe70da7e-2254-4313-9e51-f11154c5acdb.json) | PROPOSED |
+| [Final green heat aid application after inspection report](lk-e1183889-973c-4152-89d8-1edc1124a125.json) | PROPOSED |
+| [Biogas cogeneration grant rate by enterprise size](lk-751f4e09-c7a8-416a-93d5-d72c2fdd62e5.json) | PROPOSED |
+| [Biogas cogeneration premium application and invoices](lk-901fc9c5-1c2e-4c8f-bfde-e20bf208be20.json) | PROPOSED |
+| [Heat network connection premium amount and invoice period](lk-d3a870aa-76ab-4786-b7fd-bed2c15199ee.json) | PROPOSED |
+| [Heat network connection premium filing deadline](lk-41cd1dee-80a3-4b1d-a61d-53b44c6e6e18.json) | PROPOSED |
+| [Joint E-level for major renovation with large extension](lk-56616c1c-6c03-4bc7-9f74-d01503c6d35c.json) | PROPOSED |
+| [EPB individual exemption or derogation filing window](lk-bdf625f9-dbd7-4822-add8-f4bb8267bd25.json) | PROPOSED |
+| [Small nonresidential units option to meet large-unit obligation](lk-d0164516-77d8-4724-a892-c2f059811f02.json) | PROPOSED |
+| [Residential renovation deadline following qualifying deed](lk-855f316f-6150-4839-8755-4d4662426483.json) | PROPOSED |
+| [Renovation requirement after change of building use](lk-06617db3-ca13-4d05-ba9b-ada3e6f87d6e.json) | PROPOSED |
