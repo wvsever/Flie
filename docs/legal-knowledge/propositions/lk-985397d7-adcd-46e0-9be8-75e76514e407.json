@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+  "kind": "financial",
+  "title": "RVA T66 guidance: temporary-unemployment allowance based on the last wage of the current work cycle, capped at EUR 3,571.18 a month from 1 September 2026, and when it is reviewed",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "il est tenu compte de la dernière rémunération perçue durant le cycle de travail en cours."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "il est tenu compte d’un montant de 3571,18 € au maximum par mois (montant indexé au 01.09.2026)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "Aussi longtemps que vous restez occupé auprès du même employeur, le montant de votre allocation reste en principe maintenu."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "changez d'employeur;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "êtes à nouveau en chômage temporaire et que vous n'avez pas été mis en chômage temporaire plus de 36 mois;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "souhaitez percevoir une allocation plus élevée parce que vous avez obtenu une augmentation salariale chez votre employeur actuel."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "le premier jour de chômage temporaire qui survient entre le 1er octobre d’une année et le 30 septembre de l’année suivante."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "le montant de votre allocation est forfaitaire."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "Si vous vous trouvez dans les 2 premières situations, vous devez introduire une nouvelle demande d’allocations"
+    }
+  ],
+  "actor": {
+    "text": "Full-time worker (or assimilated or voluntary part-time worker) receiving temporary-unemployment benefits.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, the allowance is calculated on the last wage received in the current work cycle, capped at EUR 3,571.18 a month (indexed on 1 September 2026); the amount is in principle kept while the worker stays with the same employer.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The amount is reviewed when the worker changes employer, is again temporarily unemployed after more than 36 months without temporary unemployment, after a change in contractual working time, or to take account of a wage increase; in the first two cases the worker files a new benefit application, in the last two the payment institution acts of its own motion.",
+      "evidenceIds": ["e4", "e5", "e6", "e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Apprentices under art. 1bis of the royal decree of 28 November 1969 receive a flat-rate allowance.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The payment institution checks for a higher allowance on the first day of temporary unemployment between 1 October and 30 September of the following year.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Monthly wage ceiling EUR 3,571.18 from 1 September 2026.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-68a7c4110bd34d95671d22794ad5825d (p-a42cb8f40f594f94bb255e67).",
+    "Source type: RVA/ONEM worker information sheet T66 on the amount of the temporary-unemployment allowance, with the wage ceiling indexed on 1 September 2026; administrative guidance, not legislation.",
+    "Discrepancy: the French E21 employer sheet (update 18 March 2025, p-9b345f81300b0cb985097822 and p-2c0b81fbb35060fa11a4ff60) still states a ceiling of EUR 3,500.99, also used there for the capped wage sanction; the T66 value is the later indexed amount. Neither is legislation; the statutory ceiling and its indexation were not read.",
+    "T66 words the 36-month case as not having been on temporary unemployment for more than 36 months ('n'avez pas été mis en chômage temporaire plus de 36 mois'), while the E21 sheet (ASR scenario 2) speaks of an interruption of at least 36 months; the exact boundary was not verified.",
+    "For Flie: no calculation; allowance amounts are determined by the RVA and the payment institution.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
