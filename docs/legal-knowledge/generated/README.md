@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 485. Passage ranges: 77051.
+Sources: 494. Passage ranges: 77353.
 
 ## Extraction status
 
-- EXTRACTED: 476
-- EXTRACTED_WITH_GAPS: 6
+- EXTRACTED: 484
+- EXTRACTED_WITH_GAPS: 7
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
 
@@ -92,8 +92,10 @@ Sources: 485. Passage ranges: 77051.
 | [PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv](sources/pc124-cao-2026-02-05-special-frost-allowance.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance](sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md) | VERIFIED | EXTRACTED | 34 |
 | [PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)](sources/pc124-cao-2026-02-05-travel.md) | VERIFIED | EXTRACTED | 7 |
+| [PC 124 collective agreement of 19 March 2026 on meal vouchers and the end of the sector eco vouchers](sources/pc124-cao-2026-03-19-meal-vouchers.md) | VERIFIED | EXTRACTED_WITH_GAPS | 31 |
 | [PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022: mandatory refresher of basic safety training every 10 years (deposit 199090)](sources/pc124-cao-2026-03-19-safety-refresher.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)](sources/pc124-cao-2026-03-19-wage-scales.md) | VERIFIED | EXTRACTED | 4 |
+| [PC 124 collective agreement of 2 July 2026 executing the agreement of 19 March 2026 on meal vouchers](sources/pc124-cao-2026-07-02-meal-vouchers.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)](sources/pc124-cao-2026-07-02-rest-days.md) | VERIFIED | EXTRACTED | 34 |
 | [Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)](sources/pc124-deposit-notice-2026-04-01.md) | VERIFIED | EXTRACTED | 65 |
 | [PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022](sources/pc124-training-employment-cao-2021-12-16.md) | SUPERSEDED | EXTRACTED | 133 |
@@ -133,6 +135,7 @@ Sources: 485. Passage ranges: 77051.
 | [Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-80-2018-technical-regulations.md) | VERIFIED | EXTRACTED_WITH_GAPS | 913 |
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
 | [Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)](sources/circular-2020-c-38-withholding-exemption-construction-teams.md) | VERIFIED | EXTRACTED | 38 |
+| [Circular 2021/C/99 on the calculation of the one-third norm for the payroll withholding exemptions, incl. team work on immovable works, FisconetPlus (not law)](sources/circular-2021-c-99-one-third-norm.md) | VERIFIED | EXTRACTED | 103 |
 | [FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus](sources/circular-2024-c-88.md) | VERIFIED | EXTRACTED | 104 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
 | [CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law)](sources/cwape-regulations-and-contracts-register.md) | VERIFIED | EXTRACTED | 42 |
@@ -141,6 +144,8 @@ Sources: 485. Passage ranges: 77051.
 | [Fedris, fields and codes of the accident declaration form (not law)](sources/fedris-accident-declaration-fields-and-codes.md) | VERIFIED | EXTRACTED | 7 |
 | [Fedris, declaring an accident at work in the private sector, procedure for employers (not law)](sources/fedris-accident-declaration-procedure-private-sector.md) | VERIFIED | EXTRACTED | 27 |
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
+| [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
+| [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
 | [Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)](sources/flemish-chain-liability-page.md) | VERIFIED | EXTRACTED | 26 |
 | [Flemish department of work, the tolerance period for chain liability for illegal employment ends (not law)](sources/flemish-chain-liability-tolerance-period-ends.md) | VERIFIED | EXTRACTED | 5 |
 | [Vlaanderen, energy performance requirements for non-residential buildings (text-only snapshot, not law)](sources/flemish-nonresidential-energy-guidance.md) | VERIFIED | EXTRACTED | 4 |
@@ -332,6 +337,9 @@ Sources: 485. Passage ranges: 77051.
 | [Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data](sources/flemish-vlarebo-2007.md) | VERIFIED | EXTRACTED | 630 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1329 |
+| [Act of 16 November 2015 on various social provisions, chapter 2 on flexi-jobs](sources/flexi-job-act-2015-11-16.md) | VERIFIED | EXTRACTED | 92 |
+| [Royal decree of 29 November 2026 amending the royal decree of 30 August 2026 on the scope of flexi-jobs](sources/flexi-job-scope-amendment-royal-decree-2026-11-29.md) | VERIFIED | EXTRACTED | 14 |
+| [Royal decree of 30 August 2026 executing art. 2 of the Act of 16 November 2015 on the scope of flexi-jobs](sources/flexi-job-scope-royal-decree-2026-08-30.md) | VERIFIED | EXTRACTED | 16 |
 | [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)](sources/foreign-workers-act-1999.md) | VERIFIED | EXTRACTED | 73 |
 | [Act of 24 December 1970 on safety measures for gas distribution installations, consolidated](sources/gas-safety-act-1970.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 28 June 1971 on safety measures for the distribution of gas through pipes, consolidated to 16 July 2026: all articles shown repealed by a Flemish government decree of 29 May 2026 from 26 July 2026](sources/gas-safety-royal-decree-1971.md) | VERIFIED | EXTRACTED | 81 |
@@ -429,6 +437,7 @@ Sources: 485. Passage ranges: 77051.
 | [Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities](sources/programme-act-2022-12-26.md) | VERIFIED | EXTRACTED | 334 |
 | [Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)](sources/programme-act-2023-12-22.md) | VERIFIED | EXTRACTED | 290 |
 | [Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)](sources/programme-act-2026.md) | VERIFIED | EXTRACTED | 234 |
+| [Erratum to the Programme Act of 30 May 2026, as published in the Belgian Official Gazette of 19 June 2026, first edition (p. 32763; excerpt: PDF page 105)](sources/programme-act-2026-erratum-gazette-2026-06-19.md) | VERIFIED | EXTRACTED | 5 |
 | [Act of 4 January 1974 on public holidays, Justel consolidated text](sources/public-holidays-act-1974.md) | VERIFIED | EXTRACTED | 58 |
 | [Public Procurement Act of 17 June 2016, Justel consolidated text](sources/public-procurement-act-2016.md) | VERIFIED | EXTRACTED | 430 |
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
