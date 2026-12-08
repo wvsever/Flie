@@ -133,7 +133,8 @@ interface LegalSource {
    * The copy is a page excerpt of a larger official file that is not archived, because the
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
-   * made with `scripts/legal-pdf-excerpt.py`.
+   * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
+   * plain-text OCR transcription of those pages saved as `.txt`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -1395,6 +1396,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1b89caa90c16cf9520912900d704c3a108e15440cebd6a0470ea776880ec0f00',
   },
   {
+    id: 'pc124-cao-2006-06-22-ready-mixed-work-regimes',
+    title:
+      'PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2006-002458.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'faf6e14b7a988f73f8e15728e2f90120ea5a3546b32de5206bb35b4bfe955c80',
+  },
+  {
+    id: 'pc124-cao-2026-03-19-ready-mixed-amendment',
+    title:
+      'PC 124 agreement of 19 March 2026 amending the agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (199091/CO/124), deposited text; no binding royal decree in the FOD WASO search on 8 December 2026',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004238.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8c9638e3e4cc73064a4dd33bba4cb7b9c2b28092125643b7b8926c624eaada33',
+  },
+  {
+    id: 'pc124-cao-2009-05-14-seniority-bonus',
+    title:
+      'PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2009-003935.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b037b123f76343e5b94468792c4f7735e0796e9d5592bf2b4f3ed864d4a512bd',
+  },
+  {
     id: 'pc124-cao-2011-10-13-conditions',
     title:
       'PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965',
@@ -2035,6 +2069,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae',
   },
   {
+    id: 'flemish-foreign-workers-amendment-2024-12-20',
+    title:
+      'Flemish government decree of 20 December 2024 amending art. 2 of the decree of 26 April 2024 (data to be supplied by subcontractors): replaces "2025" by "2026", so arts. 6 and 8, 2° of the decree of 27 October 2023 and the decree of 26 April 2024 enter into force on 1 January 2026; in force 31 December 2024 (Gazette 10 January 2025, p. 1524, numac 2025000043) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040532/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51',
+  },
+  {
     id: 'flemish-foreign-workers-amendment-2024-04-26-gazette',
     title:
       'Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)',
@@ -2048,6 +2093,107 @@ const SOURCES: readonly LegalSource[] = [
       originalSha256: '55a3957cda0c364da38142be6d0cca4bb3efe392995a7feb113d717d90a5daba',
       pages: '33-36',
     },
+  },
+  {
+    id: 'fod-waso-codex-well-being-page',
+    title:
+      'FOD WASO page on the Codex on well-being at work, with links to the ministry consolidated books and titles (guidance, not law)',
+    url: 'https://werk.belgie.be/nl/themas/welzijn-op-het-werk/algemene-beginselen/codex-over-het-welzijn-op-het-werk',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c5ab1cf09d6e77b391e50ec40840a879ec106dcce2dfd03e32b915e403e61c2f',
+  },
+  {
+    id: 'fod-waso-codex-book-x-title-3-young-workers',
+    title:
+      'Codex on well-being at work, book X title 3 on young workers, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Codex%20boek%20X%20titel%203%20Jongeren%20op%20het%20werk.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '4ced82c4ce93d85eec9598bb58fe19aae55d8490bb101848e1257dfeb95670af',
+  },
+  {
+    id: 'fod-waso-codex-book-x-title-5-maternity-protection',
+    title:
+      'Codex on well-being at work, book X title 5 on maternity protection, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Codex%20boek%20X%20titel%205%20Moederschapsbescherming.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9151594d7dc25a89ef497c16d609401b2595771d119584635c00c83a60c48b5a',
+  },
+  {
+    id: 'nar-cao-46-night-work-coordinated',
+    title:
+      'National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coordinated version with Nos. 46 sexies and 46 septies (NAR)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/Cao%20nr.%2046%20%28Geco%C3%B6rdineerde%20versie%29.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6c7144020dca25a3f7c22e88e89a70154db801e08f147e360dfc92456b55ccae',
+  },
+  {
+    id: 'nar-cao-46-binding-gazette-1990-06-13',
+    title:
+      'Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1990/06/13_1.pdf#Page9',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: 'accec97b86626807bf31b47fa2297716aec81b86cd6ee6beb1e7676b242023c6',
+    excerptOf: {
+      originalSha256: '51064345612dd7badee65d6325b63d68f2ef78a860b7d636c3a1480c732a6dbe',
+      pages: '9-15',
+    },
+  },
+  {
+    id: 'nar-cao-table-2026-04',
+    title:
+      'NAR table of the national collective agreements with their registration and binding royal decrees, April 2026 (list, not law)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/Tabel%20cao%27s%20-%20april%202026.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-training-premium',
+    title: 'PC 124 collective agreement of 26 June 2023 on the training premium (181720/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011892.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5f4581356d66cd7d8eaf9ed8efe953ac1eabfb2cb2dd4e5653a91c95651f8b39',
+  },
+  {
+    id: 'pc124-training-financing-cao-binding-2024-01-08',
+    title:
+      'Royal decree of 8 January 2024 (headed 8 January 2023 in the Gazette) making binding the PC 124 agreement of 26 June 2023 on financing the sector training schemes (181690/CO/124), with the agreement annexed; Gazette 26 January 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-26&numac=2023206417',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ba4f647f1d8ac2cc31f82c63fcd471fb259cf27c11d6d04cc447e9a80ee67911',
+  },
+  {
+    id: 'pc124-training-premium-cao-binding-2023-12-14',
+    title:
+      'Royal decree of 14 December 2023 making binding the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124), with the agreement annexed; Gazette 4 January 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-04&numac=2023206028',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7',
   },
   {
     id: 'flemish-foreign-workers-amendment-2025-11-28',
@@ -3060,6 +3206,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a',
   },
   {
+    id: 'nar-cao-46-night-work',
+    title:
+      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-046.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '21a35e1dad7ff536468c15475f07d57a78e4b72e528c6a9126cea5526e15228a',
+  },
+  {
     id: 'chamber-doc-56-0743-009',
     title:
       'Chamber document DOC 56 0743/009 of 10 July 2026, the Book 7 bill as adopted in second reading by the Justice committee (parliamentary document, not law)',
@@ -3542,6 +3699,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad',
+  },
+  {
+    id: 'nar-cao-109-dismissal-reasons',
+    title:
+      'National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-109.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'efe86e6e54d9baa2240445da081946a5d5e10343dd7106873681df6a5e2f5db2',
   },
   {
     id: 'nar-cao-68-camera-surveillance',
@@ -4516,6 +4684,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-application-procedures',
+    title:
+      'PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011890.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d',
   },
   {
     id: 'constructiv-bib-growth-jobs-page',
