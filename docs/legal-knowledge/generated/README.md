@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 573. Passage ranges: 79948.
+Sources: 574. Passage ranges: 80047.
 
 ## Extraction status
 
-- EXTRACTED: 560
+- EXTRACTED: 561
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -163,6 +163,7 @@ Sources: 573. Passage ranges: 79948.
 | [Fedris, declaring an accident at work in the private sector, procedure for employers (not law)](sources/fedris-accident-declaration-procedure-private-sector.md) | VERIFIED | EXTRACTED | 27 |
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
 | [FOD Financien, overtime for works in immovable property, withholding tax exemption page (not law)](sources/fin-overtime-immovable-works-page.md) | VERIFIED | EXTRACTED | 18 |
+| [FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026](sources/fisconet-automatic-indexation-aj-2027.md) | VERIFIED | EXTRACTED | 99 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
 | [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
 | [Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)](sources/flemish-chain-liability-page.md) | VERIFIED | EXTRACTED | 26 |

@@ -5709,6 +5709,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'b12e1cbfed96414d21972011915172feb6001ca66810998f0400f9b6ee477f7f',
   },
   {
+    id: 'fisconet-automatic-indexation-aj-2027',
+    title:
+      'FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e3a471be-e270-4962-9fbf-67ce0d7571f0',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '24e4199cbe985aa4874a119d7d3dac53bd0109406209af3530399baafbd92fb5',
+  },
+  {
     id: 'news-flexi-job-scope-2026-06-22',
     title:
       'Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)',
