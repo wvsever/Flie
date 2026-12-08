@@ -614,3 +614,16 @@ New cross-check line only:
 - Art. 31 CIT 92 and consolidated art. 289ter/1 and art. 38.
 - Any royal decree taking over the PC 124 flexi exclusion, or a decree making the agreement generally binding.
 - `rsvz-withholding-start-2026-10-30` (no copy; not needed by these propositions).
+
+## Check Inhoudingsplicht service page
+
+The archived FOD Financiën and RSZ page `check-inhoudingsplicht-service` (guidance, undated) describes the one-click check by enterprise number: it shows whether withholding on an invoice applies and whether an amount must be paid over to FOD Financiën and/or RSZ, for works in immovable property, guarding and surveillance services and certain meat-sector activities, and it covers non-fiscal debts collected by FOD Financiën. It names no web address, statuses or start date for the RSVZ part. Recipients named are only FOD Financiën and RSZ, which fits the RSZ guidance on paying the RSVZ part through RSZ but does not settle the conflict with art. 53bis/2 of the royal decree of 17 July 2024. One cross-check line was added to each of these propositions:
+
+- [Committee report: RSVZ database and check website to show which enterprises are subject to the self-employed withholding obligation](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json)
+- [RSVZ maintains a public database of contractors with self-employed social debts, fed by funds within five working days and listing after fifteen calendar days](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json)
+- [Report to the King: withholding on invoices only when the co-contractor has social or tax debts, capped at the debt and at 35 % (social) or 15 % (tax); chain joint liability abandoned](../propositions/lk-808a60a3-1118-45db-b903-5757fb793623.json)
+- [Recovery code article 55, § 5: FPS Finance debt database and the debt certificate for invoices of 7,143 euro or more](../propositions/lk-72747e17-681b-444b-afae-a33dd8e23edc.json)
+- [Bill text: 15% withholding for RSVZ on payments to contractors listed with self-employed social debts](../propositions/lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json)
+- [Combined invoice withholding: RSZ/funds 35%, RSVZ 15%, together 50%; total across all regimes never exceeds 50% of the invoice excluding VAT](../propositions/lk-ca3582d9-7def-4827-9915-ddbf7c47c311.json)
+- [Principal or contractor paying for article 30bis works must withhold 15% (excl. VAT) and pay it to RSVZ when the payee is listed with self-employed social debts](../propositions/lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json)
+- [Tax withholding (FOD Financiën): principals and contractors in construction (incl. ready-mix concrete), security and meat sectors check tax debts of contractors and withhold and pay a percentage of the invoice](../propositions/lk-2375598e-871e-4bff-9d72-627d3a613591.json)
