@@ -3307,11 +3307,11 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'nar-cao-46-night-work',
     title:
-      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived',
+      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; superseded by the coordinated text of 30 May 2023 (`nar-cao-46-night-work-coordinated`), which adds the indexation coefficients of agreements nos. 46/25 (2021) and 46/26 (2022); the binding royal decree is `nar-cao-46-binding-gazette-1990-06-13`',
     url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-046.pdf',
     how: 'fetch',
     authority: 'CAO',
-    status: 'VERIFIED',
+    status: 'SUPERSEDED',
     ext: 'pdf',
     sha256: '21a35e1dad7ff536468c15475f07d57a78e4b72e528c6a9126cea5526e15228a',
   },
