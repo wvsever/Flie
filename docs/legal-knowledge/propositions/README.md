@@ -228,4 +228,29 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Flemish Energiebesluit: Demolition and reconstruction premium budget constraint](lk-06218a2e-561e-4367-90d1-eaa3bea54e14.json) | PROPOSED |
 | [Flemish Energiebesluit: Demolition and reconstruction premium EPB recovery condition](lk-c91001ba-50d3-4b25-a13f-b06b9f739323.json) | PROPOSED |
 
+| [Flemish Energiebesluit: Public organisation rooftop PV section scope](lk-9934b851-0df1-4f09-87f4-30d6aff14bdf.json) | PROPOSED |
+| [Flemish Energiebesluit: Cogeneration certificate expertise dossier submission](lk-e6cdcb22-446a-400b-af8f-494eb46aaf63.json) | PROPOSED |
+| [Flemish Energiebesluit: Incomplete cogeneration dossier notification](lk-103c20a0-fd83-490d-8e83-aa6ea61fa68d.json) | PROPOSED |
+| [Flemish Energiebesluit: Cogeneration useful-heat calculation baseline](lk-da03dff1-116d-4704-9577-24fbf46cb01f.json) | PROPOSED |
+| [Flemish Energiebesluit: Renewable-support contribution three-year average baseline](lk-d64b0423-acfd-40ea-831e-8f641577cd55.json) | PROPOSED |
+| [Flemish Energiebesluit: Emergency-purchase dwelling renovation payment to contractors](lk-10f2d89c-e244-4685-9ea2-f9e727bb246d.json) | PROPOSED |
+| [Flemish Energiebesluit: Energy house annual loan forgiveness request](lk-9a881bc3-2435-42e8-9771-b639af403985.json) | PROPOSED |
+| [Flemish Energiebesluit: Renewable support payout application deadline](lk-146e1294-d361-4c8e-b2f7-29b0214de26d.json) | PROPOSED |
+| [Flemish Energiebesluit: Non-residential real-right deed EPC statement](lk-846bf55e-1991-4447-a182-a66c401ab638.json) | PROPOSED |
+| [Flemish Energiebesluit: Protected customer premium uplift termination for article 6.4.1/1/4](lk-13cce71a-6438-4fd3-9af7-12e141ab1517.json) | PROPOSED |
+| [Flemish Energiebesluit: Roof data response deadline under article 6.7.2](lk-ff94d783-341c-4a56-aed6-c931f6aac2b0.json) | PROPOSED |
+| [Flemish Energiebesluit: Public organisation roof data request threshold from 2026](lk-fbd8a1e7-756a-47eb-ad45-d496ae2cb260.json) | PROPOSED |
+| [Flemish Energiebesluit: Network operator designation announcement](lk-1638acd7-9bf9-4a2b-aa1b-5892722a1048.json) | PROPOSED |
+| [Flemish Energiebesluit: Central database minimum-support record](lk-b2c489a0-e25a-444e-884a-4bef05890da2.json) | PROPOSED |
+| [Flemish Energiebesluit: Supplier additional conditions on self-surrender of green certificates](lk-e7c971bc-b5dc-4510-b7f9-9112648db6f2.json) | PROPOSED |
+| [Flemish Energiebesluit: Electricity origin reference source designation](lk-19c705ef-3a8f-4c64-9658-fbc352194ae4.json) | PROPOSED |
+| [Flemish Energiebesluit: Preliminary banding factor decision period](lk-3fb0bfc9-f87b-47c5-8cb6-d59f6d923e83.json) | PROPOSED |
+| [Flemish Energiebesluit: Preliminary banding factor minister validation](lk-899d0a76-4b3a-4c9f-8351-cd38154cccf7.json) | PROPOSED |
+| [Flemish Energiebesluit: Commissioning date baseline for decentralised production](lk-89b6c972-59ea-4061-b6e9-07c0fcfc398e.json) | PROPOSED |
+| [Flemish Energiebesluit: Return supply regime legacy installation exception](lk-0de749f3-3d6a-4f5a-95e2-9edf51a3a2dd.json) | PROPOSED |
+| [Flemish Energiebesluit: Distribution operator compensation for actual reported premiums](lk-3d1b3388-ac2a-4ab0-ba14-949b44cb7241.json) | PROPOSED |
+| [Flemish Energiebesluit: Retroactive investment premium nominal capacity evidence](lk-db08a38e-2a9a-4d96-a469-5c88109e84f7.json) | PROPOSED |
+| [Flemish Energiebesluit: Energy house compensation annual claim deadline](lk-c22e0d9e-2a19-4612-bae1-ea2fff6254c9.json) | PROPOSED |
+| [Flemish Energiebesluit: Demolition rebuilding grant payout after evidence of demolition completion](lk-eed6af13-dd44-4343-9f89-0cfb637f06d0.json) | PROPOSED |
+
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
