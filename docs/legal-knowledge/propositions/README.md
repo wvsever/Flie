@@ -294,5 +294,45 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Historical biomethane project deadline suspension](lk-7024d5ab-a74a-4a37-9f1f-e7ca66e4bef1.json) | PROPOSED |
 | [Historical wind turbine project deadline suspension](lk-601b3382-d3cd-4fab-9153-4237e75644d1.json) | PROPOSED |
 | [Historical discretionary energy subsidy deadline suspension](lk-018f721d-5304-4c0c-9a54-f0ef2cc2fa35.json) | PROPOSED |
+| [Own-use nonresidential energy-saving premium scope](lk-d2b159a8-cfb4-49e5-8f1f-2a93572bc547.json) | PROPOSED |
+| [Uniform digital meter functionality in new procurements](lk-22fe34cf-ddc5-4f0f-878e-b9cff00f1556.json) | PROPOSED |
+| [Network fraud investigation follow-up appointment](lk-6d9da4d4-eb03-4b00-999d-ba2a6c8c8df4.json) | PROPOSED |
+| [Energy fraud regularisation follow-up appointment](lk-7b21a804-f25f-45b7-9eb4-65016816dc67.json) | PROPOSED |
+| [Electricity prepayment debt advisory committee referral](lk-65c1e471-601e-46bf-83cc-6dd63e57f96d.json) | PROPOSED |
+| [Gas payment reminder notice of prepayment activation](lk-9ddb879b-e890-46b7-9f41-dea68fbfdf58.json) | PROPOSED |
+| [Gas prepayment activation after overdue reminder](lk-40bad9be-a6f9-4e44-aaf1-8520b54bc1db.json) | PROPOSED |
+| [Gas prepayment debt advisory committee referral](lk-e81b9cd2-aac5-4e72-9fae-0db8a16f2c51.json) | PROPOSED |
+| [Energy premium application form approval process](lk-8057808e-5461-4747-b0ae-63e563af2127.json) | PROPOSED |
+| [Energy study justification and investment comparison](lk-6ec7eebd-558d-4616-9178-2e0eeac6e36f.json) | PROPOSED |
+| [Historical energy agreement return threshold](lk-9eb6dcc1-9320-4864-b141-d96fc0881cb7.json) | PROPOSED |
+| [Private PV obligation alternative renewable technologies](lk-a17c519e-ca05-4194-9451-41708587e117.json) | PROPOSED |
+| [Private PV duty project participation route](lk-dde046eb-2700-4d00-ba86-f825512d08b6.json) | PROPOSED |
+| [Public-building PV alternative technology route](lk-704e866f-6195-485e-a07e-aef55c890ee6.json) | PROPOSED |
+| [Public organisation PV project participation route](lk-efb4c68d-f227-413b-8b39-66acbde3d215.json) | PROPOSED |
+| [Public-building PV transitional deferral notice](lk-1de22ca8-6f18-4ac8-a036-be8e919414e0.json) | PROPOSED |
+| [Energy house eligible investments delegated determination](lk-1323311f-e741-431d-9a9c-ed7953814f05.json) | PROPOSED |
+| [Recognised energy training institution voluntary withdrawal](lk-999c67b1-544c-41a8-9b63-0192e4e8121c.json) | PROPOSED |
+| [VEKA access to training and examination information](lk-c090ede8-3dfb-40d6-9cf4-425e28ed3ddf.json) | PROPOSED |
+| [Residential certification reuse of comparable building data](lk-d9a11b95-baf5-46f4-bbca-59e3b794977e.json) | PROPOSED |
+| [Nonresidential EPC for residential unit on mixed-use site](lk-7facf3b4-e35b-4908-ba92-b095d466dc49.json) | PROPOSED |
+| [Small nonresidential EPC option](lk-9ce99b44-2692-4d02-8ff1-4025f6dcab74.json) | PROPOSED |
+| [Small nonresidential EPC for mixed-use site residential unit](lk-48770b99-ee64-4c00-a4cf-48cc549bd35c.json) | PROPOSED |
+| [Nonresidential EPC exception for specified expropriation](lk-78335486-e347-4fa9-995c-172c70723f8f.json) | PROPOSED |
+| [VEKA public service obligation enforcement](lk-47c4b589-1bd7-4fc3-926b-354b1659a7c2.json) | PROPOSED |
+| [Biomass fuels definition](lk-d308e3f3-2cd9-4907-b76d-d89053f256ec.json) | PROPOSED |
+| [Dominant shareholder in network operator definition](lk-a1917e81-e2cf-45b0-bf68-b3a676b286fa.json) | PROPOSED |
+| [Actual greenhouse gas emission reduction value](lk-ede20a73-6406-4350-b6ae-b075d4b0aeb2.json) | PROPOSED |
+| [Persons acting in concert in network operator](lk-27079d01-ee19-4d93-b5a4-d1de87e2984a.json) | PROPOSED |
+| [Wetlands definition in energy decision](lk-fa5154f5-ab1b-4a94-9752-55067cdc9812.json) | PROPOSED |
+| [Reserved technical flexibility compensation](lk-b0269a4b-4ea5-4e50-9136-3c4e34703e66.json) | PROPOSED |
+| [Green heat support periodic evaluation](lk-2bab0309-ff30-4616-a039-ef1278779f95.json) | PROPOSED |
+| [Green heat project eligibility conditions delegated powers](lk-ea7f131d-0b8a-40df-82e8-1091b6a4f939.json) | PROPOSED |
+| [Residual heat project aid profitability cap](lk-4ed28f34-475c-4a10-819f-9803c4d09b27.json) | PROPOSED |
+| [Green heat principle application eligibility assessment](lk-6c8d582e-8124-4937-99ca-87eca344751d.json) | PROPOSED |
+| [Heat network connection premium delegated technical requirements](lk-03853a1e-18f1-40d6-b609-8f5100b6febb.json) | PROPOSED |
+| [Co-owner heat connection premium for individual boilers](lk-85be4896-60a5-471f-954a-a7705a2d5555.json) | PROPOSED |
+| [Recognised training and examination institutions follow VEKA instructions](lk-a7618037-11d5-4dda-b3fc-4cc742ac3afb.json) | PROPOSED |
+| [Recognised EPB reporter voluntary withdrawal](lk-0dccaaff-2de4-4636-90ba-b6fdd739fdfb.json) | PROPOSED |
+| [Energy house cooperation agreement for lending](lk-11f2e2e3-a39b-4b66-80b7-2dd9ab741c28.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
