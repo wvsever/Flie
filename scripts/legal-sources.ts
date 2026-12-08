@@ -4529,6 +4529,51 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8dde461aed0434c91b1e028090b77a2bc94714151526ba7b09afad14b4b9ac14',
   },
   {
+    id: 'pc124-risk-groups-project-2022-2023-interim-report',
+    title:
+      'PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2022-2023 (period 1 April to 31 December 2022), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the EUR 1,000 premium procedure); a report, not a legal text',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Werkgelegenheid%20en%20arbeidsmarkt/Bijkomende%20projecten%20risicogroepen/BPR%202022-2023/PC124_BijkomendProjectRisicogroepen_TussentijdsVerslag_2022_2023.pdf',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fad2693d28eefd92e56707e29737470cafa9a088a9489d522889cb14841f3805',
+    excerptOf: {
+      originalSha256: 'de704963834292aa959abdb5a2c03a57d55d2a05dc9c3c84eba2419251ce272a',
+      pages: '1-2',
+    },
+  },
+  {
+    id: 'pc124-risk-groups-project-2024-2025-summary',
+    title:
+      'FPS Employment summary sheet of the PC 124 supplementary project for young people (under 26) from risk groups, 1 January 2024 to 31 December 2025, Dutch (excerpt: PDF pages 1 and 2, the whole sheet without file metadata); project description, not a legal text',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Werkgelegenheid%20en%20arbeidsmarkt/Bijkomende%20projecten%20risicogroepen/BPR%202024-2025/124%20240207%20BPR%201_1_2024-31_12_2025%20(NL).pdf',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '186c53d6b659c365096850a54428e3c0fbd4e67c1049adc7de70f8a2524d6986',
+    excerptOf: {
+      originalSha256: '1a0d3b68ddce2f51b3fe7771b1563c04f64514cd1da41176b03ec5ff3e10c11e',
+      pages: '1-2',
+    },
+  },
+  {
+    id: 'pc124-risk-groups-project-2024-2025-interim-report',
+    title:
+      'PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2024-2025 (period 1 January to 31 July 2024), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the premium procedure); a report, not a legal text',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Werkgelegenheid%20en%20arbeidsmarkt/Bijkomende%20projecten%20risicogroepen/BPR%202024-2025/241015%20BPR%20124%201_1_2024-31_12_2025%20(NL).pdf',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '98f019734d9688589c5bc391a64b404febdd39cfa089874489da926d22ed819c',
+    excerptOf: {
+      originalSha256: 'a8a7e60c480ff625afe41c55263ff71746bcdce484cec9ec230d40aae084fa36',
+      pages: '1-2',
+    },
+  },
+  {
     id: 'pc124-cao-2008-11-27-availability-time',
     title:
       'PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)',

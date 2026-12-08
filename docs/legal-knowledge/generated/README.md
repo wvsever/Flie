@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 573. Passage ranges: 79948.
+Sources: 576. Passage ranges: 79958.
 
 ## Extraction status
 
-- EXTRACTED: 560
+- EXTRACTED: 563
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -208,6 +208,9 @@ Sources: 573. Passage ranges: 79948.
 | [Council of Ministers, draft royal decree excluding joint committee 121 (cleaning) from flexi-jobs, news.belgium.be, 2 October 2026 (not law)](sources/news-pc121-flexi-exclusion-2026-10-02.md) | VERIFIED | EXTRACTED | 1 |
 | [news.belgium.be, RSVZ guides companies before the invoice withholding starts, 28 September 2026 (not law)](sources/news-rsvz-withholding-2026-09-28.md) | VERIFIED | EXTRACTED | 6 |
 | [Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)](sources/pc124-minimum-wages-2026.md) | VERIFIED | EXTRACTED | 19 |
+| [PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2022-2023 (period 1 April to 31 December 2022), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the EUR 1,000 premium procedure); a report, not a legal text](sources/pc124-risk-groups-project-2022-2023-interim-report.md) | VERIFIED | EXTRACTED | 4 |
+| [PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2024-2025 (period 1 January to 31 July 2024), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the premium procedure); a report, not a legal text](sources/pc124-risk-groups-project-2024-2025-interim-report.md) | VERIFIED | EXTRACTED | 4 |
+| [FPS Employment summary sheet of the PC 124 supplementary project for young people (under 26) from risk groups, 1 January 2024 to 31 December 2025, Dutch (excerpt: PDF pages 1 and 2, the whole sheet without file metadata); project description, not a legal text](sources/pc124-risk-groups-project-2024-2025-summary.md) | VERIFIED | EXTRACTED | 2 |
 | [RSVZ, withholding in the social status of the self-employed (guidance)](sources/rsvz-withholding.md) | VERIFIED | EXTRACTED | 18 |
 | [RSVZ press release of 28 September 2026 on the withholding on invoices (not law)](sources/rsvz-withholding-press-release-2026-09-28.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ, chain declaration (Catena) FAQ (not law)](sources/rsz-catena-chain-declaration-faq.md) | VERIFIED | EXTRACTED | 26 |
