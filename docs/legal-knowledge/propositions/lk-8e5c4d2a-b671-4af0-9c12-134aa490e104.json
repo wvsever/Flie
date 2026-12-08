@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8e5c4d2a-b671-4af0-9c12-134aa490e104",
+  "kind": "reference",
+  "title": "Regulation 2017/1151 Article 2: small manufacturer definition",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b5e8517c9ba9d4b27ca53a99",
+      "versionId": "",
+      "quote": "een fabrikant die wereldwijd minder dan 10 000 eenheden heeft geproduceerd voor het jaar voorafgaand aan dat waarvoor de typegoedkeuring is verleend, en:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b5e8517c9ba9d4b27ca53a99",
+      "versionId": "",
+      "quote": "geen deel uitmaakt van een groep onderling verbonden fabrikanten, of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b5e8517c9ba9d4b27ca53a99",
+      "versionId": "",
+      "quote": "deel uitmaakt van een groep onderling verbonden fabrikanten die wereldwijd minder dan 10 000 eenheden heeft geproduceerd voor het jaar voorafgaand aan dat waarvoor de typegoedkeuring is verleend, of"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-b5e8517c9ba9d4b27ca53a99",
+      "versionId": "",
+      "quote": "deel uitmaakt van een groep onderling verbonden fabrikanten, maar zijn eigen productiefaciliteiten en een eigen ontwerpcentrum beheert;"
+    }
+  ],
+  "actor": {
+    "text": "Actor assessing manufacturer status for type approval.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Apply the worldwide production threshold and at least one of the specified group-status conditions.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "No connected manufacturer group, qualifying group production below the threshold, or group membership with own production facilities and design centre.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Year preceding the year for which approval is granted.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Fewer than 10,000 units worldwide.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Article 2 point 32; definitions of own production facilities and design centre also apply. A small construction company is not thereby a small vehicle manufacturer.",
+    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+  ],
+  "review": null
+}

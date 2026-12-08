@@ -1,0 +1,121 @@
+# Legal knowledge navigation
+
+Start here when investigating a Belgian construction compliance question. The [generated index](generated/README.md) lists every registered source, including sources without a saved copy. It also links topic pages derived from explicit source-ID references in the [regulatory register](../regulations.md). The [source register](../legal-sources.md) and [original archive](../../legal-sources/) remain authoritative for what Flie has saved, not for whether a rule applies today.
+
+## Agent workflow
+
+1. Open the topic page or search the source index by title and authority. Each source has its own compact Markdown page.
+2. Select a passage by article or paragraph candidate, publisher article-version ID, heading, or text range. Follow its original file locator.
+3. For an exact extracted passage, use the local command below. Read surrounding text and the original (including annexes, dates, amendments and the authentic publication).
+4. Record reviewed interpretation and effective date in the existing regulatory register, not in generated files. Follow the established rule-validation process. No generated label is a legal conclusion.
+
+```bash
+node scripts/legal-sources.ts manifest
+python3 scripts/legal-index.py --search "declaration works" --limit 20
+python3 scripts/legal-index.py --source social-security-act-1969 --search "30bis"
+python3 scripts/legal-index.py --source SOURCE_ID --passage PASSAGE_ID
+python3 scripts/legal-index.py --build
+python3 scripts/legal-index.py --check
+python3 scripts/test-legal-index.py
+```
+
+Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source.
+
+## Generated data
+
+- [Master index](generated/README.md): all documents grouped by authority, with extraction coverage and links to individual source and topic pages.
+- [Source metadata](generated/sources.jsonl): one record per source, with SHA-256, registry status and explicit topic links.
+- [Passage index](generated/search-index.jsonl): article and paragraph candidates, headings, publisher version metadata, physical locators, and first/last extraction blocks. The passage ID incorporates the source hash and extraction range, so it remains stable for unchanged bytes and extraction. It is not a permanent legal article identifier across amendments. For cross-version comparison, use the source ID, article label, publisher version ID and original text.
+- [Coverage](generated/coverage.json): distinguishes successful extraction, gaps, manual review and unavailable copies.
+
+HTML locators use original file line and extraction-block number; PDF locators use physical page and Poppler layout lines, not printed page numbers. Codex JSON uses the exact article-version object's JSON path and recorded version metadata. Plain text uses original lines; DOCX uses physical document.xml paragraph ordinals. Unnumbered ranges are navigation aids, not fabricated legal paragraphs. Multi-column PDFs, OCR, embedded images, separately linked annexes, quoted amending provisions, headings and repeated article numbers require human review. Extraction may include navigation or historical passages and cannot establish completeness or current applicability. An empty search does not prove a provision is absent.
+
+Topic links are based on literal source-ID mentions only, not inferred relationships. Legal amendments, repeals and dependencies must be recorded with verified evidence in [the regulatory register](../regulations-details.md); the index does not infer them.
+
+## Maintenance
+
+Architecture: [ADR 0054](../adr/0054-legal-knowledge-navigation.md).
+
+Regenerate and commit the derived indexes whenever archived sources, source metadata or relevant regulatory-register links change. The read-only GitHub workflow runs synthetic tests and checks deterministic regeneration; stale indexes must be updated, not hand-edited. The checked-in navigation artifacts contain locators and limited headings, not a second complete copy of the archived corpus. Poppler upgrades may change line ordering; review the resulting locator diff and regenerate deliberately. Original bytes and hashes remain unchanged.
+
+## Structured document export
+
+The [JSON schema](document.schema.json) defines the first offline document contract. The exporter reuses the existing extraction and passage IDs; it does not replace the navigation index or reviewed register. It exports every registered source, including explicit placeholders for missing and manual-review sources.
+
+```bash
+python3 scripts/test-legal-json.py
+python3 scripts/legal-json.py
+python3 scripts/legal-json.py --shards 6 --shard 0
+```
+
+The default output is `dist/legal-json/shard-0-of-1/`, with one JSON file per source and a manifest of source hashes, output hashes, passage counts and extraction status. Each document includes source metadata, topic links, ordered passages with complete **extracted** text and block locators, and best-effort HTML/DOCX tables. Native Codex JSON retains its publisher structure, including future versions and date conditions. For PDF, text and layout-line locators are retained; table geometry, diagrams, OCR and annex completeness are not guaranteed. Missing and failed sources stay explicit. Extracted text is not a byte-identical transcription. Originals remain the evidence.
+
+A repeated local run checks source hashes and reuses matching output only when its checksum, source/index metadata and converter/tool fingerprint match. Use `--force` to rebuild. Shards partition by a stable hash of source ID; each writes its own directory. CI uses six independent shards on archive, relevant register, index, schema or extraction changes or manual dispatch; authored proposition-only edits instead use the required CI evidence check without rebuilding the corpus; download all six artifacts from the [Structured legal documents workflow](../../.github/workflows/legal-json.yml). Artifacts expire after seven days; regenerate locally at any time. Hosted runs start clean, so incremental reuse currently applies to persistent local output only. No Cloudflare storage, external AI or publication is required. Generated full text is deliberately not committed, avoiding a second permanent copy of the archive.
+
+Example local retrieval with jq:
+
+```bash
+jq '.passages[] | select(.article == "Art. 30bis") | {id, locator, text}' \
+  dist/legal-json/shard-0-of-1/documents/social-security-act-1969.json
+```
+
+The runtime validator checks exact equality with the committed index rows, contiguous block coverage, source integrity, IDs and text/block consistency. The JSON Schema is the published interchange contract; no separate JSON Schema library is required by this initial implementation. Future work: OCR with page-level provenance, reliable PDF table extraction, broader formats when present, cross-version article identifiers, reviewed semantic rules and a production search API. No generated document is a legal conclusion.
+
+## Legal knowledge research candidates
+
+The same six export jobs scan the structured passage text for multilingual (Dutch, French, German and English) lexical signals of obligations, prohibitions, exceptions, definitions, deadlines, thresholds, financial opportunities, amendment wording and article references. A separate coverage job validates all six candidate manifests against the committed source and passage indexes and checks for missing or duplicate sources and candidates. The [candidate JSON schema](candidate.schema.json) is versioned independently of the document schema.
+
+Each candidate stores an exact signal and surrounding context, Unicode code-point offsets into the normalized passage, the original source hash and locator, article/paragraph/version metadata, source authority and status. Candidate IDs bind the version-specific passage and signal offsets; they are not permanent legal-rule IDs. Reference and amendment candidates are unresolved wording, not verified legal edges. Financial wording is not evidence of eligibility. Negation, actor, conditions, exemptions, dates, numeric units, applicability and language require review against the original. No candidate can become an executable rule automatically; all are UNREVIEWED.
+
+Run a local single-shard extraction after the document export:
+
+```bash
+python3 scripts/test-legal-knowledge.py
+python3 scripts/legal-json.py
+python3 scripts/legal-knowledge.py extract \
+  --input dist/legal-json/shard-0-of-1 \
+  --output dist/knowledge-shards/legal-knowledge-shard-0
+python3 scripts/legal-knowledge.py aggregate \
+  --input dist/knowledge-shards --output dist/knowledge-coverage --shards 1
+```
+
+The [workflow](../../.github/workflows/legal-json.yml) publishes six candidate JSONL artifacts and one coverage artifact with per-source counts and a Markdown summary. Review candidates by category and passage ID, then record reviewed interpretation in the existing regulatory register. The output is heuristic research triage, not a complete semantic extraction, legal advice, current-law verification or proof that an unflagged passage contains no obligation. No external model, deployment, application code or paid service is involved. AI-assisted interpretation can be added later as a separately reviewed layer. Normal CI adds only fast synthetic tests.
+
+## From candidate signals to reviewed research propositions
+
+[Proposition schema](proposition.schema.json) and [authored propositions](propositions/README.md) define a separate review layer. The workflow now groups candidate IDs by version-bound passage, groups passages by source and research priority, and emits deterministic packages of at most 20 passages. Actionable signals come first, then structural signals, then references alone; explicit regulatory-topic links are hints, not legal classifications. Each passage retains every candidate ID, counts per category and one context example per category. Full source text and all signals remain in the existing artifacts. The final job checks the queue against corpus coverage and publishes a review-packages artifact.
+
+Agents should take one package, read the exact source passage and surrounding provisions, resolve references and exceptions, and author one JSON proposition per distinct research claim. Each actor, action, condition, exception, timing or quantity claim references one or more exact quotations in a version-bound passage. An empty array means nothing was recorded, not that no conditions or exceptions exist. Keep unverified effective periods and applicability in limitations. The checked-in examples are two draft readings of GIPOD articles 7 and 13, not legal certifications.
+
+```bash
+python3 scripts/test-legal-review.py
+python3 scripts/legal-review.py check
+```
+
+With local candidate shards and coverage output:
+
+```bash
+python3 scripts/legal-review.py queue \
+  --input dist/knowledge-shards \
+  --coverage dist/knowledge-coverage/coverage.json \
+  --output dist/legal-review
+```
+
+For the second command the candidate folders must have names `legal-knowledge-shard-0`, etc. The queue checks all IDs/counts and retains missing/extraction-gap visibility via the upstream coverage report. A source change invalidates old proposition citations: re-extract and review the new version rather than replacing evidence silently. CI checks the authored records and exact quotations against archived sources; it cannot establish that the interpretation follows from the quotation.
+
+A proposition is PROPOSED until an independent reviewer explicitly records a research decision, checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
+
+## Research assignment Markdown
+
+Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
+
+The read-only structured legal documents workflow publishes fresh Markdown assignments in its legal-research-markdown artifact. Refresh the repository snapshot deliberately after corpus changes using the latest verified legal-review-packages artifact (or a local queue):
+
+```bash
+python3 scripts/legal-research-markdown.py \
+  --queue dist/legal-review \
+  --output docs/legal-knowledge/research
+python3 scripts/test-legal-research-markdown.py
+```
+
+The renderer verifies exact package, passage and candidate coverage against the upstream queue and current committed passage index. It does not alter source files, proposition records or agent progress. CI checks the generator with synthetic fixtures and generates current assignments without repository write access. If the committed snapshot differs from the current corpus, regenerate it before assigning affected packages.

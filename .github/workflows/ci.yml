@@ -14,9 +14,44 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Select a conservative PR scope; main always runs full CI because passing main
+# commits are eligible for demo deployment. Preserve the required check name.
 jobs:
-  verify:
-    name: Lint, test, build, smoke and browser tests
+  scope:
+    name: Classify changes and check documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Test change routing
+        run: python3 .github/scripts/test-ci-scope.py
+      - name: Classify changes
+        id: scope
+        run: python3 .github/scripts/ci-scope.py
+      - name: Set up Node.js for reduced checks
+        if: steps.scope.outputs.mode != 'full'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Documentation, secret, licence and release-note checks
+        if: steps.scope.outputs.mode != 'full'
+        run: npm run check:repo
+      - name: Install locked dependencies for legal JSON formatting
+        if: steps.scope.outputs.mode == 'legal'
+        run: npm ci
+      - name: Format legal JSON
+        if: steps.scope.outputs.mode == 'legal'
+        run: npm run format:check
+
+  static:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Static and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -48,19 +83,91 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Fast demo quota policy tests
+        run: node --test scripts/demo-quota.spec.ts
+
       - name: Documentation, secret and licence checks
         run: npm run check:repo
+
+  backend:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Backend tests and cost workload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependency tree
+        run: npm ci
 
       # Each suite exits non-zero when a test fails or when it finds no tests.
       - name: Backend unit and local D1/R2 tests
         run: npm run test -w backend
 
-      - name: Angular unit tests
-        run: npm run test -w frontend
-
       # A3: a crew week against local D1 with a year of history; fails if a request reads too many rows.
       - name: Local cost workload
         run: npm run workload
+
+  frontend:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Angular unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependency tree
+        run: npm ci
+
+      - name: Angular unit tests
+        run: npm run test -w frontend
+
+  operations:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Build, smoke and operational rehearsals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependency tree
+        run: npm ci
 
       - name: Build PWA and Worker bundle
         run: npm run build
@@ -76,16 +183,163 @@ jobs:
       - name: First-administrator bootstrap rehearsal
         run: npm run rehearse:bootstrap
 
+  browser:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mobile-chromium, desktop-chromium]
+        shard: [1, 2, 3]
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the locked dependency tree
+        run: npm ci
+
+      - name: Build frontend for local Worker
+        run: npm run build -w frontend
+
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
 
       - name: Browser tests
-        run: npm run e2e
+        run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
 
       - name: Keep the browser test report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-report-${{ matrix.project }}-shard-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/e2e/
           retention-days: 7
+
+  demo-guide:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
+    name: Demo guide and export rehearsal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w frontend
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:demo
+      - name: Generate and rehearse the hosted demo export
+        run: |
+          node scripts/demo-data.ts --reset
+          node scripts/demo-export.ts --output demo-company.sql --photos demo-photos.json
+          node scripts/demo-export.ts --output demo-company-no-photos.sql
+
+  legal_index:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal'
+    name: Legal knowledge index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Ensure PDF text extractor is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          pdftotext -v
+
+      - name: Test legal source extraction
+        run: python3 scripts/test-legal-index.py
+
+      - name: Test structured legal document export
+        run: python3 scripts/test-legal-json.py
+
+      - name: Test legal knowledge candidate extraction
+        run: python3 scripts/test-legal-knowledge.py
+
+      - name: Test legal research review
+        run: python3 scripts/test-legal-review.py
+
+      - name: Test legal research assignment Markdown
+        run: python3 scripts/test-legal-research-markdown.py
+
+      - name: Validate authored propositions against archived evidence
+        run: python3 scripts/legal-review.py check
+
+      - name: Verify the generated navigation index
+        run: python3 scripts/legal-index.py --check
+
+  verify:
+    # Preserve the exact check context in .github/rulesets/protect-main.json.
+    name: Lint, test, build, smoke and browser tests
+    needs: [scope, static, backend, frontend, operations, browser, demo-guide, legal_index]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Require every selected job to succeed
+        env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          MODE: ${{ needs.scope.outputs.mode }}
+          STATIC_RESULT: ${{ needs.static.result }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          OPERATIONS_RESULT: ${{ needs.operations.result }}
+          BROWSER_RESULT: ${{ needs.browser.result }}
+          DEMO_RESULT: ${{ needs.demo-guide.result }}
+          LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
+        run: |
+          set -euo pipefail
+          [[ "$SCOPE_RESULT" == success ]] || exit 1
+          case "$MODE" in
+            full|legal|markdown) ;;
+            *) echo "Invalid CI scope: $MODE"; exit 1 ;;
+          esac
+          failed=0
+          for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
+            result_var="${job}_RESULT"
+            result="${!result_var}"
+            expected=skipped
+            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) ]]; then
+              expected=success
+            fi
+            printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"
+            if [[ "$result" != "$expected" ]]; then
+              failed=1
+            fi
+          done
+          exit "$failed"

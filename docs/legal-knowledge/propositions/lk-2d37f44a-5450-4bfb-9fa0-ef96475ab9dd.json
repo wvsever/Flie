@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-2d37f44a-5450-4bfb-9fa0-ef96475ab9dd",
+  "kind": "financial",
+  "title": "Electricity and gas disconnection and reconnection costs",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e5505f251e9dc77a03a603d",
+      "versionId": "1375244",
+      "quote": "§ 2. In het geval, vermeld in § 1, 1°, komen alle kosten die verbonden zijn aan de afsluiting of heraansluiting van de huishoudelijke afnemer, ten laste van de netbeheerder, tenzij de netbeheerder kan aantonen dat de oorzaak van de onveiligheid toegeschreven kan worden aan de huishoudelijke afnemer of aan de eigenaar van de woning."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e5505f251e9dc77a03a603d",
+      "versionId": "1375244",
+      "quote": "In de gevallen, vermeld in § 1, 2°, komen alle kosten die verbonden zijn aan de afsluiting en de heraansluiting van de woning, ten laste van de eigenaar van de woning."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e5505f251e9dc77a03a603d",
+      "versionId": "1375244",
+      "quote": "In de gevallen, vermeld in § 1, 3°, 4°, 5°, 6°, 7° en 8°, komen alle kosten die verbonden zijn aan de afslui-ting en de heraansluiting van de huishoudelijke afnemer, ten laste van die huishoudelijke afnemer."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-3e5505f251e9dc77a03a603d",
+      "versionId": "1375244",
+      "quote": "In afwijking van de vorige leden vallen de kosten die verbonden zijn aan de heraansluiting steeds ten laste van de netbeheerder als blijkt dat de huishoudelijke afnemer ten onrechte werd afgesloten."
+    }
+  ],
+  "actor": {
+    "text": "Network operator, dwelling owner or household customer depending on statutory case",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "Allocate costs to operator in safety case, owner for vacant dwelling and customer in cases 3–8.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Applicable article 6.1.2 §1 case.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Safety costs may be attributed to customer or owner if operator proves cause attributable to them; operator always bears reconnection cost if customer wrongly disconnected.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 6.1.2 §2. Verify the current grounds and underlying facts.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

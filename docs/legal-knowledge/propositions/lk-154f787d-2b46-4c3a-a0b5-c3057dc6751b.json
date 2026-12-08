@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-154f787d-2b46-4c3a-a0b5-c3057dc6751b",
+  "kind": "financial",
+  "title": "Protected residential customer levy reduction",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-d5c82ed5fd442602084840ce",
+      "versionId": "1327750",
+      "quote": "Het tarief, vermeld in artikel 14.1.2, 1°, van dit decreet, wordt verminderd tot 0,00 euro als residentiële afnemer, vermeld in artikel 14.1.1, § 2, een beschermde afnemer is als vermeld in artikel 1.1.1, § 2, 7°, van het Energiebesluit van 19 november 2010."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-d5c82ed5fd442602084840ce",
+      "versionId": "1327750",
+      "quote": "Deze vermindering wordt toegepast pro rata temporis voor de periode dat de afnemer of het afnamepunt tot de categorieën, vermeld in het eerste lid, behoort."
+    }
+  ],
+  "actor": {
+    "text": "Authority or collector applying article 14.1.2 point 1 tariff",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Reduce the specified tariff to EUR 0 for qualifying protected residential customer, prorated for qualifying period.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Residential customer under article 14.1.1 §2 and protected customer under Energy Order of 19 November 2010.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Pro rata temporis for qualifying period.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 0 specified tariff.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Article 14.1.3/1. Not an exemption from all energy charges; verify referenced definitions and current tariff.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

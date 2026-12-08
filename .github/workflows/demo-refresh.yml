@@ -1,5 +1,5 @@
-# Every morning, brings a public demo installation up to date (ADR 0016): it deploys the newest
-# commit on main whose CI passed, then rebuilds the realistic demo company
+# After a successful main CI run deploy code; every morning, deploy the newest
+# passing main commit and rebuild the realistic demo company (ADR 0016)
 # so its dates stay current. Its dates are relative to the day it is built. It touches only the
 # "demo" GitHub environment's Worker, D1 database and KV namespace. The Worker's own nightly
 # reset (03:17 UTC) loads a snapshot of the same company first, so the demo stays realistic
@@ -8,7 +8,7 @@
 # Environment "demo": secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variables
 # D1_DATABASE_ID, PUBLIC_URL and OIDC_PROVIDERS (or DEMO_SIGN_IN=one-click for the anonymous
 # demo), optionally KV_NAMESPACE_ID for the demo company's photos, and DEMO_AUTODEPLOY set to
-# off to refresh the data without deploying. Loading the data ends every reviewer's session.
+# off to leave the demo unchanged. Loading the data ends every reviewer's session.
 name: Refresh demo data
 
 on:
@@ -16,11 +16,16 @@ on:
     # 07:13 UTC: after the morning clock-ins the demo company records for today.
     - cron: '13 7 * * *'
   workflow_dispatch:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
   # To read whether CI passed on the commit before deploying it.
   checks: read
+  id-token: write
 
 concurrency:
   group: deploy-demo
@@ -28,7 +33,12 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main' && vars.DEMO_REFRESH != 'off'
+    if: >-
+      github.ref == 'refs/heads/main' && vars.DEMO_REFRESH != 'off' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: demo
@@ -37,38 +47,74 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      # Other pushes often cancel CI on main's newest commits, so take the newest of the last 20
-      # whose CI passed. The data is built from the same commit, so app and data always match.
-      # With none (or DEMO_AUTODEPLOY=off), build from main as it is and keep the deployed app.
+      # Select only a trusted passing main revision. No passing revision means no remote writes.
       - name: Find the newest main commit that passed CI
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
           AUTODEPLOY: ${{ vars.DEMO_AUTODEPLOY }}
+          EVENT: ${{ github.event_name }}
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
         run: |
-          sha="$GITHUB_SHA"; deploy=false
+          set -euo pipefail
+          sha=""
           if [ "$AUTODEPLOY" != off ]; then
-            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=$GITHUB_SHA&per_page=20" --jq '.[].sha'); do
+            for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=20" --jq '.[].sha'); do
               conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
                 --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
               echo "CI on ${candidate::12}: $conclusion"
-              if [ "$conclusion" = success ]; then sha="$candidate"; deploy=true; break; fi
+              if [ "$conclusion" = success ]; then sha="$candidate"; break; fi
             done
           fi
-          echo "Using ${sha::12}; deploy: $deploy"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          upgrade=true
+          if [ -n "$sha" ] && headers=$(curl --fail --silent --show-error --max-time 10 -D - -o /dev/null "${PUBLIC_URL%/}/api/v1/health"); then
+            if grep -qi "^x-flie-release: $sha" <<< "$headers"; then upgrade=false; fi
+          fi
+          echo "upgrade=$upgrade" >> "$GITHUB_OUTPUT"
+          reload=false
+          if [ -n "$sha" ]; then
+            if [ "$EVENT" != workflow_run ]; then
+              reload=true
+            elif headers=$(curl --fail --silent --show-error --max-time 10 -D - -o /dev/null "${PUBLIC_URL%/}/api/v1/health"); then
+              # First upgrade from a demo without a release marker: repair its seed once.
+              if ! grep -qi '^x-flie-release:' <<< "$headers"; then reload=true; fi
+            fi
+          fi
+          if [ -z "$sha" ] || { [ "$EVENT" = workflow_run ] && [ "$upgrade" = false ]; }; then
+            echo 'deploy=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          fi
+          echo "reload=$reload" >> "$GITHUB_OUTPUT"
+          if [ -z "$sha" ]; then echo "No eligible revision; Cloudflare is unchanged."; fi
+      - if: steps.pick.outputs.deploy == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.pick.outputs.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - if: steps.pick.outputs.deploy == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run build -w frontend
+      - if: steps.pick.outputs.deploy == 'true'
+        run: npm ci
+      - if: steps.pick.outputs.deploy == 'true'
+        run: npm run build -w frontend
+      - name: Check Cloudflare demo quota budget
+        id: budget
+        if: steps.pick.outputs.deploy == 'true'
+        run: node scripts/demo-quota.ts
+        env:
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+      - name: Record demo Worker CPU metrics
+        if: steps.pick.outputs.deploy == 'true'
+        run: node scripts/demo-cpu.ts
+        env:
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Build the realistic demo company
+        if: steps.pick.outputs.reload == 'true' && steps.budget.outputs.refresh == 'true'
         run: |
           node scripts/demo-data.ts --reset
           if [ -n "$KV_NAMESPACE_ID" ]; then
@@ -79,24 +125,49 @@ jobs:
         env:
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
       - name: Write the deployment configuration
+        if: steps.pick.outputs.deploy == 'true'
         run: node scripts/render-wrangler-config.ts demo
         env:
           D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
           KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
           DEMO_SIGN_IN: ${{ vars.DEMO_SIGN_IN }}
           OIDC_PROVIDERS: ${{ vars.OIDC_PROVIDERS }}
+          DEMO_CI_REPOSITORY: ${{ github.repository }}
+          DEMO_CI_REPOSITORY_ID: ${{ github.repository_id }}
+          DEMO_CI_ACCESS: ${{ vars.DEMO_CI_ACCESS }}
+          DEMO_RELEASE_SHA: ${{ steps.pick.outputs.sha }}
       # The build uses the latest schema; bring the demo's database up to it first.
       - name: Apply database migrations
+        if: steps.pick.outputs.deploy == 'true' && steps.pick.outputs.upgrade == 'true'
         run: npx wrangler d1 migrations apply DB --remote --env demo --config private-deployments/wrangler.jsonc
       - name: Deploy the latest main
-        if: steps.pick.outputs.deploy == 'true'
+        if: steps.pick.outputs.deploy == 'true' && steps.pick.outputs.upgrade == 'true'
         run: npx wrangler deploy --env demo --config private-deployments/wrangler.jsonc --message "main ${{ steps.pick.outputs.sha }}"
       - name: Verify health
         if: steps.pick.outputs.deploy == 'true'
         run: node scripts/verify-health.ts "${{ vars.PUBLIC_URL }}" --demo "${{ vars.DEMO_SIGN_IN || 'reviewer' }}"
+        env:
+          DEMO_RELEASE_SHA: ${{ steps.pick.outputs.sha }}
       # Images first, so no photo record ever points at a missing image.
       - name: Upload the demo photos to Workers KV
-        if: vars.KV_NAMESPACE_ID != ''
+        if: steps.pick.outputs.reload == 'true' && steps.budget.outputs.refresh == 'true' && vars.KV_NAMESPACE_ID != ''
         run: npx wrangler kv bulk put demo-photos.json --binding FILES_KV --remote --env demo --config private-deployments/wrangler.jsonc
       - name: Load the realistic demo company
+        if: steps.pick.outputs.reload == 'true' && steps.budget.outputs.refresh == 'true'
         run: npx wrangler d1 execute DB --remote --env demo --config private-deployments/wrangler.jsonc --file demo-company.sql
+      - name: Install Chromium for live demo tests
+        if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Test hosted demo as each persona
+        if: steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
+        run: npx playwright test -c playwright.live.config.ts
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+      - name: Publish hosted demo screenshots
+        if: always() && steps.pick.outputs.deploy == 'true' && vars.DEMO_SIGN_IN != 'one-click' && vars.DEMO_CI_ACCESS != 'off' && steps.budget.outputs.smoke == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hosted-demo-screenshots
+          path: test-results/hosted-demo/
+          retention-days: 7
+          if-no-files-found: ignore

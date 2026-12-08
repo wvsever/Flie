@@ -103,7 +103,12 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await form.getByLabel('Qualification').selectOption('first-aid');
   await form.getByLabel('Obtained on').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
-  await expect(block.locator('flie-safety-qualifications')).toContainText('First aid');
+  // The select already contains a First aid option before the save completes.
+  // Wait for the persisted record in the list, which is populated by the dossier reload.
+  const records = block.locator('flie-safety-qualifications');
+  await expect(records.locator('ul.rows > li').filter({ hasText: 'First aid' })).toHaveCount(1);
+  // A reload can recreate the disclosure; reopen it if the saved record closed it.
+  if (!(await form.isVisible())) await block.getByText('Add a safety qualification').click();
 
   // An exemption from basic safety training, with a ground from the decree that needs proof.
   await form.getByLabel('Qualification').selectOption('basic-safety');
@@ -115,8 +120,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   );
   await form.getByLabel('Exempt from').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
-  const records = block.locator('flie-safety-qualifications');
-  await expect(records).toContainText(
+  await expect(records.locator('ul.rows')).toContainText(
     'exempt: At least five years’ experience of work on temporary or mobile construction sites in the last ten (art. 50bis § 2), needs proof',
   );
   // Not marked as a PC 124 blue-collar worker: the sector's refresher is not known to apply.

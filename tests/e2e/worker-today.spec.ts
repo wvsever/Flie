@@ -1,3 +1,4 @@
+import type { Response } from '@playwright/test';
 import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, setWorkerScreens, signInAs } from './support';
 
@@ -32,10 +33,19 @@ test('with the defaults, Today has no extra card and check-in and out stay one t
   // On a phone the button is on the first screen, without scrolling.
   const viewport = page.viewportSize();
   if (viewport !== null) expect(top).toBeLessThan(viewport.height);
-  await page.getByRole('button', { name: 'Start work' }).click();
+  // The UI is optimistic; the next serial test must see the persisted stopped session.
+  const timeEvent = (response: Response): boolean =>
+    new URL(response.url()).pathname === '/api/v1/me/time-events' &&
+    response.request().method() === 'POST';
+  const [started] = await Promise.all([
+    page.waitForResponse(timeEvent),
+    page.getByRole('button', { name: 'Start work' }).click(),
+  ]);
+  expect(started.ok(), `HTTP ${started.status()}`).toBe(true);
   const stop = page.getByRole('button', { name: 'Stop work' });
   await expect(stop).toBeVisible();
-  await stop.click();
+  const [stopped] = await Promise.all([page.waitForResponse(timeEvent), stop.click()]);
+  expect(stopped.ok(), `HTTP ${stopped.status()}`).toBe(true);
   await expect(page.getByRole('button', { name: 'Start work' })).toBeVisible();
   expect(await startTop(page)).toBe(top);
 });

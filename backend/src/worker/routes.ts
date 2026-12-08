@@ -17,6 +17,7 @@ export type RouteId =
   | 'dev.members'
   | 'dev.signIn'
   | 'dev.reviewer'
+  | 'demo.ciSignIn'
   | 'demo.personas'
   | 'demo.persona'
   | 'members.list'
@@ -319,6 +320,7 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'customer.project.photo' },
   },
   { path: '/customer/visits/:id/flags', methods: { POST: 'customer.visit.flag' } },
+  { path: '/demo/ci-sign-in', methods: { POST: 'demo.ciSignIn' } },
   { path: '/demo/personas', methods: { GET: 'demo.personas' } },
   { path: '/demo/persona', methods: { POST: 'demo.persona' } },
   { path: '/members', methods: { GET: 'members.list' } },

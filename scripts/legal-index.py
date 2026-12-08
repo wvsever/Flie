@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""Deterministic offline legal navigation. Mechanical labels are not legal conclusions."""
+import argparse
+import collections
+import dataclasses
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+from html.parser import HTMLParser
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/legal-knowledge/generated"
+ID = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
+ARTICLE = re.compile(r"^art(?:icle|ikel)?\.?\s+(premier|eerste|[0-9]+(?:[./:-][0-9]+)*[a-z]*|[A-Z]+(?:\.[A-Z0-9]+)+(?:-[0-9]+)?)(?=$|[\s.,:;§(\u2013-])", re.I)
+PARA = re.compile(r"^(§{1,2}\s*[0-9]+(?:er|bis|ter|quater)?|Absatz\s+[0-9]+)(?=$|[\s.,:;])", re.I)
+REG = re.compile(r"^## (REG-[a-f0-9-]{36})\s*$", re.M)
+
+
+@dataclasses.dataclass
+class Block:
+    text: str
+    where: str
+    page: int = 0
+    line: int = 0
+    article: str = ""
+    version: str = ""
+    start: str = ""
+    end: str = ""
+    heading: bool = False
+
+
+def clean(text):
+    return " ".join(text.split())
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class HtmlBlocks(HTMLParser):
+    boundary = {"p", "div", "section", "article", "li", "tr", "br", "hr", "dt", "dd",
+                "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "pre"}
+    ignored = {"script", "style", "head", "noscript", "svg", "iframe", "template"}
+    headings = {"h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.blocks, self.parts, self.skip = [], [], []
+        self.line, self.heading = 1, False
+
+    def flush(self):
+        value = clean("".join(self.parts))
+        if value:
+            self.blocks.append(Block(value, f"HTML line {self.line}, block {len(self.blocks)+1}",
+                                     line=self.line, heading=self.heading))
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.skip:
+            if tag in self.ignored:
+                self.skip.append(tag)
+            return
+        if tag in self.ignored:
+            self.flush()
+            self.skip.append(tag)
+            return
+        if tag in self.boundary:
+            self.flush()
+        if tag in self.headings:
+            self.heading = True
+        if tag in {"td", "th"}:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip[-1]:
+                self.skip.pop()
+            return
+        if tag in self.boundary:
+            self.flush()
+        if tag in self.headings:
+            self.heading = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            if not self.parts:
+                self.line = self.getpos()[0]
+            self.parts.append(data)
+
+
+def html_blocks(value):
+    parser = HtmlBlocks()
+    parser.feed(value)
+    parser.close()
+    parser.flush()
+    return parser.blocks
+
+
+def extract(path, raw):
+    notes = []
+    ext = path.suffix.lower()
+    if ext == ".html":
+        blocks = html_blocks(raw.decode("utf-8-sig", errors="replace"))
+    elif ext == ".txt":
+        blocks = [Block(clean(t), f"text line {i}", line=i)
+                  for i, t in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1)
+                  if clean(t)]
+    elif ext == ".pdf":
+        result = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
+                                capture_output=True, timeout=180, check=True)
+        pages = result.stdout.decode("utf-8", errors="replace").split("\f")
+        if pages and not pages[-1].strip():
+            pages.pop()
+        blocks, low = [], []
+        for page, value in enumerate(pages, 1):
+            if sum(c.isalnum() for c in value) < 20:
+                low.append(page)
+            for line, text in enumerate(value.splitlines(), 1):
+                if clean(text):
+                    blocks.append(Block(clean(text), f"PDF page {page}, extracted line {line}",
+                                        page=page, line=line))
+        if low:
+            notes.append("Low/no text on physical PDF pages: " + ", ".join(map(str, low))
+                         + ". Inspect visually (possibly scans, diagrams or blank pages).")
+        notes.append("PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.")
+    elif ext == ".json":
+        versions = json.loads(raw)["Inhoud"]["ArtikelVersies"]
+        blocks = []
+        for index, wrapped in enumerate(versions):
+            version = wrapped["ArtikelVersie"]
+            article = str(version.get("ArtikelNummer") or "").rstrip(".")
+            label = ("Art. " + article) if article else "Unnumbered Codex item"
+            version_id = str(version.get("Id") or "")
+            text = version.get("Tekst")
+            if not isinstance(text, str) or not text.strip():
+                notes.append(f"Codex version {version_id or index}: no article text.")
+                continue
+            for number, block in enumerate(html_blocks(text), 1):
+                blocks.append(Block(block.text,
+                    f"JSON /Inhoud/ArtikelVersies/{index}/ArtikelVersie/Tekst block {number}",
+                    article=label, version=version_id,
+                    start=str(version.get("StartDatum") or ""),
+                    end=str(version.get("EindDatum") or ""), heading=block.heading))
+        notes.append("Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.")
+    elif ext == ".docx":
+        with zipfile.ZipFile(path) as archive:
+            document = ET.fromstring(archive.read("word/document.xml"))
+        ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        blocks = []
+        for i, p in enumerate(document.iter(ns + "p"), 1):
+            value = clean("".join(t.text or "" for t in p.iter(ns + "t")))
+            if value:
+                blocks.append(Block(value, f"DOCX document.xml paragraph {i}"))
+        notes.append("DOCX physical paragraph order; headers, footers, images and layout not indexed.")
+    else:
+        raise ValueError(f"unsupported archive type {ext}")
+    return blocks, notes
+
+
+def passages(source, blocks):
+    article = paragraph = version = ""
+    start, kind, rows = 0, "text-range", []
+
+    def emit(end):
+        if end <= start:
+            return
+        first, last = blocks[start], blocks[end - 1]
+        locator = first.where if start + 1 == end else first.where + " — " + last.where
+        key = "|".join([source["id"], source["sha256"], str(start), str(end),
+                        article, paragraph, version, kind])
+        rows.append({"id": "p-" + sha(key.encode())[:24], "source": source["id"],
+                     "sourceSha256": source["sha256"], "authority": source["authority"],
+                     "status": source["status"], "article": article, "paragraph": paragraph,
+                     "kind": kind, "heading": first.text[:160] if first.heading else "",
+                     "versionId": version, "versionStart": first.start,
+                     "versionEnd": first.end, "firstBlock": start + 1, "lastBlock": end,
+                     "locator": locator, "page": first.page, "line": first.line})
+
+    for i, block in enumerate(blocks):
+        detected = ARTICLE.match(block.text) if not block.article else None
+        new_article = block.article or ("Art. " + detected.group(1).rstrip(".") if detected else "")
+        body = block.text[detected.end():].lstrip(" .:-\u2013") if detected else block.text
+        par = PARA.match(body)
+        new_para = clean(par.group(1)) if par else ""
+        new_version = bool(block.article and (new_article != article or block.version != version))
+        if new_version or detected or new_para or block.heading or i - start >= 20:
+            emit(i)
+            start, kind = i, "text-range"
+        if new_version:
+            article, paragraph, version = new_article, "", block.version
+            kind = "codex-article-version"
+        elif detected:
+            article, paragraph, version = new_article, "", ""
+            kind = "article-candidate"
+        if new_para:
+            paragraph, kind = new_para, "paragraph-candidate"
+        elif block.heading and not new_article:
+            kind = "heading"
+    emit(len(blocks))
+    return rows
+
+
+def md(value):
+    value = clean(str(value))
+    for char, replacement in [("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"),
+                              ("|", "&#124;"), ("[", "&#91;"), ("]", "&#93;"),
+                              ("*", "&#42;"), ("_", "&#95;"), (chr(96), "&#96;")]:
+        value = value.replace(char, replacement)
+    return value
+
+
+def jsonline(row):
+    return json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def manifest(root=ROOT):
+    data = json.loads(subprocess.check_output(["node", "scripts/legal-sources.ts", "manifest"], cwd=root))
+    ids = set()
+    for source in data:
+        id_ = source["id"]
+        if not ID.fullmatch(id_) or id_ in ids:
+            raise ValueError("invalid or duplicate source ID: " + id_)
+        ids.add(id_)
+        if source.get("file"):
+            file = pathlib.Path(source["file"])
+            if file.name != source["file"] or file.stem != id_:
+                raise ValueError("invalid archive filename: " + id_)
+    return sorted(data, key=lambda x: x["id"])
+
+
+def load_source(root, source):
+    file = source.get("file")
+    if not file:
+        if source.get("sha256"):
+            raise ValueError("registered copy missing: " + source["id"])
+        return [], ["No archived copy; consult the registry and recheck date."], "NO_COPY"
+    path = root / "legal-sources" / file
+    raw = path.read_bytes()
+    if sha(raw) != source.get("sha256"):
+        raise ValueError("source hash differs: " + source["id"])
+    try:
+        blocks, notes = extract(path, raw)
+    except (ValueError, KeyError, TypeError, ET.ParseError, zipfile.BadZipFile,
+            subprocess.SubprocessError, UnicodeError) as error:
+        return [], ["Extraction failed (" + type(error).__name__ + "); open original and review manually."], "MANUAL_REVIEW"
+    status = "EXTRACTED_WITH_GAPS" if any("Low/no text" in n or "no article text" in n for n in notes) else "EXTRACTED"
+    return blocks, notes, status if blocks else "MANUAL_REVIEW"
+
+
+def source_md(source, rows, notes, state, topics):
+    id_, file = source["id"], source.get("file")
+    out = ["# " + md(source["title"]), "", "[Back to generated index](../README.md)", "",
+           f"- Source ID: {id_}", f"- Authority: {source['authority']}",
+           f"- Registry status: {source['status']}", f"- Extraction: {state}",
+           "- SHA-256: " + source.get("sha256", "not archived"),
+           "- Recorded effective from: " + source.get("effectiveFrom", "unknown"),
+           "- Recorded effective to: " + source.get("effectiveTo", "unknown"),
+           "- Recheck after: " + source.get("recheckAfter", "not recorded"), ""]
+    if file:
+        out.append(f"[Original archived file](../../../../legal-sources/{file})")
+    if topics:
+        out.extend(["", "Explicit source-ID mentions in regulatory register: " +
+                    ", ".join(f"[{t}](../topics/{t.lower()}.md)" for t in topics)])
+    out.extend(["", "Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.", ""])
+    if notes:
+        out.extend("- " + md(note) for note in notes)
+        out.append("")
+    if rows:
+        out.extend(["| Passage | Article context | Paragraph context | Heading / kind | Original locator |",
+                    "|---|---|---|---|---|"])
+        for row in rows:
+            anchor, locator = row["id"], md(row["locator"])
+            if row["page"]:
+                locator = f"[{locator}](../../../../legal-sources/{file}#page={row['page']})"
+            elif row["line"] and file:
+                locator = f"[{locator}](../../../../legal-sources/{file}#L{row['line']})"
+            version = ("; version " + md(row["versionId"]) + " (" + md(row["versionStart"] or "?") +
+                       " to " + md(row["versionEnd"] or "?") + ")") if row["versionId"] else ""
+            out.append(f'| <a id="{anchor}"></a>{anchor} | {md(row["article"])}{version} | '
+                       f'{md(row["paragraph"])} | {md(row["heading"]) or row["kind"]} | {locator} |')
+    else:
+        out.append("No machine-readable passages. Inspect the archived source or obtain the missing copy.")
+    return "\n".join(out) + "\n"
+
+
+def topics_for(root, sources):
+    content = (root / "docs/regulations-details.md").read_text()
+    matches = list(REG.finditer(content))
+    ids = [s["id"] for s in sources]
+    pattern = re.compile(r"(?<![a-z0-9-])(?:" +
+                         "|".join(re.escape(x) for x in sorted(ids, key=len, reverse=True))
+                         + r")(?![a-z0-9-])")
+    topics, links = {}, collections.defaultdict(list)
+    for index, match in enumerate(matches):
+        section = content[match.end():matches[index + 1].start() if index + 1 < len(matches) else len(content)]
+        title = re.search(r"^\*\*(.+?)\*\*", section, re.M)
+        related = sorted(set(pattern.findall(section)))
+        topics[match.group(1)] = (title.group(1) if title else match.group(1), related)
+        for id_ in related:
+            links[id_].append(match.group(1))
+    return topics, links
+
+
+def build(root=ROOT):
+    sources = manifest(root)
+    topics, links = topics_for(root, sources)
+    files, index, all_rows = {}, [], []
+    counts = collections.Counter()
+    by_id = {s["id"]: s for s in sources}
+    for source in sources:
+        id_ = source["id"]
+        blocks, notes, state = load_source(root, source)
+        rows = passages(source, blocks) if blocks else []
+        counts[state] += 1
+        all_rows.extend(rows)
+        files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
+        index.append({"id": id_, "title": source["title"], "authority": source["authority"],
+                      "status": source["status"], "extraction": state, "passages": len(rows),
+                      "sha256": source.get("sha256"), "file": source.get("file"), "topics": links[id_]})
+    lines = ["# Generated legal source navigation", "", "[How to use this index](../README.md)", "",
+             "Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.", "",
+             f"Sources: {len(sources)}. Passage ranges: {len(all_rows)}.", "", "## Extraction status", ""]
+    lines += [f"- {state}: {count}" for state, count in sorted(counts.items())]
+    lines += ["", "## Regulatory topics", ""]
+    for reg, (title, related) in topics.items():
+        lines.append(f"- [{md(title)}](topics/{reg.lower()}.md) ({len(related)} explicitly linked sources)")
+        topic = [f"# {md(title)}", "", "[Back to generated index](../README.md)", "",
+                 f"[Regulatory register](../../../regulations-details.md#{reg.lower()})", "",
+                 "Only explicit source-ID mentions are linked. Absence of a link does not mean a source is irrelevant. No inferred amendments or dependencies.", ""]
+        topic += [f"- [{md(by_id[id_]['title'])}](../sources/{id_}.md)" for id_ in related]
+        if not related:
+            topic.append("No exact source ID detected in this register entry; use the full source list.")
+        files[f"topics/{reg.lower()}.md"] = "\n".join(topic) + "\n"
+    for authority in sorted({s["authority"] for s in sources}):
+        lines += ["", "## " + authority, "", "| Source | Status | Extraction | Passages |", "|---|---|---|---:|"]
+        for row in index:
+            if row["authority"] == authority:
+                lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
+    files["README.md"] = "\n".join(lines) + "\n"
+    files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
+    files["search-index.jsonl"] = "".join(jsonline(row) + "\n" for row in all_rows)
+    files["coverage.json"] = json.dumps({"sources": len(sources), "passages": len(all_rows),
+                                         "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
+    print(f"Indexed {len(sources)} sources, {len(all_rows)} ranges: {dict(counts)}", file=sys.stderr)
+    return files
+
+
+def sync(files, output, check):
+    expected = set(files)
+    actual = {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}
+    changed = [name for name, value in files.items() if not (output / name).is_file()
+               or (output / name).read_bytes() != value.encode("utf-8")]
+    stale = actual - expected
+    if check:
+        if changed or stale:
+            print(f"Legal index stale: {len(changed)} changed, {len(stale)} obsolete files", file=sys.stderr)
+            print("\n".join(sorted(set(changed) | stale)[:25]), file=sys.stderr)
+            return 1
+    else:
+        for name in stale:
+            (output / name).unlink()
+        for name in changed:
+            path = output / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(files[name].encode("utf-8"))
+    return 0
+
+
+def search(root, query, source_id, limit):
+    terms = [t.casefold() for t in query.split() if t]
+    if not terms:
+        raise ValueError("search requires nonempty terms")
+    count = 0
+    for source in manifest(root):
+        if source_id and source["id"] != source_id:
+            continue
+        blocks, _, _ = load_source(root, source)
+        for row in passages(source, blocks):
+            segment = blocks[row["firstBlock"] - 1:row["lastBlock"]]
+            text = " ".join(block.text for block in segment)
+            if all(term in (row["article"] + " " + row["paragraph"] + " " + text).casefold() for term in terms):
+                positions = [text.casefold().find(term) for term in terms]
+                first_hit = min((p for p in positions if p >= 0), default=0)
+                offset = max(0, first_hit - 100)
+                print(jsonline({**row,
+                    "indexPath": f"docs/legal-knowledge/generated/sources/{source['id']}.md#{row['id']}",
+                    "excerpt": text[offset:offset + 800]}))
+                count += 1
+                if count >= limit:
+                    return
+    if not count:
+        print("No matching extracted ranges; inspect original or broaden query.", file=sys.stderr)
+
+
+def show_passage(root, source_id, passage_id):
+    for source in manifest(root):
+        if source["id"] != source_id:
+            continue
+        blocks, _, _ = load_source(root, source)
+        for row in passages(source, blocks):
+            if row["id"] == passage_id:
+                print(jsonline(row))
+                for block in blocks[row["firstBlock"] - 1:row["lastBlock"]]:
+                    print(f"{block.where}: {block.text}")
+                return 0
+        raise ValueError("passage not found for this source version; regenerate the index")
+    raise ValueError("unknown source ID")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--build", action="store_true")
+    modes.add_argument("--check", action="store_true")
+    modes.add_argument("--search")
+    modes.add_argument("--passage")
+    parser.add_argument("--source")
+    parser.add_argument("--limit", type=int, default=30)
+    args = parser.parse_args()
+    if args.passage is not None:
+        if not args.source:
+            parser.error("--passage requires --source")
+        return show_passage(ROOT, args.source, args.passage)
+    if args.search is not None:
+        if args.limit < 1:
+            parser.error("--limit must be positive")
+        search(ROOT, args.search, args.source, args.limit)
+        return 0
+    if not subprocess.run(["pdftotext", "-v"], capture_output=True).returncode == 0:
+        raise RuntimeError("pdftotext is required")
+    return sync(build(ROOT), OUT, args.check)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

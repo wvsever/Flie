@@ -1,0 +1,41 @@
+# ADR 0054 — Offline legal knowledge navigation
+
+Status: accepted by the agent on 2026-12-07; requested by the owner. This is repository research infrastructure, not an application or compliance-rule change.
+
+## Context and decision
+
+The source register contains 484 records, including 482 archived copies. Its long analysis page is expensive for agents to navigate, and article-level references are dispersed through regulatory notes. Keep the existing source register, original archived bytes, SHA-256 hashes, reviewed analysis and regulatory IDs as the authorities for their respective roles. Add a derived, offline index with one page per source, topic pages linking literal source-ID mentions, a machine-readable locator index and an extraction coverage report. Use the existing source manifest and Python's standard library with Poppler for PDF extraction. Keep the mechanically generated navigation documents in version control specifically so future agents can open them on GitHub without rerunning extraction; they are research indexes, not compiled application outputs. Avoid storing a second full corpus or creating a paid search service.
+
+A passage ID binds the source ID, exact archived hash and extraction range. Publisher article-version IDs and recorded dates are preserved for Codex JSON. HTML/PDF/DOCX/plain-text structure is best-effort; do not infer missing paragraph numbers, effective dates, amendments or legal applicability. Low-text PDFs, failed extraction and missing copies remain visible, rather than silently dropping sources. The topic mapping is explicit-reference-only, not a complete semantic classification.
+
+## Acceptance and consequences
+
+Every registered source receives a navigation page. Verify archive hashes before extracting; keep deterministic outputs, test representative source formats and ensure obsolete or stale output is rejected. GitHub CI checks regeneration without repository write access. Regenerate on archive or relevant regulatory-register changes. Source and legal rule validation remain independent. Future agents must read the source passage before relying on its wording, and record legal interpretations in the existing regulatory register. The [agent workflow](../legal-knowledge/README.md) is the owning operational documentation.
+
+Alternatives rejected for this slice: manually indexing hundreds of files (high ongoing maintenance), vector-only retrieval (poor exact legal citations and external cost), automatically inferred legal relationships (unverified semantic conclusions). Visual review/OCR and verified amendment mapping are separate future research tasks.
+
+## Amendment: structured document export — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Extend navigation rather than introduce a second parser or identifier scheme. Publish a versioned JSON contract and an offline exporter for all registered sources; include actual extracted passage text and physical block locators, retain native publisher JSON structure, and add best-effort HTML/DOCX physical tables. Compare exported passage metadata to the committed index, verify original hashes, and preserve explicit missing/gap/review states. Full text remains generated under ignored build output or short-lived read-only CI artifacts, not in Git history. This qualifies the earlier decision against a second full corpus: no permanent second copy is added. Shard by source ID and reuse locally cached output only when source, index, tool and output checksums match. Normal CI adds only synthetic export tests; bulk export is a separate legal-path-triggered or manually dispatched workflow.
+
+The output is not lossless or legally reviewed: PDF geometry, scans, diagrams, linked annexes, encoding and legal applicability still require verification. No cloud deployment, AI interpretation or executable legal rule is authorized by this amendment. See the [operational documentation](../legal-knowledge/README.md#structured-document-export).
+
+## Amendment: offline legal knowledge research candidates — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Reuse the six structured export shards to produce deterministic multilingual lexical candidates with exact text spans and source/version evidence. A final coverage job checks all candidate shards against the existing source and passage indexes. Keep outputs generated and unreviewed; never infer verified relationships, eligibility, numeric rules or legal applicability from a signal. No AI API, Cloudflare resources or application changes are required. The semantic review layer remains separate. See [candidate extraction](../legal-knowledge/README.md#legal-knowledge-research-candidates).
+
+## Amendment: authored legal research propositions and review queue — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Group unreviewed signals into bounded source-based work packages, preserving every candidate ID and original passage reference. Keep separately authored propositions in version control with stable UUIDs, independently cited actor/action/condition/exception/timing/quantity claims, and explicit limitations. Require exact quote and source-version verification in CI. A manual research review binds the proposition hash to a regulatory register entry and recorded checks; automated extraction never approves a claim. This is repository research infrastructure only, not a change to the application's compliance engine. The reviewed register and ADR 0025 remain the gate for executable rules. See [the review workflow](../legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions).
+
+## Amendment: research assignment navigation — 7 December 2026
+
+Status: accepted by the agent on 2026-12-07; requested by the owner.
+
+Publish compact priority-separated Markdown batches (at most ten review packages each) with stable package IDs, exact passage IDs, source hashes and direct source navigation. Retain the full machine-readable review queue as the authoritative generated dataset. Commit a deliberately refreshed navigation snapshot for agents to browse on GitHub, and render fresh Markdown in the read-only legal workflow. Do not commit full generated candidate text or mix mutable assignments and progress with generated pages. See the [research assignment index](../legal-knowledge/research/README.md).

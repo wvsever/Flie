@@ -4218,6 +4218,1069 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: 'eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac',
   },
+  {
+    id: 'road-traffic-act-1968',
+    title: 'Road Traffic Act of 16 March 1968, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1968/03/16/1968031601/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525',
+  },
+  {
+    id: 'programme-act-1989-12-22',
+    title: 'Programme Act of 22 December 1989, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1989/12/22/1989021231/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072',
+  },
+  {
+    id: 'gas-safety-act-1970',
+    title:
+      'Act of 24 December 1970 on safety measures for gas distribution installations, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1970/12/24/1970122402/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4156f713e24c8f224d1bf569aec8d1cc99ec9c00428c4784d782d4c3b1e15a4e',
+  },
+  {
+    id: 'vat-royal-decree-1-1992',
+    title: 'VAT royal decree no. 1 of 29 December 1992, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1992/12/29/1992003823/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474',
+  },
+  {
+    id: 'pc124-notice-repeal-royal-decree-2012-09-20',
+    title:
+      'Royal decree of 20 September 2012 implementing title 4, chapter 2 of the Programme Act of 22 June 2012 (art. 6 repeals the royal decree of 13 March 2011)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2012/09/20/2012204986/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '180494aff88b6139c3af2f5071563fa759bc7f9e11221a9c2ecfd0d77ef8ec2c',
+  },
+  {
+    id: 'walloon-road-supervision-signalling-decree-2007-12-19-fr',
+    title:
+      'Walloon decree of 19 December 2007 on Walloon approval supervision of supplementary road traffic regulations, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decret/2007/12/19/2008200085/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89',
+  },
+  {
+    id: 'walloon-road-safety-fines-decree-2019-04-04-fr',
+    title:
+      'Walloon decree of 4 April 2019 on administrative fines for road safety, French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decret/2019/04/04/2019203621/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9b1c39ae5d3880f9aabb16793d7b21a966e87815440906362de832ba7c10fae6',
+  },
+  {
+    id: 'walloon-public-road-code-decree-2025-fr',
+    title: 'Walloon government decree of 17 July 2025 (public road code), French consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2025/07/17/2025006266/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-06-01',
+    ext: 'html',
+    sha256: '36401f62953863d532cf8b424caf5b36a814905576e178da1354322f0f4f089e',
+  },
+  {
+    id: 'eu-regulation-595-2009-consolidated-2020-09-01',
+    title: 'Regulation (EC) No 595/2009, consolidated version of 1 September 2020',
+    url: 'http://publications.europa.eu/resource/celex/02009R0595-20200901',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '25c6fa847c29fb4949c35024c4b6b8fbead03a1f6aabdb8758c6662726eff01b',
+  },
+  {
+    id: 'eu-regulation-2025-1706',
+    title: 'Commission Implementing Regulation (EU) 2025/1706',
+    url: 'http://publications.europa.eu/resource/celex/32025R1706',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f',
+  },
+  {
+    id: 'pc124-stamps-cao-binding-2019-06-23',
+    title:
+      'Royal decree of 23 June 2019 making binding the PC 124 agreement of 14 February 2019 amending the loyalty and bad-weather stamps agreement of 12 September 2013',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-07-11&numac=2019202458',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f17e54affe5c23848f02f409e00a7428a2701e5eaa37e5dfee60864e0d29fd06',
+  },
+  {
+    id: 'pc124-stamps-cao-binding-2014-04-28',
+    title:
+      'Royal decree of 28 April 2014 making binding the PC 124 agreement of 12 September 2013 on loyalty and bad-weather stamps',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2014-08-19&numac=2014201989',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '29e31abb8c91a1ea1e3ffbeea666b9f53e820e74796716d5cf6e058d270856c8',
+  },
+  {
+    id: 'pc124-frost-allowance-cao-binding-2026-10-22',
+    title:
+      'Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on a special supplementary frost allowance paid by Constructiv',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-11-12&numac=2026202561',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114',
+  },
+  {
+    id: 'pc124-supplementary-unemployment-cao-binding-2026-10-22',
+    title:
+      'Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on supplementary unemployment allowances and the legal allowance',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-11-12&numac=2026202557',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd20a33ec7df8c64ff7e1e91b90cbc96fff6ece6f9aed82f9335ded53ac4abb22',
+  },
+  {
+    id: 'pc124-travel-cao-binding-2024-09-01',
+    title:
+      'Royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023 amending the travel agreement of 30 September 2019',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-01-07&numac=2024007948',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31',
+  },
+  {
+    id: 'pc124-cao-2005-12-22-working-time',
+    title:
+      'PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2006-000538.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae',
+  },
+  {
+    id: 'pc124-cao-2008-11-27-availability-time',
+    title:
+      'PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2008-007186.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f02f7de439df7abe4d4a80261bc729e48d3e7a84e35e494a1fe17002ba3c1694',
+  },
+  {
+    id: 'pc124-cao-2014-09-11-student-saturday-work',
+    title: 'PC 124 agreement of 11 September 2014 on Saturday work by students (123592/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-010304.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '87f6bde821c6c67fed01e6b33cf749dfe3b7256b0b18b931f096149f101444d7',
+  },
+  {
+    id: 'pc124-cao-2001-07-05-fbz-contribution',
+    title:
+      'PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2001-002438.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ff59fd966bcad232bfd3cfe1e35d18f6644f0efd55a0c2d564f2856629cbc344',
+  },
+  {
+    id: 'nar-cao-68-binding-royal-decree-1998',
+    title:
+      'Royal decree of 20 September 1998 making binding National Labour Council agreement no. 68 on camera surveillance at work',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=1998-10-02&numac=1998012677',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a38f39bbf165f833857b511533faefacc29724aa6f4861a6de87c732ecf77d11',
+  },
+  {
+    id: 'nar-cao-81-binding-royal-decree-2002',
+    title:
+      'Royal decree of 12 June 2002 making binding National Labour Council agreement no. 81 on monitoring electronic online communication data',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2002-06-29&numac=2002012699',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a6fb44bc5305c314e8e9ca55c72ef6e7f7003727eea774798f4c35ce7b23e5dc',
+  },
+  {
+    id: 'gazette-2025-04-29-codt-r-iv-1-1',
+    title:
+      'Official Gazette of 29 April 2025, with the Walloon government decree of 10 April 2025 replacing CoDT art. R.IV.1-1 (from p. 45482)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/04/29_1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66',
+  },
+  {
+    id: 'walloon-premiums-ministerial-decree-2019-05-27',
+    title:
+      'Walloon ministerial decree of 27 May 2019 implementing the Walloon government decree of 4 April 2019 on audit, energy-saving and renovation premiums, consolidated',
+    url: 'https://wallex.wallonie.be/eli/arrete/2019/05/27/2019203883',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a',
+  },
+  {
+    id: 'walloon-premiums-government-decree-2022-05-12',
+    title:
+      'Walloon government decree of 12 May 2022 on aid for energy-saving and renovation investments, consolidated',
+    url: 'https://wallex.wallonie.be/eli/arrete/2022/05/12/2022033185',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    ext: 'html',
+    sha256: 'c9d4e4dd88e0cfa9181a36a8c1dd60b16ceaebb001854a256d896f3e6aed02e7',
+  },
+  {
+    id: 'flemish-exceptional-transport-road-protection-decree-2013',
+    title:
+      'Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/20/2014200384/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b',
+  },
+  {
+    id: 'flemish-energy-premiums-ministerial-decree-2022-05-20',
+    title:
+      'Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-06-08&numac=2022032229',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521',
+  },
+  {
+    id: 'mobility-allowance-ceiling-royal-decree-2020-03-26',
+    title:
+      'Royal decree of 26 March 2020 raising the mobility-allowance ceiling in art. 19 of the royal decree of 28 November 1969',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/03/26/2020201745/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3c43f3dc6ab5558d6f944d1838638552a1643b1863e69dfa3bd4f267298ef2b3',
+  },
+  {
+    id: 'bad-weather-wages-amendment-royal-decree-1999-05-03',
+    title:
+      'Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012343/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '77911f1a4e87226fa94540960ca9c94f70b4ac833d1e408a1c176b89efa7ffeb',
+  },
+  {
+    id: 'joint-liability-construction-royal-decree-2013-08-17',
+    title:
+      'Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/08/17/2013204386/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6a0d5c79561d378bae1c87a358a01871a1746ba6ed3620f72b5062af4035228a',
+  },
+  {
+    id: 'normal-wage-economic-unemployment-royal-decree-1999-05-03',
+    title:
+      'Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1999/05/03/1999012341/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538',
+  },
+  {
+    id: 'rsz-checkinatwork-who-registers',
+    title: 'RSZ, Checkinatwork: who registers presence (not law)',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/checkinatwork/general/who.htm',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8',
+  },
+  {
+    id: 'peppol-bis-billing-3',
+    title: 'Peppol BIS Billing 3.0 specification, version 3.0.22 (not law)',
+    url: 'https://docs.peppol.eu/poacc/billing/3.0/bis/',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd',
+  },
+  {
+    id: 'fps-employment-basic-safety-training-faq',
+    title:
+      'FOD WASO questions and answers on the royal decree on basic safety training, version of 2 June 2026 (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Thema%20files/FAQ_BVO_NL.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'RELATED_DOCUMENT_FOUND',
+    ext: 'pdf',
+    sha256: 'de55766292f6404d4868eb2ac07cda171491d8ecda317e40852d0204d8feed6d',
+  },
+  {
+    id: 'inasti-withholding-fr',
+    title: 'INASTI, withholding in the social status of the self-employed, French page (not law)',
+    url: 'https://www.rsvz-inasti.fgov.be/fr/obligation-de-retenue-dans-le-statut-social-des-travailleurs-independants',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317',
+  },
+  {
+    id: 'rsvz-withholding-press-release-2026-09-28',
+    title: 'RSVZ press release of 28 September 2026 on the withholding on invoices (not law)',
+    url: 'https://news.belgium.be/nl/node/45295/pdf',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f',
+  },
+  {
+    id: 'bouwunie-building-holiday-2027',
+    title: 'Bouwunie, building holiday 2027 by region (not law)',
+    url: 'https://www.bouwunie.be/sites/default/files/2026-10/Bouwvakantie%202027.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '98b173335444a7886661563c693a71fd4b32a9e8a00f9faa6bfb798b660b39ad',
+  },
+  {
+    id: 'bouwunie-rest-days-2027-2028',
+    title: 'Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)',
+    url: 'https://www.bouwunie.be/sites/default/files/2026-07/rustdagen_en_vervanging_feestdagen_2027_en_2028_2.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '3ff656b356ffd5e5d9ad6742f88ddb98601131b0004b95826d71fda3a8b9753c',
+  },
+  {
+    id: 'walloon-renopack-reduction-decree-2026-09-24',
+    title:
+      'Walloon government decree of 24 September 2026 on the reduction of the amount to repay for Renopack beneficiaries',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007096',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e56374d2619d721482f190e090bdfe1c3fe8af07221a5a689ad17fbe28c50f0e',
+  },
+  {
+    id: 'walloon-swcs-general-credit-rules-2026-10-08',
+    title:
+      'Walloon government decree of 8 October 2026 approving the general credit rules of the SWCS and the social credit offices',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2026-11-04&numac=2026007793',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b5ed38ee2ca3e0975450ca1f7a200a3b1ab1bc5c3c59ae5527683ca184507482',
+  },
+  {
+    id: 'walloon-swcs-specific-credit-rules-2026-10-08',
+    title:
+      'Walloon ministerial decree of 8 October 2026 approving the specific credit rules of the SWCS and the social credit offices',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2026-11-04&numac=2026008018',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6bffdaf14c56fbac398d430d5bbe92016d5a6fc87bec7dc213012e0af5c8feba',
+  },
+  {
+    id: 'walloon-flw-general-credit-rules-2026-10-08',
+    title:
+      'Walloon government decree of 8 October 2026 approving the general rules for fund B2 credits of the Fonds du Logement des familles nombreuses de Wallonie',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2026-11-04&numac=2026008017',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6d662625c5f9946002208294af118ef580f8f01d3779536ad5770fb52b99990b',
+  },
+  {
+    id: 'walloon-flw-specific-credit-rules-2026-10-08',
+    title:
+      'Walloon ministerial decree of 8 October 2026 approving the specific rules for fund B2 credits of the Fonds du Logement des familles nombreuses de Wallonie',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2026-11-04&numac=2026008019',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b1a4fe8cc9e4606344e125b8d22c2d0b30fb4223eb1b2aa81f60412c0a6506ca',
+  },
+  {
+    id: 'wallonie-renovation-regime-news-2026',
+    title:
+      'Wallonie.be news, the new renovation support regime takes effect on 1 October (not law)',
+    url: 'https://wallonie.be/fr/actualites/renovation-energetique-les-grandes-lignes-du-futur-regime-de-soutien-sont-connues',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '06e27d6446aaeee4ecb5a6d0ce583da47f2d77111a007a8c1417a97129672fb8',
+  },
+  {
+    id: 'walloon-government-decisions-2026-09-24',
+    title: 'Walloon government, decisions of 24 September 2026 (not law)',
+    url: 'https://wallonie.be/fr/acteurs-et-institutions/wallonie/gouvernement-de-wallonie/communiques-presse/2026-09-25',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd1bf499a45871daa1481a2c7cba4bbca2ebe7c4451bd5c9f63c638ed48714b95',
+  },
+  {
+    id: 'walloon-housing-minister-renovation-regime-press-release',
+    title:
+      'Walloon housing minister, press release on the renovation regime from 1 October 2026 (not law)',
+    url: 'https://neven.wallonie.be/home/communiques-de-presse/presses/soutien-r%C3%A9novation-un-nouveau-regime-entrera-en-vigueur-au-1er-octobre-2026.html',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0b39d5a0c6ebb54095fc8934a6679cb7ce9aa763d78dfc1d2dd21982a3a4eb',
+  },
+  {
+    id: 'swcs-renovation-regime-news-2026-09-30',
+    title: 'SWCS, new renovation aid regime: who is concerned, 30 September 2026 (not law)',
+    url: 'https://www.swcs.be/actualites/reforme-des-aides-a-la-renovation-ce-qui-change',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ffb74485f40bbf3674a0f1d53cced9df5da3ebf7b93e9c917f47cb10b18dd675',
+  },
+  {
+    id: 'embuild-antwerpen-rsvz-withholding-2026-10-30',
+    title:
+      'Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)',
+    url: 'https://embuildantwerpen.be/uitbreiding-van-de-inhoudingsplicht-voor-sociale-schulden-naar-zelfstandige-aannemers-en-onderaannemers-vanaf-30-oktober-2026/',
+    how: 'browser',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    // Archive with the third-party Google Maps API key redacted before hashing.
+    ext: 'html',
+    sha256: 'd63042a534823ba57e2a3bc83ea6608294257bb9e1d9b7c8aee989b875e097fc',
+  },
+  {
+    id: 'rva-temporary-unemployment-wage-ceiling-t66',
+    title:
+      'RVA leaflet T66, amount of the temporary unemployment allowance, with the wage ceiling indexed on 1 September 2026 (not law)',
+    url: 'https://www.onem.be/citoyens/chomage-temporaire/a-combien-seleve-votre-allocation-en-cas-de-chomage-temporaire-',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0',
+  },
+  {
+    id: 'rva-construction-economic-unemployment-fr',
+    title:
+      'RVA employer page, temporary unemployment in construction for economic reasons, manual workers (not law)',
+    url: 'https://www.onem.be/employeurs/chomage-temporaire/chomage-temporaire---secteur-de-la-construction---manque-de-travail-pour-causes-economiques-pour-ouvriers',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d',
+  },
+  {
+    id: 'socialsecurity-temporary-unemployment-application-about',
+    title:
+      'Social security portal, about the temporary unemployment application for employers (not law)',
+    url: 'https://www.socialsecurity.be/site_fr/employer/applics/ctw/general/about_chomage.htm',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889',
+  },
+  {
+    id: 'rva-temporary-unemployment-application-manual',
+    title:
+      'RVA manual, entering temporary unemployment notices on the social security portal (not law)',
+    url: 'https://www.socialsecurity.be/site_fr/employer/applics/ctw/documents/pdf/manuel_ct_onem.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49',
+  },
+  {
+    id: 'fedris-accident-declaration-procedure-private-sector',
+    title:
+      'Fedris, declaring an accident at work in the private sector, procedure for employers (not law)',
+    url: 'https://www.fedris.be/nl/themas/aanvraag-en-procedure-ao/aangifte-arbeidsongeval-privesector',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'cbfa70ac18ed1f927f4dd2e6b455ba891b5bd8787882413f5f3a889019da704f',
+  },
+  {
+    id: 'fedris-accident-declaration-fields-and-codes',
+    title: 'Fedris, fields and codes of the accident declaration form (not law)',
+    url: 'https://www.fedris.be/nl/rubrieken-en-codes-van-het-aangifteformulier',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a0a21ab2508e92bfeaf148f7266d2b3bb4e0ed656aa6ef3ad1572b1f11ad6a5c',
+  },
+  {
+    id: 'fedris-asr-leaves-social-security-portal',
+    title: 'Fedris news, the ASR accident declaration leaves the social security portal (not law)',
+    url: 'https://www.fedris.be/nl/news/asr-arbeidsongevallen-verdwijnt-van-het-portaal-sociale-zekerheid',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a98f55fdf54c4452e6e5105c1f37cfbe1459f802b4477a6d0c7b1dab31f74f73',
+  },
+  {
+    id: 'fps-employment-internal-prevention-service-models',
+    title:
+      'FOD WASO, internal service for prevention and protection, with links to the accident record model I.6-1 (not law)',
+    url: 'https://werk.belgie.be/nl/themas/welzijn-op-het-werk/organisatorische-structuren/interne-dienst-voor-preventie-en-bescherming?id=567',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012',
+  },
+  {
+    id: 'fps-employment-accident-codes',
+    title: 'FOD WASO, code tables for the accident record (tables A and following) (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/Arbeidsongevallen%20-%20codes.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000',
+  },
+  {
+    id: 'fps-employment-codex-simplification-news',
+    title:
+      'FOD WASO news, administrative simplification and update of Codex provisions, including the accident models (not law)',
+    url: 'https://werk.belgie.be/nl/news/administratieve-vereenvoudiging-en-actualisering-van-diverse-bepalingen-van-de-codex-over-het',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3aa4aa357c83ae715d1ec8a6ea6157129ccdfbff27fde8cd466df87bc7ef4eb0',
+  },
+  {
+    id: 'brugel-decision-80-2018-technical-regulations',
+    title:
+      'Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga',
+    url: 'https://brugel.brussels/publication/document/decisions/2018/fr/DECISION-80-APPROBATION-REGLEMENTS-TECHNIQUES.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e',
+  },
+  {
+    id: 'brugel-decision-136-2020-technical-regulations',
+    title:
+      'Brugel decision 136 of 17 June 2020 approving amendments to the electricity and gas technical regulations proposed by Sibelga',
+    url: 'https://brugel.brussels/publication/document/decisions/2020/fr/Decision-136-approbation-propositions-reglements-techniques-electricte-gaz-SIBELGA.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8',
+  },
+  {
+    id: 'brugel-decision-260-2024-gas-technical-regulation-gazette',
+    title:
+      'Brugel decision 260 of 21 February 2024 approving the Brussels gas distribution technical regulation, Gazette text',
+    url: 'https://www.sibelga.be/asset/file/6354cf5c-ab07-11ef-b2b4-005056970ffd',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fc00614068ad76d2155f284219c0dd87cccfa0065919600c3b65714e8140a049',
+  },
+  {
+    id: 'brugel-decision-302-2024-sibelga-gas-connection-contract',
+    title:
+      'Brugel decision 302 of 18 December 2024 on the model gas connection contract of Sibelga',
+    url: 'https://brugel.brussels/publication/document/decisions/2024/fr/DECISION-302-CONTRAT-RACCORDEMENT-GAZ-SIBELGA.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9ac0ed59c421a2fee46eb978c2f6d3d1fbd3ca5cb70cee54f624ed41d2c4720a',
+  },
+  {
+    id: 'cwape-regulations-and-contracts-register',
+    title:
+      'CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law)',
+    url: 'https://www.cwape.be/node/161',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d',
+  },
+  {
+    id: 'cwape-gas-connection-regulation-2015-250m3',
+    title:
+      'Walloon gas connection regulation for a capacity of 250 m3 per hour or more, of 26 March 2015 (operator conditions, not law)',
+    url: 'https://www.cwape.be/docs/?doc=2353',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b',
+  },
+  {
+    id: 'walloon-site-coordination-exemptions-decree-2015-07-16-fr',
+    title:
+      'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on exemptions, Wallex French text with the regulation',
+    url: 'https://wallex.wallonie.be/eli/arrete/2015/07/16/2015203920/2015/09/12',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b58c88782c24353c579a2abbb8ca15459e9d6c02dd35ac97ca2631d315297b3b',
+  },
+  {
+    id: 'walloon-site-coordination-rules-decree-2015-07-16-fr',
+    title:
+      'Walloon government decree of 16 July 2015 approving the technical regulation of 20 March 2015 of the site coordination commission on arts. 8, 11, 14 to 17, 23 and 29 of the decree of 30 April 2009, Wallex French text with the regulation',
+    url: 'https://wallex.wallonie.be/eli/arrete/2015/07/16/2015203921',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070',
+  },
+  {
+    id: 'walloon-site-coordination-rules-decree-2015-07-16-gazette',
+    title:
+      'Walloon government decree of 16 July 2015 (numac 2015203921), Gazette publication of 2 September 2015, copy from PoWalCo',
+    url: 'https://www.powalco.be/wp-content/uploads/2022/09/Powalco-AGW-2015203921-20150902-RT-Art-8-11-14-15-16-17-23-29.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4',
+  },
+  {
+    id: 'flemish-chain-liability-tolerance-period-ends',
+    title:
+      'Flemish department of work, the tolerance period for chain liability for illegal employment ends (not law)',
+    url: 'https://www.vlaanderen.be/departement-wewis-werk-sociale-economie/gedoogperiode-ketenaansprakelijkheid-bij-illegale-tewerkstelling-loopt-af',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8b4d698a9ab9c4b7f7a205315627482e7b10a7111cc7ab4ba21404c953391514',
+  },
+  {
+    id: 'pc200-cao-2024-02-20-construction-white-collar-pension',
+    title:
+      'PC 200 collective agreement of 20 February 2024 on the sector pension for white-collar staff in construction activity (186314/CO/200)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/200/200-2024-002231.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '0212cb1936a405e213673ae1a76dd78c402b8e6b2d397075b66c62c22608eb4b',
+  },
+  {
+    id: 'fps-employment-competent-joint-committee',
+    title: 'FOD WASO, how the competent joint committee is determined (not law)',
+    url: 'https://werk.belgie.be/nl/themas/paritaire-comites-en-collectieve-arbeidsovereenkomsten-caos/paritaire-comites/bepaling-van',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1a0ec9d7a0b40067f9c5eb7e5e082d8fdaf38aca8da56c0e3bf2d39dfc40e3a5',
+  },
+  {
+    id: 'brussels-lez-annex-1-gazette-2022',
+    title:
+      'Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022',
+    url: 'https://www.codedelaroute.be/media/file/f74e96d3f6d254fb4e7f815b348c1f99f1f61eb4.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '9754271236d35730664d242d3d13885b5697e5e4532b0541579cf29cbde0966c',
+  },
+  {
+    id: 'brussels-roadworks-delegation-ministerial-decree-2019-04-04',
+    title:
+      'Brussels ministerial decree of 4 April 2019 delegating powers for arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2019/04/04/2021041400/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa',
+  },
+  {
+    id: 'enterprise-number-royal-decree-2003-06-24',
+    title:
+      'Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2003/06/24/2003011352/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6',
+  },
+  {
+    id: 'vat-royal-decrees-fisconet-collection-2026-02',
+    title:
+      'FisconetPlus collection of the VAT royal decrees updated to 14 February 2026, incl. royal decree no. 41 on proportional fines, copy hosted by CCI Namur',
+    url: 'https://www.ccnamur.be/Files/ar.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472',
+  },
+  {
+    id: 'div-vehicle-crossroads-bank-business-glossary',
+    title:
+      'DIV, Crossroads Bank for Vehicles business glossary v1.5 of 23 December 2025, incl. the Euro standard field V.9 (not law)',
+    url: 'https://datafiles.mobilit.belgium.be/DIV/BGlossary/KruispuntbankVoertuigen_BusinessGlossary_NL.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5730e310b14692a50297bef3f9665fb98b8aa9ab3c7c7aef169f7872050ae5e5',
+  },
+  {
+    id: 'fps-employment-posting-sheet-pc124-en',
+    title:
+      'FOD WASO posting information sheet for joint committee 124, last changed 13 October 2026 (not law)',
+    url: 'https://employment.belgium.be/sites/default/files/content/documents/International/Limosa%20fiches%20EN/Posting124.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072',
+  },
+  {
+    id: 'fps-employment-posting-sheet-pc124-fr',
+    title: 'FOD WASO posting information sheet for joint committee 124, French version (not law)',
+    url: 'https://emploi.belgique.be/sites/default/files/content/documents/International/Fiches%20Limosa/D%C3%A9tachement124.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1',
+  },
+  {
+    id: 'constructiv-basic-safety-training-faq',
+    title:
+      'Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)',
+    url: 'https://constructiv.be/fr/bien-etre/faq-bien-etre/faq-formation-de-base-en-securite/',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1c333f775ad2b2c479d2fcfc9aa71bc741f4bcb43a057bd398464600f19f6bea',
+  },
+  {
+    id: 'brussels-roadworks-decree-2019-gazette-annexes',
+    title:
+      'Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+  },
+  {
+    id: 'asbestos-codex-amendment-royal-decree-2025-12-19',
+    title:
+      'Royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/19/2025009525/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2',
+  },
+  {
+    id: 'various-fiscal-provisions-act-2024-05-12',
+    title: 'Act of 12 May 2024 on various fiscal provisions',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2024/05/12/2024004641/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285',
+  },
+  {
+    id: 'withholding-exemption-amendment-royal-decree-2024-12-20',
+    title:
+      'Royal decree of 20 December 2024 amending the KB/WIB 92 on the exemptions from paying over payroll withholding tax',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/12/20/2024011886/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'edaa8b9c42ef15834a99cb90184aaa07cf7f5a60bd1390287f77b83948732215',
+  },
+  {
+    id: 'architect-profession-act-1939-02-20',
+    title: 'Act of 20 February 1939 on the protection of the title and profession of architect',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1939/02/20/1939022050/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3832ebf4c18f049ee302c7f1c001127f2b7e51ae7a958cc8b90980adae606a73',
+  },
+  {
+    id: 'circular-2020-c-38-withholding-exemption-construction-teams',
+    title:
+      'Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/6856b9ad-2eea-4ad4-a239-90d28f1d6503',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'c31805797d80c51f4a5f47f9521115918c250b72b12ef33908011d86d6f7d7ab',
+  },
+  {
+    id: 'circular-2018-c-73-withholding-exemption-construction-shift-work',
+    title:
+      'Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/ee644b32-91c3-4d6d-bfd1-4ca0923125c4',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '21d4787f8015116fa4b470cc5657745f43e069e1ff6a99501837128a32c56e38',
+  },
+  {
+    id: 'walloon-environmental-permit-decree-1999',
+    title: 'Walloon decree of 11 March 1999 on environmental permits, Wallex consolidation',
+    url: 'https://wallex.wallonie.be/eli/loi-decret/1999/03/11/1999027439',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b',
+  },
+  {
+    id: 'walloon-construction-waste-storage-2004',
+    title:
+      'Walloon government decree of 27 May 2004 on temporary storage of waste on construction or demolition sites, unofficial coordination including 2009 and 2017 amendments',
+    url: 'https://environnement.wallonie.be/files/eDocs%20Environnement/legis/pe/peintegr011.htm',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: '886a5845a62ed26a4877e1bf8f6fb85ed45eb8657d0fce8ddaeff518a7f4ff11',
+  },
+  {
+    id: 'walloon-waste-circularity-decree-2023',
+    title:
+      'Walloon decree of 9 March 2023 on waste, circularity and public cleanliness, Wallex version of 1 January 2026',
+    url: 'https://wallex.wallonie.be/eli/loi-decret/2023/03/09/2023044053/2026/01/01',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb',
+  },
+  {
+    id: 'flemish-rainwater-decree-2023',
+    title:
+      'Flemish government decree of 10 February 2023 on rainwater, Codex consolidation applicable on 7 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1038166',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0',
+  },
+  {
+    id: 'flemish-energy-ministerial-decision',
+    title:
+      'Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer certification and renovation; consolidated articles, linked annex files not acquired',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1030173',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36',
+  },
+  {
+    id: 'flemish-accessibility-decree-2009',
+    title:
+      'Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1018282',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060',
+  },
+  {
+    id: 'flemish-rainwater-guidance',
+    title: 'Vlaanderen, Flemish rainwater regulation guidance (text-only snapshot, not law)',
+    url: 'https://www.vlaanderen.be/inter/toolbox-toegankelijke-steden-en-gemeenten/ruimtelijke-ordening-en-omgeving/de-vlaamse-hemelwaterverordening',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: 'a5e1483596c1d6697e4a3c8111bcafb110925dce14f26ec15d6f6c017ebcd0d1',
+  },
+  {
+    id: 'flemish-residential-renovation-obligation',
+    title: 'Vlaanderen, residential renovation obligations (text-only snapshot, not law)',
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/kopen-en-verkopen/een-huis-of-appartement-kopen/renovatieverplichting-voor-residentiele-gebouwen',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b',
+  },
+  {
+    id: 'flemish-nonresidential-renovation-obligation',
+    title: 'Vlaanderen, non-residential renovation obligations (text-only snapshot, not law)',
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/niet-residentiele-gebouwen/verplichtingen-voor-niet-residentiele-gebouwen/renovatieverplichting-voor-niet-residentiele-gebouwen',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0',
+  },
+  {
+    id: 'flemish-nonresidential-energy-guidance',
+    title:
+      'Vlaanderen, energy performance requirements for non-residential buildings (text-only snapshot, not law)',
+    url: 'https://www.vlaanderen.be/epc-pedia/info-type-d/wat-is-het-epc-nr/regelgeving-voor-niet-residentiele-gebouwen',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: 'fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c',
+  },
+  {
+    id: 'rsz-first-recruitment-reduction',
+    title:
+      'RSZ DmfA instructions 2026/4, first-recruitment reduction (text-only snapshot, not law)',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/structuralreduction_targetgroupreductions/firstengagments.html',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '3d2333d50f810789b57fffb0eeddc19c401ca6e0fde9ec67650a6e541dffd93c',
+  },
+  {
+    id: 'rsz-structural-reduction',
+    title: 'RSZ DmfA instructions 2026/4, structural reduction (text-only snapshot, not law)',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/structuralreduction_targetgroupreductions/structuralreduction.html',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d',
+  },
+  {
+    id: 'rsz-target-group-reductions',
+    title: 'RSZ DmfA instructions 2026/4, introduction to reductions (text-only snapshot, not law)',
+    url: 'https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/structuralreduction_targetgroupreductions/introduction',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: 'e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356',
+  },
+  {
+    id: 'fps-asbestos-amendment-guidance',
+    title:
+      'FOD WASO, asbestos regulation amendment, 30 December 2025 (text-only snapshot, not the decree)',
+    url: 'https://werk.belgie.be/nl/news/aanpassing-van-de-asbestregelgeving',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '9fa6f3a2b35e0314ac9dfa878d762756a6b822575baaa2e83c6aa280a569342a',
+  },
+  {
+    id: 'fps-asbestos-faq',
+    title: 'FOD WASO, questions and answers on asbestos (text-only snapshot, not law)',
+    url: 'https://werk.belgie.be/nl/themas/welzijn-op-het-werk/chemische-kankerverwekkende-mutagene-en-reprotoxische-agentia-en-11',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498',
+  },
+  {
+    id: 'fps-welfare-forms-2026',
+    title:
+      'FOD WASO, updated welfare models and forms, 31 March 2026 (text-only index; linked forms not acquired)',
+    url: 'https://werk.belgie.be/nl/news/welzijn-op-het-werk-nieuwe-en-aangepaste-modellen-en-formulieren-beschikbaar-op-de-website',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    sha256: '565d59a08be746468187a5ea3a327177c3556ccf89a94c8b1fcefe6d54b2338b',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'rsvz-withholding-start-2026-10-30',
@@ -4238,18 +5301,6 @@ const SOURCES: readonly LegalSource[] = [
     status: 'EXISTENCE_UNCONFIRMED',
     recheckAfter: '2027-01-06',
     find: 'the FOD WASO collective agreement search for joint committee 124; an unofficial page (securex-construction-calendar-2027) says the dates are only recommendations of the social partners',
-  },
-  {
-    id: 'walloon-housing-premiums-regime-2026-10-01',
-    title:
-      'The Walloon housing premium regime that a recital of the government decree of 24 September 2026 plans from 1 October 2026',
-    how: 'browser',
-    authority: 'LEGISLATION',
-    status: 'PENDING_PUBLICATION',
-    pendingEvent:
-      'publication of the new regime, planned for 1 October 2026 according to a recital of walloon-premiums-amendment-decree-2026-09-24',
-    recheckAfter: '2026-12-06',
-    find: 'Wallex and the Belgian Official Gazette: Walloon government decrees on housing premiums from September 2026',
   },
 ];
 
@@ -4274,6 +5325,21 @@ function today(): string {
 function skipped(source: LegalSource, day: string): boolean {
   return (
     WAITING.has(source.status) && source.recheckAfter !== undefined && source.recheckAfter > day
+  );
+}
+
+/** Machine-readable archive metadata for the offline legal knowledge index. */
+function manifest(): void {
+  console.log(
+    JSON.stringify(
+      SOURCES.map((source) => {
+        const copy = localCopy(source.id);
+        return {
+          ...source,
+          file: copy === undefined ? undefined : source.id + extname(copy),
+        };
+      }),
+    ),
   );
 }
 
@@ -4602,6 +5668,152 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
   return problems;
 }
 
+/** A monitoring run never replaces an accepted copy, even when the publisher changes it. */
+async function monitor(output: string): Promise<void> {
+  const day = today();
+  mkdirSync(output, { recursive: true });
+  const regulatory = readFileSync(join(repoRoot, 'docs', 'regulations-details.md'), 'utf8');
+  const sections = regulatory.split(/^#{1,6} /m);
+  const maxBytes = 16 * 1024 * 1024;
+  const secretPattern =
+    /AIza[0-9A-Za-z_-]{35}|(?:AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY/i;
+  const challengePattern =
+    /cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment|captcha|404)/i;
+  type Observation = Record<string, unknown> & { outcome: string };
+  async function check(source: LegalSource): Promise<Observation> {
+    const references = sections
+      .filter((section) => section.includes(source.id))
+      .map((section) => section.split('\n')[0] ?? '')
+      .filter((heading) => /REG-/i.test(heading));
+    const base = {
+      id: source.id,
+      authority: source.authority,
+      status: source.status,
+      previousSha256: source.sha256,
+      recheckAfter: source.recheckAfter,
+      effectiveFrom: source.effectiveFrom,
+      effectiveTo: source.effectiveTo,
+      potentialRegulatoryReferences: references,
+    };
+    if (skipped(source, day)) return { ...base, outcome: 'WAITING' };
+    if (WAITING.has(source.status)) return { ...base, outcome: 'RECHECK_DUE' };
+    if (source.status === 'SUPERSEDED') return { ...base, outcome: 'HISTORICAL' };
+    if (source.how !== 'fetch' || source.url === undefined || !WITH_COPY.has(source.status))
+      return { ...base, outcome: 'MANUAL_REVIEW' };
+    try {
+      const original = new URL(source.url);
+      if (original.protocol !== 'https:' || original.username || original.password)
+        return { ...base, outcome: 'MANUAL_REVIEW', reason: 'unsafe source URL' };
+      if (
+        original.hostname === 'www.ejustice.just.fgov.be' ||
+        original.hostname === 'ejustice.just.fgov.be'
+      )
+        return { ...base, outcome: 'MANUAL_REVIEW', reason: 'Gazette or Justel browser access' };
+      const host = original.hostname.replace(/^www\./, '');
+      const signal = AbortSignal.timeout(30_000);
+      let url = original;
+      let response: Response | undefined;
+      for (let redirects = 0; redirects < 5; redirects += 1) {
+        response = await fetch(url, { redirect: 'manual', signal });
+        if (response.status < 300 || response.status >= 400) break;
+        const location = response.headers.get('location');
+        await response.body?.cancel();
+        response = undefined;
+        if (location === null) break;
+        url = new URL(location, url);
+        if (
+          url.protocol !== 'https:' ||
+          url.hostname.replace(/^www\./, '') !== host ||
+          url.username ||
+          url.password
+        )
+          return { ...base, outcome: 'MANUAL_REVIEW', reason: 'publisher redirect' };
+      }
+      if (!response?.ok || response.body === null)
+        return { ...base, outcome: 'NOT_DOWNLOADED', httpStatus: response?.status };
+      let ext: string = source.ext ?? 'pdf';
+      const expected =
+        ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+      if (!(response.headers.get('content-type') ?? '').includes(expected)) {
+        await response.body.cancel();
+        return { ...base, outcome: 'REJECTED', reason: 'unexpected media type' };
+      }
+      const chunks: Uint8Array[] = [];
+      let size = 0;
+      const reader = response.body.getReader();
+      for (;;) {
+        const part = await reader.read();
+        if (part.done) break;
+        const chunk: unknown = part.value;
+        if (!(chunk instanceof Uint8Array)) {
+          await reader.cancel();
+          return { ...base, outcome: 'REJECTED', reason: 'unexpected response chunk' };
+        }
+        size += chunk.length;
+        if (size > maxBytes) {
+          await reader.cancel();
+          return { ...base, outcome: 'MANUAL_REVIEW', reason: 'size limit' };
+        }
+        chunks.push(chunk);
+      }
+      let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
+      if (ext === 'pdf' && !Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-')))
+        return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
+      if (ext !== 'pdf') {
+        const raw = new TextDecoder().decode(bytes);
+        if (challengePattern.test(raw) || secretPattern.test(raw))
+          return {
+            ...base,
+            outcome: 'MANUAL_REVIEW',
+            reason: 'possible challenge or embedded credential',
+          };
+      }
+      if (ext === 'fisconet') {
+        const html = fisconetHtml(bytes);
+        if (html === null) return { ...base, outcome: 'REJECTED', reason: 'no Fisconet document' };
+        bytes = html;
+        ext = 'html';
+      } else if (ext === 'eurlex-text' || ext === 'codex-text') {
+        const content =
+          ext === 'codex-text' ? codexText(bytes) : htmlToText(new TextDecoder().decode(bytes));
+        bytes = new TextEncoder().encode(content);
+        ext = 'txt';
+      }
+      if (bytes.length < 100 || secretPattern.test(new TextDecoder().decode(bytes)))
+        return {
+          ...base,
+          outcome: 'MANUAL_REVIEW',
+          reason: 'short response or possible credential',
+        };
+      const hash = sha256(bytes);
+      if (hash === source.sha256) return { ...base, outcome: 'UNCHANGED', sha256: hash };
+      const file = `${source.id}.${hash}.${ext}`;
+      writeFileSync(join(output, file), bytes);
+      return { ...base, outcome: 'CHANGED_UNREVIEWED', sha256: hash, bytes: bytes.length, file };
+    } catch (error) {
+      return {
+        ...base,
+        outcome: 'NOT_DOWNLOADED',
+        reason: error instanceof Error ? error.name : 'unknown error',
+      };
+    }
+  }
+  const results: Observation[] = [];
+  for (let index = 0; index < SOURCES.length; index += 4) {
+    results.push(...(await Promise.all(SOURCES.slice(index, index + 4).map(check))));
+  }
+  const counts: Record<string, number> = {};
+  for (const result of results) {
+    const outcome = result.outcome;
+    counts[outcome] = (counts[outcome] ?? 0) + 1;
+  }
+  writeFileSync(
+    join(output, 'registered-source-report.json'),
+    JSON.stringify({ checkedAt: new Date().toISOString(), counts, results }, null, 2) + '\n',
+  );
+  console.log(JSON.stringify(counts));
+}
+
 function add(id: string | undefined, file: string | undefined): number {
   const source = SOURCES.find((s) => s.id === id);
   if (source === undefined || file === undefined || !existsSync(file)) {
@@ -4777,12 +5989,14 @@ function verify(): number {
 
 const [command, ...rest] = process.argv.slice(2);
 if (command === 'list') list();
+else if (command === 'manifest') manifest();
 else if (command === 'fetch') process.exitCode = (await fetchAll(rest)) === 0 ? 0 : 1;
+else if (command === 'monitor' && rest[0] !== undefined) await monitor(rest[0]);
 else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
 else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
 else {
   console.error(
-    'Usage: node scripts/legal-sources.ts list | fetch [id...] | add <id> <file> | verify',
+    'Usage: node scripts/legal-sources.ts list | manifest | fetch [id...] | monitor <review-directory> | add <id> <file> | verify',
   );
   process.exitCode = 2;
 }

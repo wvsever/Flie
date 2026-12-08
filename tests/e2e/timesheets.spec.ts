@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, Response } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
@@ -25,9 +25,22 @@ test('a worker hands in the week, an administrator approves and exports it, then
   await card.getByRole('button', { name: 'Change site' }).click();
   await card.getByLabel('Harbour Lane 12 (demo)').check();
   await card.getByRole('button', { name: 'Use this site' }).click();
-  await card.getByRole('button', { name: 'Start work' }).click();
+  // Today is optimistic: the local outbox can show a stopped session before D1 accepts it.
+  // Arm the response waits before each click and require successful server persistence.
+  const timeEvent = (response: Response): boolean =>
+    new URL(response.url()).pathname === '/api/v1/me/time-events' &&
+    response.request().method() === 'POST';
+  const [started] = await Promise.all([
+    worker.waitForResponse(timeEvent),
+    card.getByRole('button', { name: 'Start work' }).click(),
+  ]);
+  expect(started.ok(), `HTTP ${started.status()}`).toBe(true);
   await expect(card.getByRole('status').first()).toContainText('Working since');
-  await card.getByRole('button', { name: 'Stop work' }).click();
+  const [stopped] = await Promise.all([
+    worker.waitForResponse(timeEvent),
+    card.getByRole('button', { name: 'Stop work' }).click(),
+  ]);
+  expect(stopped.ok(), `HTTP ${stopped.status()}`).toBe(true);
   await expect(card.getByRole('status').first()).toContainText('You are not working.');
   // Today offers "Hand in this week" only from the last planned day, Friday without a plan
   // (decision of 6 December 2026). Earlier in the week the test hands in through the request the
@@ -38,7 +51,7 @@ test('a worker hands in the week, an administrator approves and exports it, then
     await expect(card).toContainText('Week handed in for review.');
   } else {
     await expect(handIn).toHaveCount(0);
-    const status = await worker.evaluate(async () => {
+    const { status, body } = await worker.evaluate(async () => {
       const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels' }).format(
         new Date(),
       );
@@ -49,9 +62,9 @@ test('a worker hands in the week, an administrator approves and exports it, then
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ week: day.toISOString().slice(0, 10) }),
       });
-      return response.status;
+      return { status: response.status, body: await response.text() };
     });
-    expect(status).toBeLessThan(300);
+    expect(status, body).toBeLessThan(300);
   }
   await worker.close();
 

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-3d9ac8e2-0c9d-4ad2-91b5-ade8b4e10006",
+  "kind": "deadline",
+  "title": "Weekly rest start limit",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-4455dd00a60f7c85e5ad38fe",
+      "versionId": "",
+      "quote": "Een wekelijkse rusttijd mag niet later beginnen dan aan het einde van zes perioden van 24 uur te rekenen vanaf het einde van de vorige wekelijkse rusttijd."
+    }
+  ],
+  "actor": {
+    "text": "Driver within scope",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Start weekly rest no later than end of six 24-hour periods from end of previous weekly rest.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Six 24-hour periods; separately check passenger transport derogation.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check vehicle/operation scope, national derogations, AETR and later amendments; driving time is distinct from working time.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null
+}
