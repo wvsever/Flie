@@ -4,28 +4,28 @@ Batch `rb-e1ae4ffb4a5608cb5e090765`; [claim #169](https://github.com/wvsever/Fli
 
 Source: [archived Codex JSON](../../../legal-sources/flemish-energy-decree-2010.json), SHA-256 `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`; [source navigation](../generated/sources/flemish-energy-decree-2010.md); [official Codex](https://codex.vlaanderen.be/portals/codex/documenten/1019755.html); [official EPB annex guidance](https://www.vlaanderen.be/epb-pedia/epb-regelgeving/energiebesluit-en-bijlagen); [current renovation premium guidance](https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie). Checked 2026-12-08. The official instrument and guidance are source/context checks, not a complete comparison of all 200 version-specific passages. Historical rates, dates, and old award obligations are not evidence of current eligibility.
 
-39 proposed JSON records. A passage may contain additional claims beyond those recorded. Existing semantic overlap with other research has not been exhaustively checked. Citation checks must run in CI; the local Python validator was not run in this connector session. Annex tables and formulas need visual/source-layout comparison, not inference from flattened rows.
+64 proposed JSON records. A passage may contain additional claims beyond those recorded. Existing semantic overlap with other research has not been exhaustively checked. Citation checks must run in CI; the local Python validator was not run in this connector session. Annex tables and formulas need visual/source-layout comparison, not inference from flattened rows.
 
 ## rq-4515f073e8cdbe278a85a557b863327e — PARTIAL
 
 Sandbox final report; network independence, smart meter technical and data-processing rules; guarantees-of-origin inspections, exceptions and reporting; historical rollout milestones; support precommitment and applicant criteria; biomethane support scope.
 
-Propositions (4):
+Propositions (7):
 
 - [Energy regulatory sandbox final evaluation](../propositions/lk-a7ce2f19-3b1a-4a7c-8d52-9f2c6c2b7541.json) — `p-96acc9a203714278008311a5`
 - [Guarantees of origin: recurring inspection for installations above 1 MW](../propositions/lk-19bc6de3-d1f6-4f82-a4b3-e7c2d5a91b60.json) — `p-28ef6e411f6d3d5f86a1011c`
 - [Investment support: irreversible commitments after positive decision](../propositions/lk-de5a8c21-6ef2-40c1-b3a5-62c0a935ed71.json) — `p-a5e4084839dd59001b28478f`
 - [Investment support: applicant eligibility checks](../propositions/lk-b7c03a9f-a09c-4c82-9e7b-17ad85c69f34.json) — `p-02e876f6d819a7031d0f8db6`
+- [Network operator capital ownership ceiling](../propositions/lk-b18da5a6-5344-4612-a7f8-ac69c3d4e5f6.json) — `p-b18da5a65344d61297f8ac69`
+- [Network operator must not favour energy market participants](../propositions/lk-d77ad20e-4cca-4e2a-aca1-bf2bc3d4e5f6.json) — `p-d77ad20e4ccade2a5ca1bf2b`
+- [Guarantees of origin: five-year no-change confirmation](../propositions/lk-a5b52e29-9645-446b-a7c9-e6e6c3d4e5f6.json) — `p-a5b52e299645c46b47c9e6e6`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
-- `p-b18da5a65344d61297f8ac69` — Art. 3.1.12., version 1377024
-- `p-d77ad20e4ccade2a5ca1bf2b` — Art. 3.1.14., version 1377025
 - `p-ec83b66394d2917601d52ce8` — Art. 3.1.48., version 1377039
 - `p-945cff76ad4f34204c162a2d` — Art. 3.1.60., version 1377048
 - `p-96bb1ee39739d8713b1f0210` — Art. 3.1.61., version 1377049
 - `p-8511335ab901154ad0cf9339` — Art. 6.2/3.3., version 1381621
-- `p-a5b52e299645c46b47c9e6e6` — Art. 6.2/3.3., version 1381621
 - `p-5b0ecf220fce6f2e52390380` — Art. 6.2/3.9., version 1381627
 - `p-6f9939da64e95115f261b736` — Art. 6.2/3.12., version 1381630
 - `p-af7ed2d2b5fb3775fd67531b` — Art. 6.2/3.14., version 1381632
@@ -40,20 +40,20 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Thermal metering, maintenance and allocation; quality framework and delegated contractor/reporter requirements; VEKA structure; energy fraud; public-service compensation; renewable certificate thresholds and notices.
 
-Propositions (5):
+Propositions (8):
 
 - [Individual thermal consumption meters on major renovation or replacement](../propositions/lk-6c913af8-41d8-4e6f-826b-94f135a7cd20.json) — `p-42dbbf7df4e00e376d302a89`
 - [Thermal meter maintenance and accuracy checks](../propositions/lk-9f4b032e-e63a-4b79-bc31-5a8d62fe41c9.json) — `p-e7e4da46093cc1883d3b01d1`
 - [EPB contractor quality controls: enabling provision](../propositions/lk-d3b6a51c-72e1-4ad0-9d83-a126c5f8e974.json) — `p-b6510ac1d79bfd4a053b6b23`
 - [Heat and cooling operators: annual public-service cost statement](../propositions/lk-c2e6d9a1-c4a0-4b9d-a1e6-17f28c5bd693.json) — `p-ee67e4354e0f76be758f07e9`
 - [Green certificate expertise dossier: report changes](../propositions/lk-e8d354b7-09b3-4f8e-b5a1-726e3c9df04a.json) — `p-67f230aaeb9a8ccd6a5b87ac`
+- [Thermal consumption meter accuracy and specification](../propositions/lk-73c9c4ea-8fe3-4f3c-a440-fe5dc3d4e5f6.json) — `p-73c9c4ea8fe3bf3ca440fe5d`
+- [Shared heating cooling and hot water cost allocation](../propositions/lk-577e1d42-8386-4f6b-a1f4-876bc3d4e5f6.json) — `p-577e1d4283865f6b31f4876b`
+- [Thermal energy cost variable and fixed share](../propositions/lk-a102b195-5775-4d71-a702-e491c3d4e5f6.json) — `p-a102b19557759d714702e491`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
-- `p-73c9c4ea8fe3bf3ca440fe5d` — Art. 3/1.2.1., version 1407441
 - `p-a2e303788f2ecbb89c7511e8` — Art. 3/1.2.1., version 1407441
-- `p-577e1d4283865f6b31f4876b` — Art. 3/1.5.1., version 1407443
-- `p-a102b19557759d714702e491` — Art. 3/1.5.1., version 1407443
 - `p-ea8d953ecc00d92e328f10f2` — Art. 8.8.1., version 1407452
 - `p-000628d5763d81a744aba026` — Art. 8.8.1., version 1407452
 - `p-306f98a9b89c289a9f38de43` — Art. 9.1.32/2., version 1407461
@@ -70,19 +70,19 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Green certificates measurement and biomass, CHP eligibility and negative-price periods; banding-factor calculations; public/non-commercial subsidies and calls; historical zero-emission vehicle rates.
 
-Propositions (3):
+Propositions (5):
 
 - [Renewable electricity measurement above 10,000 kWh annually](../propositions/lk-7ae91b6f-61b2-4c8a-8e9d-03f5a6c712be.json) — `p-bda6599e6e61399f0d633584`
 - [Renewable electricity measurement below 10,000 kWh annually](../propositions/lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4.json) — `p-62ba0e626f5e7bac1944ca34`
 - [Micro-CHP or heat-pump subsidy for non-commercial and public entities](../propositions/lk-c674af13-3d8e-4ab2-916f-c5a4d703b812.json) — `p-f30b06479a78530ab75f4ca2`
+- [Renewable production below 10,000 kWh: VEKA estimation exception](../propositions/lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6.json) — `p-2daf60f06ffb32349bdc767a`
+- [Archived CHP certificates during negative electricity prices](../propositions/lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6.json) — `p-891ed3edc4e3fb3cafc42768`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
-- `p-2daf60f06ffb32349bdc767a` — Art. 6.1.9., version 1414441
 - `p-887ce35fbea0693cca3c597e` — Art. 6.1.12., version 1414443
 - `p-1a4b09e2bd864e8c79ed5b02` — Art. 6.1.13., version 1414445
 - `p-979efdf8ebc0919ef15bd0f7` — Art. 6.2.3., version 1414449
-- `p-891ed3edc4e3fb3cafc42768` — Art. 6.2.3/1., version 1414450
 - `p-f28fc1420d5e73aa77e3b1e3` — Art. 6.2.4., version 1414451
 - `p-b24bc7a06adeb191e9d23d97` — Art. 6.2.9., version 1414454
 - `p-3964550ee44e5e2da19befe7` — Art. 6.2/1.3., version 1414459
@@ -100,12 +100,16 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Historical vehicle premium applications, recovery and aid limits; EPB reporter training, feasibility and renovation; operator reporting and enforcement; historical certificate/loan rules; charging-infrastructure transition; guarantees-of-origin application and capacity.
 
-Propositions (4):
+Propositions (8):
 
 - [EPB reporter annual continuing education](../propositions/lk-33d7b91e-ab30-4c67-bd9a-86fe102c457b.json) — `p-54e87fd1211c56b3e417f63d`
 - [EPB feasibility study for new buildings above 1,000 m²](../propositions/lk-a690eb3d-f06d-43e8-841a-7b6c293ed1af.json) — `p-66f868e1908a9c0c3965d05c`
 - [Renovation EPB thermal performance of changed components](../propositions/lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461.json) — `p-934b696d12b08179bd6f16da`
 - [EV infrastructure obligations: pre-11 March 2021 permit exception](../propositions/lk-4de5c193-5ae7-4b93-8d21-1b4c7f6a0e29.json) — `p-e1ad48bc3d9da1195f452151`
+- [Heat and cooling network annual VEKA reporting](../propositions/lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6.json) — `p-3c831183ca5d7ef40b54a881`
+- [CHP installation annual reporting](../propositions/lk-170fe315-6cdd-4cfb-acc5-177bc3d4e5f6.json) — `p-170fe3156cddfcfb9cc5177b`
+- [Renewable energy installation annual reporting](../propositions/lk-2e6d23f4-e92e-45f6-aab8-467fc3d4e5f6.json) — `p-2e6d23f4e92e95f6eab8467f`
+- [Self-generation installation annual reporting](../propositions/lk-cb76970b-21dc-4f76-a1a4-48bec3d4e5f6.json) — `p-cb76970b21dc5f7671a448be`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -113,10 +117,6 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-1a917db3e2b4207e53e6fafd` — Art. 7.8.1., version 1414502
 - `p-1cfe83fcb3d24f4aba5100b2` — Art. 7.8.2., version 1414503
 - `p-c72bfda3ed57b193f7480aa9` — Art. 8.6.1., version 1414521
-- `p-3c831183ca5d7ef40b54a881` — Art. 10.1.1/1., version 1414534
-- `p-170fe3156cddfcfb9cc5177b` — Art. 10.1.3., version 1414535
-- `p-2e6d23f4e92e95f6eab8467f` — Art. 10.1.4., version 1414536
-- `p-cb76970b21dc5f7671a448be` — Art. 10.1.5., version 1414537
 - `p-c92db9a68662cf429272f741` — Art. 11.1.7., version 1414549
 - `p-0d47137462fc7179d727c7ba` — Art. 11.2.4., version 1414555
 - `p-b51525ed769ce21c55760155` — Art. 12.3.2., version 1414559
@@ -130,13 +130,16 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Heat/cooling inspection; biomethane support eligibility, calibration, ranking, deadlines, final documents and recovery; expert recognition and EPC access; expired public-building EPC transition; OCMW/energy-house support.
 
-Propositions (5):
+Propositions (8):
 
 - [Biomethane support: permanent production and injection metering](../propositions/lk-6bf812a0-6a51-4e09-bd32-8f72e5a301c6.json) — `p-6a5a16e389fe7b594c8ac006`
 - [Biomethane support: permit and commissioning milestones](../propositions/lk-e4a95c32-2f9e-4b31-9c70-4ea6b823fd15.json) — `p-3ab20cb64e178140d6501f0e`
 - [Biomethane support: final application after inspection](../propositions/lk-12f7db6c-74dc-4a18-8e39-d1a703b5c62f.json) — `p-fe5d4c2cb27a1f6bc739f5f5`
 - [Energy expert recognition: training and exam](../propositions/lk-8f4c20e9-9d37-4f15-a0e6-5a32c7b9d814.json) — `p-2b42cae62140f68cc8e49dea`
 - [EPC database access for type A experts](../propositions/lk-92db15a6-c9e6-4ad2-8b10-a3f976e41d25.json) — `p-87a2253a8cda9ee0c41eafd3`
+- [Type A and D energy experts annual training](../propositions/lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6.json) — `p-04af815b567f45e46e48a01b`
+- [Expired public-building EPC transitional use](../propositions/lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6.json) — `p-2df7698c0dd533daccfc6c6a`
+- [OCMW remission application cycle](../propositions/lk-57e31edb-805d-4240-a555-3524c3d4e5f6.json) — `p-57e31edb805d024085553524`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -149,9 +152,6 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-efab64fc89fa807e0d2e6d5a` — Art. 7.6.4., version 1430279
 - `p-f6d31a8e7981f591ea90d5a2` — Art. 7.6.4., version 1430279
 - `p-76ef5d20c98565943a15292d` — Art. 8.1.1/1., version 1431003
-- `p-04af815b567f45e46e48a01b` — Art. 8.1.1/2., version 1431004
-- `p-2df7698c0dd533daccfc6c6a` — Art. 12.3.23., version 1431035
-- `p-57e31edb805d024085553524` — Art. 7.2.29., version 1432064
 - `p-fa11ee32d0521b75072b1a43` — Art. 7.9.3/2., version 1432069
 - `p-17bd543609c7c675c3ce2020` — Art. 7.9.3/2., version 1432069
 - `p-653b7f5c6cb9190fb0b5c407` — Art. 7.9.3/2., version 1432069
@@ -160,11 +160,13 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Energy-house grants, oversight, historic loan conditions and exemptions; retroactive premiums; dynamic tariffs; energy community contracts; household supply and debt protections (not general employer duties); historical renovation vouchers and network reports.
 
-Propositions (3):
+Propositions (5):
 
 - [Energy community membership agreement must be voluntary](../propositions/lk-6a731ce5-2e51-4b9a-97fc-ec6a18d073b5.json) — `p-ad55610c83ac7cf6e231ea1b`
 - [Historical total-renovation voucher eligibility framework](../propositions/lk-c6f3a082-67e0-4a83-bf10-cd26a419e5b3.json) — `p-edc49953b2738e6c77ed594b`
 - [Historical total-renovation voucher: one per dwelling](../propositions/lk-a13d95ef-c1ae-4d38-8f07-52d6b1a39e84.json) — `p-819da9767a43ca892f0c21b5`
+- [Household electricity or gas supply termination notice](../propositions/lk-62c5a615-7383-47d2-af43-4c40c3d4e5f6.json) — `p-62c5a615738307d23f434c40`
+- [Network operator draft REG report](../propositions/lk-4137d318-3785-4678-a1c5-6bf4c3d4e5f6.json) — `p-4137d31837857678c1c56bf4`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -178,25 +180,25 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-5aefa66cc056d2f063c9e625` — Art. 12.3.24., version 1439351
 - `p-67b68c7ec90228664648efd3` — Art. 12.3.25., version 1439352
 - `p-d431ee809e41dc32ad9eabb6` — Art. 3.1.38/1., version 1439805
-- `p-62c5a615738307d23f434c40` — Art. 5.2.2., version 1445032
 - `p-f2dfa8be256505c8c88748d7` — Art. 5.3.1/1., version 1445035
 - `p-18e5d361de6ce1ff8c6698f5` — Art. 5.3.1/1., version 1445035
 - `p-1b09b6f949fec9ba8966d6a7` — Art. 5.3.11., version 1445044
 - `p-10d88c9415ebeb29c0c8ae9e` — Art. 5.4.2., version 1445048
 - `p-c70ac0525853ba06411c7aa7` — Art. 5.6.1., version 1446726
-- `p-4137d31837857678c1c56bf4` — Art. 6.4.15., version 1448009
 
 ## rq-d277f901f4265ff20d76eac3d5b22bcb — PARTIAL
 
 Network reports; historical tariff compensation eligibility, deadlines, privacy and flattened tables; reserved flexibility; large developments and renewable heating; expired historic investment premium; enterprise energy audit and sector measures.
 
-Propositions (5):
+Propositions (7):
 
 - [Historical distribution tariff compensation premium deadline](../propositions/lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692.json) — `p-0594c8c73e1e78cbcd78d7f9`
 - [Large new subdivision or group housing project criteria](../propositions/lk-d1b8049e-b80e-4a65-a17c-92f3d54e6b18.json) — `p-78467324d6058a71f30cc091`
 - [Large predominantly residential apartment building permit-date thresholds](../propositions/lk-7f59a4c3-1b3a-4d90-8c72-f69e4a3b51d2.json) — `p-5fbe9d7b1a32c3a4e823810d`
 - [Collective renewable main heating: covered energy demand](../propositions/lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32.json) — `p-283d6d373497468c1cdc129b`
 - [Enterprise energy audit: implementation of profitable measures](../propositions/lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817.json) — `p-670e3e732736b3fe627c7028`
+- [Historical smart control device premium](../propositions/lk-c8c22825-c590-4228-a000-13bbc3d4e5f6.json) — `p-c8c22825c5901228700013bb`
+- [Enterprise energy audit: basic information contents](../propositions/lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6.json) — `p-3d9c82d546a37dd893aeaccc`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -212,20 +214,21 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-948c4ba69cc26ae55d163cde` — Art. 6.4.2., version 1449251
 - `p-a1d796e27c805f6370053cf7` — Art. 12.3.28., version 1450900
 - `p-f863a3c4a4b39e1864e11c79` — Art. 6.2/1.4., version 1454221
-- `p-c8c22825c5901228700013bb` — Art. 6.4.1/1/5., version 1454224
-- `p-3d9c82d546a37dd893aeaccc` — Art. 6.5.13., version 1454241
 - `p-f414b1597cb9200814eee2f1` — Art. 6.5.19., version 1454247
 
 ## rq-17aeee5c16a54239334459872b1eb563 — PARTIAL
 
 Confidentiality; energy-house and interest subsidies; sector-federation calls and cost ceilings; renewable EPB thresholds and documents; EPC access/delivery; CHP banding annex calculations and flattened tables.
 
-Propositions (4):
+Propositions (7):
 
 - [Enterprise energy audit application confidentiality](../propositions/lk-a548ce3b-d3c8-4f52-8a09-e4d216b7c39f.json) — `p-938f2f7f640b3977928b83ea`
 - [Sector federation agreement project subsidy cost limits](../propositions/lk-f7e21c94-7c2b-4e19-9a3f-5e86d02bc174.json) — `p-df8cbde6c67b63fa63f0f8b9`
 - [EPB declaration supporting documents: ministerial specification](../propositions/lk-8c36bf70-d50a-4c91-b7e3-2a6f8c13d954.json) — `p-178946586d0394fad5f95734`
 - [Small non-residential EPC: signature and delivery](../propositions/lk-de92a416-31a8-4f62-89dc-b7e5a0613c2d.json) — `p-3b89e931db7eb76daf2c2318`
+- [Archived renewable energy requirement for new EPN units](../propositions/lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6.json) — `p-423535d35efda6188f7b01cc`
+- [Archived public office and school renewable energy early trigger](../propositions/lk-69297d33-c7b2-4397-a554-7641c3d4e5f6.json) — `p-69297d33c7b22397b5547641`
+- [Non-residential EPC availability date delegated power](../propositions/lk-dcd8987b-16a1-490b-a28e-8b33c3d4e5f6.json) — `p-dcd8987b16a1590b828e8b33`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -236,10 +239,7 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-43bace4993f2443186f08a6c` — Art. 7.18.4., version 1454271
 - `p-5640f41dcc66d9ea52477b32` — Art. 7.18.4., version 1454271
 - `p-53f324a0dac107b847d713ad` — Art. 7.18.5., version 1454272
-- `p-423535d35efda6188f7b01cc` — Art. 9.1.12/3., version 1454275
-- `p-69297d33c7b22397b5547641` — Art. 9.1.12/3., version 1454275
 - `p-4ec5adbee88f494fa282b8ec` — Art. 9.1.32., version 1454279
-- `p-dcd8987b16a1590b828e8b33` — Art. 9.2.10/1., version 1454294
 - `p-f10201bb899e21e460807169` — Art. III/2, version 1454319
 - `p-9f0a99c1fcdd824634285e98` — Art. III/2, version 1454319
 - `p-e838475a14ea614f50dcb4fc` — Art. III/2, version 1454319
@@ -250,11 +250,12 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Banding annex calculations; social energy-house loans; historical DIY and emergency provisions; biomass eligibility and sustainability criteria; historical battery rates, conditions and recovery; EPW E-level historical thresholds.
 
-Propositions (3):
+Propositions (4):
 
 - [Historical DIY roof insulation premium](../propositions/lk-5f2a0d97-e39c-4a18-a572-06df9b4ce381.json) — `p-630eb0bbb29c84b8435843d6`
 - [Historical stationary battery subsidy application deadline](../propositions/lk-a908c15e-76da-4c3b-82a9-1f5e07d8b632.json) — `p-cea9718b9d51d70189c5fb6a`
 - [Historical stationary battery subsidy repayment and notification](../propositions/lk-3d4a9b70-b5f7-4a82-9d10-ce6f183b52a7.json) — `p-c4b8ac99435bf3180f9c0d1a`
+- [Expired winter minimum electricity supply protection](../propositions/lk-d471f3d7-69c3-4996-a09e-68abc3d4e5f6.json) — `p-d471f3d769c3e996e09e68ab`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
@@ -263,7 +264,6 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 - `p-4c26f46cce178d2e18018a34` — Art. III/4, version 1454321
 - `p-bc7d68d911463f477a2418e6` — Art. 7.9.2/0., version 1454622
 - `p-f9cec5b05ad8d6811aee022b` — Art. 7.9.2/0., version 1454622
-- `p-d471f3d769c3e996e09e68ab` — Art. 12.3.31., version 1457682
 - `p-9d37f196766325c7af4d5c9b` — Art. 12.3.32., version 1457683
 - `p-5f9370646e214243d6391c9b` — Art. 6.1.16., version 1464999
 - `p-c712191755965761352ffb8e` — Art. 6.1.16., version 1464999
@@ -280,18 +280,18 @@ Remaining assigned passages without a new proposition (screened for topic only; 
 
 Office/EPN thresholds and exemptions; renewable noncompliance adjustments; extension calculation; transition and loan amendments; annex XI biomass emissions tables, variables, formulas and units; table/formula validation required.
 
-Propositions (3):
+Propositions (5):
 
 - [Archived E-level exemption for small office in mixed or industrial building](../propositions/lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) — `p-56cfa8ec98c47f0dfb4fad45`
 - [E-level calculation scope for building extensions](../propositions/lk-f2b89e3c-a8fe-4b16-8a27-dc5e371f209b.json) — `p-73851119b8901827a81f2cb6`
 - [Renovation credit subsidy amended provision application date](../propositions/lk-a630c5e1-d1a6-4e09-a7c3-0529b8e4f61d.json) — `p-a5a6e61e9528422c5078a8e5`
+- [Archived E-level tightening for renewable-energy noncompliance from 2023](../propositions/lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6.json) — `p-b86ba39bec7667f1b17f483d`
+- [Historical emergency-purchase dwelling renovation project waiver](../propositions/lk-bfa71f14-8266-4315-a5a1-b570c3d4e5f6.json) — `p-bfa71f148266531575a1b570`
 
 Remaining assigned passages without a new proposition (screened for topic only; requires full context and duplicate assessment):
 
 - `p-089d7b1326d2ff40f020560e` — Art. 9.1.11., version 1465049
 - `p-7a28159d7f5ec9f353505bab` — Art. 9.1.11., version 1465049
-- `p-b86ba39bec7667f1b17f483d` — Art. 9.1.11., version 1465049
-- `p-bfa71f148266531575a1b570` — Art. 12.3.30., version 1465070
 - `p-07053cf51b9579d9e752c392` — Art. XI, version 1465078
 - `p-208c5df00eaaff514a56ffbb` — Art. XI, version 1465078
 - `p-c0614aa592d51ce937aa109f` — Art. XI, version 1465078
