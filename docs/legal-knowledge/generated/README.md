@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 620. Passage ranges: 87366.
+Sources: 632. Passage ranges: 88523.
 
 ## Extraction status
 
-- EXTRACTED: 607
+- EXTRACTED: 619
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -64,7 +64,7 @@ Sources: 620. Passage ranges: 87366.
 | [PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv](sources/constructiv-statutes-cao-2026.md) | VERIFIED | EXTRACTED | 6 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
-| [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived](sources/nar-cao-46-night-work.md) | VERIFIED | EXTRACTED | 52 |
+| [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; superseded by the coordinated text of 30 May 2023 (&#96;nar-cao-46-night-work-coordinated&#96;), which adds the indexation coefficients of agreements nos. 46/25 (2021) and 46/26 (2022); the binding royal decree is &#96;nar-cao-46-binding-gazette-1990-06-13&#96;](sources/nar-cao-46-night-work.md) | SUPERSEDED | EXTRACTED | 52 |
 | [National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coordinated version with Nos. 46 sexies and 46 septies (NAR)](sources/nar-cao-46-night-work-coordinated.md) | VERIFIED | EXTRACTED | 51 |
 | [National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text](sources/nar-cao-68-camera-surveillance.md) | VERIFIED | EXTRACTED_WITH_GAPS | 34 |
 | [National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text](sources/nar-cao-81-online-communication-monitoring.md) | VERIFIED | EXTRACTED | 55 |
@@ -76,6 +76,7 @@ Sources: 620. Passage ranges: 87366.
 | [PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md) | VERIFIED | EXTRACTED | 29 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy](sources/pc124-cao-2009-05-14-seniority-bonus.md) | VERIFIED | EXTRACTED | 8 |
+| [PC 124 agreement of 8 October 2009 on new work regimes (96323/CO/124), amending the agreement of 22 June 2006 for undertakings producing or delivering ready-mixed concrete, deposited text; binding royal decree of 13 June 2010 per the FOD WASO search, not in the copy](sources/pc124-cao-2009-10-08-ready-mixed-work-regimes-amendment.md) | VERIFIED | EXTRACTED | 17 |
 | [PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 archived separately as pc124-working-time-cao-binding-2010-06-13](sources/pc124-cao-2009-10-08-working-time-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
 | [PC 124 agreement of 13 June 2013 on the wage and working conditions of workers in dredging undertakings (116029/CO/124), deposited text; open-ended, in force 1 August 2013 (art. 23), replaces 113954/CO/124; binding royal decree of 21 February 2014 (Gazette 5 August 2014) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2013-06-13-dredging-conditions.md) | VERIFIED | EXTRACTED | 36 |
@@ -90,7 +91,9 @@ Sources: 620. Passage ranges: 87366.
 | [PC 124 collective agreement of 30 September 2019 executing Labour Act art. 26bis (overtime) for certain companies](sources/pc124-cao-2019-09-30-overtime.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)](sources/pc124-cao-2019-09-30-travel.md) | VERIFIED | EXTRACTED | 30 |
 | [PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories](sources/pc124-cao-2019-09-30-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 agreement of 9 January 2020 amending the agreement of 12 June 2014 on worker categories (157427/CO/124), deposited text; binding royal decree of 22 June 2020 per the FOD WASO search, not in the copy](sources/pc124-cao-2020-01-09-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 agreement of 16 December 2021 on risk groups (169183/CO/124), deposited text; 1 January 2021 to 31 December 2022 (art. 34); binding royal decree of 1 May 2022 (Gazette 20 September 2022) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2021-12-16-risk-groups.md) | SUPERSEDED | EXTRACTED | 44 |
+| [PC 124 agreement of 20 January 2022 amending the agreement of 12 June 2014 on worker categories (172483/CO/124), deposited text; binding royal decree of 14 October 2022 per the FOD WASO search, not in the copy](sources/pc124-cao-2022-01-20-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
 | [PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)](sources/pc124-cao-2022-05-12-basic-safety.md) | VERIFIED | EXTRACTED | 24 |
 | [PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived](sources/pc124-cao-2023-06-26-application-procedures.md) | VERIFIED | EXTRACTED | 15 |
@@ -344,20 +347,26 @@ Sources: 620. Passage ranges: 87366.
 | [Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)](sources/economic-law-code-2013.md) | VERIFIED | EXTRACTED | 2795 |
 | [EEA Joint Committee Decision No 76/2011 of 1 July 2011 amending Annex VI (social security) and Protocol 37 to the EEA Agreement (OJ L 262, 6 October 2011, p. 33): takes Regulations 883/2004, 987/2009 and 988/2009 into the EEA Agreement; Dutch text as published](sources/eea-joint-committee-decision-76-2011.md) | VERIFIED | EXTRACTED | 33 |
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)](sources/eidas-regulation-910-2014.md) | VERIFIED | EXTRACTED | 81 |
+| [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)](sources/eidas-regulation-910-2014-consolidated-2024-05-20.md) | VERIFIED | EXTRACTED | 141 |
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026](sources/electrical-installations-book-1-v07-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 643 |
 | [Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated](sources/electrical-installations-royal-decree-2019.md) | VERIFIED | EXTRACTED | 57 |
+| [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
 | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)](sources/employment-contracts-act-1978.md) | VERIFIED | EXTRACTED | 276 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
+| [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
 | [Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)](sources/eu-clp-regulation-1272-2008.md) | VERIFIED | EXTRACTED | 902 |
 | [Regulation (EU) 2024/3110, construction products, Dutch text as published](sources/eu-construction-products-regulation-2024-3110.md) | VERIFIED | EXTRACTED | 471 |
 | [Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026](sources/eu-construction-products-regulation-305-2011.md) | VERIFIED | EXTRACTED | 59 |
 | [Regulation (EU) 2024/2847 (Cyber Resilience Act), Dutch consolidated text of 20 November 2024](sources/eu-cyber-resilience-act-2024-2847.md) | VERIFIED | EXTRACTED | 112 |
+| [Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance (incl. the withdrawal function, new art. 11a of Directive 2011/83/EU), Dutch text as published](sources/eu-distance-financial-services-directive-2023-2673.md) | VERIFIED | EXTRACTED | 150 |
 | [Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024](sources/eu-driving-times-regulation-561-2006.md) | VERIFIED | EXTRACTED | 56 |
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
+| [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |
 | [Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026](sources/eu-machinery-regulation-2023-1230.md) | VERIFIED | EXTRACTED | 221 |
+| [Regulation (EU) 2024/3228 repealing Regulation (EU) No 524/2013 (online dispute resolution platform), Dutch text as published](sources/eu-odr-repeal-regulation-2024-3228.md) | VERIFIED | EXTRACTED | 8 |
 | [Regulation (EC) No 1907/2006 (REACH), Dutch consolidated text of 22 June 2026](sources/eu-reach-regulation-1907-2006.md) | VERIFIED | EXTRACTED | 1007 |
 | [Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6b to 6e-bis-FCM), consolidated Dutch text of 13 August 2026](sources/eu-regulation-2017-1151.md) | VERIFIED | EXTRACTED | 720 |
 | [Regulation (EU) 2020/683 on administrative requirements for type approval of motor vehicles, consolidated Dutch text of 29 November 2026](sources/eu-regulation-2020-683.md) | VERIFIED | EXTRACTED | 393 |
@@ -459,6 +468,7 @@ Sources: 620. Passage ranges: 87366.
 | [Royal decree of 5 July 1978 setting up certain joint committees](sources/joint-committees-royal-decree-1978-07-05.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction](sources/joint-liability-construction-royal-decree-2013-08-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
+| [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |
@@ -528,6 +538,7 @@ Sources: 620. Passage ranges: 87366.
 | [Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text](sources/posting-act-2002.md) | VERIFIED | EXTRACTED | 42 |
 | [Directive 96/71/EC on the posting of workers in the framework of the provision of services, consolidated to 30 July 2020, Dutch text; art. 3(2) and the annex listing the construction activities; EUR-Lex consolidation, for information only ("dient louter ter informatie en is juridisch niet bindend")](sources/posting-directive-96-71-consolidated-2020.md) | VERIFIED | EXTRACTED | 16 |
 | [Act of 8 December 2013 amending art. 30bis of the Act of 27 June 1969 and inserting the presence registration (arts. 31bis to 31octies) in the Act of 4 August 1996](sources/presence-registration-act-2013-12-08.md) | VERIFIED | EXTRACTED | 29 |
+| [Royal decree of 30 June 1996 on the indication of prices of products and services and the order form (bestelbon), Justel consolidated text](sources/price-indication-order-form-royal-decree-1996-06-30.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated](sources/privacy-act-2018.md) | VERIFIED | EXTRACTED | 399 |
 | [Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text](sources/procurement-execution-rules-2013.md) | VERIFIED | EXTRACTED | 589 |
 | [Programme Act of 22 December 1989, consolidated](sources/programme-act-1989-12-22.md) | VERIFIED | EXTRACTED | 425 |
@@ -542,6 +553,7 @@ Sources: 620. Passage ranges: 87366.
 | [Public Procurement Act of 17 June 2016, Justel consolidated text](sources/public-procurement-act-2016.md) | VERIFIED | EXTRACTED | 430 |
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
+| [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus](sources/recovery-code-art-53.md) | VERIFIED | EXTRACTED | 5 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus](sources/recovery-code-art-54.md) | VERIFIED | EXTRACTED | 11 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus](sources/recovery-code-art-55.md) | VERIFIED | EXTRACTED | 7 |

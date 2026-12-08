@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9e2d08dc-0083-46e4-940c-e20b0772ed28",
+  "kind": "exception",
+  "title": "Unemployment royal decree art. 55: no benefit for working days on which work is customarily not done in the sector, region, place or undertaking while the employment contract continues",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "voor de werkdagen waarop gewoonlijk niet gewerkt wordt ingevolge de gebruiken in de sector, de streek, de plaats of de onderneming, zolang de werknemer door een arbeidsovereenkomst verbonden blijft."
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "De be�indiging van de arbeidsovereenkomst komt evenwel niet in aanmerking indien zij uitsluitend betrekking heeft op de werkdagen waarop gewoonlijk niet gewerkt wordt"
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "behalve indien de duur van de werkonderbreking meer dan dertig dagen bedraagt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "Deze bepaling geldt niet voor periodes van tijdelijk werkloosheid;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "(voor de zaterdagen of halve zaterdagen, die door de Minister, na advies van het beheerscomit"
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "Geen uitkering wordt toegekend:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "quote": "Deze bepaling geldt niet voor de inkomensgarantie-uitkering die de deeltijdse werknemer"
+    }
+  ],
+  "actor": {
+    "text": "A worker still bound by an employment contract, for example on temporary unemployment.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Receives no benefit for working days on which, by custom of the sector, region, place or undertaking, no work is normally done.",
+    "evidenceIds": ["e6", "e1"]
+  },
+  "conditions": [
+    {
+      "text": "Ending the contract only for such customary inactivity days and resuming afterwards does not change this, unless the interruption lasts more than thirty days.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "No benefit either for Saturdays or half Saturdays the Minister assimilates to non-compensable days.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The bar for customary non-working days (1°) does not apply to the income guarantee allowance a part-time worker normally receives during the period of part-time work.",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "The bar on benefits for reducing work by at least half to raise a child (5°) does not apply to periods of temporary unemployment.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Thirty-day interruption threshold.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-76e886cae64e0bf6b79a52b2da500517 (p-24a64b2365912b40aca3efb1).",
+    "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
+    "Whether PC 124 collective rest days count as customary inactivity days for this article was not analysed (they are usually paid rest days). For Flie, the company's customary non-working days should not be shown as temporary-unemployment days.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
