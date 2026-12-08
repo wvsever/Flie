@@ -86,7 +86,10 @@ export function temporaryMobileAt(
  * The grounds offered when the company records an exemption from basic safety training, each
  * needing proof the company keeps: the decree's (art. 50bis, § 2, and art. 50septies) for
  * everyone, and the PC 124 agreement's (art. 6) for a worker marked as a PC 124 blue-collar
- * worker. Flie records the ground picked and does not judge it.
+ * worker. Flie records the ground picked and does not judge it. `agency-safety-pass` is art. 6's
+ * fifth dash: the worker meets the conditions of art. 3 of the agency-work agreement of
+ * 4 December 2014 (125614/CO/124) (owner decision of 8 December 2026,
+ * D-470ba215-7ab8-42d4-859a-212bd28412c4).
  */
 export const DECREE_GROUNDS: readonly ExemptionGround[] = [
   'other-training',
@@ -97,6 +100,7 @@ export const PC124_GROUNDS: readonly ExemptionGround[] = [
   'vca-certificate',
   'constructiv',
   'sector-experience',
+  'agency-safety-pass',
 ];
 
 /** The grounds offered for a kind: none but for basic safety training. */
@@ -279,9 +283,10 @@ export function addYears(date: string, years: number): string {
 /**
  * Training under chapter II of the PC 124 agreement of 12 May 2022 exists from that agreement's
  * start (art. 12: in force 1 April 2022). An earlier training meets the duty only through art. 6
- * (a VCA certificate, a Constructiv certificate or validated course, or experience). No saved text
- * says how a training before that day is counted (Fable review, 7 December 2026): Flie assumes it
- * counts under art. 6 and says so beside the date.
+ * (a VCA certificate, a Constructiv certificate or validated course, experience, or the agency-work
+ * conditions). No saved text says whether a training before that day counts under art. 6 (Fable
+ * review, 7 December 2026), so the refresher date is unknown, with the date it would be if it
+ * does (owner decision of 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4).
  */
 const PC124_CHAPTER_II_FROM = '2022-04-01';
 /** Art. 11/1, § 3: workers who entered the sector before this day (agreement of 19 March 2026). */
@@ -296,19 +301,26 @@ const PC124_FIRST_BY = '2035-12-31';
  * shown only for a worker the company marked as a PC 124 blue-collar worker and who has a basic
  * safety training record. From a training recorded on or after 1 April 2022, the start of the
  * chapter II training, ten years after the latest day obtained (§ 2). A worker covered only by an
- * exemption on an art. 6 ground (`PC124_GROUNDS`), or, as an assumption marked `assumed`, by a
- * training before 1 April 2022, met the duty through art. 6 (§ 3, first paragraph: "die
- * overeenkomstig artikel 6 voldoen", saved copy pc124-safety-cao-binding-2026-09-03): the first
- * refresher is due by 31 December 2035 for someone in the sector before 1 April 2026, or ten years
- * after entry when later, unknown without the day of entry. An exemption on any other ground (the
- * decree's, or own wording) is not an art. 6 ground, so § 3 gives no date: `not-art6`. It is
- * advice and not an end date.
+ * exemption on an art. 6 ground (`PC124_GROUNDS`) met the duty through art. 6 (§ 3, first
+ * paragraph: "die overeenkomstig artikel 6 voldoen", saved copy
+ * pc124-safety-cao-binding-2026-09-03): the first refresher is due by 31 December 2035 for someone
+ * in the sector before 1 April 2026, or ten years after entry when later, unknown without the day
+ * of entry. A training before 1 April 2022 with neither is `early`: unknown, since no saved text
+ * says whether it counts under art. 6, with the § 3 date it would give if it does (`basis`
+ * `by-2035` or `after-entry`, `on` that date; `entry-unknown`, `on` null). An exemption on any
+ * other ground (the decree's, or own wording) is not an art. 6 ground, so § 3 gives no date:
+ * `not-art6`. It is advice and not an end date.
  */
 export type Refresher =
   | { readonly state: 'not-known' }
   | { readonly state: 'not-art6' }
-  | { readonly state: 'unknown-entry'; readonly assumed?: true }
-  | { readonly state: 'later' | 'soon' | 'past'; readonly on: string; readonly assumed?: true };
+  | { readonly state: 'unknown-entry' }
+  | {
+      readonly state: 'early';
+      readonly basis: 'by-2035' | 'after-entry' | 'entry-unknown';
+      readonly on: string | null;
+    }
+  | { readonly state: 'later' | 'soon' | 'past'; readonly on: string };
 
 export function pc124Refresher(
   records: readonly Pick<
@@ -327,28 +339,31 @@ export function pc124Refresher(
     .sort();
   const latest = trained[trained.length - 1];
   if (latest !== undefined && latest >= PC124_CHAPTER_II_FROM)
-    return dueState(addYears(latest, 10), today, false);
+    return dueState(addYears(latest, 10), today);
   const art6 = basic.some(
     (record) =>
       record.exemptionReason !== null &&
       record.exemptionGround !== null &&
       PC124_GROUNDS.includes(record.exemptionGround),
   );
-  // Only an earlier training or a non-art. 6 exemption is left: § 3 holds only by assumption.
+  // Only an earlier training or a non-art. 6 exemption is left.
   if (!art6 && latest === undefined) return { state: 'not-art6' };
-  const assumed = !art6;
-  if (profile.sectorEntryOn === null)
-    return assumed ? { state: 'unknown-entry', assumed } : { state: 'unknown-entry' };
-  const on =
-    profile.sectorEntryOn < PC124_REFRESHER_FROM
-      ? PC124_FIRST_BY
-      : addYears(profile.sectorEntryOn, 10);
-  return dueState(on, today, assumed);
+  const entry = profile.sectorEntryOn;
+  const before = entry !== null && entry < PC124_REFRESHER_FROM;
+  if (!art6) {
+    // A training before 1 April 2022: unknown, with what § 3 would give if it counts.
+    if (entry === null) return { state: 'early', basis: 'entry-unknown', on: null };
+    return before
+      ? { state: 'early', basis: 'by-2035', on: PC124_FIRST_BY }
+      : { state: 'early', basis: 'after-entry', on: addYears(entry, 10) };
+  }
+  if (entry === null) return { state: 'unknown-entry' };
+  return dueState(before ? PC124_FIRST_BY : addYears(entry, 10), today);
 }
 
-function dueState(on: string, today: string, assumed: boolean): Refresher {
+function dueState(on: string, today: string): Refresher {
   const state = on < today ? 'past' : on <= shiftDays(today, ENDING_DAYS) ? 'soon' : 'later';
-  return assumed ? { state, on, assumed } : { state, on };
+  return { state, on };
 }
 
 /**

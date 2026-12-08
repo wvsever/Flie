@@ -345,8 +345,8 @@ describe('CalendarPage', () => {
     const section = root.querySelector<HTMLElement>('.replacement-days');
     expect(section?.textContent).toContain('the royal decree of 7 September 2026 sets the days');
     expect(section?.textContent).toContain('Construction (PC 124): Friday, 7 May 2027');
-    // The suggestion stays the first usual working day after the holiday: Flie does not record
-    // whether the company falls under PC 124.
+    // The suggestion stays the first usual working day after the holiday: the company recorded no
+    // joint committee (ADR 0050), so Flie does not know whether it falls under PC 124.
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
       '2027-05-03',
     );

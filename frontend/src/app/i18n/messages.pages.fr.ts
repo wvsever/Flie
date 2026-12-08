@@ -2305,8 +2305,12 @@ export const pagesFr: PageMessages = {
   'safety.refresher.not-known': 'Recyclage CP 124 : pas connu comme applicable.',
   'safety.refresher.not-art6':
     'Recyclage CP 124 : inconnu, le motif de dispense enregistré n’est pas un motif de l’art. 6 de la CCT CP 124.',
-  'safety.refresher.assumed':
-    'Suppose que la formation antérieure relève de l’art. 6 (délivrée ou validée par Constructiv) ; la CCT ne dit pas comment compter une formation antérieure au 1er avril 2022.',
+  'safety.refresher.early.by-2035':
+    'Premier recyclage CP 124 à suivre : inconnu ; au plus tard le {date} si cette formation relève de l’art. 6. La formation est antérieure au 1er avril 2022 et la CCT ne dit pas si elle en relève.',
+  'safety.refresher.early.after-entry':
+    'Premier recyclage CP 124 à suivre : inconnu ; dix ans après l’entrée dans le secteur, au plus tard le {date}, si cette formation relève de l’art. 6. La formation est antérieure au 1er avril 2022 et la CCT ne dit pas si elle en relève.',
+  'safety.refresher.early.entry-unknown':
+    'Premier recyclage CP 124 à suivre : inconnu ; si cette formation relève de l’art. 6, cela dépend de la date d’entrée dans le secteur (au plus tard le 31 décembre 2035 si elle précède le 1er avril 2026, sinon dix ans après l’entrée). La formation est antérieure au 1er avril 2022 et la CCT ne dit pas si elle en relève.',
   'safety.refresher.newVca':
     'Un nouveau diplôme VCA vaut recyclage (art. 11/1 § 4) ; enregistrez-le comme formation avec sa date.',
   'safety.sectorEntry': 'Entré dans le secteur de la construction le (facultatif)',
@@ -2320,13 +2324,15 @@ export const pagesFr: PageMessages = {
     'Attestation de Constructiv ou formation validée (CCT CP 124, art. 6), preuve nécessaire',
   'safety.exemptionChoice.vca-certificate':
     'Certificat VCA en cours de validité (CCT CP 124, art. 6), preuve nécessaire',
+  'safety.exemptionChoice.agency-safety-pass':
+    'Intérimaire qui remplit les conditions de l’article 3 de la CCT du 4 décembre 2014 relative au travail intérimaire dans la construction (125614/CO/124), comme un passeport de sécurité d’au moins 16 heures (CCT CP 124, art. 6), preuve nécessaire',
   'safety.attestationDate': 'Indiquez la date de l’attestation comme jour d’obtention.',
   'safety.noFixedDate':
     'pas de date fixe dans l’arrêté royal ; à répéter régulièrement, sauf si l’employeur peut démontrer que les connaissances restent à jour par une formation et une information régulières ou continues, et l’expérience pratique',
   'safety.lack.infoFirst':
-    '{kind} : informations sur le chantier nécessaires avant le premier jour',
+    '{kind} : informations sur le chantier nécessaires avant le premier jour sur ce chantier ; l’arrêté royal ne dit pas si c’est une fois ou par chantier, Flie le rappelle donc pour chaque chantier',
   'safety.lack.info':
-    '{kind} : informations sur le chantier nécessaires avant le premier jour ({date})',
+    '{kind} : informations sur le chantier nécessaires avant le premier jour sur ce chantier ({date}) ; l’arrêté royal ne dit pas si c’est une fois ou par chantier, Flie le rappelle donc pour chaque chantier',
   'safety.refused.too-many':
     'Ce travailleur a déjà 30 enregistrements de sécurité en cours. Retirez-en un d’abord.',
   'safety.refused.label': 'Donnez un nom à la formation.',

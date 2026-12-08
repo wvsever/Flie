@@ -2274,8 +2274,12 @@ export const pagesNl: PageMessages = {
   'safety.refresher.not-known': 'Opfrissing PC 124: niet bekend dat ze geldt.',
   'safety.refresher.not-art6':
     'Opfrissing PC 124: onbekend, de ingevulde vrijstellingsgrond is geen grond van art. 6 van de cao PC 124.',
-  'safety.refresher.assumed':
-    'Gaat ervan uit dat de eerdere opleiding onder art. 6 valt (door Constructiv afgegeven of gevalideerd); de cao zegt niet hoe een opleiding van vóór 1 april 2022 telt.',
+  'safety.refresher.early.by-2035':
+    'Eerste opfrissing PC 124 te volgen: onbekend; uiterlijk op {date} als deze opleiding onder art. 6 valt. De opleiding is van vóór 1 april 2022 en de cao zegt niet of ze daaronder valt.',
+  'safety.refresher.early.after-entry':
+    'Eerste opfrissing PC 124 te volgen: onbekend; 10 jaar na de intrede in de sector, uiterlijk op {date}, als deze opleiding onder art. 6 valt. De opleiding is van vóór 1 april 2022 en de cao zegt niet of ze daaronder valt.',
+  'safety.refresher.early.entry-unknown':
+    'Eerste opfrissing PC 124 te volgen: onbekend; als deze opleiding onder art. 6 valt, hangt het af van wanneer de werknemer in de sector startte (uiterlijk op 31 december 2035 als dat vóór 1 april 2026 was, anders uiterlijk 10 jaar na de intrede). De opleiding is van vóór 1 april 2022 en de cao zegt niet of ze daaronder valt.',
   'safety.refresher.newVca':
     'Een nieuw VCA-diploma geldt als opfrissing (art. 11/1 § 4); vul het in als opleiding met zijn datum.',
   'safety.sectorEntry': 'In de bouwsector gestart op (optioneel)',
@@ -2289,11 +2293,15 @@ export const pagesNl: PageMessages = {
     'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
   'safety.exemptionChoice.vca-certificate':
     'Geldig VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.agency-safety-pass':
+    'Uitzendkracht die voldoet aan de voorwaarden van artikel 3 van de cao van 4 december 2014 over uitzendarbeid in het bouwbedrijf (125614/CO/124), zoals een veiligheidspas van ten minste 16 uur (cao PC 124, art. 6), bewijs nodig',
   'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
   'safety.noFixedDate':
     'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft door regelmatige of continue opleiding en informatieverstrekking, en praktijkervaring',
-  'safety.lack.infoFirst': '{kind}: werfinformatie nodig vóór de eerste dag',
-  'safety.lack.info': '{kind}: werfinformatie nodig vóór de eerste dag ({date})',
+  'safety.lack.infoFirst':
+    '{kind}: werfinformatie nodig vóór de eerste dag op deze werf; het koninklijk besluit zegt niet of dat één keer of per werf is, dus Flie herinnert eraan per werf',
+  'safety.lack.info':
+    '{kind}: werfinformatie nodig vóór de eerste dag op deze werf ({date}); het koninklijk besluit zegt niet of dat één keer of per werf is, dus Flie herinnert eraan per werf',
   'safety.refused.too-many':
     'Deze werknemer heeft al 30 geldige veiligheidsgegevens. Trek er eerst een in.',
   'safety.refused.label': 'Geef de opleiding een naam.',

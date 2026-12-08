@@ -323,7 +323,7 @@ export const pagesEn = {
   'yearly.back': 'Hours',
   'yearly.title': 'Yearly hours (construction)',
   'yearly.intro':
-    'Advice only, for the blue-collar workers of a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. On a date a recorded 9-hour day covers, Flie counts from 9 hours, the daily limit the Labour Act's art. 20 § 1 lets be raised to nine hours, and where the result differs it also shows the stricter count from 8 hours, since art. 7 § 1 names only the limits of art. 19: hours above 8 rather than 9, and days above 9:30 rather than 10:30. The saved texts do not settle which count applies. Extra hours are allowed only in the summer period or a period of intense activity. Saturday hours are deducted from the 180 (art. 7 § 2); the text does not count them among the first 130 extra hours, and Flie does not either. Nothing is paid, refused or filed.',
+    'Advice only, for the blue-collar workers of a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. On a date a recorded 9-hour day covers, Flie counts from 9 hours, the daily limit the Labour Act’s art. 20 § 1 lets be raised to nine hours, and where the result differs it also shows the stricter count from 8 hours, since art. 7 § 1 names only the limits of art. 19: hours above 8 rather than 9, and days above 9:30 rather than 10:30. The saved texts do not settle which count applies. Extra hours are allowed only in the summer period or a period of intense activity. Saturday hours are deducted from the 180 (art. 7 § 2); the text does not count them among the first 130 extra hours, and Flie does not either. Nothing is paid, refused or filed.',
   'yearly.year': 'Year',
   'yearly.loading': 'Reading the recorded time of the year…',
   'yearly.summary':
@@ -395,7 +395,7 @@ export const pagesEn = {
   'workingTime.next.companyWeek':
     "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
   'workingTime.next.saturday':
-    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work for blue-collar workers in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement. When such a derogation puts work outside the Saturday limit of the Act of 6 April 1960 (art. 4), art. 5 requires that \"de Minister tot wiens bevoegdheid de arbeid behoort\" (the Minister responsible for labour) be informed in the manner and within the time the King sets, unless the arrangement is provided for in the work rules; the royal decree of 30 May 1960, art. 2, asks for a letter to the social inspector of the district where the works are carried out, at the latest the day before the derogation is used. An employer without work rules available at the place of the works cannot rely on these derogations (Act of 6 April 1960, art. 5).",
+    'In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work for blue-collar workers in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker\'s voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement. When such a derogation puts work outside the Saturday limit of the Act of 6 April 1960 (art. 4), art. 5 requires that "de Minister tot wiens bevoegdheid de arbeid behoort" (the Minister responsible for labour) be informed in the manner and within the time the King sets, unless the arrangement is provided for in the work rules; the royal decree of 30 May 1960, art. 2, asks for a letter to the social inspector of the district where the works are carried out, at the latest the day before the derogation is used. An employer without work rules available at the place of the works cannot rely on these derogations (Act of 6 April 1960, art. 5).',
   'workingTime.next.saturdayAgreement':
     "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count. It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.back': 'Settings',
@@ -2246,8 +2246,12 @@ export const pagesEn = {
   'safety.refresher.not-known': 'PC 124 refresher: not known to apply.',
   'safety.refresher.not-art6':
     'PC 124 refresher: unknown, the recorded exemption ground is not one of art. 6 of the PC 124 agreement.',
-  'safety.refresher.assumed':
-    'Assumes the earlier training counts under art. 6 (Constructiv-issued or validated); the agreement does not say how a training before 1 April 2022 is counted.',
+  'safety.refresher.early.by-2035':
+    'First PC 124 refresher due: unknown; at the latest {date} if this training counts under art. 6. The training is from before 1 April 2022, and the agreement does not say whether it does.',
+  'safety.refresher.early.after-entry':
+    'First PC 124 refresher due: unknown; ten years after entry into the sector, by {date}, if this training counts under art. 6. The training is from before 1 April 2022, and the agreement does not say whether it does.',
+  'safety.refresher.early.entry-unknown':
+    'First PC 124 refresher due: unknown; if this training counts under art. 6, it depends on when the worker entered the sector (by 31 December 2035 at the latest if before 1 April 2026, otherwise ten years after entry). The training is from before 1 April 2022, and the agreement does not say whether it does.',
   'safety.refresher.newVca':
     'A new VCA diploma counts as the refresher (art. 11/1 § 4); record it as a training with its date.',
   'safety.sectorEntry': 'Entered the construction sector on (optional)',
@@ -2261,11 +2265,15 @@ export const pagesEn = {
     'Constructiv attestation or validated training (PC 124 agreement, art. 6), needs proof',
   'safety.exemptionChoice.vca-certificate':
     'Valid VCA certificate (PC 124 agreement, art. 6), needs proof',
+  'safety.exemptionChoice.agency-safety-pass':
+    'Agency worker meeting the conditions of art. 3 of the agreement of 4 December 2014 on agency work in construction (125614/CO/124), such as a safety passport of at least 16 hours (PC 124 agreement, art. 6), needs proof',
   'safety.attestationDate': 'Enter the date on the attestation as the day obtained.',
   'safety.noFixedDate':
     'no fixed date in the royal decree; repeat regularly unless the employer can show the knowledge stays current through regular or continuing training and information, and practical experience',
-  'safety.lack.infoFirst': '{kind}: site information needed before the first day',
-  'safety.lack.info': '{kind}: site information needed before the first day ({date})',
+  'safety.lack.infoFirst':
+    '{kind}: site information needed before the first day on this site; the royal decree does not say whether once or for each site, so Flie reminds for each site',
+  'safety.lack.info':
+    '{kind}: site information needed before the first day on this site ({date}); the royal decree does not say whether once or for each site, so Flie reminds for each site',
   'safety.refused.too-many':
     'This worker already has 30 current safety records. Withdraw one first.',
   'safety.refused.label': 'Give the course a name.',
