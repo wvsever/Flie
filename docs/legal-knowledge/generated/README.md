@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 512. Passage ranges: 77931.
+Sources: 523. Passage ranges: 78438.
 
 ## Extraction status
 
-- EXTRACTED: 501
-- EXTRACTED_WITH_GAPS: 8
+- EXTRACTED: 511
+- EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
 
@@ -133,6 +133,7 @@ Sources: 512. Passage ranges: 77931.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [FOD Financien, Belcotax-on-web brochure, income 2026 (not law)](sources/belcotax-on-web-brochure-income-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 302 |
 | [Brugel decision 136 of 17 June 2020 approving amendments to the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-136-2020-technical-regulations.md) | VERIFIED | EXTRACTED | 18 |
 | [Brugel decision 260 of 21 February 2024 approving the Brussels gas distribution technical regulation, Gazette text](sources/brugel-decision-260-2024-gas-technical-regulation-gazette.md) | VERIFIED | EXTRACTED | 210 |
 | [Brugel decision 302 of 18 December 2024 on the model gas connection contract of Sibelga](sources/brugel-decision-302-2024-sibelga-gas-connection-contract.md) | VERIFIED | EXTRACTED | 5 |
@@ -141,7 +142,10 @@ Sources: 512. Passage ranges: 77931.
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
 | [Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)](sources/circular-2020-c-38-withholding-exemption-construction-teams.md) | VERIFIED | EXTRACTED | 38 |
 | [Circular 2021/C/99 on the calculation of the one-third norm for the payroll withholding exemptions, incl. team work on immovable works, FisconetPlus (not law)](sources/circular-2021-c-99-one-third-norm.md) | VERIFIED | EXTRACTED | 103 |
+| [Circular 2024/C/6 on the tax reduction and withholding exemption for overtime, temporary increase of the number of tax-favoured overtime hours, FisconetPlus (not law)](sources/circular-2024-c-6-overtime.md) | VERIFIED | EXTRACTED | 16 |
 | [FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus](sources/circular-2024-c-88.md) | VERIFIED | EXTRACTED | 104 |
+| [Circular 2025/C/53 on the tax reduction and withholding exemption for overtime, extension of the temporary increase, FisconetPlus (not law)](sources/circular-2025-c-53-overtime.md) | VERIFIED | EXTRACTED | 9 |
+| [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
 | [CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law)](sources/cwape-regulations-and-contracts-register.md) | VERIFIED | EXTRACTED | 42 |
 | [DIV, Crossroads Bank for Vehicles business glossary v1.5 of 23 December 2025, incl. the Euro standard field V.9 (not law)](sources/div-vehicle-crossroads-bank-business-glossary.md) | VERIFIED | EXTRACTED | 127 |
@@ -157,6 +161,7 @@ Sources: 512. Passage ranges: 77931.
 | [Vlaanderen, non-residential renovation obligations (text-only snapshot, not law)](sources/flemish-nonresidential-renovation-obligation.md) | VERIFIED | EXTRACTED | 11 |
 | [Vlaanderen, Flemish rainwater regulation guidance (text-only snapshot, not law)](sources/flemish-rainwater-guidance.md) | VERIFIED | EXTRACTED | 2 |
 | [Vlaanderen, residential renovation obligations (text-only snapshot, not law)](sources/flemish-residential-renovation-obligation.md) | VERIFIED | EXTRACTED | 9 |
+| [FOD WASO, the flexi-job employment contract (not law)](sources/fod-waso-flexi-job-contract.md) | VERIFIED | EXTRACTED | 24 |
 | [FOD WASO, monitoring the hours of part-time workers (not law)](sources/fod-waso-part-time-monitoring.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD Financiën: tax withholding in the construction sector (guidance, not law)](sources/fod-withholding-construction.md) | VERIFIED | EXTRACTED | 23 |
 | [FOD Financiën: summary of the tax withholding (guidance, not law)](sources/fod-withholding-summary.md) | VERIFIED | EXTRACTED | 21 |
@@ -186,9 +191,11 @@ Sources: 512. Passage ranges: 77931.
 | [Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)](sources/pc124-minimum-wages-2026.md) | VERIFIED | EXTRACTED | 19 |
 | [RSVZ, withholding in the social status of the self-employed (guidance)](sources/rsvz-withholding.md) | VERIFIED | EXTRACTED | 18 |
 | [RSVZ press release of 28 September 2026 on the withholding on invoices (not law)](sources/rsvz-withholding-press-release-2026-09-28.md) | VERIFIED | EXTRACTED | 4 |
+| [RSZ, Checkinatwork portal page with the notice that check in and out for works in immovable property starts on 1 April 2027 (not law)](sources/rsz-checkinatwork-portal.md) | VERIFIED | EXTRACTED | 13 |
 | [RSZ, Checkinatwork: who registers presence (not law)](sources/rsz-checkinatwork-who-registers.md) | VERIFIED | EXTRACTED | 22 |
 | [RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)](sources/rsz-client-report-about.md) | VERIFIED | EXTRACTED | 27 |
 | [RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)](sources/rsz-client-report-who.md) | VERIFIED | EXTRACTED | 16 |
+| [RSZ, DmfA instructions, flexi-jobs, scope (not law)](sources/rsz-dmfa-flexi-scope.md) | VERIFIED | EXTRACTED | 37 |
 | [RSZ DmfA instructions 2026/4, first-recruitment reduction (text-only snapshot, not law)](sources/rsz-first-recruitment-reduction.md) | VERIFIED | EXTRACTED | 29 |
 | [RSZ DmfA instructions 2026/4, structural reduction (text-only snapshot, not law)](sources/rsz-structural-reduction.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ DmfA instructions 2026/4, introduction to reductions (text-only snapshot, not law)](sources/rsz-target-group-reductions.md) | VERIFIED | EXTRACTED | 15 |
@@ -402,6 +409,7 @@ Sources: 512. Passage ranges: 77931.
 | [Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)](sources/normal-wage-bad-weather-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act](sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
+| [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction](sources/pc124-agency-work-binding-2015-10-26.md) | VERIFIED | EXTRACTED | 26 |
 | [Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023](sources/pc124-basic-safety-cao-binding-2023-02-17.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024](sources/pc124-basic-safety-cao-binding-2024-02-21.md) | VERIFIED | EXTRACTED | 14 |
@@ -582,11 +590,14 @@ Sources: 512. Passage ranges: 77931.
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
+| [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
+| [Liantis, waiting for new sectors that exclude flexi-jobs (not law)](sources/liantis-flexi-job-sector-exclusions.md) | SECONDARY_SOURCE | EXTRACTED | 24 |
 | [PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-a-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
 | [PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-b-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 23 |
 | [Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days](sources/securex-construction-calendar-2027.md) | SECONDARY_SOURCE | EXTRACTED | 19 |
+| [Securex, FAQ on withholding on invoices in construction and cleaning (not law)](sources/securex-withholding-construction-cleaning-faq.md) | SECONDARY_SOURCE | EXTRACTED | 24 |
 | [FisconetPlus collection of the VAT royal decrees updated to 14 February 2026, incl. royal decree no. 41 on proportional fines, copy hosted by CCI Namur](sources/vat-royal-decrees-fisconet-collection-2026-02.md) | SECONDARY_SOURCE | EXTRACTED_WITH_GAPS | 1377 |
 | [Walloon government decree of 16 July 2015 (numac 2015203921), Gazette publication of 2 September 2015, copy from PoWalCo](sources/walloon-site-coordination-rules-decree-2015-07-16-gazette.md) | SECONDARY_SOURCE | EXTRACTED | 103 |
 
