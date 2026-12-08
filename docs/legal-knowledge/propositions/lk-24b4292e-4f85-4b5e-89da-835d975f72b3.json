@@ -101,6 +101,22 @@
       "passageId": "p-03f9c371ff57b0670446cdde",
       "versionId": "",
       "quote": "het \"activeringsvergoedingsbewijs\", na het verstrijken van elke kalendermaand."
+    },
+    {
+      "id": "e13",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-775a8d45dbace6e2f4505741",
+      "versionId": "",
+      "quote": "hij verricht, in geval van terugbetaling door de arbeidsongevallenverzekeraar, aan de Rijksdienst een betaling van een bedrag gelijk aan het resultaat van de formule :"
+    },
+    {
+      "id": "e14",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-775a8d45dbace6e2f4505741",
+      "versionId": "",
+      "quote": "A X B X C/D, waarbij :"
     }
   ],
   "actor": {
@@ -108,8 +124,8 @@
     "evidenceIds": ["e1", "e6"]
   },
   "action": {
-    "text": "Gives the start-of-employment certificate with its commitments, deducts the activation allowance from the net wage it pays each month, completes the monthly activation-allowance form with wage and working-time data, and informs the unemployment office of any work accident of the worker.",
-    "evidenceIds": ["e5", "e6", "e7", "e9", "e11", "e12"]
+    "text": "Gives the start-of-employment certificate with its commitments, deducts the activation allowance from the net wage it pays each month, completes the monthly activation-allowance form with wage and working-time data, informs the unemployment office of any work accident of the worker and, when the work-accident insurer reimburses, pays the RVA an amount set by a formula.",
+    "evidenceIds": ["e5", "e6", "e7", "e9", "e11", "e12", "e13"]
   },
   "conditions": [
     {
@@ -124,7 +140,12 @@
       "evidenceIds": ["e2", "e3", "e8", "e10"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Payment to the RVA after reimbursement by the work-accident insurer: 0.9 x the allowance paid for the month x the taxable wage for the period of incapacity in that month / the taxable wage for that month.",
+      "evidenceIds": ["e13", "e14"]
+    }
+  ],
   "limitations": [
     "Research package rq-eff9f501739e61b854c2803154f18e31 and rq-8d05abf8ee7a4bed7ca57548ffd43381; passages cited: p-03f9c371ff57b0670446cdde, p-63946a8761b69b1cc3cc2b5f, p-775a8d45dbace6e2f4505741.",
     "Activation allowances are a regional competence (special act of 8 August 1980, art. 6 § 1, IX, 7°); which regional schemes exist and apply was not checked. Article inserted with effect from 1 August 2015.",
