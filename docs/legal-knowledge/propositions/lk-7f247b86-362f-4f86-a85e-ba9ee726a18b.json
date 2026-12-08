@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+  "kind": "obligation",
+  "title": "Preparing and paying the social-part withholding with a unique structured communication",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "U kunt de betaling van de inhouding voorbereiden via de webapplicatie checkinhoudingsplicht.be Nieuw venster of via de webservice ‘BillRetainment’."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "Vermeld de gestructureerde mededeling bij de betaling van de inhouding."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "gebruik een gestructureerde mededeling niet voor meerdere voorbereidingen, want elke mededeling is uniek"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-66f6339d9ef92c4c4a52dab9",
+      "versionId": "",
+      "quote": "De onderneming waarop de inhouding op factuur van toepassing is, ontvangt via e-Box Enterprise of per post een melding van uw inhouding op factuur."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "U moet een attest aanvragen bij de FOD Financiën en de inhouding betalen met de gestructureerde mededeling die in dit attest wordt vermeld."
+    }
+  ],
+  "actor": {
+    "text": "Payer applying the withholding.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Prepares the social-part payment via checkinhoudingsplicht.be or BillRetainment, obtains a structured communication and states it on the payment; for the tax part, pays with the structured communication from the FOD Financiën attestation. The withheld undertaking is notified via e-Box Enterprise or by post.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Each structured communication is unique to one preparation and must not be reused for several preparations.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "The undertaking subject to withholding is notified of the payment via e-Box Enterprise or by post (e4); the guidance does not say what the payer must send to the contractor.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

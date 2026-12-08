@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197",
+  "kind": "reference",
+  "title": "Identifying the reporting institution from the withholding percentage and regularisation contacts",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-e4f5f0002f385a443e459fcb",
+      "versionId": "",
+      "quote": "Op basis van het weergegeven percentage kunt u afleiden welke instelling uw onderneming als inhoudingsplichtig heeft gemeld"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-e4f5f0002f385a443e459fcb",
+      "versionId": "",
+      "quote": "35%: contacteer de RSZ\n15%: contacteer het RSVZ\n50%: contacteer de RSZ en het RSVZ"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-e4f5f0002f385a443e459fcb",
+      "versionId": "",
+      "quote": "De verwerking kan enkele dagen in beslag nemen"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-978d12cecfdd5777c072eb8b",
+      "versionId": "",
+      "quote": "U kunt het betaalbewijs sturen naar het e-mailadres inhoudingen@rsz.fgov.be."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-978d12cecfdd5777c072eb8b",
+      "versionId": "",
+      "quote": "Afhankelijk van de bankrekening die uw klant bij de betaling heeft gebruikt, kan u contact opnemen met:"
+    }
+  ],
+  "actor": {
+    "text": "An undertaking shown as subject to withholding, or whose invoice was over-withheld.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "Derives from the displayed percentage which institution reported it (tax 15%: FOD Financiën; social 35%: RSZ, 15%: RSVZ, 50%: RSZ and RSVZ); sends RSZ payment proof by e-mail; for excess withholding, contacts FOD Financiën or RSZ according to the account the client used.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "RSVZ regularisation on checkinhoudingsplicht.be can take several days.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Payment proof for PDOK/FBZB or RSVZ situations is not sent to RSZ; contact those bodies directly (same FAQ). Contact details may change.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

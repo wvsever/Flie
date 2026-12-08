@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+  "kind": "definition",
+  "title": "Factors creating an RSZ social debt for invoice withholding",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "quote": "De onderneming heeft niet alle vereiste DmfA-aangiften ingediend, tot en met die voor het voorlaatste afgelopen kwartaal; en/of"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "quote": "De onderneming is de RSZ een bedrag van meer dan 2.500 euro verschuldigd in de vorm van bijdragen, opslagen, forfaitaire vergoedingen, verwijlintresten of gerechtskosten; en/of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "quote": "De werkgever valt onder de bevoegdheid van het Paritair Comité van het Bouwbedrijf (PC 124) en heeft de voorschotten voorzien in artikel 34bis, §1 en 2 van het koninklijk besluit van 28 november 1969 niet correct betaald; en/of"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "quote": "heeft de gevorderde bedragen niet betaald binnen de 30 dagen na het verzenden van een aangetekende ingebrekestelling."
+    }
+  ],
+  "actor": {
+    "text": "An undertaking in scope (debtor side) with respect to RSZ.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Is treated as having social debts and subject to withholding if it has not filed all required DmfA returns up to the penultimate elapsed quarter, owes RSZ more than EUR 2,500, (PC 124 employers) has not correctly paid the art. 34bis advances, or has not paid amounts claimed under 30bis/30ter joint liability within 30 days of a registered formal notice.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "DmfA returns up to and including the penultimate elapsed quarter; joint-liability claims unpaid 30 days after a registered formal notice.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "More than EUR 2,500 owed to RSZ (contributions, surcharges, flat-rate amounts, late interest or court costs).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "The register notes that for PC 124 employers art. 30bis § 3/1 replaces the EUR 2,500 limit with payment of the art. 34bis advances; the and/or listing here should be checked against that text.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

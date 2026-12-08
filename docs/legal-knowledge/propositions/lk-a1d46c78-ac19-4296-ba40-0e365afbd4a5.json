@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5",
+  "kind": "definition",
+  "title": "checkinhoudingsplicht.be statuses (green/grey/red) and their validity",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+      "passageId": "p-9821f76d7f3ab432c9559aba",
+      "versionId": "",
+      "quote": "Groen: er is geen inhouding verplicht;\nGrijs: de onderneming valt niet onder het toepassingsgebied van de regelgeving;\nRood: er is een inhouding op facturen verplicht."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+      "passageId": "p-0a19892e5d747a06f79f40d9",
+      "versionId": "",
+      "quote": "De rode status geldt alleen op het moment van raadpleging. De groene en grijze status blijven\ndaarentegen geldig tot de volgende maandelijkse update"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-bb9ee599f330198ee10332e3",
+      "versionId": "",
+      "quote": "Grijs scherm / NotInDomain: de informatie wordt gevraagd voor een onderneming die niet onder het toepassingsgebied valt; er moet dus geen inhouding op de factuur worden toegepast."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-bb9ee599f330198ee10332e3",
+      "versionId": "",
+      "quote": "Technische foutmelding: er is een probleem opgetreden bij het analyseren van de gegevens. Probeer het later opnieuw."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-39724ffff6e0abd8e3c59e11",
+      "versionId": "",
+      "quote": "Rood scherm/Obligation: de situatie van de onderneming is niet in orde, dus de inhouding op de factuur moet worden toegepast volgens het weergegeven percentage."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "Een rood statuut (inhoudingsplicht) kan op elk moment veranderen (naar groen)."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsvz-withholding-press-release-2026-09-28",
+      "sourceSha256": "64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f",
+      "passageId": "p-0a19892e5d747a06f79f40d9",
+      "versionId": "",
+      "quote": "tenzij de inhoudingplicht eindigt en de status\nonmiddellijk wordt aangepast."
+    }
+  ],
+  "actor": {
+    "text": "Anyone consulting a counterparty's status on checkinhoudingsplicht.be or via the BillRetainment web service.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "Green / noObligation: no withholding; grey / NotInDomain: the undertaking is outside the scope, no withholding; red / Obligation: withholding required at the displayed percentage; a technical error means try again later.",
+    "evidenceIds": ["e1", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "A red status applies only at the moment of consultation and can change to green at any moment.",
+      "evidenceIds": ["e2", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Green and grey statuses remain valid until the next monthly update, unless the obligation ends and the status is adjusted immediately.",
+      "evidenceIds": ["e2", "e7"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source is an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation; verify against the Programme Act of 22 December 2023, art. 15/1 of royal decree no. 38 and any text fixing the start date, none of which was read for this proposition.",
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "A technical error is not a status; the guidance does not say what a payer must do if no answer can be obtained before payment.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

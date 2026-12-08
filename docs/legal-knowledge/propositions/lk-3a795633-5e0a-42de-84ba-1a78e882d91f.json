@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+  "kind": "threshold",
+  "title": "Tax-part limitation certificate: 20-day validity and 15% comparison",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "quote": "De aanvraag moet online worden ingediend door uw (onder)aannemer via de website van de FOD Financiën"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "quote": "Dit attest is 20 dagen geldig."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "quote": "het verschuldigd bedrag op het attest is minder dan 15% van het te betalen bedrag (excl. btw): u moet de inhouding beperking tot het bedrag dat op het attest vermeld wordt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "quote": "Het verschuldigd bedrag op het attest is meer dan 15% van het te betalen bedrag (excl. btw) u moet 15% van het totaalbedrag van de factuur (excl. btw) inhouden."
+    }
+  ],
+  "actor": {
+    "text": "The (sub)contractor (requests the FOD Financiën certificate) and the payer (applies it).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "If paying within the certificate's validity, the payer limits the tax withholding to the amount owed on the certificate when that is less than 15% of the amount payable (excl. VAT), otherwise withholds 15% of the total invoice amount (excl. VAT).",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Payment is made within the 20-day validity of the certificate.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Certificate valid for 20 days.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "15% of the amount payable excl. VAT as comparison point.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "The case where the certificate amount equals exactly 15% is not addressed; verify art. 55 Recovery Code and FOD Financiën guidance.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

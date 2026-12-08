@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+  "kind": "financial",
+  "title": "Social-part sanction: surcharge equal to the unpaid withholding, with possible full or 50% exemption",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-4510cd41d374c3d56a5f88c7",
+      "versionId": "",
+      "quote": "is de opdrachtgever of de aannemer die de storting van de inhouding niet verricht heeft, aan de RSZ, naast het bedrag van de te storten inhouding, een opslag verschuldigd die gelijk is aan de te betalen som."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-4510cd41d374c3d56a5f88c7",
+      "versionId": "",
+      "quote": "De RSZ kan een volledige vrijstelling toestaan van de opslag die bij de inhouding gevoegd wordt wanneer de betrokken medecontractant geen socialezekerheidsbijdragen verschuldigd is."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-4510cd41d374c3d56a5f88c7",
+      "versionId": "",
+      "quote": "Een vrijstelling van 50% van deze bijslag kan toegestaan worden indien het niet betalen van de inhouding te wijten is aan uitzonderlijke omstandigheden."
+    }
+  ],
+  "actor": {
+    "text": "Principal or contractor that did not pay over the social withholding.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Owes RSZ the withholding amount plus a surcharge equal to the sum to be paid.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "RSZ may grant full exemption from the surcharge if the co-contractor owes no social security contributions.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "A 50% exemption may be granted if non-payment is due to exceptional circumstances.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Surcharge equal to the withholding amount; 100% or 50% exemption.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "The register notes art. 30bis allows reduction to 20%; the guidance figures may be incomplete or outdated.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}
