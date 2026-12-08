@@ -393,6 +393,11 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 8 * h,
         countedMs: 8 * h,
         longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        fromEight: {
+          extraMs: 8 * h,
+          countedMs: 8 * h,
+          longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        },
       },
     ]);
     // 8 h Monday to Friday and 4 h Sunday: no day over, 44 - 40 = 4 h above the week.
@@ -422,11 +427,31 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })[0]).toMatchObject({
       extraMs: 4 * h,
       longDays: [],
+      // The stricter count from 8 hours (art. 7 § 1 names art. 19 only; D-470ba215-7ab8-42d4-
+      // 859a-212bd28412c4): 4 x 2 h, and 10 h is above 9h30 on each day.
+      fromEight: {
+        extraMs: 8 * h,
+        countedMs: 8 * h,
+        longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+      },
     });
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })[0]).toMatchObject({
       extraMs: 8 * h,
       longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
     });
+  });
+
+  it('lists a worker whose time is above 8 but not 9 hours on a 9-hour day in the count from 8', () => {
+    // 9 h Monday on a recorded 9-hour day: 1 h above 8 h, none above 9 h.
+    const weeks = [{ monday, rows: [row('w-a', 'Ann', [9 * h, 0, 0, 0, 0, 0, 0])] }];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })).toEqual([
+      expect.objectContaining({
+        extraMs: 0,
+        countedMs: 0,
+        longDays: [],
+        fromEight: { extraMs: 1 * h, countedMs: 1 * h, longDays: [] },
+      }),
+    ]);
   });
 
   it('counts a week across New Year in the year of its Thursday, its Saturday by its own date', () => {
@@ -445,6 +470,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 4 * h,
         countedMs: 4 * h,
         longDays: ['2026-12-28'],
+        fromEight: { extraMs: 4 * h, countedMs: 4 * h, longDays: ['2026-12-28'] },
       },
     ]);
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
@@ -455,6 +481,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 0,
         countedMs: 5 * h,
         longDays: ['2027-01-01'],
+        fromEight: { extraMs: 0, countedMs: 5 * h, longDays: ['2027-01-01'] },
       },
     ]);
   });

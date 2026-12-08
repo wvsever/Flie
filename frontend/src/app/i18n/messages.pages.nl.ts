@@ -325,7 +325,7 @@ export const pagesNl: PageMessages = {
   'yearly.back': 'Uren',
   'yearly.title': 'Uren per jaar (bouw)',
   'yearly.intro':
-    'Alleen advies, voor de arbeiders van een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Flie laat een geregistreerde 9-urendag de daggrens verhogen; of art. 7 § 1 daarvan uitgaat, regelen de gelezen teksten niet. Bijkomende uren mogen alleen in de zomerperiode of een periode van intense activiteit. Zaterdaguren komen in mindering van de 180 (art. 7 § 2); de tekst rekent ze niet bij de eerste 130 bijkomende uren, en Flie ook niet. Niets wordt betaald, geweigerd of aangegeven.',
+    'Alleen advies, voor de arbeiders van een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Op een datum waarop een geregistreerde 9-urendag van toepassing is, telt Flie vanaf 9 uur, de daggrens die art. 20 § 1 van de Arbeidswet tot negen uren laat verhogen, en waar de uitkomst verschilt, toont het ook de strengere telling vanaf 8 uur, omdat art. 7 § 1 alleen de grenzen van art. 19 noemt: uren boven 8 in plaats van 9, en dagen boven 9:30 in plaats van 10:30. De bewaarde teksten regelen niet welke telling geldt. Bijkomende uren mogen alleen in de zomerperiode of een periode van intense activiteit. Zaterdaguren komen in mindering van de 180 (art. 7 § 2); de tekst rekent ze niet bij de eerste 130 bijkomende uren, en Flie ook niet. Niets wordt betaald, geweigerd of aangegeven.',
   'yearly.year': 'Jaar',
   'yearly.loading': 'De geregistreerde tijd van het jaar wordt gelezen…',
   'yearly.summary':
@@ -339,7 +339,18 @@ export const pagesNl: PageMessages = {
     'De eerste 130 bijkomende uren vragen het voorafgaand akkoord van de meerderheid van de vakbondsafvaardiging, of waar er geen is, het inlichten van de voorzitter van het paritair comité (art. 7 § 1).',
   'yearly.aboveUnion':
     'Boven 130 bijkomende uren: voor de uren boven 130 gelden § 2, vierde tot zesde lid (meerderheid van de afvaardiging, of een protocol van toetreding medeondertekend door de gewestelijke vakbondssecretarissen).',
-  'yearly.longDays': 'Meer dan 1:30 boven de daggrens op: {dates}',
+  'yearly.longDays':
+    'Meer dan 1:30 boven de daggrens (8 uur, of 9 op een geregistreerde 9-urendag) op: {dates}',
+  'yearly.countedFromNine':
+    'Geteld vanaf 9 uur op geregistreerde 9-urendagen, zaterdagen inbegrepen: {hours} van 180',
+  'yearly.fromEight':
+    'Strengere telling, ook op geregistreerde 9-urendagen vanaf 8 uur: {counted} van 180, waarvan {extra} bijkomende uren tegenover de eerste 130. De bewaarde teksten regelen niet welke telling geldt (koninklijk besluit nr. 213, art. 7 § 1, of de Arbeidswet, art. 20 § 1).',
+  'yearly.aboveExtraFromEight': 'Boven de 180 uur per jaar in de strengere telling vanaf 8 uur.',
+  'yearly.aboveUnionFromEight': 'Boven 130 bijkomende uren in de strengere telling vanaf 8 uur.',
+  'yearly.longDaysFromEight':
+    'Meer dan 9:30 op een geregistreerde 9-urendag (strengere telling, 1:30 boven 8 uur) op: {dates}',
+  'yearly.summaryFromEight':
+    'Strengere telling vanaf 8 uur op geregistreerde 9-urendagen · Boven 130 bijkomende uren: {union} · Boven 180 uur: {extra}',
   'yearly.source':
     'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, zoals het project het las; niet nagekeken door een specialist.',
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
@@ -677,7 +688,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.several-subcontractors':
     'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
   'compliance.reason.prior-notice-works':
-    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. De wet schrapt de vrijstelling alleen voor ‘andere werken’ dan werken in onroerende staat (art. 30bis, § 9, derde lid); voor bouwwerken zegt ze het niet. Flie toont de aangifte voorzichtigheidshalve als verplicht. De voorafgaande kennisgeving zelf blijft verplicht (koninklijk besluit van 25 januari 2001, art. 45 en 46).',
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. De gelezen teksten beslissen niet of die voor bouwwerken de vrijstelling onder de bedragen opheft: de wet van 27 juni 1969, art. 30bis, § 9, derde lid, noemt alleen de ‘andere werken’ van § 1, 1°, b). Vraag het aan je adviseur. De gelezen teksten rekenen niets aan voor een aangifte; wie verplichte werken niet aangeeft, is 5% van hun bedrag zonder btw verschuldigd (art. 30bis, § 8). De voorafgaande kennisgeving zelf is hoe dan ook verplicht (koninklijk besluit van 25 januari 2001, art. 45 en 46).',
   'compliance.reason.engaged-subcontractor':
     'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
   'compliance.reason.no-subcontractor':
@@ -2993,7 +3004,7 @@ export const pagesNl: PageMessages = {
   'choices.archive.on':
     'Ja: de factuurbestanden in Flie bewaren gedurende de btw-termijn van zeven jaar',
   'choices.archive.onNote':
-    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Het Btw-wetboek telt vanaf de datum van de factuur: een factuur die in een later jaar gedateerd is dan haar betaling, moet u apart nagaan. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
+    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt. Ze behouden de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
   'choices.archive.offNote':
     'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
   'choices.archive.who': 'Uw boekhouder.',
@@ -3090,7 +3101,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.back': 'Terug naar bedrijfskeuzes',
   'invoiceExport.archiveTitle': 'Het factuurarchief',
   'invoiceExport.archiveOn':
-    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden. Het Btw-wetboek telt vanaf de datum van de factuur: een factuur die in een later jaar gedateerd is dan haar betaling, moet u apart nagaan.',
+    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt.',
   'invoiceExport.archiveOff':
     'Flie is niet het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard zolang Bewaring van gegevens bepaalt, en het bedrijf bewaart zijn archief elders.',
   'invoiceExport.archiveNote':

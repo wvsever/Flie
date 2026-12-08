@@ -30,6 +30,7 @@ const PARALLEL_READS = 4;
  * worker, the Saturday hours against 96, the hours above the art. 19 limits with the Saturday
  * hours against 180, the hours above the art. 19 limits without them against 130,
  * and the days more than 1h30 above the day limit, from the recorded time of the chosen year.
+ * Where a recorded 9-hour day makes it differ, the stricter count from 8 hours is shown too.
  * Worked out in the browser; advice only, nothing is refused, paid or filed.
  */
 @Component({
@@ -59,6 +60,9 @@ const PARALLEL_READS = 4;
         @if (summary(); as summary) {
           <p class="notice" role="status">{{ i18n.t('yearly.summary', summary) }}</p>
         }
+        @if (summaryFromEight(); as summary) {
+          <p class="notice">{{ i18n.t('yearly.summaryFromEight', summary) }}</p>
+        }
         <ul class="rows">
           @for (count of counts; track count.workerId) {
             <li class="row" [attr.data-worker]="count.workerId">
@@ -68,26 +72,47 @@ const PARALLEL_READS = 4;
                   i18n.t('yearly.saturday', { hours: hours(count.saturdayMs) })
                 }}</span>
                 <span class="row-meta">{{
-                  i18n.t('yearly.counted', { hours: hours(count.countedMs) })
+                  i18n.t(differs(count) ? 'yearly.countedFromNine' : 'yearly.counted', {
+                    hours: hours(count.countedMs),
+                  })
                 }}</span>
+                <!-- Owner decision, 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4): on a
+                  recorded 9-hour day, the stricter count from 8 hours is shown as well. -->
+                @if (differs(count)) {
+                  <span class="row-meta">{{
+                    i18n.t('yearly.fromEight', {
+                      counted: hours(count.fromEight.countedMs),
+                      extra: hours(count.fromEight.extraMs),
+                    })
+                  }}</span>
+                }
                 @if (count.saturdayMs > saturdayLimit) {
                   <span class="row-meta">{{ i18n.t('yearly.aboveSaturday') }}</span>
                 }
                 @if (count.countedMs > extraLimit) {
                   <span class="row-meta">{{ i18n.t('yearly.aboveExtra') }}</span>
+                } @else if (count.fromEight.countedMs > extraLimit) {
+                  <span class="row-meta">{{ i18n.t('yearly.aboveExtraFromEight') }}</span>
                 }
                 <!-- Art. 7 § 1, fifth para.: the agreement is needed in advance for the first 130
                   hours, so from the first extra hour; sixth para.: § 2 applies to the 50 beyond.
                   Saturday hours (§ 2) are not counted among the 130. -->
-                @if (count.extraMs > 0) {
+                @if (count.fromEight.extraMs > 0) {
                   <span class="row-meta">{{ i18n.t('yearly.firstUnion') }}</span>
                 }
                 @if (count.extraMs > unionLimit) {
                   <span class="row-meta">{{ i18n.t('yearly.aboveUnion') }}</span>
+                } @else if (count.fromEight.extraMs > unionLimit) {
+                  <span class="row-meta">{{ i18n.t('yearly.aboveUnionFromEight') }}</span>
                 }
                 @if (count.longDays.length > 0) {
                   <span class="row-meta">{{
                     i18n.t('yearly.longDays', { dates: dates(count.longDays) })
+                  }}</span>
+                }
+                @if (onlyFromEight(count); as extraDays) {
+                  <span class="row-meta">{{
+                    i18n.t('yearly.longDaysFromEight', { dates: dates(extraDays) })
                   }}</span>
                 }
               </div>
@@ -127,6 +152,16 @@ export class YearlyHoursPage implements OnInit {
           // The 130 hours count the § 1 extra hours only, not Saturday hours (art. 7 § 1, fifth
           // para., and § 2, second para., which deducts Saturday hours from the 180 only).
           union: counts.filter((c) => c.extraMs > UNION_AGREEMENT_MS).length,
+        };
+  });
+  /** The stricter count from 8 hours, shown only where a recorded 9-hour day makes it differ. */
+  protected readonly summaryFromEight = computed(() => {
+    const counts = (this.counts() ?? []).filter((c) => this.differs(c));
+    return counts.length === 0
+      ? null
+      : {
+          extra: counts.filter((c) => c.fromEight.countedMs > EXTRA_YEAR_MS).length,
+          union: counts.filter((c) => c.fromEight.extraMs > UNION_AGREEMENT_MS).length,
         };
   });
   /** Guards against an earlier year's reads finishing after a later choice. */
@@ -192,6 +227,21 @@ export class YearlyHoursPage implements OnInit {
       if (load !== this.loads) return;
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
+  }
+
+  /** Whether the count from 8 hours differs from the count from 9 hours on 9-hour days. */
+  protected differs(count: YearlyCount): boolean {
+    return (
+      count.fromEight.extraMs !== count.extraMs ||
+      count.fromEight.longDays.length !== count.longDays.length
+    );
+  }
+
+  /** Days above 9h30 that the count from 9 hours does not list; null when there are none. */
+  protected onlyFromEight(count: YearlyCount): readonly string[] | null {
+    const listed = new Set(count.longDays);
+    const extra = count.fromEight.longDays.filter((date) => !listed.has(date));
+    return extra.length === 0 ? null : extra;
   }
 
   protected hours(ms: number): string {

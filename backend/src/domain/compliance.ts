@@ -59,8 +59,6 @@ export type ComplianceReason =
   // required
   | 'threshold-reached'
   | 'several-subcontractors'
-  // unknown since the rule check of 6 December 2026 (required before it)
-  | 'prior-notice-works'
   | 'engaged-subcontractor'
   | 'subcontractors-every-level'
   // not applicable
@@ -92,7 +90,9 @@ export type ComplianceReason =
   | 'contract-value-unknown'
   | 'subcontractors-unknown'
   | 'subcontractor-count-unclear'
-  | 'prior-notice-unknown';
+  | 'prior-notice-unknown'
+  // required until the owner's decision of 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4)
+  | 'prior-notice-works';
 
 /**
  * The subcontractors the company engaged on the project, as far as the facts tell (ADR 0042):
@@ -334,12 +334,14 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   if (count === 'unclear') return unknown('subcontractor-count-unclear');
   // Below the exemption amount. Act of 27 June 1969 (social-security-act-1969), art. 30bis, § 9,
   // third paragraph, removes the exemption for the works of § 1, 1°, b) that need a prior notice
-  // under the Welfare Act, the "other works" than those of a). The owner's reading (D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed): a recorded prior notice ends the
-  // exemption. The Act names only the "other works" of § 1, 1°, b); the explanatory memorandum
-  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads more widely, so the saved texts do not
-  // settle it for construction works (rule check, 6 December 2026; awaiting the owner).
+  // under the Welfare Act, the "other works" than those of a). Every activity this rule reaches
+  // (construction, ready-mixed concrete) is a work of a), and the explanatory memorandum
+  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads the paragraph more widely, so the saved
+  // texts do not settle whether a recorded prior notice ends the exemption here: unknown, ask the
+  // adviser (owner's decision, 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4, replacing
+  // the careful-side reading D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed; ADR 0042).
   if (facts.priorNotice === null) return unknown('prior-notice-unknown');
-  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
+  if (facts.priorNotice) return unknown('prior-notice-works');
   // Art. 31 of the royal decree of 27 December 2007 reads the works "die aan hen zijn
   // toevertrouwd", the company's own contract, not the site's total as attendance does.
   return notApplicable('below-declaration-threshold');

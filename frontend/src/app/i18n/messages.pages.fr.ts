@@ -332,7 +332,7 @@ export const pagesFr: PageMessages = {
   'yearly.back': 'Heures',
   'yearly.title': 'Heures par an (construction)',
   'yearly.intro':
-    'Conseil uniquement, pour les ouvriers d’une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. Flie laisse une journée de 9 heures enregistrée relever la limite du jour ; si l’art. 7 § 1 part de celle-ci n’est pas réglé par les textes lus. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Les heures du samedi sont déduites des 180 (art. 7 § 2) ; le texte ne les compte pas parmi les 130 premières heures supplémentaires, et Flie non plus. Rien n’est payé, refusé ni déclaré.',
+    'Conseil uniquement, pour les ouvriers d’une entreprise relevant de la commission paritaire 124 (construction). Compté à partir du temps enregistré, approuvé ou non, comme sur Heures. Flie ne peut pas savoir quelles heures étaient des heures supplémentaires au sens de l’art. 7 § 1 plutôt qu’une autre dérogation comme les heures supplémentaires volontaires (loi sur le travail, art. 25bis) ; il compte donc tout le temps au-delà des limites de l’art. 19. À une date couverte par une journée de 9 heures enregistrée, Flie compte à partir de 9 heures, la limite journalière que l’art. 20 § 1 de la loi sur le travail permet de porter à neuf heures, et, lorsque le résultat diffère, il montre aussi le compte plus strict à partir de 8 heures, car l’art. 7 § 1 ne cite que les limites de l’art. 19 : les heures au-delà de 8 plutôt que de 9, et les jours au-delà de 9:30 plutôt que de 10:30. Les textes enregistrés ne règlent pas quel compte s’applique. Les heures supplémentaires ne sont permises que pendant la période d’été ou une période d’activité intense. Les heures du samedi sont déduites des 180 (art. 7 § 2) ; le texte ne les compte pas parmi les 130 premières heures supplémentaires, et Flie non plus. Rien n’est payé, refusé ni déclaré.',
   'yearly.year': 'Année',
   'yearly.loading': 'Lecture du temps enregistré de l’année…',
   'yearly.summary':
@@ -346,7 +346,19 @@ export const pagesFr: PageMessages = {
     'Les 130 premières heures supplémentaires demandent l’accord préalable de la majorité de la délégation syndicale, ou à défaut l’information du président de la commission paritaire (art. 7 § 1).',
   'yearly.aboveUnion':
     'Au-delà de 130 heures supplémentaires : pour les heures au-delà de 130, le § 2, alinéas 4 à 6, s’applique (majorité de la délégation, ou protocole d’adhésion contresigné par les secrétaires syndicaux régionaux).',
-  'yearly.longDays': 'Plus de 1:30 au-delà de la limite du jour le : {dates}',
+  'yearly.longDays':
+    'Plus de 1:30 au-delà de la limite du jour (8 heures, ou 9 un jour de 9 heures enregistré) le : {dates}',
+  'yearly.countedFromNine':
+    'Compté à partir de 9 heures les jours de 9 heures enregistrés, samedis compris : {hours} sur 180',
+  'yearly.fromEight':
+    'Compte plus strict, à partir de 8 heures aussi les jours de 9 heures enregistrés : {counted} sur 180, dont {extra} heures supplémentaires sur les 130 premières. Les textes enregistrés ne règlent pas quel compte s’applique (arrêté royal n° 213, art. 7 § 1, ou loi sur le travail, art. 20 § 1).',
+  'yearly.aboveExtraFromEight': 'Au-delà des 180 heures par an dans le compte plus strict à partir de 8 heures.',
+  'yearly.aboveUnionFromEight':
+    'Au-delà de 130 heures supplémentaires dans le compte plus strict à partir de 8 heures.',
+  'yearly.longDaysFromEight':
+    'Plus de 9:30 un jour de 9 heures enregistré (compte plus strict, 1:30 au-delà de 8 heures) le : {dates}',
+  'yearly.summaryFromEight':
+    'Compte plus strict à partir de 8 heures les jours de 9 heures enregistrés · Au-delà de 130 heures supplémentaires : {union} · Au-delà de 180 heures : {extra}',
   'yearly.source':
     'Arrêté royal n° 213 du 26 septembre 1983, art. 7, tel que le projet l’a lu ; non vérifié par un spécialiste.',
   'workingTime.hint': 'Remarques sur le temps de travail selon les totaux du jour : {count}',
@@ -688,7 +700,7 @@ export const pagesFr: PageMessages = {
   'compliance.reason.several-subcontractors':
     'L’entreprise a fait appel à deux sous-traitants ou plus sur ce projet : aucun montant n’est exempté.',
   'compliance.reason.prior-notice-works':
-    'Les travaux exigent une notification préalable selon la loi sur le bien-être. La loi ne supprime l’exemption que pour les « autres travaux » que les travaux immobiliers (art. 30bis, § 9, alinéa 3) ; pour les travaux de construction, elle ne le dit pas. Flie affiche la déclaration comme obligatoire par prudence. La notification préalable elle-même reste due (arrêté royal du 25 janvier 2001, art. 45 et 46).',
+    'Les travaux exigent une notification préalable selon la loi sur le bien-être. Les textes lus ne disent pas si elle supprime l’exemption sous les montants pour les travaux de construction : la loi du 27 juin 1969, art. 30bis, § 9, alinéa 3, ne vise que les « autres travaux » du § 1er, 1°, b). Demandez à votre conseiller. Les textes lus ne prévoient aucun coût pour déclarer ; ne pas déclarer des travaux qui doivent l’être coûte 5 % de leur montant hors TVA (art. 30bis, § 8). La notification préalable elle-même est due dans tous les cas (arrêté royal du 25 janvier 2001, art. 45 et 46).',
   'compliance.reason.engaged-subcontractor':
     'L’entreprise, comme sous-traitant, a fait appel à son propre sous-traitant sur ce projet.',
   'compliance.reason.no-subcontractor':
@@ -3029,7 +3041,7 @@ export const pagesFr: PageMessages = {
   'choices.archive.on':
     'Oui : conserver les fichiers de factures dans Flie pendant la durée TVA de sept ans',
   'choices.archive.onNote':
-    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement, avec l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Le Code TVA compte à partir de la date de la facture : une facture datée d’une année postérieure à son paiement doit être vérifiée à part. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
+    'Les tickets de frais approuvés sont alors conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas. Ils gardent l’empreinte SHA-256 prise à l’envoi ; ni la conservation automatique ni l’effacement d’une personne ne les supprime plus tôt. Gardez aussi les originaux papier : la photo d’une facture papier dans Flie n’est pas présumée être une copie fidèle ; gardez le papier. C’est la durée TVA. Si votre exercice comptable ne correspond pas à l’année civile, ou si un ticket concerne un bâtiment sur lequel l’entreprise a déduit la TVA, la durée légale est plus longue : gardez-les dans votre propre comptabilité. Une facture reçue en PDF ou en XML peut être conservée sous forme électronique (Code TVA art. 60 § 6).',
   'choices.archive.offNote':
     'Désactiver ce choix plus tard ne supprime rien de ce qui est déjà conservé ; cela cesse seulement de prolonger la conservation des nouveaux fichiers.',
   'choices.archive.who': 'Votre comptable.',
@@ -3127,7 +3139,7 @@ export const pagesFr: PageMessages = {
   'invoiceExport.back': 'Retour aux choix de l’entreprise',
   'invoiceExport.archiveTitle': 'L’archive des factures',
   'invoiceExport.archiveOn':
-    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit l’année de leur paiement. Le Code TVA compte à partir de la date de la facture : une facture datée d’une année postérieure à son paiement doit être vérifiée à part.',
+    'Flie est l’archive des factures de votre entreprise : les tickets approuvés sont conservés jusqu’au 31 décembre de la septième année qui suit la plus tardive de l’année de leur paiement et de l’année de leur envoi, car le Code TVA compte à partir de la date de la facture, que Flie n’enregistre pas.',
   'invoiceExport.archiveOff':
     'Flie n’est pas l’archive des factures de votre entreprise : les tickets approuvés sont conservés aussi longtemps que le prévoit la Conservation des données, et l’entreprise conserve son archive ailleurs.',
   'invoiceExport.archiveNote':

@@ -33,7 +33,6 @@ import {
 const REASONS: readonly string[] = [
   'threshold-reached',
   'several-subcontractors',
-  'prior-notice-works',
   'engaged-subcontractor',
   'subcontractors-every-level',
   'activity-not-covered',
@@ -63,6 +62,7 @@ const REASONS: readonly string[] = [
   'subcontractors-unknown',
   'subcontractor-count-unclear',
   'prior-notice-unknown',
+  'prior-notice-works',
 ];
 
 /**

@@ -74,7 +74,10 @@ describe('YearlyHoursPage (BC22)', () => {
     expect(row?.textContent).toContain('Ann (demo)');
     expect(row?.textContent).toContain('Saturday hours: 6:00 of 96');
     expect(row?.textContent).toContain('of 180');
-    expect(row?.textContent).toContain('More than 1:30 above the day limit on');
+    expect(row?.textContent).toContain('More than 1:30 above the day limit (8 hours, or 9');
+    // No 9-hour day is recorded, so the count from 8 hours is the same and not repeated.
+    expect(row?.textContent).not.toContain('Stricter count');
+    expect(root.textContent).not.toContain('Stricter count');
     expect(row?.textContent).not.toContain('Above the 96 Saturday hours');
     // Four extra hours: the prior agreement for the first 130 is named from the first extra
     // hour (art. 7 § 1, fifth para.), the 50 beyond only above 130 (Fable review, 7 December 2026).
@@ -140,6 +143,67 @@ describe('YearlyHoursPage (BC22)', () => {
     // Saturday hours are deducted from the 180 only (art. 7 § 2), not counted in the 130.
     expect(bo).not.toContain('130');
     expect(root.textContent).toContain('Above 130 extra hours: 1');
+  });
+
+  it('shows the stricter count from 8 hours as well on a recorded 9-hour day', async () => {
+    // Owner decision, 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4).
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    http = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(YearlyHoursPage);
+    fixture.detectChanges();
+    await settle(fixture);
+
+    const today = localToday('Europe/Brussels');
+    const year = today.slice(0, 4);
+    const thisMonday = mondayOf(today);
+    const busy =
+      shiftDays(thisMonday, -7).slice(0, 4) === year ? shiftDays(thisMonday, -7) : thisMonday;
+    http.expectOne('/api/v1/working-time/arrangements').flush({
+      arrangements: [
+        {
+          id: 'a-nine',
+          kind: 'nine-hour-day',
+          workerId: null,
+          startsOn: `${year}-01-01`,
+          endsOn: null,
+          weeklyMinutes: null,
+          reference: null,
+        },
+      ],
+    });
+    for (;;) {
+      const pending = http.match((r) => r.url.startsWith('/api/v1/timesheets?week='));
+      if (pending.length === 0) break;
+      for (const request of pending)
+        request.flush({
+          timesheets: request.request.url.endsWith(busy)
+            ? [
+                {
+                  workerId: 'w-ann',
+                  workerName: 'Ann (demo)',
+                  // 10 hours Monday: 1 hour above 9, 2 above 8, and above 9:30 but not 10:30.
+                  dailyMs: [10 * H, 8 * H, 8 * H, 8 * H, 0, 0, 0],
+                },
+              ]
+            : [],
+        });
+      await settle(fixture);
+    }
+    await settle(fixture);
+
+    const root = fixture.nativeElement as HTMLElement;
+    const row = root.querySelector('li[data-worker="w-ann"]')?.textContent ?? '';
+    expect(row).toContain(
+      'Counted from 9 hours on recorded 9-hour days, Saturdays included: 1:00 of 180',
+    );
+    expect(row).toContain('Stricter count, from 8 hours on recorded 9-hour days too: 2:00 of 180');
+    expect(row).toContain('of which 2:00 extra hours against the first 130');
+    expect(row).toContain('The saved texts do not settle which count applies');
+    expect(row).not.toContain('More than 1:30 above the day limit');
+    expect(row).toContain('More than 9:30 on a recorded 9-hour day');
+    expect(root.textContent).toContain('Stricter count from 8 hours on recorded 9-hour days');
   });
 
   it('shows an error when a week cannot be read', async () => {

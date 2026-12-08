@@ -1446,7 +1446,8 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [qualifications, requirements, temporaryMobile, firstSiteDays, profiles]
+                required:
+                  [qualifications, requirements, temporaryMobile, firstSiteDays, siteFirstDays, profiles]
                 properties:
                   profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
@@ -1457,6 +1458,8 @@ paths:
                     { type: array, items: { $ref: '#/components/schemas/SiteTemporaryMobile' } }
                   firstSiteDays:
                     { type: array, items: { $ref: '#/components/schemas/FirstSiteDay' } }
+                  siteFirstDays:
+                    { type: array, items: { $ref: '#/components/schemas/SiteFirstDay' } }
         '403': { $ref: '#/components/responses/Problem' }
   /safety-qualifications:
     post:
@@ -4814,7 +4817,7 @@ paths:
                         type: array
                         items:
                           type: object
-                          required: [workerId, workerName, firstSiteDay, qualifications]
+                          required: [workerId, workerName, firstSiteDay, firstDayHere, qualifications]
                           properties:
                             workerId: { type: string, format: uuid }
                             workerName: { type: string }
@@ -4822,6 +4825,12 @@ paths:
                               description: >-
                                 The first planned or recorded day at a temporary or mobile construction site, or
                                 at a site where the company requires basic safety training.
+                              oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                            firstDayHere:
+                              description: >-
+                                The first planned or recorded day on this site, when it counts as a construction
+                                site; the site information of art. 50bis, § 4 is reminded up to it (owner decision
+                                of 8 December 2026).
                               oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
                             qualifications:
                               type: array
@@ -7410,6 +7419,17 @@ components:
       properties:
         workerId: { type: string, format: uuid }
         firstDay: { $ref: '#/components/schemas/LocalDate' }
+    SiteFirstDay:
+      description: >-
+        A worker's first planned or recorded day on one such site. The decree does not say whether the site information
+        of art. 50bis, § 4 is due once or for each site, so Flie reminds of it for each site (owner decision of
+        8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4).
+      type: object
+      required: [workerId, worksiteId, firstDay]
+      properties:
+        workerId: { type: string, format: uuid }
+        worksiteId: { type: string, format: uuid }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
     ExemptionGround:
       description: >-
         The ground the company picked for an exemption from basic safety training: the royal decree of 25 January
@@ -7424,6 +7444,7 @@ components:
           vca-certificate,
           constructiv,
           sector-experience,
+          agency-safety-pass,
         ]
     SafetyProfile:
       type: object

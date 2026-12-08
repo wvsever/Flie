@@ -548,6 +548,19 @@ export interface YearlyCount {
   readonly countedMs: number;
   /** Local dates (not Saturdays) more than 1h30 above that day's limit, ascending. */
   readonly longDays: readonly string[];
+  /**
+   * The stricter count, from 8 hours also on dates a recorded 9-hour day covers (owner decision of
+   * 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4). Art. 7, § 1 names only "de grenzen
+   * van de arbeidsduur, vastgesteld bij artikel 19" (8 hours); the Labour Act's art. 20, § 1 lets
+   * "de dagelijkse grens van de arbeidsduur" be raised to nine hours. The saved texts do not settle
+   * which applies, so both are shown. Equal to the fields above when no 9-hour day is recorded.
+   */
+  readonly fromEight: {
+    readonly extraMs: number;
+    readonly countedMs: number;
+    /** Local dates (not Saturdays) above 9h30 (8 hours + 1h30), ascending. */
+    readonly longDays: readonly string[];
+  };
 }
 
 /**
@@ -557,7 +570,8 @@ export interface YearlyCount {
  * hours of Saturday work a year, deducted from the 180. Per week, the time above art. 19 on the
  * days other than Saturday is the larger of the hours above each day's limit (9 hours where a
  * recorded 9-hour day covers the date) and the hours above 40 in the week; a company's shorter
- * normal week does not lower the 40. Advice only: nothing is refused.
+ * normal week does not lower the 40. `fromEight` repeats the count with 8 hours on every day.
+ * Advice only: nothing is refused.
  */
 export function yearlyCounts(input: {
   readonly year: number;
@@ -569,7 +583,14 @@ export function yearlyCounts(input: {
   const inYear = (date: string): boolean => date.startsWith(prefix);
   const counts = new Map<
     string,
-    { workerName: string; saturdayMs: number; extraMs: number; longDays: Set<string> }
+    {
+      workerName: string;
+      saturdayMs: number;
+      extraMs: number;
+      longDays: Set<string>;
+      extraFromEightMs: number;
+      longDaysFromEight: Set<string>;
+    }
   >();
   for (const week of input.weeks) {
     // A week counts in the year of its Thursday (the ISO convention), so a week across New Year
@@ -584,9 +605,12 @@ export function yearlyCounts(input: {
         saturdayMs: 0,
         extraMs: 0,
         longDays: new Set<string>(),
+        extraFromEightMs: 0,
+        longDaysFromEight: new Set<string>(),
       };
       if (row.workerName !== '') count.workerName = row.workerName;
       let dayExcess = 0;
+      let dayExcessFromEight = 0;
       let total = 0;
       row.dailyMs.forEach((ms, offset) => {
         const date = shiftDays(week.monday, offset);
@@ -597,21 +621,34 @@ export function yearlyCounts(input: {
         const limit = limitOn(date);
         total += ms;
         dayExcess += Math.max(0, ms - limit);
+        dayExcessFromEight += Math.max(0, ms - NORMAL_DAY_MS);
         if (inYear(date) && ms > limit + DAILY_EXTRA_MS) count.longDays.add(date);
+        if (inYear(date) && ms > NORMAL_DAY_MS + DAILY_EXTRA_MS) count.longDaysFromEight.add(date);
       });
-      if (weekInYear) count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+      if (weekInYear) {
+        count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+        count.extraFromEightMs += Math.max(dayExcessFromEight, total - NORMAL_WEEK_MS, 0);
+      }
       counts.set(row.workerId, count);
     }
   }
-  return [...counts.entries()]
-    .filter(([, c]) => c.saturdayMs > 0 || c.extraMs > 0 || c.longDays.size > 0)
-    .map(([workerId, c]) => ({
-      workerId,
-      workerName: c.workerName,
-      saturdayMs: c.saturdayMs,
-      extraMs: c.extraMs,
-      countedMs: c.extraMs + c.saturdayMs,
-      longDays: [...c.longDays].sort(),
-    }))
-    .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName));
+  return (
+    [...counts.entries()]
+      // The count from 8 hours is never lower, so it decides who is listed.
+      .filter(([, c]) => c.saturdayMs > 0 || c.extraFromEightMs > 0 || c.longDaysFromEight.size > 0)
+      .map(([workerId, c]) => ({
+        workerId,
+        workerName: c.workerName,
+        saturdayMs: c.saturdayMs,
+        extraMs: c.extraMs,
+        countedMs: c.extraMs + c.saturdayMs,
+        longDays: [...c.longDays].sort(),
+        fromEight: {
+          extraMs: c.extraFromEightMs,
+          countedMs: c.extraFromEightMs + c.saturdayMs,
+          longDays: [...c.longDaysFromEight].sort(),
+        },
+      }))
+      .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName))
+  );
 }

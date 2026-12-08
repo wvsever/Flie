@@ -323,7 +323,7 @@ export const pagesEn = {
   'yearly.back': 'Hours',
   'yearly.title': 'Yearly hours (construction)',
   'yearly.intro':
-    'Advice only, for the blue-collar workers of a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. Flie lets a recorded 9-hour day raise the day limit; whether art. 7 § 1 counts from it is not settled by the texts read. Extra hours are allowed only in the summer period or a period of intense activity. Saturday hours are deducted from the 180 (art. 7 § 2); the text does not count them among the first 130 extra hours, and Flie does not either. Nothing is paid, refused or filed.',
+    'Advice only, for the blue-collar workers of a company under joint committee 124 (construction). Counted from the recorded time, approved or not, as on Hours. Flie cannot tell which hours were extra hours under art. 7 § 1 rather than another derogation such as voluntary overtime (Labour Act, art. 25bis), so it counts all time above the limits of art. 19. On a date a recorded 9-hour day covers, Flie counts from 9 hours, the daily limit the Labour Act's art. 20 § 1 lets be raised to nine hours, and where the result differs it also shows the stricter count from 8 hours, since art. 7 § 1 names only the limits of art. 19: hours above 8 rather than 9, and days above 9:30 rather than 10:30. The saved texts do not settle which count applies. Extra hours are allowed only in the summer period or a period of intense activity. Saturday hours are deducted from the 180 (art. 7 § 2); the text does not count them among the first 130 extra hours, and Flie does not either. Nothing is paid, refused or filed.',
   'yearly.year': 'Year',
   'yearly.loading': 'Reading the recorded time of the year…',
   'yearly.summary':
@@ -337,7 +337,18 @@ export const pagesEn = {
     "The first 130 extra hours need the prior agreement of the majority of the union delegation, or the joint committee's chair informed where there is none (art. 7 § 1).",
   'yearly.aboveUnion':
     'Above 130 extra hours: for the hours beyond 130, § 2, fourth to sixth paragraphs, apply (majority of the delegation, or an accession protocol countersigned by the regional union secretaries).',
-  'yearly.longDays': 'More than 1:30 above the day limit on: {dates}',
+  'yearly.longDays':
+    'More than 1:30 above the day limit (8 hours, or 9 on a recorded 9-hour day) on: {dates}',
+  'yearly.countedFromNine':
+    'Counted from 9 hours on recorded 9-hour days, Saturdays included: {hours} of 180',
+  'yearly.fromEight':
+    'Stricter count, from 8 hours on recorded 9-hour days too: {counted} of 180, of which {extra} extra hours against the first 130. The saved texts do not settle which count applies (royal decree no. 213, art. 7 § 1, or the Labour Act, art. 20 § 1).',
+  'yearly.aboveExtraFromEight': 'Above the 180 hours a year in the stricter count from 8 hours.',
+  'yearly.aboveUnionFromEight': 'Above 130 extra hours in the stricter count from 8 hours.',
+  'yearly.longDaysFromEight':
+    'More than 9:30 on a recorded 9-hour day (stricter count, 1:30 above 8 hours) on: {dates}',
+  'yearly.summaryFromEight':
+    'Stricter count from 8 hours on recorded 9-hour days · Above 130 extra hours: {union} · Above 180 hours: {extra}',
   'yearly.source':
     'Royal decree no. 213 of 26 September 1983, art. 7, as read by the project; not checked by a specialist.',
   'workingTime.hint': 'Working-time notes from the daily totals: {count}',
@@ -669,7 +680,7 @@ export const pagesEn = {
   'compliance.reason.several-subcontractors':
     'The company engaged two or more subcontractors on this project: no amount is exempt.',
   'compliance.reason.prior-notice-works':
-    'The works need a prior notice under the Welfare Act. The Act removes the exemption only for ‘other works’ than works in immovable property (art. 30bis, § 9, third paragraph); for construction works it does not say. Flie shows the declaration as required to be on the careful side. The prior notice itself stays due (royal decree of 25 January 2001, arts. 45 and 46).',
+    'The works need a prior notice under the Welfare Act. The texts read do not settle whether that ends the exemption below the amounts for construction works: the Act of 27 June 1969, art. 30bis, § 9, third paragraph, names only the ‘other works’ of § 1, 1°, b). Ask your adviser. The texts read set no charge for declaring; not declaring works that must be declared costs 5% of their amount excluding VAT (art. 30bis, § 8). The prior notice itself is due either way (royal decree of 25 January 2001, arts. 45 and 46).',
   'compliance.reason.engaged-subcontractor':
     'The company, as a subcontractor, engaged a subcontractor of its own on this project.',
   'compliance.reason.no-subcontractor':
@@ -2945,7 +2956,7 @@ export const pagesEn = {
   'choices.archive.off': 'No: Flie holds working copies; the company keeps its archive elsewhere',
   'choices.archive.on': 'Yes: keep the invoice files in Flie for the seven-year VAT period',
   'choices.archive.onNote':
-    'Approved expense receipts are then kept until 31 December of the seventh year after the year they were paid, with the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. The VAT Code counts from the invoice’s date, so an invoice dated in a later year than its payment needs its own check. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file may be kept electronically (VAT Code art. 60 § 6).',
+    'Approved expense receipts are then kept until 31 December of the seventh year after the later of the year they were paid and the year they were sent in, because the VAT Code counts from the invoice’s date, which Flie does not record. They keep the SHA-256 fingerprint taken when they were sent; neither the retention run nor erasing a person removes them earlier. Keep paper originals as well: Flie’s photo of a paper invoice is not presumed a faithful copy; keep the paper. This is the VAT period. If your financial year is not the calendar year, or a receipt concerns a building your company deducted VAT on, the legal period is longer: keep those in your own accounts. An invoice received as a PDF or XML file may be kept electronically (VAT Code art. 60 § 6).',
   'choices.archive.offNote':
     'Switching this off later deletes nothing already kept; it only stops new files from being kept longer.',
   'choices.archive.who': 'Your accountant.',
@@ -3040,7 +3051,7 @@ export const pagesEn = {
   'invoiceExport.back': 'Back to company choices',
   'invoiceExport.archiveTitle': 'The invoice archive',
   'invoiceExport.archiveOn':
-    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the year they were paid. The VAT Code counts from the invoice’s date, so an invoice dated in a later year than its payment needs its own check.',
+    'Flie is your company’s invoice archive: approved receipts are kept until 31 December of the seventh year after the later of the year they were paid and the year they were sent in, because the VAT Code counts from the invoice’s date, which Flie does not record.',
   'invoiceExport.archiveOff':
     'Flie is not your company’s invoice archive: approved receipts are kept as long as Record retention says, and the company keeps its archive elsewhere.',
   'invoiceExport.archiveNote':

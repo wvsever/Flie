@@ -34,6 +34,8 @@
 
 **Rule check, 6 December 2026** — Thresholds checked against art. 31 of the royal decree of 27 December 2007: €30,000 without a subcontractor, €5,000 with exactly one, the amount itself required; with two or more no exemption. Due "before the works start" (art. 30bis, § 7; royal decree, art. 30); the 15 days are RSZ's request. Whether a recorded prior notice ends the exemption for construction works below the thresholds is not settled by the saved texts; Flie keeps the owner's reading (*required*, [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](decisions-details.md#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed)) until the owner decides ([owner decisions, item 160](owner-decisions.md)).
 
+*Owner decision, 8 December 2026 ([D-470ba215-7ab8-42d4-859a-212bd28412c4](decisions-details.md#d-470ba215-7ab8-42d4-859a-212bd28412c4)):* construction works below the amounts with a recorded prior notice now read *unknown* (`prior-notice-works`, next step: ask the adviser) in versions 2 and 3; the reason says that not declaring when due costs 5% of the undeclared works (art. 30bis, § 8) and that the prior notice of the royal decree of 25 January 2001, arts. 45 and 46, stays due ([ADR 0042](adr/0042-declaration-of-works-rule.md#owner-decision-8-december-2026-d-470ba215-7ab8-42d4-859a-212bd28412c4)).
+
 ## REG-2c4bad74-a7af-4510-89b3-81d0c6065a48
 
 **CIAW and CIaO attendance**

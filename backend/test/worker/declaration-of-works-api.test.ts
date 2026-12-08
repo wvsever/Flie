@@ -108,12 +108,14 @@ describe('the declaration of works, version 2', () => {
     });
 
     await patchProject({ priorNotice: true });
-    expect(await declaration()).toMatchObject({
-      state: 'required',
+    // Unknown, ask the adviser (owner's decision, 8 December 2026, D-470ba215).
+    const notice = await declaration();
+    expect(notice).toMatchObject({
+      state: 'unknown',
       reason: 'prior-notice-works',
-      nextAction: 'declare-works-before-start',
-      timing: 'before-works-start',
+      nextAction: 'ask-adviser',
     });
+    expect(notice).not.toHaveProperty('timing');
 
     await patchProject({ priorNotice: false, contractValueExclVatEur: 30_000 });
     expect(await declaration()).toMatchObject({ state: 'required', reason: 'threshold-reached' });

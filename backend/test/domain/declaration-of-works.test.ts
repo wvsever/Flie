@@ -88,11 +88,19 @@ describe('version 2 of the declaration of works', () => {
     });
   });
 
-  it('has no exemption for works needing a prior notice, and stays unknown when unrecorded', () => {
-    expect(company({ priorNotice: true })).toMatchObject({
-      state: 'required',
+  it('leaves works needing a prior notice unknown below the amounts, and unrecorded too', () => {
+    // The saved texts do not settle whether a prior notice ends the exemption for construction
+    // works (owner's decision, 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4).
+    const notice = company({ priorNotice: true });
+    expect(notice).toMatchObject({
+      state: 'unknown',
       reason: 'prior-notice-works',
-      nextAction: 'declare-works-before-start',
+      nextAction: 'ask-adviser',
+    });
+    expect(notice).not.toHaveProperty('timing');
+    expect(company({ priorNotice: true, activity: 'ready-mixed-concrete' })).toMatchObject({
+      state: 'unknown',
+      reason: 'prior-notice-works',
     });
     expect(company({ priorNotice: null })).toMatchObject({
       state: 'unknown',
@@ -349,10 +357,11 @@ describe('version 3 of the declaration of works, by the company’s counting cho
       reason: 'below-threshold-direct-only',
       nextAction: null,
     });
-    // The prior notice still decides first, and from €5,000 both readings require it.
+    // The prior notice still decides first (unknown), and from €5,000 both readings require it.
     expect(onV3({ ...direct, priorNotice: true })).toMatchObject({
-      state: 'required',
+      state: 'unknown',
       reason: 'prior-notice-works',
+      nextAction: 'ask-adviser',
     });
     expect(onV3({ ...direct, priorNotice: null }).reason).toBe('prior-notice-unknown');
     expect(onV3({ ...direct, contractValueExclVatEur: 5_000 }).state).toBe('required');
