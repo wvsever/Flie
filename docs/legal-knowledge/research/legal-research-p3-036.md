@@ -2,309 +2,294 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-f929f59d76e1959371eb57c9`
+Batch identity: `rb-22b9d4616b481cde0e3dc0db`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-647b14b3c66c4c27f374a26c48bbe699
+## rq-fe9ea3fb049fc072a7c227620512efb7
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3f91a00b79a77682a359f6b3`
-- `p-ccdc2aa03a0518de161c4b2a`
-- `p-d9c0cc47f90ae1b4dea9f7e6`
-- `p-500f5906ee8c435986f10087`
-- `p-038c69f40736482d44fb12ee`
-- `p-814375b98a0978131123f5d3`
-- `p-d5a23f2f5a12f32e12046dec`
-- `p-ea0f0eb783e909530305d0ec`
-- `p-0ff169d595bdb2ef6217c26b`
-- `p-d57a23e9058036c8a8487da0`
-- `p-42299fcfcb3f6e614215a1a1`
-- `p-1e2ddbb6ccb124cb925aea5e`
-- `p-9849e36798047e0618d511e3`
-- `p-4e22ca92eedc87e01f5e9623`
-- `p-5751f3423df410877705beb8`
-- `p-fd55da05d362595e7ea93131`
-- `p-d5c9f4e49a3c9ff3dd17e4be`
-- `p-54639b623fda74b49de524ae`
-- `p-9ea99bf8f3e237d7ff21a756`
-- `p-7cc22699c0053c9b937fcfbc`
+- `p-a989c01deef58851675d9958`
+- `p-f37d6ee1144f433b8779ff50`
+- `p-d4127866e5dc13961dae7def`
+- `p-eedb9ed18ee1596ff4f00852`
+- `p-a811488de571687df6929538`
+- `p-f1ddad4694ba79d69975a586`
+- `p-e03a7cc121325e52cd065878`
+- `p-23c5aea796ca837acca63046`
+- `p-eef2c35be92d145e20065633`
+- `p-4bd9730aa1d3f75e51605e21`
+- `p-7d24c322fc2381c52f06add6`
+- `p-955feaa5825e4109e5457155`
+- `p-b3ffa60b06787ee8f13a205f`
+- `p-0e906c84be4e0d88f4146226`
+- `p-75c907f39bb75779d8d01e80`
+- `p-4b0dbe1888eb19000a6652e5`
+- `p-880407091d7f1f47aaf9c4f6`
+- `p-d718ae367d9a90cae8e43c3f`
+- `p-997eadd41a9a4c6dba875e97`
+- `p-cf01f8d18ce2128f758462e5`
 
-## rq-5819fa82721834f65ddc841db5589cef
+## rq-2b7ab3c667cffd5d1a1767b41121aba0
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1487e00f930c828a510e931a`
-- `p-7936e679dff35418fe262e82`
-- `p-04b5ec71af2530b743ffa728`
-- `p-03cd6d052f91d3460e259a66`
-- `p-7df5d834761f220c803c9b52`
-- `p-e5a0ec8a56c4a7ab8f334518`
-- `p-9ff0af6fc63f04ed8c03e1d7`
-- `p-067a044bd88bea41e0f18173`
-- `p-7a213d7f75db13dbbcbddd71`
-- `p-f77d2cdee7359b06a23a5c22`
-- `p-a2508a5285aea3a59f6d6c9f`
-- `p-ed72061fbcc65727813b1bfc`
-- `p-f78dbccc4bfc8a2d10b8998f`
-- `p-e45de72be3bf8ec231f2d219`
-- `p-1895b7e4b138662b4c01c9d8`
-- `p-215649447f85e8b5975d2b68`
-- `p-51b9c243ec51209602938faa`
-- `p-db3716b6e40b5fd0850ffef5`
-- `p-4d06098c0d664e9442779f17`
-- `p-4fee09b64ebe2856352e4398`
+- `p-7d0000eb5b3e56234520bf12`
+- `p-6a684a4ebab8f2e8a15fb806`
+- `p-a577d534362daa35ffc0e0d7`
+- `p-f23fcd215b7925a9d315cb95`
+- `p-0a4458fdebb6a955f7884682`
+- `p-b15befd7bd6e18c0c4021e85`
+- `p-c1bb857d9cf8250e89a89307`
+- `p-c81f86b576ac1f1a36e3cdab`
+- `p-3a3e0671d2b723a3e13242b4`
+- `p-82894acc4c9cf3d26ea0b399`
+- `p-1c90ca96591b56ec16767de0`
+- `p-d527275c8e5b2032cafd5d74`
+- `p-0ce75d3db6993f0e6fe6d736`
+- `p-d45a84c5ec15640a90614062`
+- `p-5bfc42d07fa36498b544bd6d`
+- `p-a59f97c8797503c5eef16644`
+- `p-f645838a857e4dd334747c8a`
+- `p-9ebeb46707a1dee0cb9b2598`
+- `p-109c2d6b799197692bb843fc`
+- `p-e37c2b9735f84dced17c08fc`
 
-## rq-b17495454452968c758ceb5a83af0555
+## rq-79fb5ef8f5ad29c4992751aa9ceda321
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-02e2d0a3e33598ae8a47ce18`
-- `p-8d3ff6d1e49895dcaf3826b7`
-- `p-d2bc66463eefa5c6775cfba9`
-- `p-66c5e3de4728d1292c11773a`
-- `p-b1d77c0e52bdc7abce03cc72`
-- `p-1c642a0746a68a49f06dbb14`
-- `p-003709fc1eb89b6a2cc393ee`
-- `p-d8fab7e6a3a2eb27b5c68cf8`
-- `p-85f262073730eb160a05bb39`
-- `p-1da6acf911b23c95178a728b`
-- `p-ddaec19a8aff17b44eef4ee6`
-- `p-77fcf74f974d9e26e32b6d24`
-- `p-cc66c4365d2c89b18447b51e`
-- `p-d16a03f0fa9efe898d998cc6`
-- `p-6215c4632cd3fa640683d277`
-- `p-a275e69a2b92dfc8e4d1f87b`
-- `p-d34627dbdb791fd15c9d5829`
-- `p-cbad9cb68a85d03cc5a8c9ac`
-- `p-057d088189b30e11c70ac219`
-- `p-f4757ca2ab640871041b1e6b`
+- `p-42c8e023f893a2749fe02593`
+- `p-a514e24578aed4adfbe1eecf`
+- `p-693646ba411353af8f53357d`
+- `p-d366be9e2eaa8c6e2dfea556`
+- `p-9f73cddaf97e2fe0b62beba5`
+- `p-1f8d684b1eff3e931ea4053a`
+- `p-b53f540b097dfaea3bfb3692`
+- `p-f7c9c3cd28d1d8e2fcfd8a46`
+- `p-4d3cc8d4c7d076c12e25573c`
+- `p-547fe6500b55acaf9ba760a5`
+- `p-c9faba6655ada2982482704f`
+- `p-874426532a6b1fafebd749d5`
+- `p-61fcc159e358d4a319ffbb44`
+- `p-786cafd17b9a85fb46bc64f8`
+- `p-f87761847ad3575499adfa34`
+- `p-e3b593d63dcfe3c99f45bae5`
+- `p-600bc8fe60f80f9db1548183`
+- `p-add60e56b7bf423fbb068397`
+- `p-d34b96d371323ae958f715d4`
+- `p-da61ad052a841dc53f8a322d`
 
-## rq-816c50d63172dfdece41993e9c3df6d1
+## rq-659da362ed266cb35e235905a2fd35b9
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c387356c0c7ff835bc958666`
-- `p-4bf3b5a5ab08ff3195a6f141`
-- `p-1dfb05b9d6901aeac6ccbb7a`
-- `p-a97a797ad9b4de18864f3f06`
-- `p-2312b5c4f56211d48d817515`
-- `p-c568ebabe89c7b8a7b5118f0`
-- `p-dbd6932a9b57f52753c0be8d`
-- `p-bc09bf145a0ff2893c8ae968`
-- `p-2676496941b9a3d56160f156`
-- `p-fa95f33a070f380e4ed69e24`
-- `p-fd86fb5c9b83c411f92cdd38`
-- `p-47d3dd8c98a63360e4bba83b`
-- `p-fe7b8d44fa2cfa8344e9b89c`
-- `p-c53bd63185cbf45b6b84b20b`
-- `p-5b47b27ed0d27e5284536f9d`
-- `p-74e9e8b777383a4e838dd80f`
-- `p-86af222ce7e11f271dd68b32`
-- `p-73e8ca17715ece8f9dcb2d79`
-- `p-848f2897e4181d2a08d1fdf3`
-- `p-88ee4109a5e6ee2dfa4e968c`
+- `p-ad824186f22202cae0ad4d51`
+- `p-91ca336f898d1309dc37b3c6`
+- `p-145af015f50c2b846f46d071`
+- `p-fc3a9502768c8b100693f879`
+- `p-f220f5c7f128c631956b2cda`
+- `p-66a1ec8a420b5b91584dcf33`
+- `p-ae8779dc25c0b4adcddaad6a`
+- `p-94f5c05ae0656c9f494f1443`
+- `p-7ca8cf1784f7e5a8fdca5010`
+- `p-49acd28e5b9ab201e88e2401`
+- `p-db317484bacce15e1444e876`
+- `p-451495f46411e70c7053a775`
+- `p-ed116c9de5de76434c28145d`
+- `p-d0eca7cccef9032ed4fb8ca0`
+- `p-807cc1441d20d77b54aacf99`
+- `p-f5ac3933e5bff1fc6d63969e`
+- `p-4639dc9fbbf5a4ce41d49c0a`
+- `p-5b3ce546fc68806f3a441570`
+- `p-c4cba4d9faaa8773bf0e4547`
+- `p-90d74e777d6d396cfcae833f`
 
-## rq-806ec8280f08f6af64ddc58353507f7e
+## rq-e98bf417a31ca2205d59b16d0bdd628d
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-575f2e2bf186050d18f55779`
-- `p-5629f40fe8483e2873bf08fe`
-- `p-c41eab473b5b306f122b4330`
-- `p-ddc2ba709f429483280a72c4`
-- `p-3a1d8154928532a5beff0912`
-- `p-f4655a331c9706d5497f381e`
-- `p-2f3cf7a65a691c3402f999da`
-- `p-23188aa46b3355190fdeb038`
-- `p-caaea58968d0d2195eac1561`
-- `p-4c3749d0c901ed5d8b91f448`
-- `p-7603b4e5474c538a603a57fe`
-- `p-7e913a66285dcf5fe888f538`
-- `p-9b335864a127a6d1fb975b09`
-- `p-fe776ec56f50ae72eb50da53`
-- `p-56d1a4b1bc479fee7993f86e`
-- `p-7dd5aa7f7ed401a3e98a0c3a`
-- `p-f049916b3affe619d23d7586`
-- `p-68057aff10869ef82572f5be`
-- `p-efe4a55e0569a28a7524854c`
-- `p-605ade538bc3eed6f942a3fc`
+- `p-f95d1f164f52e5be384ec55c`
+- `p-5b34800a32d527c6eb797597`
+- `p-c614232537c68e4ef81e0f82`
+- `p-c49317550afbacaef5162ff7`
+- `p-f43dc0f373214818f5fb9c49`
+- `p-93c112a88912c5d94eb74b44`
+- `p-ef295a9a81008e652d719790`
+- `p-d2f1e064e42830a43ce243e0`
+- `p-84d1dd5a1ed0dfc0fe0f572e`
+- `p-1fafe2f78a23b33d5b92142d`
+- `p-0d7a28815f6213382ef475ef`
+- `p-6181108e8766bb6c8fe7cd24`
+- `p-010dd0236a64d9c09a98dfc6`
+- `p-c80fff2ceb43430d71b0e6a6`
+- `p-94fed5b7a59e9830e9b30740`
+- `p-e3c2d1bda6b2354af902dff5`
+- `p-b3b725230d26dbc8df0f3b77`
+- `p-0aa962a83e4b51226bb37faa`
+- `p-ef96d2db9f73d6c4b32e6317`
+- `p-a647ea1a1e91a46448a73b9c`
 
-## rq-870352dc074fa96cb50d59d4bebb553a
+## rq-34470a981cfc05416f1f739c6b395ea7
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a3c7207096e8ca9547a3a575`
-- `p-d4bc84b976ff379648ca2089`
-- `p-a646f04f471ed2ced14b17fc`
-- `p-599d20c914f9df30933eb094`
-- `p-1ec92e897360889185709ee9`
-- `p-df9e975e44bd4a1140230e90`
-- `p-7c12bc8a9e0ba181431c1522`
-- `p-1b3492813ecc9bd02b233e3f`
-- `p-cf33a8259c29518fefc3b345`
-- `p-a0ad8f5697dd40d4fce2045a`
-- `p-1104989a7cbaa0ceb831b6ef`
-- `p-8deb80c868be9f9e82282569`
-- `p-164d34b2d38ab3bf2a6a414b`
-- `p-741853b34797c5558ea34669`
-- `p-77daddd47e89357eb873fd74`
-- `p-0efffe72059a1fab76b677bd`
-- `p-2936ee077e773ad366f800ef`
-- `p-b490f87c01f58341a0b705a9`
-- `p-d326a45f6c4abde767ea5eb6`
-- `p-587c70592c3ea62f670d768c`
+- `p-95b2a045c1ace91ab0ac2159`
+- `p-89d8ac88c232e05d48a5d32e`
+- `p-b601f9541df3cbfb722e0b31`
+- `p-80cfbebe20ce301393ac1bb3`
+- `p-9cf7aa43f099b0aed3b554f0`
+- `p-45872c99fe9e1f630ab5f401`
+- `p-af0882811cb0e349a2f2c61c`
+- `p-1c77f8cfffc2cd6cbca37e2b`
+- `p-0f64b4524c540085770e86c7`
+- `p-fd21821b9d84f0af9c602968`
+- `p-77df9294a8ae80d2b5d2a24d`
+- `p-937ca5d52f59930dbce3ae92`
+- `p-0a3b7bb1ccd2f74fa88a7b42`
+- `p-e8487d9a2dea5f7e7c1b66da`
+- `p-12712a6c9e23de6d3276bce0`
+- `p-22ed6b5cc1bd0c96110b68c3`
+- `p-cbc9eaa02a78641661cc7888`
+- `p-7b02e8faae158af5d26a9640`
+- `p-c04d8cb9651f170eacc6aa3f`
+- `p-6613fca1a4da6f5b3699b708`
 
-## rq-f34df1f5740212a6746eddc2883bd049
+## rq-726a9eb1bc2f56c73e9ba645c0e8479b
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ada0d85bd9c894470f156fe2`
-- `p-9a4c8cafe21d636712f2788c`
-- `p-fc4fb01f29c90319c50935c4`
-- `p-cccf59795aba15c61746129f`
-- `p-934a3d98aa1f0ebe957ccaff`
-- `p-1054aae2b4bd744528831223`
-- `p-57b0d4d4157162c0c3cbbb24`
-- `p-e123974982374c0ea181af8d`
-- `p-8599c7d70421c7d1bef16c01`
-- `p-0b2aadfc2b458a5bd8dbd384`
-- `p-979223ca757177a52820d1d2`
-- `p-814574f54593a52254b3c360`
-- `p-292ce19acd5cd288ddaf1f3b`
-- `p-528d0b2045f79658e519a259`
-- `p-080bfe5d5561dd63a7104d8e`
-- `p-b7ea3f7df8b65fd48581e85b`
-- `p-b26ee2f13237428cbb3bc235`
-- `p-7dcf95969f68b56caaf0f8d0`
-- `p-f83570e48e24519b97fc0c0e`
-- `p-7cefab9a225d3191cdfe4826`
+- `p-99cb6f76546bb550f447f382`
+- `p-a01f84a2ef156f7dfafcf5af`
+- `p-cc3933abc4d02f78aa6d70f4`
+- `p-cd41158864a9c06e5c42b0a8`
+- `p-4b3fd2bdf70af1226cbb3f35`
+- `p-b411e7b8c53a3c70aa0db990`
+- `p-48425f3c91e5634f2631bb8e`
+- `p-76a8d427dfa981d23dab5dbe`
+- `p-952ee0ac7d63fa7d6c270b7b`
+- `p-4b50bcafde434c180a2bb3dc`
+- `p-57916093eae115780a5115b5`
+- `p-cdc7f3fe174462c882a20fe2`
+- `p-abf31dfe7c79a4653075c4cb`
+- `p-97a7fe4325a6c5ef52f512ac`
+- `p-5bc6ca419b5de0bc3c5589c9`
+- `p-a30e8406400ce401ad592046`
+- `p-868098c6b36d47c62c13ea4c`
+- `p-15fe817e26d12e7499313360`
+- `p-07584b8e55df43f3b0eb8f4b`
+- `p-8918ac31f03d230a990f10e2`
 
-## rq-51479889811444289c8a2d29b6159e12
+## rq-a41d7e04bbbbf8f00b5fa08e949b872a
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 75
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5bb754ac3f4b194bdb74a5a5`
-- `p-40c68aff2b8d81cb2c1407ab`
-- `p-a45f30e899b7009a64b5439f`
-- `p-d4472a81cd6f482bc4426fad`
-- `p-f7db666b9a75993625f1effe`
-- `p-0e9385ab4363c6977d098539`
-- `p-d9da275844901090f24cd27e`
-- `p-73cfadb328ad04b4158041a0`
-- `p-5403b9a6280375c1bd0add74`
-- `p-a54b4040ec457df1acb1a890`
-- `p-fdabb4322c07907406aae1d7`
-- `p-d0e094e88a1bec569745c046`
-- `p-72347a0eba9851dc2c6dab4f`
-- `p-34c47a1ab59806b23be22ab0`
-- `p-fe3df0f321139ba88fdc906c`
-- `p-5536009fbe5b5350da2b157d`
-- `p-0e4fc1e42f22b2f28b393042`
-- `p-7d06fef35e562fdcf0c6711a`
-- `p-975c1e6779594f6d080d55e7`
-- `p-5a0852ff14daf568e63e0c1b`
+- `p-36dd0edf6e4af9d9a8ce9b83`
+- `p-c393c08b21194333576c68f4`
+- `p-a1815e14e2fa6ca4fda0fe20`
+- `p-36b0764f03ea7bd68916c42b`
+- `p-1ab7abc0a1dbe7655ddbd9a5`
+- `p-ef423af5246aee3405a27100`
+- `p-979bdaa5bf9bed98020ae17b`
+- `p-403d0f500bcda252e5dbd41a`
+- `p-07f37db99e100de42f7f5ff5`
+- `p-109c529bb8b4abe95b4dc4da`
+- `p-557ab57ebb49a58375857ce3`
+- `p-55ad432748fc3bfd6551aa3e`
+- `p-aab530b77954c36a0f6c1663`
+- `p-3d60703cccfafac25e01ebbc`
+- `p-c9e0b7e19a897412e1537fa4`
+- `p-ba28b07349fb8d77d9b0bc38`
+- `p-91e9bf31cc57b11dc916253f`
+- `p-bbf5a8fe7dfa6afcde4a9e7c`
+- `p-a744e2d1d7dd6b461031f7ea`
+- `p-676fc9455dbf2f3bf2411de1`
 
-## rq-4aaf46e7462074bc3571476862c04e92
+## rq-f27b8a2b5e06b17e885ad2b7c89f9224
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4a16b3d7ef432bbf7c5d31f2`
-- `p-7e5e295e69f8604d06978951`
-- `p-e1fdb8648d43005aefa4b8c1`
-- `p-ac363ed9af0e03996bd29793`
-- `p-9ef0043927d3f7c727093a05`
-- `p-af1e4ee61fa5e68faa6b8c3c`
-- `p-7f003f96fa06c91b4fe3b5af`
-- `p-ac115d41304d1968188dac31`
-- `p-3d2df9bee1836c3843f1b949`
-- `p-fd534abc4926ca97eb64c31a`
-- `p-876d8cf0916ef553946f8eb6`
-- `p-ca8ab964f76e25f7b00311ac`
-- `p-7ef1d5d5bb39d0117b6ed12a`
-- `p-5722fff3851f343155f22b92`
-- `p-6e733b3694634c28b98fb2bd`
-- `p-627f2717a35cb5370ad000ef`
-- `p-4898dd6fbeed359cefcafffb`
-- `p-d249711f7092ec75cd704374`
-- `p-3a52cfdce160b41a64ac5616`
-- `p-e8b28a6f87ffb036df0e7b20`
+- `p-65e39b4fce75a8b353bb0bc7`
+- `p-cc5ef8b2b4ed165ff6cbaac2`
+- `p-229d19c394d8a621d0662948`
+- `p-7acb0a5c7bc98aeb1f83c951`
+- `p-7914273c525b612174648a22`
+- `p-5282976d04ab5f9249f37cd7`
+- `p-5106b56c884a9c36034a646e`
+- `p-d51f767409ed340caaec95f5`
+- `p-418d3848d5332cf45878a9a9`
+- `p-1bd1652007ba15b5870d428f`
+- `p-33b5f46c5a92b063cb7988c0`
+- `p-c21cabcae94cfb6a441f5798`
+- `p-9a8960cdfd84aa7e6c9f0802`
+- `p-77381ed4ddb01770f7b05b6b`
+- `p-2a1dfe60a885a1b0ff39dcda`
+- `p-0ea90b2c1df8c83452f2785d`
+- `p-fac0d45bcee83f674831de33`
+- `p-f47aa965c36bf63297a0715a`
+- `p-647396993652867848b98780`
+- `p-f59d7d1ffea14988d5d3f683`
 
-## rq-9e9f4f66841a2513610e51a07f737471
+## rq-08d95f65406e5834de3d5294ba08b3ca
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Passages: 5; candidate signals: 12
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0afd164f6f9752a226ef8122`
-- `p-f1f80f921db01932a359b55e`
-- `p-b4708d9ddd910e788266183e`
-- `p-293b253def8f8c33112d984e`
-- `p-0ced2b99322bda1b3cc40ccb`
-- `p-7d09c397db5ebe574cad87ae`
-- `p-bdb8004974604d819635cf47`
-- `p-8f2ef0337017e094248e8af5`
-- `p-9f81373a0327e74f8ccf3aef`
-- `p-5863d39f16c86494a4c5ca08`
-- `p-6e0fcb27d71ed10873a9810c`
-- `p-03f9f0d26da734463230cc4c`
-- `p-3cd7a266175e7e2bff0a0f5a`
-- `p-111093e27a67579142c6f64b`
-- `p-9bd20638e1131f71d93728ab`
-- `p-57dfae8b132b6650c6bf001a`
-- `p-3dd5c15130a2b7ec567b2d85`
-- `p-4e0eaa9e34643ed8a5c1c1ee`
-- `p-2164adb96927081d8100ecfb`
-- `p-59eff228213d9271d227d23b`
+- `p-dd275b2b6f5f67c4307b11f2`
+- `p-0c627db89a376a86dfd3b0b2`
+- `p-dc6b42f55c0b4a944fe4ab0f`
+- `p-b372431a234937430a0447f8`
+- `p-d0be78e998226e00ece653cc`

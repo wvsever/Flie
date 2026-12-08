@@ -20,3 +20,4 @@
 | [K-b9cef924-482f-4c0c-9726-51a1c4f445c2](risks-details.md#k-b9cef924-482f-4c0c-9726-51a1c4f445c2) | Abuse of a public demo installation |
 | [K-cc5c665d-721a-4af9-b9e8-45c47d9b789a](risks-details.md#k-cc5c665d-721a-4af9-b9e8-45c47d9b789a) | Reviewer/persona confusion, provider validation and shared demo abuse |
 | [K-2a62bbd6-1245-4272-ad1e-4dd706e4092e](risks-details.md#k-2a62bbd6-1245-4272-ad1e-4dd706e4092e) | Customer sessions or project links reaching staff or other customers' data |
+| [K-fba9c3e2-61db-471e-9713-4a3b99ae0f1a](risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a) | Personal data in archived Official Gazette editions |

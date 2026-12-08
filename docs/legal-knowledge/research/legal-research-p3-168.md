@@ -2,267 +2,261 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-8b8ac29383de7fff9395c66a`
+Batch identity: `rb-f75fcc571a778449a8b55b7a`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-6cceab7ac12467dc52d4cc87815243d0
+## rq-fe09a27023b4c1603470c7bf41cd8d8a
 
-- Source: [fire-safety-royal-decree-1994](../generated/sources/fire-safety-royal-decree-1994.md)
-- Archived SHA-256: `defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf`
+- Source: [eu-regulation-595-2009-consolidated-2020-09-01](../generated/sources/eu-regulation-595-2009-consolidated-2020-09-01.md)
+- Archived SHA-256: `25c6fa847c29fb4949c35024c4b6b8fbead03a1f6aabdb8758c6662726eff01b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 48
-
-Topic hints: REG-632154b9-1590-46b5-90ea-d48b126b1246.
+- Passages: 18; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-76ba00ca7a3e8a0a37af310a`
-- `p-82402def7f88840bbc03af64`
-- `p-611a2d01d1699e8ef3873114`
-- `p-05ac097fee98e527289ba868`
-- `p-f49a186cba281fb4ab744057`
-- `p-ac02bf3036952215529bdeb0`
-- `p-32ffb3bb10f01e10b0cbb776`
-- `p-a1371e72711b3bb31589b2f5`
-- `p-400a0cb66fe00d45f17edb6b`
+- `p-9acada5ca5bc4beb62ad8b58`
+- `p-1c886806884c3f6ce64a9366`
+- `p-9bbecf84b990788ca1a3a31a`
+- `p-ce4a91d00ee9553af091a557`
+- `p-33feaa8db41654b35f456731`
+- `p-7e5087f96c4d6a3bfeb2f375`
+- `p-b436d4818cc9378c0dd7357b`
+- `p-e51a980698ceba987f33a8bb`
+- `p-727f5a6ac7bf2700a3bfc943`
+- `p-fd272df35ff76ac60e094908`
+- `p-47851acf90979fac3ac9eb98`
+- `p-941d654173672db06baf5ca5`
+- `p-0bd4703a91508a8ab1b7f71f`
+- `p-457a2321495d10956bc0cc8c`
+- `p-869c15a84fc1459b05f339cc`
+- `p-b5a44e2dc169f1ff4c867079`
+- `p-60a7b364941d72326f54c656`
+- `p-89ec5326b02c96e67d056224`
 
-## rq-1562243c00cd39d83e7bfbd6218308b0
+## rq-cbb2efde3047d949746a808865765b9a
 
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+- Source: [eu-regulation-715-2007](../generated/sources/eu-regulation-715-2007.md)
+- Archived SHA-256: `156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+- Passages: 8; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-803b0fdaa9687ad6d739396a`
-- `p-c663076ea17bcb2171164699`
-- `p-b33a713134f56dc8f4f3fff7`
-- `p-4a1cf13d6773001aa298e8d9`
-- `p-de3cf23731e32ed0584a5bb8`
-- `p-06df866c0cb77bfc2e62a6da`
-- `p-e17d4408e917be5d7a3d49b4`
-- `p-999a930e8c045eaf4deea945`
-- `p-441fc40ec1fb4b7d9e50787c`
-- `p-75db1a508c635d2b3db69cd1`
-- `p-60af972922e9be96eba8b841`
-- `p-8032fecd7f58b60eff2b73a3`
-- `p-ed5ef8c0ab00c611c8808779`
-- `p-6d0e3a1569dd51260c67fd67`
-- `p-2ab00b31b319fd7d22afb9b5`
-- `p-f2d6dbb9823c17517b478394`
-- `p-dfa438b58cd387dfa69df8d1`
-- `p-ff75a62f534989332d03acce`
-- `p-87c6b377ff0f88cf8d75a1d7`
-- `p-368c9d473c5d0e7845d6580e`
+- `p-3b15ea6449826dfc9d16da10`
+- `p-199a31e1a5a7007b8032a21f`
+- `p-550ac718aa0b6417bbb0b3fa`
+- `p-86014407de62af23f05ad201`
+- `p-a6e75d306fa3625ff7982b56`
+- `p-e3eb950e8674e8c7fed98cbb`
+- `p-ce9ff3cf7a71c50ca9518b32`
+- `p-01e988a112a1d4adfdcc83f5`
 
-## rq-6589ab7efc6274f8b53a3ae877a2e014
+## rq-a5fa133734fa8abe56da6dda06faadad
 
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e3c85127e85450436cdc3727`
-- `p-4d0f192f3ce9ed0f726fbf6b`
-- `p-f6e71f254093b9f0a431cafb`
-- `p-6650c1d8b1f6f6b03857b388`
-- `p-0d4de3fb2090f0470c8a55a4`
-- `p-089bee3099f39ccea4ab4a3d`
-- `p-f94d59103aab305341b16d34`
-- `p-dd7b64ab5a8a2c3df94150e3`
-- `p-da01341cb6e07f4b73ad65cc`
-- `p-c8020a310aa3c046880bbccc`
-- `p-d5765ade43a94545a6376dd7`
-- `p-50571ae71bac877beb4c3a47`
-- `p-78c28b5c6e6252eb884dc098`
-- `p-b4c4ba57607b50c58a3a6f26`
-- `p-97745ffe59a173aa8428018d`
-- `p-7d5d45b63e254782259a23a9`
-- `p-19e860070c981882448b2cd0`
-- `p-f9a91ca63772a132c76c945a`
-- `p-971d9cc64eab84eebce1894f`
-- `p-372dcf8b4775454bf87c3ad1`
-
-## rq-2299672f85cf8425021da08c8aef8f70
-
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-120f489bdeb1e37b8fc8a222`
-- `p-78fd528f80ce1d5b31667e46`
-- `p-f95041b4bbecaeecf851181f`
-- `p-78cf807b12ae9e723ade648c`
-- `p-e3f4bcc572918ba9f82f6900`
-- `p-8b1cca36901f74757164611e`
-- `p-aae824452949aaeec6ecaabd`
-- `p-005202eb9e2657ac24c6fa4b`
-- `p-3a4ee5e43443bec7bfe7b9e6`
-- `p-dde3de913814a60e32dc29c9`
-- `p-f11d0fd032623ccd3c642808`
-- `p-1e04cf8be18bef98e72b7f47`
-- `p-d1abfe09d3a4af2fab94860d`
-- `p-0e8b0163b22a036a61d42bfe`
-- `p-82ea0b16dba12b98b051cb82`
-- `p-5b95021fc584b1fb16826969`
-- `p-1506f3f2f41a4feb48356fb3`
-- `p-a3072da62238f5d93ba0d415`
-- `p-b75ba64123f15e0dc5f9bb08`
-- `p-50d000f0ffc96f7fac247bd5`
-
-## rq-23862da16ce23ae2905b07554c5b80e3
-
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 30
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9d69532d897f55981025ccdb`
-- `p-a77e0b7c389212e7cf1885ec`
-- `p-1d2233b59afc82839217c048`
-- `p-5edfba3f0b1517cd7b577b0a`
-- `p-3e15001d067ccb05c968fad2`
-- `p-87af055f6b07505e1a3abc03`
-- `p-fca9651d7519e620b8d23205`
-- `p-8b8ad8138b4e495503e01508`
-- `p-58f98c7ceb662941c85b4f8e`
-- `p-36c018bbefa6feca598cb4a6`
-- `p-de713b4357602c7c66d95fcf`
-- `p-90d236ce14bd85bd84629bc0`
-- `p-2483df021192f6f5ec437385`
-- `p-a213dd3728c9ac3a9b43da44`
-
-## rq-f585f8f501a7642b6063df46f20d7e6e
-
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5ac88d14494933cd56e390c4`
-- `p-194c6e2ca18c7bc6d0ce1c66`
-- `p-a3ea1542105040ba40292be0`
-- `p-9fdbe7e65aea265a8d07a1f2`
-- `p-38aa9a03de38a258710d68f9`
-- `p-41a243c76570c926fd7d0887`
-- `p-6378bc35a96fff53c3a7dd02`
-- `p-3cdf55ed07246b71f5f244b7`
-- `p-9f88a20948d6f5f31ddabdfd`
-- `p-986277b1fa32f4f472f7012a`
-- `p-15b97fad7ba872e0cf38c18b`
-- `p-32ca07a9244b92ee9ccb484c`
-- `p-9deb5e7077b327c58dbaec65`
-- `p-f81937a56dde6b9e16897229`
-- `p-3b7157bf42afcf38387d3be8`
-- `p-21b64b8d6f3d25c0da277853`
-- `p-b0435e65b421cbb08d7c2b0e`
-- `p-784b23216583a4b8c1c6c466`
-- `p-4869dc750b00dbbb1466e85f`
-- `p-f372b4cdf2664b464fbcc72e`
+- `p-2cddb5228233412c4fab72d2`
+- `p-af2b1072e79298f479307915`
+- `p-409c87a2b1cdc8dfa075e676`
+- `p-85dc322c1f8908983c3ce90c`
+- `p-a30011c59a01588ab03bdcfa`
+- `p-f0d3bea9243a7d58609bfb9b`
+- `p-2e6f568922254a314122c2c6`
+- `p-849e62399ae2510b73825886`
+- `p-5487168acd527f4049313244`
+- `p-84813b6a775ce7d4073651ce`
+- `p-d03605f4de0087d0f805759a`
+- `p-c0b7a2aac6a873d9524f85f3`
+- `p-0763771e344fb1a44a8ddf00`
+- `p-00e7c6c7d9d6eeb010b1a99e`
+- `p-b7948a358a3e7537ac4f4143`
+- `p-f3fec66ea60c905cf03e0a2b`
+- `p-0efe8e86f7c4eb6821f0a410`
+- `p-f46e4663a9be33032e17215b`
+- `p-1c7bde8d30cb239b9aacf539`
+- `p-722cb7a03cc929b7684cf7d0`
 
-## rq-bfeb46233f9d93ab5b82c1cb4ba3efdf
+## rq-ddb6f3ec4d9b5af53521c5099f67bc79
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb3282daf211843274ab7f79`
-- `p-f9e4a6ba33292f4c9336e78d`
-- `p-bb4d922a93b7cca36dec156e`
-- `p-164e5d0c6d7edae3f9b0e770`
-- `p-f472639021fad46237e12e67`
-- `p-ba247abd0506f8105ea4ee36`
-- `p-2a7a1809d9de19e17291d74f`
-- `p-ba569f497976966f4d976aa2`
-- `p-9a7608892139c7b83c9e0078`
-- `p-77ae14587b1b1a8cfc5275ec`
-- `p-74a4c5d88ad12e29333d6197`
-- `p-75423c3a176b4e870d286433`
-- `p-b5c490258678f0537db7861e`
-- `p-a1e0dd29537c69ce10aabbcc`
-- `p-032a95ccc9f56aadfac55bb1`
-- `p-8dd318ef3722c633dd7b7a1f`
-- `p-723113606139b5e998c75ce0`
-- `p-0b01dcece64b3c9471827ad2`
-- `p-794d207caa465f8ca8998a2b`
-- `p-df7c21320ce93a6a3f1d5783`
+- `p-88744f98236b34648615c3c5`
+- `p-b5f80a11fcc4c7f0762dea0d`
+- `p-dd8ee0727b59b56d316809fe`
+- `p-8401bc7d8c28b227eaaafa11`
+- `p-e2731af7b3c7da6e72f2cedd`
+- `p-775437c999c2dd05e66655e7`
+- `p-c6da336d6a8824f67eef7790`
+- `p-9a0bf64936ef5d0aa056fa35`
+- `p-c597595dc855d19f79a02f85`
+- `p-4a5a19c5654283096d53da69`
+- `p-d345109597c64c916925ef49`
+- `p-9d678099176ea9d0dbd63b46`
+- `p-06301d79508186c104dbcbad`
+- `p-80036ae54231cfe3bb714904`
+- `p-43f34c809d4ee2f300712398`
+- `p-e678e4c7c20838294c826a71`
+- `p-5a44162ca92395a2c2d94522`
+- `p-8024e66cd0c1551836f2b0d6`
+- `p-0101c2b1504f19665d8ab88b`
+- `p-70eb420bc7e7ab4ad51052d3`
 
-## rq-9eb029793834bd1ca410a7295e84e55d
+## rq-53c1df6b889a7ada0237b593fbbef473
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f67e6daee55ef53b1cacd383`
-- `p-e7ef435bab5c5afadd0ce852`
-- `p-06f6bf1889786321eae2615a`
-- `p-8dd93770e6c8c435cf5cec20`
-- `p-d8a79ba24ad8c659e14b66c2`
-- `p-c00c0f47f9b2b8e5f92328f4`
-- `p-097352d5af99a7fbcdf7ab0d`
-- `p-a9a42b8c61b9de891a25c423`
-- `p-0ad6be7a201726398d70f3e2`
-- `p-dc557b6e5f5b39a3f9f9bafd`
-- `p-23cb5913c71342fe7bbf5208`
-- `p-31633547a0e7141460769f38`
-- `p-42bac1ade0c2503cc8670065`
-- `p-26b1d0e2204a83bf514748eb`
-- `p-802fccef9d505c3e1bd48217`
-- `p-91de27497928b006dd57c542`
-- `p-63d98639f1c90b687fc70dd6`
-- `p-8d8cee0d8a9b7a1afc955c57`
-- `p-a20392d3f8483f4d16bb06a2`
-- `p-d07843f13f1a915d251d36cb`
+- `p-b7cf2e19f462b9640dd10a76`
+- `p-b12c8bc51d85909c2859abeb`
+- `p-cfd4952154a729567c586344`
+- `p-2a85a6d92654d230586384df`
+- `p-a9c1bf2f1524e3eb32ff5c56`
+- `p-2fa1b35e9211a935443dc99f`
+- `p-8c4e2ca31489babc386c96aa`
+- `p-640ed3c58cd804b5ec9c01c3`
+- `p-040163d9e35b023b47702bea`
+- `p-24300d7f708fb0520fbeeb75`
+- `p-f5f4c04b3b04b2cf9fb06d66`
+- `p-88cd2534ab29ce531a6f6e15`
+- `p-95c4dab37ec4f6e19e69d889`
+- `p-1fe0b301a60535b15c0c222f`
+- `p-d83cdb29957f741577324716`
+- `p-d7d1e0c1f07e88e001699fd1`
+- `p-64b9c28c2058a6bb338590fd`
+- `p-f63ed9ce7b89ba1f44457422`
+- `p-659b3e614a848e6e157da0bc`
+- `p-186192a6bbb177c7f2c39499`
 
-## rq-29714a2c9b974767bbe1258e517076a9
+## rq-a4d93071a4f69a00dbfd70c932d2ddf1
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-00e323df44250987db5e1807`
+- `p-ddb7e9f453b5c3899aca967d`
+- `p-32500032006b9fbc1ed273f1`
+- `p-b684b09125e243bb326e03b0`
+- `p-4286557b1ac815658a325593`
+- `p-8ed23bc960ae35640ee58382`
+- `p-3621c6ef2ecb959a3697c2c2`
+- `p-86db6c681be2585f4fc539a8`
+- `p-ec58a8385bc3a08af945ce56`
+- `p-53e1f404a49e476cf46866e8`
+
+## rq-79455883faee3ea157d8714d88e41cdc
+
+- Source: [gas-safety-act-1970](../generated/sources/gas-safety-act-1970.md)
+- Archived SHA-256: `4156f713e24c8f224d1bf569aec8d1cc99ec9c00428c4784d782d4c3b1e15a4e`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a483e9447b9593dc5a5d5fe6`
-- `p-1e8e453fc7b46491e42c88fb`
+- `p-41a59c8c8b72c807813dba43`
+- `p-4ac821a3565b8d73d79c915a`
 
-## rq-d080aaadf9b098273bb764947f1e04f8
+## rq-162abc0a3b1e0ca029324b449b4fc8d3
 
-- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
-- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 3; candidate signals: 4
+- Source: [gas-safety-royal-decree-1971-archived](../generated/sources/gas-safety-royal-decree-1971-archived.md)
+- Archived SHA-256: `32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-05ba6fd6ccb10ae099e8ca8a`
-- `p-8f64467b04e8e84a2a061c62`
-- `p-4c87ee247d444b16a8b0a0f3`
+- `p-950869a2a67be5b4da06e052`
+- `p-656d16982e1e941043f777d1`
+- `p-7b42478027cca171a800305f`
+- `p-1694ab0b5c41cb7ba7322659`
+- `p-6a47cc44f4cf0fe23d9d4a24`
+- `p-aef3d141d32141b00a1738f4`
+- `p-8138237a36149273fadaf001`
+- `p-1ac888454c975cfbf680faab`
+- `p-156d6f9631508752c7c02fb4`
+- `p-e201d5c0ad0023223d7fb75a`
+- `p-1d63aa25709ae5cd22038b76`
+- `p-3ca680e760d102f07dc18754`
+- `p-66152c24b25c5d5e4d2cdbd3`
+- `p-6e0fbb4cbb4a606f95fbad85`
+- `p-33f5fb198dc436b137af71be`
+- `p-e7acf7dcd25b29fa7928342b`
+- `p-79430dda228672db1eb86467`
+- `p-5b5c691c1afa95f693ca0018`
+- `p-fecff211c531585efa5f72cb`
+- `p-66be689770cff21efad99090`
+
+## rq-8a245197f53f7f9b831b46f01d8de987
+
+- Source: [gas-safety-royal-decree-1971-archived](../generated/sources/gas-safety-royal-decree-1971-archived.md)
+- Archived SHA-256: `32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-86cb5f483ecbf14a02f0b94b`
+- `p-395cbc67d21e926e75fde13e`
+- `p-56b2422bc32d4a10e3b905af`
+- `p-65923c596b72d2bf03585921`
+- `p-b4a3fb358f98108a68701d8a`
+- `p-64868e11e68837c13f222eaf`
+- `p-1157d2b805400f0b40994621`
+- `p-6ff22d870aa13156d13c0d85`
+- `p-22a007a414b76eb5aad3661a`
+- `p-6d6670199c4ab8fd0e069f1b`
+- `p-5f8a8823b187a3cdc1fa37e8`
+- `p-8bb5d7083a447c5bbd95e6d5`
+- `p-c2b03d083bff0c78b7d4d0fe`
+- `p-a2222d0c60f1716fa8c1a255`
+- `p-adb5a9305394f857d4cb9354`
+- `p-4a246b3005df9432b5105b8e`
+- `p-6016f9092a2dc15f98119985`
+- `p-ae2ec280bc6dd06f4aef26f5`
+- `p-3bc8e79bee66f2834ea58cf2`
+- `p-b81d7c7c0e2f7024a6d6bbac`
+
+## rq-7aac85a02c6745ed77ea7071711f23b9
+
+- Source: [gas-safety-royal-decree-1971-archived](../generated/sources/gas-safety-royal-decree-1971-archived.md)
+- Archived SHA-256: `32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0250848126fbec695fd773a8`
+- `p-43bc023c8f240c8cd2e2c688`
+- `p-9077117ea8269fa1d3b37b68`
+- `p-d74f6c93fc700fecb5810a53`
+- `p-c0a588885128cd6cad1387c4`
+- `p-299e743e6ccd299d171cc621`
+- `p-936ad6ed08f49cb696b3b5c1`
+- `p-71d32ba88f52528411090724`
+- `p-b8b2847c9d9659d4fb0b5964`
+- `p-6657706b4a8a7f0948b07273`
+- `p-5e8f6b0878326d4009d52cf6`
+- `p-104da2a183009922c1e08586`
+- `p-ac92b85aaedb865dfc7bb346`
+- `p-d5105fe035105227b4f801ce`

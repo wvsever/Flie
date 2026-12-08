@@ -2,214 +2,213 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-539181ebbba002814a330bdc`
+Batch identity: `rb-882d989d490136cab2c567aa`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-2fe8b20383e7285dc34b192cae0a27f9
+## rq-a703b5e596631fadf2e0d0cbd726af1c
 
-- Source: [normal-wage-economic-unemployment-royal-decree-1999-05-03](../generated/sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md)
-- Archived SHA-256: `701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 11
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-72bb3360559ae8b088937b7e`
-- `p-7efe7040072c97d8690e0a87`
-
-## rq-22bfea0fd96bfe4b4bb2feca36251cbb
-
-- Source: [pc124-agency-work-cao-2014-12-04](../generated/sources/pc124-agency-work-cao-2014-12-04.md)
-- Archived SHA-256: `1b7a8aceaa9cf089e6fe5e2acecacc0efd98f660ee1262f62182c55148e27941`
+- Source: [pc124-cao-2014-06-12-working-time-organisation](../generated/sources/pc124-cao-2014-06-12-working-time-organisation.md)
+- Archived SHA-256: `d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 16; candidate signals: 77
+- Passages: 5; candidate signals: 17
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-38353eefe156d5e6c6fc38f9`
-- `p-ec877b3e7ad7f10de1ccddb9`
-- `p-625012f6fa959a9acd5a7ea7`
-- `p-0e219d567229dc4f3a60133d`
-- `p-b139459d6aee3c03f3a3164b`
-- `p-44693b75577f5c65a04e4f16`
-- `p-0985da14d5d76c85ee0b180f`
-- `p-9ba4431b087200d5aabc21d6`
-- `p-dd3fd5797d108ac27d9ba1f3`
-- `p-05ebb6a2b1f88912782edcff`
-- `p-d6984944eb998045f113423a`
-- `p-fc30756553cc3e129f075986`
-- `p-4f7a2000103f3d5862039bde`
-- `p-01408de6cf6377f3e0639177`
-- `p-3e89dc361f5e7aac925da180`
-- `p-301c53f642136c67eb957c05`
+- `p-5d0f09fb799fd522602b151b`
+- `p-b504ace78b675cc9a7849805`
+- `p-947f30e4948809623f756d17`
+- `p-f625b53adbfc599f8cf51b9d`
+- `p-5490ae22f26347893dd3c8ae`
 
-## rq-ae4b8ab095472822ecbd12198e017282
+## rq-740985462c882963dc6b25eb20f984af
 
-- Source: [pc124-barema-a-2026-02-01](../generated/sources/pc124-barema-a-2026-02-01.md)
-- Archived SHA-256: `afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 4; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5293f9767862e09d18246b3f`
-- `p-7182b9587c0d1a74a9359b8f`
-- `p-8f4aa5205636d91580a29c37`
-- `p-eb7e786bb257c8101225f889`
-
-## rq-fc08fc50331fdc1912458ccf324efcfe
-
-- Source: [pc124-barema-b-2026-02-01](../generated/sources/pc124-barema-b-2026-02-01.md)
-- Archived SHA-256: `80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 9; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-41f9bc2b728af4408dbd4550`
-- `p-82bf36008540b385a5f796e3`
-- `p-48f594680d0669478015a577`
-- `p-f3e75c22e84083708091b13a`
-- `p-673198e057bcd65bd5d3cbc9`
-- `p-793f29a23ca0b6beb7460cdb`
-- `p-a97418fae241b67ae94f16ab`
-- `p-97c45b44e5d9cad22459afb5`
-- `p-b021eeb544e287aacd4e1067`
-
-## rq-62b060c8e763d287cede15fa0015f2e7
-
-- Source: [pc124-basic-safety-cao-binding-2023-02-17](../generated/sources/pc124-basic-safety-cao-binding-2023-02-17.md)
-- Archived SHA-256: `564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 43
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-42e6e062171a3b447879a82f`
-- `p-abe992c504468f975cc8d216`
-- `p-c97fa6069e0c752861bd8cb8`
-- `p-abb01d0f12b8298090ad777c`
-- `p-8ac3abfd0ba41c0e74324dbd`
-- `p-be96b5989740ebfad73651cb`
-- `p-c7980e7aac062f34d613907a`
-- `p-d66fa6fc9b939b184143b3e6`
-- `p-a43633d23f1dcaf078e8eba9`
-- `p-cafe608f19836975f51d89ce`
-
-## rq-f6be660d2d75e722a1996b9f13fd2686
-
-- Source: [pc124-basic-safety-cao-binding-2024-02-21](../generated/sources/pc124-basic-safety-cao-binding-2024-02-21.md)
-- Archived SHA-256: `4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 16
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e93b822744bb31839a0ecbea`
-- `p-c3964d893c86fb56cd8f344a`
-- `p-f9a7648cdb89092beb297a46`
-- `p-c08b3b04c5ff1bf98a1fe0d0`
-
-## rq-9e1edc5299b4526ed466fff784e030a6
-
-- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
-- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Source: [pc124-cao-2014-09-11-student-saturday-work](../generated/sources/pc124-cao-2014-09-11-student-saturday-work.md)
+- Archived SHA-256: `87f6bde821c6c67fed01e6b33cf749dfe3b7256b0b18b931f096149f101444d7`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 94
+- Passages: 3; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5e30c0204028d7a496562ce2`
-- `p-c0f2017e5c781754fcb167da`
-- `p-61f2e0d234069b6ac9b02bf4`
-- `p-6c388900dec589d2c7826aa3`
-- `p-48b823c28ee12ee5dd86147b`
-- `p-7926c6e52eb96b8d735a488d`
-- `p-e6c928bee848122efab82903`
-- `p-2e56c354bf1d27a5207b4c4c`
-- `p-1f79b9ef684a895991786326`
-- `p-e8b398d1d3b6873df952c511`
-- `p-a20fc9ad7ae77bdaffa6e630`
-- `p-914ef690f303c9b0135d8c17`
-- `p-084acffcfe1b269ad170f585`
-- `p-c53ebad1717a1858902885b9`
-- `p-a69b4039acd31f4d4a276269`
-- `p-ac96c6fd42bc4b2bc5562810`
-- `p-5c90e93e41e1fa77bf18743b`
-- `p-6a4a6acde2616fc0174c6872`
-- `p-1de8b83df9bf153836d7bebf`
-- `p-4722a4a5a9950d808c06d5d2`
+- `p-7501ccc4566278d7b99bb676`
+- `p-140dbe4cb05ef28e3466cd5e`
+- `p-189c3f2443bd948b13928702`
 
-## rq-e4ff7df2c21778288b7252d8e79cad91
+## rq-d85896140a2c2e50b840b8ce9c7cb252
 
-- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
-- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Source: [pc124-cao-2014-12-04-constructiv-information](../generated/sources/pc124-cao-2014-12-04-constructiv-information.md)
+- Archived SHA-256: `01d349ac8e2071a1b11f69c9f00f41c25840b7d4943d51bcec6663dfb6902b33`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Passages: 4; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f1b48c3367ead4ddac11371f`
-- `p-58aaff95c440fed03e42dc72`
-- `p-73f1eeec877514a8e9d0d2fd`
-- `p-8c330a15301832a74aa4225d`
-- `p-d9f1e383625c958076f7ca5f`
-- `p-f27cd8df0f1f71210d8091e6`
-- `p-fc3845d3881dc957b4e4cdfe`
-- `p-5883b88dd68573e1547e4829`
-- `p-78008980ca5dbb9e951fb97b`
-- `p-7da2a4061958510b1b76935b`
-- `p-8286d81547687d9265f7d734`
-- `p-34605a2e4843ed7114565499`
-- `p-1849c5baf5d6db235754f039`
-- `p-cf7c66e1a3dbc376f16d5cdb`
-- `p-e2db08d34282da7902190d11`
-- `p-3ba15eca58d433cf80044346`
-- `p-c9f442b0abdf03a5b4927ceb`
-- `p-6b2e66618321392ca760a658`
-- `p-d9c290d7377fcd5f6a5c021c`
-- `p-66f7e95f05c931c4d4ca0790`
+- `p-f9f9c844d5f6047bc41250f9`
+- `p-49e3783bc0fd7a36fd0bd49f`
+- `p-11acb159fefcaa078e9b978a`
+- `p-d06bdd954ff94ba353c9ddfd`
 
-## rq-b01ac7fe042824f613ca5a957e94f5f0
+## rq-38a404d93d62da4f2b3ca7e81434bffb
 
-- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
-- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Source: [pc124-cao-2019-02-14-stamps](../generated/sources/pc124-cao-2019-02-14-stamps.md)
+- Archived SHA-256: `55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 18; candidate signals: 34
+- Passages: 6; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7ac16626269c7f53667b9015`
-- `p-5b77162bfc7da18e4d89a2bc`
-- `p-47718499be6e106598612797`
-- `p-163b043f0fe9e6f24d81a87f`
-- `p-236676603464eeadaed6b8b8`
-- `p-bf007958319f762adcc1b2f6`
-- `p-a29b2327e3041d1a70a4158a`
-- `p-aa71a0d004c830cdef6ce7f9`
-- `p-92827e4fef6b1243f03a6eb6`
-- `p-28e03aa163f7efa532563e2c`
-- `p-4717ae0f5e3fd94d283e4f3b`
-- `p-bd1cb24781e116e67b1232a0`
-- `p-2f1e63e0bf614656dc1100b3`
-- `p-0895cb467c9ab679a0caa0db`
-- `p-6659d7a48c2b2e4415c92d90`
-- `p-8d43180c1e291ba7b813dab0`
-- `p-0a89fd782f07537666431001`
-- `p-42154030743bdcc3497292b8`
+- `p-fd6aae74a481e7fe38faf00b`
+- `p-a566f78a4df8425b3790f178`
+- `p-09f29ea23ef097b3738792f7`
+- `p-66e26472dc0a3b144dce0a0c`
+- `p-1687a4f55f54c881ed9763ce`
+- `p-aa7fe89b8fc30ba3f2df7fd7`
 
-## rq-a41ec9f3b7d94d39d6b1366aec672468
+## rq-405fe43cb503735a5e26cc73b8c0f0c9
 
-- Source: [pc124-cao-2008-11-27-availability-time](../generated/sources/pc124-cao-2008-11-27-availability-time.md)
-- Archived SHA-256: `f02f7de439df7abe4d4a80261bc729e48d3e7a84e35e494a1fe17002ba3c1694`
+- Source: [pc124-cao-2019-09-30-overtime](../generated/sources/pc124-cao-2019-09-30-overtime.md)
+- Archived SHA-256: `45038105b6210464ea1d384ee1b49318ddf8306831196d7cf0e960d4ea744a37`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
+- Passages: 1; candidate signals: 3
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-79a16e28f343ada90bb22891`
-- `p-7228d4a50c7bcced532de935`
+- `p-35148df82e9733aa26c683c8`
+
+## rq-7323e0d163ed8f43588d8c8de1993d79
+
+- Source: [pc124-cao-2019-09-30-travel](../generated/sources/pc124-cao-2019-09-30-travel.md)
+- Archived SHA-256: `8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 18; candidate signals: 50
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4ecb9ec4a302af2a5bdaebec`
+- `p-046873c5553234bdf81b9b70`
+- `p-1da68a93dc586a20c53ab09c`
+- `p-3ee22c1f441bc55334569a5b`
+- `p-222b8229f807b0af64a20df2`
+- `p-fc1636ff40310e1a9f2150de`
+- `p-4819a2ab68bd4209906f1bc3`
+- `p-614438400750d4ea88618e54`
+- `p-ad7d129ea825d1542ad3d7ff`
+- `p-4a910bceff0f4254eb4fbd28`
+- `p-b58ae6a35eb29b7e06bee24b`
+- `p-1afff080f2d15a104b222dca`
+- `p-3fd7ab4fee623bcf7bf369cd`
+- `p-5324fda7d3e7536fdc511653`
+- `p-6e8c6c669f9a0f79208290ac`
+- `p-3c723f2d0ab71b83977b92d4`
+- `p-1e70e0e4e2753fab4c9855d0`
+- `p-d7fa09f1af2612c418597140`
+
+## rq-89d488793b475d296b4331426c277598
+
+- Source: [pc124-cao-2022-02-10-rest-days](../generated/sources/pc124-cao-2022-02-10-rest-days.md)
+- Archived SHA-256: `58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 15; candidate signals: 76
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bd68af8a082ff3d07fece8fc`
+- `p-3f393ad6fdbfe1edc9a604d4`
+- `p-ac57612adb7813d35421d999`
+- `p-5b148db204f41c7b1443fd94`
+- `p-2375316693f78a34e5bc6ca8`
+- `p-2d17c0202df2d31c22141bae`
+- `p-fb1097c0c76ef58b59118a57`
+- `p-a798e20fd2ec14b4e5764a0f`
+- `p-2f66355efddd9498a0c17cc4`
+- `p-7352adf1053ac28ec40082b1`
+- `p-dd14893b35b332ad0ec5171a`
+- `p-36a5bf56632b515dd3724b09`
+- `p-37bd8482f9f6cadc18362b35`
+- `p-a30b534b88d30c600c4ab9a5`
+- `p-3fa9430cf8d5eb6e09a6ade9`
+
+## rq-9292ad8dfcf8866c27928f3c9e5310c1
+
+- Source: [pc124-cao-2022-05-12-basic-safety](../generated/sources/pc124-cao-2022-05-12-basic-safety.md)
+- Archived SHA-256: `21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 12; candidate signals: 75
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ac14ef07f236cf588660c34a`
+- `p-0fa0685116ca1e8053f0f133`
+- `p-ad9afc4f96ab8250a964f87c`
+- `p-e5373ed3db9979cb66c970c6`
+- `p-a3992c388a5891f083792ca6`
+- `p-39892f31937d369241507dfc`
+- `p-b14f8248f188cd10de314836`
+- `p-069cab15d631b3b09edfecee`
+- `p-96e3f835cf084d42042268c6`
+- `p-4f39a32b838f0dd035f7998a`
+- `p-03770896fc3d27b981ffc195`
+- `p-9cb1eaad4f7c6e38afeb1a0e`
+
+## rq-38c75107f0dfff927c644994a98723b3
+
+- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
+- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 113
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9e70c505d1ebf27a9aeb4366`
+- `p-56375bf9e2c1c74657e012ea`
+- `p-bd21b38d336f5a72df6f8f96`
+- `p-578c11adc30f2f026e0cd908`
+- `p-76ac2562f622e59c80c1413a`
+- `p-9c96a22bcddbbd8b120cfe68`
+- `p-cf39f09ed427c49b601cdcd2`
+- `p-dde4b794acaa9f932734d747`
+- `p-c56e65ae6cf9d2cbfbdb2c0a`
+- `p-a30926d0d57a846bf15aa443`
+- `p-6b7e2af6ff3ae44ea396e65a`
+- `p-d7d4bc7190bf0c91070f635d`
+- `p-0f3eed337f04bd3aa4ff9d02`
+- `p-89fee623eeb0e1e808d5d714`
+- `p-111b0a2835a309c10601b91a`
+- `p-8da58a11db1ffa490d618585`
+- `p-8258c04deb2cd7f9796c69db`
+- `p-987325190c97d83b04c6a1a4`
+- `p-177ed527e5742e84cee5e772`
+- `p-25e088715bef206eaaddba10`
+
+## rq-e0f8ed87fc5fc2c1b00b48a753350611
+
+- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
+- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 79
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e87364401f58e911993b397b`
+- `p-9fb7d284a495a802198491a8`
+- `p-eef3771984463551c03ab672`
+- `p-7e4ca40d36f39d802880912a`
+- `p-dfb4f4878b6e00b444138bc1`
+- `p-17881dc80a0a02a7e6d4c7a5`
+- `p-98453b9a1e91ce56dc999ca0`
+- `p-407bcc81d3453d91aa373f0a`
+- `p-2a7997c632725b28a88f3fb5`
+- `p-305310cd15881806304c1f95`
+- `p-8501b18fc85e347f45b1ed25`
+- `p-a4ed2c1628ee403dc0ba43cb`
+- `p-f573d1c050b8c169596ca4b0`
+- `p-8ea5d14514e0f96309eba9e5`
+- `p-3c7b8a0ff32d6c0975115112`
+- `p-fe705578bd3ff753e5f654f9`
+- `p-a4e8b006b9176edf44b0bbd6`
+- `p-40f80d4047e43b653c037575`
+- `p-e9409f33cbe076d65b62b5ba`
+- `p-d87d4aada5ae01d33d9bd49d`

@@ -126,7 +126,7 @@ What the decree says, read directly (Dutch and French columns):
 - **Articles 3 and 7:** repeal the last sentence of article 7, 4° and article 11, 5° of the 2014 decree; the wording they repeal was not compared.
 - Article 3 of the 2014 decree, the list of registration means, is not changed.
 
-The Gazette PDF is kept as `legal-sources/royal-decree-2026-09-16.pdf`, with the same hash ([legal sources](legal-sources.md)).
+The supplied hash identifies the whole edition, which is no longer archived: the rest of it holds personal data, such as guardianship and bankruptcy notices, with no project purpose. Only the decree's pages are kept, as the excerpt `legal-sources/royal-decree-2026-09-16.pdf` (PDF pages 37 and 38) with its own hash ([legal sources](legal-sources.md), [ADR 0055](adr/0055-personal-data-in-archived-legal-sources.md)).
 
 The project owner also supplied Justel's consolidated PDF of the Welfare Act:
 

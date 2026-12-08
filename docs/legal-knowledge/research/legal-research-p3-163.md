@@ -2,322 +2,320 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e9f5239fdd91d33e3d560306`
+Batch identity: `rb-e9e9419ad47fcbfb67cc3388`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e923418d43f5bb41718f6db6c4b6cf9b
+## rq-e834cb46b427086e0b6d90deafbaf2bc
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ece37123aa010381f8d330bd`
-- `p-cd330200dfefb49e6834bf80`
-- `p-e0a9457b6d58d5c270de84f2`
-- `p-d24323660d05dd2fb2fa797e`
-- `p-333e05377639cbc0bca6a115`
-- `p-cdd6ff12153ac07f68e61b68`
-- `p-f367cf55aa9481b9efced06b`
-- `p-cc58f34f32dbd47e175b7986`
-- `p-06fb792e8ad6d27ba382cd4b`
-- `p-caf45e82d93c48bc7c81d7a6`
-- `p-c91ca320f3cfd95e6e8c4029`
-- `p-932ac9ff7ac5730f681e5300`
-- `p-ec463a590297b5971bb83c57`
-- `p-f6f24c60973dcfe0a00ef3ed`
-- `p-b6ad8f17cb65cc48a1c3b85e`
-- `p-71e8ed299ef54ebb067d0a1a`
-- `p-28cc9314627753dba4466c9a`
-- `p-bd1eae8b110166c93072d14f`
-- `p-5f782acf5bfdceba060d4911`
-- `p-ead966b11312b68edb3360ce`
+- `p-da6f3f2d7aab4fea91131169`
+- `p-ed46e9779da8a3c610ae5e91`
+- `p-91068c53a5691ccb129d150c`
+- `p-a99801f672a0bdd0bbf7fd48`
+- `p-f9cf139007540c4b9afa0551`
+- `p-7473a0d26916e701d480dad5`
+- `p-9a674178f76f934576da4151`
+- `p-16ac67122384db36bb5e5f43`
+- `p-86b07864033bfb1826d31d64`
+- `p-b92971457b9c381da6db06e7`
+- `p-dde837eeb132b7261d5ec654`
+- `p-45bed04f452f428b49aea961`
+- `p-71950132c22ad6feffa6bf64`
+- `p-b479f3ae51636e0797ba639b`
+- `p-f859a28f63a97bcc53d5ecfc`
+- `p-a7b84d73da2994db08ae87b2`
+- `p-edbf03a65fb98dd0216b90dd`
+- `p-c6a14b04192b057985a1f273`
+- `p-104e526b606d5d39229f9951`
+- `p-ac659e136c1f8dfeb2e6cd84`
 
-## rq-f27914bc663789ae9226b7cded3d73b8
+## rq-fe162d0ead38b968288602114a9ac06a
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-674eb65be4e478de9e1c7cb2`
-- `p-f5bd5647c71fd7115593fdc9`
-- `p-f07ac61a7aab43d8d85b8275`
-- `p-11e90a634ae06688f90901ac`
-- `p-142e383931c6fb261909391d`
-- `p-5b22f08f766dce5a2744451d`
-- `p-eab1a057e20f43c24d7ddfe8`
-- `p-aca656feb49522b35352d495`
-- `p-e161cb9f8696d75c94916a10`
-- `p-a0bd95f47c718277ec1e6b7c`
-- `p-80caeff12d917686ff3a7cee`
-- `p-0f0c7ad0ee8effd57b8b182d`
-- `p-974b49201601da8c6c37fefc`
-- `p-0578eca210da103a71a53dc6`
-- `p-ee0fa2b4f699ecc14eff6491`
-- `p-26314903f003585daaa68f94`
-- `p-a6a66d069e091742acbbfcb0`
-- `p-eaf881330d435c2ef617c83f`
-- `p-cc54d0e367d32f00a344e055`
-- `p-1f9dbd1a4bb87708c56240f6`
+- `p-02ea62eb5d858b8b976b02f5`
+- `p-f729599c8f22910b6c85a6ab`
+- `p-ff50d123fa97494c55fc6f2e`
+- `p-77523349e9abef1cd96a3d1d`
+- `p-d87b057791e4956aa674f74e`
+- `p-dc95c2e318b3277c4452854d`
+- `p-5af16b09742e45248aab49f1`
+- `p-89b5e19accadaac9de04ec2f`
+- `p-b4271f4360db10d056a8096b`
+- `p-fa0439440ceae32aad6ca2d5`
+- `p-542bc6406f75c98b91e42592`
+- `p-812f98637be05a1076958176`
+- `p-7fdd6dbb63949267fd9b28cd`
+- `p-c83e8b741b93ebf86bd93524`
+- `p-061d86b82b454cce2253d2e1`
+- `p-d88ba09fed060eb9f9fd4fb9`
+- `p-02b5933cd15b1742713502f0`
+- `p-77d6ed11f765a95b31ea63f1`
+- `p-668a36ba635c6f076c2d8e73`
+- `p-534ca8328654cbe025f089c2`
 
-## rq-61b6e17b8393e90cb068f15155edd85f
+## rq-400ddddc4564037bb8f753037d4a55fb
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ac1c5ab951182c3476408f1e`
-- `p-f87d79b54674f2ba9f7081dc`
-- `p-5bcfee7f2254169fab79b42b`
-- `p-0872dea8e144a968851f87af`
-- `p-e01c79ad9764e672067edbb1`
-- `p-c86d9e54910fd245eb207123`
-- `p-a7d4c0cc38fc1b2d5109c0e4`
-- `p-c2840f66920eb5dd125daa0a`
-- `p-94bdd38e6a1f128023a75c34`
-- `p-525ffe3575154aa86caa517f`
-- `p-7e97fb67ce327fddab3f3849`
-- `p-4a4f225316cbe625897a1435`
-- `p-edce622b76b36f6ccc89c22f`
-- `p-30ca0b8eb5b6f06bed7cb867`
-- `p-06851657866f0fc83f244603`
-- `p-f063f43c257234a3874d33c1`
-- `p-25167380eb3cbc592a0ca637`
-- `p-6e456853f0bfd8414f57fb9d`
-- `p-42f6d2ece01acf2c14851a44`
-- `p-23a770655221a9a47aee1177`
+- `p-ef624a6c43cc8417bb25c620`
+- `p-9ea92e8059eb6b7e58fc3d32`
+- `p-29ae1c5b82b96c7e1cf2179f`
+- `p-4d83223ba6252e552a8849f0`
+- `p-50cb8767eab3d0241a5da6aa`
+- `p-186fd69ed00db7822799cb3e`
+- `p-1f4e95fff017ee9f43c8e455`
+- `p-c1c39764adb4388b9caaa2d4`
+- `p-b9d0d448ce0847f8d57aed6b`
+- `p-70d5111837412f78b8999ea6`
+- `p-492b2c73ddddd1736551fe8d`
+- `p-d794768d769ee291dd6bff58`
+- `p-5a5b21599b9361330c9ca7a2`
+- `p-0f904e1a074057768669d3a2`
+- `p-b3b5648923b74d09a472688e`
+- `p-f6fadd03a19e4e4fbeaa97a4`
+- `p-ee871acf524578683d825383`
+- `p-a7fdfbab3c5577d2da0b67ef`
+- `p-a86ee7e1cae67684556c14fc`
+- `p-a537138d23d267b9f729836e`
 
-## rq-2e35775b772197eb65de55f81666b863
+## rq-e8048cdb82b388262bad716b4d21c91d
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5b5da7a0053b1ffce3448b08`
-- `p-4de2fe6c852ee5eafda24f32`
-- `p-f13d4cd25682858386671f4b`
-- `p-5373b6e2f9589204a8a3acfd`
-- `p-8387461679b80f33994e6f11`
-- `p-150f21d8427056981dc6dc27`
-- `p-9bd8b9387ce141562646afca`
-- `p-ffc1c86905fc5a76ab698e47`
-- `p-3a14f23dcabdbfd44ccfabef`
-- `p-8dc8de4f81007c8016dcb7fc`
-- `p-d1dbd7364d097e2086aba58c`
-- `p-226969e242b5fbbb4fef0815`
-- `p-534c63e39341f9dac8fb7447`
-- `p-456cff1f99234f28219c2ee5`
-- `p-e66d5fdd39370e8b5400c5a3`
-- `p-77fa81720bc793349f2c1138`
-- `p-c95cfdc201df0b84a0ad3202`
-- `p-63f803d435c22eed2c88ece1`
-- `p-743b6d1d8f9dd6b8b7ccc313`
-- `p-dabcdd85816663ae16744a62`
+- `p-7b0cf1e43e558c355ccfdd65`
+- `p-fdd7fab8ddf88c3dab29796d`
+- `p-9f8f0ddad7a066d7e4a3fd1f`
+- `p-1803171f2e43e27dbb1ddf9b`
+- `p-f16ecc3b85f8419c4d3a5485`
+- `p-e4bbc9f6d3365433a4b560dc`
+- `p-0b491cd1fb5cb10e40573de1`
+- `p-687e6157f8834fd30ac1aa0d`
+- `p-131a4e7f7e55f873c306a657`
+- `p-3cf9fced9e964b67e9dae00c`
+- `p-6da71047bdcd257204ee5865`
+- `p-8181cb7aa17d83f5286417c9`
+- `p-e6dc4ccc6f28cbbc3f89458a`
+- `p-c24d2f27f6bc1643cd806898`
+- `p-55b8540ef4f60a22901ed643`
+- `p-ba728d88caed4da501342f19`
+- `p-8940ce9c05601f7cf0cb49f9`
+- `p-3d13c2473d6ada4c1e90f0c0`
+- `p-0c03d1830a4ecf395487616e`
+- `p-a6520415f7699acfca5db4c2`
 
-## rq-32e01a3e2a1b52f6cad898ba5018e931
+## rq-a9f0c2111c2a99d804e2b97a7d17c80e
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b425214cb4d4353d78bbeb48`
-- `p-9914f3c59baf97ad27351f95`
-- `p-466835a9f2cefd268004236c`
-- `p-14be78443be0cb85b2ae327a`
-- `p-424a0e8498fc2f10ac1e7676`
-- `p-2c7d2433fe241061473c0493`
-- `p-0c96301ba8713b6c8829d4eb`
-- `p-078ee98a1d6c7bfe86d7406a`
-- `p-bcf8135508b473e3057e54d5`
-- `p-9e89324ae32aec3d6b273da6`
-- `p-622b84b6fd1702573f4b6670`
-- `p-27d11fbd3b6e750e22ded080`
-- `p-2df0bbc64b285562c63ed44e`
-- `p-e3293eb8516bf0ad1721db31`
-- `p-0674e781993923b8d86a9d17`
-- `p-9d4c04fd8e1ea45cdfd300b6`
-- `p-518807cef809e69c0ad6f778`
-- `p-1beb01fcf962b7e5674139ae`
-- `p-e11959269c3ea7578f1dfe94`
-- `p-bd45fc0bb26dc965f4830989`
+- `p-6ee6a84847f7f2539d8dfb26`
+- `p-8c5cd70341340cd9cb239ade`
+- `p-4ffba5fcabe8413e6033a848`
+- `p-c0bf23ff3dedeeda94c9b975`
+- `p-48bad5991cdbbd7e1a1725b1`
+- `p-1232438594dc7c2f379d300b`
+- `p-33ac123f8f2aeb63224fe0ee`
+- `p-a712fad6ff5d35eef8d0277b`
+- `p-88d1e2ac416313389b502673`
+- `p-a207b72174e1757064dbbdee`
+- `p-a595a33bed68041f0928c389`
+- `p-844a5064e8aeb6587b744df4`
+- `p-c1ebd4b79ae173fa987ad22c`
+- `p-b93483ef3d21c428dcde79d1`
+- `p-8600c44f68943b9348f6c18b`
+- `p-6d04de40c42fc7c4f9e8d0ef`
+- `p-88589128526dd22bae9e8d5d`
+- `p-d2ebc9d146469bdc9a125aa7`
+- `p-1e3eb39fb3af0707ac0e4ee4`
+- `p-ca1d8d3a16b6ca0d4a370f51`
 
-## rq-0091c73cef6b8b1aa55dbfe3e2cc5471
+## rq-f732f207988d32a6438b49b3c4002d04
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-38ccdcd087caa3237f9f14b8`
-- `p-da2841a9c9769dac012a2d77`
-- `p-70609841fe01f73316dadeec`
-- `p-732ddcf7145efee0023acfc2`
-- `p-7ba8ceaf4c922442c37ab25e`
-- `p-e0fb71b7c770c028612a1c29`
-- `p-6c5806408c8edb12503e0a3d`
-- `p-0a3e31f211f842190733ecc0`
-- `p-1def7dd28e68e3b77f31f888`
-- `p-4d5dc9ef76768e31ed4c3344`
-- `p-c64be7014260a34a324a7212`
-- `p-737524986417f9b93877a66e`
-- `p-65ca96afbf6ffe7ee23492e6`
-- `p-a9276b1d349277f14bdff1d2`
-- `p-14a66ff060a02d9cb919c6d9`
-- `p-887576300e1cbb9be4b8cb9d`
-- `p-d44ab49f09bffe46e5511270`
-- `p-6180e4e25a099975b51bcb6b`
-- `p-64fa7e294c4df552dc177bd2`
-- `p-9293b692c0a6337835a1ed55`
+- `p-14f7e2211b6e2089a7ff76cd`
+- `p-af25f3274d4754da54e10693`
+- `p-c2a729f2d3775ea2d2c08cc2`
+- `p-d0aea7b0bb9ecca86a62aae2`
+- `p-a96641d2e107de1dca940bdb`
+- `p-236c750318af66ca7306f6ed`
+- `p-8468aa85b38311d7a9d28ebf`
+- `p-55d20fb5a78ab3812883d259`
+- `p-024c678c9d45e4714c797e91`
+- `p-4d0406842ef0e5b3d217eb53`
+- `p-ae530f6aea6c39b41b4e8992`
+- `p-08e9937573bd0f9b19267e70`
+- `p-24c74df8483d3e66249738a8`
+- `p-48ae4fcd4b875b0a02bb57e9`
+- `p-2f6dd01d245266d1d8965dee`
+- `p-afd88d8ca0022f367d945a2c`
+- `p-e01cba7d77edb40437f86b6a`
+- `p-c8fafdd4be9fa263d1f519b4`
+- `p-569b91f4ced963b6333b381f`
+- `p-49a8e6613034574b10cc24f3`
 
-## rq-660810cc09608e8da2e3790eb2ef81ec
+## rq-d25d203fd8f9752b67c0bc9b5a48df03
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d031adf6ece863ef78e6f4bc`
-- `p-48ef8b468055ff6c38e4e9e1`
-- `p-270310ff1b30e95e93ddc56a`
-- `p-c68f23252ee2fc9aa2dd105d`
-- `p-979e2da398fe0ba2defdec00`
-- `p-e21eeea258aa9c625831307f`
-- `p-529ac2892c6552fba9a791cb`
-- `p-1c444c86843d8e995598ee52`
-- `p-fe5f10f3b17fca273211e884`
-- `p-92809f4514e600b0f5c683eb`
-- `p-0bad3d31ccc6fb6a727803c9`
-- `p-26d2923fb4d29425ec346990`
-- `p-397c2da2c54c1753e401a247`
-- `p-bb2b42770b8e38c198171835`
-- `p-c407eabd6de42998294a4fdf`
-- `p-befc58137fdde78adc43f728`
-- `p-34f7e44fa9d54131d803bfcd`
-- `p-8b4582b882971116fc5d9f05`
-- `p-3327abf5e570d70d1c9d71f9`
-- `p-dc2ffccf8dc4c7c859d1791a`
+- `p-3f158c333030860b25c49c95`
+- `p-c7d7731567d6655d5269b01a`
+- `p-6807a164d012194a156c223d`
+- `p-331f4428a29bc84081d00116`
+- `p-7dd481ae852852876dfd4bcf`
+- `p-1298f071390e41e23b2a8aa7`
+- `p-d44d553f5c25bbd6c3ba566c`
+- `p-134cf2e46fa2407efac7c405`
+- `p-9e04484b3b4913982102b151`
+- `p-a670875dc0d969cc66ce855a`
+- `p-4b9acb196432e696d1cc0b34`
+- `p-f3706d4288b4977d5f66e537`
+- `p-7574051fd8fb0d7a774e4884`
+- `p-128c8a132107c648cecdda45`
+- `p-5b625095f41ad0b7b91ea20e`
+- `p-bc4a5c26120a4659cd0557cc`
+- `p-fde9c20c2467ea15bd940ef7`
+- `p-03b57517e44c52d94c9b355d`
+- `p-f6148024cfdbb6b578637c08`
+- `p-da3254742d62fde09f4759de`
 
-## rq-d2f280a4575352359a6be00c0b9bf799
+## rq-296e25f385c59681733e8849b3f04cff
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e7d8a4ae6511aac9d28e68f`
-- `p-70bf6d69d53bcecd7b7e0a79`
-- `p-e5fb9d4e025f5768bc5eafd1`
-- `p-4e9c694d3d35b6749cdfcf5e`
-- `p-dc6afba1979e4331e0092a09`
-- `p-07d28f6d5bc3adf17f3eeca4`
-- `p-5aa6519cb24d6a9bf4047b1a`
-- `p-a9f759525c514df71d2c82ad`
-- `p-d2cbcd094d588d423d417310`
-- `p-2ca1ca851573b2d1252a9675`
-- `p-4bb7116067b32195d14f7f40`
-- `p-0d68df7bb99ff295ca6ce06f`
-- `p-3a09dae6a7d2c520e6ce1736`
-- `p-d13d26e30c406d5d93a78e9c`
-- `p-b63ae6cb5c14dc6a6c2aae3e`
-- `p-f5db7451e1bea193a04fa33f`
-- `p-93b47a53470b6b5efe2fcd73`
-- `p-5fa68a16945009cff67cd55e`
-- `p-8bd463de52a97a1883b6afb7`
-- `p-de158edc8f8649a2e0750700`
+- `p-e314b6da7b8083e537aa793d`
+- `p-c50b6a5253ea6d28dd37b30a`
+- `p-50f5e170a76ba80215214f05`
+- `p-0d3ebb47ba6e62ac3c444c8a`
+- `p-eb4385bba7b1f50ef678e45b`
+- `p-bc9e91c275ab244fd8a64ac7`
+- `p-c6910392019acdd2d25dde03`
+- `p-844c8d4172bf6303119eb3c4`
+- `p-a9792ff9ad37ff22b59f54a2`
+- `p-d9ed598e32b016e2e31bd3aa`
+- `p-97850c539ba2f041638538b2`
+- `p-bd2bb78e44c7ed38c05c9d9b`
+- `p-604e88efc5a0bd1007f5784f`
+- `p-4e446f1c222ca8c7b7c8bd74`
+- `p-4dd212fa68cada22534e5bbb`
+- `p-340471501e8c240693f35da7`
+- `p-f11817b16f9979768a1bb21e`
+- `p-e146820f443fb1648ddb9fed`
+- `p-05990a4a9541376a397c1c1a`
+- `p-af6095a8dfffb5946deb58de`
 
-## rq-6ed2afb9075b9091db3b0dda5d57b5fe
+## rq-61e3f55248e186a1b261c06589b089f4
 
-- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
-- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 13
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-03635f9e5c99a9735675ed26`
-- `p-4d814bd93c4476df56c30aa0`
-- `p-3aac54f64c5305cb3afa6669`
-- `p-790abebf4c3737d8d94e0d73`
-- `p-fdc72fe097cb05c5414930ae`
-- `p-b4711f4e998f797abed35a85`
-- `p-b58feecc3e3311a8fb6d5e77`
-- `p-cb32afb1b55d84df4cb0f675`
-- `p-fe6920f0f139b1e20fd15b80`
-- `p-007c17ecf073d129fc25958d`
-- `p-714b4aa6424213612c4601c4`
-- `p-012965116c2769d260bc2253`
-- `p-e42aeed963a6b043f45d86b6`
+- `p-26aea24d399ba87fbe53c029`
+- `p-dc7017fa80b8166fea8aa618`
+- `p-3fafda1cf027186b9022abb9`
+- `p-cd73da73b1bae499e7a3a5bf`
+- `p-a656e197889ab6b50b4f1a9f`
+- `p-d81ab8a12730ef4d912c71b6`
+- `p-853bb477a7ce7c1a8b1868b9`
+- `p-5d2ed7b4ac7457865b6ac7af`
+- `p-d8ee38b93a138b88dd20e095`
+- `p-6ad6ea4e332bef4b43ac1e0e`
+- `p-c1effedebfefab2c7d44bbbb`
+- `p-cce44e74aae6d9382ea81b0c`
+- `p-991f6165ac4e05110dd0cb8e`
+- `p-e42b985f6cbc365250fbd307`
+- `p-167cceddd36304ac4c6c1a1d`
+- `p-45e9f291da621a7470cfa169`
+- `p-0e608333bf06224731e31550`
+- `p-d29080b76acfb5c99530bf1f`
+- `p-9a800ba0b394498e3a7be388`
+- `p-609a34a54e3a9c54dc0306c9`
 
-## rq-392fc517618f5fcb4e3794a125dfcb86
+## rq-7b03246fa7f51b578233200a85f5b058
 
-- Source: [eu-construction-products-regulation-305-2011](../generated/sources/eu-construction-products-regulation-305-2011.md)
-- Archived SHA-256: `631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 11; candidate signals: 13
 
-Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8e1686134e6ec20da0b19ef3`
-- `p-c3910e0e3fb94c43ea34a5e4`
-- `p-a39c7382efb235c5d9cb52a5`
-- `p-87108e84f0fba0e0bceb9d31`
-- `p-2457267a355bf37f9d3170d7`
-- `p-1977f3824c7beae5273a959d`
-- `p-d4fef4314664ab4e5830bc4b`
-- `p-24447f15d815cb6ccb71dcc8`
-- `p-6da735cd94bc537ff30d551c`
-- `p-1ad1fd343adb27cf46189bfa`
-- `p-87432543e1424e29c42dd832`
-- `p-f75f403bf8766fdac31b6d2a`
-- `p-fcba70975d1bbe4067e5d859`
-- `p-132c33e1951d9c7e51a577ba`
-- `p-0ecc13c86707b7afdf25a327`
-- `p-ec8a77e04073ce27ced9c91a`
-- `p-3fae0e2843764e1bc65203aa`
-- `p-fc423f2178b9677ffdab8c7d`
-- `p-fe1406cbad7490704ea03d0c`
-- `p-685f5c28b762c7bd882f0dbc`
+- `p-1a9e4f94e6b555cb11675d2b`
+- `p-50216a26056231e3056c0f29`
+- `p-8c3b1a86fbefc667347532fe`
+- `p-fb21327e5617b6d8951febc4`
+- `p-a86125053400f820f484eb45`
+- `p-cc336417f59afae3549fd4d3`
+- `p-4b90254fd3d6bd3a4444e8a4`
+- `p-82c815ce51216e10eddf3e04`
+- `p-c3e4d624a328da36eeaa672c`
+- `p-ce5093eb65d53d99af67a5de`
+- `p-66dbe9147cf81e0873727942`

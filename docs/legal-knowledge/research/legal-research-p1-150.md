@@ -2,309 +2,302 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1d7af04b9355b691a4fc9455`
+Batch identity: `rb-8a65ea57873aa8fa3a471c9b`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-ea8071da3fe4b3f0e70e54662f7908c3
+## rq-023dde1a96b769c49948f20d8c5adba4
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 176
+- Passages: 20; candidate signals: 199
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a6ade412b8c1204384053e87`
-- `p-3e69f4d66255c71a3b05e1fd`
-- `p-d5aaa092cea5696618510f3e`
-- `p-48d82b6a26668c6a79e023d3`
-- `p-751d455705fb5e5e2ffdc0ec`
-- `p-2b068ea500597beca0fb4d0f`
-- `p-14ca8b0b82b6a0e62a8c8d0c`
-- `p-704bf64e726da3c3ebca10f0`
-- `p-d7a43265e8e6b1af8d963d83`
-- `p-c0cbe2bce8986482e8dfdd5e`
-- `p-09e93e55b419e1cb22e71890`
-- `p-67d19eed4df0c8918de01317`
-- `p-66173a719adb939335a82353`
-- `p-eb15db6e9bc02dc8b6d2b3c1`
-- `p-d360915f00cfc72761118842`
-- `p-5ec5a6b72a4134b210d5c561`
-- `p-f8704e797d038cac0d226756`
-- `p-d9592911ee1132c8931414e5`
-- `p-eb002bfc9d7f1738bd310838`
-- `p-11cc561d76d4c7312bb646e0`
+- `p-5168487cea54068dba23851c`
+- `p-0eb4e2f3683940b1f443430e`
+- `p-a2f152cefa822dbed2f9febc`
+- `p-781165168c7e9feb1ebf0fd4`
+- `p-e1b0b830c655dcfa2dc858e7`
+- `p-444cc8379a2434ca81c51635`
+- `p-e63d3be6e76b10429b7a6ba1`
+- `p-8c0fa8c50ee2c8a698e83a73`
+- `p-db82b8dd5987c5dc1e3e23a9`
+- `p-172dfb78f25121421f227964`
+- `p-7f35b97ea271157b3507c459`
+- `p-7d4030adb960650aa5fad7b9`
+- `p-8b21d4f4c03cfb9d568befe9`
+- `p-b1044e151274699912aabf66`
+- `p-ef7899966c58d1aa493917d0`
+- `p-2564cdcc07936731481e8e66`
+- `p-b31a925b41746abd60bed449`
+- `p-bd45e387f447a2c6a6cf308c`
+- `p-1e2af46655145e88c7d97c52`
+- `p-9e0d5e55f9a8d57f4dba471a`
 
-## rq-bb99154cc4cf3b7ef582a7f3b0c3edda
+## rq-d8b7e2f4a760d8aa97d41547fb92fd5d
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 187
+- Passages: 20; candidate signals: 293
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9d836699f11aa589f362ba20`
-- `p-88602e3522be818ae4266a5b`
-- `p-7b3ecc9b3b2c10dd1b5e0c0a`
-- `p-a7d74174bc2dfcdf825232dc`
-- `p-7383dfe52387c243c420f6df`
-- `p-6ed4dc4cefe60b77c2e8ae8a`
-- `p-6cc10840f2eafbdc1705025a`
-- `p-f54c6e3633a5197401e9255d`
-- `p-8de4053636084ef11ca59c51`
-- `p-cff7c57ae2361b860fdb582f`
-- `p-2433d4cb1cdee04c32d8a128`
-- `p-ea0b7febaeb51345ab87458a`
-- `p-8c9bcda61918991cd37252c4`
-- `p-dcacc054725f2741ee719833`
-- `p-65d7009e5b0a13a0cb44e779`
-- `p-5adbdf206531fd6cde411da0`
-- `p-1b747f33646172cb2c768288`
-- `p-f4ba160f4eee026bdafbe20a`
-- `p-be59a197c0592001193383cc`
-- `p-7e9f611e987a11faabe81ce9`
+- `p-05d71f1acbda405449c8d28b`
+- `p-dbcda6f0047da9d41ba5a8b4`
+- `p-0aa1e0e35b7b5662ac9e66b6`
+- `p-bd3d113aaac180402c76ff4d`
+- `p-3831bd3c34dafebdc64fa084`
+- `p-ceb678efa4962108c682f6b4`
+- `p-e5f3e8da1b6d259b3e7ed0c8`
+- `p-c0b46e1515648c7df0bc547a`
+- `p-44b887d032e31005cb141bbe`
+- `p-fc9c5df4ca808e228ea731a6`
+- `p-d8e1d9c52896d0c4e64bf36a`
+- `p-47c3f31abcfe2d99e6c990df`
+- `p-e8631749f91e74ac862d6d8e`
+- `p-3c3473a33e17d8fbced3b9a7`
+- `p-127c20f120ef65ee65be7eaf`
+- `p-8aeade2d1d52f810a040564e`
+- `p-fb8b7225722972e389afada1`
+- `p-df982f54e8928f42741ee70d`
+- `p-ab5770fce8dd1819d4cd8f6d`
+- `p-a5361b41121a85382996bda8`
 
-## rq-e17122174d3a3d36793bda8cf9914b9b
+## rq-54ebb68845fdfd3f0818b8b956d722a2
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 172
+- Passages: 20; candidate signals: 271
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ec8c9ec33e68ad98c6b8c473`
-- `p-5681d51f3e75adb20cc17317`
-- `p-8ccba12c4b5b8a8d17b245e9`
-- `p-76991445ba3d87dccfbe7b44`
-- `p-d1c23959b30e4732dc4aedef`
-- `p-955cb44d9f1796ab9eb929b1`
-- `p-08e1e1f18aa1aedccd0d45d6`
-- `p-f4067c1f79da1c96a4788d8d`
-- `p-f92c0b7fb3d71d9641cab646`
-- `p-d6b814327337f8363c7ffc88`
-- `p-a77325a45ee734f39bede121`
-- `p-8b8f155a0fdfe0368e36659b`
-- `p-56d548fead5f19fd6f194cb1`
-- `p-8c639b5c28b36038108a49be`
-- `p-3736496015b260b1bb94f7c3`
-- `p-158ed6486e5ed3bf0cd3b47f`
-- `p-1693bedfaffd7eb297c3a337`
-- `p-a31d49682611185831f83033`
-- `p-35f6ba4c335a8f9eb5bd6e7e`
-- `p-e4043a006e3835e4159fe848`
+- `p-38dedbb9977b374c77f2cb76`
+- `p-5a931c7cd713b9bec39f6ac7`
+- `p-f7cfb87a0a8b644b8388f439`
+- `p-3af6fec77329fd383fe1d5f2`
+- `p-0624ba00c005055836e52b79`
+- `p-9679ad709e92cf45825ad136`
+- `p-63b0d57c8333f21869baa9c4`
+- `p-b617486203a75785a3e15b60`
+- `p-f9233393413926cd66b7fb97`
+- `p-a9e3104dcfbb7c7a43f13e7a`
+- `p-384b79a14856194fbd9f5bf2`
+- `p-bfb9cca08130b9a08a4928be`
+- `p-b21408e81dc80d988f1866d1`
+- `p-324c3ddfd727e3032ecc28ac`
+- `p-e798107c458ce61459b500d0`
+- `p-6481edc216971582f2089e4e`
+- `p-52373059b372c67c687793f4`
+- `p-566779e7870325b4e880314d`
+- `p-d4b461af1d871d64584378b2`
+- `p-84f3355fecdc5cc18998095e`
 
-## rq-417b2d61fdfd389c2c9f83f0829a327a
+## rq-7eb528364c8cad344bf47e4af01ff60a
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 203
+- Passages: 20; candidate signals: 342
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9c194c5002a8c30afe592681`
-- `p-ec88cc6eb5a2f5f16c3b9766`
-- `p-d561a689089feb60755b4df0`
-- `p-d2f03799435b6b12b3f2ef53`
-- `p-decc68bfcf2e4421bd7a7860`
-- `p-51159c2afed53f7d919e6e2b`
-- `p-f3150344d6f8e595a631026d`
-- `p-dbb4d624a42b779e23130a5b`
-- `p-55953e0459a900ee60e4a5cb`
-- `p-e26cc7a444e15a908e6b4f94`
-- `p-d7db8d365115abf81aba5d61`
-- `p-1d46e6419ea7dea13ba4f657`
-- `p-e8a72f42295e09e86ac354c9`
-- `p-13a6ede20fba933b5dcc8dab`
-- `p-9411647a92675e53135e21dc`
-- `p-004a20e91fc1c2ba4fb2fbb7`
-- `p-3e2007c802e2949adc400d33`
-- `p-3bc4fa1d3651ea4ae52d7539`
-- `p-e02364cc0b79ca4bc57d9c36`
-- `p-ed2cdbcf05809eec2a93d692`
+- `p-c7584b4a128d5252c06f4d5c`
+- `p-689774a33c4073f46b8ef9de`
+- `p-feefbece1dc5aff33779b526`
+- `p-8a05056ee7d94ae194f7cdc5`
+- `p-9002de3bd2b58f0b1831e0d8`
+- `p-39a4fc4aec1bd3aa283318f9`
+- `p-220b296ffb9298ceb029b99a`
+- `p-4562ad579305fe76679fc852`
+- `p-3e8d746682c606ef0d4c12fe`
+- `p-21cd211a67bb93f8167f9e30`
+- `p-ec52c262b0e02a026e736639`
+- `p-cd488661cb32670501d8fa39`
+- `p-e7725dbe54f5f364c6d7ba90`
+- `p-fcf0b2a216ad005f7c167d9f`
+- `p-3ae9b501fca1d62c60f4b68e`
+- `p-93535c3dad6facf0cf6d2157`
+- `p-21a2edc36b6b387ee54eed01`
+- `p-b63f2830d7ef2b098c4eac27`
+- `p-1f4e06900fa047a40a4e579e`
+- `p-c4f462bfe964b5ebd0619bd4`
 
-## rq-b08dc6ae29ebc146ee737738d49f71b0
+## rq-1251347a47f567751e146c4bad4043d8
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 230
+- Passages: 20; candidate signals: 414
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ac0d78a591117bafd32c76df`
-- `p-fea84631eac0124a73c13d49`
-- `p-c8261993130fb9cf56bf5c44`
-- `p-a22f383a430a57ad90eea3e9`
-- `p-67868d09aae3a42bde22a493`
-- `p-070b1b3fa9c2a9bd2fe3954d`
-- `p-92e48f1a65816f3ee40d7f4c`
-- `p-53a576969298c9c2a914a4dd`
-- `p-3119b7afd45b13dcc18fbf74`
-- `p-5c5b2403fb3be26ee14b9715`
-- `p-c7f27eadf3c65ceeb45f5216`
-- `p-fd003fcdc72105a47cb0bb48`
-- `p-f7031e0484d63694beb4c752`
-- `p-ab70f5e4ef67260871c31546`
-- `p-df46ea363a81e32fb75f3621`
-- `p-a7e115b40cc3a6fdbe815756`
-- `p-29a1d23afbb1db344b0d740f`
-- `p-d1e3fb7047153997ccc48cb7`
-- `p-b6a1ca46d2b1fd6ac70422ac`
-- `p-ecd13c6304a28754cbd8fa4d`
+- `p-ecb1ad17db442f7273a6fd47`
+- `p-7e7260fd868402c24680a4aa`
+- `p-f19768bebb169d029d16ed6d`
+- `p-18a9e0e83963d60e7801ec55`
+- `p-647ee5c5476b60b7d51ee5fc`
+- `p-3dd10ff140752590a7568315`
+- `p-dacc6d71b76f798769500955`
+- `p-48ca84393a18a45f3c30e19b`
+- `p-8d92a5c72372cd4080050270`
+- `p-d74d1ab3be0fbcb8dd977089`
+- `p-61dfa45e4c6ab2f8836944db`
+- `p-3894ec92eae540159da0b559`
+- `p-f5e5332042dac3234aa5e35f`
+- `p-efb746265b40e4004178303a`
+- `p-e44540d0272a460fcab6efd5`
+- `p-a0990820e01110215ddebf11`
+- `p-069db74b9ab44afa1809b9f8`
+- `p-6622702612330db08bd01d13`
+- `p-1b94628ac7c577162291b190`
+- `p-aadfb57a0fddb33aa61e38c9`
 
-## rq-b6dd618cf8db1e2912232650a1ff1fe9
+## rq-0079768b32f551dc13c8a86814f5e35b
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 253
+- Passages: 20; candidate signals: 302
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-968d135a9e296ee644679ca8`
-- `p-8914ef114fd5baff4484a154`
-- `p-054a306220321184e9bde158`
-- `p-798686784639d43a6e4f6b39`
-- `p-666a9f987998bf932ebe46ab`
-- `p-2b0be74487ab3ce14600c263`
-- `p-34533271d4e1ec657a42b983`
-- `p-1bd3ddaae4932a99b923f0a8`
-- `p-d4a6083730917170cd241223`
-- `p-563606008cc67b307c634a89`
-- `p-8dae9b5268d7afabfd9513c4`
-- `p-7f7c9d849878452a6625e25a`
-- `p-c6d0c1f9de347ea8fde4ffe7`
-- `p-bb664bbffea5d0cb22cfe1fb`
-- `p-7ba7cc8d9a3d8843033a9ccd`
-- `p-0ea68e684065e6b9d018e4b5`
-- `p-abc152b92d38912dc0aee12b`
-- `p-677e9f98ead871f0ba1c9816`
-- `p-b35c4456be0e0a95474c80de`
-- `p-3d85ddc42f990165f18e0c81`
+- `p-398436b5be1fbfdf4d633e56`
+- `p-15ad5b2b76e77c6f43227e50`
+- `p-fb531dd9a941e99494f74e28`
+- `p-5df2b38f8c9016148ae85fcc`
+- `p-e5198a2aa48205184c06c275`
+- `p-71525d48de4ec33eb81c454e`
+- `p-b3ad4191d08a64c4fe830da1`
+- `p-bc893b2c03c9f3cd29a502ab`
+- `p-66dcb2863418d84fe2858ab4`
+- `p-541775fd03610c59d0cbcda2`
+- `p-9a2ba1cde290fb4311928019`
+- `p-4d307c1bbb2ed6d8bdc42caa`
+- `p-6a8cfce670a1816e17da7722`
+- `p-bc57a3825dabb60cfbdacd00`
+- `p-cbc8e5cc4020642a6eac1fa8`
+- `p-650d05d1f0121f7e134a80ce`
+- `p-ee0012cf056fc5ed1288ce52`
+- `p-30d0bc0ecd0883ee059aa0c6`
+- `p-cf60100417d18a13ae04d701`
+- `p-caad8106e8db00b876875429`
 
-## rq-c439c6187a3409ccce4e64ddd2bc57cd
+## rq-815fb7e6963058bb55cb6b8ad2f24b57
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 275
+- Passages: 20; candidate signals: 181
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8519922c994e4fae945010c5`
-- `p-13816342acfff0a963137130`
-- `p-0d63c24bf3029c5a195b4fab`
-- `p-02acb91bf368c644c7a6e7b2`
-- `p-1083dc2aa81bfd4ecee01601`
-- `p-aa59a28a642cf4406b4343af`
-- `p-3cae5331ab9d1a377e85ba89`
-- `p-a0a29dc2cb65da99a075a479`
-- `p-b5b657371527d340b09c1cfb`
-- `p-c4d1c2db1e90c559bc119bcb`
-- `p-df09b8b40f21c220b957de3d`
-- `p-f09bcafc5e06c30c5cb6ef77`
-- `p-2e8837733b3e5929f770c1b6`
-- `p-2206d159086a90294e4e94eb`
-- `p-64386967faceaecf434b2d85`
-- `p-50fc618e573c7fca394b4c34`
-- `p-11ce0f4adaa46e5ea87779ba`
-- `p-1f9f536f117ac327d5b00d9e`
-- `p-9c3b642415ec25f3ed41c1c8`
-- `p-54bc10f7e454090ab7e4dcd3`
+- `p-36b868feb25272c67c404581`
+- `p-57f05c6447ae22cbdf38c500`
+- `p-6b317a56e619eef3d2d4385d`
+- `p-c51e5757e8d2cc6a0b67f683`
+- `p-3428d2d8e7a6217d870792a7`
+- `p-a94bd391a35753285590b3d2`
+- `p-4f2c4ea5c724e1c66f290784`
+- `p-c238dbb1496d2207b3f7414a`
+- `p-42e6ab1db88545a4ba0007c6`
+- `p-af23128ad365baed6e0b4188`
+- `p-a13447c45a3a22f21ae86af4`
+- `p-8cf012e10c665220da698809`
+- `p-76f0196701e09c3ad8a69148`
+- `p-df8a0d2902f55696da051841`
+- `p-bf6b30e3a2fb495e5b05921a`
+- `p-41f8046a1ccde902d733a7cc`
+- `p-6e831c44de7afefacf5daf2e`
+- `p-0f1eaeb25f086efd74f3bc5d`
+- `p-4ad1c457ef9ed9b7de5e7b2e`
+- `p-b1f940fe8b33fc1e708c0e30`
 
-## rq-e5caa94203e1b923fda570cdfba5be20
+## rq-dd2fe99af78025c14b1dfe5ea7fbe49d
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 130
+- Passages: 20; candidate signals: 161
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8fd49c154c0472b4ac56c0fb`
-- `p-7833dc930f88435b2bb573af`
-- `p-d37571d0f1ac1d9f38660e01`
-- `p-8044992e2b3f07f05c267d32`
-- `p-f5e8f002b7b6c6d9fd2aab12`
-- `p-8f17186b772efd5a1725856d`
-- `p-c32583b7519f42effe2cf81a`
-- `p-00d3a8e2c6de0f5f7c9c982f`
-- `p-5a87c17202be8f940270234b`
-- `p-d48c1b40cd9e2a70e4e4778a`
-- `p-dced290b7163a927bed91d10`
-- `p-686ec1f0bd22f79a203a7a6c`
-- `p-24bc0a1e0b50b22a420786fe`
-- `p-f467526e339815330cf18961`
-- `p-1e24e062fb06d42b87018218`
-- `p-be59c9984c94618926b76990`
-- `p-500b30a84c9673587cd4a372`
-- `p-cabf130052124104c26d2fa9`
-- `p-d0a8f96e8d988cfa2e2a75ee`
-- `p-f9f5e9589ffcfaed33cc9f27`
+- `p-efaa018a2deea22c8b5016c4`
+- `p-b2fdbf4717309f59b70a077c`
+- `p-47a0a81c2fa049e187729d24`
+- `p-33388f66f58eecdc57a1b595`
+- `p-a867e0d0c2ddbb05e51fec34`
+- `p-cf8995058aa46d7fe4c75fd9`
+- `p-8ef5b79ddcfb124224a9b929`
+- `p-3e2d21ff1a5a0d57834e2503`
+- `p-059dddaee0fe0a3df9aabb5e`
+- `p-632b0abb285ac776e476f101`
+- `p-4e083cca4af808c4d7d36fb5`
+- `p-e81738405d8b025ee0df767f`
+- `p-9e67c9e03c525682ad1d01ba`
+- `p-833b5f3a5a2e37d277244db7`
+- `p-ff209017ff4ab16a05f90a29`
+- `p-b682ebab21fe192fd312ef75`
+- `p-5baaa96e4d90dca71f23867a`
+- `p-949ad276b8db51577fb6e2e7`
+- `p-33394d3c6af487e053825ed2`
+- `p-9605f77b476047cf63925c48`
 
-## rq-f2b0e907fc6481c7473473f39be20fda
+## rq-b24dba983cefa843048a3167b7e59891
 
 - Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
 - Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 289
+- Passages: 13; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d7185c875356b276c4343e84`
-- `p-6d13479b774e3795283c9178`
-- `p-23685556db07de443af3264b`
-- `p-41a26f23fe4c6fb245ed3776`
-- `p-4ae2b15c048342e2c4cb7008`
-- `p-f728424dcb8210f9a132d901`
-- `p-28c726b1879e930efa0556f5`
-- `p-c24ac86a2ed2a785e82edb90`
-- `p-8804f663bec2cd607fd0762b`
-- `p-c7e7a93fdd092d6d2f5c40cb`
-- `p-cfc182b83f43b471283e2a29`
-- `p-6be15b4c698f539c6e31085e`
-- `p-93511031bc13fc318b26da06`
-- `p-5586fee48b8b82d1e2175477`
-- `p-065bffd0c9260ab2872f39c8`
-- `p-da87c138bf6eff6a780c0723`
-- `p-6337e544255b97406baad7cb`
-- `p-d2049e0dd244755c7d966e86`
-- `p-64e56f1d294e5219a522f649`
-- `p-439b9e1d59f76460946cce4e`
+- `p-db4839839634911723b4d179`
+- `p-f4c2ed8466992b4860eae62e`
+- `p-0f0302fa057f0f6b539d2e40`
+- `p-261c5334b5a2f60da51b7e66`
+- `p-3786f3ecd8e0ec2a1eb726be`
+- `p-395081b14df2822f3c09a9d2`
+- `p-21a495032589338c36778cf3`
+- `p-ef514c65cc6113f1bfb7318d`
+- `p-f31535a1fb474d2640ec93fd`
+- `p-e19e25d14c187935791ddfef`
+- `p-5d07d40e109baef127a0c0e5`
+- `p-e0851c4886c5aab3b1323f44`
+- `p-e92cc0da888cd56ada95f00a`
 
-## rq-d47a48dd572af814b763d0b81c73bf93
+## rq-f495499d4789470d0d4479238045c74f
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 281
+- Passages: 20; candidate signals: 111
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-02db1296812568ecc4d47a81`
-- `p-6128d878b970642798668397`
-- `p-795120c43c10ff47a9730119`
-- `p-8759bfadc0373b99b3c62b5d`
-- `p-2c7561456918b414e8e8010c`
-- `p-5c4315da60ab128f050cd7f7`
-- `p-51bfa5746749957ae1657657`
-- `p-8b1e0dc484f175b9d4925b31`
-- `p-69ef4eb807afde33b52d9ef2`
-- `p-1bfa97413070ed72e21470b5`
-- `p-006f3eef527edb15e077d2ec`
-- `p-02dc8c3c02bc0dc7c9e0b9bb`
-- `p-3697aaa915a63776e6555b15`
-- `p-7894d68d40e15c3523663fc8`
-- `p-d432ea1ba7f91cc526ee4cf4`
-- `p-ef58e7c94679adb7b079b3a1`
-- `p-92c47c07ff9e79e64c27a82e`
-- `p-96ac6c6f9287ec239617ad92`
-- `p-8ff7e9eb59a417b8b9fd4344`
-- `p-04537d94e5b7798f4e01f981`
+- `p-664a717b450d6272e7350137`
+- `p-12bae407736bebe4a3e232b2`
+- `p-db06301400d82b557efee962`
+- `p-11c9a7d93c715cc442c354db`
+- `p-caa8b2682942e06d1a124622`
+- `p-e3dce75aab5e040b2de6b46e`
+- `p-da39e9717adee2e9f1419d00`
+- `p-bc1f4f9da497e45f934a35ca`
+- `p-fc50069b0b3e9a851ba0b09d`
+- `p-8fc8e1160c2896f9b32e7a4c`
+- `p-a2214e8810700ba60336c21a`
+- `p-bcc93b11c789c17dbe682c18`
+- `p-9c57d7855b9ae9b715355012`
+- `p-16343b7e6194e6c086e5e005`
+- `p-b56a7c869561d0b95a480134`
+- `p-fb0d4c05eddcce966b496d2d`
+- `p-f16afc7718a07d68bc23f3b5`
+- `p-8c02768f2ab12827b89b4a7c`
+- `p-a95b38a3de62b64ae057c0c7`
+- `p-11de424793a96c35d55ab9a4`

@@ -2,207 +2,284 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-daba0d27bd1ef005090fb72d`
+Batch identity: `rb-b47b7bd6451f1507f16aca45`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-3e0ac67fb27131d28b01998bcaf85c9c
+## rq-b8ee2dd3a2574c4bf4c53ade4a654a48
 
-- Source: [div-vehicle-crossroads-bank-business-glossary](../generated/sources/div-vehicle-crossroads-bank-business-glossary.md)
-- Archived SHA-256: `5730e310b14692a50297bef3f9665fb98b8aa9ab3c7c7aef169f7872050ae5e5`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 85
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cb08959c5d4535f0ae88a6e3`
-- `p-17513d8cbcd6cca18b4ec57c`
-- `p-f6459980fa86ca2b58f4d07b`
-- `p-20ec16bd2a2edcae9d85fcc1`
-- `p-d4f5b26365d41015708c57ee`
-- `p-5a6f97335ac57e8f8a0f982a`
-- `p-a2a993170e36dcb5f93ea5b9`
-- `p-156993a4e28970f8918628dd`
-- `p-c3f7a2e417f65136c1a06f70`
-- `p-d0f0b9e696675b88966d937f`
-- `p-80c0c0cf3bb8de989715c3b7`
-- `p-0cb65392773c5bac09a1db19`
-- `p-da509c48b105be9564f46507`
-- `p-75281c113637f6bcd83ff003`
-- `p-e4220ffaaad33372ff1894c8`
-- `p-5d0f9d7ab745360fcad552c1`
-- `p-73855970a88784b11ba31de9`
-- `p-c313a4b4ba8f1a0e05980118`
-- `p-b2b0558f29793da8c9efb144`
-- `p-2da57a8ce78f9ca8ffac4dad`
+- `p-1816577b928eab00f6ac81d9`
+- `p-59d02f5c58d49c7993e035be`
+- `p-806fe707067a45fb31795f2c`
+- `p-7f1fdb0d4a6f751a06f1cb99`
+- `p-75a3f4bc588da3234b7e6c6a`
+- `p-624edd42c44bc3b775c43c49`
+- `p-9c686e9a6b984c969304f421`
+- `p-d6d3b3be31953955da21368b`
+- `p-d04d91d8808934b12bd29cfa`
+- `p-d874da681303cde91d0a9d8e`
+- `p-b3ee2912d5d68268dce3fd17`
+- `p-d204a94c2f4d32a1f2ce2307`
+- `p-f3d12d1b33e147e3f543a6b3`
+- `p-64570cf5ab5956581df05758`
+- `p-ac7feb27e6762af4317e2a0c`
+- `p-7c6cb0abc119ab88e45b99a3`
+- `p-cfe07ccdd6b975bcc349ed7a`
+- `p-f4c5407d32ddafa00870512a`
+- `p-da5a4c07f00c435f5d2c0334`
+- `p-e263682d016b3d9ace98ac1e`
 
-## rq-69d6d74585e0a87c4f593789ee261e59
+## rq-238005515fd8c0ded1554192bf98b643
 
-- Source: [div-vehicle-crossroads-bank-business-glossary](../generated/sources/div-vehicle-crossroads-bank-business-glossary.md)
-- Archived SHA-256: `5730e310b14692a50297bef3f9665fb98b8aa9ab3c7c7aef169f7872050ae5e5`
-- Authority: INSTRUCTION; extraction: EXTRACTED
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 81
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cc526bdfee477884357bb90b`
+- `p-083bd33c6e7ab95c93f70333`
+- `p-e8889304e085d2e16b5fb462`
+- `p-74b15c6fc5a1b03507b00797`
+- `p-268be3823694fffaee69d6b6`
+- `p-282834732a80984f7c834016`
+- `p-7511503b1e0c990e5da393ca`
+- `p-9a34ac2235e37163a3153143`
+- `p-91ea9db560bbcedf26b46baf`
+- `p-9110f8bb0f4fc8c9ffdc6a47`
+- `p-9ea08f2c8b0d631e04bc04b3`
+- `p-f6fa3050c0e556c6f0d5c551`
+- `p-8792fe130563a637596c33c6`
+- `p-e6092c8da4645215618c4bda`
+- `p-d5daa9c3562c1a361e2360a0`
+- `p-8b858419422fae724eb64371`
+- `p-875b789539402d3b2014d616`
+- `p-a7e457fe549494d9ea44bdf9`
+- `p-211f62a138293a6cd8d5f470`
+- `p-ce384c26c9a6a3fa29904a9b`
+
+## rq-1a56082f5ca95e7dd3a383d674b08f57
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 72
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e29f1eff1f183da9811274c9`
+- `p-50a10f5c15238ac9d604d45e`
+- `p-49f45b8f56659b5001d3f6c2`
+- `p-5859571f6fbec457eeb9d15a`
+- `p-b2b212e09fd27838ac0ef165`
+- `p-406476d776ffdeb2006bb333`
+- `p-cf03575998eebf9779dd00fe`
+- `p-e1c6c5194653fa5a169620c1`
+- `p-46647c388abfe13aa8c17acf`
+- `p-f2304d09aacada3e54ccff4b`
+- `p-b04bab342612d6abb030e598`
+- `p-f425f2015677a1608e152f34`
+- `p-cc592bd6bf8bb63591e55ac9`
+- `p-6704dd9ad0c69bc2cb460c2a`
+- `p-f9fcd57a6056215b6747740d`
+- `p-c72ec1aa49e15f8ebf7f23ac`
+- `p-254734bdfdb2f88c6e785627`
+- `p-df879c722b174a9415227acd`
+- `p-c9df29f6664449a30a4d2828`
+- `p-ce3d7984d60f58f52b89b665`
+
+## rq-4c7fed2b90d6481d0170a22e29330998
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
 - Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ddeac807cfaff846187c84d3`
-- `p-8160876b59b80bfe9a579942`
-- `p-e674bceb4abf3a41fd135aff`
-- `p-8c1711ab48517214c7bef802`
-- `p-373705fba49e574c7520c4a8`
-- `p-5e52ba3ad3f1e4b25b80b096`
-- `p-ebd1d5e2ed595fdf5bf7fd97`
-- `p-174dd84d1b5a41b962f0db85`
-- `p-64fe0f7f27a41472adb26436`
-- `p-e009aa5543cb8f2240f03940`
-- `p-3613e6a685915405716cd9e4`
-- `p-838cb801ff72ab599ac4e67a`
-- `p-bbe666d1ec1aaf536b9d6e1e`
-- `p-2545539368bda5e66f9c7aac`
-- `p-a31b402c97812db094cd94bc`
-- `p-5214852b8110ad6e2139e341`
-- `p-f1b8be4ddbd5c8a7a80ab875`
-- `p-01ef04600d216349344702c8`
-- `p-7b1e7f6942f3a090862db2e2`
-- `p-baff87d36aa2c12b848ea87d`
+- `p-463739e3ab14e1099657468c`
+- `p-fe7f36b4693fc863038ff47b`
+- `p-78c72421bed10e6705fef80f`
+- `p-a4ed22f2f363f9ee4db1ba26`
+- `p-c58d7e1095662217f1a3af81`
+- `p-4fc807976f5ce76f9e9666d2`
+- `p-c0c64a2d8c3b4ad8048a9dad`
+- `p-f080670754f50b3c62242643`
+- `p-cd6131e7edb362152ceb53eb`
+- `p-d366e4e19a79b7a8b15e96c6`
+- `p-81a75fa3c04660f8e9019bf1`
+- `p-7b00320768b79f32f43296f4`
+- `p-75c85cd9a0a9d8b91c40a93d`
+- `p-1cfbe92466c11a87fe9e3e6f`
+- `p-379d5a7a1e2fac00e438811f`
+- `p-f8950954fb09c990f09cca61`
+- `p-d089cf9bb1ca905cf50741cc`
+- `p-b2420898a6b268f628d7085b`
+- `p-37e95b3dd154ec28767fda11`
+- `p-e5af306cf06dac0c8264cb7b`
 
-## rq-135bd8fa2d83e18821386b98918f7468
-
-- Source: [div-vehicle-crossroads-bank-business-glossary](../generated/sources/div-vehicle-crossroads-bank-business-glossary.md)
-- Archived SHA-256: `5730e310b14692a50297bef3f9665fb98b8aa9ab3c7c7aef169f7872050ae5e5`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 43
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c58c7e433ad5dfbf54e16d77`
-- `p-2954e35d48ab5a3396738609`
-- `p-15a8ddc25afd7c3643eabf21`
-- `p-b0a9502ca1b2eb0a157bcaaf`
-- `p-350b9d32f965c0a21f93f28a`
-- `p-7474156e94f326884da6c110`
-- `p-439cbb6c12716e1104823400`
-- `p-97b81e661855164d68f77b32`
-- `p-ac881b7d3d331a8502b4d820`
-- `p-95cb091414b6690784ed69cc`
-- `p-a5d06cdf63fdf71fafa46a7a`
-- `p-525f14a25b536279e6e18287`
-- `p-20e0b27c230c1cdb866b79eb`
-- `p-a2a4b198d2e9a3b0b1dca0f7`
-- `p-f6be1cad894838284f0aa367`
-- `p-09c1d455912909aaafdc61e5`
-- `p-934bbce7e1419ffbf6a3b48b`
-- `p-5863ac3f1f7dfff55193ec5f`
-
-## rq-e21b5a96acf635d6861cf48060a47a85
-
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a1a58ae46a5011d5066c1dde`
-- `p-f6712968034dcfd1ca7e1eed`
-- `p-59f3d86f791767c1a9288fdb`
-- `p-a805ad279ed13fd8ebad188c`
-- `p-b2d1c25686af410289b69fc1`
-- `p-8e9757b79e28d493749ec0b4`
-- `p-7d6047fcd87dec03632965dc`
-- `p-b1524be4800598a97ec21dce`
-- `p-7a1ff8c4e86170ab2252948c`
-- `p-c754f353971009f67ef5e419`
-- `p-36bf44aa19dea6887a1ee156`
-- `p-44a1747f894410e2356dff4d`
-- `p-39b91270743daffc441235a8`
-- `p-421d29acf37790271b002afa`
-- `p-e05b95a8cd7c712483ef31ca`
-- `p-cb5737d2bc64509f43f328cf`
-- `p-0215893a1abd9ee6fb5c9062`
-- `p-3244ca3128303c8da2285023`
-- `p-0638113586cc487a4bde62b7`
-- `p-eb4a9448c86e380a76dd49ad`
-
-## rq-a6c4c5dc82ead7e9a3cdbc44bcd0bcaa
-
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4edb204bba300869efb4a11d`
-- `p-b9c0d102aa2235a97af18526`
-- `p-1bb6f9dd23a59f27be977db3`
-- `p-4a0c6a2a24181d8529c5e401`
-- `p-75ba1e3f2ddd9d3138fe82df`
-
-## rq-e5bda16805c757a27b578a24f2d385ce
+## rq-d98105bdca990db02dfbffa17fea2afd
 
 - Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
 - Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
 - Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 32
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6175ee0333f996e66618772a`
-- `p-f1080cef65265c649f7b7e9a`
-- `p-979b8b7fdf3aa8fda1db804a`
-- `p-bd3db0ef876d1c596acda2e2`
-- `p-80b174478fcfcb2aae18c6a4`
-- `p-229e8b6d546da939c02ccca0`
-- `p-9fddbbd2a7787cb73eef6a92`
-- `p-67591b9148b79026f32d9981`
-- `p-f78ad9a95646879d8d80989b`
-- `p-b198a04375b8b1cf9ae25039`
-- `p-555f4b541674b0a0935132df`
-- `p-96b88e4609528cc58d0f174a`
-- `p-d7b12d1a11c7bbad231fd3c8`
-- `p-1c5e0d8eef182429624fa710`
-- `p-aa5f2a91c8a9eef344dbc84b`
-- `p-fc62d3db71b117a88a76a57e`
-- `p-c0e8f451d00437026219d96e`
-- `p-1c44934c24705379bef6dedb`
-- `p-7753868fc09b33ee6e3e57a2`
-- `p-04890972d1f3c26ab1ef60ac`
+- `p-8555a3e8af07a7bed98fd70c`
+- `p-71d0d09a5a6d78b4f917fb7c`
+- `p-8f896ff2747910ec5fd8b2c4`
+- `p-c4551f6cbb787562962fcb88`
+- `p-ebc71e84b8af76e887d18e1e`
+- `p-07ef5486dd0851020d6221bc`
+- `p-0aec8a33dc4eb11f7d8c9eb6`
+- `p-b37deb0d1ec39b7bf58fa839`
+- `p-2348f91ee0e6510fa549e977`
+- `p-f56db998414c138ef44e2406`
+- `p-b389b4463f5b1f6538599123`
+- `p-563f50ca07a05d40d91e437a`
+- `p-f453d49bd45cf57dba703718`
+- `p-48f78f9ed681ba1b3289e366`
+- `p-4fcb991d560790d6bbe305c5`
+- `p-b9d6fd72699e99bf8fe20ae1`
+- `p-beac1271111497d888436c84`
+- `p-19b9876dcef2681b4a8e5d9c`
+- `p-76cd19859437f8b6e4d577f1`
+- `p-dbc795e6119471efdd0b1761`
 
-## rq-0166078e24b778d4df96a613cd730b27
+## rq-1f038811ce29c51e473a3872eeef23a5
 
 - Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
 - Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
 - Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5edda094e0f53bfa7f9d4079`
-- `p-8f5becf540f26966088ef3af`
-- `p-ce1c9925ad35b4477fae0cf6`
-- `p-ba80b7440d60b328c279f032`
-- `p-f15888267f4435693e3085f5`
-- `p-55965b569d645a7d69151c06`
-- `p-a1ee8b966feaafcb544c3d17`
-- `p-d4f23aa1b977d873ab7b6205`
-- `p-38de91bced36a8e7047dd09f`
-- `p-a67400551c250b0bebe9e535`
-- `p-aa131e2352c0a80f19e25baf`
-- `p-9b975b2f36966aa72f2ad2a6`
-- `p-399ad344cf69a8129aab4c64`
-- `p-caf02815a2f3b4f1b25719f6`
-- `p-46df470d41dd7d727764ab57`
-- `p-70fb33c5ba9ff2ec4ea04533`
-- `p-73703f57a342642b742d1cb5`
-- `p-62fedc3b7c82fc6555df1b0b`
-- `p-3ad1ade767d554d66809373b`
-- `p-492085f3dced2000282ba3eb`
+- `p-21de0abe1efdc2cc4f950db0`
+- `p-dd5d844960cb400706928c97`
+- `p-6f39a1317d2d5d99174ea8fe`
+- `p-4fe6b23e48d2eac5590de70c`
+- `p-c76a4fdc6ac0cc6d3624abae`
+- `p-5a63ada5825b60a0f08c6eb5`
+- `p-2fa1d33aa3350d4721f2be9f`
+- `p-9dc3e1839133cb8519fa1184`
+- `p-c6db0df825006792f742c76c`
+- `p-a8b1dbeebfe951dd7a297475`
+- `p-5a933a5fe6108666319be872`
+- `p-db6eae60d50513dc2f1212df`
+- `p-1c5f95b778710be153e64ff7`
+- `p-be1984eed84de3a3123f2acb`
+- `p-2d00f66b93fd751df71e2bde`
+- `p-bdc5d3afc5994b1dee3c3027`
+- `p-1914860df38ed9bc01e30fad`
+- `p-121a67ff35afcc61b7ca1ed7`
+- `p-922fe087ee6fe60d3a7e04f8`
+- `p-553fe7ca1edb8d8301cc47d1`
 
-## rq-79b5981f529aaa366ef6dcc3a4a5763b
+## rq-832824547aa121ee41325d10134d1dfe
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 56
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-65d24094382fb1afc258db22`
+- `p-e9e7af954b3d618bb6e51def`
+- `p-2637c2eaa36faef533bded2b`
+- `p-6ce5f1743d473ad6a744d714`
+- `p-54d1cf35b08d0ceb015b3c38`
+- `p-823c22ced464b55444faf2d7`
+- `p-51577ba4e18267b0e9581f14`
+- `p-677d3c3b432bb5649a95b3ef`
+- `p-270c9e1fcc2d7e46c4bf45d2`
+- `p-685e25edfcdf2269c89bc376`
+- `p-a109394669d9be3d2e601457`
+- `p-7cc12e88b3f1153321da1633`
+- `p-45d57b3db62a766f18ffd985`
+- `p-addeaa5efe62d9df945c7610`
+- `p-03816a78681fc4875cbd8a5e`
+- `p-5d2c1bfc8d1e732d9fbc14c3`
+- `p-9399d1cf8565389677af5a2e`
+- `p-57be223b5166260b79f216e7`
+- `p-20e879cb2bdd3957589c485c`
+- `p-45075d12646c2cfea19f2272`
+
+## rq-5ec95347e9c345cddc9348af18e19fba
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 72
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6e7231821870a5ace0a237a4`
+- `p-ebd7565f4022c0ba85ca8e79`
+- `p-ffa8d27dce86fcdb2b568f56`
+- `p-9605323788e8762547072301`
+- `p-ea92ae20755bc8bbabcca813`
+- `p-d7f14d5f61b123e799d6b5c2`
+- `p-f571a4ade5f0208acc9616f2`
+- `p-9e21aa3a49bca4dc8d44ee79`
+- `p-b1c9423288a90dc46d767c5d`
+- `p-c8e468a641b695e30fd0341a`
+- `p-ce84f8cb0dadf2bc75d7d279`
+- `p-0d2de13a44cda2074fe4c286`
+- `p-6f481d6eab2cc8dc16823e63`
+- `p-baeaee9c5053cd1be376b75b`
+- `p-10f80bc258648d48a8d5e021`
+- `p-dcb9f7c6d91d2b13c6b59131`
+- `p-91dbabd52559426be5df9662`
+- `p-3792f980bc043c17a951c951`
+- `p-f145f6963b36743a1f445972`
+- `p-ec6d368c6805792b0f4ec43e`
+
+## rq-d74468c4f6929a7008ab5ea66e83d4ad
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 50
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f0512fa1c20c57e5a1303ef4`
+- `p-693539e8201e677eaca78abf`
+- `p-5bf38e24aebb49d468d44b25`
+- `p-8c2fbdd6ecc18817cb8194cd`
+- `p-4568edc5ed3b89c631e14ea6`
+- `p-879796046d5b3a9cfb2a8e81`
+- `p-ef8d4cb86b929622f0316c08`
+- `p-42aeca970d0803bddde01116`
+- `p-1128b2f6df4fb22799c16c3c`
+- `p-26341fe5cfda63eb510f1779`
+- `p-1382c7da233fc9c02a12d68f`
+- `p-c07d77cd0292f4a5bfe860c5`
+- `p-77dc01131546f5a24a179f3f`
+- `p-0a68a29705e27daf19f82d4f`
+- `p-2edb0faf173b16c765c92004`
+- `p-78ec5ffdd0272b6d9cc7dfd6`
+- `p-47ed5fb7170070d8900deffb`
+- `p-c4f18cece7b6be8f2de0e154`
+- `p-6d000bd3d35194b39cb82f86`
+- `p-9f1bf7117b3961212288cfb0`
+
+## rq-6b9a4cd37d1c0fdd8585f1902d688bc9
 
 - Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
 - Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
@@ -211,83 +288,23 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-389d2f42aa550c433158f55c`
-- `p-06996534ec05fd8b4c21b97c`
-- `p-cc47c6b671740ba417bbed3c`
-- `p-eb93b8c17993e2b5486b4a9c`
-- `p-7499a4e399367b6074cd442d`
-- `p-fe546e9cc23eee2201bb2581`
-- `p-86bb658e9c79b34cfdf09932`
-- `p-8a7bf76614067e720f39c790`
-- `p-e401ab87ca13ae8e6029a936`
-- `p-47988ad4a66213f163cab0bc`
-- `p-4d57350238cba03e667639a6`
-- `p-bdfecae4995ce7026851b8ba`
-- `p-272d0023703771425102b436`
-- `p-ffc2f62697b009eaba18edd8`
-- `p-8c9b3f4bdeaa078d47224754`
-- `p-807f5a497a8fcd04117b77cb`
-- `p-f1aec0f8654f7552f89fbce1`
-- `p-a93528cb3feb5514f934b099`
-- `p-82f0e7d62b6d36036dcd15db`
-- `p-380b7eb9ca498e2611d2f70e`
-
-## rq-ad504da01514da31ed522c5381c94d7c
-
-- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
-- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 109
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bfa560478af76c933acb0661`
-- `p-77093880d66927f52d528bf9`
-- `p-25ff074f2c5d9eb8f2abb950`
-- `p-498334cc934bfd502e1e2f9d`
-- `p-19f2cdb5ca9aca76c7074d65`
-- `p-f42042af7da49fc0b2d1a974`
-- `p-1e20072bd2c0072c45fe65e9`
-- `p-bee10c7d127bafbd6fe65e93`
-- `p-9d13c80a2891b6bb680c59ff`
-- `p-6eb110e8db65886b355bb929`
-- `p-2e9605dfcfb279dc3b845586`
-- `p-8db8c1812bfdf5a9ad68fa0a`
-- `p-12feeac3f32a1a2c1c98d10b`
-- `p-d6bcb730414fe9286db4b762`
-- `p-f07c969621485a95f3bd0a28`
-- `p-8a63fb566910bba6b341ceb1`
-- `p-40bed6255eb7c6174e562725`
-- `p-0fbe76cc1ac4f7c1ec432d71`
-- `p-eb09e16c78136a774608dc87`
-- `p-fd25d4680ac95637dc5147c9`
-
-## rq-33c2bde34e11a7854bc85d103651f42f
-
-- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
-- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 65
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0003ce3234e3bc5c3d30bc61`
-- `p-c56320f1ec8e8dc4ec06b0e2`
-- `p-06e7316385918c5d3e15c15c`
-- `p-142e4edc9fd16a667a4589cd`
-- `p-ba554bcc7575200270a8fd17`
-- `p-de7aaad05523aeb340fcab22`
-- `p-6c91793889939b82fa296926`
-- `p-92506fa5a2e344bba15c32b0`
-- `p-19a92adef3b02cf2bee1dc28`
-- `p-422479e4511c3857f3932b5a`
-- `p-c1fb5204ae49b413ed42b1b7`
-- `p-864bae028fa9f10997d09941`
-- `p-17b3a36c6508aeae08393fd3`
-- `p-58db333e517d9284aa554f45`
-- `p-417b8c4fbcb60a9bd182fdb3`
-- `p-848efd1daf7c87f61475880a`
-- `p-d845e14a8b7ed5c0d38f51f9`
-- `p-41ec95c754dcdffc0560c294`
-- `p-dfdb0d8d8bc465b811faeb3f`
-- `p-95b639eac02a95310e5cb215`
+- `p-b760a9716f9801f681c290cd`
+- `p-529440a1c268b5b5b6171dc7`
+- `p-d2082157844882eda768cf82`
+- `p-375b1f6ad94973a699715d0c`
+- `p-606680f0d924f8b505e676e4`
+- `p-fb021b879430063ed3786efc`
+- `p-a25969b161a2d5e9d83d67ff`
+- `p-5e39a314dfcb4ab53ed2d214`
+- `p-57c341c75c8b4a2151bc589e`
+- `p-66dc338e973aac74c1b746c4`
+- `p-354c703a74b0550040a4662a`
+- `p-1c84b1b604728c2126cb398a`
+- `p-30d053e2e43de5fa2ed564da`
+- `p-320301ae84f946870dc39a58`
+- `p-82a496e2b0e6bd8c7e74f621`
+- `p-2cb1441bd458dcb3f6c9a9a3`
+- `p-c65b7e5b8751c36c7b264a08`
+- `p-7e72d46dc9ad925381ac212e`
+- `p-555f3cbf6d79bae2bb1297b3`
+- `p-c355787264433169061de37d`

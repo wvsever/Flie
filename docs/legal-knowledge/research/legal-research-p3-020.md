@@ -2,225 +2,171 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2567c1009dec16649ed45b59`
+Batch identity: `rb-25341e4d89fb1ea7ae5fc970`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-521dc753130414d4d1ab0559b12b3122
+## rq-dd1ededd1f5c118a056ffb2f2387b719
 
-- Source: [fps-employment-posting-sheet-pc124-en](../generated/sources/fps-employment-posting-sheet-pc124-en.md)
-- Archived SHA-256: `3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072`
+- Source: [limosa-rsz-instructions-introduction](../generated/sources/limosa-rsz-instructions-introduction.md)
+- Archived SHA-256: `6ddd16e1e6d6622fcc61a26aa2169d049c32a1f5bdb278e1ec2bfc6abe63f4c6`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 19
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9f688e26c6ad8890ce8c5ea4`
-- `p-50c950197b287f50c2095d01`
-- `p-8a502d562ab7c505c465b95e`
-- `p-d73ecbc01be3663b81e7fd2f`
-- `p-d3ba914e4f618206b34dc402`
-- `p-823cd0bd77979744e874afd0`
-- `p-090af73db45f2aab30209eb4`
-- `p-0c1e7e265e534f349cc5da8d`
-- `p-14733e0436cc99b12374fb3f`
-- `p-1ff2c669d88746fdbcbdc516`
+- `p-c55c66889d89dc9150d500f5`
+- `p-e24a3eb0dc7b781a72de715f`
 
-## rq-fd93e0c3f01fa18e8176a25e5b712fd7
+## rq-07768cfd35714a84a4147add0dd950cc
 
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c27872983d20d0f313f367d5`
-- `p-f1dfe7d5d269e2058b9c8131`
-- `p-f5f95ca92f46f4c1f1afe8f6`
-- `p-5bec00cb9653836e176d4366`
-- `p-c32d97e660dd26c6bf353a71`
-- `p-0ab1757ed6127977b723a616`
-- `p-2fe3b97ca0dd7a2b28417be9`
-- `p-db5cf72bd74bf3473e0d05d6`
-- `p-a59b9285e5e6acba08bb52f8`
-- `p-2b23050969cb4e07cf818100`
-- `p-c938ebdd69b2907f58000857`
-- `p-56247a2ebd751fdcb452070c`
-- `p-e9028d8bb747903c5ec59c85`
-- `p-b798d609ef5ad0706c7a016a`
-- `p-5e0c15cf66661c4311f5db9b`
-- `p-fbc44469b802fc3a17badf7e`
-- `p-b54e6bfd14921eddfda72ac1`
-- `p-190651f4337c8ef19ca2f960`
-- `p-8643aa1c869d7a5ecb4be420`
-- `p-8e85cc4cd1897171ba6a3cdf`
-
-## rq-5e7182dc55a0164dc04f68fca54607f0
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0cd4f8345d5219d98c80b822`
-- `p-81af0e8caa10a1ecea3d3fa9`
-- `p-7b2bbcaf5ed92d81dfb3c5f8`
-- `p-a32ca6a3ef18ad83b6279ae2`
-- `p-e7556c16c16041b7271085da`
-- `p-8c3fa2bd9f88b4503dcde32e`
-- `p-b2d961c6fef18176a4f06daa`
-- `p-c4af0e179f7cfc5ed5c35569`
-- `p-707a40c2e05b9ef18a879969`
-- `p-f7b9c11f4cdc795d4be71d6b`
-- `p-54741bc3473ecff206aaf3a2`
-- `p-cf20268c4056e2aee410f6e6`
-- `p-6648878b7afda4d1a5ef49ba`
-- `p-8222ae536675fe92a669ad8f`
-- `p-38d80d16c3feaacb9148a9bd`
-- `p-ca569358c4eb25fad2a4a1cb`
-- `p-d8958e67e459e23e408c5a8e`
-- `p-ad89dc7cf6123530493c5567`
-- `p-82bec81c5947adebbe0506d3`
-- `p-cf0392686f3f69cf4a84a08d`
-
-## rq-3a0f0d8a9e9e5f2e77b049ad752c98e9
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-35fa68168764e509ddb298c8`
-- `p-060602cb8fcad148b6500333`
-- `p-a51072880fcf1d19696f7960`
-- `p-3385c1e6d37875ec69a7f3c9`
-- `p-00a52256106da38214c276ef`
-- `p-27b5c13eba752d218e1cba94`
-- `p-4905507ece6d8312ce79caa9`
-- `p-1c6c73c43d48822e1b529a03`
-- `p-64e18f0d9e2c44b2b199c4e2`
-- `p-aff4374d867f0a14fb8e7155`
-- `p-687f0f3330b1e248be16b0a7`
-- `p-9c6a134b0bddae53dd72413e`
-- `p-83245f72f7b34ef0606d061a`
-- `p-f3f784a8923ed456df61cc7f`
-- `p-008350e02367ce54caf33edc`
-- `p-665597977d7471965d2d5ac3`
-- `p-35e4603c87c5157d6b229449`
-- `p-e9b75eb3e8ded3757a55f497`
-- `p-6ba438682406ab48d0d7db07`
-- `p-6c8862c65affe5fb580432f6`
-
-## rq-316b2517352e44420d3e171bf1e6d422
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3cd47dc5842fea1640a2a858`
-- `p-9f7d8f191112eff5ba181e25`
-- `p-30ecc4881ddf991c374898d9`
-- `p-662eb36265fce00979bbc866`
-- `p-9269a3900b7dc1227897699b`
-- `p-d566fbb70e0aa9732c82c820`
-- `p-8795f01178adfceef4543460`
-- `p-f9312d0f34d49e3d22f6016d`
-- `p-2f3267dda97fbe13c60149b9`
-- `p-5836eaf6481baff6e70be4fd`
-
-## rq-ffef39cead2447160384953711ceb616
-
-- Source: [holiday-illness-act-2023-07-17](../generated/sources/holiday-illness-act-2023-07-17.md)
-- Archived SHA-256: `f137612d05aa14582b3bded0295d7603575d6e829d140020b18e1e800810ba92`
+- Source: [mobility-allowance-ceiling-royal-decree-2020-03-26](../generated/sources/mobility-allowance-ceiling-royal-decree-2020-03-26.md)
+- Archived SHA-256: `3c43f3dc6ab5558d6f944d1838638552a1643b1863e69dfa3bd4f267298ef2b3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 11
+- Passages: 6; candidate signals: 9
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-89b4b3c72d9b6b4644b11bf8`
-- `p-07285b1e31ec79ee3ef1dbf7`
-- `p-d039277dbb8ac7ede8c0d711`
-- `p-98fad5db12597ff6fceb89fd`
-- `p-a11a4cc80c07e2a1b8a973d7`
-- `p-4fe06a836c213e4ab490f716`
+- `p-16f7f6eeb8ab2ca0a992744a`
+- `p-d8b1fe8e37c36aee0aa37e40`
+- `p-36155f2ea8f1a982378f3444`
+- `p-25408edea8ff105577f955e5`
+- `p-1fe001d779309b2ab134adfd`
+- `p-f503f9e42fa066144988ca91`
 
-## rq-6791354d3cb5a46fc236d39fc0196054
+## rq-be6d96738087e92191e3b3925664466e
 
-- Source: [holiday-royal-decree-2023-02-08](../generated/sources/holiday-royal-decree-2023-02-08.md)
-- Archived SHA-256: `6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08`
+- Source: [mobility-allowance-ceiling-royal-decree-2024-05-18](../generated/sources/mobility-allowance-ceiling-royal-decree-2024-05-18.md)
+- Archived SHA-256: `81519dbbf1ffdabeac6f8a19e961b9c5629699a627d1ac497c717644f368b578`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 42
+- Passages: 6; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8c8f35b9325a2c93726cf182`
-- `p-2e75c4de19ace1d424fc3533`
-- `p-58437026030481581bb8588b`
-- `p-7d72bfc2da2a868fce9c7d4b`
-- `p-b44c42fa8a53edd5ec743498`
-- `p-bbabe9bb750ae5f5a3afea98`
-- `p-0f4fde06ab12dc2d087da695`
-- `p-c7b4c5d1b66217eff4bef0f5`
-- `p-543f759d35dca2aaa04ad1dd`
-- `p-0bcef85e0d9be6b78bd7e6e3`
-- `p-b1927fe4aad9b750dc8dff03`
-- `p-62859109924c31be79ec66c6`
-- `p-7755c7f7cc208356c9eb82b0`
-- `p-e7d0cea1885509385b273f1d`
-- `p-e1aabfb8ddcf874cdce62ad4`
-- `p-d98e549f71a8e13b9850bb08`
-- `p-2081138d583e45e95032894c`
+- `p-29bfa2d4557506e1491db8a6`
+- `p-d08d9d0438563be1cef6730d`
+- `p-f9026296f8b076aa2f7d0156`
+- `p-58b764b375e2e19f25a5dbee`
+- `p-255af6b44bf3ac5f15f82299`
+- `p-dafd18117f4618aeaa311c94`
 
-## rq-6fca6c4f513e2c4966c43b539279e57d
+## rq-1cc6905fbf0a14e1189d3915f8c38945
 
-- Source: [holiday-royal-decree-2023-09-28](../generated/sources/holiday-royal-decree-2023-09-28.md)
-- Archived SHA-256: `512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf`
+- Source: [nar-cao-164-bicycle](../generated/sources/nar-cao-164-bicycle.md)
+- Archived SHA-256: `2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 6; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5e1ba367ed4f3aa9dadf7941`
+- `p-171c714859019f6e855b33b6`
+- `p-51a01b365c0ad7fefa9d0efd`
+- `p-8a95016d53f20fa502db7476`
+- `p-dfb8e7d7d4c0d47a691f208f`
+- `p-dbc2d4f4cd65052ff1ba1273`
+
+## rq-75abb90a50214f3dfdd0de3cca2fe4be
+
+- Source: [night-work-royal-decree-1998-04-16](../generated/sources/night-work-royal-decree-1998-04-16.md)
+- Archived SHA-256: `664efc96e4d3c1aa58d2f4790a030eab19528d21d3782be06c7a0e9bb2b4fbf1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 5
+- Passages: 6; candidate signals: 8
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-78aea86602680e8b2c330c8d`
-- `p-bfcf92a98e2e2a957f464807`
-- `p-ccb139501b9d650fe25c7ac1`
-- `p-ea508dfe678e3cd1c68b9b26`
-- `p-7148d9f0a3c67db386163e1a`
+- `p-7d8dc47a8960f07ec2076e59`
+- `p-11c873b3b17d5d11335b4327`
+- `p-0aad02c475e5f8ef1729877c`
+- `p-36f808fff4d0282098e993f0`
+- `p-b13f3efea3312362de601f3b`
+- `p-6b898e781db5cdaf0c3d6f18`
 
-## rq-53fba31b139c49d972f5b2c90b9adc86
+## rq-f4190825baf47802a256225ca36825fe
 
-- Source: [joint-committee-pc124-royal-decree-1975](../generated/sources/joint-committee-pc124-royal-decree-1975.md)
-- Archived SHA-256: `3ccff721dd38481338f07f792b676a5191e18ce266281d06ba66798c0b169aad`
+- Source: [normal-wage-bad-weather-royal-decree-1999-05-03](../generated/sources/normal-wage-bad-weather-royal-decree-1999-05-03.md)
+- Archived SHA-256: `b544e1c6aaef146267d7200022002300be5ada4358d273c6521b477db5eaad6b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 6
+- Passages: 4; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-073a819ad5c263bb14512a4f`
-- `p-8db58eaaf91773b388b60d71`
-- `p-63b6b54d4707ff1848b4ae7d`
-- `p-588d50f1ed274e7db1645cec`
+- `p-38b918e343f8cef6f4ef3f20`
+- `p-0850f47f1ca2760f34726e5d`
+- `p-f9a720149dbb3562e262ba60`
+- `p-7d58d48e9283405b15862a02`
 
-## rq-968589d961d01982a836c1e99961ded1
+## rq-2813d2bc8e76b7103da004eee8fac3c8
 
-- Source: [joint-committee-royal-decree-1973-05-18](../generated/sources/joint-committee-royal-decree-1973-05-18.md)
-- Archived SHA-256: `544d9167f7f70890a6cac9b0d7d93ce2740f68be6fb40abf1333ba9f83add819`
+- Source: [normal-wage-economic-unemployment-royal-decree-1999-05-03](../generated/sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md)
+- Archived SHA-256: `701c9bf5a4f14df007382bc79ed3d436ffbca6bc4f12187538a9b5fb9441c538`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 7
+- Passages: 5; candidate signals: 12
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e11a561fab9e055c34533b51`
-- `p-4d46ac4c70ccc09d24e8b2dc`
-- `p-c51e3a6f54f56908317daf9c`
-- `p-fd5643919afe832620fcdb6c`
+- `p-7d2265892f751d427d34d417`
+- `p-4e94b5e9e4e2a8f39812726b`
+- `p-1987e33ea5989f40f4481755`
+- `p-efe0fea9da9f85170e17e22f`
+- `p-ad04da36f1ab1ed76026bcbd`
+
+## rq-0a009fa3093755dbd2079d795676b251
+
+- Source: [pc124-agency-work-cao-2014-12-04](../generated/sources/pc124-agency-work-cao-2014-12-04.md)
+- Archived SHA-256: `1b7a8aceaa9cf089e6fe5e2acecacc0efd98f660ee1262f62182c55148e27941`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 11; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9314aebd86860acc0ff9defc`
+- `p-1c18a9eec932d2c6c20efd05`
+- `p-ec5f34903ab44fd8fbf3500f`
+- `p-b8df9c2c0832eae6429bf68e`
+- `p-8b4a1eed31a3cdb49176ecf5`
+- `p-510f20cb812aa853773b6c95`
+- `p-46e6d750af43fd92fa67ca94`
+- `p-fb3d0859ef3f9fd5dced29e1`
+- `p-a968d8b7b7f9e970b4be18f7`
+- `p-b2a762c4b5e0695ce615dcbf`
+- `p-184c0a8f03abd5070ae253d8`
+
+## rq-a3760c4b66cdf89ee23be3ef86a615fb
+
+- Source: [pc124-basic-safety-cao-binding-2023-02-17](../generated/sources/pc124-basic-safety-cao-binding-2023-02-17.md)
+- Archived SHA-256: `564143a6d4b26700ee790a84c46ecd68de022f4a2af9d1d16cc88ec61c6ef2f8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 13
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-16f45454e1bbba0147a397d8`
+- `p-073fd42fb36d3093f47ed18f`
+- `p-08546f96345aea0ace976af8`
+- `p-3e3e7cc14ac054ace4ce94e7`
+- `p-3e5edb304551f208e3752f96`
+- `p-54e9b07bb94761a21a63fa0b`
+- `p-c67938cd770fab8bc4ffd229`
+- `p-7ef5f5aecb9df77b3b37590c`
+- `p-9a930fd664fd61a42bcee8e1`
+
+## rq-47bd84da1a7e7affdac746d2a6830348
+
+- Source: [pc124-basic-safety-cao-binding-2024-02-21](../generated/sources/pc124-basic-safety-cao-binding-2024-02-21.md)
+- Archived SHA-256: `4b98f16bc9b29fff35f41aa9c0fddf462283aa3ddf965204153a8263130682b5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cbf01bad75754215a5b5da84`
+- `p-f0e70de9983ded90a29997a0`
+- `p-e8e6fbefd4eaab90e1499abd`
+- `p-e0359f6decdf1e23a8871772`
+- `p-53446c0a1c721871eb1c1e9d`
+- `p-6ee794f8fcc2a2ba34ab52df`
+- `p-bc4991cfb8ef381c0eb2008e`

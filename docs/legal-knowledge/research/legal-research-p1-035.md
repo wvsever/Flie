@@ -2,181 +2,183 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-5016ed105227fba315092a07`
+Batch identity: `rb-c9cffce957cf5264c262cbce`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-86d1d8da2fa8068fd8c5cd4c953a9e5f
+## rq-47a039915a638966f625d5618acf2aa1
 
-- Source: [flemish-foreign-workers-amendment-2024-04-26](../generated/sources/flemish-foreign-workers-amendment-2024-04-26.md)
-- Archived SHA-256: `f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-996932aeb8594ca30626d756`
-- `p-cff6e523b84a916ed8bdb3dd`
-- `p-94695c74fea9c5629d42f6c6`
-
-## rq-f45469d2661a56697e949dfe64edfe24
-
-- Source: [flemish-foreign-workers-amendment-2025-10-24](../generated/sources/flemish-foreign-workers-amendment-2025-10-24.md)
-- Archived SHA-256: `2680b201fc38c557b782b0f07c9905f3160642af2bbc6f427b464cbceaaab85b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 21
+- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
+- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-93b5afb094bb53ead2422728`
-- `p-51bf827e066fae7a8796759e`
-- `p-df35b6ce57769d8b2c0785d8`
+- `p-5051811705a77249da581e06`
+- `p-453c3f00e7a90ff224ba7dc4`
+- `p-939bf664c53bf7f4c8b39508`
+- `p-a5222e31f4fe5526e7c20cca`
+- `p-c4cfd73decb2241a1c13e59a`
+- `p-5be6f579d881e0acb628296a`
+- `p-ecf352347b17665de72d9bad`
+- `p-3c21055c6a4dd16c3420fcb0`
+- `p-25dd2f3f72d0b5085867531b`
+- `p-adea51e604822bf56a09f7c8`
+- `p-ff2699cf7b10db63bdb7535b`
+- `p-86e484035cf6a1fea02043f5`
 
-## rq-df147e9c9afa25f710978510a2129f26
+## rq-3e7d75bf6aab48c7aa0d88ce0411c6fe
 
-- Source: [flemish-foreign-workers-amendment-2025-11-28](../generated/sources/flemish-foreign-workers-amendment-2025-11-28.md)
-- Archived SHA-256: `2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe`
+- Source: [holiday-illness-act-2023-07-17](../generated/sources/holiday-illness-act-2023-07-17.md)
+- Archived SHA-256: `f137612d05aa14582b3bded0295d7603575d6e829d140020b18e1e800810ba92`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cecfbf768664ea7e02bb2cce`
+
+## rq-4fa218e75c4acd237960e3bd9cd1664d
+
+- Source: [holiday-royal-decree-2023-02-08](../generated/sources/holiday-royal-decree-2023-02-08.md)
+- Archived SHA-256: `6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 44
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1aa2abd54b719ffb28e93e40`
+- `p-e7792b33dde848ab2afa314a`
+- `p-a3639e9ff974d419d9b63640`
+- `p-c7f5498825f7d8b505997501`
+- `p-886dfd97b29824576ad18c24`
+- `p-d4edf0dc2274eff73ac02eb7`
+- `p-51c37268078c24d8468082ce`
+
+## rq-7e804500f137ab6f83218e2e14cadece
+
+- Source: [holiday-royal-decree-2023-09-28](../generated/sources/holiday-royal-decree-2023-09-28.md)
+- Archived SHA-256: `512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 55
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0404465a7ac9a9661b7e265c`
+- `p-bd6827b9b3b661ca8f3fab1f`
+- `p-c63f90f97839e0e02b7b7316`
+- `p-455d52c16fc22e8f99cfd63a`
+- `p-6820c2ee390f9b19f28d8d95`
+- `p-bd1f6f19fab35994cfa9c27f`
+- `p-9b4ebe04115c3db58f1b9e17`
+- `p-26112325693922c2284629b5`
+
+## rq-73709c455b6a78baffa20f52bb4e9ea3
+
+- Source: [joint-committee-pc124-royal-decree-1975](../generated/sources/joint-committee-pc124-royal-decree-1975.md)
+- Archived SHA-256: `3ccff721dd38481338f07f792b676a5191e18ce266281d06ba66798c0b169aad`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 4; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f3bd110eb5969adf722977c0`
-- `p-8fb41ef6ed92178db25c3d3c`
-- `p-88847a971819fdff33d935a8`
-- `p-616c26cb9ca9badcb08aaee4`
+- `p-0a9019546cbeccacc75dc80f`
+- `p-129ba479b0bc458ff2ed14b8`
+- `p-16d4ad7389f19fed11c98005`
+- `p-5091a6aa3e0cc6d2116837ba`
 
-## rq-9687116c62a96a466457517022eef2ff
+## rq-b48ea48076a510a70a6594ec40e4b48f
 
-- Source: [flemish-foreign-workers-amendment-2026-09-04](../generated/sources/flemish-foreign-workers-amendment-2026-09-04.md)
-- Archived SHA-256: `50b5cc2066aaeb724aa5310174f01e68a3b4fb5bac20ab7a569dc4b385d68c4d`
+- Source: [joint-committee-royal-decree-1973-05-18](../generated/sources/joint-committee-royal-decree-1973-05-18.md)
+- Archived SHA-256: `544d9167f7f70890a6cac9b0d7d93ce2740f68be6fb40abf1333ba9f83add819`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
+- Passages: 3; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2c799f37a2e86833777f1ccb`
-- `p-3bf9b0d4b847b8a67d89ca2b`
+- `p-23ee5baef45aabfe2937b550`
+- `p-44b867ececa1090eb17ca268`
+- `p-6053895cd1aba1a1757b0c7a`
 
-## rq-a222e851e38b9ee0c3ab1e38a87cf88b
+## rq-1e3be8de69376c7e4f07a5c94167581d
 
-- Source: [flemish-foreign-workers-government-decree-2018](../generated/sources/flemish-foreign-workers-government-decree-2018.md)
-- Archived SHA-256: `d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c`
+- Source: [joint-committees-royal-decree-1971-02-09](../generated/sources/joint-committees-royal-decree-1971-02-09.md)
+- Archived SHA-256: `eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 68
+- Passages: 6; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fbed6e0233fbbd314169feed`
-- `p-3b40a81a4ee4f3242c29bcd6`
-- `p-cd8bcbf62815061984921332`
-- `p-532dc95ffd70582cb1ea0936`
-- `p-69af0c4207d6b9ed25683225`
-- `p-eb471b099b31d1099b1dc27a`
-- `p-6b3554452f87b1d10e6c4af1`
-- `p-cd2620586bc221a77d55de38`
-- `p-c5638814ae6a96feb80b3614`
-- `p-2a47e025bec9ffbb34e30726`
-- `p-a2a6a6716b1a96e31bf7d52f`
-- `p-87ea07a11bb6955415a062f2`
-- `p-4e568b408c48fab39d8b1c2f`
-- `p-8e90c180a004a4840f519b10`
-- `p-c7fd9809443ee2f01f3f8575`
-- `p-0d8859c8bfa28ecf1fa0bd3a`
-- `p-f8209e11dcc5c0bf61669fc8`
-- `p-6705674aeb4e0e01a4d70d51`
-- `p-31c4045317260ea7bea39ebc`
-- `p-007a431490b0917c363ee817`
+- `p-1efa65323f79994d3c7b4805`
+- `p-10435762d4155c792932ce97`
+- `p-e8ae0cc866ad5ae87b0a1f9c`
+- `p-22cbb9da7165a6ebeec5af82`
+- `p-5feda3ab75ad2fc7d05b295a`
+- `p-a54b64c1db6b19002c7c7766`
 
-## rq-eb7cff99f1b4eef8fbf4409ebd2bfd0c
+## rq-adbc522a470c8578829b5f68f15146aa
 
-- Source: [flemish-foreign-workers-government-decree-2018](../generated/sources/flemish-foreign-workers-government-decree-2018.md)
-- Archived SHA-256: `d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c`
+- Source: [joint-committees-royal-decree-1978-07-05](../generated/sources/joint-committees-royal-decree-1978-07-05.md)
+- Archived SHA-256: `5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 71
+- Passages: 10; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e58c01e2e1c031e2bb117e28`
-- `p-5dd8a2366ca09cea18fa150a`
-- `p-137c4f67df64ff1ee7ea98da`
-- `p-636753e6f7ee1dd094241618`
-- `p-d93d2cfdd32ff6c40afef62b`
-- `p-042eb037b06d79f1e1c2696b`
-- `p-5d68b370ad78b0c12e4a60e0`
-- `p-7f882754dde995e535a26d74`
-- `p-d2d85550f04da41c7c3c66ad`
+- `p-099029947e73c2df4240957d`
+- `p-c4853f5050fa1c3503282af3`
+- `p-ab82b7d3c741c795ad0fdce5`
+- `p-cd252bf94ee90b30bcd5f586`
+- `p-c93f1bff823d20c04497c800`
+- `p-33c70f62a610c81af3733292`
+- `p-2155914f90f631dbfe8fa142`
+- `p-2d256f3b52ab01cb9aee596a`
+- `p-7261c85e9c68e6560900f98c`
+- `p-13e62444c095453b7a842f99`
 
-## rq-38bd92f62c2853583c78ea399cb65086
+## rq-10b7fb97448270846311042ef37c0929
 
-- Source: [flemish-social-supervision-amendment-decree-2023-10-27](../generated/sources/flemish-social-supervision-amendment-decree-2023-10-27.md)
-- Archived SHA-256: `2fa760e1b1d3c1cd3e244bd98d24ee6b2c32d4681bdd5571a4d5f5cb9e14211b`
+- Source: [joint-subcommittees-royal-decree-1985-03-13](../generated/sources/joint-subcommittees-royal-decree-1985-03-13.md)
+- Archived SHA-256: `49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 51
+- Passages: 3; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c607e6fe65e626959511db39`
-- `p-4b1077773268ef9e77f4d818`
-- `p-0724e43c5aaba6361f3440eb`
-- `p-34b79d2606ed83d6a7980276`
-- `p-89e1152178f729ecb31a4f58`
-- `p-5d47db544ebe04a847de76b4`
-- `p-324d13e7703b5f0db58a4c7b`
-- `p-7cced9f068becbbf3c6c634d`
+- `p-ce33cd4db86655bbf47faecd`
+- `p-9972530511d59e4ff1b0966e`
+- `p-246b381e39651e662f3c8490`
 
-## rq-a10f6cc08d0d2c3bf99a7bd81385e6f3
+## rq-20e643e5175f2231c924e4357ca54307
 
-- Source: [foreign-workers-act-1999](../generated/sources/foreign-workers-act-1999.md)
-- Archived SHA-256: `e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189`
+- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
+- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 178
+- Passages: 20; candidate signals: 100
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1ebd6ae9f0cab141cfb0f6ce`
-- `p-5834976717c7c02f5f3175ab`
-- `p-c2bf62c4093e18fe19080e63`
-- `p-e0c7254bdb5dbdd243d2acea`
-- `p-3e8f63fbb40544b7ad08919d`
-- `p-8b8d1870136e01df6490dcde`
-- `p-2b7c70409434620195bdbad3`
-- `p-a58e34468589c2ebc3ccb48a`
-- `p-1547febb9fb29c12ed711ce0`
-- `p-e049f0c44a73a2cbfd5d49a0`
-- `p-c4241f98c545c711df590188`
-- `p-66ac7d49da23267eabb7c862`
-- `p-572192016d78b82a09153180`
-- `p-a1fd2f9dda44f223e287c4cb`
-- `p-9e275a8584fc15f557e39f99`
-- `p-086ec861b24246a8bd8064a6`
-- `p-ac4635f9c9cf11d58d29efa7`
-- `p-8c702c801b37e52b62548619`
-- `p-17de30dafa592b7fe1c5fd10`
-- `p-7ad104335a4eec8aea4ed0c3`
-
-## rq-de0dad3d2d2adf8ca04150a1c9aa796a
-
-- Source: [foreign-workers-act-1999](../generated/sources/foreign-workers-act-1999.md)
-- Archived SHA-256: `e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5f6cd773b23bae6b9ca9835e`
-
-## rq-9f4ce59afbe757e7a947c645675eb426
-
-- Source: [fps-employment-competent-joint-committee](../generated/sources/fps-employment-competent-joint-committee.md)
-- Archived SHA-256: `1a0ec9d7a0b40067f9c5eb7e5e082d8fdaf38aca8da56c0e3bf2d39dfc40e3a5`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-603f3df9b99b811819cd1217`
-- `p-12bfcfa3c3e4d211dfa3658e`
+- `p-ba68551f3619e2bbedddbe16`
+- `p-e91eee8a8c761096426c99ac`
+- `p-a4d828ee38eeebc38b66f114`
+- `p-652c3ddbd48a1e971a078a4a`
+- `p-f7e82da32a5c0b51abd959f6`
+- `p-f1b8c62efd02123abf4c32cf`
+- `p-0a57ed0212a3f3bb5ba3e222`
+- `p-0e1bab590e7724cb8fa67aa9`
+- `p-6b4a079e62415b622caf782f`
+- `p-45521bacb179f4b394b39679`
+- `p-0ec5088b892517cd43f0ded6`
+- `p-0f07f6c1861030e82e10e41e`
+- `p-abb8772fdeca0eb1eabd55b5`
+- `p-7b7b4e6eb61a3da721b2ce49`
+- `p-3263da25f47b8d74d8508dc5`
+- `p-a456173ae86363327de67984`
+- `p-9b2d06475906bdde298fe879`
+- `p-436105e921b38c5a30d79880`
+- `p-c7f7c64dcd1660ca97aed747`
+- `p-fc1c4325b62d3bf7b7bdc380`

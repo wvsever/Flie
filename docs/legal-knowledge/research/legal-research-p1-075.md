@@ -2,229 +2,297 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-f1637cd3c3e155b9ba9a7ffd`
+Batch identity: `rb-95118222870de35fd2176fa7`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-4df47fda7915ea9bc7f9eff886c600f6
+## rq-9a2ca00b7895b89951498d702edf3df4
 
-- Source: [civil-code-book-5-obligations-2022](../generated/sources/civil-code-book-5-obligations-2022.md)
-- Archived SHA-256: `b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1`
+- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
+- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 21
+- Passages: 20; candidate signals: 129
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1f04c04b7de3bb21ed8323c7`
-- `p-62da0882026a115de829640e`
-- `p-3e552c459560dffc5998d8a9`
-- `p-82363eae9b30c11200a4685e`
-- `p-00ef929a5bd32097b33bd22f`
-- `p-668a925e502277cca240ab68`
-- `p-8d8dc47ef856eaba892752f5`
-- `p-3515da882f708e6ccdddd4bc`
+- `p-95335473cd621c8005d0bcc0`
+- `p-b4a56620e5787abf7e347ac5`
+- `p-11ca35a52895962138c55994`
+- `p-00f5172e3ae390226685ef6b`
+- `p-4ad888300261b8e484c3f437`
+- `p-08df42e75f1d25dcdc55350b`
+- `p-1438607b771a8319af2876aa`
+- `p-624b78c01a1364db6aa80839`
+- `p-280b542e81ab5f26fcfc79c5`
+- `p-dd1fe7aed4141ac03e98cc3b`
+- `p-3c7824a02e9ffea305e6b790`
+- `p-e8b814296844fb34ae2afa31`
+- `p-bf70c2766a181d1cca752fd0`
+- `p-435b0009936a31a0cfc40df6`
+- `p-70844f504179259591edfdd5`
+- `p-7120ed71c87143950988a6a3`
+- `p-496b6325311adb36538eb9cc`
+- `p-f3564ffcd2481d8b4d7c7bc3`
+- `p-ca742fc8dfef2370deeb38a1`
+- `p-b20c57c408d2a147dbf5748d`
 
-## rq-b57a03d0ad9718aba716879b5d681b83
+## rq-87a420d973d6da31358d064c62eede21
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
+- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
+- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 42
+- Passages: 20; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c12be7c6df30225ad66203a0`
-- `p-85177db561baa04e1858b5e6`
-- `p-d63b41ef1d9c9dbb31a1cc4c`
-- `p-14b82c705a9619f2b4d14511`
-- `p-24e83ade47b98628b706335a`
-- `p-a11c78fba16677e765ec1000`
-- `p-e252f4dd4786221fdb675de9`
-- `p-7142d40368205f7964594d2a`
-- `p-4abcfc5c187b8d9b9f262e31`
-- `p-4661684563d35abc0df9dfb4`
-- `p-00a77503e2ddd0399cc0eaf7`
-- `p-d39cc9d5e81be601ff9c9f6f`
-- `p-0228f5998925ef0cbc3c5197`
-- `p-081a4372b3bb2dd5305f326c`
-- `p-5ed3ac0901401908de8200c2`
-- `p-256d14015834de5090430f52`
-- `p-5c1b86978080b012ff456302`
+- `p-a0dcee726d2f07ff41c34d98`
+- `p-727eac5e6c5c762d77bbe40a`
+- `p-64c5407b2aabdff60285fdcf`
+- `p-3c4d513c1c541e58cdb88952`
+- `p-5e8e7b0f996e65b913e9e2f3`
+- `p-381b11d79e6ee58b43bee45e`
+- `p-6946a4f1843bac1c7eaddc8e`
+- `p-d8cea6a6e7f4e949ba6c6d18`
+- `p-ec1a309650e84533696b10ce`
+- `p-f513eaf10295f2d47c4ece8d`
+- `p-b3f44409fcd60c5c22de9b4b`
+- `p-3de0a47ef73cebf108451a26`
+- `p-8fbc11e6cb0cbe80a8334e01`
+- `p-f91d235f0d284b6b5aef27c8`
+- `p-1608adcdd26c5f351c572448`
+- `p-2a3c955f04382ae7822cf922`
+- `p-07ae4832073bd8f92859f27f`
+- `p-985ec5b43859a80159e33746`
+- `p-f3dc4c07e62f2809755b1e0c`
+- `p-7b9cfea06fbd532d31ef12a1`
 
-## rq-ddfab03b81820d25642ed7daf3892568
+## rq-89213361ec6854197cf4e1fb20537799
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
+- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Passages: 20; candidate signals: 133
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-67994812c5c48c6984ff090c`
-- `p-d9692e934ae15fe346ec6b00`
-- `p-da5c037c1e057ad7150adc1f`
-- `p-77d42c3f3d768c6e833ffea1`
-- `p-20757eaf1b9d606354a5a267`
-- `p-5d39362d68fe383115a8a129`
-- `p-32c373b1b5aea231bcfbb8d0`
-- `p-89c054642cc1bc14a0b2d108`
-- `p-b1d10ae4e3b49cea9b911900`
-- `p-847655f779c87730c7861314`
-- `p-cadeec39485c2f07369782d3`
-- `p-abb8301b5437a832a098ef9d`
-- `p-70a237a5acd989c24f2cee01`
-- `p-664744ec1c11f91521bc2a0a`
-- `p-d94ed1d5ea78c41aadd23eb5`
-- `p-182bdc13b87bd83ef6094813`
-- `p-a4c03f3837fd1b90ab14cf37`
-- `p-bbeacccb11c42975ae9cce78`
-- `p-6dc45bb096d181c35e1de345`
-- `p-4242a8c2d5d4cec59f642568`
+- `p-604e2af9137d0e1831fc15ac`
+- `p-adf6c4d0dc76675f8568646d`
+- `p-d703d7d7bc4bd30eb4c167c9`
+- `p-0e0c951391e3aad97e584aba`
+- `p-6641d317e98671600b3f9079`
+- `p-e5c09c072c820bfaf6b38df7`
+- `p-1b15d224baf25c3e6f07ca56`
+- `p-ff557734a8d82dc7ae19ed8b`
+- `p-b07158fba0d9f5ef840e0e82`
+- `p-7d8d94b8db659348fe40e5df`
+- `p-09f377fdc4b252bf4071ff07`
+- `p-8dee8f08799a47d526c4449d`
+- `p-8330d13e63e2bdfdfe258fd6`
+- `p-8144bf530074eaa54e421c01`
+- `p-772ec5992e92b130fca20741`
+- `p-dffc70a97ab7dc66d55aace4`
+- `p-e39ad761696952ab4ddb059e`
+- `p-803dfb2a2f295929bbfd8d3d`
+- `p-a771136fe85099b59a045c04`
+- `p-0cd5c14614ff2ef2fd99416f`
 
-## rq-b631e652dc261df03d209452b3efc450
+## rq-799524c86d050e2438880d76addf25ee
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
+- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Passages: 20; candidate signals: 140
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9df677ac4b36a45c5400c219`
-- `p-595263a71ea06e4acc24e76f`
-- `p-c79030a3efd5ef7b2c5f0528`
-- `p-35ec5da2883e79a09421bf9f`
-- `p-db5cf4b5446522b8c2a753ea`
-- `p-83bcf1eb7822b7397a3a175c`
-- `p-3d06c79be79807f86c59fd75`
-- `p-f5e7ff57c458e883654fbb6c`
-- `p-d8a61f30b85b4318fd1f9eaa`
-- `p-34cd885462c2fc8731a4cfd1`
-- `p-b93587f65eab4f581f427a5e`
-- `p-aaa302ab665752dcb325177b`
-- `p-171ec7d45a780ec78843109b`
-- `p-c66fadcdfc7b449dacfe25e6`
-- `p-0eedc1f6e733dc9d19c3b83a`
-- `p-c890a1ff82d66f2bf79cd9fd`
-- `p-95f0ac841f7e15c7d56b9695`
-- `p-4fd9330ee42c4b9800107995`
-- `p-4d1b8ac24eb5a1622228c81d`
-- `p-b6dc0c9603d72186a1e716ce`
+- `p-fa0460500a7e74793b3d1bc2`
+- `p-56ed7b18753c13a2cd55416d`
+- `p-ec32d0ce32598ef372d8b996`
+- `p-b4f5510d15e1118034f559d8`
+- `p-21645342f11d3cefadbd7735`
+- `p-b7b0eef72fa76f4382863944`
+- `p-51620739f4b0b3183f0d67fe`
+- `p-5b033eac354cec7b626d6a21`
+- `p-906fd5a59172b28b2a782fd4`
+- `p-821c6fb2c80d1fdd7f3532b7`
+- `p-923c4e81755a64c8427da7eb`
+- `p-80f74500f74f98f49d6f4305`
+- `p-07bf86a421b9eb612a505762`
+- `p-a1f3d0444b6f75fd1c305983`
+- `p-05d281fbc194d48ccfddd271`
+- `p-87145e4c1a74e41e5f443363`
+- `p-3e840f66fa76fecf1b6df10d`
+- `p-9ee7746a5e3abf8ef9d43f22`
+- `p-7004489048c50b853f2cf0da`
+- `p-380a11abb568b6c6b7ae910a`
 
-## rq-f0ebc61ed15aea71f26c8544b317284c
+## rq-8c1b74dcabc678798b09f4586565bb60
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
+- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Passages: 8; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b10473929e16f0f68bc51f02`
-- `p-f79abac3b14cfce4f67af5c5`
-- `p-218a84cdc85c7c9f395537eb`
-- `p-e8b145246e63f8040e6f53d6`
-- `p-c876ee56791f4c8c6812435c`
-- `p-21e176085a39a6d79203c1cb`
-- `p-95f6db54259141a6ed035c7c`
-- `p-8b498a8d1ea5481ff5eee9cb`
-- `p-a5e38b64f58c84fc23923c92`
-- `p-6c1bebb88eea92dffc4047aa`
-- `p-e10269d5cac45e96632024cf`
-- `p-8a2005f443887f23f99c9a6a`
-- `p-ae64abdc88dd8844422050b8`
-- `p-ea0e5a4df67008fab5cc6d85`
-- `p-a55ff9faeab3c097e72c7d56`
-- `p-5d5d63e0ce5ce6b4adf36487`
-- `p-9ccd52f909b49da5a4276fb6`
-- `p-62b376f37814e7829b829080`
-- `p-d8c24d549f8ba7c82b93594b`
-- `p-99de10cea09ed6ee92e90952`
+- `p-d16b97019c9a1eb3e9cf28d2`
+- `p-fd01a4d0641bccfca9e36ab6`
+- `p-b6d393631a5b2ba20d4a2541`
+- `p-1fec14ad2d6fef0c0f0d42ad`
+- `p-91241013fa4e9b905a154914`
+- `p-12233102f95734cff4c68739`
+- `p-e4adaf0267b74e1d776e5877`
+- `p-d34dfa1cd42ba2fcc7561d0c`
 
-## rq-3cf5a522b124823282dafe1f0cd6feec
+## rq-daf73a673ef548eac806f898b2387f04
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 33
+- Passages: 20; candidate signals: 116
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-45355f6422476b97fe8e91f2`
-- `p-fb19233ad793541bc96b5930`
-- `p-dd3771ec1d10e6837e62dac4`
-- `p-94c2020d38e3d64cf824cc2b`
-- `p-34bbd069ac2b62ee8e0252fe`
-- `p-37674b579f052b710dcc8c4f`
-- `p-bb10100ac0d8a8d87c9a80a2`
-- `p-53fda028337b8967f69cb78c`
-- `p-90e560156328101bb8fb7145`
-- `p-fc8faec5d03c8e59e22b9b61`
-- `p-08c2de9f8f0f1b6bdff0efed`
-- `p-5ced5f00f88dbf9b0a5bb723`
+- `p-6f2081cdf2e5ddbb9cf15f7e`
+- `p-93e1f944893d367cae889a6e`
+- `p-dc41432b698b71cc915bcf44`
+- `p-21abce199133c3a35eef4412`
+- `p-2ed9ca26324002820e39fbff`
+- `p-63f3009fddbc73d3d81c1b37`
+- `p-75748280eabcb4e3eda54b3e`
+- `p-3972b3298fbdd37a7f9a9578`
+- `p-ab1ce82580ea37f1e329c8c8`
+- `p-f8f067c3a46d31395ce78984`
+- `p-d88d021286a5b54d6932e241`
+- `p-cc8a5a275566441aed10937e`
+- `p-2d8f0208baccd91d518ac357`
+- `p-6a8919994711445abfa82ad2`
+- `p-be0d68fdaa0b9d93052fe342`
+- `p-4acfa30ee16b650d01238fd9`
+- `p-a34c1d3757b362750497f329`
+- `p-d3f317123e15783b193364e8`
+- `p-1816f8fc2e943a7cd09f740b`
+- `p-a3c1ad27dba4ef74531ec7b5`
 
-## rq-19c247afa707564800fa3d06d170cac8
+## rq-0929979661d68da8271c87493f8526f1
 
-- Source: [construction-works-act-1960](../generated/sources/construction-works-act-1960.md)
-- Archived SHA-256: `a2fb4343167ad3b74122f9e34bbc248e4fc626c6095a9f99a35766678b89e41b`
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 17
+- Passages: 20; candidate signals: 123
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-65c89598b89d2464a4f3e90a`
-- `p-4a521767c701965a47644925`
-- `p-0c102377645fc933f9e8f671`
-- `p-986609faabbe7913c762783c`
-- `p-fe1d1ca5e81626ec3fc990c0`
+- `p-7ae6296f6a59f8c8bfb1c9f2`
+- `p-9ccc5fb9046f7949f843a46e`
+- `p-daf61056acc4b57f791e9f57`
+- `p-e08577199dd30d387088a986`
+- `p-75b41f79afed6fb0347f1c77`
+- `p-19d5ec3f5da4c70bd5a1ef33`
+- `p-02ab0791bec7c64bbe5af3ff`
+- `p-33e4fc3783cc73bffd379716`
+- `p-d828b2d34a504c4b2ed5a447`
+- `p-d88824cf2170cbd3b80cff7d`
+- `p-b06994306b808fcc0229eff5`
+- `p-36e822d1d2ec0441e249a869`
+- `p-ea48dbf10b71e4cfb2ee7174`
+- `p-6ccaf7d49c986667ef4e434f`
+- `p-ea809648d9c1b49c0b0c589f`
+- `p-a762b02fe448a8aec9b90974`
+- `p-b158e8fb7463e41042c84300`
+- `p-c7bd38f441d73d5ca1e2c447`
+- `p-3aa07541e216b1707270d280`
+- `p-989fbe57e331eea2a39c540e`
 
-## rq-087de8588abbbcafc57e68d4e6f68d0e
+## rq-ee8be7deee8f02adeef7ff0bcf297c52
 
-- Source: [construction-works-royal-decree-1960-05-30](../generated/sources/construction-works-royal-decree-1960-05-30.md)
-- Archived SHA-256: `7108fd94784d4cd08839826327aea660304539cf1677856a06ecb64874281eb8`
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 20; candidate signals: 111
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a53ac31fc13dec29f4f3b1f5`
-- `p-786add300069e82447109033`
+- `p-45410650ee513072b49fd9a6`
+- `p-8287f85fc6d7893302236997`
+- `p-2233c2b24188362f845fad09`
+- `p-65aea2ba9ac62d461d423bdd`
+- `p-274d14607eefebba0130dbd7`
+- `p-7125a26b28c0ff6ddc83c2b5`
+- `p-a3722464f96dadd14e04053c`
+- `p-ee3d12ef728d5f74dd07773a`
+- `p-e9abcd22fc5d0bfd4073946e`
+- `p-94fedc8845b0b4ffbf8cc5b8`
+- `p-b67a13118f1b9fdad35be767`
+- `p-f7a7b214e14887627138f645`
+- `p-50d6dd0b627f0d9c81b2c078`
+- `p-39a4557b47a0eb497d6a3cd7`
+- `p-66df60f4796f82e494b5fe2b`
+- `p-8c65337f55e3e09f410fe906`
+- `p-e71c83dee15ed332be774a5f`
+- `p-1e90b112d89e78f450ebf412`
+- `p-2b9cdc842c16c8eee9f2de68`
+- `p-fd92ecc085d585d5e7f887f6`
 
-## rq-c0689c6e93604839af37c30af032075e
+## rq-60be6be118ce9d795391ae127e359de5
 
-- Source: [contractor-recognition-act-1991](../generated/sources/contractor-recognition-act-1991.md)
-- Archived SHA-256: `b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71`
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 57
+- Passages: 20; candidate signals: 120
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ff164d8074d62e4acf13a10a`
-- `p-f464f2ad8c2e51198b321e2a`
-- `p-8718c8b43b843c70c353a305`
-- `p-5ac96d144eae27292c05ad57`
-- `p-71c108be73c5e605cdbbd1e8`
-- `p-35eec8f38204b4f4c7daaa4b`
-- `p-e8b1d2bd779466d385ff8a88`
-- `p-ae957a06709db2e312281a4e`
-- `p-ec7aa5aadf9dd7bfc397dc7e`
+- `p-e2bad6f675c139df59307d7e`
+- `p-05ef94cff7628ce3e4929b6c`
+- `p-8eac3e0abf51e19952f2bf60`
+- `p-fdbf943c15acaf6f12a06d14`
+- `p-ff9db88ad678df660ad612b3`
+- `p-a9542aea2b824a463596603f`
+- `p-994372a295efdae450550457`
+- `p-e95c57060c35b226fbb43925`
+- `p-2dbed3b63636d84ae851231b`
+- `p-c3cbad3ae2444741303781a9`
+- `p-76c82afbb7845aff2a9507d1`
+- `p-83af246847663cbd56876e01`
+- `p-a87745043ee071a5a07da9ba`
+- `p-c96226db47a06e49498ca210`
+- `p-9d675b00d832a40e44486e1f`
+- `p-8adadc1ba7418624f4f82f9c`
+- `p-fd1f5a6b72f4590b68d437ff`
+- `p-3f60b810266faf9091f528a8`
+- `p-9dd1ead5ca6534f728ace31d`
+- `p-7840c620c88660215691bead`
 
-## rq-4e0a79ade067873d54f3e6279e84652e
+## rq-47e8f27c3c13ba72ef79fdbbdc8e895e
 
-- Source: [contractor-recognition-royal-decree-1991](../generated/sources/contractor-recognition-royal-decree-1991.md)
-- Archived SHA-256: `65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1`
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 33
+- Passages: 20; candidate signals: 110
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-00afadbcf2d9573eaca4c209`
-- `p-9e944906e54cb2543939638b`
-- `p-b0475991d20727321c4f6f28`
-- `p-991aabcc274b5d85206b8657`
-- `p-dcc9521eb663f0e4faabe453`
-- `p-2669377900c86bada6f13b69`
-- `p-a6dfdc9a07772c9b67eb1559`
+- `p-8f2b4230b7f2a9f80f2fe143`
+- `p-0817a73ee76fd11e98be7402`
+- `p-507e490d479bbb76b3e6e1e1`
+- `p-5803002e13013902ee16b407`
+- `p-cbcb81f1b2750dad09556b31`
+- `p-818c3fc088f8e70d0a15128c`
+- `p-0fa9a31ca1efe13ea85da3e2`
+- `p-73a1e0e7b232e755b24875d0`
+- `p-8303f911add96efc073c067f`
+- `p-cdba43e5deaad91ebf41e929`
+- `p-08509ebc17f6a3962fcafb4d`
+- `p-729207457381a024474007a8`
+- `p-d1da832af3c43bb8413fd599`
+- `p-3e88a4feb1a44e097473b9cc`
+- `p-974aa5fbdfce72832cd53845`
+- `p-becee0d5d31b7378f7afc5f0`
+- `p-82e0f0cc08f695459df758ba`
+- `p-128a44409d103e237723a482`
+- `p-75ae3a1b1ebdf9070bb19de9`
+- `p-5f41fa8422dc67eddeb7affe`

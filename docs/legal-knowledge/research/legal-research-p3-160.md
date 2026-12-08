@@ -2,279 +2,324 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-f28b9c217f69885c68743793`
+Batch identity: `rb-9042cc5fabe2e15d8cb968e2`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-5740e3398eafb6f9f8346c32cac19144
+## rq-555ab47434a47c2ec112140e821fea75
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-clp-regulation-1272-2008](../generated/sources/eu-clp-regulation-1272-2008.md)
+- Archived SHA-256: `7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
+- Passages: 15; candidate signals: 25
+
+Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9d746411420277ffe8e3f35f`
-- `p-315b7eb0c93e3512f8fb1fee`
-- `p-f7b6bba9b89aa0e5dd8b7d6c`
-- `p-20132a3bd4c1cbf4382f82cf`
-- `p-795200cc7c0c75e79eb12ef3`
-- `p-94617e217dd223bb09eafeee`
-- `p-1b06c9d209eaa3c25860e421`
-- `p-632018b6d47b188c1e3fd923`
-- `p-29971b36587cce78fe8aefb7`
-- `p-90ea7e1f1281ec2b8df22435`
-- `p-fcbaf93b2e4dcb6f92a3f008`
-- `p-3fb1837362b522d25dcf5d49`
-- `p-43d2a9e671d98e9fba2070df`
-- `p-4c7d6ca67c74de84cd675715`
-- `p-e45e1d18dd8ac7c9cc517e65`
-- `p-7ff1b7a40201eb85495a2d5f`
-- `p-31e0b7a9546ded17cca20370`
-- `p-76152773380dbfe3c3dd0955`
-- `p-3be39bfda85d1fcafbea5c68`
-- `p-4c0186326f4ee6dc8c21c7f1`
+- `p-5c33b4a6c70e0113f4c5c2e1`
+- `p-4aa47b291e5468f0418786d1`
+- `p-87e947bcef70c767a08d2b23`
+- `p-a15d17bdfc218ab0bb62b663`
+- `p-467cbe8548484ce17b1e3791`
+- `p-5980326c8dc01ab368e96161`
+- `p-6338c26e0a93396385dff55d`
+- `p-60704d39b28d66604878d010`
+- `p-629d11ce944792f727979186`
+- `p-f6a7cada3320226532858cb3`
+- `p-84cb9aff4dccf35bf40ed49b`
+- `p-2f335a6fe22d0acd6b56ecd2`
+- `p-09ecdca4e50110c21970af8b`
+- `p-d8b472b8b264f6a18d27c7a8`
+- `p-8f547678badd7ce05d5b20e1`
 
-## rq-5c9adc2bf62564b842f638696b0314b1
+## rq-796a8b0e063f93adf27d496a1280ed27
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 67
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9fd31796a70f569f760d8fbb`
-- `p-e842841fc8af9c316d0d71f8`
-- `p-7555c5f2b215caa7d72adb00`
-- `p-9eab5b4ed503e329b5e5ec99`
-- `p-c8f2cdada6b98deabbbb28f9`
-- `p-5d19d20b76867315abaa8a31`
-- `p-9155b3a83e68b951c4c7275b`
-- `p-362d330e3c16e899307ce26e`
-- `p-aaa9bf159a883c5859c036b9`
-- `p-a7a17d52f630d39169fc7034`
-- `p-ca9a9874d7f345aa20eb12a9`
-- `p-19bd6c3e7afb58068eff5e53`
-- `p-a4bc18ac2e41d3a32b033995`
-- `p-8a0361088cbdabf6f0b2bef6`
-- `p-34bbbbd78f50d0bca88ca078`
-- `p-a26e70c6752d83f11d384df8`
-- `p-aaa28f1729ce595d915e8f1b`
-- `p-200b3303fbf4bc0571a988f5`
-- `p-99739ece0e8e1ef8e0e3ac2e`
-- `p-8f15026f01f4e95155af887a`
+- `p-bc441e80c5dbf376a7740c0f`
+- `p-42bb2c37ff3058672813cd75`
+- `p-6c6e992fbe69df93d9286223`
+- `p-040198ac32462e24fce4bb1a`
+- `p-9e020d608720c08c66aa47db`
+- `p-68917095a03f269d5fddb656`
+- `p-84e8025ecc55928f351bd65f`
+- `p-69d038df45ae24e2e17f6d23`
+- `p-a8ffc179d337468bf7e7e557`
+- `p-95fbf393b2ba41d0552d96a8`
+- `p-473e6802876bd2bc83f6a2d1`
+- `p-06b0e81a3f5c756883303ca1`
+- `p-218c780402d675e28306fef8`
+- `p-2bbadfcf835818d2d10f8eb1`
+- `p-5067b230d2c4acb54322596e`
+- `p-605ace412d54f9157b190f01`
+- `p-7a3354b6acd775a90c590c84`
+- `p-83b8c5dd4bfa25640bccb3a8`
+- `p-c41cb737e042debe23897285`
+- `p-5afb8d1f2ddd39c471dbe48f`
 
-## rq-33eda62c8c3dcf1f2b7251bf23d7f667
+## rq-1d2fa81370231144d7c4507218e2dac9
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 63
+- Passages: 20; candidate signals: 67
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-60ca88885293abf03ecfbb2e`
-- `p-d14f6e041a05c3ea8ab0d320`
-- `p-09c27594154fba27a423b807`
-- `p-69ec7454ee245965639ba305`
-- `p-37f9c9b6a1f8a66d6ac1d680`
-- `p-3b419dcc8ce044d765f9ed17`
-- `p-a96311a57d397b1b68c97702`
-- `p-4abc33fae2464f5c58c599da`
-- `p-e398d9788eb028c42bdc2eee`
-- `p-a1399375d9562f9e7df94964`
-- `p-35f935ad727554fc20835f65`
-- `p-919e979ca943f3fceafa5fd4`
-- `p-dae1c581dcfc409ff74a8001`
-- `p-4199a7cbd076b6dfea4c186b`
-- `p-68ab3e8b037bd148053639a1`
-- `p-f0dfcf502e6c84e6ebdca394`
-- `p-b57f963e3394c18a927f84d3`
-- `p-80e34f0fc3017ec909f5416b`
-- `p-7dfdb5380cb4841b9c751ce5`
-- `p-a84383a890800f91b3bf4221`
+- `p-872114254dfcfc4bfda1cec6`
+- `p-9456f76bc505830a91f668b2`
+- `p-ed9b0c42d5afa658d4fe387d`
+- `p-a5182ed3f883f085b3de1ec0`
+- `p-dc2bcc035e3649de27cfdbbe`
+- `p-3dc8a8b8e264d56c461bc141`
+- `p-b33027f181c289cc52dfb216`
+- `p-5e056fb39e98ca3829d79a62`
+- `p-076969ec9b3c35fdda0bfead`
+- `p-56f8f605c45765dac31c7210`
+- `p-6a369f85cc0b6eb36b546036`
+- `p-236df72496ba65a98d0780b3`
+- `p-579904207f9e31f707ae9944`
+- `p-990c75c5caaddb0227c6ac86`
+- `p-437ef7801a584915398cb9eb`
+- `p-692c8a9e548938d08eb6486f`
+- `p-4676111a529899e1412e58ea`
+- `p-761befac01f46e52e49c70d0`
+- `p-4bb58ce0888079b5b737c8d2`
+- `p-59573bd5aebcb460e2d2de49`
 
-## rq-4483809dd49c8775bb94fe47405f5fd7
+## rq-ea8f5fe91ed088eded4ff8ae99f2f050
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 74
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f3c9ff5dea1a43d0b3316d54`
-- `p-167d10a32ba6198f7d045e6b`
-- `p-663ee09efad32226ba9f35db`
-- `p-0398e38b26275bfcc9116f63`
-- `p-05845504e195d4b2fec6ec3f`
-- `p-49330fecd4d203e60aab1c1b`
-- `p-12de1811584ad63fcdc284cf`
-- `p-3fa6549ebc06aae776b67e1e`
-- `p-7f23bc534c5650157541903a`
-- `p-1ae62add09cd32b7fde475fa`
-- `p-319611e8f630e4924ec12ca8`
-- `p-1562b159782c43c33b5ec34a`
-- `p-1dcce0f6b137880341eb1ecb`
-- `p-958ed1e1f98aeb8b04e84683`
-- `p-d7184c0afd4cd7382ef30ed2`
-- `p-236bb7fb637604a34d0bf769`
-- `p-921ce451f50633a0274a9f11`
-- `p-34cb8c576b41b2f1c07b97a8`
-- `p-37ba7ad36ff63e16cbb2f9bc`
-- `p-a6348978b485e2354867a718`
+- `p-0459cc69c0b242e80f0783ef`
+- `p-5e7376bddec9dd4504b4381a`
+- `p-02e6e2f2b8bd4b1982b9e0ae`
+- `p-31a0e262fe9560541e725f8c`
+- `p-162dbb1e3f90e1631d43bc9f`
+- `p-1ba810aa44a3b8f4ad17a526`
+- `p-a45c6a694aaa9c18704fec33`
+- `p-9f2e520caaf4f4752866a3d3`
+- `p-bdda08d5f4ea468f5408a29f`
+- `p-05f3ee3865f2d1a4a0361aba`
+- `p-89cc87e07fdc653e7bb0f43e`
+- `p-bd4cefa6b53c654b8ba8282e`
+- `p-90c05795edde4d1b9e2b0a17`
+- `p-2e369488b6cd69e9a8ecdfb8`
+- `p-96d793d08b8353273df8b48b`
+- `p-2f52af77e53fa61cfd3e430d`
+- `p-041fd1d1da491d4bfe3b55a1`
+- `p-b51110300108b88e191cda95`
+- `p-9e93fdff5ab50b23d24ec7d7`
+- `p-6690daedfd4b9a3f8486d390`
 
-## rq-76439faf079b4c998ef53a4e48da425a
+## rq-1f0d2e6354a1c5de583b5e84667fd960
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 4
+- Passages: 20; candidate signals: 21
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3330ddafb8b68bfcf606fd33`
-- `p-620eb1653b5ee256e5603945`
-- `p-e3c1fb2a93af2831e22b146d`
+- `p-df925a9e369676fd229f0259`
+- `p-3299881d53ceabeb89227516`
+- `p-f430434e6519c702f0db6afe`
+- `p-7b6e4b82aea03246ded46465`
+- `p-971d046cf1d460c27954ebc0`
+- `p-2f6e5034f6dc523227ff3e47`
+- `p-eca144bdee90a29b66c784f6`
+- `p-4d53c92813edd746e4e1f587`
+- `p-91683b0cdadf5a3ea936b292`
+- `p-2051c50854770c938955ead6`
+- `p-ebd870999876d73df8124f0a`
+- `p-381fa149100f26f0f7aae0fc`
+- `p-488efb870140abb811be7869`
+- `p-59749218dca689b2d6cdb03c`
+- `p-bfc6f35a9f835418134128e4`
+- `p-252f3ba2250f8c923ff4cb94`
+- `p-e587c5277d53af0d28ed1bff`
+- `p-cb37529da8c37fb259e83cb6`
+- `p-e1aa54dafcde93a80d40615d`
+- `p-2e761b546b168013cc89f79a`
 
-## rq-a3bcfc3b9e8f7c3ae71a76c84ae829d1
+## rq-9246a5b4a033aa9b52b51b9882662877
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-33631f7fc3dccb9c7ea427e7`
-- `p-e0ed026cba5d38af25c1e5ea`
-- `p-65e8c8e32a8d0417befb6392`
-- `p-a839da2a180658619fdfa6da`
-- `p-58dd9e1344d62738a6c4243c`
-- `p-621aae4aed8ac29b13c2d684`
-- `p-d16a0953dc4793a718761218`
-- `p-5e739e7660e9b8dff0d06644`
-- `p-4bf0ca1c472d13ad1c40a44e`
-- `p-7b97ddbf133fe58a79d91b3b`
-- `p-624af084bf86efc6b16eaf0c`
-- `p-227dc2dc9fbf614e3168c658`
-- `p-665a93c2152a0891148dc572`
-- `p-51512d3e5f2fdc89f05e4ed8`
-- `p-42ea46b842a1561dc546888a`
-- `p-6e35ff896e3b7ec02a714a4a`
-- `p-399d2cd8881ff0470592a997`
-- `p-f683319adc19da707d326fcf`
-- `p-1413f29b93477386a502175b`
-- `p-6740a2b6b75e2189d997007f`
-
-## rq-e74521cbd3c21bb2b01b600cd9b93396
-
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-730ff0743a6fdfbd7bc4e2e3`
-- `p-49aafa165e0ec8a69ad7b7f1`
-- `p-ace766d70301650d970da07f`
-- `p-7d0847f9e86ffee4b19bdce6`
-- `p-b847f4024544aaa445d96d7c`
-- `p-eb633a15f8bce151ff99485f`
-- `p-dadf398ca404b440ad5af393`
-- `p-4a15b348db84a9f210e85825`
-- `p-150cc4d48f74b122387200e6`
-- `p-e0b5968f95c81c8ecd710a0e`
-- `p-a831b60e9ec183c202b1a6e0`
-- `p-8dd8e2dd85b2738ea11d203f`
-- `p-a9be7115bba48353f4c6c4db`
-- `p-80c9515af8b289097c98d157`
-- `p-a7749fd34526472e7b79adcb`
-- `p-9cd4c442ab6693cba8180bd8`
-- `p-b5cb979c215f5cc31a575438`
-- `p-6a7950a493e38a147108163a`
-- `p-0f9ea087222c79e49b74c26e`
-- `p-7050cfa93b2d3269ec76e517`
+- `p-69aa785c1fce267fa08d6f86`
+- `p-7ca58068c0b4de62a4ed6922`
+- `p-0b8f13a77975dbc40e50a602`
+- `p-122c4f051aff7deb1fa17d72`
+- `p-10329829e40b08ef82081290`
+- `p-4769d539ada153e85ce378d2`
+- `p-e16bd643586c9b65f6f3c80d`
+- `p-2877f42dde8b8d6fb2d60407`
+- `p-0c8b6c7ff3cee422801052f0`
+- `p-ec9f37513d4e83169e8da2da`
+- `p-f0ba2938ff4d896ab219c457`
+- `p-d43b86eafaaa940efd5c535a`
+- `p-f19116c346f579bc283cf3d7`
+- `p-5e312edaf53708d83d02a8b3`
+- `p-b4003261c5d64f120168a4dc`
+- `p-b29dd72919c6a29006a2f8e4`
+- `p-53c0403ef648272ff8c098ef`
+- `p-f5049218a63cca2db1f0e65f`
+- `p-12f925dd2019ef328e784973`
+- `p-479242dadce1892ab7485dc0`
 
-## rq-b5dec916d0743bf43bc5a9ccdab98ea9
+## rq-348d9cdaf0d5b1293904eaa8999ae173
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fcb562ef75969b8cd53b5ced`
-- `p-5b836a0349946368e3e4edf6`
-- `p-2ff3b7c7e1efb045db7b1638`
-- `p-736291e0ace8554462cfccdf`
-- `p-56b8fb716d110f804377e155`
-- `p-d026d71005193326735e242d`
-- `p-f6f3cb47fb95c4850baf0ff3`
-- `p-727e576ff0dd8a504f559e76`
-- `p-5b94bf4e632a26f97d805e3e`
-- `p-f770d9ad156f3b4409033270`
-- `p-9f0564062b04625a8c7e15c3`
-- `p-625ec103339f71348ea040f8`
-- `p-cdf5e94ebe8daf41bb19b103`
-- `p-d53d5699178bf2a77fe10029`
-- `p-0dde87203a273db069d3263f`
-- `p-2fd7af54f266e265b9ace7f3`
-- `p-fc3b42fbad7322320da1c863`
-- `p-550eb15a38239f86431e3e8d`
-- `p-af6ce3c4393e6c9fa9ab3f11`
-- `p-e9b94ad34ddb4c3a52767d5e`
+- `p-23ffa46bebf88524513f048f`
+- `p-cb7eaee2cfb16fe8cf1dfb5f`
+- `p-66b10d9bb188708adda58cd1`
+- `p-65418600c575634bde661a5d`
+- `p-926c9e7ba7c099345b21d5e1`
+- `p-f32d4124c1618d8f5896a288`
+- `p-4c4d1d258c2ec0127f7f76ea`
+- `p-94cb0c0713644f8904dc1084`
+- `p-0fc39574f42fcd272bd0d0eb`
+- `p-94e188f2b9d483f6fedc9657`
+- `p-6f1dc4e0c16bef22d0e656d8`
+- `p-f1c877e35360ffb5970df4b6`
+- `p-6bd7f93cb7cc0a1d4dd0e243`
+- `p-9ab34c7ac3086754e7157a13`
+- `p-7acf6bd17b183d6e36cc7613`
+- `p-79315f81bcfbdb9a8faf45c7`
+- `p-831258f9112b6f3e11b29eb5`
+- `p-7643861d4450245d3d272a2a`
+- `p-8510b68ff366295276e7b4bf`
+- `p-a6736823444319f98a18e9b8`
 
-## rq-7abf7427b86d0e8d6bc95811e5477bc3
+## rq-6162386585118a29e4629bee2d5c0c94
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2cb2801a44ab8afd1a4b68f3`
-- `p-022497280784214a7ce887e2`
-- `p-99009c30182b2f351087203d`
-- `p-fb559d5a094a2c6e4a2ae9eb`
-- `p-dd0a394e64a459594b089656`
-- `p-2d2aaa146b0c22f2df1f1dee`
-- `p-6af9f5a9dffd4aa7776b7b3f`
+- `p-c7c46641f5d5e7b8dea53e9a`
+- `p-8b430cc786bf505ab3b885a9`
+- `p-4e0d8fcc933daa98c24a57b8`
+- `p-4806a451fa98c172d01755c4`
+- `p-695fbada5aa5c38a23aacbac`
+- `p-fed8ab23caffc72926f7a591`
+- `p-086195ff8d5f98386614d0de`
+- `p-250efa23a0fd4063773fb3cb`
+- `p-532430546d3a893c8a73ffb5`
+- `p-c8f536d3731b41d8d8b9f137`
+- `p-b7a84466289aa7f81c3f07f2`
+- `p-afdf0d2aa978c4641fb3465a`
+- `p-c7f59c97e71f7be54de33704`
+- `p-3a6513d8411c63d93fd8b97f`
+- `p-f4ba161a37c4c655030bc4d6`
+- `p-af08c22ae06da40dba264503`
+- `p-e3c5c5955387439460bf6079`
+- `p-c14d7708032a75f8badbb937`
+- `p-49f6278570fd8b59e79cb828`
+- `p-e754fe87f668acaec9cf54d2`
 
-## rq-224fa6f8a0dcf24325387c6ab56e907a
+## rq-992c17065cd65020dacf1e098aef16d1
 
-- Source: [arei-amendment-royal-decree-2026-07-20](../generated/sources/arei-amendment-royal-decree-2026-07-20.md)
-- Archived SHA-256: `0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 23
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5e569cb1da443cea1a29e73f`
-- `p-46b69ed35f3fd23eb415bbcd`
-- `p-8e019539eb8b91450c2e7f71`
-- `p-0d5d5786b08e3c2e47d537b9`
-- `p-c6150b9715ee7f61d4ea7bac`
-- `p-5cca744d5272151192c9abab`
-- `p-5cfe9a0ecc7596d79f15260d`
-- `p-2524cd2f109f4b3b3c2a05a5`
-- `p-7da455f2ad6172d83b58a7a5`
-- `p-1b75dea6843a644dbac40e5e`
-- `p-5d5a9507b887b34ce6283d01`
-- `p-db6a8cf1a880c11d34bc090f`
-- `p-ab2946efc3e1d9c2c78af1fc`
-- `p-109b2c6f7779d096a484fe05`
-- `p-3bcf1609e0e3e078d498675c`
-- `p-22a5f98a03a3ce1da345486c`
-- `p-41f5adf44e85955ebb5413f0`
-- `p-f1bb159e89914a4f9d868ae1`
+- `p-7bcf725152fe61ae9929913a`
+- `p-3605d863f1c9d8222a00e6bd`
+- `p-d106214eee78c21843c33c62`
+- `p-8a097c1f5b98aac065a4b7b1`
+- `p-d5f3410c2eff0d2d2dc779a3`
+- `p-4e4c00988cf4af068f8f855f`
+- `p-f6960e393d7e617c366b4916`
+- `p-f4daba8a66431323439d1bab`
+- `p-eb24444feea1ee2c9365aa08`
+- `p-c3873fd87b4c4f2cda35788f`
+- `p-7682d06814bf4c951b355a03`
+- `p-102fff959060d725659483e2`
+- `p-897f6d4c2990be3baabbe27c`
+- `p-9c385332cd1a281456c8b307`
+- `p-78faec4458572fdec2e8a65b`
+- `p-65dae7ea189eb5eb3703a5ea`
+- `p-cbe5cec27fea98ccfd0cc929`
+- `p-c5a7ad443f3c4bcb4ec93c24`
+- `p-636090ae15aed81cf293f2dd`
+- `p-5160d9b2b1e4f0509edc7dea`
+
+## rq-b018908be15e68fbc7554e3791c23ac7
+
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a6e99c5844a020cdf4ef92e5`
+- `p-be461dfdc9c5fc9d66942f98`
+- `p-ef1b2ef7aad6f12253cb4331`
+- `p-10d86974def58c79b1a2abff`
+- `p-cc764de4973de215f1fa4810`
+- `p-e0db90c6a225b0b5c6a950cf`
+- `p-f8fdf093dbe667053fdedcbf`
+- `p-acb0f58f274af5cf11cd6682`
+- `p-be8c662c67344bc117cf17dc`
+- `p-186d4eef7bd22df9c14c6ad0`
+- `p-88050ebbb8c2481bcadaef4b`
+- `p-0e4090ccfe203728ed91adc6`
+- `p-2c4ed5c638cbce6d7cb647ad`
+- `p-1ba249cfb570380ded223b7c`
+- `p-e77bb93e622f7ade903a12f6`
+- `p-9d45b12688328cc6b153b0e6`
+- `p-129c19864bb315ed86e23a79`
+- `p-f340006db5d5c6c178b531bd`
+- `p-019e97e883f5111d0fd76037`
+- `p-12ab10f4b75108097dbd8617`

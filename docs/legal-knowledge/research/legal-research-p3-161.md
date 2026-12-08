@@ -2,300 +2,322 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-dea3de18e8b1d5a340596632`
+Batch identity: `rb-e9f5239fdd91d33e3d560306`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-a3bf4553156c947e56b36aef91afc08d
+## rq-e923418d43f5bb41718f6db6c4b6cf9b
 
-- Source: [arei-amendment-royal-decree-2026-08-13](../generated/sources/arei-amendment-royal-decree-2026-08-13.md)
-- Archived SHA-256: `448afc5abdd6b524c0132ce0c241adb1961776913db8570d1bff32bfeda9c2af`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 13
-
-Topic hints: REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a525f9414b0964f5a2d26321`
-- `p-d2b30ff0e4fbbcd29a229386`
-- `p-3501155fd83e314914ec267d`
-- `p-956619f0d723404d1dfd1ed6`
-- `p-8dee6a3e4ce57861467d5333`
-- `p-c49fcad3a97b0a874d6ae8d0`
-- `p-28bab5adf41643ae1f7f5ab2`
-
-## rq-04ebe31dce75c5c7f9504b43e766c777
-
-- Source: [dangerous-goods-royal-decree-2009](../generated/sources/dangerous-goods-royal-decree-2009.md)
-- Archived SHA-256: `5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-dc47db23-f224-4393-98da-28d731891051.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-99a4328213109d12de869b2d`
-- `p-ba64fe9320405084562db11a`
-- `p-a2f517bbb4634ec90bcec6a8`
-- `p-40e33b6a5e2dd6883661ae64`
-- `p-c10d655d61858293d2f929ff`
-- `p-980dade9e886f72b875b5557`
-- `p-8defbbdcb39b61157ab12d0f`
-- `p-d3451f58943d4f9219953866`
-- `p-fa1b3131d3ab820a77dafddc`
-- `p-02200d6a9f1a247f7ddf32ac`
-- `p-11dff8ceb5d01630edf6eb3f`
-- `p-916b2d9ba8a61ca6135709fa`
-- `p-feff421ddafb5b79ed97d76c`
-- `p-97ca1430e210700a6c5f87ce`
-- `p-16ff94dffd3cfb48fe94a3e6`
-- `p-0eba12a9dc42cc633bb5a077`
-- `p-e006e12ba46b4cd16de8ef0f`
-- `p-e25143bfc7e35f1c7096e697`
-- `p-42737eb9a63ea0078e69ae3e`
-- `p-c5d441cd529e778655a7795b`
+- `p-ece37123aa010381f8d330bd`
+- `p-cd330200dfefb49e6834bf80`
+- `p-e0a9457b6d58d5c270de84f2`
+- `p-d24323660d05dd2fb2fa797e`
+- `p-333e05377639cbc0bca6a115`
+- `p-cdd6ff12153ac07f68e61b68`
+- `p-f367cf55aa9481b9efced06b`
+- `p-cc58f34f32dbd47e175b7986`
+- `p-06fb792e8ad6d27ba382cd4b`
+- `p-caf45e82d93c48bc7c81d7a6`
+- `p-c91ca320f3cfd95e6e8c4029`
+- `p-932ac9ff7ac5730f681e5300`
+- `p-ec463a590297b5971bb83c57`
+- `p-f6f24c60973dcfe0a00ef3ed`
+- `p-b6ad8f17cb65cc48a1c3b85e`
+- `p-71e8ed299ef54ebb067d0a1a`
+- `p-28cc9314627753dba4466c9a`
+- `p-bd1eae8b110166c93072d14f`
+- `p-5f782acf5bfdceba060d4911`
+- `p-ead966b11312b68edb3360ce`
 
-## rq-cbe4fe99cfa08f901d65d9dbb956f3f0
+## rq-f27914bc663789ae9226b7cded3d73b8
 
-- Source: [dangerous-goods-royal-decree-2009](../generated/sources/dangerous-goods-royal-decree-2009.md)
-- Archived SHA-256: `5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-dc47db23-f224-4393-98da-28d731891051.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-03e5f70a2474e31f3ec7724e`
-- `p-c6575db57e850ae0fc28dcbc`
-- `p-04587b624ab8d665f644a17c`
-- `p-5b35badab25f0086ee49b8dd`
-- `p-c4723d11d74cc19d13273285`
-- `p-6a225731d790389e29bee148`
-- `p-5be5def5fb88a1cf389d6dc0`
-- `p-24dd2575f55b63924bdb8919`
-- `p-5835aa81e978fcbc25cd36d1`
-- `p-4822b7497b157e962952905b`
-- `p-ea3e9806cdb7d83b163b4d42`
-- `p-812df06128de7b6df9f62b7d`
-- `p-a1dbf4944843b308df60975e`
-- `p-8cb819e0ac95dc04f85b4f63`
-- `p-e37e37f0edf08b118886a021`
-- `p-242ea69072454a2059434695`
-- `p-cd495d83b96873a3d4f9e427`
-- `p-2b18f60543d1034a7d6e9ee2`
-- `p-aa7aa9fcd7e0706ae4dfb2ab`
-- `p-902c55377a3abdd389c36d8b`
+- `p-674eb65be4e478de9e1c7cb2`
+- `p-f5bd5647c71fd7115593fdc9`
+- `p-f07ac61a7aab43d8d85b8275`
+- `p-11e90a634ae06688f90901ac`
+- `p-142e383931c6fb261909391d`
+- `p-5b22f08f766dce5a2744451d`
+- `p-eab1a057e20f43c24d7ddfe8`
+- `p-aca656feb49522b35352d495`
+- `p-e161cb9f8696d75c94916a10`
+- `p-a0bd95f47c718277ec1e6b7c`
+- `p-80caeff12d917686ff3a7cee`
+- `p-0f0c7ad0ee8effd57b8b182d`
+- `p-974b49201601da8c6c37fefc`
+- `p-0578eca210da103a71a53dc6`
+- `p-ee0fa2b4f699ecc14eff6491`
+- `p-26314903f003585daaa68f94`
+- `p-a6a66d069e091742acbbfcb0`
+- `p-eaf881330d435c2ef617c83f`
+- `p-cc54d0e367d32f00a344e055`
+- `p-1f9dbd1a4bb87708c56240f6`
 
-## rq-8377235554f7c83ac5ffd2b8d2d571cb
+## rq-61b6e17b8393e90cb068f15155edd85f
 
-- Source: [dangerous-goods-royal-decree-2009](../generated/sources/dangerous-goods-royal-decree-2009.md)
-- Archived SHA-256: `5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 28
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-dc47db23-f224-4393-98da-28d731891051.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-901b7b3a0766f08a91da8e36`
-- `p-d631ed0d495f6858076b7ea0`
-- `p-a9e9eaae81fc00e2aa9bbbac`
-- `p-75e05d737d70d68987109b6c`
-- `p-fe0a396468009bb39de215ff`
-- `p-f65fd828eae2cd35fc62f10a`
-- `p-b55fbb5200b3a7616a6252d7`
-- `p-5985daa2b25c00b477b54afe`
+- `p-ac1c5ab951182c3476408f1e`
+- `p-f87d79b54674f2ba9f7081dc`
+- `p-5bcfee7f2254169fab79b42b`
+- `p-0872dea8e144a968851f87af`
+- `p-e01c79ad9764e672067edbb1`
+- `p-c86d9e54910fd245eb207123`
+- `p-a7d4c0cc38fc1b2d5109c0e4`
+- `p-c2840f66920eb5dd125daa0a`
+- `p-94bdd38e6a1f128023a75c34`
+- `p-525ffe3575154aa86caa517f`
+- `p-7e97fb67ce327fddab3f3849`
+- `p-4a4f225316cbe625897a1435`
+- `p-edce622b76b36f6ccc89c22f`
+- `p-30ca0b8eb5b6f06bed7cb867`
+- `p-06851657866f0fc83f244603`
+- `p-f063f43c257234a3874d33c1`
+- `p-25167380eb3cbc592a0ca637`
+- `p-6e456853f0bfd8414f57fb9d`
+- `p-42f6d2ece01acf2c14851a44`
+- `p-23a770655221a9a47aee1177`
 
-## rq-2d6b476e28a838ab42a9451f347cfeec
+## rq-2e35775b772197eb65de55f81666b863
 
-- Source: [eu-ai-act-regulation-2024-1689](../generated/sources/eu-ai-act-regulation-2024-1689.md)
-- Archived SHA-256: `f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 63
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-e969177c-6815-4727-8dd5-6e1d6b6f2274.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4dfc268e9e2f8f40b78f07aa`
-- `p-c974e5fde47e9bc3520e1887`
-- `p-83059fe26d5bf1956c357bfb`
-- `p-7119ee159d6899108fd36773`
-- `p-b7b97e893121fd2b1f539379`
-- `p-7aca8284f01699e612a0c91d`
-- `p-20153e11ac2ce5ce0a22e222`
-- `p-3584ce917fd06725bb032aae`
-- `p-1c95c6f70291caf1e55973c9`
-- `p-6c983c5fcebdc0481d942c94`
-- `p-eb2bbbc00ded8eca79a25f1b`
-- `p-3bc4777ca9ec8fd289f150cf`
-- `p-82ba88da3531e9da3a7030a8`
-- `p-9c31354c79407ae58bee5cbb`
-- `p-1aaf89203c2be396e0ded12f`
-- `p-e1d4c65904881baeaa2683e4`
-- `p-ea07c7ee4295aafeca91bfb8`
-- `p-cc501da4aea02ba107f02ec7`
-- `p-aca594778cd87be0d5f90e17`
-- `p-6bccb0ed4233d15f2fdd3781`
+- `p-5b5da7a0053b1ffce3448b08`
+- `p-4de2fe6c852ee5eafda24f32`
+- `p-f13d4cd25682858386671f4b`
+- `p-5373b6e2f9589204a8a3acfd`
+- `p-8387461679b80f33994e6f11`
+- `p-150f21d8427056981dc6dc27`
+- `p-9bd8b9387ce141562646afca`
+- `p-ffc1c86905fc5a76ab698e47`
+- `p-3a14f23dcabdbfd44ccfabef`
+- `p-8dc8de4f81007c8016dcb7fc`
+- `p-d1dbd7364d097e2086aba58c`
+- `p-226969e242b5fbbb4fef0815`
+- `p-534c63e39341f9dac8fb7447`
+- `p-456cff1f99234f28219c2ee5`
+- `p-e66d5fdd39370e8b5400c5a3`
+- `p-77fa81720bc793349f2c1138`
+- `p-c95cfdc201df0b84a0ad3202`
+- `p-63f803d435c22eed2c88ece1`
+- `p-743b6d1d8f9dd6b8b7ccc313`
+- `p-dabcdd85816663ae16744a62`
 
-## rq-6d7556bc6f4485810d3bf656c7da447c
+## rq-32e01a3e2a1b52f6cad898ba5018e931
 
-- Source: [eu-ai-act-regulation-2024-1689](../generated/sources/eu-ai-act-regulation-2024-1689.md)
-- Archived SHA-256: `f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Passages: 20; candidate signals: 20
 
-Topic hints: REG-e969177c-6815-4727-8dd5-6e1d6b6f2274.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-30000e57c194c33b3b7ca068`
-- `p-b900341a13885d6cf72fabab`
-- `p-ae321e69025d5cc91ee3d826`
-- `p-5583c5e0a84c55492ea9e8b0`
-- `p-6b7990eebeafd5c4131e1348`
-- `p-9d9d51697615d4b3e575ec94`
-- `p-980b73852b5028c3cc8d1eab`
-- `p-d7dbf2e7a732c1667fcc3544`
-- `p-c08751e93183af6f9a6ffa13`
-- `p-f94cf7eeff0294485631d0a3`
-- `p-07313550e030a766dcf15d21`
-- `p-645dc9b9f9147859b5d851ce`
-- `p-2e7ec8f1ec44edcda85acc97`
-- `p-bd7c3ff4ff669ef829aa4e84`
-- `p-3dbb9c1288c544b4464b1a25`
-- `p-0a77063f84ab0239ca16e520`
-- `p-056d269f64de871a7b6592fd`
-- `p-7a4221d1523b449dd173904c`
-- `p-512d89eb20244e97cf8fc887`
-- `p-decc986fef4f340f40c96db8`
+- `p-b425214cb4d4353d78bbeb48`
+- `p-9914f3c59baf97ad27351f95`
+- `p-466835a9f2cefd268004236c`
+- `p-14be78443be0cb85b2ae327a`
+- `p-424a0e8498fc2f10ac1e7676`
+- `p-2c7d2433fe241061473c0493`
+- `p-0c96301ba8713b6c8829d4eb`
+- `p-078ee98a1d6c7bfe86d7406a`
+- `p-bcf8135508b473e3057e54d5`
+- `p-9e89324ae32aec3d6b273da6`
+- `p-622b84b6fd1702573f4b6670`
+- `p-27d11fbd3b6e750e22ded080`
+- `p-2df0bbc64b285562c63ed44e`
+- `p-e3293eb8516bf0ad1721db31`
+- `p-0674e781993923b8d86a9d17`
+- `p-9d4c04fd8e1ea45cdfd300b6`
+- `p-518807cef809e69c0ad6f778`
+- `p-1beb01fcf962b7e5674139ae`
+- `p-e11959269c3ea7578f1dfe94`
+- `p-bd45fc0bb26dc965f4830989`
 
-## rq-3ea361129ab61ac1b1ac9a3e831c8ede
+## rq-0091c73cef6b8b1aa55dbfe3e2cc5471
 
-- Source: [eu-ai-act-regulation-2024-1689](../generated/sources/eu-ai-act-regulation-2024-1689.md)
-- Archived SHA-256: `f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-38ccdcd087caa3237f9f14b8`
+- `p-da2841a9c9769dac012a2d77`
+- `p-70609841fe01f73316dadeec`
+- `p-732ddcf7145efee0023acfc2`
+- `p-7ba8ceaf4c922442c37ab25e`
+- `p-e0fb71b7c770c028612a1c29`
+- `p-6c5806408c8edb12503e0a3d`
+- `p-0a3e31f211f842190733ecc0`
+- `p-1def7dd28e68e3b77f31f888`
+- `p-4d5dc9ef76768e31ed4c3344`
+- `p-c64be7014260a34a324a7212`
+- `p-737524986417f9b93877a66e`
+- `p-65ca96afbf6ffe7ee23492e6`
+- `p-a9276b1d349277f14bdff1d2`
+- `p-14a66ff060a02d9cb919c6d9`
+- `p-887576300e1cbb9be4b8cb9d`
+- `p-d44ab49f09bffe46e5511270`
+- `p-6180e4e25a099975b51bcb6b`
+- `p-64fa7e294c4df552dc177bd2`
+- `p-9293b692c0a6337835a1ed55`
+
+## rq-660810cc09608e8da2e3790eb2ef81ec
+
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d031adf6ece863ef78e6f4bc`
+- `p-48ef8b468055ff6c38e4e9e1`
+- `p-270310ff1b30e95e93ddc56a`
+- `p-c68f23252ee2fc9aa2dd105d`
+- `p-979e2da398fe0ba2defdec00`
+- `p-e21eeea258aa9c625831307f`
+- `p-529ac2892c6552fba9a791cb`
+- `p-1c444c86843d8e995598ee52`
+- `p-fe5f10f3b17fca273211e884`
+- `p-92809f4514e600b0f5c683eb`
+- `p-0bad3d31ccc6fb6a727803c9`
+- `p-26d2923fb4d29425ec346990`
+- `p-397c2da2c54c1753e401a247`
+- `p-bb2b42770b8e38c198171835`
+- `p-c407eabd6de42998294a4fdf`
+- `p-befc58137fdde78adc43f728`
+- `p-34f7e44fa9d54131d803bfcd`
+- `p-8b4582b882971116fc5d9f05`
+- `p-3327abf5e570d70d1c9d71f9`
+- `p-dc2ffccf8dc4c7c859d1791a`
+
+## rq-d2f280a4575352359a6be00c0b9bf799
+
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7e7d8a4ae6511aac9d28e68f`
+- `p-70bf6d69d53bcecd7b7e0a79`
+- `p-e5fb9d4e025f5768bc5eafd1`
+- `p-4e9c694d3d35b6749cdfcf5e`
+- `p-dc6afba1979e4331e0092a09`
+- `p-07d28f6d5bc3adf17f3eeca4`
+- `p-5aa6519cb24d6a9bf4047b1a`
+- `p-a9f759525c514df71d2c82ad`
+- `p-d2cbcd094d588d423d417310`
+- `p-2ca1ca851573b2d1252a9675`
+- `p-4bb7116067b32195d14f7f40`
+- `p-0d68df7bb99ff295ca6ce06f`
+- `p-3a09dae6a7d2c520e6ce1736`
+- `p-d13d26e30c406d5d93a78e9c`
+- `p-b63ae6cb5c14dc6a6c2aae3e`
+- `p-f5db7451e1bea193a04fa33f`
+- `p-93b47a53470b6b5efe2fcd73`
+- `p-5fa68a16945009cff67cd55e`
+- `p-8bd463de52a97a1883b6afb7`
+- `p-de158edc8f8649a2e0750700`
+
+## rq-6ed2afb9075b9091db3b0dda5d57b5fe
+
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 13
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-03635f9e5c99a9735675ed26`
+- `p-4d814bd93c4476df56c30aa0`
+- `p-3aac54f64c5305cb3afa6669`
+- `p-790abebf4c3737d8d94e0d73`
+- `p-fdc72fe097cb05c5414930ae`
+- `p-b4711f4e998f797abed35a85`
+- `p-b58feecc3e3311a8fb6d5e77`
+- `p-cb32afb1b55d84df4cb0f675`
+- `p-fe6920f0f139b1e20fd15b80`
+- `p-007c17ecf073d129fc25958d`
+- `p-714b4aa6424213612c4601c4`
+- `p-012965116c2769d260bc2253`
+- `p-e42aeed963a6b043f45d86b6`
+
+## rq-392fc517618f5fcb4e3794a125dfcb86
+
+- Source: [eu-construction-products-regulation-305-2011](../generated/sources/eu-construction-products-regulation-305-2011.md)
+- Archived SHA-256: `631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 48
 
-Topic hints: REG-e969177c-6815-4727-8dd5-6e1d6b6f2274.
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6a3e18d5c91bfb563b4866df`
-- `p-35cbf2d8bc8e7c3ff6b6ba31`
-- `p-90588f27af6e761a3249a843`
-- `p-71c24bf791bfd7436af402d9`
-- `p-d260fbcedeb141582cf440e8`
-- `p-98f1ab6e99ad9cda42ba0650`
-- `p-43ae739389fe82b0899d5876`
-- `p-edef6b0db6693f778d4360fb`
-- `p-48af48034b7135c37f450af5`
-- `p-9d6f2bde8db288653e238e3a`
-- `p-e245c74226df108072751365`
-- `p-97753a90b38f82f4d4a3d9eb`
-- `p-de515c4d8bc7ef551626abce`
-- `p-05c4f8219beb25e4e766c489`
-- `p-0d6e21b258d8a0e163a3f02d`
-- `p-c47d74bde81217411698d7e6`
-- `p-0ad3c7a4087c4f3e16269b5f`
-- `p-ab7a0f1ea4a9f7b780ce944c`
-- `p-5ca92c538a37c076d485f921`
-- `p-f13b26f15106802ae28a0e06`
-
-## rq-3036721ab112b6bfb32d18f431e7ccf1
-
-- Source: [eu-ai-act-regulation-2024-1689](../generated/sources/eu-ai-act-regulation-2024-1689.md)
-- Archived SHA-256: `f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
-
-Topic hints: REG-e969177c-6815-4727-8dd5-6e1d6b6f2274.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-da6d3126aefcda871d6a0d93`
-- `p-bb8583163ef2acc583676323`
-- `p-edc37e742f1abd855ccb7076`
-- `p-fc17f84deb20ac8a3d7f770a`
-- `p-4698db82aa3315d89dfd36d0`
-- `p-2a7d9360a1cd4f696fae9796`
-- `p-416af52e06308e53e1842ea2`
-- `p-4cc7f8aff8b9a906be978915`
-- `p-56e3e8ea6bb1004e12f85f2f`
-- `p-57a5ffdfd059e423f6cc1d31`
-- `p-4fcb8b5dce3a4b40e6332db1`
-- `p-cea4ba2b171ee4d91935cdae`
-- `p-11a198b0ff3672905ace2036`
-- `p-4e9d79a0e000d34d978f534d`
-- `p-219d65de6514943ee951067f`
-- `p-d9f88069c3f0aac9807a6191`
-- `p-b1da8e83c557f6d8185f151d`
-- `p-19b009a40bbcd0b75e4e6b0a`
-- `p-274132ffd4fb7d4b1739e581`
-- `p-07e6541bea021f3e0abb36c0`
-
-## rq-2546ed44d33301bc39bcc740827f7e5f
-
-- Source: [eu-ai-act-regulation-2024-1689](../generated/sources/eu-ai-act-regulation-2024-1689.md)
-- Archived SHA-256: `f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 42
-
-Topic hints: REG-e969177c-6815-4727-8dd5-6e1d6b6f2274.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-445984dd5e2f9c3b2054f76e`
-- `p-8601f7e8f144690a5acc6a33`
-- `p-718e7c488fbb2027dde8c591`
-- `p-7e719b3e8c20f8f1d0cc6511`
-- `p-5b8217cec130485daf6785ae`
-- `p-55e4398d3484667de08dfce2`
-- `p-68f40aab063d26137f102fcc`
-- `p-31004c7e97926a7bd9961b6d`
-- `p-832a64cb73d3a07d36f3c601`
-- `p-4c42de263b20eef7e80a0c15`
-- `p-840af3984a72d219cbbf746b`
-- `p-6f6e358da9727b6542d06099`
-- `p-a4a5dcfa7eb654f8c33ed998`
-- `p-7297455ac1e42b068851f7ed`
-- `p-e8bfce60a789c0026b06db99`
-- `p-79d56bc0bc0cb184b8fa71f4`
-
-## rq-88fb65765dd36c3a2787181d80f21882
-
-- Source: [eu-clp-regulation-1272-2008](../generated/sources/eu-clp-regulation-1272-2008.md)
-- Archived SHA-256: `7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d1a2936f6e929413b25e034a`
-- `p-61cd2a31e9b52b3136954791`
-- `p-8d7e7ae79206f953812df3d0`
-- `p-ad9b094dd66f4a6fe9656048`
-- `p-c32a7b81f8af0b3a9ddb4bd4`
-- `p-18a30ed9900a20dfcc7c371f`
-- `p-be969382554179dbe25c3ba2`
-- `p-4396aadfba09be3b8018bc1b`
-- `p-93d9ad5b93252d10a0390712`
-- `p-b3195473b6eed60e2a298395`
-- `p-b6da3914aba2e8f2ef022249`
-- `p-fe7d606871564549a6b095a3`
-- `p-b8e05df32417f01ad28538b3`
-- `p-42da5efc97d3bfaf33333cee`
-- `p-0ccb8623a67f7b4483cd8951`
-- `p-8867265f926346295369bb7b`
-- `p-df7fd2d405725a446f2338b6`
-- `p-148d3023ea0bafbfadc6bcdd`
-- `p-d4ad210133ff4cf6f291e645`
-- `p-457c52783963a348abbf6504`
+- `p-8e1686134e6ec20da0b19ef3`
+- `p-c3910e0e3fb94c43ea34a5e4`
+- `p-a39c7382efb235c5d9cb52a5`
+- `p-87108e84f0fba0e0bceb9d31`
+- `p-2457267a355bf37f9d3170d7`
+- `p-1977f3824c7beae5273a959d`
+- `p-d4fef4314664ab4e5830bc4b`
+- `p-24447f15d815cb6ccb71dcc8`
+- `p-6da735cd94bc537ff30d551c`
+- `p-1ad1fd343adb27cf46189bfa`
+- `p-87432543e1424e29c42dd832`
+- `p-f75f403bf8766fdac31b6d2a`
+- `p-fcba70975d1bbe4067e5d859`
+- `p-132c33e1951d9c7e51a577ba`
+- `p-0ecc13c86707b7afdf25a327`
+- `p-ec8a77e04073ce27ced9c91a`
+- `p-3fae0e2843764e1bc65203aa`
+- `p-fc423f2178b9677ffdab8c7d`
+- `p-fe1406cbad7490704ea03d0c`
+- `p-685f5c28b762c7bd882f0dbc`

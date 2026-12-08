@@ -2,245 +2,262 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1b1435bfae4fa33347ffbde7`
+Batch identity: `rb-8b302db589fd07dd3d1dab67`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Structured invoicing, VAT, payment terms and price revision.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-7638436b2831e1bbc6578a3ee9f7c8e8
+## rq-b4f2f20e4e6568a29cc765c01d90cfa3
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [vat-royal-decree-1-1992](../generated/sources/vat-royal-decree-1-1992.md)
+- Archived SHA-256: `d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 135
+- Passages: 20; candidate signals: 272
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-62c403992b5d5f34216d32f1`
-- `p-499a3f3ff6332c4a540d3360`
-- `p-bce1858e02a80306d8b62e9b`
-- `p-4d56685126ad893854962e1b`
-- `p-f8a71e8edb64ac31899714d3`
-- `p-a9ddcfa91e4106e2e4fb7690`
-- `p-0bba79421e1956c0f1ec80db`
-- `p-beb0f429a68e619bee1f122b`
-- `p-8e8fc473addeda4fc0b4cb08`
-- `p-64ded33674b71fbbb87990f8`
-- `p-b551427e4d6e82af329c964b`
-- `p-53dfd203bc03f48f289a5e47`
-- `p-df628e2887bb9f51374df463`
-- `p-e2d4bcdaf0d753b951d64438`
-- `p-9bbb2e61fd88e869d92899dd`
-- `p-f9b05dcd1d6db835d582a562`
-- `p-0a88afbe7a51d152f47a0e33`
-- `p-586c458d4878a2334fd74dd4`
-- `p-e30bd877c4550155cdeee4b9`
-- `p-98820bdd8b2f43f17f993f05`
+- `p-102b6bac84b09bd8aca51a93`
+- `p-a0031e0ab454b41e5ed8269e`
+- `p-3c7ceed4fc9758f002d7f62f`
+- `p-9b7e31a2318b41c376be7cd1`
+- `p-52d28894f1f667fa2759a386`
+- `p-58756a3877cc439b120ddf03`
+- `p-c6d9cad63ab2e334382ed70d`
+- `p-028e5886f52ecf5853e56dbc`
+- `p-fb376065afe3f20ce48ed9f2`
+- `p-4c4753a7d6fdddafa281b515`
+- `p-bbcbd6451e0a7c5ce78c1cd4`
+- `p-99401f32a346887e0af4c0a6`
+- `p-7d515bffaa82d4d782428ab9`
+- `p-fca20b519bf84dd63cf8aa3e`
+- `p-e01e5c7df24997a8d99795fe`
+- `p-399ff3d2e901e953c78d07f0`
+- `p-6737430bf320608acbe5bc5b`
+- `p-0a7f7a2563a5a89ec905d164`
+- `p-32b72a0c98fd312b8c980ca0`
+- `p-5278453bd38f25144ae6fa3b`
 
-## rq-645dcf00dcd4ad09db88966566de31fb
+## rq-8436aa14e57efb99b27c7238e023dbe0
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [vat-royal-decree-1-1992](../generated/sources/vat-royal-decree-1-1992.md)
+- Archived SHA-256: `d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
+- Passages: 14; candidate signals: 164
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2492181937206913f2ab9310`
-- `p-5c7638e7d7931eecfa89dc02`
-- `p-1a43f4d596ed6eebfcecb89d`
-- `p-02ad4c95f890cf73374f1ce0`
-- `p-669bc7eac53eb13a42f1e380`
-- `p-ce7a91921537576f1d789f95`
-- `p-6c93b481944861e8ddfd25b8`
-- `p-fb7f7468de9a91c314bde179`
-- `p-3564892d48a2d7e9da0af71a`
-- `p-bdfcaf6052edeea65318efd4`
-- `p-7bc26b44e3ad9c5eec0a0592`
-- `p-f638a208a56c21ea2f6d2fd2`
-- `p-b7b6afff25cab55f638efa8e`
-- `p-68b2e2f44b5275cbd4072e39`
-- `p-8b5307a3c99aa3f3abea498c`
-- `p-cc37f0274081b82ae5218774`
-- `p-2a28403a0c4d78410adaca0a`
-- `p-0de14e1d1797afd796ae6775`
-- `p-d23af7f9f94c5d4a3b1295a4`
-- `p-0b0a317b49c3e22af6059964`
+- `p-366ad19dafc0ff1edb70a0f9`
+- `p-96157442472b0e79b205b96b`
+- `p-f8b1565de284a285ec7c2821`
+- `p-fe50738b995d867598a0d773`
+- `p-5291856966e5a4689b6265cb`
+- `p-ce54999b7f5dc3aed2561dcc`
+- `p-64cdd7983bc83cb754475f6e`
+- `p-6418e5403fee69ee5c9286b0`
+- `p-3f9f0aed0b613b66860dd029`
+- `p-b7c9f0085da9d04408ab7e8b`
+- `p-1fc47cc36463a75d533e057b`
+- `p-5e08b9ea55f5adc7cfaef049`
+- `p-e39cd1aed43e66e3c8a10327`
+- `p-991c097e7b863f4188f4e5c7`
 
-## rq-f7f2d6c43d70b5a99dc954c3ef7acad0
+## rq-d4b224720db3a80e7da05b03252a7ef0
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [vat-royal-decree-1-art-20](../generated/sources/vat-royal-decree-1-art-20.md)
+- Archived SHA-256: `e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 13
+- Passages: 20; candidate signals: 64
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-883bf4e7b90558fe629fcce1`
-- `p-507318d8cc1f76ad25c4bf8c`
-- `p-7002e7077c3644ddf68c8ea2`
+- `p-6bf980779106a5adeb6a37e7`
+- `p-832fa2b5680f41fcc33433a2`
+- `p-5b039e3ac045e1786116d7cf`
+- `p-750a82933ad415f728ef8f42`
+- `p-651e4f5054d7ac4bd28adce7`
+- `p-3b906d9756d671bf2c74e7ca`
+- `p-8c8e499ec877b64817490f3f`
+- `p-6633a707496854b95f2127dc`
+- `p-0e4e45fa5edf216dfa9c7491`
+- `p-8509de512fae1e7c94ff2014`
+- `p-1659cb43e94acd659a24ee2e`
+- `p-abd18f955db8a4c10376e8ae`
+- `p-8df40f7b4c3827738ecc651f`
+- `p-99cbbc3417c18562208211f2`
+- `p-916c9ef4d405f5d7e4dc502a`
+- `p-c5284360b6e9b7f805ec68f9`
+- `p-a3c51fd287a9ce14ae5501f0`
+- `p-8e092df75cd3832fe037e034`
+- `p-abce7d513a7c944e946b9b3c`
+- `p-6f574f3e96d09fa963120d10`
 
-## rq-2c3b35d1fea45c733f08cff7bb255e9f
+## rq-3d963c9bbba6baca88a7cf82e10f3675
 
-- Source: [vat-act-2026-02-10](../generated/sources/vat-act-2026-02-10.md)
-- Archived SHA-256: `7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87`
+- Source: [vat-royal-decree-1-art-20](../generated/sources/vat-royal-decree-1-art-20.md)
+- Archived SHA-256: `e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 71
+- Passages: 5; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-39a38a7d117e5053f09d4720`
-- `p-ba4eeb05295827d8b3a1607b`
-- `p-92ff3abffed41989e68a496c`
-- `p-436e7592a2d5d4f68a68dcee`
-- `p-4cb92cf77a1fe016c0779f72`
-- `p-c7237647668338b16dbde07e`
-- `p-5424daf1f0344eb3783a22be`
-- `p-cad6861e02310a49256f9c3e`
-- `p-f65a4ea652866942ff4fd61a`
-- `p-a180a895b1261956e3574b5e`
-- `p-5dc02b311a1efb7b4589d349`
+- `p-c33d5ebd1b72d8dae7a49a60`
+- `p-e676b9f3143f0fceefb5f75a`
+- `p-f6362763af4da54847b27ff6`
+- `p-5548a8031d1a849261ab5058`
+- `p-2f434abf8b14e79e77050af7`
 
-## rq-965acff777a457c876d7632fb4f5394f
+## rq-99edc6a598c56e06a074b5b1319c9de4
 
-- Source: [vat-circular-2026-c-65](../generated/sources/vat-circular-2026-c-65.md)
-- Archived SHA-256: `4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 204
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fb3dd034031eaf9961aeaef4`
-- `p-1281c64232d56765f7b5be76`
-- `p-8c8fcf096ce8a00621db39d5`
-- `p-1368c077f6c6d7da44e1ddcf`
-- `p-fb81b596f2204f7dfd26b631`
-- `p-268dcf88499f0600231375dd`
-- `p-7be29a94454daa8cd93fda1c`
-- `p-3ad57f798f800d9554a0d429`
-- `p-94f2264294c05130d4eb9c02`
-- `p-c62b5b71c46ce72f4b59d53e`
-- `p-bcd6b8695ca8039bd783595e`
-- `p-fc238f2657e4633dc80711e6`
-- `p-6c43ba119e032874bec3cd2b`
-- `p-94a299ae631c122c80863500`
-- `p-02928628da8820b9ce308b90`
-- `p-f648532c4896093555bcdc3d`
-- `p-78d2e7c10791a27e225eae6b`
-- `p-f070f9f9edaa4fc29fb67deb`
-- `p-90ca483828288ef4104a31ab`
-- `p-ced3646497c4c0fd95354845`
-
-## rq-7a8707a9d887a5ac05d738424bc92d75
-
-- Source: [vat-circular-2026-c-65](../generated/sources/vat-circular-2026-c-65.md)
-- Archived SHA-256: `4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 14
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a31b00d5619338b8f1eba469`
-- `p-335511c213afb8c8792fd5a4`
-- `p-01ca55602f2ddb2e5fa8375c`
-
-## rq-9f95dfafef57653727413a9365ef0de6
-
-- Source: [vat-code-art-48](../generated/sources/vat-code-art-48.md)
-- Archived SHA-256: `9f73b35ce63c112db32c7a9ed41539b3558272c31e731f1030cb32d10cb3fceb`
+- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
+- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 35
+- Passages: 20; candidate signals: 202
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-174c631a244a1b6753c40969`
-- `p-d6123de06cb880d9d1728730`
-- `p-277043ffb56c72e6fd8a8032`
-- `p-df5d87ea9cecd2b999fbafc0`
-- `p-db2d15bdbfd11dd4d21e295a`
-- `p-1266e5da574c32f2947e675f`
-- `p-452be6dd09c022eafc3d99bf`
-- `p-2c5d78a913efa924933f4389`
-- `p-9d4d8701b2659e65901eec7f`
-- `p-b3645ad9feba53dcaa845136`
-- `p-1d2edd5185d9b9b7da0b87b1`
-- `p-01c67cb227ba47008ae18dfc`
-- `p-1078df9572b69498f48d3a99`
-- `p-61afb0bde678bf2a8843dc35`
+- `p-2e3df717c0f8bb4560e04240`
+- `p-4473801017b2bf760929211b`
+- `p-64169d2a51e33c8543729cd9`
+- `p-18adb1f0871357e6b405ddf1`
+- `p-25bf47bb7cc006640fcb2b18`
+- `p-884d25931975ac602cb3a69e`
+- `p-cdaf0ab6e5db672bd39be7fa`
+- `p-4ee7099236778eec4484c455`
+- `p-d9f96c003a1476f9db9c3d2a`
+- `p-3b7f2dc9431f6016f6c4925c`
+- `p-4d8af3a877ae08508916cc85`
+- `p-450fef987f1bce0e71e65e08`
+- `p-1fed9ed7b35a8e5e8c3b5cbc`
+- `p-0dde5dae5958c666def1e779`
+- `p-f57d6d39016e1e8334bc8a14`
+- `p-526a924e73fd84d6f3e21e81`
+- `p-daba291fd45f94f5975bcdff`
+- `p-08eecc463b59a703cb9c1bd8`
+- `p-de3a2e02e4de4f57ce3bddd7`
+- `p-ceaf2eaec896f01203113100`
 
-## rq-8c66e02db4e2f5bb0946d1960efa47ec
+## rq-e74777b5ff50df32701cbdacbb5c0bbe
 
-- Source: [vat-code-art-49](../generated/sources/vat-code-art-49.md)
-- Archived SHA-256: `8bbd7643e072a5e2108ca31f75c892e4ddd2247fae0f0e6d7bc1ca73f713e477`
+- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
+- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 54
+- Passages: 5; candidate signals: 92
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b9c245460cf6346615356d33`
-- `p-4cd16e0ada7385754e5a5e1a`
-- `p-a7c0cc2e25f9bca5615527b5`
-- `p-521e3ef2678a2240972ddcb6`
-- `p-9d9726dbcc47f68a956f7667`
+- `p-968c1ff36167f0d96b02b733`
+- `p-b3611be23cbcd5c078dd2e35`
+- `p-87ac518f4bf4282c72728ae0`
+- `p-f1e4d866722ce75240e602ce`
+- `p-4715296b7a285552c6bef994`
 
-## rq-12f78bc09ee861fcd5eb1185f4f10f69
+## rq-e333ac58d09a71e08af9477df87e7263
 
-- Source: [vat-code-art-53](../generated/sources/vat-code-art-53.md)
-- Archived SHA-256: `d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca`
+- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
+- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 116
+- Passages: 20; candidate signals: 191
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4d2f6444f87e62a8312e3cf7`
-- `p-64c2b918c9e2b7746d02a419`
-- `p-fe67593fad1c912f204d1f6e`
-- `p-72f5aef3b5b710f5b8d1cbdc`
-- `p-ebd5ebb2410ca74994b04280`
-- `p-c41820fd4d83f899da6a783e`
-- `p-d17f60cff0e425de42b80a04`
-- `p-b4c4c3a9d83a7b1775b4fa7a`
-- `p-f4bce07e4d4a1e9671870154`
-- `p-357ac86d2ae359237d293e2f`
-- `p-527489bada47f43bb5e59771`
-- `p-6f5b881cd3915abd85b136d1`
-- `p-9004c93cae48ba171d2ce4a1`
-- `p-913fbbb3f03d7512a8f70c40`
-- `p-9c6d0e72f87b0086e89bbd48`
-- `p-abf00cb1ab354bc12599baed`
-- `p-85e0b6bc0260ec4a19bde214`
-- `p-be7bd0c1dabc4167ef974cb6`
-- `p-465c507cea3f90ba25c426cc`
-- `p-27d95ba32baf843d295a5716`
+- `p-6574a147cbc0c2d78947867c`
+- `p-b8bfd5b63d5d1d8617306c55`
+- `p-f8accbbebd3b15bba74c3560`
+- `p-e2e461d262c23b930a855970`
+- `p-8327c79033a12f2ce2455064`
+- `p-97d4ad30523fd3fb1f7690ea`
+- `p-5d92e9d8e6bb36917069d1f6`
+- `p-0d8f8e40e8e126ddab7493e7`
+- `p-df74c2e043eb546b29bc2102`
+- `p-9f631e7e630a8f337d9768e5`
+- `p-6a64b324bdcdd18e2ca2a171`
+- `p-41c9111f70cf081b42da8d26`
+- `p-c4bb6d596aaa40bb947acde1`
+- `p-b90e52e3caeedf4b80665f62`
+- `p-0a4a4576c251256c16cd56cd`
+- `p-e8085d26270b2497e3e59e13`
+- `p-840fb36659105c99aa1a36af`
+- `p-1874f44c75f6716084071b7a`
+- `p-aad9d33309be8d81494b639a`
+- `p-7ae077d8565f985aa4d811b4`
 
-## rq-6c71115ac3a897b282795ad1a19b059e
+## rq-9cdc374a4d0c6f2c15006a0973278548
 
-- Source: [vat-code-art-53](../generated/sources/vat-code-art-53.md)
-- Archived SHA-256: `d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca`
+- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
+- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 104
+- Passages: 9; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-af25bea24218ddd8ffd11c23`
-- `p-304b8608875bf5c80f8a75c5`
-- `p-7d873b667e1c89a667e4e3ca`
-- `p-2bf8c3d938b52fd6b95215c3`
-- `p-ee08015bd0c977c1cbbc10f5`
-- `p-0f611b0a17a9ca97ea8066aa`
-- `p-65d9ea9f4a9e9b0604e3ac0c`
-- `p-bc368d5f7e2b74ee472bef9c`
-- `p-7153417582ebd485263c7434`
-- `p-c318aa24268dbe1f5c7a52ee`
-- `p-64985c5a5c2d31315070cecf`
-- `p-2a18fba841c2947d6d190cd9`
-- `p-22d789170ea0077f9d7b079f`
-- `p-a440ab0e625ea0773080fde5`
-- `p-19bc5b78cc1580e1268b9c4d`
-- `p-46b554ce1362e39f0b81d340`
-- `p-9efe8be6e8a6bfdc4ccf3ee9`
-- `p-6e912e8d0fa4da3269391ad8`
-- `p-baa4f0ff14de2a0a8839623b`
-- `p-bb38ce2692132d9bb30299fa`
+- `p-fd2c10c38dd68892466e4a5c`
+- `p-e07fdad747cdf4973f2b2d74`
+- `p-b1e48b2870b3820c697e02ef`
+- `p-f92c19cd24b1adf0ba24fca8`
+- `p-f8c822c1e8c8788886122218`
+- `p-4c03bd477a1f891072dcf986`
+- `p-9063aa21e38d8d60521a8afc`
+- `p-64b72ab15ca3aa49aec6be72`
+- `p-245f584887d404080762edd8`
+
+## rq-aa87cc65b7b5a29202676bd623aa6042
+
+- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
+- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 120
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b2ffedb517ac20b2b9c612a5`
+- `p-fb14044e7c2e012432dd1f6e`
+- `p-f9aa51c36a39e82035c65fcf`
+- `p-f159966382739b6384f4446d`
+- `p-edfc4b232b0d7a5c77dfbbeb`
+- `p-24275a7bc2e28c35d1baa3b8`
+- `p-9e181ed803d7d2d68ed3d501`
+- `p-4db812f83d36959ffa5a3577`
+- `p-290839df8e4912b3201c878f`
+- `p-2c6765130b3fe433306a5fec`
+- `p-52c1f31e13e0c2695d9172e3`
+- `p-9bed6a4138af7f903fe35306`
+- `p-d6a5d0a5941dc6a4bae4b48d`
+- `p-c5c7d6e582e22a7441163463`
+- `p-6a17553c9ba56dd27cdbc6eb`
+- `p-3a4ae6293fc8ec3a5e3c8267`
+- `p-e27a06c6a7859215e23da0f1`
+- `p-07fbe2da04a5fee8cd46a6f0`
+- `p-4877b1eacf1f90c821de6c99`
+- `p-9ab068acc0109526a21a1709`
+
+## rq-8e4962b856c6241b9f957ba35c932aa7
+
+- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
+- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 138
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-96e5c53838d8badc82bf7844`
+- `p-e192b918912c58bb54ac8bcf`
+- `p-65d8ccfdb7a00dc9062fed54`
+- `p-4b2faffdc329d8048e5794e8`
+- `p-b759e9d21fd65b3cd5946c95`
+- `p-270816a87a37e238023dfc21`
+- `p-599ea006efc01c22d788d40c`
+- `p-130e82c07914090e3eba3078`
+- `p-d1217386f61821d99bac18c8`
+- `p-7aa01d120d3d5ec68ca58d4f`
+- `p-fbf508876d0d8471419a933e`
+- `p-4c7776019885b982f6f4598c`
+- `p-9c5229b2dca3cb476f6c131a`
+- `p-bbcef8d964173aa61ffc9366`
+- `p-8a20c6c79a2692f828fea34e`
+- `p-b07af960c3392cd5c77418c7`
+- `p-def6ad8cdfdaa49ee81d8424`
+- `p-4e113f74759e7e2e57f1a68f`
+- `p-a39ea699d1d6f307a0b8ce63`
+- `p-0206eed09bdd7a66095fd298`

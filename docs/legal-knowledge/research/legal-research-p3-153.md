@@ -2,251 +2,281 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-89da96642378855aef776da2`
+Batch identity: `rb-e63efcd1cd1e24f8eefdce60`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-ca3d857e9efac2eac04c007c2415162b
+## rq-617427e13feccf572e8ad6d29f1ffa5c
 
-- Source: [walloon-premiums-government-decree-2022-05-12](../generated/sources/walloon-premiums-government-decree-2022-05-12.md)
-- Archived SHA-256: `c9d4e4dd88e0cfa9181a36a8c1dd60b16ceaebb001854a256d896f3e6aed02e7`
+- Source: [walloon-road-safety-fines-decree-2019-04-04-fr](../generated/sources/walloon-road-safety-fines-decree-2019-04-04-fr.md)
+- Archived SHA-256: `9b1c39ae5d3880f9aabb16793d7b21a966e87815440906362de832ba7c10fae6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 31
+- Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d1cd6614afc8d528e222de92`
-- `p-d0765e640b14e2275467d990`
-- `p-b2391b7a40660d574d87d61d`
-- `p-2ab55593ee32c76a0145fae1`
-- `p-741907f8f91d5bb1aafe41a7`
-- `p-4361713af3ec44a3323a2a9a`
-- `p-b852aa3370ee25cbe1af122f`
-- `p-c7b73a66b03ee2109dab7bf2`
-- `p-101813aff87f068c8c2062dd`
-- `p-7e539a86202615b6d70b7d89`
-- `p-94290c109e08e528b983ad31`
-- `p-9a823d2c8eba6f0a2ac5e66c`
-- `p-2030c03589259a64a7459be0`
+- `p-344dbc75cc04ca6467d5c779`
+- `p-d0076e04fb332571eba806ed`
+- `p-09afef70c6ab1012dc7c92fd`
+- `p-24293786a918d6ea080089dc`
+- `p-f86eacec5af6ebcebfef5a56`
+- `p-02eecf9089f2fc360d017d92`
+- `p-26f7155987a8767458a377e6`
+- `p-70e33c72717e09e261cd268f`
+- `p-f0cbf12b8d3c6d24b12e7f3a`
+- `p-58e8b5cfa345bf89f389b09b`
+- `p-152eb2cf58ad12a819c45d6e`
+- `p-47d7b881b4dfd4230a770e0d`
+- `p-446275db556030b279b1af08`
+- `p-6e8c9d617824ee83750d53bf`
+- `p-af6e5707ebdcec065e9db546`
+- `p-b02531ef8ccbdf65928ba1f8`
+- `p-5454ba414ecc641cf172157f`
+- `p-5192bd5c49af9a0e7cad4b4b`
+- `p-34bbd3e9a78f23e3369b42b5`
+- `p-af8304b21572310a6fd58d87`
 
-## rq-a1c973237d0d1090da6f0e89942e6a35
+## rq-cb660852ba5588081406fd3b458ce12a
 
-- Source: [walloon-premiums-government-decree-2025-03-31](../generated/sources/walloon-premiums-government-decree-2025-03-31.md)
-- Archived SHA-256: `d1c852b829ab069c9e06f592f160265b1aa55c572d186969bf40b0fbc478e5c8`
+- Source: [walloon-road-safety-fines-decree-2019-04-04-fr](../generated/sources/walloon-road-safety-fines-decree-2019-04-04-fr.md)
+- Archived SHA-256: `9b1c39ae5d3880f9aabb16793d7b21a966e87815440906362de832ba7c10fae6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 11
+- Passages: 18; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5bd596411b9c444b5a25b78a`
-- `p-bffa6fcf2a4df9a55f13b66e`
-- `p-52cbc43dd1aae4646890aa51`
-- `p-751ac3f845d08bbe05e77d8b`
-- `p-bf0279d79cb1dcfb821ff845`
-- `p-897df28a6f3c9e6738b3be62`
-- `p-d351a1ce5a07ef41b2e7261b`
-- `p-8f4b90cc47c484a77b1948e8`
+- `p-52195d423b4d53c7d43e6b47`
+- `p-00a40cbb23d718f395c6ae53`
+- `p-e5456c608d15ee10b04b572e`
+- `p-721eb4a0552b2d114dfaaeaa`
+- `p-7d40ca33641120e5154f690a`
+- `p-09ed01f0f723b192ebe23510`
+- `p-a7848c25f66957f4ebc3a6a3`
+- `p-6a2fdfc776be0544f645690d`
+- `p-fa2b36ad3e666e87902686f2`
+- `p-b48a42ae9beeef8da9089a7b`
+- `p-5501dfb7e5bedcbf3d2469ee`
+- `p-7dd03c0d5ba22b4b24f591ce`
+- `p-22f1188a1b137c66f5d9a1ee`
+- `p-05888361bf08b5d394851cde`
+- `p-4f47767e39d435f591c7d20c`
+- `p-c6d5618d4c0a423bae9706d1`
+- `p-a53f476d08441e2431383573`
+- `p-3a8b3cee9e3e8f5f20abc9c4`
 
-## rq-7bb3d9c5d2585abc00f301c076dcf811
+## rq-fd6f29d88cdf37405279f7320a65043b
 
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
+- Source: [walloon-road-supervision-signalling-decree-2007-12-19](../generated/sources/walloon-road-supervision-signalling-decree-2007-12-19.md)
+- Archived SHA-256: `c9f060677c8dc97f3eaba756bb8abd23ace6198f7dc83099c3a61a9dfcbd311a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4fe561303538407c9ee67504`
-- `p-9dc8e95599ca02991eead774`
-- `p-4c7e409608f8348365b9d9e6`
-- `p-ef963589c634fc03ebdd10cc`
-- `p-55fab43e002ee2b647064b7c`
-- `p-8ab89a51e65b7daba37b88d1`
-- `p-c597e1f274a213e9e0c83da6`
-- `p-a40f794d16c71216e58f2014`
-- `p-878e69ca0de413929ea200ce`
-- `p-c39f7b515c18ba837faf769e`
-- `p-2a0b87ab21ccae8b738c0b5a`
-- `p-c7c3a475d96e2f5fefb874b3`
-- `p-a3b19722119c4ad507a5e77f`
-- `p-ea6feff27b21e2b371ce8b6a`
-- `p-1184a41e432f40b6e97f2bd8`
-- `p-7f98bf0dc5825f827277be5e`
-- `p-0ea8f6909b3346263e29cf4b`
-- `p-18ce02e5303c3a06b8ac4b99`
-- `p-2873ad553831e4afb6a77bf2`
-- `p-74b784b2ef8c4b6892c12cf2`
+- `p-ce79f6c2a7303939e23dc6f0`
+- `p-d0b46bfa1aecb858aa5329f4`
+- `p-57e1e059c7c9b3a98e268f47`
+- `p-03d0ac36ecd9190c0de3da12`
+- `p-1602fa18f94c7952484f741f`
+- `p-03f47c793ecd3d1bcd3e4e6a`
+- `p-683dba3dea59009124b23f98`
+- `p-54ff659fab46dbee0d483fe9`
+- `p-e5857ce74a90a5a7c69b51d4`
+- `p-5dc877b6d5ecafe180c5cb85`
+- `p-3b10e7e1e6a6231e4b6418f8`
+- `p-7f24020ac1f681046c31ed83`
+- `p-7f1f26b4b1cd638b38a6712c`
+- `p-11858bd0d7ca2b16958ca78b`
+- `p-1c5cb04923aa28b8782f94db`
+- `p-1cd150d6af0452b0c60e161d`
+- `p-6cf4e6be58c3e52398d6c058`
+- `p-cee89ee6f89b95b255964488`
+- `p-524a380ca3920be0e9459a5e`
+- `p-dea79a19bbff89a45091a3eb`
 
-## rq-f245ffbfca49293a91f2e132d40c88b1
+## rq-c44e6aa368b8394f48121fa783c85e2e
 
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
+- Source: [walloon-road-supervision-signalling-decree-2007-12-19](../generated/sources/walloon-road-supervision-signalling-decree-2007-12-19.md)
+- Archived SHA-256: `c9f060677c8dc97f3eaba756bb8abd23ace6198f7dc83099c3a61a9dfcbd311a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
+- Passages: 5; candidate signals: 17
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-58875a0249581f328944c897`
-- `p-31ff45e2ef15e605599cc562`
-- `p-fb9dfc762e782f7c12667f7e`
-- `p-71e0f06c379286a473d24741`
-- `p-f1f09d7ff259a37645dbb020`
-- `p-99205445b1f87f01d9cfad84`
-- `p-2666975f06da019700e95a19`
-- `p-df605cb488927f6030af6b51`
-- `p-ec20000e1b4ba3506548c3a6`
-- `p-2e7061e1ef90ecb71552556c`
-- `p-ff745b9a40bccf3ea1ec1cf1`
-- `p-00fd4f35abedf48c75238cf1`
-- `p-c08ea976cbb81a22e395eaa1`
-- `p-c0704da9bd67a7ed15df1a11`
-- `p-42bfd43f8fc81aaa8f47d52a`
-- `p-5c7a979c3b763f8e119fe6ea`
-- `p-005dc379e9b6e0df130a35d0`
-- `p-5fe335c0b092fe736f8015d7`
-- `p-21c470a0c29fd32329e46815`
-- `p-48d983b883e9f20ecadd2e1b`
+- `p-5fb3e17ffc8953b1897e9341`
+- `p-ca11f2c9ed5925fe9e555b1f`
+- `p-b834791e85a8d40147ca3b0d`
+- `p-b852b3126b474bfac0c31d6b`
+- `p-e7098545bffe115f149c9169`
 
-## rq-56ee1f2a3f335b1caeeb0742b1424b60
+## rq-620a7a19ed9f1bda46de12daeda9387f
 
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
+- Source: [walloon-road-supervision-signalling-decree-2007-12-19-fr](../generated/sources/walloon-road-supervision-signalling-decree-2007-12-19-fr.md)
+- Archived SHA-256: `8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 20
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-011b9829807a35448a4478a2`
-- `p-6e9dd2f5dc1d9103263d7409`
-- `p-7063829adccd660cd3903a15`
-- `p-e133382f7f791c00fa9de8c8`
-- `p-531851f744671a9977ae11ef`
-- `p-1011ff8aecfbff027bd7c91e`
-- `p-52c8ae98e04f201bcf28d98f`
-- `p-dfaa5a0e70254da50473ab9f`
-- `p-db146db4e440f5667e4ae07f`
-- `p-48137e62aa2cccce67dc9be8`
-- `p-d229bd00bc478dc1e9173d95`
-- `p-55f1d9290034967ea7a8a0f3`
-- `p-e858fe339839884fd80fe820`
-- `p-631a991a843998dde8c964f4`
+- `p-def6ae8860418c4c1e588a47`
+- `p-e6cf378549cdb09f9291ed83`
+- `p-bfc40ce6afd4112cdcfabe76`
+- `p-6eed13b9a7862d135ad2e866`
+- `p-2c2c6d2a12355ab66f1b9a6d`
+- `p-17eaf10e76521aba138b086a`
+- `p-c0f9c9aabe011e6b2e85f00e`
+- `p-c40e6576a3cf62a11ce165fe`
+- `p-fdabd97ddcd8e782cf25d8bb`
+- `p-cc0bfc767cdfbc29b91c7352`
+- `p-49401dc7ab9efe21994cb24a`
+- `p-09f1d5ecbbb86c2216ab24e3`
+- `p-be84612bfa98d446e18188c2`
+- `p-edaf4062cd40272e191cb33f`
+- `p-b42933eb7e82e273829fd673`
+- `p-eab1fea3d2c9899dfcad60ee`
+- `p-c7158abd778688e45ae15cb7`
+- `p-eb5e31331d087097d6b18429`
+- `p-af74c71c50ceff9a806a6536`
+- `p-c7805d6ad1bd3d28da680925`
 
-## rq-203e15ecc025cab85999bc6ea5e7045f
+## rq-a92abbc8a92dfcbf6e113604a6d98a31
 
-- Source: [walloon-premiums-ministerial-decree-2025-03-31](../generated/sources/walloon-premiums-ministerial-decree-2025-03-31.md)
-- Archived SHA-256: `65a1e7533df0583152764d058164a47ad6265192a30ea642ce63a251612a8bbe`
+- Source: [walloon-road-supervision-signalling-decree-2007-12-19-fr](../generated/sources/walloon-road-supervision-signalling-decree-2007-12-19-fr.md)
+- Archived SHA-256: `8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 9; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-993f277d0966ce449bac4779`
-- `p-4d8eb54be6865cf5047abf2f`
-- `p-921e8d36f76f8695c544169e`
-- `p-46b2ee31e9a16a4a6056f8ec`
-- `p-95bfc1d51c3df2547453f441`
-- `p-abe0e94b84e276e5516c8f87`
-- `p-170f1b36dbe4c3a1cab7a91e`
-- `p-4e835a12e3127dcc917ccb2f`
-- `p-e2953e66629e0f4c05dd2891`
-- `p-c68a2a527f813fdabcffa0b0`
-- `p-efec9e2f3a33f5853dda762a`
-- `p-1cbd1daf6b6fc58726ce12b6`
-- `p-63c56efcfdb6672444e2127c`
-- `p-e900a144ca1c42be830b730b`
-- `p-72440ebe69ae0716fef74293`
-- `p-bd766e5106e71c889782256f`
-- `p-09cd4755091db31db1080931`
-- `p-dab9a022ae4a0b3591fd5c5d`
-- `p-cdfa73f7ba6d90e075b51d8e`
-- `p-129171955650e5b5c5d963be`
+- `p-3cdad11a00d6cae228b1d992`
+- `p-50bf46de0b08edf3b68131b9`
+- `p-6503517099f8168cf958f953`
+- `p-f966881ec0cc8cd174e645c8`
+- `p-42d9a2cd3b1bdc2566d0308b`
+- `p-1aa8fa73d56b0bd1e3860519`
+- `p-7967422e99afac7f9d667332`
+- `p-04f5ccb84678d63ea278bd44`
+- `p-5e4becd3e7a939fe85b2438f`
 
-## rq-ee0f62c19ca1bc72af868f6c9ca59f24
+## rq-792870fd4f3ab15df46ed7d8e3fec2f6
 
-- Source: [walloon-premiums-ministerial-decree-2025-03-31](../generated/sources/walloon-premiums-ministerial-decree-2025-03-31.md)
-- Archived SHA-256: `65a1e7533df0583152764d058164a47ad6265192a30ea642ce63a251612a8bbe`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 37
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2f6c7a84ca674928bceba4c4`
-- `p-cc4979fa35f1bf6085b666a1`
-- `p-0e6ae84e0451502162eb69e1`
-- `p-16a08e024f3855c889af478b`
-- `p-cd3004639f64995dbdac36ff`
-- `p-10d87e8b8254f99d04775db1`
-- `p-9a5be45d8b30ddca0510b965`
-- `p-9c77dbbd71efc9491240d23b`
-- `p-c273263dbf1390f3ac32db23`
-- `p-9fa0c4d4b46c8e32d11dbcd0`
-- `p-0579f538fa55074fc4a5dcc0`
-- `p-3bc9575916bcae20b4679b9b`
-- `p-8e829d5b3ea8e810cfca998b`
-- `p-9ec16dfddb260fae3989e3ea`
-- `p-3c48b6ed3bb05267f6b9ff77`
-- `p-66adf0da913e6c73f8ad113a`
-- `p-c5c8eb5e3e3d57e3e4f8763e`
-- `p-5d3d95aed2e947aca0b08f64`
-- `p-ef89ac2267df3a62c815ce81`
-
-## rq-25da10be9c1dda0d1e611dc9625adae0
-
-- Source: [walloon-premiums-ministerial-decree-2026-09-24](../generated/sources/walloon-premiums-ministerial-decree-2026-09-24.md)
-- Archived SHA-256: `143241920d92ffcc3276b8adc39d622f2c8630d0a18246abc40addf4f01c0bb3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9da4c4f6c5ce10ab33cbf2db`
-- `p-7d619fd434bf67d42603d2d8`
-- `p-5256956c1e5eda204892b0e7`
-- `p-cfbeaafcb7bef1c3b149f6e1`
-
-## rq-d5969bcf0c416a41882ca672970fe87b
-
-- Source: [walloon-premiums-ministerial-decree-2026-11-10](../generated/sources/walloon-premiums-ministerial-decree-2026-11-10.md)
-- Archived SHA-256: `a1efabe40f00048436aa646be18da1ac3ef8cee0066b92ff9dc4f9299b3eb9c1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 5
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a23e0a26419f9249910c5072`
-- `p-4042ad94a57f74f46af52c38`
-- `p-0b8c84c28cc144aec7a193b1`
-- `p-62618a5234b772f141a2e8c1`
-
-## rq-c78442a9399a9dd84ac6346f14b88d99
-
-- Source: [walloon-public-road-code-decree-2025](../generated/sources/walloon-public-road-code-decree-2025.md)
-- Archived SHA-256: `102d8a69fab43935fe004b7ce7b81b7b9010da5bc8fe197c6f984eb1e9b55c6a`
+- Source: [walloon-road-works-decree-2009](../generated/sources/walloon-road-works-decree-2009.md)
+- Archived SHA-256: `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d2643d6d196b42ecfd24684f`
-- `p-14cb15bef0591dc016928205`
-- `p-55d60ddb754a4299436822be`
-- `p-f57ecb9b20a19c1931739a07`
-- `p-ac4108cf99efcf79a694534f`
-- `p-28498827da1d0c67812ec227`
-- `p-e2d70eaa43a1813b7c6deb3c`
-- `p-11850acea84bcc9e6f637794`
-- `p-be2b42585987ed20ac3cebc6`
-- `p-72185cf6e90bbba1884bcf8e`
-- `p-aa133d7b9d8d39811cf282cc`
-- `p-a0f07f7cfc5d6d5933642f5f`
-- `p-49dc7c7646f49b834a858881`
-- `p-dfb2244dd584ede91055b299`
-- `p-234e46b771632e1aa24c771b`
-- `p-6c5c7ba769174851d9b74903`
-- `p-65e6cf741851d5c16acaef4d`
-- `p-147282c2eb24e0f1d9e284b5`
-- `p-e290ebe9ff3cc2b408a9d7c9`
-- `p-31b664cb393f4c642babef49`
+- `p-c33ed2f66199ce12c0997d1c`
+- `p-898376d17233de6af6904c0d`
+- `p-4d0513427e1bc1cfacd79325`
+- `p-4c2179b02b6308e64d28cb33`
+- `p-1a64836468ed7fccba7eca84`
+- `p-aba2162d3c3a4b1eaaa55c53`
+- `p-7c36bc17119f37a4a193e3a1`
+- `p-8e591cb769a7713ef30b17b1`
+- `p-81c2a0c86633b5308d1f7a3e`
+- `p-6c5e49062ddb1dcff0c2f488`
+- `p-377f36568dfa1a5cf89d0c58`
+- `p-d16170e2bd69814fb9cf00e3`
+- `p-b7e4c8a8d17fc84445a6bdd0`
+- `p-26e9e6f1b09103fa4d7d0499`
+- `p-27ed75df06c4565e556f8dee`
+- `p-0a54ac7c167d27eb4f8f655f`
+- `p-c9b53098a678122b0c2c4178`
+- `p-2f76386c5fbf57582feda65e`
+- `p-a19948e06a246188c89b199d`
+- `p-3218f449ee3f9f31d01c6a72`
+
+## rq-b6b3a0efc7a7e7ec3a55095be2e19de4
+
+- Source: [walloon-road-works-decree-2009](../generated/sources/walloon-road-works-decree-2009.md)
+- Archived SHA-256: `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ff35da17c25e29dcc39899c9`
+- `p-f3e74722a6fec902937203ab`
+- `p-42d0ae721c19707ced5ad3e5`
+- `p-d12ca7382e0ddb3f7540682a`
+- `p-01fc0aa51c470befcc5f8bb8`
+- `p-f089ef92542e66027fa27980`
+- `p-480b8df94bd0fea4a2c6b444`
+- `p-6eeb5ce689e608318012058b`
+- `p-88f1e6ba468edb67f61a7914`
+- `p-e456dd9adb28559cb8257a8c`
+- `p-0928e52c34abee628a8f45eb`
+- `p-df108b96fe8b20773ce90114`
+- `p-3342b96cbec38b54b55d09a6`
+- `p-b30ba59534971e77478bea7e`
+- `p-85b4f2823719772dc62c514a`
+- `p-c3d77e7f7e56ae00f49605e4`
+- `p-8b53b10cf53d1780d0b223b8`
+- `p-21ad8409e6511acc1f40e412`
+- `p-5e6cb33ff6930b90c8f4f425`
+- `p-509a2bf15940c7fdeeaeca05`
+
+## rq-632fb8017b5612daa86734600bafd88c
+
+- Source: [walloon-road-works-decree-2009](../generated/sources/walloon-road-works-decree-2009.md)
+- Archived SHA-256: `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b342a3ac08d7c3695aeb398e`
+- `p-7a9a5d5a6f73915480518efa`
+- `p-d29699e04d7aa64e3d428894`
+- `p-005e78eda5f9f60050c046bc`
+- `p-f6fddd49faa93d7a5c5346e6`
+- `p-d4e7be1bba5c08e7bdc533dc`
+- `p-396e006adc1a17118a453b7e`
+- `p-f4be61252ced4f20c175c78f`
+- `p-c7eec649548d41f9d8b94a27`
+- `p-2a3558dcd5dc7f4f6f2b3abe`
+- `p-299e7615cbe0d0094f7704b9`
+- `p-582f498f6aab2ff1ec79ca13`
+- `p-13de0dcbe69915ab2c911b03`
+- `p-ec04bd1753b072d0734e31d7`
+- `p-a2a641156315ff805cf0a453`
+- `p-fb9ebfdd854912efccdaada2`
+- `p-055029511d26e7e53af5f150`
+- `p-7ecad0c11736ae02060fdf74`
+- `p-f2239304914226871235a59b`
+- `p-fdc383e0d7249ff9118509a5`
+
+## rq-b888eb9cddf8dae805c834e887ef4f8a
+
+- Source: [walloon-road-works-decree-2009](../generated/sources/walloon-road-works-decree-2009.md)
+- Archived SHA-256: `95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 48
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d5a77c317d970e7dcc90ff23`
+- `p-79a74d1fe4ba64ea695808d6`
+- `p-dbc1e8970bf3f3f996c1e4f2`
+- `p-1f5e202213309991187fe091`
+- `p-d6df060ba18508a8d30f718b`
+- `p-a307539ce35a4e4b0c004494`
+- `p-d7c4dc9a07ef50592764c6db`
+- `p-cf93237828b93d5e8c9a625e`
+- `p-84b9ad6ef60949de56c62d4e`
+- `p-e3f6ab58c7eedfeee4bdf442`
+- `p-34453acff173564971644064`
+- `p-d557be8766d1c3a75a0ff3be`
+- `p-a1e0c850813dd9e7db861392`
+- `p-34731178fb78d8a50bd4d55c`
+- `p-fafd1356013c9139ed25bfe1`
+- `p-b24f8ad285c9b82eb6d25c24`
+- `p-1a7d691934f5e41cc71f70f5`
+- `p-98b2aa9939672cc2a3a59824`
+- `p-a449a3ecb89331befd74e9ee`
+- `p-d91b5bee9ca7c40c75163ce9`

@@ -191,3 +191,13 @@ Close a risk only with a dated test or operating result and the residual exposur
 **Mitigation and verification** — Separate customer sessions and endpoints; staff endpoints refuse customer sessions before any other check; the project is checked against the customer's dated access on every request and an unknown or foreign project answers "not found". A test calls every staff route with a customer session, and tests cover other customers' projects, archived projects, ended access, revoked and expired links and replayed mutations. Links are read-only, expire within 90 days, omit the street address and are rate-limited. See [ADR 0029](adr/0029-customer-access.md).
 
 **Owner / gate** — Security lead · before BC18's first slice is released.
+
+## K-fba9c3e2-61db-471e-9713-4a3b99ae0f1a
+
+**Personal data in archived Official Gazette editions**
+
+**Failure and consequence** — A legal source saved as a whole Gazette edition also publishes notices about private persons (guardianship, bankruptcy, estates, appointments) with names, addresses, birth dates and national register numbers. The public repository then republishes that data without a purpose, against the GDPR's minimisation principle and the notices' own restriction, and every clone and fork keeps a copy.
+
+**Mitigation and verification** — Archive only the pages the project needs, as a reproducible excerpt that records the original hash ([ADR 0055](adr/0055-personal-data-in-archived-legal-sources.md)); keep any full edition only outside the repository, encrypted at rest with age to the owner's key. `scripts/legal-personal-data.py --check` runs in CI and fails on a valid national register number or on notice wording, printing counts only. Done on 8 December 2026: `royal-decree-2026-09-16` cut to the decree's two pages and the court judgment kept as its own excerpt. Open: five earlier copies awaiting the owner, pinned by hash in the check (`brussels-lez-gazette-2022-07-11`, `brussels-roadworks-decree-2019-gazette-annexes`, `flemish-lez-annex-gazette-2017-05-09`, `gazette-1999-05-21-works-signalling-annexes`, `gazette-2025-04-29-codt-r-iv-1-1`), and the removal of the full 25 September 2026 edition from Git history, GitHub's caches and earlier workflow artifacts.
+
+**Owner / gate** — Project owner, as controller of the repository · history rewrite, artifact deletion and the breach assessment under GDPR article 33(5) need the owner's decision.

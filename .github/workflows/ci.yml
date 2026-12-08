@@ -302,6 +302,12 @@ jobs:
       - name: Verify the generated navigation index
         run: python3 scripts/legal-index.py --check
 
+      - name: Test the archived-source personal data check
+        run: python3 scripts/test-legal-personal-data.py
+
+      - name: Reject personal data in archived legal sources
+        run: python3 scripts/legal-personal-data.py --check
+
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests

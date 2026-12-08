@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 484. Passage ranges: 78010.
+Sources: 485. Passage ranges: 77051.
 
 ## Extraction status
 
-- EXTRACTED: 475
+- EXTRACTED: 476
 - EXTRACTED_WITH_GAPS: 6
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
@@ -105,6 +105,7 @@ Sources: 484. Passage ranges: 78010.
 |---|---|---|---:|
 | [Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-115.md) | VERIFIED | EXTRACTED | 47 |
 | [Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-174.md) | VERIFIED | EXTRACTED | 52 |
+| [Constitutional Court judgment 40/2026 of 2 April 2026 (extract), as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 94 to 103)](sources/constitutional-court-2026-40-gazette.md) | VERIFIED | EXTRACTED | 51 |
 
 ## FORM
 
@@ -453,7 +454,7 @@ Sources: 484. Passage ranges: 78010.
 | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text](sources/royal-decree-2023-04-07.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)](sources/royal-decree-2024-07-17.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025](sources/royal-decree-2025-01-07.md) | VERIFIED | EXTRACTED | 12 |
-| [Belgian Official Gazette of 25 September 2026, first edition, with the royal decree of 16 September 2026 (p. 37)](sources/royal-decree-2026-09-16.md) | VERIFIED | EXTRACTED | 1028 |
+| [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014, as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 37 and 38)](sources/royal-decree-2026-09-16.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text](sources/royal-decree-213-1983.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)](sources/royal-decree-38-1967.md) | VERIFIED | EXTRACTED | 272 |
 | [The text that starts the RSVZ withholding on 30 October 2026 and introduces it in phases by the size of the debt](sources/rsvz-withholding-start-2026-10-30.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |

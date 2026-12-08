@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ca0b3014c73a628fb8580263`
+Batch identity: `rb-e056690638deb76a92aa252c`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
@@ -55,29 +55,20 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-f44d757bfdaaf926b918c2d8`
 - `p-527b6e3115979ecdcfa1eef4`
 
-## rq-34c418648e9cac403c37a64d8c4f1681
+## rq-c36f81cd60eb190e0fc40d0f63131abe
 
 - Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
-- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
+- Archived SHA-256: `50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 66
+- Passages: 5; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1beceb3d26a9b52bf480fc38`
-- `p-cc5e3df566b3b52e7d12a1f9`
-- `p-09bac40c07dafa0938ac6706`
-- `p-292dcd1aac5441352807f986`
-- `p-85a309a70c9b06147011ef34`
-- `p-09681eb337dfce986c73784f`
-- `p-0e8aedbe787325578df3de99`
-- `p-ad20cc258fb947e72e7e1568`
-- `p-74caf3cfc1c1cf24fa862ed4`
-- `p-6c5e134dd9131f55c9b96b45`
-- `p-1fc92841e37589776dc2362c`
-- `p-13c21e43ba56a6ca5e0c4ef1`
-- `p-f9269f1836613010b66e8acf`
-- `p-d55809b61853588dd35630ad`
+- `p-7412a034d6f16461bb829bb7`
+- `p-b90ddd7a25bc1dc89bc84294`
+- `p-8632a5194e337feac5cf1771`
+- `p-c60d4822b09911c814937dc7`
+- `p-4617b88c54dead12f42851db`
 
 ## rq-0fc6aa2d820b33c5f37dafe980dd0cbf
 

@@ -129,6 +129,13 @@ interface LegalSource {
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
   readonly find?: string;
+  /**
+   * The copy is a page excerpt of a larger official file that is not archived, because the
+   * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
+   * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
+   * made with `scripts/legal-pdf-excerpt.py`.
+   */
+  readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
 
 const SOURCES: readonly LegalSource[] = [
@@ -154,12 +161,30 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'royal-decree-2026-09-16',
     title:
-      'Belgian Official Gazette of 25 September 2026, first edition, with the royal decree of 16 September 2026 (p. 37)',
+      'Royal decree of 16 September 2026 amending the royal decree of 11 February 2014, as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 37 and 38)',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page37',
     how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
-    sha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
+    sha256: '50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35',
+    excerptOf: {
+      originalSha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
+      pages: '37-38',
+    },
+  },
+  {
+    id: 'constitutional-court-2026-40-gazette',
+    title:
+      'Constitutional Court judgment 40/2026 of 2 April 2026 (extract), as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 94 to 103)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/25_1.pdf#Page94',
+    how: 'browser',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    sha256: '346186c7600a71a24d798afb53a58d887cbc3e38e30cd13e7fab96bd86b9c4d9',
+    excerptOf: {
+      originalSha256: 'd76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2',
+      pages: '94-103',
+    },
   },
   {
     id: 'royal-decree-2014-02-11',

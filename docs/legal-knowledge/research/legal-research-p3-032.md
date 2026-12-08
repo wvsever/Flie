@@ -2,282 +2,299 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-385a1136e8bfe34d6e87e5d2`
+Batch identity: `rb-6cd2454555eabd65bb814f5c`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e1e3f1b55427c517966979071e149305
+## rq-5da7594a8722d9b0c0d399f8e3c796f9
 
-- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
-- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
+- Source: [social-documents-royal-decree-1980](../generated/sources/social-documents-royal-decree-1980.md)
+- Archived SHA-256: `89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 13
+- Passages: 12; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dd0f8836e7f8069299c1bf02`
-- `p-729aed524434b964b8a93cd8`
-- `p-9572684eee2a64a9217b031a`
-- `p-d8032f92796633e840348578`
-- `p-0cd119bd1e4474dd294c137f`
-- `p-64fc7d574da0eee8479dd19c`
-- `p-4e5358e5f8799f52b4e81445`
+- `p-e6c71dcfecf21bcea532604b`
+- `p-2790d19d7b8988a95d5e000d`
+- `p-6293074b7185dd3a44734c46`
+- `p-6c1e8dc0846142bbd01c0f80`
+- `p-7186d866681dd6cff7799eac`
+- `p-91d1346a07506f5295355532`
+- `p-814109ab2cb39ad9359d9a40`
+- `p-eec69824dbb5009ec0310eab`
+- `p-6ca1a3c2c354e1c67e6105f7`
+- `p-57894018f1b8f2749a9ebef5`
+- `p-38c54ecee3019747ef76cacb`
+- `p-551ec99eac6abd1bb89db45b`
 
-## rq-e96d6243a5a0bff94cab02ba95c51ad5
+## rq-619e7b3acc138915ab87483608f698b3
 
-- Source: [public-holidays-act-1974](../generated/sources/public-holidays-act-1974.md)
-- Archived SHA-256: `cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8`
+- Source: [social-documents-royal-decree-5-1978](../generated/sources/social-documents-royal-decree-5-1978.md)
+- Archived SHA-256: `ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-326a30f7f5c29d8224620cd9`
-- `p-2459e580ba269ddca9a8a3b1`
-- `p-190bd956f1b38989ace3797c`
-- `p-b24f33ce407e3489755d2f38`
-- `p-69f7e8e275f29e737df555b8`
-- `p-2a6cc602f893145bd1342f20`
-- `p-dbdfa2cb5bda3c6f8ef80c29`
-- `p-8f1753250b5771509c0bcad0`
-- `p-05659c17fec7b5b7ec508812`
-- `p-d768d1506b669567e4eb1b69`
-- `p-4e47ecc26ee6218a81425f2b`
-- `p-1be2746b903b4445755ea354`
-- `p-6dddbece621799c176ae471f`
-- `p-8d23a246bb64a4a061e36e77`
-- `p-aa85fbb13ac1f5b740ca77a9`
-- `p-060aa16377733b48a8b7173c`
-- `p-03868b11f2d0ad2bc16bce7e`
-- `p-fa4504dd88c364e53a767f6e`
-- `p-4877576935ea42f3aa2402aa`
-- `p-c938cac190e818ff1ef41ad5`
+- `p-bbf3f2e988ac627ec73ba156`
+- `p-c5dca2458a4482e66d25d1dc`
+- `p-fda89f44895d049a2f4d871f`
+- `p-777412400e79073247148379`
+- `p-9ad183b7f2ffcd6f68f57589`
+- `p-dded98fb9c911c25f7585058`
+- `p-3fb6cabcf431083bcf8cda52`
+- `p-a6a53c119fa67371fe0bb24d`
+- `p-238c9e1e6b40ba8c5d4aeba0`
+- `p-99dc3c419a78aaf744b81134`
+- `p-2721b2268f7c34ea0c131f7d`
+- `p-509c0bca5ea367f578f531a9`
+- `p-859bde77c9038cd1ac262028`
+- `p-6f302e56c5ba947440fb6038`
+- `p-ac8772c6d02ae5ade50bc24e`
+- `p-8608bee8695f0604e935fbdd`
+- `p-e5d4e4e148f7f3ff85e30d2d`
+- `p-c8304b6f37e2d8ddfc6cbb37`
+- `p-956fd913a727636424fd705a`
+- `p-f07fbe482408f100025284a1`
 
-## rq-16f38b977ae6773a3f66f41e0fafc7b7
+## rq-b82f9a282f035a904d6479fcce2caa16
 
-- Source: [public-holidays-act-1974](../generated/sources/public-holidays-act-1974.md)
-- Archived SHA-256: `cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8`
+- Source: [social-documents-royal-decree-5-1978](../generated/sources/social-documents-royal-decree-5-1978.md)
+- Archived SHA-256: `ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 29
+- Passages: 18; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-486ee3bc17483e33f3ec2024`
-- `p-366171731d904573047c91b4`
-- `p-9cc2fefe54cc061d999bf354`
-- `p-d4da6bdd1972f9769497aaa6`
-- `p-49cecee2bfcfa3de00e0974b`
-- `p-73f9a81bcdf8504307af46b7`
-- `p-7a30e4fd4ff6bab13b78e49f`
-- `p-912add4e992cf6d068b84ae7`
-- `p-52e730ecab7e3fa610be27be`
-- `p-e3296b78866948242669c15e`
-- `p-9a1cd231558d4c0cc0aa08d8`
-- `p-d8354078b712741041ed8cd6`
-- `p-acda1544f782bebf04c01f70`
-- `p-fc3a0a73252c04f1745e53c3`
-- `p-7ddd9387fe5584354ea9cb6c`
-- `p-efd6089ef77a652f0d0669c6`
+- `p-b099574869cccfee87e36b14`
+- `p-15a78c0b22962d4106bbf158`
+- `p-a9ad578b9f3028f8a99451ec`
+- `p-7b32d6640e4e6c6febd2fcae`
+- `p-3fb2ff5088c2020dd0eb1e51`
+- `p-07ea1f966b6c57a12a38f4e5`
+- `p-d0b3f3ba6a0c544e10c3ee8d`
+- `p-8ddd2dc22a0321094de4aeaa`
+- `p-ffbfd96d06a1b6a09c94c579`
+- `p-15cd742c661538822c761a09`
+- `p-4da7140d5d24ff472456862e`
+- `p-c1661026e001c5464be4696e`
+- `p-830a7fb6bae60a1853af0c34`
+- `p-84fbb1c60ca22057c7915c23`
+- `p-3279ad10bc169c6ffa105c02`
+- `p-b539033fb1c01142218d726c`
+- `p-a3347a5a2bbf2187ba1ddedd`
+- `p-93d9f98db5f7510bc5028b0b`
 
-## rq-f2519d94df9b4c01d768e080728be2eb
+## rq-54c2e1769d8435de820d46818affd56c
 
-- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
-- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ac15830d76dc2fd49eb069c9`
-- `p-47420abef75c7c4b302d1bed`
-- `p-4a350068d53c1dc43f4b98a1`
-- `p-6ac6661fe02f41f701c7f4d5`
-- `p-4a8d6fb56a94de831b51dbd3`
-- `p-a9b7fd32ca3f89f4e15f780f`
-- `p-2797635b6ed0a4d2c5741625`
-- `p-374b6605cbccd8ca084d9d81`
-- `p-96543d6e7f05eedf59d52c1b`
-- `p-aa72922adda5a8f2022cdbd1`
-- `p-422eb791247ea0babf4ee4eb`
-- `p-b74aff00a61d48672c3c0e46`
-- `p-471104a54f6354cd31e92bd0`
-- `p-59d67f7fed3684d70bfefaf9`
-- `p-32e1670e537f07085363062e`
-- `p-cf6a911ea97ed19316678724`
-- `p-3920f4e93df21862e4cf7c88`
-- `p-d7dc6f3c1f790cda4afc8c6d`
-- `p-20ed4fae519b6bc4bf11f0b2`
-- `p-d940ef9a3bda27a9c3a5f276`
+- `p-720647969289972a6c2edd04`
+- `p-5a30e1779df61a7697f34edf`
+- `p-4511a06b82e6caab0bc7c290`
+- `p-1bb00a2dcbb240fb75558d08`
+- `p-91844bbf9ef24d2277fea1ab`
+- `p-d989d83198f78590b51e45ec`
+- `p-5326a1ef0b2ea108e17cf460`
+- `p-8c2b9ab9498f16e8e868b067`
+- `p-44180dd3febbdc699af30848`
+- `p-4a7b786914571a19a637ccad`
+- `p-f263881a71a78495dd7aa6b3`
+- `p-fc400943704cb9073aaa5294`
+- `p-a70e3df9a0feb0502dcedae8`
+- `p-c0d45824d477ea7868df2f4b`
+- `p-2a86b6b2835c494949f2c35e`
+- `p-e5b1162ad57c9451b3dcb603`
+- `p-74204f64936deb8e789c7ecc`
+- `p-0cfaee36ec89e3ba1060b715`
+- `p-1926c0ec9785c4fbfd28c882`
+- `p-fe404357db4be22653bbaa6d`
 
-## rq-313b178bde2380312e2f41392197bde6
+## rq-2e0cc971ad5f737ffbf67a43af6c1824
 
-- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
-- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7f5de076de9496b5ff11efcd`
-- `p-833fe9e9efe1edcd732b125e`
-- `p-33b5ce5473dcc20d61e4d272`
-- `p-815fef635ce73a06d4c5b43c`
-- `p-6ee9c33f156ca3de72b4a1ae`
-- `p-a3271f7b24562d1cd9ae9a44`
-- `p-a1da074d3a6eb23a34f1e835`
-- `p-36de7599b5891942e8a06cc7`
-- `p-e73bc491f7e6e1b23348889b`
-- `p-8179167fad95146863480c64`
-- `p-130ecd3909defe9223dbfb50`
-- `p-38b83a31bc8b4c15f8abef73`
-- `p-970f947035e3e3fb52957bf7`
-- `p-9b3aab188607f6b048e688eb`
-- `p-6dcce622bb045c2f6f23396e`
-- `p-8a73771f051af01bd303e5e8`
-- `p-644ca7c8e6cb89d1dd9e6e48`
-- `p-198b39d2f4a2bf9ede5e4dcb`
-- `p-44de46e33e7bb52e60c19a35`
-- `p-0f36a1509b0a669b0b164f53`
+- `p-4d8e100ff794f963d33b4f5f`
+- `p-0669e6ffa3fdcf2b5f278264`
+- `p-e3834b74d1af5c070fb664a2`
+- `p-570d9ed2b2060cd1ac5563f2`
+- `p-0578f7912120fa40a0346560`
+- `p-0f8eba7183c5124c8147d323`
+- `p-c5b6b5d10861a05fb8ec552d`
+- `p-717527b188197a49f4e58bd8`
+- `p-415e81df1922a645477e656a`
+- `p-3e52e849e6080e7da6ddf556`
+- `p-78533cf2b68fe39831c3ab0e`
+- `p-de8f48ce45ab9e205d45dd9b`
+- `p-0d32de3d1f9c6b4108503ef1`
+- `p-de70f1b8787190db157232b7`
+- `p-0bb1ac2a81fcaa1b3318cf6b`
+- `p-ba6123287a51a3133ab37396`
+- `p-d690ac56ea964c62ca336fb2`
+- `p-4990bd74d84d63afcb681426`
+- `p-be1c560598c861701e9f3cca`
+- `p-e7bfd7f3bf4b68153b73d9e3`
 
-## rq-fce01a12eaf510cb95c54bba09876ae9
+## rq-41f9d4076724d682c953845850d59eb3
 
-- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
-- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 29
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-731535fef2d635642de36bec`
-- `p-92c9c61792ed9ec8389faf10`
-- `p-9590f995ea69b53d327c22f1`
-- `p-a7284eb6b8ad446ec605fc53`
-- `p-4ab449052cfc4d4d4bd17a68`
-- `p-53660ddec1f167ee7169e9b6`
-- `p-ebf7654ec9d5932dcd2df7f1`
-- `p-0438be7bb5b07cd66ddf4a87`
-- `p-180c668173264ed70b313927`
-- `p-7efad56fdcc9020397a93477`
-- `p-c354564884e72249bb3d6bbd`
-- `p-0efd05f1d12d114fd8b92ad2`
-- `p-70ec20c37ab3d773a45a20fc`
-- `p-0c6f9af1383ecbbf7e6fa8dc`
-- `p-eb4e29f7d5f4da64831a9d42`
-- `p-3eb05c9afb4eb37570d7b9d5`
-- `p-b6d904366813ce244797210d`
-- `p-2d4baa9c14febbf2178d4cd3`
-- `p-8eaf02186147234b8e3f0b8d`
-- `p-3667181494e2ca4fe2b4797a`
+- `p-e9ac6b2dc826bd088f71c123`
+- `p-2087b3a1f7f9b6f48c173081`
+- `p-1cfa8fc39eb1a78b7555f483`
+- `p-8084bbc40527a4ff6e56f197`
+- `p-255e53b15fcc6daad6a19e0a`
+- `p-186c41f5ba6550f513fb92b1`
+- `p-14ee54006f7fe00d6bad2029`
+- `p-23d939ba901cf1e24be6a9d0`
+- `p-4251674f1a94617192121e8a`
+- `p-958e8c0ea93af9770098bdcc`
+- `p-83465a0a379b50bf5e5322c3`
+- `p-0ab0e34e4d00c853716edd76`
+- `p-f458960f0c7e1ddd17274fa9`
+- `p-60e4ad4325809693631c05a1`
+- `p-09f22e06f5b2d3b3407597ca`
+- `p-c6ac5859d93ecff995de2f55`
+- `p-57d4c82b4b9ab65ca84cc5c3`
+- `p-378e01303e6abb9eaa688d12`
+- `p-6005449553a92c64fee3d192`
+- `p-ddbe4a8cf06a521295e07a20`
 
-## rq-b7abc688e609c67239e06aaf6d0d4dc9
+## rq-69228b2236df7a98e957792afb985824
 
-- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
-- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 39
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c21594166ff6435fb38d4fe1`
-- `p-fc8d42c0fe08d2073e8acb8c`
-- `p-8706f7b9e816509b7b3b3191`
-- `p-b0869adacdefd7954d3aa644`
-- `p-3c47319dda0e17826301707f`
-- `p-808da5be94beafd8d95fffa7`
-- `p-4a829b28905771b9304aa27e`
-- `p-5fab51d9d91fb093c3ca0df8`
-- `p-772de7b7252f771753b7f622`
-- `p-c0284c38b22340aa9da82072`
+- `p-9d9a7b615b4218aa11de7120`
+- `p-ff3c601c6715f34f425e477d`
+- `p-8ffe8544121ca3dbd2a8aa7c`
+- `p-46a0e0707128512528047b20`
+- `p-9f3d7c6aad69bafd9b2ad329`
+- `p-7db59d340ddfb3c5ffa490cb`
+- `p-7d397e1ed13916fd47a0d24b`
+- `p-9728cbc2d84fa888a9ccbb8f`
+- `p-ed25752f88c2f48d5105e071`
+- `p-90c98a7d7d729764d8d29593`
+- `p-8ca28c2ec2629357c5a2abbe`
+- `p-7168675297ba51f4a6b59764`
+- `p-11dcce89c73edcd17d79d099`
+- `p-d113f759960368caf65a9add`
+- `p-2bcc3e2defd3368bfded6a9b`
+- `p-ec5c6b68fd5e4f249de17a5d`
+- `p-c10ab403c0b03922ec02e5c8`
+- `p-8f3b59a9eed6a49e4d6bbf52`
+- `p-34fe383af4d8604a4c24b8e5`
+- `p-41c4646c29519c0b0727a678`
 
-## rq-fe29d740d4316156ab9cf0ce72682b67
+## rq-22aa728de4c409931fdc8fce750e44e5
 
-- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
-- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2e300d8406cf122c0e12604a`
-- `p-b0e8e0da677791202fa8e59b`
-- `p-3bf2f908c0bf21c922a096f8`
-- `p-600a581b14f26c68031ffba2`
-- `p-d4fb8722daf4c9addb8725f2`
-- `p-13123c0e185a6d3ede60d8f1`
-- `p-20a436af0c818f8f81c7dabc`
-- `p-14da2dcabc8480d9c6486e45`
-- `p-8cd099df22692136a0cb592a`
-- `p-3f39c81b0c700d7ea8208298`
-- `p-369a29ecf9bc817f1de5c816`
-- `p-88d6852cc617fc31e09fdd1d`
-- `p-76d2dec0c43b7eb6fbbd5c66`
-- `p-e5e3143f092ffef02d863bb1`
-- `p-b4e72141f3deec147727b52a`
-- `p-a1c913aacd8a09a73134cea9`
-- `p-2d458a3f4200e372a452ea7e`
-- `p-304033f5a368ddfad2206342`
-- `p-b33985301b10c0f911f8abc2`
-- `p-a16bb9ced794a915a757db7d`
+- `p-960322b301b1f1245ae3a0cb`
+- `p-d45a02fec42016d81b6de3c9`
+- `p-cfe1f53330657acb19510567`
+- `p-fab29bfeb8de0b9ff48d477b`
+- `p-2522a807cb3198eab7a3b1f4`
+- `p-be42223511cec05133e81e84`
+- `p-bebe3d71d062bdf2e4cbde50`
+- `p-4fad65dc4fc752b3385e349f`
+- `p-ee8888c4de34b81cfb00d305`
+- `p-3675bc84cdd7296bcd762985`
+- `p-e728998a891a9610101a4d35`
+- `p-0c57e4af357315f864c49518`
+- `p-e98b19095b4458d4bc4eb5da`
+- `p-721ac9dbbddde4afc154c548`
+- `p-947b0e92ab0ed12d570bd9e2`
+- `p-e63c9bdc5561d3eccb9aba86`
+- `p-e99cd8082254ac45a67ae5ce`
+- `p-b6dce65daf6cfcbb4882995b`
+- `p-8a693ed70f8ba24212062454`
+- `p-9e3d22f8c36439410b76dce7`
 
-## rq-6b54b183982e15530028c0d0a76e9d1a
+## rq-4482cac1a4fdacb1a595b864a6e5badc
 
-- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
-- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f2aee2df6bd0260d31060a54`
-- `p-2b96f2ba3c5fc995d3443384`
-- `p-081de9aeca2be0ebf0b96091`
-- `p-52ff53f221366d48774df494`
-- `p-e09aa9e5738dd39fd9bdea20`
-- `p-f5552b70bb3f58e4406f4987`
-- `p-2b7778d3e740f7eec699d998`
-- `p-f54bd405283df3c0121e7d1d`
-- `p-cab77fec7f9962714fd49bcc`
-- `p-7f5ab14fcbdfd03427255ae2`
-- `p-49ca53b7da7545b75161c5cd`
-- `p-7e95b35a73b0b1d073541f6d`
-- `p-adf7dbf99de393cb309c99e7`
-- `p-475a1c601912772546534b36`
-- `p-9fa209c935ff46153ae3598e`
-- `p-ac0a28802525e38bc2fad80e`
-- `p-7dbf42be41752a115db42020`
-- `p-c814ff50f877a59d3915efb8`
-- `p-7f2e7850958bcf0b97222895`
-- `p-cb3cff09f1a2fd337e362ffb`
+- `p-729ada036b4d6899b6b5c301`
+- `p-52136a6e05bd7c3eb556805f`
+- `p-6d0f2f663042b41bf8b96099`
+- `p-2610fdc61722db95d4722135`
+- `p-0cc55734e9112f94388e518e`
+- `p-144100dd0e4300035cd5cf24`
+- `p-6370d0c7f9be3bda3f773022`
+- `p-2d2decfb1b6eb38f7e7426e3`
+- `p-2dcc045e67abd89ca0e05076`
+- `p-0c693e1768b92a4dc5085f31`
+- `p-9bb455bb3d7098ab9688c845`
+- `p-c17b34c24bf8f68a0dd824bb`
+- `p-cc20794c815585466b9879f9`
+- `p-cdd23308b77e0dd28597bc8b`
+- `p-48f157d0154f4bd16975d20a`
+- `p-44185dc8e90690a15d2851c7`
+- `p-f20ceff77b4f3714c405d79e`
+- `p-cd5b77f1d7f23e848cf171c0`
+- `p-f372e3e569b47ec3d9f2fb81`
+- `p-39bddc2a1628564dd6e99d10`
 
-## rq-0a830bb07fe282148f874b73d851ba70
+## rq-4511f3602860f270f57314e952957a9a
 
-- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
-- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0dbc697b857b994408d17a05`
-- `p-287974c418a4745c311174dd`
-- `p-28713bbbb20e2ed3fd02cf84`
-- `p-503ceba815408ecd116929dc`
-- `p-78f339ab4e66791a2fe4d35c`
-- `p-9b10dd7d4d90bae0b7192b5e`
-- `p-612184a4826b1f35db0f9140`
-- `p-57eb430429953fd627d1e930`
-- `p-21db8ff2306f68f2ffa9ecb4`
-- `p-90b4aa7f2b0fc5df4f613634`
-- `p-1871bb1e29bdeead55885aad`
-- `p-1e32d2cbb606246f1ad4aa8e`
-- `p-17a0e69717e9ba249b9960e8`
-- `p-5526c64ac352a2c1eeaa2542`
-- `p-a849292e970f28ab5ed3d190`
-- `p-1a362e1d992395916b56cd7f`
-- `p-e8b7c80a79f25d0be529c899`
-- `p-e948371a9c095a5f5811ae8d`
-- `p-220f2d369945577bf731e43f`
-- `p-783b50e30d64d81c790191f9`
+- `p-aa5d215aea845f94b010d60e`
+- `p-434ff0d91b7f4d58ee8f1223`
+- `p-7aaee7bf428588d5d22e3af2`
+- `p-b2327ae3c1862e52cae6f82a`
+- `p-08beb4d6a03961bbcab15056`
+- `p-4e2056479ee4054957bae64c`
+- `p-ee636a3954e498539394d2ce`
+- `p-3af90a1c6feb88f967950a96`
+- `p-2bc3c197d18484b50e7697a6`
+- `p-deb1924ec43caef145c084f5`
+- `p-fc6d8266c21b9a9a48d373b6`
+- `p-dd7a8515a8f6c4f6b239a66c`
+- `p-5e13a8a5bf9622e56874021d`
+- `p-b690d9a4194d8bae6f1382e4`
+- `p-b849a5244b7d4dbf33525f8d`
+- `p-b342622ea372894f9bcd5a62`
+- `p-4356b4323609b7d221a4b139`
+- `p-cb6385ed939b001a1cab628e`
+- `p-8dca9b6c94225bbdc3b096ec`
+- `p-bdad5701d86a84a4043bd498`
