@@ -29,6 +29,14 @@
       "passageId": "p-e4f5f0002f385a443e459fcb",
       "versionId": "",
       "quote": "IBAN: BE76 6790 0001 9295 ; BIC: GEBABEBB."
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-b9d6773462014da9695788aa",
+      "versionId": "",
+      "quote": "uitsluitend door overschrijving op de bankrekening van het Rijksinstituut"
     }
   ],
   "actor": {
@@ -39,14 +47,20 @@
     "text": "Pays the social-part withholding, for all institutions concerned (RSZ, funds and RSVZ), to the 'Retenue Sociale Inhoudingen' account rather than directly to RSVZ.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Law (conflicts with this guidance): art. 53bis/2 of the general regulation, restored by the royal decree of 17 July 2024, says the amount withheld under art. 15/1 § 6 is paid at the same time as the payment to the (sub)contractor and exclusively by transfer to the bank account of the Rijksinstituut (RSVZ).",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Conflicts with the RSVZ press release ('aan het RSVZ worden gestort') and, per the register, with RSVZ's own page and the royal decree of 17 July 2024; the authoritative payee must be confirmed before any payment instruction is shown.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "Second-reader check 2026-12-08: the conflict was recorded only by reference to the register; the law text is archived and is now cited (e4, royal-decree-2024-07-17, art. 53bis/2: 'uitsluitend door overschrijving op de bankrekening van het Rijksinstituut'). The texts read do not say whose account 'Retenue Sociale Inhoudingen' is, so whether RSZ's instruction can be squared with the decree stays open; the law governs and no payee may be shown as settled."
   ],
   "review": null
 }

@@ -2,6 +2,8 @@
 
 Removing the Gazette notices ([ADR 0055](../../adr/0055-personal-data-in-archived-legal-sources.md)) regenerated the research queue, so batches [P1-029](../research/legal-research-p1-029.md) and [P1-030](../research/legal-research-p1-030.md) now name other packages than the [earlier P1-029](p1-029.md) and [P1-030](p1-030.md) results. This page covers the 18 packages in those two current batches that were not yet researched: 8 in P1-029 and 10 in P1-030. The other two current P1-029 packages were researched earlier. Five agents worked in parallel, each on its own sources. Every proposition is PROPOSED with `review: null`: unreviewed research, not legal advice and not an executable rule. RVA leaflets and RSZ pages are guidance and labelled as such. `python3 scripts/legal-review.py check` passed for the combined set.
 
+> All propositions on this page were re-read in [the second-reader check](p1-026-030-check.md).
+
 Gap found: chapter XVI of the ministerial decree of 26 November 1991 is in no assigned package. Later checked ([completion pass](p1-026-030-completion.md#fourth-pass-source-batches-5-to-7-of-8-december-2026)): its arts. 83 to 86bis are repealed since 1 January 2025 and concern the employer's certificate of temporary unemployment, not the C3.2A control form.
 
 The agents' reports follow, unchanged apart from heading levels.
