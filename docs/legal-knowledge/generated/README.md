@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 535. Passage ranges: 78633.
+Sources: 545. Passage ranges: 79248.
 
 ## Extraction status
 
-- EXTRACTED: 522
+- EXTRACTED: 532
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -134,6 +134,8 @@ Sources: 535. Passage ranges: 78633.
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
 | [FOD Financien, Belcotax-on-web brochure, income 2026 (not law)](sources/belcotax-on-web-brochure-income-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 302 |
+| [FOD Financien, Belcotax-on-web pre-opening brochure, version 2.0 of 3 November 2026 (not law)](sources/belcotax-on-web-preopening-brochure-2026-11-03.md) | VERIFIED | EXTRACTED | 231 |
+| [Beswic (FOD WASO), Check Out at Work implementing decree published, 9 October 2026 (not law)](sources/beswic-check-out-at-work-2026-10-09.md) | VERIFIED | EXTRACTED | 10 |
 | [Brugel decision 136 of 17 June 2020 approving amendments to the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-136-2020-technical-regulations.md) | VERIFIED | EXTRACTED | 18 |
 | [Brugel decision 260 of 21 February 2024 approving the Brussels gas distribution technical regulation, Gazette text](sources/brugel-decision-260-2024-gas-technical-regulation-gazette.md) | VERIFIED | EXTRACTED | 210 |
 | [Brugel decision 302 of 18 December 2024 on the model gas connection contract of Sibelga](sources/brugel-decision-302-2024-sibelga-gas-connection-contract.md) | VERIFIED | EXTRACTED | 5 |
@@ -189,13 +191,16 @@ Sources: 535. Passage ranges: 78633.
 | [RSZ administrative instructions 2026/4, Limosa, exceptions](sources/limosa-rsz-instructions-exceptions.md) | VERIFIED | EXTRACTED | 28 |
 | [RSZ administrative instructions 2026/4, Limosa, general](sources/limosa-rsz-instructions-introduction.md) | VERIFIED | EXTRACTED | 28 |
 | [Mijn VerbouwPremie information sheet for contractors (guidance, not law)](sources/mvp-contractor-information-sheet.md) | VERIFIED | EXTRACTED | 24 |
+| [news.belgium.be, electronic registration when leaving a construction site, 14 February 2026 (not law)](sources/news-construction-check-out-2026-02-14.md) | VERIFIED | EXTRACTED | 1 |
 | [Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)](sources/news-flexi-job-scope-2026-06-22.md) | VERIFIED | EXTRACTED | 3 |
 | [Council of Ministers, draft royal decree excluding joint committee 121 (cleaning) from flexi-jobs, news.belgium.be, 2 October 2026 (not law)](sources/news-pc121-flexi-exclusion-2026-10-02.md) | VERIFIED | EXTRACTED | 1 |
+| [news.belgium.be, RSVZ guides companies before the invoice withholding starts, 28 September 2026 (not law)](sources/news-rsvz-withholding-2026-09-28.md) | VERIFIED | EXTRACTED | 6 |
 | [Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)](sources/pc124-minimum-wages-2026.md) | VERIFIED | EXTRACTED | 19 |
 | [RSVZ, withholding in the social status of the self-employed (guidance)](sources/rsvz-withholding.md) | VERIFIED | EXTRACTED | 18 |
 | [RSVZ press release of 28 September 2026 on the withholding on invoices (not law)](sources/rsvz-withholding-press-release-2026-09-28.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ, Checkinatwork portal page with the notice that check in and out for works in immovable property starts on 1 April 2027 (not law)](sources/rsz-checkinatwork-portal.md) | VERIFIED | EXTRACTED | 13 |
 | [RSZ, Checkinatwork: who registers presence (not law)](sources/rsz-checkinatwork-who-registers.md) | VERIFIED | EXTRACTED | 22 |
+| [RSZ, Check in and out at work leaflet for works in immovable property and ready-mixed concrete (not law)](sources/rsz-ciao-leaflet-construction.md) | VERIFIED | EXTRACTED | 3 |
 | [RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)](sources/rsz-client-report-about.md) | VERIFIED | EXTRACTED | 27 |
 | [RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)](sources/rsz-client-report-who.md) | VERIFIED | EXTRACTED | 16 |
 | [RSZ, DmfA instructions, obligations towards RSZ, Checkinatwork (not law)](sources/rsz-dmfa-check-in-at-work.md) | VERIFIED | EXTRACTED | 28 |
@@ -416,6 +421,7 @@ Sources: 535. Passage ranges: 78633.
 | [Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)](sources/night-work-royal-decree-1998-04-16.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)](sources/normal-wage-bad-weather-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act](sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 18 August 2025 amending annex III of the RD/CIT 92 on overtime](sources/overtime-annex-iii-royal-decree-2025-08-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction](sources/pc124-agency-work-binding-2015-10-26.md) | VERIFIED | EXTRACTED | 26 |
@@ -466,6 +472,7 @@ Sources: 535. Passage ranges: 78633.
 | [Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract](sources/programme-act-2006-limosa.md) | SUPERSEDED | EXTRACTED | 54 |
 | [Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities](sources/programme-act-2022-12-26.md) | VERIFIED | EXTRACTED | 334 |
 | [Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)](sources/programme-act-2023-12-22.md) | VERIFIED | EXTRACTED | 290 |
+| [Programme Act of 18 July 2025](sources/programme-act-2025-07-18.md) | VERIFIED | EXTRACTED | 314 |
 | [Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)](sources/programme-act-2026.md) | VERIFIED | EXTRACTED | 234 |
 | [Erratum to the Programme Act of 30 May 2026, as published in the Belgian Official Gazette of 19 June 2026, first edition (p. 32763; excerpt: PDF page 105)](sources/programme-act-2026-erratum-gazette-2026-06-19.md) | VERIFIED | EXTRACTED | 5 |
 | [Act of 4 January 1974 on public holidays, Justel consolidated text](sources/public-holidays-act-1974.md) | VERIFIED | EXTRACTED | 58 |
@@ -579,6 +586,7 @@ Sources: 535. Passage ranges: 78633.
 | [Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex](sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md) | VERIFIED | EXTRACTED | 147 |
 | [Royal decree of 20 December 2024 amending the KB/WIB 92 on the exemptions from paying over payroll withholding tax](sources/withholding-exemption-amendment-royal-decree-2024-12-20.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 24 July 2026 amending the rules for applying payroll withholding tax](sources/withholding-rules-royal-decree-2026-07-24.md) | VERIFIED | EXTRACTED | 19 |
+| [Royal decree of 12 December 2024 amending the RD/CIT 92 on professional withholding tax](sources/withholding-tax-royal-decree-2024-12-12.md) | VERIFIED | EXTRACTED | 13 |
 | [Act of 8 April 1965 establishing work rules, Justel consolidated text](sources/work-rules-act-1965.md) | VERIFIED | EXTRACTED | 72 |
 | [Royal decree of 10 June 2001 on uniform definitions of working-time data for social security](sources/working-time-definitions-royal-decree-2001.md) | VERIFIED | EXTRACTED | 108 |
 
@@ -601,9 +609,11 @@ Sources: 535. Passage ranges: 78633.
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
+| [High Council for Prevention and Protection at Work, advice 281 of 2 June 2026 on the draft check-out royal decree (not law)](sources/hrpbw-advice-281-check-out-construction.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Liantis, postponement of the extended presence registration for works in immovable property (not law)](sources/liantis-checkinatwork-postponement-2026-09-11.md) | SECONDARY_SOURCE | EXTRACTED | 27 |
 | [Liantis, waiting for new sectors that exclude flexi-jobs (not law)](sources/liantis-flexi-job-sector-exclusions.md) | SECONDARY_SOURCE | EXTRACTED | 24 |
 | [Liantis, withholding for social debts at RSVZ (not law)](sources/liantis-rsvz-withholding.md) | SECONDARY_SOURCE | EXTRACTED | 26 |
+| [National Labour Council, advice 2.465 of 21 October 2025 on attendance registration for works in immovable property (not law)](sources/nar-advice-2465-attendance-registration.md) | SECONDARY_SOURCE | EXTRACTED | 19 |
 | [OECCBB blog, INASTI withholding, art. 15/1 of royal decree no. 38 applicable on 30 October 2026, French (not law)](sources/oeccbb-inasti-withholding-2026-10-26.md) | SECONDARY_SOURCE | EXTRACTED | 30 |
 | [PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-a-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
 | [PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-b-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 23 |
