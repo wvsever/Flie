@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 601. Passage ranges: 81535.
+Sources: 604. Passage ranges: 81580.
 
 ## Extraction status
 
-- EXTRACTED: 588
+- EXTRACTED: 591
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -202,6 +202,8 @@ Sources: 601. Passage ranges: 81535.
 | [FPS Employment contact page for the labour inspection (Toezicht op de Sociale Wetten), with the regional directorates and addresses (not law)](sources/fps-employment-labour-inspection-offices.md) | VERIFIED | EXTRACTED | 60 |
 | [FOD WASO posting information sheet for joint committee 124, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-en.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, French version (not law)](sources/fps-employment-posting-sheet-pc124-fr.md) | VERIFIED | EXTRACTED | 157 |
+| [FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act of 2 August 2002): 10.5% for the second half of 2026, legal interest rate 4.5% for 2026; guidance, not law](sources/fps-finance-late-payment-rate-page.md) | VERIFIED | EXTRACTED | 15 |
+| [FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not law](sources/fps-finance-legal-interest-rates-note-2026-h2.md) | VERIFIED | EXTRACTED | 15 |
 | [FOD WASO, updated welfare models and forms, 31 March 2026 (text-only index; linked forms not acquired)](sources/fps-welfare-forms-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Ghent general conditions for occupying public space, version of September 2025 (not law)](sources/ghent-public-space-occupation-general-conditions.md) | VERIFIED | EXTRACTED | 8 |
 | [National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table](sources/holiday-office-days-per-week.md) | VERIFIED | EXTRACTED | 9 |
@@ -475,6 +477,7 @@ Sources: 601. Passage ranges: 81535.
 | [Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024](sources/pc124-basic-safety-cao-binding-2024-02-21.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions](sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md) | VERIFIED | EXTRACTED | 108 |
 | [Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions for 2009-2010 (expired 31 December 2010; not the 2011 agreement in force)](sources/pc124-conditions-cao-2011-binding-2012-09-20-b.md) | SUPERSEDED | EXTRACTED | 104 |
+| [Royal decree of 12 July 2009 on the working time of staff in some undertakings under the Joint Committee for Construction (PC 124): drivers carrying materials and tools to the sites, and drivers and loaders in the building-materials trade and ready-mixed concrete undertakings; replaces the decrees of 10 August 2005, 5 March 2006 and 12 August 2008, Justel consolidated text](sources/pc124-drivers-working-time-royal-decree-2009-07-12.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, temporary, expired on 1 June 2000 (history only)](sources/pc124-economic-unemployment-conditions-royal-decree-1999.md) | SUPERSEDED | EXTRACTED | 14 |
 | [Royal decree of 13 March 2011 obliging PC 124 employers to notify the RVA of the first day of an art. 51 suspension, original Gazette text (repealed from 1 October 2012)](sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md) | SUPERSEDED | EXTRACTED | 9 |
 | [Royal decree of 30 July 2010 on temporary unemployment for economic reasons of workers in the PC 124 construction sector, consolidated](sources/pc124-economic-unemployment-royal-decree-2010.md) | VERIFIED | EXTRACTED | 15 |

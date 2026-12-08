@@ -1070,6 +1070,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9',
   },
   {
+    id: 'pc124-drivers-working-time-royal-decree-2009-07-12',
+    title:
+      'Royal decree of 12 July 2009 on the working time of staff in some undertakings under the Joint Committee for Construction (PC 124): drivers carrying materials and tools to the sites, and drivers and loaders in the building-materials trade and ready-mixed concrete undertakings; replaces the decrees of 10 August 2005, 5 March 2006 and 12 August 2008, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/07/12/2009202306/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3a7737fed358cfb453d155a68e86b7b85ca1777182918a2f046038f57b4f7e7b',
+  },
+  {
+    id: 'fps-finance-late-payment-rate-page',
+    title:
+      'FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act of 2 August 2002): 10.5% for the second half of 2026, legal interest rate 4.5% for 2026; guidance, not law',
+    url: 'https://financien.belgium.be/nl/over_de_fod/structuur_en_diensten/algemene_administraties/thesaurie/rentevoet_betalingsachterstand_handelstransacties',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6e70fc93d1aaefcf48ea178287438cb14a789229a54deebcb31a38130df3f59b',
+  },
+  {
+    id: 'fps-finance-legal-interest-rates-note-2026-h2',
+    title:
+      'FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not law',
+    url: 'https://financien.belgium.be/sites/default/files/thesaurie/Fiche%20NL%20wettelijke%20rentevoeten%20tweede%20sem%202026.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8c596d8699e5bd29a86f6f8b11b6f335f0ed833e9f2e9255dc80b346019b518a',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
