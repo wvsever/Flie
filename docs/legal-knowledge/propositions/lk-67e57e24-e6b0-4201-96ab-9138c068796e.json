@@ -96,6 +96,62 @@
       "passageId": "p-0e9fbaf8b737959a230b709f",
       "versionId": "",
       "quote": "De belastingvermindering voor overwerk wordt automatisch berekend op grond van de gegevens vermeld in de aangifte in de inkomstenbelasting, overgenomen van de fiches 281.10."
+    },
+    {
+      "id": "e12",
+      "sourceId": "income-tax-code-art-154bis-income-2026",
+      "sourceSha256": "87b8f434829b34b07943e9f2063fa184f44c56b0644c245d1f3b8ef06816318f",
+      "passageId": "p-bd5564e7bd99a335b4e4526d",
+      "versionId": "",
+      "quote": "heeft uitwerking op 01.01.2026 en is van toepassing op de overuren die vanaf die datum worden gepresteerd"
+    },
+    {
+      "id": "e13",
+      "sourceId": "income-tax-code-art-154bis-income-2026",
+      "sourceSha256": "87b8f434829b34b07943e9f2063fa184f44c56b0644c245d1f3b8ef06816318f",
+      "passageId": "p-4d5df833993fc858c5ad4607",
+      "versionId": "",
+      "quote": "Indien meer dan 180 uren als overwerk zijn gepresteerd"
+    },
+    {
+      "id": "e14",
+      "sourceId": "income-tax-code-art-154bis-income-2026",
+      "sourceSha256": "87b8f434829b34b07943e9f2063fa184f44c56b0644c245d1f3b8ef06816318f",
+      "passageId": "p-4d5df833993fc858c5ad4607",
+      "versionId": "",
+      "quote": "wordt opgetrokken tot 280 uren voor de werknemers en de uitzendkrachten"
+    },
+    {
+      "id": "e15",
+      "sourceId": "income-tax-code-art-154bis-income-2026",
+      "sourceSha256": "87b8f434829b34b07943e9f2063fa184f44c56b0644c245d1f3b8ef06816318f",
+      "passageId": "p-4d5df833993fc858c5ad4607",
+      "versionId": "",
+      "quote": "wordt opgetrokken tot 360 uren voor de werknemers en de uitzendkrachten"
+    },
+    {
+      "id": "e16",
+      "sourceId": "income-tax-code-art-154bis-income-2025",
+      "sourceSha256": "5650099328412c6ee9838b2dcf1069379fa7deaec44361662062df119d17d0b3",
+      "passageId": "p-9a454a626b374c263eaa3d4b",
+      "versionId": "",
+      "quote": "180 uren voor de werknemers tewerkgesteld bij werkgevers die werken in onroerende staat verrichten op voorwaarde dat zij gebruik maken van een in hoofdstuk V, afdeling 4, van de wet van 4 augustus 1996 betreffende het welzijn van de werknemers bij de uitvoering van hun werk bedoeld elektronisch aanwezigheidsregistratiesysteem"
+    },
+    {
+      "id": "e17",
+      "sourceId": "income-tax-code-art-154bis-income-2025",
+      "sourceSha256": "5650099328412c6ee9838b2dcf1069379fa7deaec44361662062df119d17d0b3",
+      "passageId": "p-9a454a626b374c263eaa3d4b",
+      "versionId": "",
+      "quote": "opgetrokken tot 180 uren voor de aanslagjaren 2020, 2021, 2023, 2024, 2025 en 2026"
+    },
+    {
+      "id": "e18",
+      "sourceId": "income-tax-code-art-154bis-income-2025",
+      "sourceSha256": "5650099328412c6ee9838b2dcf1069379fa7deaec44361662062df119d17d0b3",
+      "passageId": "p-9a454a626b374c263eaa3d4b",
+      "versionId": "",
+      "quote": "Indien meer dan 130 uren als overwerk zijn gepresteerd"
     }
   ],
   "actor": {
@@ -114,6 +170,10 @@
     {
       "text": "Guidance (circular 2026/C/40): the total hours on the fiche must never be capped at the first 180, 280 or 360 hours; the employee's tax reduction is computed automatically from the fiche data.",
       "evidenceIds": ["e8", "e11"]
+    },
+    {
+      "text": "Legal basis, legislation (art. 154bis WIB 92, income-2026 version): the reduction for overtime performed from 1 January 2026 is capped at 180 hours, raised to 280 hours for qualifying road/rail works with presence registration and to 360 hours for the hotel joint committee; it has no construction-specific ceiling. The income-2025 version, which governs earlier overtime, has a 130-hour base, a general 180-hour raise for assessment years up to 2026 only, and a 180-hour immovable-works ceiling with registration with no end year.",
+      "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17", "e18"]
     }
   ],
   "exceptions": [],
@@ -130,8 +190,8 @@
     }
   ],
   "limitations": [
-    "Guidance only: belcotax-on-web-brochure-income-2026 (FOD Financiën technical brochure, INSTRUCTION) and circular 2026/C/40 (INSTRUCTION); the legal basis is art. 154bis WIB 92 and the KB/WIB 92 fiche model, which are not archived in their income-2026 versions. Field numbers (2.xxx) are Belcotax zones; the brochure warns it may still change.",
-    "Legislation vs guidance, unresolved: for overtime performed from 1 January 2026 the Act of 15 July 2026 (arts. 47 and 49, legislation) removes the construction-specific 180-hour ceiling with registration from art. 154bis and keeps only 180 hours generally and 280 hours for qualifying road/rail works; the income-2026 brochure still has the separate 'construction with registration system' field 2.176. The brochure gives no reason. It may serve overtime performed before 2026 and paid in 2026 (to which the new rules do not apply under art. 49), but no archived text says so, and the brochure has no field for a 130-hour ceiling that the old rules would then imply for other sectors. Which field 2026 construction overtime belongs in is therefore not stated; follow the administration's or social secretariat's instructions.",
+    "Guidance only for the fiche fields: belcotax-on-web-brochure-income-2026 (FOD Financiën technical brochure, INSTRUCTION) and circular 2026/C/40 (INSTRUCTION). The legal basis of the ceilings, art. 154bis WIB 92, is now archived as legislation (FisconetPlus versions of art. 154bis WIB 92 for income 2025 (income-tax-code-art-154bis-income-2025, LEGISLATION, VERIFIED), income 2026 (income-tax-code-art-154bis-income-2026, LEGISLATION, VERIFIED) and income 2027 (income-tax-code-art-154bis-income-2027, LEGISLATION, FUTURE_EFFECTIVE); FisconetPlus is an administrative consolidation and the Belgian Official Gazette text governs); the KB/WIB 92 fiche model for income 2026 is not archived. Field numbers (2.xxx) are Belcotax zones; the brochure warns it may still change.",
+    "Legislation vs guidance, unresolved: for overtime performed from 1 January 2026 art. 154bis (income-2026 version, legislation) has no construction-specific 180-hour ceiling with registration, only 180 hours generally, 280 hours for qualifying road/rail works and 360 hours for the hotel joint committee; the income-2026 brochure (guidance) still has the separate 'construction with registration system' field 2.176. The brochure gives no reason. The income-2025 version of art. 154bis, which governs overtime performed before 2026, keeps the 180-hour immovable-works ceiling with registration without an end year, while its general 180-hour raise stops at assessment year 2026 (income 2025); that is consistent with field 2.176 serving overtime performed before 2026 and paid in 2026, but no archived text says so, the brochure has no field for the 130-hour base the old text would then give other sectors, and art. 154bis measures hours 'performed during the taxable period' without addressing a different payment year. Which field 2026 construction overtime belongs in is therefore not stated; follow the administration's or social secretariat's instructions. See the art. 154bis proposition (lk-afe1853b-9049-4d80-aa73-173dbe78ea04).",
     "Notable for Flie: the fiche needs per-worker totals of overtime hours with an overtime premium, by premium rate and by ceiling category (including whether hours were on qualifying road/rail works). Flie's approved time records could feed a payroll export of hour totals, but Flie must not assign ceiling categories or file fiches. Withholding-tax declarations and fiches 281.10 are made by the employer or social secretariat, not by Flie. Unreviewed research proposition, not legal advice; empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
   "review": null
