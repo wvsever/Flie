@@ -139,8 +139,10 @@ export interface SafetyLack {
    * has no first day on a construction site), with the site information before the first day;
    * info: covered by a training or an exemption, but the site information is still needed
    * before the first day, `on` (royal decree of 25 January 2001, art. 50bis, § 4: "in elk geval",
-   * saved copy royal-decree-2023-04-07; art. 50septies exempts only §§ 1 to 3). Whether § 4
-   * means each site is not settled by the text, so Flie names only the first day on any site.
+   * "voorafgaand aan de tewerkstelling op de bouwplaats", saved copy royal-decree-2023-04-07;
+   * art. 50septies exempts only §§ 1 to 3). The decree does not say whether once or for each
+   * site, so Flie reminds of it up to the first day on each site (owner decision of 8 December
+   * 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4), for a worker still in the first month too.
    * `due` and `info` are advice, never a gap.
    */
   readonly why: 'none' | 'ended' | 'future' | 'due' | 'info';
@@ -158,26 +160,27 @@ export const isAdvice = (lack: SafetyLack): boolean => lack.why === 'due' || lac
  * With a first day on a construction site (null while there is none yet), basic safety training
  * not yet obtained is due, not lacking, until a month after it; and a worker covered by a training
  * or an exemption ground (art. 50bis § 2 presumes the training; art. 50septies exempts only §§ 1
- * to 3) still needs the site information of § 4 up to that day. Left out, neither applies.
+ * to 3) still needs the site information of § 4 up to the first day on this site, `firstDayHere`
+ * (null while there is none; left out, the first day on any site). A worker in the first month
+ * starting on a further site needs it there as well. Left out, neither applies.
  */
 export function lacking(
   required: readonly SafetyKind[],
   records: readonly SafetyRecord[],
   day: string,
   firstDay?: string | null,
+  firstDayHere?: string | null,
 ): SafetyLack[] {
+  const here = firstDayHere === undefined ? firstDay : firstDayHere;
+  const newSite = here !== undefined && (here === null || day <= here);
   const lacks: SafetyLack[] = [];
   for (const kind of SAFETY_KINDS) {
     if (!required.includes(kind)) continue;
     const own = records.filter((record) => record.kind === kind);
     const covering = own.filter((record) => covers(record, day));
     if (covering.length > 0) {
-      if (
-        kind === 'basic-safety' &&
-        firstDay !== undefined &&
-        (firstDay === null || day <= firstDay)
-      )
-        lacks.push({ kind, why: 'info', on: firstDay });
+      if (kind === 'basic-safety' && firstDay !== undefined && newSite)
+        lacks.push({ kind, why: 'info', on: here ?? null });
       continue;
     }
     const ended = own
@@ -193,8 +196,13 @@ export function lacking(
       kind === 'basic-safety' &&
       firstDay !== undefined &&
       (firstDay === null || day <= firstMonthEnds(firstDay))
-    )
+    ) {
       lacks.push({ kind, why: 'due', on: firstDay === null ? null : firstMonthEnds(firstDay) });
+      // Without a first day, the due text already names the site information; with one, it is
+      // named for each new site (owner decision of 8 December 2026).
+      if (firstDay !== null && firstDayHere !== undefined && newSite)
+        lacks.push({ kind, why: 'info', on: here ?? null });
+    }
     else if (later.length > 0) lacks.push({ kind, why: 'future', on: later[0] ?? null });
     else lacks.push({ kind, why: 'none', on: null });
   }
@@ -358,13 +366,22 @@ export function planWarnings(
     requiredKinds(safety.requirements, safety.temporaryMobile, worksiteId);
   // A shift shown at a site requiring basic safety training is a day on a construction site,
   // even before the server has counted it.
+  // The same per worker and site, for the site information on each new site (owner decision of
+  // 8 December 2026); without the server's days per site, only the first day on any site counts.
   const firstDays = new Map<string, string>();
+  const siteDays = new Map<string, string>();
+  const at = (workerId: string, worksiteId: string): string => `${workerId}/${worksiteId}`;
   for (const day of safety.firstSiteDays) firstDays.set(day.workerId, day.firstDay);
+  for (const day of safety.siteFirstDays ?? [])
+    siteDays.set(at(day.workerId, day.worksiteId), day.firstDay);
   for (const shift of ordered) {
-    const known = firstDays.get(shift.workerId);
-    if (required(shift.worksiteId).includes('basic-safety') && (known ?? '9') > shift.date)
+    if (!required(shift.worksiteId).includes('basic-safety')) continue;
+    if ((firstDays.get(shift.workerId) ?? '9') > shift.date)
       firstDays.set(shift.workerId, shift.date);
+    const key = at(shift.workerId, shift.worksiteId);
+    if ((siteDays.get(key) ?? '9') > shift.date) siteDays.set(key, shift.date);
   }
+  const perSite = safety.siteFirstDays !== undefined;
   for (const shift of ordered) {
     const visit = `${shift.date}/${shift.workerId}/${shift.worksiteId}`;
     if (seen.has(visit)) continue;
@@ -372,7 +389,13 @@ export function planWarnings(
     const kinds = required(shift.worksiteId);
     if (kinds.length === 0) continue;
     const records = safety.qualifications.filter((record) => record.workerId === shift.workerId);
-    const lacks = lacking(kinds, records, shift.date, firstDays.get(shift.workerId) ?? null);
+    const lacks = lacking(
+      kinds,
+      records,
+      shift.date,
+      firstDays.get(shift.workerId) ?? null,
+      perSite ? (siteDays.get(at(shift.workerId, shift.worksiteId)) ?? null) : undefined,
+    );
     if (lacks.length === 0) continue;
     const what = lacks.map((lack) => `${lack.kind}:${lack.why}:${lack.on ?? ''}`).join(',');
     const key = `${shift.workerId}/${shift.worksiteId}/${what}`;

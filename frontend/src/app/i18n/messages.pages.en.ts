@@ -395,7 +395,7 @@ export const pagesEn = {
   'workingTime.next.companyWeek':
     "Within the Act's 40 hours. Check how the work rules or the sector agreement make up for these hours; Flie computes no pay.",
   'workingTime.next.saturday':
-    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work for blue-collar workers in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement.",
+    "In construction (PC 124), royal decree no. 213, art. 7 § 2, allows Saturday work for blue-collar workers in three cases, without prejudice to other derogations the law allows (Act of 6 April 1960, art. 5). It needs the agreement of the majority of the union delegation, or without one an accession protocol signed with at least one worker and countersigned by the regional union secretaries. It also needs the worker's voluntary written agreement, signed by worker and employer before the work starts and kept on site. At most 96 hours a year. Record a signed one as a working-time arrangement. When such a derogation puts work outside the Saturday limit of the Act of 6 April 1960 (art. 4), art. 5 requires that \"de Minister tot wiens bevoegdheid de arbeid behoort\" (the Minister responsible for labour) be informed in the manner and within the time the King sets, unless the arrangement is provided for in the work rules; the royal decree of 30 May 1960, art. 2, asks for a letter to the social inspector of the district where the works are carried out, at the latest the day before the derogation is used. An employer without work rules available at the place of the works cannot rely on these derogations (Act of 6 April 1960, art. 5).",
   'workingTime.next.saturdayAgreement':
     "The worker's Saturday agreement from {date} applies (royal decree no. 213, art. 7 § 2): at most 96 hours a year, which Flie does not count. It does not replace the union delegation's agreement or the accession protocol, nor the three listed cases.",
   'arrangements.back': 'Settings',
@@ -1031,10 +1031,15 @@ export const pagesEn = {
   'replacement.pc124':
     'Construction (PC 124): {date}, set by the joint committee’s decision of 2 July 2026, made binding by the royal decree of 7 September 2026. Applies if your company falls under PC 124.',
   'replacement.usePc124': 'Use the PC 124 day',
+  'replacement.pc124Recorded':
+    'Construction (PC 124): {date}, set by the joint committee’s decision of 2 July 2026, made binding by the royal decree of 7 September 2026. Suggested first because your company recorded joint committee 124 for its manual workers; you can choose another day.',
+  'replacement.pc124ChosenRecorded':
+    'The day the royal decree sets for PC 124, the joint committee your company recorded for its manual workers.',
+  'replacement.useFirstWorkingDay': 'Use the first usual working day after',
   'replacement.pc124Chosen': 'The day the royal decree sets for PC 124.',
   'replacement.title': 'Holidays that need a replacement day in {year}',
   'replacement.intro':
-    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless another day was set by the joint committee (only once a royal decree makes it binding), the works council, the union delegation or the workers, or by individual agreement, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day; you add it, or another day, and the plan treats it as a day off.',
+    'A public holiday on a Sunday or on a usual day off is replaced by a usual working day. Unless another day was set by the joint committee (only once a royal decree makes it binding), the works council, the union delegation or the workers, or by individual agreement, it is the first usual working day after the holiday (Act of 4 January 1974 on public holidays, arts. 6 to 9). Flie suggests that day, or, for a company that recorded joint committee 124 for its manual workers, the day the royal decree sets for PC 124; you add it, or another day, and the plan treats it as a day off.',
   'replacement.usualDaysOff': 'Usual days off besides Sunday',
   'replacement.onSunday': '{date}, a Sunday',
   'replacement.onUsualDayOff': '{date}, a usual day off',

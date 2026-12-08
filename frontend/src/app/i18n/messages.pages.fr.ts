@@ -352,7 +352,8 @@ export const pagesFr: PageMessages = {
     'Compté à partir de 9 heures les jours de 9 heures enregistrés, samedis compris : {hours} sur 180',
   'yearly.fromEight':
     'Compte plus strict, à partir de 8 heures aussi les jours de 9 heures enregistrés : {counted} sur 180, dont {extra} heures supplémentaires sur les 130 premières. Les textes enregistrés ne règlent pas quel compte s’applique (arrêté royal n° 213, art. 7 § 1, ou loi sur le travail, art. 20 § 1).',
-  'yearly.aboveExtraFromEight': 'Au-delà des 180 heures par an dans le compte plus strict à partir de 8 heures.',
+  'yearly.aboveExtraFromEight':
+    'Au-delà des 180 heures par an dans le compte plus strict à partir de 8 heures.',
   'yearly.aboveUnionFromEight':
     'Au-delà de 130 heures supplémentaires dans le compte plus strict à partir de 8 heures.',
   'yearly.longDaysFromEight':
@@ -408,7 +409,7 @@ export const pagesFr: PageMessages = {
   'workingTime.next.companyWeek':
     'Dans les 40 heures de la loi. Vérifiez comment le règlement de travail ou l’accord sectoriel compense ces heures ; Flie ne calcule aucune rémunération.',
   'workingTime.next.saturday':
-    'Dans la construction (CP 124), l’arrêté royal n° 213, art. 7 § 2, permet le travail du samedi des ouvriers dans trois cas, sans préjudice d’autres dérogations permises par la loi (loi du 6 avril 1960, art. 5). Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail.',
+    'Dans la construction (CP 124), l’arrêté royal n° 213, art. 7 § 2, permet le travail du samedi des ouvriers dans trois cas, sans préjudice d’autres dérogations permises par la loi (loi du 6 avril 1960, art. 5). Il faut l’accord de la majorité de la délégation syndicale, ou à défaut un protocole d’adhésion signé avec au moins un ouvrier et contresigné par les secrétaires syndicaux régionaux. Il faut aussi l’accord écrit et volontaire du travailleur, signé par le travailleur et l’employeur avant le début du travail et conservé sur le chantier. Au maximum 96 heures par an. Enregistrez un accord signé comme régime de temps de travail. Si une telle dérogation fait travailler au-delà de la limite du samedi de la loi du 6 avril 1960 (art. 4), l’art. 5 demande d’informer « de Minister tot wiens bevoegdheid de arbeid behoort » (le ministre qui a le travail dans ses attributions), de la manière et dans le délai fixés par le Roi, sauf si le règlement de travail prévoit ce régime ; l’arrêté royal du 30 mai 1960, art. 2, demande un écrit à l’inspecteur social du district où les travaux sont exécutés, au plus tard la veille du recours à la dérogation. L’employeur qui n’a pas de règlement de travail à disposition sur le lieu des travaux ne peut pas invoquer ces dérogations (loi du 6 avril 1960, art. 5).',
   'workingTime.next.saturdayAgreement':
     'L’accord du samedi du travailleur depuis le {date} s’applique (arrêté royal n° 213, art. 7, § 2) : au plus 96 heures par an, que Flie ne compte pas. Il ne remplace ni l’accord de la délégation syndicale ou le protocole d’adhésion, ni les trois cas énumérés.',
   'arrangements.back': 'Paramètres',
@@ -1058,10 +1059,15 @@ export const pagesFr: PageMessages = {
   'replacement.pc124':
     'Construction (CP 124) : {date}, fixé par la décision de la commission paritaire du 2 juillet 2026, rendue obligatoire par l’arrêté royal du 7 septembre 2026. S’applique si votre entreprise relève de la CP 124.',
   'replacement.usePc124': 'Utiliser le jour de la CP 124',
+  'replacement.pc124Recorded':
+    'Construction (CP 124) : {date}, fixé par la décision de la commission paritaire du 2 juillet 2026, rendue obligatoire par l’arrêté royal du 7 septembre 2026. Proposé d’abord parce que votre entreprise a enregistré la commission paritaire 124 pour ses ouvriers ; vous pouvez choisir un autre jour.',
+  'replacement.pc124ChosenRecorded':
+    'Le jour que l’arrêté royal fixe pour la CP 124, la commission paritaire que votre entreprise a enregistrée pour ses ouvriers.',
+  'replacement.useFirstWorkingDay': 'Utiliser le premier jour habituel d’activité qui suit',
   'replacement.pc124Chosen': 'Le jour que l’arrêté royal fixe pour la CP 124.',
   'replacement.title': 'Jours fériés à remplacer en {year}',
   'replacement.intro':
-    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si un autre jour a été fixé par la commission paritaire (seulement une fois rendu obligatoire par arrêté royal), le conseil d’entreprise, la délégation syndicale ou les travailleurs, ou par accord individuel, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
+    'Un jour férié qui tombe un dimanche ou un jour habituel d’inactivité est remplacé par un jour habituel d’activité. Sauf si un autre jour a été fixé par la commission paritaire (seulement une fois rendu obligatoire par arrêté royal), le conseil d’entreprise, la délégation syndicale ou les travailleurs, ou par accord individuel, c’est le premier jour habituel d’activité qui suit le jour férié (loi du 4 janvier 1974 relative aux jours fériés, art. 6 à 9). Flie propose ce jour, ou, pour une entreprise qui a enregistré la commission paritaire 124 pour ses ouvriers, le jour que l’arrêté royal fixe pour la CP 124 ; vous l’ajoutez, ou un autre jour, et le planning le traite comme un jour de congé.',
   'replacement.usualDaysOff': 'Jours habituels d’inactivité en plus du dimanche',
   'replacement.onSunday': '{date}, un dimanche',
   'replacement.onUsualDayOff': '{date}, un jour habituel d’inactivité',

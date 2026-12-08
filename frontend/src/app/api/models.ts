@@ -232,7 +232,8 @@ export type ExemptionGround =
   | 'established-abroad'
   | 'vca-certificate'
   | 'constructiv'
-  | 'sector-experience';
+  | 'sector-experience'
+  | 'agency-safety-pass';
 
 /** Whether the company marked a worker as a PC 124 blue-collar worker, and their sector entry. */
 export interface SafetyProfile {
@@ -278,11 +279,21 @@ export interface FirstSiteDay {
   readonly firstDay: string;
 }
 
+/**
+ * A worker's first planned or recorded day on one such site: the site information of art. 50bis,
+ * § 4 is reminded up to it, for each new site (owner decision of 8 December 2026).
+ */
+export interface SiteFirstDay extends FirstSiteDay {
+  readonly worksiteId: string;
+}
+
 export interface SafetyAnswer {
   readonly qualifications: readonly SafetyQualification[];
   readonly requirements: readonly SafetyRequirements[];
   readonly temporaryMobile: readonly SiteTemporaryMobile[];
   readonly firstSiteDays: readonly FirstSiteDay[];
+  /** Per worker and site; absent where the page has not read them. */
+  readonly siteFirstDays?: readonly SiteFirstDay[];
   readonly profiles: readonly SafetyProfile[];
 }
 
@@ -293,6 +304,8 @@ export interface SiteSafety extends SafetyRequirements {
     readonly workerId: string;
     readonly workerName: string;
     readonly firstSiteDay: string | null;
+    /** The first planned or recorded day on this site; null while there is none. */
+    readonly firstDayHere: string | null;
     readonly qualifications: readonly (SafetyValidity & { readonly exempt: boolean })[];
   }[];
 }

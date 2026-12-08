@@ -40,10 +40,25 @@ export interface HolidayReplacement {
   readonly suggested: string | null;
   /**
    * The replacement day the construction sector's (PC 124) joint committee set and a royal decree
-   * made binding, or null. It binds only a company under PC 124, which Flie does not record, so it
-   * is offered next to the default and never picked on its own.
+   * made binding, or null. It binds only a company under PC 124. Where the company recorded joint
+   * committee 124 for its manual workers (BC29, ADR 0050), `defaultReplacement` suggests it first,
+   * still changeable (owner decision of 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4);
+   * otherwise, and while nothing is recorded, it is offered next to the art. 9 default.
    */
   readonly pc124: string | null;
+}
+
+/**
+ * The day filled in for a holiday not yet replaced: the PC 124 day when the company recorded joint
+ * committee 124 for its manual workers on the holiday's date and the royal decree of 7 September
+ * 2026 sets one (Act of 4 January 1974, art. 7, puts such a day before art. 9's), else the art. 9
+ * suggestion. Only a suggestion: the administrator may type any other day.
+ */
+export function defaultReplacement(
+  row: HolidayReplacement,
+  construction: 'yes' | 'no' | 'unknown',
+): string | null {
+  return construction === 'yes' && row.pc124 !== null ? row.pc124 : row.suggested;
 }
 
 /**

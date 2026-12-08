@@ -236,6 +236,7 @@ export class SiteSafetyCard {
         member.qualifications,
         this.today(),
         member.firstSiteDay,
+        member.firstDayHere,
       );
       return {
         workerId: member.workerId,

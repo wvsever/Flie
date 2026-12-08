@@ -8,12 +8,15 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
+import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { belgianPublicHolidays, type PublicHoliday } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
+import { constructionScope, type JointCommittee } from '../shared/joint-committee';
 import {
   OTHER_WEEKDAYS,
+  defaultReplacement,
   holidayReplacements,
   isOffDay,
   noticeDeadline,
@@ -35,7 +38,9 @@ export interface ReplacementToAdd {
  * (BC12 extension, ADR 0033 update of 5 December 2026). For the year shown, the holidays on a
  * Sunday or on a usual day off are listed with the default replacement the Act of 4 January 1974
  * gives (art. 9), the first usual working day after; the administrator adds one, or another day,
- * in one tap. **Print the notice** shows only the notice while the browser's print dialog is open,
+ * in one tap. A company that recorded joint committee 124 for its manual workers (ADR 0050) gets the
+ * PC 124 day of the royal decree of 7 September 2026 filled in first instead, still changeable
+ * (owner decision of 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4). **Print the notice** shows only the notice while the browser's print dialog is open,
  * for the company to sign, date and post before 15 December (art. 13). Nothing is added on its own.
  */
 @Component({
@@ -181,7 +186,10 @@ export interface ReplacementToAdd {
               }
               @if (row.pc124; as day) {
                 <span class="row-meta pc124">{{
-                  i18n.t('replacement.pc124', { date: longDate(day) })
+                  i18n.t(
+                    scope(row.date) === 'yes' ? 'replacement.pc124Recorded' : 'replacement.pc124',
+                    { date: longDate(day) }
+                  )
                 }}</span>
                 @if (row.replacedBy === null && chosen(row) !== day) {
                   <button
@@ -193,6 +201,23 @@ export interface ReplacementToAdd {
                     (click)="choose(row.date, day)"
                   >
                     {{ i18n.t('replacement.usePc124') }}
+                  </button>
+                }
+                @if (
+                  row.replacedBy === null &&
+                  row.suggested !== null &&
+                  chosen(row) !== row.suggested &&
+                  scope(row.date) === 'yes'
+                ) {
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-small"
+                    [attr.aria-label]="
+                      i18n.t('replacement.useFirstWorkingDay') + ': ' + holidayName(row.holiday)
+                    "
+                    (click)="choose(row.date, row.suggested)"
+                  >
+                    {{ i18n.t('replacement.useFirstWorkingDay') }}
                   </button>
                 }
               }
@@ -252,6 +277,7 @@ export interface ReplacementToAdd {
 export class CalendarReplacements {
   protected readonly i18n = inject(I18n);
   protected readonly company = inject(CompanyProfile);
+  private readonly api = inject(Api);
   readonly year = input.required<number>();
   readonly entries = input.required<readonly CalendarEntry[]>();
   readonly busy = input(false);
@@ -261,6 +287,24 @@ export class CalendarReplacements {
   protected readonly usualDaysOff = signal<Weekday[]>(storedUsualDaysOff());
   /** Days the administrator typed instead of the suggestion, by the holiday's date. */
   private readonly picked = signal<Readonly<Record<string, string>>>({});
+  /** The joint committees the company recorded (ADR 0050); empty until read or if unreadable. */
+  private readonly committees = signal<readonly JointCommittee[]>([]);
+
+  constructor() {
+    // The page is for administrators, who may read the recorded committees. A failed read leaves
+    // the careful default: the art. 9 day first and the PC 124 day beside it.
+    this.api
+      .get<{ committees: JointCommittee[] }>('/joint-committees')
+      .then(({ committees }) => {
+        this.committees.set(committees);
+      })
+      .catch(() => undefined);
+  }
+
+  /** Whether the company recorded joint committee 124 for its manual workers on a date. */
+  protected scope(date: string): 'yes' | 'no' | 'unknown' {
+    return constructionScope(this.committees(), date);
+  }
 
   protected readonly rows = computed(() =>
     holidayReplacements(this.year(), this.usualDaysOff(), this.entries()),
@@ -296,7 +340,7 @@ export class CalendarReplacements {
   }
 
   protected chosen(row: HolidayReplacement): string {
-    return this.picked()[row.date] ?? row.suggested ?? '';
+    return this.picked()[row.date] ?? defaultReplacement(row, this.scope(row.date)) ?? '';
   }
 
   protected choose(holidayDate: string, day: string): void {
@@ -310,7 +354,12 @@ export class CalendarReplacements {
     // The royal decree of 7 September 2026 sets some PC 124 days before the holiday (13 August
     // 2027 for 15 August, `pc124-public-holidays-replacement-2027-2028-gazette`, annex art. 2), so
     // the binding day is named before the "not after the holiday" warning.
-    if (day === row.pc124) return this.i18n.t('replacement.pc124Chosen');
+    if (day === row.pc124)
+      return this.i18n.t(
+        this.scope(row.date) === 'yes'
+          ? 'replacement.pc124ChosenRecorded'
+          : 'replacement.pc124Chosen',
+      );
     if (day <= row.date) return this.i18n.t('replacement.beforeHoliday');
     if (isOffDay(day, this.usualDaysOff(), this.entries()))
       return this.i18n.t('replacement.notWorkingDay');

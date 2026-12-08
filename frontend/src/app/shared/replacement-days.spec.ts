@@ -1,5 +1,6 @@
 import type { CalendarEntry } from './calendar';
 import {
+  defaultReplacement,
   holidayReplacements,
   isOffDay,
   missingAgreementRestDays,
@@ -153,6 +154,25 @@ describe('replacement days', () => {
       ['2028-11-11', '2028-12-26'],
     ]);
     expect(holidayReplacements(2029, [6], []).every((r) => r.pc124 === null)).toBe(true);
+  });
+
+  it('fills in the PC 124 day first only where the company recorded joint committee 124', () => {
+    // Owner decision, 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4).
+    const rows = holidayReplacements(2027, [6], []);
+    expect(rows.map((r) => defaultReplacement(r, 'yes'))).toEqual([
+      '2027-05-07',
+      '2027-08-13',
+      '2027-12-27',
+    ]);
+    expect(rows.map((r) => defaultReplacement(r, 'no'))).toEqual([
+      '2027-05-03',
+      '2027-08-16',
+      '2027-12-27',
+    ]);
+    expect(rows.map((r) => defaultReplacement(r, 'unknown'))).toEqual(rows.map((r) => r.suggested));
+    // No PC 124 day set for 2029: the art. 9 day either way.
+    const later = holidayReplacements(2029, [6], []);
+    expect(later.map((r) => defaultReplacement(r, 'yes'))).toEqual(later.map((r) => r.suggested));
   });
 
   it('remembers the usual days off in this browser, Saturday by default', () => {
