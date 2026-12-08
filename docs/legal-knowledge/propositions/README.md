@@ -171,7 +171,6 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [AI Act Annex III classification and significant-risk derogation](lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0.json) | PROPOSED |
 | [AI Act downstream provider includes third-party model integration](lk-227ffbc3-155c-4c02-85b3-b59f379d044a.json) | PROPOSED |
 | [AI Act integrated documentation for products subject to sectoral legislation](lk-06fd274c-c932-4bb3-b922-bec69e36daab.json) | PROPOSED |
-
 | [Domestic hot-water heat-pump boiler premium category](lk-04a8d2ff-befc-48b7-a3e0-38260f0a7391.json) | PROPOSED |
 | [Deep energy renovation premium and exclusion of duplicate scheme](lk-72fa49ba-1442-4433-b695-1cbf44151450.json) | PROPOSED |
 | [Prior investment exclusion from deep renovation premium](lk-2470af22-85b8-4516-bd7d-981b92df30f6.json) | PROPOSED |
@@ -242,7 +241,6 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Small nonresidential units option to meet large-unit obligation](lk-d0164516-77d8-4724-a892-c2f059811f02.json) | PROPOSED |
 | [Residential renovation deadline following qualifying deed](lk-855f316f-6150-4839-8755-4d4662426483.json) | PROPOSED |
 | [Renovation requirement after change of building use](lk-06617db3-ca13-4d05-ba9b-ada3e6f87d6e.json) | PROPOSED |
-
 | [Contractor-installed air-to-air heat pump premium category](lk-b8e4ae92-1072-4c87-981d-696a758a9c31.json) | PROPOSED |
 | [Allocation of common and private works premiums in co-ownership](lk-29376d14-a0c2-42d7-9c70-680b72891fa5.json) | PROPOSED |
 | [Common-part residential premiums under March 2026 transition](lk-0c447f5e-e9cf-449c-b2d0-1cd4b1f26c2a.json) | PROPOSED |
