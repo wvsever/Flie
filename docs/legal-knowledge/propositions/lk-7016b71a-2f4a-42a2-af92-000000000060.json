@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7016b71a-2f4a-42a2-af92-000000000060",
+  "kind": "threshold",
+  "title": "VLAREM archived Historical smog alarm thresholds",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+      "versionId": "",
+      "quote": "§ 1. De in artikel 4.4.5.2. bedoelde exploitant dient over te gaan tot het treffen van de in artikel 4.4.5.2. bedoelde maat-regelen telkens wanneer: 1° ofwel het gemeten glijdend 24-uurgemiddelde (over een periode van 24 opeenvolgende uren) van zwaveldioxyde in de omgevingslucht hoger is dan 250 µg/m3; 2° ofwel het gemeten glijdend uurgemiddelde van stikstofdioxyde in de omgevingslucht hoger is dan 200 µg/m3."
+    }
+  ],
+  "actor": {
+    "text": "Competent authority",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Archived alarm thresholds use rolling 24-hour sulfur dioxide and rolling hourly nitrogen dioxide concentrations.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Historical thresholds only; do not use as current alarm criteria.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived VLAREM II plain-text provision only; source includes historical versions with missing effective dates. Verify current consolidated provision, applicable classification, exemptions, permit conditions and authentic publication before use.",
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule."
+  ],
+  "review": null
+}
