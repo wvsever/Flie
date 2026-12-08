@@ -201,6 +201,54 @@
       "passageId": "p-acdc708404197f2bf4df9764",
       "versionId": "",
       "quote": "Meer informatie volgt binnenkort op de portaalpagina van Check in and out at work."
+    },
+    {
+      "id": "e25",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "sourceSha256": "2b890c0beb810890211bc0912b0b53c422f8809e7ad3cab9b75c635c93db5f23",
+      "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+      "versionId": "",
+      "quote": "at work, waar je de nodige gegevens invult en de"
+    },
+    {
+      "id": "e26",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "sourceSha256": "2b890c0beb810890211bc0912b0b53c422f8809e7ad3cab9b75c635c93db5f23",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "versionId": "",
+      "quote": "aanmelden met Itsme of de MyGov app."
+    },
+    {
+      "id": "e27",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "sourceSha256": "2b890c0beb810890211bc0912b0b53c422f8809e7ad3cab9b75c635c93db5f23",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "versionId": "",
+      "quote": "via eIDAS of e-mail TOTP."
+    },
+    {
+      "id": "e28",
+      "sourceId": "rsz-ciao-leaflet-construction",
+      "sourceSha256": "2b890c0beb810890211bc0912b0b53c422f8809e7ad3cab9b75c635c93db5f23",
+      "passageId": "p-adb995d376d6050a86c68b41",
+      "versionId": "",
+      "quote": "Activeer de geolocatie op de smartphone."
+    },
+    {
+      "id": "e29",
+      "sourceId": "workinginbelgium-check-in-and-out-at-work",
+      "sourceSha256": "192fb56922692b91ef4190d163872a14297db72bb99ab8b1041a7c1035cc51db",
+      "passageId": "p-b2dd237a13f00425e4e4ca50",
+      "versionId": "",
+      "quote": "Als u geen Belgisch rijksregisternummer of BIS-nummer hebt, zal er een nummer aangemaakt worden."
+    },
+    {
+      "id": "e30",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956",
+      "passageId": "p-ff8c879ceb6c69353102cf94",
+      "versionId": "",
+      "quote": "blemen die voortvloeien uit de geolokalisatie van personen die op bouwplaatsen"
     }
   ],
   "actor": {
@@ -211,7 +259,12 @@
     "text": "Communicate the national register number (or Crossroads Bank BIS number), the enterprise number of the company for which the work is done (or the self-employed person's own or helped enterprise), and the identification number of the declaration of works under art. 30 of the royal decree of 27 December 2007.",
     "evidenceIds": ["e1", "e2", "e4", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "RSZ guidance for Check in and out at work from 1 April 2027 (leaflet and Working in Belgium page, INSTRUCTION, not law): a person registering in the Check in and out at work service itself (directly, or through a QR code or web link from the employer) signs in with itsme or the MyGov app, or, for non-Belgians, eIDAS or e-mail TOTP, fills in the necessary data and must activate geolocation on the smartphone; a person without a Belgian national register or BIS number gets a number created when first signing in with eIDAS. The National Labour Council (advice 2.465, preparatory, not law) stresses geolocation for safety and control and asks for solutions to its practical problems.",
+      "evidenceIds": ["e25", "e26", "e27", "e28", "e29", "e30"]
+    }
+  ],
   "exceptions": [
     {
       "text": "For foreign employees or self-employed persons subject to Limosa prior notification, the identifier may be replaced by the L1 receipt number.",
@@ -235,7 +288,7 @@
   "quantities": [],
   "limitations": [
     "Text in force until 31 December 2026: the archived Justel consolidation of royal-decree-2014-02-11, updated only to 19 December 2022. The amendment from 1 January 2027 is verified in checkinatwork-amendment-royal-decree-2026-09-16 (Justel text, numac 2026201998, Dutch) and agrees with the Gazette excerpt royal-decree-2026-09-16 of 25 September 2026; its art. 8 puts the decree in force on 1 January 2027. Justel has no consolidated version of the 2014 decree from 2027 yet, so the amended wording stated here is reconstructed from the amending instructions and stays to be checked against a consolidation. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked.",
-    "Programme Act of 30 May 2026 art. 124 read in programme-act-2026 (amending wording); 1° to 4° and the resulting 5° to 7° of art. 31ter, § 2 read in the archived consolidated welfare-act-1996, which already shows the 2027 wording. Art. 31ter, § 2 lists what the system shows, while the decree's art. 7 lists what is communicated at registration; how a departure is communicated (same keys, separate message) is not stated in either text. RSZ's portal notice of 30 July 2026 (rsz-checkinatwork-portal, guidance) only names Check in and out at work as the service for IN and OUT registrations and refers to that service's portal page, which is not archived; how a departure is sent stays open until RSZ's technical documentation is read. Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027; RSZ's Checkinatwork portal notice of 30 July 2026 (rsz-checkinatwork-portal, INSTRUCTION, guidance, not law) says the IN and OUT registration obligation will only take effect on 1 April 2027. No legal text setting 1 April 2027 was found; the notice does not amend art. 8.",
+    "Programme Act of 30 May 2026 art. 124 read in programme-act-2026 (amending wording); 1° to 4° and the resulting 5° to 7° of art. 31ter, § 2 read in the archived consolidated welfare-act-1996, which already shows the 2027 wording. Art. 31ter, § 2 lists what the system shows, while the decree's art. 7 lists what is communicated at registration; how a departure is communicated (same keys, separate message) is not stated in either text. RSZ guidance now archived (rsz-ciao-leaflet-construction, workinginbelgium-check-in-and-out-at-work) says the person registers arrival and departure personally, signs in with a recognised digital key and must activate geolocation, but it does not list the data fields of an IN or OUT message or say whether the decree's keys are repeated for a departure; geolocation appears in guidance only, not in art. 7 or art. 31ter, § 2 as read. How a departure is sent through an employer's app or a badge (webservice) stays open until RSZ's technical documentation is read. Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, within the Act's own limit of a date set by the King and at the latest 1 January 2027 (programme-act-2026, art. 129). Guidance gives 1 April 2027: RSZ's notice of 30 July 2026 on its Checkinatwork, Check in and out at work employer and Checkinatwork citizen pages (rsz-checkinatwork-portal, rsz-ciao-employer-page, rsz-checkinatwork-citizen-page, INSTRUCTION, not law), the federal Working in Belgium page (workinginbelgium-check-in-and-out-at-work, INSTRUCTION) and FOD WASO's Beswic article of 9 October 2026 (beswic-check-out-at-work-2026-10-09, INSTRUCTION), which presents the royal decree of 16 September 2026 as the implementing decree but names no text for the April date; Liantis (liantis-checkinatwork-postponement-2026-09-11, SECONDARY) repeats it. RSZ's stated reason is to guarantee a fully functional application and to give time to prepare. The preparatory texts do not explain 1 April 2027: the National Labour Council's advice 2.465 of 21 October 2025 (nar-advice-2465-attendance-registration, preparatory, not law) notes entry into force at the latest on 1 January 2027 for both the reform and the draft decree and proposes a gradual, phased introduction; the High Council's advice 281 of 2 June 2026 (hrpbw-advice-281-check-out-construction, preparatory) asks for a sufficiently broad transitional period without naming one; the Chamber dossier 56K1378 page (chamber-dossier-56k1378-programme-act-2026, parliamentary record) lists only documents and dates, and the reports it lists were not read. No legal text setting 1 April 2027 or any transitional period was found; guidance and preparatory texts do not amend art. 8.",
     "Restricted official identifiers; see ADR 0019 in the project. Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "review": null
