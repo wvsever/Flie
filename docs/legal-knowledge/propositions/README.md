@@ -165,45 +165,61 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Archived dangerous-goods annex: authorised IBC owner annual oversight](lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78.json) | PROPOSED |
 | [Archived dangerous-goods annex: IBC oversight deficiency follow-up](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | PROPOSED |
 | [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
+| [AI Act Article 6(1): two cumulative conditions for product-related high risk](lk-f29c3e69-d28c-4803-bc26-3ba87548b12d.json) | PROPOSED |
+| [AI Act non-safety-related assistance and automation safety-component exclusion](lk-8dc9655b-af66-4304-bc28-5e8a4c1115dc.json) | PROPOSED |
+| [AI Act third-party assessment solely for non-health-and-safety risks](lk-5fc00e4a-0a06-4ad3-9eb3-027c04dc5c10.json) | PROPOSED |
+| [AI Act Annex III classification and significant-risk derogation](lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0.json) | PROPOSED |
+| [AI Act downstream provider includes third-party model integration](lk-227ffbc3-155c-4c02-85b3-b59f379d044a.json) | PROPOSED |
+| [AI Act integrated documentation for products subject to sectoral legislation](lk-06fd274c-c932-4bb3-b922-bec69e36daab.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
-| [Archaeological artefacts, sites and ensembles: damage prohibition](lk-d2ea9027-e2dd-4cac-a4e5-08f7773a5b2e.json) | PROPOSED |
+| [Research premium work must await commitment of premium](lk-01771a42-fcc9-46d1-9ba7-5a7153d732f2.json) | PROPOSED |
+| [Archaeology note: protected archaeological site trigger](lk-19c2a03b-8b3e-4430-adc7-74d1943a1f4d.json) | PROPOSED |
+| [Heritage premium: start within one year and request extension](lk-21e5db3d-bbee-424c-831f-090c527c9160.json) | PROPOSED |
+| [Heritage premium contract: subcontracted work register clause](lk-228d84cc-3f41-4946-a1a1-6dff072f7c4b.json) | PROPOSED |
+| [Protected property works authorisation: dossier submission](lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe.json) | PROPOSED |
+| [Recognised archaeologist: publish final report under article 5.5.4](lk-27df9230-78d7-4ef7-8ab2-279236eaa5b7.json) | PROPOSED |
+| [One intrusive archaeological investigation premium per compulsory investigation](lk-37df5a05-969a-4bbd-a102-567a13a80d21.json) | PROPOSED |
+| [Protected property regular maintenance and emergency safeguarding](lk-402c77ca-843a-4040-b596-d185230b7f84.json) | PROPOSED |
+| [Specialised heritage subcontracting: nominees and justified deviation](lk-424f2aa0-b76f-46f2-a503-c9bc740f0a54.json) | PROPOSED |
+| [Protected property listed works: permission or prior notification](lk-42c30640-9b6a-449e-963c-26a169f598cd.json) | PROPOSED |
+| [Heritage contractor quality label: evidence of education or experience](lk-4d1060e7-be03-4f2d-9692-2a395586ba97.json) | PROPOSED |
+| [World heritage and buffer-zone prior municipal authorisation](lk-4dcaf8f3-00f4-4a9d-a577-6c301d05ef60.json) | PROPOSED |
+| [Excessive excavation cost premium application window](lk-55a1460e-fd70-432a-a166-5d2dae8525c0.json) | PROPOSED |
+| [Sufficient non-intrusive archaeological preliminary investigation](lk-59598462-892e-40c5-9da9-4748cd5af218.json) | PROPOSED |
+| [Incomplete protected works authorisation dossier: supplementary request and deemed refusal](lk-608a44c2-22b8-46b3-bbb6-00ca56383ab9.json) | PROPOSED |
+| [Heritage premium via call: no start before award](lk-6993e460-eb30-48f8-a323-9f198666c7f4.json) | PROPOSED |
+| [Recognised archaeologist: fieldwork identification](lk-72433e81-7dd9-4825-87a6-c415cafdab96.json) | PROPOSED |
+| [Heritage management agreement application timing](lk-7d7bc025-1210-4e34-ac8a-ed585ccb9f13.json) | PROPOSED |
+| [Heritage premium via call: advance payment request](lk-807c8edb-c78c-4986-8277-95ddc27f9184.json) | PROPOSED |
 | [Protected property: prohibition of harm to heritage value](lk-85ce3acf-8760-4d5f-b1f7-de4657d2e271.json) | PROPOSED |
+| [Archived heritage premium standard versus call procedure cost base](lk-89c13456-a739-4959-83cc-033e6f04e107.json) | PROPOSED |
+| [Chance archaeological find: preserve and protect the context](lk-90ee2c92-823b-4c11-9432-62dcd65c0d29.json) | PROPOSED |
+| [Heritage premium notice at construction site](lk-978dc713-d885-47e6-bf37-9d15120b45e3.json) | PROPOSED |
+| [Intrusive archaeological preliminary investigation premium deadline](lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b.json) | PROPOSED |
+| [One excessive excavation cost premium per compulsory excavation](lk-a648c473-f87d-4f95-9904-21f54f3528fe.json) | PROPOSED |
+| [Protected monument demolition prohibition and limited authorisations](lk-a8c97d0c-df30-4dcf-bb6f-52bbaef1fe88.json) | PROPOSED |
+| [Heritage premium: advance notification of start and work duration](lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710.json) | PROPOSED |
+| [Heritage authorisation expiry for delayed or interrupted work](lk-b388b265-a2f5-4add-a6f2-dd11d49f546d.json) | PROPOSED |
+| [Integrated heritage management plan reporting and maintenance log](lk-b3ec5558-3ee1-4de7-89c3-73431c92e0a8.json) | PROPOSED |
+| [Heritage premium works must follow approved dossier](lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712.json) | PROPOSED |
+| [Recognised archaeologist: publish final report under article 5.4.21](lk-c8256029-bab7-4d1c-959c-d17ef2f3e2ac.json) | PROPOSED |
 | [Archaeological investigation and excavation costs](lk-ccc7cbcf-d4bc-49c5-81ae-5df2ebd13732.json) | PROPOSED |
 | [Chance archaeological find: reporting within three days](lk-d017b83c-bdfe-4b3f-8452-fc2c00a00bf3.json) | PROPOSED |
-| [Chance archaeological find: preserve and protect the context](lk-90ee2c92-823b-4c11-9432-62dcd65c0d29.json) | PROPOSED |
-| [Protected monument demolition prohibition and limited authorisations](lk-a8c97d0c-df30-4dcf-bb6f-52bbaef1fe88.json) | PROPOSED |
-| [Archaeology note: protected archaeological site trigger](lk-19c2a03b-8b3e-4430-adc7-74d1943a1f4d.json) | PROPOSED |
-| [Archaeology note: inventoried zone area threshold](lk-f353d159-aab6-4971-96e0-bc62cc033fea.json) | PROPOSED |
-| [Archaeology note: area thresholds outside inventoried zones](lk-df0b0998-1b8f-4062-b965-0a6d87d514f9.json) | PROPOSED |
+| [Archaeological artefacts, sites and ensembles: damage prohibition](lk-d2ea9027-e2dd-4cac-a4e5-08f7773a5b2e.json) | PROPOSED |
 | [Movement of immovable-by-destination heritage elements](lk-d32678bd-2572-42d5-a603-1fb05b0a8662.json) | PROPOSED |
-| [World heritage and buffer-zone prior municipal authorisation](lk-4dcaf8f3-00f4-4a9d-a577-6c301d05ef60.json) | PROPOSED |
-| [Protected property listed works: permission or prior notification](lk-42c30640-9b6a-449e-963c-26a169f598cd.json) | PROPOSED |
-| [Protected property regular maintenance and emergency safeguarding](lk-402c77ca-843a-4040-b596-d185230b7f84.json) | PROPOSED |
-| [Protected sites: authorisation for significant relief or landscape alterations](lk-fa70c132-f965-450c-bece-cb8492f22bad.json) | PROPOSED |
-| [Heritage contractor quality label: evidence of education or experience](lk-4d1060e7-be03-4f2d-9692-2a395586ba97.json) | PROPOSED |
-| [Heritage management agreement application timing](lk-7d7bc025-1210-4e34-ac8a-ed585ccb9f13.json) | PROPOSED |
-| [Heritage premium works must follow approved dossier](lk-b6b84d1f-40b7-40e0-b1e0-d8501684c712.json) | PROPOSED |
-| [Heritage premium notice at construction site](lk-978dc713-d885-47e6-bf37-9d15120b45e3.json) | PROPOSED |
-| [Specialised heritage subcontracting: nominees and justified deviation](lk-424f2aa0-b76f-46f2-a503-c9bc740f0a54.json) | PROPOSED |
-| [Sufficient non-intrusive archaeological preliminary investigation](lk-59598462-892e-40c5-9da9-4748cd5af218.json) | PROPOSED |
-| [Excessive excavation cost premium application window](lk-55a1460e-fd70-432a-a166-5d2dae8525c0.json) | PROPOSED |
-| [One excessive excavation cost premium per compulsory excavation](lk-a648c473-f87d-4f95-9904-21f54f3528fe.json) | PROPOSED |
-| [Heritage authorisation expiry for delayed or interrupted work](lk-b388b265-a2f5-4add-a6f2-dd11d49f546d.json) | PROPOSED |
-| [Recognised archaeologist: fieldwork identification](lk-72433e81-7dd9-4825-87a6-c415cafdab96.json) | PROPOSED |
-| [Recognised archaeologist: notify changes to recognition conditions](lk-ea9a2ea4-df26-40a1-aeae-c165fdbc9dda.json) | PROPOSED |
-| [Recognised archaeologist: publish final report under article 5.4.21](lk-c8256029-bab7-4d1c-959c-d17ef2f3e2ac.json) | PROPOSED |
-| [Recognised archaeologist: publish final report under article 5.5.4](lk-27df9230-78d7-4ef7-8ab2-279236eaa5b7.json) | PROPOSED |
-| [Integrated heritage management plan reporting and maintenance log](lk-b3ec5558-3ee1-4de7-89c3-73431c92e0a8.json) | PROPOSED |
-| [Intrusive archaeological preliminary investigation premium deadline](lk-a2964e6e-d022-412f-928d-96ac4a6fbb2b.json) | PROPOSED |
-| [One intrusive archaeological investigation premium per compulsory investigation](lk-37df5a05-969a-4bbd-a102-567a13a80d21.json) | PROPOSED |
-| [Protected property works authorisation: dossier submission](lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe.json) | PROPOSED |
-| [Incomplete protected works authorisation dossier: supplementary request and deemed refusal](lk-608a44c2-22b8-46b3-bbb6-00ca56383ab9.json) | PROPOSED |
-| [Research premium work must await commitment of premium](lk-01771a42-fcc9-46d1-9ba7-5a7153d732f2.json) | PROPOSED |
+| [Archaeology note: area thresholds outside inventoried zones](lk-df0b0998-1b8f-4062-b965-0a6d87d514f9.json) | PROPOSED |
 | [Research premium works and services: prior approval of changes](lk-e081d3b5-40e6-41b6-a46b-54bb6ff9adda.json) | PROPOSED |
-| [Heritage premium contract: subcontracted work register clause](lk-228d84cc-3f41-4946-a1a1-6dff072f7c4b.json) | PROPOSED |
-| [Archived heritage premium standard versus call procedure cost base](lk-89c13456-a739-4959-83cc-033e6f04e107.json) | PROPOSED |
-| [Heritage premium: start within one year and request extension](lk-21e5db3d-bbee-424c-831f-090c527c9160.json) | PROPOSED |
-| [Heritage premium: advance notification of start and work duration](lk-ab2f2a28-9f87-4ce9-a5fd-0a579f92b710.json) | PROPOSED |
-| [Heritage premium via call: no start before award](lk-6993e460-eb30-48f8-a323-9f198666c7f4.json) | PROPOSED |
-| [Heritage premium via call: advance payment request](lk-807c8edb-c78c-4986-8277-95ddc27f9184.json) | PROPOSED |
+| [Recognised archaeologist: notify changes to recognition conditions](lk-ea9a2ea4-df26-40a1-aeae-c165fdbc9dda.json) | PROPOSED |
+| [Archaeology note: inventoried zone area threshold](lk-f353d159-aab6-4971-96e0-bc62cc033fea.json) | PROPOSED |
+| [Protected sites: authorisation for significant relief or landscape alterations](lk-fa70c132-f965-450c-bece-cb8492f22bad.json) | PROPOSED |
+| [Archaeological ensemble preservation and scientific access](lk-9dec417a-8125-43d4-aeb9-42388115784a.json) | PROPOSED |
+| [Management agreement compliance and inspection cooperation](lk-817088d2-f4b7-4c6a-a1ba-68ace2e49878.json) | PROPOSED |
+| [Subsidised heritage project publicity](lk-b9860b27-f1e4-4416-8fd2-b0bdcedacb95.json) | PROPOSED |
+| [Heritage authorisation grant: public notice or secured communication](lk-296adfe5-9744-4dbf-a4ac-9b82e7d897bd.json) | PROPOSED |
+| [Recognised archaeologist: periodic good-practice training](lk-081e43a9-24b2-4594-a56d-278b52ddb770.json) | PROPOSED |
+| [Archived standard heritage premium annual and five-year limits](lk-4ee68fb6-1d3a-42f8-b9e6-77b90ec31a60.json) | PROPOSED |
+| [Archived standard heritage premium decision time and incomplete dossier](lk-559fbc7d-6a80-42b9-9f31-c0d7914ed312.json) | PROPOSED |
+| [Research premium decision and prior investigation start notice](lk-754851ae-3e75-4af0-87c4-5c0cae936f48.json) | PROPOSED |
+| [Multi-year heritage premium agreement application timing](lk-ec3b841c-efc1-412a-b2ca-064f4e7a9017.json) | PROPOSED |
+| [Protected works authorisation minimum dossier contents](lk-d834f2a6-17e0-4623-90e7-124a3cdadfc5.json) | PROPOSED |
