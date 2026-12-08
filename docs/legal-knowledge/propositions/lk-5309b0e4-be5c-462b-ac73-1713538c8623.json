@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-5309b0e4-be5c-462b-ac73-1713538c8623",
+  "kind": "financial",
+  "title": "PC 124 travel-cost scale A (train) from 1 February 2026: weekly commuting amount and daily mobility allowance of EUR 0.0870 per km from 5 km",
+  "actor": {
+    "text": "PC 124 employer of manual workers who commute by train (scale A).",
+    "evidenceIds": ["e2", "e10"]
+  },
+  "action": {
+    "text": "Scale A gives, per one-way distance in km, a weekly amount for daily travel (\"Déplacement quotidien – Montant hebdomadaire\") and a daily mobility allowance (\"Indemnité de mobilité – Montant journalier\").",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The table gives no mobility allowance amount for 1 to 4 km; the daily mobility allowance column starts at 5 km.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Scales valid from 1 February 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Weekly amount examples: 1-3 km EUR 14.30; 4 km EUR 15.50; 5 km EUR 16.80; 10 km EUR 22.20; 40 km EUR 53.00; 90 km EUR 85.00; 150 km EUR 123.00.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9"]
+    },
+    {
+      "text": "Daily mobility allowance examples: 5 km EUR 0.4350; 10 km EUR 0.8700; 40 km EUR 3.4800; 90 km EUR 7.8300; 150 km EUR 13.0500 — each equal to EUR 0.0870 times the km in the rows checked (arithmetic by the researcher, not stated in the source).",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-ae4b8ab095472822ecbd12198e017282 (4 passages, all read; rows 1-11, 32-44, 85-97 and 134-150 are in the assigned passages; the other rows were not individually checked). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020 per the register); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
+    "Table geometry checked against pdftotext -layout output of the archived PDF: column 1 distance in km, column 2 weekly amount, column 3 daily mobility allowance; rows 1-4 have no third value. The table ends at 150 km; whether the distance is one-way and how the weekly amount relates to the actual train-ticket price (e.g. a percentage of the season ticket) is not stated in the table and was not verified.",
+    "Amounts are a secondary-source copy valid from 1 February 2026; later indexation (the scales are periodically adjusted) was not verified. Flie computes no pay and must not use these figures as current rates without the company's confirmation. No executable rule; empty collections do not imply absence."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "NIEUWE BAREMAS GELDIG VANAF 1 FEBRUARI 2026"
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "BAREMA A: ARBEIDERS DIE ZICH VERPLAATSEN PER TREIN"
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "Distance en km Déplacement quotidien Indemnité de mobilité"
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "Montant hebdomadaire Montant journalier"
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "1 14,30\n2 14,30\n3 14,30\n4 15,50\n5 16,80 0,4350"
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-5293f9767862e09d18246b3f",
+      "versionId": "",
+      "quote": "10 22,20 0,8700"
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-7182b9587c0d1a74a9359b8f",
+      "versionId": "",
+      "quote": "40 53,00 3,4800"
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-8f4aa5205636d91580a29c37",
+      "versionId": "",
+      "quote": "90 85,00 7,8300"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-eb7e786bb257c8101225f889",
+      "versionId": "",
+      "quote": "150 123,00 13,0500"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-barema-a-2026-02-01",
+      "sourceSha256": "afcb34a54059475c675ea619a1ddb66807d31178b9f3888c022d2a768262b80d",
+      "passageId": "p-7182b9587c0d1a74a9359b8f",
+      "versionId": "",
+      "quote": "CONSTRUCTION/BOUW - CP/PC 124"
+    }
+  ],
+  "review": null
+}
