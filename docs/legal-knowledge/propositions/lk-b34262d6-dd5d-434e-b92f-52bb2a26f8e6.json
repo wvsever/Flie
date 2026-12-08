@@ -29,6 +29,30 @@
       "passageId": "p-38872d2e908bcb3b8ed23e19",
       "versionId": "",
       "quote": "zichzelf registreren, als dat zo afgesproken is met de opdrachtgever, of\nde registratie door hun opdrachtgever nakijken in de onlinedienst Checkinatwork."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-ciao-who",
+      "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df",
+      "passageId": "p-1a5c618601d342f94901b74c",
+      "versionId": "",
+      "quote": "Zelfstandigen die beroep doen op onderaannemers zijn gebonden aan dezelfde regels als werkgevers."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-ciao-who",
+      "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df",
+      "passageId": "p-bfa84f645166527572e18812",
+      "versionId": "",
+      "quote": "Zelfstandigen nemen contact op met de RSZ voor eventuele wijzigingen in hun registraties."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-ciao-employer-page",
+      "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+      "passageId": "p-0641e6d451465f0caf204963",
+      "versionId": "",
+      "quote": "Werknemers, zelfstandigen, uitzendkrachten, jobstudenten en stagiairs registreren zelf hun aanwezigheid op de werkplek, onmiddellijk en ter plaatse."
     }
   ],
   "actor": {
@@ -39,7 +63,12 @@
     "text": "Must be registered; the rules for employees apply to them; they agree with their co-contractors who registers and either self-register (if agreed with the principal) or check the principal's registration in Checkinatwork.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "RSZ guidance for Check in and out at work (INSTRUCTION, not law): self-employed persons register their own presence immediately and on site; self-employed persons who use subcontractors are bound by the same rules as employers; self-employed persons contact RSZ for changes to their registrations.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Cleaning work is excluded.",
@@ -50,6 +79,7 @@
   "quantities": [],
   "limitations": [
     "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
+    "The Check in and out at work guidance (rsz-ciao-who, rsz-ciao-employer-page) describes the IN and OUT regime RSZ announces for 1 April 2027; the royal decree of 16 September 2026 (legislation) sets 1 January 2027 (see lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). Under that guidance a self-employed person registers personally rather than agreeing with co-contractors who registers; no deadline for corrections by self-employed persons is given.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
   "review": null

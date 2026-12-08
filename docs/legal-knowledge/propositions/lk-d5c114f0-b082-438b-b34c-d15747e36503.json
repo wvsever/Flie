@@ -37,6 +37,46 @@
       "passageId": "p-69425b5636551174b110db5d",
       "versionId": "",
       "quote": "Op het einde van de maand moet de arbeider de elektronische controlekaart eC3.2 versturen naar zijn uitbetalingsinstelling (HVW,SYNOVA, ACV, ABVV) en de verzending bevestigen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "quote": "De tijdelijk werkloze die aanspraak maakt op uitkeringen overeenkomstig de artikelen 106, 107 of 108 moet de verplichtingen voorzien in artikel 71 naleven via een elektronische toepassing"
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-1fafe2f78a23b33d5b92142d",
+      "versionId": "",
+      "quote": "(4)<KB 2024-07-09/07, art. 2, 326; Inwerkingtreding : 01-01-2025>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-19e5256b50b51aca19071ddd",
+      "versionId": "",
+      "quote": "Hieruit volgt dat de werknemer geen gebruik meer kan maken van de papieren controlekaarten C3.2A en u geen papieren controlekaarten meer mag overhandigen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-19e5256b50b51aca19071ddd",
+      "versionId": "",
+      "quote": "Indien u ressorteert onder het Paritair Comité voor de maatwerkbedrijven (PC 327) kunt u verder papieren controlekaarten C3.2A overhandigen aan de werknemers."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-512bd9c3e22b6cf653a665d0",
+      "versionId": "",
+      "quote": "Laatste update: 15.01.2026"
     }
   ],
   "actor": {
@@ -44,8 +84,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "According to the RVA guidance (INSTRUCTION), the worker must complete the electronic control card eC3.2 from the first unemployment day; the employer may no longer hand out paper control cards.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "According to the RVA guidance (INSTRUCTION), the worker must complete the electronic control card eC3.2 from the first unemployment day; the employer may no longer hand out paper control cards. Legislation: art. 71ter, § 4 of the royal decree of 25 November 1991, in the wording in force from 1 January 2025 per the Justel annotation, requires a temporarily unemployed worker claiming benefits under arts. 106, 107 or 108 to meet the art. 71 control duties through an electronic application.",
+    "evidenceIds": ["e1", "e2", "e5", "e6"]
   },
   "conditions": [
     {
@@ -53,7 +93,12 @@
       "evidenceIds": ["e3"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Guidance (RVA employer page on annual-holiday closure, INSTRUCTION, updated 15 January 2026): employers under joint committee 327 (sheltered-work companies) may still hand out paper control cards C3.2A; no other exception is named.",
+      "evidenceIds": ["e7", "e8", "e9"]
+    }
+  ],
   "timing": [
     {
       "text": "From 1 January 2025.",
@@ -67,8 +112,8 @@
   "quantities": [],
   "limitations": [
     "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
-    "The register notes that the legal basis is art. 71ter, § 4 of the royal decree of 25 November 1991 and that 'eC3.2' is the RVA's name; that provision was not re-read here.",
-    "The leaflet still describes paper control cards C3.2A-bouw 'voor zover nog van toepassing' while also stating that from 1 January 2025 the electronic control card eC3.2 is mandatory and paper cards may no longer be handed out; which paper-card procedures still apply was not verified.",
+    "Verified on 2026-12-08 in the archived unemployment-royal-decree-1991: art. 71ter, § 4 (inserted in 2016, wording replaced by the royal decree of 9 July 2024, in force 1 January 2025 per Justel) makes the electronic application mandatory for temporarily unemployed workers claiming under arts. 106 to 108 (those articles were not re-read). 'eC3.2' is the RVA's name for that application; the decree does not use it. Art. 71 itself was not re-read.",
+    "Partly answered on 2026-12-08: RVA's employer page on temporary unemployment for annual-holiday closure (rva-temporary-unemployment-annual-holiday-closure, INSTRUCTION, 'Laatste update: 15.01.2026') repeats that paper control cards C3.2A may no longer be handed out since 1 January 2025 and names one exception only: employers under joint committee 327 (sheltered-work companies) may keep handing them out. Construction (PC 124) is not named, so the paper-card C3.2A-bouw procedures described in leaflet E21 appear to be legacy text for construction; that is the agent's reading of guidance, not a statement in legislation. Art. 71ter, § 4 of the royal decree of 25 November 1991 (legislation, wording in force 1 January 2025) requires temporarily unemployed workers to meet their control duties through the electronic application.",
     "For Flie: the worker's eC3.2 is the worker's own declaration to the payment institution; Flie time records must not be presented as completing it.",
     "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
     "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."

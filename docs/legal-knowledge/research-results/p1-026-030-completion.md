@@ -392,3 +392,187 @@ None.
 - The 22 June 2026 press release names the repealed royal decree as "18 april 2026" in one place and "18 april van 2024" in another. The release is inconsistent.
 - OECCBB (SECONDARY) reads the RSVZ withholding as applying to payments made from 30 October 2026, including for invoices dated earlier. If confirmed, Flie's date check would have to use the payment date, not the invoice date.
 - OECCBB says art. 15/1's entry into force was to be set by royal decree, citing an RSVZ annual report. This was not checked against the archived Programme Act of 22 December 2023, and it may belong to a P1-021..025 proposition.
+
+## Fourth pass: source batches 5 to 7 of 8 December 2026
+
+These batches added RSZ's Check in and out at work leaflet and pages, the Catena chain-declaration FAQ, the Council of Ministers' check-out news, the advice of the National Labour Council (2.465) and the High Council for Prevention and Protection at Work (281), Chamber dossiers on the Programme Act 2026, the flexi-jobs Act and the income tax reform, the Programme Act of 18 July 2025 and the overtime decrees of 12 December 2024 and 18 August 2025, the Belcotax pre-opening brochure, RSVZ's news item, and FOD WASO, RVA and DmfA pages on part-time work, working time, holidays and unemployment. Four agents updated the propositions of these batches, now including the 18 packages researched after regeneration; guidance and preparatory texts are labelled and never override legislation.
+
+Still open after this pass: the royal decree setting the RSVZ start (the Programme Act of 22 December 2023, art. 77, leaves the date to the King, at the latest 1 July 2024); the legal basis for 1 April 2027 and what applies from 1 January to 31 March 2027; whether ADV rest days set by collective agreement do not use up holiday; the ceilings and code for overtime performed in 2025 and paid in 2026; whether a royal decree will adopt the PC 124 flexi-job exclusion. Correction: chapter XVI of the ministerial decree of 26 November 1991 is archived; its arts. 83 to 86bis are repealed since 1 January 2025 and concern the employer's certificate of temporary unemployment, while the electronic control card (eC3.2) is mandatory from 1 January 2025 under art. 71ter § 4 of the royal decree.
+
+### checkinatwork: P1-026..P1-030 Checkinatwork propositions completed with the sources archived on 8 December 2026
+
+New sources used: `rsz-ciao-employer-page`, `rsz-ciao-who`, `rsz-ciao-leaflet-construction`, `rsz-checkinatwork-citizen-page`, `workinginbelgium-check-in-and-out-at-work`, `rsz-catena-chain-declaration-faq`, `beswic-check-out-at-work-2026-10-09`, `news-construction-check-out-2026-02-14` (all INSTRUCTION, guidance); `nar-advice-2465-attendance-registration`, `hrpbw-advice-281-check-out-construction` (preparatory, SECONDARY); `chamber-dossier-56k1378-programme-act-2026` (parliamentary record; the archived page lists documents and dates only, no report text). Every claim from them is labelled guidance or preparatory; none overrides legislation.
+
+#### Answers to the open points
+1. **1 April 2027 vs 1 January 2027:** not explained by any preparatory text. NAR 2.465 notes entry into force "at the latest 1 January 2027" for both the reform and the draft decree and proposes a gradual, phased introduction; HRPBW 281 asks for a "sufficiently broad transitional period" without naming one; the Chamber dossier page has no content on it. RSZ (employer page, citizen page, Working in Belgium) gives only a practical reason (fully functional application, time to prepare); Beswic (FOD WASO) puts check-out from 1 April 2027 and calls the RD of 16 September 2026 the implementing decree, without naming a text for April. Conflict with art. 8 (legislation) stays recorded, not resolved.
+2. **How OUT is registered:** guidance only. The person registers their own IN on arrival and OUT on leaving, immediately and on site ("real time"); rest breaks not registered; means: employer's app, QR code/web link to Check in and out at work, the service directly (itsme/MyGov, eIDAS or e-mail TOTP, geolocation on), or a badge/other means registered automatically by the employer. No technical data specification archived.
+3. **1 January–31 March 2027:** still open. RSZ: service used for cleaning only "for now"; Checkinatwork citizen page still offers registration "the same day or in advance" for the current service, although art. 10 is repealed from 1 January 2027.
+4. **Advance registrations:** abolished under the new regime (RSZ, Beswic, NAR, HRPBW). No transitional rule for advance registrations made before 1 January 2027.
+5. **Catena:** RSZ FAQ: from 1 April 2027 Catena for the chain declaration and Check in and out at work for attendance; temporary partnership workaround until then; declaration data crossed with Checkinatwork registrations for ready-mixed concrete; cleaning registration compulsory when a chain declaration is required. No legal text names Catena.
+6. **Who sees what:** guidance: enterprise consults its staff's registrations, worker their own (leaflet: worker and employer can both check); partnership access options until 1 April 2027; NAR wants both workers and enterprises to see the data. Art. 31septies/information security committee not addressed by any new text.
+
+#### Per proposition
+- lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1 (RSZ notice, 1 April vs 1 January): added RSZ employer/citizen/who/Working in Belgium, Beswic and NAR/HRPBW/Chamber evidence (e18–e28) in three timing claims; limitations rewritten (OUT channel now described by guidance). **Partly completed**: legal basis for 1 April and Jan–Mar 2027 rules open.
+- lk-3c073326-274c-41a4-b7e3-217331ef2a2a (RD 16 Sept 2026): added preparatory history (Council of Ministers 13 Feb 2026, HRPBW unanimous positive advice, NAR, Chamber dates 23 Feb/28 May/1 June 2026) and Beswic; conflict limitation rewritten; note that NAR cites draft article numbers. **Partly completed**: date conflict unresolved.
+- lk-3a60caae-c47c-45de-9958-a4f762dd081d (art. 10 anticipatory): added NAR/HRPBW (abolition, Limosa/eC3.2 checks, foreign workers) and guidance (no advance registration; citizen page still offers it). **Partly completed**: transitional treatment open.
+- lk-cea528cd-24b3-4235-8518-a8dad3138083 (art. 4 timing): added guidance (IN on arrival, OUT on leaving, real time, no breaks) and preparatory (real time IN and OUT). **Partly completed**: departure acknowledgement not in any legal text.
+- lk-6f1e8371-5963-4952-b2ac-4af78d8e8180 (who registers): action extended with CIaO guidance; new condition on NAR's split on shifting liability to the worker; liability limitation rewritten. **Partly completed**: legal liability split (art. 132/1 in lk-a67d8e9b, other batch).
+- lk-af846e3c-81c1-4ff1-96ce-6b2820d44329 (employees ensure registration): added timing claim (self-registration in real time, own consultation, 30-day error report). **Partly completed**: sanction per legislation not here.
+- lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd (agency workers): added CIaO guidance (user makes means available and/or contracts the method; "and/or" vs "or" between pages). **Partly completed**: Dimona link under CIaO not stated.
+- lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6 (self-employed subcontractors): added self-registration, employer rules when using subcontractors, corrections via RSZ. **Completed** (guidance level).
+- lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7 (employer ensures registration): added CIaO duty list, 30-day correction with RSZ, no advance registration by employer. **Completed** (guidance level).
+- lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87 (CIaO cleaning): added start 1 Sept 2024, thresholds, IN/OUT/breaks, scope, named legal basis; REG-8bdcdf61 added. **Partly completed**: Programme Act 26 Dec 2022 not read.
+- lk-36a64107-8337-4258-b03c-b88e9eb77551 (identifiers): added sign-in keys, geolocation, BIS creation, NAR on geolocation. **Partly completed**: OUT message data fields open.
+- lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc (RSZ timestamp): added real-time guidance and 30-day correction. **Partly completed**: official time of IN/OUT not stated.
+- lk-4b84b0ee-711f-4b89-ab06-e85701bca69e (art. 9 interface): added registration routes (app/webservice, QR, service, badge). **Partly completed**: technical interface open.
+- lk-179d1210-1833-41c0-93fc-18dbdd395a41 (art. 11): added "cannot be made in advance"/real time guidance. **Partly completed**: 3° "at the latest" wording unchanged in law.
+- lk-b06a29a0-359d-4faf-9976-0df1a477cfe5 (art. 14 consultation): added CIaO consultation rules and Catena partnership access; NAR. **Partly completed**: art. 14 vs RSZ restriction unresolved.
+- lk-d952d541-6347-4755-81a0-72dac444becd (art. 128 access): added guidance/preparatory on consultation and GDPR. **Partly completed**: no committee deliberation archived.
+- lk-4796d439-699e-4730-8cd8-a89372cab81c (purpose): added 2026 purposes from NAR (social dumping, safety, accident identification; "in no case a working-time registration") and Beswic. **Completed** (preparatory level).
+- lk-1c2f746c-6179-489c-ad7e-5c066a231edd (report on art. 31ter): added later preparatory/guidance on abolition of advance registration. **Completed**.
+- Unchanged (new texts resolve none of their limitations): lk-0c189256 (art. 6 retention), lk-226f7afc (art. 2 device), lk-38d3de0b (art. 8), lk-56dbe30a (art. 13), lk-59078b8f (identity), lk-6716ad2a (report/CoS: QR-code remark concerns the L1 receipt, not the CIaO QR link), lk-799ac97a (art. 1), lk-a0e51658 (art. 2 last paragraph), lk-b4d9917a (art. 15), lk-b4fa1193 (CoS advice), lk-c766ebe0 (art. 16), lk-d4842be8 (art. 3), lk-fff87989 (art. 12).
+- Not treated (in ours4 and citing programme-act-2026 but RSVZ withholding, not Checkinatwork): lk-2927c93f, lk-839a70e4, lk-9c6785f7, lk-9e349a65, lk-9fc8bb3d, lk-e93bd9f2 — Unchanged.
+
+#### New propositions
+- [RSZ guidance (not law): from 1 April 2027 each person doing works in immovable property registers their own arrival (IN) and departure (OUT) immediately and on site in Check in and out at work; no advance registration, rest breaks not registered](../propositions/lk-967f1df8-7ac8-4563-b2f0-690eba381d53.json) — `p-0641e6d451465f0caf204963`
+- [RSZ chain declaration FAQ (guidance, not law): from 1 April 2027 works in immovable property and ready-mixed concrete use Catena for the chain declaration and Check in and out at work for attendance; temporary access solution for (temporary) partnerships until then](../propositions/lk-562ffea4-ea7d-4b46-a475-82244b0396e9.json) — `p-1955a1c739da6f80118266e8`
+
+#### Conflicts and surprises for Flie
+- RSZ's Checkinatwork citizen page (archived 8 Dec 2026) still offers registration "in advance", while the RD of 16 Sept 2026 repeals art. 10 from 1 Jan 2027 and RSZ/Beswic say advance registration is abolished. Flie should not treat advance registration as compliant from 1 Jan 2027.
+- Even FOD WASO (Beswic) names no text for 1 April 2027; the preparatory texts point the other way (at the latest 1 Jan 2027). Keep both dates visible; no dated rule.
+- Guidance makes the official IN/OUT a personal, immediate, on-site act (smartphone with geolocation or employer badge/app). Flie's own check-in/out stays an internal record; an offline or queued time is never the official time; Flie must never register for a worker in advance.
+- NAR: the minister intends to shift liability to the worker (art. 132/1); social partners split. Liability split remains unsettled in law read here.
+- Catena replaces the declaration-of-works channel from 1 April 2027 (guidance only): Flie's per-site official links may need a Catena route.
+- Related propositions in batch P1-021..025 not touched: lk-47f4364c (art. 127), lk-8d0d007c (art. 126), lk-a67d8e9b (art. 132/1), lk-57eb9e5f (data), lk-3af77882 (device) — they could cite rsz-ciao-leaflet-construction and NAR 2.465.
+
+### overtime: P1-026..030 propositions completed with the texts archived on 8 December 2026
+
+New sources used: `programme-act-2025-07-18` (LEGISLATION, arts. 64 heading, 65, 66, 69), `overtime-annex-iii-royal-decree-2025-08-18` (LEGISLATION), `withholding-tax-royal-decree-2024-12-12` (LEGISLATION), `belcotax-on-web-preopening-brochure-2026-11-03` (INSTRUCTION, temporary test version), `fin-overtime-immovable-works-page` (INSTRUCTION, undated), `chamber-dossier-56k1243-income-tax-reform-2026` (SECONDARY, parliamentary record). Every proposition keeps its ID and `review: null`; formatted with prettier. My 8 files pass `validate()` when checked one by one (rc 0, PROPOSED). The full `legal-review.py check` currently stops at `lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87.json` ("unused evidence"), which is not one of my files.
+
+#### What the new texts settle on the three open points
+
+1. **Overtime performed in 2025 and paid in 2026: narrowed, not settled.**
+   - Legislation now shows that Programme Act 2025 art. 66 (effect 1 July 2025, art. 69) ends the employer's temporary all-sector paragraph (art. 275^1, seventh paragraph) at remuneration "betaald of toegekend" up to 31 December 2025.
+   - The 2026 text (Act of 15 July 2026, art. 49) applies only to overtime performed from 1 January 2026.
+   - Such remuneration therefore falls outside both. Reading the texts together, it would come under the pre-2026 text without the temporary paragraph: 130 hours in general, and 180 hours for immovable works with registration. No text states this, and no text names a withholding-tax code or a fiche field for these hours.
+   - Employee side: Programme Act art. 65 covers all overtime performed in 2025 for assessment year 2026, but it does not address remuneration paid in a different year.
+   - The wording of annex III no. 45.2 cannot be read. The decree of 12 December 2024 publishes the annex only as an image, so it is unknown whether "tot en met 31 december 2025" means the date the overtime was performed or the date it was paid.
+2. **Why Belcotax keeps field 2.176 (construction with registration system): not explained.**
+   - The pre-opening brochure (guidance, v2.0 of 3 November 2026, limited to income 2026) already had the field, with 2.142 = 2.118 + 2.176. It gives no reason and does not define its "(*)" note.
+   - The archived Chamber fiche contains only procedural data.
+   - The decree of 18 August 2025 concerns only annex III.
+   - The reading in point 1 would explain field 2.176. But it would also require a 130-hour field for other sectors, and neither brochure has one.
+3. **Legal chain of the temporary all-sector 180 hours: verified in legislation from 2025 on.**
+   - The paragraphs were inserted by the Act of 23 March 2019 and amended by the Acts of 12 December 2021 and 31 July 2023, as recited in Programme Act arts. 65 and 66. Those Acts are not archived.
+   - Programme Act 2025 arts. 65, 66 and 69 extended them, with effect from 1 July 2025.
+   - The decree of 18 August 2025 extended annex III no. 45.2 to 31 December 2025, with effect from 1 July 2025. Its recitals cite the interprofessional agreement.
+   - The decree of 12 December 2024 replaced annex III for income from 1 January 2025. The decree of 17 May 2025 amended it but is not archived.
+   - The Act of 15 July 2026 art. 48 repealed the paragraphs for overtime performed from 1 January 2026.
+   - The years before 2025 (2019-2020 and 2022-2025, with a 2021 split) still come only from circular 2025/C/53 (guidance) and the FisconetPlus consolidation. The brief's "2021–2025" does not match the circular, which gives 2019-2020 and 2022-2025 for remuneration.
+
+#### Propositions
+
+- `lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7`, art. 2751 WIB 92 from 2026 (24.75%, 180/280 hours).
+  - **Changes:** a legislation timing claim for Programme Act art. 66/69 (end date of the temporary paragraph, keyed to payment); a pre-opening brochure quantities claim (guidance); a Chamber fiche timing claim (SECONDARY). The "legislation vs guidance" limitation is rewritten as an open point narrowed by legislation.
+  - **Status: Partly completed.** Still open: the ceiling and code for 2025 overtime paid in 2026, and why field 2.176 exists. The 2019, 2021 and 2023 Acts are not archived.
+- `lk-e927961f-d556-4427-b16d-c83243629466`, report to the King (RD 20 December 2024): 180/280-hour ceilings.
+  - **Changes:** a legislation timing claim for the temporary increase (Programme Act arts. 65, 66, 69; decree of 18 August 2025). Guidance claims from the FOD Financiën page: EARS use per site and period, voluntary EARS, no extra hours before EARS use, and its outdated rates set against the statutory 24.75%. The limitations now answer "how use is proven" with guidance only.
+  - **Status: Partly completed.** Still open: what counts as "use" in legislation; the origin date of the construction ceiling (the page says 1 April 2014, the circular says the Act of 16 November 2015, and neither statute is archived).
+- `lk-7801bf03-6473-42f5-a903-064dd8a2c1dd`, annex IIIbis codes 51/52 and 82/83.
+  - **Changes:** the 2025-paid-in-2026 timing claim now cites Programme Act art. 66/69. A guidance claim adds the order from the FOD Financiën page (44/45 first, then 51/52 only for EARS-site hours, one pool). The open-point limitation is rewritten.
+  - **Status: Partly completed.** Still open: the code for 2025 hours paid in 2026, and the consolidated annex IIIbis, which is not archived.
+- `lk-67e57e24-e6b0-4201-96ab-9138c068796e`, Belcotax fiche 281.10 item 17.6 (guidance).
+  - **Changes:** a timing claim for the pre-opening brochure (same split, income 2026 only, temporary version). A legislation claim for Programme Act art. 65 (assessment year 2026 covers all 2025 overtime). The limitation records that none of the new texts explains field 2.176.
+  - **Status: Partly completed.** Still open: the reason for field 2.176, and which field 2026 construction overtime belongs in.
+- `lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29`, circular 2026/C/40 on the 280-hour road/rail ceiling.
+  - **Changes:** a legislation timing claim that the Programme Act of 18 July 2025, the last change the circular takes into account, amends only the temporary paragraphs and not the 280-hour wording. The limitation is updated.
+  - **Status: Completed** for this point. The circular remains guidance for pre-2026 overtime.
+- `lk-afe1853b-9049-4d80-aa73-173dbe78ea04`, art. 154bis (employee reduction).
+  - **Changes:** the assessment-year-2026 timing claim is now verified from Programme Act art. 65/69. A new legislation timing claim covers annex III no. 45.2 (decree of 18 August 2025, decree of 12 December 2024 with the annex shown only as an image, decree of 17 May 2025 not archived). The open-point limitation is rewritten.
+  - **Status: Partly completed.** Still open: 2025 hours paid in 2026, and the wording of annex III, which is not archived as text.
+- `lk-ed008875-fa7a-4d00-ab7d-b2b846128301`, royal decree of 20 December 2024: identity.
+  - **Changes:** a timing claim that tells it apart from the separate decree of 12 December 2024 (annex III, income from 1 January 2025, ratified by the Act of 11 December 2025 according to Justel). The limitation is updated.
+  - **Status: Completed.** The consolidated KB/WIB 92 is still not archived.
+
+#### New propositions
+
+- [Programme Act of 18 July 2025 arts. 65, 66 and 69 and royal decree of 18 August 2025: temporary all-sector 180-hour overtime ceiling extended to all of 2025 (art. 154bis: assessment year 2026; art. 2751: remuneration paid up to 31 December 2025; annex III no. 45.2), effect 1 July 2025](../propositions/lk-dce3d43b-2196-4423-9978-b7db8309f0fb.json) — `p-ff31efde1626f3f3401068be`
+
+#### Conflicts and surprises for Flie
+
+- **Remuneration paid in 2026 for overtime performed in 2025 falls in a gap.** The employer's temporary paragraph is keyed to the payment date (to 31 December 2025); the 2026 rules are keyed to the date performed (from 1 January 2026). Flie's payroll export should keep both the month performed and the month paid for each overtime hour. It must not pick a ceiling or a code.
+- **The FOD Financiën immovable-works page (guidance, undated) is outdated.** It gives 32.19% and 41.25% "momenteel" against the statutory 24.75%, it describes the 2014 rule, and it says nothing about 2024 to 2026. Its useful points: the EARS condition applies per site and per period, and voluntary use of an EARS qualifies. Do not rely on it for rates.
+- **Chamber fiche 56K1243 (SECONDARY) gives inconsistent dates.** It shows "Datum wet 29/07/2026" but "Staatsblad datum 15/07/2026". The source register calls it the Act of 15 July 2026. The Gazette text governs.
+- **Not edited (another batch):** `lk-251e81ce`, `lk-703937d2`, `lk-88603477`, `lk-e43c62b9`. The new sources say nothing on construction team work, so I see no change needed there.
+
+### rsvz-flexi: news-rsvz-withholding-2026-09-28 and chamber-dossier-56k1526-flexi-jobs-act-2026
+
+#### Part 1: RSVZ withholding (news-rsvz-withholding-2026-09-28)
+
+The new page's body text is the same as the already archived `rsvz-withholding-press-release-2026-09-28`, all six passages. Only the PDF's contact block is missing. It adds no new fact (warning letters from 1 October 2026, monthly and preferably via e-Box; start "eind oktober" with no day; 15% excluding VAT; threshold 2,647 euro for 2026; statuses green/grey/red). It is therefore **not cited as evidence** anywhere.
+
+The release names the **Programme Act of 22 December 2023**. I read that act (`programme-act-2023-12-22`, LEGISLATION). It puts the withholding in Title 5 chapter 1 (p-3d1f0c9994b16001a0e3ea78). Art. 77 (p-c9a192b1149e2e4c883e550f) says the chapter enters into force on a date set by the King, "uiterlijk op 1 juli 2024". So the act the release names is **no legal basis for an October 2026 start**. `rsvz-withholding-start-2026-10-30` stays EXISTENCE_UNCONFIRMED.
+
+- lk-2927c93f-04ea-4a12-93be-570ac89d159b — RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026
+  - What changed: added e21/e22 (2023 Act, chapter heading and art. 77) with a timing claim, and a limitation that the news page duplicates the release. The open note "OECCBB's claim not checked against the 2023 Act" is now resolved: it matches art. 77.
+  - Status: Partly completed. The legal text setting 30 October 2026 and any phasing is still not archived.
+- lk-e93bd9f2-6752-4fd0-bff9-e8e309675362 — RSVZ withholding phase-in: warning letters from 1 October 2026, entry into force end of October
+  - What changed: added e21/e22 and a timing claim that the named 2023 Act gives at the latest 1 July 2024 and no phase-in, plus the duplicate-source limitation.
+  - Status: Partly completed. Still open: the start text, and whether the warning letter is the § 4 notice.
+- lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8 — Self-employed social debt: content, exclusions and 2026 threshold
+  - Status: Unchanged. It already cites the identical press release for the EUR 2,647 threshold, and the news page adds nothing.
+- lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9 — RD No. 38 art. 15/1: indexed de minimis threshold
+  - Status: Unchanged. The news page gives the same 2,647 figure as guidance already cited, with no legal source for it.
+
+#### Part 2: chamber-dossier-56k1526-flexi-jobs-act-2026
+
+- lk-6c692831-196c-4578-9d02-624ca5cb7e9e — Flexi-job wage and performance data due by the 5th day after payroll calculation (art. 21/1)
+  - Status: Unchanged. The archived dossier page is only the Chamber's procedural record (preparatory, not law). It gives the bill title "Wetsontwerp houdende diverse bepalingen inzake flexi-jobs", filing on 8/05/2026, art. 74 (monocameral), adoption on 18/06/2026, Act of 28/06/2026, Staatsblad 02/07/2026 no. 144, and the list of subdocuments 001–009 with committee and plenary calendars.
+  - It says nothing about sector exclusions, collective agreements versus royal decrees, or construction/PC 124. The documents that might (bill 001, reports 003/006, amendments) are only listed and are not archived.
+
+#### New propositions
+
+None.
+
+#### Conflicts or surprises for Flie
+
+- RSVZ names the Programme Act of 22 December 2023 as the basis, but that act's art. 77 sets entry into force at the latest on 1 July 2024. The October 2026 start in all guidance has no archived legal instrument. Keep the withholding start date configurable and do not present 30 October 2026 as a legal date.
+- lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601 is not in our batch. It already carries a news-rsvz cross-check, apparently from another session. Its points agree with the above.
+- The Chamber dossier for the flexi-job Act is metadata only. To learn whether the legislator meant sector exclusions to run through collective agreements or royal decrees, the bill's explanatory memorandum (56K1526/001) and the committee reports (003, 006) would have to be archived.
+
+### worktime-holidays: part-time, annual holidays, temporary unemployment (P1-026..P1-030)
+
+New sources used: fod-waso-part-time-variable-schedules, fod-waso-part-time-fixed-schedules, fod-waso-part-time-extra-hours-premium, fod-waso-working-time-and-reduction, fod-waso-posting-minimum-paid-holiday, rva-temporary-unemployment-annual-holiday-closure, rsz-dmfa-working-time-codification, rsz-dmfa-declaration-method-worker-services (all INSTRUCTION, labelled guidance). rva-legal-bases was read: it is only a list of instruments and settles nothing, so it is mentioned in one limitation and not quoted. Where the guidance pointed to legislation that was already archived, that legislation was read and quoted: Work Rules Act art. 6, Programme Act 1989 art. 159, royal decree 30 March 1967 art. 36, royal decree no. 213 arts. 2 and 5, the 1991 unemployment royal decree arts. 71ter § 4 and 137, the 1991 ministerial decree chapter XVI, and Employment Contracts Act art. 28.
+
+#### Propositions edited
+
+- lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8, part-time full-time presumption and control document. Changed: added e33-e43. New claims cover the seven-working-day notice for variable schedules (legislation: Work Rules Act art. 6 § 1 1° and Programme Act art. 159; a generally binding CAO can shorten it to no less than three days), keeping contract copies and notices where the work rules can be consulted, every extra hour being a deviation that must be recorded, and the "most favourable schedule" consequence. The guidance claims are labelled. Also added: the art. 159 fourth-paragraph exception for presence registration systems whose data are in the RSZ database (legislation, in force 1 January 2024), and a guidance-vs-law limitation. **Partly completed**: the annexed model is still a scan only, there are no art. 162/163 decrees, and whether Checkinatwork registrations meet art. 159 para. 4 is not established.
+- lk-392afdcd-1838-4160-a53c-d79728e68e4e, art. 68, days not counted as holiday. Changed: added e8-e14 (FOD WASO 6+6 construction rest days, KB 213 arts. 2 and 5, RD 1967 art. 36, DmfA code 12 vs code 2) and one condition. Rewrote the ADV limitation. **Partly completed**: no text says expressly that ADV days cannot be counted as holiday. By the agent's literal reading, the six days set by royal decree under KB 213 fall under 3°. Still open: the six days set by sector CAO (3°, 4° or neither).
+- lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf, art. 3, holiday length. Changed: added art. 36 (e4, e5). Construction catch-up and ADV rest days count as work days for holiday length. **Partly completed**: the art. 35 table is still not read.
+- lk-c36fdd7c-2a04-4ebf-b93d-6e51494f8bf0, art. 61, white-collar. Changed: the limitation now points to art. 36 in lk-cfd1ec2e. **Completed** (pointer only).
+- lk-b5b70724-e258-4736-b8bb-5c9d82a94ef0, art. 21 para. 3, absence reason on the quarterly statement. Changed: added DmfA guidance e3-e4 (one service code per day, indicative codes) and rewrote the limitation. **Partly completed**: that the "kwartaalstaat" is the DmfA is still an inference.
+- lk-cf94bf78-dc99-4186-9dc2-42884293a717, art. 17bis, supplementary holiday. Changed: added DmfA code 14 (manual workers are paid by the RJV or a holiday fund) and FOD WASO posting guidance (3 months / 90 calendar days, up to 4 weeks). **Partly completed**: guidance only; the wording in the decree was not compared.
+- lk-7935ebef-444b-4410-8d6b-f4875e9213c6, laws art. 3, 24 days. Changed: added FOD WASO guidance (at least 24 days; at most 4 weeks in the worker's own regime) as a quantity, and updated the six-day-convention limitation. **Partly completed**: art. 35 is still not read.
+- lk-6da8e97e-1165-4022-873b-e67a73a71ffc, C3.2-Werknemer/Werkgever application. Changed: chapter XVI of the 1991 ministerial decree **is archived**, and arts. 83-86bis are all repealed from 1 January 2025 (MD 9 July 2024). Its heading concerns the employer's "bewijs van tijdelijke werkloosheid" (RD art. 137 § 1 2° b), which was added). The earlier claim that chapter XVI holds the C3.2A rules is corrected to "not confirmable". **Completed** for this limitation; the art. 133 hypotheses stay open.
+- lk-d5c114f0-b082-438b-b34c-d15747e36503, eC3.2 mandatory. Changed: added RD 1991 art. 71ter § 4 (legislation, wording in force 1 January 2025: temporarily unemployed workers must use the electronic application) and the RVA closure page (guidance, updated 15 January 2026: paper C3.2A only for PC 327). **Partly completed**: arts. 71 and 106-108 were not re-read.
+- lk-e632ade7-0feb-42ef-800d-b927f381e9c9 and lk-3691f42e-f556-40b2-a0a9-1c94070b1e29, paper C3.2A-bouw. Changed: added the RVA closure-page exception (PC 327 only) and rewrote the "which paper procedures still apply" limitation. **Partly completed**: the paper-card text in E21 appears to be legacy for construction (agent's reading of guidance).
+
+Unchanged, because the new texts only repeat what is already recorded: lk-0d025ab7 (waiting-period exemption), lk-5c095a4f and lk-8659edb3 (jobseeker registration from 1 March 2026), lk-c099f570 (ASR 2), lk-995285c7 (ASR 5), lk-ed72e3c0 (application deadline), lk-6485847e (holiday-pay days of the unemployed; the closure rule is a different claim, now in a new proposition), lk-72bdc899 (compensatory rest before bad weather), lk-c28773bf (the "prescribed periods" are not in the DmfA pages), lk-d22a2c7f, lk-75efdd4b, lk-c8c515f1 and the other holiday-decree propositions. rva-legal-bases resolves no limitation in lk-31cb6313, lk-9bddee59 or the others.
+
+#### New propositions
+
+- [FOD WASO guidance: part-time extra hours, when they open a right to an overtime premium, and the monthly or reference-period credit](../propositions/lk-aca9cdcf-6e41-4e10-8795-0f56f5b0a306.json) — `p-1d688398e9e88e166162c122`, `p-03335ffbde6742bd99369483`, `p-e5bae48e4d61c267ea14c4e1`, `p-3e7b707918a96fce6f3c3b28`, `p-02ce5bc33e67b7171407c921`, `p-f4cd698c4c1ab029f041a99c`, `p-64b9d6049c46ababd653dba1`, `p-3ca67550e626910c94c4ec46`, `p-175758de4ce7b27b44b5c1e7`, `p-67369d4a5684b106dd27e361`
+- [RSZ DmfA instructions 2026/4 (guidance): service codes for holiday, construction working-time-reduction rest days and absences of manual workers](../propositions/lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1.json) — `p-d5e68ef60a65925295f74e91`, `p-2acf779e02f5e3d7af1e1f17`, `p-0d3b82aeb947f93f35941e04`, `p-86134ec69646b0ed06219fce`, `p-65da66fa58cbab6683f4e04a`, `p-953515024bae198dda712600`, `p-bf5e51f8197cad7508731cfe`, `p-8254ca668eb2ae2fdf0c7b3f`, `p-b7713c094591d0f1aace4ebb`, `p-5ce85d3b6735a0c5001c4d2f`, `p-453fb25f6e1352098676098d`, `p-a3947e53321173d3d4dc5a2c`
+- [Collective closure for annual holiday: the contract is suspended (Employment Contracts Act art. 28, 1°); RVA guidance on temporary unemployment for closure days not covered by holiday pay](../propositions/lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a.json) — `p-082e6dc951e2d2aeb52b2e28`, `p-512bd9c3e22b6cf653a665d0`, `p-fbdb363ed063f879cc3272ed`, `p-276d8474ec61b96a24ae4d86`, `p-619370280c6bb4c8d0a2540a`, `p-10f4029fe0d10da2fd3bf459`, `p-e203b9c8b2e6df5f095c6d59`, `p-19e5256b50b51aca19071ddd`, `p-69e86da8970e8d12f5a62c31`, `p-a7c11159230ddf7429be2a07`, `p-ed908655d01d6d4bd3554eff`
+
+The three new files are not yet listed in docs/legal-knowledge/propositions/README.md, because the brief forbids editing index pages.
+
+#### Conflicts and surprises for Flie
+
+- **ADV days and holiday:** no archived text says in so many words that construction working-time-reduction rest days cannot be booked as holiday. The 6 days set by royal decree under KB 213 fit art. 68, 3° literally. They suspend the contract (KB 213 art. 5), count as work days for holiday length (art. 36), and go under their own DmfA code 12. The 6 days set by CAO are not settled. Flie should keep treating fixed sector rest days as non-holiday days, as advice and not a block.
+- **Stale RSZ dates:** the DmfA 2026/4 page lists construction rest-day dates only for 2021 and 2022. The 2026 KB 213 dates are in the archived royal decree of 19 December 2025: 2 January, 15 May and 21-24 December 2026. No proposition records the 2026 or 2027 rest-day decrees or the CAOs yet (pc124-rest-days-*). That gap is worth filling.
+- **Chapter XVI of the 1991 ministerial decree** was not missing. It is archived, and all its articles have been repealed since 1 January 2025, the same day eC3.2 became mandatory (RD art. 71ter § 4). The E21 paper C3.2A-bouw procedures are legacy for construction; RVA names only PC 327 as an exception.
+- **Guidance vs law on the 7-day notice:** FOD WASO presents the 7-working-day notice as one rule. In the legislation, art. 159 states it only for workers outside the Work Rules Act, and art. 6 makes it the minimum for the work rules. The result is the same. Legislation that the guidance omits: art. 159 para. 4 lifts the notice-keeping duty when a presence-registration system stores the data in RSZ's database.
+- **Collective closure:** RVA guidance says workers must use their paid holiday during the closure first, or are treated as voluntarily unemployed for those days. Closure for compensatory rest is not a suspension ground except for recent hires. A Flie closure calendar could warn the office about workers short of holiday days, as advice only.
+- **Other batch, for P1-021..025:** lk-70f10500 (ours) says the royal decree of 3 May 1999 is not archived. pc124-economic-unemployment-conditions-royal-decree-1999 and normal-wage-economic-unemployment-royal-decree-1999-05-03 are in legal-sources/ and may be that decree. Not checked or edited here.
+- `python3 scripts/legal-review.py check` exits 0 with all files, including the concurrent edits by other agents. Scratch extracts were deleted.
