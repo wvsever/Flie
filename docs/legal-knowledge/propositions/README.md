@@ -481,5 +481,136 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Circular 2026/C/40 (guidance, overtime performed until 31 December 2025): 280-hour road/rail overtime ceiling — 'mainly', subcontractors, actual road/rail hours, agency workers and the yearly choice](lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29.json) | PROPOSED |
 | [Belcotax-on-web brochure income 2026 (guidance): fiche 281.10 item 17.6 reports actual overtime hours with overtime pay by ceiling — 180 h (general and construction with registration), 280 h, 360 h](lk-67e57e24-e6b0-4201-96ab-9138c068796e.json) | PROPOSED |
 | [Art. 154bis WIB 92 (income 2025, 2026, 2027 versions): employee's overtime tax reduction of 24.75% — 130 h base with 180 h (temporary all-sector, permanent immovable works with presence registration) before 2026; 180 h base, 280 h road/rail with registration, 360 h hotel from 2026](lk-afe1853b-9049-4d80-aa73-173dbe78ea04.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 139 (original text): employer of a posted employee makes an electronic Limosa prior declaration to RSZ before the employment starts](lk-13331255-48a8-434a-a8c1-879138db2b42.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 139 (original text): Limosa declaration fallback by fax or letter, receipt, cancellation period and new declaration when the posting is extended](lk-ad11ec94-8c45-427a-b96a-bfea4de21a26.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 139, second paragraph (original text): posted trainee or the trainee's institution declares to RSZ before the traineeship starts](lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 140 (original text): the King sets the data groups of the Limosa prior declaration for posted employees; RSZ defines their content](lk-ba69f4f9-81ea-41b5-97fb-b9134c2900ea.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 141 (original text): the Belgian user or client reports posted employees and trainees who cannot show the Limosa receipt to RSZ before they start](lk-3c848726-9eb3-4028-9c32-4d22393f8743.json) | PROPOSED |
+| [Programme Act (I) 2006 arts. 144 and 147 (original text): employers who made the Limosa declaration are temporarily exempted from Belgian social documents except the individual account (RD No. 5 arts. 6quater and 6septies)](lk-c4b16ab1-699a-455c-933d-455f0c233db2.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 146 (original text): posting employers send copies of home-country pay documents for two years on request, or else keep the Belgian individual account (RD No. 5 art. 6sexies)](lk-95e303d4-7fe2-488e-a09b-9ff48893daf9.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 148 §§ 2 and 5 (original text): posting employers are temporarily exempted from the Belgian pay statement if home-country equivalents are available on request (Wage Protection Act art. 15bis)](lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 148 §§ 3 and 4 (original text): posting employers send copies of equivalent pay documents for two years on request, or else draw up the Belgian pay statement](lk-f57fc8ab-0571-4fa8-8cc7-2d1a5b574567.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 153 (original text): posted self-employed person or agent makes an electronic Limosa declaration to RSVZ before starting; fallback, receipt and extension](lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 154 (original text): the King sets the data groups of the self-employed Limosa declaration; RSVZ defines their content (Dutch text cross-refers to art. 150, French to art. 153)](lk-c1d6b229-c603-43d4-9e7a-64babc6a332c.json) | PROPOSED |
+| [Programme Act (I) 2006 art. 155 (original text): the user or client reports posted self-employed persons and trainees who cannot show the Limosa receipt to RSVZ before they start](lk-5d9897ee-ea6c-487d-8a94-b506aebe3dd0.json) | PROPOSED |
+| [RSZ guidance (not law): the Belgian client asks for the Limosa-1 before activities start and reports a missing Limosa-1 immediately](lk-de112538-ae54-4ca6-b5eb-a4967b4fc480.json) | PROPOSED |
+| [RSZ guidance (not law): Limosa-1 receipt issued at once and printed; the client keeps its own report receipt to show inspectors](lk-9d209dad-1ddd-4eb4-9aa2-0dd775f88bd8.json) | PROPOSED |
+| [RSZ guidance (not law): the Limosa-1 receipt carries a QR code usable to register construction workers in Checkinatwork](lk-dddbc857-1eda-4a2d-b6af-035c8a85a150.json) | PROPOSED |
+| [RSZ guidance (not law): which employees fall under the Limosa declaration (habitually working abroad or recruited abroad; temporarily in Belgium for a non-Belgian employer)](lk-38cf0f3c-6ea5-4d9f-ba25-6357660b7059.json) | PROPOSED |
+| [Royal decree 14 November 2011 art. 1bis: RVA communication of temporary unemployment due to bad weather on the first day of actual suspension each month, with site address and weather and work details](lk-56619d5f-c887-43d4-827d-4817ea504a58.json) | PROPOSED |
+| [Royal decree 14 November 2011 art. 1ter: RVA communication of economic temporary unemployment on the first day of actual suspension each month (or up to five working days earlier), with a cancellation window](lk-3b38bf97-6164-4dc3-b0e3-48763abd4a35.json) | PROPOSED |
+| [Royal decree 14 November 2011 art. 1: RVA communication of temporary unemployment for technical disruption on the first day of actual suspension each month after the seven-day period](lk-5773e314-e4ff-483e-a247-4d7e4060ecfb.json) | PROPOSED |
+| [Royal decree 14 November 2011 art. 2: electronic RVA communication via the RVA form; workers informed via eBox; employer receives a receipt with a unique communication number](lk-5faf40a4-f323-467b-9632-b78afd09f78b.json) | PROPOSED |
+| [Royal decree 14 November 2011 art. 3: RVA communication by registered letter (or fax) instead of electronically in three cases](lk-c7485b53-e114-4f85-a32a-6d1af727f898.json) | PROPOSED |
+| [RVA E21 guidance: economic-unemployment regimes and maximum durations in construction](lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4.json) | PROPOSED |
+| [RVA E21 guidance: normal wage due when the maximum duration or the announced end date is exceeded](lk-82f0edcc-1a02-44c3-b45d-36398fe86dc3.json) | PROPOSED |
+| [RVA E21 guidance: mandatory full work week before a new economic-unemployment regime](lk-b03f9c4f-1ac0-4610-bf7a-bb983e8a4191.json) | PROPOSED |
+| [RVA E21 guidance: days assimilated or not assimilated to resumption of work during the mandatory work week](lk-70f10500-b052-48d8-abb9-aaa47da89cef.json) | PROPOSED |
+| [RVA E21 guidance: advance notice of planned economic unemployment to construction workers](lk-cc65784d-7b19-48dd-9930-6096e4fa28c7.json) | PROPOSED |
+| [RVA E21 guidance: form and content of the notice of economic unemployment to workers](lk-46324cef-6b91-4dcf-a04c-cf2e72078f71.json) | PROPOSED |
+| [RVA E21 guidance: prior electronic communication of planned economic unemployment to the RVA](lk-d27b431e-b206-4143-ad17-4e28168e7b5e.json) | PROPOSED |
+| [RVA E21 guidance: exceptions to electronic prior communication (registered post or fax)](lk-cfa2967a-2bad-44e0-9f25-93198a7047d2.json) | PROPOSED |
+| [RVA E21 guidance: same-day communication of economic reasons to the works council or union delegation](lk-9bfcb9be-91ba-4dc7-8a5f-1d635ef0a96e.json) | PROPOSED |
+| [RVA E21 guidance: mandatory electronic control card eC3.2 from 1 January 2025](lk-d5c114f0-b082-438b-b34c-d15747e36503.json) | PROPOSED |
+| [RVA E21 guidance: legacy paper control cards C3.2A-bouw issued by the construction employer](lk-e632ade7-0feb-42ef-800d-b927f381e9c9.json) | PROPOSED |
+| [RVA E21 guidance: worker duties and corrections on a paper control card C3.2A-bouw](lk-3691f42e-f556-40b2-a0a9-1c94070b1e29.json) | PROPOSED |
+| [RVA E21 guidance: monthly communication of the first effective unemployment day per worker](lk-49f9aa4e-775d-43c0-9f1d-1e344fc80f90.json) | PROPOSED |
+| [RVA E21 guidance: substitute public holidays and collective bridge days in the first-effective-day deadline](lk-bfbd0225-bb93-442b-95d5-973ccccebf13.json) | PROPOSED |
+| [RVA E21 guidance: premature first-effective-day communication treated as no communication](lk-b87ee22f-7f5d-447c-acac-074a01f82725.json) | PROPOSED |
+| [RVA E21 guidance: cancelling an erroneous first-effective-day communication](lk-94307ac6-7940-423b-8bad-ac8f807a4cf3.json) | PROPOSED |
+| [RVA E21 guidance: first effective unemployment day coinciding with another suspension](lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061.json) | PROPOSED |
+| [RVA E21 guidance: addressee, channel and entity matching of the first-effective-day communication](lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a.json) | PROPOSED |
+| [RVA E21 guidance: required content of the first-effective-day communication, including the worksite address](lk-e601ee75-24df-42a2-840a-de58cd3b8162.json) | PROPOSED |
+| [RVA E21 guidance: electronic declaration ASR scenario 2 at the start of temporary unemployment](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | PROPOSED |
+| [RVA E21 guidance: monthly electronic declaration ASR scenario 5 and other formalities during the unemployment period](lk-7e93aa8b-de37-4004-b965-2ad849022154.json) | PROPOSED |
+| [RVA E21 guidance: days that may not be declared as economic unemployment days](lk-11ed7d68-ff3b-4b48-9219-54200676283f.json) | PROPOSED |
+| [RVA E21 guidance: workers hired during a running economic-unemployment regime](lk-96bf31d2-148c-4192-9eff-ae43cac2b492.json) | PROPOSED |
+| [RVA E21 guidance: new notice when increasing unemployment days or moving to full suspension](lk-4e3d8b9b-0aa4-4be8-9410-f202f464bc0e.json) | PROPOSED |
+| [RVA E21 guidance: recalling workers and ending a running regime early](lk-9047bf29-c6ba-420c-8609-79c2e8075e31.json) | PROPOSED |
+| [RVA E21 guidance: formalities at the end of an economic-unemployment period](lk-490a6f73-3365-4d57-982e-7c2f09d66f73.json) | PROPOSED |
+| [RVA E21 guidance: wage sanction for a late prior communication and its regularisation](lk-ecca8dbe-f091-47f9-ab08-c772da9457b6.json) | PROPOSED |
+| [RVA E21 guidance: wage sanction for a late monthly first-effective-day communication](lk-a01e8745-ac82-4101-b703-db2c69ea38d9.json) | PROPOSED |
+| [RVA E21 guidance: wage sanction for a missing or premature monthly first-effective-day communication](lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0.json) | PROPOSED |
+| [RVA E21 guidance: wage sanction when neither the prior nor the first-effective-day communication was made](lk-10bfa891-38fc-45d1-8197-ad9b8544843e.json) | PROPOSED |
+| [RVA E21 guidance: no admissibility (waiting period) conditions for economic temporary unemployment from 1 July 2022](lk-7807b663-3b08-4768-997a-bc91aacc326b.json) | PROPOSED |
+| [RVA E21 guidance: consequences of temporary unemployment without a valid economic suspension](lk-31cb6313-9bcf-4014-a376-e54a1fa8383d.json) | PROPOSED |
+| [RVA E21 guidance: employer supplements on top of economic temporary unemployment benefits in construction](lk-86a57bd3-b162-4802-890d-6788f9fc1cbd.json) | PROPOSED |
+| [RVA guidance (E29): what counts as bad weather for temporary unemployment in construction](lk-3e3adc46-6620-4f99-834e-9c46680aa274.json) | PROPOSED |
+| [RVA guidance (E29): programmed winter training in construction paid as bad-weather temporary unemployment](lk-5ffdc8d9-7af6-4c84-8ce8-3cdef3925155.json) | PROPOSED |
+| [RVA guidance (E29): employer formalities for bad-weather temporary unemployment, who performs them and how](lk-1e9523d1-4694-455c-a232-b6ab3d90b8b3.json) | PROPOSED |
+| [RVA guidance (E29): when to send the monthly first-effective-day communication for bad weather](lk-1a94a080-13f3-45a2-936a-665733eec6a4.json) | PROPOSED |
+| [RVA guidance (E29): bad-weather communication is valid for one calendar month and may be sent on a guaranteed-wage day](lk-239ef910-a276-42d1-b3d0-3e7ecca437af.json) | PROPOSED |
+| [RVA guidance (E29): content of the bad-weather communication, including the full site address](lk-9c77745d-2dba-4e20-9ed3-cbca95b3707e.json) | PROPOSED |
+| [RVA guidance (E29): missing or premature bad-weather communication means no benefits and employer wage liability](lk-0412bd98-513a-485d-9df8-28d51d93fe78.json) | PROPOSED |
+| [RVA guidance (E29): late bad-weather communication accepted only from the working day before sending; wage due for the gap](lk-676e6a33-8214-49d1-9862-c32ffbc7903c.json) | PROPOSED |
+| [RVA guidance (E29): cancel a wrongly sent bad-weather communication and send a new one if unemployment later occurs](lk-20aa9b7a-ac34-4470-838c-8d9d1ab4e433.json) | PROPOSED |
+| [RVA guidance (E29): electronic control card eC3.2 mandatory since 1 January 2025; employer may no longer issue paper C3.2A](lk-58ca35b1-d8ef-4aee-bdc6-06310b9170c4.json) | PROPOSED |
+| [RVA guidance (T79, E29): construction worker who finds on arrival that bad weather prevents starting has no wage and may still be put on temporary unemployment](lk-b1b3e561-23f9-4802-9a22-b682c5c1f75c.json) | PROPOSED |
+| [RVA guidance (E29, T79): when the employer must file ASR scenario 2 for temporary unemployment](lk-c099f570-7b7a-4458-909f-cc1fa10df07f.json) | PROPOSED |
+| [RVA guidance (E29, T79): benefit application for temporary unemployment must reach the RVA by the end of the second following month](lk-ed72e3c0-17ba-4287-8ffe-4640003633c3.json) | PROPOSED |
+| [RVA guidance (E29, T79): monthly ASR scenario 5 with hours of bad-weather temporary unemployment (code 5.2)](lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a.json) | PROPOSED |
+| [RVA guidance (E29): days that may not be declared as bad-weather temporary unemployment](lk-5ba01963-a073-4e72-95b6-3ee57e77aa05.json) | PROPOSED |
+| [RVA guidance (E29): fully acquired compensatory rest days must be used before bad-weather temporary unemployment](lk-72bdc899-757e-42dc-acfe-8dafe5f8f375.json) | PROPOSED |
+| [RVA guidance (E29): bad-weather temporary unemployment only for a full working day, never for the remaining hours](lk-7313b2b6-bc97-4d1d-816c-ce3854b4a824.json) | PROPOSED |
+| [RVA guidance (E29): from 1 March 2026 temporarily unemployed workers register as jobseekers after 3 months](lk-5c095a4f-c905-4744-905b-68863fbc7e0e.json) | PROPOSED |
+| [RVA guidance (E29): temporarily unemployed workers are exempt from the waiting period](lk-0d025ab7-e37b-42cc-904a-a2aba105cfc3.json) | PROPOSED |
+| [Royal decree of 3 May 1999: inserts art. 1bis and replaces art. 2 of the 1981 bad-weather wages decree, in force 1 October 1999](lk-7704250b-e891-4def-9758-2084f3bc4451.json) | PROPOSED |
+| [Temporarily unemployed worker must register as job seeker after the first three months](lk-8659edb3-2f01-4f72-ad55-65078dd96266.json) | PROPOSED |
+| [Temporarily unemployed worker who must register must cooperate with the regional employment service pathway](lk-c11ee2b7-9c98-4fec-93d2-335594655ebc.json) | PROPOSED |
+| [C4 unemployment certificate handed by the employer at contract end serves as a benefit application form](lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3.json) | PROPOSED |
+| [Temporary unemployment benefit application uses C3.2-Werknemer completed with the employer's C3.2-Werkgever](lk-6da8e97e-1165-4022-873b-e67a73a71ffc.json) | PROPOSED |
+| [Temporary unemployment benefit dossier must reach the unemployment office within two months after the month concerned](lk-5c3def68-cf3f-479f-bf39-992551d347bd.json) | PROPOSED |
+| [Incomplete unemployment dossier returned with form C51 must be completed and re-filed within one month](lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34.json) | PROPOSED |
+| [Late or incomplete unemployment dossier shifts the start of benefits to the date the complete dossier arrives](lk-830a6449-8678-4c52-84fc-25b64953de63.json) | PROPOSED |
+| [Benefit base for temporary unemployment is the average daily wage for the current work cycle](lk-0571b5a2-9167-42df-abbe-cd5f9f6835dc.json) | PROPOSED |
+| [Average daily wage: monthly wage / 26, hourly wage x Q/6, variable pay excludes overtime](lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4.json) | PROPOSED |
+| [Frost days paid by the construction Fund for Subsistence Security count as professional past for benefit duration](lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa.json) | PROPOSED |
+| [Frontier worker living abroad who is temporarily unemployed in Belgium may receive benefits despite foreign residence](lk-fe69c734-cfe8-414c-8b1e-836d986c038c.json) | PROPOSED |
+| [Unemployed worker must complete, sign and submit the control card to the payment institution at month end](lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0.json) | PROPOSED |
+| [Unemployed worker must use holiday-pay-covered days by December of the year after the holiday service year](lk-6485847e-2c4a-4e1b-86b5-03a3daf97234.json) | PROPOSED |
+| [Working days with insufficient wage count once the employer has actually paid the supplementary wage and withheld contributions](lk-acd68984-3bc6-4533-b9d5-6138bfefc8df.json) | PROPOSED |
+| [Annual holidays laws art. 2: holiday right proportional to service, acquired despite contrary agreement, and cannot be waived](lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43.json) | PROPOSED |
+| [Annual holidays laws art. 3: holiday length per holiday service year, at least 24 days for twelve months of work including assimilated days](lk-7935ebef-444b-4410-8d6b-f4875e9213c6.json) | PROPOSED |
+| [Annual holidays laws art. 9, para. 1: holiday pay amount fixed by the King as a percentage of the service-year wages used as the contribution base](lk-3c4cda48-264d-4540-9200-07570b9f7052.json) | PROPOSED |
+| [Annual holidays laws arts. 10 and 11: assimilated inactivity days and their fictitious wage are set by royal decree, with possible sector derogations](lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c.json) | PROPOSED |
+| [Annual holidays laws art. 17bis: supplementary holiday of one week per three months of activity on starting or resuming work, financed by a later deduction](lk-cf94bf78-dc99-4186-9dc2-42884293a717.json) | PROPOSED |
+| [Annual holidays laws art. 18, para. 1: holiday pay (except for white-collar workers) is financed by employer social security contributions into a fund managed by the RJV and special holiday funds](lk-17304a14-eb60-4553-a00a-3ab63deb3822.json) | PROPOSED |
+| [Annual holidays laws art. 18, para. 3: ONEM pays 10% of unemployment benefits for contracts suspended under arts. 49 to 51 of the Employment Contracts Act to finance blue-collar holiday pay for assimilated days](lk-75efdd4b-0fdb-4355-930b-32f15deacb75.json) | PROPOSED |
+| [Annual holidays laws art. 21: for white-collar workers, holiday pay for assimilated inactivity days is borne by the employer at the time of the event](lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5.json) | PROPOSED |
+| [Annual holidays laws art. 46bis, para. 1: a manual worker's claim for payment of holiday pay is time-barred after three years from the end of the holiday service year](lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2.json) | PROPOSED |
+| [Annual holidays laws art. 46bis, paras. 2-4: recovery of unduly paid manual-worker holiday pay within three years (two for a fund error, five for fraud) and a three-month appeal deadline](lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1.json) | PROPOSED |
+| [Annual holidays laws art. 47: employers must comply with the decrees implementing the Act of 26 January 1951 on simplification of social documents](lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7.json) | PROPOSED |
+| [Annual holidays laws art. 65, para. 2: part of the 10.27% holiday contribution may be disapplied for employers paying into the construction workers' subsistence fund, which then transfers the amounts to the holiday-pay institution](lk-94810186-055a-4d8a-a7c7-746f658d6a32.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 3: legal holiday length is pro rata to days actually worked plus assimilated days in the holiday service year (the preceding calendar year)](lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 3bis: conditions for supplementary (European) holiday on starting or resuming activity](lk-d903f986-3746-4669-bc38-cacc8d055bae.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 5: employers transmit holiday-fund statements to the social security collection institution within the prescribed periods](lk-c28773bf-b4c0-4074-908a-1e727e6f1a4c.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 14: manual worker's holiday pay equals 15.38% of the service-year wages used as the contribution base, plus a fictitious wage for assimilated days](lk-2434d398-bac0-4e10-bbdb-5d6a9989fa79.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 16, 17° to 24°: further interruption days assimilated to normal work for manual workers' holiday pay](lk-3f6511ca-9903-4a0f-bfef-b31444533253.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 18: limits on how long work-interruption days stay assimilated for manual workers (twelve months for illness or non-work accident; relapse within 14 days continues the earlier period)](lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 19: conditions for a manual worker to obtain assimilation (contract on the day before the period; no full-quarter unpaid leave)](lk-abe0e395-7735-4f33-80c0-8308ea63866e.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 20: who confirms the number of interruption days for manual workers' assimilation (employer for lock-out and economic temporary unemployment)](lk-92944cfc-e776-4ed7-be45-9fa888a27c35.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 21, para. 2: employer keeps supporting documents for civic duties, public mandate, social judge, union mission, social promotion and lock-out until 31 December of the fourth year after the holiday year](lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 21, para. 3: employers state the reason for absence next to the number of assimilated days on the quarterly statement](lk-b5b70724-e258-4736-b8bb-5c9d82a94ef0.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 23, para. 1: manual worker's holiday pay is paid when the holiday is taken, not before 2 May; employer tells the holiday fund the holiday date at least six weeks before](lk-18ad57c9-a428-46a0-b930-8283186da39b.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 24 (with laws art. 9bis): order of payment of a deceased manual worker's holiday pay and one-year application deadline](lk-ea87c840-c361-49fd-ae1a-709eaf4a720a.json) | PROPOSED |
+| [Royal decree 30 March 1967 arts. 41 to 43: assimilated days for white-collar workers (items 19° to 23°), treatment as normal work days when the employer declares pay, and duration limits](lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 38bis: for white-collar holiday pay, remuneration that is not a social security contribution base is disregarded](lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 46, para. 1: departing white-collar worker receives departure holiday pay of 15.34% of gross earnings of the current (and, if untaken, previous) service year](lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 46, para. 2: holiday certificate the employer gives a departing white-collar worker, and its required contents](lk-1673d337-3395-40c6-9cfb-76b3098aa811.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 46, para. 3: when a white-collar worker reduces weekly hours with the same employer, holiday pay is regularised with the December pay of the holiday year](lk-ba7a5c93-76ad-4980-aecd-ff3509a56d13.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 48: new employer pays a white-collar worker's holiday taken on a previous employer's certificate, deducting 90% of the gross daily wage, with December correction](lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 49: a manual worker who became white-collar in the service year: employer pays holiday pay net of what the holiday fund paid](lk-b381ba07-d1af-448c-9fe0-e15c7f169a14.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 61: days assimilated to actual work for the length of a white-collar worker's holiday](lk-c36fdd7c-2a04-4ebf-b93d-6e51494f8bf0.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 62ter: white-collar supplementary holiday pay is deducted from later double holiday pay in the following year](lk-f5c99bb7-c589-4512-a9a2-9de865c8881c.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 63: who sets holiday dates and their split (joint committee, then works council, then employer with union delegation or workers, then individual agreement)](lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 64, 1° to 5°: holiday must be granted within twelve months after the service year, with a guaranteed one-week block and two (under-18: three) continuous weeks between 1 May and 31 October](lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 64, 1°/1: holiday not taken because of illness, accident, maternity, birth, adoption, foster or prophylactic leave may be taken within 24 months after the holiday year](lk-e5a82fcf-b442-4590-aa33-4793d119ba12.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 64, 6°: holiday may not be taken in half days, except listed cases including three half days of the fourth week at the worker's request](lk-51c5407f-502c-4548-b249-c351142e7a03.json) | PROPOSED |
+| [Royal decree 30 March 1967 arts. 67 and 67bis: white-collar holiday not taken by the end of the holiday year is paid by 31 December](lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 68: days that may not be counted as annual holiday days (public holidays, protected absences, working-time rest days, usual inactivity day)](lk-392afdcd-1838-4160-a53c-d79728e68e4e.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 71: social inspectors supervise the annual holidays rules; heads of undertakings must produce holiday documents on request and on site](lk-4490edba-5311-43c4-850e-102a492b2f1f.json) | PROPOSED |
+| [Royal decree 30 March 1967 art. 72: employer must name its holiday fund in the work rules](lk-55e520df-e7c9-4dfb-baa9-4d809f04534d.json) | PROPOSED |
+| [Deposit notice 5 August 2022: PSC 149.01 (electricians: installation and distribution) agreement of 30 March 2022 on transport costs, registered 174155, from 1 January 2022 for an indefinite period](lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a.json) | PROPOSED |
+| [Deposit notice 5 August 2022: PSC 106.02 (concrete industry) agreement of 25 March 2022 on transport costs, registered 174156, valid 1 February 2022 to 31 January 2023](lk-d58cbd8b-f61f-4f49-8240-fd66ff6b9d29.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.

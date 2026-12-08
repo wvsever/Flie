@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3",
+  "kind": "definition",
+  "title": "C4 unemployment certificate handed by the employer at contract end serves as a benefit application form",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-deff2d08edc2fe25eacb98e1",
+      "versionId": "",
+      "quote": "De werkloze dient zijn uitkeringsaanvraag in bij zijn uitbetalingsinstelling door middel van"
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-deff2d08edc2fe25eacb98e1",
+      "versionId": "",
+      "quote": "het \" werkloosheidsbewijs - arbeidsbewijs \" C 4, dat de werkgever overhandigt aan de werknemer wiens arbeidsovereenkomst een einde heeft genomen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-deff2d08edc2fe25eacb98e1",
+      "versionId": "",
+      "quote": "De indiening van de in het vorige lid bedoelde formulieren is niet vereist indien de verklaringen die deze formulieren dienen te bevatten in toepassing van artikel 138bis door middel van een elektronische techniek worden overgemaakt."
+    }
+  ],
+  "actor": {
+    "text": "The unemployed worker, applying for benefits through their payment institution; the employer hands over the C4 form.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "A benefit application may be filed with the 'werkloosheidsbewijs - arbeidsbewijs' C4 that the employer hands to the worker whose employment contract has ended.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The worker's employment contract has ended.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Filing the paper form is not required where the declarations it must contain are transmitted electronically under article 138bis (of the royal decree).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
+    "The employer's own obligation to issue the C4 and its deadline are set in the royal decree of 25 November 1991 (not in this passage) and were not verified; the electronic social-risk declaration (DRS/ASR) scenario and its timing were not researched.",
+    "Flie does not file C4 or DRS declarations; any offboarding reminder would be informational only and must not claim a filing was made.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+  ],
+  "review": null
+}
