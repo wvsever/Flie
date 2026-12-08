@@ -747,3 +747,132 @@ Both new sources are private-sector commentary, not law. They carry less weight 
 - What the Belcotax EUR 18,440 limit represents.
 - The indexed team-work hourly amount for income 2027. Art. 95² and annex IIIter KB/WIB 92, and an authentic consolidated annex IIIbis. The authentic royal decree of 20 December 2024 is archived, but not a consolidated annex.
 - `rsvz-withholding-start-2026-10-30` (no copy) does not concern G4.
+
+## Fourth update with main's new downloads
+
+Main added more guidance (Liantis on the Checkinatwork postponement and the RSVZ withholding, the RSZ DmfA Checkinatwork instructions, the OECCBB blog on the INASTI withholding, two Council of Ministers press releases on flexi-job scope, a Securex part-time form), overtime texts (art. 154bis CIT 92 for income 2025 to 2027, circular 2026/C/88) and a Gazette copy of the 1990 part-time decree (manual review, no passages). It also re-captured the Liantis flexi page, so passage `p-9c3b888ebd9f66980308bf75` was replaced by `p-deb2cae32b43a721a85a259f` here and in two propositions. Three checks applied the new sources; only `limitations` changed. Guidance never overrides a law text: conflicts are recorded as `Contradiction:`.
+
+## Checkinatwork postponement guidance
+
+
+### New sources applied
+- `liantis-checkinatwork-postponement-2026-09-11` (Liantis article, 11 September 2026; guidance, not law). Passage `p-11c7b10b1ca25d1f0689c960`: RSZ "confirmed" that the extended IN and OUT registration for works in immovable property moves from 1 January 2027 to 1 April 2027. Passage `p-7f9e5914699349f4138ce20a`: the current system applies up to and including 31 March 2027, and the new rules apply from 1 April 2027. Passage `p-21f732a0a8e2cc773b8ef4da`: the Programme Act of 30 May 2026 regime covers registration at arrival and at departure, on temporary or mobile sites with works of at least EUR 500,000 excl. VAT, excludes cleaning, allows no prior registration, and covers workers, self-employed persons and subcontractors. It says nothing about sanctions.
+- `rsz-dmfa-check-in-at-work` (RSZ administrative instructions 2026/4; guidance, not law). Passage `p-04e791e223909a40d165830a` describes only the current Checkinatwork system: registration daily and before the activities, by employers and contractors, for their own workers, subcontractors and self-employed subcontractors. Its scope is works in immovable property (excluding cleaning and some agriculture, horticulture and forestry activities) above an unstated "specific threshold amount", plus the meat sector. The archived capture gives no date for IN/OUT and no sanctions. A menu heading "Check In and Out at Work" appears, but it has no content in the capture.
+- `securex-part-time-control-document-form` (social-secretariat form; guidance). Passages `p-e5a06e8558687963971ded40` and `p-fce720c7cc47a87cf3ef3084` reproduce a version of the model annexed to the royal decree of 8 March 1990. It also says the document may be replaced by a time-tracking system "under conditions" that it does not state. `gazette-1990-03-16-part-time-control-decree` is MANUAL_REVIEW with 0 passages, so I could not read it.
+
+### Propositions changed
+- [Art. 127 arrival/departure](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): added Liantis and RSZ 2026/4 date cross-check with a Contradiction line, plus Liantis' description of the scope.
+- [Art. 124 registered data](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): added the date cross-check and Contradiction line.
+- [Art. 126 before entering/leaving](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): added the date cross-check and Contradiction line, plus the scope.
+- [Art. 125 device responsibility](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): added the date cross-check and Contradiction line.
+- [Arts. 130-131 Social Penal Code](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): added the date cross-check and Contradiction line, and a note that neither new source mentions sanctions.
+- [2013 Act scope, 800k](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): added the date cross-check and Contradiction line, plus the Liantis EUR 500,000 confirmation.
+- [Bill 800k threshold](../propositions/lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8.json): added the Liantis EUR 500,000 confirmation. RSZ 2026/4 gives no figure.
+- [Bill: register immediately and daily](../propositions/lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b.json): added the date cross-check, RSZ 2026/4's "daily and prior" wording for the current system, and the scope.
+- [2013 Act: register immediately and daily](../propositions/lk-6c92090c-6c28-48df-b379-c858c73b7630.json): same additions.
+- [Bill: contractors ensure registration before entering](../propositions/lk-5de874c9-0586-4b20-b126-c6261cc74b9c.json): added the date cross-check and the scope.
+- [2013 Act: chain duty](../propositions/lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c.json): added the date cross-check and the scope.
+- [Construction regime excludes cleaning](../propositions/lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531.json): added that RSZ 2026/4 and Liantis both confirm cleaning is excluded. This is guidance only, and neither cites the legal provision.
+- [Presence registration relieves part-time records](../propositions/lk-ffc013b2-8064-498f-a437-0b4dacf3c525.json): added the Securex reproduction of the annex model. The Gazette copy is not extracted. The Securex form does not settle how the RSZ database replaces the document.
+
+### Contradictions
+- The start date of IN/OUT registration is not settled.
+  - Two guidance sources give 1 April 2027: Liantis (11 September 2026), and the earlier `rsz-checkinatwork-portal` news item (30 July 2026).
+  - The law gives 1 January 2027: `royal-decree-2026-09-16` art. 8 (`p-234af3c95525b1b18e73b4d0`), published in the Belgian Official Gazette on 25 September 2026, after both guidance items. Programme Act 2026 arts. 129 and 131 also say "at the latest 1 January 2027".
+  - Guidance does not move a commencement date set by law, and no archived legal text sets 1 April 2027. I recorded this as a Contradiction line in 10 propositions. The earlier cross-check lines stay correct and were kept.
+- None for the threshold: Liantis' EUR 500,000 matches welfare-act-1996 art. 31bis § 2.
+
+### Still open
+- No archived legal text (for example, a later royal decree or a Gazette notice) postpones commencement to 1 April 2027. Whether the RSZ will enforce from 1 January 2027 or 1 April 2027 is unknown.
+- The RSZ 2026/4 capture has no content for "Check In and Out at Work". The linked RSZ Checkinatwork page is not part of this source.
+- The Gazette copy `gazette-1990-03-16-part-time-control-decree` is MANUAL_REVIEW with no passages.
+- The conditions under which a time-tracking system replaces the part-time control document are not archived. Securex points to its own database for them.
+
+## RSVZ withholding guidance (Liantis, OECCBB)
+
+
+Date: 2026-12-08. Twenty proposition files changed, all in the G2 list. Every change adds or corrects a line in `limitations`; evidence, claims, ids, kind and review are unchanged. checkprops: all 20 files OK. Prettier has been run. Stale p-IDs in the edited files: 0. No commit and no push.
+
+### New sources applied
+Both sources are guidance, not law.
+- `liantis-rsvz-withholding` (Liantis social insurance fund page, Dutch):
+  - `p-42e1640fab4bce60885bc4d4`: originally planned for 1 January 2026, postponed to 1 October 2026. Debts are established from 1 October 2026, then a warning and a period to pay, so withholdings apply from 30 October 2026. The measure builds on the register of working partners introduced on 1 July 2024.
+  - `p-ad29a8559e24bac338d3da2c`: every professional principal is covered, also outside the sector. Check through Check Inhoudingsplicht before paying. A contractor is red when its debts are above EUR 2,647 (2026). The billRetainment web service exists.
+  - `p-f5c7e25726db037a69f898c1`: 15% excluding VAT, paid to RSVZ and passed on to the fund. The service shows 15%, 35% or 50%.
+  - `p-b8c2a48ad25602f8c4d9af8a`: the fine is 15% of the invoice with a cap, doubled without a cap on repetition. A principal that leaves the fine unpaid can show red.
+  - `p-b1aa7e1fe726698981a2b1ab`: lists the debts that count. The contractor is warned and listed red after 15 calendar days, and the listing is public.
+- `oeccbb-inasti-withholding-2026-10-26` (OECCBB article, French):
+  - `p-30d77c2f99fc61e4d60d94c2`: art. 15/1 RD no. 38 was inserted by art. 65 of the Programme Act of 22 December 2023, with entry into force by royal decree by 1 July 2024 at the latest. Application was deferred, then announced for 2026. Warning letters are sent from 1 October 2026, monthly, by eBox. Withholdings apply to payments from 30 October 2026; OECCBB reads this as covering earlier invoices too. The figures are EUR 2,647 and the EUR 10,578.23 cap for 2026, and the amount published for the year of payment applies.
+  - `p-9225c39e4c3c859b1bd8a4c6` (footnote 10): OECCBB could not identify the decree that sets 30 October 2026. The date is the one INASTI communicated.
+  - `p-75f10bc3b4dd2d61f26c94d2` and `p-1e06bbb795c55c921178d249`: scope:
+    - works are defined by reference to art. 30bis and decided by what is actually invoiced;
+    - INASTI's borderline cases;
+    - the duty applies at every level of the chain;
+    - only a natural person acting for strictly private purposes is excluded.
+  - `p-7cb872e1f76bcf256982e338`: the debts that count, and fines for late or fictitious affiliation only in a later phase. Excluded: debts at or below the threshold, debts not yet due, and debts under a payment plan that is being kept. INASTI's communication to enterprises also excludes debts in court litigation. Rollout is phased, highest debts first.
+  - `p-56a3cb671c690697c15c9fa0`: check before each payment. Red is valid only at that moment. Green and grey are valid until the monthly update (the Friday after the last Thursday). The consultation reference serves as proof.
+  - `p-d082c6a7417e8b179ec0c412`: base of 15% excluding VAT, also under reverse charge, paid together with the payment using a structured communication.
+  - `p-98a1ed4953bf72b9bf94de55`: the 50% cap, the coordination rule, and OECCBB's own conclusion that tax plus RSVZ makes 30%.
+  - `p-d18d3bac23a17600b926177c`: fine of 15% of the "total invoice" capped at EUR 10,578.23. OECCBB says the base still has to be checked; the preliminary draft (opinion 2023/17) set the fine equal to the withholding. An unpaid fine is itself a debt that counts.
+
+**rsvz-withholding-start-2026-10-30** is still NO_COPY. The new sources confirm the RSVZ dates: reminder or warning letters from 1 October 2026 and withholdings from 30 October 2026. This is guidance only, and OECCBB itself says it found no instrument that sets the date.
+
+### Propositions changed
+- [lk-67bbe499](../propositions/lk-67bbe499-47ca-4496-aae6-fbfbfd282967.json): added the date, scope and payment lines. Corrected "no archived text records 1 January 2026".
+- [lk-4a387049](../propositions/lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json): added the date line and the check-service/status line.
+- [lk-7de305a5](../propositions/lk-7de305a5-c478-4dbd-bc93-071a8e083578.json): added the date, threshold, debts and contested-debt lines, and the affiliation-fine contradiction.
+- [lk-7b342a47](../propositions/lk-7b342a47-cede-4eee-9ed6-192d9a8ea936.json): added the date line.
+- [lk-6269f266](../propositions/lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json): added the date and payment lines.
+- [lk-851bdea3](../propositions/lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json): added the date and payment lines.
+- [lk-c64ce158](../propositions/lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601.json): added the date line. Corrected the 1 January 2026 statement.
+- [lk-06568953](../propositions/lk-06568953-81fa-433e-a50f-d0e96f0af424.json): added the threshold line, the EUR 2,500 explanation, and the debts and contested-debt lines, and the affiliation-fine contradiction.
+- [lk-0b74a1da](../propositions/lk-0b74a1da-3ade-4dc6-914c-f42eb924b493.json): added the threshold line and the EUR 2,500 explanation (the 2024 indexed value of EUR 558.55).
+- [lk-3ce21f96](../propositions/lk-3ce21f96-4268-4863-bf55-ce09c433204a.json): added the scope (private principal) and contested-debt lines.
+- [lk-98279092](../propositions/lk-98279092-9e92-4b6f-aee1-e7c93205052c.json), [lk-00e1de7f](../propositions/lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053.json): added the scope line.
+- [lk-8cb77b51](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json), [lk-5b923548](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json): added the check-service, status-validity, 15-day listing and billRetainment line.
+- [lk-ca3582d9](../propositions/lk-ca3582d9-7def-4827-9915-ddbf7c47c311.json): added the payment and 50% cap/coordination lines.
+- [lk-1dfab1b2](../propositions/lk-1dfab1b2-2825-4be3-87a1-200acc7966b2.json), [lk-5f109a0e](../propositions/lk-5f109a0e-b9df-433c-87d3-543fa10963b3.json): added the cap/coordination line.
+- [lk-3c5f00f2](../propositions/lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7.json), [lk-bbe539e2](../propositions/lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea.json), [lk-e67804d1](../propositions/lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134.json): added the fine line. Art. 17bis § 1quinquies settles OECCBB's open question on the base: 15% excluding VAT.
+
+The G3 tax-withholding propositions are unchanged: neither new source adds anything to the tax rules.
+
+### Contradictions
+- On affiliation fines, DLPA and INASTI (as reported by OECCBB) conflict. DLPA counts fines for late or fictitious affiliation now (`dlpa-withholding-self-employed-2026-10-01`, `p-234261845802ecc2b5a7d0f5`). OECCBB says INASTI will count them only in a later phase (`p-7cb872e1f76bcf256982e338`). Art. 15/1 § 1, 5° does not phase them in. Recorded in lk-7de305a5 and lk-06568953.
+- On contested debts, two INASTI texts disagree, and both differ from the law text. According to OECCBB, INASTI's communication to enterprises excludes debts in court litigation, but INASTI's reference page does not. Art. 15/1 has no such exclusion. The earlier contradiction with DLPA stands.
+- On the fine base, Liantis and INASTI (via OECCBB) say "15% of the invoice amount", while the law text says the § 6 amount, which is 15% excluding VAT. This was already recorded; OECCBB itself flags the base as unverified.
+- OECCBB calls EUR 558.55 a draft-decree figure that is not the normative basis. In fact the archived art. 15/1 § 1, 5° itself states EUR 558.55.
+- The earlier line "no archived text records a 1 January 2026 date" (lk-67bbe499, lk-c64ce158) was wrong, because Liantis guidance records it. It now reads "no archived legal text".
+- Still unresolved: payment to the RSVZ account (RD 17 July 2024 art. 53bis/2) or through the RSZ account (RSZ guidance). Liantis says "doorstorten aan het RSVZ" and OECCBB gives the structured communication, but neither names the account.
+
+### Still open
+- The instrument that sets 30 October 2026 and the phasing: `rsvz-withholding-start-2026-10-30` is NO_COPY, and OECCBB could not identify it either.
+- No archived legal basis for:
+  - the 50% overall cap;
+  - the 30% tax-plus-RSVZ combination;
+  - how long green and grey statuses stay valid, and the monthly update calendar;
+  - phasing by debt size;
+  - billRetainment.
+- The official check-service contract is not archived.
+
+## Flexi-job press releases and overtime circular
+
+
+### New sources applied
+- `liantis-flexi-job-sector-exclusions` (re-captured; guidance), passage `p-deb2cae32b43a721a85a259f`: replaces the stale `p-9c3b888ebd9f66980308bf75`. All the statements quoted earlier are still on the page: flexi-jobs open to every sector since 1 July 2026; exclusions take effect each year on 1 January by royal decree; the royal decree "vanaf 1 oktober 2026"; the expected PC 121 restriction to pensioners; RSZ cannot check an exclusion that is only in a CAO and will accept the declaration; the employer must in principle still follow the CAO; it is open whether the inspectorate would sanction. The other 23 passages hold only site navigation.
+- `news-pc121-flexi-exclusion-2026-10-02` (press release, not law), `p-606a6ec3218f468a22a59a90`: the draft royal decree excludes only PC 121, except pensioners, at PC 121's request with a CAO. No other sector is named. This matches the published royal decree of 29 November 2026 and shows no PC 124 exclusion.
+- `news-flexi-job-scope-2026-06-22` (press release, not law), `p-f85f7a146ad51b701c895a7e` and `p-cab3707f2a4dbc3f0b087ef7`: the draft that became the royal decree of 30 August 2026 used the delegation (until 31 August 2026) for sectors that wanted to keep their regime. The other former sectors fall wholly within the scope. This confirms flexi-job-amendment-act-2026-06-28 art. 15.
+- `circular-2026-c-88-overtime-voluntary-horeca` (guidance), `p-eed91bc00b225323dda33dbf`, `p-54dd8e0f91f5b0211bb56c62` and `p-0ca496becb70bfddb9d1cff3`: art. 38, § 1, 29°/1 CIT 92 (240 voluntary overtime hours, inserted by art. 43, a), Act of 15 July 2026) is in force on 1 April 2026 for overtime worked from that date (Act art. 46). The fourth paragraph lists flexi-job pay and overtime pay on the tax calculation note. The circular gives no flexi-job cap amount.
+- These sources do not bear on any proposition in my list, so I did not apply them: `income-tax-code-art-154bis-income-2025/2026/2027`, `gazette-1990-03-16-part-time-control-decree` (MANUAL_REVIEW, no passages in the search index), `securex-part-time-control-document-form`, `liantis-checkinatwork-postponement-2026-09-11`, `rsz-dmfa-check-in-at-work`, `liantis-rsvz-withholding` and `oeccbb-inasti-withholding-2026-10-26`. My list covers VAT, the work bonus, flexi-job bill texts, construction team work and the Programme Act 2026, and has no overtime-hours, part-time-deviation or RSVZ-withholding proposition. I checked C/88 and art. 154bis for the correction factor, art. 275/5 and team work, and found nothing.
+
+### Propositions changed
+- [Bill text lets social partners of other joint committees request flexi-job authorisation or exclusion](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): stale Liantis passage replaced with `p-deb2cae32b43a721a85a259f`, with a re-check note on both Liantis lines; new press-release cross-check (PC 121 draft, scope draft and the 18 April 2026/2024 slip).
+- [Bill text: flexi-job income tax exemption capped at EUR 12,000 for non-pensioners](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): the same Liantis replacement and re-check, the same press-release cross-check, and a C/88 cross-check (29°/1 in force 1 April 2026; no cap amount in the circular).
+
+### Contradictions
+- No new contradiction with law. The existing contradiction still stands: Liantis says "vanaf 1 oktober 2026", while the royal decree of 29 November 2026 excludes PC 121 from 1 January 2027. I re-checked it against the new capture.
+- Internal slip in `news-flexi-job-scope-2026-06-22`: it names the former decree once as "18 april 2026" and once as "18 april van 2024". The act (art. 11) repeals the royal decree of 18 April 2024, so the propositions record 2026 as an error in the release.
+
+### Still open
+- Whether the PC 124 flexi-job CAO of 15 October 2026 binds employers. No royal decree adopting its exclusion and no decree making it generally binding was found; Liantis leaves inspectorate enforcement open.
+- The EUR 18,440 Belcotax field limit against the statutory EUR 8,955 cap is unchanged; C/88 gives no amount.
+- `rsvz-withholding-start-2026-10-30` still has no copy (not relevant to this list).
