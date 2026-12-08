@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-0ee34613-8427-48ba-ae0b-81862d433e75",
+  "kind": "financial",
+  "title": "Bill text splits the low-wage work bonus into parts A and B with thresholds tied to the guaranteed minimum monthly income",
+  "actor": {
+    "text": "Employer applying the work bonus reduction of personal social security contributions for low-paid employees (law of 20 December 1999, article 2, as amended by the bill).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Calculate the work bonus in two parts: part A tapers from a maximum (set by royal decree, times 1.08 for manual workers) to zero between S1bis and S2; part B tapers from a maximum (times 1.08 for manual workers) to zero between S1 and S1bis; both are 0 euros above the respective upper threshold.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+  },
+  "conditions": [
+    {
+      "text": "Thresholds as proposed: S2 = guaranteed average minimum monthly income applicable on 1 April 2022 x 157.6814 %, indexed; S1bis = average minimum monthly income x 131.5328 %; S1 = average minimum monthly income x 103 %.",
+      "evidenceIds": ["e2", "e4", "e6"]
+    },
+    {
+      "text": "Average minimum monthly income is defined by reference to article 3 of national CAO no. 43 of 2 May 1988.",
+      "evidenceIds": ["e10"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The King may by deliberated royal decree change the salary ceilings and the reduction amounts, for all or certain groups of workers, and defines remuneration and monthly remuneration.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Bill text states the work bonus chapter enters into force on 1 April 2024.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Manual-worker multiplier 1.08; rounding to two decimals with 0.005 rounded up; percentages 157.6814 %, 131.5328 % and 103 %.",
+      "evidenceIds": ["e3", "e2", "e4", "e6"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Source is DOC 55 3697/016, the draft Programme Act text adopted in Chamber plenary (2023-2024 session), i.e. preparatory works, not the act itself. The adopted Programme Act as published in the Belgian Official Gazette and the current consolidated version of the amended law must be checked; later amendments (including subsequent programme acts) are not verified here.",
+    "Maximum amounts are left to royal decree and are not in the archive; current thresholds, maximum amounts and indexation must be taken from the implementing royal decree and RSZ/ONSS administrative instructions. The calculation is normally done by the payroll provider; Flie should not compute it without a validated source."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-cdec6696ebc62bbdb6173b2d",
+      "versionId": "",
+      "quote": "un volet A et un volet B"
+    },
+    {
+      "id": "e2",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-2e60bab5c3b5db118f668fcc",
+      "versionId": "",
+      "quote": "multiplié par 157,6814 pourcents"
+    },
+    {
+      "id": "e3",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-2e60bab5c3b5db118f668fcc",
+      "versionId": "",
+      "quote": "(fois 1,08 pour les travailleurs manuels)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-2e60bab5c3b5db118f668fcc",
+      "versionId": "",
+      "quote": "multiplié par 131,5328 pourcents."
+    },
+    {
+      "id": "e5",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-a4b9c33c995ecc837034a201",
+      "versionId": "",
+      "quote": "Le volet B est calculé comme suit pour les"
+    },
+    {
+      "id": "e6",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-4ffbb7c5708966e81673bb9b",
+      "versionId": "",
+      "quote": "multiplié par 103 pourcents."
+    },
+    {
+      "id": "e7",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-a4b9c33c995ecc837034a201",
+      "versionId": "",
+      "quote": "est supérieure à S1bis: 0 euros."
+    },
+    {
+      "id": "e8",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-f6a018c5fe9254a43e64c16f",
+      "versionId": "",
+      "quote": "Le présent chapitre entre en vigueur le 1er avril 2024."
+    },
+    {
+      "id": "e9",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-eebb2322823bcf68f99d07f6",
+      "versionId": "",
+      "quote": "les montants des plafonds salariaux et de la réduction"
+    },
+    {
+      "id": "e10",
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042",
+      "passageId": "p-59626ab04e7a7dee8ad78758",
+      "versionId": "",
+      "quote": "mensuel moyen visé par l’article 3 de la convention"
+    }
+  ],
+  "review": null
+}

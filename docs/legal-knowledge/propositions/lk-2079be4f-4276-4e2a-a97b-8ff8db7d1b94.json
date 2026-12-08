@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+  "kind": "deadline",
+  "title": "Circular: payment reminder to debtor or co-debtor, its effect date and one-month wait before enforcement",
+  "actor": {
+    "text": "Receiver of the General Administration for Collection and Recovery pursuing a debtor or co-debtor.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must start recovery with an amicable phase by sending a payment reminder; enforcement measures may follow only after one month from the reminder's effective date.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "A reminder to a co-debtor must include a copy of the assessment notice or collection notice, the legal or regulatory grounds and the amount of the co-debtor's debt.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Before the reminder is sent to a co-debtor, only conservatory or security measures may be taken against that co-debtor.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The one-month wait (and for the debtor the 3rd-working-day effect) does not apply where the Treasury's rights are at risk.",
+      "evidenceIds": ["e6", "e8"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Reminder may be sent only after ten days from the first day after expiry of the legal payment term.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Reminder takes effect from the 3rd working day after sending (for a co-debtor regardless of risk to the Treasury).",
+      "evidenceIds": ["e4", "e8"]
+    },
+    {
+      "text": "Enforcement only after one month from the reminder's effective date.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "10 days; 3rd working day; one month.",
+      "evidenceIds": ["e2", "e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
+    "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
+    "Circular cites art. 13 WMGI (as amended by the law of 20.12.2021). This describes administration-side procedure; it is relevant to Flie only to explain timelines a jointly liable principal may face. The circular also notes the ten-day wait may be skipped when Treasury rights are at risk (same passage)."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-6afe10fcc525d7badef074a6",
+      "versionId": "",
+      "quote": "Ongeacht de aard van de fiscale of niet-fiscale schuldvordering, begint de invordering tegen de schuldenaar of een medeschuldenaar altijd met een fase van minnelijke invordering, die bestaat uit de verzending van een aanmaning tot betaling (37)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-6afe10fcc525d7badef074a6",
+      "versionId": "",
+      "quote": "Deze mag hem slechts worden verzonden na het verstrijken van een termijn van tien dagen, te rekenen vanaf de eerste dag na het verstrijken van de wettelijke betaaltermijn van de fiscale of niet-fiscale schuldvordering"
+    },
+    {
+      "id": "e3",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-6afe10fcc525d7badef074a6",
+      "versionId": "",
+      "quote": "b) als de invordering gebeurt ten laste van een medeschuldenaar: een exemplaar van het aanslagbiljet of een afschrift van het innings- en invorderingsbericht, de wettelijke of reglementaire oorzaken (38) en het bedrag van zijn schuld."
+    },
+    {
+      "id": "e4",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-6afe10fcc525d7badef074a6",
+      "versionId": "",
+      "quote": "- voor de aanmaning verzonden aan de medeschuldenaar: vanaf de 3e werkdag volgend op de verzendingsdatum (ongeacht of de rechten van de Schatkist in het gedrang zijn)."
+    },
+    {
+      "id": "e5",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-03aa96cf37bb88803858ec92",
+      "versionId": "",
+      "quote": "De eerste aanwending van middelen tot tenuitvoerlegging (of vervolgingen) tegen de schuldenaar of een medeschuldenaar kan slechts gebeuren na het verstrijken van een termijn van een maand vanaf de uitwerkingsdatum van de aanmaning tot betaling verstuurd aan de vervolgde schuldenaar of medeschuldenaar (40)."
+    },
+    {
+      "id": "e6",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-03aa96cf37bb88803858ec92",
+      "versionId": "",
+      "quote": "Deze termijn van een maand moet evenwel niet worden gerespecteerd in situaties waarin de rechten van de Schatkist in het gedrang zijn"
+    },
+    {
+      "id": "e7",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-b3c0a44aaca7ee89734ef938",
+      "versionId": "",
+      "quote": "Vóór de verzending van een aanmaning aan de medeschuldenaar kunnen ten aanzien van hem enkel bewarende of waarborgmaatregelen worden genomen"
+    },
+    {
+      "id": "e8",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-6afe10fcc525d7badef074a6",
+      "versionId": "",
+      "quote": "- voor de aanmaning verzonden aan de schuldenaar: vanaf de 3e werkdag volgend op de verzendingsdatum, behalve wanneer de rechten van de Schatkist in het gedrang zijn, in welk geval zij uitwerking heeft vanaf de verzendingsdatum;"
+    }
+  ],
+  "review": null
+}

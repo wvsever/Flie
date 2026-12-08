@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+  "kind": "financial",
+  "title": "Circular: payment reminder starts late-payment interest at the legal tax rate, calculated per calendar month",
+  "actor": {
+    "text": "Debtor or co-debtor who receives a payment reminder.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Owes late-payment interest at the legal tax interest rate from the reminder's effective date, where interest was not already running under law or judgment.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Only where neither the law nor a judgment already caused late-payment interest to run.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Month of the reminder's effective date not counted; month of payment counted as a full month.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Base rounded down to a multiple of EUR 10; monthly interest claimed only if at least EUR 5.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
+    "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
+    "Circular cites art. 14 WMGI. The applicable legal interest rate in tax matters for a given year is not stated here and must be verified. Flie should not compute official interest amounts."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-1eee37c0f5a1413954fed048",
+      "versionId": "",
+      "quote": "Wanneer de nalatigheidsinteresten nog niet eerder lopen, doet zij, vanaf haar uitwerkingsdatum, een nalatigheidsinterest lopen berekend tegen de wettelijke rentevoet in fiscale zaken (41)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-1eee37c0f5a1413954fed048",
+      "versionId": "",
+      "quote": "Deze interest wordt berekend per kalendermaand op het resterend verschuldigd bedrag van de fiscale of niet-fiscale schuldvordering in hoofdsom, verhogingen, administratieve en fiscale geldboeten, afgerond op het dichtstbijzijnde lagere veelvoud van 10 euro."
+    },
+    {
+      "id": "e3",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-1eee37c0f5a1413954fed048",
+      "versionId": "",
+      "quote": "De maand van de uitwerkingsdatum van de aanmaning tot betaling wordt niet meegerekend maar de maand in de loop waarvan de betaling gebeurt wordt gerekend voor een volledige maand. Daarnaast wordt de maandinterest slechts gevorderd indien hij minstens 5 euro bedraagt."
+    }
+  ],
+  "review": null
+}

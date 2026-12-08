@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+  "kind": "financial",
+  "title": "Circular: cascading subsidiary joint liability of upstream contractors and finally the principal",
+  "actor": {
+    "text": "Contractor that engages a defaulting subcontractor; then, in chronological order, earlier contractors in the chain and lastly the principal.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Is jointly liable for the 35% joint-liability amount claimed from its subcontractor, which itself failed to withhold and pay on invoices of its own subcontractor.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The subcontractor failed to make the required withholdings and payments when paying its own subcontractor.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Liability moves up the chain if the contractor does not pay within 30 days of service of a writ (dwangbevel).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Amount is the 35% joint-liability amount claimed from the subcontractor.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
+    "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
+    "Circular footnote attributes the mechanism to arts. 53 to 59 WMGI (art. 53 as amended by the law of 20.12.2021) and, for the social-security counterpart, to arts. 30bis and 30ter of the law of 27.06.1969; the statutory text, the royal decree of 27.12.2007 (or its successor) and the official FOD Financiën page must be checked for exact definitions of works, sectors and exclusions. The circular cites art. 54, § 8, WMGI for the cascade."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-08230f7577f315106dd1df5a",
+      "versionId": "",
+      "quote": "Tot slot is subsidiair eveneens een getrapte hoofdelijke aansprakelijkheid van toepassing (107)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-08230f7577f315106dd1df5a",
+      "versionId": "",
+      "quote": "Wanneer een aannemer een beroep doet op een nalatige onderaannemer (die heeft nagelaten de vereiste inhoudingen en stortingen te doen bij de betaling van de facturen van zijn eigen onderaannemer en dus hoofdelijk aansprakelijk is ten belope van 35 % van de prijs van de werken), is deze aannemer hoofdelijk aansprakelijk voor de betaling van dit bedrag van de hoofdelijke aansprakelijkheid van 35 % die wordt gevorderd van zijn onderaannemer."
+    },
+    {
+      "id": "e3",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-08230f7577f315106dd1df5a",
+      "versionId": "",
+      "quote": "Indien diezelfde aannemer op zijn beurt in gebreke blijft dit bedrag van de hoofdelijke aansprakelijkheid te betalen binnen de 30 dagen vanaf de betekening van een dwangbevel, wordt de hoofdelijke aansprakelijkheid voor de betaling van dit bedrag vervolgens, in chronologische volgorde, toegepast ten opzichte van de andere in een voorafgaand stadium tussenkomende aannemers en in de laatste plaats ten opzichte van de opdrachtgever."
+    }
+  ],
+  "review": null
+}
