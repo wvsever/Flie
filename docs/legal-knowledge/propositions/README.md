@@ -171,5 +171,11 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [AI Act Annex III classification and significant-risk derogation](lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0.json) | PROPOSED |
 | [AI Act downstream provider includes third-party model integration](lk-227ffbc3-155c-4c02-85b3-b59f379d044a.json) | PROPOSED |
 | [AI Act integrated documentation for products subject to sectoral legislation](lk-06fd274c-c932-4bb3-b922-bec69e36daab.json) | PROPOSED |
+| [AI Act market surveillance access to high-risk AI documentation and datasets](lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116.json) | PROPOSED |
+| [AI Act equivalent sectoral market surveillance procedures](lk-1b47d694-7f28-4823-b40c-e2b4d5787b42.json) | PROPOSED |
+| [AI Act sectoral market surveillance authority for Annex I products](lk-352d6180-03ac-4f4b-92c7-807812308f67.json) | PROPOSED |
+| [AI Act confidentiality of market surveillance information](lk-662b8244-0bde-4e8d-a0d5-f54ecf902a35.json) | PROPOSED |
+| [AI Act source-code access only on reasoned request and cumulative conditions](lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1.json) | PROPOSED |
+| [AI Act downstream provider complaint right and minimum contents](lk-bdf5e0dc-c488-4b9e-88c4-b659ca3bca24.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
