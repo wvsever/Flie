@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/labour-relations-commission-annual-report-2023.pdf)
 
+Explicit source-ID mentions in regulatory register: [REG-780d9ef1-f339-41fe-8732-1c158757b304](../topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 - PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.

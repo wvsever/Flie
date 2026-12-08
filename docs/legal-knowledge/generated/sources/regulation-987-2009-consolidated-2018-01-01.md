@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/regulation-987-2009-consolidated-2018-01-01.html)
 
+Explicit source-ID mentions in regulatory register: [REG-780d9ef1-f339-41fe-8732-1c158757b304](../topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
