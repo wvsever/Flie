@@ -109,6 +109,38 @@
       "passageId": "p-b26ee2f13237428cbb3bc235",
       "versionId": "",
       "quote": "1° de opdrachtgever, buiten het kader van een onderaanneming, wanneer zijn aannemer één van de in"
+    },
+    {
+      "id": "e14",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-7318c7c430fc47838fdbad75",
+      "versionId": "",
+      "quote": "onderaannemer een in paragraaf 2 bedoelde inbreuk pleegt."
+    },
+    {
+      "id": "e15",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-b7ea3f7df8b65fd48581e85b",
+      "versionId": "",
+      "quote": "inbreuk pleegt, indien zij, voorafgaand aan de door hen gepleegde inbreuk, op de hoogte zijn van het feit dat hun"
+    },
+    {
+      "id": "e16",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-b26ee2f13237428cbb3bc235",
+      "versionId": "",
+      "quote": "paragraaf 2 bedoelde inbreuken pleegt, indien de opdrachtgever voorafgaand aan de door hem gepleegde"
+    },
+    {
+      "id": "e17",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-82ed5ec555cd77f3c576b183",
+      "versionId": "",
+      "quote": "§ 2. Met een sanctie van niveau 4 wordt bestraft, de werkgever, zijn aangestelde of zijn lasthebber die, in strijd"
     }
   ],
   "actor": {
@@ -116,21 +148,21 @@
     "evidenceIds": ["e4", "e5"]
   },
   "action": {
-    "text": "Is punished with a level 4 sanction when its direct subcontractor commits an infringement referred to in the article concerning illegally staying third-country nationals (wording of the reference partly quoted).",
-    "evidenceIds": ["e4", "e5"]
+    "text": "Is punished with a level 4 sanction when its direct subcontractor commits an infringement referred to in § 2 of the article.",
+    "evidenceIds": ["e4", "e5", "e14"]
   },
   "conditions": [
     {
-      "text": "The exemption does not apply if the contractor knew that its direct subcontractor employs such nationals; the article describes how that knowledge can be proved (referring to article 49/2 notifications).",
+      "text": "The § 2 infringements are those of an employer, its appointee or agent who, when employing a third-country national, did not check beforehand that the national holds a valid residence permit or other authorisation to stay, did not keep a copy or the data of it available for the inspection services for at least the duration of the employment, or did not declare the start and end of the employment.",
+      "evidenceIds": ["e17", "e1", "e2", "e3"]
+    },
+    {
+      "text": "Even when it holds the written declaration, the contractor is punished at level 4 if, before the infringement, it knew that its direct subcontractor employs one or more illegally staying third-country nationals; the notification of article 49/2 can be proof of that knowledge.",
       "evidenceIds": ["e9", "e10"]
     },
     {
-      "text": "The employer-level infringements referred to in the surrounding paragraphs include not checking beforehand that the national holds a valid residence permit, not keeping a copy or the data of the permit for at least the duration of employment, and not declaring the start and end of employment.",
-      "evidenceIds": ["e1", "e2", "e3"]
-    },
-    {
-      "text": "Neighbouring paragraphs extend liability along the chain to indirect subcontractors and to the principal (wording not mapped).",
-      "evidenceIds": ["e12", "e13"]
+      "text": "§ 6 punishes the main contractor and the intermediate contractor in a chain when their indirect subcontractor commits a § 2 infringement, and § 7 the principal for its contractor or a subcontractor further down, in each case only where they knew beforehand that illegally staying third-country nationals were employed.",
+      "evidenceIds": ["e12", "e15", "e13", "e16"]
     }
   ],
   "exceptions": [
