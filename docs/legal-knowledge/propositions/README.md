@@ -165,8 +165,13 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Archived dangerous-goods annex: authorised IBC owner annual oversight](lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78.json) | PROPOSED |
 | [Archived dangerous-goods annex: IBC oversight deficiency follow-up](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | PROPOSED |
 | [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
+| [AI Act Article 6(1): two cumulative conditions for product-related high risk](lk-f29c3e69-d28c-4803-bc26-3ba87548b12d.json) | PROPOSED |
+| [AI Act non-safety-related assistance and automation safety-component exclusion](lk-8dc9655b-af66-4304-bc28-5e8a4c1115dc.json) | PROPOSED |
+| [AI Act third-party assessment solely for non-health-and-safety risks](lk-5fc00e4a-0a06-4ad3-9eb3-027c04dc5c10.json) | PROPOSED |
+| [AI Act Annex III classification and significant-risk derogation](lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0.json) | PROPOSED |
+| [AI Act downstream provider includes third-party model integration](lk-227ffbc3-155c-4c02-85b3-b59f379d044a.json) | PROPOSED |
+| [AI Act integrated documentation for products subject to sectoral legislation](lk-06fd274c-c932-4bb3-b922-bec69e36daab.json) | PROPOSED |
 
-Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
 | [Domestic hot-water heat-pump boiler premium category](lk-04a8d2ff-befc-48b7-a3e0-38260f0a7391.json) | PROPOSED |
 | [Deep energy renovation premium and exclusion of duplicate scheme](lk-72fa49ba-1442-4433-b695-1cbf44151450.json) | PROPOSED |
 | [Prior investment exclusion from deep renovation premium](lk-2470af22-85b8-4516-bd7d-981b92df30f6.json) | PROPOSED |
@@ -237,3 +242,5 @@ Create a UUID v4 prefixed with lk- for each new proposition. Set review to null 
 | [Small nonresidential units option to meet large-unit obligation](lk-d0164516-77d8-4724-a892-c2f059811f02.json) | PROPOSED |
 | [Residential renovation deadline following qualifying deed](lk-855f316f-6150-4839-8755-4d4662426483.json) | PROPOSED |
 | [Renovation requirement after change of building use](lk-06617db3-ca13-4d05-ba9b-ada3e6f87d6e.json) | PROPOSED |
+
+Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
