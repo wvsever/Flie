@@ -157,5 +157,25 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Base dangerous-goods decree: accreditation-based presumption of technical competence](lk-37826276-e920-4e51-94a9-6d3b1341cd2e.json) | PROPOSED |
 | [Base dangerous-goods decree: vehicle inspection document issuance timing](lk-1b1b8c0b-fce1-43b0-a468-f07f264b2e95.json) | PROPOSED |
 | [Base dangerous-goods decree: archived type approval fees](lk-9b22d210-aeb7-4e4e-babb-3a929e9d9a95.json) | PROPOSED |
+| [Archived dangerous-goods annex: internal inspection record retention](lk-12f0c281-ed6b-45e9-801d-deef7709f0b8.json) | PROPOSED |
+| [Archived dangerous-goods annex: external supervision frequency](lk-cf621860-e31f-46ec-906e-2966b0bdd132.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection authorisation prerequisites](lk-1bd5a3d8-2465-4473-808c-daf7e71adea4.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection authorisation dossier](lk-864272d3-0e10-4d82-86d8-40d917369d70.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC inspection register retention](lk-3ac0d921-3f52-456a-9ae7-9ff5971f738b.json) | PROPOSED |
+| [Archived dangerous-goods annex: authorised IBC owner annual oversight](lk-afb018db-b83d-44b9-b87a-bf7c7ba00d78.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC oversight deficiency follow-up](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | PROPOSED |
+| [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
+| [AI Act Article 6(1): two cumulative conditions for product-related high risk](lk-f29c3e69-d28c-4803-bc26-3ba87548b12d.json) | PROPOSED |
+| [AI Act non-safety-related assistance and automation safety-component exclusion](lk-8dc9655b-af66-4304-bc28-5e8a4c1115dc.json) | PROPOSED |
+| [AI Act third-party assessment solely for non-health-and-safety risks](lk-5fc00e4a-0a06-4ad3-9eb3-027c04dc5c10.json) | PROPOSED |
+| [AI Act Annex III classification and significant-risk derogation](lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0.json) | PROPOSED |
+| [AI Act downstream provider includes third-party model integration](lk-227ffbc3-155c-4c02-85b3-b59f379d044a.json) | PROPOSED |
+| [AI Act integrated documentation for products subject to sectoral legislation](lk-06fd274c-c932-4bb3-b922-bec69e36daab.json) | PROPOSED |
+| [AI Act market surveillance access to high-risk AI documentation and datasets](lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116.json) | PROPOSED |
+| [AI Act equivalent sectoral market surveillance procedures](lk-1b47d694-7f28-4823-b40c-e2b4d5787b42.json) | PROPOSED |
+| [AI Act sectoral market surveillance authority for Annex I products](lk-352d6180-03ac-4f4b-92c7-807812308f67.json) | PROPOSED |
+| [AI Act confidentiality of market surveillance information](lk-662b8244-0bde-4e8d-a0d5-f54ecf902a35.json) | PROPOSED |
+| [AI Act source-code access only on reasoned request and cumulative conditions](lk-ac1b2c4f-2892-4c80-a69b-38dc392ce8d1.json) | PROPOSED |
+| [AI Act downstream provider complaint right and minimum contents](lk-bdf5e0dc-c488-4b9e-88c4-b659ca3bca24.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
