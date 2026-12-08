@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0",
+  "kind": "financial",
+  "title": "RVA E21 guidance: wage sanction for a missing or premature monthly first-effective-day communication",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-01cf067b73faa0c2a08d2e3b",
+      "versionId": "",
+      "quote": "Indien u de maandelijkse mededeling van de 1ste effectieve werkloosheidsdag niet verstuurt, moet u loon betalen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de arbeidsovereenkomst tot aan het einde van de lopende maand."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-01cf067b73faa0c2a08d2e3b",
+      "versionId": "",
+      "quote": "Voor de eerste 7 dagen is dat het normale loon, voor de volgende werkloosheidsdagen (beperkt tot de lopende maand) is dat een begrensd loon (*)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-01cf067b73faa0c2a08d2e3b",
+      "versionId": "",
+      "quote": "Deze loonsanctie geldt voor elke maand waarin u deze verplichting niet naleeft."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-01cf067b73faa0c2a08d2e3b",
+      "versionId": "",
+      "quote": "Een voortijdige mededeling wordt gelijkgesteld met geen mededeling. Indien u per vergissing een voortijdige mededeling hebt verstuurd, moet u die annuleren."
+    }
+  ],
+  "actor": {
+    "text": "Construction employer that did not send, or sent prematurely, the monthly first-effective-day communication (RVA guidance).",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "According to the RVA guidance (INSTRUCTION), must pay wage from the first day of actual suspension until the end of the current month.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "A premature communication counts as none and must be cancelled if sent by mistake.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The sanction applies for each month in which the obligation is not met.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Normal wage for the first 7 days, then capped wage for the remaining unemployment days of the current month.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
+    "The capped-wage amount (EUR 3,500.99 gross per month in the archived leaflet) is recorded in the late-communication proposition; the current amount was not verified.",
+    "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
