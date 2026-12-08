@@ -167,3 +167,43 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
+| [Domestic hot-water heat-pump boiler premium category](lk-04a8d2ff-befc-48b7-a3e0-38260f0a7391.json) | PROPOSED |
+| [Deep energy renovation premium and exclusion of duplicate scheme](lk-72fa49ba-1442-4433-b695-1cbf44151450.json) | PROPOSED |
+| [Prior investment exclusion from deep renovation premium](lk-2470af22-85b8-4516-bd7d-981b92df30f6.json) | PROPOSED |
+| [Pre-amendment appliance discount vouchers remain valid](lk-d3b22288-44a8-4d0b-ac4d-e859b7de167b.json) | PROPOSED |
+| [Appliance vouchers requested or issued before 2026](lk-caad747e-5090-4c6e-a289-ae0b54811606.json) | PROPOSED |
+| [Transitional activated EPC label premium payout deadline](lk-a70c42ee-710f-49bb-bf1e-a719d370744f.json) | PROPOSED |
+| [Daily digital-meter reading](lk-0c83cfee-80b9-4aa3-9e13-5d5d3482aa19.json) | PROPOSED |
+| [Energy-study investment support eligibility](lk-5b0dc258-fb2b-4efc-a3e3-e729190a6f42.json) | PROPOSED |
+| [Nonresidential energy premium cost cap](lk-96860529-c71a-4819-87b4-ed9758e8c6ec.json) | PROPOSED |
+| [Energy policy agreement exclusion from premium](lk-df762966-6d61-4e5a-8bdc-9a73848d92e5.json) | PROPOSED |
+| [Enterprise energy audit timing](lk-653b86d8-6214-442d-a8e7-fe788fb5b157.json) | PROPOSED |
+| [Horizontal roof area allocation for PV obligations](lk-a56b0c27-9986-4003-bde2-e0a678667243.json) | PROPOSED |
+| [PV commissioning deadline for high electricity consumption](lk-0e3ed52e-c285-4fda-a724-95a1c0a0a6c6.json) | PROPOSED |
+| [Energy house loan term and interest in archived scheme](lk-976f8c95-3ef0-4b49-92d1-86ca6f903464.json) | PROPOSED |
+| [Historical renovation interest subsidy acquisition window](lk-35eafde5-c038-4980-bea7-8035b2036ade.json) | PROPOSED |
+| [Voluntary surrender of energy expert recognition](lk-ccde5714-6d5b-43cf-9c62-e139d0122839.json) | PROPOSED |
+| [Energy expert central exam pass thresholds](lk-e142f5e0-2d19-465a-85e5-bdbd43e6bc50.json) | PROPOSED |
+| [Voluntary contractor and installer competence certification](lk-cb31e9f9-472c-489c-88e3-7856d441cc5e.json) | PROPOSED |
+| [Use of existing valid construction EPC for specified residential obligations](lk-6dd530fe-9539-4c49-855b-7ac76e6bdd0c.json) | PROPOSED |
+| [Nonresidential EPC at full-ownership notarial transfer](lk-8c86a4de-b4d8-4932-bbe0-ed3788c8fad3.json) | PROPOSED |
+| [Annual network operator information delivery to VEKA](lk-e62a1f23-9d2b-4abb-a3e8-a15909975a69.json) | PROPOSED |
+| [Mixed-use building unit principal use determination](lk-9f51c4ed-2b45-4454-90cc-57abcfd6f207.json) | PROPOSED |
+| [Renovation credit definition](lk-03a003c6-4d59-4a92-9244-b6270e1758d7.json) | PROPOSED |
+| [Digital electricity meter deployment deadline](lk-7fa7ca4a-bd41-4887-b2f7-c4a6dd2d2df4.json) | PROPOSED |
+| [Optional meter additional costs](lk-31a3ec19-8145-4a7e-9d9f-28de72b1e860.json) | PROPOSED |
+| [Minimum electricity delivery cost recovery](lk-0fc17d64-f9b3-4eb7-9f6b-94347f76aded.json) | PROPOSED |
+| [Minimum electricity delivery recovery deadline](lk-1e4e7f94-ee9f-403a-a1d2-d1c0a5b9ecf4.json) | PROPOSED |
+| [Minimum gas delivery cost recovery](lk-c926f390-fda9-4c61-83b4-b20b963ae851.json) | PROPOSED |
+| [Emergency purchase dwelling renovation credit line limits](lk-dab2be6b-a689-455e-ab2a-86e579908d63.json) | PROPOSED |
+| [Green heat support permanent metering](lk-53394166-054c-4709-9b86-25fe5a0a662b.json) | PROPOSED |
+| [Enterprise size evidence for green heat aid](lk-3acb63c7-7ab7-4093-8be8-22f1ef5456c4.json) | PROPOSED |
+| [Green heat aid call application](lk-24c1a1bd-29e2-491d-97fb-67fa6b7f9078.json) | PROPOSED |
+| [Green heat commissioning inspection report](lk-1a5afb0c-7bd0-465e-b380-5befd6d40323.json) | PROPOSED |
+| [EPW overheating indicator limit](lk-98673593-473b-4247-a2ae-76b4f0992d96.json) | PROPOSED |
+| [EPB exception for smaller buildings without mandatory architect](lk-bb40f413-cc52-4c7f-9758-16d57f0d312b.json) | PROPOSED |
+| [EPB exception for qualifying small EPN units](lk-05508827-e4b8-4197-adab-0ea6d845855c.json) | PROPOSED |
+| [Nonresidential renovation deadline following qualifying deed](lk-30fe6dc9-c717-40d6-be52-e59b1c519f1b.json) | PROPOSED |
+| [Large nonresidential building renewable energy minimum](lk-1c323c32-ed27-4530-9779-860fbaf579cb.json) | PROPOSED |
+| [Nonresidential renovation duty demolition exception](lk-40c3d931-19f0-41ea-adb7-ebac009523b7.json) | PROPOSED |
+| [Residential renovation duty demolition exception](lk-f1adbd30-13a9-4b97-981c-b31c80bc39c1.json) | PROPOSED |

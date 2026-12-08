@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e142f5e0-2d19-465a-85e5-bdbd43e6bc50",
+  "kind": "threshold",
+  "title": "Energy expert central exam pass thresholds",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-a9699b53fa8af0c548c43938",
+      "versionId": "1536405",
+      "quote": "§4. Energiedeskundigen die minstens 60% halen op het hele examen en minstens 50% voor elk onderdeel van het examen, zoals vastgelegd door de minister, slagen voor het centraal examen."
+    }
+  ],
+  "actor": {
+    "text": "Energy expert taking central examination",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Passes if both total and individual-component minima are reached.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Components as laid down by minister.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least 60% overall and 50% per component.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Research reading of archived article 8.3.2. (Codex version 1536405; publisher dates 2026-01-08T00:00:00 to unspecified). The publisher dates do not certify legal effect or applicability; verify authentic publication, amendments, transitional conditions, references, annexes and complete article before use.",
+    "This is one proposition, not the entire article or package. Empty arrays do not establish absence of other conditions or exceptions. No executable rule; applicability to Flie customers is not established."
+  ],
+  "review": null
+}

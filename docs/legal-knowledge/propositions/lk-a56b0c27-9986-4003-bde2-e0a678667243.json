@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-a56b0c27-9986-4003-bde2-e0a678667243",
+  "kind": "definition",
+  "title": "Horizontal roof area allocation for PV obligations",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-526ebff5237d81539f6cb1ae",
+      "versionId": "1536382",
+      "quote": "De horizontale dakoppervlakte wordt berekend als de som over alle gebouwen die aangesloten zijn op hetzelfde afnamepunt van de deling van de horizontale dakoppervlakte van het gebouw door het aantal afnamepunten waarop het gebouw is aangesloten en waarvoor de verplichting, vermeld in artikel 6.7.3, §1, en 6.7.8, §1, geldt. De minister kan nadere regels vaststellen over de voorwaarden waaraan een gebouw voor de toepassing van dit hoofdstuk moet voldoen."
+    }
+  ],
+  "actor": {
+    "text": "Person assessing roof area under the referenced PV obligations",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Calculates allocated horizontal roof area by summing each connected building's horizontal roof area divided by the number of applicable connected consumption points.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Same consumption point; the obligations in articles 6.7.3 §1 and 6.7.8 §1.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research reading of archived article 6.7.1. (Codex version 1536382; publisher dates 2026-01-08T00:00:00 to unspecified). The publisher dates do not certify legal effect or applicability; verify authentic publication, amendments, transitional conditions, references, annexes and complete article before use.",
+    "This is one proposition, not the entire article or package. Empty arrays do not establish absence of other conditions or exceptions. No executable rule; applicability to Flie customers is not established."
+  ],
+  "review": null
+}
