@@ -166,3 +166,135 @@ None.
 
 - **Presumption wording:** art. 22ter of the 1969 Act still refers to "apparaten" under art. 164. Art. 171 of the Programme Act says "een systeem van tijdsopvolging" (amended 1 October 2017). The FOD WASO guidance (not law) shortens the art. 167 retention to "vijf jaar". Under the Act, retention runs until five years after the end of the month that follows the quarter of the last entry.
 - **Flexi-jobs in PC 124:** they are now partly possible (non-site work and qualifying pensioners), but blue-collar site work is excluded until 30 June 2027 unless a new agreement follows. Any future flexi-job payroll feature would need this sector rule, and the royal decree status is still unverified.
+
+## Second pass: texts archived later on 8 December 2026
+
+A third set of texts added RSZ's Checkinatwork portal, the royal decree of 8 March 1990 on part-time deviation documents, the Belcotax-on-web brochure for income 2026, overtime circulars 2024/C/6, 2025/C/53 and 2026/C/40, RSZ and FOD WASO flexi-job guidance, and commentary by Liantis, Securex and DLPA. Four agents completed the affected propositions of these batches again, in place; guidance and commentary are labelled as such and never override legislation. Propositions of batch P1-021 to P1-025 were left to their own session.
+
+Still open after this pass: the legal text for the RSVZ start of 30 October 2026; the legal basis for RSZ's 1 April 2027 start of IN and OUT registration against the decree's 1 January 2027, how a departure reaches RSZ and what applies from 1 January to 31 March 2027; the model annexed to the royal decree of 8 March 1990 (Gazette of 16 March 1990); whether the PC 124 flexi-job exclusion will be adopted by royal decree; the declaration code for overtime performed in 2025 and paid in 2026, and why the Belcotax brochure keeps a construction field tied to a registration system for income 2026.
+
+### checkinatwork: P1-026..030 propositions completed with `rsz-checkinatwork-portal`
+
+New source used: `rsz-checkinatwork-portal` (RSZ, INSTRUCTION, guidance, not law), passages `p-acdc708404197f2bf4df9764` (notices of 30 July 2026 and 23 October 2026, Checkinatwork description) and `p-19b0e84c73ac8d4022de7e96` (gateway link). Legislation cited for the date conflict: `checkinatwork-amendment-royal-decree-2026-09-16` art. 8 (`p-58a882a36626cf89fd8e3060`) and `programme-act-2026` art. 129 (`p-47597634d45b168bbc6e784a`). Every portal claim is labelled as RSZ guidance; every edited proposition records both dates (1 January 2027 in legislation, 1 April 2027 in the RSZ notice) without resolving them.
+
+#### Propositions
+
+- lk-3c073326-274c-41a4-b7e3-217331ef2a2a, royal decree of 16 September 2026 (amendment, entry into force): added RSZ-notice timing claim (e32–e35); transitional limitation rewritten with both dates and the open points. **Partly completed**: open are the rules between 1 January and 31 March 2027, how OUT is sent, and how advance registrations are treated.
+- lk-3a60caae-c47c-45de-9958-a4f762dd081d, art. 10 anticipatory registration: added notice timing claim (e11–e13); limitation now says neither the decree nor the notice settles advance registrations made in December 2026 or whether Check in at work still accepts them between 1 January and 1 April 2027. **Partly completed** (transitional handling stays open: the portal is silent).
+- lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc, art. 7, 4° RSZ receipt timestamp: added notice claim naming Check in and out at work (e8–e9) and a date-conflict limitation. **Partly completed** (how IN/OUT times are timestamped is not stated).
+- lk-cea528cd-24b3-4235-8518-a8dad3138083, art. 4 registration at entry: added guidance timing claim (daily, before work starts; IN/OUT from 1 April 2027) (e9–e12) and conflict limitation. **Partly completed** (no text on what is accepted between 1 January and 1 April 2027).
+- lk-4b84b0ee-711f-4b89-ab06-e85701bca69e, art. 9 RSZ interface: added guidance condition (registration directly and via gateway; Check in and out at work as the new service) (e7–e10). **Partly completed** (gateway technical docs and the new service's portal page were not archived; how OUT is sent stays open).
+- lk-179d1210-1833-41c0-93fc-18dbdd395a41, art. 11 equivalence: added guidance timing claim (e14–e16); the "how far ahead" limitation now records the portal's "daily, before work" and that it does not settle advance registration after art. 10's repeal. **Partly completed**.
+- lk-36a64107-8337-4258-b03c-b88e9eb77551, art. 7, 1°–3° identifiers: added guidance claim on IN and OUT via Check in and out at work (e22–e24); departure limitation rewritten (portal only refers to an unarchived page); fixed the ",." typo. **Partly completed** (how a departure is sent stays open).
+- lk-d952d541-6347-4755-81a0-72dac444becd, Programme Act art. 128 access via information security committee: added guidance condition on RSZ's 13 August 2026 visibility change (own staff and own subcontractors; principals' access to be restored in October) (e7–e10), with a limitation that it does not settle art. 31septies. **Unchanged in substance** (the portal does not address art. 31septies; context added only).
+- lk-6f1e8371-5963-4952-b2ac-4af78d8e8180, Checkinatwork who registers (other proposition citing `rsz-checkinatwork-who-registers`): action extended (employers/contractors register; workers can also register themselves), conditions (threshold referred to; site in declaration of works; 500,000 euro for IN/OUT), timing (daily, before work; IN/OUT 1 April 2027) (e4–e11); limitation "page does not state threshold or timing" resolved as guidance. **Completed** for that limitation; liability split still open.
+- lk-b06a29a0-359d-4faf-9976-0df1a477cfe5, art. 14 contractors consult registrations (other proposition citing `royal-decree-2014-02-11`): added guidance condition on the 13 August 2026 visibility change (e4–e7); first limitation now verifies the 2026 decree does not amend art. 14; new limitation records legislation vs guidance wording. **Partly completed** (whether RSZ's restriction is narrower than art. 14 stays open).
+
+Not edited (the portal does not resolve their limitations): lk-d8cfcc55, lk-af846e3c, lk-b34262d6, lk-e31ab330, lk-a0e51658, lk-0c189256, lk-1c2f746c, lk-226f7afc, lk-38d3de0b, lk-4796d439, lk-56dbe30a, lk-59078b8f, lk-6716ad2a, lk-799ac97a, lk-b24fd1c2, lk-b4d9917a, lk-b4fa1193, lk-c766ebe0, lk-d4842be8, lk-fff87989.
+
+#### New propositions
+
+- [RSZ Checkinatwork portal notice of 30 July 2026 (guidance, not law): IN and OUT registration through Check in and out at work from 1 April 2027, while the royal decree of 16 September 2026 sets 1 January 2027](../propositions/lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1.json) — `p-acdc708404197f2bf4df9764`
+
+#### Conflicts or surprises for Flie
+
+- Start date conflict: legislation (royal decree of 16 September 2026, art. 8) sets 1 January 2027; RSZ guidance (notice of 30 July 2026) says the IN/OUT obligation only takes effect on 1 April 2027. No legal text sets 1 April 2027. Flie should show both and not build a dated rule.
+- From 1 April 2027 works in immovable property can no longer be registered in Check in at work (RSZ guidance); the IN/OUT service is a separate "Check in and out at work" with its own, unarchived portal page. Flie's Checkinatwork link per site (ADR 0020) will need a second official route; how OUT is sent is unknown.
+- Gap 1 January to 31 March 2027: law already repeals anticipatory registration (art. 10) and requires arrival and departure; RSZ's notice implies the old service stays in use but says nothing about which rules apply or about sanctions.
+- Since 13 August 2026 RSZ limits consultation in Check in at work to own staff and own subcontractors (GDPR), and principals temporarily lost access; worded more narrowly than decree art. 14. Relevant to any "who is registered on my site" feature.
+- Propositions outside ours3.txt (other batches) include lk-47f4364c (arts. 127, 129) and lk-6df412f6 (threshold), which mention the 1 April 2027 date without citing the portal; they could cite `p-acdc708404197f2bf4df9764` and lk-aa1ec90e. Not touched here.
+
+Validation: `npx prettier --write` on the 11 files; `python3 scripts/legal-review.py check` exit 0.
+
+#### overtime: P1-026..030 overtime propositions completed with the Belcotax brochure (income 2026) and circulars 2024/C/6, 2025/C/53, 2026/C/40
+
+Sources: `belcotax-on-web-brochure-income-2026`, `circular-2024-c-6-overtime`, `circular-2025-c-53-overtime`, `circular-2026-c-40-overtime-road-rail-works` (all INSTRUCTION, guidance, not law), read with `personal-income-tax-reform-act-2026-07-15` and `overtime-withholding-royal-decree-2026-07-22`. Validation: `python3 scripts/legal-review.py check` exits 0 (2026-12-08, after the last edit). Files formatted with prettier. `review` stays null.
+
+##### Main finding: the legislation still holds; the brochure keeps an older field
+- Legislation (Act of 15 July 2026, arts. 47 to 49): for overtime **performed from 1 January 2026**, the ceiling is 180 hours for every eligible employer, with no registration condition. The 280-hour ceiling applies to imposed road and rail works and still requires the electronic presence registration system. This applies to the employer's withholding exemption (art. 275^1) and to the employee's tax reduction (art. 154bis).
+- Guidance (Belcotax brochure for income 2026, fiche 281.10 item 17.6) still has two 180-hour fields: a general field (2.118) and a separate "construction with registration system" field (2.176). Code 305 (field 2.142) is their total. The other fields are 280 hours (code 238, field 2.209) and 360 hours (code 317, field 2.110).
+  - The brochure gives no reason for keeping field 2.176.
+  - Circular 2026/C/40 shows the same split on the fiches for income 2024 and 2025, so this is the existing layout carried forward.
+  - Possible reason, not stated in any archived text: overtime performed before 2026 but paid in 2026. Under art. 49 the new rules do not apply to those hours. But the brochure has no 130-hour field, which the old rules would then need for other sectors.
+  - Both positions are recorded with their labels (legislation and guidance). Neither overwrites the other.
+- Correction to the earlier pass. Art. 48, 2° ("het zevende lid wordt opgeheven") repealed the *temporary all-sector* 180-hour paragraph, which covered remuneration paid in 2019–2020 and 2022–2025. The construction 180-hour paragraph was removed by art. 48, 3°, which replaced the eighth paragraph with a road/rail-only paragraph. The resulting rule for 2026 does not change.
+
+##### Propositions
+- `lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7`: Art. 2751 WIB 92, overtime from 1 January 2026, 180 h / 280 h.
+  - What changed: corrected which paragraph art. 48 repeals and which it replaces. Added the subcontractor guidance ("rechtstreeks of onrechtstreeks" in the 2026 text matches circular 2026/C/40). Added the brochure's field split and recorded the conflict between legislation and guidance.
+  - Status: **Partly completed**. Still open: why the brochure has field 2.176, whether an equivalent art. 31ter 2° registration method counts, and how "use" of the system is proven.
+- `lk-e927961f-d556-4427-b16d-c83243629466`: Report to the King (RD 20 December 2024), 180 h / 280 h ceilings.
+  - What changed, part 1: the report presents the 180 construction hours as a raise in 2024. The circulars (guidance) say the 180 hours were a permanent increase from the Act of 16 November 2015 (not archived), and that only the 280 hours were new in 2024. Both are recorded.
+  - What changed, part 2: the quantities now include the temporary all-sector 180-hour ceiling for remuneration paid up to 31 December 2025. The previous text said "130 generally", which was incomplete. Also added that the 220-hour construction increase never took effect (EU state aid), and that the 51/52 + 58/59 extras were limited to 50 hours together.
+  - Status: **Completed**. Still open: the art. 31ter 2° equivalent method, and the 2015 Act is not archived.
+- `lk-7801bf03-6473-42f5-a903-064dd8a2c1dd`: Codes 51/52 and 82/83.
+  - What changed: corrected that codes 51/52 existed before 2024. Added guidance on codes 58/59, and on the yearly choice per worker between 180 and 280, with no postponement (filed with the first declaration, within 15 days after the month of payment, corrections with late-payment interest). Added a timing claim for 2025 overtime paid in 2026.
+  - Status: **Partly completed**. The open point is narrowed, not settled. Under the old statute, 2025 overtime paid in 2026 still has 130 hours base, or 180 with registration for construction, and no temporary increase for 2026 payments. But codes 51/52 are repealed for remuneration paid from 2026, the conversion to 44/45 covers only overtime performed in 2026, and no text names the code. The brochure does not cover withholding-tax codes.
+- `lk-ed008875-fa7a-4d00-ab7d-b2b846128301`: RD 20 December 2024, identity and purpose.
+  - What changed: added the circular 2026/C/40 reading (the codes monitor the statutory conditions; they apply to overtime from 1 June 2024).
+  - Status: **Completed**.
+- `lk-61d6d575-5b25-4439-83be-042bcd66f683`: Shift-work-bis correction factor and natural disaster.
+  - What changed: the limitation notes that the new sources do not address these points.
+  - Status: **Unchanged** (no new text on these points).
+- `lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df`: Annex IIIter VIII/1 nominative list.
+  - What changed: the limitation notes that circular 2024/C/6 cites a different point (I, overtime). Also corrected the "art. 2751/2755 not verified" wording.
+  - Status: **Unchanged** (no new text on VIII/1).
+
+##### New propositions
+- [Circular 2026/C/40 (guidance, overtime performed until 31 December 2025): 280-hour road/rail overtime ceiling — 'mainly', subcontractors, actual road/rail hours, agency workers and the yearly choice](../propositions/lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29.json) — `p-649b141c8c5c9cf338028392`, `p-71d51ec4984d0c1bd8aae3db`, `p-6020d3f6273baf0bde43375b`, `p-596e6752503f43ff94af052a`, `p-1156b18bc7e5d201eeb89536`
+- [Belcotax-on-web brochure income 2026 (guidance): fiche 281.10 item 17.6 reports actual overtime hours with overtime pay by ceiling — 180 h (general and construction with registration), 280 h, 360 h](../propositions/lk-67e57e24-e6b0-4201-96ab-9138c068796e.json) — `p-c4744937c4791291d85ce7b3`, `p-68b8dea96f0711f9909810aa`, `p-bf0f40114ca9e6a7ad44ef6b`, `p-0e9fbaf8b737959a230b709f`
+
+##### Conflicts and surprises for Flie
+- **Brochure vs statute (unresolved).** The Belcotax brochure for income 2026 still asks for "construction with registration" 180-hour hours in a separate field, while the 2026 statute has no such category for overtime performed from 2026. A payroll export must not assume which field applies. Leave this to the social secretariat.
+- **Subcontractors (guidance, written for overtime up to 2025).** A subcontractor on road or rail works qualifies for the 280-hour ceiling when the authority imposed night, weekend or holiday work on the main contractor in the tender. The 2026 statute now says "directly or indirectly". Other guidance points: overtime need not itself fall at night; workshop and maintenance hours do not count; "mainly" is a question of fact (turnover or hours share); for agency workers the user must meet the conditions.
+- **Flie's data need.** The 280-hour ceiling depends on per-hour site and work-type data for each worker and year: imposed-schedule road or rail works, other immovable works, or workshop. Approved time records per site could support payroll's evidence. Flie must not decide eligibility, the 180/280 choice or declaration codes.
+- **2025 overtime paid in 2026.** This is a real gap in the archived texts. Do not build a code mapping for it.
+- **Report vs guidance on history.** The 2024 Report to the King calls the construction 180 hours a 2024 raise. Circulars 2024/C/6 and 2026/C/40 show the 180 hours existed earlier. This is historical only; it does not change the 2026 rule.
+- **Not edited (batch P1-021..025):** lk-251e81ce, lk-703937d2, lk-88603477, lk-e43c62b9. The new overtime sources do not address team-work, so no follow-up is needed from this pass.
+
+### rsvz — RSVZ withholding: Securex FAQ and DLPA article (secondary)
+
+New sources: `securex-withholding-construction-cleaning-faq` (Securex FAQ, last updated 19 August 2026) and `dlpa-withholding-self-employed-2026-10-01` (DLPA law-firm article, 16 September 2026). Both are SECONDARY commentary: not law, not official guidance. Every claim that cites them is labelled SECONDARY.
+
+**Legal instrument check:** neither source names a legal instrument for the 1 October or 30 October 2026 dates, for the phasing by debt size, or for DLPA's statement that the start moved from 1 January 2026. A raw-HTML search found no mention of the Programme Act, a royal decree or the Staatsblad. Nothing new to look up in docs/legal-sources.md. `rsvz-withholding-start-2026-10-30` stays EXISTENCE_UNCONFIRMED, and secondary sources cannot settle it. The edited limitations say so.
+
+#### Propositions
+
+- lk-2927c93f-04ea-4a12-93be-570ac89d159b, "RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026". Added DLPA e10–e12 with a SECONDARY timing claim: start first planned for 1 January 2026 and then postponed; system from 1 October; first withholdings from 30 October. The limitation records that no archived text sets any of these three dates, and that DLPA's heading "vanaf 1 oktober" is not the withholding start. Status: **Partly completed.** The start text is still unconfirmed.
+- lk-e93bd9f2-6752-4fd0-bff9-e8e309675362, "RSVZ withholding phase-in: warning letters from 1 October 2026, entry into force end of October". Added Securex e9–e13 and DLPA e14–e15. The SECONDARY timing claims are: operational with the first "aanmaningsbrieven" on 1 October, first withholdings from 30 October (filling in the press release's "eind oktober"), and Securex's monthly cadence (analysis on the first day of the month, review on the last Thursday). The limitation says that agreement between non-legal sources is not verification. It also notes that the first-of-month analysis appears in no RSVZ or legal text, and that neither source says whether the letters are the art. 15/1 § 4 notice. Status: **Partly completed.** The legal start and the nature of the notice stay open.
+- lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8, "Self-employed social debt for RSVZ withholding: content, exclusions and 2026 threshold". Added RSVZ guidance e15 ("latere fase" for late and fictitious affiliation fines; no proposition quoted it before) and DLPA e16–e17 (DLPA lists those fines without the caveat and repeats the court-dispute exclusion). The new limitation records the three-way difference on phasing by debt type: the law draws no distinction, the guidance defers these fines, and DLPA leaves the caveat out. The court-dispute conflict is unchanged because DLPA names no basis. EUR 2,647 is not added as evidence: both sources repeat it without a legal citation, and the indexation check already explains the figure. Status: **Partly completed.** Phasing has no legal text.
+- lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2, "RSVZ part: administrative fine for not applying withholding, possibly leading to own withholding status". DLPA's repeat-doubling claim led to a check of the law. Added DLPA e11–e12 and royal decree no. 38 art. 17bis § 2/1, fourth paragraph (e13–e14). The law says a fine of double the § 6 amount "kan" be imposed for a repeat within one year of notice of the first decision, and it repeats no cap. DLPA says the fine "wordt verdubbeld" and leaves out the window. The law governs. DLPA's red-status condition (a principal in the sector with an unpaid fine) is recorded as SECONDARY. Status: **Completed** for the repeat fine (now verified in law). The start date stays open as before.
+- lk-581d76b9-3466-41bc-acbe-1a7546151bda, "Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ withholding". Added DLPA e10–e11 and a SECONDARY condition. DLPA's note requires the undertaking to be both an RSZ debtor "én" a tax debtor, matching the literal law. Its exception list says "of". The open "en/of" interpretation is unchanged. Status: **Partly completed.**
+- lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9, "Royal Decree No. 38 art. 15/1: indexed de minimis threshold…". **Unchanged.** Neither source mentions phasing by debt size, and the 2,647 figure adds nothing beyond RSVZ guidance and the indexation check.
+- lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a, "Royal Decree No. 38 art. 15/1 § 6: client must withhold 15%…". **Unchanged.** DLPA and Securex only restate the 15% and the private-client exception, and name no legal text.
+
+#### New propositions
+
+None.
+
+#### Conflicts or surprises for Flie
+
+- DLPA's heading and its opening section say the withholding applies "vanaf 1 oktober 2026", but its own body dates the first withholdings to 30 October 2026. A product must not take 1 October as the start date. DLPA also says the start was postponed once, from 1 January 2026, so the date must stay configurable.
+- On repeat fines, DLPA overstates the law: "wordt" where the law says "kan", and no one-year window. The doubled fine in art. 17bis § 2/1 is, on its wording, not capped.
+- RSVZ guidance defers fines for late and fictitious affiliation to "een latere fase", while the law and DLPA count them now. Flie must not compute a debtor status itself.
+- Not edited, but relevant: lk-7bf6e2df (RSVZ guidance: self-employed withholding not applied when RSZ and tax withholding already apply), which is in our list but outside this scope, could take DLPA e10 from lk-581d76b9. lk-bbe539e2 (another batch) already covers § 2/1 through the Programme Act of 22 December 2023.
+
+Validation: `npx prettier --write` was run on the 5 files, and `python3 scripts/legal-review.py check` exits 0. Scratch extracts are deleted. No personal data was copied (the DLPA page's named contact persons were not used).
+
+### parttime-flexi
+
+#### Propositions
+
+- `lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8`, "Part-time workers are presumed full-time when their work is not recorded or their schedules not published (art. 22ter)". Changed: added e17-e26 from `part-time-deviation-control-royal-decree-1990-03-08` (art. 1, title, annex note) and `programme-act-1989-12-22` (arts. 161, 169 § 2). New conditions give the art. 161 entries and the decree's required content: application period, date, surname and first name, personnel-register number, the worker's signature at the moment of each entry, and the employer's (or agent's) signature at least weekly, following the annexed model. Also added a signature timing item and a limitation on what this means for Flie (no compliance conclusion). Status: **Partly completed**. Open: the annexed model is not in Justel, which points to the Gazette of 16 March 1990, p. 4843, while the register row says p. 4844, and the page is not saved. The "once a week" number word is garbled in the saved page. Royal decrees under arts. 162 and 163 are not archived. Whether Flie records without signatures, or Flie as an art. 164 system, meet the texts is not established.
+- `lk-6c692831-196c-4578-9d02-624ca5cb7e9e`, "Flexi-job wage and performance data due by the 5th day after payroll calculation (art. 21/1)". Changed: added e20-e37. They come from the scope royal decrees of 30 August 2026 and 29 November 2026 (legislation, already archived, neither names PC 124), `rsz-dmfa-flexi-scope` (INSTRUCTION: open to all sectors, requests due 30 September for the 1 January decree, an opt-out list without PC 124 or PC 121), `fod-waso-flexi-job-contract` (INSTRUCTION: refers to RSZ for the current scope, and a system must record all flexi-job work) and `liantis-flexi-job-sector-exclusions` (SECONDARY: exclusions take a yearly royal decree, RSZ cannot check an exclusion that exists only in an agreement, and inspectorate enforcement is uncertain). Limitations were rewritten. Status: **Partly completed**. No archived royal decree takes in the PC 124 exclusion, and no generally-binding decree for 202768/CO/124 was found. Still open: whether a later decree or a generally-binding declaration will follow, and whether the agreement binds non-signatory employers meanwhile.
+
+#### New propositions
+
+None.
+
+#### Conflicts or surprises for Flie
+
+- PC 124 flexi-jobs: the legislation and RSZ guidance do not exclude construction. Only the sector agreement does, until 30 June 2027. Per Liantis, RSZ will accept flexi-job declarations, so a payroll provider will not stop a site flexi-job. Flie should not treat the agreement as either enforced or void.
+- Liantis (2 October 2026) expected the PC 121 exclusion from 1 October 2026. The archived decree applies it from 1 January 2027. The legislation governs. The register says Liantis updated the article on 3 December 2026, but the update is not in the extracted text.
+- Part-time deviation document: the paper route requires the worker's signature at each entry and the employer's weekly signature. Flie check-in and check-out records have neither. The alternatives in the law are an art. 164 time-tracking system or an art. 165 register, and the compliance of either is unverified.
+- The same flexi-job scope facts are also in `lk-3d38dfbf…`, `lk-65c5f8f4…`, `lk-da1ed738…` and `lk-f492871d…`, which are not in this batch and were not touched. Those may still need a cross-check against the RSZ and Liantis guidance.
