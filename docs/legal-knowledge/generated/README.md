@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 616. Passage ranges: 82356.
+Sources: 622. Passage ranges: 84984.
 
 ## Extraction status
 
-- EXTRACTED: 603
+- EXTRACTED: 609
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -331,6 +331,7 @@ Sources: 616. Passage ranges: 82356.
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
+| [Act of 5 March 1952 on criminal surcharges (opdeciemen) on criminal fines, Justel consolidated text](sources/criminal-surcharges-act-1952-03-05.md) | VERIFIED | EXTRACTED | 14 |
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
 | [Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text](sources/data-protection-authority-act-2017.md) | VERIFIED | EXTRACTED | 158 |
@@ -339,6 +340,7 @@ Sources: 616. Passage ranges: 82356.
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)](sources/e-invoicing-royal-decree-2025-07-08.md) | VERIFIED | EXTRACTED | 41 |
 | [Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)](sources/economic-law-code-2013.md) | VERIFIED | EXTRACTED | 2795 |
+| [EEA Joint Committee Decision No 76/2011 of 1 July 2011 amending Annex VI (social security) and Protocol 37 to the EEA Agreement (extends Regulations (EC) No 883/2004 and 987/2009 to Iceland, Liechtenstein and Norway), Dutch text as published in OJ L 262 of 6 October 2011; later amending decisions not included](sources/eea-joint-committee-decision-76-2011-social-security.md) | VERIFIED | EXTRACTED | 33 |
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)](sources/eidas-regulation-910-2014.md) | VERIFIED | EXTRACTED | 81 |
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)](sources/eidas-regulation-910-2014-consolidated-2024-05-20.md) | VERIFIED | EXTRACTED | 141 |
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
@@ -369,7 +371,9 @@ Sources: 616. Passage ranges: 82356.
 | [Regulation (EC) No 595/2009 on type approval for emissions of heavy-duty vehicles (Euro VI), consolidated Dutch text](sources/eu-regulation-595-2009.md) | VERIFIED | EXTRACTED | 37 |
 | [Regulation (EC) No 595/2009, consolidated version of 1 September 2020](sources/eu-regulation-595-2009-consolidated-2020-09-01.md) | VERIFIED | EXTRACTED | 39 |
 | [Regulation (EC) No 715/2007 on type approval for emissions of light vehicles (Euro 5 and 6), consolidated Dutch text](sources/eu-regulation-715-2007.md) | VERIFIED | EXTRACTED | 48 |
+| [Decision No 1/2012 of the EU-Swiss Joint Committee under the Agreement on the free movement of persons of 31 March 2012 replacing Annex II (coordination of social security systems; applies Regulations (EC) No 883/2004 and 987/2009), Dutch text as published in OJ L 103 of 13 April 2012; later amending decisions not included](sources/eu-swiss-joint-committee-decision-1-2012-social-security.md) | VERIFIED | EXTRACTED | 21 |
 | [Regulation (EU) No 165/2014, tachographs, Dutch consolidated text of 31 December 2024](sources/eu-tachograph-regulation-165-2014.md) | VERIFIED | EXTRACTED | 93 |
+| [EU-UK Trade and Cooperation Agreement of 30 April 2021, including the Protocol on social security coordination (arts. SSC.1 ff.), Dutch text as published in OJ L 149 of 30 April 2021; later Partnership Council decisions not included](sources/eu-uk-trade-cooperation-agreement-2021.md) | VERIFIED | EXTRACTED | 2406 |
 | [Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated](sources/exceptional-vehicles-royal-decree-2010.md) | VERIFIED | EXTRACTED | 110 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
@@ -466,6 +470,7 @@ Sources: 616. Passage ranges: 82356.
 | [Ministerial decree of 7 November 2025 approving version 3.0 of IMKL and PMKL](sources/klip-imkl-ministerial-decree-2025.md) | VERIFIED | EXTRACTED | 5 |
 | [Labour Act of 16 March 1971 (working time, overtime, Sunday and night work), Justel consolidated text](sources/labour-act-1971.md) | VERIFIED | EXTRACTED | 146 |
 | [Act of 18 May 2026 on miscellaneous labour provisions, arts. 19 to 21 amending the Act of 6 April 1960 and the royal decree of 30 May 1960](sources/labour-act-2026-05-18.md) | VERIFIED | EXTRACTED | 62 |
+| [Act of 28 March 2022 lowering charges on labour (art. 10 amends art. 275/5 WIB 92: the 30bis declaration condition and the agency-work conditions; art. 11 applies it to pay from 1 April 2022), Justel text](sources/labour-charges-reduction-act-2022-03-28.md) | VERIFIED | EXTRACTED | 71 |
 | [Act of 2 August 2002 on late payment in commercial transactions](sources/late-payment-act-2002.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated](sources/limosa-royal-decree-2007-03-20.md) | VERIFIED | EXTRACTED | 47 |
 | [Royal decree of 26 March 2020 raising the mobility-allowance ceiling in art. 19 of the royal decree of 28 November 1969](sources/mobility-allowance-ceiling-royal-decree-2020-03-26.md) | VERIFIED | EXTRACTED | 12 |
@@ -575,6 +580,7 @@ Sources: 616. Passage ranges: 82356.
 | [The text that starts the RSVZ withholding on 30 October 2026 and introduces it in phases by the size of the debt](sources/rsvz-withholding-start-2026-10-30.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security (incl. art. 34bis, construction), Justel consolidated text](sources/rsz-royal-decree-1969.md) | VERIFIED | EXTRACTED | 193 |
 | [Royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA, consolidated](sources/rva-communications-royal-decree-2011.md) | VERIFIED | EXTRACTED | 20 |
+| [Act of 16 March 2026 amending the Act of 5 March 1952 on criminal surcharges, the Social Penal Code and various provisions of social criminal law (new art. 101 sanction levels; in force with Books I and II of the Criminal Code), Justel text](sources/social-criminal-law-amendment-act-2026-03-16.md) | VERIFIED | EXTRACTED | 83 |
 | [Royal decree of 8 August 1980 on keeping social documents (individual account, personnel register rules), Justel consolidated text](sources/social-documents-royal-decree-1980.md) | VERIFIED | EXTRACTED | 58 |
 | [Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated text](sources/social-documents-royal-decree-5-1978.md) | VERIFIED | EXTRACTED | 61 |
 | [Social Penal Code, consolidated PDF (sanction levels, arts. 132 and 132/1 on worksite registration, art. 184/1/5 on the subcontracting ban)](sources/social-penal-code-2010.md) | VERIFIED | EXTRACTED | 867 |
