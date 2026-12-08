@@ -125,6 +125,46 @@
       "passageId": "p-7c1d5dff22339172a4742dfb",
       "versionId": "",
       "quote": "De eerste effectieve inhoudingen op facturen kunnen worden toegepast vanaf 30 oktober 2026."
+    },
+    {
+      "id": "e16",
+      "sourceId": "liantis-rsvz-withholding",
+      "sourceSha256": "5a8b0c8ed229fd0e7bd923d9dcc887c898c850303ae3419881a296f2b7179748",
+      "passageId": "p-42e1640fab4bce60885bc4d4",
+      "versionId": "",
+      "quote": "vaststelling van een sociale schuld door het RSVZ vanaf 1 oktober 2026, verwittiging van de betrokken onderneming, termijn om de schuld te regelen, enz."
+    },
+    {
+      "id": "e17",
+      "sourceId": "liantis-rsvz-withholding",
+      "sourceSha256": "5a8b0c8ed229fd0e7bd923d9dcc887c898c850303ae3419881a296f2b7179748",
+      "passageId": "p-42e1640fab4bce60885bc4d4",
+      "versionId": "",
+      "quote": "betekent dit concreet dat de inhoudingen op facturen vanaf 30 oktober 2026 moeten worden toegepast"
+    },
+    {
+      "id": "e18",
+      "sourceId": "oeccbb-inasti-withholding-2026-10-26",
+      "sourceSha256": "45be30dd6abe744e5c52aae9af78eeaa5e81119352eac6c7cbf6871f6fe70417",
+      "passageId": "p-30d77c2f99fc61e4d60d94c2",
+      "versionId": "",
+      "quote": "L'INASTI a annoncé l'envoi de courriers d'avertissement à partir du 1er octobre 2026, mensuellement et de préférence par l'eBox"
+    },
+    {
+      "id": "e19",
+      "sourceId": "oeccbb-inasti-withholding-2026-10-26",
+      "sourceSha256": "45be30dd6abe744e5c52aae9af78eeaa5e81119352eac6c7cbf6871f6fe70417",
+      "passageId": "p-30d77c2f99fc61e4d60d94c2",
+      "versionId": "",
+      "quote": "Avertissements à partir du 1er octobre 2026 ; retenues sur les paiements à partir du 30 octobre 2026."
+    },
+    {
+      "id": "e20",
+      "sourceId": "oeccbb-inasti-withholding-2026-10-26",
+      "sourceSha256": "45be30dd6abe744e5c52aae9af78eeaa5e81119352eac6c7cbf6871f6fe70417",
+      "passageId": "p-9225c39e4c3c859b1bd8a4c6",
+      "versionId": "",
+      "quote": "L'arrêté fixant au 30 octobre 2026 le début des retenues n'a pu être identifié au moment de la rédaction ; la date est celle communiquée par l'INASTI."
     }
   ],
   "actor": {
@@ -162,6 +202,14 @@
     {
       "text": "SECONDARY (Securex, not law): RSVZ analyses social debts on the first day of each month, warns the undertakings concerned and reviews the situation monthly on the last Thursday of the month.",
       "evidenceIds": ["e11", "e12"]
+    },
+    {
+      "text": "SECONDARY (Liantis, not law): the steps run from RSVZ establishing a social debt from 1 October 2026, through warning the undertaking and a period to settle the debt, to withholdings on invoices from 30 October 2026.",
+      "evidenceIds": ["e16", "e17"]
+    },
+    {
+      "text": "SECONDARY (OECCBB article of 26 October 2026, French, not law): RSVZ announced warning letters from 1 October 2026, monthly and preferably by eBox, and withholdings on payments from 30 October 2026; the author could not identify the decree fixing 30 October 2026 and takes the date from RSVZ.",
+      "evidenceIds": ["e18", "e19", "e20"]
     }
   ],
   "quantities": [
@@ -171,10 +219,11 @@
     }
   ],
   "limitations": [
-    "e1 to e4 are an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation. e5 to e8 are programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026), which already contains art. 142's wording. e9 to e13 are a Securex FAQ and e14 and e15 a DLPA law-firm article (SECONDARY commentary, not law and not official guidance).",
+    "e1 to e4 are an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation. e5 to e8 are programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026), which already contains art. 142's wording. e9 to e13 are a Securex FAQ and e14 and e15 a DLPA law-firm article, e16 and e17 a Liantis web page (liantis-rsvz-withholding, date not recorded) and e18 to e20 an OECCBB article of 26 October 2026 in French (oeccbb-inasti-withholding-2026-10-26); all are SECONDARY commentary, not law and not official guidance.",
     "Neither text says whether RSVZ's monthly 'waarschuwingsbrieven', preferably via e-Box, are the § 4 notice, nor whether e-Box is a means 'dat de datum en de verzekerde aflevering van de zending waarborgt'. Flie must not infer a listing date from a letter.",
     "The release gives 'eind oktober' without a day; RSVZ's page says 30 October 2026. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
     "Securex (securex-withholding-construction-cleaning-faq, FAQ last updated 19 August 2026) and DLPA (dlpa-withholding-self-employed-2026-10-01, article of 16 September 2026) are SECONDARY commentary, not law and not official guidance. Neither names a legal instrument for the 1 October or 30 October 2026 dates or for any phasing, so they cannot settle the start text (registry rsvz-withholding-start-2026-10-30), which stays EXISTENCE_UNCONFIRMED. They agree with RSVZ's page on 30 October 2026 for the first withholdings, which fills in the release's 'eind oktober', but that is agreement between non-legal sources, not verification. Securex's 'first day of each month' analysis is stated in no archived RSVZ or legal text; RSVZ's page (rsvz-withholding) gives the monthly update as every Friday after the last Thursday of the month. Securex and DLPA call the letters 'aanmaningsbrieven', the release 'waarschuwingsbrieven'; neither secondary source says whether they are the art. 15/1 § 4 notice that starts the fifteen calendar days.",
+    "Liantis and OECCBB (SECONDARY) confirm the RSVZ dates (warnings from 1 October 2026, withholdings from 30 October 2026) but add no legal start text; OECCBB says expressly that the decree fixing 30 October 2026 could not be identified, so the start text (registry rsvz-withholding-start-2026-10-30) stays EXISTENCE_UNCONFIRMED. Liantis describes the sequence as debt established, undertaking warned, period to settle, then withholding, but neither source says whether the warning letter is the art. 15/1 § 4 notice by registered mail or equivalent that starts the fifteen calendar days, nor whether eBox meets that requirement. Flie must still not infer a listing date from a letter.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
   "review": null

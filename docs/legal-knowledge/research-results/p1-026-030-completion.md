@@ -298,3 +298,97 @@ None.
 - Liantis (2 October 2026) expected the PC 121 exclusion from 1 October 2026. The archived decree applies it from 1 January 2027. The legislation governs. The register says Liantis updated the article on 3 December 2026, but the update is not in the extracted text.
 - Part-time deviation document: the paper route requires the worker's signature at each entry and the employer's weekly signature. Flie check-in and check-out records have neither. The alternatives in the law are an art. 164 time-tracking system or an art. 165 register, and the compliance of either is unverified.
 - The same flexi-job scope facts are also in `lk-3d38dfbf…`, `lk-65c5f8f4…`, `lk-da1ed738…` and `lk-f492871d…`, which are not in this batch and were not touched. Those may still need a cross-check against the RSZ and Liantis guidance.
+
+## Third pass: texts archived in the fourth batch of 8 December 2026
+
+The fourth batch added art. 154bis CIT 92 for income 2025 to 2027, circular 2026/C/88, RSZ's DmfA instructions on Checkinatwork, the Gazette scan of the 1990 part-time control decree with its model, a Securex control-document form, two government press releases on the flexi-job scope, and commentary by Liantis and OECCBB. Three agents updated the affected propositions of these batches; guidance and commentary are labelled as such and never override legislation.
+
+Still open after this pass: the legal text for the RSVZ start of 30 October 2026 (OECCBB also found none); the legal basis for 1 April 2027, how a departure reaches RSZ and what applies from 1 January to 31 March 2027; a person's comparison of the 1990 model, archived as a scan without text; whether a royal decree will adopt the PC 124 flexi-job exclusion; which ceilings and code apply to overtime performed in 2025 and paid in 2026.
+
+### Checkinatwork pass (P1-026..P1-030) with rsz-dmfa-check-in-at-work and liantis-checkinatwork-postponement-2026-09-11
+
+What the new sources contain:
+- `rsz-dmfa-check-in-at-work` (INSTRUCTION, guidance): RSZ DmfA instructions, quarter 2026/4. Employers and contractors register their own employees, subcontractors and self-employed subcontractors daily and before the activities; threshold named only as a "specifiek drempelbedrag"; sites must also be in the declaration of works. Says nothing about 2027, OUT, transition or access.
+- `liantis-checkinatwork-postponement-2026-09-11` (SECONDARY commentary): RSZ confirmed the move to 1 April 2027 (reason: time to develop the applications). The current system applies until 31 March 2027. Under the new rules there is no advance registration: people register on entering and again on leaving. The rules cover employees, self-employed persons and subcontractors, with 500,000 euro excl. VAT. It names the Programme Act of 30 May 2026 for the rules but **no legal instrument for 1 April 2027**.
+
+#### Propositions
+
+- lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1, RSZ notice 30 July 2026, 1 April 2027 vs 1 January 2027. Added Liantis evidence e11–e17 and a SECONDARY timing claim (RSZ confirmed 1 April 2027; current system until 31 March 2027; no advance registration under the new rules). Limitations now record that Liantis names no instrument and that DmfA 2026/4 does not mention 2027. Status: **Partly completed**. Still open: the legal rule for 1 January–31 March 2027, how OUT is sent and with which data, what happens to advance registrations made before 1 January 2027, and sanctions in that period.
+- lk-3c073326-274c-41a4-b7e3-217331ef2a2a, royal decree 16 September 2026 (amendment, entry into force). Added Liantis evidence e36–e38 and a SECONDARY timing claim. The conflict limitation now covers both new sources and the open point "Jan–Mar 2027" notes that Liantis only says the current system stays. Status: **Partly completed**. The conflict between art. 8 (legislation) and RSZ/Liantis is still unresolved.
+- lk-3a60caae-c47c-45de-9958-a4f762dd081d, art. 10 anticipatory registration. Added Liantis evidence e14–e17 and a SECONDARY timing claim (no advance registration under the new rules; current system until 31 March 2027). The limitation now states that no text with legal force settles transitional handling. Status: **Partly completed**. Still open: whether advance registrations stay valid or are accepted between 1 January and 31 March 2027.
+- lk-cea528cd-24b3-4235-8518-a8dad3138083, art. 4 timing of registration. Added DmfA 2026/4 evidence (e13, e14) and Liantis evidence (e15–e17), with a timing claim that labels guidance and commentary. Limitations updated. Status: **Partly completed** (same Jan–Mar 2027 gap).
+- lk-6f1e8371-5963-4952-b2ac-4af78d8e8180, who registers. Added DmfA 2026/4 evidence e12–e14 to action, conditions and timing (the same three groups, daily and before work, threshold not stated) and Liantis e15 (employees, self-employed persons and subcontractors). Status: **Partly completed**. The legal threshold, liability split and conflicting date are still open.
+- lk-36a64107-8337-4258-b03c-b88e9eb77551, art. 7, 1°–3°, identifiers. **Unchanged**: neither source says how OUT is sent or with which data.
+- lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc, art. 7, 4°, RSZ timestamp. **Unchanged**: nothing on timestamping arrival or departure.
+- lk-b06a29a0-359d-4faf-9976-0df1a477cfe5, art. 14, consultation. **Unchanged**: nothing on who may see which registrations.
+- Other ours3 propositions citing royal-decree-2014-02-11 or rsz-checkinatwork-portal (arts. 1, 2, 3, 6, 8, 9, 11, 12, 13, 15, 16, report or Council of State, art. 128 access, and others): **Unchanged**: the new sources do not resolve any of their limitations.
+
+#### New propositions
+None. The new claims fit the existing date and anticipatory-registration propositions.
+
+#### Conflicts and surprises for Flie
+- Date conflict still unresolved. Art. 8 of the royal decree of 16 September 2026 (legislation) gives 1 January 2027. RSZ (portal notice, guidance) and Liantis (commentary) give 1 April 2027 and name no legal instrument. Flie should show both dates and not encode either as a rule.
+- Between 1 January and 31 March 2027 the decree's anticipatory-registration rules (art. 10 and others) are repealed, while Liantis says the "current system" stays in place. Advance registration in that window has no legal basis in any archived text. Flie should not offer or rely on advance registration as compliant from 1 January 2027 without an RSZ technical or legal confirmation.
+- The DmfA instructions 2026/4 still describe the meat sector and ready-mix concrete scope and "daily, before the activities" registration. They do not mention the IN and OUT regime, so they do not show RSZ's 2027 position.
+
+### Overtime propositions: art. 154bis WIB 92 (income 2025/2026/2027) and circular 2026/C/88
+
+Sources used: `income-tax-code-art-154bis-income-2025` (p-9a454a626b374c263eaa3d4b), `income-tax-code-art-154bis-income-2026` (p-bd5564e7bd99a335b4e4526d note, p-4d5df833993fc858c5ad4607 text), `income-tax-code-art-154bis-income-2027` (p-35121709d459f320b5bdbdd0, FUTURE_EFFECTIVE), all LEGISLATION (FisconetPlus consolidation). `circular-2026-c-88-overtime-voluntary-horeca` (INSTRUCTION) is mentioned in one limitation only; it does not address construction or road/rail ceilings.
+
+#### Per proposition
+
+- lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7 — Art. 2751 WIB 92 (overtime from 2026): 180 h / 280 h road-rail with registration.
+  Changed: added e28-e32 and an employee-side condition (154bis 2026: 180 base, 280 road/rail with registration "in de mate dat"; 2025 text "op voorwaarde en in de mate dat" and still had the 180 h immovable-works ceiling); limitations now cite the archived 154bis text instead of the unarchived amendment and add the unresolved 2025-performed/2026-paid point.
+  Status: Partly completed (which ceiling applies to 2025 overtime paid in 2026; the brochure's field 2.176 stay open).
+- lk-e927961f-d556-4427-b16d-c83243629466 — Report to the King (RD 20 December 2024): 180 h immovable works with registration, 280 h road/rail.
+  Changed: added e27-e33 and a timing claim showing the employee-side 154bis: 2025 version 130 h base, general 180 h raise only for assessment years to 2026, 180 h immovable works with registration with no end year; 2026 version 180 h base, no immovable-works ceiling, 280 h kept. Limitation notes the employee raise is tied to assessment years, not the payment date.
+  Status: Partly completed (2025/2026 transition not stated in any text).
+- lk-7801bf03-6473-42f5-a903-064dd8a2c1dd — KB/WIB 92 annex IIIbis codes 51/52 and 82/83.
+  Changed: added e27-e30 and a timing claim (154bis transition and pre-2026 ceilings, employee side only); open-point limitation extended: 154bis supports the 130/180 reading for 2025 hours paid in 2026 but does not state it and says nothing on withholding codes.
+  Status: Partly completed (withholding code for 2025 overtime paid in 2026 still unnamed; consolidated annex IIIbis not archived).
+- lk-67e57e24-e6b0-4201-96ab-9138c068796e — Belcotax-on-web brochure income 2026: fiche 281.10 item 17.6 by ceiling.
+  Changed: added e12-e18 and a legal-basis condition (154bis 2026: 180/280/360, no construction ceiling; 2025: 130 base, temporary 180 to AJ 2026, permanent construction 180 with registration). First limitation no longer says 154bis is unarchived; second limitation records the consistency with field 2.176 without resolving it.
+  Status: Partly completed (why the brochure keeps field 2.176 is not stated; KB/WIB 92 fiche model not archived).
+- lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29 — Circular 2026/C/40 (guidance): 280 h road/rail ceiling.
+  Changed: added e14-e21 and a timing claim comparing the statutory wording (2025: "oplegt", "op voorwaarde en in de mate dat"; 2026: "rechtstreeks of onrechtstreeks oplegt", "in de mate dat", agency workers named; 2027 unchanged on 280 h); limitation says the 2026 statute now contains the subcontractor and agency-worker points, while "mainly", workshop hours and user-side employer conditions stay guidance for pre-2026 overtime only.
+  Status: Partly completed (whether the administration applies the circular to 2026 not stated).
+
+#### New propositions
+
+- [Art. 154bis WIB 92 (income 2025, 2026, 2027 versions): employee's overtime tax reduction of 24.75% — ceilings before and from 2026](../propositions/lk-afe1853b-9049-4d80-aa73-173dbe78ea04.json) — `p-9a454a626b374c263eaa3d4b`, `p-bd5564e7bd99a335b4e4526d`, `p-4d5df833993fc858c5ad4607`, `p-35121709d459f320b5bdbdd0`
+  (Created because no proposition in the folder covered art. 154bis itself; the grep for "154bis" found only mentions in three of our own propositions.)
+
+#### Conflicts or surprises for Flie
+
+- The 2025 version of art. 154bis keeps the 180-hour construction ceiling with presence registration with no end year, while the general 180-hour raise stops at assessment year 2026 (income 2025). This fits the income-2026 brochure keeping field 2.176 for pre-2026 overtime paid in 2026, but no text says so, and the brochure has no 130-hour field. Recorded as unresolved.
+- Art. 154bis measures hours "performed during the taxable period" and the 2026 changes apply by date performed. So Flie's payroll export should keep overtime hours per month performed, per worker and per site or work type, separate from the payment month. Flie must not assign ceilings.
+- Employee side vs employer side: 154bis grants 280 h "to the extent" the hours were road/rail works, but art. 2751 requires that for all exempted hours. Both are legislation, and they differ by design. Already recorded; now verified on the employee side.
+- From 1 April 2026, voluntary overtime exempt under art. 38, § 1, 29°/1 is excluded from the reduction (154bis 2026; circular 2026/C/88 guidance confirms). From 2027, overtime under art. 171, 1°, e) or k) is also excluded. Its meaning was not examined.
+- Not touched (P1-021..025 batch): none identified as needing these sources by grep.
+
+### smaller-notes: part-time control document, flexi-job press releases, RSVZ start date
+
+#### Propositions
+
+- lk-c087439d-9bf1-4d4b-8691-f42f15b2cbe8, "Part-time workers are presumed full-time when their work is not recorded or their schedules not published (art. 22ter)". What changed: added e27–e32 (Securex form, labelled SECONDARY) and a new condition describing the form's fields. Rewrote the royal decree limitation:
+  - The Gazette excerpt `gazette-1990-03-16-part-time-control-decree` (Gazette pp. 4842–4844) is now archived. It is a scan without a text layer, so nothing in it can be quoted and a person must compare the model with it.
+  - "Once a week" is confirmed in a text layer: the archived Justel HTML declares ISO-8859-1, and decoded that way it reads "ten minste één maal per week". The index shows replacement characters there.
+  - The agent read the scan visually; a person must confirm this reading. The Dutch annex is on p. 4843 and the French one on p. 4844, which explains why Justel cites 4843 and the register cites 4844. The model has the columns name, first names, personnel-register number, date, deviation and worker signature, with the employer's signature below the table.
+  - Status: Partly completed. Still open: a person must check the model and the wording against the scan, and the royal decrees under art. 162 and art. 163 are not archived.
+- lk-6c692831-196c-4578-9d02-624ca5cb7e9e, "Flexi-job wage and performance data due by the 5th day after payroll calculation (art. 21/1)". What changed: added e38–e46 from the two news.belgium.be releases, labelled as government press releases (INSTRUCTION, not law). They describe a sector request followed by a royal decree, the 31 August 2026 conversion power, and the PC 121 draft (pensioners kept), sent to the Council of State. Added a limitation: the PC 121 draft matches the decree of 29 November 2026. No royal decree or draft decree excluding PC 124 is known in the archive (the register found no PC 124 item). Status: Partly completed. Still open: whether a later royal decree will take in the PC 124 agreement, and whether that agreement will be declared generally binding.
+- lk-2927c93f-04ea-4a12-93be-570ac89d159b, "RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026". What changed: added e13–e15 (Liantis) and e16–e20 (OECCBB, French), both SECONDARY, with two timing items.
+  - Liantis gives the sequence: debt established from 1 October 2026, warning, period to settle, then withholding from 30 October 2026.
+  - OECCBB says art. 15/1 was inserted by art. 65 of the Programme Act of 22 December 2023, and that its entry into force was to be set by a royal decree deliberated in the Council of Ministers. The royal decree of 17 July 2024 covers transfer and distribution of the withheld amounts. OECCBB could not identify the decree that sets 30 October 2026, and it reads the duty as applying to payments from that date, including for earlier invoices.
+  - Added a limitation that the start text stays EXISTENCE_UNCONFIRMED. Status: Partly completed (the start text is still unconfirmed).
+- lk-e93bd9f2-6752-4fd0-bff9-e8e309675362, "RSVZ withholding phase-in: warning letters from 1 October 2026, entry into force end of October". What changed: added e16–e17 (Liantis) and e18–e20 (OECCBB), both SECONDARY. They cover the sequence, the monthly warnings preferably by eBox, the warnings and withholding dates, and the fact that no decree was found. Added a limitation: neither source says whether the warning letter is the § 4 notice that starts the fifteen days. The start text stays EXISTENCE_UNCONFIRMED. Status: Partly completed.
+
+#### New propositions
+
+None.
+
+#### Conflicts or surprises for Flie
+
+- The Securex form (SECONDARY) offers "personeelsregister of rijksregister". Art. 1 of the decree names only the personnel register. The decree governs.
+- The 22 June 2026 press release names the repealed royal decree as "18 april 2026" in one place and "18 april van 2024" in another. The release is inconsistent.
+- OECCBB (SECONDARY) reads the RSVZ withholding as applying to payments made from 30 October 2026, including for invoices dated earlier. If confirmed, Flie's date check would have to use the payment date, not the invoice date.
+- OECCBB says art. 15/1's entry into force was to be set by royal decree, citing an RSVZ annual report. This was not checked against the archived Programme Act of 22 December 2023, and it may belong to a P1-021..025 proposition.
