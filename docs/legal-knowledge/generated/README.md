@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 563. Passage ranges: 79769.
+Sources: 566. Passage ranges: 79818.
 
 ## Extraction status
 
-- EXTRACTED: 550
+- EXTRACTED: 553
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -70,6 +70,7 @@ Sources: 563. Passage ranges: 79769.
 | [PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)](sources/pc124-cao-2001-07-05-fbz-contribution.md) | VERIFIED | MANUAL_REVIEW | 0 |
 | [PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124)](sources/pc124-cao-2005-12-22-working-time.md) | VERIFIED | EXTRACTED | 158 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 not in the copy](sources/pc124-cao-2009-10-08-working-time-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
 | [PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps](sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md) | VERIFIED | EXTRACTED | 48 |
 | [PC 124 collective agreement of 12 June 2014 on the contribution to travel costs (123377/CO/124), replaced from 1 December 2019 by the agreement of 30 September 2019 (history only)](sources/pc124-cao-2014-06-12-travel-costs.md) | SUPERSEDED | EXTRACTED | 36 |
@@ -84,10 +85,12 @@ Sources: 563. Passage ranges: 79769.
 | [PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories](sources/pc124-cao-2019-09-30-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
 | [PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)](sources/pc124-cao-2022-05-12-basic-safety.md) | VERIFIED | EXTRACTED | 24 |
+| [PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 not in the copy](sources/pc124-cao-2023-06-26-risk-groups.md) | VERIFIED | EXTRACTED | 40 |
 | [PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), first 2023 to 2024, extended to 31 December 2026 by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy](sources/pc124-cao-2023-06-26-training-employment.md) | VERIFIED | EXTRACTED | 142 |
 | [PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)](sources/pc124-cao-2023-06-26-travel.md) | VERIFIED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 26 June 2023 amending agreements on working-time organisation](sources/pc124-cao-2023-06-26-working-time-organisation.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 CAO of 14 September 2023 amending the CAO of 12 May 2022 on basic safety training (deposit 183496)](sources/pc124-cao-2023-09-14-basic-safety.md) | VERIFIED | EXTRACTED | 7 |
+| [PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 not in the copy](sources/pc124-cao-2025-09-25-risk-groups-extension.md) | VERIFIED | EXTRACTED | 3 |
 | [PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)](sources/pc124-cao-2025-10-28-rest-days-2026.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv](sources/pc124-cao-2026-02-05-special-frost-allowance.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance](sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md) | VERIFIED | EXTRACTED | 34 |

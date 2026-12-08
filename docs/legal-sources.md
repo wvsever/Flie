@@ -689,6 +689,16 @@ Texts from docs/texts-to-download.md.
 | `rsz-checkinatwork-citizen-page` | [RSZ](https://www.socialsecurity.be/citizen/nl/static/applics/checkinatwork/index.htm), Checkinatwork citizen page: from 1 April 2027 Check in and out at work replaces Checkinatwork for works in immovable property (except cleaning) and ready-mixed concrete on sites of 500,000 euro or more excluding VAT; not law | fetch | INSTRUCTION | VERIFIED | 23,997 | `ad6ecd6a7709d10bc65aeb402872ea712db2b615e0f9119a27d2b96ee28db5bd` |
 | `workinginbelgium-check-in-and-out-at-work` | [Working in Belgium](https://workinginbelgium.fgov.be/nl/checkinandoutatwork.html), federal portal page repeating the RSZ notice: IN and OUT registration for works in immovable property from 1 April 2027; not law | fetch | INSTRUCTION | VERIFIED | 25,008 | `192fb56922692b91ef4190d163872a14297db72bb99ab8b1041a7c1035cc51db` |
 
+## Copies taken on 8 December 2026
+
+Texts the second-opinion review of P1-036 to P1-040 found missing; located with the FOD WASO CAO search by registration number.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `pc124-cao-2009-10-08-working-time-amendment` | [werk.belgie.be](https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2009-009271.pdf), FOD WASO CAO search, PDF; registration 96322/CO/124; replaces art. 54 of the agreement of 22 December 2005, in force 1 October 2009 with the same duration as that agreement; binding royal decree of 13 June 2010 (Gazette 20 August 2010) not in the copy | fetch | CAO | VERIFIED | 10,813 | `fae5d16ea280e625335bc91667ace22e5282d45619f972bf8ce03272893e54b4` |
+| `pc124-cao-2023-06-26-risk-groups` | [werk.belgie.be](https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011894.pdf), FOD WASO CAO search, PDF; registration 181718/CO/124; in force 1 January 2023, art. 34 replaced by the agreements of 3 July 2025 (194542/CO/124) and 25 September 2025 (195667/CO/124), now expiring 31 December 2026; binding royal decree of 25 January 2024 (Gazette 13 February 2024) not in the copy | fetch | CAO | VERIFIED | 880,700 | `a17b77a91c0bd31612cf8640d2690d9be109302687258b24b5419bb79c4e1913` |
+| `pc124-cao-2025-09-25-risk-groups-extension` | [werk.belgie.be](https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2025-012933.pdf), FOD WASO CAO search, PDF; registration 195667/CO/124; extends 181718/CO/124 to 31 December 2026, in force 1 January 2026 to 31 December 2026; binding royal decree of 23 January 2026 not in the copy | fetch | CAO | VERIFIED | 114,391 | `a55ad9b4e3df8a12b76efac377fcb75f6023618fb2d715092dc08f418092f2e8` |
+
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.
