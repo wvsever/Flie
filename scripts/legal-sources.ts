@@ -133,7 +133,8 @@ interface LegalSource {
    * The copy is a page excerpt of a larger official file that is not archived, because the
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
-   * made with `scripts/legal-pdf-excerpt.py`.
+   * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
+   * plain-text OCR transcription of those pages saved as `.txt`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -2094,6 +2095,107 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'fod-waso-codex-well-being-page',
+    title:
+      'FOD WASO page on the Codex on well-being at work, with links to the ministry consolidated books and titles (guidance, not law)',
+    url: 'https://werk.belgie.be/nl/themas/welzijn-op-het-werk/algemene-beginselen/codex-over-het-welzijn-op-het-werk',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c5ab1cf09d6e77b391e50ec40840a879ec106dcce2dfd03e32b915e403e61c2f',
+  },
+  {
+    id: 'fod-waso-codex-book-x-title-3-young-workers',
+    title:
+      'Codex on well-being at work, book X title 3 on young workers, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Codex%20boek%20X%20titel%203%20Jongeren%20op%20het%20werk.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '4ced82c4ce93d85eec9598bb58fe19aae55d8490bb101848e1257dfeb95670af',
+  },
+  {
+    id: 'fod-waso-codex-book-x-title-5-maternity-protection',
+    title:
+      'Codex on well-being at work, book X title 5 on maternity protection, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Regelgeving/Codex%20boek%20X%20titel%205%20Moederschapsbescherming.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9151594d7dc25a89ef497c16d609401b2595771d119584635c00c83a60c48b5a',
+  },
+  {
+    id: 'nar-cao-46-night-work-coordinated',
+    title:
+      'National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coordinated version with Nos. 46 sexies and 46 septies (NAR)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/Cao%20nr.%2046%20%28Geco%C3%B6rdineerde%20versie%29.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6c7144020dca25a3f7c22e88e89a70154db801e08f147e360dfc92456b55ccae',
+  },
+  {
+    id: 'nar-cao-46-binding-gazette-1990-06-13',
+    title:
+      'Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1990/06/13_1.pdf#Page9',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: 'accec97b86626807bf31b47fa2297716aec81b86cd6ee6beb1e7676b242023c6',
+    excerptOf: {
+      originalSha256: '51064345612dd7badee65d6325b63d68f2ef78a860b7d636c3a1480c732a6dbe',
+      pages: '9-15',
+    },
+  },
+  {
+    id: 'nar-cao-table-2026-04',
+    title:
+      'NAR table of the national collective agreements with their registration and binding royal decrees, April 2026 (list, not law)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/Tabel%20cao%27s%20-%20april%202026.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f3131bbdf718f19d6974b7ca6871dd26682ae31fd259d288182ca4fa3fd7199b',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-training-premium',
+    title: 'PC 124 collective agreement of 26 June 2023 on the training premium (181720/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011892.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5f4581356d66cd7d8eaf9ed8efe953ac1eabfb2cb2dd4e5653a91c95651f8b39',
+  },
+  {
+    id: 'pc124-training-financing-cao-binding-2024-01-08',
+    title:
+      'Royal decree of 8 January 2024 (headed 8 January 2023 in the Gazette) making binding the PC 124 agreement of 26 June 2023 on financing the sector training schemes (181690/CO/124), with the agreement annexed; Gazette 26 January 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-26&numac=2023206417',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ba4f647f1d8ac2cc31f82c63fcd471fb259cf27c11d6d04cc447e9a80ee67911',
+  },
+  {
+    id: 'pc124-training-premium-cao-binding-2023-12-14',
+    title:
+      'Royal decree of 14 December 2023 making binding the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124), with the agreement annexed; Gazette 4 January 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-04&numac=2023206028',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7',
+  },
+  {
     id: 'flemish-foreign-workers-amendment-2025-11-28',
     title:
       'Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
@@ -3102,6 +3204,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a',
+  },
+  {
+    id: 'nar-cao-46-night-work',
+    title:
+      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-046.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '21a35e1dad7ff536468c15475f07d57a78e4b72e528c6a9126cea5526e15228a',
   },
   {
     id: 'chamber-doc-56-0743-009',
@@ -4571,6 +4684,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-application-procedures',
+    title:
+      'PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011890.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d',
   },
   {
     id: 'constructiv-bib-growth-jobs-page',

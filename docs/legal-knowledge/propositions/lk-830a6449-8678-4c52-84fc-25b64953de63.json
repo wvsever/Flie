@@ -45,6 +45,14 @@
       "passageId": "p-0ac04d47e12198612b14d4dc",
       "versionId": "",
       "quote": "de directeur erkent dat het blijvend onmogelijk is het te vervolledigen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "In afwijking van het tweede lid wordt het recht op uitkeringen toegekend vanaf de datum waarop het onvolledig dossier toegekomen is op het werkloosheidsbureau buiten de termijn bedoeld in artikel 92,"
     }
   ],
   "actor": {
@@ -57,7 +65,7 @@
   },
   "conditions": [
     {
-      "text": "Late filing combined with no recognition by the director of a temporary or permanent impossibility to complete the dossier.",
+      "text": "Benefits start only on the date the complete dossier arrives in the two cases the article lists: 1° the periods of article 92, § 2, or article 93 are not respected; 2° the director does not recognise a temporary or permanent impossibility to complete the dossier.",
       "evidenceIds": ["e3", "e4"]
     }
   ],
@@ -65,6 +73,10 @@
     {
       "text": "An incomplete dossier filed in time also gives rights from the application date if the director recognises a permanent impossibility to complete it.",
       "evidenceIds": ["e1", "e5"]
+    },
+    {
+      "text": "By derogation (third paragraph), where an incomplete dossier arrived outside the article 92, § 2 period, the right starts on the date that incomplete dossier arrived when the complete dossier arrives within the article 93 period or the director recognises a permanent impossibility to complete it.",
+      "evidenceIds": ["e6", "e5"]
     }
   ],
   "timing": [],
@@ -72,7 +84,8 @@
   "limitations": [
     "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
     "Shows why timely employer documents matter to workers, but the passage imposes no employer obligation; employer documentation duties sit in the royal decree and RVA/ONEM instructions, not verified here.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines.",
+    "Second-reader check 2026-12-08: the condition read the article's two listed cases (periods not respected; no recognition of impossibility) as cumulative ('combined with'); the text lists them as 1° and 2° without saying they must both be met, in the same form as the first paragraph's two alternative cases, so the condition now restates the list. Whether the two are alternative or cumulative is not said in the text and stays open. The third paragraph's derogation (incomplete dossier that arrived late) was missing and is added with evidence e6."
   ],
   "review": null
 }
