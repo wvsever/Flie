@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-4591d1c3-2e8f-4be5-a60a-a3570b76754e",
+  "kind": "definition",
+  "title": "Peppol BIS Billing 3.0 (technical specification, not law): version 3.0.22 is a Core Invoice Usage Specification of EN 16931, so a compliant instance is compliant with the European standard; it supports accounting, verification, VAT reporting, auditing and payment, and leaves inventory, delivery, customs, marketing and reporting out of scope",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-e9e02b63a97439e9f7197587",
+      "versionId": "",
+      "quote": "version 3.0.22"
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ac16900f6733dec5eb6b80a2",
+      "versionId": "",
+      "quote": "This specification, is a Core Invoice Usage Specification (CIUS) of EN 16931, following the guidance given in chapter 7 of the EN 16931. Any instance documents compliant to this specification will be compliant with the European Standard (EN 16931)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ac16900f6733dec5eb6b80a2",
+      "versionId": "",
+      "quote": "The restrictions on CEN/EN 16931:2017 implemented in this Peppol BIS appear from the conformance statement provided in appendix A."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ac16900f6733dec5eb6b80a2",
+      "versionId": "",
+      "quote": "This Peppol BIS document may not be modified, re-distribute, sold or repackaged in any other way without the prior consent of OpenPeppol AISBL."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cf8db190fb66d62b90f8eebb",
+      "versionId": "",
+      "quote": "This Peppol BIS shall support the following functions:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cf8db190fb66d62b90f8eebb",
+      "versionId": "",
+      "quote": "Explicit support for the following functions (but not limited to) is out of scope:\nInventory management\nDelivery processes\nCustoms clearance\nMarketing\nReporting"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ea1ae7e398264c4f136336eb",
+      "versionId": "",
+      "quote": "For that reason, an invoice shall provide for the information at document and line level that enables booking on both the debit and the credit side."
+    }
+  ],
+  "actor": {
+    "text": "OpenPeppol AISBL as author of the specification; senders and receivers of Peppol BIS Billing 3.0 invoices and credit notes.",
+    "evidenceIds": ["e2", "e4"]
+  },
+  "action": {
+    "text": "The specification restricts EN 16931 (conformance statement in appendix A) so that every conforming instance also conforms to EN 16931, and supports accounting, invoice verification, VAT reporting, auditing and payment; invoices carry document- and line-level information enabling booking on debit and credit sides.",
+    "evidenceIds": ["e2", "e3", "e5", "e7"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Inventory management, delivery processes, customs clearance, marketing and reporting are not explicitly supported.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The archived copy is version 3.0.22.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "The specification text may not be modified, redistributed or repackaged without OpenPeppol consent; propositions quote short passages only, and Flie must not ship a modified copy of the document.",
+    "EN 16931 itself is a CEN standard and is not archived.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7dad4b8b-9792-4f04-af3e-cdb848bbfda3",
+  "kind": "reference",
+  "title": "Peppol BIS Billing 3.0 (not law): documents are validated in stages (UBL 2.1 syntax, EN 16931 rules in a forked version, Peppol general rules, then country-qualified rules triggered by the seller's country code); national rules in appendix C affect only invoices from sellers in that country, and the archived version lists no Belgian national rules",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-78803b698a0dc20cd85d7a8d",
+      "versionId": "",
+      "quote": "Tag names and attributes shall be correctly written and follow the UBL 2.1 sequence\nAll UBL 2.1 mandatory elements shall be present."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-78803b698a0dc20cd85d7a8d",
+      "versionId": "",
+      "quote": "Logical correlations between information element, i.e. that start date is lower than or equal to end date, calculations give the correct result etc."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-78803b698a0dc20cd85d7a8d",
+      "versionId": "",
+      "quote": "General rule that applies to all invoices and are triggered by the existence of one or more specific business term(s)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-eaf2bbfbab237dc5d5f8de15",
+      "versionId": "",
+      "quote": "Applies only for invoices issued in a specific country. The rule is triggered by the given country code of the seller (BT-40)."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "quote": "This Peppol BIS uses a forked version of the validation rules from EN 16931."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1007a4bdbd255e59dfd61413",
+      "versionId": "",
+      "quote": "These rules are affected based on the country of the seller, and will not affect invoices issued in other countries. They apply in all profiles that use this transaction specification."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1007a4bdbd255e59dfd61413",
+      "versionId": "",
+      "quote": "National rules are provided by each country’s Peppol Authority"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-e93b00ee8a20f34911747a06",
+      "versionId": "",
+      "quote": "[NL-R-002]-For suppliers in the Netherlands the supplier’s address"
+    }
+  ],
+  "actor": {
+    "text": "Peppol validation of an invoice or credit note (access points and validators).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Validate documents in stages: UBL 2.1 syntax, EN 16931 code, cardinality and calculation rules (in a forked version), Peppol general rules, and country-qualified rules triggered by the seller's country code.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "National rules are set by each country's Peppol Authority, are triggered by the seller's country and do not affect invoices issued in other countries (for example the Dutch rules apply to suppliers in the Netherlands).",
+      "evidenceIds": ["e6", "e7", "e8"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-bf571df94abdbd878e0b12b2bebca4c3.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1, rq-24673657938076960505361bb4a1b08b and rq-7d7d3a7e382571d48135c1955b619735 are also cited.",
+    "Absence: a search of the archived text for 'BE-R' found no Belgian national rule set in appendix C (rules for Germany, Denmark, Greece, Iceland, Italy, the Netherlands, Norway and Sweden were read). An empty search does not prove that the Belgian Peppol Authority has no rules in another release.",
+    "For Flie: a Belgian seller's invoice is not subject to the other countries' national rules even when the buyer is foreign, except rules written for both parties in one country (for example the German rules require both supplier and customer in Germany).",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
