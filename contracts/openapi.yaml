@@ -1447,7 +1447,14 @@ paths:
               schema:
                 type: object
                 required:
-                  [qualifications, requirements, temporaryMobile, firstSiteDays, siteFirstDays, profiles]
+                  [
+                    qualifications,
+                    requirements,
+                    temporaryMobile,
+                    firstSiteDays,
+                    siteFirstDays,
+                    profiles,
+                  ]
                 properties:
                   profiles: { type: array, items: { $ref: '#/components/schemas/SafetyProfile' } }
                   qualifications:
@@ -4817,7 +4824,8 @@ paths:
                         type: array
                         items:
                           type: object
-                          required: [workerId, workerName, firstSiteDay, firstDayHere, qualifications]
+                          required:
+                            [workerId, workerName, firstSiteDay, firstDayHere, qualifications]
                           properties:
                             workerId: { type: string, format: uuid }
                             workerName: { type: string }

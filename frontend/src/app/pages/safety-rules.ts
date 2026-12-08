@@ -206,8 +206,7 @@ export function lacking(
       // named for each new site (owner decision of 8 December 2026).
       if (firstDay !== null && firstDayHere !== undefined && newSite)
         lacks.push({ kind, why: 'info', on: here ?? null });
-    }
-    else if (later.length > 0) lacks.push({ kind, why: 'future', on: later[0] ?? null });
+    } else if (later.length > 0) lacks.push({ kind, why: 'future', on: later[0] ?? null });
     else lacks.push({ kind, why: 'none', on: null });
   }
   return lacks;
