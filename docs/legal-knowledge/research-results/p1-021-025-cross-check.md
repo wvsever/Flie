@@ -339,3 +339,122 @@ Not changed (no cross-reference to settle): [Recovery code article 55, § 4: cor
   - Some propositions also received specific updates: the 22.8% and 25% rates are still cited in December 2024, the cumulation bar in § 1/1, the VAT RD 1 art. 20 cross-check, the KB/WIB 92 codes and formalities (code 57 not touched), and the search results for the indexed amount.
 - [Correction factor](../propositions/lk-711fc805-b672-4921-a249-07837543b912.json), [shift/night premium](../propositions/lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af.json), [index moderation](../propositions/lk-9c245777-4bd8-40a0-b16b-6098eb3df50e.json), [special contribution](../propositions/lk-d56c9991-e973-482e-a213-5946826ecaba.json), [first-hire](../propositions/lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab.json), [working-time reduction repeal](../propositions/lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959.json), [monthly transmission](../propositions/lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f.json) — the erratum is marked as referenced but not archived, with cross-checks to Labour Act art. 35, the RSZ instructions, the social security act arts. 21/2 and 29, and pc124-minimum-wages-2026, plus accurate "not archived" search statements.
 
+
+## Update with the new downloads (merged from main)
+
+After main added nine sources, two further checks applied them to the same propositions, again changing only `limitations`.
+
+## Programme Act 2026 erratum
+
+
+### What the erratum corrects
+- Source `programme-act-2026-erratum-gazette-2026-06-19`, passage `p-cce9df174e61e67defb2fe54` (PDF page 105, Gazette p. 32763, reference [2026/201633]). Passages around it belong to other acts in the same Gazette issue.
+- NL: "30 MEI 2026. — Programmawet. — Rechtzetting. In het Belgisch Staatsblad nr. 119 van 1 juni 2026, bladzijde 29.761, moet de volgende verbetering worden aangebracht: In de Franse tekst van Bijlage 1, Hoofdstuk 3, Afdeling 35, dient te worden gelezen ″VII.3.1.3. Demande d'autorisation de fermeture temporaire d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″″ in plaats van ″VII.3.1.3.Demande d'autorisation de fermeture temporaire ou définitive d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″″."
+- FR: "30 MAI 2026. — Loi-programme. — Avis rectificatif. Au Moniteur belge no 119 du 1er juin 2026, page 29.761, il y a lieu d'apporter la correction suivante : A l'Annexe 1ère, Chapitre 3, Section 35, dans le texte français, il faut lire « VII.3.1.3. Demande d'autorisation de fermeture temporaire d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″ » au lieu de « … fermeture temporaire ou définitive … »."
+- So the erratum corrects only one item in the French text of Annex 1 (a pharmacy closure authorisation: "ou définitive" is dropped). It corrects no numbered article and no Dutch wording, so none of the construction-site registration articles (124 to 131) and none of the payroll, tax or social security articles cited here are affected.
+- TEAM sources: `circular-2021-c-99-one-third-norm` (16 November 2021), `fisconet-faq-shift-night-work-one-third-norm` (updated to 31 August 2015) and `fisconet-commentary-art-275-5-cit92` (list of circulars and case law) all predate the Programme Act. None of them mentions the correction factor. Circular 2021/C/99 requires a shift premium for art. 275/5 §§ 1 and 2 but sets no minimum percentage, defines night work as 20:00 to 06:00 with exclusions, and for § 5 counts a minimum gross hourly wage as the premium (`p-b0105ce63820c57a12bf92dc`, `p-089f2921d45be64da64d31bd`).
+
+### Propositions changed
+- [Act of 8 December 2013 redefines 'works' in art. 30bis § 1, 1° (VAT royal decree no. 1 art. 20 § 2 works, plus works needing a prior notice for §§ 7 to 9) and contractors assimilated for § 7](../propositions/lk-f63431b6-3151-4d97-b396-72b7e7b1a205.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Act of 8 December 2013 empowers the King to limit art. 30bis §§ 7 and 8 (declaration of works) to works above an amount without subcontractor or with one subcontractor, except prior-notice works](../propositions/lk-b1355821-143f-4629-9d53-10aeaf1b8eb7.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Act of 8 December 2013: presence registration applies to temporary or mobile construction sites with works of at least €800,000 excluding VAT, and to the listed persons](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Act of 8 December 2013: presence of every person on a covered site is registered by the electronic registration system or an equivalent automatic method, with listed data and integrity guarantees](../propositions/lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Act of 8 December 2013: execution directorate, contractors and subcontractors must make the registration system available down the chain or apply an equivalent method, and ensure registration before entering the site](../propositions/lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Act of 8 December 2013: each person must register presence on site immediately and daily; employer supplies compatible registration means; off-site registration exception](../propositions/lk-6c92090c-6c28-48df-b379-c858c73b7630.json): added a line saying the erratum corrects no article of the Programme Act of 30 May 2026
+- [Registration on construction sites at each arrival and departure, with own means when the social security online application is used (Programme Act 2026, art. 127)](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles
+- [Registered data on construction sites: time of each arrival and departure, enterprise number of self-employed and helpers, declaration-of-works number (Programme Act 2026, art. 124)](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles
+- [Contractors and subcontractors must enable registration before entering or leaving the site; data transmitted immediately (Programme Act 2026, art. 126)](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles
+- [Responsibility for delivery, placement and proper functioning of the registration device on the site (Programme Act 2026, art. 125)](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles
+- [Social Penal Code art. 132/1 aligned with registration at each arrival and departure (Programme Act 2026, arts. 130 and 131)](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles
+- [Correction factor reducing exempted payroll withholding tax not paid over to the Treasury (Programme Act 2026, arts. 19 to 33)](../propositions/lk-711fc805-b672-4921-a249-07837543b912.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: none of the three new sources mentions the correction factor, and circular 2021/C/99 describes art. 275/5 § 5
+- [Shift premium and night premium definitions for the withholding tax exemption for shift and night work (Programme Act 2026, arts. 34 and 35)](../propositions/lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: circular 2021/C/99 premium and night-work points (no minimum percentage, so it does not contradict 2%/12%), FAQ and commentary scope
+- [Wage index moderation: indexation of base wages above EUR 4,000 has effect only on 2% of a reference wage capped at EUR 4,000 (Programme Act 2026, arts. 56 to 63)](../propositions/lk-9c245777-4bd8-40a0-b16b-6098eb3df50e.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: the three new sources do not address this measure
+- [Special wage moderation contribution owed to RSZ on moderated wages during the moderation periods (Programme Act 2026, arts. 64 to 72)](../propositions/lk-d56c9991-e973-482e-a213-5946826ecaba.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: the three new sources do not address this measure
+- [First-hire target group reductions amended: G21 set at EUR 2,000, 'three' replaced by 'five' in art. 342, in force 1 July 2026 (Programme Act 2026, arts. 103 to 108)](../propositions/lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: the three new sources do not address this measure
+- [Collective working-time reduction and four-day week target reduction repealed from 1 July 2026, kept for schemes introduced before that date (Programme Act 2026, arts. 111 to 114)](../propositions/lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: the three new sources do not address this measure
+- [Monthly transmission of wage and performance data to RSZ by the fourteenth calendar day: optional from 1 January 2027, mandatory from 1 January 2028 (Programme Act 2026, arts. 115 and 119)](../propositions/lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f.json): removed the 'erratum not read / not archived' wording; added a line saying the erratum does not correct the cited articles; TEAM: the three new sources do not address this measure
+
+### Contradictions
+- None. The erratum touches only Annex 1 (French text, pharmacy item VII.3.1.3). The 2021 circular predates the Programme Act's 2% and 12% premium minimums and the correction factor, and does not conflict with them.
+
+## One-third norm, team-work exemption and flexi-jobs
+
+
+38 propositions checked; 22 changed. 16 were left unchanged because the new sources do not touch them: the recovery-code joint-liability ones, the VAT ones, the circular 2024/C/88 ones and the activation-contribution bill.
+
+### What the new sources settle
+
+Guidance (the circulars, the FAQ and the FisconetPlus commentary) is not law. The 2015 Act and both royal decrees are legislation; nothing in them certifies current force.
+
+- **Calculating the one-third norm for construction team work.** Source: `circular-2021-c-99-one-third-norm` (FOD Financiën, 16.11.2021).
+  - Formula: hours of team work in immovable property on location in the month, divided by total working time in the month (FAQ 2.2, `p-d467fd094afbdf5198940611`).
+  - Hours are the basis for construction team work (FAQ 3.3, `p-1bee12caf95d5b39d5d343ea`). The worked example gives 67/160 = 0.42 (`p-33a65e545b9ba206c07d9611`).
+  - Hours are the rule from 1.1.2022. Returns filed before then could use days or hours, if applied consistently (`p-44389d98086169c76c7e194c`).
+  - Suspensions (FAQ 9.2, `p-38d72679daca25c9a48854c3`): paid suspension hours count in the numerator only if team work on location would really have taken place. Unpaid suspension is left out of the denominator.
+  - Overtime counts in the numerator and denominator in the month it is worked, not in the month it is recovered (FAQ 11, `p-548280a635897a84a24fb20c`).
+  - ADV days count in neither the numerator nor the denominator (FAQ 12, `p-f39ab1a8fe0dd75a6acaf246`).
+  - Agency workers: the norm is computed separately for each user undertaking (FAQ 10, `p-160812207d8973a7ffd2f535`).
+  - No cumulation with the classic shift and night work exemption (FAQ 2.3, `p-6bcdb81af586420f405bab9c`).
+  - The 18 % rate is still used in the 2021 example (`p-bf0a7feac4ffa512e4187ea1`).
+- **The older FAQ.** `fisconet-faq-shift-night-work-one-third-norm` is from 2015 (updated to 31.08.2015). It covers only classic shift and night work and allows a free but consistent choice of days or hours. It predates the construction measure; 2021/C/99 is its update.
+- **Whether 2018/C/73 and 2020/C/38 were replaced.** They were not. `fisconet-commentary-art-275-5-cit92` (`p-0fb6adec8637d1c795c7c100`, `p-4ca54800b49053052e431154`) still lists both side by side, as "Eerste commentaar" and "Commentaar", with no replacement note. The only later circular on this exemption is 2021/C/99, and it supplements 2020/C/38, citing it throughout (`p-089f2921d45be64da64d31bd`). No archived source gives a later hourly-wage amount than EUR 14.19 (2020) or a later percentage than 18 %.
+- **Flexi-job conditions T-3/T-4.** Source: `flexi-job-act-2015-11-16` art. 4 (`p-d088062295acde267cf1a236`; Justel text updated to 2 July 2026).
+  - T, T-3, T-4 and T+1 are quarters (the text says "referentiekwartaal T-3" and "kwartaal T").
+  - Base condition: at least 4/5 of a full-time reference person of the sector with other employers in T-3.
+  - Exclusions in quarter T: a prior or additional contract with the same employer, a termination indemnity paid by that employer, a notice period, a contract with the agency's user, an affiliated company, and the T-3/T-4 history rule.
+  - § 2 sets what counts toward the 4/5. § 3 lifts the 4/5 condition for pensioners in quarter T.
+- **PC 124 scope.**
+  - Art. 2 of the Act, as replaced by the Act of 28 June 2026 (in force 1.7.2026; `p-c1e140d997c865da3fc9c4f9`), turns the scope into an opt-out: the chapter applies to all employers and workers under the Act of 27 June 1969 unless excluded by royal decree.
+  - The royal decree of 30.08.2026 (in force 1.7.2026; `p-00a79072881f01be5483358c`) excludes PC 323 domestic workers, PC 320 (in part), PC 144, PC 145 (in part) and PC 143 (in part).
+  - The royal decree of 29.11.2026 adds PC 121, except pensioners, from 1.1.2027 (`p-1bd715d5b2304011c02794fe`, `p-392a583df0eace765e5fdd96`).
+  - PC 124 is not excluded, so on the archived texts construction is within scope from 1 July 2026.
+  - Supporting sign: PC 124 meal-voucher agreements of 19.03.2026 and 02.07.2026 already exclude flexi-job workers (`cao-deposit-notice-2026-04-23` `p-c4ed2da57cb0153f1f146da6`; `cao-deposit-notice-2026-08-17` `p-d7775e56fefc91e4569c3343`).
+- **Time registration.** Art. 24 of the Act (`p-9b96ff2f69c83fbd92f7cd9d`) requires a system, electronic from 1.7.2026, that records each flexi-job worker's exact start and end times. Art. 25 presumes full-time work for the quarter if a worker is found without such a registration.
+
+### Propositions changed
+
+All 17 team-work propositions had the shared line "no circular or FAQ later than 2020/C/38 is archived". It is now corrected to point to 2021/C/99 and to the FisconetPlus commentary's list of circulars. Extra changes per proposition:
+
+- [Construction team-work exemption: legal basis](../propositions/lk-1201a773-339e-4076-a8e2-0f70cb3f609b.json): "whether 2020/C/38 was superseded is unverified" is replaced by the commentary list (not replaced). Adds a case-law note.
+- [Definition of a team-work undertaking](../propositions/lk-7914444d-08c2-42bc-9745-c5131d69cde4.json): 2021/C/99 para. 13 restates the five conditions. Adds a case-law note.
+- [Hourly wage EUR 13.75 (indexed)](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): confirms no amount after EUR 14.19 exists in the archive.
+- [Hourly-wage threshold per team member](../propositions/lk-947a7889-0c75-4b3d-8346-cc35af856a2b.json): shared line only.
+- [Employer conditions](../propositions/lk-e43c62b9-0e40-4c9a-86ab-810506fca10b.json): 2021/C/99 para. 12 restates them, with no wage amount.
+- [Exemption percentage 3/6/18 %](../propositions/lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json): the 2021 FAQ 10 example still uses 18 %.
+- [Calculation base](../propositions/lk-af28442c-efe7-45ce-b7b3-15ea6f595905.json): shared line only.
+- [Works in immovable property](../propositions/lk-4d60d02c-ea56-4d10-9be1-272747582804.json): shared line, plus a note on the unarchived Antwerp judgments of 06.05.2025 and Constitutional Court judgment 74/2026.
+- ['On location'](../propositions/lk-02af8195-9926-48d0-acc2-2a3368cb80ba.json): shared line only.
+- [One-third norm](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): "separate FAQ not archived" now points to both archived FAQ versions. Adds a full calculation cross-check (hours basis, suspensions, overtime, ADV days, agency workers).
+- [No cumulation](../propositions/lk-703937d2-a775-46f2-aa61-334dafdd7dab.json): 2021/C/99 FAQ 2.3 confirms.
+- [Burden of proof](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json), [Withholding-tax return processing](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json), [Covered employees](../propositions/lk-f8e1751c-6f67-4cce-9523-082ce148c825.json): shared line only.
+- [Team with a manager or self-employed person](../propositions/lk-395ebcfb-170c-4284-b31e-ea557031a86b.json): 2021/C/99 repeats the two-person rule but does not address company managers or self-employed members.
+- [Students and alternating-training learners](../propositions/lk-348de22f-1c68-4f54-96cc-fb21a2683481.json): 2021/C/99 para. 13 confirms they are not counted.
+- [Temporary work agencies](../propositions/lk-1559ffd5-a45e-4195-b03e-a346a35ea557.json): 2021/C/99 FAQ 10 requires a per-user calculation.
+- [Flexi-job tax cap EUR 12,000](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): "2015 Act not archived" is replaced by the PC 124 scope cross-check. Adds a contradiction line on the art. 2 cross-reference.
+- [Flexi-job authorisation/exclusion by social partners](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): replaced with the PC 124 scope cross-check. Adds a contradiction line on the switch to opt-out.
+- [Flexi-job exclusions: same employer, affiliated company, T-3/T-4](../propositions/lk-7db51bae-ff03-4731-b900-6f2ce2975612.json): art. 4 cross-check (T is a quarter, the other conditions). Adds a contradiction line on the 2026 exceptions.
+- [Flexi-wage floor and 150 % ceiling](../propositions/lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9.json): the scope sentence is corrected. Adds a contradiction line on the current art. 5.
+- [Flexi-job declaration to RSZ](../propositions/lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json): adds the art. 24 electronic start/end time registration and the PC 124 scope.
+
+### Contradictions
+
+- [lk-da1ed738](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): the bill's model (listed sectors 1° to 14°, other committees opt in) no longer matches the 2015 Act art. 2 as replaced from 1.7.2026, which is all sectors unless excluded or readmitted. The procedure itself is the same: unanimous request, CAO, filing with RSZ by 30 September, start on 1 January. Also, the royal decree of 30.08.2026 took effect on 1.7.2026, although it was published on 9.9.2026.
+- [lk-f492871d](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): the condition refers to "art. 2, § 1, paragraphs 1 to 5" of the 2015 Act. The new art. 2 has no such numbered paragraphs. Whether CIT art. 38 was adapted to match is not established.
+- [lk-7db51bae](../propositions/lk-7db51bae-ff03-4731-b900-6f2ce2975612.json): the Act of 28 June 2026 added two exceptions that the bill lacks:
+  - the same-employer exclusion does not apply to agency workers who are not placed with the same user in both capacities;
+  - the affiliated-company exclusion does not apply when the worker already has a regular full-time job.
+- [lk-3d38dfbf](../propositions/lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9.json): current art. 5 differs from the bill in three ways:
+  - the 150 % ceiling is now measured excluding allowances granted by law, regulation or CAO, and the "other ceiling set by a binding CAO" option is gone;
+  - PC 302 now has its own ceiling of EUR 21 per hour;
+  - the PC 302 floor is EUR 11.19 (Act of 21.3.2024), not EUR 10.97.
+
+### Still open
+
+- No consolidated art. 275/5 WIB 92 is archived. The indexed construction hourly-wage amount after 2020 and the unarchived Act of 21.12.2022 are still unknown.
+- These are listed in the commentary but not archived:
+  - Constitutional Court judgment 74/2026 (18.06.2026) on the shift-work definition;
+  - Antwerp Court of Appeal judgments of 06.05.2025 on works in immovable property;
+  - the text of the commentary itself (only the headings are archived).
+- The Act of 28 June 2026 on flexi-jobs is not archived. Its transitional rules (arts. 14 and 15) are known only from the preamble and from the Council of State opinion.
+- Flexi-job income-tax provisions in their current form (CIT art. 38, § 1, 29°) were not checked, beyond the EUR 8,955 change already recorded.
+- Current force is not certified anywhere. A later royal decree could exclude PC 124 (normally from 1 January of a following year).
