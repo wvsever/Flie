@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-6bdb671c-69a3-4af9-8d84-ae25cf578563",
+  "kind": "deadline",
+  "title": "RSVZ guidance: validity of Check Inhoudingsplicht status decisions",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "is enkel geldig op het moment van de consultatie"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "vermeldt altijd een geldigheidsdatum die verstrijkt bij de eerstvolgende maandelijkse bijwerking (elke vrijdag na de laatste donderdag van de maand)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Als de inhoudingsplicht in de loop van de maand vervalt, dan wordt de beslissing onmiddellijk aangepast"
+    }
+  ],
+  "actor": {
+    "text": "A client relying on a Check Inhoudingsplicht decision.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Can rely on a red-status decision only at the moment of consultation, and on a green or grey decision until its stated validity date.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "If the withholding obligation lapses during the month, the decision is adjusted immediately.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Red status (withholding required): valid only at the moment of consultation and updated at each consultation.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Green status (no withholding) or grey status (out of scope): valid until the next monthly update, every Friday after the last Thursday of the month.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
+    "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
+    "Design implication for Flie, not a legal conclusion: a cached red status must not be reused for a later payment, and any cached green or grey status must carry its validity date."
+  ],
+  "review": null
+}

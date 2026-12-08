@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+  "kind": "exception",
+  "title": "Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ withholding",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "voor zover de som van deze bedragen niet meer bedraagt dan 558,55\neuro."
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "voor zover de betalingstermijn ervan nog niet vervallen is op het"
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "voor zover zij het voorwerp uitmaken van een correct nageleefd\nafbetalingsplan bij het sociaal verzekeringsfonds of bij de gerechtsdeurwaarder;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "voor zover er in hoofde van de schuldenaar reeds een schuld bestaat\nzoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969"
+    }
+  ],
+  "actor": {
+    "text": "A contractor or subcontractor with outstanding amounts under the self-employed social status.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Those amounts are not treated as social debts for the art. 15/1 withholding in the listed cases.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Total of the amounts does not exceed the indexed threshold.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Payment term has not yet expired when the RSVZ checks for social debts.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Amounts are covered by a correctly respected instalment plan with the social insurance fund or the bailiff.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The debtor already has a debt within the meaning of arts. 30bis or 30ter of the Law of 27 June 1969 and art. 55 of the Code on amicable and forced recovery of tax and non-tax claims.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Threshold of 558.55 euro (sum of amounts), indexed; see separate threshold proposition.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Justel consolidated Dutch text (amendments published up to 1 June 2026) only; verify the authentic Belgisch Staatsblad publication, the current consolidated version, the effective date of each amendment and any later amendments or implementing royal decrees before relying on it.",
+    "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
+    "The list of what counts as social debts (art. 15/1 § 1, 5°) is in a passage outside this package. The fourth exclusion uses 'en' between the RSZ (30bis/30ter) and tax (art. 55) debts; RSVZ guidance words it as 'en/of' for RSZ; the exact cumulative condition needs checking in the original."
+  ],
+  "review": null
+}

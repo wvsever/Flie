@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-03e6cd1a-6b13-4fa9-a431-a41bf8714f4d",
+  "kind": "obligation",
+  "title": "RSVZ guidance: check Check Inhoudingsplicht before paying an invoice for covered works",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Voordat je een factuur betaalt voor werkzaamheden in de bedoelde sectoren, moet je nagaan of er een inhouding op de factuur moet worden uitgevoerd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Je hoeft enkel het ondernemingsnummer van de aannemer (KBO-nummer) of de identificatiegegevens van het buitenlandse bedrijf in te voeren en je krijgt onmiddellijk het antwoord."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Dan wordt de onderneming aangeduid met een rode status onder het luik"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "en moet je mogelijk 15% inhouden van het bedrag dat je hem verschuldigd bent en dit storten aan het Rijksinstituut voor de Sociale Verzekeringen der Zelfstandigen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Er werd geen aparte status voorzien voor de inhoudingsplicht in het sociaal statuut van de zelfstandigen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-ce1e3209ab973ec87bfae7b9",
+      "versionId": "",
+      "quote": "Je ontvangt dan ook de gestructureerde mededeling die bij deze betaling moet worden vermeld."
+    }
+  ],
+  "actor": {
+    "text": "A client (opdrachtgever) about to pay an invoice for works in the covered sectors.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must check before payment whether a withholding applies, using the online service www.checkinhoudingsplicht.be with the contractor's enterprise (KBO) number or a foreign company's identification data.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "A contractor with self-employed social debts is shown with a red status under 'Social Security'; there is no separate status for the self-employed withholding, and the service indicates the percentage to withhold.",
+      "evidenceIds": ["e3", "e5"]
+    },
+    {
+      "text": "If a withholding applies, the client may have to withhold 15% and pay it to the RSVZ; the service prepares the payment and gives the structured communication to state with it.",
+      "evidenceIds": ["e4", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Before paying the invoice.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "15% when only the self-employed withholding applies.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
+    "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
+    "Flie must not call the government service, show a status as authoritative or perform payments without an approved adapter, contract and explicit authorisation; at most it can remind an office user to check."
+  ],
+  "review": null
+}
