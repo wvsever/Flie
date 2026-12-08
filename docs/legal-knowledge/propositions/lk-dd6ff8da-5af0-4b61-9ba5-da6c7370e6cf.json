@@ -69,6 +69,30 @@
       "passageId": "p-630609f8f0500581af69a94f",
       "versionId": "",
       "quote": "De in het buitenland verrichte arbeid komt slechts in aanmerking binnen de grenzen van bilaterale en internationale verdragen"
+    },
+    {
+      "id": "e9",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-145af015f50c2b846f46d071",
+      "versionId": "",
+      "quote": "(7)<W 2025-07-18/06, art. 108, 329; Inwerkingtreding : 01-03-2026>"
+    },
+    {
+      "id": "e10",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-4b3fd2bdf70af1226cbb3f35",
+      "versionId": "",
+      "quote": "De vrijwillig deeltijdse werknemer kan in geval van tijdelijke werkloosheid halve uitkeringen genieten voor de uren van tijdelijke werkloosheid."
+    },
+    {
+      "id": "e11",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-630609f8f0500581af69a94f",
+      "versionId": "",
+      "quote": "wordt de vergoeding ontvangen door de leerling in het kader van een leerovereenkomst niet beschouwd als een loon dat voldoet aan"
     }
   ],
   "actor": {
@@ -76,23 +100,27 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Normal actual work and overtime without compensatory rest count as work performances if paid at least the minimum wage binding the undertaking and subject to social security deductions including the unemployment sector.",
+    "text": "Normal actual work and overtime without compensatory rest count as work performances if paid at least the minimum wage binding the undertaking (set by law, regulation or collective agreement or, failing that, by custom) and subject to social security deductions including the unemployment sector.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
     {
       "text": "Assimilated days include compensatory rest days and days for which a temporary unemployment benefit under art. 27, 2°, a) was granted (art. 38, from 1 March 2026).",
-      "evidenceIds": ["e4", "e5"]
+      "evidenceIds": ["e4", "e5", "e9"]
     },
     {
       "text": "Work abroad counts only within treaties and after at least three months of Belgian salaried work.",
       "evidenceIds": ["e8"]
+    },
+    {
+      "text": "The allowance an apprentice receives under an apprenticeship contract is not a wage that meets the minimum-wage condition (art. 37 § 3).",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
     {
       "text": "Days for which a benefit was granted under art. 108 (voluntary part-time worker's half benefits for temporary unemployment) do not count for admission as a full-time worker under art. 30.",
-      "evidenceIds": ["e6"]
+      "evidenceIds": ["e6", "e10"]
     }
   ],
   "timing": [
@@ -103,7 +131,7 @@
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-02c424b01aca8784044125388dc7007f (p-630609f8f0500581af69a94f, p-a48d7b463b579f023ff88acf). Context passage: p-91ca336f898d1309dc37b3c6 (art. 38, outside the package).",
+    "Research package rq-02c424b01aca8784044125388dc7007f (p-630609f8f0500581af69a94f, p-a48d7b463b579f023ff88acf). Context passages outside the package: p-91ca336f898d1309dc37b3c6 and p-145af015f50c2b846f46d071 (art. 38 and its amendment footnotes), p-4b3fd2bdf70af1226cbb3f35 (art. 108).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
     "Conversion of work performances into working days is left to the Minister and was not read. For Flie, accurate paid-hours exports support working-day counts kept by payroll, not by Flie.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
