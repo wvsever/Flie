@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 545. Passage ranges: 79248.
+Sources: 555. Passage ranges: 79456.
 
 ## Extraction status
 
-- EXTRACTED: 532
+- EXTRACTED: 542
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -156,6 +156,7 @@ Sources: 545. Passage ranges: 79248.
 | [Fedris, fields and codes of the accident declaration form (not law)](sources/fedris-accident-declaration-fields-and-codes.md) | VERIFIED | EXTRACTED | 7 |
 | [Fedris, declaring an accident at work in the private sector, procedure for employers (not law)](sources/fedris-accident-declaration-procedure-private-sector.md) | VERIFIED | EXTRACTED | 27 |
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
+| [FOD Financien, overtime for works in immovable property, withholding tax exemption page (not law)](sources/fin-overtime-immovable-works-page.md) | VERIFIED | EXTRACTED | 18 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
 | [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
 | [Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)](sources/flemish-chain-liability-page.md) | VERIFIED | EXTRACTED | 26 |
@@ -165,7 +166,10 @@ Sources: 545. Passage ranges: 79248.
 | [Vlaanderen, Flemish rainwater regulation guidance (text-only snapshot, not law)](sources/flemish-rainwater-guidance.md) | VERIFIED | EXTRACTED | 2 |
 | [Vlaanderen, residential renovation obligations (text-only snapshot, not law)](sources/flemish-residential-renovation-obligation.md) | VERIFIED | EXTRACTED | 9 |
 | [FOD WASO, the flexi-job employment contract (not law)](sources/fod-waso-flexi-job-contract.md) | VERIFIED | EXTRACTED | 24 |
+| [FOD WASO, part-time work, additional hours and overtime premium (not law)](sources/fod-waso-part-time-extra-hours-premium.md) | VERIFIED | EXTRACTED | 31 |
+| [FOD WASO, part-time work with fixed schedules (not law)](sources/fod-waso-part-time-fixed-schedules.md) | VERIFIED | EXTRACTED | 20 |
 | [FOD WASO, monitoring the hours of part-time workers (not law)](sources/fod-waso-part-time-monitoring.md) | VERIFIED | EXTRACTED | 21 |
+| [FOD WASO, part-time work with variable schedules (not law)](sources/fod-waso-part-time-variable-schedules.md) | VERIFIED | EXTRACTED | 20 |
 | [FOD Financiën: tax withholding in the construction sector (guidance, not law)](sources/fod-withholding-construction.md) | VERIFIED | EXTRACTED | 23 |
 | [FOD Financiën: summary of the tax withholding (guidance, not law)](sources/fod-withholding-summary.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD WASO, asbestos regulation amendment, 30 December 2025 (text-only snapshot, not the decree)](sources/fps-asbestos-amendment-guidance.md) | VERIFIED | EXTRACTED | 2 |
@@ -198,9 +202,12 @@ Sources: 545. Passage ranges: 79248.
 | [Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)](sources/pc124-minimum-wages-2026.md) | VERIFIED | EXTRACTED | 19 |
 | [RSVZ, withholding in the social status of the self-employed (guidance)](sources/rsvz-withholding.md) | VERIFIED | EXTRACTED | 18 |
 | [RSVZ press release of 28 September 2026 on the withholding on invoices (not law)](sources/rsvz-withholding-press-release-2026-09-28.md) | VERIFIED | EXTRACTED | 4 |
+| [RSZ, chain declaration (Catena) FAQ (not law)](sources/rsz-catena-chain-declaration-faq.md) | VERIFIED | EXTRACTED | 26 |
 | [RSZ, Checkinatwork portal page with the notice that check in and out for works in immovable property starts on 1 April 2027 (not law)](sources/rsz-checkinatwork-portal.md) | VERIFIED | EXTRACTED | 13 |
 | [RSZ, Checkinatwork: who registers presence (not law)](sources/rsz-checkinatwork-who-registers.md) | VERIFIED | EXTRACTED | 22 |
+| [RSZ, Check in and out at work, employer page (not law)](sources/rsz-ciao-employer-page.md) | VERIFIED | EXTRACTED | 26 |
 | [RSZ, Check in and out at work leaflet for works in immovable property and ready-mixed concrete (not law)](sources/rsz-ciao-leaflet-construction.md) | VERIFIED | EXTRACTED | 3 |
+| [RSZ, Check in and out at work, who uses the online service (not law)](sources/rsz-ciao-who.md) | VERIFIED | EXTRACTED | 20 |
 | [RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)](sources/rsz-client-report-about.md) | VERIFIED | EXTRACTED | 27 |
 | [RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)](sources/rsz-client-report-who.md) | VERIFIED | EXTRACTED | 16 |
 | [RSZ, DmfA instructions, obligations towards RSZ, Checkinatwork (not law)](sources/rsz-dmfa-check-in-at-work.md) | VERIFIED | EXTRACTED | 28 |
@@ -606,6 +613,9 @@ Sources: 545. Passage ranges: 79248.
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
+| [Chamber of Representatives, dossier 56K1243, personal income tax reform Act of 15 July 2026 (not law)](sources/chamber-dossier-56k1243-income-tax-reform-2026.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
+| [Chamber of Representatives, dossier 56K1378, Programme Act of 30 May 2026 (not law)](sources/chamber-dossier-56k1378-programme-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 36 |
+| [Chamber of Representatives, dossier 56K1526, Act of 28 June 2026 on flexi-jobs (not law)](sources/chamber-dossier-56k1526-flexi-jobs-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
