@@ -61,6 +61,38 @@
       "passageId": "p-2400fd446a6de41f5c360b48",
       "versionId": "",
       "quote": "De onmogelijkheid voor de werknemer om zijn werk te verrichten ten gevolge van ziekte of ongeval, schorst de uitvoering van de overeenkomst."
+    },
+    {
+      "id": "e8",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "is de werknemer er [3 tweemaal]3 per kalenderjaar niet toe gehouden een geneeskundig getuigschrift voor te leggen voor de eerste dag van een arbeidsongeschiktheid."
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "een dagdeel bepalen van maximum 4 aaneengesloten uren die zich tussen 7 uur en 20 uur bevinden"
+    },
+    {
+      "id": "e10",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "mag de werknemer niet weigeren een door de werkgever gemachtigd en betaald arts"
+    },
+    {
+      "id": "e11",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-9f8478b4d71842e23bc0c19b",
+      "versionId": "",
+      "quote": "(3)<W 2025-12-19/20, art. 33, 118; Inwerkingtreding : 01-01-2026>"
     }
   ],
   "actor": {
@@ -69,7 +101,7 @@
   },
   "action": {
     "text": "Must inform the employer immediately; must provide a medical certificate when a collective agreement or work rules require it or the employer asks; must accept a control doctor.",
-    "evidenceIds": ["e1", "e2", "e5"]
+    "evidenceIds": ["e1", "e2", "e5", "e10"]
   },
   "conditions": [
     {
@@ -80,26 +112,31 @@
   "exceptions": [
     {
       "text": "Twice per calendar year no certificate for the first day of incapacity (undertakings under 50 workers may derogate by agreement or work rules).",
-      "evidenceIds": ["e3", "e4"]
+      "evidenceIds": ["e3", "e4", "e8"]
     }
   ],
   "timing": [
     {
       "text": "Certificate within two working days from the incapacity or the request, unless an agreement or work rules set another term.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The word 'tweemaal' (twice) in § 2/1 carries amendment marker 3: Act of 19 December 2025, art. 33, in force 1 January 2026 per the archived footnote.",
+      "evidenceIds": ["e8", "e11"]
     }
   ],
   "quantities": [
     {
       "text": "2 working days; 2 exempt first days per year; control availability window max 4 consecutive hours between 07:00 and 20:00.",
-      "evidenceIds": ["e2", "e3", "e5"]
+      "evidenceIds": ["e2", "e3", "e5", "e8", "e9"]
     }
   ],
   "limitations": [
     "Research package rq-5a14abf0831c6c1f48774f3c820fd756; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
     "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
     "For Flie: record the fact and dates of a certificate only; never medical content.",
-    "No executable rule; empty collections do not imply absence."
+    "No executable rule; empty collections do not imply absence.",
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (the number 'twice', the four-hour window between 7:00 and 20:00, the duty to receive the control doctor) and added the entry-into-force date of the 'twice' wording from the footnote in neighbouring passage p-9f8478b4d71842e23bc0c19b. The number that applied before 1 January 2026 is not in the archive."
   ],
   "review": null
 }

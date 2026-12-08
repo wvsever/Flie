@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "lk-64f26606-534d-467d-889d-16e7930340c6",
   "kind": "exception",
-  "title": "Limosa royal decree art. 1, 1°-5°: posted employees excluded from the declaration (international transport without cabotage, assembly up to 8 days except construction, urgent repairs up to 5 days a month, scientific congresses, closed meetings)",
+  "title": "Limosa royal decree art. 1, 1°-5°: posted employees excluded from the declaration (international transport except cabotage outside road transport, assembly up to 8 days except construction, urgent repairs up to 5 days a month, scientific congresses, closed meetings)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
   "evidence": [
@@ -12,7 +12,7 @@
       "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa",
       "passageId": "p-d4495f87122afadeb081cf88",
       "versionId": "",
-      "quote": "De werknemers tewerkgesteld in de sector van het internationaal vervoer van personen of goederen, tenzij deze werknemers cabotageactiviteiten op het Belgisch grondgebied verrichten"
+      "quote": "De werknemers tewerkgesteld in de sector van het internationaal vervoer van personen of goederen, tenzij deze werknemers cabotageactiviteiten op het Belgisch grondgebied verrichten [1 in een andere sector dan het wegvervoer]1"
     },
     {
       "id": "e2",
@@ -93,6 +93,14 @@
       "passageId": "p-2a5c0c2bc4b28d30523abd03",
       "versionId": "",
       "quote": "personen die instaan voor de installatie en assemblage van goederen (behalve werken in de bouwsector),"
+    },
+    {
+      "id": "e12",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa",
+      "passageId": "p-d4495f87122afadeb081cf88",
+      "versionId": "",
+      "quote": "(1)<KB 2022-07-30/07, art. 2, 008; Inwerkingtreding : 02-02-2022>"
     }
   ],
   "actor": {
@@ -100,12 +108,12 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Are excluded from the scope of the Limosa prior-declaration chapter: international transport workers unless doing cabotage in Belgium (outside road transport); initial assembly or first installation of delivered goods by the supplier's skilled workers up to eight days; specialised technicians doing urgent maintenance or repair on machines their employer supplied, up to 5 days per calendar month; attendees of scientific congresses; attendees of closed meetings within 60 days a year and 20 consecutive days per meeting.",
+    "text": "Are excluded from the scope of the Limosa prior-declaration chapter: international transport workers, unless they perform cabotage on Belgian territory in a sector other than road transport; initial assembly or first installation of delivered goods by the supplier's skilled workers up to eight days; specialised technicians doing urgent maintenance or repair on machines their employer supplied, up to 5 days per calendar month; attendees of scientific congresses; attendees of closed meetings within 60 days a year and 20 consecutive days per meeting.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
   },
   "conditions": [
     {
-      "text": "Domestic Belgian transport (cabotage) always remains subject to the declaration; the repair exclusion is narrowly defined (specialised technicians, urgent work, only machines supplied by their employer); closed meetings are typically business trips (explanatory report).",
+      "text": "Explanatory report on the original 2007 text: domestic Belgian transport (cabotage) always remains subject to the declaration (the consolidated article now limits this carve-back to cabotage in a sector other than road transport); the repair exclusion is narrowly defined (specialised technicians, urgent work, only machines supplied by their employer); closed meetings are typically business trips (explanatory report).",
       "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
@@ -115,7 +123,12 @@
       "evidenceIds": ["e2", "e7", "e11"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The words limiting the cabotage carve-back to sectors other than road transport were inserted by royal decree of 30 July 2022, effective 2 February 2022 per the Justel annotation.",
+      "evidenceIds": ["e1", "e12"]
+    }
+  ],
   "quantities": [
     {
       "text": "8 days (assembly); 5 days per calendar month (urgent repairs); 60 days per calendar year and 20 consecutive days per meeting (closed meetings).",
