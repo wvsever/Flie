@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 592. Passage ranges: 80410.
+Sources: 601. Passage ranges: 81535.
 
 ## Extraction status
 
-- EXTRACTED: 579
+- EXTRACTED: 588
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -329,20 +329,26 @@ Sources: 592. Passage ranges: 80410.
 | [Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)](sources/e-invoicing-royal-decree-2025-07-08.md) | VERIFIED | EXTRACTED | 41 |
 | [Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)](sources/economic-law-code-2013.md) | VERIFIED | EXTRACTED | 2795 |
 | [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch text as published (art. 25: electronic signatures)](sources/eidas-regulation-910-2014.md) | VERIFIED | EXTRACTED | 81 |
+| [Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)](sources/eidas-regulation-910-2014-consolidated-2024-05-20.md) | VERIFIED | EXTRACTED | 141 |
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026](sources/electrical-installations-book-1-v07-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 643 |
 | [Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated](sources/electrical-installations-royal-decree-2019.md) | VERIFIED | EXTRACTED | 57 |
+| [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
 | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)](sources/employment-contracts-act-1978.md) | VERIFIED | EXTRACTED | 276 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
+| [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
 | [Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)](sources/eu-clp-regulation-1272-2008.md) | VERIFIED | EXTRACTED | 902 |
 | [Regulation (EU) 2024/3110, construction products, Dutch text as published](sources/eu-construction-products-regulation-2024-3110.md) | VERIFIED | EXTRACTED | 471 |
 | [Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026](sources/eu-construction-products-regulation-305-2011.md) | VERIFIED | EXTRACTED | 59 |
 | [Regulation (EU) 2024/2847 (Cyber Resilience Act), Dutch consolidated text of 20 November 2024](sources/eu-cyber-resilience-act-2024-2847.md) | VERIFIED | EXTRACTED | 112 |
+| [Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance (incl. the withdrawal function, new art. 11a of Directive 2011/83/EU), Dutch text as published](sources/eu-distance-financial-services-directive-2023-2673.md) | VERIFIED | EXTRACTED | 150 |
 | [Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024](sources/eu-driving-times-regulation-561-2006.md) | VERIFIED | EXTRACTED | 56 |
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
+| [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |
 | [Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026](sources/eu-machinery-regulation-2023-1230.md) | VERIFIED | EXTRACTED | 221 |
+| [Regulation (EU) 2024/3228 repealing Regulation (EU) No 524/2013 (online dispute resolution platform), Dutch text as published](sources/eu-odr-repeal-regulation-2024-3228.md) | VERIFIED | EXTRACTED | 8 |
 | [Regulation (EC) No 1907/2006 (REACH), Dutch consolidated text of 22 June 2026](sources/eu-reach-regulation-1907-2006.md) | VERIFIED | EXTRACTED | 1007 |
 | [Regulation (EU) 2017/1151 on light vehicle emissions type approval (Euro 6b to 6e-bis-FCM), consolidated Dutch text of 13 August 2026](sources/eu-regulation-2017-1151.md) | VERIFIED | EXTRACTED | 720 |
 | [Regulation (EU) 2020/683 on administrative requirements for type approval of motor vehicles, consolidated Dutch text of 29 November 2026](sources/eu-regulation-2020-683.md) | VERIFIED | EXTRACTED | 393 |
@@ -441,6 +447,7 @@ Sources: 592. Passage ranges: 80410.
 | [Royal decree of 5 July 1978 setting up certain joint committees](sources/joint-committees-royal-decree-1978-07-05.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction](sources/joint-liability-construction-royal-decree-2013-08-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
+| [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |
@@ -509,6 +516,7 @@ Sources: 592. Passage ranges: 80410.
 | [Royal decree of 21 September 1988 on consultation and information duties for works near transport installations for gaseous and other products by pipeline, consolidated](sources/pipelines-works-royal-decree-1988.md) | VERIFIED | EXTRACTED | 25 |
 | [Act of 5 March 2002 on working, wage and employment conditions for workers posted to Belgium, Justel consolidated text](sources/posting-act-2002.md) | VERIFIED | EXTRACTED | 42 |
 | [Act of 8 December 2013 amending art. 30bis of the Act of 27 June 1969 and inserting the presence registration (arts. 31bis to 31octies) in the Act of 4 August 1996](sources/presence-registration-act-2013-12-08.md) | VERIFIED | EXTRACTED | 29 |
+| [Royal decree of 30 June 1996 on the indication of prices of products and services and the order form (bestelbon), Justel consolidated text](sources/price-indication-order-form-royal-decree-1996-06-30.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated](sources/privacy-act-2018.md) | VERIFIED | EXTRACTED | 399 |
 | [Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text](sources/procurement-execution-rules-2013.md) | VERIFIED | EXTRACTED | 589 |
 | [Programme Act of 22 December 1989, consolidated](sources/programme-act-1989-12-22.md) | VERIFIED | EXTRACTED | 425 |
@@ -523,6 +531,7 @@ Sources: 592. Passage ranges: 80410.
 | [Public Procurement Act of 17 June 2016, Justel consolidated text](sources/public-procurement-act-2016.md) | VERIFIED | EXTRACTED | 430 |
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
+| [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus](sources/recovery-code-art-53.md) | VERIFIED | EXTRACTED | 5 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus](sources/recovery-code-art-54.md) | VERIFIED | EXTRACTED | 11 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus](sources/recovery-code-art-55.md) | VERIFIED | EXTRACTED | 7 |

@@ -103,3 +103,22 @@ The [Fable review](legal-knowledge/research-results/p1-021-025-cross-check.md#fa
 - [ ] The act that added to art. 275/5, § 5 WIB 92 the condition that the works were declared to RSZ under art. 30bis, with its start date; and the act that added, from 1 October 2022, the agency conditions (proof of all conditions, the user's agreement) to the same paragraph. The team-work exemption propositions name both changes but not their source.
 - [ ] Circular 2025/C/2 on the transition of the 6% VAT rate for demolition and reconstruction (the 30 September 2025 declaration date), from FisconetPlus; *guidance, not law*.
 - [ ] The Act of 16 March 2026 that replaced art. 101 of the Social Penal Code, and the Act on criminal surcharges (opdeciemen) that art. 102 applies to administrative fines. Without them the payable amount of a Checkinatwork fine is not established.
+
+## From legal research P1-051 to P1-055 (8 December 2026)
+
+The five batch reports in [research results](legal-knowledge/research-results/) name texts they could not read. The script's `fetch` gets Justel pages without a CAPTCHA on 8 December 2026. EUR-Lex answers it with a bot challenge and an empty page, so the EUR-Lex texts were saved with curl and added with `add`.
+
+- [x] Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183 (P1-055). *Saved 8 December 2026:* `eidas-regulation-910-2014-consolidated-2024-05-20`, EUR-Lex consolidated text of 20 May 2024.
+- [x] The General Product Safety Regulation (EU) 2023/988, to compare with Code of Economic Law Book IX (P1-053). *Saved 8 December 2026:* `eu-gpsr-regulation-2023-988`.
+- [x] Directive (EU) 2023/2673 (withdrawal function), to compare with the commencement of art. VI.61/2 (P1-052). *Saved 8 December 2026:* `eu-distance-financial-services-directive-2023-2673`.
+- [x] The repeal of the ODR Regulation (EU) No 524/2013 named in art. XVI.4 (P1-055). *Saved 8 December 2026:* `eu-odr-repeal-regulation-2024-3228`.
+- [x] The European Accessibility Act, Directive (EU) 2019/882, behind Book VIII title 5 (P1-053). *Saved 8 December 2026:* `eu-accessibility-act-directive-2019-882`.
+- [x] The royal decree on quotations and the order form (arts. VI.7 and VI.88) (P1-052). *Saved 8 December 2026:* `price-indication-order-form-royal-decree-1996-06-30`; Justel text updated to 1 October 2004. Whether it still applies under the Code was not checked.
+- [x] The royal decree with the exceptions to prior consent for e-mail advertising (art. XII.13) (P1-055). *Saved 8 December 2026:* `email-advertising-royal-decree-2003-04-04`.
+- [x] The standards for a qualified electronic archiving service (Book XII title 2, annex I) (P1-051, P1-055). *Saved 8 December 2026:* `qualified-archiving-standards-royal-decree-2019-03-29`.
+- [x] Judicial Code arts. 1409 to 1412, the attachable part of wages (P1-053). *Saved 8 December 2026:* `judicial-code-part-5-seizure-1967`, Part V.
+- [ ] The royal decree under art. VI.89 on the proof document for services (P1-052). Not found in Justel's list of implementing decrees of the Code of Economic Law on 8 December 2026; it may be older than the Code or not exist.
+- [ ] The royal decree listing light work for 15-year-olds under the new art. 7.15 of the Labour Act (Act of 18 December 2025, art. 122) (P1-051). Justel lists no implementing decree of that Act on 8 December 2026.
+- [ ] A royal decree excluding micro-enterprises under art. VIII.59, § 2 (P1-053); none found, it may not exist.
+- [ ] The interest rate for late payment in commercial transactions for the second half of 2026 (Act of 2 August 2002, art. 5), published by FOD Financiën (Treasury). Its address was not found on 8 December 2026.
+- [x] The social-security side of the electronic meal-voucher change (royal decree of 28 November 1969, art. 19bis) (P1-051). *8 December 2026:* already saved as `rsz-royal-decree-1969` (Justel text to 17 July 2026); art. 19bis, § 2, 5° reads an employer contribution of at most 8,91 euro per meal voucher.

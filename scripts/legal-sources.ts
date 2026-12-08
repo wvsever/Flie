@@ -971,6 +971,105 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0',
   },
   {
+    id: 'eidas-regulation-910-2014-consolidated-2024-05-20',
+    title:
+      'Regulation (EU) No 910/2014 on electronic identification and trust services (eIDAS), Dutch consolidated text of 20 May 2024, with the amendments of Regulation (EU) 2024/1183 (European Digital Identity Framework)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:02014R0910-20240520',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186',
+  },
+  {
+    id: 'eu-gpsr-regulation-2023-988',
+    title:
+      'Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32023R0988',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243',
+  },
+  {
+    id: 'eu-distance-financial-services-directive-2023-2673',
+    title:
+      'Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance (incl. the withdrawal function, new art. 11a of Directive 2011/83/EU), Dutch text as published',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32023L2673',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc',
+  },
+  {
+    id: 'eu-odr-repeal-regulation-2024-3228',
+    title:
+      'Regulation (EU) 2024/3228 repealing Regulation (EU) No 524/2013 (online dispute resolution platform), Dutch text as published',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024R3228',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fc80582d695082ffc6ca53b1b4767e1c024797deea1621d6102578f011f2dad8',
+  },
+  {
+    id: 'eu-accessibility-act-directive-2019-882',
+    title:
+      'Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32019L0882',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd47421380d55776e3cbd5a74f55130522698a5067a0db518749a5be9e04732f',
+  },
+  {
+    id: 'price-indication-order-form-royal-decree-1996-06-30',
+    title:
+      'Royal decree of 30 June 1996 on the indication of prices of products and services and the order form (bestelbon), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1996/06/30/1996011196/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '81b5daef3c404482c55870ab87291d09bf827cb59ec3681a051601d10d3d09e4',
+  },
+  {
+    id: 'email-advertising-royal-decree-2003-04-04',
+    title:
+      'Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2003/04/04/2003011238/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2a9d7245cf6189d1f17087f36c8845302ac0d09b7885c3180bfa494dce832ddb',
+  },
+  {
+    id: 'qualified-archiving-standards-royal-decree-2019-03-29',
+    title:
+      'Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/03/29/2019011763/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c5f83826e9d8b99610d450866dd8c1c7c60eba37dded463e2c6c762fe348312a',
+  },
+  {
+    id: 'judicial-code-part-5-seizure-1967',
+    title:
+      'Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101056/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
