@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-4610a32d-2f0a-4211-a6e2-bdf5c3cf092b",
+  "kind": "definition",
+  "title": "Royal decree of 25 January 2001 art. 3, 5°: the 'total area' that decides between the under-500 m² and 500 m²-or-more coordination regimes is the sum of horizontal floor areas of all levels of all constructions of the same project, measured between outer walls, excluding roof surfaces used only as roofing and earthworks done only to allow the construction; for renovation, extension, partial rebuilding or demolition only the rooms or zones where works are done count",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-4f77171c3a75f2a18bd8f873",
+      "versionId": "",
+      "quote": "(5° \"totale oppervlakte van een bouwwerk\" : de som van de horizontaal gemeten oppervlaktes van de"
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-4f77171c3a75f2a18bd8f873",
+      "versionId": "",
+      "quote": "Maken deel uit van eenzelfde bouwwerk, alle al dan niet aan elkaar palende constructies die deel uitmaken van"
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-4f77171c3a75f2a18bd8f873",
+      "versionId": "",
+      "quote": "De oppervlakte van de niveaus wordt berekend tussen de buitenwanden, de oppervlakte ingenomen door de"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-88ce35842f9d6692666c258e",
+      "versionId": "",
+      "quote": "De dakvlakken die uitsluitend de functie van dakbedekking hebben worden niet opgenomen in de berekening"
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-88ce35842f9d6692666c258e",
+      "versionId": "",
+      "quote": "van de grondwerken die uitsluitend uitgevoerd worden om de verwezenlijking van een bouwwerk mogelijk te"
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-88ce35842f9d6692666c258e",
+      "versionId": "",
+      "quote": "Bij verbouwing, uitbreiding, gedeeltelijke wederopbouw, of afbraak van een bouwwerk worden voor de"
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-88ce35842f9d6692666c258e",
+      "versionId": "",
+      "quote": "van de lokalen of zones waar één of meer van de werken, opgesomd in artikel 2, § 1, worden uitgevoerd."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-2001-01-25",
+      "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+      "passageId": "p-88ce35842f9d6692666c258e",
+      "versionId": "",
+      "quote": "verwezenlijking van een atrium of voor de doorgang van trappen, liften of technische leidingen, worden de"
+    }
+  ],
+  "actor": {
+    "text": "Principal, design management and coordinator determining which section of the decree applies to a site.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Compute the total area of a structure as the sum of the horizontally measured areas of the levels of the structure to be built; all adjoining or separate constructions of the same project form one structure; level areas are measured between the outer walls, including the walls.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Floor openings (atria, stairs, lifts, technical ducts) are added to the floor areas.",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "For renovation, extension, partial rebuilding or demolition, only the areas, per level, of the rooms or zones where works listed in art. 2 § 1 are carried out are counted.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Roof surfaces whose only function is roofing, and earthworks done only to make the construction possible, are not counted.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-6fc1b2c30e27a3a1e583b530f36179d0 (royal-decree-2001-01-25). Assigned passage p-4f77171c3a75f2a18bd8f873; context passage p-88ce35842f9d6692666c258e (rest of 5°). Where outer walls are absent, the vertical projection of the outer contours is used (same passage, not quoted).",
+    "Source: royal decree of 25 January 2001 on temporary or mobile construction sites, Justel consolidated Dutch text (archived PDF stamped 18 April 2023, including the amendments of the royal decree of 7 April 2023 in force 15 April 2023). Amendments after that copy were not verified, and force on 8 December 2026 is not certified. Mechanical article labels in the index are often wrong for this PDF; the article named in the title is the real one. Art. 68 says arts. 1 to 67 form title III, chapter V of the Codex on well-being at work; whether the 2017 Codex absorbed or left the decree separate was not verified.",
+    "For Flie: the total area could be stored per site as entered by the office, with the 500 m² threshold shown as information; Flie does not measure or compute it.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+  "kind": "threshold",
+  "title": "Internal prevention service page (guidance, not law): in the private sector a service has at least one prevention adviser; below 20 workers without a committee the employer may be the adviser himself, above 20 the adviser is always an employee; with several committees there is one section per committee, each with its own adviser, and one adviser leads the whole service",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-c1417fed987003a33219b35c",
+      "versionId": "",
+      "quote": "één werkgever zonder comité en met minder dan twintig werknemers = één dienst met minimum één preventieadviseur."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-c1417fed987003a33219b35c",
+      "versionId": "",
+      "quote": "In dit geval mag de werkgever ook zelf de functie van preventieadviseur vervullen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-c1417fed987003a33219b35c",
+      "versionId": "",
+      "quote": "één werkgever zonder comité met meer dan twintig werknemers = één dienst met minimum één preventieadviseur. Deze persoon is steeds een werknemer verbonden met een arbeidsovereenkomst."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-c1417fed987003a33219b35c",
+      "versionId": "",
+      "quote": "één werkgever met verschillende comités = één dienst met een afdeling per comité. Er is ten minste één preventieadviseur per afdeling en één voor het geheel."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-57285b082a58b1d144fba215",
+      "versionId": "",
+      "quote": "Is er in de interne dienst meer dan één preventieadviseur, dan wordt één van hen belast met de leiding van de dienst."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fps-employment-internal-prevention-service-models",
+      "sourceSha256": "d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012",
+      "passageId": "p-c1417fed987003a33219b35c",
+      "versionId": "",
+      "quote": "Eenzelfde preventieadviseur kan niet de leiding hebben van twee verschillende afdelingen."
+    }
+  ],
+  "actor": {
+    "text": "Private-sector employer organising its internal prevention service.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Provides at least one prevention adviser; where there are several, appoints one to lead the service (and one per section).",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Without a committee and with fewer than twenty workers, the employer may itself act as prevention adviser; without a committee and with more than twenty workers, the adviser is always an employee under an employment contract.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    },
+    {
+      "text": "With several committees: one section per committee with at least one adviser each, plus one for the whole; the same adviser cannot lead two sections.",
+      "evidenceIds": ["e4", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Threshold: twenty workers.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-e40caebdcd077e015ced942730cc85d9 (fps-employment-internal-prevention-service-models). Passages p-c1417fed987003a33219b35c and p-57285b082a58b1d144fba215.",
+    "Source: FOD WASO web page 'Interne dienst voor preventie en bescherming op het werk' (archived snapshot, linking to the 2025 annual report and the accident record sheet). This is explanatory guidance, not law; it summarises Welfare Act arts. 34 to 37 and the Codex on well-being at work (book II, title 1), which were not read. Current force on 8 December 2026 not certified.",
+    "Exactly twenty workers is not addressed by the page's wording ('minder dan twintig', 'meer dan twintig'); check the Codex.",
+    "For Flie: a small company may record that the manager is its own prevention adviser.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

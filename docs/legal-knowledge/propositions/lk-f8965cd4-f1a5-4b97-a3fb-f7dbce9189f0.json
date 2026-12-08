@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-f8965cd4-f1a5-4b97-a3fb-f7dbce9189f0",
+  "kind": "threshold",
+  "title": "Asbestos FAQ (guidance, not law): title 3 knows only three removal techniques (simple handling, glove bag, hermetically sealed zone); the glove bag is for open air unless the risk analysis shows it is safer indoors; a 'semi-hermetic zone' is not accepted as a technique; for repairs that may exceed the limit value an enclosed room must be made airtight with mechanical extraction",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-b8eb4932f08e16edabcc571c",
+      "versionId": "",
+      "quote": "kan de couveusezak-methode worden toegepast in de open lucht (dus: in buitenlucht, onder de blote hemel) voor zover de gebruiksvoorwaarden, zoals vermeld in artikel VI.3-55 van de codex, worden vervuld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-b8eb4932f08e16edabcc571c",
+      "versionId": "",
+      "quote": "In gesloten ruimten mag de couveusezak-methode enkel worden toegepast indien dezelfde gebruiksvoorwaarden worden vervuld en indien uit de risicoanalyse volgt dat de toepassing van deze methode betere garanties biedt voor het welzijn van de werknemers dan de techniek van de hermetisch afgesloten zone."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-ce2aa2877a995d2315826527",
+      "versionId": "",
+      "quote": "Titel 3 betreffende asbest van boek VI van de codex onderscheidt maar drie technieken voor asbestverwijdering: eenvoudige handelingen, couveusezak of hermetisch afgesloten zone. Het begrip semi-hermetische zone komt hierin niet voor en wordt niet als dusdanig aanvaard."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-ce2aa2877a995d2315826527",
+      "versionId": "",
+      "quote": "Indien deze techniek gebruikt wordt als bijkomende collectieve preventiemaatregel (isolering) is dit vanzelfsprekend niet verboden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-ce2aa2877a995d2315826527",
+      "versionId": "",
+      "quote": "deze ruimte luchtdicht moet worden gemaakt en mechanisch moeten worden geventileerd door middel van extractie."
+    }
+  ],
+  "actor": {
+    "text": "Undertaking removing asbestos, or carrying out repair or maintenance on asbestos where the limit value may be exceeded.",
+    "evidenceIds": ["e3", "e5"]
+  },
+  "action": {
+    "text": "Uses one of the three removal techniques of title 3 (simple handling, glove bag, hermetically sealed zone); the glove-bag method for loose asbestos pipe lagging is applied in the open air under art. VI.3-55; a 'semi-hermetic zone' is not accepted as a removal technique.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Indoors the glove bag may only be used if the same conditions are met and the risk analysis shows it gives better guarantees for the workers than a hermetically sealed zone.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "For repair or maintenance where the limit value may be exceeded despite technical measures, an enclosed room must be made airtight and ventilated by mechanical extraction; this is not the same as a hermetically sealed zone for removal.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Isolation used as an additional collective prevention measure is not prohibited, but may not justify unsafe methods or refusing inspectors access.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-5fbcce1e5f56a3da140655f9e22e6763 (fps-asbestos-faq). Passages p-b8eb4932f08e16edabcc571c and p-ce2aa2877a995d2315826527.",
+    "Source: FOD WASO web page 'Vragen en antwoorden over asbest' (archived snapshot; the page says it was last updated on 30/06/2026). This is guidance by the federal public service, not law and not a legal duty in itself: it explains title 3 (asbestos) and title 4 (asbestos removers) of book VI of the Codex on well-being at work, as amended by the royal decree of 19 December 2025, and the Welfare Act. Those Codex titles and the amending decree (archived as asbestos-codex-amendment-royal-decree-2025-12-19, researched in another batch) were not read for this proposition. Current force on 8 December 2026 not certified.",
+    "For Flie: no direct feature; recorded so that a later asbestos work-plan document type uses the three official technique names.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
