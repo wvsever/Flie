@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+  "kind": "threshold",
+  "title": "Statutory notice periods by seniority (employer and employee notice), capped at 52 weeks for contracts starting from 1 June 2026",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "Wanneer de opzegging wordt gegeven door de werkgever, wordt de opzeggingstermijn vastgesteld op:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "- vijftien weken wat de werknemers betreft die tussen vier jaar en minder dan vijf jaar anci"
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "wordt de opzeggingstermijn verder opgebouwd met drie weken per begonnen jaar anci"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "bedraagt de opzeggingstermijn voor werknemers met zeventien jaar of meer anci"
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "52 weken en wordt hij niet meer verder opgebouwd."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c31e1b75796fc2a909e390ed",
+      "versionId": "",
+      "quote": "Wanneer de opzegging wordt gegeven door de werknemer, wordt de opzeggingstermijn vastgesteld op:"
+    }
+  ],
+  "actor": {
+    "text": "Employer or employee giving notice.",
+    "evidenceIds": ["e1", "e6"]
+  },
+  "action": {
+    "text": "Must observe the art. 37/2 notice period based on seniority: employer notice from one week (< 6 months) rising stepwise to 15 weeks (4-5 years), then +3 weeks per started year, +2 from 20 years, +1 from 21 years; employee notice on a shorter separate scale.",
+    "evidenceIds": ["e1", "e2", "e3", "e6"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "For contracts whose performance starts from 1 June 2026: 52 weeks for 17 or more years of seniority, without further build-up.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-c40633f1c74f5c00fb08d289bf0d25dd; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
+    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "The employee-notice scale continues in passages outside this package (only the first rows are in p-c31e1b75796fc2a909e390ed); arts. 37/1, 37/3, 37/4 and 37/6-37/9 not read.",
+    "No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}

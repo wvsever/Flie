@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+  "kind": "deadline",
+  "title": "Incapacity: inform the employer immediately and submit a medical certificate within two working days if required; two certificate-free first days a year",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "De werknemer is verplicht zijn werkgever onmiddellijk op de hoogte te brengen van zijn arbeidsongeschiktheid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "binnen twee werkdagen vanaf de dag van de ongeschiktheid of de dag van de ontvangst van het verzoek"
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "per kalenderjaar niet toe gehouden een geneeskundig getuigschrift voor te leggen voor de eerste dag van een arbeidsongeschiktheid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "De ondernemingen die minder dan 50 werknemers tewerkstellen op 1 januari van het kalenderjaar waarin de arbeidsongeschiktheid zich voordoet, kunnen afwijken van het eerste lid"
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "gedurende hetwelk de werknemer zich in zijn woonplaats of een aan de werkgever meegedeelde verblijfplaats ter beschikking houdt voor een bezoek van een controlearts."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "kan het recht worden ontzegd op het in de artikelen 52, 70, 71 en 112 bedoelde loon"
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "quote": "De onmogelijkheid voor de werknemer om zijn werk te verrichten ten gevolge van ziekte of ongeval, schorst de uitvoering van de overeenkomst."
+    }
+  ],
+  "actor": {
+    "text": "Employee unable to work due to illness or accident (contract suspended).",
+    "evidenceIds": ["e7"]
+  },
+  "action": {
+    "text": "Must inform the employer immediately; must provide a medical certificate when a collective agreement or work rules require it or the employer asks; must accept a control doctor.",
+    "evidenceIds": ["e1", "e2", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Non-compliance can cost guaranteed wage for days before the notice, certificate or control.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Twice per calendar year no certificate for the first day of incapacity (undertakings under 50 workers may derogate by agreement or work rules).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Certificate within two working days from the incapacity or the request, unless an agreement or work rules set another term.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "2 working days; 2 exempt first days per year; control availability window max 4 consecutive hours between 07:00 and 20:00.",
+      "evidenceIds": ["e2", "e3", "e5"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-5a14abf0831c6c1f48774f3c820fd756; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
+    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "For Flie: record the fact and dates of a certificate only; never medical content.",
+    "No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}

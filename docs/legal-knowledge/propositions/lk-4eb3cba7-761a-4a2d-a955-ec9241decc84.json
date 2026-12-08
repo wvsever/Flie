@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-4eb3cba7-761a-4a2d-a955-ec9241decc84",
+  "kind": "reference",
+  "title": "Deposit notices can list a final act (slotakte) bundling several agreements, whose own registration numbers lack the committee suffix",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+      "passageId": "p-c6ac3e865a8e15f790beaacb",
+      "versionId": "",
+      "quote": "- onderwerp : Slotakte van 7 collectieve arbeidsovereenkomsten d.d. 19/09/2023\n- registratienummer : 183444/CS/1020200."
+    },
+    {
+      "id": "e2",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+      "passageId": "p-c6ac3e865a8e15f790beaacb",
+      "versionId": "",
+      "quote": "- registratienummer : 183437/CO/ ."
+    },
+    {
+      "id": "e3",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+      "passageId": "p-f9f8901cc7b1b4620a98716d",
+      "versionId": "",
+      "quote": "- onderwerp : Slotakte van 7 cao's van 19 september 2023\n- registratienummer : 183480/CS/1020400."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+      "passageId": "p-f9f8901cc7b1b4620a98716d",
+      "versionId": "",
+      "quote": "1 . Collectieve arbeidsovereenkomst gesloten op 19/09/2023, neergelegd op 10/10/2023 en geregistreerd op 31/10/2023."
+    }
+  ],
+  "actor": {
+    "text": "Anyone parsing or recording Gazette deposit notices (for Flie: an administrator recording which agreements apply).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Recognise that a notice entry may be a final act registered with a \"/CS/\" number and followed by numbered agreements whose registration numbers end in \"/CO/ .\" without the committee code.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-44f353feb20972b07ed4793fec1931a6; Belgian Official Gazette notice of 15 December 2023 (NUMAC 2023205951, per the source manifest) listing deposited collective agreements under art. 25 of the Act of 5 December 1968. A deposit notice (CAO deposit notice) records subject, dates, scope and registration number; it is not the text of the collective agreement.",
+    "Whether the agreement is generally binding by royal decree, its full content, later amendments, current applicability and effective period are unverified; the stated validity is the notice's summary only. Under art. 26 of the 1968 Act normative clauses of a joint-committee agreement apply 15 days after the notice (not verified for this entry).",
+    "Format observation from two quarry subcommittee entries (PSC 102.02 and 102.04), not construction rules. All other entries in this package (jute bags, tailoring, technical inspection bodies, leather, printing, recovery of products, tile and brick works, quarries) are outside Flie's construction scope and were not turned into claims. Whether the CS number or the CO number is the authoritative identifier for each agreement is not verified.",
+    "No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}

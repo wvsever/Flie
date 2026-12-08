@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-970173de-ea33-4718-b95c-5d23cc163107",
+  "kind": "financial",
+  "title": "Indemnity in lieu of notice equals current pay and benefits for the notice period, with variable pay averaged over twelve months",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "quote": "gehouden de andere partij een vergoeding te betalen die gelijk is aan het lopend loon dat overeenstemt hetzij met de duur van de opzeggingstermijn, hetzij met het resterende gedeelte van die termijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "quote": "De opzeggingsvergoeding behelst niet alleen het lopende loon, maar ook de voordelen verworven krachtens de overeenkomst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "quote": "wordt voor het veranderlijke gedeelte het gemiddelde genomen van de twaalf voorafgaande maanden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-db703b76cc69f2200175d284",
+      "versionId": "",
+      "quote": "het loon waarop de werknemer recht zou hebben gehad op basis van zijn arbeidsovereenkomst indien hij zijn arbeidsprestaties, met akkoord van de werkgever, niet had aangepast."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-ea7c083b2db29a66dfed7fe5",
+      "versionId": "",
+      "quote": "De werkgever kan de bij artikel 39, � 1, bedoelde opzeggingsvergoeding in maandtermijnen betalen, wanneer het ontslag wordt gegeven door een onderneming in moeilijkheden"
+    }
+  ],
+  "actor": {
+    "text": "Party ending an open-ended contract without urgent reason and without observing notice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must pay the other party an indemnity equal to current pay for the notice period (or its remainder), including contractual benefits; variable parts averaged over the previous twelve months.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "During adapted work (art. 31/1) or certain reduced-work periods, current pay is the pay without the reduction.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Undertakings in difficulty may pay the indemnity in index-linked monthly instalments (art. 39bis).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-c40633f1c74f5c00fb08d289bf0d25dd; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
+    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "For Flie: payroll export data (variable pay history) may feed such calculations, but Flie does not compute indemnities.",
+    "No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}

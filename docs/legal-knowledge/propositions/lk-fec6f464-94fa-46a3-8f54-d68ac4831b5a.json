@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-fec6f464-94fa-46a3-8f54-d68ac4831b5a",
+  "kind": "deadline",
+  "title": "Dimona entry declaration due at the latest when the worker starts work",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-e2065431f26a0d48fc7dde59",
+      "versionId": "",
+      "quote": "De gegevens opgesomd in deze afdeling worden meegedeeld uiterlijk op het tijdstip waarop de werknemer zijn prestaties aanvat."
+    },
+    {
+      "id": "e2",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-32343b9ac5a45ae8f23be148",
+      "versionId": "",
+      "quote": "Artikel 8 stelt het principe vast dat de aangifte moet worden ingediend uiterlijk op het tijdstip waarop de werknemer zijn prestaties aanvat."
+    },
+    {
+      "id": "e3",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-6c1e111815a9cc647d72a4f7",
+      "versionId": "",
+      "quote": "Na ontvangst van de aangifte van indiensttreding, bedoeld in de artikelen 4 tot en met 8, deelt de instelling onmiddellijk een Dimona-nummer mee aan de werkgever."
+    }
+  ],
+  "actor": {
+    "text": "Employer declaring an entry into service.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must communicate the entry data at the latest at the moment the worker starts performing work; the institution then immediately gives a Dimona number.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At the latest at the start of the worker's performance.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-6b5c606274ed5de6547b0a3a45d368a5; reading of the archived Justel consolidated text of the royal decree of 5 November 2002 introducing an immediate declaration of employment (Dimona), text updated to 31 March 2022 (royal decree).",
+    "Amendments after 31 March 2022, current applicability and effective period are unverified; RSZ/ONSS Dimona instructions and the current technical contract were not checked. The archived HTML renders legacy-encoded characters as U+FFFD; quotes keep them.",
+    "Evidence includes the Report to the King accompanying the original 2002 decree: explanatory text, not operative law, describing the decree as originally adopted; later amendments may have changed what it describes.",
+    "Operative arts. 8 and 10 (passages p-e2065431f26a0d48fc7dde59 and p-6c1e111815a9cc647d72a4f7, neighbouring) read with the report passage. For Flie: a check-in cannot itself be a Dimona; show missing Dimona as unknown/unconfirmed, never as filed.",
+    "No executable rule; empty collections do not imply absence. Never report a Dimona as accepted without the institution's positive confirmation."
+  ],
+  "review": null
+}
