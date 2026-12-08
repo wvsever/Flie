@@ -2,7 +2,7 @@
 
 Coordination: [#174](https://github.com/wvsever/Flie/issues/174). Batch `rb-ec0a3b90c791026ea3b65b9d`. Archive `flemish-vlarebo-2007`, SHA-256 `a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad`.
 
-Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; selective substantive research propositions only. No package is certified complete. Every proposition remains PROPOSED with `review: null`.
+Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; two substantive article research passes and selective historical-table propositions. No package is certified complete. Every proposition remains PROPOSED with `review: null`.
 
 Official cross-check entry points: [Codex consolidated VLAREBO](https://codex.vlaanderen.be/portals/codex/documenten/1016744.html), [OVAM earthmoving guidance](https://ovam.vlaanderen.be/gebruik-van-bodemmaterialen-grondverzet), [OVAM technical guidance](https://ovam.vlaanderen.be/hoe-voert-u-grondverzet-uit-volgens-de-wettelijke-regels-van-de-kunst). These are navigation and cross-check sources, not a verification of all effective dates.
 
@@ -12,18 +12,18 @@ The bulk of this batch consists of the historical pre-1 June 2015 installation l
 
 | Package | Mapped | Evidence-cited passages | Status |
 |---|---:|---:|---|
-| `rq-5e79f63b4da99625da858ef5819aa548` | 20 | 8 | PARTIAL |
-| `rq-2dff6fb6b9400b9166faca6a1d56e968` | 20 | 8 | PARTIAL |
-| `rq-4a04d77211d8be7684279def13686e8e` | 20 | 8 | PARTIAL |
+| `rq-5e79f63b4da99625da858ef5819aa548` | 20 | 20 | PARTIAL |
+| `rq-2dff6fb6b9400b9166faca6a1d56e968` | 20 | 19 | PARTIAL |
+| `rq-4a04d77211d8be7684279def13686e8e` | 20 | 15 | PARTIAL |
 | `rq-e721e4d6724330c5056c105580eca9e1` | 20 | 2 | PARTIAL |
 | `rq-f2271c052c286b9be39a7fbb80ea1ef1` | 20 | 1 | PARTIAL |
 | `rq-3bcbb25b618247638ad114c4d44c5a54` | 20 | 1 | PARTIAL |
 | `rq-5972ac7ec0748d8c6f48ba46dcc28b43` | 20 | 1 | PARTIAL |
 | `rq-80245eb3050ad38518230d57d0f28b25` | 20 | 1 | PARTIAL |
 | `rq-f5123c8c8ced2599ff8483c04ffe3703` | 20 | 4 | PARTIAL |
-| `rq-d2179eeb26e7973af44b20b2f4acb554` | 20 | 10 | PARTIAL |
+| `rq-d2179eeb26e7973af44b20b2f4acb554` | 20 | 20 | PARTIAL |
 
-Total: 200 mapped passages; 44 distinct evidence-cited passages; 44 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No independently reviewed or executable rules.
+Total: 200 mapped passages; 84 distinct evidence-cited passages; 84 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No independently reviewed or executable rules.
 
 ## Proposition index
 
@@ -72,64 +72,105 @@ Total: 200 mapped passages; 44 distinct evidence-cited passages; 44 proposed pro
 - [VLAREBO Annex I: historical rubric 34.3. category O](../propositions/lk-3cdfc78e-9bf1-405a-a841-64f10a902059.json) — package 8, passage `p-2f3124f1879c60ae1267fec2` (PROPOSED)
 - [VLAREBO Annex I: historical rubric 52.1.2. category A](../propositions/lk-5793109a-b0c7-41a3-9193-12d5e1d32e71.json) — package 9, passage `p-22816d4edede6200c82a2a4e` (PROPOSED)
 
+- [VLAREBO: limited project modification deadline](../propositions/lk-27af584e-ac27-4067-a6c5-e80f36b567c4.json) — package 1, passage `p-96db510fbfaabf50b91eee0d` (PROPOSED)
+- [VLAREBO: OVAM information requests](../propositions/lk-53d95109-e1f9-47c7-9287-96e750bf046d.json) — package 1, passage `p-ab35b416214ad9db68ca4d0c` (PROPOSED)
+- [VLAREBO: OVAM information provision deadline](../propositions/lk-3d855568-a057-4ac9-99a1-a71b9fc143fe.json) — package 1, passage `p-44f6ff320a4bdfcfda93b296` (PROPOSED)
+- [VLAREBO: annual programme approval and resubmission](../propositions/lk-37d22b13-3196-4f1b-878a-125ce7ec41f3.json) — package 1, passage `p-19bbe353cad48f89cf244c05` (PROPOSED)
+- [VLAREBO: OVAM verification of organisation tasks](../propositions/lk-75da83f0-3cbf-4675-bd06-023bd07e1f87.json) — package 1, passage `p-f1a67f4fc60d69e5aa39048f` (PROPOSED)
+- [VLAREBO: annual subsidy application supporting material](../propositions/lk-cee09ec8-61e1-4e14-8fd8-7fd7776e1080.json) — package 1, passage `p-6f5f2f80d05cd0e2005b106f` (PROPOSED)
+- [VLAREBO: risk land transfer following OVAM decision](../propositions/lk-cb0eb8a2-1c80-42ff-b3c4-f18f7c35c55c.json) — package 1, passage `p-3b651ae05f059a743c466d68` (PROPOSED)
+- [VLAREBO: deviation application processing fee](../propositions/lk-601b8290-78dd-4edf-91fb-dfe2d60a2214.json) — package 1, passage `p-5e366d033f4e95ed8afe9695` (PROPOSED)
+- [VLAREBO: historical expert recognition transition](../propositions/lk-7b4c5163-d06d-4c69-b6d0-b538b2639faa.json) — package 1, passage `p-2249a762209b3a705ad642a6` (PROPOSED)
+- [VLAREBO: historical contamination register formality exemption](../propositions/lk-982a98e0-9e67-41e7-97ea-13d5cb518db0.json) — package 1, passage `p-c49f36e814072935a3a1a723` (PROPOSED)
+- [VLAREBO: article 53 automatic transfer of exemption](../propositions/lk-a9e84f2e-0e0c-433b-9066-99da1fe282f7.json) — package 1, passage `p-977b991269fdb33a9884f033` (PROPOSED)
+- [VLAREBO: article 145 automatic transfer of remediation exemption](../propositions/lk-dff48a2d-e2f0-494e-9524-62a99f351697.json) — package 1, passage `p-71ac7ad8dbf2b217fbe8d3f9` (PROPOSED)
+- [VLAREBO: new project required for material remediation changes](../propositions/lk-42f60bb4-2a9f-426b-a63b-c32ffcde7c90.json) — package 2, passage `p-904736a7f6c20137a91abee8` (PROPOSED)
+- [VLAREBO: activities eligible for recognised remediation organisation](../propositions/lk-30ce6cb7-70a0-42d9-9668-a3349544aa41.json) — package 2, passage `p-61f94e0923bdfb8e9952685b` (PROPOSED)
+- [VLAREBO: recognition application dossier](../propositions/lk-a64b99d2-c1d2-476f-8a81-41e212bc62be.json) — package 2, passage `p-10950bc071fc0f987e5915e6` (PROPOSED)
+- [VLAREBO: model remediation agreement minimum information](../propositions/lk-b57cc4c3-b328-43ac-93c6-e1d2dc3b5dd2.json) — package 2, passage `p-1d504e2d0df8cef99c9e1869` (PROPOSED)
+- [VLAREBO: evaluation of best available remediation techniques](../propositions/lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d.json) — package 2, passage `p-db81d485ae02e4900589b970` (PROPOSED)
+- [VLAREBO: article 12 exemption reasoned position](../propositions/lk-cb31ffc5-6c15-4aed-9752-5e14fdc95920.json) — package 2, passage `p-402347c1d482ed3b0251cdc7` (PROPOSED)
+- [VLAREBO: article 23 exemption reasoned position](../propositions/lk-86de62e5-1c49-405d-8190-28d436cecfc9.json) — package 2, passage `p-321a38526ba36df224103d6a` (PROPOSED)
+- [VLAREBO: project amendments for nonconforming submission](../propositions/lk-92d8806c-9040-4ca7-9126-263465fb5fbe.json) — package 2, passage `p-56a4495dc08fc48abf8b4324` (PROPOSED)
+- [VLAREBO: risk-land transfer exemption decision](../propositions/lk-2d8eff9d-01e9-4013-a9d5-ee188afdd761.json) — package 2, passage `p-77998c50b6b7b940c7ccf92c` (PROPOSED)
+- [VLAREBO: risk-land transfer assumption of obligations](../propositions/lk-17915250-6cd2-41f4-b088-a46d43abdce1.json) — package 2, passage `p-3bee78df6ed9bf8b52ad72cb` (PROPOSED)
+- [VLAREBO: closure exemption reasoned position](../propositions/lk-31b5aa34-fcb2-4725-aeaf-83a075bafedd.json) — package 2, passage `p-a37bd0d900424041353bf417` (PROPOSED)
+- [VLAREBO: non-recoverable dredging sediment soil use](../propositions/lk-7fdbc851-d4a2-404a-93de-04e67e1184a9.json) — package 3, passage `p-2cbe065bf1affb44895dc88f` (PROPOSED)
+- [VLAREBO: non-recoverable dredging sediment construction use](../propositions/lk-7a945a4e-caac-492a-8705-bd404c149137.json) — package 3, passage `p-eb92c516f96038dc542bba95` (PROPOSED)
+- [VLAREBO: cadastral work zone construction use](../propositions/lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e.json) — package 3, passage `p-6fb322968c4e242d4c43e1da` (PROPOSED)
+- [VLAREBO: small vehicle transport notification exemption](../propositions/lk-48235cfe-0cfa-4ec2-9f3a-1ff48d43ab1a.json) — package 3, passage `p-295fd8943f03fcd11670796f` (PROPOSED)
+- [VLAREBO: dewatered sediment removal or use](../propositions/lk-90f0dda3-905c-4ef8-b819-af9953f85f5c.json) — package 3, passage `p-4d343ab115e6fd7dbf38a67b` (PROPOSED)
+- [VLAREBO: recognition conditions for soil storage and treatment facilities](../propositions/lk-8d250fb8-d433-42bb-ad95-fa8e30f17d01.json) — package 3, passage `p-9175105219c316908978b0f4` (PROPOSED)
+- [VLAREBO: fee for OVAM ex officio intervention](../propositions/lk-55a0d7f3-109f-4cfe-9a49-d17a5fd6b53b.json) — package 3, passage `p-3363fcbdc7befe524c99e751` (PROPOSED)
+- [VLAREBO: construction soil use](../propositions/lk-05668929-f86d-4854-8234-3bdf2d8a4b39.json) — package 10, passage `p-ce9a0cd053a5a723b2a4cfb2` (PROPOSED)
+- [VLAREBO: remediation cofinancing eligible owner categories](../propositions/lk-f4b8fcc2-7c94-40ed-9143-f6b9864d874c.json) — package 10, passage `p-f656a73c5cf267456112483f` (PROPOSED)
+- [VLAREBO: remediation cofinancing eligible works and exclusions](../propositions/lk-f6833558-a77e-4aa5-9831-5d8fafef075c.json) — package 10, passage `p-482caa96ceb70fe7742c87a3` (PROPOSED)
+- [VLAREBO: three-calendar-year cofinancing ceiling](../propositions/lk-a723e3b8-daff-45b4-983b-a486abe9651b.json) — package 10, passage `p-014281d056adf22a82f4d7b6` (PROPOSED)
+- [VLAREBO: limited remediation project dossier](../propositions/lk-45f21869-f95a-4b33-a615-bb9c5b8ea372.json) — package 10, passage `p-a9824cc2f66aeabcc6d595d4` (PROPOSED)
+- [VLAREBO: remediation organisation subsidy programme procedure](../propositions/lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c.json) — package 10, passage `p-d3cd5f72d03d7763127461e4` (PROPOSED)
+- [VLAREBO: soil management organisation recognition conditions](../propositions/lk-cd341b92-185c-4512-a33d-6ec338d6e3e3.json) — package 10, passage `p-063c3a200428a00c97dc32d5` (PROPOSED)
+- [VLAREBO: specific information fee calculation hourly rates](../propositions/lk-d136d973-f3f2-4f76-bb7e-0372a781f679.json) — package 10, passage `p-91fca202adce2e4604458146` (PROPOSED)
+- [VLAREBO: remediation project safety and site impact information](../propositions/lk-678e7b46-9efc-469b-b386-46c0a45e02f1.json) — package 10, passage `p-e729a6f21542d3d075ada050` (PROPOSED)
+- [VLAREBO: project environmental impact report advisory consultation](../propositions/lk-67e8b248-af6d-44b7-a66d-d4cd3a1a3926.json) — package 10, passage `p-ff3a727b860c52aa3e5e2868` (PROPOSED)
+
 ## Passage-level triage
 
 | Package / position | Passage | Archive version | Blocks | Disposition |
 |---|---|---|---|---|
 | 1/1 | `p-268a926d5ed17ad29ad4e22e` | 9. / 1106066 | 1–3 | SELECTED EVIDENCE; residual review |
 | 1/2 | `p-5b626190e0ed247c9d1224a8` | 10. / 1106067 | 1 | SELECTED EVIDENCE; residual review |
-| 1/3 | `p-96db510fbfaabf50b91eee0d` | 96. / 1106153 | 2–3 | OPEN: substantive article review |
+| 1/3 | `p-96db510fbfaabf50b91eee0d` | 96. / 1106153 | 2–3 | SELECTED EVIDENCE; residual review |
 | 1/4 | `p-d90202769edaa939dbd1c1a3` | 130. / 1106187 | 1 | SELECTED EVIDENCE; residual review |
-| 1/5 | `p-ab35b416214ad9db68ca4d0c` | 131. / 1106188 | 1–2 | OPEN: substantive article review |
-| 1/6 | `p-44f6ff320a4bdfcfda93b296` | 131. / 1106188 | 3 | OPEN: substantive article review |
-| 1/7 | `p-19bbe353cad48f89cf244c05` | 131. / 1106188 | 5 | OPEN: substantive article review |
-| 1/8 | `p-f1a67f4fc60d69e5aa39048f` | 131. / 1106188 | 6 | OPEN: substantive article review |
+| 1/5 | `p-ab35b416214ad9db68ca4d0c` | 131. / 1106188 | 1–2 | SELECTED EVIDENCE; residual review |
+| 1/6 | `p-44f6ff320a4bdfcfda93b296` | 131. / 1106188 | 3 | SELECTED EVIDENCE; residual review |
+| 1/7 | `p-19bbe353cad48f89cf244c05` | 131. / 1106188 | 5 | SELECTED EVIDENCE; residual review |
+| 1/8 | `p-f1a67f4fc60d69e5aa39048f` | 131. / 1106188 | 6 | SELECTED EVIDENCE; residual review |
 | 1/9 | `p-e63850c47b43d5e85b149356` | 136. / 1106193 | 1–3 | SELECTED EVIDENCE; residual review |
-| 1/10 | `p-6f5f2f80d05cd0e2005b106f` | 138. / 1106195 | 1–4 | OPEN: substantive article review |
+| 1/10 | `p-6f5f2f80d05cd0e2005b106f` | 138. / 1106195 | 1–4 | SELECTED EVIDENCE; residual review |
 | 1/11 | `p-3f20b21dea9a08b99e90694a` | 140. / 1106197 | 1 | SELECTED EVIDENCE; residual review |
-| 1/12 | `p-3b651ae05f059a743c466d68` | 144. / 1106201 | 1 | OPEN: substantive article review |
+| 1/12 | `p-3b651ae05f059a743c466d68` | 144. / 1106201 | 1 | SELECTED EVIDENCE; residual review |
 | 1/13 | `p-0375420be48b0da3a0b4acb5` | 156. / 1106213 | 1 | SELECTED EVIDENCE; residual review |
 | 1/14 | `p-bae3c28787e2a499a7a7389a` | 213. / 1106270 | 1 | SELECTED EVIDENCE; residual review |
-| 1/15 | `p-5e366d033f4e95ed8afe9695` | 222. / 1106279 | 1–3 | OPEN: substantive article review |
-| 1/16 | `p-2249a762209b3a705ad642a6` | 226. / 1106283 | 1–6 | OPEN: substantive article review |
-| 1/17 | `p-c49f36e814072935a3a1a723` | 227. / 1106284 | 1 | OPEN: substantive article review |
+| 1/15 | `p-5e366d033f4e95ed8afe9695` | 222. / 1106279 | 1–3 | SELECTED EVIDENCE; residual review |
+| 1/16 | `p-2249a762209b3a705ad642a6` | 226. / 1106283 | 1–6 | SELECTED EVIDENCE; residual review |
+| 1/17 | `p-c49f36e814072935a3a1a723` | 227. / 1106284 | 1 | SELECTED EVIDENCE; residual review |
 | 1/18 | `p-b2fec9a6ae9ef50980dfefdd` | 236. / 1106293 | 1 | SELECTED EVIDENCE; residual review |
-| 1/19 | `p-977b991269fdb33a9884f033` | 53. / 1277551 | 1–4 | OPEN: substantive article review |
-| 1/20 | `p-71ac7ad8dbf2b217fbe8d3f9` | 145. / 1277604 | 1–4 | OPEN: substantive article review |
+| 1/19 | `p-977b991269fdb33a9884f033` | 53. / 1277551 | 1–4 | SELECTED EVIDENCE; residual review |
+| 1/20 | `p-71ac7ad8dbf2b217fbe8d3f9` | 145. / 1277604 | 1–4 | SELECTED EVIDENCE; residual review |
 | 2/1 | `p-2cca5fe81c1c67f60c764283` | III / 1277615 | 221–235 | OPEN: annex table/footnotes |
-| 2/2 | `p-904736a7f6c20137a91abee8` | 102. / 1285301 | 1–8 | OPEN: substantive article review |
+| 2/2 | `p-904736a7f6c20137a91abee8` | 102. / 1285301 | 1–8 | SELECTED EVIDENCE; residual review |
 | 2/3 | `p-30d19601cf2c99135f1bf068` | 61. / 1310285 | 1–7 | SELECTED EVIDENCE; residual review |
 | 2/4 | `p-5c3e48a5bca3b385c4cebe29` | 62. / 1310286 | 1–7 | SELECTED EVIDENCE; residual review |
 | 2/5 | `p-d4d76ff88a70c20acd83373a` | 83. / 1310287 | 1–3 | SELECTED EVIDENCE; residual review |
-| 2/6 | `p-61f94e0923bdfb8e9952685b` | 125/1. / 1335848 | 1–3 | OPEN: substantive article review |
-| 2/7 | `p-10950bc071fc0f987e5915e6` | 127. / 1335849 | 1–13 | OPEN: substantive article review |
+| 2/6 | `p-61f94e0923bdfb8e9952685b` | 125/1. / 1335848 | 1–3 | SELECTED EVIDENCE; residual review |
+| 2/7 | `p-10950bc071fc0f987e5915e6` | 127. / 1335849 | 1–13 | SELECTED EVIDENCE; residual review |
 | 2/8 | `p-c4859bcdb8f21300d8d9494a` | 129. / 1335851 | 1–20 | SELECTED EVIDENCE; residual review |
-| 2/9 | `p-1d504e2d0df8cef99c9e1869` | 132. / 1335852 | 2–21 | OPEN: substantive article review |
+| 2/9 | `p-1d504e2d0df8cef99c9e1869` | 132. / 1335852 | 2–21 | SELECTED EVIDENCE; residual review |
 | 2/10 | `p-81d62e577ed243d5f0959153` | 134. / 1335854 | 1–2 | SELECTED EVIDENCE; residual review |
-| 2/11 | `p-db81d485ae02e4900589b970` | 48. / 1356476 | 1–15 | OPEN: substantive article review |
-| 2/12 | `p-402347c1d482ed3b0251cdc7` | 51. / 1356481 | 1–2 | OPEN: substantive article review |
-| 2/13 | `p-321a38526ba36df224103d6a` | 52. / 1356483 | 1–4 | OPEN: substantive article review |
+| 2/11 | `p-db81d485ae02e4900589b970` | 48. / 1356476 | 1–15 | SELECTED EVIDENCE; residual review |
+| 2/12 | `p-402347c1d482ed3b0251cdc7` | 51. / 1356481 | 1–2 | SELECTED EVIDENCE; residual review |
+| 2/13 | `p-321a38526ba36df224103d6a` | 52. / 1356483 | 1–4 | SELECTED EVIDENCE; residual review |
 | 2/14 | `p-063c24b0f5dccc09772e2a04` | 54. / 1356484 | 1 | SELECTED EVIDENCE; residual review |
-| 2/15 | `p-56a4495dc08fc48abf8b4324` | 89. / 1356521 | 1–2 | OPEN: substantive article review |
-| 2/16 | `p-77998c50b6b7b940c7ccf92c` | 143. / 1356523 | 1–2 | OPEN: substantive article review |
+| 2/15 | `p-56a4495dc08fc48abf8b4324` | 89. / 1356521 | 1–2 | SELECTED EVIDENCE; residual review |
+| 2/16 | `p-77998c50b6b7b940c7ccf92c` | 143. / 1356523 | 1–2 | SELECTED EVIDENCE; residual review |
 | 2/17 | `p-e6ba0f57b52d11631920c9c5` | 146. / 1356524 | 1 | SELECTED EVIDENCE; residual review |
-| 2/18 | `p-3bee78df6ed9bf8b52ad72cb` | 147. / 1356525 | 1–5 | OPEN: substantive article review |
+| 2/18 | `p-3bee78df6ed9bf8b52ad72cb` | 147. / 1356525 | 1–5 | SELECTED EVIDENCE; residual review |
 | 2/19 | `p-987cf6eaa684f45738283d65` | 151. / 1356526 | 1–9 | SELECTED EVIDENCE; residual review |
-| 2/20 | `p-a37bd0d900424041353bf417` | 152/1. / 1356528 | 1–2 | OPEN: substantive article review |
+| 2/20 | `p-a37bd0d900424041353bf417` | 152/1. / 1356528 | 1–2 | SELECTED EVIDENCE; residual review |
 | 3/1 | `p-66cf8286c6f6643e76f6267d` | 160. / 1356531 | 1 | SELECTED EVIDENCE; residual review |
-| 3/2 | `p-2cbe065bf1affb44895dc88f` | 161. / 1356532 | 8 | OPEN: substantive article review |
+| 3/2 | `p-2cbe065bf1affb44895dc88f` | 161. / 1356532 | 8 | SELECTED EVIDENCE; residual review |
 | 3/3 | `p-2bd4eaeb9b52bfb1552de0d6` | 164. / 1356535 | 1–6 | SELECTED EVIDENCE; residual review |
 | 3/4 | `p-947aa2e237806c240ebe27e1` | 167. / 1356538 | 1 | SELECTED EVIDENCE; residual review |
-| 3/5 | `p-eb92c516f96038dc542bba95` | 168. / 1356539 | 9 | OPEN: substantive article review |
-| 3/6 | `p-6fb322968c4e242d4c43e1da` | 172. / 1356543 | 1 | OPEN: substantive article review |
+| 3/5 | `p-eb92c516f96038dc542bba95` | 168. / 1356539 | 9 | SELECTED EVIDENCE; residual review |
+| 3/6 | `p-6fb322968c4e242d4c43e1da` | 172. / 1356543 | 1 | SELECTED EVIDENCE; residual review |
 | 3/7 | `p-48c01337e07fd6fc22e13b6d` | 173. / 1356544 | 1–6 | SELECTED EVIDENCE; residual review |
 | 3/8 | `p-8aa9def2dcd80669b66cd5f3` | 173/1. / 1356545 | 1–2 | SELECTED EVIDENCE; residual review |
-| 3/9 | `p-295fd8943f03fcd11670796f` | 173/1. / 1356545 | 3 | OPEN: substantive article review |
+| 3/9 | `p-295fd8943f03fcd11670796f` | 173/1. / 1356545 | 3 | SELECTED EVIDENCE; residual review |
 | 3/10 | `p-fcd344d321691957008896b5` | 190. / 1356563 | 4–12 | SELECTED EVIDENCE; residual review |
 | 3/11 | `p-211a0a16ab69d9fd54fad1d6` | 197. / 1356629 | 1 | SELECTED EVIDENCE; residual review |
-| 3/12 | `p-4d343ab115e6fd7dbf38a67b` | 201. / 1356640 | 8 | OPEN: substantive article review |
-| 3/13 | `p-9175105219c316908978b0f4` | 203. / 1356655 | 1–20 | OPEN: substantive article review |
-| 3/14 | `p-3363fcbdc7befe524c99e751` | 221. / 1356679 | 1 | OPEN: substantive article review |
+| 3/12 | `p-4d343ab115e6fd7dbf38a67b` | 201. / 1356640 | 8 | SELECTED EVIDENCE; residual review |
+| 3/13 | `p-9175105219c316908978b0f4` | 203. / 1356655 | 1–20 | SELECTED EVIDENCE; residual review |
+| 3/14 | `p-3363fcbdc7befe524c99e751` | 221. / 1356679 | 1 | SELECTED EVIDENCE; residual review |
 | 3/15 | `p-cb728d0ab4e198c709a5925f` | Annex I / 1356683 | 1–20 | SELECTED EVIDENCE; residual review |
 | 3/16 | `p-d23f48e03108987045f06718` | Annex I / 1356683 | 21–40 | OPEN: legacy table hierarchy |
 | 3/17 | `p-3aef641f254c64256eea8db5` | Annex I / 1356683 | 41–60 | OPEN: legacy table hierarchy |
@@ -256,25 +297,25 @@ Total: 200 mapped passages; 44 distinct evidence-cited passages; 44 proposed pro
 | 9/18 | `p-d4d36ee8808c791007c86619` | IV / 1356702 | 981–992 | OPEN: annex table/footnotes |
 | 9/19 | `p-2e8d4ae2265ea56b3723060d` | IV / 1356702 | 994 | SELECTED EVIDENCE; residual review |
 | 9/20 | `p-b564b7b32e629bfb1133cd69` | 21. / 1494946 | 1–11 | SELECTED EVIDENCE; residual review |
-| 10/1 | `p-ce9a0cd053a5a723b2a4cfb2` | 158. / 1494947 | 1–20 | OPEN: substantive article review |
-| 10/2 | `p-f656a73c5cf267456112483f` | 54/2. / 1520627 | 1–12 | OPEN: substantive article review |
-| 10/3 | `p-482caa96ceb70fe7742c87a3` | 54/3. / 1520628 | 1–10 | OPEN: substantive article review |
+| 10/1 | `p-ce9a0cd053a5a723b2a4cfb2` | 158. / 1494947 | 1–20 | SELECTED EVIDENCE; residual review |
+| 10/2 | `p-f656a73c5cf267456112483f` | 54/2. / 1520627 | 1–12 | SELECTED EVIDENCE; residual review |
+| 10/3 | `p-482caa96ceb70fe7742c87a3` | 54/3. / 1520628 | 1–10 | SELECTED EVIDENCE; residual review |
 | 10/4 | `p-a357403f827100c18cab4487` | 54/5. / 1520629 | 1–3 | SELECTED EVIDENCE; residual review |
 | 10/5 | `p-4f75fd3a479c01da0d51a58c` | 54/7. / 1520630 | 1–6 | SELECTED EVIDENCE; residual review |
-| 10/6 | `p-014281d056adf22a82f4d7b6` | 54/14. / 1520631 | 1–2 | OPEN: substantive article review |
+| 10/6 | `p-014281d056adf22a82f4d7b6` | 54/14. / 1520631 | 1–2 | SELECTED EVIDENCE; residual review |
 | 10/7 | `p-32fe4d9f049133800344ea4a` | 54/15/3. / 1520642 | 1–4 | SELECTED EVIDENCE; residual review |
 | 10/8 | `p-f582f247c47f0d254b0b3104` | 54/15/5. / 1520644 | 1–4 | SELECTED EVIDENCE; residual review |
 | 10/9 | `p-52d56824866ccca2538ae2bf` | 54/15/6. / 1520645 | 1 | SELECTED EVIDENCE; residual review |
 | 10/10 | `p-7070783f5b21753df632941f` | 64. / 1520649 | 1–11 | SELECTED EVIDENCE; residual review |
 | 10/11 | `p-2ca687835df7a3441098758f` | 81. / 1520651 | 1–5 | SELECTED EVIDENCE; residual review |
-| 10/12 | `p-a9824cc2f66aeabcc6d595d4` | 91. / 1520652 | 1–20 | OPEN: substantive article review |
-| 10/13 | `p-d3cd5f72d03d7763127461e4` | 135. / 1520655 | 1–3 | OPEN: substantive article review |
+| 10/12 | `p-a9824cc2f66aeabcc6d595d4` | 91. / 1520652 | 1–20 | SELECTED EVIDENCE; residual review |
+| 10/13 | `p-d3cd5f72d03d7763127461e4` | 135. / 1520655 | 1–3 | SELECTED EVIDENCE; residual review |
 | 10/14 | `p-1dcc6a7498e57c4cd9aaf0db` | 139. / 1520656 | 1–5 | SELECTED EVIDENCE; residual review |
-| 10/15 | `p-063c3a200428a00c97dc32d5` | 202. / 1520658 | 1–20 | OPEN: substantive article review |
-| 10/16 | `p-91fca202adce2e4604458146` | 218. / 1520660 | 2–3 | OPEN: substantive article review |
+| 10/15 | `p-063c3a200428a00c97dc32d5` | 202. / 1520658 | 1–20 | SELECTED EVIDENCE; residual review |
+| 10/16 | `p-91fca202adce2e4604458146` | 218. / 1520660 | 2–3 | SELECTED EVIDENCE; residual review |
 | 10/17 | `p-ffd2c1bd1894b612c1eaa928` | 180. / 1526757 | 21–23 | SELECTED EVIDENCE; residual review |
 | 10/18 | `p-e50149cf17823eb94175777e` | 181. / 1526758 | 2–3 | SELECTED EVIDENCE; residual review |
-| 10/19 | `p-e729a6f21542d3d075ada050` | 78. / 1533808 | 21–33 | OPEN: substantive article review |
-| 10/20 | `p-ff3a727b860c52aa3e5e2868` | 78/1. / 1533809 | 1 | OPEN: substantive article review |
+| 10/19 | `p-e729a6f21542d3d075ada050` | 78. / 1533808 | 21–33 | SELECTED EVIDENCE; residual review |
+| 10/20 | `p-ff3a727b860c52aa3e5e2868` | 78/1. / 1533809 | 1 | SELECTED EVIDENCE; residual review |
 
 Do not edit generated assignment pages. Independent review, current-version applicability, cross-references, outstanding signals and duplicate reconciliation remain open. No source archive or runtime changes.
