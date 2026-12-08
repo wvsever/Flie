@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 581. Passage ranges: 80037.
+Sources: 583. Passage ranges: 80104.
 
 ## Extraction status
 
-- EXTRACTED: 568
+- EXTRACTED: 570
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -64,6 +64,7 @@ Sources: 581. Passage ranges: 80037.
 | [PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv](sources/constructiv-statutes-cao-2026.md) | VERIFIED | EXTRACTED | 6 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
+| [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived](sources/nar-cao-46-night-work.md) | VERIFIED | EXTRACTED | 52 |
 | [National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text](sources/nar-cao-68-camera-surveillance.md) | VERIFIED | EXTRACTED_WITH_GAPS | 34 |
 | [National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text](sources/nar-cao-81-online-communication-monitoring.md) | VERIFIED | EXTRACTED | 55 |
 | [PC 124 collective agreement of 4 December 2014 on the conditions and arrangements for agency work in construction (125614/CO/124), made binding by royal decree of 26 October 2015](sources/pc124-agency-work-cao-2014-12-04.md) | VERIFIED | EXTRACTED | 38 |
@@ -88,6 +89,7 @@ Sources: 581. Passage ranges: 80037.
 | [PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories](sources/pc124-cao-2019-09-30-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
 | [PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)](sources/pc124-cao-2022-05-12-basic-safety.md) | VERIFIED | EXTRACTED | 24 |
+| [PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived](sources/pc124-cao-2023-06-26-application-procedures.md) | VERIFIED | EXTRACTED | 15 |
 | [PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 archived separately as pc124-risk-groups-cao-binding-2024-01-25](sources/pc124-cao-2023-06-26-risk-groups.md) | VERIFIED | EXTRACTED | 40 |
 | [PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), first 2023 to 2024, extended to 31 December 2026 by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy](sources/pc124-cao-2023-06-26-training-employment.md) | VERIFIED | EXTRACTED | 142 |
 | [PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)](sources/pc124-cao-2023-06-26-travel.md) | VERIFIED | EXTRACTED | 7 |
