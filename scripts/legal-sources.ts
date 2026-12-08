@@ -5514,6 +5514,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '6134a8cc4293a6cb84f4e697f2dddab6b44ea5479569c79bbb2f510a799c3edf',
   },
   {
+    id: 'check-inhoudingsplicht-service',
+    title:
+      'Check inhoudingsplicht, the online check of FOD Financien and RSZ whether an invoice must be withheld for a contractor (not law)',
+    url: 'https://checkinhoudingsplicht.be/',
+    how: 'browser',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0c764a0b6642e1cc0e2902f41833a6fc818bf71b87bb7f88dace17391ea05393',
+  },
+  {
     id: 'income-tax-code-art-275-1-income-2026',
     title:
       'Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus',
