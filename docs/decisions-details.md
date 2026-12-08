@@ -1283,6 +1283,8 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819), [legal sources](legal-sources.md#the-prior-notice-for-construction-sites)
 
+*Note, 8 December 2026:* for construction works below the declaration amounts with a recorded prior notice, the owner now shows *unknown* rather than *required* ([D-470ba215-7ab8-42d4-859a-212bd28412c4](#d-470ba215-7ab8-42d4-859a-212bd28412c4), item 179). The reading of the "other works" above is unchanged.
+
 ## D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2
 
 **Cleaning registration: chapter in force on 1 January 2024, registration from 1 September 2024**
@@ -1598,3 +1600,33 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC26 ([ADR 0047](adr/0047-another-companys-crew.md)), BC23 ([ADR 0046](adr/0046-site-coordination.md)).
 
 **Owning detail** — the ADR amendments to ADRs 0046 and 0047.
+
+## D-470ba215-7ab8-42d4-859a-212bd28412c4
+
+**The owner accepts the recommendations on the Fable review's questions**
+
+**Status** — Decided by the project owner on 8 December 2026 ("accept the recommendations"), on the questions of the [Fable review of 7 December 2026](legal-sources.md#rule-check-review-7-december-2026), checklist items 179 to 190.
+
+**Decision and reason** — Where Fable marks a claim not settled, Flie shows it as unknown and says what is known ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6), [D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)), and the advice leads to the careful choice without claiming it is law:
+
+- **179.** A construction work below the declaration amounts with a recorded prior notice reads *unknown*, not *required*. The reason says the saved texts do not settle it, what not declaring when due costs, and that the prior notice itself is due. This changes the owner's earlier reading under [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed) for construction works only.
+- **180.** A basic safety training before 1 April 2022 gives an *unknown* PC 124 refresher, with 31 December 2035 (or ten years after a later entry) as the latest date if it counts under art. 6.
+- **181.** Site information is reminded for each new site, up to the worker's first day there; office screens only.
+- **182.** The agency-worker ground of art. 6 of the PC 124 agreement is offered among the exemption grounds.
+- **183.** The first-month line keeps reading *due*, with its warning that the month may have passed.
+- **184.** The invoice archive counts seven years from the later of the year paid and the year sent in, because the VAT Code counts from the invoice's date, which Flie does not record.
+- **185.** A Brussels lorry first registered from 1 October 1996 to 30 September 2001 keeps no estimate; the Gazette's erratum, if any, is added to the texts to download.
+- **186.** The EEA, Swiss and UK agreements are added to the texts to download; until saved, those A1 entries stay unverified.
+- **187.** Workers' screens do not show their own Checkinatwork duty; the office note stays.
+- **188.** The office's Saturday note adds what the Act of 6 April 1960 says on the notice and the work rules, as found in the saved copy.
+- **189.** For a company that recorded PC 124 for its manual workers, the PC 124 replacement day is the suggested default; it stays changeable.
+- **190.** The yearly hours of royal decree no. 213 show both counts, from 9 hours and from 8 hours, saying the texts do not settle which applies.
+
+**Conditions** — Advice only ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); worker screens unchanged; the new wording is reviewed by Fable before it is called reviewed.
+
+**Alternatives considered** — Keeping *required* for item 179 as an openly careful choice; showing an assumed date for item 180; estimating Euro II for item 185.
+
+**Affected tickets** — ADRs 0033, 0037, 0039, 0042 and 0044.
+
+**Owning detail** — [Owner checklist](owner-decisions.md), [legal sources](legal-sources.md#rule-check-review-7-december-2026)
+
