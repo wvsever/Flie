@@ -627,3 +627,123 @@ The archived FOD Financiën and RSZ page `check-inhoudingsplicht-service` (guida
 - [Combined invoice withholding: RSZ/funds 35%, RSVZ 15%, together 50%; total across all regimes never exceeds 50% of the invoice excluding VAT](../propositions/lk-ca3582d9-7def-4827-9915-ddbf7c47c311.json)
 - [Principal or contractor paying for article 30bis works must withhold 15% (excl. VAT) and pay it to RSVZ when the payee is listed with self-employed social debts](../propositions/lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json)
 - [Tax withholding (FOD Financiën): principals and contractors in construction (incl. ready-mix concrete), security and meat sectors check tax debts of contractors and withhold and pay a percentage of the invoice](../propositions/lk-2375598e-871e-4bff-9d72-627d3a613591.json)
+
+## Third update with main's new downloads
+
+Main added mostly guidance sources (RSZ Checkinatwork portal, DLPA and Securex on the RSVZ withholding, FOD WASO, RSZ and Liantis on flexi-jobs, the Belcotax brochure, overtime circulars) and the royal decree of 8 March 1990. Three checks applied them; only `limitations` changed. Guidance never overrides a law text: conflicts are recorded as `Contradiction:`.
+
+## Checkinatwork portal and part-time records
+
+
+### New sources applied
+- `rsz-checkinatwork-portal`, news item of 30 July 2026 (`p-acdc708404197f2bf4df9764`, guidance, not law): cites Programme Act 30 May 2026 arts. 124-131 (IN and OUT registration for works in immovable property, sites of EUR 500,000 or more excluding VAT) and says the registration obligation will only take effect on 1 April 2027; from that date Check in at work can no longer be used for these works. This archives the RSZ service date. It does not settle the law: it conflicts with the legal commencement of 1 January 2027 (royal-decree-2026-09-16 art. 8, `p-234af3c95525b1b18e73b4d0`; Programme Act 2026 arts. 129 and 131).
+- `part-time-deviation-control-royal-decree-1990-03-08` art. 1 (`p-2f8add3f869fffaa15981b2b`): content of the art. 160 document of the Programme Act 1989 (period, date, worker name and register number, the worker signs at each art. 161 entry, the employer signs at least once a week; the model annex image is not in the archive, `p-0c087fb2bcbde7a45a78364f`). Justel gives entry into force on 1 May 1990 (`p-98c8a2964647bc2ede0fc26c`, art. 3 `p-a6ff9e61e705c876178de8ba`). The consolidation runs only to 30 June 2017 and the decree says nothing about presence registration.
+
+### Propositions changed
+- [lk-47f4364c](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): the "1 April 2027 in no archived text" line now points to the portal and records the conflict between guidance and law.
+- [lk-57eb9e5f](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): same.
+- [lk-8d0d007c](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): same.
+- [lk-3af77882](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): same.
+- [lk-a67d8e9b](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): same.
+- [lk-6df412f6](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): same.
+- [lk-ffc013b2](../propositions/lk-ffc013b2-8064-498f-a437-0b4dacf3c525.json): new cross-check on what the art. 160 document must contain under RD 8 March 1990 art. 1. Replacing that document with the RSZ database rests only on the Programme Act 2022. No archived text says how the signature requirements apply to the database.
+
+### Contradictions
+- RSZ guidance `rsz-checkinatwork-portal` (`p-acdc708404197f2bf4df9764`) gives 1 April 2027. royal-decree-2026-09-16 art. 8 (`p-234af3c95525b1b18e73b4d0`) and Programme Act 2026 arts. 129 and 131 give 1 January 2027. Recorded in the 6 propositions above. The guidance does not settle the law.
+
+### Still open
+- Neither archived text says how the RSZ service date relates to the legal commencement (for example a tolerance period). No archived legal text sets 1 April 2027.
+- How the 1990 decree's signature requirements apply when the RSZ database replaces the art. 160 document. The model annex is not reproduced in the archive.
+- `rsvz-withholding-start-2026-10-30` is still not archived. It is not relevant to these propositions.
+
+## RSVZ withholding guidance (DLPA, Securex)
+
+
+Both new sources are private-sector commentary, not law. They carry less weight than RSZ, RSVZ or FOD Financiën guidance and none against the law text. Every added line says so.
+
+### New sources applied
+- `dlpa-withholding-self-employed-2026-10-01` (DLPA article, undated, no article numbers):
+  - `p-a1c29d4f3fec3af9eb3cc400`: heading and introduction say checks start "vanaf 1 oktober 2026". It applies to every professional principal whatever its sector, but not to private principals with works done exclusively for private purposes. It lists the counted debts (including KBO partner/helper fines) and names checkinhoudingsplicht.be. It also claims the principal can be held liable for the contractor's debts.
+  - `p-234261845802ecc2b5a7d0f5`: exceptions (including "contested in court", which the law does not have). It gives EUR 2,647.00 for 2026 and 15% excluding VAT. A debtor designated for both RSZ and tax debts is not also designated for RSVZ debts. The total across all regimes is capped at 50%. Its percentage table is an image, so the archived text has no percentages. The check page shows green (a control certificate can be downloaded as proof) or red (it gives the percentage, the account number and the payment reference). It advises paying the withholding first, then the balance.
+  - `p-7c1d5dff22339172a4742dfb`: the fine is 15%, capped at EUR 10,578.23 for 2026 and doubled without cap on repetition. A principal that leaves its fine unpaid can get a red status. On the start date: originally planned for 1 January 2026, then postponed. RSVZ sends the first reminder letters on 1 October 2026, and the first withholdings come from 30 October 2026.
+- `securex-withholding-construction-cleaning-faq` (last updated 19 August 2026):
+  - `p-4b0bfbb4c81384243efc60ed` and `p-435f3ea6af0f4039b1f7c748`: the system is operational from 1 October 2026 (reminder letters) and the first withholdings come from 30 October 2026. A red status in the "Sociale zekerheid" section means withholding applies.
+  - `p-85b28a80085a7b6b10d7bf4c`: EUR 2,647 for reference year 2026.
+  - `p-c305d9f7a3aa57c15192a718`: a monthly cycle (analysis on the 1st of the month, review on the last Thursday).
+  - `p-aff7f17b7c6f84e21d617a8c` and `p-f88d0abec621b0aaaee70ec6`: a payment is recorded late, and the status can be lifted.
+  - `p-eae667f99d5893321037fcf8`: debts of active or helping partners can count.
+  - `p-266c7570c01f528f4a137106`: 15% excluding VAT.
+  - `p-ec2e3a49263535ba004866b3` and `p-efbb8b8c6e87af22d15b5728`: scope is construction and cleaning (immovable works).
+  - The archived FAQ covers only the RSVZ regime. It does not mention the 50% cap, the payment account or the tax thresholds and percentages, even though the brief listed those topics.
+
+### Propositions changed
+- [Sector measure, construction and cleaning](../propositions/lk-98279092-9e92-4b6f-aee1-e7c93205052c.json): adds the scope cross-check.
+- [15% above EUR 2,500](../propositions/lk-0b74a1da-3ade-4dc6-914c-f42eb924b493.json): adds the EUR 2,647 confirmation and the contradiction on principal liability.
+- [Check website](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json): adds the check-service details and the monthly cycle.
+- [Professionals only](../propositions/lk-3ce21f96-4268-4863-bf55-ce09c433204a.json): adds scope, plus a contradiction (the "particulier" wording and the contested-debt exception).
+- [Committee fines](../propositions/lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134.json): adds the fine cross-check and the contradiction on liability.
+- [Operational end 2025](../propositions/lk-7b342a47-cede-4eee-9ed6-192d9a8ea936.json): adds the start-date line and a contradiction (1 Jan 2026 to 1 Oct 2026 versus 1 July 2024).
+- [Overlap reading](../propositions/lk-5f109a0e-b9df-433c-87d3-543fa10963b3.json): adds the overlap line.
+- [Bill 15%](../propositions/lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json): adds the start date, the payment account and the cap.
+- [Bill KBO fine](../propositions/lk-a4c3b6d1-3dfa-4286-a019-26a11aa59431.json): unpaid KBO fines count as debts.
+- [RSVZ from 30 Oct](../propositions/lk-67bbe499-47ca-4496-aae6-fbfbfd282967.json): adds the start date, a start contradiction, scope and the payment account.
+- [Check before every payment](../propositions/lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json): adds the start date, the check service, certificate keeping and the monthly cycle.
+- [Debts and EUR 2,647](../propositions/lk-7de305a5-c478-4dbd-bc93-071a8e083578.json): adds the start date, the threshold, the debts list and the contested-debt contradiction.
+- [Combined 50%](../propositions/lk-ca3582d9-7def-4827-9915-ddbf7c47c311.json): adds the cap and the payment account.
+- [Not if RSZ and tax](../propositions/lk-1dfab1b2-2825-4be3-87a1-200acc7966b2.json): adds the overlap line.
+- [Sanction 15%, EUR 10,578.23](../propositions/lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7.json): adds the fine line and the contradiction on liability.
+- [Art. 15/1 definitions](../propositions/lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053.json): adds scope.
+- [Debts and EUR 558.55](../propositions/lk-06568953-81fa-433e-a50f-d0e96f0af424.json): adds the threshold, the debts list and the contested-debt contradiction.
+- [Public database](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json): adds the check service, the monthly cycle and the contradiction on liability.
+- [Withhold and pay to RSVZ](../propositions/lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json): adds the payment account and the contradiction on liability.
+- [Fine, EUR 2,232.14](../propositions/lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea.json): adds the fine line and the contradiction on liability.
+- [KBO fines EUR 500-4,000](../propositions/lk-9516ac11-7b2f-41dc-9cc9-7f09a7244e6b.json): unpaid KBO fines count as debts.
+- [Entry into force by 1 July 2024](../propositions/lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601.json): adds the start date and a start contradiction.
+- [FOD tax withholding](../propositions/lk-2375598e-871e-4bff-9d72-627d3a613591.json): DLPA confirms the RSVZ withholding comes on top of the tax and RSZ withholding, the both-debts exclusion and the 50% cap. It gives no tax percentage.
+- [Art. 55 § 5 database/certificate](../propositions/lk-72747e17-681b-444b-afae-a33dd8e23edc.json): the DLPA check flow settles nothing in art. 55 § 5.
+
+### Contradictions
+- **Start date (guidance against guidance):** only DLPA's heading and introduction put the check at 1 October 2026. Its own "Inwerkingtreding" paragraph and Securex both say 1 October is when RSVZ sends the first reminder letters, and that withholdings start on 30 October 2026. That agrees with Embuild Antwerpen and RSVZ guidance, so there is no real conflict on the withholding date.
+- **Start date (guidance against law notes):** DLPA says the start was planned for 1 January 2026 and moved to 1 October 2026. The royal-decree-38-1967 notes (`p-d1fd1bc5f33efbce48d7361d`) give art. 15/1 an entry into force of 1 July 2024. The deferring instrument is still not archived (`rsvz-withholding-start-2026-10-30`, NO_COPY).
+- **Principal liability:** DLPA says a principal that does not withhold can be held liable for the contractor's debts. RD 38 art. 15/1 has no such joint liability, and art. 17bis § 1quinquies provides only a fine.
+- **Exceptions:** DLPA adds an exception for debts contested in court and writes the private-principal exception as "particulier". Art. 15/1 § 1, 5° has no contested-debt exception, and § 7 covers only natural persons acting exclusively for private purposes.
+- **Payment timing:** DLPA's advice to pay the withholding first and the balance afterwards differs from art. 53bis/2 ("at the same time"). It is recorded as advice, not as a contradiction line.
+
+### Still open
+- `rsvz-withholding-start-2026-10-30`: no copy. Neither the 1 October nor the 30 October 2026 date is backed by an archived legal text.
+- Payment account (RSVZ account under art. 53bis/2, or the RSZ account per RSZ guidance): not settled. Neither new source names the account.
+- 50% cap: still guidance only (RSZ guidance, now also DLPA), with no legal basis. DLPA's combined-percentage table is an image and is not in the archive.
+- Validity period of the control certificate: not stated in any archived source.
+- Legal basis for the monthly RSVZ cycle (Securex): none archived.
+
+## Flexi-job guidance, Belcotax and code 57
+
+
+### New sources applied
+- `fod-waso-flexi-job-contract` (guidance, not law). Context and employers (`p-d52ffc4380a7d16e6c8ff861`, `p-a23911c037ba3c8ee0e6a138`): from 1 July 2026 the scheme is open to the whole private and public sector, with general exclusions for sex work and artistic functions. Workers (`p-7148357db7f06282180cde17`, `p-b8f789237b07cf1cb8cb899f`): the 4/5 condition in T-3 and the conditions in quarter T, including the 2026 agency-worker and affiliated-company exceptions, a recording system, and T/T+1 after a full-time to 4/5 reduction. These confirm the archived art. 4. Framework agreement and contract (`p-86dc2c61b0175bf32a27557a`, `p-744127048429e5d3882dfe63`): the framework agreement must be written, and both are kept at the place of work. Pay (`p-1d76f262cc08fadc971732e4`, `p-3a45de8b31b14fddee31590d`, `p-bf97967a34eb7c838903f092`): flexi holiday pay is 7.67%; the floor is the CAO scale or the GGMMI. The 150% ceiling excludes allowances set by law or CAO, includes allowances from individual agreements or company policy, and is checked per pay period. PC 302 amounts: floor EUR 11.87 from 1 March 2026, ceiling EUR 21 from 1 July 2026. Annual consultation with employee representatives (`p-2cc5272b9ff268cbc6a4e355`). Tax questions are referred to FOD Financiën (`p-36df265e1aacb652c1397037`).
+- `rsz-dmfa-flexi-scope` (RSZ instructions 2026/4, not law). Scope since 1 July 2026 (`p-360445ae29d66f378a6bf956`). Opt-out list: PC 323, PC 320 (part), PC 144, PC 145 (part) and PC 143 (part) (`p-370723642dec6a3e1d4aba54`). The list has no PC 124 and does not yet include PC 121. Procedure (`p-db705241c5996aa45b0ad458`): requests reach RSZ by 30 September and take effect on 1 January; the conversion window ran until 31 August 2026. Criteria (`p-b89e5a0d356db49b73c46d42`): RSZ-verifiable criteria only; seniority or experience conditions are not allowed for a partial opt-out. A volume cap is possible only in welfare and health (`p-911fa25ed8f1c1f0e3be4805`). Function exclusions (`p-def10e3e03c60e253fc4498f`).
+- `liantis-flexi-job-sector-exclusions` (2 October 2026, not law; `p-9c3b888ebd9f66980308bf75`). An exclusion that exists only in a CAO and not in a royal decree cannot be checked by RSZ, and RSZ will accept the declaration. The employer should in principle still respect the CAO, but whether the inspectorate would sanction a breach is open. The page also dates the new royal decree "from 1 October 2026".
+- `belcotax-on-web-brochure-income-2026` (not law). The 281.10 field 2.198, code 262, covers flexi-job pay of a non-pensioner (`p-dfbc410749234b5a2705f541`; qualification 88 `p-cf36a37a498e2eaf7e5e8375`). Its validation limit is EUR 18,440.00 for income 2026 (`p-e0fb99b1e554fddba33d510f`). The brochure has no entry on the construction team-work exemption, code 57 or the hourly amount (searched "ploeg", "onroerende staat", "275/5", "2755", "13,75"). It therefore settles neither the code 57 return treatment nor the 2026 indexed amount.
+- `circular-2026-c-40-overtime-road-rail-works` (16 March 2026, not law). Para. 60 reproduces the coordinated annex IIIbis KB/WIB 92 after the royal decree of 20 December 2024 (`p-5d29ce4be3b072cfdd13b7d6`, `p-6834a826670c0ed95d380228`): "57 ploegenarbeid werken in onroerende staat (Art. 275/5, § 5, WIB 92)", alongside codes 06, 53, 63, 74 and 75. Its special rules cover overtime codes only (`p-5adc2d9a0d53cde05d68883c`). Paras. 50 and 54 (`p-622059d831de21185a08567e`) describe, for overtime, a second withholding return with the code, filed for the same period as the first.
+- `circular-2024-c-6-overtime` and `circular-2025-c-53-overtime`: none of the G4 propositions concerns overtime itself, so these were not applied.
+
+### Propositions changed
+- [Flexi-job income tax exemption capped at EUR 12,000](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): adds the scope cross-check (FOD WASO, RSZ and Liantis), the contradiction between Liantis's 1 October date and the royal decree, and the contradiction between Belcotax's EUR 18,440 and the statutory EUR 8,955.
+- [Flexi sector authorisation or exclusion by royal decree](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): adds the scope cross-check, the Liantis date contradiction, and confirmation of the procedure and criteria from the RSZ instructions.
+- [Flexi exclusions (same employer, affiliated company, T-3/T-4)](../propositions/lk-7db51bae-ff03-4731-b900-6f2ce2975612.json): FOD WASO confirms the 2026 art. 4 conditions and the existing later-amendment contradiction. The PC 124 opt-out is not listed by RSZ.
+- [Flexi-wage floor and ceiling](../propositions/lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9.json): FOD WASO confirms the amended art. 5 (the ceiling excludes legal and CAO allowances and is checked per pay period), and gives the indexed PC 302 amounts and flexi holiday pay. It has no PC 124 amount.
+- [Flexi declaration to RSZ by the 5th day](../propositions/lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json): FOD WASO confirms the recording system, the written framework agreement, keeping documents at the workplace and annual consultation. Neither guidance page describes the art. 21/1 declaration.
+- [Code 57 withholding return](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): the "code 57's current wording is not verified" sentence is rewritten. The code 57 wording is now found in circular 2026/C/40's reproduction of annex IIIbis. A cross-check is added on the second-return practice for overtime codes and on Belcotax giving nothing.
+- [Burden of proof and records](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): "annex IIIbis not archived in consolidated form" is corrected to say the circular 2026/C/40 reproduction exists. Annex IIIbis has no § 5 proof rule. Art. 95² and annex IIIter are still not archived.
+- [Gross hourly wage EUR 13.75 (indexed)](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): Belcotax gives no amount. EUR 17.64 still applies for income 2026, and the 2027 indexed amount is still open.
+
+### Contradictions
+- [Flexi cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): the Belcotax brochure caps the flexi non-pensioner field 2.198 at EUR 18,440 for income 2026 (`p-e0fb99b1e554fddba33d510f`). `act-2025-12-18-various-tax` art. 19 (`p-081511def08cdb6181f992cf`) sets the exemption cap at EUR 8,955 without indexation. The figure is unexplained; it may be a reporting ceiling and not the exemption cap. The statute governs.
+- [Flexi cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json) and [sector authorisation](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): Liantis gives the new exclusion royal decree as applying "from 1 October 2026", and the same page also says 1 January. `flexi-job-scope-amendment-royal-decree-2026-11-29` applies the PC 121 exclusion from 1 January 2027. The royal decree governs.
+- The archived guidance does not contradict the law on PC 124. RSZ does not list PC 124 among the opt-outs, which matches the royal decrees.
+
+### Still open
+- The binding effect of the PC 124 agreement of 15 October 2026, which excludes flexi-jobs on sites, is still open. No royal decree takes it in and no decree makes it generally binding. Liantis says RSZ cannot check it and that inspectorate enforcement is uncertain. It is also not established whether its basic-safety-training condition is an RSZ-verifiable criterion.
+- What the Belcotax EUR 18,440 limit represents.
+- The indexed team-work hourly amount for income 2027. Art. 95² and annex IIIter KB/WIB 92, and an authentic consolidated annex IIIbis. The authentic royal decree of 20 December 2024 is archived, but not a consolidated annex.
+- `rsvz-withholding-start-2026-10-30` (no copy) does not concern G4.
