@@ -1201,6 +1201,72 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '601e09167e9ab7e3d98871164cac54c61b47466b9d622a9d18bf03278a96190c',
   },
   {
+    id: 'social-criminal-law-amendment-act-2026-03-16',
+    title:
+      'Act of 16 March 2026 amending the Act of 5 March 1952 on criminal surcharges, the Social Penal Code and various provisions of social criminal law (new art. 101 sanction levels; in force with Books I and II of the Criminal Code), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/03/16/2026002190/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff',
+  },
+  {
+    id: 'criminal-surcharges-act-1952-03-05',
+    title:
+      'Act of 5 March 1952 on criminal surcharges (opdeciemen) on criminal fines, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1952/03/05/1952030505/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '00b046d361889269e48e7089b6c2d0f25717029a7bb9e4b82a7c174ddddf9b70',
+  },
+  {
+    id: 'eea-joint-committee-decision-76-2011-social-security',
+    title:
+      'EEA Joint Committee Decision No 76/2011 of 1 July 2011 amending Annex VI (social security) and Protocol 37 to the EEA Agreement (extends Regulations (EC) No 883/2004 and 987/2009 to Iceland, Liechtenstein and Norway), Dutch text as published in OJ L 262 of 6 October 2011; later amending decisions not included',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22011D0076',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '35d8030278c4253486429e17e9310e548cb32bfeddb6cfc0b52685c32295b3c2',
+  },
+  {
+    id: 'eu-swiss-joint-committee-decision-1-2012-social-security',
+    title:
+      'Decision No 1/2012 of the EU-Swiss Joint Committee under the Agreement on the free movement of persons of 31 March 2012 replacing Annex II (coordination of social security systems; applies Regulations (EC) No 883/2004 and 987/2009), Dutch text as published in OJ L 103 of 13 April 2012; later amending decisions not included',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22012D0195',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c1ad232ffa5297d2b4c0c89e230ef59106a0f01003907b8caa9575860a659e56',
+  },
+  {
+    id: 'eu-uk-trade-cooperation-agreement-2021',
+    title:
+      'EU-UK Trade and Cooperation Agreement of 30 April 2021, including the Protocol on social security coordination (arts. SSC.1 ff.), Dutch text as published in OJ L 149 of 30 April 2021; later Partnership Council decisions not included',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22021A0430(01)',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c0d50e10ff3e56e27c420776c6521b4305e1d05b4581d505ba9c3febef188232',
+  },
+  {
+    id: 'labour-charges-reduction-act-2022-03-28',
+    title:
+      'Act of 28 March 2022 lowering charges on labour (art. 10 amends art. 275/5 WIB 92: the 30bis declaration condition and the agency-work conditions; art. 11 applies it to pay from 1 April 2022), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/03/28/2022031434/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9d78ae13c66d9685357e3d7fbb290deb0c7ad9d6be14d0d7aaa1d30f57e70cca',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
