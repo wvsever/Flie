@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+  "kind": "financial",
+  "title": "PC 124 mobility allowance rates per kilometre (2011-2012)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "Voor zover de minimumafstand bepaald in § 3, laatste lid bereikt wordt, is de mobiliteitsvergoeding verschuldigd voor alle werkelijk afgelegde kilometers."
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "Voor de arbeiders die zich met de trein verplaatsen is het dagbedrag van de mobiliteitsvergoeding gelijk aan 0,0818 EUR vermenigvuldigd met het aantal kilometers vermeld op de treinkaart. Met ingang van 1 januari 2012 wordt dit bedrag verhoogd tot 0,0870 EUR."
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "Het per dag verschuldigde bedrag van de mobiliteitsvergoeding wordt bekomen door het basisbedrag te vermenigvuldigen met het totaal aantal werkelijk afgelegde kilometers."
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "0 tot 59 km 0,0485 EUR 0,0516 EUR"
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "260 km en meer 0,0680 EUR 0,0723 EUR"
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "Deze is gelijk aan 0,1237 EUR per werkelijk afgelegde kilometer vanaf de eerste kilometer. Met ingang van 1 januari 2012 wordt dit laatste bedrag verhoogd tot 0,1316 EUR per werkelijk afgelegde kilometer."
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-4a124631df4b1cfc024252cc",
+      "versionId": "",
+      "quote": "Indien de reistijd per rit de 2 uur overschrijdt, zijn er twee chauffeurs."
+    }
+  ],
+  "actor": {
+    "text": "PC 124 employers paying the mobility allowance.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must pay the mobility allowance for all actually travelled kilometres once the 10 km minimum distance is reached.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Train: daily amount = rate x kilometres on the train ticket.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Other own means: daily amount = base rate (by actual total daily distance band) x total actually travelled kilometres.",
+      "evidenceIds": ["e3", "e4", "e5"]
+    },
+    {
+      "text": "A worker transporting staff outside working hours in an employer vehicle receives a corrected mobility allowance per actually travelled km from the first km; above 2 hours travel per trip there are two drivers.",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Train: 0.0818 EUR/km, 0.0870 EUR/km from 1 January 2012.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Other means: from 0.0485/0.0516 EUR/km (0-59 km) to 0.0680/0.0723 EUR/km (260 km and more), 2011/2012 amounts.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Driver transporting staff: 0.1237 EUR/km, 0.1316 EUR/km from 1 January 2012.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "limitations": [
+    "Archived Belgisch Staatsblad text of the royal decree of 20 September 2012 making binding the PC 124 collective agreement of 13 October 2011 on working conditions (in force 1 January 2011, indefinite duration per Art. 35). This agreement has very likely been amended or replaced by later PC 124 agreements; the current consolidated version and amounts were not verified.",
+    "Amounts are historical (2011/2012 base) and subject to indexation and later sectoral agreements; do not use as current rates.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

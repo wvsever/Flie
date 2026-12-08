@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-63abf4b5-78e6-4ec2-a5a9-90cdd85eb771",
+  "kind": "threshold",
+  "title": "PC 124 economic temporary unemployment: partial-work regime durations",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-3d3e89c08df0e2067bb0d40b",
+      "versionId": "",
+      "quote": "Art. 4. Een regeling van gedeeltelijke arbeid mag worden ingevoerd voor een duur van ten hoogste drie maanden, indien zij minder dan drie arbeidsdagen per week of minder dan"
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-3d3e89c08df0e2067bb0d40b",
+      "versionId": "",
+      "quote": "moet de werkgever de regeling van volledige arbeid gedurende een volledige arbeidsweek opnieuw invoeren, alvorens een nieuwe regeling van gedeeltelijke arbeid kan ingaan."
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-3d3e89c08df0e2067bb0d40b",
+      "versionId": "",
+      "quote": "Bij ontstentenis hiervan, is de duur van de regeling van gedeeltelijke arbeid maximum vier weken."
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-economic-unemployment-royal-decree-2010",
+      "sourceSha256": "81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8",
+      "passageId": "p-3d3e89c08df0e2067bb0d40b",
+      "versionId": "",
+      "quote": "De werkgever bepaalt in dat geval vrij de duur van de regeling van gedeeltelijke arbeid bij de voorafgaande kennisgeving."
+    }
+  ],
+  "actor": {
+    "text": "PC 124 employer introducing a partial-work regime for economic reasons.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must respect the maximum durations that depend on how many working days the regime keeps.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Regime with fewer than three working days per week or less than one working week per two weeks: maximum three months, then one full working week before a new regime.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Where the regime has less than one working week per two weeks, the working week must contain at least two working days; otherwise the maximum is four weeks.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Regime with at least three working days per week or one working week per two weeks: no maximum duration; the employer sets the duration in the prior notification.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Three months; four weeks; at least two working days; three working days per week.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel text of the royal decree of 30 July 2010 (published 12 August 2010, in force 3 September 2010 per the archive). Later amendments, the current consolidated version and the interaction with Art. 51 of the Employment Contracts Act of 3 July 1978 and with ONEM/RVA formalities (electronic notification to the unemployment office) were not verified.",
+    "Encoding defects ('één') in the archived text truncate some quotations; read the full Art. 4 in the original.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
