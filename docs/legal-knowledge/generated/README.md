@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 555. Passage ranges: 79456.
+Sources: 563. Passage ranges: 79769.
 
 ## Extraction status
 
-- EXTRACTED: 542
+- EXTRACTED: 550
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -170,6 +170,8 @@ Sources: 555. Passage ranges: 79456.
 | [FOD WASO, part-time work with fixed schedules (not law)](sources/fod-waso-part-time-fixed-schedules.md) | VERIFIED | EXTRACTED | 20 |
 | [FOD WASO, monitoring the hours of part-time workers (not law)](sources/fod-waso-part-time-monitoring.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD WASO, part-time work with variable schedules (not law)](sources/fod-waso-part-time-variable-schedules.md) | VERIFIED | EXTRACTED | 20 |
+| [FOD WASO, posting to Belgium, working conditions to respect, minimum paid annual holiday (not law)](sources/fod-waso-posting-minimum-paid-holiday.md) | VERIFIED | EXTRACTED | 16 |
+| [FOD WASO, working time and reduction of working time (not law)](sources/fod-waso-working-time-and-reduction.md) | VERIFIED | EXTRACTED | 130 |
 | [FOD Financiën: tax withholding in the construction sector (guidance, not law)](sources/fod-withholding-construction.md) | VERIFIED | EXTRACTED | 23 |
 | [FOD Financiën: summary of the tax withholding (guidance, not law)](sources/fod-withholding-summary.md) | VERIFIED | EXTRACTED | 21 |
 | [FOD WASO, asbestos regulation amendment, 30 December 2025 (text-only snapshot, not the decree)](sources/fps-asbestos-amendment-guidance.md) | VERIFIED | EXTRACTED | 2 |
@@ -203,6 +205,7 @@ Sources: 555. Passage ranges: 79456.
 | [RSVZ, withholding in the social status of the self-employed (guidance)](sources/rsvz-withholding.md) | VERIFIED | EXTRACTED | 18 |
 | [RSVZ press release of 28 September 2026 on the withholding on invoices (not law)](sources/rsvz-withholding-press-release-2026-09-28.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ, chain declaration (Catena) FAQ (not law)](sources/rsz-catena-chain-declaration-faq.md) | VERIFIED | EXTRACTED | 26 |
+| [RSZ, Checkinatwork, citizen page (not law)](sources/rsz-checkinatwork-citizen-page.md) | VERIFIED | EXTRACTED | 14 |
 | [RSZ, Checkinatwork portal page with the notice that check in and out for works in immovable property starts on 1 April 2027 (not law)](sources/rsz-checkinatwork-portal.md) | VERIFIED | EXTRACTED | 13 |
 | [RSZ, Checkinatwork: who registers presence (not law)](sources/rsz-checkinatwork-who-registers.md) | VERIFIED | EXTRACTED | 22 |
 | [RSZ, Check in and out at work, employer page (not law)](sources/rsz-ciao-employer-page.md) | VERIFIED | EXTRACTED | 26 |
@@ -211,7 +214,9 @@ Sources: 555. Passage ranges: 79456.
 | [RSZ page on the reporting duty of clients for posted workers and self-employed people in risk sectors, citing no article (guidance, not law)](sources/rsz-client-report-about.md) | VERIFIED | EXTRACTED | 27 |
 | [RSZ page on whom the client must report, including self-employed people in risk sectors (guidance, not law)](sources/rsz-client-report-who.md) | VERIFIED | EXTRACTED | 16 |
 | [RSZ, DmfA instructions, obligations towards RSZ, Checkinatwork (not law)](sources/rsz-dmfa-check-in-at-work.md) | VERIFIED | EXTRACTED | 28 |
+| [RSZ, DmfA instructions, how to declare worker services (not law)](sources/rsz-dmfa-declaration-method-worker-services.md) | VERIFIED | EXTRACTED | 40 |
 | [RSZ, DmfA instructions, flexi-jobs, scope (not law)](sources/rsz-dmfa-flexi-scope.md) | VERIFIED | EXTRACTED | 37 |
+| [RSZ, DmfA instructions, codification of working time (not law)](sources/rsz-dmfa-working-time-codification.md) | VERIFIED | EXTRACTED | 37 |
 | [RSZ DmfA instructions 2026/4, first-recruitment reduction (text-only snapshot, not law)](sources/rsz-first-recruitment-reduction.md) | VERIFIED | EXTRACTED | 29 |
 | [RSZ DmfA instructions 2026/4, structural reduction (text-only snapshot, not law)](sources/rsz-structural-reduction.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ DmfA instructions 2026/4, introduction to reductions (text-only snapshot, not law)](sources/rsz-target-group-reductions.md) | VERIFIED | EXTRACTED | 15 |
@@ -224,6 +229,8 @@ Sources: 555. Passage ranges: 79456.
 | [RVA information sheet E74 on the electronic control card eC3.2 for employers, update of 1 July 2026](sources/rva-infoblad-e74-control-card-employer.md) | VERIFIED | EXTRACTED | 15 |
 | [RVA information sheet T71 on the electronic control card eC3.2, update of 1 July 2026](sources/rva-infoblad-t71-control-card.md) | VERIFIED | EXTRACTED | 40 |
 | [RVA information sheet T79 on temporary unemployment in construction, update of 16 June 2026](sources/rva-infoblad-t79-construction.md) | VERIFIED | EXTRACTED | 14 |
+| [RVA, legal bases of the RVA (not law)](sources/rva-legal-bases.md) | VERIFIED | EXTRACTED | 20 |
+| [RVA, temporary unemployment for closure during the annual holiday (not law)](sources/rva-temporary-unemployment-annual-holiday-closure.md) | VERIFIED | EXTRACTED | 34 |
 | [RVA manual, entering temporary unemployment notices on the social security portal (not law)](sources/rva-temporary-unemployment-application-manual.md) | VERIFIED | EXTRACTED_WITH_GAPS | 64 |
 | [RVA leaflet T66, amount of the temporary unemployment allowance, with the wage ceiling indexed on 1 September 2026 (not law)](sources/rva-temporary-unemployment-wage-ceiling-t66.md) | VERIFIED | EXTRACTED | 13 |
 | [SIOD construction checklist, version 31 March 2026](sources/siod-checklist-2026.md) | VERIFIED | EXTRACTED | 9 |
@@ -234,6 +241,7 @@ Sources: 555. Passage ranges: 79456.
 | [Wallonie.be news, the new renovation support regime takes effect on 1 October (not law)](sources/wallonie-renovation-regime-news-2026.md) | VERIFIED | EXTRACTED | 10 |
 | [Walloon government, decisions of 24 September 2026 (not law)](sources/walloon-government-decisions-2026-09-24.md) | VERIFIED | EXTRACTED | 13 |
 | [Walloon housing minister, press release on the renovation regime from 1 October 2026 (not law)](sources/walloon-housing-minister-renovation-regime-press-release.md) | VERIFIED | EXTRACTED | 13 |
+| [Working in Belgium, Check In and Out at Work (not law)](sources/workinginbelgium-check-in-and-out-at-work.md) | VERIFIED | EXTRACTED | 22 |
 
 ## LEGISLATION
 
