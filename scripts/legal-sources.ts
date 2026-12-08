@@ -3060,6 +3060,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a',
   },
   {
+    id: 'nar-cao-46-night-work',
+    title:
+      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-046.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '21a35e1dad7ff536468c15475f07d57a78e4b72e528c6a9126cea5526e15228a',
+  },
+  {
     id: 'chamber-doc-56-0743-009',
     title:
       'Chamber document DOC 56 0743/009 of 10 July 2026, the Book 7 bill as adopted in second reading by the Justice committee (parliamentary document, not law)',
@@ -4516,6 +4527,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-application-procedures',
+    title:
+      'PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011890.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d',
   },
   {
     id: 'constructiv-bib-growth-jobs-page',
