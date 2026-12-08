@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-99f63570-eacb-4525-9870-9cabffbacdc7",
+  "kind": "reference",
+  "title": "VLAREBO Annex IV: organic-material correction for specified organic compounds",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "(3) Om bij het toetsen van de gemeten concentraties van monocyclische aromatische koolwaterstoffen, gechloreerde koolwaterstoffen, trimethylbenzenen, en de overige organische verbindingen in het vaste deel van de aarde aan de bodemsaneringsnormen met de kenmerken van de bodem rekening te kunnen houden, worden de bodemsaneringsnormen omgerekend naar het gehalte aan organisch materiaal in het te toetsen monster. Met uitzondering van benzeen in bestemmingstype I, II, III en IV gebeurt dat op basis van de formule:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "BSN (y) = BSN (t) * y/2"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "Waarbij:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "- BSN(y): bodemsaneringsnorm bij een gehalte aan organisch materiaal van y %;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "- BSN(t): bodemsaneringsnorm, vermeld in de tabel;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "- y: gehalte aan organisch materiaal in het monster in %."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-1c5868c4e981ff95882954dd",
+      "versionId": "1356702",
+      "quote": "De formule mag alleen worden gehanteerd op voorwaarde dat het gehalte aan organisch materiaal ligt tussen 1% en 10 %. Als het gehalte aan organisch materiaal lager is dan 1 %, dan wordt gerekend met een verondersteld gehalte van 1 %. Is het gehalte hoger dan 10 %, dan wordt gerekend met een verondersteld gehalte aan organisch materiaal van 10 %."
+    }
+  ],
+  "actor": {
+    "text": "Person applying the specified Annex IV organic-compound correction",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+  },
+  "action": {
+    "text": "Use BSN(y) = BSN(t) × y/2 for the compounds covered by footnote (3), with the stated organic-material bounds.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Benzene in destination types I, II, III and IV is excluded from this formula.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Organic material 1–10%; clamp values outside the interval to the corresponding boundary.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    }
+  ],
+  "limitations": [
+    "Draft from archived Codex version 1356702. Verify authentic legislation, effective period, other provisions and specific facts; empty arrays do not establish absence of conditions or exceptions.",
+    "No executable rule, independent review or applicability determination."
+  ],
+  "review": null
+}
