@@ -2,233 +2,275 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c9fc79161ae9ab888011d533`
+Batch identity: `rb-5b596635059dedcdad458c5c`
 Packages: 9. Research priority: Article references.
+
+Product relevance: Other sources not yet mapped to a relevance group.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-090192bfa64658a2a1916ff89ecabb2b
+## rq-9a4fa5688f456a665a4fdb012658465c
 
-- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
-- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
+- Passages: 20; candidate signals: 36
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-da43fefe655112037df35bb2`
-- `p-b87fd0e8fb88c7c27476d738`
-- `p-dc3eeef2bf5aedcbf1aaef00`
-- `p-5b576e11f1e2f319f15e2eb2`
-- `p-d466833667889ad05cebb4f5`
-- `p-31312589d4ef20d035f43798`
-- `p-b95da91d9684c196853ff9ec`
-- `p-784454173a275d4ac272be25`
-- `p-02f0118b9d66933bbead46bc`
-- `p-e4cf0047976e166b0abd0ca5`
-- `p-7159b113d6e46fc4d017fa1e`
-- `p-3cac3fa5aaf54812fbde08b8`
-- `p-d5381b2bc585f6b3e86dc043`
-- `p-59401c8eb28562dd13942266`
-- `p-2bd7fd7726e22f29f9942cf0`
-- `p-62110a3c4dc9b58d8a7122b7`
-- `p-cc1e7ae39a12f9f5f55989aa`
-- `p-2b659ffd6d2786b72bec3cf4`
-- `p-67c8c78dc788363b348ffd0b`
-- `p-bf00ff5e7e9f0c54cba9e68e`
+- `p-59efb5e124288ab02271665d`
+- `p-1c3afc251750cc191981d830`
+- `p-b297b7efa63428161e9a5281`
+- `p-916bdf8b177678c421476428`
+- `p-2c1706c37884929ad5f42d0e`
+- `p-7909f4ae9f2b6864c58f0aa8`
+- `p-a652677a86ae2461a92020df`
+- `p-86c08762ca4978440ae18b17`
+- `p-6a1c920c515fcc53e31f0729`
+- `p-3016a326127c20f525f6618f`
+- `p-182fa9b75bb6549e418de470`
+- `p-b3805c15a5111d4f7ca19f6e`
+- `p-0ed3d765a9f3447d531ddf4a`
+- `p-bbd22d0ddf862991b8fe682f`
+- `p-7bb52e5c08c7ad7b60f36bc7`
+- `p-d576464589b61d45ed81a5d9`
+- `p-8af3efbb7c1b9bc6d7779620`
+- `p-1386ec570b0bed86431693ee`
+- `p-2c7c33fffcafa04ef7ab1a00`
+- `p-1e0a5dd658c4e4aac7e97b76`
 
-## rq-27353003407e0b3cbaf2cd2a089a97da
+## rq-e5fc925eafe48e64ebc6e79052d96095
 
-- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
-- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 23
+- Passages: 20; candidate signals: 40
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a0a575e8a5f6c20f5c27d089`
-- `p-59e233187030934595647d77`
-- `p-42bc1c42a3a924e661176526`
-- `p-44130f362ee8b1e17e034930`
-- `p-62cf430650930f00c1c8143a`
-- `p-232a7065457afb42af201397`
-- `p-112002c55ae3b2875aa30d23`
-- `p-5b4dfa0eedb4aa86d9e3f622`
-- `p-fa2c3be74764f57e074010bd`
-- `p-21b5bf4973155c9eb51d1819`
-- `p-2c63879846b287b58692c5f8`
-- `p-5dc5d78cc34ad81744a157c4`
+- `p-eeede6a3c2753c8ff0d3aa8b`
+- `p-3d06a1aa1b77402d51e87a00`
+- `p-bfd0c91169efaf0aa122849a`
+- `p-bb9c104d1f27efc45b65939c`
+- `p-849e0cd48b3384237072976b`
+- `p-fd6f5fb651e2d7642b8d9c24`
+- `p-d8db5f9c487631f9401b6777`
+- `p-2608a27c94f5a4881a79d38f`
+- `p-1432986470c7401ea13e9e76`
+- `p-bb8e13d425cc6397ea353df3`
+- `p-4317e7561c365b5593664036`
+- `p-200bdfe148e021f1dcd3727b`
+- `p-3a84b46e89da34ab850a928f`
+- `p-294ca1cae3cf67262837e632`
+- `p-21610adbb3b2a38383ed6382`
+- `p-1c1882e1425326904187bedc`
+- `p-69cd0ec8df614a064890deae`
+- `p-fe9aba013f79ab8c85dbf774`
+- `p-5199a43bc74f5c25b9657473`
+- `p-9e85d6d3a0a06009bce148e8`
 
-## rq-7d1c9939443a10001705ff7d77a0fbd4
+## rq-aee9afce84e4c79ca69c690944e0be3a
 
-- Source: [withholding-exemption-amendment-royal-decree-2024-12-20](../generated/sources/withholding-exemption-amendment-royal-decree-2024-12-20.md)
-- Archived SHA-256: `edaa8b9c42ef15834a99cb90184aaa07cf7f5a60bd1390287f77b83948732215`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3dd229a9709421602549c845`
-- `p-e60bb25d62fcf02b0759836c`
-
-## rq-8d24ad868cd412b3039a203e44d1e86d
-
-- Source: [work-rules-act-1965](../generated/sources/work-rules-act-1965.md)
-- Archived SHA-256: `0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9eb9aef7b165aa07f2adf8fd`
-- `p-9d2438a76a57bdae0461ff1c`
-- `p-4ff4cacf727841951e6915ac`
-- `p-7417bdf9034eb44d6c3989df`
-- `p-e050a7203b51f36a39e60126`
-- `p-218277e7ead77f2069346884`
-- `p-838ca8383741e821226f376d`
-- `p-97f6ab019170c081c887a354`
-- `p-e6881a8c85c2389ae0301cd8`
-- `p-ddb780cf87b96e1388149a31`
-- `p-b849f16b65bd55ee87954a50`
-- `p-48a6757a7bf9ea857c74271e`
-- `p-452a68e64179b767dfbfa286`
-- `p-70c79e3e4807ca3e0aedd08a`
-- `p-efe24fe8696e0668e752e306`
-- `p-6f3e9fbde22c39b71a4c6862`
-- `p-2b5a10c4824fcdd6bcf8c73b`
-- `p-b9ff50085f0fa30dab25dcf8`
-- `p-59e493813569e50dae3d1eb4`
-- `p-c9a9d6205c480d70bd0d7ec1`
-
-## rq-f7dc7c4cf698abd1c4a009c5b6aee78b
-
-- Source: [work-rules-act-1965](../generated/sources/work-rules-act-1965.md)
-- Archived SHA-256: `0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 16
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-834fef6f7d214d7557ba87da`
-- `p-8d7d2c7b28f46a11e29935ea`
-- `p-564092f01c20aa85cc077292`
-- `p-6beab4f63c736f900b25d928`
-- `p-38d2ea8c166bfeca7aaafbe3`
-- `p-a1c9f04fcfc3c480abcef0b5`
-- `p-a82d24c26fa3cad238e5e77b`
-- `p-6e503f109f483fe897358aa0`
-- `p-2bc25929c181a04ec274f006`
-
-## rq-f31ccd40301f2825599a3fa133c6f3ad
-
-- Source: [working-time-definitions-royal-decree-2001](../generated/sources/working-time-definitions-royal-decree-2001.md)
-- Archived SHA-256: `75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 29
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8bd73bc26621366d1d356f00`
-- `p-dcc92f015452489a1eb781ac`
-- `p-ba112f8aa4c1388678345a6a`
-- `p-a8f7008ce70ee84587b76fa2`
-- `p-95e8edec51a12fd5b4e6a3e1`
-- `p-ba2aad478cc481ede5624fe7`
-- `p-8863390b3ad52f16fd46a5b0`
-- `p-537a478815058f782ef07b12`
-- `p-d8bd564436ec0391ddd68239`
-- `p-40882071edebb88b8e6d52b6`
-- `p-2d14446d5496aa26a5d2f123`
-- `p-332ed8e7de355e7016f93c8a`
-- `p-bcf6620a77a44ab2732e4f4b`
-- `p-a331e187f5534daea7832beb`
-- `p-e51c226f33daf4fc40a64a83`
-- `p-13c143207afd57d27809decd`
-- `p-b1cad0f7818ebb8c9a53a793`
-- `p-f6e721152312544756299eea`
-- `p-e9c99117da8300acbbefaeea`
-- `p-df2daaba01d0d85a28c8537f`
-
-## rq-111c4a8a622f2e9357e08af3d1ee8250
-
-- Source: [working-time-definitions-royal-decree-2001](../generated/sources/working-time-definitions-royal-decree-2001.md)
-- Archived SHA-256: `75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-228d760c8e334db7bddf764d`
-- `p-45ae9b4533834d0b589bc2c4`
-- `p-9ca659de096cfdfe95754c5d`
-- `p-58507b0d92d4972d5cb7cae8`
-- `p-515e720f7f4f9fc6d97859a3`
-- `p-286f2589d495be5efabfd6a9`
-- `p-070e4bc0b850a68337d2e14b`
-- `p-79dc2624fe82e0fcf8669afb`
-- `p-c426ed7c40a3395a34894b61`
-- `p-63533aee132916a8fcc78d00`
-- `p-d55ee9a89590e3a251763476`
-- `p-b31334d08435636060638ecd`
-- `p-c12923820620baecb1c81966`
-- `p-37808dfc4873cf9a69efb9ac`
-- `p-b76793deec0bcf95f6e52e20`
-- `p-f9f8e881c92a8b86d322a4b0`
-- `p-ef00b64a8c9a60772b1f4775`
-- `p-7eb2119fa33bdadfc8a5719e`
-- `p-79cf346fb28d4b55c82b832a`
-- `p-e925640ef313e8be8dd1c430`
+- `p-98780a2230b5001525ec35d4`
+- `p-5101c5d1cd2f79b43d3208c0`
+- `p-46dc53b192443f43dd11dc2d`
+- `p-3e087cca910a3154d0aab210`
+- `p-703c2b7c946bb506d8c7c611`
+- `p-7be5d8636b4abe86f2e9e0f1`
+- `p-fac849bb3b02ee4d11823cd4`
+- `p-db67786c5ab4605f81ca7f3f`
+- `p-b73a4bf2735b92cc43d5ab8d`
+- `p-f28e232b2a84ab1ab179b337`
+- `p-75293d1d2c12b24e3ae7e365`
+- `p-54c1443cea69b7b84c59c3b3`
+- `p-7722c7166aef09f30d3f75c6`
+- `p-079ba400efb1b695744c9a39`
+- `p-e5ea697e86d2e6cc7d427081`
+- `p-6f455037867ad9c538860fcb`
+- `p-9e33960ed3fa5c33f584155e`
+- `p-a780e273e3bc6800fd60b5c3`
+- `p-352bb2fcc9a389f8019afb90`
+- `p-6c152c3391c06324a6d8ace2`
 
-## rq-31ef4160e541bae15aa72db265eb4b5e
+## rq-aca737308dda4efc79a3e2a9819a45cf
 
-- Source: [working-time-definitions-royal-decree-2001](../generated/sources/working-time-definitions-royal-decree-2001.md)
-- Archived SHA-256: `75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e7af09818e4893fb8faa9155`
-- `p-ce97d529027242c169ef5027`
-- `p-d89a8547c09596559c3038ca`
-- `p-1316ddb1c88b7a3a1db01ad5`
-- `p-1a79ee6653d278cd4f46573e`
-- `p-839395b816b398e031288981`
-- `p-ccd9f98561b509e42d085394`
-- `p-5449a2ff4305d4fbc30a04e1`
-- `p-c4346376ee6b3069c42616a3`
-- `p-85c7f1cbd8c45121226295ca`
-- `p-eef94b334b6ba4428ffd61f6`
-- `p-9140e9aa2f60ee217c371b38`
-- `p-6f3af85f22f83b110646401b`
-- `p-1a6a5ff3d269db4351f2ac91`
-- `p-336ee3b69266ad69336acfc3`
-- `p-12cc303d3aa139346e9935b0`
-- `p-dc17cfef0f360eb783f478b4`
-- `p-77c8bc42947e232d6fe53107`
-- `p-f48e136a12cbb06396e13ba9`
-- `p-f6f4b9a26ef103030c9e2bb1`
+- `p-662ccefbd1a2fb00c1a55b97`
+- `p-f2edc7dfe4b5d387141f74f7`
+- `p-6f816c79b2cbe21b8dfd3a97`
+- `p-53363305c27cb08a660eed39`
+- `p-d099c33db22e9b9376b4abd5`
+- `p-5c336526a0f1f257a66b9dd5`
+- `p-d35101ab863e9638363f2f0d`
+- `p-14d48a6b81ab228bd090be95`
+- `p-4a23549820d3601dc4c014bb`
+- `p-37c6def72b7bc172a6371277`
+- `p-9143bf67f4ce70bbce1d6c72`
+- `p-6251ee68ea1c17ad7466d3fa`
+- `p-4643d37a04f642f69a7743cf`
+- `p-c131557bf34b1e7bc5eaa60b`
+- `p-6cbcc5728726bed9e8fdfc9d`
+- `p-7f4bc8b25712afc10db0cd3f`
+- `p-aa819c7f65c60b213c106e03`
+- `p-860c34df536f4e88cc499070`
+- `p-a10b572a245db3804dddeaf3`
+- `p-f51ecb6918e5b569df990adb`
 
-## rq-7a4c5256bc973f99646eb9fbdccbc32e
+## rq-3d62eec8757660f3130d12d990fb4b5f
 
-- Source: [working-time-definitions-royal-decree-2001](../generated/sources/working-time-definitions-royal-decree-2001.md)
-- Archived SHA-256: `75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432`
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 19
+- Passages: 20; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b5ec3f819ddf83464bb3c20c`
-- `p-c1407593f5bc032204bb7b44`
-- `p-604be47b8eb95d5ea8f773c5`
-- `p-fbbbe599de31eab27935f733`
-- `p-211e67e9d6632f5634a95df8`
-- `p-c0522192dfb581fabeba0be0`
-- `p-1b994f21f1c9887cb802b504`
-- `p-35f3e7f1003edaec5652d066`
-- `p-21c7c44e016d185fa760d358`
-- `p-ae685fafeb1f6ded539ad7fd`
-- `p-9300d3f67fbf3c5461be9250`
-- `p-7ea63317184578ddf99bfe23`
-- `p-b70ef2ed12b0d120ecb783d7`
+- `p-452bf4e89b5c2cb113adb2b3`
+- `p-74f773084d624de4e8c6b86c`
+- `p-d513e4f6d5ba3b7d22092c0f`
+- `p-39de70a07108dbdc487b6917`
+- `p-759a74a675c97535b815686c`
+- `p-3f5dd78d71dafa2952736538`
+- `p-1642c6efa2fb6a75f1e11c45`
+- `p-c8ae6efbb97b6042f9e05704`
+- `p-f1e076a35cf4eacb734de7a9`
+- `p-4f7dd3d9990a1d50b403fa68`
+- `p-1b06469adb48d17c3daaf5f1`
+- `p-b406f83a96ebd5508d21ad9e`
+- `p-563aa59dc9d8c3ae0310ba44`
+- `p-0e174c9311b509c1c52af466`
+- `p-06084602fdfb427327298340`
+- `p-7a221484ef784794ca026e0f`
+- `p-f25ee6ff41d9432405ff41ec`
+- `p-ea99595333b7366de721cb29`
+- `p-f1ea6b1abeb10924ff286167`
+- `p-fd42cd0821dcade8f7e012ac`
+
+## rq-e7b5267c8ec615d9322398eeebb41e94
+
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 46
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b66e153f5e93cfd3ccf75c49`
+- `p-6c2380cd020422a5701653b9`
+- `p-6f664fa7c4b4b2dfbb81ebac`
+- `p-e340d425579e1fa1ce4b1172`
+- `p-ba78c90df828c1330f226e30`
+- `p-f72110fe6af01242710950f4`
+- `p-7d8c6bccb92040d8919dac20`
+- `p-333813b19fdfaa8f526e87ba`
+- `p-085d3d946063b6e1b431267e`
+- `p-c4caef2cc267ef2bddbc7c6d`
+- `p-c0c32239185da9a4564a74b0`
+- `p-bb34a0676c87165efc5ef9b8`
+- `p-c536a612fa2969379d1209d9`
+- `p-eae32fd5b680f1bb807bc5f8`
+- `p-d87ca5d33981c008c6bdd030`
+- `p-b00fa78aacaa2a021770a908`
+- `p-9fec919f24239ce84b43cbf4`
+- `p-0ea18a87bb8df703652fe9a2`
+- `p-1433b2838039c07fe543f08a`
+- `p-448de6f4fb706f5dbc927e4c`
+
+## rq-bdca3b3ef9666fe608685c474517889d
+
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7022d2a9d018454dab027db4`
+- `p-85e7bbea696724efe9f4d6b4`
+- `p-3444b4b013bfa2fe8a33da48`
+- `p-4dda44b41e19dbb6f2acb80e`
+- `p-7ed4ade803d3718f8ce4015d`
+- `p-b23ec2428d8369ea53e13a1f`
+- `p-7336f8a233bc155a1a30283c`
+- `p-ac926b9151230a6b8001ab08`
+- `p-2d3b36390a7759c0df9fa2e4`
+- `p-30940057194f990658317411`
+- `p-e5abc09053a65ffb0f69dd87`
+- `p-4e265fa4866ed03c22a806a4`
+- `p-3a4aa4da5fe3bf299f8d8ae5`
+- `p-2400607002a08a5868bdc92e`
+- `p-49e4622d75134633d60e20f0`
+- `p-50cfd561f4a88ea31bc88824`
+- `p-15310c658b9950e12e3d132d`
+- `p-2048390fd0b91e09eb9f2766`
+- `p-23d4df48ae9c52d8759f121e`
+- `p-105d34bd900e6947dbe9698e`
+
+## rq-c6f9242dd51622bc281bcafaa2fac4f9
+
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1e400a514fdf9f397cc08475`
+- `p-01889cbab369915ba8959d96`
+- `p-f7d7b7e8394092a6e5ba141f`
+- `p-b357c306a3e93f93c0c5f9c6`
+- `p-a27b81ac13aa80d87fbd883f`
+- `p-a1b2fe8325c0e4c741af0e1c`
+- `p-ac141fd616c627217747e4d6`
+- `p-dfa7e752365baa62172c0005`
+- `p-792e2579d78cdb84467c82c2`
+- `p-6268e8c867fbbb58a1b7127c`
+- `p-5bbe788b7f02a42d63b9e571`
+- `p-c4d038200b3526b4e25ba726`
+- `p-45033af5562b3420eac4ab47`
+- `p-6a5bc77f98da0fdfbe0a63f9`
+- `p-c2804beb1e4236fe76d9a223`
+- `p-c182a7fc4055d87402988ec4`
+- `p-cb8cffc2505a94c6398ffe73`
+- `p-d7d387cc08acf00953bdf26f`
+- `p-e40b456f24bfc60b7f222b7d`
+- `p-76c14e3017f3908fcbb9bd4d`
+
+## rq-90f5529d08fc28b5ad943d4775c4146f
+
+- Source: [programme-act-1989-12-22](../generated/sources/programme-act-1989-12-22.md)
+- Archived SHA-256: `ccb3b4b759804a411d14ef6e225f638aa0c65331cb5a90180703aa1e764f5072`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 16; candidate signals: 31
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-026d75f3345a5d3168d7c5d9`
+- `p-4251960d02d5f7fe1752c3da`
+- `p-74739cc91c4caf0a0a27b02f`
+- `p-aa5816a6d7a2bf3469810db6`
+- `p-dacedddbaecc14397e1cb61d`
+- `p-9dd77944ebd339c9e53a86df`
+- `p-f072de83f58770b8425613a2`
+- `p-92eb95d84bdc619c7da8a57e`
+- `p-7c5832ce35b142ee710303f9`
+- `p-5deb818e0d0b8463af2ba53f`
+- `p-52211f6237398a9e7034b06e`
+- `p-858722f9f0f73e4212d63ef9`
+- `p-b01ca58deaf4f457545c0430`
+- `p-04aab1b4b87519b96d23669c`
+- `p-8ef3c60c80df29375f3bfa79`
+- `p-8436ca2f09f13f968b46342c`

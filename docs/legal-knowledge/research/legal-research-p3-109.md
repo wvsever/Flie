@@ -2,307 +2,302 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-43d87d5921b1cb06be76fbff`
+Batch identity: `rb-14a74814ef956ec199c2f9b2`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-5025c1f0d360873c4ab080a1a8ce9281
+## rq-3a4903f7ef30979e6964ab0ec4307062
 
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b2000434c8c4f862bacfb5dd`
+- `p-ea58d9a10c7c931ea96f8ca5`
+- `p-57d3f32504f102562c15c5c1`
+- `p-5e4698c662f992f0a935e9f1`
+- `p-cac6f767c14ea90c1e2cf214`
+- `p-a1c86ce353e07c6100038001`
+- `p-4dfed7d99456e9941fc66851`
+- `p-83df443ba8418531e129efde`
+- `p-f5a50fd4775b3e5970a33a73`
+- `p-95cd92d1eb35b91b83b6e1b7`
+- `p-3f82c0b9950781a817d67be9`
+- `p-d260a593792eb502e07c0b3c`
+- `p-aa93d5e3c8369f1fe3373396`
+- `p-91ac957bab6f4de1265665b2`
+- `p-1dc08504cb555db86489940a`
+- `p-0e2d854e60cd820bfe197b96`
+- `p-2fae70cabc5c47b6db3b12bd`
+- `p-ff099e0b7ef7a88ed2a59fd4`
+- `p-94b080b93ee8f1745c03c4bf`
+- `p-5ed2b6e664d437900c483394`
+
+## rq-8b19af54650f4d41fcb8318cf633636b
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 38
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e388dc09dda4fc6d191aaaa2`
+- `p-904f153ec28c474524ad1892`
+- `p-7dc75a4dfe4a797d2b6209d2`
+- `p-f8d1925779835f82854fd249`
+- `p-d1d9230ed314692818081a2b`
+- `p-1faba82d15515a66cb3b20b0`
+- `p-7a48a46324b79a5ed632212a`
+- `p-2b5ed1be9ca05ebccc9d087c`
+- `p-47945db7d0e409a5cd366fd0`
+- `p-7eace55c240413db1f0e7e3d`
+- `p-691ce1d335869dc1ead51544`
+- `p-513c59178b2fcdb78a179b01`
+- `p-87a3306b3880a9ed86456823`
+- `p-1e6a366fa1c59c540c83c26d`
+- `p-0db2ea46fead518c4a5f1a21`
+- `p-1944eee063ea63139c2ce612`
+- `p-37b95509455eb472d6b8cf7a`
+- `p-7f52b753ccc3c0cfe15c6aa9`
+- `p-d4000bacd4a1e1e751ae307e`
+- `p-c7fbee89124a6ace6ae422a8`
+
+## rq-4c2a0794ee225018e52a87a4cf2b51dd
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 38
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b5ff1ce6e296b016820d671`
+- `p-adb861d79ade5a741ebe2f8f`
+- `p-f3d1d7af62a61becd6d070c4`
+- `p-ee9665fb8349711a8db8b9a8`
+- `p-491c2423d6dda2f1415d3374`
+- `p-0fdfb51b44f8f0ff64f43ee7`
+- `p-778e8a667173e12fb74babe0`
+- `p-7aa83988ee2b86fbaf041f4e`
+- `p-07e9bb73d271a542930dd219`
+- `p-252ba0f9e40afdd917900a59`
+- `p-19a1ef18365bd7f2122fff92`
+- `p-03e681f46b58d11a526980a0`
+- `p-5ac174a324422948ade8ea6e`
+- `p-b05450a822f522a0dd7cf863`
+- `p-e81e35c929c9bf5c96dc32d3`
+- `p-eafada72ec66516b7113f12d`
+- `p-f714196fa0b3f0746a2d1e55`
+- `p-15225097cb4e40136d13f811`
+- `p-69575930e36e8f7ba012565e`
+- `p-fb3188a375746d5df703afbe`
+
+## rq-4cc305f73137a1b803cc63d350f71ebd
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 33
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0fe49f8706dae8f3849801a7`
+- `p-902fe11f7a7e3eff67f2b777`
+- `p-6560e2fcfaec45b02b77ed80`
+- `p-1384f122418d1a0a82204ac2`
+- `p-1a3209abdc02d3a3b1aad879`
+- `p-7ea283d92b4a4370d18c2e7d`
+- `p-a6917434c7266557f1341256`
+- `p-48b82b9af7edc9ee93c55c12`
+- `p-2e11eed2fec0ede6fe800f1a`
+- `p-496970ca96a52ad1a8cb46b5`
+- `p-52a08b6107c26845932cb101`
+- `p-82415fbca53b75f59d04a71e`
+- `p-947099458a39d9711244af88`
+- `p-3994861b0998a02d60759fde`
+- `p-cc99cbfa3ffdbbeda404a0e2`
+- `p-8e75bdad3fc7c5dada9e6801`
+- `p-b8a7099d43d171c9c8accf3c`
+- `p-51d04ae2c531547804b039f1`
+- `p-887e17f5e808376d49554782`
+- `p-e3362db928eebc05959ae5be`
+
+## rq-0fcd05b19a8228ffac89ea71d246b3bf
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7241a1782ae40faebade974a`
+- `p-ed90e8aa99da2b7f7c09ac33`
+- `p-9812ea3322ec87e066adad84`
+- `p-4ec955949c71acadcb48f15f`
+- `p-09a2f4023a709177c2e687b6`
+- `p-fc24dca8522cea90d1c0c8e1`
+- `p-231719d66329cd506046bedc`
+- `p-b20ef09b9981b4d85a45c436`
+- `p-cd03d0d6efac842189921efc`
+- `p-3cb756884aa019def8b0125b`
+- `p-1fed731aab76beed4913c66e`
+- `p-8e574562ee13c6d53240be3d`
+- `p-3f4573bff34f0ed4ec62267e`
+- `p-b12c4d5167f39292b5dc57ae`
+- `p-6d17c028b6da878e8466ddb8`
+- `p-88854e82eb4fd64ef1075a74`
+- `p-42547f94f4abde2f2e49c05d`
+- `p-81b0e8a6823a7ff74e4e35e6`
+- `p-1e6bd50be818122734258900`
+- `p-d3ee85ed121bac07e8ca3c6e`
+
+## rq-0da54ec607df37ce90b1c773304b4ae6
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 32
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-86b89ae7acb2851a4862c83f`
+- `p-1b1fafcc523a76e7714213a4`
+- `p-2927b900fa30b9527d4ebfcd`
+- `p-92637a6c5840bac4ced35f16`
+- `p-71d9b59aeb365537a08ffcc0`
+- `p-d71a2a50141769f40eab5c55`
+- `p-eb1f14ed331d9db25dc6f677`
+- `p-1b2895a90787ea05a857fb8f`
+- `p-733dbf5cb53e07e1fd3b03f6`
+- `p-62a06b7bd8f911c674b61925`
+- `p-ced0847a941a918e93b1bc07`
+- `p-5f6708fb8d50b385cc686c63`
+- `p-9368ad4cb43b2574325713c9`
+- `p-b7e5c784e64acb5820ae0675`
+- `p-8948965ca7f11be222f7f2e2`
+- `p-499ce0930c958fc30851e404`
+- `p-ca5f01e0f91d4deb5a34e52f`
+- `p-9b7bf539a9bd2f79228f1ba0`
+- `p-c1081f6a46c17c8e56cbf31f`
+- `p-56d7e3678c341b7b41f847da`
+
+## rq-1ad544b817b2450b1fa6b6173643a930
+
+- Source: [brussels-roadworks-delegation-ministerial-decree-2019-04-04](../generated/sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md)
+- Archived SHA-256: `ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-514ae8f32baa7c19a7adf0e5`
+- `p-470e225771e99474dc5ffa15`
+- `p-2ab4bbef3a0bc34d9536efa4`
+- `p-757c592bf15353b75c1f9f09`
+- `p-38e1f34dccaab145f18c3283`
+- `p-1bf95df9c7645498b0f1d041`
+- `p-61e0b2fe9401e92b4d4c3984`
+- `p-1b75a4eea255ee87f4f2f51e`
+- `p-1df1cf17a6d90d8a1cdb4b28`
+- `p-0751ae05edb8f84ad187c0db`
+- `p-fe2aa46caee05496187bbdf7`
+- `p-e8f1d06b6d9570c3fbbf0afa`
+- `p-c6ee3ae67817e82cdcc296f0`
+
+## rq-b31822f78c9bec3f8092fc1e4be9507f
+
+- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
+- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a5748bbbc3bb99bcc9002ace`
-- `p-9d758013af36001a3511628a`
-- `p-e667976646478422a7bb999f`
-- `p-e3a07510f3a90e09f71bf7f0`
-- `p-cc836d01cdf969bd0eeb3664`
-- `p-719e1c1dea886d871b56b229`
-- `p-87fb78ada38ad2b4040594d9`
-- `p-1eee2e8eba0664511d0697b0`
-- `p-05d579dc167f01dcdcfaebe7`
-- `p-2d4e6c252afdf068256b8ad4`
-- `p-b6de51b1f5398156da4cd56c`
-- `p-bc832c4732b5b084b2815695`
-- `p-37240f9c0d642f5ef0e94a79`
-- `p-7e9f70eed69b1cc1c9a1d6ac`
-- `p-0f1fc47874b28a87623c8150`
-- `p-103601fde9a2eecc8869aa69`
-- `p-443f78620c91f3fc19c05afc`
-- `p-5517e6f5d7c518b59ce7cfd6`
-- `p-73e3cd8a21234ad705c5eaa9`
-- `p-a7c27e182a8933ffa33b74c3`
+- `p-1a40b1abc0752c1f6479a2c0`
+- `p-6d45c3ed2efdc0f7e337324c`
+- `p-d3c229ce66fc6f489aa646a9`
+- `p-3e2b0177080aaa73780066bb`
+- `p-fcc8d89aaaf90c2bee5207de`
+- `p-c86da55b2c8fbc17b3bb7a9c`
+- `p-5e4a02e3ef26063bd1b7537f`
+- `p-32a39abf06119715c6a0386d`
+- `p-36db10b3cfccc8bde4015648`
+- `p-58f57eaa1b59bdcc2c14ab06`
+- `p-de0f86a214609e095bf92a4c`
+- `p-d0f7f697ec85427c40fb2d93`
+- `p-b5a82d8192bc98f2f31345cc`
+- `p-97eff0b5be8b6c2cfe88ec2f`
+- `p-ac4ca11855b2868946c2386b`
+- `p-42d5671cea3f7c836d470898`
+- `p-accc1ca45471f3aeaf889001`
+- `p-9159bd84ca1470840896daad`
+- `p-d8517fa3e1015dc01ef8cc3c`
+- `p-56ee5584c227e819fa11658b`
 
-## rq-f3984b82584335799f1d9acc0dbabe6b
+## rq-82e365858b637b8cbd606286458ebf51
 
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
+- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
+- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c6feb331b693096479342d46`
-- `p-b3581c457752aa876b796bc0`
-- `p-ec0ad41393004d37033cfdb8`
-- `p-34bcd4e5288e7273c16afd77`
-- `p-29abb3380d15aba1006caa20`
-- `p-4a3eb52737839282c8c75469`
-- `p-5264aa80d1e9cc3501c85393`
-- `p-39572055ad9745c5040bf7a2`
-- `p-563bc2a9a368d6de057fb458`
-- `p-f0d06c37e9ef984c3365b93b`
-- `p-3ed7d0e18b5a51a944ef4627`
-- `p-b9e7270d518eeb9babc6bf06`
-- `p-4619f6a8c8b2398c0c718cf8`
-- `p-2a7907f46e8e3ba85425a932`
-- `p-655ba4fbcb179ee94053d32d`
-- `p-2c994fdbc932ae279197ff70`
-- `p-21d23777732abbe2ba6ed065`
-- `p-f4edf74489f46ab561659a1b`
-- `p-6a2784a9bc21bf97fe1e3d21`
-- `p-fdfce84d9ab96dfebc16a75b`
+- `p-c43c4b1be1ac89939f2002ae`
+- `p-cf64e963a4d7ab5c321e0d43`
+- `p-4e4b44a5f74a33382ab3535f`
+- `p-9bc959465bd9142bd6cd872a`
+- `p-be2350f7f600a39b48e235ea`
+- `p-b042d441b18037a1ea3e566b`
+- `p-55129da080b430af8af2d72a`
+- `p-034c8e45dc436842a25718e0`
+- `p-fbad9c5935247ee6207e3e54`
+- `p-18b068f9c139532179205466`
+- `p-26607fda11b78bcf3a0bb817`
+- `p-b4a257fe37633dc841901ebe`
+- `p-12e113129d88c2774dcda83e`
+- `p-0254ebff1b769b650af71aff`
+- `p-bceab1c04299e90438e73ea3`
+- `p-8a0871b901a256f8ecf49867`
+- `p-9b45edc8de2fd6c5318ed37a`
+- `p-ca040541fdc651c0d9bf9f56`
+- `p-1509816b02c0e7639468ea47`
+- `p-41f8e43e8ddce22e28f25ef9`
 
-## rq-e28a5ff04e71921afef1dbbf4a6d2354
+## rq-1b981c69d2b5e691f1aef185da2ae109
 
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
+- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
+- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b00631589ae2dfdaaf158e2d`
-- `p-5014be436a30687780a9724e`
-- `p-916da6609fc8ed7c2a3a97e2`
-- `p-3d6c2d9002d5504d6e558bc5`
-- `p-87358916438f5942d0641a43`
-- `p-efb072e5a3c9a7061ba59c57`
-- `p-9fa63ccc9e57054b3ac1ff1a`
-- `p-e543faab3663ff02d605050a`
-- `p-e872ad71e322312673ae67ab`
-- `p-a44b8a51b9e2665911375a15`
-- `p-4548623d564040c6ae0fe4c9`
-- `p-3c0f4d98f92559cfa47dbc38`
-- `p-23fc649eff68f324178f51c9`
-- `p-7c6d584d93224ad2a5ee97b8`
-- `p-46e0b6bdcc332e12e9b15309`
-- `p-546335cee3d059f5698d2ee8`
-- `p-59800bc6291789b634e9c0f7`
-- `p-264fceb74c930a56e133c8db`
-- `p-e2de87bc5f4670101431b50b`
-- `p-4189327186275384cdffaeff`
-
-## rq-560c3ca2360dd38d9c350111b85031be
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-13520a31e0b7068cdf33235a`
-- `p-595fd861f69752e3d9d379a7`
-- `p-d080b59fa98c13d2ec0983d5`
-- `p-7395662c4aeb2fd583ec1204`
-- `p-c0c73a3fc3b838cfec5c04fe`
-- `p-303342de4410c2021ee7d6a8`
-- `p-4d01e2ec2d3a5e6ade5bffef`
-- `p-c1c19927a12833de2901fe94`
-- `p-b3f09a888d8c27f78b560df0`
-- `p-a4478b77541cf4ed08354d09`
-- `p-9e69923ad6181b2140023f09`
-- `p-df32bc6a18320ae6dde16114`
-- `p-8ca50529d8587c67a20483a8`
-- `p-8bdf5587920e0a6def7a45ba`
-- `p-41f2bf16a3e4570b3e7360b3`
-- `p-15d3b25029a75c6db3342d78`
-- `p-6882f87e78dc4abd2e38dfdd`
-- `p-f3f26daa404897aa8ffbfea2`
-- `p-f7363032e2d940d5a701dd1c`
-- `p-326a8c49d6cc4f5df8c63877`
-
-## rq-ed18447caee1fe855d933e9416cd3786
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 68
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b51078f4d9cdf3e4db1a3bcb`
-- `p-6ce7a2f510eb164c3afd3bdd`
-- `p-d2aace0528ae864f5466330b`
-- `p-0f603cb90cccbc81f976bcf1`
-- `p-dc125b34e8d68c03ca816942`
-- `p-225c89d741b8e0b6d291bb9c`
-- `p-99a72111c44daa4a54ba7bd8`
-- `p-e1d37975438d494a64903b0d`
-- `p-79ed2856a266ed4661965719`
-- `p-2ac228f5e0746d564f9bc57d`
-- `p-5b0d549d9254dd0a6e03fb17`
-- `p-2c637bd9a99e2b743ead9cc5`
-- `p-5adf585081345a774a73d001`
-- `p-c7e01eff007d8278239ae207`
-- `p-cb1d86b0c0637c9062a5f765`
-- `p-c63136f6cbde06ca4aea388e`
-- `p-1d4ec6fad9509fd3ebca6ace`
-- `p-c87556efd368e2d27495485b`
-- `p-6fdc0ac58a76b09992f5dd0d`
-- `p-ee3b758d19e21eba95c798be`
-
-## rq-d3e8014030fbc1b94dacbf183bbde668
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-57c3869215f2f4602b8fe35e`
-- `p-08cbfb0340b78ae445077683`
-- `p-a7080302f5b36cc869bd9aa0`
-- `p-d82ab7cbfa11005bb35240ae`
-- `p-267db119de407830f8121925`
-- `p-d5ebcb13cda022839d37320e`
-- `p-bd3d42a460dc31f3e777eff1`
-- `p-6e4c3b6401b08e883f89f1e7`
-- `p-496ab2e056ce6ee00eb8d4e1`
-- `p-af86fce8790174f8a89b647a`
-- `p-1b2002b20fb1dea971c759f1`
-- `p-ce581678b0f3378542596c53`
-- `p-dd7b29189fe7b1fd1a325b20`
-- `p-540d0a114aa137d300373925`
-- `p-bb0f2125ceb07582b4e54a75`
-- `p-34e0145a00c17725cb55a2f9`
-- `p-8d82c9f6a3a69ce72bbd158e`
-- `p-133932760616fa7b1e1c925c`
-- `p-65abd6557213ee974f545c60`
-- `p-66e17f31946a1222499864b0`
-
-## rq-0d99593b64a9b3332cdb8b786c66748c
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2aeb1a2342c857e66d1a1ae1`
-- `p-913207692d3b1a497d88c18d`
-- `p-b26a2f329443e2173adfe552`
-- `p-039e32dac2998b9d17d5b38b`
-- `p-90f65f5a93ed47db9ba44b93`
-- `p-4f2f045fc35ff9072ca644ba`
-- `p-92cf1665d742ade08cdf515e`
-- `p-6c5e2493749c15841f742c8b`
-- `p-f2104cbe55d6a893b785d1f3`
-- `p-9308fc77bd5d689ae9c294c5`
-- `p-6cded578220878b8d76a9421`
-- `p-f595c9162251dbcc70b8c737`
-- `p-03687a357b12e8d9c72949b1`
-- `p-018ab73f3a50ed20756dc6c2`
-- `p-41d10b7281e651a0c15212cd`
-- `p-3a0d084de48fd6e822e6a7d4`
-- `p-f961b7834898936f4914d142`
-- `p-f523fabcc2162aa9a3a5b554`
-- `p-a4d470a7e75cf88958020205`
-- `p-be5292a8197509956bb45ce6`
-
-## rq-bb7d5ffe25e66e1ec1765ff0900486af
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9a7cabe1cdf910c251a8e254`
-- `p-a71fdab2a41e6bd9d6217770`
-- `p-8529e50a1e8dfc76a0059cbd`
-- `p-c3a0d26ea35f712ccca74c42`
-- `p-8bd937ecc819ce8a35de48bb`
-- `p-841df3f335604ced80c3cf2d`
-- `p-f79552fbb2617c75076d886c`
-- `p-39aa162532dd82231f9101bd`
-- `p-f2ead61123cb7baefdcca7b1`
-- `p-162d44b5bc8bf1c7e80aecb9`
-- `p-a36d4a4876e82088aceaa73d`
-- `p-a8204c55e4329ca8de344dd2`
-- `p-4d9a0b4bb0c7ee14ab6f297d`
-- `p-31bbc906fe9dd757b502364b`
-- `p-7fbd264f292bd879a958014c`
-- `p-29a4b21ed3de070608197ab1`
-- `p-a1d3aed68ceddd1511203c79`
-- `p-cde0f181825a017783f22ac3`
-- `p-a6247508570ab1a4779c90b2`
-- `p-c4d1b28b2b7abce02ecdf3bc`
-
-## rq-e9aed9b9156b67f2bb15740471c1a084
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 308
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6b2495e4770a37a2bfa81cbd`
-- `p-2f8a6662101a1606299bc905`
-- `p-331119b4c763d37c1ad1606e`
-- `p-93cba78140ba8890a138b668`
-- `p-5d0dd56cba9c451936a16f36`
-- `p-d4f35270cf96d54671dcd65b`
-- `p-94304c298857b0813263a236`
-- `p-063d2626764f945d3e8e2df6`
-- `p-cf670751439b6c150073089f`
-- `p-7e2302964dada9324ce3525b`
-- `p-83ba453a47f2311f8d00496f`
-- `p-e64ec27fe68b1821372ec864`
-- `p-8ac8b05d09ac76274814424e`
-- `p-61482997498479316ab98330`
-- `p-815c301c1e938e38a1b46cf6`
-- `p-b9383ddb1b8562c2bf380592`
-- `p-f83543e26a716688e6683ad9`
-- `p-21996111af649b17cce78967`
-- `p-353c8434811d0f53ec748a8e`
-- `p-7d6d76be744f709a12f22b49`
-
-## rq-cfad8fa8bc6a615e492a622f79db6510
-
-- Source: [procurement-execution-rules-2013](../generated/sources/procurement-execution-rules-2013.md)
-- Archived SHA-256: `5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5eabf3b573087b27039f3471`
-- `p-24f19c7ca55ead3819b38672`
-- `p-b5da4e2ec0604b32c124a63c`
-- `p-a5820d9acbc7da6b282aa55a`
-- `p-931c396440eefc907e4eb860`
-- `p-e0146d39b853dbfdaa501803`
-- `p-3448fc5449b04f2801d15316`
-- `p-14a9b473d751fbb004d88e40`
-- `p-b6369a2aa33f6484a549754d`
-- `p-1b39fff6377f9eadf6dc7d53`
-- `p-5e43d6923b48c34d80880ba7`
-- `p-34ae6389f2bf8644f0454b6c`
-- `p-4d4fb7772923716c760982e3`
-- `p-4fee2c395139f59fc7117cab`
-- `p-71352414242f332a52e9ebb6`
-- `p-a3608e55ca6eb6736724027a`
-- `p-a132c56caa56bee9dc769c4b`
-- `p-e5b060b91aeb271dddb2e92b`
-- `p-d0c5155bc3d31d14df43ba4a`
-- `p-d63dd830d7cfb38b637cb243`
+- `p-d34c39383009d5081c419bfc`
+- `p-8d0a9f0d1089d254447b4b46`
+- `p-3c3ed6c2d254fe09b7061c4a`
+- `p-75c0b581a9b93328a0154995`
+- `p-7fdf012002002446f5afb84d`
+- `p-d1323a8e411b046b967a41c0`
+- `p-463218c6867606ccb716fa4b`
+- `p-937df8fc677a7a5484148ad8`
+- `p-adbd0e1355834ca31e5cf92f`
+- `p-c5a43c087cd99f16710a5256`
+- `p-905d2f82ee3e92926d520766`
+- `p-1f7ae76810ce62cc25790d9a`
+- `p-991c0162aa1dfe09e62890c1`
+- `p-78bcd234f9898ef28d89b1fd`
+- `p-cb346d00e59f519d6c0ea120`
+- `p-fd0784c097c61df916454ce6`
+- `p-d371caaf54272236c597901f`
+- `p-8917a1f741ff9d0a39329446`
+- `p-95f83867595e2036d090b58e`
+- `p-120cb59ccb1ab655d490de76`

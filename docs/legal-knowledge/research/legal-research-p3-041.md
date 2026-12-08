@@ -2,307 +2,324 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-888dabc411938af425b08d3d`
+Batch identity: `rb-9f32ffa198b6b7cdf55a75c3`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Privacy, monitoring, retention, records and electronic signatures.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-fa9b1b23bf1ed4a38c4c535d76641ef2
+## rq-6c3ab942d2d5da3953703a83b24ceb9f
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 20; candidate signals: 47
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e514c907545bb3c7b4670496`
-- `p-b7fb5b7b787e973faa6e8818`
-- `p-8cc2170f784977dd4d9d58d6`
-- `p-724d110c8c72ffcb729fae60`
-- `p-fe216385f243a9fcbb6b1beb`
-- `p-74e8335a4cb46ebbaba8ad5c`
-- `p-1748033aeb50d37a09b05c49`
-- `p-72fac25f2ee4353c0e5a12ac`
-- `p-8c7dd8d0debfb8beb60b3764`
-- `p-e094494693b8ca59452b8493`
-- `p-232d88c817f63a5d9d2f9598`
-- `p-fa35053ab39a568162c3c1b6`
-- `p-546cee15b5c67e12a6c50d20`
-- `p-e043ca3d8b6289cc05bb153b`
-- `p-d714f26902a62e6874bcaa89`
-- `p-df18abda3887bcb658e76085`
-- `p-67bd94492e376b402bb8b194`
-- `p-259b7219d54bb5126b454bcc`
-- `p-4002410b3186b590d029eb28`
-- `p-1dea123861d4bd102e6fbb03`
+- `p-125648a939ee2106a3fd818e`
+- `p-d59799bbb3ffba19bc806297`
+- `p-17bca29253252ac283a60002`
+- `p-0ee61e2e1cb97099736a1d03`
+- `p-0d66be9e00a14ca33268aa47`
+- `p-5ac5635d8ae94c0da63fb8d2`
+- `p-73c3d2f7009870b04f4cbf25`
+- `p-16681a1f9f15907547e2faab`
+- `p-a413716f6cc84dec6b9e04be`
+- `p-90dfa5485b49b07561f40826`
+- `p-e5957c3ca0a258406bc282f4`
+- `p-d7690cf60f3f808b54f2b1d8`
+- `p-eb9a1c89d01fb6dbb4ea556c`
+- `p-7134178ea97abf91ab343f0e`
+- `p-08d6876a2a50093a87ac8120`
+- `p-7acc001f89aa8cf58ecc00d0`
+- `p-29d1058ddb99fedce1df6aea`
+- `p-25083d4470864cbce9b9f9f7`
+- `p-75665679a49b9077c40c60e1`
+- `p-6550155d87cd6472368bdc3c`
 
-## rq-c546dc6062295c65156551abccdb96f3
+## rq-4813cffae25fe9a8b9c465c9e220bf62
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 20; candidate signals: 30
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-58dac2fde2b9b8e39b46fa69`
-- `p-54dfdf28a854af8a42df5950`
-- `p-216790174ed4a863e4af1031`
-- `p-924f566d4460b8fedf260e96`
-- `p-fd473cfe5f53c2a71a6b46c3`
-- `p-2da05fccc0465107ace72811`
-- `p-b0b838045855c35cc0d4380a`
-- `p-af6b783bc73f4ac9e81c9b83`
-- `p-decf0364da8da090e63d894c`
-- `p-faa5aae59fac9eff6efffea9`
-- `p-a8c4a0e75e04fec1c527407a`
-- `p-8d468166627c4b9a2d632090`
-- `p-21a8e88610b363ba6e19e240`
-- `p-7817b857121c7289594c8283`
-- `p-d3b7f548318dfe113cf47620`
-- `p-3243c3da20dbf5e3c537d014`
-- `p-1e6f58f5da74443af5558f47`
-- `p-99fd9becbce35c0c6052771d`
-- `p-b5e1d4cb37a42b24ec64a002`
-- `p-97e55e779809ae10d0375d98`
+- `p-3bdb25165fd3f047d4bbb9a9`
+- `p-3eb270aed2a9c86b87c0ca8c`
+- `p-7640ac7edc299124a751b676`
+- `p-58d23eb1abd90ca86e2602b3`
+- `p-49c609867cc92a4ec9067354`
+- `p-199e91714c585d31bdd2d2a9`
+- `p-0fdb0e319d3c62bc17496bfa`
+- `p-90d1c2982f0ea2cf8942db88`
+- `p-ef6d41e4c6f19d84c5e2a0e7`
+- `p-7105609452ddd88e240968f1`
+- `p-afd410c5af9fece2c6e6bd10`
+- `p-dd51d387a1c55940471c9a06`
+- `p-fedfcf277a2e3831f8a3d284`
+- `p-b90c28208ebdda6b712bb52d`
+- `p-3319cf1ad315d3ec819dfe6a`
+- `p-cc62617755871bf785934c10`
+- `p-7f158e97d64f2b1f71e3c7e3`
+- `p-0708b5a675743ecedaf7fe6b`
+- `p-18a3afe3c857ecc796fac072`
+- `p-507a676070b1469d3469106c`
 
-## rq-51ae85dacbabe2bf1a475a3abdc04cc4
+## rq-f7c1ef986bf3663d99f68bfe961091cb
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 20; candidate signals: 48
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-92def7c9705fe90d5b5928d7`
-- `p-670b5c18efd14ced85be74ad`
-- `p-affb1e0356d7667c1cc78a59`
-- `p-86b59ced3c683c1c6ae1ce5c`
-- `p-0a26580959b0c3ccfc40ad16`
-- `p-2c4455aa5b4b190b51e4f4ec`
-- `p-a64c77e504f16c66c65e163a`
-- `p-d5da68749fc330adc04fc7b1`
-- `p-053e3535c653eb81f897256c`
-- `p-f956a8b882292f6e08f3ed7d`
-- `p-a864e653f619b20388f46b67`
-- `p-c1610b286ee7cffa2da5d52a`
-- `p-a2a865a718978a33c4acbaf6`
-- `p-a8f09b6eedb076d7c7972bc0`
-- `p-3da25bffe49bdb9af85564da`
-- `p-79c05f4328df63dc14155b6b`
-- `p-94bab5e16f111598302c9403`
-- `p-8b6354486cea1bbd7b843def`
-- `p-b0c1993985bd240dcaaa7e2c`
-- `p-87452c79ec5f4ed61842c5fb`
+- `p-9448edb95e32b2f46b28ba3a`
+- `p-3bc3b76d6f01c1ae68fc68f2`
+- `p-34b752c8e42108228cf6d115`
+- `p-af8402c06f7fddc0eb3b7674`
+- `p-87d60172e32b19a77d60407a`
+- `p-7b3e11c5ad8af36746f1711e`
+- `p-fa45318632b6f5c96cc2abc3`
+- `p-96c116c8c27419bf7b40ad23`
+- `p-b2ecc69420ac1ed68c328326`
+- `p-0ca85e69a8d3b99a6bb7c5ba`
+- `p-b946fd67908eeed3bab18e81`
+- `p-77e124866b882e80d9112711`
+- `p-dc21e9fdec1e291ed704d1db`
+- `p-ddfb999cd996c6fe47bb1f62`
+- `p-1ec7f73ab5f333b721bef276`
+- `p-0e76c186209ab3eac9425672`
+- `p-895daa028887633f20c259ce`
+- `p-c2abbdafeaf790e742c81bf8`
+- `p-8d5773f34b818aa434283d16`
+- `p-1d556dc03b3600b4255fe13f`
 
-## rq-02c90cf0fe8202f8c03e2d64347f05ae
+## rq-b737af13a2cbf0538fee44efea31bafc
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
+- Passages: 20; candidate signals: 42
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dde4706fc676f91e72b52cd2`
-- `p-0925d8d8a1c28fd4cf200b1b`
-- `p-74e08fafb6740017af7a06b1`
-- `p-72b7412f1679b051ad354763`
-- `p-0d2079b4ab701b798306b4f9`
-- `p-79e6c8edcbcdd5accb181dee`
-- `p-59568fd7c9515087e84136b4`
-- `p-c01dd15720511464d8125523`
-- `p-1c2122e8266991fda9c5a94d`
-- `p-6f8925a08f32cf138abb1cdb`
-- `p-2c27f0d049bf76dc66d1002c`
-- `p-62f27c8a0fca32d4d654c3a3`
-- `p-b19c492a7e7bc96c9596b4bf`
-- `p-b1ee3c3034caf056e1bdd052`
-- `p-fc5131b369256ca2422f08c2`
-- `p-331d2d387f70cf5357c08647`
-- `p-d52d1642f53d9adf5f045b93`
-- `p-10dc4b042708ad0a2b6c15bb`
-- `p-683eb1bb9ad7aec1c3ab410a`
-- `p-f3dda48a8ae9af47f5fdeb8a`
+- `p-14021cc8c346eefcdf890719`
+- `p-05983c606447f041b09875ce`
+- `p-4659f842bf29612f4608268b`
+- `p-af69c1869329ff6abf9cddc3`
+- `p-9bd89ca24c66526e35053e4f`
+- `p-e3b5421e7682fb8ec056e5b8`
+- `p-2d39e6fdef4a677a7b977c42`
+- `p-54ccce8f70637f0e465c83ef`
+- `p-f3d2085aed36ea64460157a0`
+- `p-a3a6dd83070713d12728400c`
+- `p-bbe8a2b6dde828111adc30cc`
+- `p-996dfdef7a5c7d4b6b77480c`
+- `p-384dd465c50e1bab2c37de5a`
+- `p-2b13cb600692f228d61f2e13`
+- `p-d6fdc2b450960cf5ef1e0de1`
+- `p-f40f9cc4a61ab42f6565cf09`
+- `p-cd85646b2189060c2660ea26`
+- `p-80bdda023f057e9f0bae1bd0`
+- `p-57585ada553037356e9b053f`
+- `p-6a6e735ec8516ec04efb5fe5`
 
-## rq-20c0adbafc09713abbc5199fb2a0d3e2
+## rq-b9c4a4619931a9cbc835e4436f0f17f8
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 20; candidate signals: 28
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d600011b2cf392c31e844442`
-- `p-bf9cd852df1ba7e6499d486e`
-- `p-27e18d285b56dfec38b3d9c3`
-- `p-66c773fec1318555b54ef138`
-- `p-aab36618908ce8b186f9d509`
-- `p-15c3a702286edc876ce1ab99`
-- `p-9935edf45b70a6bbdb863712`
-- `p-da2022745e3a57d8eeda399a`
-- `p-8cccbd770889688e82f59679`
-- `p-95caf15824783e089403ff0d`
-- `p-31161d79b7eebabf43dc1398`
-- `p-0f3b3f8c382e54bba5ef7367`
-- `p-8681859d2ad6a8d58a38eb37`
-- `p-2086fff05a245c0d4e2c6e4c`
-- `p-8fc8997b36ad3523bad23b4e`
-- `p-b370f4db5a13768245c978e1`
-- `p-6b0348812df1a4203eb3e568`
-- `p-2117dba0c5e3b332c2b5b24d`
-- `p-6ce17cf661a6229ee063fb98`
-- `p-e69ab013c8041f6cac6d239e`
+- `p-b951bb13a3aba5955b765ea4`
+- `p-95560952cae542932d3d2161`
+- `p-e63dc8f47de3eab00ce66b1f`
+- `p-b4dedb3412a63a70cc3178aa`
+- `p-3e8fabd414417c4f1ba3415b`
+- `p-aa4df101e9568557a21e86b6`
+- `p-1c8ff2b818713456f2e83000`
+- `p-e6783b2e01c29315789670b5`
+- `p-d4393123c702a22885a5efa5`
+- `p-b7c6ec59f1ce0e27d37a53ee`
+- `p-e26cafda129551d8475b371f`
+- `p-aec259f4f1dc20e43be42b12`
+- `p-9d06186768cfad643717c230`
+- `p-353001438714afbec9104d61`
+- `p-24bf21d2b757c88da484d39d`
+- `p-e8a1654c95cfa3fcf4f330c5`
+- `p-232a9ff5624c937cdd0e2712`
+- `p-79d3890293588934f089d6dc`
+- `p-5aa6dd6fd7abdc89006ac040`
+- `p-186d94161fa1fe57ee820e3f`
 
-## rq-849bc3e94deeb23cd27bc6d93471f6c9
+## rq-92bc0114af9ab9704e1d78ed000734f4
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
+- Passages: 20; candidate signals: 31
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5f745a09edfd2f5c3eff1662`
-- `p-fe34a429e59a65a814782cf6`
-- `p-380213c3d4132f6daa30df70`
-- `p-cc428c0501e3132549246fac`
-- `p-40e188b50a3e63929a13eccc`
-- `p-07d47ffddf6ca42a3dd48225`
-- `p-fdd8be750128d4111f8b5d15`
-- `p-51e94f8cf48eb332b3637069`
-- `p-d846c56cf2c54596cdc03f71`
-- `p-eb270589e56b0ab825c174c6`
-- `p-b4bf9bdff8c632ceaf5fa87d`
-- `p-02cf92692796286dfea2ec8f`
-- `p-10df6c554e973c534294d4f3`
-- `p-685b5d8d368827255c94719b`
-- `p-3c256b36f180672ce0e2998a`
-- `p-b09196baa825dbb64ce080f6`
-- `p-204bfe2ea733fd9ee47cf550`
-- `p-cb78c5aeb518ee1874adb148`
-- `p-cab4521c30a67f4c12cf1133`
-- `p-8dea93b5daf52d5297986771`
+- `p-5466ccb748b34852e6d2f784`
+- `p-6502d12ea65f2182d92b64e6`
+- `p-83a10edc833dcd7b4f0429e2`
+- `p-95df5964e210523e7b8ee786`
+- `p-d2c972e0482301244bdbdc26`
+- `p-946d5579f143bca8c09c0b9a`
+- `p-f2261d39637ce73f543f798e`
+- `p-597272f5274d4fceb529737b`
+- `p-810a48d443817788bdf19ef1`
+- `p-26c77fde279d2bb96bd05669`
+- `p-1ade23382b809d9b262fbb35`
+- `p-b5a780ad7fad674154cd230d`
+- `p-75e7efc2c2d3fd690d8bd905`
+- `p-0fd19d3cf5c7873aa86d6461`
+- `p-8fb3d87f69d620fae1f34fde`
+- `p-27bbae8daacb331a5f7e68a1`
+- `p-be4ea731b56cc948fcf576b5`
+- `p-9ee3ff1cbf1be10663ac8564`
+- `p-ddc40489b6e100d545326657`
+- `p-c8bc7dd9e2a1491f348b419d`
 
-## rq-84361a6f45777749e446dab78536543a
+## rq-de7b864dc8e3052997ae7f2380c2878c
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 51
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7afbc8621c1eb2561526afd9`
-- `p-bd1889d080cf54eb588b2c63`
-- `p-10857033597774620623971b`
-- `p-4bfb5938ace1a5a338da53b8`
-- `p-3bd301a4ed2c2469cbbfba62`
-- `p-5af790d7db328386d87e60da`
-- `p-fc389e616e3807ccabfa9196`
-- `p-6bd043d18fd3402e93ddc873`
-- `p-b14074eed3c5f64496640d76`
-- `p-03dbe18e2cfb7d2939298c34`
-- `p-826124f43f5022abfe4e194d`
-- `p-d6ee03714fa79cb94bf90a4a`
-- `p-08abd30a1308ade5494b64b9`
-- `p-0c17fe89a553ca94bfc88d3b`
-- `p-4a9d1342c3b3392ed33cc023`
-- `p-8c80cebc5d125956ad261351`
-- `p-32261a758168c2b0079841eb`
-- `p-5bb0376a6a2c84829155d784`
-- `p-e57f0fa3365a6219d516c2b6`
-- `p-d3344b49cfa624eba38777a8`
+- `p-53eb3bd97f0d338b9cba1781`
+- `p-bf1d8187246dc1d75d4c1a8c`
+- `p-e5384289ce7c9921dc09e0f8`
+- `p-afc6856142fec4a21073d8cc`
+- `p-e54ed1ee62cccf0f47112a4a`
+- `p-8ec7ac17230997ad269893a7`
+- `p-f37d34ea4eb6f65b65ed2008`
+- `p-7faf0fc9368c8c027f21c85b`
+- `p-58bfe676881e1b049ec37d0b`
+- `p-dc45a4be9241c4a962356e10`
+- `p-966c61e6a066ad363564fdd3`
+- `p-54e240e8b94af073658ec323`
+- `p-c35c428d4a8223b1e63bc669`
+- `p-02a3a0126d918dfa0bb24061`
+- `p-4f3ac23b4ad5ddb86bd3012b`
+- `p-945dad9fa05e7d43379ab3f7`
+- `p-d07b8fcc3083f083c22ebf1b`
+- `p-69f9ff0532eb2db0608b9c33`
+- `p-7ab5f12990dcffac667993bc`
+- `p-9d3ea77657383bd84f3b1766`
 
-## rq-52d31f983cde54ea753baf740b59b1d3
+## rq-3f4bb724c61c70e09eb1328cb804a6b4
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 104
+- Passages: 19; candidate signals: 47
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9460964de80a3dc49175e95e`
-- `p-59c736b019c1e07a00f88245`
-- `p-fc235e13bd20d722bde8942e`
-- `p-8f84e65c01fef38ce81f17ed`
-- `p-bcbe6bdadc8258a2811412ea`
-- `p-1c1cbaac13874fec871b30be`
-- `p-b4e6f9815e9bd4273fb788a7`
-- `p-0cc6b552a9f8392225140be8`
-- `p-314d0f989795f77a0371507b`
-- `p-a23cc5ee38daf22437b7996a`
-- `p-6bbcc6042af5c6222e39c324`
-- `p-eab1f0ff1d4f2addc71f49aa`
-- `p-5ebac873a464812aeb5128e2`
-- `p-fdd3bdccbaccf32ef8708448`
-- `p-4453bf89a8aadd5a647d792c`
-- `p-ada09eff7dcf8b699e5c1f6a`
-- `p-9337e77a2fc62d5930f20f90`
-- `p-30ff3a2de70769251287d270`
-- `p-b7bf810ece7667d34c1ed5d6`
-- `p-c663cfd9a855d1eddb2a42d5`
+- `p-1553089b80db4f8b30695cf3`
+- `p-b86c81f35ea11cdf98599a00`
+- `p-2e3161f499f13e4486142080`
+- `p-1ae29ca7c4cb57fff31c2f92`
+- `p-742d1cca7930c2979035d99c`
+- `p-aed8af38fd58681b8bd3a677`
+- `p-35f43c1dd1ab4cee3493f232`
+- `p-4b66d2ec1713abb42404cbbc`
+- `p-bfd9e1eee211f833fde89724`
+- `p-0362d7975694a638ae73f00e`
+- `p-47921fce9fe85a05d4454a9e`
+- `p-611a99a7ecfe3514dca303be`
+- `p-357b713f16cde4059494e1a0`
+- `p-f5cf7d15bc9ecb1fff3a19bc`
+- `p-39abaa1c9075f706f1db3258`
+- `p-f1b99d6ba2c4c445b99f74fa`
+- `p-b904f9a5f8332dbb9aac4477`
+- `p-7e71b83ac3b3fe58a5c94ef2`
+- `p-8924cc800a592922d3d1bb80`
 
-## rq-4c45acf4ec1f80d2aa106305fbc7c01a
+## rq-3aed47c0eba1e1f022de2f9460575c72
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [act-2025-12-18-various-tax](../generated/sources/act-2025-12-18-various-tax.md)
+- Archived SHA-256: `7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e32e5c61b15039b156386ead`
-- `p-be95e0ab966ec411aa278c4e`
-- `p-d8a1c5d312dec278a7b3534d`
-- `p-e23fdc77afa01daca65228eb`
-- `p-afe304d135d3c22e8e23baa6`
-- `p-216dcdde4573420d02082ca0`
-- `p-c1246ff5e56b64f22087f68e`
-- `p-888c270aaa368c15693f820e`
-- `p-69918cb05192ddb1e5241761`
-- `p-9b484073da30487c876f8932`
-- `p-3661f474759ef350479ceb16`
-- `p-8f8b3cb3ef813b872bf85118`
-- `p-d03a4fe39160dd6e89a51187`
-- `p-9398d43ec1c3c1b09da22035`
-- `p-00ea51ba2e28352271586f03`
-- `p-0d1c58108eafa7e5a43c7439`
-- `p-059412f6409f726a9e66e9b4`
-- `p-bd8c1c5cdfbd63744e6303fb`
-- `p-0e9071dd4139a3993b731060`
-- `p-81fa229a8de80aa1e2dbea92`
+- `p-6425c1dd65987717d7a41215`
+- `p-43cf7ccd248e175c8777dbf4`
+- `p-bb80ac5e19232dd1fc60c033`
+- `p-49c4e057a53848260c343e37`
+- `p-cad6c37379c84b567407cd65`
+- `p-712251b6b01136d824957acd`
+- `p-e76832b20573cbae8f3751a8`
+- `p-5497f9fa0fd70345e243c869`
+- `p-d630f334fb8801f042d97175`
+- `p-ed17ef409112f4ae7a5ba92b`
+- `p-1bb49d7800a8602c5991148b`
+- `p-0ee40d58d58ff1218211ff7b`
+- `p-a89da206a0dc0fe3df5773d5`
+- `p-4404a8f06288ba398f399968`
+- `p-176bda3f2a1a43554134a98d`
+- `p-54bf4c73438c96cdc3dd9230`
+- `p-528205e7701a8e5f7b8e307f`
+- `p-3e47753fa53f5f94b5372ca0`
+- `p-04d1ef7561deaca947247524`
+- `p-3807b565b06b883a93eb4735`
 
-## rq-f373f7b494558f0cede5ca8c7f306ede
+## rq-2fc6f70c1783237534396f4cbe424cce
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [act-2025-12-18-various-tax](../generated/sources/act-2025-12-18-various-tax.md)
+- Archived SHA-256: `7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-93aeaca4ec61e0ec122bafb7`
-- `p-4b5cd81b9396bf557c057e55`
-- `p-e33955f1c2193120a303f130`
-- `p-dcc7219a0cdd64c5a1bebe7b`
-- `p-7caf24659c96ad8bfc824dfc`
-- `p-26522432b04de16f6705510e`
-- `p-3e4c142fb8f4587015c621da`
-- `p-fa4b64111ff47aff7f6e9bad`
-- `p-7d6d1b466eeb4cc1bcaa3274`
-- `p-fc4ef675a8d5f9a166ed2345`
-- `p-86d259660078ac90f5186a9c`
-- `p-684d15417c8bcc50a8e300a5`
-- `p-aa18f9f69871c864887cdb8f`
-- `p-490eb762f932892d0d713169`
-- `p-4d113cba5807cb72b0466741`
-- `p-d30682612f2f73f53a58c529`
-- `p-306cd6b6ead1295e5d318f1b`
-- `p-a046155d5412edb77661d5bd`
-- `p-84b96dfeb7bfedb9a951c959`
-- `p-5a3a53a9eac8a1528061fdf9`
+- `p-4a18b52c3ddb763132bbd5f6`
+- `p-2d3e7acd89355c5fe0c68f9b`
+- `p-6924e68089b2e41db9d8c0dd`
+- `p-e1ef15e51215d0e26de0d51f`
+- `p-581b802b7af08d30a6af79c7`
+- `p-6f69ca465e724d7e9a4e7159`
+- `p-d276bac077327f37ac84d92d`
+- `p-e49b3a384bb2a7440d13b037`
+- `p-bf2e62f2ea19f10e231f5118`
+- `p-abb51fb2e2b6915494f88213`
+- `p-4cbaabfd146b656e69d0acc0`
+- `p-87affbb4d3ada042eef07274`
+- `p-2698733b4c03f5e889851dd1`
+- `p-e584a2f49f43b2262d162404`
+- `p-8314d61f6c41803a79408c31`
+- `p-6dda526607a776485e60b912`
+- `p-9810e41a092103f68785ddf7`
+- `p-0ce3a19e32c6b4b53b83c6af`
+- `p-1ab0b5cd25378562334ac131`
+- `p-12bf03f96c9adf1278e49da8`

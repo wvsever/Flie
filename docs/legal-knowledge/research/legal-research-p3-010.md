@@ -2,283 +2,294 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fcf67c2f89adeb6bd86e26d8`
+Batch identity: `rb-82a23db8e9958349bc08d1fd`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-1955a64ab6f871a81de36d7ed8c2a196
+## rq-be22fcd8d1f6874788a650ce3921aef4
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
+- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aeb2a7d84ba41e77ca519430`
-- `p-3d6b3bc4ff325f3dc6024401`
-- `p-b869f59cbebbe9c1622784f1`
-- `p-123bfbcec45bb91e00dbdfc4`
-- `p-5f45a43d171e2dd5e0469382`
-- `p-785ec24229e17bb7172e3c27`
-- `p-3783d19f54cf9674480711ad`
-- `p-349117dc754ee6bacd020026`
-- `p-4e22da3bb650cd4430cca51b`
-- `p-ffd87b77a5b596ceea411a21`
-- `p-482b7191cb9b34c3f2988db6`
-- `p-a778eee5948ec3ff7e8d81eb`
-- `p-3b1796925b94515219075ff3`
-- `p-87b6b199a217af8f66c8fa98`
-- `p-7e5725754ab11e7a3b2ecc72`
-- `p-8162dad7807c68c36f3940a1`
-- `p-423838a1951c8da06d55934d`
-- `p-c3a7b0abb90ab6e4d6e62619`
-- `p-63e8b79c301b32304fe407d8`
-- `p-bd887088044d1d4ac5015885`
+- `p-acf5a7af968decbf31251e42`
+- `p-d4d50b75c67bf9f730988d61`
+- `p-f1f298f8b7576b3e5be4ca38`
+- `p-64b25414b320c23967c83763`
+- `p-b1374ffccd48623e695e7a32`
+- `p-4e47e49b13168d548bb6579d`
+- `p-ce5e5a335be9b10f53a00448`
+- `p-c09358c8d88f37c9968311f0`
+- `p-849ee340e2aa9f430652f1a0`
+- `p-f0c794c9631a5827bf932832`
+- `p-147b0a57649559b0d786a47e`
+- `p-b68533e46f6a3f31881614dd`
+- `p-2bb63ba82b005be25674587e`
+- `p-1e187b937b69d18da5560ca9`
+- `p-803080d04990842151a114b4`
+- `p-e926db019b9ae8eeef69f588`
+- `p-6ba33f1109edb63dcb3e83fb`
+- `p-a1a8e1fb9db08b4a33e69a4d`
+- `p-ab1d253e55a21178fc90878a`
+- `p-3ba332dc3193364663202117`
 
-## rq-85fb170999fecf3f75db4d9d617388e5
+## rq-1a8974b8e76d97a957be0c8b9b5dc708
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
+- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 62
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ae6f9b58a8dd63962329e1e9`
-- `p-4508e364e0e36023d6f12e8a`
-- `p-f85c502a6dbbf43328689b1f`
-- `p-7f46cf1fe7645ac8e995d519`
-- `p-63a9e847f62aa1c44feac11d`
-- `p-94abcf4753efc43c7383f279`
-- `p-512b9599787dea512cb6c5b3`
-- `p-7faed38317e5cdc1e3227737`
-- `p-597beb3c8370216478977a98`
-- `p-a6df526dcb5b1b9bd05a2bc4`
-- `p-5d24b9ecceca838c4347cef7`
-- `p-e29825af970941807c89bc2d`
-- `p-7009ca38141cea48bad5356b`
-- `p-c5b6e150bf85aad4ede6d4d6`
-- `p-b95e6fe5c08ccb4525c32e3e`
-- `p-94ac4500d1d9125217be0072`
-- `p-2739986014df362afdb86b5d`
-- `p-4d0c3eb0f380f5858189e484`
-- `p-0137aa03e70d2d530e483ccd`
-- `p-81bb997819a7f96ab48ebc8f`
+- `p-2e305b910cd884c95f27f4a1`
+- `p-1df49fdd6f5456872e63ed54`
+- `p-e7c4d401745ac01b8773f563`
+- `p-16a9e743f0d3419660189c24`
+- `p-0df11bb470862cee2fe0ca02`
+- `p-86267e1e8b2b80c6a4b2c014`
+- `p-c4a73e1056dc5fd650fc6bff`
+- `p-0e977d37b63fe4b7b7887c6a`
+- `p-0eb28e576fb7ad1d1eb2fe08`
+- `p-6113c9a30505c8e73ea72ff1`
+- `p-d9f9e14124b93e4adf1d4583`
+- `p-cb1d685c498a799ca6710014`
+- `p-e7f9eecd2d6ce2d0a0734bd8`
+- `p-d00435fbba624ddb3679bb96`
+- `p-9226ded82213314d33236b5f`
+- `p-2fc090860ffbcc438206dff2`
+- `p-1e4524e5b9e3875a32310f25`
+- `p-d98e9d2967b8a189544fb80f`
+- `p-be5790e058b316e3c4eb69ae`
+- `p-6972f064e97fc64ffbc74ad4`
 
-## rq-f33af983295392c04ccfcc888205ba42
+## rq-16caf0e071b6ea486cf98c4b807847b9
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
+- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3d69fa381b01bfc97c710f11`
+- `p-fcf5058f047914686154dc32`
+- `p-0d89097b301142c7210cd90c`
+- `p-ac99d128ba6f879679fbd227`
+- `p-df54e6420d6925f2c552986f`
+- `p-cba4f9c315de83c8388eee62`
+- `p-66ead42747c014992eb61f74`
+- `p-10654e07ad10b7c2edf28974`
+- `p-10545ab2ba7b5e51fcf9bcc6`
+- `p-d3ff6b72026a7657e98e4b3e`
+- `p-d38e0bc61300717150af0c99`
+- `p-f463bc9beb4c73b2364a0861`
+- `p-aeffd7038ec1d06346bb2b1c`
+- `p-209147d1fb87cc4577556834`
+- `p-a06c2eec14c0ca2b033d9ab1`
+- `p-f6695a56a29b2e05042e6aad`
+- `p-19bd2287fa480cefb33010b5`
+- `p-4477b30828dbff01f0148a07`
+- `p-4d0069157aa0dbf8661afb1a`
+- `p-e068f6bbddd88ccb3fa97cfe`
+- `p-3d9d2d9791080d7a770a43cd`
 
-## rq-9574ee28e71dfe2e3d74e785c4d09c86
+## rq-01cc042c4f696de9e6ec110b2cc04765
 
-- Source: [eu-regulation-2017-1151](../generated/sources/eu-regulation-2017-1151.md)
-- Archived SHA-256: `449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586`
+- Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
+- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 27
-
-Topic hints: REG-a369e077-a654-4e3f-b307-d2831aaaa87f.
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-abf244aa3a36c9473aba675b`
-- `p-5c235e155642057d32b2c219`
-- `p-7b6188dc5f929b40aaa90f4f`
-- `p-fdad927089dc94a434935359`
-- `p-cdb777aeee7ffdf53418c816`
-- `p-d8c150c485744197556dc59d`
-- `p-1e31a668af46d98e77d58ff2`
-- `p-3f69d238df85eeb07a2f6540`
-- `p-248da7b94271d7f4355d0590`
-- `p-8470037994d9c71bd5bd07ce`
-- `p-a01b7dafccb70fbdd9f968fa`
-- `p-535b515ca97e73df080e4b39`
-- `p-997adb85e13d74546648a82d`
-- `p-1f31d07c0babadbb3a58b5aa`
-- `p-2a780a82fae00dfa2ccc3033`
-- `p-913a82edf813af6374523a68`
-- `p-e46ed52ae0447175b2697c84`
-- `p-8a1a6856e5570e99ffeba1db`
-- `p-e2dd896125f4e765ad484d59`
+- `p-24397d88c2e8ae1e9357887e`
+- `p-cf924917f38fc7cdbf6618ff`
+- `p-b8c8c3a6d9ca414074ea4f00`
+- `p-343114e09fb40d63129ccdfc`
+- `p-6e217ee234beeaea16948a63`
+- `p-db9efcd336fec749c52e7966`
+- `p-28e3ff71221bf39de7f1d3e5`
+- `p-0fed26e2479ea31cddb7d455`
+- `p-414b7c3c53d9d97f693b87df`
+- `p-ce455045ec2ea4d83c712a27`
+- `p-8dd8e19e89e0fddf49da1187`
+- `p-a302d5687ca0915b9e769143`
+- `p-c486900954db0d2feef83567`
+- `p-b2f61b8b01257701eee94883`
+- `p-92d4833e7b06c9dbe3a52594`
+- `p-0ce62b795f146477c99f42c9`
+- `p-c48bef05d13265617cfa0739`
+- `p-b5795f258b0e911c0cf6e0e8`
+- `p-19f7c49ba8285106e86c3137`
+- `p-099d74dab6f76b44aa5b14c8`
 
-## rq-90ed0dadd21229c830ca537599c3c959
+## rq-3afaef15c6ea9a9b79390940d769d715
 
-- Source: [eu-tachograph-regulation-165-2014](../generated/sources/eu-tachograph-regulation-165-2014.md)
-- Archived SHA-256: `71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b`
+- Source: [royal-decree-2026-09-16](../generated/sources/royal-decree-2026-09-16.md)
+- Archived SHA-256: `d76b134c740adfab5e709ea495baaa6e016313dae947dc3e1a4d6c1e29d6dba2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
-
-Topic hints: REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067.
+- Passages: 5; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-506532382832644847f0cab1`
-- `p-a926786f8325bec131cafe8b`
-- `p-167903e1d69a36a3181d4aac`
-- `p-30f12b0b1af3e777525c8464`
-- `p-52564da67d5d14c6b05fa5e6`
-- `p-d7d68972740e6f35d537b5ca`
-- `p-8e08b05015801ad6f558a902`
-- `p-1bdee9ecbb511e02af69bfd2`
-- `p-dd3ebe1d6e86d9982aa0dfd3`
-- `p-50ff7076a1fe235af508183d`
-- `p-a1b9949b1c0bf041c8693bb7`
-- `p-7ae4503d3c6854be283c5139`
-- `p-9b32640bb1a85ab643bd6d48`
-- `p-ee7f2c6c4a41ff368f9c2f45`
-- `p-9f04403be525c3644a10137e`
-- `p-286cb2921401bcf58f2334c0`
-- `p-81ea1865bb480c5a06a73166`
-- `p-df90a8facb09d087c9dd5b32`
-- `p-ec7c391134630582e6f1f026`
-- `p-b8f412735317ded89dea9fb2`
+- `p-b28a0531294466c1a9b16c7a`
+- `p-83c6e4b99a0ca86eb35d6ac3`
+- `p-53c7796779381ced290d5b2b`
+- `p-fc70a94a7512ef0e673116da`
+- `p-587f91053fbbdace9857ac47`
 
-## rq-baad74e161bfad206ce964dcea210bdc
+## rq-c9c5f6ff2104e224d1f1f138f5d6242c
 
-- Source: [eu-tachograph-regulation-165-2014](../generated/sources/eu-tachograph-regulation-165-2014.md)
-- Archived SHA-256: `71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b`
+- Source: [royal-decree-38-1967](../generated/sources/royal-decree-38-1967.md)
+- Archived SHA-256: `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
-
-Topic hints: REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067.
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f4880697382ed902393e8f8f`
-- `p-480152fdff10a4d67adce12c`
-- `p-9fc0ba07788400debe2d6fb0`
-- `p-5dc3c391eb285135cc8fd057`
-- `p-a6c4230d14cc18760e6902c7`
-- `p-46e1c27b037befa23a7c573e`
-- `p-ead12ac5d76b15863689d31b`
+- `p-e48b8fc3170494b0ddb59316`
+- `p-b47a284bf58d2020292cd8c7`
+- `p-c19350010ade6109f850a0dc`
+- `p-e0a34bd209d42e0f5bab30da`
+- `p-609eba1024c6c980554b2a2f`
+- `p-dacd338ffdc17048bba5c749`
+- `p-5c8cb58e8786b9662fb3ea65`
+- `p-ae2f6c2b3b8dae62fae5e19f`
+- `p-09eae65ec0435476bd7087f6`
+- `p-6492effe17a2ca2e85b7a58a`
+- `p-593f4c62e7c7fd153ca1b031`
+- `p-f3b3e52bebbc262d819634a1`
+- `p-d13a007ad3e7c6a462aa83c8`
+- `p-38fcf62ccb0ca5ecc4cf7012`
+- `p-56e9e30a1e2f494b820b2f4a`
+- `p-df0824e7d7b70b5036b7032f`
+- `p-56dee079f984d8070e45bcd9`
+- `p-60bf14db0d3fde2c72ae290c`
+- `p-2649e541acb20ffbd217b363`
+- `p-66ed0ffc6020d1c65a02efaf`
 
-## rq-6cceab7ac12467dc52d4cc87815243d0
+## rq-8968454a5728a9da984ae34571c6fd7c
 
-- Source: [fire-safety-royal-decree-1994](../generated/sources/fire-safety-royal-decree-1994.md)
-- Archived SHA-256: `defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf`
+- Source: [royal-decree-38-1967](../generated/sources/royal-decree-38-1967.md)
+- Archived SHA-256: `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 48
-
-Topic hints: REG-632154b9-1590-46b5-90ea-d48b126b1246.
+- Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-76ba00ca7a3e8a0a37af310a`
-- `p-82402def7f88840bbc03af64`
-- `p-611a2d01d1699e8ef3873114`
-- `p-05ac097fee98e527289ba868`
-- `p-f49a186cba281fb4ab744057`
-- `p-ac02bf3036952215529bdeb0`
-- `p-32ffb3bb10f01e10b0cbb776`
-- `p-a1371e72711b3bb31589b2f5`
-- `p-400a0cb66fe00d45f17edb6b`
+- `p-904f5309263c71ee1ac2d3fd`
+- `p-06fae64ece1bd4296553926b`
+- `p-36c027cc808adda32179e6a1`
+- `p-d51003db81dbd0cd32a9bb6d`
+- `p-7539eda25dc5e0f5d26a4611`
+- `p-8185f3eff09d23f4c3ffc8f2`
+- `p-c79a9bb85d2b94d6e9a0b206`
+- `p-1c6d530bc7a41118519ee40f`
+- `p-48677c06a90d7a78f69bf5b3`
+- `p-2e258ebd81d0d8e63e5b9d6d`
+- `p-d1dd8331fca1d31deafa32fc`
+- `p-2d6245afd358656acf6eb806`
+- `p-574b9c9507fa1373db5b07ea`
+- `p-fa93183a426d1d41ab4c4332`
+- `p-403508da2718231117066ab2`
+- `p-5bb08d3936b54c3796e57a6e`
+- `p-4cb6eeb6bfdcb5e63346424e`
+- `p-773249a7ea8849e79b885260`
+- `p-5d23f6c450a5a634a5dd1f13`
+- `p-30e12f7705316d57d85ba07f`
 
-## rq-961baa81a58f1d0d40524ccac588c30a
+## rq-9a883fbd32337bb16ba5249e6a83453d
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [royal-decree-38-1967](../generated/sources/royal-decree-38-1967.md)
+- Archived SHA-256: `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 29
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a42a64f5011e9092f3c0180b`
-- `p-9f124988ab0396b28cfffa2f`
-- `p-64df17611362610e20d49c07`
-- `p-05c80705acc9f34ab6623f41`
-- `p-3a7425021d7a6b943fba2b80`
-- `p-d05669835fb59e8a9ce978e5`
-- `p-412ae09cd5ae54db29c39db6`
-- `p-b3549412069ae78f9b9f39a3`
-- `p-9be18055a62ee8d3922dd579`
-- `p-02f7ec3708b7fbe1f0bb4249`
-- `p-41377e6e5d04cbb43b827612`
-- `p-9bcc65855d91f4cf315d9253`
-- `p-5c5c3d44afc3635b8db3651c`
-- `p-3e2b0a82b11f536af92c9474`
-- `p-d8c556b93934b465a332278d`
-- `p-8855c8981be4759d9e9996f4`
-- `p-ec32637ea7b8e688ab9f41e9`
-- `p-3ceb3cd1804c33ef38546064`
-- `p-9a26bd90fb2fd7c83430a34e`
-- `p-f06ff0f5d4557e8899fcb902`
+- `p-31c9a002e82a1ca3fc2426bd`
+- `p-b9992a62976d8b7191a60d16`
+- `p-ff578353885c7bd3fe95255a`
+- `p-691e9aea09f66867428d6a01`
+- `p-4f7dfc5538ac9618515fdf49`
+- `p-dea7e222f19fe6ae7f7f7d86`
+- `p-d4acc545c77f57e6d3144a93`
+- `p-0d562e302eb22b5ba7a038e0`
+- `p-097ae46ce29bea3571ae110a`
+- `p-bf40c7929fd86e84aa8c50e6`
+- `p-954ed0fd76e5989840fec3a7`
+- `p-005083249aacd4e11727390b`
+- `p-c8583b5f29a2dc45ba1b8cd5`
+- `p-5d97a2920f6100b70758ae71`
+- `p-c60dc189dfb88b64912cfc3d`
+- `p-c52c3e95f94f083526d91b76`
+- `p-0fd6fc9201c647d650084d38`
+- `p-692043f80134e76e962c7885`
+- `p-14a69a76698aa81f86c18665`
+- `p-0816f0ee3c579c91e09a22ad`
 
-## rq-e9ffd3bad092b71568d1220224e988ea
+## rq-bbac69fe205fe2f8bf437cc53b07c65d
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [royal-decree-38-1967](../generated/sources/royal-decree-38-1967.md)
+- Archived SHA-256: `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7ccb9a88c6fd8b00800eded5`
-- `p-0685277ae76d36fe52e451f7`
-- `p-c573b022529724752f775516`
-- `p-a28838f61a66fade3f2b64a1`
-- `p-d49879c0113523bf65d1d6b4`
-- `p-77d963455b56df5405726b77`
-- `p-9305f480587a5033acb3d059`
-- `p-364617f75ab4cddb0d404bbf`
-- `p-344b351dd1802cdfd3e1980d`
-- `p-490668d4f12e44f3319a2557`
-- `p-c2187bc85f0631bcd6a2d74a`
-- `p-f1d05ef14e825053474911d9`
-- `p-a45050259a14c5d617c6cb0e`
-- `p-dac3aae2d53446616626b8c6`
-- `p-927258782300066d2303876b`
-- `p-e5fa294fb752a19c9bdc6cb0`
-- `p-6f9026c90467bf98fc5adb0a`
-- `p-a8dac971950db921e6e7e752`
-- `p-d76a023b159f6f00c864ec88`
-- `p-d6922ed218fb7b948c5cbceb`
+- `p-d1fd1bc5f33efbce48d7361d`
+- `p-216aaa164670f6e799492f67`
+- `p-07eddb6e4fb81a06b4cf3fa9`
+- `p-3760caaa12b3775ad862e8f3`
+- `p-2f328ab4e9e88823ef889544`
+- `p-5f32456c359f416d5823737b`
+- `p-e96579efd905d24e59ef2832`
+- `p-8d21d9e587453d02c7691167`
+- `p-c38c6bea33b5df45783b979f`
+- `p-3bbe1dece06255e58dbb5c95`
+- `p-1c4b95bd0af95d507bf8c73c`
+- `p-d301edbd4b275159c069ac56`
+- `p-e2fba2723173ccba9091b246`
+- `p-480d18105e50960318975559`
+- `p-072f5b1e24ca60449d04edec`
+- `p-2f2ee966dc507a7bc4fe10a6`
+- `p-1021c54531de4522bf34e157`
+- `p-a6871f1e056673b13f961a38`
+- `p-6f73017ee65383cf65a7c6d6`
+- `p-d3c0f012b2c16077f7de0818`
 
-## rq-b0051a25fcc56b2216f3db61dc95d5c4
+## rq-a0fadc4bb5e053995a85b21e488db325
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [royal-decree-38-1967](../generated/sources/royal-decree-38-1967.md)
+- Archived SHA-256: `d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6fd57c7c437469d5a7faecf5`
-- `p-31920b88fcf382af3ecb1f48`
-- `p-f515228711689769dde7cf2a`
-- `p-d32ff53954b9b758119f4f10`
-- `p-d916cead1eab083d5dce658a`
-- `p-d9c3f983b90c968cc3232d7d`
-- `p-78aaf81bf0959296453059e5`
-- `p-75b10167443804f6c682cc5d`
-- `p-16a6c5acb1c549ee70c1edc1`
-- `p-da7b2b1d538e7eaf6bd0d364`
-- `p-d8f5f6bf2fe43b400aeeaa67`
-- `p-70cbff03ee4356d3001f642d`
-- `p-dff95e214e92422782bc4f16`
-- `p-af4eb344086023abca8b3123`
-- `p-dfeb62cf8896024d4cdb35d9`
-- `p-e8ee39f70dd8bcec39509c72`
-- `p-6aa9115e9b0b8acc9f73d64f`
-- `p-2cb8dfe180fc6b807b5cf9c5`
-- `p-fdd1d3934132081c31531421`
-- `p-ec8c2cedfca06677286f4e8c`
+- `p-9229d843a2c6955aadbad3d3`
+- `p-867b1d7c2c4fdd53a4a0c10c`
+- `p-67ab20ca2fcbf4b59c6d92af`
+- `p-98065bf8607c4a87a72a36fd`
+- `p-2c0377ac187a4015ef07609d`
+- `p-2baa15ae2b791a6beee7cc83`
+- `p-8bbe646afd204bcdb005f909`
+- `p-095edff9f046214aaf709b4d`
+- `p-103226921c23b343abb9c61a`
+- `p-a55e93fc9d656e6b85cd8355`
+- `p-42a205a4349a97a14b899aae`
+- `p-efcc6dd6bdcc7bc01e7b4c05`
+- `p-767b62d6bacc7746bfead5ca`
+- `p-a4469ce376eb69ce68eb6fd4`
+- `p-81e46b32b6680b44b483e9a8`
+- `p-a01b9f939c6a85371f14bf85`
+- `p-7f4a87f8306c25f16b2b27e9`
+- `p-83e6d7736b9794637c595744`
+- `p-d34a24aa9cdba5ad9584bdd1`
+- `p-15c4d26b7ce5b1315eef0ccd`

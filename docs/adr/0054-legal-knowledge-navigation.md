@@ -39,3 +39,9 @@ Group unreviewed signals into bounded source-based work packages, preserving eve
 Status: accepted by the agent on 2026-12-07; requested by the owner.
 
 Publish compact priority-separated Markdown batches (at most ten review packages each) with stable package IDs, exact passage IDs, source hashes and direct source navigation. Retain the full machine-readable review queue as the authoritative generated dataset. Commit a deliberately refreshed navigation snapshot for agents to browse on GitHub, and render fresh Markdown in the read-only legal workflow. Do not commit full generated candidate text or mix mutable assignments and progress with generated pages. See the [research assignment index](../legal-knowledge/research/README.md).
+
+## Amendment: research order by product relevance — 8 December 2026
+
+Status: accepted by the agent on 2026-12-08; requested by the owner.
+
+The queue ordered packages within each priority by source ID, so research went first to chemicals, machinery and vehicle rules and reached the Social Security Act (art. 30bis), Limosa and holidays only at P1 batches 126, 99 and 42. Order assignments by product relevance instead. A committed [research order](../legal-knowledge/research-order.json) names relevance groups by source-ID prefix, in the order of the [construction expansion](../belgian-construction-plan.md) ticket priorities. The renderer places packages by first matching group and keeps queue order within a group. Batches already assigned (P1-001 to P1-020) are frozen by package ID and batch identity and stay byte-identical; if one of their packages leaves the queue, rendering stops rather than renumbering silently. Package IDs and the queue itself are unchanged, so existing propositions and coordination by package ID still hold. Relevance is a research order, not legal severity or applicability.

@@ -2,200 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e01e5790d78ffd3771647149`
+Batch identity: `rb-9d17108024c7bf62328c19ec`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-cb5020e22ed92d9193a55557c272727c
+## rq-8b467b3ddedab30520661f39a78ee7cf
 
-- Source: [pc124-cao-2019-02-14-stamps](../generated/sources/pc124-cao-2019-02-14-stamps.md)
-- Archived SHA-256: `55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3394423aebe19728bd0da889`
-- `p-9d63293b9d4e6ce0dfc6d6d8`
-
-## rq-421562db99f448a3bec84173e03ce52e
-
-- Source: [pc124-cao-2019-09-30-overtime](../generated/sources/pc124-cao-2019-09-30-overtime.md)
-- Archived SHA-256: `45038105b6210464ea1d384ee1b49318ddf8306831196d7cf0e960d4ea744a37`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 3; candidate signals: 18
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 76
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2b598563343eeff8ddeafc83`
-- `p-cc7f4071dd1e6ed5a2da3d6e`
-- `p-05bc3b6005ea6dae6bf31998`
+- `p-3d3984c9d000fa2bcb1b9b04`
+- `p-84186d5fbbb3dd1c8bb9820d`
+- `p-c3369d9793bb964c3ddaa435`
+- `p-df9c117bc309e85448e01f4c`
+- `p-17c48b2e1f84d1f306eb743b`
+- `p-83e8c18cd6e6fdde4f0e9edb`
+- `p-6c936c369d9e8fff54e09f3c`
+- `p-f3275056ed633033f1e303fb`
+- `p-5d1f1630dd18243b5f3205d2`
+- `p-b9004f8b2453047da1007c9e`
+- `p-82cc94fda7125f37985bb1f1`
+- `p-3a4b0aba823d5974f3fc6d39`
+- `p-b71451e029b31f442b5b7f56`
+- `p-3f0ed1a74d8f1adbbde84308`
+- `p-688c8543811f844b9841dc31`
+- `p-3781422fe2c01e71c2016e4d`
+- `p-2340762e8a2882e55658a179`
+- `p-580d75a8b4a1a5b0d53e80f8`
+- `p-92f76ab051e1c1f1d67bdd4f`
+- `p-7973f49c5a8988d6d1bae32d`
 
-## rq-9c1e19011d97d144f496f40c47700959
+## rq-41460c8a4e3b2a488455946b0bc33e7c
 
-- Source: [pc124-cao-2019-09-30-travel](../generated/sources/pc124-cao-2019-09-30-travel.md)
-- Archived SHA-256: `8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 6; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8262e0ee12922336ba6a91dc`
-- `p-50b5ec290cac86673e76c17a`
-- `p-8dbfdef2d688257b87aea9eb`
-- `p-b0370f71ff5bf31e05189b19`
-- `p-947d98ea79dbc5e3b8097220`
-- `p-5745ea50a274910ddb0803a2`
-
-## rq-21c9d57d95c64b07e2cce3f9bf92115e
-
-- Source: [pc124-cao-2019-09-30-worker-categories-amendment](../generated/sources/pc124-cao-2019-09-30-worker-categories-amendment.md)
-- Archived SHA-256: `16b5d592e546c625a97f6f203dad92075b81c9bdb8a3ac910d0a79387fef1951`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 4; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7d5a0e93cc6078db326cb33c`
-- `p-1ae9ad08def0b2293ee7e7e7`
-- `p-c14788600714d7c27ad66497`
-- `p-1f116763ce189a9b605df6df`
-
-## rq-15b71115599c39ecb276bad81cb6f445
-
-- Source: [pc124-cao-2022-02-10-rest-days](../generated/sources/pc124-cao-2022-02-10-rest-days.md)
-- Archived SHA-256: `58b9889acde3efab1e41b8a1f51ef4d8f8787b77e8cf46fdb48f41d7f00778aa`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 7; candidate signals: 20
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5d704fe8263ff675637d7fb4`
-- `p-8b26ccb2af59379de39b8cf6`
-- `p-6ddbba8c9dcac8203a633a84`
-- `p-5d59cb5de6df8a6254eb1877`
-- `p-25b99353b854ec237609eab0`
-- `p-f54231d1641dc3650a85ce25`
-- `p-74b86e1bd100994ed1f76d32`
+- `p-c1600025aa43bc6586bc7cd6`
+- `p-53d6ebe30bf4c6d1a8c6e266`
+- `p-2879c828a8ea13e09e36bb4f`
+- `p-6f43e848320c82768a0c5b83`
+- `p-c1cb8d994215e78fd1303a4d`
+- `p-d15857fc871f6b99e96ee081`
+- `p-67fd7d87e63aaf65da883116`
+- `p-c7cd93c626594e0ad4dc2b5d`
+- `p-6e66808f9b7e9e4f3797169d`
+- `p-97e7e225a8b84371b4e46383`
+- `p-fd73a1c69040f77c27a9a518`
+- `p-deee4b9730f66ac561933356`
+- `p-5d3f748d11be80d70af62d46`
+- `p-0e824d3df50ac87bf9cd1768`
+- `p-a2bdec002ea172f515062474`
+- `p-faf985048e4864ba4ef3b5a4`
+- `p-f3e629603afc68726bf6cb78`
+- `p-e12c83a2bff0095b8f711002`
+- `p-3f3936efb36d26b4f6ad76b3`
+- `p-01d74eef7ce5ce4ad89c09f1`
 
-## rq-274018f1a75fd31f5b0fafd8d6a1de61
+## rq-9b40ccf57361f2e4b63c6a00739a2f8c
 
-- Source: [pc124-cao-2022-05-12-basic-safety](../generated/sources/pc124-cao-2022-05-12-basic-safety.md)
-- Archived SHA-256: `21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 6; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-91124188e214001beb8fd084`
-- `p-a6fae2eced797018dbc5cbf3`
-- `p-af66b3ce54dcd2c97c2f6831`
-- `p-7e145d9c047ccaa6c8c68ecc`
-- `p-3fdb61c5a1b7c6be3241d7f8`
-- `p-7e8e1fcdf379eb6302e309f5`
-
-## rq-e74138e3f80ce144d852fd52277cd76e
-
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-17462de56474b17cf070df18`
-- `p-dca52f77a3d201eafb0574b8`
-- `p-11c755a97f1fe902f0351c54`
-- `p-0b99d8c15bcbde1300512c76`
-- `p-8533de40f0fd2c9b4526667b`
-- `p-9418bffe9d77f3b03fa3b41a`
-- `p-2b9cdf98b703bb32d339ba3a`
-- `p-722e8be5285667509d901cf0`
-- `p-283e85980cab99394e63c678`
-- `p-58891b24c28186e374293b86`
-- `p-ad96e22ca2dc4b87041947ad`
-- `p-1bec2a36d06a9d2a9a03efc6`
-- `p-77be385c154f5baa1d8327d1`
-- `p-293f072ba508debef4e15918`
-- `p-e7b1831519e8a916faa80ac7`
-- `p-8ae0abdbda14d1d1eb5718b6`
-- `p-69fe3e9e0e4319bac229fec4`
-- `p-06f7b443cc2fdffdc8cd18b7`
-- `p-dac5eb6c15a6c2c38837a111`
-- `p-c4cef2d828418dbf6257b785`
+- `p-bf2a0e6bd9e0496e3252c715`
+- `p-f7b8d68f59e5ffc369efd21f`
+- `p-d524ccdf11df5bb67fcbadb5`
+- `p-29837b3efabb0ff838650dde`
+- `p-71851d38bff82db361af27d8`
+- `p-c9dffdc9bd975c8cca81bc9f`
+- `p-a1c13a3440d0dc9a22192c3c`
+- `p-c3575087d700b65dc709af5c`
+- `p-e3fef03ea85c14a1ac47ba0f`
+- `p-125f5ff961668356f3780dcc`
+- `p-97badcdda9ce50d9e517b778`
+- `p-0a7d9e43e837bf3bc029c3dd`
+- `p-e94ad661772265b50be8b9bc`
+- `p-8893e17bb0afc6aec25d11d7`
+- `p-a5e19d89a16980d5e9751aee`
+- `p-b470dc72157a0af79d9b4c41`
+- `p-9f5c2b0fcaa9460dfb14ed68`
+- `p-ea3efb4e23e528998757822f`
+- `p-f206b6a77e0f19539c2f9fbd`
+- `p-89f75408087652c4faf724ff`
 
-## rq-5b4eafc29631c8088904f8611d17f516
+## rq-5a28feb84aecd9503fcf4f567b84fbeb
 
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-44f849a4699c3a027341e84f`
-- `p-8753e065b64a9ad6903795aa`
-- `p-a0cf04c5a4c5e83d7d9be0f2`
-- `p-f7fc84102933a3948a1111c5`
-- `p-c35714797f77995720b5c52e`
-- `p-667fd16a1864ca87c06e47f3`
-- `p-9bc6f18d92d2fd75a790d9b3`
-- `p-1ab6c7e8bd6c849da226292c`
-- `p-90efbdffb4f90a9ffee76686`
-- `p-cbfec413fa25ba73c7918f57`
-- `p-78a71a83cdbefd7dd0a3fb1a`
-- `p-b1f6ab38ed1a1124151de6cd`
-- `p-5681b932c8176face94b4ec8`
-- `p-3550d1190688d5db423e9fb8`
-- `p-2a3b4cb9c00da0c05eb9edbe`
-- `p-a3f45edcd44a48d541398ef0`
-- `p-2a293d3b0c9d6abdd33584d2`
-- `p-7c4916a697ae1524159d220e`
-- `p-ce8d444012dc6704ab7a7acd`
-- `p-1674c477262a19cf2ed8a9d4`
+- `p-9e38a9beab979e38ad6b795f`
+- `p-915a323a5323806d5b36b300`
+- `p-fbf8e44980d6f7186de068d1`
+- `p-0b160b163c199ffd18b992fe`
+- `p-e99f9d7c8f5f0f1a46065e71`
+- `p-958f866aaf74f10da1fc74b2`
+- `p-e968d25a363cabd2bb75c789`
+- `p-028ac6eb61a0b6b482d760b5`
+- `p-e1e111fc4192639fe4d13138`
+- `p-ee29cc8da452fe9861e016a7`
+- `p-540f14d8fe61f48b776e08cf`
+- `p-d7cf20b310ba2b7cf0b08075`
+- `p-3399949c91d8b0700f278f57`
+- `p-96c26fbf45efa2e0d9f2a3a2`
+- `p-c2bc4e221690bf85da1fb34a`
+- `p-4d613a8144f870ba8e19b0de`
+- `p-9a127ffc2c3f8cccb4f37750`
+- `p-3409117934461ffb4d492d91`
+- `p-c5bb04c112b26d30bf3c83ab`
+- `p-5e6f16d554f91c9b86144ce8`
 
-## rq-4227839df48a4890f88b8bc00714c12b
+## rq-e9bd6fb76514ec60a9630df19ec6871d
 
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d57322cd80af73a590db0f59`
-- `p-780f33dd47da25458de9aefa`
-- `p-b9c2e197d55681aa8e155e31`
-- `p-cc610ae3bda6715e7e272cf2`
-- `p-f4fad0523028f3db543b475f`
-- `p-a5c295b606cf70c94e806744`
-- `p-8ba8d315941eb91b2f0dec3b`
-- `p-8ec4fc258704bfb82ba02fa0`
-- `p-ca96222321189375219acdb1`
-- `p-e9f8fa30b08d6e89bc5aaf24`
-- `p-13893915dce8a0bda276e882`
-- `p-23e6867fa0b69cbf368caf16`
-- `p-424ffe95c631fbcc7cc76c25`
-- `p-3366e0010b53f33873e64133`
-- `p-f0231b802a33174b885e2b71`
-- `p-bbf006d1c367e833e5f68994`
-- `p-f0daf2175f265260f9064166`
-- `p-be6b1dda39a024da2f76462e`
-- `p-a61b237e602a6b9908ea5212`
-- `p-cf6b65534ee9d910ba004ac0`
+- `p-d89ae4dad1db4229252b3ac6`
+- `p-5ecd9780706a608bca99ac85`
+- `p-0d21f68a9fc8cd4ba7376167`
+- `p-4bb46754b4140aca6bd14f9f`
+- `p-7cffb1054f11ee46869b2e02`
+- `p-9d290a92d9a0d3014b7ff28d`
+- `p-27c04474b1afe78dbbd24633`
+- `p-85d23775c4ac78428c973ed4`
+- `p-e465051feea988f77f53e4e7`
+- `p-e75f727ed67f34f589851ce0`
+- `p-9d958b5a7e6205403e9979bf`
+- `p-8c0fe34c6958923cd04a73ba`
+- `p-c118a35a2ca77153ee7614cc`
+- `p-9bc25fe75d1714ccaf793605`
+- `p-7d47e0bcc5dc47f3cf512bc1`
+- `p-45e60a4412e27931ff99b63a`
+- `p-e89b27fae240e9dcd9310bea`
+- `p-12a635bc01d1ed120578f764`
+- `p-a25afdf66f9350fffb91717a`
+- `p-6dd4f68b464701299c775730`
 
-## rq-9bd688da9f3f59adb2e2b807a48602d2
+## rq-9fdca981bfdade28165a3754bec3612d
 
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 5; candidate signals: 13
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9c63559e0fb80551e478e1aa`
-- `p-42fa12b87c910a741e9ff46e`
-- `p-7f64942e15ef805b86f77b04`
-- `p-1f69a1b81527a627d3ce11ab`
-- `p-50c3905ee5bfae91ddbb233f`
+- `p-ec5b73f56a8c63e5f248beaa`
+- `p-0ddab0a7f6e43f74023a95ed`
+- `p-797d05f5fd7b4dc047c3b327`
+- `p-481570d32ec7fdbcb40b662b`
+- `p-022a81a65d2a09e6d0f6ebff`
+- `p-9c0b553f837091d6dfa5cab0`
+- `p-dfc602ae26d463f981602ff5`
+- `p-daebbbc3e03de99018124cc6`
+- `p-8ef44d289f2b06ecf989e4d3`
+- `p-e71218478056314257ee9845`
+- `p-86bcc18a313713c91739a932`
+- `p-9f5dae7022bcb0bb70f0146c`
+- `p-2b319a723aca05772f4d2a74`
+- `p-fe6eafe39ce40f19f8cd71c7`
+- `p-789b0c7866487de82131d3df`
+- `p-09064c449cc1683d1e9cd741`
+- `p-c6733a6c170131b28ca1bc15`
+- `p-49ff07803311b388a092554b`
+- `p-8a3a74fe7dc490d6dbdf21f7`
+- `p-d081f053b06e6127827f3f1f`
+
+## rq-d16376b0e7d090de3265b528585277a9
+
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 51
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-36f0f56a8d2dc85fcc1b6314`
+- `p-830c96b35d340824265762cc`
+- `p-2bc0f09e8b4b46b8d8269c33`
+- `p-c9064c8a1c921dc15c110f26`
+- `p-e99b65faad88ab1ecb4fbf50`
+- `p-2a846d153f3a10ba066143f0`
+- `p-9e1294249e920afac7fba731`
+- `p-2ae92775596752abab874fc8`
+- `p-5e500eb781bcbfc6bcb6d858`
+- `p-7f056e690b5dcfbff3294f9d`
+- `p-5f56ab4d5968f6a3704ce2eb`
+- `p-30248ffefbfdd8062752d5d8`
+- `p-f4da34aef44807447aa08855`
+- `p-7c205645e53bfb683feec670`
+- `p-85b272c052606c80d91515ce`
+- `p-f48006307eed0a09abe06dff`
+- `p-aa72d38e8a2cf852dc5370c2`
+- `p-13264641ebba5a45ce919774`
+- `p-e6a3609a673dd95203487703`
+- `p-4bd73f5239f3abfda4367b96`
+
+## rq-a9dd615fdd27bcd6ca6f65d5ffa2e097
+
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 53
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c7e1cfa346669060b0a0d251`
+- `p-ec586f414ebd8d5e0b433f90`
+- `p-8179650c42881e917f148628`
+- `p-151d4a6455759139951a4ce9`
+- `p-49595c9c85f155991ffb5645`
+- `p-ec85bb6857a959abcf1f4af0`
+- `p-6aece550ec4db8d47ef3f80d`
+- `p-c9afa2c9444ad420f749f475`
+- `p-215958f4563b4f19220a4524`
+- `p-2adeef32505a95dd415ab257`
+- `p-2020d420ce29f328f2c7c0e4`
+- `p-c0fe3e47067e64296b11b07c`
+- `p-fd21d0f870a35125a2327abb`
+- `p-1d21203399dc39479c3e8498`
+- `p-b4fe9cb9b77c8c99ab889a30`
+- `p-f7e96d9b8bc4728a3abe8db6`
+- `p-43dfc1cd6c442368cb33d0c9`
+- `p-d4763ce615c6465e17ca8d00`
+- `p-bdea5eb878234b0df0848f05`
+- `p-a1803b404342554f5dca1dee`
+
+## rq-18d29e4b10e2a24eb3067021175606f7
+
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 54
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-58bf4fb76387e435dd5dc56d`
+- `p-cf354e476ddf0c2840794885`
+- `p-7c073255d542f016e29b5b26`
+- `p-921e5b8b56e5b97f8ab37f05`
+- `p-c33c0cf112137c7e1e9ffadc`
+- `p-c02b67cda549701be2767409`
+- `p-10e234218c08af9062ed11d6`
+- `p-097074fd141d3ae3da2d006f`
+- `p-74dc3dac6944ca1b27dbcddc`
+- `p-c9a3edb82674128dcb776b1f`
+- `p-de64ae2138210d97ebb68875`
+- `p-9aa956908c445c16920b561c`
+- `p-bc4f984472cfa7dfcbd23d59`
+- `p-c138eddc46ed2175880c878f`
+- `p-e5d551b5b76342cd2ffe88ee`
+- `p-aa9554fb7a276f246eef9127`
+- `p-30de0b0bf12fef96722a3583`
+- `p-cba946a2903dc45bc08cb76f`
+- `p-62a39c1b441aac0c0e1a3172`
+- `p-b0334328ee154136d52199e3`
+
+## rq-2b1c2535c06c35bdf249b4127d3bd54e
+
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 49
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f16e06646ef969e331b77aa1`
+- `p-1ee560fad8fcc864d8aa6ff0`
+- `p-c6b77412638fdb98a88ac736`
+- `p-607cbd9ecabe2c5512cd9c55`
+- `p-84d42051ff77d4c9d6598bd7`
+- `p-f358ba39bc59fc1568d73ef2`
+- `p-9d5077727cc0e66ea461277e`
+- `p-9f122183730764aa4615b581`
+- `p-76de6b8398e16c33dd4dd78a`
+- `p-d9228687911a24e243abd43c`
+- `p-09f5c5dd670600c975403d38`
+- `p-d104489524d86b4b55016bba`
+- `p-1f6aa20389d21f82259bf1f9`
+- `p-9e2c82b0d6c14978ed6be077`
+- `p-3984edb94bf5ef8db9f752b8`
+- `p-1eb7a260d242e6b55bb152d8`
+- `p-924759a41fc0c37660bf7eab`
+- `p-e03ba67e31b69b41b1189bc5`
+- `p-26ecfd7dd69ba440b0d6c0f6`
+- `p-7ee86bc47286e4259a3097b5`

@@ -2,307 +2,302 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7e26314dc2f587c06d9db651`
+Batch identity: `rb-c119e58b5a9db4e746475129`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-816c50d63172dfdece41993e9c3df6d1
+## rq-c6ba302d27560fa25116dd652e5f12d6
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c387356c0c7ff835bc958666`
-- `p-4bf3b5a5ab08ff3195a6f141`
-- `p-1dfb05b9d6901aeac6ccbb7a`
-- `p-a97a797ad9b4de18864f3f06`
-- `p-2312b5c4f56211d48d817515`
-- `p-c568ebabe89c7b8a7b5118f0`
-- `p-dbd6932a9b57f52753c0be8d`
-- `p-bc09bf145a0ff2893c8ae968`
-- `p-2676496941b9a3d56160f156`
-- `p-fa95f33a070f380e4ed69e24`
-- `p-fd86fb5c9b83c411f92cdd38`
-- `p-47d3dd8c98a63360e4bba83b`
-- `p-fe7b8d44fa2cfa8344e9b89c`
-- `p-c53bd63185cbf45b6b84b20b`
-- `p-5b47b27ed0d27e5284536f9d`
-- `p-74e9e8b777383a4e838dd80f`
-- `p-86af222ce7e11f271dd68b32`
-- `p-73e8ca17715ece8f9dcb2d79`
-- `p-848f2897e4181d2a08d1fdf3`
-- `p-88ee4109a5e6ee2dfa4e968c`
-
-## rq-806ec8280f08f6af64ddc58353507f7e
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-575f2e2bf186050d18f55779`
-- `p-5629f40fe8483e2873bf08fe`
-- `p-c41eab473b5b306f122b4330`
-- `p-ddc2ba709f429483280a72c4`
-- `p-3a1d8154928532a5beff0912`
-- `p-f4655a331c9706d5497f381e`
-- `p-2f3cf7a65a691c3402f999da`
-- `p-23188aa46b3355190fdeb038`
-- `p-caaea58968d0d2195eac1561`
-- `p-4c3749d0c901ed5d8b91f448`
-- `p-7603b4e5474c538a603a57fe`
-- `p-7e913a66285dcf5fe888f538`
-- `p-9b335864a127a6d1fb975b09`
-- `p-fe776ec56f50ae72eb50da53`
-- `p-56d1a4b1bc479fee7993f86e`
-- `p-7dd5aa7f7ed401a3e98a0c3a`
-- `p-f049916b3affe619d23d7586`
-- `p-68057aff10869ef82572f5be`
-- `p-efe4a55e0569a28a7524854c`
-- `p-605ade538bc3eed6f942a3fc`
-
-## rq-870352dc074fa96cb50d59d4bebb553a
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a3c7207096e8ca9547a3a575`
-- `p-d4bc84b976ff379648ca2089`
-- `p-a646f04f471ed2ced14b17fc`
-- `p-599d20c914f9df30933eb094`
-- `p-1ec92e897360889185709ee9`
-- `p-df9e975e44bd4a1140230e90`
-- `p-7c12bc8a9e0ba181431c1522`
-- `p-1b3492813ecc9bd02b233e3f`
-- `p-cf33a8259c29518fefc3b345`
-- `p-a0ad8f5697dd40d4fce2045a`
-- `p-1104989a7cbaa0ceb831b6ef`
-- `p-8deb80c868be9f9e82282569`
-- `p-164d34b2d38ab3bf2a6a414b`
-- `p-741853b34797c5558ea34669`
-- `p-77daddd47e89357eb873fd74`
-- `p-0efffe72059a1fab76b677bd`
-- `p-2936ee077e773ad366f800ef`
-- `p-b490f87c01f58341a0b705a9`
-- `p-d326a45f6c4abde767ea5eb6`
-- `p-587c70592c3ea62f670d768c`
-
-## rq-f34df1f5740212a6746eddc2883bd049
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ada0d85bd9c894470f156fe2`
-- `p-9a4c8cafe21d636712f2788c`
-- `p-fc4fb01f29c90319c50935c4`
-- `p-cccf59795aba15c61746129f`
-- `p-934a3d98aa1f0ebe957ccaff`
-- `p-1054aae2b4bd744528831223`
-- `p-57b0d4d4157162c0c3cbbb24`
-- `p-e123974982374c0ea181af8d`
-- `p-8599c7d70421c7d1bef16c01`
-- `p-0b2aadfc2b458a5bd8dbd384`
-- `p-979223ca757177a52820d1d2`
-- `p-814574f54593a52254b3c360`
-- `p-292ce19acd5cd288ddaf1f3b`
-- `p-528d0b2045f79658e519a259`
-- `p-080bfe5d5561dd63a7104d8e`
-- `p-b7ea3f7df8b65fd48581e85b`
-- `p-b26ee2f13237428cbb3bc235`
-- `p-7dcf95969f68b56caaf0f8d0`
-- `p-f83570e48e24519b97fc0c0e`
-- `p-7cefab9a225d3191cdfe4826`
-
-## rq-51479889811444289c8a2d29b6159e12
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5bb754ac3f4b194bdb74a5a5`
-- `p-40c68aff2b8d81cb2c1407ab`
-- `p-a45f30e899b7009a64b5439f`
-- `p-d4472a81cd6f482bc4426fad`
-- `p-f7db666b9a75993625f1effe`
-- `p-0e9385ab4363c6977d098539`
-- `p-d9da275844901090f24cd27e`
-- `p-73cfadb328ad04b4158041a0`
-- `p-5403b9a6280375c1bd0add74`
-- `p-a54b4040ec457df1acb1a890`
-- `p-fdabb4322c07907406aae1d7`
-- `p-d0e094e88a1bec569745c046`
-- `p-72347a0eba9851dc2c6dab4f`
-- `p-34c47a1ab59806b23be22ab0`
-- `p-fe3df0f321139ba88fdc906c`
-- `p-5536009fbe5b5350da2b157d`
-- `p-0e4fc1e42f22b2f28b393042`
-- `p-7d06fef35e562fdcf0c6711a`
-- `p-975c1e6779594f6d080d55e7`
-- `p-5a0852ff14daf568e63e0c1b`
-
-## rq-4aaf46e7462074bc3571476862c04e92
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4a16b3d7ef432bbf7c5d31f2`
-- `p-7e5e295e69f8604d06978951`
-- `p-e1fdb8648d43005aefa4b8c1`
-- `p-ac363ed9af0e03996bd29793`
-- `p-9ef0043927d3f7c727093a05`
-- `p-af1e4ee61fa5e68faa6b8c3c`
-- `p-7f003f96fa06c91b4fe3b5af`
-- `p-ac115d41304d1968188dac31`
-- `p-3d2df9bee1836c3843f1b949`
-- `p-fd534abc4926ca97eb64c31a`
-- `p-876d8cf0916ef553946f8eb6`
-- `p-ca8ab964f76e25f7b00311ac`
-- `p-7ef1d5d5bb39d0117b6ed12a`
-- `p-5722fff3851f343155f22b92`
-- `p-6e733b3694634c28b98fb2bd`
-- `p-627f2717a35cb5370ad000ef`
-- `p-4898dd6fbeed359cefcafffb`
-- `p-d249711f7092ec75cd704374`
-- `p-3a52cfdce160b41a64ac5616`
-- `p-e8b28a6f87ffb036df0e7b20`
-
-## rq-9e9f4f66841a2513610e51a07f737471
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0afd164f6f9752a226ef8122`
-- `p-f1f80f921db01932a359b55e`
-- `p-b4708d9ddd910e788266183e`
-- `p-293b253def8f8c33112d984e`
-- `p-0ced2b99322bda1b3cc40ccb`
-- `p-7d09c397db5ebe574cad87ae`
-- `p-bdb8004974604d819635cf47`
-- `p-8f2ef0337017e094248e8af5`
-- `p-9f81373a0327e74f8ccf3aef`
-- `p-5863d39f16c86494a4c5ca08`
-- `p-6e0fcb27d71ed10873a9810c`
-- `p-03f9f0d26da734463230cc4c`
-- `p-3cd7a266175e7e2bff0a0f5a`
-- `p-111093e27a67579142c6f64b`
-- `p-9bd20638e1131f71d93728ab`
-- `p-57dfae8b132b6650c6bf001a`
-- `p-3dd5c15130a2b7ec567b2d85`
-- `p-4e0eaa9e34643ed8a5c1c1ee`
-- `p-2164adb96927081d8100ecfb`
-- `p-59eff228213d9271d227d23b`
-
-## rq-307e33be2ac990fb1985b679311aec83
-
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 36
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cc82ba6160872c22f7d0cfad`
-- `p-8ab48a6e998c88e800f58d3f`
-- `p-346732c8336fff6994593fa5`
-- `p-4d09857199051da327003266`
-- `p-ca5642c1a6369d5de4b04a05`
-- `p-25e584a779fa153a6b3c11b7`
-- `p-0c90a8a2b3ecb256147c4211`
-- `p-a3c57aa7cc11adeb7149a361`
-- `p-cbc16ff3db665d5fdd886329`
-- `p-318b69002d97d3b1905115c5`
-- `p-4a4b399f77aa6d7550bdd7a5`
-- `p-1dd746e2740427afb0b6a910`
-- `p-d6f74268d9ef1ba400729316`
-- `p-083d654a0faf7f82eacbb5b4`
-- `p-8590da0db468a25f3ce8aa11`
-- `p-c5f23f54aa544e1ab16a4cca`
-- `p-e9aa7c2b63f3fa7667c6c4cc`
-- `p-46ef1c1e1b9765e90d26f5c9`
-- `p-76ca651c380bcb124b0ceec2`
-- `p-4f4aaf5d36f75586aae3ae6c`
+- `p-1e2af3cb4d6db98a0bdefe42`
+- `p-95ce9ec03620ef68059bcd07`
+- `p-48ddd3e418cb5a9dd73bfe25`
+- `p-ee9766a6ec003522777d5d93`
+- `p-77338ecf700a0d2fa0f3f36a`
+- `p-0036d36eb0a5eb15dd4b7ede`
+- `p-1430a739b096116f315850a0`
+- `p-de82d6e589e9c5bb3de68600`
+- `p-078bd377bd7bc5545c2fe0f6`
+- `p-30255f075ba3a774923a36f1`
+- `p-40adf49ce8cb689d5b8773d5`
+- `p-14805c5ad51582d508049f00`
+- `p-ada6a6327d6efb27c127c5ec`
+- `p-7f1e785a458cd11bb3ad822a`
+- `p-b0fe067de3a273f1bfbf518f`
+- `p-e843f500f4ef1377670a3956`
+- `p-b72164789b5789f7ccb64d6a`
+- `p-9574b13f411492f6cf281c48`
+- `p-b3748f4aa17ac2a672657c30`
+- `p-3d963e3fd0edd3a7f8265fd7`
 
-## rq-711322c00aa487186075e9e3c3a74687
+## rq-b00054270169f64d0a350e0d56bfcb40
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-17d53c6297fbb40e06b63c5b`
-- `p-45b78460adf13790589b5532`
-- `p-bfd51b3244a2340e25fa920d`
-- `p-d09310e450ba4290581a0568`
-- `p-e4c41570ac6046f041091d11`
-- `p-3131339ad727fd1b9b81e856`
-- `p-1dd09cd5a8626903d6b1f4d6`
-- `p-7d10bfaca546a753b6bb5e01`
-- `p-08ed2314e63dfc14258a579b`
-- `p-6311613697afc3d73781bb69`
-- `p-95c815264e0fb59f2e4dd6ee`
-- `p-8a9512e7e364e0ca538f77e3`
-- `p-5cdc249e0d93afc57c3041c8`
-- `p-d437d6a8e4d0b8edc2f9dc10`
-- `p-1b43e771fcb0daa52f02e4f5`
-- `p-af4dcb7cb73f44fa1ec4e9a3`
-- `p-9cad5f85ba8b1c68c89cc968`
-- `p-7c6f5f365195e126c46b348d`
-- `p-cd003af1477e4c0cd0438c72`
-- `p-34e8df84680b23d50b38d9f0`
+- `p-cc21e7c80aae4d1eb971eb11`
+- `p-5b5a814519175b82af021232`
+- `p-a603b848d2fa38c432bc66dc`
+- `p-2b1d5197ac2b49934e53548c`
+- `p-33294afc8c07e8f605f32046`
+- `p-3947ee1df1c4a8a9dfd0f529`
+- `p-0964861f0d3dff6cf143ff7d`
+- `p-7875809609247c8fd2d4be8c`
+- `p-7bbb01792a8e66ddfe291f72`
+- `p-8dc0c1d32cbaba71d99ae023`
+- `p-23e27e5aa8d241078abf5c2d`
+- `p-7659e06063bd7e36cbdc2767`
+- `p-f671034b0ea2a53f806d86c9`
+- `p-1ec2ad392106ac5663bdf4aa`
+- `p-f3338b768dd54b4dd14f1c59`
+- `p-5c87a41edfb55ea14102ffe8`
+- `p-5e5107b7262882f1c5712a9c`
+- `p-9e729ad0d6e9986f30171ec3`
+- `p-aa8aff7f9064a5f385744176`
+- `p-507ad6145e047dbd7dde9011`
 
-## rq-2072f1cab54a4646a05779bc2ac2e904
+## rq-53b4f7f1ba12d7fdda173d793a84ec49
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 20; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8c72f12bc088407cda5863e6`
-- `p-e2849bf12993a0cbd2207c12`
-- `p-fbe2916c625bca145c0c89cc`
-- `p-6341c551d06b2089d3a4d5d2`
-- `p-7819339e720fba8fc6d5d724`
-- `p-887e44b7f4e326977743904a`
-- `p-b6c5bc5f5845b74e2f296087`
-- `p-195e4d52e6061289fc0e5ce4`
-- `p-c7d236d09e664b4a74ead3d3`
-- `p-bf00e0a2a04e0a7d8212dc63`
-- `p-e16059be218153b206e12822`
-- `p-b6a84540097d7e3680033cd9`
-- `p-1b582f56398771903604a60c`
-- `p-6700f758c8422795975fbdff`
-- `p-550add6057b9b83c315ac0bd`
-- `p-09dab29d8ebfbbd93a7f81fb`
-- `p-075cfbba322c9d3ced2f60ba`
-- `p-b0fd380ac1b7eaa67331477e`
-- `p-d847d5dccbb00d83be9f0bd9`
-- `p-ce1da9a9a20f01a5deb5958c`
+- `p-fcdcce51cab59147a68ae0a6`
+- `p-c306bbcd735330ca9a3f3a2e`
+- `p-a172c2a508a72dfdec8b4f5e`
+- `p-1074166f93cbf8bf6c420077`
+- `p-2f7b984fc91037596be95f70`
+- `p-31e79ddf83cdbfc3cd32ba32`
+- `p-5def32b8d6373079f1bc8f85`
+- `p-9e6a7114bd3dfbf3274172e3`
+- `p-917192194e28a07a2bf81dca`
+- `p-bafd9293df96ad3a474475cb`
+- `p-bd19393f8e72c9118c516374`
+- `p-b84275278d45656187c58c4f`
+- `p-f1ef31c80b52d9ee9e795f59`
+- `p-2d51522e84d2a45257469b6c`
+- `p-7bf6dd795b6b55047de72508`
+- `p-7cbf33684f7b856bed48ff44`
+- `p-46b279e08ba289c43ef02d9b`
+- `p-02e86d109d6a83b54d94ff97`
+- `p-8ce372e0740cb79616efcca3`
+- `p-7b69799b8c5864361e4e0a53`
+
+## rq-7c9329d8bb3e902e1a892e34ac1f59a4
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f3a8732490c733936f2862c0`
+- `p-c2d0fbec19bcbb794c5b4d56`
+- `p-ec03a28d8a3422c2e1b6962a`
+- `p-b10dc58d44703ade706a2df7`
+- `p-5e0f0b536094e630ac28adf3`
+- `p-55ec8f62b6680e21bbd116a4`
+- `p-61de0f2e9037fab321955686`
+- `p-38c5e556373227bc796436aa`
+- `p-8f7cefc697c52369fe5a51c1`
+- `p-9a67145a4a615afd854fc76d`
+- `p-0f381ca88da2ba53819e14f1`
+- `p-e4078039cb3945dd362f5050`
+- `p-7e07a462f224f99eaed0aab4`
+- `p-3697a0470a25778582c0dee6`
+- `p-4a6be9a996dbd73e9ddec86a`
+- `p-b94f876b47fcc3fdb113f4f2`
+- `p-8591ba2adc40890a47056d15`
+- `p-2a8d1248da0cc474d588f936`
+- `p-1a01cffe0cf276f33ac89d8b`
+- `p-f2eac8882c5e46892adfe746`
+
+## rq-677671664522edc7c9ef24cb27926f5a
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 22
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-354f86c844fd4fe332a8d494`
+- `p-c734c322b5821aeae4174ad5`
+- `p-f69dc215690dc75b117511b5`
+- `p-9d4d4a4c2f3806e74998d5a0`
+- `p-712e20c6d7c7474f0d2cf921`
+- `p-28b61d3bae8c383cd88a398a`
+- `p-62b0cdd9af15367e48f4f6f5`
+- `p-d03765b9751b91c515139ada`
+- `p-e0b81f2d19ecbd44be8b2333`
+- `p-7063a1b4f646a0316aa51b5f`
+- `p-46e7a25d9c0803e3d83b4d1d`
+- `p-c41da384adf90e5bb189f56e`
+- `p-155cf47000ba78e9b63047ac`
+- `p-ce92e807c8d6346d85ec25e1`
+- `p-abfd80a0732ab7b4f0328687`
+- `p-5e9be359cee0865063b8022c`
+- `p-c26fac8c40d4339604446d56`
+- `p-6ed549d40158cc0a0baa61d0`
+- `p-b35c465301f04487b1a48f13`
+- `p-e25e714c382448a807b40105`
+
+## rq-eeae46b37904bffcf65c693219fb955c
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a976dfb5363e05aa61e9a517`
+- `p-fa01b02cd4a8c0c3c421f088`
+- `p-1c83ce354742f26635feffea`
+- `p-79079eb8db6b94ba7e710cf3`
+- `p-48e1e5bfebc897898c50191a`
+- `p-7387eaea54dfaab81ef3632f`
+- `p-b8ddb3c4102127ebcc8db48f`
+- `p-5e848095100f3f0fafd9cbf5`
+- `p-5f19d4b2094f7fad5bbc0a8a`
+- `p-358eaccecd62eca5874ab01a`
+- `p-f03c2e899758bb54a6c71d48`
+- `p-2038964d5a1f3af1da26f840`
+- `p-ad5ca95367d9af2eb2a6e7ea`
+- `p-23c567804330e7f9278c5f8a`
+- `p-f86fbaa3123c466b62ba6743`
+- `p-0e0a4a92a8d17326c49536ec`
+- `p-aa4bfea970dd32e701eba11a`
+- `p-e0bf40727025cf1e3fc22a55`
+- `p-ef84bd8936f10b35f6cc153e`
+- `p-d92f25dfa8428a7101eb191a`
+
+## rq-13341f9d62494816c9cec5d71a44a5fe
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-371bf1557845fb0515cc7062`
+- `p-4b47eb7b9ba24811f51ce2db`
+- `p-11d376771d85e36d0b887ef5`
+- `p-c027419e54e74b8ecd817178`
+- `p-7fdb5147d6ac29775a6deebb`
+- `p-ad95385a1a1ed9bd33dd3a83`
+- `p-6223d842b68f7c8b69ec8619`
+- `p-e289f4fb2676b0aaecd3a7a7`
+- `p-b79f6a0c28d73c65bf2f97e5`
+- `p-94db82b46c03c8af99285899`
+- `p-dfaa931d4824b8d6e1645cba`
+- `p-1118755337a0ab82ed72d04d`
+- `p-db56e5b90e94e4604e4e1b98`
+- `p-e5e311fce9ba97bc427f7db2`
+- `p-d60f3a1dc056c17c9509f746`
+- `p-ac66bff22e938dbf0fa7865a`
+- `p-42eb541d1570a4453b1e787f`
+- `p-edf4f3e4bb36b8a5a55e70ef`
+- `p-7ce175f29473d3a1dae9db42`
+- `p-4a16afd99af81caeb556f81b`
+
+## rq-d62ea6279d49a9824482a1455ef3fd71
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 22
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-71b59fbcb9d46b6a1cb94de5`
+- `p-889ae99c52109cffb36d6bf3`
+- `p-70ab3446e26fcc283a832719`
+- `p-77a1165f4ce8dc6f0b53e6fd`
+- `p-2a06eccbcdb961a7caf6f743`
+- `p-3651eb15c6567478e42af580`
+- `p-092f835a187fbdcc0cfaf211`
+- `p-a7d68876c23d2ef9a043fa0f`
+- `p-17a85d84f488f7d43e2ed82d`
+- `p-3054251d7e5b4fb64664bf56`
+- `p-15fdf215a64927b75c8d8a61`
+- `p-5898cf61dd1bea25b203b4b7`
+- `p-fa4e5f92f0c7e50ed83e45cb`
+- `p-23417ce695c5a6140b1a4006`
+- `p-9b9cb9080ec791f9b245348c`
+- `p-de427c0813d66153c987029d`
+- `p-290ce6105cf849066d87960d`
+- `p-5cb59dd32e35ee74b5457229`
+- `p-51e462cb5698d11fb265027f`
+- `p-16f844abbc08273e8acc61ec`
+
+## rq-885279e76a6e6e11a6c44b66119b3e20
+
+- Source: [gazette-1999-05-21-works-signalling-annexes](../generated/sources/gazette-1999-05-21-works-signalling-annexes.md)
+- Archived SHA-256: `eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e0acf079ed9e7bd8804ec418`
+- `p-bb74c1e243000bd62dac21d0`
+- `p-a3b553ae49f1a5f8f3f4af92`
+- `p-c6230f3e2328b6c0c17eda4a`
+- `p-885edc3aceb6b9a5821eb586`
+- `p-c3974e40829dbe885b4ced24`
+- `p-4dd01ee6f554dd347f7e644b`
+- `p-60dce63237b1df2c47ee2c60`
+- `p-8bb4bf7f68afb69aeaee5731`
+- `p-c486b36e0ea4bb373f4a0355`
+- `p-4fdc5de098c3ac0fcdcfd759`
+- `p-6ff3451ee4ad8f37ffdef0bb`
+- `p-66350f4873674c564da44139`
+
+## rq-7a7417dd41bc7380853734e63bed8825
+
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 67
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-60773d25851a79c1d1c40611`
+- `p-4ce96face657506ce4c4dbc3`
+- `p-20b587627de88ee513f5e775`
+- `p-0d7bc0281ad6957592bf8988`
+- `p-ad5700914dfd973f28778040`
+- `p-e97a953a499c00b6e57de574`
+- `p-0231fe6cbce1872f741ffed8`
+- `p-d8c91fc86232f62f38bbc1e9`
+- `p-75a0bb23efd2e77aae251ac4`
+- `p-c8dcb993645ba225eccefdbe`
+- `p-45770ad5a562ca5f6e386a22`
+- `p-a08d309e341cf55f23c829a6`
+- `p-0af643729084e9ab113f52e3`
+- `p-35fc032c5eee335bc39a70fd`
+- `p-8eae04b6629cafa8ebcf96fe`
+- `p-119bdec892a8fedf2bd11380`
+- `p-5b06535951d5d495bdf9eac1`
+- `p-6a1a283a8cbf030590ca1dbb`
+- `p-5c62ee963e14ab8863fb65ae`
+- `p-51ee4a232c0635fcfdc7a34f`

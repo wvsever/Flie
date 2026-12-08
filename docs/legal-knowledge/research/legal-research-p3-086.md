@@ -2,247 +2,314 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6a69d896dda5aa9019cbdd5d`
+Batch identity: `rb-0f04f24fae188995a12369b2`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-6d77cff65911d0aab6e7112a5c4c8e61
+## rq-07bf5d634c5e4c759b90d846c8273be8
 
-- Source: [foreign-workers-act-1999](../generated/sources/foreign-workers-act-1999.md)
-- Archived SHA-256: `e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189`
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 82
+- Passages: 20; candidate signals: 34
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5de4be7bc27d65a2d29074b2`
-- `p-4c3da19cb668734369e06b41`
-- `p-f15d81936683f682f8c5f117`
-- `p-b26c78262b0c30ae3d87f773`
-- `p-c576abc4b301a47b51fe0ee0`
-- `p-5e063ee43d3a82c9bdb17162`
-- `p-b3187ceea5465f99c66eb51f`
-- `p-5a3b1dfa4c688a1d5462a504`
-- `p-12afb5703a0a07ad3e6dbc2d`
-- `p-ee2c052d595af96a99dce4a4`
-- `p-abdea403be94c5b826efaefa`
-- `p-599c6db4cbefc28d16480e9c`
-- `p-2fdd4ed078f8b6b05908913d`
-- `p-8810d40e243510853932f0a1`
-- `p-f7b0fae7534c9973e3d9dfc5`
-- `p-f9592fc16bde252819dda680`
-- `p-d984cfea2241c592180deadb`
-- `p-f374b67292da5e81970bb146`
+- `p-c3e215e1478f228570b09f38`
+- `p-35145607195754f14c1e5fb1`
+- `p-1ff4c4e27d057e3a902cce2a`
+- `p-c5f7b24ea29461ae7e3256d2`
+- `p-e1024103625922c3fb4d01af`
+- `p-7ff5c40f12b7f8d11332ebb5`
+- `p-3e257246b7147a04ba309cef`
+- `p-f45a5b87aa0ab00c9ef0345f`
+- `p-4310d5c2639319709b43ed8f`
+- `p-47e6e1d77918b25b97431806`
+- `p-697df3bf78f09667e468a292`
+- `p-9f07177089185d2791806668`
+- `p-836b594eba9a122b8a64511e`
+- `p-92b2bca4f350292a5a38864c`
+- `p-806e463537f968167a31e8ca`
+- `p-1f1ef1adf3c7141115d6da28`
+- `p-86e4f99234bdaa66cd27d4a9`
+- `p-324dd0838441827f1aae9dc0`
+- `p-163a06ddaba4d282591aa345`
+- `p-63450ecb6765f55257ab2d09`
 
-## rq-27a9f1aafaf7e789d6e140db5f5a305d
+## rq-d8230c238167bfcfd0856585b765e718
 
-- Source: [fps-employment-basic-safety-training-faq](../generated/sources/fps-employment-basic-safety-training-faq.md)
-- Archived SHA-256: `de55766292f6404d4868eb2ac07cda171491d8ecda317e40852d0204d8feed6d`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 36
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-416807014370752277ec5946`
-
-## rq-c2e26fed80c54d801c6626279bd0daa3
-
-- Source: [fps-employment-internal-prevention-service-models](../generated/sources/fps-employment-internal-prevention-service-models.md)
-- Archived SHA-256: `d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-babe26c95dcfdd4dbb9d5758`
+- `p-d414aed807fbef30afe01c5d`
+- `p-2ac566474cc704aed551ba1b`
+- `p-307739172a53a57185d3fca7`
+- `p-6d64a7cc15090618c9c96fa1`
+- `p-c66387d39377772728690257`
+- `p-92735ec6de46bcc1461e540d`
+- `p-4eef7001e379c85f9b053b74`
+- `p-2bdb07a66bf1b90d456c9c95`
+- `p-114cf5947028e2b353f8e580`
+- `p-fff54f200d0e4f85775a4aa6`
+- `p-8ecb0e49ff2c3f8a6a7ed2a3`
+- `p-525055415388ced2d7287a0e`
+- `p-88cd8afcdd7613f8e84c1178`
+- `p-58d64c041dd1860ebfb678d1`
+- `p-9b572a0b1905c0424615d841`
+- `p-beb7a258752885345fc22268`
+- `p-40530e4421f8192509603dad`
+- `p-f0f30fb6486ba52225e17983`
+- `p-ec6a75251aaf01e4afa79b6b`
+- `p-870b44aef342c9aa901a96a4`
 
-## rq-8051097cca4e2afd40b57e7d60872276
+## rq-e1f45f2e3af8fd05a5b63b70b2ad36fb
 
-- Source: [fps-employment-posting-sheet-pc124-en](../generated/sources/fps-employment-posting-sheet-pc124-en.md)
-- Archived SHA-256: `3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1ed6106b74ed0b2da80d671f`
-- `p-d35665891145d7241389b6c1`
-- `p-891bdc520601501374b692d2`
-- `p-eb52ed739533b96a3b4e5b74`
-- `p-f7e1aa2f4aacb1961feeb337`
-- `p-5de34b6f9f8ab9ab550d87ac`
-- `p-28515294c67895ae608f94b3`
-- `p-b226cfbdc65b440951ee4527`
-- `p-6e51a45a0940e34c0a9c2c08`
-- `p-4a80187879340e4f37f259bb`
-- `p-fa0ae5e057a41a664a2e8692`
-- `p-656b82540b8eb5fc39f95406`
-- `p-95aa1b7e4b94df9834baaa06`
-- `p-d8c3aaacd2bb60f209648353`
-- `p-ecc7e450623b7d10139719e8`
-- `p-013b6b182cb3b2109b2955d9`
-- `p-b5ba5eeb681e0dfd6db0b8ed`
-- `p-be2ae0162b9b289cfe4a7154`
-- `p-8652a895785e61eacc4b944c`
-- `p-48c3acece1697ceeb10f0439`
-
-## rq-9cb5b17644d1d0b1ec5c5502311481d0
-
-- Source: [fps-employment-posting-sheet-pc124-en](../generated/sources/fps-employment-posting-sheet-pc124-en.md)
-- Archived SHA-256: `3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b7e46e745f7bc90113bb1cc6`
-- `p-e54c6e66bc3c46f893fcbeb9`
-- `p-9a5c92581bc185db0efa7d86`
-- `p-13785ee87444126e867574d8`
-- `p-5a40cd4404e0e2c0dcee2f48`
-- `p-595a7b41c5c81f32cfa38146`
-- `p-ebd8c5efc7ba1245654f3f0d`
-- `p-73c63ccbbc4ca3b9710e677c`
-- `p-d8d80f6cf587bdce99268966`
-- `p-b0e705ea26b68bb4922309fc`
-- `p-67c76f2de85f22a2a95fbd7d`
-- `p-5888d9675434a7b370962362`
-- `p-d57489d508777f0bd7cf10da`
-- `p-0acba0b2675f2f3d92ec3fa7`
-- `p-583fee2be53e569af42e5c0c`
-- `p-f83f5e647cffb7f5041aec3d`
-- `p-dfd9a2b9f2ed8378dd703d34`
-- `p-99c188e52611cac0b60df90d`
-- `p-dac06528176c6ee3041c7ed8`
-- `p-0f3516436078da9655d7fa8a`
-
-## rq-521dc753130414d4d1ab0559b12b3122
-
-- Source: [fps-employment-posting-sheet-pc124-en](../generated/sources/fps-employment-posting-sheet-pc124-en.md)
-- Archived SHA-256: `3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 19
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9f688e26c6ad8890ce8c5ea4`
-- `p-50c950197b287f50c2095d01`
-- `p-8a502d562ab7c505c465b95e`
-- `p-d73ecbc01be3663b81e7fd2f`
-- `p-d3ba914e4f618206b34dc402`
-- `p-823cd0bd77979744e874afd0`
-- `p-090af73db45f2aab30209eb4`
-- `p-0c1e7e265e534f349cc5da8d`
-- `p-14733e0436cc99b12374fb3f`
-- `p-1ff2c669d88746fdbcbdc516`
-
-## rq-fd93e0c3f01fa18e8176a25e5b712fd7
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c27872983d20d0f313f367d5`
-- `p-f1dfe7d5d269e2058b9c8131`
-- `p-f5f95ca92f46f4c1f1afe8f6`
-- `p-5bec00cb9653836e176d4366`
-- `p-c32d97e660dd26c6bf353a71`
-- `p-0ab1757ed6127977b723a616`
-- `p-2fe3b97ca0dd7a2b28417be9`
-- `p-db5cf72bd74bf3473e0d05d6`
-- `p-a59b9285e5e6acba08bb52f8`
-- `p-2b23050969cb4e07cf818100`
-- `p-c938ebdd69b2907f58000857`
-- `p-56247a2ebd751fdcb452070c`
-- `p-e9028d8bb747903c5ec59c85`
-- `p-b798d609ef5ad0706c7a016a`
-- `p-5e0c15cf66661c4311f5db9b`
-- `p-fbc44469b802fc3a17badf7e`
-- `p-b54e6bfd14921eddfda72ac1`
-- `p-190651f4337c8ef19ca2f960`
-- `p-8643aa1c869d7a5ecb4be420`
-- `p-8e85cc4cd1897171ba6a3cdf`
-
-## rq-5e7182dc55a0164dc04f68fca54607f0
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0cd4f8345d5219d98c80b822`
-- `p-81af0e8caa10a1ecea3d3fa9`
-- `p-7b2bbcaf5ed92d81dfb3c5f8`
-- `p-a32ca6a3ef18ad83b6279ae2`
-- `p-e7556c16c16041b7271085da`
-- `p-8c3fa2bd9f88b4503dcde32e`
-- `p-b2d961c6fef18176a4f06daa`
-- `p-c4af0e179f7cfc5ed5c35569`
-- `p-707a40c2e05b9ef18a879969`
-- `p-f7b9c11f4cdc795d4be71d6b`
-- `p-54741bc3473ecff206aaf3a2`
-- `p-cf20268c4056e2aee410f6e6`
-- `p-6648878b7afda4d1a5ef49ba`
-- `p-8222ae536675fe92a669ad8f`
-- `p-38d80d16c3feaacb9148a9bd`
-- `p-ca569358c4eb25fad2a4a1cb`
-- `p-d8958e67e459e23e408c5a8e`
-- `p-ad89dc7cf6123530493c5567`
-- `p-82bec81c5947adebbe0506d3`
-- `p-cf0392686f3f69cf4a84a08d`
-
-## rq-3a0f0d8a9e9e5f2e77b049ad752c98e9
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 32
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-35fa68168764e509ddb298c8`
-- `p-060602cb8fcad148b6500333`
-- `p-a51072880fcf1d19696f7960`
-- `p-3385c1e6d37875ec69a7f3c9`
-- `p-00a52256106da38214c276ef`
-- `p-27b5c13eba752d218e1cba94`
-- `p-4905507ece6d8312ce79caa9`
-- `p-1c6c73c43d48822e1b529a03`
-- `p-64e18f0d9e2c44b2b199c4e2`
-- `p-aff4374d867f0a14fb8e7155`
-- `p-687f0f3330b1e248be16b0a7`
-- `p-9c6a134b0bddae53dd72413e`
-- `p-83245f72f7b34ef0606d061a`
-- `p-f3f784a8923ed456df61cc7f`
-- `p-008350e02367ce54caf33edc`
-- `p-665597977d7471965d2d5ac3`
-- `p-35e4603c87c5157d6b229449`
-- `p-e9b75eb3e8ded3757a55f497`
-- `p-6ba438682406ab48d0d7db07`
-- `p-6c8862c65affe5fb580432f6`
-
-## rq-316b2517352e44420d3e171bf1e6d422
-
-- Source: [fps-employment-posting-sheet-pc124-fr](../generated/sources/fps-employment-posting-sheet-pc124-fr.md)
-- Archived SHA-256: `34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 21
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3cd47dc5842fea1640a2a858`
-- `p-9f7d8f191112eff5ba181e25`
-- `p-30ecc4881ddf991c374898d9`
-- `p-662eb36265fce00979bbc866`
-- `p-9269a3900b7dc1227897699b`
-- `p-d566fbb70e0aa9732c82c820`
-- `p-8795f01178adfceef4543460`
-- `p-f9312d0f34d49e3d22f6016d`
-- `p-2f3267dda97fbe13c60149b9`
-- `p-5836eaf6481baff6e70be4fd`
+- `p-d2103d264f43738ba8cfc0d6`
+- `p-903afd050eb66cb167e0772e`
+- `p-cfd997926274c151c4b88521`
+- `p-0857087c0934b46ce54b3494`
+- `p-ab5e13b3cf5ae3693b3f9549`
+- `p-1449cb56cd924d1e39b8f181`
+- `p-89fbf1022c83923fd00df44a`
+- `p-ad3177f226b021df9f48a6ff`
+- `p-2c2a89c0cfaf26f352d9526a`
+- `p-e1a07b34808f709a401ae81c`
+- `p-9cc0af91eefcd6d8a3fe1fff`
+- `p-6c409df30c9265ce3899f84e`
+- `p-1e9302a58c6bdc57f9697608`
+- `p-fc7e8e2227203d67342a8b67`
+- `p-653437b95bd7e0368a502bd9`
+- `p-64a05b61f35f712f41fc4c7b`
+- `p-636a94780f1e57aa28ec3c07`
+- `p-429c0a908a859678a5756b5f`
+- `p-9391601c232c4a7b0592ffa9`
+- `p-c346ea6f00868d0223edb87c`
+
+## rq-707b9c7918ac5ee2d6c04bf65850db63
+
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 49
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c5c0161bffb97475ff4daa88`
+- `p-96448493b6489d8db891761d`
+- `p-a5b18c29a5f81bec3b4a3fc4`
+- `p-0c54335291e6035c272f19cd`
+- `p-9e5a5ef41b1ea3e4dbbbf471`
+- `p-423a266c8dcbe5e6322d135f`
+- `p-e4e2375d929470792d4d7018`
+- `p-7f50da64a4ce68fc03de65da`
+- `p-42aa173faa968871440d7e45`
+- `p-d14724f9479dd77a26a962e7`
+- `p-bf67fc5bb16dfa0f65ad2868`
+- `p-2bd4d48bb10e25c1086db476`
+- `p-1030ed9c629349ff43197e68`
+- `p-580bf950dcdf018e1f3da8f8`
+- `p-7bebbd456f32f2f615678224`
+- `p-a267b4362b6333b1d367a2c3`
+- `p-75c830a0cd5c1c203cc23f58`
+- `p-7924f883295310a084c6e444`
+- `p-a219c3b1945528a37c6dc6bf`
+- `p-bb84cc4a554a6b08d51e4faa`
+
+## rq-e33fa0afc25d914ae95b4c5208e2c5dc
+
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 49
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7eabe0505115ef06a717755c`
+- `p-4abf168ae89e753d7fb1aae8`
+- `p-900af9c7c772191bdd534479`
+- `p-0dce90a12d913fe73466ce63`
+- `p-1c7c946b495d5282b16a725d`
+- `p-810f8e345de1f67fa59ccb72`
+- `p-d341d824c42237927d721245`
+- `p-a8ef7ed8149c8ad43df4fe99`
+- `p-db0e6ca16fe00ed34af04cbe`
+- `p-77749e7d5f3d4adf2b2df87c`
+- `p-01a4b1a17d70190b8e71badc`
+- `p-b65d8c1d1d94dc3f9d149b38`
+- `p-9cc6a8ebbce22728c03df1eb`
+- `p-1fa3d34a6c0cf57977360e8d`
+- `p-096b4426d63c78a1329f4601`
+- `p-4c0c03d4edc3b3291524088a`
+- `p-5e86d27f4c034023abdd221e`
+- `p-cdc8d653ecf3cf1d12536b5c`
+- `p-8fd25ec3267118b87469e61f`
+- `p-a686fc647b28f16490b3203a`
+
+## rq-be7eca21cd0695f740ec79380d102a6b
+
+- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
+- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 20
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-860d0f44e4a7b755ef08a6ed`
+- `p-c9fe7d488af36c15ebeac228`
+- `p-8adbc43841ce8955c9f547bb`
+- `p-534690cbc1db38baae4e9d1a`
+- `p-17d70a887ea9bba5ba202708`
+
+## rq-2760c8a49316e6165d6664dd618d0c3c
+
+- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
+- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 54
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c5c05ce7d39edc5fe22f2d5b`
+- `p-1099b859f262a6c14cfcc533`
+- `p-36bfc44e79766681980cee3f`
+- `p-74e6c3022b8f27b43d8952fa`
+- `p-4e28be73b65696a86d5a5e2d`
+- `p-b2ef0c3a5e122d66af992b27`
+- `p-94ccdbf64abe7ebae6d8328b`
+- `p-0bf773a100cc2009614549ae`
+- `p-f48d7bfbd8832539c158e7d0`
+- `p-1edf20de482ec51cb9b2e449`
+- `p-fa7930ebf302f7fb387f19dc`
+- `p-b7723abab06467df0af05d09`
+- `p-d81ec370babbdd26b44fffd7`
+- `p-f4e46fad08ddbfb0149f1f16`
+- `p-d2eadeb0dd1e976f9c431d4b`
+- `p-ad3f6a53eb18fc818e2b8b47`
+- `p-ce4c82c1e44c44a0681b315a`
+- `p-0fc5547d711f1453f8babdab`
+- `p-fa21984dc6c6508417b016e7`
+- `p-93df7897ed997cd526e81d51`
+
+## rq-13c4dbadeb7957bdcb059860c1235145
+
+- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
+- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 23
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9a831c89c891acb41cbd7f3b`
+- `p-46f7820c57c054bd45230458`
+- `p-eb8193f5a9a2ae1bac01b0e6`
+- `p-ccb19fba84ba78d61438be83`
+- `p-58bb16a3b116b53da7aa2ff1`
+- `p-e5703d811a39c962fb854435`
+- `p-331e23a9e80f63a3bcf34718`
+- `p-05570b83a0e684bdf134983f`
+- `p-70befbcf8559c7c012f0446c`
+- `p-c54bc78e9a54c38aab6be5a0`
+- `p-577aa63ca67b18ae8dd840d6`
+- `p-33e15855d4f9a46bac018977`
+- `p-03c6e20306599092ae21b19d`
+- `p-34cbd523f767cdbe650ba831`
+- `p-6924a69519a3f6405f68a3d2`
+- `p-884a473598b1d1594ee379f5`
+- `p-6d997401ddb58ba876427767`
+- `p-11985ad1eaec4d36d2ced171`
+- `p-266cd058aa82549dd367dbb6`
+- `p-19d7ec2442b879ab7771f014`
+
+## rq-d3162673ad95f3a8d6f5df5af2012147
+
+- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
+- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-67944f0b89377a8acdf76cc7`
+- `p-2b6a3d3bcae6c6f1f09329c6`
+- `p-4e9827cb5ebcde37c255a3e5`
+- `p-50e2d63d4d686348846363f9`
+- `p-7d60ecb77210ce378aed30ad`
+- `p-e5949575d5ad54b6b557a8fb`
+- `p-623a26db0cc3877eb2c83342`
+- `p-dcdface6f7771f99390e0ab1`
+- `p-ec252308d18d9350d59f85e1`
+- `p-c3a6342b6f8acf16e56b82b8`
+- `p-acd3dd52f72ab7a203d0587c`
+- `p-110605e5b02a06f233e81531`
+- `p-33d5f26c76f116381164ccf2`
+- `p-a2d1af4e3f3fe32f6ef37d4c`
+- `p-0148fb46d2a1eb60e6ebf80f`
+- `p-eb69327c05206fd2fe212fd9`
+- `p-3b4f82fa7d8ebd8714cddc12`
+- `p-2237afdd85906be996ede1a7`
+- `p-e551bef9f58ebeefe3bf2c86`
+- `p-0f9c9251e139abd15ccac916`
+
+## rq-e468beffba595b16755ddca564d27e1f
+
+- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
+- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 28
+
+Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0b7a9620649d3fba8ed72e17`
+- `p-18a6c9a8ac592f57fd622684`
+- `p-e79646a0e2a75b6edae81e2e`
+- `p-5d959453f7cab7b537f9c2e0`
+- `p-c968ce51efdb2229950ef1cc`
+- `p-6ad45d2a8a5672b80fdb62c4`
+- `p-e89e2c2217a5708097e4d3e3`
+- `p-a9b78c4a28ffccb023929f54`
+- `p-f8758590a16a4641e0b20631`
+- `p-15112970e2b09bb85b733f6c`
+- `p-c572a8024acf176efb3a5d06`
+- `p-57a609ec04c1a888b9cf4890`
+- `p-58b81409cee25b0d4c08e582`
+- `p-392a606d7d2da12779b3b9f1`
+- `p-c92579c5e148b896ddd0c2bf`
+- `p-983fd9e316917b5b39805304`
+- `p-597e92c58a361c0bcaaaf0e3`
+- `p-cc7a0e744f760da2adaf6fe0`
+- `p-7ee82bf675eb553fe22b263d`
+- `p-25031aee02581756effd238e`

@@ -2,280 +2,275 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9eaea4467be4efc090f17898`
+Batch identity: `rb-f8469883982439eed5560ab6`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e3653e57851c094e7c431b54e88b8f75
+## rq-153ee471e7b041a0791dc754028a46df
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
+- Source: [breyne-royal-decree-1971](../generated/sources/breyne-royal-decree-1971.md)
+- Archived SHA-256: `9aa6d3838c429792d332828c3a2b88e0a36d40bbf75a8159c5bf56f0e3a0d551`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 77
+- Passages: 4; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e30431679c1e68ce527c735a`
-- `p-0e9c1b05f4d83eddfefe2acb`
-- `p-dd9ed71602eea899875774bb`
-- `p-f6f362d99f8a09e365bfeacb`
-- `p-c852f3853b50ecec9060233f`
-- `p-fcdd987cb18e453131cb9e97`
-- `p-d133739d5d1338c7bd24eb52`
-- `p-35cc2dc34472e228a37859b5`
-- `p-56aebb3c2d6da86113d04bb4`
-- `p-3ab00dbe341fabb4a2599dbb`
-- `p-27d6b286317445d2d8adeebe`
-- `p-4c8e604be047aee47f5b9605`
-- `p-621b5a45b38b3a680a144efa`
-- `p-b95ed91d7be28f47cefbd5c1`
-- `p-b20047d2914f2aff6bc27d0d`
-- `p-674332afa3dffb0e535c8542`
-- `p-242fa9f5d56eda4b0827c5d8`
-- `p-d7ba1dd7166f58bd84b5d17e`
-- `p-7d938cc5da9387daf170b5d9`
-- `p-7013d399703d84428d943859`
+- `p-4fa2c82794f4e6d9b0d50113`
+- `p-6773ce067ac301f9c31860bc`
+- `p-b8b8036ab7b68bba8070ad1e`
+- `p-78828b49887d5a6ae1fe3779`
 
-## rq-6761310a552b732af15e967fc1dc6ad3
+## rq-63a75c90f13f8b148619b0e97e13b374
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d1dd1808241963a13e15dbf1`
-- `p-d11f2e99225b8433bfa36e94`
-- `p-c18a7c7ee3bbda01bc74adcc`
-- `p-390d5e3a65f3e959f70d4426`
-- `p-e0fd274b35fd62ac4baaddae`
-- `p-cb7418f9b9ed4844c86ee954`
-- `p-aaf2f28ded647860112f7443`
-- `p-b39555c5d483799be713abb0`
-- `p-483ed457e2d0c8159b083a5a`
-- `p-0e30a00480851d64545b8a9d`
-- `p-e840e3113e3dada7dc5c770c`
-- `p-c39f8bf3d58ef8245a20103f`
-- `p-ffbbf51425de4fcebd6c9da3`
-- `p-0274a2611096704e5d604efa`
-- `p-816eb080677f2fe30b9b5274`
-- `p-df9f89790b1e646d567463d3`
-- `p-5c85d9a3d06b0527a54ebb76`
-- `p-2f787c7a87f3e92cf36cf4c9`
-- `p-a556f6f7ed3ea0f3ec31a500`
-- `p-7fb4b25afe8db62ca379abfd`
+- `p-8c3545594b267380b748afa7`
+- `p-b2e0b41b5b2775ae032ee46b`
+- `p-2cd4a780401bceffb95faae1`
+- `p-8206d32cfe2ad34c1edc2441`
+- `p-1a962ca55cdb27b4e4fc2d26`
+- `p-a51341adff9b728341883129`
+- `p-3113f7943076fd7b85296736`
+- `p-1deac36ea0d887b292ece7ef`
+- `p-f4d9a0976d033ad9f75fc4c6`
+- `p-c759c8fa0811fe6b63e1512e`
+- `p-714e52b321aa5d344714be90`
+- `p-bdea89b9f355164c634ca18e`
+- `p-8c249137b9e0497b6b1d183a`
+- `p-dc74cb639fa5069552caa689`
+- `p-bd9c05fadc45542062b65383`
+- `p-1067b876f7eef0989a4eb253`
+- `p-6965ce6cefa8839e5cee7645`
+- `p-92a2d2ec522ebbfeff3e22d5`
+- `p-062dac03468262c7e6a0d574`
+- `p-6f6d58b5bf0cabf0dfd8cbac`
 
-## rq-a5f7774c24a3523f6fe46db8b25f47b3
+## rq-aafb002bf055f35c27615cf73091a8c8
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 89
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4c39747832b8fdd15603da62`
-- `p-2881eb2000af89f52d5a22ae`
-- `p-43562540300f55b5ab939004`
-- `p-031fab7aef7af1491e6b9b0c`
-- `p-d85d4ce36fbfcdafa09bca89`
-- `p-d91e5ca331182a8ed62e5cb9`
-- `p-0532e58b9d85a41cdd182a1e`
-- `p-24a5d6cb9e2ae3ae7a769761`
-- `p-415f137954daf6effbaf3e80`
-- `p-c06af22dd19634fbbab52bd3`
-- `p-0d4f306c37707c5306a10c7b`
-- `p-09f8f4452a1ca3b7419d4886`
-- `p-edd3d688c882746c8ffab479`
-- `p-53be81a82c9476e86bace722`
-- `p-165d0cd6e7c79e4dc9d74895`
-- `p-6ba23528d50d3a08e7b7fdd8`
-- `p-acf9feb9f0ca58161cc6b3a2`
-- `p-5c7195e759f710038502dbdb`
-- `p-f587f682920296bae73d9fb4`
-- `p-7f535b36fed12ba6135c37b2`
-
-## rq-1fc6a397235aa4e82a7ef177adad118d
-
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 79
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b410b7d95fe777710805e251`
-- `p-f63eb2063d0f0f2fba511ecf`
-- `p-e73ed8ef5ae8a71fc4b3583b`
-- `p-e20264f2ef5062d80383e26b`
-- `p-b17fd1371e8a393041858adf`
-- `p-b65b223af1101fb509c5fb57`
-- `p-e2cdc62edff4d86924adef0e`
-- `p-c634e251ec116d18e99a49a7`
-- `p-e8f8c91827651cbdcec65f28`
-- `p-fc988a9f3df522e45a7537f4`
-- `p-a03b7a30d322717cde84552f`
-- `p-7b8b3dc1745c374cba4ac507`
-- `p-50d34bfcfc59438bf3460bf8`
-- `p-252d3e7b255aa3dc320bae3a`
-- `p-6bc1332393ddf59174e0c966`
-- `p-bcde4a2b4ae9e619a8c4afa6`
-- `p-c57b2577a319c2d5ad4cf0fd`
-- `p-9e1d61ec298a46e4e5f9eb99`
-- `p-1a616dd206a7d332502840a9`
-- `p-ddcb7c41a8569525c4fcd54e`
+- `p-5a9120f1a4c5b87954d2753e`
+- `p-dc5bf76b47779fa638fe6714`
+- `p-247bed835f6bb0f1c3a95ca2`
+- `p-b16dc8e0166a21ba8368a46e`
+- `p-01e7e75bc2a8a1ef0eff99ac`
+- `p-80973cef4dd108dbb48e9e9e`
+- `p-55aa5183c54160b4464a4ac5`
+- `p-bb81850b493b5f96a9b366d4`
+- `p-05ba86c486343781e95fcf16`
+- `p-8fd353d04108bc0e24b94651`
+- `p-7829363d211e57e2cadc6eed`
+- `p-92b017292d2199735a965d3b`
+- `p-6741715999e9b31750d541e4`
+- `p-b4f4bd08d8d5c0edf7904cc7`
+- `p-9269083b29bf1708968ad3c4`
+- `p-5f94cd0f53195fb34dd29e0e`
+- `p-d3fb927206d341a6ff6c4609`
+- `p-294c29a5f88120e254dcf528`
+- `p-a7d239907614ce99c935dad7`
+- `p-fceff03d3e5977cf1e570c29`
 
-## rq-14328c008642ee79f419bf72e4f90a06
+## rq-26697add583452b4d327fb2cd4543d81
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 69
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9d1c3818f61fca0b3a837ffb`
-- `p-5a9195cbef068bbea874cd44`
-- `p-23404afd97e17c13848aa0f4`
-- `p-b30fed6e340351e9e993fabb`
-- `p-6c2c2af8b5f56a7a3105c190`
-- `p-7cbe06c9c0d66452573ab448`
-- `p-795373192684b7fb4fcf221f`
-- `p-1fa1a3037cf69f6cdfaf760d`
-- `p-048b3b0254246251abe99553`
-- `p-d34cbfe5b74d274f312625a5`
-- `p-ec5e862b9288295c078c08f4`
-- `p-94c15455c51e1bbe023f2c71`
-- `p-83f27c1122570ccc51173c9b`
-- `p-86059397b6aae13f6d739d38`
-- `p-3c8f32260eb63608a02e8a0f`
-- `p-00c266352e84418f05bbf91f`
-- `p-b75e408b08bd3ed3a421aada`
-- `p-b6952154a9991f628819b058`
-- `p-9cbd203cd2c864effc50a113`
-- `p-39fdbf162167f7aab202f12d`
-
-## rq-68e332558014447d40b49565150407ab
-
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 55
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d83362499b36f078a5de1cc9`
-- `p-541b9b96a59d9f8f06ba6dc0`
-- `p-fac50bb968abf6af0819aaea`
-- `p-8d4f347fda4a3a5395a2d288`
-- `p-c79b7d97dec072061db0f706`
-- `p-a7dc7da48a6c5a74a94babd0`
-- `p-001c8afb633ddfafa2a6a799`
-- `p-3bdc67e564ee8aa0abeab1d0`
-- `p-26a3cd751f2067904ee93e2a`
-- `p-4ce4c66d347f657f6aba9fb6`
-- `p-072c883e8eedf98cfe5d7177`
-- `p-e5033db6b32199caa823f8dc`
-- `p-aec912359f003de9cc7efbb8`
-- `p-a39a9d661b23f05559617d8e`
-- `p-5e06937bfc25a27db098422b`
-- `p-0f55c4ce1074ac17df328eba`
+- `p-7b9d8859c29a4566149935ac`
+- `p-03c33a615b401e7e3ad92952`
+- `p-58886c80023f1090007f1335`
+- `p-0b569c24c2618cd68407e534`
+- `p-79593069467d2c345a501285`
+- `p-9c7694ead141c2f8a838d7eb`
+- `p-50cda9d1664c6dfb4d4e61c2`
+- `p-bd9dfd6f8adc345672371c25`
+- `p-9c01ad012c03b9664482768b`
+- `p-8e3d9244e3521b2c85d3666e`
+- `p-7e278f81bf217a7f39b4310b`
+- `p-13978d4c2c7a1304f2f4ea35`
+- `p-609be4c3a8b9199b0993e2e8`
+- `p-eb938e061817eca1ece1ed6f`
+- `p-918ba906d1b7a7a2a19c9869`
+- `p-f5a5fdc828a67b0eb9aa56ce`
+- `p-ebe7fd8c1305e81e3db402a4`
+- `p-339009f0e5ddffa8799891e4`
+- `p-6c404669d5e1b28c11045dcc`
+- `p-cdeaa6d2387870e5fb6d224c`
 
-## rq-6f04a54bf0a850a66748465dbf06d991
+## rq-576fd29c670c95825e225e12c8bedcb7
 
-- Source: [eu-regulation-595-2009](../generated/sources/eu-regulation-595-2009.md)
-- Archived SHA-256: `b6319f10a660ed0c088fdc8ffd259ca462b4e78ca00b082c7b6c24901f880817`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 100
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-756b31e626f1c20d3a55d17c`
-- `p-4c8b7b0624cad10ecaeb1923`
-- `p-e0f8ce31312cb9ac21985350`
-- `p-5da11b55023f3b79d28598e8`
-- `p-e38b26e6fd6c2ecedfa19bb6`
-- `p-8e7051c84bfbce8959c80525`
-- `p-6c1aac764714e8f7c8717c82`
-- `p-69482a0099e0b91172e25b26`
-- `p-3dd1d1977447e7c35ed39e7b`
-- `p-4cd86b00ee754cf91794bb86`
-- `p-2ab62aac59e5d5b44fc98dc1`
-- `p-7b61262f16336724ddaf7e40`
-- `p-6f98fe296a0b1c567219ccff`
-- `p-5206091a173a3eb173260f27`
-- `p-2bddc518d63f1c67f273a410`
-
-## rq-05e7031e1fecf6e30d42e53b6f70b59c
-
-- Source: [eu-regulation-595-2009-consolidated-2020-09-01](../generated/sources/eu-regulation-595-2009-consolidated-2020-09-01.md)
-- Archived SHA-256: `25c6fa847c29fb4949c35024c4b6b8fbead03a1f6aabdb8758c6662726eff01b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 33
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 97
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f7777af9afe7308f3de45181`
-- `p-221f9b43cbefe5b353f14b47`
-- `p-0e925bb6d22c1fcecf5e2c86`
-- `p-5b63fab9c9a7f9ff2f927dd0`
-- `p-acae47274f44dc86e6c4ae98`
-- `p-031ce844050a7dfb4238f4be`
-- `p-68386d2dd7a022bc85f93541`
-- `p-bca8ac21d465d3b85eb0c4e1`
-- `p-9d0fd8b12c569b837f5c14d5`
+- `p-1bb49bc44136cc4a3a2a1245`
+- `p-b5a73dfdde68f576bfd1d3c5`
+- `p-e615b769ed5001cae07bf72b`
+- `p-918279661823d32a2a17b6e4`
+- `p-1519d2dd73a31cea728c187c`
+- `p-9055a5892a13ab70a7742793`
+- `p-2ec1b340aa923508b88cd191`
+- `p-93fbe86e136b2cf54db2ec38`
+- `p-560a9baa8f91a207a32ad775`
+- `p-29abf1a0afeb014d102cac13`
+- `p-aafa5e802ff36e34d3d0a382`
+- `p-f2c561440e7c267c49995f8a`
+- `p-4de23bc6cf527213991d2a57`
+- `p-da6a98b4c0995499912e8327`
+- `p-50a6e0a84fb957094bd57bc2`
+- `p-57a3fe8359c1eba3a389f1a3`
+- `p-f63b6b4803a6cf8e8f257fb7`
+- `p-3cf40c9663372467af599606`
+- `p-0611cef31cc0f304d98c1e22`
+- `p-ba37cdda3ec2f95ef39ac21a`
 
-## rq-84c7986d9c59c845cd271a8bb4283922
+## rq-33e4b00347df8921ea9d13536788818f
 
-- Source: [eu-regulation-715-2007](../generated/sources/eu-regulation-715-2007.md)
-- Archived SHA-256: `156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 59
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ec974f6980aa52ce8da2a486`
-- `p-2dc2dc2e559ecdeb0d805b60`
-- `p-7f0026a737ef8df7bfcde0bc`
-- `p-c5b6afacdf59649aa080d5cc`
-- `p-6fe4d3c6337aaea8b2566da8`
-- `p-e00a2675d37015cfda90c370`
-- `p-5b8271bad852665be0df334d`
-- `p-89749819ee47361c9622bca7`
-- `p-675ff3cf073c840df731aadf`
-- `p-3165120fefcf91f44edeb6ca`
-- `p-40dcc85fcf7bc05762227be6`
-- `p-66dafe0d26cca2e6bc344492`
-- `p-de27edb3c48d172cdce2a619`
-
-## rq-d11b5b5717437c255e54cac578a6b580
-
-- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
-- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 88
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 66
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9526292f50fab1163582eee9`
-- `p-a609757a812ac11417c98bd6`
-- `p-120c22e7d59332457930700d`
-- `p-12eccd093f8791af8553d380`
-- `p-e96f158589ad42e2569337c1`
-- `p-de71782c340e7b4b249d9287`
-- `p-3069523122739de0492ae693`
-- `p-acc35a6ca2ed19098ed35a9d`
-- `p-6616c05c8eb504d36a7304c5`
-- `p-734400650de892154a3ca932`
-- `p-7336353a8e6dc2a80d751f06`
-- `p-9749b75768b9c226b71e9782`
-- `p-a9960525ef18317c46f067f9`
-- `p-acefa47d5354ee02a9269e74`
-- `p-1a071ea6756317a6cb6aeb20`
-- `p-b6d9fbf7d723a5d759f675eb`
-- `p-8183c13102a97940dd88a447`
-- `p-24f3e634163d903c54d19a0c`
-- `p-8acbd9f21d611fcbd1e90127`
-- `p-cbc48ba133ea796f70bd54f4`
+- `p-af2a7eb434bcaa6d1b674409`
+- `p-7861b806804e54801c319040`
+- `p-4071a4a5dc97461d3b8faf4b`
+- `p-a491ac8742800966d7d4092b`
+- `p-880d1d36cd89954fd55c48a5`
+- `p-aa6b7e4de54aba3e42907e41`
+- `p-3bfa828d1ded45cf48625c44`
+- `p-6898e7498fc05e07a6eb5e87`
+- `p-72d9efadc9233822126f2a94`
+- `p-f6f1994593fe0e03b25e25c2`
+- `p-fc66ae311a982cac461ac2a9`
+- `p-df082dc579854f2af11cb8e2`
+- `p-739a0d8db74bad616a4d11a8`
+- `p-e47061834bf490909a062e37`
+- `p-6e35a9eb1fb02edcb2885fb3`
+- `p-988445dad67fb777c4d93855`
+- `p-9a03a0d10283d173b7b270a4`
+- `p-4491f56c8449bd8e95850983`
+- `p-d09b29cdde12d23f9a7d8592`
+- `p-5edc41d6a3df737fcb11f621`
+
+## rq-fe0d5385121f0a58b6694a5dcf76b044
+
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 119
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a686da3983d20348860885c0`
+- `p-0d2675d1400c22d8286e3286`
+- `p-4a128a6713d3e0380a6a5213`
+- `p-0dddb2b2eb2d88ca4b0977ac`
+- `p-6e7f54097d702f720e5b3227`
+- `p-ab812fc069252c9a8b7a7c65`
+- `p-5b639c4b41f6d95e5785e033`
+- `p-48e66b01591db05ba070f48b`
+- `p-d3282fe6cb9455431556cf9d`
+- `p-1e216b4735d54e7c7b30bb09`
+- `p-da959ef3cb86653f7e1fed92`
+- `p-aac749460bdc6d03afbf30c3`
+- `p-72a60a3ffab80cb57c97d49b`
+- `p-b5bbef94cf701ec9b4688291`
+- `p-e8a1932a2329610d355abc11`
+- `p-0e2125791ef0f7136d5f7d12`
+- `p-11a6e29960ef218c5d716d61`
+- `p-87c8937eb4169e3304d76726`
+- `p-05f1d9ff489b5f4ab6ba2a84`
+- `p-44348d0cc5f0e1159f2de093`
+
+## rq-ce5fc76a81e9f76ca7f7d94e9c5000e3
+
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 2; candidate signals: 15
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f245968add8bb49848e84fe3`
+- `p-9e3da34ada22274f303ad60e`
+
+## rq-2b7437ab378f812c494891bf4ca85c31
+
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-59549ea35ddff5e0995298ac`
+- `p-14a31fe16054c4657659c3b3`
+- `p-9e7f5fd77a3a7ece6c2116d1`
+- `p-d8aae7a44433b0d05b76ef4d`
+- `p-e2b3174b19e34113130a0f0b`
+- `p-a3acff95f0332cb00f994e93`
+- `p-1e5723c5b939553cbe2d7e4f`
+- `p-db7cd8b62f3512da5c092511`
+- `p-1f52270a3ea29a93b53790dc`
+- `p-cf659ab8bcd13ad10794049e`
+- `p-85959a37585708247241c04e`
+- `p-bee841b57977a4b36894f000`
+- `p-8122f250b7c1b09e1238e225`
+- `p-b19a2add2a99c77639186842`
+- `p-a4ad30d01cb48b09d3493676`
+- `p-05d8c829e9290cf5b9594774`
+- `p-e0e6879e7079df008748b822`
+- `p-5137601197067d31225ea775`
+- `p-9597aa04ec2cf0f59afdbcb6`
+- `p-aed7086fec6f4a3646705ed0`
+
+## rq-064c9ee04cd4d6148ef1a9cf19f22242
+
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 78
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-59e4bc9ea01839efa611a6c2`
+- `p-292950b6f91e0a4ce60a5e7d`
+- `p-408a2115709d8832aecb3210`
+- `p-9e3c6add11779a780a5daded`
+- `p-19f3f6fe0c2ccca62234416a`
+- `p-4a107b53078fd8ccf80a411e`
+- `p-1d6972401d357a000004fc3f`
+- `p-b8d00bb785363e3cfaffbe1c`
+- `p-1eba7a8f4c67539d13ecf396`
+- `p-f530f270fbf81ae28f257e3b`
+- `p-ed11c6902ce042ba2c0d6c31`
+- `p-eea07a64ccfdf21cc939d4c4`
+- `p-348457b1421bd38e22826c69`
+- `p-1dbffbdfc1333a984017f492`
+- `p-50392c8050aabc7d4f200eca`
+- `p-04029b4c89b25053188d2bc8`
+- `p-2f6f4c5ce6eb5d50bf97e7af`
+- `p-4c7ce9aa16414e308bea8a08`
+- `p-0d55921510b24092c1ec6c5f`
+- `p-ae9963dc25ec4ceaafb76b5f`

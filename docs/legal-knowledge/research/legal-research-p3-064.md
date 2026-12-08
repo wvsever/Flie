@@ -2,289 +2,277 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-dbd941746d74aab43801160f`
+Batch identity: `rb-5e5d1c6558e5feef9c7cf02c`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-5ca51bc0b3d292ff94cac3866da2e15f
+## rq-e14dc5dfd8190125f749b87923058239
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
+- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4c90abde9bdb105c5479d843`
-- `p-59e1e5186b8a744d314ae16d`
-- `p-85ee251d04dbe5ceb3dba99d`
-- `p-e6f90d4b21c93727c169ef50`
-- `p-500b8d5cbd8b9423f7e58d1c`
-- `p-ff2722798cf13022565fffaa`
-- `p-195443dbf9071887f019e64d`
-- `p-cce54ae763c8c60b08a0d4fa`
-- `p-fe3cdb3aea7ddc7f0d27a155`
-- `p-94253004314e45f356880bd6`
-- `p-3822b5849d59e306c365fb91`
-- `p-638429a5522383dada933995`
-- `p-f42f505d7aa1cbbeb2c057c0`
-- `p-598b985ff5cc4dc3e54900b1`
-- `p-1c38d95b0865be62dff6ba5f`
-- `p-30c9995da39bab366d6fffd7`
-- `p-8517632dc9507c7933279d37`
-- `p-7579c8e8808888d78ba83a56`
-- `p-d78106b3edac64548f106654`
-- `p-0d2133fd97d3ae077f7ff278`
+- `p-193f28739848e49abd3d222f`
 
-## rq-81ecda0ce06bbbd45e31261a2246c916
+## rq-1986f77d0074c2d7db9ad1ee27d3801a
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 69
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8d65e976e5f52f2d18631a36`
-- `p-e9fdaff5af7dac862100f195`
-- `p-55ee33c6aa76fd45e7c9b8bb`
-- `p-9ba9455536e2fb7d2cb197ed`
-- `p-72c32a48a558655087027d17`
-- `p-33cb8c16b552db2c87ffe0e5`
-- `p-99312f64435b30af59d48ee2`
-- `p-33aa5777073a0abec3847a24`
-- `p-b7db26605c833bb300366899`
-- `p-6c54458ab16cf552cb5b9e3a`
-- `p-d93fe7815c215834f13f001d`
-- `p-f07ebc0b725c8c5c76ba1342`
-- `p-797f23c44f57b2aa16f4277f`
-- `p-062a367961146fbdb4c66b13`
-- `p-7aa028f868d27c8f57a3296d`
-- `p-d767108e2b0b0f0e70c0dca4`
-- `p-6b9f72accfb77d94bc3c0134`
-- `p-22e28f32e0e9e85a861ca55e`
-- `p-2fa7cca1fbcf0575783885b4`
-- `p-7489f58ca6b012db1ed5c2ec`
+- `p-7f103e0aa886a79b0b34c8a2`
+- `p-77f27f6d9424bc29cfc763e0`
+- `p-64715db4f5bf3e6e6716da1d`
+- `p-14b3a3e3ae82a45735282fb9`
+- `p-763b3c50561a38310ec5820a`
+- `p-5dd1d7217ce996a4f36c054e`
+- `p-4002b8e73994f4e2ed7db383`
+- `p-1a72145f97734e290800988a`
+- `p-3e2d0d5887dc686df6c75854`
+- `p-99f8082a35c2d64fd17c0d97`
+- `p-c17a7b87c63670f3c4fb0bf2`
+- `p-8d241ece89e7b43b76a15c2f`
+- `p-1feb7fbdf0004b6c031954ba`
+- `p-900dea6e1b35ecc72c4c559f`
+- `p-a79fe9184cbfc119db562bad`
+- `p-01442ca29e77657470f5e7f0`
+- `p-4b3a3fdad1aeb70ce19a0ea0`
+- `p-8fdb5a73dda51f54e853a2bb`
+- `p-8c4c352f1302603f70cbaef7`
+- `p-ec2b5b474d18657c56b325d5`
 
-## rq-e20af99c01ee8035d4c9508b7bd779b6
+## rq-bc72da7367e418b29ae20fb3fe4f4b75
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 65
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0196b08455b75276588b71c3`
-- `p-b7ba132c4a0a68c215f0d526`
-- `p-ae55a2c7a38362a4176a3131`
-- `p-17b7ccf264833802d0cc2067`
-- `p-dd906e0ee273b2a49748a274`
-- `p-8624669d5fb1866e1d062f41`
-- `p-30ac7234472149816155e5f2`
-- `p-00cda8be5c3614cf34794488`
-- `p-33a785e797e257ce854ddef4`
-- `p-37bd39b97852fe15938a689e`
-- `p-be558807ad2241de15ee2506`
-- `p-aaef71a0b9259a6347397e38`
-- `p-d5cbdd56a116a0799b150e77`
-- `p-b9375b9213911fba7d039676`
-- `p-bc8ebd4f63394d6ac13f35c0`
-- `p-4b2d9f56c93ee069bf5212ef`
-- `p-023a9adeaad0af1d451dd022`
-- `p-32c06207aebc547ab82c80fd`
-- `p-24a122a4bdf64986c25dfb9a`
-- `p-a1cfc2f11ace1a1ad399347b`
+- `p-0535f06514e0dc8215bd944a`
+- `p-8794ebc55d11acd8d48c02ba`
+- `p-d51322548fdb06796f96f399`
+- `p-eb0de2252d3bf09331877504`
+- `p-c0322fc64b933f2314624ae1`
+- `p-ab9388509e01275c0434c22d`
+- `p-316b9786246de15f033c23e7`
+- `p-2f745d21de4504b53f6536dd`
+- `p-5c184be3cebb21bb1c471d64`
+- `p-584dc998de35dfd70731d4fb`
+- `p-c91d23a10ab8d7003dfc0407`
+- `p-166ec481464e9694e914f7cc`
+- `p-dbf69403978c3b1f07b3221b`
+- `p-8e540d7a93a478d8b0b8e203`
+- `p-ae9ec1790dec63954c6c1053`
+- `p-290f46e1edbffa98d480d7ae`
+- `p-a6aa759da617fa657273d33f`
+- `p-e12f6505761e2d651ef5f548`
+- `p-5e1a35c1f824fd50a3c57710`
+- `p-836b5097f9c7625739858d04`
 
-## rq-33b7a253e90f88fefb3890efe3f25458
+## rq-a134a1497be133b96ce8039d48f749f9
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-02f4006e3316e563cc67f833`
-- `p-5a298553ae0dbac3310a0a0b`
-- `p-9a325e78695d8fb4d733bd8f`
-- `p-41bded7ccd5fec5cad2f4e8e`
-- `p-504a2ddfcfa3ad6c50ebfedb`
-- `p-4ef747e4cd0c4e50c45f391c`
-- `p-65f97b75a8ddbed81aa74e0b`
-- `p-f8c6f915fdfd70fdd2525c51`
-- `p-dfba92568740facb4e65c8eb`
-- `p-b808b89b5af12ad628a76ae9`
-- `p-dbe913559ecbaaf7c123bbb0`
-- `p-a46f32935d34630f59fa074e`
-- `p-4841facb65b3de9f07d13f36`
-- `p-8e86429ac23dcca8ae8a40b0`
-- `p-98570d36ce0960fcad3d7111`
-- `p-fd781561efe206943d148196`
-- `p-2c3a0488b783beb9daabc49f`
-- `p-6fd100670fcc178cc0930eb1`
-- `p-580462eea33beb6df2cf09dd`
-- `p-f5a4793fb2433496149de584`
+- `p-a4ca71ed5bd1837c85a03c4f`
+- `p-2c84d4a3964f2f5742aa759d`
+- `p-67279cfadac82c1b88f06185`
+- `p-8b788893710f3ab0dfe3f464`
+- `p-a045504766da9d4d200a5672`
+- `p-05415ca44d5505c4e0c5044b`
+- `p-15dfcc4a7a51424610c26978`
+- `p-5246aaa6e2a9e1c8912ba744`
+- `p-15e8bfdac0973d82e66b3dde`
+- `p-80d1955345c6741fe2c8c506`
+- `p-ee1732330da20ad373e77ec6`
+- `p-ac896af8424a59ab520ca20f`
+- `p-4ab574656830062f49e24da8`
+- `p-217afeae56babf0998ebcf74`
+- `p-1270bd6933711bf3cfd5d21d`
+- `p-f4bb8817ecde8b7b81b21d7c`
+- `p-bb251abc2ac3d42d74e722b9`
+- `p-8ed9b6b08fa0e87a2a676f86`
+- `p-887e6a23ccdab82650b5046a`
+- `p-76238e89574e710ca85b00f6`
 
-## rq-cf22d34202a547ca08cc0036508b56f5
+## rq-d1fcc85806a7a01819e280498710da21
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f35578331b2e42244acbdb7b`
-- `p-c4c85cc5e3aafe077fb651e4`
+- `p-70458e79641c24f748d6884c`
+- `p-465818d6f9cbcd831594e5c3`
+- `p-b32970e7410732d5dbad3485`
+- `p-caaf4aa30a1cd5931533f188`
+- `p-4be0d1b9db67a05395c66134`
+- `p-73c012843ba545ff1f1c5ed5`
+- `p-44339dba36020afa90e4c856`
+- `p-e12ca28a563411dad684b477`
+- `p-c4a392b466156a2335ea64d5`
+- `p-c40ada6457f132f7dc8608dd`
+- `p-b4f9d4a818c90697834e50b1`
+- `p-d2da3c19dfe3d54b7a4b277e`
+- `p-1e8a69187db97265b4f42df5`
+- `p-e621e92b38f0a30a1d9b3438`
+- `p-13392295f972d5fd5b3033b6`
+- `p-f7596f08e4594a5c306bbf4e`
+- `p-a580918033811262bb22fdcf`
+- `p-203f8427398473e46e9ab342`
+- `p-9c7b596ef6bfed3f8ad19be6`
+- `p-65bd1ec4c65d9e44e9435ca2`
 
-## rq-2bf8b012e26026bd83a1c05301cb32ce
+## rq-090192bfa64658a2a1916ff89ecabb2b
 
-- Source: [eidas-regulation-910-2014](../generated/sources/eidas-regulation-910-2014.md)
-- Archived SHA-256: `72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Passages: 20; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a24aabcbad2c81e76a240ce6`
-- `p-c7678a267165bbf31055485c`
-- `p-c593901c6c1263b5da8d0bdc`
-- `p-db5e991f4f8c725d9ef78c0b`
-- `p-ac822c981335227724751148`
-- `p-7f3aca95e8dbb93ddaebd29a`
-- `p-50f5bcf1af574a96762a960d`
-- `p-442dad7826e6ed16dcef0dea`
-- `p-888b20e5edf1897c64ed71ad`
-- `p-6e12f6a103ad843a5267e7b3`
-- `p-e4c14e57ef718e72bd779f17`
-- `p-f3615f4c48af1e35dbebb26b`
-- `p-5b14a4ac3ed601f475b77c36`
-- `p-5d4c55c46ee1d916fe286253`
-- `p-d30ea3f4b2cf2495e13475da`
-- `p-6dd43ed8cf290e708a609d51`
-- `p-72fcb3c619eb73250bf0d5e5`
-- `p-38ba6dce6c25df7aad740c83`
-- `p-e12dbb601e170a388b874f80`
-- `p-c9ce22de2f0ed470da00e520`
+- `p-da43fefe655112037df35bb2`
+- `p-b87fd0e8fb88c7c27476d738`
+- `p-dc3eeef2bf5aedcbf1aaef00`
+- `p-5b576e11f1e2f319f15e2eb2`
+- `p-d466833667889ad05cebb4f5`
+- `p-31312589d4ef20d035f43798`
+- `p-b95da91d9684c196853ff9ec`
+- `p-784454173a275d4ac272be25`
+- `p-02f0118b9d66933bbead46bc`
+- `p-e4cf0047976e166b0abd0ca5`
+- `p-7159b113d6e46fc4d017fa1e`
+- `p-3cac3fa5aaf54812fbde08b8`
+- `p-d5381b2bc585f6b3e86dc043`
+- `p-59401c8eb28562dd13942266`
+- `p-2bd7fd7726e22f29f9942cf0`
+- `p-62110a3c4dc9b58d8a7122b7`
+- `p-cc1e7ae39a12f9f5f55989aa`
+- `p-2b659ffd6d2786b72bec3cf4`
+- `p-67c8c78dc788363b348ffd0b`
+- `p-bf00ff5e7e9f0c54cba9e68e`
 
-## rq-21f662fd2aa814bee97ce99b159d0ac4
+## rq-27353003407e0b3cbaf2cd2a089a97da
 
-- Source: [eidas-regulation-910-2014](../generated/sources/eidas-regulation-910-2014.md)
-- Archived SHA-256: `72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0`
+- Source: [wellbeing-codex-simplification-royal-decree-2024-05-12](../generated/sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md)
+- Archived SHA-256: `bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 76
+- Passages: 12; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d07495a11a7f74cc67658144`
-- `p-720d2bb18bd6e01bfcf6d559`
-- `p-1599795b93439e9d13ed1fdf`
-- `p-fb5c5585f384aeeb4819f60f`
-- `p-853e478e7fdf764d480e9c09`
-- `p-69af33b576cd65ae906cef81`
-- `p-fa1c8cb954ed6b3df06227e9`
-- `p-6a31bdee5f385941be0c0eb8`
-- `p-b0dbc21a695e20f3d0645fea`
-- `p-2e8330add7ff924ecfc316e3`
-- `p-1cdc1fd20befe5e85eebfdd0`
-- `p-720d5fce4991c1e7931a6b28`
-- `p-86fa730f65ee2d2d54842f79`
-- `p-b216dd26bd08484621670ee6`
-- `p-4b8c32af005c43cda31b3c79`
-- `p-c379b1a088deef0e0c6dac00`
-- `p-476424e3826a78022736f0b9`
-- `p-1cdf9548376012c1bcd6c415`
-- `p-64495f427df89b89be42ec30`
-- `p-7dcce3c26a1ffc4d1998c7ba`
+- `p-a0a575e8a5f6c20f5c27d089`
+- `p-59e233187030934595647d77`
+- `p-42bc1c42a3a924e661176526`
+- `p-44130f362ee8b1e17e034930`
+- `p-62cf430650930f00c1c8143a`
+- `p-232a7065457afb42af201397`
+- `p-112002c55ae3b2875aa30d23`
+- `p-5b4dfa0eedb4aa86d9e3f622`
+- `p-fa2c3be74764f57e074010bd`
+- `p-21b5bf4973155c9eb51d1819`
+- `p-2c63879846b287b58692c5f8`
+- `p-5dc5d78cc34ad81744a157c4`
 
-## rq-f585f8f501a7642b6063df46f20d7e6e
+## rq-7d25f395a21d3b34b87d8a084611b817
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [e-invoicing-royal-decree-2025-07-08](../generated/sources/e-invoicing-royal-decree-2025-07-08.md)
+- Archived SHA-256: `d8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 18; candidate signals: 36
+
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5ac88d14494933cd56e390c4`
-- `p-194c6e2ca18c7bc6d0ce1c66`
-- `p-a3ea1542105040ba40292be0`
-- `p-9fdbe7e65aea265a8d07a1f2`
-- `p-38aa9a03de38a258710d68f9`
-- `p-41a243c76570c926fd7d0887`
-- `p-6378bc35a96fff53c3a7dd02`
-- `p-3cdf55ed07246b71f5f244b7`
-- `p-9f88a20948d6f5f31ddabdfd`
-- `p-986277b1fa32f4f472f7012a`
-- `p-15b97fad7ba872e0cf38c18b`
-- `p-32ca07a9244b92ee9ccb484c`
-- `p-9deb5e7077b327c58dbaec65`
-- `p-f81937a56dde6b9e16897229`
-- `p-3b7157bf42afcf38387d3be8`
-- `p-21b64b8d6f3d25c0da277853`
-- `p-b0435e65b421cbb08d7c2b0e`
-- `p-784b23216583a4b8c1c6c466`
-- `p-4869dc750b00dbbb1466e85f`
-- `p-f372b4cdf2664b464fbcc72e`
+- `p-047cb284a3951129f1ede685`
+- `p-086da93baca3684ce27ff62c`
+- `p-83555dafe009e9aae7826c73`
+- `p-41f6ccd18aa15f7864c2368c`
+- `p-3524c84a6cabb8144b60d526`
+- `p-4867f58bde16a3b16bc21d9e`
+- `p-de072463f7d587d8321cb110`
+- `p-71399a57e858cec7c46288aa`
+- `p-537b3b9f6fbbc93c22c2d25d`
+- `p-596abead26eb546c8ce02fd0`
+- `p-9cb03d3e625e02308da61030`
+- `p-45a6553073bec89ba95aa3bc`
+- `p-3493bfdcd7320d734aac9e7c`
+- `p-a11f5ce4a7ef5ca8344eeaa7`
+- `p-6d9f0414ec252314579d769f`
+- `p-28d04dc7a682f2cea118bf05`
+- `p-e14c850593c7988c533e788f`
+- `p-1d73fede04037f3717a1dfb2`
 
-## rq-bfeb46233f9d93ab5b82c1cb4ba3efdf
+## rq-b8b934d49e56b5b7c6c4973c2456d5ec
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [vat-rates-royal-decree-20-coordinated](../generated/sources/vat-rates-royal-decree-20-coordinated.md)
+- Archived SHA-256: `dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 62
+
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb3282daf211843274ab7f79`
-- `p-f9e4a6ba33292f4c9336e78d`
-- `p-bb4d922a93b7cca36dec156e`
-- `p-164e5d0c6d7edae3f9b0e770`
-- `p-f472639021fad46237e12e67`
-- `p-ba247abd0506f8105ea4ee36`
-- `p-2a7a1809d9de19e17291d74f`
-- `p-ba569f497976966f4d976aa2`
-- `p-9a7608892139c7b83c9e0078`
-- `p-77ae14587b1b1a8cfc5275ec`
-- `p-74a4c5d88ad12e29333d6197`
-- `p-75423c3a176b4e870d286433`
-- `p-b5c490258678f0537db7861e`
-- `p-a1e0dd29537c69ce10aabbcc`
-- `p-032a95ccc9f56aadfac55bb1`
-- `p-8dd318ef3722c633dd7b7a1f`
-- `p-723113606139b5e998c75ce0`
-- `p-0b01dcece64b3c9471827ad2`
-- `p-794d207caa465f8ca8998a2b`
-- `p-df7c21320ce93a6a3f1d5783`
+- `p-ea9ab680492ccda1d6ed612f`
+- `p-871aa2109d7e241a5d918b32`
+- `p-d063d9ec571448d67ceaea9e`
+- `p-fabddd8148b71c8767906fcc`
+- `p-3b9d8cb3eec5c6b1437b3ba9`
+- `p-fd481cad0be35cfc95b8cfa5`
+- `p-12ed55b79fe8a9837ed5b668`
+- `p-f6192fe4979e0157feccd337`
+- `p-951905ecef4091d5c59766b8`
+- `p-e543a1f52e04fd9d638e452d`
+- `p-825fb9c40852b138f80b75bb`
+- `p-315ace1388c1cc3f1c80324d`
+- `p-5d3c75412bce16302b231b80`
+- `p-65d28fa39dd7f5087db0f0ea`
+- `p-0262d7c03466708a4a7c9e0b`
+- `p-6fd12c0456a2033b9c34343c`
+- `p-382ccee2892506050a21237d`
+- `p-c300fe2d77c0b8f154142fdc`
+- `p-317e21ca38b329df651fe1da`
+- `p-a6f7f4779f2ea047bb041621`
 
-## rq-9eb029793834bd1ca410a7295e84e55d
+## rq-74e1dfbf038e7bdd66b06a1f3650410a
 
-- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
-- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
+- Source: [vat-rates-royal-decree-20-coordinated](../generated/sources/vat-rates-royal-decree-20-coordinated.md)
+- Archived SHA-256: `dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 11; candidate signals: 40
+
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f67e6daee55ef53b1cacd383`
-- `p-e7ef435bab5c5afadd0ce852`
-- `p-06f6bf1889786321eae2615a`
-- `p-8dd93770e6c8c435cf5cec20`
-- `p-d8a79ba24ad8c659e14b66c2`
-- `p-c00c0f47f9b2b8e5f92328f4`
-- `p-097352d5af99a7fbcdf7ab0d`
-- `p-a9a42b8c61b9de891a25c423`
-- `p-0ad6be7a201726398d70f3e2`
-- `p-dc557b6e5f5b39a3f9f9bafd`
-- `p-23cb5913c71342fe7bbf5208`
-- `p-31633547a0e7141460769f38`
-- `p-42bac1ade0c2503cc8670065`
-- `p-26b1d0e2204a83bf514748eb`
-- `p-802fccef9d505c3e1bd48217`
-- `p-91de27497928b006dd57c542`
-- `p-63d98639f1c90b687fc70dd6`
-- `p-8d8cee0d8a9b7a1afc955c57`
-- `p-a20392d3f8483f4d16bb06a2`
-- `p-d07843f13f1a915d251d36cb`
+- `p-a67a481e82d1660d21602595`
+- `p-44c2554b119f8ea51352cd3b`
+- `p-fe139117ed4674d5cbe6c622`
+- `p-3b406ed7601b3fe836becedf`
+- `p-ddd58e0b87fa8b65faca935a`
+- `p-7753134f00ad89114a60e634`
+- `p-66786c34b5d89af3c359d3d8`
+- `p-6730c88754a2c7b18c17d241`
+- `p-23b020656d6df97b52df0462`
+- `p-0b97220a5e7cbe3ffebb5d70`
+- `p-f9552c60631db71667f36c6e`
