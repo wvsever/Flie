@@ -166,4 +166,35 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Archived dangerous-goods annex: IBC oversight deficiency follow-up](lk-510c1a3a-0552-412b-bb82-464147b6a031.json) | PROPOSED |
 | [Archived dangerous-goods annex: IBC oversight cost allocation](lk-3af68da0-0648-4308-bd7d-ca5da78cd368.json) | PROPOSED |
 
+| [Flemish Energiebesluit: Digital-meter request acknowledgement](lk-a0130001-d8e7-4a19-8f31-b91dc4b10001.json) | PROPOSED |
+| [Flemish Energiebesluit: Green certificate dossier restriction for undertakings in difficulty](lk-a0130002-d8e7-4a19-8f31-b91dc4b10002.json) | PROPOSED |
+| [Flemish Energiebesluit: Energy-plan section establishment scope](lk-a0130003-d8e7-4a19-8f31-b91dc4b10003.json) | PROPOSED |
+| [Flemish Energiebesluit: Energy plan following environmental annual report threshold](lk-a0130004-d8e7-4a19-8f31-b91dc4b10004.json) | PROPOSED |
+| [Flemish Energiebesluit: Residential EPC for superficies or emphyteusis](lk-a0130005-d8e7-4a19-8f31-b91dc4b10005.json) | PROPOSED |
+| [Flemish Energiebesluit: Residential rental EPC](lk-a0130006-d8e7-4a19-8f31-b91dc4b10006.json) | PROPOSED |
+| [Flemish Energiebesluit: Non-residential EPC metering evidence](lk-a0130007-d8e7-4a19-8f31-b91dc4b10007.json) | PROPOSED |
+| [Flemish Energiebesluit: Non-residential EPC exception for declaratory deeds](lk-a0130008-d8e7-4a19-8f31-b91dc4b10008.json) | PROPOSED |
+| [Flemish Energiebesluit: Public building EPC display](lk-a0130009-d8e7-4a19-8f31-b91dc4b10009.json) | PROPOSED |
+| [Flemish Energiebesluit: Central examination passing thresholds for energy experts](lk-a0130010-d8e7-4a19-8f31-b91dc4b10010.json) | PROPOSED |
+| [Flemish Energiebesluit: Industrial new-build technical installation requirements](lk-a0130011-d8e7-4a19-8f31-b91dc4b10011.json) | PROPOSED |
+| [Flemish Energiebesluit: New-build water-based heat delivery design temperature](lk-a0130012-d8e7-4a19-8f31-b91dc4b10012.json) | PROPOSED |
+| [Flemish Energiebesluit: Large non-residential EPC label E baseline from 2030](lk-a0130013-d8e7-4a19-8f31-b91dc4b10013.json) | PROPOSED |
+| [Flemish Energiebesluit: Cogeneration certificate relevant changes notification](lk-a0130014-d8e7-4a19-8f31-b91dc4b10014.json) | PROPOSED |
+| [Flemish Energiebesluit: Guarantees of origin trading exclusions](lk-a0130015-d8e7-4a19-8f31-b91dc4b10015.json) | PROPOSED |
+| [Flemish Energiebesluit: Banding factor maximum tied to project start](lk-a0130016-d8e7-4a19-8f31-b91dc4b10016.json) | PROPOSED |
+| [Flemish Energiebesluit: VEKA support call application window](lk-a0130017-d8e7-4a19-8f31-b91dc4b10017.json) | PROPOSED |
+| [Flemish Energiebesluit: Selected renewable energy project security](lk-a0130018-d8e7-4a19-8f31-b91dc4b10018.json) | PROPOSED |
+| [Flemish Energiebesluit: Plug-in PV notification and digital-meter exception](lk-a0130019-d8e7-4a19-8f31-b91dc4b10019.json) | PROPOSED |
+| [Flemish Energiebesluit: Energy premium application after final invoice](lk-a0130020-d8e7-4a19-8f31-b91dc4b10020.json) | PROPOSED |
+| [Flemish Energiebesluit: Specified energy premiums invoice lookback](lk-a0130021-d8e7-4a19-8f31-b91dc4b10021.json) | PROPOSED |
+| [Flemish Energiebesluit: Pre-July 2025 invoice reuse restriction](lk-a0130022-d8e7-4a19-8f31-b91dc4b10022.json) | PROPOSED |
+| [Flemish Energiebesluit: Archived retroactive investment premium application deadline](lk-a0130023-d8e7-4a19-8f31-b91dc4b10023.json) | PROPOSED |
+| [Flemish Energiebesluit: Renovation loan baseline interest reference](lk-a0130024-d8e7-4a19-8f31-b91dc4b10024.json) | PROPOSED |
+| [Flemish Energiebesluit: Renovation loan general application end date](lk-a0130025-d8e7-4a19-8f31-b91dc4b10025.json) | PROPOSED |
+| [Flemish Energiebesluit: Renovation loan initial evidence](lk-a0130026-d8e7-4a19-8f31-b91dc4b10026.json) | PROPOSED |
+| [Flemish Energiebesluit: Renovation loan drawdown deadline](lk-a0130027-d8e7-4a19-8f31-b91dc4b10027.json) | PROPOSED |
+| [Flemish Energiebesluit: Renovation loan invoice date baseline](lk-a0130028-d8e7-4a19-8f31-b91dc4b10028.json) | PROPOSED |
+| [Flemish Energiebesluit: Archived demolition and reconstruction grant registration period](lk-a0130029-d8e7-4a19-8f31-b91dc4b10029.json) | PROPOSED |
+| [Flemish Energiebesluit: Demolition and reconstruction grant reduced-VAT exclusion](lk-a0130030-d8e7-4a19-8f31-b91dc4b10030.json) | PROPOSED |
+
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
