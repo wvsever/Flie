@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+  "kind": "definition",
+  "title": "Commercial representative status applies only to permanent representatives; commission due on every accepted order",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e609cdc8e043ad5d6aa6deb5",
+      "versionId": "",
+      "quote": "Op de bepalingen van deze titel kan zich alleen beroepen de handelsvertegenwoordiger die in dienst wordt genomen om op bestendige wijze zijn beroep uit te oefenen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e609cdc8e043ad5d6aa6deb5",
+      "versionId": "",
+      "quote": "niet verleend aan de bediende die er af en toe mede wordt belast, samen met zijn arbeid binnen de onderneming, stappen te doen bij de cli�ntele."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-5f165554f812e1faf60f63d3",
+      "versionId": "",
+      "quote": "Het commissieloon is verschuldigd voor iedere order die door de werkgever wordt aanvaard, zelfs indien op die order geen uitvoering volgt, behalve in geval van niet-uitvoering door de schuld van de handelsvertegenwoordiger."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-5f165554f812e1faf60f63d3",
+      "versionId": "",
+      "quote": "Is deze termijn niet bepaald, dan bedraagt hij een maand vanaf het doorgeven van de order."
+    }
+  ],
+  "actor": {
+    "text": "Employer of a commercial representative (handelsvertegenwoordiger).",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Owes commission for every order it accepts, even if not executed, unless non-execution is the representative's fault.",
+    "evidenceIds": ["e3"]
+  },
+  "conditions": [
+    {
+      "text": "The representative title applies only to a representative hired to exercise that profession permanently; an employee who occasionally visits customers alongside internal work gets only the art. 90 commission right.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "An order is presumed accepted unless the employer refuses or reserves it in writing within the contractual term or, if none, one month from transmission.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Default acceptance term: one month from transmission of the order.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
+    "Articles 88 and 90. Of limited relevance to construction field service; recorded because assigned.",
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}
