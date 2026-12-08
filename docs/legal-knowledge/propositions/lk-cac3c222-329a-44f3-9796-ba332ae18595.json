@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+  "kind": "threshold",
+  "title": "Labour Act art. 26bis § 1: overtime under arts. 22-26 allowed only if the average over a quarter (extendable to one year) stays at 40 hours a week",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "zijn enkel toegelaten op voorwaarde dat gedurende een periode van een trimester, gemiddeld niet langer dan 40 uren per week wordt gewerkt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "De referteperiode van een trimester kan worden verlengd tot ten hoogste een jaar :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "of bij ontstentenis, door het arbeidsreglement"
+    },
+    {
+      "id": "e4",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "Ze kan echter enkel worden verlengd door de Koning of door een door de Koning algemeen verbindend verklaarde collectieve arbeidsovereenkomst indien ze toepasselijk is op nachtarbeiders."
+    },
+    {
+      "id": "e5",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "Om dit gemiddelde te berekenen, wordt geen rekening gehouden met de overschrijdingen van de in de artikelen 19 en 20 vastgestelde grenzen die voortvloeien uit de toepassing [2 van de artikelen 25bis en]2 26"
+    },
+    {
+      "id": "e6",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "gelden als arbeidsduur voor de berekening van de gemiddelde arbeidsduur, bedoeld in het eerste lid."
+    },
+    {
+      "id": "e7",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "Onder trimester in de zin van dit artikel wordt verstaan de periode gedekt door de uitbetalingen waarvan de sluitingsdag in eenzelfde kalenderkwartaal is gelegen."
+    }
+  ],
+  "actor": {
+    "text": "Employer whose employees exceed the daily or weekly limits under arts. 22, 23, 24, 25 or 26.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Such exceedances are only allowed if, over a reference period of a quarter, the average working time does not exceed 40 hours a week.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Public holidays, contract suspensions and rest days under art. 29, § 4 count as working time for the average.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The reference period may be extended to at most one year by royal decree, collective agreement or, failing that, the work rules; for night workers only by royal decree or a generally binding agreement. Voluntary overtime (art. 25bis) and art. 26, § 1, 1° and 2° are left out of the average.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "A quarter is the period covered by pay runs whose closing day falls in the same calendar quarter.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Average 40 hours per week.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-d10b393bac42c9a3d738159922fdc88e. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
+    "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
+    "Arts. 22 to 26 (the grounds for overtime) are not in this package; the internal limit and catch-up rest are separate propositions. The PC 124 recovery year (1 April to 31 March) recorded in REG-f8914123 rests on a sector agreement.",
+    "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}

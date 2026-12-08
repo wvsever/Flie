@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-6540f0df-2a16-4299-956e-722ddb0b395c",
+  "kind": "deadline",
+  "title": "Labour Act art. 26bis §§ 2-3: catch-up rest for overtime, one full rest day per exceedance reaching the daily limit, within 13 weeks or three months (lapses after six months)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "zijn enkel toegelaten op voorwaarde dat de inhaalrust die overeenstemt met de overschrijdingen van de bij artikel 19 vastgestelde grens van de wekelijkse arbeidsduur, toegekend worden binnen dertien weken die volgen op die overschrijdingen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "quote": "mag het gemiddelde over de bij paragraaf 1 bepaalde periode overschreden worden ten belope van 65 uren of met een bij de Koning vastgesteld hoger aantal uren, op voorwaarde dat de inhaalrust toegekend wordt binnen drie maanden of binnen een door de Koning vastgestelde langere periode"
+    },
+    {
+      "id": "e3",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "versionId": "",
+      "quote": "De inhaalrust moet worden toegekend naar rata van een volledige rustdag per overschrijding die de bij artikel 19 vastgestelde dagelijkse arbeidsduur bereikt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "versionId": "",
+      "quote": "Zij moet samenvallen met een dag waarop de werknemer normaal zou hebben gewerkt indien hij in toepassing van dit artikel geen inhaalrust had genoten en telt als arbeidstijd voor de berekening van het bij"
+    },
+    {
+      "id": "e5",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "versionId": "",
+      "quote": "wordt de inhaalrust toegekend binnen drie maanden die volgen op het einde van de periode waarin de inhaalrust niet kon worden toegekend. Indien de duur van deze laatste periode evenwel zes maanden overschrijdt, wordt de inhaalrust niet meer toegekend."
+    }
+  ],
+  "actor": {
+    "text": "Employer whose workers exceeded the limits under art. 22, 3° or, without art. 20bis, under arts. 25 and 26, § 2.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Grants catch-up rest: for art. 22, 3° within thirteen weeks; for arts. 25 and 26, § 2 the average may be exceeded by 65 hours (or more set by the King) if catch-up rest is granted within three months after the reference period.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "One full rest day per exceedance that reaches the daily working time of art. 19; it must fall on a day the worker would normally have worked and counts as working time for the average.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where the rest cannot be granted in time (the cross-referenced third paragraph), it is granted within three months after that period ends; if that period exceeds six months, the catch-up rest is no longer granted.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "13 weeks (art. 22, 3°); 3 months after the reference period (arts. 25, 26, § 2); lapses after six months.",
+      "evidenceIds": ["e1", "e2", "e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "65 hours above the average; one full rest day per daily exceedance.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-d10b393bac42c9a3d738159922fdc88e. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
+    "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
+    "The provision's internal cross-references (\"het eerste lid\", \"het derde lid\") are ambiguous in the consolidated text; read the original structure before applying.",
+    "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence."
+  ],
+  "review": null
+}
