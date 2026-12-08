@@ -2,184 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-4b2fb41cbd9a6b6f76a0ba52`
+Batch identity: `rb-548e240fafd4c59978bef301`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-97ec6097581260750a315f8c0cf408cb
+## rq-5b332e3d536ab42ddba2ab8ffa24e1c6
 
-- Source: [ghent-parking-annual-permit-regulation-2018](../generated/sources/ghent-parking-annual-permit-regulation-2018.md)
-- Archived SHA-256: `a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766`
+- Source: [brugel-decision-80-2018-technical-regulations](../generated/sources/brugel-decision-80-2018-technical-regulations.md)
+- Archived SHA-256: `89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 15; candidate signals: 36
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-11822ab58afa44576f59e88a`
+- `p-b381e0a71ca182ea9bd7b76a`
+- `p-e5afafc485c551b2ba324c63`
+- `p-8cd5687f1b22018685083ffd`
+- `p-4363ac31e444d8cf6ebf99ba`
+- `p-f6cdd4a5d5590382325165cc`
+- `p-afa0d6d9b923624b38805c04`
+- `p-9cc9ac3ee8c4aaba30567031`
+- `p-49a70db31ec0841edc0717d0`
+- `p-0de3125c4374acb4db2f0d94`
+- `p-a18591b48a79bc2cfc1e61cb`
+- `p-1886674becc98a1943ecc594`
+- `p-c46fb8b484c22ee5862988e2`
+- `p-558557406b781bacb1eb6321`
+- `p-f8cd40f64ac030ac01486fa9`
+
+## rq-fd912388ce76d97800da9c7ad380f0a4
+
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 35
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-32bfbfff4557861f8d6d586f`
-- `p-e8a02fb793e424093205045d`
-- `p-88201575c1ae0024afe49f5f`
-- `p-2e1f711b40e59eed1b028c39`
-- `p-c6097faa1dd6e359e517adcf`
-- `p-b078f69a9b0a86064b2ad01e`
-- `p-b37bdc293b80726901d7c6b1`
-- `p-c77c4476f52f0d834ba95b4f`
-- `p-11224b53ca19b8f5a4ab517b`
-- `p-a301c20102e6ea7068ee8858`
-- `p-c63309678f8ba7539302fb9f`
-- `p-bed2f363944e846b4ecfbc8a`
-- `p-448c1c6dad2be2996dd6d4f4`
-- `p-d2be7ab781e3bf58f7df885b`
-- `p-87a61582ff0d70f3d32f8146`
+- `p-ef1ce4f390db882b59e366d3`
+- `p-e09ca797fcef4569bd260ad5`
+- `p-a99a1e7f63bf499b22f62eb4`
+- `p-321ffa2d55df5695a98d3c03`
+- `p-32afb53f28b0ce2477742451`
+- `p-8eb6a620fc1eef836d0dfdbf`
+- `p-6c604143615d032a302bef81`
+- `p-109983d3dd920d1358f5bfcc`
+- `p-107914de1e03f7442ac5e606`
+- `p-cff22e5ac5145278f8341c75`
+- `p-60c90161e173490f737feb3f`
+- `p-a6f308ea896ac8865f022c31`
+- `p-47031811f8f572567c97c859`
+- `p-0ec0f0148b8a97187a748bb6`
+- `p-d958eb7a9619e233bee0eb9a`
+- `p-483b83aea2c3bb683c206722`
+- `p-3f1e6a806880c00e6b194740`
+- `p-9ee1ef4f2da877d54fb5c987`
+- `p-d0c231e97ab1819000d6f76a`
+- `p-f72e9d8bb406563a4a98dd5e`
 
-## rq-a2dea40d06ce9bb2bf09da40cc8c8365
+## rq-d3a161b934c4190d01a34d2e6944d4cb
 
-- Source: [ghent-public-domain-works-tax-2026](../generated/sources/ghent-public-domain-works-tax-2026.md)
-- Archived SHA-256: `0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 20
+- Passages: 20; candidate signals: 131
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ab7d065d548b1916e576fd23`
-- `p-3e07410383b2dc4ba49bb2f4`
-- `p-78d7b7494c6d3380331c8693`
-- `p-bcd879ef59488dfc4c54d3f2`
-- `p-4ea15b71d2779e3f828463ab`
+- `p-0b8eb5a8282093dd262f3c14`
+- `p-26e2a4273e7da018681731d0`
+- `p-8c0ccfba0629ed69f254b5a4`
+- `p-6b351b6cae18f3f71ec40ac3`
+- `p-daf1d9468df417740f8d87f8`
+- `p-78a0d187cd956a6a0405c235`
+- `p-6e36f739df380ac4fccb6c14`
+- `p-e5c809c6897ac241ae68d82d`
+- `p-ac39b592d8d45d118e409d36`
+- `p-cc8d884dd5121ab7d2c7d0e8`
+- `p-c3eeee1ed92ccf89523e8a19`
+- `p-6cc1afaef22c59eee8353d41`
+- `p-480c8c445af5c648fba1ccdc`
+- `p-84a1d8c74795ebf43f2e33cb`
+- `p-643eb5bce24d78685895a834`
+- `p-4a4204438725e90e66907948`
+- `p-831d838873db058fccb3e3ed`
+- `p-b99ef8ce5e0b80ab17dab39d`
+- `p-f240cba4c872bfc552caca86`
+- `p-a3688936d3feec444452e526`
 
-## rq-346d41491357a31c48ccca22559cfb19
+## rq-6356cd3c45c5b411065c7b56972bb608
 
-- Source: [ghent-public-domain-works-tax-2027-2031](../generated/sources/ghent-public-domain-works-tax-2027-2031.md)
-- Archived SHA-256: `63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 22
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b28e29a01cdc09739c343bb4`
-- `p-af9d22e933712b66489bba49`
-- `p-3e115363ba2848ec83d5e01b`
-- `p-a3255702a486dc746d3bec34`
-- `p-c7b1c5e87e07e69d5bd17a1a`
-- `p-cf0b4544c61636e440db37e5`
+- `p-662e6ffd447527b0d68afeee`
+- `p-8335cd2eeed8676aef9be022`
+- `p-4492656715334ddd11caf8c2`
+- `p-bc63f58a457644b720235e76`
+- `p-8d0cf4dedf8512d0ccad99de`
+- `p-0634cd19e3681d8de4af853d`
+- `p-be6a83c091dc78400f121bd2`
+- `p-cafffb94d6cdb900062af2ef`
+- `p-ced300d354a848b014282b0a`
+- `p-90438a55c4c6be62e3567f2d`
+- `p-8bf8fbdd56ee3898f4b0d783`
+- `p-f32741a4ab79171190b217dc`
+- `p-f4c41dcbb57cea6ba67bde59`
+- `p-1588274c9dfc7eaff091b962`
+- `p-74e31cb2e473c6167c8e9559`
+- `p-1a4b137bdc6a480c252e392b`
+- `p-74aac5a03bd843d42644b717`
+- `p-9548939a016bd318fac66902`
+- `p-9c63b938fd01460c91772054`
+- `p-96c25bc039f1a61bd5adcbd2`
 
-## rq-dc39f27f508333ec996f37447aef3f67
+## rq-3c28a126647410ff5da8121bca06c9ee
 
-- Source: [ghent-public-road-occupation-police-regulation](../generated/sources/ghent-public-road-occupation-police-regulation.md)
-- Archived SHA-256: `ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 12
+- Passages: 20; candidate signals: 111
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-335f73dac3e5810809d55969`
-- `p-62d0062aa4ea2d64879c3f65`
-- `p-726c7b26e760b22ef02f8d53`
-- `p-4acb37ab6335e6f21ee2ade3`
-- `p-79f9f95099249f32c2271a6e`
-- `p-6d9583ecbc627f22b4e97048`
-- `p-6c2be0ae71924ba4814340e8`
+- `p-e429e9799c94a226938d932b`
+- `p-4f38ddc269d0f31c37a106d9`
+- `p-0adc82dcd5a69454e34f92e1`
+- `p-7815f896f8bb96b4612a6ecf`
+- `p-4ae5c5c91d5582b8be0be9b8`
+- `p-8e4c79cf01165d85bf97153e`
+- `p-e7f18f55b232c5f6e9814611`
+- `p-489a6ad21f775bf308d7017e`
+- `p-5ba046cc0aba451decbc8332`
+- `p-d9ce9e2c40ff628c3353083e`
+- `p-8ebe76771f44c018cc6fdc8b`
+- `p-e68e9180300eee005e8492eb`
+- `p-a3fdfda5975c777093816190`
+- `p-8e05510db071862d3b8153b8`
+- `p-56e9267d1661eae4e92235a8`
+- `p-77e7f3c288e6bd96f4dc3894`
+- `p-843698b6f0cce6874c057c88`
+- `p-971065569bc84861abf22e03`
+- `p-f49d2ab5f12ff3e1dbc031d2`
+- `p-75a9a8b0d5369ea352cf3ece`
 
-## rq-28c9329593b6478577f9467635da90f5
+## rq-823c1dbb05f1e640a2c0b00937f7327b
 
-- Source: [ghent-public-space-occupation-general-conditions](../generated/sources/ghent-public-space-occupation-general-conditions.md)
-- Archived SHA-256: `50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5c6b9840fda2daf4c9bea433`
-- `p-ef8fcde9a420c56d31868d46`
-- `p-62075e0ea8740e95b256eb31`
-- `p-b34a6dc234f24bef79bc07a6`
-- `p-583a56d8a7a7682025d92ebc`
-- `p-b15ca4a4f16dbd8dc74a46dc`
-
-## rq-d70a278bd2b674d68a6446925d26bd5c
-
-- Source: [ghent-utility-works-retribution](../generated/sources/ghent-utility-works-retribution.md)
-- Archived SHA-256: `5fb585a40363a535872a459814d38a08b69488be22baeea767cb70f494abc545`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 9
+- Passages: 20; candidate signals: 125
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-64c9aaf2c928c2ae978db0e4`
-- `p-efd1302d2611e6538ddc7402`
-- `p-f7e6cad7527a47437811c875`
-- `p-74e8f9c075b059282fdcb7f8`
-- `p-1d2e03314e2acf2a2300ed02`
+- `p-d8932016a17c90f3c42477ac`
+- `p-18c42f0ca0528422d5005130`
+- `p-5a5648e6224b6649a9b92e94`
+- `p-6694aaf38cb603bbefd8627e`
+- `p-65639372adb3b1e8505b3fe5`
+- `p-449bb07de393b23eb828903f`
+- `p-19bb691d03dad5d8c7a61eb0`
+- `p-91b2bbddf0c10c224debc303`
+- `p-bc113754bdb05b02f928567a`
+- `p-4b89a3b5bd347b5ef765b9ee`
+- `p-6d6ae1fdcf9f148cff21d883`
+- `p-e780a9d4d86a4b540b15b7c0`
+- `p-fb8c28a9f08dd8475c79b37a`
+- `p-8bb4d87fdb39840612f26f22`
+- `p-1f146aae649a7596eb438434`
+- `p-65a3cac73fd2ec0bd930a9d7`
+- `p-3a59a808860c779b6a95d5a6`
+- `p-9a5ccc2f913fe7b48b816855`
+- `p-e2463e9845f8d89938fcf305`
+- `p-f2891ba61409eff354e3fb6d`
 
-## rq-4f10b1162b1cd768c067fe0c17906cce
+## rq-bd2f66cd485dea1d50835f8f3dc0bb55
 
-- Source: [ghent-works-execution-police-regulation](../generated/sources/ghent-works-execution-police-regulation.md)
-- Archived SHA-256: `a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 45
+- Passages: 20; candidate signals: 183
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4882cf8abb994123fc980afb`
-- `p-db1cc38212a8dc9c781a43f0`
-- `p-27d96df0f92d568c1216d5fe`
-- `p-3612cafe1d032664333c1a42`
-- `p-9e22508a80e4cb80c521558d`
-- `p-dc6905821748d417dd27e29b`
-- `p-c38a2411c7e029c8201065fe`
-- `p-5a4213e33637a3077b4ba3ef`
-- `p-ffed25ab68a9f5388834b10b`
-- `p-7c625551aba8685cd5784181`
-- `p-b0d7ccd56f66e0517b189624`
-- `p-dec8d94ab1a7880a1ef0ed76`
-- `p-f51b6c262851184bc1201a51`
-- `p-6a816a381324403efd3963fd`
-- `p-e31198373a91b33f792d8f1a`
-- `p-9b20ee0dcda098dd574b6aa3`
-- `p-7a1c9145092248e7bbdc5826`
+- `p-6cd7c4fe494b046fb665204e`
+- `p-7777280b50433a5dd41eb87e`
+- `p-9cc7f9f674fc31c3ff39f732`
+- `p-e5f5c2fb689b7fba7dd5f412`
+- `p-6afc8fd670db5e6fa3bd5283`
+- `p-1716ac5cc80dced0f6897aa3`
+- `p-e0f231b138b6626f90d7be4a`
+- `p-422b648b7437bca5b4dde184`
+- `p-807c36568b4babb88056e597`
+- `p-0c134078e3ab195d4a2bb406`
+- `p-ec80f3dd519626048657ef42`
+- `p-4e81cbec5d50a18f3b1fed5a`
+- `p-bd1a99874e2a9f2cc1d0398a`
+- `p-e95499be305d6b854981b69c`
+- `p-76d6e2a6d09d2d34ce2e120a`
+- `p-35c9247ff70d12bc54cceaee`
+- `p-9d40472b9b96f36360e49de3`
+- `p-950edccb088e907eea224821`
+- `p-4180b84f8cee0fc568059eff`
+- `p-4a95339c5069938b355b5c0f`
 
-## rq-3e7d75bf6aab48c7aa0d88ce0411c6fe
+## rq-5dc7a73782f3ba8d97a3ad050ffb189b
 
-- Source: [holiday-illness-act-2023-07-17](../generated/sources/holiday-illness-act-2023-07-17.md)
-- Archived SHA-256: `f137612d05aa14582b3bded0295d7603575d6e829d140020b18e1e800810ba92`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 6
+- Passages: 20; candidate signals: 137
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cecfbf768664ea7e02bb2cce`
+- `p-e2ba9d12bb622357f1ac3e7c`
+- `p-90f92861a7a75baa96662b6c`
+- `p-7470f92574d7af3feb210fcc`
+- `p-88efa5786c9f65d2975fd4a0`
+- `p-159e6385022f603b137977d7`
+- `p-3bedc0734af81068291505b9`
+- `p-6432c09ffdb7bc931978069f`
+- `p-d854560bee445a1edba72ebf`
+- `p-45fafa9fe3e267bf2f02c934`
+- `p-fc33f06255a50de23ec189fa`
+- `p-80030ff0d0b51d6e637642a9`
+- `p-4335d6410e408a5e4ed0d9b3`
+- `p-81a1b3e07d000963097c155b`
+- `p-d13143edbf86ea94470ccf25`
+- `p-04794c912aa827191ec82123`
+- `p-73f56d95de865b8cb279989b`
+- `p-d2dd36d515ad8d90738ceb9b`
+- `p-7f75dedfbd68c77f17cdee05`
+- `p-bfdcf69f54fdf0b7edeeda44`
+- `p-fc5ea935ff9fdf7e14a44f6a`
 
-## rq-4fa218e75c4acd237960e3bd9cd1664d
+## rq-91f3b86f5038ed6a76db9c01fc9b2f2d
 
-- Source: [holiday-royal-decree-2023-02-08](../generated/sources/holiday-royal-decree-2023-02-08.md)
-- Archived SHA-256: `6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08`
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 44
+- Passages: 7; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1aa2abd54b719ffb28e93e40`
-- `p-e7792b33dde848ab2afa314a`
-- `p-a3639e9ff974d419d9b63640`
-- `p-c7f5498825f7d8b505997501`
-- `p-886dfd97b29824576ad18c24`
-- `p-d4edf0dc2274eff73ac02eb7`
-- `p-51c37268078c24d8468082ce`
+- `p-2815a63eb762e11b567a1cfc`
+- `p-408f4dff9cc086ba98fe6eec`
+- `p-9b38c5966395625c0a15f969`
+- `p-c4e081732cb1019a5445fade`
+- `p-5369be22c8aada4a914f7689`
+- `p-e1c4461cf27ed2ff6dea0f3c`
+- `p-8230b467ff4b6eb6a6b4466e`
 
-## rq-7e804500f137ab6f83218e2e14cadece
+## rq-88d124b51c94a43640070a9d02c25f2d
 
-- Source: [holiday-royal-decree-2023-09-28](../generated/sources/holiday-royal-decree-2023-09-28.md)
-- Archived SHA-256: `512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 55
+- Passages: 20; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0404465a7ac9a9661b7e265c`
-- `p-bd6827b9b3b661ca8f3fab1f`
-- `p-c63f90f97839e0e02b7b7316`
-- `p-455d52c16fc22e8f99cfd63a`
-- `p-6820c2ee390f9b19f28d8d95`
-- `p-bd1f6f19fab35994cfa9c27f`
-- `p-9b4ebe04115c3db58f1b9e17`
-- `p-26112325693922c2284629b5`
+- `p-4dfcdd07287c93158e825a6c`
+- `p-c1350c47b7ab2ecc45692085`
+- `p-7ab433abc97668e392cfe5ec`
+- `p-9c7ce398cca557a3ad03f919`
+- `p-8d5c30a57414b56fb17ec0c0`
+- `p-7014d11d38f98b9a4337408a`
+- `p-0c57958f912cae5e3441d6a4`
+- `p-9855cc938a84708e66073f74`
+- `p-3d1aff8e368e19fcb750dfea`
+- `p-c1b2878f5d5cd43d1e9545b5`
+- `p-df7fe47e7751657c053fc7f1`
+- `p-afa38d2b76823570915fa4bf`
+- `p-166128545a624c04513ef1a2`
+- `p-9f15bb63a21a2328625d8608`
+- `p-e08979b77fb30d2318d504b1`
+- `p-30fe7f592c425dc42da565d8`
+- `p-6b0aa86e8c4fece0bf102924`
+- `p-b80e27d3c56b0356e5029a37`
+- `p-e5f39b4144a9d2969a22b742`
+- `p-48bbe0ba5fda1f18867b70bb`

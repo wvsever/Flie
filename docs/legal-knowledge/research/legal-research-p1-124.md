@@ -2,214 +2,259 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ad9635814770794c16b3c615`
+Batch identity: `rb-69be66f00c4452dde9a6e9d7`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-d7e12d684cac22d39282c8e1e3fe67ba
+## rq-585885c582ab52bd8cebf8d7e8ea6351
 
-- Source: [rsz-withholding-faq-other](../generated/sources/rsz-withholding-faq-other.md)
-- Archived SHA-256: `9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-978d12cecfdd5777c072eb8b`
-- `p-e4f5f0002f385a443e459fcb`
-- `p-7c106ac07af5093a63998c5f`
-
-## rq-52bdf6925e34b1ca780c29cd46481716
-
-- Source: [rsz-withholding-overview](../generated/sources/rsz-withholding-overview.md)
-- Archived SHA-256: `40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 27
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-82748d2754e0597e53edb95b`
-- `p-f4cb9a08f36715be585e07a5`
-- `p-0ee4bffe381d021be804e4ae`
-- `p-1110af1bbcfa3b670675303f`
-- `p-bd351af719a370b01b85c3c9`
-- `p-86c00c41618dffb79526fc1d`
-- `p-bb9ee599f330198ee10332e3`
-- `p-66f6339d9ef92c4c4a52dab9`
-- `p-b2539731b4a7b85ab392e8a0`
-- `p-41e4c0f75b643f196b2721e6`
-- `p-4510cd41d374c3d56a5f88c7`
-- `p-69258e4b53712e762acc1313`
-- `p-c32a31d89e1ed692f74f6777`
+- `p-42b8b13847a13d33458ba3f1`
+- `p-8b5353903f64267464035825`
+- `p-0840c8759451e43a79edd0e9`
+- `p-54a7f75525dae23640606bab`
+- `p-5ca6c8b29af0c2effcda147c`
+- `p-cdcb9d716badfe8524b97624`
+- `p-3596cca893db365214cd07eb`
+- `p-745b3e5f732dea48a793f45a`
+- `p-4400946e6dbdc9dea408ce38`
+- `p-51204edbb2710e03f351d73f`
+- `p-94ed1e6ae34af197f620bcb3`
+- `p-a0c512a81022f29054784970`
+- `p-4c5d876ff733f721f2943d99`
+- `p-b7cde8c5dfcba3ac22a972be`
+- `p-6a2773a4c0c111e59954a35b`
+- `p-43ea853406a15dc244a17334`
+- `p-7facc625fd82d5d0eaa1a0ef`
+- `p-151e26f201e74eb4f41b2fe7`
+- `p-e3089ab3a71d55841e703a6d`
+- `p-738f7e99813f98f0a2d6ece3`
 
-## rq-07205bd5bc5cd88ff785a9d3842799d9
+## rq-f36a3e713fc8fe890862c6d59aae7102
 
-- Source: [rva-construction-economic-unemployment-fr](../generated/sources/rva-construction-economic-unemployment-fr.md)
-- Archived SHA-256: `8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e14700cf36d982870c0bc5f2`
-- `p-75864d416e979b225b14ebfe`
-- `p-92a50573b63c263caa7a7f41`
-- `p-51207598a802efdf2195610f`
-- `p-1e5af603b70bd5d257bcce40`
-- `p-63f083dbeaa2bba259c3e9b2`
-- `p-628429fd4a411c0503de9e8b`
-- `p-85d08bfc2efdb770d8abac22`
-- `p-6cb09993ba95071749c240ec`
-- `p-0b51d8d1e4925f7c7f69e5c1`
-- `p-b289f81fa6acb45dba563c8e`
-- `p-8241beb07592c0fdde7e0350`
-- `p-ad42fcc785d8b2744d8d565f`
-- `p-10c8e247b68400f40123bfc0`
-- `p-286708893ae8d91a10306461`
-- `p-b2608df960627f93821df501`
-- `p-3991818a1046ce993be75574`
-- `p-2d4a5acc85d2d84d7014abbb`
-- `p-e6110d65af60382480aa9631`
-- `p-1cee053dc814b6116b705817`
-
-## rq-93d48fbb0c43e6fd1be79c7bbf67fe19
-
-- Source: [rva-construction-economic-unemployment-fr](../generated/sources/rva-construction-economic-unemployment-fr.md)
-- Archived SHA-256: `8a29acb398a804510e53cc5999c71f75489fba299243d57f114ede5b57abe99d`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-94ef6ccd5395f32c0a216038`
-- `p-9a4194fe823dcc965351f5f5`
-- `p-934c84a034da5ef800d7f34c`
-- `p-e07ad703e88841cb8eeaa194`
-- `p-4952dd8de45ffaa7b558e2aa`
-- `p-71e51f9ee1b38562093625d8`
-- `p-dffd19bdbd1f08a7630db872`
-- `p-f8b4a5c5bde7fb95640a7467`
-- `p-8cdecccf54805a40180df9cb`
-- `p-fefb67d664b76c46bc4ed566`
-- `p-60dc4ec8a7e57d71ed0fa191`
-- `p-9227de1a043a1b3fce9669f6`
-- `p-5a9c8720f811cb12fc0ac71c`
-- `p-8ce78c67b2155a7054cc532a`
-- `p-e47bc3d693e96bef540935f5`
-- `p-0cd27a55f138d1f736f7f73b`
-- `p-7409ced06e3d8766489f8aa1`
-- `p-384259ae9c080bd529ea882f`
-- `p-9c0c380e0056eb2e911c364d`
-- `p-0ab3c62d798a1b56f188197f`
+- `p-4c850faa54ac7b404329a245`
+- `p-e30fcedc3b1cfe303ffea799`
+- `p-0ac0e4e05570111ba22896d5`
+- `p-2f8a67bebd6fd8040478f8aa`
+- `p-d53f3577e69b66f31ac54f1a`
+- `p-1451fb3b4226bee9a5a60938`
+- `p-d7b7fccb915f4b30dd59d099`
+- `p-2d41780b5cfc0931468f9786`
+- `p-0a44a643358bd8f9aa02b5ab`
+- `p-d12471a1b8d5a52d62c17744`
 
-## rq-a41d08681495226b11ae9a4798e8adb6
+## rq-093319d59302c59c898a636acd6476a9
 
-- Source: [rva-infoblad-e74-control-card-employer](../generated/sources/rva-infoblad-e74-control-card-employer.md)
-- Archived SHA-256: `f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 67
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f237b016298533304eb7da0e`
-- `p-4bbc12c9ece54411245580b3`
-- `p-e721d0825f0d40eb5c39339c`
-- `p-001420276765516297a54309`
-- `p-6f83bbd8a6c9617fb9df4ec4`
-- `p-7d702eae7a448376e69d28ee`
-- `p-3600f2adbf32fb875a468d7d`
+- `p-17f04bc6195222d412765ad5`
+- `p-662bdeecec8e0977830376ce`
+- `p-799f569c69d11f3f9b746be9`
+- `p-d40e7e740e2141fab3c5b627`
+- `p-7c1a42bba8555b215941cff1`
+- `p-de75be82bbcf7048db669568`
+- `p-bd5fffd0c56922dbb120a8fe`
+- `p-b229b762b6d4de838b74b80e`
+- `p-3b4196d25a73748592b0b1aa`
+- `p-3e68f243cafb35caf7ed2e5c`
+- `p-d8cf2337b0f8c551c6888da2`
+- `p-38a7b7e0c8341907e4b31121`
+- `p-3b1e3d70c06d26114e3d7582`
+- `p-a682c01fc41208d3c4a620ae`
+- `p-405af97d6c73737e2faddaec`
+- `p-a799b9851e60eeb5af609061`
+- `p-64a74abaa1357db01a8d1188`
+- `p-a82c3bf9e1480eeaedcb3d04`
+- `p-658c9df2648bbe28862d33cc`
+- `p-2c80f4f87d67fad0f638b61c`
 
-## rq-74eb24a3836ee4c80f7b0b9b7ac675a6
+## rq-16ea01c9d7750b1409cacd47540026bf
 
-- Source: [rva-infoblad-t71-control-card](../generated/sources/rva-infoblad-t71-control-card.md)
-- Archived SHA-256: `b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2cd5947e6f01650e5ff5693a`
-- `p-0e59aa0dc51ba6fe1a6eb107`
-- `p-ea64002ce3dbdeb872d0ea4a`
-- `p-3dec282236dca0338731f468`
-- `p-7c90f0a7251eb8a0667d7b9e`
-- `p-3db7d8eed270a7e58add3e50`
-- `p-7c89d8c44b76954da957ad4d`
-- `p-0e3a6e073025ba1f164f7af0`
-- `p-db713606aad2a9c6e4dcf3ae`
-- `p-cf28b6890aed4fea64569d2c`
-- `p-16cb00f1eea1f6e30f0b2d88`
-- `p-221e6275612d7c3de7ea4c07`
-- `p-e7fff34d26eb5140d5e38815`
-- `p-0ee79c9930714bcdd50b08ab`
-- `p-0df7c6eec26e0db214d29c81`
-- `p-ffa20d168fc2999fd403d26c`
-- `p-42714a041a551cf6a4d2ad9b`
-- `p-fe342e0329a748a4c6f16781`
-- `p-09cc6711d03d84f8f1c5dbed`
-- `p-901f6b70612c8d4e60d83a9a`
-
-## rq-f346ce9ba09cdb5863f35fc4c81cd514
-
-- Source: [rva-temporary-unemployment-application-manual](../generated/sources/rva-temporary-unemployment-application-manual.md)
-- Archived SHA-256: `93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 9; candidate signals: 17
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9795537045e276047761d39e`
-- `p-2a967b8e678de7cb3281afc2`
-- `p-5cfdc82619ad4317e3ff7653`
-- `p-a37dbb0a673040fe8c8af5b3`
-- `p-1d94799db35ee37b904b49da`
-- `p-7579e1d3b1daae3be5aba9c9`
-- `p-c26d4f6009ac29ab25356482`
-- `p-da013f70d83c1382d2b85ec2`
-- `p-57c0a891852b94224a06f74e`
+- `p-4109fff44837f8ca864f4dcd`
+- `p-b8372c142e7e0d48167e6889`
+- `p-95bfec469df38ba967146870`
+- `p-43fa6dcfc393807275b1174d`
+- `p-9964cea8d33fc4fb409e2fda`
+- `p-8dd6ec31b1ea17036b0fb38f`
+- `p-6650a80cce1ad5229db91567`
+- `p-89a183b981e86cae49c23ccf`
+- `p-28039aa2de438ee5a6885df8`
+- `p-42ddf2911ac1140e0c8f1c06`
+- `p-e0ae1eb4b1aa82a148163679`
+- `p-21bb3846f13cf40bf6396722`
+- `p-7683de519c08418c654d433f`
+- `p-ebf7f2dbc7f56f0ed74e3fbf`
+- `p-1bd6e7be8caecfab79431f39`
+- `p-4976ed2df784129f371f56a6`
+- `p-b7a89f0c957dd015d5487809`
+- `p-c780b2026f51ef4f22db87f0`
+- `p-7ef260ef3c287ae5df51e714`
+- `p-6d7c6a72b01f5aaf54291b50`
 
-## rq-68a7c4110bd34d95671d22794ad5825d
+## rq-11b7219b663dc958892f00b67412e15a
 
-- Source: [rva-temporary-unemployment-wage-ceiling-t66](../generated/sources/rva-temporary-unemployment-wage-ceiling-t66.md)
-- Archived SHA-256: `371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a42cb8f40f594f94bb255e67`
-- `p-77a5d4c15cc277916d26ea88`
-- `p-0a11205bdfa64dbc42859f72`
-
-## rq-329c2cce759a44df5f3a1d0f36df1452
-
-- Source: [securex-construction-calendar-2027](../generated/sources/securex-construction-calendar-2027.md)
-- Archived SHA-256: `a2f5a8404b8a9a45aa0e3727de336b40ef0d0fc1d2fbd45fbb383f841243f659`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 6; candidate signals: 11
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8b3d5ded66f39bfc38f0b5c7`
-- `p-ea46974a6a0f7778b0200d64`
-- `p-1cd15465e5b76f5cac95319a`
-- `p-bfec25937fc3d252cbe63b23`
-- `p-a09b49474e494889b2ff6ebc`
-- `p-9bb734d54d319c648cc1fa4a`
+- `p-62f487df23fefa1bfcb408c2`
+- `p-b285d69e351670c4c9e74b50`
+- `p-2423092d1cfc36ffc3be8a5e`
+- `p-171393f550d1f238da220974`
+- `p-b1791cc18234c0bde984bcc9`
+- `p-7dc7c2dcf124da8d3150385f`
+- `p-6c1e0f77a7e8085b245b8288`
+- `p-011d392986bdc83267611a47`
+- `p-11fb3f72bd9ff76763bc360c`
+- `p-28cec38bca482112ca74ff2b`
+- `p-7e1a362b8fecd53ff19d749e`
+- `p-75986075d44efe85382a5c99`
+- `p-cce4afbed54507ca931e0766`
+- `p-9de581a0ae088f528ecc8275`
+- `p-7838b0f4d7fb1ee176e188a5`
+- `p-71ba7e7ffb082b70e2ef16be`
+- `p-28c65a554e44af7eabfbf693`
+- `p-40ebc12a29a94fcbca3a6684`
+- `p-b8cc7d3dc0d64284db57099c`
+- `p-953dbb5d48b889ab0c5b270a`
 
-## rq-25cc0233a7925a036edac9016b6efcca
+## rq-b2adfe0f5a9458de744acac37675247a
 
-- Source: [siod-checklist-2026](../generated/sources/siod-checklist-2026.md)
-- Archived SHA-256: `a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 13
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 73
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a9a29f98e15786be182af802`
-- `p-9ca2888c29d86b4aed519606`
-- `p-8e0dca79927f1109249fa2e5`
-- `p-3ff5c5779f38de0f53e400f1`
-- `p-c35b841b521993d0bb71ad19`
-- `p-42a4c22da02b9d712d7d5688`
+- `p-6de29d516c5dff88767ae988`
+- `p-473262deed4be2bba04bb28b`
+- `p-3e61319e3e1fd3cf2be8774a`
+- `p-e7ee5e766185cffe91d25eb0`
+- `p-1e110d704d3e559aaf3d3c72`
+- `p-94ad38c5ab092884d118f93c`
+- `p-e789c99e46220ebdef239407`
+- `p-8d2ee2828bee1ad8d386320a`
+- `p-e99c37bf6ca6f947fc35e56d`
+- `p-ce03bf0d03afec3152332bd0`
+- `p-fd1ebce99557eb0c366984ec`
+- `p-c914d788249cf4d83bbac424`
+- `p-134b1838ea9ecbd9fb564b8e`
+- `p-e0f39edfb71d9d823bef557e`
+- `p-ece3e1289db43e5bfc0e7295`
+- `p-de222bb58ad5cec47213e18b`
+- `p-8ee67488230df7cd2711eca4`
+- `p-780117298a180b816599db0f`
+- `p-d2aedf82bb520416c844e1b6`
+- `p-4e5115a820e0af03d567ebbe`
+
+## rq-09db6bf7a079c6103d95f15fc68b92f3
+
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d1cfe907fdb9372241dc8396`
+- `p-e987cb01ddc1c9585b417abb`
+- `p-1b3a7fc699131a8d6edd6f5a`
+- `p-156e6df82dfb8a50f73d47f0`
+- `p-aa7fdc420d3fc0977f9c7a91`
+- `p-ced83d5701e6d405f71fa621`
+- `p-8a6e7707ab7cc4c4298a5711`
+- `p-a40fdfe94250776da4819ed5`
+- `p-091a92886ab9536122b2c69e`
+- `p-50ecfa17794aec7337e7f871`
+- `p-58061a16b7c2c842845af468`
+- `p-71377f919189b37521664418`
+
+## rq-84e007e123d7faebbd2e3b33932e15b6
+
+- Source: [ghent-lez-annex-2-evidence](../generated/sources/ghent-lez-annex-2-evidence.md)
+- Archived SHA-256: `a39f4b3309cdaa146d337146af49916170e60bedfd76ef1395e980358b477bee`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d34b39df45f6c865891bbe91`
+- `p-e7b78063e5d503c1a0cf5b6c`
+
+## rq-184be6fbd9a0490f091b20db54d3de0a
+
+- Source: [ghent-lez-regulation-2026](../generated/sources/ghent-lez-regulation-2026.md)
+- Archived SHA-256: `9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3bbfd3e14c9f560ae45554c7`
+- `p-29d300aa4e02604a7fa5b310`
+- `p-899123ec4736f127739e6ec4`
+- `p-a9661e9ce4d5372a45f7a01f`
+- `p-09474fae78369be42f8722ff`
+- `p-3dfc1bb7ebb86b24626f77af`
+- `p-960dfd1afa66b9dd98d32923`
+- `p-c09e05cc83d7de450a0261d7`
+- `p-6ac1284ad4d8438556e7d510`
+- `p-ceecd8acae1980b3ce55af06`
+- `p-66dcca1b39b6625165058dc0`
+
+## rq-97ec6097581260750a315f8c0cf408cb
+
+- Source: [ghent-parking-annual-permit-regulation-2018](../generated/sources/ghent-parking-annual-permit-regulation-2018.md)
+- Archived SHA-256: `a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 15; candidate signals: 35
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-32bfbfff4557861f8d6d586f`
+- `p-e8a02fb793e424093205045d`
+- `p-88201575c1ae0024afe49f5f`
+- `p-2e1f711b40e59eed1b028c39`
+- `p-c6097faa1dd6e359e517adcf`
+- `p-b078f69a9b0a86064b2ad01e`
+- `p-b37bdc293b80726901d7c6b1`
+- `p-c77c4476f52f0d834ba95b4f`
+- `p-11224b53ca19b8f5a4ab517b`
+- `p-a301c20102e6ea7068ee8858`
+- `p-c63309678f8ba7539302fb9f`
+- `p-bed2f363944e846b4ecfbc8a`
+- `p-448c1c6dad2be2996dd6d4f4`
+- `p-d2be7ab781e3bf58f7df885b`
+- `p-87a61582ff0d70f3d32f8146`

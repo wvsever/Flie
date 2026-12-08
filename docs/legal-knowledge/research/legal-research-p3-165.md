@@ -2,277 +2,320 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-91a35dc034a1f21d9cebfa52`
+Batch identity: `rb-e9e9419ad47fcbfb67cc3388`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-76439faf079b4c998ef53a4e48da425a
+## rq-e834cb46b427086e0b6d90deafbaf2bc
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3330ddafb8b68bfcf606fd33`
-- `p-620eb1653b5ee256e5603945`
-- `p-e3c1fb2a93af2831e22b146d`
-
-## rq-a3bcfc3b9e8f7c3ae71a76c84ae829d1
-
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-33631f7fc3dccb9c7ea427e7`
-- `p-e0ed026cba5d38af25c1e5ea`
-- `p-65e8c8e32a8d0417befb6392`
-- `p-a839da2a180658619fdfa6da`
-- `p-58dd9e1344d62738a6c4243c`
-- `p-621aae4aed8ac29b13c2d684`
-- `p-d16a0953dc4793a718761218`
-- `p-5e739e7660e9b8dff0d06644`
-- `p-4bf0ca1c472d13ad1c40a44e`
-- `p-7b97ddbf133fe58a79d91b3b`
-- `p-624af084bf86efc6b16eaf0c`
-- `p-227dc2dc9fbf614e3168c658`
-- `p-665a93c2152a0891148dc572`
-- `p-51512d3e5f2fdc89f05e4ed8`
-- `p-42ea46b842a1561dc546888a`
-- `p-6e35ff896e3b7ec02a714a4a`
-- `p-399d2cd8881ff0470592a997`
-- `p-f683319adc19da707d326fcf`
-- `p-1413f29b93477386a502175b`
-- `p-6740a2b6b75e2189d997007f`
+- `p-da6f3f2d7aab4fea91131169`
+- `p-ed46e9779da8a3c610ae5e91`
+- `p-91068c53a5691ccb129d150c`
+- `p-a99801f672a0bdd0bbf7fd48`
+- `p-f9cf139007540c4b9afa0551`
+- `p-7473a0d26916e701d480dad5`
+- `p-9a674178f76f934576da4151`
+- `p-16ac67122384db36bb5e5f43`
+- `p-86b07864033bfb1826d31d64`
+- `p-b92971457b9c381da6db06e7`
+- `p-dde837eeb132b7261d5ec654`
+- `p-45bed04f452f428b49aea961`
+- `p-71950132c22ad6feffa6bf64`
+- `p-b479f3ae51636e0797ba639b`
+- `p-f859a28f63a97bcc53d5ecfc`
+- `p-a7b84d73da2994db08ae87b2`
+- `p-edbf03a65fb98dd0216b90dd`
+- `p-c6a14b04192b057985a1f273`
+- `p-104e526b606d5d39229f9951`
+- `p-ac659e136c1f8dfeb2e6cd84`
 
-## rq-e74521cbd3c21bb2b01b600cd9b93396
+## rq-fe162d0ead38b968288602114a9ac06a
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-730ff0743a6fdfbd7bc4e2e3`
-- `p-49aafa165e0ec8a69ad7b7f1`
-- `p-ace766d70301650d970da07f`
-- `p-7d0847f9e86ffee4b19bdce6`
-- `p-b847f4024544aaa445d96d7c`
-- `p-eb633a15f8bce151ff99485f`
-- `p-dadf398ca404b440ad5af393`
-- `p-4a15b348db84a9f210e85825`
-- `p-150cc4d48f74b122387200e6`
-- `p-e0b5968f95c81c8ecd710a0e`
-- `p-a831b60e9ec183c202b1a6e0`
-- `p-8dd8e2dd85b2738ea11d203f`
-- `p-a9be7115bba48353f4c6c4db`
-- `p-80c9515af8b289097c98d157`
-- `p-a7749fd34526472e7b79adcb`
-- `p-9cd4c442ab6693cba8180bd8`
-- `p-b5cb979c215f5cc31a575438`
-- `p-6a7950a493e38a147108163a`
-- `p-0f9ea087222c79e49b74c26e`
-- `p-7050cfa93b2d3269ec76e517`
+- `p-02ea62eb5d858b8b976b02f5`
+- `p-f729599c8f22910b6c85a6ab`
+- `p-ff50d123fa97494c55fc6f2e`
+- `p-77523349e9abef1cd96a3d1d`
+- `p-d87b057791e4956aa674f74e`
+- `p-dc95c2e318b3277c4452854d`
+- `p-5af16b09742e45248aab49f1`
+- `p-89b5e19accadaac9de04ec2f`
+- `p-b4271f4360db10d056a8096b`
+- `p-fa0439440ceae32aad6ca2d5`
+- `p-542bc6406f75c98b91e42592`
+- `p-812f98637be05a1076958176`
+- `p-7fdd6dbb63949267fd9b28cd`
+- `p-c83e8b741b93ebf86bd93524`
+- `p-061d86b82b454cce2253d2e1`
+- `p-d88ba09fed060eb9f9fd4fb9`
+- `p-02b5933cd15b1742713502f0`
+- `p-77d6ed11f765a95b31ea63f1`
+- `p-668a36ba635c6f076c2d8e73`
+- `p-534ca8328654cbe025f089c2`
 
-## rq-b5dec916d0743bf43bc5a9ccdab98ea9
+## rq-400ddddc4564037bb8f753037d4a55fb
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fcb562ef75969b8cd53b5ced`
-- `p-5b836a0349946368e3e4edf6`
-- `p-2ff3b7c7e1efb045db7b1638`
-- `p-736291e0ace8554462cfccdf`
-- `p-56b8fb716d110f804377e155`
-- `p-d026d71005193326735e242d`
-- `p-f6f3cb47fb95c4850baf0ff3`
-- `p-727e576ff0dd8a504f559e76`
-- `p-5b94bf4e632a26f97d805e3e`
-- `p-f770d9ad156f3b4409033270`
-- `p-9f0564062b04625a8c7e15c3`
-- `p-625ec103339f71348ea040f8`
-- `p-cdf5e94ebe8daf41bb19b103`
-- `p-d53d5699178bf2a77fe10029`
-- `p-0dde87203a273db069d3263f`
-- `p-2fd7af54f266e265b9ace7f3`
-- `p-fc3b42fbad7322320da1c863`
-- `p-550eb15a38239f86431e3e8d`
-- `p-af6ce3c4393e6c9fa9ab3f11`
-- `p-e9b94ad34ddb4c3a52767d5e`
+- `p-ef624a6c43cc8417bb25c620`
+- `p-9ea92e8059eb6b7e58fc3d32`
+- `p-29ae1c5b82b96c7e1cf2179f`
+- `p-4d83223ba6252e552a8849f0`
+- `p-50cb8767eab3d0241a5da6aa`
+- `p-186fd69ed00db7822799cb3e`
+- `p-1f4e95fff017ee9f43c8e455`
+- `p-c1c39764adb4388b9caaa2d4`
+- `p-b9d0d448ce0847f8d57aed6b`
+- `p-70d5111837412f78b8999ea6`
+- `p-492b2c73ddddd1736551fe8d`
+- `p-d794768d769ee291dd6bff58`
+- `p-5a5b21599b9361330c9ca7a2`
+- `p-0f904e1a074057768669d3a2`
+- `p-b3b5648923b74d09a472688e`
+- `p-f6fadd03a19e4e4fbeaa97a4`
+- `p-ee871acf524578683d825383`
+- `p-a7fdfbab3c5577d2da0b67ef`
+- `p-a86ee7e1cae67684556c14fc`
+- `p-a537138d23d267b9f729836e`
 
-## rq-7abf7427b86d0e8d6bc95811e5477bc3
+## rq-e8048cdb82b388262bad716b4d21c91d
 
-- Source: [walloon-worksite-signalling-decree-2020](../generated/sources/walloon-worksite-signalling-decree-2020.md)
-- Archived SHA-256: `7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2cb2801a44ab8afd1a4b68f3`
-- `p-022497280784214a7ce887e2`
-- `p-99009c30182b2f351087203d`
-- `p-fb559d5a094a2c6e4a2ae9eb`
-- `p-dd0a394e64a459594b089656`
-- `p-2d2aaa146b0c22f2df1f1dee`
-- `p-6af9f5a9dffd4aa7776b7b3f`
+- `p-7b0cf1e43e558c355ccfdd65`
+- `p-fdd7fab8ddf88c3dab29796d`
+- `p-9f8f0ddad7a066d7e4a3fd1f`
+- `p-1803171f2e43e27dbb1ddf9b`
+- `p-f16ecc3b85f8419c4d3a5485`
+- `p-e4bbc9f6d3365433a4b560dc`
+- `p-0b491cd1fb5cb10e40573de1`
+- `p-687e6157f8834fd30ac1aa0d`
+- `p-131a4e7f7e55f873c306a657`
+- `p-3cf9fced9e964b67e9dae00c`
+- `p-6da71047bdcd257204ee5865`
+- `p-8181cb7aa17d83f5286417c9`
+- `p-e6dc4ccc6f28cbbc3f89458a`
+- `p-c24d2f27f6bc1643cd806898`
+- `p-55b8540ef4f60a22901ed643`
+- `p-ba728d88caed4da501342f19`
+- `p-8940ce9c05601f7cf0cb49f9`
+- `p-3d13c2473d6ada4c1e90f0c0`
+- `p-0c03d1830a4ecf395487616e`
+- `p-a6520415f7699acfca5db4c2`
 
-## rq-afc26fbe4351853d15ed8a630a2fda42
+## rq-a9f0c2111c2a99d804e2b97a7d17c80e
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e7b0565065391106a74f87e1`
-- `p-0e7d715fa9ccdb01d4a89444`
-- `p-27a8841c4676183f302e460a`
-- `p-f854f86dcc9336061999e79b`
-- `p-dfcec0ad4cdf8b9c7ebf443f`
-- `p-d12e2a7ab50e1f31cba468d5`
-- `p-83262aa3e669b33a6e23a681`
-- `p-c0c5b6971526098d7d4f8cda`
-- `p-ffd04f82ddb7c3f7306c7581`
-- `p-c0bde3bb71ca2200aab7422d`
-- `p-88b3d0783ae6db3c1144a9f3`
-- `p-30254bf9db40bb86089550d3`
-- `p-b400d093f24500dd99c834a8`
-- `p-cbcf7536d9a08621579dc2c1`
-- `p-01836a2095cbcba4dcff9f80`
-- `p-da25a1155cd814d33a0513c8`
-- `p-1d8ce1a308d0e3eaf3fa53ab`
-- `p-94a97ca29d39505922a6a8ba`
-- `p-6c55b1dd2f4ceda614750bf0`
-- `p-80458124d640a5efcfc60cdd`
+- `p-6ee6a84847f7f2539d8dfb26`
+- `p-8c5cd70341340cd9cb239ade`
+- `p-4ffba5fcabe8413e6033a848`
+- `p-c0bf23ff3dedeeda94c9b975`
+- `p-48bad5991cdbbd7e1a1725b1`
+- `p-1232438594dc7c2f379d300b`
+- `p-33ac123f8f2aeb63224fe0ee`
+- `p-a712fad6ff5d35eef8d0277b`
+- `p-88d1e2ac416313389b502673`
+- `p-a207b72174e1757064dbbdee`
+- `p-a595a33bed68041f0928c389`
+- `p-844a5064e8aeb6587b744df4`
+- `p-c1ebd4b79ae173fa987ad22c`
+- `p-b93483ef3d21c428dcde79d1`
+- `p-8600c44f68943b9348f6c18b`
+- `p-6d04de40c42fc7c4f9e8d0ef`
+- `p-88589128526dd22bae9e8d5d`
+- `p-d2ebc9d146469bdc9a125aa7`
+- `p-1e3eb39fb3af0707ac0e4ee4`
+- `p-ca1d8d3a16b6ca0d4a370f51`
 
-## rq-4c34d278baee32263a74cbfa07e6aa74
+## rq-f732f207988d32a6438b49b3c4002d04
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bd8952a61b39d0a9a69b3aa2`
-- `p-4b833a85d9909079572903ca`
-- `p-65ba9cf78de208b49daf81b6`
-- `p-7832e4ab324e27d99db48d1e`
-- `p-bde87da76e165325b1b7ac62`
-- `p-b30b87456fe7d63f300025b9`
-- `p-71f07e8ee5da76e2df7ad9bd`
-- `p-8088231354044027ef620ef3`
-- `p-2c2c3f7998ba2fb780926b7b`
-- `p-62c30803470e390b26a7785b`
-- `p-055abd0d5f9930a34842e20e`
-- `p-f2042ffa65ee825f04446a2e`
-- `p-96cfc7adaa206191eca9a7a3`
-- `p-255094571c99c7f6c8d25e10`
-- `p-d4f962010369aee679837a64`
-- `p-0934d4ca3e4225ecc96d77c0`
-- `p-a1e447dba3260d1b77f39340`
-- `p-67b0d41893e6f2b8d1e8e58b`
-- `p-d6bf3407f6b3563e162b3287`
-- `p-19d69d4f6919e3456a673d60`
+- `p-14f7e2211b6e2089a7ff76cd`
+- `p-af25f3274d4754da54e10693`
+- `p-c2a729f2d3775ea2d2c08cc2`
+- `p-d0aea7b0bb9ecca86a62aae2`
+- `p-a96641d2e107de1dca940bdb`
+- `p-236c750318af66ca7306f6ed`
+- `p-8468aa85b38311d7a9d28ebf`
+- `p-55d20fb5a78ab3812883d259`
+- `p-024c678c9d45e4714c797e91`
+- `p-4d0406842ef0e5b3d217eb53`
+- `p-ae530f6aea6c39b41b4e8992`
+- `p-08e9937573bd0f9b19267e70`
+- `p-24c74df8483d3e66249738a8`
+- `p-48ae4fcd4b875b0a02bb57e9`
+- `p-2f6dd01d245266d1d8965dee`
+- `p-afd88d8ca0022f367d945a2c`
+- `p-e01cba7d77edb40437f86b6a`
+- `p-c8fafdd4be9fa263d1f519b4`
+- `p-569b91f4ced963b6333b381f`
+- `p-49a8e6613034574b10cc24f3`
 
-## rq-c45fd23f6a906402448ad650b5c515df
+## rq-d25d203fd8f9752b67c0bc9b5a48df03
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a5b0ce7d02f3b78ee947e8b7`
-- `p-a87f6e48182b0d70fb84687e`
-- `p-644fad4a3b0bb577afe95117`
-- `p-56dd293acd0efdd22b7529ae`
-- `p-6cd3d9f0567ace7562466753`
-- `p-6d73510e2459950b46ff1b30`
-- `p-81a004abce7feb5aca2d3c8d`
-- `p-b49083d6ebc67e1ddb6f6c5f`
-- `p-d3b004e1ab151490adc1c667`
-- `p-779f193527c02b276dc2b602`
-- `p-692737ce463eba701069fc8a`
-- `p-0dc46fa3b4f003fef2802e07`
-- `p-4748f5be96b782e1db471881`
-- `p-33473f7fa482f42920bdcbe0`
-- `p-fd27312152f83e440c7424aa`
-- `p-8c1d31203c99b5f9b2d28e56`
-- `p-8ae825204d1a7aa846ce0439`
-- `p-bc8310875522ef3bcea8481b`
-- `p-b8ea2f964374b7dad2e0b86b`
-- `p-4c4f195cb5b9b3c697127bad`
+- `p-3f158c333030860b25c49c95`
+- `p-c7d7731567d6655d5269b01a`
+- `p-6807a164d012194a156c223d`
+- `p-331f4428a29bc84081d00116`
+- `p-7dd481ae852852876dfd4bcf`
+- `p-1298f071390e41e23b2a8aa7`
+- `p-d44d553f5c25bbd6c3ba566c`
+- `p-134cf2e46fa2407efac7c405`
+- `p-9e04484b3b4913982102b151`
+- `p-a670875dc0d969cc66ce855a`
+- `p-4b9acb196432e696d1cc0b34`
+- `p-f3706d4288b4977d5f66e537`
+- `p-7574051fd8fb0d7a774e4884`
+- `p-128c8a132107c648cecdda45`
+- `p-5b625095f41ad0b7b91ea20e`
+- `p-bc4a5c26120a4659cd0557cc`
+- `p-fde9c20c2467ea15bd940ef7`
+- `p-03b57517e44c52d94c9b355d`
+- `p-f6148024cfdbb6b578637c08`
+- `p-da3254742d62fde09f4759de`
 
-## rq-3414a5c86a8a9f8262204f7a312b59fc
+## rq-296e25f385c59681733e8849b3f04cff
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 68
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e2ec9ad838dd4c69a257e8b2`
-- `p-7985bb57406b3351fcb0090e`
-- `p-ad174458d5a317071ed3249b`
-- `p-9feb1f7d8c1829c3f01998f1`
-- `p-b9632b9222accd2c8c46e34c`
-- `p-4088651546a9d9667f4643df`
-- `p-8aed54635b7f81528392c265`
-- `p-e8f95c7194d40eae7e49cb27`
-- `p-339778fe3192c901481f11f3`
-- `p-d8919dc1c0c81555db9cadb4`
-- `p-fd58771d2eff8f8c5d5849a5`
-- `p-47634b600e5998c07f35c260`
-- `p-759e811ed8ffedaf490a8bdf`
-- `p-bb4e7f7beed70527d71dfcf8`
-- `p-6263a1c24ffb720b4dcc4962`
-- `p-7539432177eda8ac7b5ef42b`
-- `p-31dc5e51323b004ac8ffea5e`
-- `p-b56017ffacfee893bed5746b`
-- `p-a6ad5b1a05a36a780ab74d84`
-- `p-0bd94333ce3284fcebfb48f2`
+- `p-e314b6da7b8083e537aa793d`
+- `p-c50b6a5253ea6d28dd37b30a`
+- `p-50f5e170a76ba80215214f05`
+- `p-0d3ebb47ba6e62ac3c444c8a`
+- `p-eb4385bba7b1f50ef678e45b`
+- `p-bc9e91c275ab244fd8a64ac7`
+- `p-c6910392019acdd2d25dde03`
+- `p-844c8d4172bf6303119eb3c4`
+- `p-a9792ff9ad37ff22b59f54a2`
+- `p-d9ed598e32b016e2e31bd3aa`
+- `p-97850c539ba2f041638538b2`
+- `p-bd2bb78e44c7ed38c05c9d9b`
+- `p-604e88efc5a0bd1007f5784f`
+- `p-4e446f1c222ca8c7b7c8bd74`
+- `p-4dd212fa68cada22534e5bbb`
+- `p-340471501e8c240693f35da7`
+- `p-f11817b16f9979768a1bb21e`
+- `p-e146820f443fb1648ddb9fed`
+- `p-05990a4a9541376a397c1c1a`
+- `p-af6095a8dfffb5946deb58de`
 
-## rq-0e59ce3bbeffef54f218cb6bb38b538b
+## rq-61e3f55248e186a1b261c06589b089f4
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-36c57e24d53232c2e5a06e3f`
-- `p-bf0c3515befbaf1c2ba7af1f`
-- `p-1e77ab4128f3d83f938c894a`
-- `p-0373747d51a8a9d409566d1d`
-- `p-17e023384f688c0bcde3f409`
-- `p-a612aed0590a42a8c19ba4f5`
-- `p-9c0e9a50ba7e154d1a0df0e5`
-- `p-665a81faea33e9a971827e2f`
-- `p-af04955c32c5cc1055562f13`
-- `p-6a2a9a2fe3d055374500d2b0`
-- `p-721e5fba00af27b0f15368d4`
-- `p-472bd60e32a9d6ceb15202f3`
-- `p-3031e120f5b697bd58e632f6`
-- `p-df35c5beb1e92af5d96d9160`
-- `p-eec43a44e628fa8480a096d5`
-- `p-9980687cec1f2040c117d7ca`
-- `p-d69d4f9dff0449e2d535919f`
-- `p-caf16be21a8675f3b111cbbd`
-- `p-1b0805082c252349fa6f396e`
-- `p-e2ae8ef631628a7b1a0b7977`
+- `p-26aea24d399ba87fbe53c029`
+- `p-dc7017fa80b8166fea8aa618`
+- `p-3fafda1cf027186b9022abb9`
+- `p-cd73da73b1bae499e7a3a5bf`
+- `p-a656e197889ab6b50b4f1a9f`
+- `p-d81ab8a12730ef4d912c71b6`
+- `p-853bb477a7ce7c1a8b1868b9`
+- `p-5d2ed7b4ac7457865b6ac7af`
+- `p-d8ee38b93a138b88dd20e095`
+- `p-6ad6ea4e332bef4b43ac1e0e`
+- `p-c1effedebfefab2c7d44bbbb`
+- `p-cce44e74aae6d9382ea81b0c`
+- `p-991f6165ac4e05110dd0cb8e`
+- `p-e42b985f6cbc365250fbd307`
+- `p-167cceddd36304ac4c6c1a1d`
+- `p-45e9f291da621a7470cfa169`
+- `p-0e608333bf06224731e31550`
+- `p-d29080b76acfb5c99530bf1f`
+- `p-9a800ba0b394498e3a7be388`
+- `p-609a34a54e3a9c54dc0306c9`
+
+## rq-7b03246fa7f51b578233200a85f5b058
+
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 13
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1a9e4f94e6b555cb11675d2b`
+- `p-50216a26056231e3056c0f29`
+- `p-8c3b1a86fbefc667347532fe`
+- `p-fb21327e5617b6d8951febc4`
+- `p-a86125053400f820f484eb45`
+- `p-cc336417f59afae3549fd4d3`
+- `p-4b90254fd3d6bd3a4444e8a4`
+- `p-82c815ce51216e10eddf3e04`
+- `p-c3e4d624a328da36eeaa672c`
+- `p-ce5093eb65d53d99af67a5de`
+- `p-66dbe9147cf81e0873727942`

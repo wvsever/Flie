@@ -2,307 +2,282 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-19b84cb4b25a7766c3ffb82e`
+Batch identity: `rb-385a1136e8bfe34d6e87e5d2`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-d5a3b64351c63d72454d15699ac60923
+## rq-e1e3f1b55427c517966979071e149305
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
+- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Passages: 7; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-08cb072e3683f74841c83075`
-- `p-24da6e437dd31243626e0195`
-- `p-a24cfb18f6175e92eeb493b2`
-- `p-b281bc0c9dfb97d1b47159e3`
-- `p-2546769cea2e0dd9ce0e1f0c`
-- `p-295182c640c03263679cefcd`
-- `p-57a683e3175429f0d2d02442`
-- `p-a347584dec542eef774447f8`
-- `p-1212f1e9b5975438c736ebd9`
-- `p-78045689e6107255eef3c81c`
-- `p-4a6a92e43e9557b997e60d99`
-- `p-892feb294cc3744ab18fb612`
-- `p-bdfb78eef708343be930100c`
-- `p-53d981911a584a30d358cb78`
-- `p-b2caa0de883201f53977ea45`
-- `p-f564620ad648dca2cafafcd0`
-- `p-493d9f4cccfcb09bf6cf8e56`
-- `p-88f4288fc1a8f4a410dd9b0a`
-- `p-62ba78d321b43aba19de433a`
-- `p-2e569f075c5d04084712d1b2`
+- `p-dd0f8836e7f8069299c1bf02`
+- `p-729aed524434b964b8a93cd8`
+- `p-9572684eee2a64a9217b031a`
+- `p-d8032f92796633e840348578`
+- `p-0cd119bd1e4474dd294c137f`
+- `p-64fc7d574da0eee8479dd19c`
+- `p-4e5358e5f8799f52b4e81445`
 
-## rq-6cfdb5355d016f771485b2e0fe08e7e8
+## rq-e96d6243a5a0bff94cab02ba95c51ad5
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [public-holidays-act-1974](../generated/sources/public-holidays-act-1974.md)
+- Archived SHA-256: `cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f3d2c6f4c44e5ac72a6fdf74`
-- `p-de4dd932dd340e11bfb86931`
-- `p-86d1adf1d8a03253687c228d`
-- `p-3cc76dc4bb652e0f12d3f293`
-- `p-2c594498aca4a9a341c81091`
-- `p-8e55ba1917396520b4dedda3`
-- `p-97aff477f40d135f4f99c89f`
-- `p-93f61dde30a64b7dbaf51779`
-- `p-0aedfed1d7dd2a6349244ca2`
-- `p-3d902482b7c28fb4bebdbd91`
-- `p-69ee3169ed3149cdd0ee4663`
-- `p-432d2993ac220ca6af057c2f`
-- `p-a64a17dce21c8553fcac2db9`
-- `p-a353d81843822440f1dad307`
-- `p-0e001f610bbcac77154da5b9`
-- `p-1e03a9ac7b945dce5ec7004e`
-- `p-cdc4c982347a5061475650ec`
-- `p-9c2d42d4a7b0c2811771354f`
-- `p-38b7d531d1a3baad6b281ea8`
-- `p-582efe46fc005c0d30e5ae21`
+- `p-326a30f7f5c29d8224620cd9`
+- `p-2459e580ba269ddca9a8a3b1`
+- `p-190bd956f1b38989ace3797c`
+- `p-b24f33ce407e3489755d2f38`
+- `p-69f7e8e275f29e737df555b8`
+- `p-2a6cc602f893145bd1342f20`
+- `p-dbdfa2cb5bda3c6f8ef80c29`
+- `p-8f1753250b5771509c0bcad0`
+- `p-05659c17fec7b5b7ec508812`
+- `p-d768d1506b669567e4eb1b69`
+- `p-4e47ecc26ee6218a81425f2b`
+- `p-1be2746b903b4445755ea354`
+- `p-6dddbece621799c176ae471f`
+- `p-8d23a246bb64a4a061e36e77`
+- `p-aa85fbb13ac1f5b740ca77a9`
+- `p-060aa16377733b48a8b7173c`
+- `p-03868b11f2d0ad2bc16bce7e`
+- `p-fa4504dd88c364e53a767f6e`
+- `p-4877576935ea42f3aa2402aa`
+- `p-c938cac190e818ff1ef41ad5`
 
-## rq-2181c9064cf67b886a85543914e9fb9b
+## rq-16f38b977ae6773a3f66f41e0fafc7b7
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [public-holidays-act-1974](../generated/sources/public-holidays-act-1974.md)
+- Archived SHA-256: `cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 16; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-486ee3bc17483e33f3ec2024`
+- `p-366171731d904573047c91b4`
+- `p-9cc2fefe54cc061d999bf354`
+- `p-d4da6bdd1972f9769497aaa6`
+- `p-49cecee2bfcfa3de00e0974b`
+- `p-73f9a81bcdf8504307af46b7`
+- `p-7a30e4fd4ff6bab13b78e49f`
+- `p-912add4e992cf6d068b84ae7`
+- `p-52e730ecab7e3fa610be27be`
+- `p-e3296b78866948242669c15e`
+- `p-9a1cd231558d4c0cc0aa08d8`
+- `p-d8354078b712741041ed8cd6`
+- `p-acda1544f782bebf04c01f70`
+- `p-fc3a0a73252c04f1745e53c3`
+- `p-7ddd9387fe5584354ea9cb6c`
+- `p-efd6089ef77a652f0d0669c6`
+
+## rq-f2519d94df9b4c01d768e080728be2eb
+
+- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
+- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 38
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ac15830d76dc2fd49eb069c9`
+- `p-47420abef75c7c4b302d1bed`
+- `p-4a350068d53c1dc43f4b98a1`
+- `p-6ac6661fe02f41f701c7f4d5`
+- `p-4a8d6fb56a94de831b51dbd3`
+- `p-a9b7fd32ca3f89f4e15f780f`
+- `p-2797635b6ed0a4d2c5741625`
+- `p-374b6605cbccd8ca084d9d81`
+- `p-96543d6e7f05eedf59d52c1b`
+- `p-aa72922adda5a8f2022cdbd1`
+- `p-422eb791247ea0babf4ee4eb`
+- `p-b74aff00a61d48672c3c0e46`
+- `p-471104a54f6354cd31e92bd0`
+- `p-59d67f7fed3684d70bfefaf9`
+- `p-32e1670e537f07085363062e`
+- `p-cf6a911ea97ed19316678724`
+- `p-3920f4e93df21862e4cf7c88`
+- `p-d7dc6f3c1f790cda4afc8c6d`
+- `p-20ed4fae519b6bc4bf11f0b2`
+- `p-d940ef9a3bda27a9c3a5f276`
+
+## rq-313b178bde2380312e2f41392197bde6
+
+- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
+- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 43
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7f5de076de9496b5ff11efcd`
+- `p-833fe9e9efe1edcd732b125e`
+- `p-33b5ce5473dcc20d61e4d272`
+- `p-815fef635ce73a06d4c5b43c`
+- `p-6ee9c33f156ca3de72b4a1ae`
+- `p-a3271f7b24562d1cd9ae9a44`
+- `p-a1da074d3a6eb23a34f1e835`
+- `p-36de7599b5891942e8a06cc7`
+- `p-e73bc491f7e6e1b23348889b`
+- `p-8179167fad95146863480c64`
+- `p-130ecd3909defe9223dbfb50`
+- `p-38b83a31bc8b4c15f8abef73`
+- `p-970f947035e3e3fb52957bf7`
+- `p-9b3aab188607f6b048e688eb`
+- `p-6dcce622bb045c2f6f23396e`
+- `p-8a73771f051af01bd303e5e8`
+- `p-644ca7c8e6cb89d1dd9e6e48`
+- `p-198b39d2f4a2bf9ede5e4dcb`
+- `p-44de46e33e7bb52e60c19a35`
+- `p-0f36a1509b0a669b0b164f53`
+
+## rq-fce01a12eaf510cb95c54bba09876ae9
+
+- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
+- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a016ae5210d6f3a8a55b2e6e`
-- `p-6b91dcf56c2a566f0e314a6d`
-- `p-8e76b45d618b37c986989a04`
-- `p-1c0fb3c68bb70472d6a5fbc2`
-- `p-9d056d057d774cbd0a903134`
-- `p-207cd9af7e47056711495ee7`
-- `p-fab201a8d521851c25fc8034`
-- `p-b9af2d5e6111b7a4af819274`
-- `p-07cbad5696e8e18ba638b8cb`
-- `p-bcc992bfa8ef7d6f0007c86c`
-- `p-21a95a94ae4b37fee723a74e`
-- `p-605051f8c3cc07fce4522cdc`
-- `p-f9b22986e80b422c521e028e`
-- `p-08223a3cd470eaf1b98a2deb`
-- `p-401644691a32c58c9b61685f`
-- `p-d1a060ed3057ea09973967ff`
-- `p-49763b382e5b956da401c244`
-- `p-a47340e07a1596846c3b7bb6`
-- `p-09c495302c2be122d36eca4b`
-- `p-061b130442e1e1fd2939fab8`
+- `p-731535fef2d635642de36bec`
+- `p-92c9c61792ed9ec8389faf10`
+- `p-9590f995ea69b53d327c22f1`
+- `p-a7284eb6b8ad446ec605fc53`
+- `p-4ab449052cfc4d4d4bd17a68`
+- `p-53660ddec1f167ee7169e9b6`
+- `p-ebf7654ec9d5932dcd2df7f1`
+- `p-0438be7bb5b07cd66ddf4a87`
+- `p-180c668173264ed70b313927`
+- `p-7efad56fdcc9020397a93477`
+- `p-c354564884e72249bb3d6bbd`
+- `p-0efd05f1d12d114fd8b92ad2`
+- `p-70ec20c37ab3d773a45a20fc`
+- `p-0c6f9af1383ecbbf7e6fa8dc`
+- `p-eb4e29f7d5f4da64831a9d42`
+- `p-3eb05c9afb4eb37570d7b9d5`
+- `p-b6d904366813ce244797210d`
+- `p-2d4baa9c14febbf2178d4cd3`
+- `p-8eaf02186147234b8e3f0b8d`
+- `p-3667181494e2ca4fe2b4797a`
 
-## rq-3cfa8b65792fa9c6b8bd1626287e2d0b
+## rq-b7abc688e609c67239e06aaf6d0d4dc9
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
+- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 10; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-60997923f4e442a59a5cbb24`
-- `p-6c5fdf48014ca6f4afc1d75d`
-- `p-4330d28ff7c23624f9605284`
-- `p-de55a7214e64caaa019e1e33`
-- `p-4104fe5b0cf3e1a89679825b`
-- `p-73078d4a0424f4d54ec014ea`
-- `p-72975948a5076296e9a0729f`
-- `p-c770822d80c173c299b5b73c`
-- `p-26a2c18be65357f4b0ff0cd6`
-- `p-e0ae56c2d3660ab939ebfab0`
-- `p-ffd2d005368bc30435023c4a`
-- `p-cdd812234d77ce57ca4b49eb`
-- `p-bf37c6bd53a9d21215d1f45d`
-- `p-50fb133264cfb8827b3f8f04`
-- `p-b661d54bca68a67dbc3fec84`
-- `p-3c6822ed47c45db3e4c92516`
-- `p-9e0df368627b421035cb638d`
-- `p-14e36167d549a1aa6b9f086b`
-- `p-7b733b62b6a8b27a87705964`
-- `p-5b216b65ab6a8726e3d7c3cd`
+- `p-c21594166ff6435fb38d4fe1`
+- `p-fc8d42c0fe08d2073e8acb8c`
+- `p-8706f7b9e816509b7b3b3191`
+- `p-b0869adacdefd7954d3aa644`
+- `p-3c47319dda0e17826301707f`
+- `p-808da5be94beafd8d95fffa7`
+- `p-4a829b28905771b9304aa27e`
+- `p-5fab51d9d91fb093c3ca0df8`
+- `p-772de7b7252f771753b7f622`
+- `p-c0284c38b22340aa9da82072`
 
-## rq-84c3f042fad1dc215355d38873659a6d
+## rq-fe29d740d4316156ab9cf0ce72682b67
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2e300d8406cf122c0e12604a`
+- `p-b0e8e0da677791202fa8e59b`
+- `p-3bf2f908c0bf21c922a096f8`
+- `p-600a581b14f26c68031ffba2`
+- `p-d4fb8722daf4c9addb8725f2`
+- `p-13123c0e185a6d3ede60d8f1`
+- `p-20a436af0c818f8f81c7dabc`
+- `p-14da2dcabc8480d9c6486e45`
+- `p-8cd099df22692136a0cb592a`
+- `p-3f39c81b0c700d7ea8208298`
+- `p-369a29ecf9bc817f1de5c816`
+- `p-88d6852cc617fc31e09fdd1d`
+- `p-76d2dec0c43b7eb6fbbd5c66`
+- `p-e5e3143f092ffef02d863bb1`
+- `p-b4e72141f3deec147727b52a`
+- `p-a1c913aacd8a09a73134cea9`
+- `p-2d458a3f4200e372a452ea7e`
+- `p-304033f5a368ddfad2206342`
+- `p-b33985301b10c0f911f8abc2`
+- `p-a16bb9ced794a915a757db7d`
+
+## rq-6b54b183982e15530028c0d0a76e9d1a
+
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 59
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f2aee2df6bd0260d31060a54`
+- `p-2b96f2ba3c5fc995d3443384`
+- `p-081de9aeca2be0ebf0b96091`
+- `p-52ff53f221366d48774df494`
+- `p-e09aa9e5738dd39fd9bdea20`
+- `p-f5552b70bb3f58e4406f4987`
+- `p-2b7778d3e740f7eec699d998`
+- `p-f54bd405283df3c0121e7d1d`
+- `p-cab77fec7f9962714fd49bcc`
+- `p-7f5ab14fcbdfd03427255ae2`
+- `p-49ca53b7da7545b75161c5cd`
+- `p-7e95b35a73b0b1d073541f6d`
+- `p-adf7dbf99de393cb309c99e7`
+- `p-475a1c601912772546534b36`
+- `p-9fa209c935ff46153ae3598e`
+- `p-ac0a28802525e38bc2fad80e`
+- `p-7dbf42be41752a115db42020`
+- `p-c814ff50f877a59d3915efb8`
+- `p-7f2e7850958bcf0b97222895`
+- `p-cb3cff09f1a2fd337e362ffb`
+
+## rq-0a830bb07fe282148f874b73d851ba70
+
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-67c88cd5d3bd8a4ae9bf2a7c`
-- `p-817c46901d0ca01afb8ae658`
-- `p-2df71424f615b3e120062e62`
-- `p-53369034a51b7ad0bfe7585f`
-- `p-fd80b8d454a3e78df184fe4c`
-- `p-ab63e2fe2e565dba83060e32`
-- `p-dd37c1180cbe2287805f8ad8`
-- `p-c53dcba45c649d46436e0b48`
-- `p-c95f13f45095ba0f5fd500c1`
-- `p-7f5c403b3fadbc7634971bbc`
-- `p-214c8acdd9e3146114bead47`
-- `p-faefe2b6093d9a5f3c889c0f`
-- `p-3b7230c5b5033ac8c96bd2bc`
-- `p-32db187bc00a177796682f53`
-- `p-df205f230e5f625b520326b3`
-- `p-2a7e6c6daed216b3644ac97f`
-- `p-9f0eccc16588fd8b9ae00d04`
-- `p-abbe55a9bb3bfd0a653ff822`
-- `p-6ccbc2186d1eb96bbcc05f2c`
-- `p-61763d0190a97e08b16f5c22`
-
-## rq-bce2682b17bcb19da72a9cc45add9e3c
-
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-34663d045f5214fa3f78fc2e`
-- `p-8d4bb917c5702c96bf6947bd`
-- `p-29181f2e392a14f95c29deea`
-- `p-feab91c70531a55defb4eb7c`
-- `p-a96e6f13ed367d407372fbd9`
-- `p-563218b15446c2e7dc39e15e`
-- `p-228552dd28dae6e4ec2fb455`
-- `p-f262ec143152a15aea78ee2e`
-- `p-6442342bb3fd2fac4e5cf270`
-- `p-e6bcaad4575715b264a6b3d8`
-- `p-b6a1be1822388dd69201c618`
-- `p-bcf65fbedcc451d840b1e4ab`
-- `p-8965177a059f3d222a656328`
-- `p-cba703c6d50ca7b1812ef74d`
-- `p-b44e6157f9b79feea6f0c6cd`
-- `p-4767b8da46a338383c51d5b3`
-- `p-0832b9876207a159957bee13`
-- `p-5040683c5bd03197150776ae`
-- `p-fa892a77b419e5a6cdb47aa5`
-- `p-e6ecd2c84bd9321148a4efdd`
-
-## rq-1a551c6a64d05f07140393f007a6fa76
-
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-379da90cc6a926b9389ac03f`
-- `p-c5d5202555fed1e2d2424cc5`
-- `p-473eb274091e76b3e5e04967`
-- `p-30cd3590bbfdcbf57393a506`
-- `p-6be79dc45fbb9f4976effcb2`
-- `p-7b96e11c423249e06ede92e8`
-- `p-0944c25d5a503f1920346fd6`
-- `p-398ba77b813701d05da204e6`
-- `p-6ff1197ad2c1a887237f76ea`
-- `p-b527a0381e9f917968edf3d8`
-- `p-c953311fe80e3f8e97ee5d8f`
-- `p-d7e2f17c2d8769f9f9ebed5b`
-- `p-6fb60a27ca83e56a4864f093`
-- `p-5b8f759455e3a861b256ff34`
-- `p-a259c9598535c7da73834cdc`
-- `p-1909a06d2c0bc90218debe03`
-- `p-f2f2de531634409b0de77678`
-- `p-ea1a040c6b233eb4e6297411`
-- `p-cece961a69a43bb41cedae6a`
-- `p-94e15160a73e5a9e4943b760`
-
-## rq-3802fbb2a9cbadb70dab1037f2101744
-
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-13bb9719ca2c32e85a7e50d1`
-- `p-36f080e8757442897cd84e80`
-- `p-3c2c630bc0f7625544e0c293`
-- `p-3f7a11992474cebd3d67dc31`
-- `p-4a7e8d63bde6700a888b513c`
-- `p-f02047cdf36885614ce2ff85`
-- `p-dd09af40a9df729eceab08b2`
-- `p-d5050a1ed33d95cf3c84e75e`
-- `p-7c2239be73236d907576fa25`
-- `p-0234fb93fa83ae47001549c9`
-- `p-43201d1f81ad10a83c182f1c`
-- `p-ddc3c637a538d34d48714a59`
-- `p-2fe5589402216fda15ba9377`
-- `p-08e7e5e8261b9ce2ed2540b7`
-- `p-3d095539ef72c3f7176b18fd`
-- `p-83a6800e219d4a3089866183`
-- `p-ba0e9cd9d681bb06d42bf261`
-- `p-b535e1f472a4f80725a17654`
-- `p-6ddd6b630121562097ea4ca4`
-- `p-3b4cfbd4a54b6b7235e7c5aa`
-
-## rq-2349fcb1bba14a65fbd11dbddcff58cf
-
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-892c6406279548dbe6fdf3c1`
-- `p-ae5eccfacf5bcfbf8d088053`
-- `p-ea7a848eb89a64625b959e7d`
-- `p-82ddc338afac467b954ed509`
-- `p-ee92293d5a158525827f369b`
-- `p-ccf94002ca28803a055fee0a`
-- `p-88474a66c61d73f12424ee4e`
-- `p-b827e73a7dc3276e970b2e36`
-- `p-1fa087ad216fc9d2974503ff`
-- `p-04482d91049fc245a5ec1125`
-- `p-5e800fb37f4e0f88fdf2c82b`
-- `p-88fa75306343117f24b960be`
-- `p-4af54cb81c573440ef962d58`
-- `p-b3e09bfb412663a20dd55ada`
-- `p-e9c3a053333f978c381ad1ee`
-- `p-196625405a71e5e6ddee906f`
-- `p-39db0d07a20741e37cda55b5`
-- `p-4ee2d37874051c0e19b9b8a1`
-- `p-78e13cfd4340e940450ca405`
-- `p-aa47caac93e456857a00c4c1`
-
-## rq-5403edf3bf40e62a1a9ef39a87197178
-
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-66ea81ad7790d1f397dd000c`
-- `p-790c9fb082d13086c7c1f175`
-- `p-6ed725197c56c716376d45c6`
-- `p-d961f45e5c5fc84bd4942002`
-- `p-8501d42075c93bdae10d31c6`
-- `p-7f1411ba9ab104d898d6edb4`
-- `p-3bb35b27102eff8c9f489429`
-- `p-e6a68c0fa52cb0e007e586b5`
-- `p-fb2af42b03f98ec5aacd19e0`
-- `p-80030f4b2b6834792332b9b6`
-- `p-22274f55c75fb34f7376f2f5`
-- `p-e92e8c5492b1988efafd7257`
-- `p-4cae48533da75d35fa162117`
-- `p-bb9b57b86417c12bfb50e720`
-- `p-e4ebcf4fde990015ae578473`
-- `p-7bac1a1bcb0ae9756961a79f`
-- `p-7b1bebdb0842629d66cd451d`
-- `p-63972c5e61480dc55a17f533`
-- `p-ad2798bb587ef753e5ab4f9b`
-- `p-fa10355aaf03d15f5a1fce5f`
+- `p-0dbc697b857b994408d17a05`
+- `p-287974c418a4745c311174dd`
+- `p-28713bbbb20e2ed3fd02cf84`
+- `p-503ceba815408ecd116929dc`
+- `p-78f339ab4e66791a2fe4d35c`
+- `p-9b10dd7d4d90bae0b7192b5e`
+- `p-612184a4826b1f35db0f9140`
+- `p-57eb430429953fd627d1e930`
+- `p-21db8ff2306f68f2ffa9ecb4`
+- `p-90b4aa7f2b0fc5df4f613634`
+- `p-1871bb1e29bdeead55885aad`
+- `p-1e32d2cbb606246f1ad4aa8e`
+- `p-17a0e69717e9ba249b9960e8`
+- `p-5526c64ac352a2c1eeaa2542`
+- `p-a849292e970f28ab5ed3d190`
+- `p-1a362e1d992395916b56cd7f`
+- `p-e8b7c80a79f25d0be529c899`
+- `p-e948371a9c095a5f5811ae8d`
+- `p-220f2d369945577bf731e43f`
+- `p-783b50e30d64d81c790191f9`

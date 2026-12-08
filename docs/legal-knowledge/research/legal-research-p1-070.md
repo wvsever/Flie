@@ -2,307 +2,285 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-dbe9e19ef149c1b43026f3ef`
+Batch identity: `rb-80753afab2cb523d422d676d`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Structured invoicing, VAT, payment terms and price revision.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-f3e8b76fc60b775db4dc6d922dfdcb43
+## rq-a4d2ad7d71aa09c5f5e4d09ebca573fb
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 78
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a107ead986c38f75149d6178`
-- `p-79258c9d63478f14b5157c64`
-- `p-a05c6e2f0a7b069abbb67556`
-- `p-c28b14b7fc841638731c94b1`
-- `p-baedf5d0222d937c90e412f0`
-- `p-c0c05b683f4bfb228c097ca5`
-- `p-ec130d807513b8bc4a14cc48`
-- `p-99626cb37842dbde136e89b4`
-- `p-d4579b7b271638e099aacdd0`
-- `p-15190a0c831222bdadfb5ea5`
-- `p-d90aab691c5afa6379d80559`
-- `p-cae0b96db92e16663a1d0622`
-- `p-655aff0c7f2ec72ec3b4ef5c`
-- `p-73184d62fd9a005c8ce07c2c`
-- `p-7f3aa39ad130ed8a38e2655e`
-- `p-522ecb76b6b6b8471b9a5be8`
-- `p-541394c09a964299aaa1cd1b`
-- `p-f62533d5afb1c8039c8e1980`
-- `p-d70a4954a3a51035d7e5970f`
-- `p-04bc9567192f5be03b5cb1b1`
-
-## rq-bfb74082d791b7f33eae26c6157f63f1
-
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 70
+- Source: [vat-royal-decree-3-art-11](../generated/sources/vat-royal-decree-3-art-11.md)
+- Archived SHA-256: `602b908235cc9ae33b25cce7c7194cca795c456f17f2c25964096efb95b24c44`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 86
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-47c9454d271a6ecc3b79ad43`
-- `p-d374a2413d52a9abfa2b62f8`
-- `p-2c66385a75f5311354686220`
-- `p-25c10436b92099d8aa9bab8f`
-- `p-f16a40c72322a29e54d689de`
-- `p-1c2559782dbdce52a422ac0c`
-- `p-bba40ff6622427f19dae3cf5`
-- `p-44a0ba23b52defcfd959ccf2`
-- `p-69849747fc6a29aab65cea6a`
-- `p-7b832f3f39813b95f83aceed`
-- `p-7a2995c364b312d29bbac276`
-- `p-e3c045586f185a387b8b1608`
-- `p-0fd08b3113803b2b5ec60d96`
-- `p-c138d4973d8e6893597740df`
-- `p-497778048bda3d4d43b0a364`
-- `p-b746957033ed764fde26e5df`
-- `p-dd7677e646036fef9ca1c9a2`
-- `p-ed998b3ba35a7b02de94ce3c`
-- `p-24fe27b0de1d9c8eb3d57196`
-- `p-1f50099d8412b83a9efd5a9e`
+- `p-b24513e232819454a9afbd9e`
+- `p-4f9effe4f37e5d767b058473`
+- `p-062557b5c42a4b2eb5ea5322`
+- `p-49aeecec0013438f20722efb`
+- `p-1c12cdc4f532bd5e744bf251`
+- `p-11d07975bfca643dc56974a5`
+- `p-d310d8406dfa8d8db3ba74f2`
+- `p-a59545461cb28e3bf0273fe4`
+- `p-302da172876ab5131c163f08`
+- `p-b99ad9e69b8067130709e508`
+- `p-e98d5099706ad1ff00ac4a26`
+- `p-066f57313cc1eaa547e69aa4`
+- `p-97991bfc8c1dfd557dd2e641`
+- `p-37d267c6e232b436f7c727b6`
+- `p-1b01248176e69110697607e3`
+- `p-5af6845f6508b1781385eb0e`
+- `p-093d894954a083be0bde095a`
+- `p-204bf18cf6756aa03883c3af`
+- `p-b863f24e936bc40625d30c46`
+- `p-b6dc5f0562b1b500a02a3f96`
 
-## rq-50204c5774ed8d88f2ac591bfdfa521b
+## rq-7b223cc568d6eb2afefe60e3154be9cc
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 59
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e0a255d64b3a21b21d286edc`
-- `p-29b51a66e324691e6b42f4a8`
-- `p-b5edca73db1c08e4d91d5666`
-- `p-fc448ae9440e45dc5c36d7bd`
-- `p-f8bbebb5d6f75593eae44dfe`
-- `p-24160ac7cceeefbf7721057d`
-- `p-e0f4d933bb1d7c99a0f297d5`
-- `p-15fc43db7b62ee23c64b1d2a`
-- `p-5f9d53285c958f8d98dfce25`
-- `p-49a4e3b1886e80059f8c6857`
-- `p-8af87ef382b3ca6419c320b1`
-- `p-7036bb34dc711662813905a9`
-- `p-e45548f23c549cc0ae0ec080`
-- `p-7c1aff56ebac7e84c9c6a214`
-- `p-87567fca3e76b356aa45bee4`
-- `p-16db8b4370018e9fb9500101`
-- `p-3f806216988ec5d2a6057e55`
-- `p-3eb15119aa2fd58e7904f181`
-- `p-e497b2e015c78d4a005dcdf0`
-- `p-2c3db0b77ef557207df75d9b`
-
-## rq-719b4ef8849feaa6c728c0503cb954d1
-
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 38
+- Source: [vat-royal-decree-3-art-11](../generated/sources/vat-royal-decree-3-art-11.md)
+- Archived SHA-256: `602b908235cc9ae33b25cce7c7194cca795c456f17f2c25964096efb95b24c44`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5782198586eda27c5075bf53`
-- `p-9ad870069e39bf93979111cc`
-- `p-83bc3127a8312cec9f268e1b`
-- `p-fb81cc0d0e645d2660663c18`
-- `p-be0602a9a178076ff6bb6d21`
-- `p-8059b5463bb834ba7046bff7`
-- `p-9e886cb0c600023dd2def542`
-- `p-6008bccc6a057c1835bae695`
-- `p-68945e345535ff032d6f5f43`
-- `p-e173998e406d401b10d36ab3`
-- `p-5eb26932de88404be9925d76`
-- `p-e1d44f5b2d6926c1327c8f2a`
-- `p-4e6da689153a47b444bce521`
-- `p-e98cfd09449485f6224d4dd7`
-- `p-c401ca455a5aeb77f903ac13`
-- `p-9c0c09916c03c358777c4e58`
-- `p-e0546d94848dba600c772397`
-- `p-116fbef72fd03657091b97c2`
-- `p-cc04fab6cd945fc168064f77`
-- `p-d3b099b675dac0b0abb0c1ba`
+- `p-88470a824807b150eddab9d0`
+- `p-c77dda83c8c76e39a1e8bedf`
+- `p-92bec92dc39d4587c383f84d`
+- `p-c3c53a74fb89f5eaa9de3e4e`
+- `p-b38b00417c61240663ff64ee`
+- `p-672f9a730e37668836f0ea78`
+- `p-27e352664ab882e543e2e488`
+- `p-de343556459c483b1519aa5d`
 
-## rq-5d9147b86ba395fff21d7fbcba93a118
+## rq-60fe64a258a3ab3804725ddb873bfd96
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 44
+- Source: [vat-royal-decree-8-art-1](../generated/sources/vat-royal-decree-8-art-1.md)
+- Archived SHA-256: `5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3285f0194ebdba92e11c2fb6`
-- `p-37e1fc6b7ea2f85b64338d0f`
-- `p-c26c91e05af985ff3b9ac81e`
-- `p-5a0cd92b710bad8265bb998c`
-- `p-eab5f478d7031ff9ca77ff28`
-- `p-4d6e861feeca16cf50f432db`
-- `p-1e16e3429dab66ca5b197b34`
-- `p-63d1e318ef7050112085afc2`
-- `p-8f727608dbb4cdab4e68b7ed`
-- `p-8f90b33011871cceb8644ee5`
-- `p-ea74a223bf57124ecf0b3a0d`
-- `p-957e974d5fd1e117c6adc26c`
-- `p-b10a79d87e6c164b770ddb84`
-- `p-38ba23781c77ff1bb2c3c1bf`
-- `p-f46448054f579eaae0672cbe`
-- `p-ddfd18e545136f4d92dae5b6`
-- `p-3428ca1e33772b08d3f91c11`
-- `p-7551580c56fbd1a896965338`
-- `p-907fa28d582e8f7096f980c7`
-- `p-4e02c8fc2bbe83abc24bafcb`
+- `p-00cdf85b4d72557923b5a90c`
+- `p-47ac64b366d7b02552d679c2`
+- `p-bc7543e226cfb12a6c5be447`
+- `p-37030f21b2de1f15de54c379`
+- `p-28ec12daf6858fcb0fc2e9fb`
+- `p-5161329ac25e62ed06172f6d`
+- `p-529a9831045dade9cd70485b`
+- `p-2dc296d9ba4214617a886e1f`
 
-## rq-04a6be41252e845808cc9da5a172371f
+## rq-3f20b871da3d171396f9af57567016fd
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 54
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 101
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-04330b824c44e150649009fc`
-- `p-a63a397943c7832ab911a911`
-- `p-00ef6e52d3d2062e4bf862e0`
-- `p-9ff365426854ad4e8c4be7aa`
-- `p-291f15bafd5ec6ad15d50680`
-- `p-aaa7e50679b36bef17c92536`
-- `p-4c9cc53642a0941d8273ba43`
-- `p-9f31843af008f260165e1d83`
-- `p-a73c58500d026a80a5b85027`
-- `p-46c28ec9fd1d8e0f157d8023`
-- `p-d51c5efffaf29fba60528e8c`
-- `p-2f1371079cbf8c1f567ab675`
-- `p-8879d2e1182d7678b83c0db5`
-- `p-a89f351aac327bc1a1c934ef`
-- `p-fc34f23b0aac302be1d07381`
-- `p-f84ed597d1df4537058413c3`
-- `p-2e0e97d0baad98ca51efc861`
-- `p-9f9ea35e77a9742cfd6b5b88`
-- `p-96cc015bf1c0c74fa8e0f99f`
-- `p-f4c66a8ef19a1b3284cd7b22`
+- `p-57bd1a3a7ac8bfb0bbe0bf1a`
+- `p-3ba0a5983f07b779f489b580`
+- `p-9b2f23ea5f0132ac4522c427`
+- `p-6efe899ab7e2e0d7168e69c7`
+- `p-d37cf1bd8bde23b707a6c930`
+- `p-52e55df1d7f6824558e2de61`
+- `p-66cf00e097f7eae2814e1cb4`
+- `p-759a7898e17573f34a617759`
+- `p-62d1e8faf48f6f521fa730b3`
+- `p-131e826d7f63a0a4ff818315`
+- `p-a8a1827f41e12a4b20b240ee`
+- `p-b3481eb692023be1b75d2631`
+- `p-aaafa831ba8a8344d6634189`
+- `p-aa8ab428529402b7f5f8c299`
+- `p-abfce7c59e4454e5bda6bd17`
+- `p-c558476cebd12ed42f8ce441`
+- `p-356fc8a60f945f949721fe48`
+- `p-218ab7d96c20f307e1509ece`
+- `p-76dba0e00e4a99ee3ccddb86`
+- `p-cc9023f6ded618ada551c22a`
 
-## rq-7e76f4cf41d24dc581cccb5c7d5046c0
+## rq-ea89e402a67b40f64b5d1ec7da6cc531
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 60
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5fd464fd8f9cc6079437ff66`
-- `p-bf70e988062f39fabce13e9f`
-- `p-3d696e4e1cc7841b3cf5dccf`
-- `p-e4f05a2f8842cfd396f7d96c`
-- `p-e490d427d689137f718b0f07`
-- `p-7a81ba1ba2cc1c8b3214802f`
-- `p-9e4add8e97f8d7210b200902`
-- `p-b409e799ce78d533417f0f5b`
-- `p-a0f5f22c05f34ab50a6245dd`
-- `p-fe1d20b27f9604a391c98cbe`
-- `p-6cefbbb83f2675e77ee9dd0b`
-- `p-792be9e5f68a5338fb56bd12`
-- `p-bf5fec107b0e4eecb5842a64`
-- `p-0e9bdf0b4fd7d77f4550985f`
-- `p-1b0c08b2e2b25bf7ec45a594`
-- `p-01a21315ec40afec224d5ba7`
-- `p-d1cd05f7ff530ec032bbd2ec`
-- `p-217b14575f90917f4eac642f`
-- `p-da0e45314e30e8bcaa437499`
-- `p-b3095aedffbc0f67679d79c0`
-
-## rq-3bb151044d9c945ba1710c5e61145dc6
-
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 51
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 85
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5a9d7e03087db2c9aeba196b`
-- `p-911da9aaf206c8d1615a2249`
-- `p-4b6e9c5f77977bc8ad7aee30`
-- `p-80920c1743b9224c1dc9a5d9`
-- `p-6f1143ebfec70b367145d7a4`
-- `p-2d7f02e14b22ac23073075aa`
-- `p-10b877fac91c3552ab3e41fe`
-- `p-b070fc41df97682816b266a5`
-- `p-6457e6d9390c36acf3cb8f24`
-- `p-a33b576b2e6c03b820cf63d4`
-- `p-540f4fe8c296a2599459ea6b`
-- `p-eb0148c6c140c7e35713fe0a`
-- `p-4472dccf2a06c33042a0fb6b`
-- `p-cb22d1d82584d68bb116bf46`
-- `p-7430abdb3077e74cc5ea226f`
-- `p-d6203f37b16e9007fcea3c3f`
-- `p-871b66eb3189d0cb9bc43b28`
-- `p-23f17874189735d3e46d6cfe`
-- `p-5fd0f90ddbf250f3b43ac723`
-- `p-04bac5bb5e524415c242be12`
+- `p-6e1b693d6fa0fe71ae6dbd3a`
+- `p-1478ea7b84df41c2221b92bf`
+- `p-03cae56a61cb76b21432187a`
+- `p-6a5d5d6400a175e6f923d49f`
+- `p-bbbbf1fa1ae63b9dbcd2b28d`
+- `p-63ff3c1f9d60238358300545`
+- `p-483639f49b010b8e0712d79b`
+- `p-e8afb582c96ff75211830508`
+- `p-d543198a6886aaa1056a9c27`
+- `p-49d6fa5738b14ffad7f298e9`
+- `p-20b7901263eb5300fb10baaa`
+- `p-df8f59c2d84faff3b2361d1c`
+- `p-144ed38296a072e99966473b`
+- `p-722da58b90fc79a8fcf8dd74`
+- `p-3a4a417a759e3fbe8c09a199`
+- `p-83f4d94814f4700d6b956fb2`
+- `p-380a0c6f4d2bba3ab0964a3f`
+- `p-0a6f2a5c5cb5a534b9367233`
+- `p-fbb7e0af0e8084dfad5670fc`
+- `p-d077c922aba9d9755e9b4838`
 
-## rq-29df8230971ddfa72e7c7e6d60221c44
+## rq-803fece22a71c738b9c6bbb5a51f1d98
 
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 78
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4fd3e23d36b9e9e9a3f1efb0`
-- `p-8db1c75588a73725b16558d1`
-- `p-1f42c68ccedb47670f4e0867`
-- `p-7a0ed4d11d2dcca55e91c88e`
-- `p-65a0a8d67ecdac7d0e47a2cc`
-- `p-b813ca7f9b56baa772254891`
-- `p-ae4a0b01ef9e67c689cab45e`
-- `p-91eb09985846fbfedc9493b2`
-- `p-12cad70f63b2461a0a665d9a`
-- `p-baa148473fb2ea0f046f0e4b`
-- `p-cfa5fbc3e7da621a45102d81`
-- `p-8255efa92a6d095f1e3d8b7b`
-- `p-84561be7c3a25bf8c9395730`
-- `p-4c87cdabb2d00a685930adf5`
-- `p-02336832cfbbc08a68192618`
-- `p-85f49482f320472c5693e723`
-- `p-bef4b4a0b8610e4742a204e4`
-- `p-4a533fe0516dab85a283cf56`
-- `p-3b96180f43aecead2500ee21`
-- `p-4e4168f0837d21afd90e1dc8`
-
-## rq-0c5c5981953c1c61e19cd787f5953705
-
-- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
-- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
-- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 66
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-88a9fe08ad6a8b619041456a`
-- `p-5bea1c8337e4609431d8b2ed`
-- `p-618cbf719ffa1c7412b44d67`
-- `p-6efa258251ca6ca8d0182004`
-- `p-a36efa90a0f52ecd190ec443`
-- `p-5256230346225ce574b95ecf`
-- `p-95869d9ccf5c09d520012711`
-- `p-24b53e35551385e7ff0104c9`
-- `p-1c8189c8f30e76bbca8e7327`
-- `p-3e1847de1ec27f0411d5c96b`
-- `p-939f2399e56a0287ac3b43d2`
-- `p-8dc84023192af18bfbff631c`
-- `p-92ddb43a53ca602cf88ca123`
-- `p-47c03df20fdfd33e1cac753e`
-- `p-6731ed752cb12c4d2e050b2d`
-- `p-01dcee0a4432f62ed348d31c`
-- `p-b818219a7ee8459778082e2f`
-- `p-cdc67197b1bfb8a2e3323adc`
-- `p-ea10ef679c0ffda93832f34e`
-- `p-c83adbdb22601973bd2ed337`
+- `p-f8fb6fddcce0bbc4f89040b3`
+- `p-bd9d050d29f3391b0788c148`
+- `p-a9ce2a9904e7b2c86e1eb955`
+- `p-a1f0f3b0e13af16d16c7fd42`
+- `p-56690ef48b8dcbbb917c8270`
+- `p-8264215473650390dc2ae408`
+- `p-4f314b87bc910a7ca428555f`
+- `p-953f4c2937f166bd0bbccf6a`
+- `p-c739f30e2ebd4370724a3e54`
+- `p-12d643e3e94e6baafe0d190e`
+- `p-e5e50034289b34ad2546faea`
+- `p-bf76438bca0408d326d876c2`
+- `p-8ecb247f30888aa8f3e8e1b1`
+- `p-a1c46781f0dd15d9b93b18f3`
+- `p-cd49523df0d1ef0e31ee10f4`
+- `p-16a4f1e77f9e3e7eebb5039c`
+- `p-b7144b1c0ed730e28fbf950c`
+- `p-b342178bbe5a1623493a85c6`
+- `p-739cc1873fa9981d77d2f2a0`
+- `p-4c2186a7fd664ad2915e3447`
+
+## rq-9107e257f62923254dc9907d2f323cb2
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 110
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ce97f2ef274d2af5f99d256f`
+- `p-1bb42d93ca227057560c12eb`
+- `p-0bf7078373d3121bf4b2005f`
+- `p-a46dfd358a1d9b350e8b227c`
+- `p-f959b8f830f471b00556f85d`
+- `p-83d1750e2b2cd5df2bee4707`
+- `p-56fe009f53243df727ab8517`
+- `p-21322ac1b8a1a7ae397945fe`
+- `p-609b535de5fe9c1030654d8d`
+- `p-d22d214535ec3afbd9f8624c`
+- `p-841b9503ad022da7d393a8ec`
+- `p-279f497ff9391795468044f3`
+- `p-f8a7e7183c215c45de1356d0`
+- `p-02f37ab49fc88f1a12d4aaf1`
+- `p-2b1c274f8eba6e8e5f3d30ae`
+- `p-2c4943feb19033a8f2a32b14`
+- `p-ae13778c31acf94c8bf1e628`
+- `p-98380ab2dd9376abf3a31afd`
+- `p-89ef580a278c4e2d982a8619`
+- `p-b238918cfae7f38b35d9c38f`
+
+## rq-37851277a9be88ea7fa0ac5834dbc17d
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 111
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-483a060a67db9c7ed5fa17a2`
+- `p-0d8a64e49029aa32c8270825`
+- `p-72c13f6d45ffd11a38121f83`
+- `p-4a719a9dfcc59a1d11d23527`
+- `p-67d4302402e3f73f94f432ed`
+- `p-6acd07214b254ca32b2b096a`
+- `p-d4fda9085162615eb15598b9`
+- `p-7fa08a188776839a7f779458`
+- `p-64f85ebb6efacf6e7bc01abc`
+- `p-e09a83dcaafffd42d0f9b007`
+- `p-57e4f3d1d4c271a114447a5a`
+- `p-a80914146890347bdb8b39e7`
+- `p-f32d216ce5d18a35607c7f36`
+- `p-81b4393afa584d062d51658b`
+- `p-26e3d923dbdf881764266403`
+- `p-8eff562faff65c3b9e630bde`
+- `p-64bf0ab374f256aa78f48a7a`
+- `p-8034927e497771840db3bb3c`
+- `p-d25aa88322c644cc7617833d`
+- `p-b91e61049310f3d04325f324`
+
+## rq-7d976e6b8adb573ee189d41dd5948d2f
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 106
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-826264454d782fa2f5efc149`
+- `p-67cebad436c0141ae6b6ff48`
+- `p-755d0cd366526d3577b12ea0`
+- `p-89db45d8742e8845474f0ba5`
+- `p-ca4caa96dcfa60e867615c50`
+- `p-d88725d355c72334a2f234e0`
+- `p-3331480e2b3e84a6d9d7cbe5`
+- `p-e0f1a722cc874c2c4b865903`
+- `p-d7fb6cd50bf404fbe6191156`
+- `p-ab27946eca7c4e1e87982404`
+- `p-9049b27ec05a1dd9ed91d81b`
+- `p-0d9ac7c5e1f3d157a5cdd15b`
+- `p-8b6821e6b0396a2251592e78`
+- `p-2fc70177c8cef0e09c26708b`
+- `p-66fd54f7b32f6f1da4c05480`
+- `p-18b1657e19e28e1543deaec6`
+- `p-8b866766bed6e679103446bf`
+- `p-2a1d8b1b1ae07aefa32c4e05`
+- `p-0fc589c935fbfd436368cb3d`
+- `p-bcba80b05aeef0890e7dda7f`
+
+## rq-48a4b151be14d875475ee55ab84ff636
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 113
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8ab17cbb247d26c2578714d0`
+- `p-4f636a8279df6e0d8e1547b2`
+- `p-e6e36d6e80cb6790433f4166`
+- `p-629a27be2f2b87769428626b`
+- `p-b79698a86988ef492a3124db`
+- `p-e412a97801e928b828a7e402`
+- `p-d06a4c979f778a0a2037f78d`
+- `p-340dcf7ea690ee4a0c05c266`
+- `p-11cd338f714ca01a1631cd61`
+- `p-6e85ff63813f6c73eef26867`
+- `p-32c6a2680899c3d8c58a3b24`
+- `p-2f20da16ed2cf1ca9e6dde85`
+- `p-3fbe715b52c5d98bf47d5b40`
+- `p-014abec260c65e187a3d9ef3`
+- `p-8e4f3d6c99c1853e0caad1d7`
+- `p-618f5742a0adabdb8b511332`
+- `p-431f8623660c9eca8a45a649`
+- `p-6e01855f91ee971b24c3a694`
+- `p-68dea8ee0f9efb58f995dc5b`
+- `p-1e07e7db986409feabb09324`

@@ -2,260 +2,305 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c4ff05af50b6a0ed8c431515`
+Batch identity: `rb-09bad87377ac93c6d0497971`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-cf6315f880cb80bdb3fa4035e4413577
+## rq-db6cfa8a02ce2e5684b0637eec00261b
 
-- Source: [flemish-exceptional-transport-road-protection-decree-2013](../generated/sources/flemish-exceptional-transport-road-protection-decree-2013.md)
-- Archived SHA-256: `4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b025af43276da53fbf7861b8`
-- `p-1dbcd574b49c98a3e161456c`
-- `p-447672043e2331f3a8597a12`
-- `p-0376c09dbdd39f93ce2eee80`
-- `p-549215feb55eb62a7b8efec1`
-- `p-dcd9326fe63713e39a8bb05d`
-- `p-582de24c1911b6df13298633`
-- `p-3818aded0664a3f8fa4eccd7`
-- `p-b89c8f4bb49a932323c1b696`
-- `p-d20cf4ff73b7a4da70f00446`
-- `p-d8f681e226750f1e570633cb`
-- `p-4c3203adb749151dfa997634`
-- `p-f413d856f734ec9454a17a89`
-- `p-d29ffd2058d82c605b74d2fb`
-- `p-622e3560f43484b167742bcf`
-- `p-c29bf470229fe4df0787f386`
-- `p-8db9db0dceb81639ba56fbd9`
-- `p-8f82ff2c749227bbb7adc4ae`
-- `p-933b2af28a0fcab663c712cb`
-- `p-c03ae90936326965f507e4bb`
-
-## rq-a5fbb97b75cacb15df5492f6d0cb33a6
-
-- Source: [flemish-foreign-workers-amendment-2025-10-24](../generated/sources/flemish-foreign-workers-amendment-2025-10-24.md)
-- Archived SHA-256: `2680b201fc38c557b782b0f07c9905f3160642af2bbc6f427b464cbceaaab85b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-24e2c76e5a7c6a910761d0bf`
+- `p-b3813803569eb9bc4b28c942`
+- `p-64b13696104b56c6378ad8bd`
+- `p-c14e39d2d881d57187ef1c25`
+- `p-8795da51581c1f8cbd18510a`
+- `p-03ce0ec583a4b09c9fecf0df`
+- `p-2281479b6ab0a4e0ac8071cd`
+- `p-fdac150e447e3f55a09fcf2e`
+- `p-fb126c7741400f0b55c0b918`
+- `p-8799778cb3034aa87a242318`
+- `p-ead6b10bf164c783995b4b5b`
+- `p-488d26210f38be38c6cfd37f`
+- `p-54885b72dd84432a4a417503`
+- `p-73f812f2882506b7dc0f27bd`
+- `p-4beedefdd08fd2a65424e0b1`
+- `p-82380e986ed38a887cb8d630`
+- `p-388093fd0d39332daafd744d`
+- `p-8b37f15c6a57527410c59cdc`
+- `p-d642caba06cca74e181123c0`
+- `p-19abc799cfabb00b2a9d1bd1`
+- `p-98e569d7cf9ddd0b25857ec9`
 
-## rq-9ea182db1451130600043541c38b9ee9
+## rq-d974e5b75cda947530d174d52892e062
 
-- Source: [flemish-foreign-workers-amendment-2025-11-28](../generated/sources/flemish-foreign-workers-amendment-2025-11-28.md)
-- Archived SHA-256: `2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 26
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-da85197a53bd279605a18f4c`
-- `p-3a330f3ce496a8f0b1f1cbf7`
-- `p-019cd8e06bc0c52c2d6def8e`
-- `p-a6d9b17eab3295adc1b1eaa4`
-- `p-4c43df715a0a672bab72ea35`
-- `p-3218a97ec558c285a4a3444b`
-- `p-d276aa2690077a097e222ad4`
-- `p-13d05318cfb6ca7d915dff4f`
-- `p-3fdc492ddb26285458b660fa`
-- `p-4d6526e03d173304897007b5`
-- `p-5533ae5c89863ea47011bbd6`
-- `p-47b1d0ee248eade9acd388ac`
-- `p-1eb848b5d239b28d6db44e24`
-
-## rq-3459d3b9bc28497da09cbfda79a400da
-
-- Source: [flemish-foreign-workers-government-decree-2018](../generated/sources/flemish-foreign-workers-government-decree-2018.md)
-- Archived SHA-256: `d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fdc48d85f6e2350680b540d8`
-- `p-646a3be8246e447e1298a380`
-- `p-ae041fd2309ba3738668883d`
-- `p-9a4422bf003e696bf0cea2c5`
-- `p-c32b0bbd438bc6f37b62cfbe`
-- `p-34a6c6953dcc48102b59f206`
-- `p-05c978a63051b975514212a1`
-- `p-cd25c7a90647b6c0cc417138`
-- `p-92d668aa35a16265535e1d33`
-- `p-2224d653e2505ac12e0331a4`
-- `p-8c5e6ea70ef36e74094cc150`
-- `p-e0b815c3871a8299a7ecd151`
-- `p-72ee740eb7b5bb61eadeab82`
-- `p-54aaf93b0ba2848d94b63757`
-- `p-0505cc51e6c451194423741b`
-- `p-e49587c90a17531a3849112f`
-- `p-bacbba101e8c5625b3b69f7a`
-- `p-beea5b1fae6c48c34e091ef5`
-- `p-ab7ebaabb0e7ca22048c7936`
-- `p-d66ec4e2bf1ca56eb9c04510`
+- `p-32f2200f4dcbe2dba35f0a59`
+- `p-e1a6d876acd6c4cc98dada5c`
+- `p-b255afb8fbc315cef88947c0`
+- `p-95726dad0fbffc2a49ddbe43`
+- `p-0f04f7046ffcb995ae7c705f`
+- `p-10c1eb1b108fdab23b4a578f`
+- `p-b03fa8ea31e16d7bcecb914d`
+- `p-5c9dd4e530d0aba93072460c`
+- `p-ac540aa713f856d7bac88809`
+- `p-fc957efc0bf2a5a12ef61192`
+- `p-4eb48da5352d8c9382c1b5f0`
+- `p-34b4a51600e65608c0639890`
+- `p-ba6b44ed3e5f56666145589c`
+- `p-f631dcda74fed4d65a0ce741`
+- `p-61840a3c84232112c2993178`
+- `p-6f93ef54c7906ef5923005cf`
+- `p-492f2d08d6c84fe6a619a99a`
+- `p-a7739a794b4297d3c0047a25`
+- `p-f3778b14ee6b260f43e863ee`
+- `p-3f556e3c6fb48a5a6fb1da4d`
 
-## rq-39d67cc19c0460a5b4488e80335dc59e
+## rq-c477c8384e0f62fceeae813182ab6844
 
-- Source: [flemish-foreign-workers-government-decree-2018](../generated/sources/flemish-foreign-workers-government-decree-2018.md)
-- Archived SHA-256: `d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-710342d68a5e602850c1eddc`
-- `p-43d8023bd527b58b0c113529`
-- `p-2f8193dcb0336a035ebd2c43`
-- `p-01ef25c1ea83df3ef33c8bcf`
-- `p-b25100b9fb4a0d7aa104edaf`
-- `p-ab7caf686b3aa6fc682d73b3`
-- `p-3b7cd3f94b96082350725ceb`
-- `p-69318745dae7d7d0fe90343d`
-- `p-31571240a74296af180e703d`
-- `p-b384c5daaf11de0a90a630aa`
-- `p-5c469add3aaaefabb790634c`
-- `p-812ba648054d01ef23c4ecb8`
-- `p-ebf34ab89c5ba554027679a9`
-- `p-62c3f99f301a54a5ef3647f6`
-- `p-30a67df77d06b14ba5b72f45`
-- `p-151457bd9bba144c58fc72cc`
-- `p-f0677303d073b8693cb1a5ef`
-- `p-9f25dc26c8931c50cd3bbd39`
-- `p-3a2c0aced17219c65219c382`
-- `p-9f17b9df282ad825112cc515`
-
-## rq-cc41ca9dc1f075c8232da314a31dd5f5
-
-- Source: [flemish-foreign-workers-government-decree-2018](../generated/sources/flemish-foreign-workers-government-decree-2018.md)
-- Archived SHA-256: `d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 50
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5bacf62f4b5535a32ca43ffa`
-- `p-cff2acfda3dbddeedf586967`
-- `p-680366d20f5ce4d7527eef2b`
-- `p-16296df0fda3780477fad892`
-- `p-fc7d321b1f6e29d60bdce33c`
-- `p-7aa819bfa370ced957126aa5`
-- `p-203c8bd2208d55c4e00a2641`
-- `p-8a3c4496ec3b91ffe39abfd2`
-- `p-2d060d4bc5f0d0773a849e7a`
-- `p-dec0ecb1df791baad8bd0e3a`
-- `p-5f073beb2b8a0e2b7254dfaa`
-- `p-214c25b489e849efefb874a2`
-- `p-252bdc1a92c133b655be1503`
-- `p-49f450dcc588235e659e3355`
-- `p-7632ca69814f17e3327622c7`
-- `p-6fe803caa1000b594dfe214a`
-- `p-13ebbbbe1f5eb66517b2b217`
-- `p-7183f99049c5bc4a8e593de3`
-- `p-77d8f49baec78312743d6538`
+- `p-8002d953d5eaa2c094cf8aeb`
+- `p-666435437e08b2e054e8dca0`
+- `p-bf4cb417e41c612703bc0ffb`
+- `p-1b56cd1a0f187860e9858483`
+- `p-b20238ed44e41def4459116a`
+- `p-1f5e696404cbab981a16533c`
+- `p-09a72d63600496e2a9b425df`
+- `p-8fb9c45c84b32232de84bc3d`
+- `p-da4fbe55a1a8fd829c0d7406`
+- `p-c46d759ef25f1ef5585d00f7`
+- `p-057d0a48f60abfe75825cb63`
+- `p-8a7c68ce544f33f227e290f0`
+- `p-40397e47e7eca3d3e0e55c5d`
+- `p-33212dc16c70247e42c215fc`
+- `p-eef1f29ca496bc78fca98dc1`
+- `p-e4705e522e3fe997e9201322`
+- `p-7a359b002635934f2f853012`
+- `p-f8af4d7174b51971cc2b6cc5`
+- `p-a541532aac13e8d87e2d7819`
+- `p-ae1a43bb0d36725c31aca98b`
 
-## rq-9693732bfe22937eb831f408f4aa552d
+## rq-bbae2b1a305eec7254465872546a27e0
 
-- Source: [flemish-gipod-decree-2014](../generated/sources/flemish-gipod-decree-2014.md)
-- Archived SHA-256: `fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 18
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4f3c8da72c4bc8b20e8464df`
-- `p-f665f22f236c0893616f7b7c`
-- `p-8ea53b399b54bdf998f1431d`
-- `p-1cc7c06d84d4aaa88be41227`
-- `p-0e3a404df929979cd11d1ed6`
-- `p-06f83c8ee913496b1538646d`
-- `p-29a04919abea69b89f1778e9`
-- `p-bb353eac504cf509d7e7b51d`
-- `p-c07249f3d02846aeb6bb196c`
-- `p-355488767dbf9b59078e6cfc`
-- `p-6121509de0c8de09fc835661`
-- `p-637e88b80fe6509ef83608e6`
-- `p-aa016dcf812ff64ca08aba12`
-- `p-1adc1c52631bfc73b24da6c9`
-- `p-2e1d88540cf76dd65e25b311`
-
-## rq-6408a3a278e2f036841ef985270bbdc5
-
-- Source: [flemish-gipod-government-decree-2016](../generated/sources/flemish-gipod-government-decree-2016.md)
-- Archived SHA-256: `4c24587d0440ca9241f7a795b4b2057ebaf77973b08327ddeb0adb071c2b3c49`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ce8f9b9236a6225b330dcae6`
-- `p-5ba41ae5ca58bcb867915458`
-- `p-2aa98b9b6ff3a183305c616c`
-- `p-220effd103562ed007ae41cc`
-- `p-ffbc8ce116323716dfd7c969`
-- `p-f45ac8d16b95d36e5603d47f`
-- `p-49f80233717c21f012121104`
-- `p-ea9bf5828a1be9c5088e8f4f`
-- `p-e327d082a7249ff025987204`
-- `p-b7b932d6d670d54602ab429d`
-- `p-1283975abada7ffc8c1c3674`
-- `p-911b23bc18cecff24535c2fb`
-- `p-cb7df2ba234f5c50c9c3969c`
-- `p-7508b6b71c7fb2c750d6f1c8`
-- `p-9ccbecad875a308cc8205c1a`
-- `p-0b319cc7cf0416d53eb20f55`
-- `p-f4485e513dc3cafe28391e6d`
-- `p-45121a5109f35855d9d13502`
-- `p-e98c04c1c63addbd576945fe`
-- `p-71b460e3b39cecd99e9c2ac7`
+- `p-19c3498efb6663d80821174f`
+- `p-f3e5e72a534e504408369ca3`
+- `p-84cd1cefd1136adc75d1bd9d`
+- `p-5b262611129653015ab70138`
+- `p-654872536a7f334fcc2ad4a8`
+- `p-801aee7851ef0de0659cf5f2`
+- `p-703c8562b33799b3b0b9c588`
+- `p-ef62ab30451df89c87274d7c`
+- `p-ca8b087fd854e959fcc9bc5a`
+- `p-bfb01c018ec21a51600c6498`
+- `p-4a7525654817634747a9461a`
+- `p-62058ddecf3089dc5d9fa74e`
+- `p-31f4f53d9769864f693cf6fe`
+- `p-bf4e1dc96b217120e867d9dc`
+- `p-56484078885e7ab4695defa1`
+- `p-b8143466dd3a025d6961faac`
+- `p-2612cfb371adeb28c7dec389`
+- `p-111052cea08c6f172c5ee508`
+- `p-6020f3364d51381d4a39bb18`
+- `p-5acdd6597da5292ec61aabd7`
 
-## rq-270f114bdd1060cd9232c5a0c4940c8f
+## rq-f5a0555372252a2e2a5a5ca694f3e5e3
 
-- Source: [flemish-gipod-klip-amendment-decree-2026-01-30](../generated/sources/flemish-gipod-klip-amendment-decree-2026-01-30.md)
-- Archived SHA-256: `5552fed53410a808e89089c57c401910619f228e3342ab6fab2513f56f9388f3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a5cf247550ae368215ad80c8`
-- `p-8d5658dbca37d468bb57da7a`
-- `p-b14677bf6c033592689fcdd9`
-- `p-5e1295051e5331fdf89b09b5`
-- `p-748b010f89876b6de3d56ccc`
-
-## rq-7a98c705dcbb97deb4cbfd78a8bcface
-
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 96
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f6b88d61ecddc5c40e9016ec`
-- `p-7959a677bb6e60e23ff40fd7`
-- `p-513b86a3ca4ac77fec2ce2bd`
-- `p-a2a35cad8d72f778efb24d23`
-- `p-c93900866041a30a06721738`
-- `p-3a2cc4e6cb9db6ed42328c23`
-- `p-fe8699856dc9ebbd7e401e06`
-- `p-870d9736735b608ffc32f497`
-- `p-78c10f151a3636ce33e46afb`
-- `p-b6823fe507de728edfc71974`
-- `p-0ab33c3b282ec329ddbdc869`
-- `p-1638b7cedce25793b507a75b`
-- `p-e3c55f8a6c07352adf1478ca`
-- `p-52da3a5f2fae0cb0108e0533`
-- `p-f49b4df172f392a1636566bb`
-- `p-cc910db81e98b8d43186a9e5`
-- `p-bcb70b59dfa0945b20ece1f5`
-- `p-3c601a0d9cc2e23ca25ff929`
-- `p-88c521311d6bba9d76110865`
-- `p-f949ed84e4f7e9dca91e37ba`
+- `p-21cca3bf34d2157ec68d43d1`
+- `p-5aef414ca0114729bcbea6a7`
+- `p-f9e880592d8b8f4db515f237`
+- `p-4399d147a9dc1f13c94928b5`
+- `p-367863b2346c94fb4494d0b7`
+- `p-5925685fc287fabc9cd35324`
+- `p-2df71893243e432fca9c4bbb`
+- `p-05bcadac666584c0a4a40630`
+- `p-64cf0054c7a455c3e2a68585`
+- `p-a33dcb7785c4f2568c281356`
+- `p-e660d525da069c08c552ae14`
+- `p-28507f440cf55c797bb65488`
+- `p-dd01ad624c94eab7df09e2c7`
+- `p-94a3a8e17da9a9df7434b6fe`
+- `p-2cb5e0f1fb4804130aaee4f8`
+- `p-235feb8cb3230c3771e216e0`
+- `p-ad6fa462befaedd728aa9a2f`
+- `p-f1579c16446197b762ef6fbc`
+- `p-9a40f5f240d53cbf1438fcbd`
+- `p-11c17b88fe23204f32480de8`
+
+## rq-10eddcff4933c6abbc409d4ef81a8ed1
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 47
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3987f007ff57fd81c3a9a313`
+- `p-f0c7dfce7440846ca630e0f6`
+- `p-25fbdf9a09131e2c4ef25f14`
+- `p-fa5c01d164096e296f5c49ad`
+- `p-cb08a303baa6878d17380404`
+- `p-725729a8c0f3f963debaa793`
+- `p-e4ccf4b86d0d789f943ad6ff`
+- `p-674e5ad98e201852704526d8`
+- `p-bd5cdf60e548acf4382ae821`
+- `p-3ed81555667dda121ecffea7`
+- `p-6178c496706b183883c76106`
+- `p-c74a741d38c63a8f8fe17731`
+- `p-7c34b2ddf3b2d3847ec537c1`
+- `p-42a5e1b5c4ffc6002dbe15ed`
+- `p-f5ffe1df4c1a15e0b33a0014`
+- `p-1eb213b8ed8a209f991a382f`
+- `p-210f6fdfae781031d946e0d7`
+- `p-8422fefe1135c8d932397987`
+- `p-8f3440bb686445a9b3c02a83`
+- `p-47e15c51250d24c1ea8e8e25`
+
+## rq-e5e8524c739516d7144f6c0101b9bf32
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 10; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a33da3d5c78a14c8a48508c9`
+- `p-fd26e5c2085933af7a976798`
+- `p-f67896373a60388935597bd8`
+- `p-f7c75fed3f47a85403155a4c`
+- `p-a174a4bc72081f2d6b3f40c0`
+- `p-3d32df5fcb5ffa497a29e4b9`
+- `p-0e17c2a586b9666e19f9e66b`
+- `p-baf1a660a6b339648472d310`
+- `p-6ec8c4318287d765f318433d`
+- `p-ded3c8c217421909d3c2690a`
+
+## rq-00763512d360c9844770a4c07ead0d78
+
+- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
+- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cdd36f343518f95235900549`
+- `p-f7048dbdf945f1e15b1af559`
+- `p-2a06aaaf8ab75a7662c947d0`
+- `p-9b5cff823d4936536152a658`
+- `p-969e06a9b6ef06907cc37052`
+- `p-a896aece5c80badf538bf08e`
+- `p-e13b30269a60bd5c71865f7b`
+- `p-831e98a60d8e6a79bbc582f5`
+- `p-5be67d5964533c9d3c27bb72`
+- `p-21d59dcf5a87033f0aa0c904`
+- `p-ba3d7b28eb68216209e86caf`
+- `p-717fc055cf6cd7be0016a75c`
+- `p-82f99a180f3d944a0998a9ca`
+- `p-f22fd57e48121f93476d9b23`
+- `p-2590bab42e40299d94224368`
+- `p-482d74533e71a99e9a6c24fd`
+- `p-32e351c6ae0aaa0f822e0a2c`
+- `p-069e1423d8b7269b16be35f2`
+- `p-17f875c8579def635aa2ac99`
+- `p-2bf65eb215c2630f67d9a722`
+
+## rq-2ddc9e026927b3c2b02e8fad5edac089
+
+- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
+- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f32c52d4d4ff59884ce77bbe`
+- `p-450a6b72c789ec6c6612dc7f`
+- `p-4ba8590f3c6f95c60ac32936`
+- `p-e6a01a09948a1b66db5a3a7d`
+- `p-9e58c5f8d5be7bce65a7784c`
+- `p-495a48c0698fb31f78f04784`
+- `p-8d7581852254819aead0f906`
+- `p-2fda63a335b7700086a55d07`
+- `p-33a1fcb906223d2662a03030`
+- `p-814fe623c767603eeb8677df`
+- `p-d17d129a5a3894d187cf3567`
+- `p-15468943f55d46996b1fc213`
+- `p-fbaf6f300f2fc04eb776ac73`
+- `p-8209d3c81c5860c660019619`
+- `p-2bfc6261cf225b816e65cf84`
+- `p-51e119fcc68dd9c7ba1b622d`
+- `p-e082527e164eb419f0c83548`
+- `p-c415e8f128bd657c36c3a713`
+- `p-4e900029547758be65ae0b42`
+- `p-478c7a013f373fdfa76d6e03`
+
+## rq-edd6373021f31369ed3535a52b4824f3
+
+- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
+- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f50c3edd1e37c21740320a51`
+- `p-ef0ca45c9ec55596a3bb96d8`
+- `p-0106b92b82e39f23c227a2ac`
+- `p-bc290a0daa77efe5a3ab6550`
+- `p-22057be626211b3265ec304b`
+- `p-4aba6b081953724ecb933352`
+- `p-ee375d9ed1e75bd06c1e7d41`
+- `p-f6205465129ad17c0908e022`
+- `p-9a4f5fd376db78e8acfd42b7`
+- `p-18bcd8c10f0e9867e9aa1f39`
+- `p-9e71e2626a3f25b643dc17cb`
+- `p-76362a4769957f17f664e7a3`
+- `p-346102d68f8e678b24e4ff1a`
+- `p-a9b9c7713c193618785b6055`
+- `p-082e9a39a0af1bab0d207a5b`
+- `p-5288b0b940f393eaa4eca78f`
+- `p-adfde1e12af4810fe0a8fe6c`
+- `p-b7afd8b09c7457486951b49c`
+- `p-e880f48e18f6561c4ae892fc`
+- `p-445de8ebeeda973365b86c98`

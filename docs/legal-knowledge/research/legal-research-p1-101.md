@@ -2,219 +2,266 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1183c0f0d1f8629f17591b1b`
+Batch identity: `rb-c936090ef74e686a16793f59`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-76a326b51c1ceff38b38fd18be4ee4c4
+## rq-2ac820c7b9dc43f57f367d305903fccc
 
-- Source: [mvp-contractor-certificate-solar-water-heater](../generated/sources/mvp-contractor-certificate-solar-water-heater.md)
-- Archived SHA-256: `38594bc98f0067c224f4643eb678a6a38b2221d11611cabb788c39a0b49ae2c8`
-- Authority: FORM; extraction: EXTRACTED
-- Passages: 3; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ac4e416bf384d9dcf3425014`
-- `p-2db07e3931e6ad7dee495a0c`
-- `p-d052d167f57f788fc0a128ed`
-
-## rq-13ae6ec2c80025d5bda7fb2622e23f14
-
-- Source: [mvp-contractor-certificate-windows-doors](../generated/sources/mvp-contractor-certificate-windows-doors.md)
-- Archived SHA-256: `d181dcc041a615385d0c73854e0f6efa9bafa79ccfcd9ecf1f8dd82a67b05f45`
-- Authority: FORM; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-866c9b1bb23f9bb972f64283`
-
-## rq-1abed2300099c241fc0113b4e7674b80
-
-- Source: [mvp-contractor-information-sheet](../generated/sources/mvp-contractor-information-sheet.md)
-- Archived SHA-256: `96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e4c3a4f87020307858e646a3`
-- `p-e9aeaad294d0285faeac63b4`
-- `p-da2df13f6fb33d3ddcd407e3`
-- `p-9cfea8d849d31da31e8a450b`
-- `p-6d43f853bcb9d9c7fe0c44c9`
-- `p-617bd647639864e56b3e205a`
-- `p-5ab7db4e0789ee47e0ddde69`
-- `p-2357d544a5344ba4f15db658`
-- `p-3152aadb08aa2a25ed353ea0`
-- `p-8c948d8513502838dffde146`
-- `p-1a9de43adb7ae662175dc82e`
-- `p-a736bdfcb1d95dad4cb74267`
-- `p-17a9caa4c2727b2d91e48879`
-
-## rq-46754f034cf4d86a1ca5b70f284f7d62
-
-- Source: [mvp-technical-ministerial-decree-2022](../generated/sources/mvp-technical-ministerial-decree-2022.md)
-- Archived SHA-256: `56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
+- Passages: 20; candidate signals: 99
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cafcde18df6cd8403e85bd45`
-- `p-9c60ca8940341fc657c1f8f0`
+- `p-1587779dd1bcf6771dd2c85d`
+- `p-45e8c80784c823afa9d11c52`
+- `p-9c54975f06bbdf7c0481c4c0`
+- `p-76363c73fa7499edc0605cbb`
+- `p-e24955c2f277534e28cab347`
+- `p-0da2607ff60bff3e50fdb46b`
+- `p-0faccd9a3318ef03807f5963`
+- `p-57c019861444605d3c5c045e`
+- `p-93609f1a122d083b79870e40`
+- `p-8af0c577150a1f3c1ad428bd`
+- `p-7379659b1f4bcc9d92bab0d3`
+- `p-45a164a47ed743747625be98`
+- `p-d05287700c4f8b59ab381659`
+- `p-031746bf864a44d44d075ba3`
+- `p-f435f464f50dfc8764d027e2`
+- `p-6b7acdf3deb451355a132d1a`
+- `p-320880fd90618392c1f17428`
+- `p-eb6a1dffca5658cbdcd4e2de`
+- `p-b28607cea85aab4e801ba3c2`
+- `p-8e78a4b6b071aa2b488199c9`
 
-## rq-e15a7fbe272962d3440c272025d50d22
+## rq-98262cee55c69821ad0f72e492f6c110
 
-- Source: [mvp-technical-ministerial-decree-2026](../generated/sources/mvp-technical-ministerial-decree-2026.md)
-- Archived SHA-256: `905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 103
+- Passages: 20; candidate signals: 130
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dc7c9fee2e9b01a0c8fd64f6`
-- `p-0606e474f00fe97d63a01b4a`
-- `p-5a70408ba277ba7fcefa3b02`
-- `p-323910925b8c4d43a9782584`
-- `p-7e3376ce720750c15229d546`
-- `p-7d58df3e39354d818e41cebc`
-- `p-8df5cffd76635044c13ceb83`
-- `p-ea710ca3a7ed2eac07b4f4c3`
-- `p-c513345c6251cedab046f276`
-- `p-c74da19f7d08e35c0cc05983`
-- `p-45779266db614dbeccc59c88`
-- `p-7663b6b1b853ccb496f6e27b`
-- `p-f93bc197723d722760ce2cd6`
-- `p-fddcf9c3f713787d95b6f22f`
-- `p-785b981678b3fbf508619d1c`
-- `p-d2ce736bf1a1c320abb08c75`
+- `p-f155e2b972acac8cbb4fc2ae`
+- `p-3d1af81072f7a12b6fe5693c`
+- `p-9be592589690f944d17368e4`
+- `p-c2065c1bcfce6a88fde53529`
+- `p-285c6a3bf0e9520ae1c7fbe7`
+- `p-c7dea855dfa7d0dd96464403`
+- `p-c9bc27a820c4d2bf4e3ace7f`
+- `p-a0b24d106a67b034a1497a69`
+- `p-0f574acc2775ecf08c3faaf9`
+- `p-3fb2ecc1ba9bc2c8668025ea`
+- `p-1f89dbf80282c9c129e25b0f`
+- `p-d93e4ca5b188421129c5a661`
+- `p-d2bb1a242b672bf81016d91b`
+- `p-3e3d90bc1315cbe8ad54dfb7`
+- `p-97b9415e56ed525fa8f35f6b`
+- `p-13dbce459a93f82b287ae8fa`
+- `p-6ad99749dec447ed231e914b`
+- `p-1c8915de1522ac860f4c97fa`
+- `p-073fde2ea45d7a3864a65287`
+- `p-c7c0164964e9e855d8101c04`
 
-## rq-d4a20c2c26a20713a23372c75b6db4b7
+## rq-71fcb65c09eed58a82b44748ed516b9e
 
-- Source: [nar-cao-164-bicycle](../generated/sources/nar-cao-164-bicycle.md)
-- Archived SHA-256: `2b3f225b9399c3dba2fe4e9869fda527c98b4a451ef8b1136436c50d07c0f19a`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 9; candidate signals: 16
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0a90d4ab4e9bc3242e4107db`
-- `p-d3d8840d059340fdd4762a41`
-- `p-4a7cb9ad341cb7dc2755f78a`
-- `p-b9fc6041e2dcecc04c906238`
-- `p-34540cdb280ebc7f5f541afe`
-- `p-ffe2c51b5c491b7cce8845f8`
-- `p-5c73d2d0a401325fbb23764e`
-- `p-94f933bd24bac775d61a25be`
-- `p-a18fc40941859168a257ac1b`
-
-## rq-77ad53e4179e6e58584efe3bd4f0e8b4
-
-- Source: [nar-cao-68-binding-royal-decree-1998](../generated/sources/nar-cao-68-binding-royal-decree-1998.md)
-- Archived SHA-256: `a38f39bbf165f833857b511533faefacc29724aa6f4861a6de87c732ecf77d11`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 32
+- Passages: 20; candidate signals: 121
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-31eac5397b0fc4067c503a82`
-- `p-ca632064e5bb74c69b6c0a08`
-- `p-102bdf1dc17fe68004e82955`
-- `p-dff2b67d66295bad017807ef`
-- `p-a8f1310ee8e79f96d1e19a10`
-- `p-a6b88e1ce70bfeefe8ad41bd`
-- `p-e199a659cb6c3b67cf764de5`
-- `p-56f296b6bbf50a2c47cfb9df`
-- `p-902950b8e432b48666947111`
-- `p-a4c765aa9a80d3aef8cc6e38`
-- `p-630710db24f62f8b29f32fdd`
-- `p-cbd51fd51de9e9850aac2956`
-- `p-4e9ae1cfcd6028e415541539`
-- `p-162d40b56936133eaf07d3b2`
-- `p-290442e3a81537f9bd75e0da`
+- `p-e16c08df62f05f00c7dbc65e`
+- `p-6fca01a9a5ea406d57a545d5`
+- `p-2de32d8871f9de72ff34a6dd`
+- `p-b77261bfc7723ecc3c1d855e`
+- `p-7286d7573ffb89e6c128e3c4`
+- `p-5d4e0e5196f0f133079c8dcc`
+- `p-d55f80709b191a5bfa886274`
+- `p-8b2bb7f61147ce2bd384b2c5`
+- `p-32d6523488171ffd7062affe`
+- `p-71fffce735de7752808ffdee`
+- `p-b8c3a48b8054ead7c79dffb7`
+- `p-7be20801d3728e395d66044a`
+- `p-bd5ef2144fcc6c7cabe5b5c4`
+- `p-307584280f23aca84bad0e79`
+- `p-b4ea4c0aa777f78b9a2d5df6`
+- `p-bfbaef925ce8e8f212f8a137`
+- `p-8fcb86a818a519720579f0cc`
+- `p-d068bf6aaec333e42e8dfeb6`
+- `p-3a41730441e0fd4e2b0676b5`
+- `p-43fc510434b85ea94e5e19e1`
 
-## rq-83dd3c11a1a9dd1411c8c23587508231
+## rq-3811e57190fd0e04d06670054483ea59
 
-- Source: [nar-cao-68-camera-surveillance](../generated/sources/nar-cao-68-camera-surveillance.md)
-- Archived SHA-256: `fc91e6246d0ae7c656a9fdb4683792a3d4e110dec2b805ea4cd98af428016a9e`
-- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
-- Passages: 16; candidate signals: 31
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1e94d5a7664ada31b0b6e733`
-- `p-7f4073c25848411909a54235`
-- `p-ff1f1a1f2a6fde50ff2afe7a`
-- `p-3d03531952417ff630340957`
-- `p-1e12ade286f8f4427f66f6fb`
-- `p-7fa5b9cb23a29f8b08e124ca`
-- `p-7e0b43416f575e3ac91f797e`
-- `p-2e08c593d02d57f45d815c49`
-- `p-a67d90916909908d9d240e0d`
-- `p-97f79dd0a2376f305cb10864`
-- `p-fbc1562f18db785b626072a6`
-- `p-cbf079d739a28ad7b90c9966`
-- `p-b4c48c61cc9b39d025e12e7f`
-- `p-1d7344fbe0fa4b0b576c25e4`
-- `p-1f08bb4b9db2ca8cfd180f7f`
-- `p-c42fb73db974039f0691e929`
-
-## rq-b17a055f5c70858e3fff34b65322a478
-
-- Source: [nar-cao-81-binding-royal-decree-2002](../generated/sources/nar-cao-81-binding-royal-decree-2002.md)
-- Archived SHA-256: `a6fb44bc5305c314e8e9ca55c72ef6e7f7003727eea774798f4c35ce7b23e5dc`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 54
+- Passages: 3; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-19867b7d234e0f0863d699f9`
-- `p-837549a839dd17c7e5e43f53`
-- `p-c3197c97e6e3a82af1be81cf`
-- `p-1e1e85717a13edb40a568a3c`
-- `p-1f9af2582c7d995199eb4e31`
-- `p-804a49a709224ec622311cd3`
-- `p-ddce91405a04f155eb26473a`
-- `p-65f8e27b19feeee303d8e051`
-- `p-ec388b01ec3915e6131d4482`
-- `p-e7b73a08cd0fce3d80707a84`
-- `p-84b58fb86729ca780a32263c`
-- `p-b9a85312913f67aa87c8ddf8`
-- `p-7f564e18e0f64de072e09f27`
-- `p-f5c2e476d647a7f1fc66ddca`
-- `p-d09463ec36810e0f0a18934e`
-- `p-4fffed4202fc607fe4ab5efc`
-- `p-4f11c1751a1a9db6047fb8c1`
+- `p-46b06b75966c20e799000b5f`
+- `p-c0b25a4d0114060cd88c6403`
+- `p-03c56c195bdac3266202140f`
 
-## rq-3896bfdfbbc937a30c1a9585817d76bc
+## rq-a8dda0585515c41e73127ee9da4d2d5e
 
-- Source: [nar-cao-81-online-communication-monitoring](../generated/sources/nar-cao-81-online-communication-monitoring.md)
-- Archived SHA-256: `12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Source: [brussels-public-road-code-2024](../generated/sources/brussels-public-road-code-2024.md)
+- Archived SHA-256: `064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 123
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eeb681db3cc6a7bee4e36059`
-- `p-1099e8aceb530fa7ddd2aad3`
-- `p-987541a7482e6217e5d78570`
-- `p-9a55abb56d65b8cfcb94d41e`
-- `p-e40040d827cef9b4ca8364b5`
-- `p-83a474610ee89b321161e963`
-- `p-16f33acd6d414c9805057217`
-- `p-4b293f8c933318ffc118da68`
-- `p-ca6cc5da164e79eabb7b21cb`
-- `p-d73f77a61438a3230b622a48`
-- `p-302ee0f994747bfecf3319a3`
-- `p-af0e72daff554aa47cc11e5d`
-- `p-4a03fb3ba8f26a5627213124`
-- `p-f5707748ff1e1b1df56b5298`
-- `p-b357bd1fe5587487a9257517`
-- `p-0ec901f5e0a06d83c099b18e`
-- `p-138b8d0b6e2f4484b0ef8f54`
-- `p-d7fc76c7340bc5ee2fbdfbc2`
-- `p-38eac210f2e1a728b6cae33b`
-- `p-147889fb90c5d5428425572d`
+- `p-81a945413652e9cd7317f575`
+- `p-881605a4836e3740491f9d56`
+- `p-45d0567dfd7e6e1b8bf8fed3`
+- `p-fcdb5c755f3298d55eb53cbc`
+- `p-498e0d7e8a7350900093648d`
+- `p-4a94efe2bb17a0b30d529401`
+- `p-cfe22c4fb6e4dcdf520f3782`
+- `p-3d544e667292d6f1393e5033`
+- `p-78e42d1afaa25040170fc066`
+- `p-94aec3bcca184be85361b0dd`
+- `p-94d151ccc05b848c0d093765`
+- `p-6014fcfd94fdac03bf7afe08`
+- `p-00285fc7c5d851576fc196d5`
+- `p-e0ca02d71bce4ed61f081b84`
+- `p-0aee095ebe4a522e8c562983`
+- `p-13e7549d444d60ec1ff7f202`
+- `p-3c9f3730c4123846a82daf57`
+- `p-13809dd6c3e77781282c85be`
+- `p-1c393b6842546e077d4fd3a9`
+- `p-9f1c98b3f1eaf27eb56e8470`
+
+## rq-991f60d8b125e062a53353f317d16441
+
+- Source: [brussels-public-road-code-2024](../generated/sources/brussels-public-road-code-2024.md)
+- Archived SHA-256: `064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c6188d3a919beb78120e861f`
+
+## rq-1c6195f8b122ea02dce7060a62f50371
+
+- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
+- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 55
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5536443cc032bfd98ac11b9f`
+- `p-1526e6e76a12658c3029cfe5`
+- `p-68c4fcdeffde31011fdca0bd`
+- `p-93ba9a7ed521b6787d66602e`
+- `p-2a1cc26bd938ac274ea7d785`
+- `p-e9423cc979e7764a70512e64`
+- `p-5d5b3b573057993c249797f3`
+- `p-82060a439406e3c6c59b6545`
+- `p-59b681e32a6dfee04542af2d`
+- `p-6c314d520526575a0be3c680`
+- `p-c656b1a54948f8229e12f55e`
+- `p-b04b668289b8272dbd48882d`
+- `p-e7df684d26c080f1ea5a4403`
+- `p-7c0d18ad0b65e06580a93b12`
+- `p-dfab9609212e5c370f79b053`
+- `p-f407cb04cdc1c49b360fa9ba`
+- `p-45418a3b3e498e09103c43d1`
+- `p-9b1aa4fab69be9604e47aadd`
+- `p-2897ee24f58827f6787dc8d7`
+- `p-8fd5a53dde6b0c7988329b3a`
+
+## rq-63b31a94de63e19fe431b633903c5270
+
+- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
+- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 60
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ca90905b49478bc865cbf3dd`
+- `p-cb399f8e40104e8f40a3f27e`
+- `p-baa8870c1067fda7d15ad612`
+- `p-d99694be97a88db8ce34816c`
+- `p-1cee7f96081afcf038f3187d`
+- `p-9cfa586425a28e3be644e667`
+- `p-e5c928854f6467cff483cde3`
+- `p-af4f3c2973f443fad94c2528`
+- `p-94b97f2d540930087f62017f`
+- `p-f2a90b4dc1681f077459cdb6`
+- `p-731f741450df289ed4ed7933`
+- `p-7b81b97bd97f2c24d1ca2139`
+- `p-c207ab6320f1e3fb76981340`
+- `p-844eb326da04961da6ee8123`
+- `p-4e72f7354ff8b3edf0f098b9`
+- `p-9c7ea8d64fbe4baa0db53cc9`
+- `p-07b5cb1361b4a5b469b7ede9`
+- `p-f143aab933fc0c9944e5eb43`
+- `p-37448996c33a756b842bd569`
+- `p-462c06bc4713b48df00691f1`
+
+## rq-6e29f8cfcf913dd1bfc09cc4bafa059f
+
+- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
+- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 61
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d1a1697d7a5b6db1171db5f4`
+- `p-9e243e3dca1ab894e52a1958`
+- `p-8be26a7d9c7834dd4f82524e`
+- `p-3aca0917a507635db2869203`
+- `p-a1eff7e515c121605ce7e85b`
+- `p-96d3175ceddcc2a727518b63`
+- `p-a0a770dad99dbe6ea0b1fd62`
+- `p-7ae44d83f23de9e416a052e8`
+- `p-f0e640d8bea41d7ef94d883a`
+- `p-b2983cd1e722c5b58c0f14ae`
+- `p-00febc4a32d4d822fb089790`
+- `p-be35dc6e58c9bff0139560b9`
+- `p-a64afa9c239fc1b844294f6b`
+
+## rq-825773e4b91479128bb20055b723eb58
+
+- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
+- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 82
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c5036fc1560bf2c38218ca08`
+- `p-dc13620225bffacd03318f2d`
+- `p-990e452ffc00dc7ff2836fe9`
+- `p-2ee44120a4d5844cf1a96396`
+- `p-946661fe5d5cbd585772a7be`
+- `p-6c0cca51bbfdb25f53d4fded`
+- `p-cf5f96fff9189dd4d4a43e50`
+- `p-a922974c586f09de055e4342`
+- `p-7506e2ca1dddf6f82a2c0747`
+- `p-88493b3446aa43c5357c89c0`
+- `p-da535ec8b0b8f65fbbb12d32`
+- `p-23409422a12fd852a693371a`
+- `p-2903f19fc80f7d717511f4af`
+- `p-41bcafc528ee8ec9c85d3058`
+- `p-958bff62177a9f88be9e63e8`
+- `p-e3af16afdc71b0ef60692f5e`
+- `p-8346b4385dcbca06668292f2`
+- `p-0ef29e75b7249122d10f4bf8`
+- `p-187fb8a6b053b0abd5a808ce`
+- `p-85718e111c31b562c446e26b`

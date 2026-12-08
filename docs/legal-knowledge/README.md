@@ -107,7 +107,7 @@ A proposition is PROPOSED until an independent reviewer explicitly records a res
 
 ## Research assignment Markdown
 
-Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
+Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Within each priority, the [research order](research-order.json) sets the sequence: batches P1-001 to P1-020 keep the package membership and order they had when they were assigned, and every later batch puts packages from sources in Flie's most needed relevance group first (official attendance, declarations and withholding; then employment, working time, leave and payroll; then privacy; site safety; invoicing; contracts and public works; regional site obligations; and last product, chemical, machinery and vehicle rules), keeping queue order within a group. A source matches the first group with one of its prefixes; a source no group names comes last. Relevance follows the product's ticket priorities in the [construction expansion](../belgian-construction-plan.md), not legal severity or applicability. When a new source is archived, add its ID prefix to the right group. If a frozen package leaves the queue because its source changed, the renderer stops; update the frozen list deliberately with whoever coordinates those batches. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
 
 The read-only structured legal documents workflow publishes fresh Markdown assignments in its legal-research-markdown artifact. Refresh the repository snapshot deliberately after corpus changes using the latest verified legal-review-packages artifact (or a local queue):
 
@@ -115,6 +115,9 @@ The read-only structured legal documents workflow publishes fresh Markdown assig
 python3 scripts/legal-research-markdown.py \
   --queue dist/legal-review \
   --output docs/legal-knowledge/research
+python3 scripts/legal-research-markdown.py \
+  --queue dist/legal-review \
+  --output docs/legal-knowledge/research --check
 python3 scripts/test-legal-research-markdown.py
 ```
 
