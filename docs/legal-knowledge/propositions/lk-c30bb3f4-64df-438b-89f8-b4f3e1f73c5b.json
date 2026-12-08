@@ -61,6 +61,46 @@
       "passageId": "p-5dd5ec00b109c5b20e81f3af",
       "versionId": "",
       "quote": "(1)<W 2025-07-18/06, art. 143, 329; Inwerkingtreding : 01-03-2026>"
+    },
+    {
+      "id": "e8",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-5dd5ec00b109c5b20e81f3af",
+      "versionId": "",
+      "quote": "de werknemer aan wie, in toepassing van de wetgeving die betrekking heeft op het in dienst hebben van vreemde arbeidskrachten, de arbeidsvergunning niet mag worden geweigerd;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-5dd5ec00b109c5b20e81f3af",
+      "versionId": "",
+      "quote": "de persoon die krachtens de toepasselijke wetgeving de hoedanigheid van vluchteling bezit."
+    },
+    {
+      "id": "e10",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-27b97e15f0e3639db444a94f",
+      "versionId": "",
+      "quote": "moet op het ogenblik van de uitkeringsaanvraag opnieuw voldoen aan de voorwaarden van artikel 30 of 33 om tot het recht op uitkeringen te kunnen worden toegelaten."
+    },
+    {
+      "id": "e11",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-27b97e15f0e3639db444a94f",
+      "versionId": "",
+      "quote": "(1)<W 2025-07-18/06, art. 114, 329; Inwerkingtreding : 01-03-2026>"
+    },
+    {
+      "id": "e12",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-dd5bfa3ae394f4a5c55fe2fc",
+      "versionId": "",
+      "quote": "indien hij een grensarbeider is, woonachtig in het buitenland, die in Belgi� tijdelijk werkloos wordt gesteld;"
     }
   ],
   "actor": {
@@ -73,22 +113,31 @@
   },
   "conditions": [
     {
-      "text": "A foreign worker loses benefits 90 days after his work permit expires (with exceptions such as refugees and workers whose permit cannot be refused).",
-      "evidenceIds": ["e3", "e7"]
+      "text": "A foreign or stateless unemployed person loses benefits 90 days after his work permit expires (art. 69 § 2); this does not apply to a worker whose work permit may not be refused or to a recognised refugee.",
+      "evidenceIds": ["e3", "e8", "e9"]
+    },
+    {
+      "text": "A foreign or stateless worker whose work permit expired and who resumed work under a new permit after a period of 90 days must again meet the admission conditions of art. 30 or 33 when applying for benefits (art. 43 § 2, with exceptions for workers allowed to settle in Belgium with their family, workers whose permit may not be refused and refugees).",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
     {
-      "text": "The Minister determines cases in which benefits may be granted to an unemployed person not actually staying in Belgium.",
-      "evidenceIds": ["e6"]
+      "text": "The Minister determines the cases in which benefits may be granted to an unemployed person not actually staying in Belgium. Art. 39 of the ministerial decree of 26 November 1991 lists them; among them is a frontier worker living abroad who is placed on temporary unemployment in Belgium (3°).",
+      "evidenceIds": ["e6", "e12"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The 90-day periods in art. 43 § 2 and art. 69 § 2 are the wording in force from 1 March 2026 (Act of 18 July 2025).",
+      "evidenceIds": ["e11", "e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Research package rq-02c424b01aca8784044125388dc7007f (p-27b97e15f0e3639db444a94f); Research package rq-7b3940248240b3f545863a06bda4a58d (p-5dd5ec00b109c5b20e81f3af, p-fca3a89962f381bf747ad5e6).",
+    "Research package rq-02c424b01aca8784044125388dc7007f (p-27b97e15f0e3639db444a94f); Research package rq-7b3940248240b3f545863a06bda4a58d (p-5dd5ec00b109c5b20e81f3af, p-fca3a89962f381bf747ad5e6). Context passage outside the packages: p-dd5bfa3ae394f4a5c55fe2fc (art. 39 of the ministerial decree of 26 November 1991, source unemployment-ministerial-decree-1991, Justel consolidated text as archived).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
-    "EU social security coordination (Regulation 883/2004) can override the residence condition for frontier workers on temporary unemployment; it was not read. For Flie, a worker's residence country and work authorisation are personal data held only where a defined purpose requires them.",
+    "Art. 43 § 1, third paragraph (arts. 35, 36, 37 § 2 and 38 § 2 apply to foreign workers only within the limits of an international agreement) is not covered here. EU social security coordination (Regulation 883/2004) also bears on the residence condition for frontier workers; it was not read. The other cases of art. 39 of the ministerial decree (holidays, job search abroad, cultural and sports events) are not recorded. For Flie, a worker's residence country and work authorisation are personal data held only where a defined purpose requires them.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "id": "lk-619c8837-a564-4965-909c-52318a047e40",
-  "kind": "prohibition",
+  "kind": "reference",
   "title": "SIOD checklist 2026: examples of employer infringements in temporary unemployment",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -61,6 +61,22 @@
       "passageId": "p-030838670f60b112233c3da5",
       "versionId": "",
       "quote": "Deze lijst is echter niet exhaustief."
+    },
+    {
+      "id": "e8",
+      "sourceId": "siod-checklist-2026",
+      "sourceSha256": "a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c",
+      "passageId": "p-030838670f60b112233c3da5",
+      "versionId": "",
+      "quote": "Inbreuken werkloosheid begaan door werknemers:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "siod-checklist-2026",
+      "sourceSha256": "a2aa44291e06acc1debeea88888b56a31ac396630d68d0dd081aac1c8a3e2d2c",
+      "passageId": "p-030838670f60b112233c3da5",
+      "versionId": "",
+      "quote": "Lijst met de belangrijkste inbreuken die de RVA tijdens controleacties kan vaststellen."
     }
   ],
   "actor": {
@@ -68,10 +84,15 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "The checklist gives as examples of employer infringements: announcing temporary unemployment while workers still work and falsely confirming worked days as temporary unemployment days at month end, not marking work performed on the unemployment control card, and misuse or improper use of temporary unemployment.",
-    "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
+    "text": "The checklist gives as examples of employer infringements the National Employment Office may find: making the monthly notification of the first effective day of temporary unemployment for economic reasons for a worker while still letting that worker work, and at month end falsely confirming the days worked as temporary unemployment days; and misuse or improper use of temporary unemployment.",
+    "evidenceIds": ["e9", "e2", "e3", "e4", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The same list gives separately, as infringements by workers and not by employers, among other things not marking the work performed on the unemployment control card.",
+      "evidenceIds": ["e8", "e5"]
+    }
+  ],
   "exceptions": [
     {
       "text": "The checklist states the list is not exhaustive.",
