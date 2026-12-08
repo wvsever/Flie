@@ -2035,6 +2035,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae',
   },
   {
+    id: 'flemish-foreign-workers-amendment-2024-04-26-gazette',
+    title:
+      'Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (pp. 70069 to 70071, Dutch and French)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/06/04_1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '55a3957cda0c364da38142be6d0cca4bb3efe392995a7feb113d717d90a5daba',
+  },
+  {
     id: 'flemish-foreign-workers-amendment-2025-11-28',
     title:
       'Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)',
