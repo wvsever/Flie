@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 566. Passage ranges: 79818.
+Sources: 567. Passage ranges: 79843.
 
 ## Extraction status
 
-- EXTRACTED: 553
+- EXTRACTED: 554
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -347,6 +347,7 @@ Sources: 566. Passage ranges: 79818.
 | [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 81 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
+| [Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)](sources/flemish-foreign-workers-amendment-2024-04-26-gazette.md) | VERIFIED | EXTRACTED | 25 |
 | [Flemish government decree of 24 October 2025 amending the agency work code of conduct and the decree of 7 December 2018 on foreign workers (amends art. 79/1, replaces art. 79/2, adds art. 79/3) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2025-10-24.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2025-11-28.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 4 September 2026 amending arts. 79/1 and 79/3 of the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2026-09-04.md) | VERIFIED | EXTRACTED | 4 |
