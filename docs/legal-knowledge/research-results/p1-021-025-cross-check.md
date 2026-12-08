@@ -876,3 +876,114 @@ The G3 tax-withholding propositions are unchanged: neither new source adds anyth
 - Whether the PC 124 flexi-job CAO of 15 October 2026 binds employers. No royal decree adopting its exclusion and no decree making it generally binding was found; Liantis leaves inspectorate enforcement open.
 - The EUR 18,440 Belcotax field limit against the statutory EUR 8,955 cap is unchanged; C/88 gives no amount.
 - `rsvz-withholding-start-2026-10-30` still has no copy (not relevant to this list).
+
+## Fifth update with main's new downloads
+
+Main added Check Out at Work sources (Beswic news of 9 October 2026, advice 281 of the High Council for Prevention and Protection at Work, National Labour Council advice 2.465, a news item of 14 February 2026, the RSZ leaflet), a news.belgium.be copy of the RSVZ press release of 28 September 2026, the Programme Act of 18 July 2025, the royal decrees of 12 December 2024 (withholding-tax annex III) and 18 August 2025 (overtime annex III), and the Belcotax pre-opening brochure of 3 November 2026. Three checks applied them; only `limitations` changed. Opinions, press releases and guidance never override a law text: conflicts are recorded as `Contradiction:`.
+
+## Check Out at Work guidance and advice
+
+
+Checked 57 propositions (A05, A08, A09, A11). Changed 21. All 21 changed files pass checkprops (OK) and prettier. Stale passage IDs across all 57 files: 0 (272 IDs checked against generated/search-index.jsonl). Only appended limitations; evidence, claims, ids, kind and review untouched. Cleaning/maintenance (A08 cleaning, A09) and article 30bis propositions left unchanged: the new sources do not bear on them.
+
+### New sources applied
+- `beswic-check-out-at-work-2026-10-09` (FPS Employment Beswic news, 9 Oct 2026, guidance). `p-2930d3634d838e7ad836b8fe`: OUT registration mandatory from **1 April 2027**. `p-b278fda4a3de262f73aafe01`: Programme Act 30 May 2026 arts. 124-131 bring in IN and OUT registration, made in real time by the person on site, with no anticipatory registration; the (sub)contractor must make check-out possible; the **royal decree of 16 September 2026** is the implementing decree that adapts the royal decree of 11 Feb 2014. `p-2dba88609328825894a05e79`: in force from 1 April 2014; threshold EUR 800,000 until 29 Feb 2016, EUR 500,000 from 1 Mar 2016.
+- `rsz-ciao-leaflet-construction` (RSZ leaflet, undated, guidance). `p-4edcc0eb2095a8d3b70bae2e`, `p-adb995d376d6050a86c68b41`: from 1 April 2027 for works in immovable property and delivery of ready-mixed concrete. Workers register IN on arrival and OUT on leaving, immediately and on site. They can use a smartphone (the employer's app, a QR code or link, or the "Check in and out at work" service with itsme, MyGov, eIDAS or TOTP, geolocation on) or a badge or another employer means. `p-e269421b5f32aa4a895c40c4`: worker and employer can view registrations.
+- `nar-advice-2465-attendance-registration` (NAR advice 2.465 of 21 Oct 2025, not law). `p-1f4a58d40d77313b6530b667`, `p-9a3725d80fd54c835bfa2c88`: the draft law and draft decree take effect at the latest 1 Jan 2027. `p-8945046442ec80d69e8d90cc`: it is presence registration, not working-time registration; scope and the EUR 500,000 threshold are unchanged; draft art. 31ter §2 6° reads "each arrival and each departure". `p-9f023fc84b0818ad77c1bd57` to `p-4285dc389eb540e669b39235`: art. 132/1 level 1 is an administrative fine, in practice imposed on undertakings; the Council was split on moving responsibility to workers. `p-d037e9c12335499c2a8986ae`, `p-ff8c879ceb6c69353102cf94`: geolocation concerns and access to the data.
+- `hrpbw-advice-281-check-out-construction` (High Council advice 281 of 2 June 2026, not law). `p-3b680f377d402f932ce39af3`: registration in real time by the person, at the start and end of activity, with no anticipatory registration. `p-d84646e9001b33a9e79f8fb3`: foreign workers cannot use the app when no device is on site. `p-23fbd5817c4c90410a355e2d`: asks for a transition period; GDPR applies.
+- `news-construction-check-out-2026-02-14` (press release, not law). `p-86fb15875223b8fe6e2ff18a`: the Council of Ministers approved the draft royal decree on 13 Feb 2026; departure registration is immediate and on site; the draft went to the Data Protection Authority (DPA), the High Council and the Council of State for advice.
+
+### Propositions changed
+- [Programme Act art. 127 IN/OUT](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): start-date contradiction updated, real-time rule, registration means (answers the "employer's own means" question in guidance only), presence not working time.
+- [Programme Act art. 124 data](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): start date; NAR confirms the arrival/departure wording; geolocation is in guidance only.
+- [Programme Act art. 126](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): start date; real-time rule.
+- [Programme Act art. 125 device](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): start date; registration means and the HRPBW concern about missing on-site devices.
+- [Programme Act arts. 130-131 sanction](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): start date; NAR on the level 1 fine, enforcement practice and the split view on responsibility.
+- [Bill 31quinquies](../propositions/lk-5de874c9-0586-4b20-b126-c6261cc74b9c.json), [Act 2013 chain duty](../propositions/lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c.json): start date; real-time rule.
+- [Bill 31sexies daily](../propositions/lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b.json): start date; real-time rule; presence not working time.
+- [Act 2013 31sexies](../propositions/lk-6c92090c-6c28-48df-b379-c858c73b7630.json): start date; real-time rule; registration means.
+- [Act 2013 threshold EUR 800k](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): start date; threshold history and unchanged scope.
+- [Bill threshold EUR 800k](../propositions/lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8.json), [Bill personal scope](../propositions/lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446.json): threshold history and unchanged scope.
+- [Bill data items](../propositions/lk-0f7f8acd-f12d-4440-b129-834dd5e1dc25.json): NAR on the arrival/departure time; geolocation in guidance only.
+- [Bill access to data](../propositions/lk-20919dea-8500-4819-9a2e-71005602170c.json): leaflet and NAR on worker and employer access.
+- [Act 2013 system/equivalent method](../propositions/lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8.json): real-time rule; the guidance names the "Check in and out at work" and Checkinatwork services, which the law does not.
+- [Bill system components](../propositions/lk-092a37fd-953c-44e3-9bc1-cbb80ca68b6f.json), [Bill royal-decree delegation](../propositions/lk-abca707e-abce-4eb0-89d6-ad5971efc74f.json): real-time rule; the 16 Sept 2026 decree named as the implementing decree.
+- [Bill registration means](../propositions/lk-b22b6eff-cefa-4e3f-b884-259556661389.json): registration means in guidance; foreign-worker concern.
+- [Bill personal data](../propositions/lk-62340e61-eda4-44d2-9ca4-129f7623133a.json): draft decree sent to the DPA; HRPBW on GDPR. The DPA advice is not archived.
+- [Bill entry into force](../propositions/lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630.json): Beswic confirms the 1 April 2014 start.
+- [Memorandum purpose](../propositions/lk-2ce3f145-0046-418a-9dca-7af1723a6dc8.json): purposes stated by Beswic and NAR, including the 183-day rule.
+
+### Contradictions
+- **Start date (1 Jan vs 1 April 2027): not resolved, and the guidance side is stronger.** Beswic (9 Oct 2026) is FPS Employment's own guidance. It post-dates the Gazette publication of royal-decree-2026-09-16 (25 Sept 2026), names that decree, and still says 1 April 2027. The RSZ leaflet also says 1 April 2027. Law: royal-decree-2026-09-16 art. 8 (`p-234af3c95525b1b18e73b4d0`) and Programme Act arts. 129 and 131 give 1 Jan 2027. NAR (Oct 2025) reported "at the latest 1 Jan 2027", which matches the law. The earlier Liantis line still stands, but its implied explanation (the guidance came before publication) no longer covers the gap. The new line says this explicitly with "Contradiction:". No archived legal text sets 1 April 2027.
+- Sanctions (NAR, opinion only): the minister's representative expected responsibility to shift to workers; the adopted art. 130 only adds "each arrival and departure". This is recorded as a split view, not as a legal conflict.
+
+### Still open
+- Instrument for 1 April 2027: there is no archived royal decree or Gazette text moving the commencement. A search for "1 april 2027" found only guidance and the welfare-act annotations.
+- Legal basis for the leaflet's "ready-mixed concrete" scope: not checked in this pass.
+- Whether each registration means in the leaflet (employer app, badge, QR code) meets the statutory "own means" and equivalent-method rules: settled by no law text.
+- Data Protection Authority and Council of State advice on the draft decree: not archived.
+- Geolocation: appears in guidance and the NAR opinion only, in no archived law text.
+
+## RSVZ press release on news.belgium.be
+
+
+### New sources applied
+- `news-rsvz-withholding-2026-09-28` (news.belgium.be, guidance, not law). Its text is word for word the same as the already archived `rsvz-withholding-press-release-2026-09-28`.
+  - `p-f90ddb39f1584f59a7917a9b`: the Programme Act of 22 December 2023 introduced the withholding. Payers check before paying the invoice and withhold 15% excl. VAT, paid "aan het RSVZ". No bank account is named.
+  - `p-faf683cd293ea16224aeec56`, `p-f3dcae0ec64cfe4ef12933db`: from 1 October 2026 RSVZ informs construction and cleaning enterprises and sends warning letters monthly, preferably by e-Box.
+  - `p-e4615daee3c18eaa21b435ab`: the withholding "treedt eind oktober in werking" (end of October, no day given). It names www.checkinhoudingsplicht.be with green, grey and red statuses. Red is valid only at the moment of consultation. Green and grey stay valid until the next monthly update, or are changed at once if the obligation ends. For red, the platform gives the payment information.
+  - `p-ea0c04345606c89efc2546b3`: debts counted are mainly unpaid contributions, certain administrative fines and the company contribution. Excluded: debts under a payment plan that is kept, debts under court dispute, and debts below the statutory threshold, EUR 2,647 for 2026.
+- `programme-act-2025-07-18` (law; Justel text updated to 4 August 2026). Its Title 7 (arts. 235-246) only amends the contribution rules of RD no. 38 (arts. 11, 13, 13bis, 17, 17bis § 1bis) and art. 42 of the Programme Act (I) of 24 December 2002, in force 1 October 2025. Searches for 30bis, inhoudingsplicht, 15/1, Kruispuntbank, meewerkende vennoot and invorderingswetboek found no RSVZ withholding, KBO register, 30bis/30ter or Recovery Code provision. Its VAT chapter (arts. 52-55) changes VAT rates, not art. 20 § 2 of VAT RD no. 1. **No bearing on G2/G3; no proposition changed on it.**
+- `withholding-tax-royal-decree-2024-12-12` (law): art. 1 replaces annex III of the RD/CIT 92 (payroll withholding scales; the annex itself is an image and is not extracted). Art. 2 applies it to income paid or granted from 1 January 2025. It says nothing on arts. 403/404 CIT, Recovery Code arts. 53-58, 30bis/30ter or directors' liability. **No bearing on G2/G3; no proposition changed on it.**
+
+### Propositions changed
+- [Start date: from 30 October 2026, 15% withholding](../propositions/lk-67bbe499-47ca-4496-aae6-fbfbfd282967.json): added a cross-check. The news release says "end of October" with warning letters from 1 October 2026 and names no instrument that sets the start date. The instrument is still NO_COPY.
+- [Title 5 ch. 1 entry into force by the King, at the latest 1 July 2024](../propositions/lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601.json): same start-date cross-check.
+- [Committee member: operational at the end of 2025](../propositions/lk-7b342a47-cede-4eee-9ed6-192d9a8ea936.json): rewrote the contradiction line. Before, it said the press release gives 30 October 2026. It actually says "eind oktober" (correction naming both copies).
+- [Check the co-contractor before every payment; status validity](../propositions/lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json): added RSVZ's own statement of the three statuses and their validity. It agrees with OECCBB/INASTI. No legal basis in art. 15/1 §§ 4-6.
+- [RSVZ public database](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json): same status cross-check.
+- [Committee report: database and check website](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json): same status cross-check. The guidance confirms the address and that the service covers RSVZ debts.
+- [Debts counted and EUR 2,647 threshold](../propositions/lk-7de305a5-c478-4dbd-bc93-071a8e083578.json): added a cross-check (debt categories, EUR 2,647 matches the index computation, "certain" fines fit the phasing) and a contradiction about contested debts.
+- [Which debts count; EUR 558.55 de minimis](../propositions/lk-06568953-81fa-433e-a50f-d0e96f0af424.json): same two lines.
+- [15% withholding paid to RSVZ (programme act)](../propositions/lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json): added a cross-check. The release says the 15% is paid "aan het RSVZ", which fits RD 2024-07-17 art. 53bis/2, but it names no account, so the conflict with the RSZ guidance is not settled.
+- [Bill text: 15% withholding for RSVZ](../propositions/lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json): same account cross-check.
+
+### Contradictions
+- New: RSVZ's own press release (news-rsvz p-ea0c04345606c89efc2546b3 = rsvz-withholding-press-release-2026-09-28 p-9821f76d7f3ab432c9559aba) excludes debts under court dispute. royal-decree-38-1967 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da) has no such exception. This is the INASTI communication OECCBB reported. Recorded in lk-7de305a5 and lk-06568953. Guidance does not add the exception to the law.
+- Corrected: lk-7b342a47 said the press release gives 30 October 2026. It gives only "eind oktober". 30 October 2026 comes from the rsvz-withholding page (p-1240245f018e3618a0ddb72c) and private sources.
+
+### Still open
+- The instrument that sets the RSVZ withholding start (30 October 2026) and defers the 1 July 2024 entry into force is still not archived (`rsvz-withholding-start-2026-10-30`, NO_COPY). The news release does not name it.
+- Legal basis for the 50% overall cap and for status validity: the news release is silent on the cap and states the validity rules only as RSVZ practice. No archived law text supports either. lk-ca3582d9 was not touched.
+- Which account receives the RSVZ part (RD 2024-07-17 art. 53bis/2 says the RSVZ account; RSZ guidance says the RSZ account): still open. The release says "aan het RSVZ" but names no account.
+- G3 (tax withholding, Recovery Code, RD 27 December 2007): none of the round I sources bears on these propositions. Nothing changed.
+
+## Programme Act 2025, withholding-tax and overtime decrees, Belcotax pre-opening brochure
+
+
+### New sources applied
+- `programme-act-2025-07-18` (law; Justel, published 29 July 2025, text updated to 4 August 2026, `p-0d003ee94f4f6f0ed99a152e`). Art. 53 (`p-b5b8e06bad644db1dd7f71dd`, `p-72304fae201085ab103f1699`, `p-5da9a6ce4983c666e23e7700`, `p-a99d797a0b53dc61ca4baf7b`, `p-9e9ebce6968650137099d80b`) replaces VAT rubric XXXVII (demolition and reconstruction). Art. 55 (`p-d52fa8469d04d41c6a755c85`) puts the VAT chapter into force on the day of publication, 29 July 2025. This is the law text behind the FisconetPlus "Act of 18 July 2025, from 29 July 2025" version already cited, and it confirms that version. The act has nothing on flexi-jobs, team work (art. 275/5) or the work bonus itself. Art. 81 (`p-996d390d7881518724c9a87a`) only links a new employer-contribution ceiling to the work-bonus wage limits. Arts. 65 to 69 extend the 180-hour overtime rules to 2025 (tax reduction under art. 154bis and withholding under art. 275/1).
+- `withholding-tax-royal-decree-2024-12-12` (law). Art. 1 (`p-a5d637cd1f7eee6062f5dcbf`) replaces annex III of the KB/WIB 92. Art. 2 (`p-9fb3f1f5d5fac5b4c7af032b`) applies it to income paid or granted from 1 January 2025. The annex itself appears in the archive only as an image that was not included (`p-c83fc3f5589388ce99b2bdee`), so the decree gives no scales, no team-work amount and nothing on annex IIIbis or code 57. Justel records ratification by the Act of 11 December 2025.
+- `overtime-annex-iii-royal-decree-2025-08-18` (law). Art. 1 (`p-668fec4074fd33185ff93162`) extends "until 30 June 2025" to "until 31 December 2025" in no. 45.2 of annex III (overtime), with effect from 1 July 2025 (art. 2). It confirms that annex III was replaced by the RD of 12 December 2024 and amended by the RD of 17 May 2025. It does not bear on any proposition in this list beyond the code-57 note.
+- `belcotax-on-web-preopening-brochure-2026-11-03` (guidance, temporary version for income 2026 tests; definitive version due at year end, production February 2027, `p-ed489a12e1731908321c4ad4`). Field 2.198, code 262 (flexi-job pay of a non-pensioner, `p-801d6c42f9b7c12e031b620a`; refund qualification 88, `p-ab85a09c0047821810043daf`) is validated as "<= 18000,00 EUR Maximum flexi-job niet gepensioneerd" (`p-509609b217de41d0a18b5d09`). The brochure has no team-work entry (searches for ploegen, onroerende, 275/5, 2755, 13,75, 17,64).
+
+### Propositions changed
+- [Bill text: 6% VAT demolition and reconstruction](../propositions/lk-98fe4203-4ba9-42c9-a202-6077e6342cbd.json): Programme Act 2025 art. 53 and art. 55 confirm the version of § 1, § 4 and § 5 in force from 29 July 2025.
+- [Client declaration and invoice statements](../propositions/lk-77ac6592-0c37-4daa-b121-88714e32f0c7.json): art. 53 sets out the declaration, the copy handed to the provider and the invoice statement of the elements justifying the rate. No fixed invoice wording is prescribed.
+- [Transitional 6% VAT on sale of rebuilt dwelling](../propositions/lk-2deaf700-c695-455a-8fe5-a8763652114b.json): art. 53 § 3 (chargeable from 1 July 2025, 175 m2, no permit date condition) confirms the existing later-version contradiction in the law text.
+- [Transition from former rubric, 31 March 2025](../propositions/lk-44d305de-5acf-4768-b842-05593363f33b.json): the replaced rubric (§§ 1 to 8) has no transitional paragraphs, which confirms they no longer appear from 29 July 2025.
+- [Flexi-job exemption cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): new "Contradiction:" line. The pre-opening brochure gives EUR 18,000.00, the income-2026 brochure gives EUR 18,440.00, and the statute gives EUR 8,955.
+- [Team-work hourly wage EUR 13.75 indexed](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): records that neither the RD of 12 December 2024 (annex not reproduced) nor the pre-opening brochure gives the amount. Income 2027 remains open.
+- [Code 57 / two returns](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): records that the RDs of 12 December 2024 and 18 August 2025 concern annex III only, not annex IIIbis or code 57. The code-57 wording still rests on the circular 2026/C/40 reproduction.
+
+### Contradictions
+- Flexi cap: `belcotax-on-web-preopening-brochure-2026-11-03` validates field 2.198 at EUR 18,000.00 (`p-509609b217de41d0a18b5d09`). `belcotax-on-web-brochure-income-2026` gives EUR 18,440.00 (`p-e0fb99b1e554fddba33d510f`). `act-2025-12-18-various-tax` art. 19 (`p-081511def08cdb6181f992cf`) sets EUR 8,955 without indexation. The two brochures are guidance and contradict each other; neither settles the cap. The statute is followed.
+
+### Still open
+- Indexed team-work hourly amount for income 2027. The RD annex is an image that is not archived; no FOD figure is archived.
+- Art. 275/0/2 (correction factor) consolidated text, and annexes IIIbis/IIIter of the KB/WIB 92 as authentic consolidated texts. The new decrees touch only annex III.
+- Code 57 in authentic law. It is still sourced from the circular 2026/C/40 reproduction (guidance).
+- What the Belcotax flexi limits (EUR 18,000 / EUR 18,440) mean: a validation or reporting ceiling, or a different cap. Not explained in either brochure.
+- Not bearing on this list: the Checkinatwork start date, the RSVZ withholding start and the RSVZ 50% cap were not in my propositions. None of my four sources address them.
+
+Validation: all 39 files OK (checkprops). Prettier applied to the 7 edited files. Stale p-IDs in the 39 files: 0. Nothing committed.
