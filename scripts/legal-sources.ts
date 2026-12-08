@@ -1103,6 +1103,38 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8c596d8699e5bd29a86f6f8b11b6f335f0ed833e9f2e9255dc80b346019b518a',
   },
   {
+    id: 'camera-act-2007',
+    title:
+      'Act of 21 March 2007 regulating the installation and use of surveillance cameras (camera act), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2007/03/21/2007000528/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b606e69b8dfe7b9323ab028acdbe1e60d89ca0fdeb3cd6035c762c9242ed7e21',
+  },
+  {
+    id: 'data-protection-authority-act-2017',
+    title:
+      'Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2017/12/03/2017031916/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2',
+  },
+  {
+    id: 'electronic-communications-act-2005',
+    title: 'Act of 13 June 2005 on electronic communications, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2005/06/13/2005011238/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',

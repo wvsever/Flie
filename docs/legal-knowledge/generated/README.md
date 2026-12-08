@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 604. Passage ranges: 81580.
+Sources: 607. Passage ranges: 82162.
 
 ## Extraction status
 
-- EXTRACTED: 591
+- EXTRACTED: 594
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -309,6 +309,7 @@ Sources: 604. Passage ranges: 81580.
 | [Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 1840 |
 | [Brussels ministerial decree of 4 April 2019 delegating powers for arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 23 |
 | [Brussels ordinance of 14 June 2012 on waste, consolidated](sources/brussels-waste-ordinance-2012.md) | VERIFIED | EXTRACTED | 131 |
+| [Act of 21 March 2007 regulating the installation and use of surveillance cameras (camera act), Justel consolidated text](sources/camera-act-2007.md) | VERIFIED | EXTRACTED | 40 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
 | [Civil Code Book 5 (obligations), act of 28 April 2022, consolidated](sources/civil-code-book-5-obligations-2022.md) | VERIFIED | EXTRACTED | 343 |
@@ -325,6 +326,7 @@ Sources: 604. Passage ranges: 81580.
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
+| [Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text](sources/data-protection-authority-act-2017.md) | VERIFIED | EXTRACTED | 158 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
@@ -335,6 +337,7 @@ Sources: 604. Passage ranges: 81580.
 | [Royal decree of 6 October 2025 amending parts of Books 1 and 2 of the electrical installations rules (AREI/RGIE)](sources/electrical-installations-amendment-royal-decree-2025.md) | VERIFIED | EXTRACTED | 108 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 07 of 15 September 2026](sources/electrical-installations-book-1-v07-2026.md) | VERIFIED | EXTRACTED_WITH_GAPS | 643 |
 | [Royal decree of 8 September 2019 establishing Book 1 (low and very low voltage), Book 2 (high voltage) and Book 3 (transmission and distribution) of the electrical installations rules (AREI/RGIE), consolidated](sources/electrical-installations-royal-decree-2019.md) | VERIFIED | EXTRACTED | 57 |
+| [Act of 13 June 2005 on electronic communications, Justel consolidated text](sources/electronic-communications-act-2005.md) | VERIFIED | EXTRACTED | 384 |
 | [Royal decree of 4 April 2003 regulating the sending of advertising by electronic mail (exceptions to prior consent), Justel consolidated text](sources/email-advertising-royal-decree-2003-04-04.md) | VERIFIED | EXTRACTED | 18 |
 | [Act of 3 July 1978 on employment contracts, Justel consolidated text (art. 50: bad weather)](sources/employment-contracts-act-1978.md) | VERIFIED | EXTRACTED | 276 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
