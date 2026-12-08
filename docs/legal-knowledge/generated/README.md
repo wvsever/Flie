@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 493. Passage ranges: 80244.
+Sources: 495. Passage ranges: 80288.
 
 ## Extraction status
 
-- EXTRACTED: 483
-- EXTRACTED_WITH_GAPS: 7
+- EXTRACTED: 484
+- EXTRACTED_WITH_GAPS: 8
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
 
@@ -97,6 +97,8 @@ Sources: 493. Passage ranges: 80244.
 | [PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)](sources/pc124-cao-2026-03-19-wage-scales.md) | VERIFIED | EXTRACTED | 4 |
 | [PC 124 collective agreement of 2 July 2026 executing the agreement of 19 March 2026 on meal vouchers](sources/pc124-cao-2026-07-02-meal-vouchers.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)](sources/pc124-cao-2026-07-02-rest-days.md) | VERIFIED | EXTRACTED | 34 |
+| [PC 124 collective agreement of 16 July 2026 on flexi-jobs](sources/pc124-cao-2026-07-16-flexi-jobs.md) | VERIFIED | EXTRACTED_WITH_GAPS | 22 |
+| [PC 124 collective agreement of 15 October 2026 on flexi-jobs, replacing the agreement of 16 July 2026](sources/pc124-cao-2026-10-15-flexi-jobs.md) | VERIFIED | EXTRACTED | 22 |
 | [Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)](sources/pc124-deposit-notice-2026-04-01.md) | VERIFIED | EXTRACTED | 65 |
 | [PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022](sources/pc124-training-employment-cao-2021-12-16.md) | SUPERSEDED | EXTRACTED | 133 |
 | [PC 200 collective agreement of 20 February 2024 on the sector pension for white-collar staff in construction activity (186314/CO/200)](sources/pc200-cao-2024-02-20-construction-white-collar-pension.md) | VERIFIED | EXTRACTED | 8 |

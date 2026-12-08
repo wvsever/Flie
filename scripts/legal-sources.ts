@@ -5347,6 +5347,27 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'b4c0cad4ecb9c9edfbcddd88b619a674e767f6c3ae67dd7854d2bbbb33ce85a2',
   },
   {
+    id: 'pc124-cao-2026-07-16-flexi-jobs',
+    title: 'PC 124 collective agreement of 16 July 2026 on flexi-jobs',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-013831.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '41157be2447cd0c2bbd6090d992925ec2b764692e10d4d5b06bc3b812758885a',
+  },
+  {
+    id: 'pc124-cao-2026-10-15-flexi-jobs',
+    title:
+      'PC 124 collective agreement of 15 October 2026 on flexi-jobs, replacing the agreement of 16 July 2026',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-015875.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '492dcd54a43e024e5b4b5e8418a64a4807fae47a2857f2ba903abb45241dffd8',
+  },
+  {
     id: 'circular-2021-c-99-one-third-norm',
     title:
       'Circular 2021/C/99 on the calculation of the one-third norm for the payroll withholding exemptions, incl. team work on immovable works, FisconetPlus (not law)',
