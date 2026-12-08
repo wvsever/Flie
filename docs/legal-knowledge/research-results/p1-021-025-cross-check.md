@@ -1141,3 +1141,7 @@ Scope: 89 propositions (G2 + G3 lists). 16 changed (limitations only). All 16 pa
 - The Belcotax flexi limits (EUR 18,440 / 18,000) against the statutory EUR 8,955: the new sources do not address this, so there is no change.
 - The 56K1243 and 56K1526 pages give procedure only. They do not settle the content of the law, and the adopted texts 56K1243/011 and 56K1526/009 are not archived as documents.
 - The Checkinatwork start date and the RSVZ instrument are outside G4. `rsvz-withholding-start-2026-10-30` is still not available.
+
+## Conflicts recorded for the company to settle
+
+On 8 December 2026 the owner decided that conflicts between legal sources are settled by the construction company, which provides the value it applies ([D-047877e9-2593-41f5-8123-bc55b8264a28](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)). The contradictions recorded above reduce to twelve conflicts, listed with their kind (company value or documentation only) in [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d); questions 19 to 21 were added to the [questions for the authorities](../../questions-for-rsz.md). The round I and J reports' remark that no legal basis was found for ready-mixed concrete deliveries is not a conflict: the [Belgian rules page](../../belgium.md) records them in the law's scope from 1 January 2027.

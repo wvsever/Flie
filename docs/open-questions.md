@@ -32,3 +32,4 @@
 | [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803) | Which works the Welfare Act's prior declaration covers (closed) |
 | [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain (closed) |
 | [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](open-questions-details.md#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c) | The construction bad-weather day: once per stop, and how the fund pays its half |
+| [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) | Conflicts between law texts and official guidance found in legal research P1-021 to P1-025, each settled by the company |

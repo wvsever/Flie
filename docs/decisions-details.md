@@ -1630,3 +1630,18 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [Owner checklist](owner-decisions.md), [legal sources](legal-sources.md#rule-check-review-7-december-2026)
 
+## D-047877e9-2593-41f5-8123-bc55b8264a28
+
+**Conflicts between legal sources are settled by the company, which can provide its own value**
+
+**Status** — Decided by the project owner on 8 December 2026 ("conflicts should be settled by the construction company. They should be able to provide a value"), after the cross-checks of legal research P1-021 to P1-025 ([cross-check page](legal-knowledge/research-results/p1-021-025-cross-check.md)).
+
+**Decision and reason** — Archived law texts, official guidance, press releases and parliamentary pages sometimes disagree on a value Flie's behaviour depends on: a start date, a threshold, an amount, or whether a case is included. The project cannot settle such a conflict for a company: it gives no legal advice and runs no service. So:
+
+- Every conflict found is recorded once, with both readings, their sources and passages, in the open-question register ([Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d)), and, where an authority can settle it, in the [questions for the authorities](questions-for-rsz.md).
+- Where Flie's behaviour depends on the conflicting value, the company's administrator provides the value the company applies, after consulting its own advisor (social secretariat, accountant or lawyer). Flie shows both readings with their sources. The default is the law text's value; where no law text gives a value, the default is *unknown*.
+- Flie records who set the value, when, and an optional note on whose advice, in the audit trail. Flie never claims compliance because of the chosen value, and the value never blocks a worker's check-in or check-out.
+- A conflict that changes nothing in Flie's behaviour (a misdated page, a slip in a press release) is recorded as documentation only and gets no setting.
+- When an authoritative text or an authority's answer settles the conflict, the open question is closed and the default follows it; Flie shows the company where its own value differs, and keeps the company's earlier value in its history.
+
+This generalises how the Check in and out at work start date is already handled ([question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work)). Building each setting is separate roadmap work; no setting other than that date is claimed as built.
