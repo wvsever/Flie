@@ -1135,6 +1135,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8',
   },
   {
+    id: 'nar-cao-102-insolvency-transfer',
+    title:
+      "National Labour Council collective agreement no. 102 on maintaining workers' rights when the employer changes in a transfer of an undertaking under judicial reorganisation, coordinated version",
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-102.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '2b6946441ead1ea0f3fa2429cb3bacca23e0b8fc0ebb6628875020f5ceb4caa4',
+  },
+  {
+    id: 'aggravated-risk-royal-decree-2008-12-23',
+    title:
+      'Royal decree of 23 December 2008 implementing the Accidents at Work Act of 10 April 1971 on disproportionately aggravated risks (prevention contribution of arts. 49bis and 49ter), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2008/12/23/2008022699/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ef998fa3ae0e99331ba457150025a45fd7d3b534505148f7b16e6c3fc722f803',
+  },
+  {
+    id: 'fedris-terminology-accidents-at-work',
+    title:
+      'Fedris page on accidents-at-work terminology with the minimum and maximum base wage per year (from 1 January 2026: maximum EUR 58,096.10, minimum EUR 8,666.78); guidance, not law',
+    url: 'https://www.fedris.be/nl/themas/definitie-en-verzekering-ao/terminologie',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '84c94f58ac4570e7cc96ff70d5dbde30064e082e5f3264f0170a6fab178d8357',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',

@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 607. Passage ranges: 82162.
+Sources: 610. Passage ranges: 82284.
 
 ## Extraction status
 
-- EXTRACTED: 594
+- EXTRACTED: 597
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -62,6 +62,7 @@ Sources: 607. Passage ranges: 82162.
 | [Gazette notice of 17 August 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 2 July 2026](sources/cao-deposit-notice-2026-08-17.md) | VERIFIED | EXTRACTED | 29 |
 | [PC 124 CAO of 30 June 2016 (134501/CO/124) amending and coordinating the statutes of the subsistence fund for construction workers, Constructiv](sources/constructiv-statutes-cao-2016.md) | VERIFIED | EXTRACTED | 130 |
 | [PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv](sources/constructiv-statutes-cao-2026.md) | VERIFIED | EXTRACTED | 6 |
+| [National Labour Council collective agreement no. 102 on maintaining workers' rights when the employer changes in a transfer of an undertaking under judicial reorganisation, coordinated version](sources/nar-cao-102-insolvency-transfer.md) | VERIFIED | EXTRACTED | 37 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
 | [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived](sources/nar-cao-46-night-work.md) | VERIFIED | EXTRACTED | 52 |
@@ -170,6 +171,7 @@ Sources: 607. Passage ranges: 82162.
 | [Fedris, fields and codes of the accident declaration form (not law)](sources/fedris-accident-declaration-fields-and-codes.md) | VERIFIED | EXTRACTED | 7 |
 | [Fedris, declaring an accident at work in the private sector, procedure for employers (not law)](sources/fedris-accident-declaration-procedure-private-sector.md) | VERIFIED | EXTRACTED | 27 |
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
+| [Fedris page on accidents-at-work terminology with the minimum and maximum base wage per year (from 1 January 2026: maximum EUR 58,096.10, minimum EUR 8,666.78); guidance, not law](sources/fedris-terminology-accidents-at-work.md) | VERIFIED | EXTRACTED | 59 |
 | [FOD Financien, overtime for works in immovable property, withholding tax exemption page (not law)](sources/fin-overtime-immovable-works-page.md) | VERIFIED | EXTRACTED | 18 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
 | [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
@@ -276,6 +278,7 @@ Sources: 607. Passage ranges: 82162.
 | [Accidents at Work Act of 10 April 1971, Justel consolidated text](sources/accidents-at-work-act-1971.md) | VERIFIED | EXTRACTED | 215 |
 | [Act of 18 December 2025 containing various provisions (retention back to seven years: arts. 91, 92, 96, 97 and 101), as published](sources/act-2025-12-18-various-tax.md) | VERIFIED | EXTRACTED | 225 |
 | [Flemish ministerial decree of 26 February 2019 on the conditions of the adaptation premium, arts. 5.196 to 5.207 of the Besluit Vlaamse Codex Wonen van 2021 (Codex Vlaanderen open data)](sources/adaptation-premium-ministerial-decree-2019.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 23 December 2008 implementing the Accidents at Work Act of 10 April 1971 on disproportionately aggravated risks (prevention contribution of arts. 49bis and 49ter), Justel consolidated text](sources/aggravated-risk-royal-decree-2008-12-23.md) | VERIFIED | EXTRACTED | 26 |
 | [Laws on the annual holidays of employees, coordinated on 28 June 1971, Justel consolidated text](sources/annual-holidays-laws-1971.md) | VERIFIED | EXTRACTED | 102 |
 | [Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text](sources/annual-holidays-royal-decree-1967.md) | VERIFIED | EXTRACTED | 143 |
 | [Antwerp low-emission zone price regulation 2026-2027, approved by the council on 15 December 2025 (2025&#95;GR&#95;01030)](sources/antwerp-lez-price-regulation-2026-2027.md) | VERIFIED | EXTRACTED | 20 |
