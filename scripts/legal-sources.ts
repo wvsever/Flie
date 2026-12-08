@@ -1395,6 +1395,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1b89caa90c16cf9520912900d704c3a108e15440cebd6a0470ea776880ec0f00',
   },
   {
+    id: 'pc124-cao-2006-06-22-ready-mixed-work-regimes',
+    title:
+      'PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2006-002458.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'faf6e14b7a988f73f8e15728e2f90120ea5a3546b32de5206bb35b4bfe955c80',
+  },
+  {
+    id: 'pc124-cao-2026-03-19-ready-mixed-amendment',
+    title:
+      'PC 124 agreement of 19 March 2026 amending the agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (199091/CO/124), deposited text; no binding royal decree in the FOD WASO search on 8 December 2026',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004238.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8c9638e3e4cc73064a4dd33bba4cb7b9c2b28092125643b7b8926c624eaada33',
+  },
+  {
+    id: 'pc124-cao-2009-05-14-seniority-bonus',
+    title:
+      'PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2009-003935.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b037b123f76343e5b94468792c4f7735e0796e9d5592bf2b4f3ed864d4a512bd',
+  },
+  {
     id: 'pc124-cao-2011-10-13-conditions',
     title:
       'PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965',
@@ -2033,6 +2066,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'json',
     sha256: 'f0668d4c492707c287cb71409a3895435d8cd95ebc3f6415e1d8ab62b838d0ae',
+  },
+  {
+    id: 'flemish-foreign-workers-amendment-2024-12-20',
+    title:
+      'Flemish government decree of 20 December 2024 amending art. 2 of the decree of 26 April 2024 (data to be supplied by subcontractors): replaces "2025" by "2026", so arts. 6 and 8, 2° of the decree of 27 October 2023 and the decree of 26 April 2024 enter into force on 1 January 2026; in force 31 December 2024 (Gazette 10 January 2025, p. 1524, numac 2025000043) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040532/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '68a778f7b05522f9fdeae701f692aca1aac11aa1206be9686007642efc115f51',
   },
   {
     id: 'flemish-foreign-workers-amendment-2024-04-26-gazette',
@@ -3542,6 +3586,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad',
+  },
+  {
+    id: 'nar-cao-109-dismissal-reasons',
+    title:
+      'National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-109.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'efe86e6e54d9baa2240445da081946a5d5e10343dd7106873681df6a5e2f5db2',
   },
   {
     id: 'nar-cao-68-camera-surveillance',

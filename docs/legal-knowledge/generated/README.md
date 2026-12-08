@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 576. Passage ranges: 79958.
+Sources: 581. Passage ranges: 80037.
 
 ## Extraction status
 
-- EXTRACTED: 563
+- EXTRACTED: 568
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -18,7 +18,7 @@ Sources: 576. Passage ranges: 79958.
 - [Declaration of works and Catena](topics/reg-8bdcdf61-234c-4ec6-9741-8523cefe7819.md) (0 explicitly linked sources)
 - [CIAW and CIaO attendance](topics/reg-2c4bad74-a7af-4510-89b3-81d0c6065a48.md) (0 explicitly linked sources)
 - [Invoice withholding and joint liability](topics/reg-d2071c64-671b-403c-ba2f-cf46b0781181.md) (0 explicitly linked sources)
-- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (7 explicitly linked sources)
+- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (8 explicitly linked sources)
 - [Employment, PC 124 and mobility](topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md) (5 explicitly linked sources)
 - [Temporary unemployment and weather](topics/reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.md) (7 explicitly linked sources)
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
@@ -62,6 +62,7 @@ Sources: 576. Passage ranges: 79958.
 | [Gazette notice of 17 August 2026 on deposited collective agreements (Act of 5 December 1968, art. 25), includes PC 124 agreements of 2 July 2026](sources/cao-deposit-notice-2026-08-17.md) | VERIFIED | EXTRACTED | 29 |
 | [PC 124 CAO of 30 June 2016 (134501/CO/124) amending and coordinating the statutes of the subsistence fund for construction workers, Constructiv](sources/constructiv-statutes-cao-2016.md) | VERIFIED | EXTRACTED | 130 |
 | [PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv](sources/constructiv-statutes-cao-2026.md) | VERIFIED | EXTRACTED | 6 |
+| [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
 | [National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text](sources/nar-cao-68-camera-surveillance.md) | VERIFIED | EXTRACTED_WITH_GAPS | 34 |
 | [National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text](sources/nar-cao-81-online-communication-monitoring.md) | VERIFIED | EXTRACTED | 55 |
@@ -69,7 +70,9 @@ Sources: 576. Passage ranges: 79958.
 | [A PC 124 decision fixing the collective building holiday dates for 2027](sources/pc124-building-holiday-2027.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)](sources/pc124-cao-2001-07-05-fbz-contribution.md) | VERIFIED | MANUAL_REVIEW | 0 |
 | [PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124)](sources/pc124-cao-2005-12-22-working-time.md) | VERIFIED | EXTRACTED | 158 |
+| [PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md) | VERIFIED | EXTRACTED | 29 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy](sources/pc124-cao-2009-05-14-seniority-bonus.md) | VERIFIED | EXTRACTED | 8 |
 | [PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 archived separately as pc124-working-time-cao-binding-2010-06-13](sources/pc124-cao-2009-10-08-working-time-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
 | [PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps](sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md) | VERIFIED | EXTRACTED | 48 |
@@ -98,6 +101,7 @@ Sources: 576. Passage ranges: 79958.
 | [PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance](sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md) | VERIFIED | EXTRACTED | 34 |
 | [PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)](sources/pc124-cao-2026-02-05-travel.md) | VERIFIED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 19 March 2026 on meal vouchers and the end of the sector eco vouchers](sources/pc124-cao-2026-03-19-meal-vouchers.md) | VERIFIED | EXTRACTED_WITH_GAPS | 31 |
+| [PC 124 agreement of 19 March 2026 amending the agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (199091/CO/124), deposited text; no binding royal decree in the FOD WASO search on 8 December 2026](sources/pc124-cao-2026-03-19-ready-mixed-amendment.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022: mandatory refresher of basic safety training every 10 years (deposit 199090)](sources/pc124-cao-2026-03-19-safety-refresher.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)](sources/pc124-cao-2026-03-19-wage-scales.md) | VERIFIED | EXTRACTED | 4 |
 | [PC 124 collective agreement of 2 July 2026 executing the agreement of 19 March 2026 on meal vouchers](sources/pc124-cao-2026-07-02-meal-vouchers.md) | VERIFIED | EXTRACTED | 6 |
@@ -354,6 +358,7 @@ Sources: 576. Passage ranges: 79958.
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
 | [Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)](sources/flemish-foreign-workers-amendment-2024-04-26-gazette.md) | VERIFIED | EXTRACTED | 25 |
+| [Flemish government decree of 20 December 2024 amending art. 2 of the decree of 26 April 2024 (data to be supplied by subcontractors): replaces "2025" by "2026", so arts. 6 and 8, 2° of the decree of 27 October 2023 and the decree of 26 April 2024 enter into force on 1 January 2026; in force 31 December 2024 (Gazette 10 January 2025, p. 1524, numac 2025000043) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-12-20.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 24 October 2025 amending the agency work code of conduct and the decree of 7 December 2018 on foreign workers (amends art. 79/1, replaces art. 79/2, adds art. 79/3) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2025-10-24.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2025-11-28.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 4 September 2026 amending arts. 79/1 and 79/3 of the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2026-09-04.md) | VERIFIED | EXTRACTED | 4 |
