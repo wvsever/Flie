@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 613. Passage ranges: 82324.
+Sources: 616. Passage ranges: 82356.
 
 ## Extraction status
 
-- EXTRACTED: 600
+- EXTRACTED: 603
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -65,7 +65,7 @@ Sources: 613. Passage ranges: 82324.
 | [National Labour Council collective agreement no. 102 on maintaining workers' rights when the employer changes in a transfer of an undertaking under judicial reorganisation, coordinated version](sources/nar-cao-102-insolvency-transfer.md) | VERIFIED | EXTRACTED | 37 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
-| [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived](sources/nar-cao-46-night-work.md) | VERIFIED | EXTRACTED | 52 |
+| [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; superseded by the coordinated text of 30 May 2023 (&#96;nar-cao-46-night-work-coordinated&#96;), which adds the indexation coefficients of agreements nos. 46/25 (2021) and 46/26 (2022); the binding royal decree is &#96;nar-cao-46-binding-gazette-1990-06-13&#96;](sources/nar-cao-46-night-work.md) | SUPERSEDED | EXTRACTED | 52 |
 | [National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coordinated version with Nos. 46 sexies and 46 septies (NAR)](sources/nar-cao-46-night-work-coordinated.md) | VERIFIED | EXTRACTED | 51 |
 | [National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text](sources/nar-cao-68-camera-surveillance.md) | VERIFIED | EXTRACTED_WITH_GAPS | 34 |
 | [National Labour Council collective agreement no. 81 of 26 April 2002 on monitoring electronic online communication data, coordinated text](sources/nar-cao-81-online-communication-monitoring.md) | VERIFIED | EXTRACTED | 55 |
@@ -76,6 +76,7 @@ Sources: 613. Passage ranges: 82324.
 | [PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md) | VERIFIED | EXTRACTED | 29 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy](sources/pc124-cao-2009-05-14-seniority-bonus.md) | VERIFIED | EXTRACTED | 8 |
+| [PC 124 agreement of 8 October 2009 on new work regimes (96323/CO/124), amending the agreement of 22 June 2006 for undertakings producing or delivering ready-mixed concrete, deposited text; binding royal decree of 13 June 2010 per the FOD WASO search, not in the copy](sources/pc124-cao-2009-10-08-ready-mixed-work-regimes-amendment.md) | VERIFIED | EXTRACTED | 17 |
 | [PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 archived separately as pc124-working-time-cao-binding-2010-06-13](sources/pc124-cao-2009-10-08-working-time-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
 | [PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps](sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md) | VERIFIED | EXTRACTED | 48 |
@@ -89,6 +90,8 @@ Sources: 613. Passage ranges: 82324.
 | [PC 124 collective agreement of 30 September 2019 executing Labour Act art. 26bis (overtime) for certain companies](sources/pc124-cao-2019-09-30-overtime.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)](sources/pc124-cao-2019-09-30-travel.md) | VERIFIED | EXTRACTED | 30 |
 | [PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories](sources/pc124-cao-2019-09-30-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 agreement of 9 January 2020 amending the agreement of 12 June 2014 on worker categories (157427/CO/124), deposited text; binding royal decree of 22 June 2020 per the FOD WASO search, not in the copy](sources/pc124-cao-2020-01-09-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 agreement of 20 January 2022 amending the agreement of 12 June 2014 on worker categories (172483/CO/124), deposited text; binding royal decree of 14 October 2022 per the FOD WASO search, not in the copy](sources/pc124-cao-2022-01-20-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
 | [PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)](sources/pc124-cao-2022-05-12-basic-safety.md) | VERIFIED | EXTRACTED | 24 |
 | [PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived](sources/pc124-cao-2023-06-26-application-procedures.md) | VERIFIED | EXTRACTED | 15 |

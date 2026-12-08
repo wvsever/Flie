@@ -1648,6 +1648,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8c9638e3e4cc73064a4dd33bba4cb7b9c2b28092125643b7b8926c624eaada33',
   },
   {
+    id: 'pc124-cao-2009-10-08-ready-mixed-work-regimes-amendment',
+    title:
+      'PC 124 agreement of 8 October 2009 on new work regimes (96323/CO/124), amending the agreement of 22 June 2006 for undertakings producing or delivering ready-mixed concrete, deposited text; binding royal decree of 13 June 2010 per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2009-009270.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '5e107694ddfca6328cc60f1b6855346161208ec53d1e728eac5cb3393ecd252c',
+  },
+  {
     id: 'pc124-cao-2009-05-14-seniority-bonus',
     title:
       'PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy',
@@ -3438,11 +3449,11 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'nar-cao-46-night-work',
     title:
-      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; binding royal decree not archived',
+      'National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; superseded by the coordinated text of 30 May 2023 (`nar-cao-46-night-work-coordinated`), which adds the indexation coefficients of agreements nos. 46/25 (2021) and 46/26 (2022); the binding royal decree is `nar-cao-46-binding-gazette-1990-06-13`',
     url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-046.pdf',
     how: 'fetch',
     authority: 'CAO',
-    status: 'VERIFIED',
+    status: 'SUPERSEDED',
     ext: 'pdf',
     sha256: '21a35e1dad7ff536468c15475f07d57a78e4b72e528c6a9126cea5526e15228a',
   },
@@ -4139,6 +4150,28 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '16b5d592e546c625a97f6f203dad92075b81c9bdb8a3ac910d0a79387fef1951',
+  },
+  {
+    id: 'pc124-cao-2020-01-09-worker-categories-amendment',
+    title:
+      'PC 124 agreement of 9 January 2020 amending the agreement of 12 June 2014 on worker categories (157427/CO/124), deposited text; binding royal decree of 22 June 2020 per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2020-000367.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b9cb15395ff7e3079c10cb7157cbfdc7052c74d2edddf1af90a1382c2d32d513',
+  },
+  {
+    id: 'pc124-cao-2022-01-20-worker-categories-amendment',
+    title:
+      'PC 124 agreement of 20 January 2022 amending the agreement of 12 June 2014 on worker categories (172483/CO/124), deposited text; binding royal decree of 14 October 2022 per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2022-001006.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ece5b458602a352fdbba8a21d5df1f6c53daaaabd5a7abc517bf9109b4b34b65',
   },
   {
     id: 'pc124-cao-2014-06-12-travel-costs',

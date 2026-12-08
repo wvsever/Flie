@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-ca4d676b-10f0-4cda-a787-e1b6fc23dae1",
+  "kind": "deadline",
+  "title": "RVA portal manual: in a technical-disruption communication the start of temporary unemployment must be at least 7 days after the date of the technical accident",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "quote": "- La date de l’accident technique."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "quote": "- La date de début de chômage (doit"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "quote": "commencer min. 7 jours après la"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "quote": "- Introduisez la nature de l’accident."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "quote": "- La date de fin du chômage."
+    }
+  ],
+  "actor": {
+    "text": "Employer entering a communication of temporary unemployment for technical disruption (accident technique) on the portal.",
+    "evidenceIds": ["e4"]
+  },
+  "action": {
+    "text": "According to the RVA manual, enters the nature and complications of the accident, the date of the technical accident, the start date of unemployment and its end date.",
+    "evidenceIds": ["e1", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The unemployment start date must be at least 7 days after the date of the accident ('min. 7 jours après').",
+      "evidenceIds": ["e3", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-f346ce9ba09cdb5863f35fc4c81cd514 (p-c26d4f6009ac29ab25356482).",
+    "Source type: RVA/ONEM user manual for entering temporary-unemployment communications on the social-security portal (French, extraction with gaps: screenshots and the NISS format example are missing); it describes an application, not legal duties.",
+    "Open doubt: the manual's 'at least 7 days after' must be reconciled with the statutory rule that a manual worker keeps the normal wage for the first seven days after a technical disruption (existing proposition lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055 on art. 49 of the Employment Contracts Act); whether the application counts day 7 or day 8 as the earliest start was not verified.",
+    "For Flie: a planning interruption caused by machine breakdown does not establish temporary unemployment; Flie must not compute an official start date.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

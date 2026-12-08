@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d",
+  "kind": "financial",
+  "title": "RVA T66 guidance: temporary-unemployment allowance of 60% of the (capped) wage from 1 January 2024, 65% for force majeure, whatever the family situation, with 26.75% withholding tax",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-77a5d4c15cc277916d26ea88",
+      "versionId": "",
+      "quote": "A partir du 01.01.2024, vous percevez :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-77a5d4c15cc277916d26ea88",
+      "versionId": "",
+      "quote": "pour toutes les formes de chômage temporaire (excepté le chômage temporaire pour force majeure), 60 % de votre rémunération (éventuellement plafonnée);"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-77a5d4c15cc277916d26ea88",
+      "versionId": "",
+      "quote": "en cas de chômage temporaire pour force majeure, 65 % de votre rémunération (éventuellement plafonnée)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-77a5d4c15cc277916d26ea88",
+      "versionId": "",
+      "quote": "Ces montants sont octroyés quelle que soit votre situation familiale."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-77a5d4c15cc277916d26ea88",
+      "versionId": "",
+      "quote": "les allocations en cas de chômage temporaire ne diminuent pas."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-0ecf16a498c0cdbb2d4e503f",
+      "versionId": "",
+      "quote": "Un précompte professionnel de 26,75 % est retenu sur toutes les allocations de chômage temporaire."
+    }
+  ],
+  "actor": {
+    "text": "Worker receiving temporary-unemployment benefits.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, receives 60% of the (possibly capped) wage for all forms of temporary unemployment except force majeure, and 65% for force majeure, whatever the family situation; unlike full-unemployment benefits the amounts do not decrease over time.",
+    "evidenceIds": ["e2", "e3", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From 1 January 2024.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "60% (65% for force majeure); withholding tax of 26.75% on all temporary-unemployment benefits.",
+      "evidenceIds": ["e2", "e3", "e6"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-68a7c4110bd34d95671d22794ad5825d (p-77a5d4c15cc277916d26ea88); context p-0ecf16a498c0cdbb2d4e503f (withholding tax, outside the package).",
+    "Source type: RVA/ONEM worker information sheet T66 on the amount of the temporary-unemployment allowance, with the wage ceiling indexed on 1 September 2026; administrative guidance, not legislation.",
+    "The statutory percentages (royal decree of 25 November 1991) were not read.",
+    "For Flie: no calculation; shown only to explain why construction workers on temporary unemployment receive employer and fund supplements.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

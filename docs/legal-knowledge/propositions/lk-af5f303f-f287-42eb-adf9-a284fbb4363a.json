@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-af5f303f-f287-42eb-adf9-a284fbb4363a",
+  "kind": "exception",
+  "title": "RVA E74 and T71 guidance: a worker temporarily unable to use the eC3.2 files form C3E-Herroeping via the payment institution and, if accepted, uses a paper card C3.2A for the current and next month",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-fe342e0329a748a4c6f16781",
+      "versionId": "",
+      "quote": "U kunt dan tijdelijk het gebruik van de ec3.2 herroepen of de RVA informeren over het beletsel dat u hebt ondervonden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "Om dat te doen, moet u een formulier C3E-Herroeping indienen bij het RVA-kantoor via uw uitbetalingsinstelling"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "u een papieren controlekaart C3.2A bezorgen voor de lopende maand en de volgende maand."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "Uw werkgever is niet verplicht om die papieren controlekaarten in het validatieboek in te voeren."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "De werkgever wordt daar door de RVA schriftelijk van in kennis gesteld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "Vanaf de eerste dag van de tweede maand na die aanvraag moet u uw controlekaart eC3.2 opnieuw elektronisch invullen en verzenden."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-7d702eae7a448376e69d28ee",
+      "versionId": "",
+      "quote": "De werkgever hoeft geen validatieboek bij te houden."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-7d702eae7a448376e69d28ee",
+      "versionId": "",
+      "quote": "Als de RVA de tijdelijke herroeping aanvaardt, kan de werknemer voor de lopende maand en de volgende maand een papieren controlekaart C3.2A gebruiken."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-09cc6711d03d84f8f1c5dbed",
+      "versionId": "",
+      "quote": "als u uw smartphone kwijt bent, als uw itsme-account is geblokkeerd"
+    }
+  ],
+  "actor": {
+    "text": "Worker who can no longer complete the eC3.2 (e.g. lost smartphone or blocked itsme account).",
+    "evidenceIds": ["e1", "e9"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, files form C3E-Herroeping with the RVA office through the payment institution, stating the reason; if accepted, the worker receives and uses a paper control card C3.2A for the current and the next month.",
+    "evidenceIds": ["e2", "e3", "e8"]
+  },
+  "conditions": [
+    {
+      "text": "The employer is informed in writing by the RVA and need not enter these paper cards in a validation book.",
+      "evidenceIds": ["e4", "e5", "e7"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From the first day of the second month after the request the worker must again complete and send the eC3.2 electronically.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research packages rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-fe342e0329a748a4c6f16781, p-09cc6711d03d84f8f1c5dbed) and rq-a41d08681495226b11ae9a4798e8adb6 (p-7d702eae7a448376e69d28ee). The E74 example uses an invented first name, which is not reproduced.",
+    "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "Source type: RVA/ONEM employer information sheet E74 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "The legislative basis (royal decree of 25 November 1991 on unemployment, arts. 71 and 71ter, and its ministerial decree) was not re-read in this batch; register REG-9275e5e6 records that art. 71, fifth paragraph and art. 71ter, § 4 impose the monthly electronic control duties on PC 124 workers.",
+    "For Flie: no product behaviour; the employer receives a written RVA notice that the company may want to file with the worker's records outside Flie.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

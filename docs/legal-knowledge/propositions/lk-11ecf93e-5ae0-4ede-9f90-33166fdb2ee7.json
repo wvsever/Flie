@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-11ecf93e-5ae0-4ede-9f90-33166fdb2ee7",
+  "kind": "financial",
+  "title": "RSZ DmfA instructions 2026/4: contributions against which the structural and target-group reductions are set, capping order, excluded wage codes, and refusal for employers in default or using undeclared work",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "De vermindering wordt steeds aangerekend op het niveau van de tewerkstellingslijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "de patronale basisbijdrage na vermindering met de niet-toepasselijke regelingen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "de loonmatigingsbijdrage."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "wordt eerst het bedrag van de doelgroepvermindering afgetopt en vervolgens het bedrag van de structurele vermindering."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "De vermindering kan niet worden toegepast op een tewerkstellingslijn met looncode 3 of 9 (verbrekingsvergoeding) of met looncode 22 (flexiloon)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "De vermindering kan wel worden toegepast op de looncodes 6 en 14."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "kan geheel of gedeeltelijk worden geweigerd bij de werkgevers die zonder rechtvaardiging hun verplichtingen aangaande betalingen van socialezekerheidsbijdragen niet nakomen"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "of die schuldig worden bevonden aan het doen of laten verrichten van arbeid door een werknemer voor wie geen bijdragen werden betaald"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "De vermindering mag echter niet worden toegepast op het gedeelte van de loonmatigingsbijdrage berekend op de bijdrage van 1,60 % wanneer de werkgever minstens 10 personen tewerkstelde"
+    }
+  ],
+  "actor": {
+    "text": "Employer applying the structural reduction (Ps) and a target-group reduction (Pg) to an employment line.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Deducts the sum of Ps and Pg, per employment line, from the employer's basic contribution (after reduction for non-applicable schemes) and the wage-moderation contribution.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "If Ps + Pg exceeds those contributions, the target-group reduction is capped first, then the structural reduction.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not applicable to employment lines with wage code 3 or 9 (notice indemnity) or 22 (flexi wage), nor to the part of the wage-moderation contribution computed on the 1.60% contribution for employers with at least 10 workers and other listed contributions; applicable to wage codes 6 and 14.",
+      "evidenceIds": ["e5", "e6", "e9"]
+    },
+    {
+      "text": "The reduction may be refused wholly or partly for employers that fail without justification to pay social-security contributions or are found guilty of having work done by a worker for whom no contributions were paid.",
+      "evidenceIds": ["e7", "e8"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-23195649f1d64276d97a2ab9cc992669 (p-6b3b0c073c4eb1793a77f5b2).",
+    "Source type: RSZ administrative instructions for the DmfA (version 2026/4, introduction to reductions), archived as a text-only snapshot; administrative instruction, not legislation. The underlying statutory provisions (Programme Act of 24 December 2002 and its implementing royal decrees) were not read.",
+    "The statutory basis of the refusal (who decides, procedure) was not read.",
+    "For Flie: social-security contribution reductions are computed and declared by the payroll provider or social secretariat; Flie can at most supply working days, hours and temporary-unemployment days. No calculation should be built from this proposition.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

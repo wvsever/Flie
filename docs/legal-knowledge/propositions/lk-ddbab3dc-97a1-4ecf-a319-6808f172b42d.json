@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+  "kind": "threshold",
+  "title": "Fines under the work rules: total per day at most one fifth of the daily wage, and the proceeds used for the benefit of the workers, after consulting the works council where one exists (Work Rules Act arts. 18, 19 and 19bis)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+      "versionId": "",
+      "quote": "Indien de straf bestaat in een geldboete mag het totaal van de per dag opgelegde boeten een vijfde van het dagloon niet overschrijden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-6ae8df0f967e47c7af5eac72",
+      "versionId": "",
+      "quote": "De opbrengst van de geldboeten moet worden aangewend ten voordele van de werknemers."
+    },
+    {
+      "id": "e3",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-6ae8df0f967e47c7af5eac72",
+      "versionId": "",
+      "quote": "Waar een ondernemingsraad bestaat, moet de bestemming van de opbrengst der geldboeten na overleg met deze worden vastgelegd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-d4815a8e7abd01dc64bde7ef",
+      "versionId": "",
+      "quote": "De artikelen 16 tot 19 van deze wet zijn niet van toepassing op de openbare diensten die, voor de inwerkingtreding van deze bepaling, niet onder het toepassingsgebied van deze wet vielen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-d4815a8e7abd01dc64bde7ef",
+      "versionId": "",
+      "quote": "<Ingevoegd bij W 2002-12-18/55, art. 8; Inwerkingtreding : 01-07-2003>"
+    }
+  ],
+  "actor": {
+    "text": "Employer that imposes fines as penalties under its work rules.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Keeps the total of fines imposed per day within one fifth of the daily wage and uses the proceeds of fines for the benefit of the workers.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Where a works council exists, the use of the proceeds is decided after consulting it.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Arts. 16 to 19 do not apply to public services that were outside the Act before art. 19bis entered into force (inserted by the Act of 18 December 2002, in force 1 July 2003).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At most one fifth of the daily wage in fines per day.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-7dcfe4fadca89533de970d30f743e923 (p-6ae8df0f967e47c7af5eac72, p-d4815a8e7abd01dc64bde7ef). Art. 18 (p-2b5a10c4824fcdd6bcf8c73b) lies outside the package and is cited for the cap.",
+    "Archived Justel consolidated text of the Act of 8 April 1965 establishing work rules (work-rules-act-1965, LEGISLATION, registry VERIFIED; Justel header: published 5 May 1965, in force 1 June 1965, text updated to 1 June 2026). Amendments after that date and the authentic Belgian Official Gazette text were not checked. The extraction replaces some characters (section sign, degree sign, accents) with placeholders.",
+    "'Dagloon' (daily wage) is not defined in these articles; how it is computed for hourly-paid PC 124 workers and how this cap relates to the Wage Protection Act's limits on deductions was not analysed.",
+    "For Flie: no fine or wage-deduction feature exists; a payroll export must not compute fines automatically.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
