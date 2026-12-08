@@ -4,7 +4,7 @@
   "kind": "exception",
   "title": "Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ withholding",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
     {
       "id": "e1",
@@ -37,6 +37,46 @@
       "passageId": "p-598ed73ca5f65638c93131da",
       "versionId": "",
       "quote": "voor zover er in hoofde van de schuldenaar reeds een schuld bestaat\nzoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "maatschappelijke zekerheid der arbeiders en zoals bedoeld in artikel 55 van het\nWetboek van de minnelijke en gedwongen invordering van fiscale en niet-fiscale schuldvorderingen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "quote": "Dit bedrag is gekoppeld aan het indexcijfer bedoeld in artikel 14, § 1, en wordt op 1 januari van ieder jaar\naangepast;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "quote": "Worden niet beschouwd als sociale schulden in de zin van dit artikel:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "quote": "5° sociale schulden:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsvz-index-royal-decree-2025-11-25",
+      "sourceSha256": "cda962de8a445255f6ede8e5b57ea169988df5991f33ebf661884fb5eac86950",
+      "passageId": "p-81cb17e8ca081ab0a73e28b2",
+      "versionId": "",
+      "quote": "vastgesteld op 676,50/142,75."
     }
   ],
   "actor": {
@@ -45,7 +85,7 @@
   },
   "action": {
     "text": "Those amounts are not treated as social debts for the art. 15/1 withholding in the listed cases.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e7", "e8"]
   },
   "conditions": [
     {
@@ -62,21 +102,27 @@
     },
     {
       "text": "The debtor already has a debt within the meaning of arts. 30bis or 30ter of the Law of 27 June 1969 and art. 55 of the Code on amicable and forced recovery of tax and non-tax claims.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "Threshold of 558.55 euro (sum of amounts), indexed; see separate threshold proposition.",
-      "evidenceIds": ["e1"]
+      "text": "Threshold of 558.55 euro (sum of amounts), linked to the art. 14 § 1 index and adjusted on 1 January; see separate threshold proposition.",
+      "evidenceIds": ["e1", "e6"]
+    },
+    {
+      "text": "2026 art. 14 § 1 fraction: 676,50/142,75.",
+      "evidenceIds": ["e9"]
     }
   ],
   "limitations": [
-    "Justel consolidated Dutch text (amendments published up to 1 June 2026) only; verify the authentic Belgisch Staatsblad publication, the current consolidated version, the effective date of each amendment and any later amendments or implementing royal decrees before relying on it.",
+    "Justel consolidated Dutch text (amendments published up to 1 June 2026) and the Justel copies of the Programme Act of 30 May 2026 and the royal decree of 25 November 2025 only; verify the authentic Belgisch Staatsblad publications and any amendment or implementing decree published after 1 June 2026 before relying on them.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
-    "The list of what counts as social debts (art. 15/1 § 1, 5°) is in a passage outside this package. The fourth exclusion uses 'en' between the RSZ (30bis/30ter) and tax (art. 55) debts; RSVZ guidance words it as 'en/of' for RSZ; the exact cumulative condition needs checking in the original."
+    "The amounts excluded are those listed in art. 15/1 § 1, 5° (passage p-2568cc1f49a6be9966f4b97e; contributions with accessories and fines, joint-liability amounts, the annual company contribution). The Programme Act of 30 May 2026, art. 142, amends only §§ 4 to 6 and leaves these exclusions unchanged.",
+    "The fourth exclusion reads 'zoals bedoeld in de artikelen 30bis of 30ter ... en zoals bedoeld in artikel 55' of the Recovery Code: literally both an RSZ and a tax debt are needed; RSVZ guidance words it as 'en/of' for RSZ. Whether one of them suffices is an interpretation the text does not settle.",
+    "Indexation checked 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026) links the amount to 'het indexcijfer bedoeld in artikel 14, § 1' and adjusts it on 1 January each year. Art. 14 § 1 ties the amounts it names to consumer price index 142.75 and multiplies them, for each contribution year, by a fraction the King sets with denominator 142.75; rsvz-index-royal-decree-2025-11-25 art. 1, 2° (in force 1 January 2026, art. 2) sets that fraction for 2026 at 676,50/142,75. Neither art. 15/1 nor art. 17bis spells out a formula or a rounding rule for their own amounts, so the method is not confirmed by the text. As a consistency check only: applying the 2026 art. 14 § 1 fraction gives 558.55 x 676.50/142.75 = 2,646.9988 (EUR 2,647.00 rounded to the cent) and 2,232.14 x 676.50/142.75 = 10,578.2326 (EUR 10,578.23), exactly the RSVZ guidance figures. The differences are therefore explained by yearly indexation, not by a royal decree raising the threshold. The art. 11 § 3 fraction 676,50/630,85 in art. 1, 1° of the same decree concerns provisional contributions on income and is not the index these articles name."
   ],
   "review": null
 }

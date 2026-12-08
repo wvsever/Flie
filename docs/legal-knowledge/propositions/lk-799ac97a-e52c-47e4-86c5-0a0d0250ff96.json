@@ -40,6 +40,30 @@
       "passageId": "p-462b5b246adc111b2f362f4f",
       "versionId": "",
       "quote": "<KB 2022-11-22/05, art. 1, 002; Inwerkingtreding : 29-12-2022>"
+    },
+    {
+      "id": "e5",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b",
+      "passageId": "p-3f238f838f8bc4529a23abea",
+      "versionId": "",
+      "quote": "worden de woorden \"de door de Gegevensbeschermingsautoriteit vastgestelde veiligheidsstandaarden\" vervangen door de woorden \"passende technische en organisatorische maatregelen overeenkomstig artikel 32 van de verordening (EU) 2016/679"
+    },
+    {
+      "id": "e6",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "versionId": "",
+      "quote": "Art. 8. Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "checkinatwork-amendment-royal-decree-2026-09-16",
+      "sourceSha256": "e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b",
+      "passageId": "p-58a882a36626cf89fd8e3060",
+      "versionId": "",
+      "quote": "dit besluit."
     }
   ],
   "actor": {
@@ -47,8 +71,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must meet the security standards set by the Data Protection Authority, secure stored information and allow tracing of registered data; it has evidential value for data registered with the on-site registration device and means or another automatic registration method.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Must meet the security standards set by the Data Protection Authority (until 31 December 2026) or, from 1 January 2027, appropriate technical and organisational measures in accordance with art. 32 GDPR; secure stored information and allow tracing of registered data; it has evidential value for data registered with the on-site registration device and means or another automatic registration method.",
+    "evidenceIds": ["e1", "e2", "e3", "e5"]
   },
   "conditions": [],
   "exceptions": [],
@@ -56,11 +80,15 @@
     {
       "text": "Reference to the Data Protection Authority inserted by the royal decree of 22 November 2022, in force 29 December 2022.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "From 1 January 2027 the words on the Data Protection Authority's security standards are replaced by appropriate technical and organisational measures under art. 32 of Regulation (EU) 2016/679 (royal decree of 16 September 2026, arts. 1 and 8). Traceability and evidential value are not amended.",
+      "evidenceIds": ["e5", "e6", "e7"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Read from the archived Justel consolidated text of the royal decree of 11 February 2014, updated only to 19 December 2022. The royal decree of 16 September 2026 and the Programme Act of 30 May 2026 (arrival and departure registration from 1 January 2027) are not reflected; the project's register records that the 2026 decree removes anticipatory registration and makes RSZ's receipt timestamp the registration time. Verify the version in force for each date.",
+    "Text in force until 31 December 2026: the archived Justel consolidation of royal-decree-2014-02-11, updated only to 19 December 2022. The amendment from 1 January 2027 is verified in checkinatwork-amendment-royal-decree-2026-09-16 (Justel text, numac 2026201998, Dutch) and agrees with the Gazette excerpt royal-decree-2026-09-16 of 25 September 2026; its art. 8 puts the decree in force on 1 January 2027. Justel has no consolidated version of the 2014 decree from 2027 yet, so the amended wording stated here is reconstructed from the amending instructions and stays to be checked against a consolidation. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked, and title 6, chapter 1 of the Programme Act of 30 May 2026 (in force on the same date) was not read for this proposition.",
     "Obligation addresses the official database, not a company's own system; Flie's internal times have no evidential value under this article. Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "review": null

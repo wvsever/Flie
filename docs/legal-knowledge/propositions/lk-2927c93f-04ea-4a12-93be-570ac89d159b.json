@@ -4,7 +4,7 @@
   "kind": "obligation",
   "title": "RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
     {
       "id": "e1",
@@ -37,6 +37,46 @@
       "passageId": "p-1240245f018e3618a0ddb72c",
       "versionId": "",
       "quote": "Opgelet! Er bestaat ook een inhoudingsplicht voor de RSZ en de FOD Financiën."
+    },
+    {
+      "id": "e5",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-dc87e38539ba4a87762e31f5",
+      "versionId": "",
+      "quote": "wordt de aannemer of onderaannemer hiervan in kennis gesteld met een aangetekende zending of elk ander middel dat de datum en de verzekerde aflevering van de zending waarborgt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-dc87e38539ba4a87762e31f5",
+      "versionId": "",
+      "quote": "De aannemer of onderaannemer die binnen een termijn van vijftien kalenderdagen volgend op de kennisgeving de sociale schulden niet vereffend heeft noch een afbetalingsplan bij het sociaal verzekeringsfonds voor de sociale schulden heeft afgesloten, wordt als schuldenaar van sociale schulden opgenomen in een voor het publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in "
+    },
+    {
+      "id": "e7",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-5769e094b53bee7945bbdfe1",
+      "versionId": "",
+      "quote": "Publicatie: 1 juni 2026"
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "quote": "(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>"
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "quote": "(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>"
     }
   ],
   "actor": {
@@ -55,6 +95,10 @@
     {
       "text": "Separate withholding obligations exist for the RSZ and the FPS Finance.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Law: a (sub)contractor is listed in the public database only after RSVZ has notified it of its social debts by registered or equivalent assured-delivery means and it has neither settled them nor agreed an instalment plan with its fund within fifteen calendar days.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
   "exceptions": [],
@@ -66,6 +110,10 @@
     {
       "text": "At the moment of payment.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Law (Justel notes): art. 15/1 in force 1 July 2024; § 4 as replaced by art. 142 of the Programme Act of 30 May 2026 (published 1 June 2026) in force 11 June 2026.",
+      "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
   "quantities": [
@@ -75,9 +123,10 @@
     }
   ],
   "limitations": [
-    "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
+    "e1 to e4 are RSVZ web guidance (instruction, not legislation); the archived page's publication date is not recorded. e5 to e9 are legislation: programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026).",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
-    "The legal act fixing 30 October 2026 is not archived (registry entry rsvz-withholding-start-2026-10-30: existence unconfirmed). The Justel note dates art. 15/1 from 1 July 2024; the gap must be resolved before any start date is relied on."
+    "Checked 2026-12-08: art. 142 of the Programme Act of 30 May 2026 replaces art. 15/1 § 4 and corrects the cross-references in §§ 5 and 6; it sets no start date, and Title 8 chapter 1 has no entry-into-force article of its own (art. 141 governs the preceding chapter). The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
+    "Possible explanation, stated in no text: the § 6 duty arises only once the public database shows a debt, and a listing needs a notice and fifteen calendar days, so the practical start depends on when RSVZ first notifies and lists debtors. Treat this as an unverified reading."
   ],
   "review": null
 }

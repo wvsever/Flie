@@ -37,6 +37,38 @@
       "passageId": "p-d4fe553620b0324611b8bafb",
       "versionId": "",
       "quote": "Vanaf 1 oktober 2026 zal het RSVZ ondernemingen in de bouw- en schoonmaaksector informeren"
+    },
+    {
+      "id": "e5",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-dc87e38539ba4a87762e31f5",
+      "versionId": "",
+      "quote": "wordt de aannemer of onderaannemer hiervan in kennis gesteld met een aangetekende zending of elk ander middel dat de datum en de verzekerde aflevering van de zending waarborgt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-dc87e38539ba4a87762e31f5",
+      "versionId": "",
+      "quote": "De aannemer of onderaannemer die binnen een termijn van vijftien kalenderdagen volgend op de kennisgeving de sociale schulden niet vereffend heeft noch een afbetalingsplan bij het sociaal verzekeringsfonds voor de sociale schulden heeft afgesloten, wordt als schuldenaar van sociale schulden opgenomen in een voor het publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in "
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "quote": "publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "quote": "(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>"
     }
   ],
   "actor": {
@@ -47,7 +79,12 @@
     "text": "Sends monthly warning letters, preferably via e-Box, before a debtor status takes effect.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Law: when RSVZ finds that a (sub)contractor has social debts it notifies it by registered mail or any other means guaranteeing the date and assured delivery; a (sub)contractor that has neither settled nor agreed an instalment plan with its fund within fifteen calendar days is listed in a public database with evidential value for the § 6 withholding duty.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -57,12 +94,22 @@
     {
       "text": "The withholding obligation enters into force at the end of October (2026).",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Law: listing no earlier than fifteen calendar days after the notice (art. 15/1 § 4 as replaced by art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 per Justel).",
+      "evidenceIds": ["e6", "e8"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Fifteen calendar days between notice and listing.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "limitations": [
-    "Source is an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation; verify against the Programme Act of 22 December 2023, art. 15/1 of royal decree no. 38 and any text fixing the start date, none of which was read for this proposition.",
-    "The release gives 'eind oktober' without a day; the register records RSVZ's page as 30 October 2026, but no legal text setting that date was found. Product dates must stay configurable.",
+    "e1 to e4 are an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation. e5 to e8 are programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026), which already contains art. 142's wording.",
+    "Neither text says whether RSVZ's monthly 'waarschuwingsbrieven', preferably via e-Box, are the § 4 notice, nor whether e-Box is a means 'dat de datum en de verzekerde aflevering van de zending waarborgt'. Flie must not infer a listing date from a letter.",
+    "The release gives 'eind oktober' without a day; RSVZ's page says 30 October 2026. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
   "review": null
