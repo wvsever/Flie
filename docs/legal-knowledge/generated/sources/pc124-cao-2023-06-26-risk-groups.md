@@ -1,4 +1,4 @@
-# PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 not in the copy
+# PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 archived separately as pc124-risk-groups-cao-binding-2024-01-25
 
 [Back to generated index](../README.md)
 

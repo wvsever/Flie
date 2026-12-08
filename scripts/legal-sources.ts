@@ -4432,7 +4432,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2009-10-08-working-time-amendment',
     title:
-      'PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 not in the copy',
+      'PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 archived separately as pc124-working-time-cao-binding-2010-06-13',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2009-009271.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -4443,7 +4443,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2023-06-26-risk-groups',
     title:
-      'PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 not in the copy',
+      'PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 archived separately as pc124-risk-groups-cao-binding-2024-01-25',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011894.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -4454,7 +4454,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'pc124-cao-2025-09-25-risk-groups-extension',
     title:
-      'PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 not in the copy',
+      'PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 archived separately as pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2025-012933.pdf',
     how: 'fetch',
     authority: 'CAO',

@@ -1,4 +1,4 @@
-# PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 not in the copy
+# PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 archived separately as pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23
 
 [Back to generated index](../README.md)
 
