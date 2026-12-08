@@ -1168,6 +1168,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '84c94f58ac4570e7cc96ff70d5dbde30064e082e5f3264f0170a6fab178d8357',
   },
   {
+    id: 'attachable-wage-amounts-royal-decree-2025-12-03',
+    title:
+      'Royal decree of 3 December 2025 implementing art. 1409, § 2 of the Judicial Code (indexed amounts of the attachable and assignable part of wages for 2026), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/03/2025009304/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9fdd465282efc1790eb837278cf0a8508d6ba2a7ff62f3a605cfa8b418b1a39b',
+  },
+  {
+    id: 'protected-income-code-royal-decree-2006-07-04',
+    title:
+      'Royal decree of 4 July 2006 implementing art. 1411bis, §§ 2 and 3 of the Judicial Code (the code that marks protected income paid into a bank account), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/07/04/2006009525/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '978ffd9296770af88a9ca7eadce31cace0866d8114879037f1f42875fc7173e2',
+  },
+  {
+    id: 'protected-income-account-royal-decree-2006-12-13',
+    title:
+      'Royal decree of 13 December 2006 implementing art. 1411quater, § 2, 3° of the Judicial Code (protection of credited protected income on a bank account), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/12/13/2006009991/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '601e09167e9ab7e3d98871164cac54c61b47466b9d622a9d18bf03278a96190c',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',

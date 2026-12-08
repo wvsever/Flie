@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 610. Passage ranges: 82284.
+Sources: 613. Passage ranges: 82324.
 
 ## Extraction status
 
-- EXTRACTED: 597
+- EXTRACTED: 600
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -287,6 +287,7 @@ Sources: 610. Passage ranges: 82284.
 | [Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)](sources/arei-amendment-royal-decree-2026-07-20.md) | VERIFIED | EXTRACTED | 47 |
 | [Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)](sources/arei-amendment-royal-decree-2026-08-13.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos](sources/asbestos-codex-amendment-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 113 |
+| [Royal decree of 3 December 2025 implementing art. 1409, § 2 of the Judicial Code (indexed amounts of the attachable and assignable part of wages for 2026), Justel text](sources/attachable-wage-amounts-royal-decree-2025-12-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction](sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated](sources/bad-weather-wages-royal-decree-1981.md) | VERIFIED | EXTRACTED | 18 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
@@ -536,6 +537,8 @@ Sources: 610. Passage ranges: 82284.
 | [Programme Act of 18 July 2025](sources/programme-act-2025-07-18.md) | VERIFIED | EXTRACTED | 314 |
 | [Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 131)](sources/programme-act-2026.md) | VERIFIED | EXTRACTED | 234 |
 | [Erratum to the Programme Act of 30 May 2026, as published in the Belgian Official Gazette of 19 June 2026, first edition (p. 32763; excerpt: PDF page 105)](sources/programme-act-2026-erratum-gazette-2026-06-19.md) | VERIFIED | EXTRACTED | 5 |
+| [Royal decree of 13 December 2006 implementing art. 1411quater, § 2, 3° of the Judicial Code (protection of credited protected income on a bank account), Justel consolidated text](sources/protected-income-account-royal-decree-2006-12-13.md) | VERIFIED | EXTRACTED | 14 |
+| [Royal decree of 4 July 2006 implementing art. 1411bis, §§ 2 and 3 of the Judicial Code (the code that marks protected income paid into a bank account), Justel consolidated text](sources/protected-income-code-royal-decree-2006-07-04.md) | VERIFIED | EXTRACTED | 13 |
 | [Act of 4 January 1974 on public holidays, Justel consolidated text](sources/public-holidays-act-1974.md) | VERIFIED | EXTRACTED | 58 |
 | [Public Procurement Act of 17 June 2016, Justel consolidated text](sources/public-procurement-act-2016.md) | VERIFIED | EXTRACTED | 430 |
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
