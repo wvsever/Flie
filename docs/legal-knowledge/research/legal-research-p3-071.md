@@ -2,322 +2,300 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-03bda348ad7a65009b4ef1db`
+Batch identity: `rb-cf349e08fcabdf5039ce1a14`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e4db2b27d22564e6f640f75f7f9d8558
+## rq-baa807aa4fe48a9af623e62fd45a2b7d
 
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a00cd09df5c709adfc4bb4a7`
+- `p-1d5b9f4947794eabf555b345`
+- `p-bc33e0ea543f4f2e5693e8df`
+- `p-d4f18478247149d9cfbdf23c`
+- `p-3ef810eb922dcc35470c2b3c`
+- `p-530b29db5046be6aa80fe5cd`
+- `p-5a8b185b6975d39121bd5e69`
+- `p-12cb3c944c29113b672ffc58`
+- `p-61c15f16c841707be71030c0`
+- `p-a60dcc83d699be749fa9aa3c`
+- `p-cfb12920c742acd915aba9df`
+- `p-3648ce02914a37da1d276093`
+- `p-925a5e3f4120a005df7a70ef`
+- `p-6ce9d66feba1576b44f54e92`
+- `p-a25309cc5a38b24c4b4a3f93`
+- `p-ddec4d0d1616a76434961f64`
+- `p-0f1289a0f280fe0a7d77c2e4`
+- `p-926d77ae951af50d68125866`
+- `p-638202fad145ab39785fcf35`
+- `p-99990538e778decc2e85b818`
+
+## rq-1b52aa5f86d7d83f8a02f2a854ff2bbc
+
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 58
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-dc973bf31c8c759d10a1c2d7`
+- `p-093a12960794385c7606d524`
+- `p-664ed97d1be7eb52c39cdff9`
+- `p-d80863c920f0b2d105aa1034`
+- `p-cac48bfee549ad6db66b3b47`
+- `p-1bf81b34b72d31e3acf368e8`
+- `p-655a7b36997dd7c60ba02521`
+- `p-e5af6222ad8fac241bde89cc`
+- `p-824201632e8773d219ad27c7`
+- `p-407308d6d470b99d6c9cc6fc`
+- `p-52025baa3a030a14906a8623`
+- `p-25225d8a794351c1b3664c13`
+- `p-1bf31de741c71ba2bac6b6b3`
+- `p-5c4c299e2fbbc6c998a96b1c`
+- `p-56e5bcfb3382db05bc568a9f`
+- `p-3c0f6a522d8e94e6e00b2670`
+- `p-89e53b415287d3d666b482bf`
+- `p-418a2d985e239f8a0a49ee33`
+- `p-f3cad2c520158eea229269e4`
+- `p-1147d6163355369ca2507ebe`
+
+## rq-2e29f2c2ce60f1176d69e2b2297bd464
+
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 76
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-82c1fc1c1a382bac2c88ec8b`
+- `p-84e423f3cd2251d831e7c756`
+- `p-5c1c30e34276cb2ec326a469`
+- `p-68f8f9eb31b155ccd23d1615`
+- `p-8e2cc101108df2e5da94180f`
+- `p-b1b58c9d5c9197fe1d05dde0`
+- `p-613c4c7dcd5780c84144dcbc`
+- `p-3b30aa2e2584a011f518e5b2`
+- `p-38f38a1361e19259e5ba1749`
+- `p-cbb5630c1d5cff11e9f23201`
+- `p-d3585ef7005618082cfcd03d`
+- `p-e4abb90d6406622efcb93938`
+- `p-3a2a462a65e9da9fe006b7c1`
+- `p-f1f0f6cf9ce7d4eaedb1139b`
+- `p-74ad56895e0b901cf0104b20`
+- `p-e95dcf9849f87ae24061a362`
+- `p-07ab1d755d2110f022af6807`
+- `p-1831c7b759bc1a85e23ec891`
+- `p-37274ab63e4651e881010aac`
+- `p-856c4d43cbb96366ca57474d`
+
+## rq-c19a73f4826d5b243260ba4f75c85f5e
+
+- Source: [chamber-doc-56-0743-009](../generated/sources/chamber-doc-56-0743-009.md)
+- Archived SHA-256: `6377b5743d795f78d84563b42ea09ebf7e53f7c2bc97f08c3cec8d2b54b760ea`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 11; candidate signals: 132
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-89131caac68869a99ae4fd4b`
+- `p-49bc5f8f6b150d6289298e7f`
+- `p-f7ab3cc034cca70074688398`
+- `p-04b2550122f46521539aeb70`
+- `p-b8ed24a7bda05a54ba608542`
+- `p-796435c5ddc1523132033e02`
+- `p-7436c782c27deb649187c33b`
+- `p-097b1ad83cc934debc9dd8a0`
+- `p-ca5a0ee00d3f4af41ccfcd6e`
+- `p-0fd78a702d9d5e06b00c8e17`
+- `p-6f8aaf2913bebd6eaa359d9e`
+
+## rq-68a1daf48eaffb549cf366341d533634
+
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0e9321350055ef08375283c2`
+- `p-8af9a0e7defa1b8f8c1cb54a`
+- `p-0cf31ae11353154f8312cfec`
+- `p-2e277101724c5198fef6a016`
+- `p-7ae310c9e1924d47239ba90f`
+- `p-568bf13406074c3f3996f487`
+- `p-8ca7646a00713503844e45e6`
+- `p-243796c146bdd0dd9aa79822`
+- `p-203a56b164e344b34b93a66f`
+- `p-38e7b3559adf0ad2fe4a2705`
+- `p-f1f3a637f305f944d691e781`
+- `p-aef3b43ea3119736bee90461`
+- `p-80cd75cfee6440aa0c5c257a`
+- `p-71acc3ef8c0986ad96503772`
+- `p-1394eec99f6c7e8b7bfc5f90`
+- `p-b362a26ecad1cd23274bc99e`
+- `p-03574be035d57abae576c756`
+- `p-f4ff50ab7d905226a3ed3556`
+- `p-b11c103b2aefcecce710d58c`
+- `p-2bd1dbd3220e23fd4cd635e2`
+
+## rq-87ed6255bc87f4fcf66a88d9eeb947de
+
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-89dd5baa5503e07cc90b5318`
-- `p-042e79959d137b03864e969b`
-- `p-8f661f46fbedda1d7ccd538a`
-- `p-c7050df000a41143d602ab6f`
-- `p-72dbcb11e4f0527f446430c2`
-- `p-80f441b1d787743ef4e09cf2`
-- `p-33486c1be0ce7099e33c2290`
-- `p-313be81716a31c3d29775b75`
-- `p-4c786dd36d3f5d17f2387a41`
-- `p-cd21bec96cd222dd316b3515`
-- `p-1786a9eae716115634ab57ac`
-- `p-6f71808ec936dff20636bfc5`
-- `p-f98846ff3b12ee35b71ebd8b`
-- `p-a639e61a10c4cfe1670039b1`
-- `p-3ea3f96dcf036194c8906626`
-- `p-23a303e69ca8516a81ab9555`
-- `p-2b0642ff03d48b7f3ee4ddb5`
-- `p-56ef8ab37210b3d2324385ea`
-- `p-08a532a2b5472b1da36c755d`
-- `p-36604118040afa6ae9c473dd`
+- `p-2fadeda4ee430da977d3a2b3`
+- `p-bf5a72ea0ba0460a1f2d8f02`
+- `p-cc4e491027f95da7aacb33db`
+- `p-912c0493835ebc16f1106075`
+- `p-988f8147bdad8a2148547643`
+- `p-9cb8dc31fb2eb7dc62b241b8`
+- `p-fa66277a879d988e1f1840d3`
+- `p-076cb576905ab1aa9bb4911f`
+- `p-d29fe9ae8f876c0d5c8e5b41`
+- `p-00b9568f7bb87a324962d59a`
+- `p-c2cc5fcfb703a6995da01d4d`
+- `p-c5df284dc19e12244f8d95a9`
+- `p-b4b0dde68bfc631850aecc9d`
+- `p-60e40ce04ff13baf19ed2c8c`
+- `p-789c090a86eba089b3858bca`
+- `p-5c9d55270826e03fe766960c`
+- `p-fabe789516858ab3a1a06bab`
+- `p-1081b32b453eaf39b4f5511a`
+- `p-a8800c30a5db944c10107548`
+- `p-8dec44b2e9963798bcb1e743`
 
-## rq-475ad478cb3b2a760cfebffe16398603
+## rq-f36b530f3b42daf5c13f98a77eeb468b
 
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-024b97f27dfb41c15c6fe948`
-- `p-d4ac87645fac9d9deba67fbf`
-- `p-d4bd5544126964801d5f883f`
-- `p-f5f6d388fc964aef626430d9`
-- `p-7cbfe06e3e846334c00eb986`
-- `p-e7830a67c276e6c0c6773e4f`
-- `p-8168c1749194f9a3d47d0a1a`
-- `p-63e96978b570b782c0af498f`
-- `p-8a6c1343b9fd3cd9d098f29c`
-- `p-b9a39bc13d36e2d949ba0685`
-- `p-de21ae5a6127e9c4adda3908`
-- `p-4ef221d7fa5d0584697d7bb8`
-- `p-de80515f8b19f05aff5a3d9e`
-- `p-93c4a0caa13c261ec3eeb269`
-- `p-c24c5b41c82ecdeb0e3a06cc`
-- `p-1e23454aa567fc727f7e18d6`
-- `p-93ee1e9a67fe12177245ac23`
-- `p-d83090b65c3ca1c31cc9bbc2`
-- `p-4d1b1b076bf497434ff0eceb`
-- `p-4827de633bf5579a68ec23f8`
+- `p-9c474defc919a1ff6f68b1e0`
+- `p-cbe8db5493a93b98710de251`
+- `p-265cd771fbf3cd6e9a72852a`
+- `p-0de8bb35a35a806f1df8827d`
+- `p-a243bdc5cd898597224973fe`
+- `p-33368050d2193df0c88ada23`
+- `p-8473aded6cf8beb18da26f50`
+- `p-f79ab75327a54e5d48e8b665`
+- `p-4abebfc5531aa9a13f125128`
+- `p-f58dbdcafe53671e5560c9d4`
+- `p-4a7efbde2dade43b27e00eb1`
+- `p-fcd3afcef2baa7c5eb5d0315`
+- `p-2719bf054458b2b1fb7b2669`
+- `p-cc7039d6bc6a510e23b1b428`
+- `p-2129e0efa6aedaf6cf4ad830`
+- `p-130c426df569bb4e71e3e9cc`
+- `p-42c6981466ccb42c3baa1ee4`
+- `p-5bdbd2d591e101d94ca256ab`
+- `p-ef6ced59f5e3dd0d407bf76f`
+- `p-70bbbdb9d880af9400376320`
 
-## rq-dc386bf717e3cac787dc475528e062b7
+## rq-3c42dcefeda17707106f47054f2f6462
 
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 26
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9f1dff88775f336b58eaa5a3`
-- `p-e2972a69e04962c8f6ace8ad`
-- `p-d913d77029c518e891b6aa19`
-- `p-ce364107886117c3ee7122ae`
-- `p-cb6141fe96a7257d486fdc6a`
-- `p-8a747b8d9707845449cb1048`
-- `p-ecb64f1918456c5a31d72469`
-- `p-ec46c4ae949e511c298c3bf4`
-- `p-c828c2b1535ab4194a1e0fea`
-- `p-4081275645d80e1c3931ac91`
-- `p-8e7767971ca860eaa75f01be`
-- `p-3a3533433baab0ee5b8417ee`
-- `p-7b0d5fd79f5cf80f1d7f60d0`
-- `p-19362ad67a902b1805972439`
-- `p-a7eba3065fe0bca863d53c0d`
-- `p-633d6967f6027f5ab20c401d`
-- `p-2adfa98631eea0f9c49a610b`
-- `p-e267b33b237d4a2f27e05cb0`
-- `p-cced0ed69bf11b4cf7fdee4b`
-- `p-0d8a5a7fd073816c3f34ca80`
+- `p-f3172a3ca9b1568880463a21`
+- `p-8816fdf070a910d049ed0085`
+- `p-e5ae04d69349c5ae8d57cdb6`
+- `p-1e31be85f7212ceb5329a7b8`
+- `p-92d55eff42636e3f9a73e571`
+- `p-76844a9ed2a7b759e0eecb95`
+- `p-2bb1339dd0730c19272133b8`
+- `p-8b9962507fade83400dafe8e`
+- `p-4f77c9d846e2ca33663e0f7e`
+- `p-26c3ac1a339fe81dc0f5eeed`
+- `p-e170878cdf25f4a2c9118761`
+- `p-d81fd4e30cd238e752976614`
+- `p-a922a0edcac2d112d1f7ff9a`
+- `p-a284a4bba3df380a9d8fa486`
+- `p-3bc11845762e7d9da1f96589`
+- `p-5c1012e02cde25bed9d73e4d`
+- `p-486416e6fa64dd16e92a17cb`
+- `p-7428ebd0c20f058fcb5d7c3b`
+- `p-5976a868b0751b10a8fcfd9a`
+- `p-ce3b0fac579e28db070d12ce`
 
-## rq-78fc71aaba9af9825df7f8f0e3a85e08
+## rq-74fc2002ffeb92ca859110f818b2a8b3
 
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-599039b70c357e263520644f`
-- `p-9df22ddeee52034d0736ed6b`
-- `p-8269a387e9cec0820e4db953`
-- `p-917d6f7eae95e5536056c746`
-- `p-e679873833290de4f391cdd1`
-- `p-60fc34bc58acf98886c7bbf0`
-- `p-32ec6e4ad637a672de36c53d`
-- `p-967eec156982049e072d9c1e`
-- `p-9f3bb94e36bc56f28b759acc`
-- `p-2fe082170127d062e3c51169`
-- `p-60fc67e37baf3e2fd9411c92`
-- `p-20767fd98e73c6b76580f2d0`
-- `p-3d57cb1c216d421d06028d03`
-- `p-8ca536d761931cb9c9577cd0`
-- `p-5bcd6d6df995303aeb32bab2`
-- `p-c6258ae7ec2f2c7adb7a7924`
-- `p-acadf5c2c017c358080cc19a`
-- `p-53755401029ec7d3e1ac9e8a`
-- `p-b2c93feedaa0dd2c689eeb15`
-- `p-a272e4b4b423b2940a3ca0ee`
+- `p-1b4b6b087d51cccdd9abbbba`
+- `p-a1dc0203cc9540224764528f`
+- `p-1bc9ab51e67fe9d0c6296f91`
+- `p-94b0a1ad0dc8ca34fdd6ec4e`
+- `p-99162f61e59b730b32b438e8`
+- `p-69214909e5b1cf65180bd5dd`
+- `p-82069566ed044fb0434d8880`
+- `p-241d5c7389df2bddff1891a4`
+- `p-6e418a8fe6f21c0a80d0c45f`
+- `p-814ac507b09f3d20b6a3174a`
+- `p-2cbe78e6b947322a99bf75bb`
+- `p-c07f55e9464806838f2815e4`
+- `p-4a29d77b3f20d4dc2b3dee7f`
+- `p-79faaf6f903a858841d9e549`
+- `p-9f259a09a79def23e1ddb332`
+- `p-2f908f7863b9946470f7a2b8`
+- `p-bc943f7ae800a92141afff2a`
+- `p-8d889e76f5dc0067b3490fd5`
+- `p-c5b624ff31a26214b2ef135f`
+- `p-883376fbe770ac9b798fdbb0`
 
-## rq-79222962b67b3614a2e5b40a15d48774
+## rq-1e8dd6a825ec0639eed010d2fe35bb3a
 
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8e0f0bbcb1297717cc1afad2`
-- `p-f61b321a3611268274d15da7`
-- `p-73b75e4e8a1c5f1fd2350da2`
-- `p-884f2560176e243203f16322`
-- `p-d3ffba8af63fa28942e4842a`
-- `p-214f5499011367cf6eb96ea2`
-- `p-9e18bc3ec1f0fb7f57f7dff7`
-- `p-82b95327ea4a6e57c6fcf308`
-- `p-f22efba2f7b416928e9dae66`
-- `p-c2e7182c44f7eeaf4383e31f`
-- `p-2ef4d3774dc771f4ea8e620d`
-- `p-3d73d1b2f6c1ef951f0ee4f9`
-- `p-9422de6dc9e1422e0baed3e8`
-- `p-9fc166a33c43364f71e7d2a2`
-- `p-a0835d697ef28ff8e6f2fc82`
-- `p-8f74187d537a127ed2ad93db`
-- `p-f2a58f89b983e77544412646`
-- `p-6c22875a1d9660681881618e`
-- `p-d9a4fd07ad5bb25f733d1a68`
-- `p-b59a146b41a7da63a795622a`
-
-## rq-a7b0e8983f211a9370436d2926426f14
-
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 26
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6477e2a43209710a6092a647`
-- `p-4895c52d1f0b3955bd301a8c`
-- `p-ac0fff023dfebb2d68499136`
-- `p-2f2baf6797b904e582cf5e5f`
-- `p-0443f70364f6878059e7767b`
-- `p-6172bf4061593befbdc45de4`
-- `p-40708305c0ff4a439c14c3e3`
-- `p-6dfbe139200a36c7843d142f`
-- `p-038a1aa9b588d05efe7bf7c8`
-- `p-ac133e81f534b87ec58dcd17`
-- `p-34a8c3c3b8ce5039ad0e1f0b`
-- `p-c463f22aa59559c13b6d958d`
-- `p-f2409f4945d14cd6e942f94f`
-- `p-0ec8da12895d9d47f4cbf242`
-- `p-54efeba1c354007236433ed4`
-- `p-47b84cda4dbc4f9457ad6ac2`
-- `p-25bd8f202062072942145d90`
-- `p-e755598e135028d7576bcaf1`
-- `p-833684110a2fe32f64f4dae6`
-- `p-dad6b47254772facee67ce58`
-
-## rq-d28a90766a877e72d3a3083848e9d599
-
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a26caba63ac8eab90ee72f47`
-- `p-a41b11d217275d2866a204c9`
-- `p-51d58e1cc6233d2baa044054`
-- `p-302388bdbb80e6ebdec1771e`
-- `p-5f51761d66138ac6b899f33d`
-- `p-acddc37473d64840bb1dd084`
-- `p-4cdc47178680451d9fc5e420`
-- `p-19c176784dbfea67fefcb40f`
-- `p-6805cb29ffb1fe12c1a1a776`
-- `p-56cfbe19c06875bdb3a4cf9e`
-- `p-ffd9754f6cb5fe4e36984176`
-- `p-4d521ef420b0eaaf29f1bdc1`
-- `p-b5eb8640b8bd10de19b9e754`
-- `p-579a0f8bb3a4b251143b7d6c`
-- `p-665d269422dd94f5d25862ee`
-- `p-dc726d5a521de62433b65c05`
-- `p-7febf108c208d667f4b55a59`
-- `p-407bcc06954e11f7b0da6978`
-- `p-872a1ad408280e41007992e1`
-- `p-1f26568089b86b441745e099`
-
-## rq-757256ce27e16ceba2aedce23422710e
-
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4fad27f0c8650da1ab1f17e6`
-- `p-5b0c51177a583a6d55bc1da3`
-- `p-cb4dc456c037f17bfabcf1aa`
-- `p-c2d7ab3181edcc60040db257`
-- `p-93046118375d93d7c633ab59`
-- `p-d2029e6ee7e8cdb9785c1f1a`
-- `p-e3be0fb38e76cb3669a242eb`
-- `p-60121aaf059fd7c3113c2539`
-- `p-08a4d86b6805754460f6547b`
-- `p-d7076d4597fb8851795b161f`
-- `p-3635a8aa6de4969170f090ab`
-- `p-404ab805486f278249b6f02d`
-- `p-635eba51d4c740418be4a517`
-- `p-ebfe24441a9f734d245d20f1`
-- `p-7945411e2336a4bb984c1704`
-- `p-3ea282754549fc1e246f7924`
-- `p-a43a88d6504c57cf2c883aae`
-- `p-c9f73bb66f3e4081315aacaa`
-- `p-780b8d2593fd5bcd9b01ba19`
-- `p-66a29535d176f1bf54f81d3a`
-
-## rq-3b8ddea206ccf6906c1b37b0c3706d20
-
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-30d5905b977c2bb2624577ed`
-- `p-fa8bf4a3a138e9aae98f69aa`
-- `p-70931baa6c154726d477d13c`
-- `p-258297c2276da281a442b3d0`
-- `p-ae83a222f3df65c31f623275`
-- `p-d9fb4c78db4e9194bc4c2584`
-- `p-c4d2c8801e3706b46a720969`
-- `p-16958cf35bb35b5b2070d5a6`
-- `p-3ca86cc433cec6341284c835`
-- `p-62316829a6890eb96206d986`
-- `p-fd324179df42ce5246134ff5`
-- `p-719d92eb3fad604319b89f28`
-- `p-3ad62d2bb63cb33b106747fe`
-- `p-3f94ead7a7ba13f8bc24dbbc`
-- `p-5e1bc274cb21cc25cd15f189`
-- `p-e2b75e743cf750df49fe2299`
-- `p-e111b2631787f0398d12b716`
-- `p-477059bd7d6bcf40ec2e20fd`
-- `p-afafddd28ebc0c8cbc87434d`
-- `p-22d1fadbf0326f5dbd2b5c7c`
-
-## rq-78c6c05d0953e691b0d9b57a0012951b
-
-- Source: [civil-code-book-7-act-2026](../generated/sources/civil-code-book-7-act-2026.md)
-- Archived SHA-256: `95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 76
-
-Topic hints: REG-600e2dda-9c52-4d23-9743-554e20fddcca.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ebc37dec47c1042919ecc2bd`
-- `p-0a6c89a60d1c0ab1a60941b6`
-- `p-a312a9d3346a8a92a60875d6`
-- `p-ca60cab7189bb50d0496d2fe`
-- `p-ae98c82f9a537068d0a700de`
-- `p-51027582bc5fd5cd18d441bc`
-- `p-5d7861071eca0259415835fd`
-- `p-70a9addc495eb6389eccae37`
-- `p-231f8eb57d4d9d76bf27b425`
-- `p-e0aa97535dcff3ab9446455a`
-- `p-d281bc665e87b0d940f4d2a4`
-- `p-2c26db7cc75caf9bf69ed9e2`
-- `p-1477e804e70ba716e80208d2`
+- `p-ae7569991bfd69b1da96383f`
+- `p-e58d4161c7287a7cc78a415e`
+- `p-147a5d1e95613fdad900cb62`
+- `p-33eff84c65250fc133aa74a5`
+- `p-5100f406f3df302f838817cc`
+- `p-d4165c1cad8186b0e913330d`
+- `p-050275207273f33aaa4f9b7e`
+- `p-6d791b84ea7617e40969dbf6`
+- `p-8c63a19e2ff6c75219c0df03`
+- `p-7cc59551c1e6f9800deadf0b`
+- `p-46a411beb910be7353649be6`
+- `p-f60746950a0ef4faa3929c1b`
+- `p-d1287c6dc02060b50f422e0c`
+- `p-a0554825b2d0e86dfd291407`
+- `p-936bf1a3cb51c14e6e8dc34f`
+- `p-8ab0f458a95b6829a22f1c6d`
+- `p-9f37340fb7bff9642ec53336`
+- `p-9a705d9906cec5ec3de25c20`
+- `p-a76b97060c6541f3f3f3aa45`
+- `p-881893507d4fb9280758a327`

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc",
+  "kind": "definition",
+  "title": "Royal decree 11 February 2014 art. 7, 4°: registration time is RSZ's receipt timestamp",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "versionId": "",
+      "quote": "het tijdstip van de registratie. Dat tijdstip komt overeen met de tijdstempel die door de Rijksdienst voor Sociale Zekerheid wordt geplaatst bij ontvangst van een formeel geldige aanwezigheidsregistratie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "versionId": "",
+      "quote": "dient (dienen) de dag(en) van effectieve aanwezigheid te worden meegedeeld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c",
+      "passageId": "p-05589211e3b61fe065fc616f",
+      "versionId": "",
+      "quote": "De vergelijking van voornoemde gegevens met diverse authentieke bronnen laat toe de krachtens dit besluit vereiste gegevens eruit af te leiden."
+    }
+  ],
+  "actor": {
+    "text": "RSZ, timestamping registrations.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The registration time equals the timestamp RSZ places on receipt of a formally valid presence registration; other required data are derived by comparison with authentic sources.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Where registration is made one or more days before the presence day(s), the day(s) of actual presence must be stated.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read from the archived Justel consolidated text of the royal decree of 11 February 2014, updated only to 19 December 2022. The royal decree of 16 September 2026 and the Programme Act of 30 May 2026 (arrival and departure registration from 1 January 2027) are not reflected; the project's register records that the 2026 decree removes anticipatory registration and makes RSZ's receipt timestamp the registration time. Verify the version in force for each date.",
+    "Anticipatory (advance) registration is understood to end on 1 January 2027 under the royal decree of 16 September 2026 (project register); not verified in this archived text.",
+    "Flie must not present a device-side or queued time as the official registration time. Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "review": null
+}

@@ -2,254 +2,74 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-61093a884e0344ca33665205`
+Batch identity: `rb-ded4638c86fa867c9a64ffd1`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Privacy, monitoring, retention, records and electronic signatures.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-0eb2285c9eb8e241bdfb616a9959639d
-
-- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
-- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 81
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-279512894479d6b65391acc7`
-- `p-d5b46e78db4b7b7160073d03`
-- `p-ed77a7779a59bef10ba0a5f7`
-- `p-bb49448ad1b99a250698eb91`
-- `p-df7eef567bfb20ac72583edf`
-- `p-ab0af36e3e46f33a81f5c4cc`
-- `p-6e40e25e7aacde5b68a3c287`
-- `p-e7b671b968853b4554be54c9`
-- `p-fd32518a0493065480b2a73e`
-- `p-a2eaa04b0c8253da83511a3d`
-- `p-cec91e1522b3e47a7318bead`
-- `p-c95319e836e29730918946db`
-- `p-de4e2c31fcf5a1e2d03c59eb`
-- `p-4fc56cb0b03b3a483c32d5af`
-- `p-fbad7b3e929c151784622294`
-- `p-4c60a09d4a757155c76be562`
-- `p-1225b700531f2ac25f8dac88`
-- `p-778f7978ff5294ad6835a134`
-- `p-f82286efdd690abc42ee50e1`
-- `p-4fc9a6129761601bcdd905a7`
-
-## rq-e661454c5e87d43d5f1d074728870d76
-
-- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
-- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9201706790372bc33c22f423`
-- `p-e94d132df05fc696127384ca`
-- `p-23527abcdaa86629f5eef0a2`
-- `p-b8837b40f098a7dac17d33b5`
-- `p-f68e8a2f8022645caa35c67c`
-- `p-8bfc8fe59340db7a9c1182f9`
-- `p-bf4489c7011e5998a7f46771`
-- `p-923336ecdba68614dac745ca`
-- `p-756c86bcce5309649e34d3af`
-- `p-39a1b6f570f2d0935a0bd9d0`
-- `p-d5676c125d0e1fdbd4205460`
-- `p-9b57a7c748b86e5d6ab29cbf`
-- `p-d6c4527f0202526dec5c7d91`
-- `p-7201c62cd82f51db34e920c1`
-- `p-6b794d3e556aa1244ab5fc3b`
-- `p-dfc1464eb3b71ff0bbbb5a63`
-- `p-e5d41c399eb6516d8e21b056`
-- `p-ec8fc488c7323ea419aa882f`
-- `p-1c3b07a46ce8eae8434bf748`
-- `p-7a965809cd11cc0494ad5c6d`
-
-## rq-79c7ee7380fd9eeafbad21400b403f96
-
-- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
-- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bdb2068c11ab00a2b973894b`
-- `p-bf5bec2d5895d69ef4b5c958`
-- `p-2bd365581e418af5f40c67d9`
-- `p-3ca578e03c98a8ac12fcbc6a`
-- `p-c7a6072ed3e24fc8eeb045ec`
-- `p-64cbf29c419f671f06236e72`
-- `p-a28d49a2ae5b207d589f485b`
-- `p-092ca88e85c575e9e04cc386`
-- `p-858a954f73dea97b86ed8394`
-- `p-7ca5e9c9540ee0b91a207e29`
-- `p-2d1e9b31c0043fce91308547`
-- `p-5d461293669e29940f7361fa`
-- `p-8879a7cd1f3f572a877bf59b`
-- `p-b9bda1cb12ef6620c158c27a`
-- `p-0bc15dfabc867ef3dab7b5e7`
-- `p-544de3c515518cdcf70118f1`
-- `p-f0c7b9a79b37c613a4fce709`
-- `p-a12f3290810e809099aa67a4`
-- `p-da653dfc8d5f8f2559e2a19e`
-- `p-303153afa9dffc25b57441f9`
-
-## rq-b8a7793d3c272b43760622fd06de1d57
-
-- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
-- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-988da7a3a37574623fdc1ab2`
-- `p-ca6312cd9771bc9671ce8ed3`
-- `p-070157699053dc76086b2837`
-- `p-8d959de894e9daaaea152b5a`
-- `p-5b9b235ce7ecc3c3c6cf909b`
-- `p-747e52f63d8266a8f625689b`
-- `p-9f71aad4e5a8cf2651cb4d64`
-- `p-61579db4acd6e6b57f049c52`
-- `p-bba4f11efa27601b82672739`
-- `p-76538a28ea27b9f540d8f374`
-- `p-c5b1e960d611834c91f24f0c`
-- `p-f852d9d7dd557e8e1195e152`
-- `p-e5d7d79afd1db3e564a68e54`
-- `p-fad4acb94648015bc93a4670`
-- `p-b0509984d0868ddc25145ccb`
-- `p-71e1ca23adf0f0b0b02c951f`
-- `p-f731f711049ae92ae44f3d29`
-- `p-6c2be0cafccd7c23d8d3de54`
-- `p-807d204e549ebe9a1bd64c9f`
-- `p-d6f3d29d49a43073ba6b146d`
-
-## rq-0a2d78fc4e9009bea63af0b29422d6c4
+## rq-a1ed13d6dc6eb3618ea747721692e888
 
 - Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
 - Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-466a90d7cf102fce280c07e6`
-- `p-4a915e326abaf4b1bdf1c87d`
-- `p-7ddb09dd32da7b4135a9e1b6`
-- `p-f291c90ae4d789c6e45846ea`
-- `p-e40f6b7337a4e7cac9f3d4c8`
-- `p-1246903804dda840f748081a`
-- `p-22c9ecd01c2ea39d1489e4b6`
-- `p-2eec740b7fa8e61834e083ee`
-- `p-473c184562310199a0e887c6`
-- `p-d55e4edb58043ac80bb0ea72`
-- `p-803c5bacd34bdd4d77637cb3`
-- `p-7bad6c4b08400023a0c883d2`
-- `p-69001b62c4f8feead530ae61`
-- `p-f4948b96c064d5e9547c83e0`
-- `p-b21b8e99e3ac0589aa38cb5d`
-- `p-1037f602765dd7e2ed22c0c0`
-- `p-e1b8c9d8b759310f943ed5f1`
-- `p-e885abecba2b2728a8946efd`
-- `p-368cd6b43aa50a0fe7938a7d`
-- `p-4ffcc332f7f6c1ba0d303ecf`
+- `p-a69123c86b61bbdbac4e8f5d`
+- `p-e6788e4c45de48c5cf6cbb25`
+- `p-4e79ee4bd9def5666e687125`
+- `p-b2ebf0c22925ed1a8f1c4e01`
+- `p-fa270f4fb4ad7c805a952cf6`
+- `p-689d4af682fd8293c7bf2329`
+- `p-dde7b69c9191d9a990f5cc88`
+- `p-3294611c9017d39a2c7168c9`
+- `p-137f9652ca967f764ebccc63`
+- `p-b7e558b4fd9c5fd361f040f9`
+- `p-4e19211770771111553a36a2`
+- `p-dd317e9f0a53768dc9c720c9`
+- `p-437eb48df3c0a5d693d4f97b`
+- `p-60cd7b934d1bcb00207dba04`
+- `p-0ced214a51c9c033bff3cd42`
+- `p-2d3bbbda0be979f9c2732ab5`
+- `p-6777a81f971c096f509bc792`
+- `p-6a810af4d914376d6d37a225`
+- `p-b82dba22833a1b54a2c03a6e`
+- `p-59502fcbc2485c64716c3bc8`
 
-## rq-1e7f8d1fb920ab9c69090ea8b5686221
+## rq-4544d83daeb8e3a18e06a66b3fe6a5c8
 
 - Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
 - Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bdeda8ed859e9761a81afa35`
-- `p-697e320eb77498d135352aae`
-- `p-c362944d4c289158e0e536d3`
-- `p-171f047b1f9c2714c4b37417`
-- `p-51b1f1d2ab439d3f26333d8f`
-- `p-49c4e59576f1234389180235`
-- `p-fb75ae0a1ae87a1178352c1f`
-- `p-78828abb04814085140a41b4`
-- `p-0bb4848a365e055a4c52992e`
-- `p-44b4af5729fd012ea576e576`
-- `p-73dc0eb0c3c36934fd2fe77e`
-- `p-cec699bb7856d19bbe18537e`
-- `p-5f40da68c8ed1487d792fb3f`
-- `p-5848c8690646c9db0780691e`
-- `p-c7561b4f77de06752ef45865`
-- `p-b995e7cf984e940625784fd0`
-- `p-0a3bb4fe2086baa122f64d78`
-- `p-71ffc6b223c1b3e38b2452b1`
-- `p-e03d12c7c612d0f2673dcf36`
-- `p-d0c897356297072d99b60cff`
+- `p-6669d4be49635116ef399aab`
+- `p-1c9ad48c2f8e85dc142b31aa`
+- `p-ec34d2bcf973c50328fd47dd`
+- `p-6e9bbb4cf70f6dd76e48d489`
+- `p-a8a38248ec86580e2a947c2c`
+- `p-d4fdd52679e56ec26ecd57d6`
+- `p-995f9fa2dc73c41d677878b2`
+- `p-fe1c8abc0ee62943ffa3762f`
+- `p-feffd96025a51e4cd7a963c1`
+- `p-0b9d1a82ed89becb61e0e6cc`
+- `p-24b44d91f17cdd576be3ae6f`
+- `p-7605002ba99b545ff06e321d`
+- `p-acbfeca44ca7f50dabe1410b`
+- `p-a744f930afb3be10b63020d4`
+- `p-cb08a9d4d913c65c8b21c353`
+- `p-585b2935d03f12332307153a`
+- `p-99ec9690a8237df7748c1161`
+- `p-215571f0fa48fd9bae346e21`
+- `p-f94fada66882dcf68363fe48`
+- `p-560c60e249c8830e4fcd88f0`
 
-## rq-e1c194eda9b9ffb923b01cec09e3dc7e
-
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ec0beecab3687e2f0091569d`
-- `p-23c4c1cfe249e29ec5ba4c6c`
-- `p-77a631c1bbf704894ab52b32`
-- `p-a76a3245b8ea22b8eb6d4425`
-- `p-ec0931f8445ed9e2bab39d1f`
-- `p-acc230003846607a2881e1f2`
-- `p-d84305b2439418ec93b4dc42`
-- `p-bedf60a09521ca06e1536c0d`
-- `p-07b8aebcdba71ec439fd4b89`
-- `p-6fd4a3dfaee4f14f2871cc7e`
-- `p-c31a78092938324dcf3d924a`
-- `p-f33eeb4fb686186191cdc261`
-- `p-f5575bd10073bf8df696e216`
-- `p-485c4cbb67076e3040c9fe36`
-- `p-3b0a548682eafb13f94eabf7`
-- `p-65e9b81ff040b7d0ab397d32`
-- `p-1ada231796fcf681fec4509e`
-- `p-5d33552a099e645fe8b26a25`
-- `p-75524de5501afda2dd9243fe`
-- `p-50426c9564819ed69817eb99`
-
-## rq-2fa5eb209fd31d3b00f63efbe847f695
-
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e8d28746fb52050f62daceb8`
-- `p-9572d2a952a4d53a9a6d10f3`
-- `p-607a5655dc7a1ebbc18a11b0`
-- `p-145ef95011623015c834dec9`
-- `p-b0645006fa8153166bf66146`
-- `p-987e641a7b16917c25b8ad7c`
-- `p-78e8038082c359f0fb78a06c`
-- `p-92ec94a5b3010350ce168db8`
-- `p-7352c57f9392c1e3f38e9816`
-- `p-844125d42076ad15fd1d33f0`
-- `p-211961e1b71baa0bbb4b1f15`
-- `p-efc74991959e7971ef7bf809`
-- `p-b88a74317e2db19c34b64005`
-- `p-952086142c34479e5749d151`
-- `p-f20d9733c154cab6c4c668da`
-- `p-f5c1ae4bff28cf79b6bdbadb`
-- `p-e32ddbac653dceb4161c83e3`
-- `p-972095ce72507961cc50e9aa`
-- `p-97aa0ed7a5b62c1a8c7c7a7c`
-- `p-5b384687ecda8f324c320e6f`
-
-## rq-c0757ac2fe96252e293a0d8a8e0bb751
+## rq-d64b685c67644c62d9e8930071fe7483
 
 - Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
 - Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
@@ -258,53 +78,233 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c468834e56c943054746def3`
-- `p-ff9de21951c15a8b6fec8ed9`
-- `p-a3ddd514c483e305febaec2c`
-- `p-05a01f7e552894a5237b86e3`
-- `p-0b508c6fc3c2e6617c353287`
-- `p-88ea26cf2ce993e9bd59b7c0`
-- `p-c675f0ad4ad114890742a0f6`
-- `p-a7781f9d9f0c258e8f0c6c63`
-- `p-cf584acb45c599e389ebc839`
-- `p-e324b20a0f3dcb5efb5939d2`
-- `p-7388d8498d189cd54c1e85bd`
-- `p-033d947a4cb74ada284dedda`
-- `p-e73bfd5ded8bf634c841e3fb`
-- `p-935016c4d34b947df55b62d5`
-- `p-8035a240a02fe292e2acd51e`
-- `p-f27a59eec7212640f3730c03`
-- `p-9ec7bcdcdd352836313781fe`
-- `p-dea6d1ac7f70dee4858335a1`
-- `p-5962199931edfa47cac5055c`
-- `p-bb97e02e9c3692ffbcb27ae6`
+- `p-b92be1b17dde057befb78d04`
+- `p-983c53c6772703008118f2fe`
+- `p-aa97dc18d9f4e04630acfe23`
+- `p-69f1c16726e55674bc2d2e69`
+- `p-cec29a8bf6fac9a8533c88cb`
+- `p-1106e69d740183cd4655a063`
+- `p-f6dfcd3d9f221af21267d161`
+- `p-a3546132e84fc04c4b3eda09`
+- `p-66e4fbd4c16bc189f8b628fa`
+- `p-c49710ed227b248040c0f6f3`
+- `p-04fe35fca452cf4b8a63fe6b`
+- `p-45a401d3d7cd79146cb5c944`
+- `p-86c0f48ec53c4ae8b52a6c06`
+- `p-ae57a51885e03feb231f9288`
+- `p-85ac9b8e6a8ce0b5ca615ee8`
+- `p-49836f2b41c6de2f44550c09`
+- `p-49a64cab21bc5adc21eee534`
+- `p-cf7ee6022765779c300d7076`
+- `p-7794fb917fe9b4a7cb650527`
+- `p-209b268933c8952bbefd1013`
 
-## rq-321cc46604935cefd33c42ebfc605b4b
+## rq-605643d1b317c5b42d8d4eb79fbb8962
 
 - Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
 - Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-02c20c27ad61dc191eda75fc`
-- `p-e3786dcb61b67846e033b98e`
-- `p-68952abe3d4f7062592e8d49`
-- `p-2bf824a039513c92d7c49ab7`
-- `p-5b907217a6b0b0c66b80fdaf`
-- `p-e64e8bd47dfb879ea0aeedcc`
-- `p-73d498e8b01f9309cf0a1451`
-- `p-f69e568e60456e8767376a19`
-- `p-ddc83d6d0bf8f5fe010b7c4f`
-- `p-c39b8dea9c89f52a7dba4f16`
-- `p-8aedd98bb41593f4872e254c`
-- `p-f54be004a3fc493a1bc445b7`
-- `p-ed8babb8d0090e5e23ca8188`
-- `p-589016ff7b1d595461cd5ec8`
-- `p-8f7b2b2fa576b3e73bc09b74`
-- `p-4c9eb588427f72cc124ac5c6`
-- `p-ec2a5601d132ad5d76c58ef7`
-- `p-3436663464f0217571779122`
-- `p-781e21a94410b3fb8f35caec`
-- `p-1ab8f0e4f93e08e23288c5e8`
+- `p-d1ee147d440bdadc477f114b`
+- `p-3610836c66ef4368577022cd`
+- `p-4022780cb914533e300db71e`
+- `p-86d5e08c69e9f8932c8ad041`
+- `p-3484e0e2cede1fbe1d9edfdf`
+- `p-b16fe036747513cf64f6b11c`
+- `p-ec9799894a8b3d71f2c5aca9`
+- `p-77b216a0b20014716d1a7e6e`
+- `p-f60b78e6a439b6adf615cf86`
+- `p-9b104247714d80bca51e83a3`
+- `p-594aa6df90f6a30510908e0d`
+- `p-3933f206f7054f8b25b0da13`
+- `p-24e9bbd8a5571fdd042e79ee`
+- `p-33b8708f07e8acfd59a3094a`
+- `p-9e3de4b3130bef294a236d31`
+- `p-4dd5634e2fb8c3bd74192413`
+- `p-dd6dd062b44d4f011d2b3699`
+- `p-0252e921f815550989431967`
+- `p-91a58940532795fcc82ffeec`
+- `p-9e83d4597aff0cea8c66b7c9`
+
+## rq-ae2a50b49e5008ac3e40ac35c9cd4a6d
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 30
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f8a1c105bb4a5ba3bb96e023`
+- `p-1616a2fa95828e1103710c50`
+- `p-c09ed7a1335891039f6acf4c`
+- `p-4fc5c9d4992ef4812dea9b9f`
+- `p-c58db4b642d33b4f8de3a707`
+- `p-e0edddb6dd6da30cf1a2a83b`
+- `p-0192a9ff2e69c96df754b821`
+- `p-b131413d722e5fbcb22b33bd`
+- `p-ced64b66e8587eef7e98371c`
+- `p-f88fce9ae561f9aa4c2e9d9c`
+- `p-0f3bc629da3790c3527e8179`
+- `p-4337c163fc4ff2461e5bbdd9`
+- `p-f7414b5f32df6147414e57b7`
+- `p-1d0e3d36a6377e691a496c7e`
+- `p-d6da1d61ae2f705a6abd8997`
+- `p-9e860b984d89d05f3e5bbb57`
+- `p-17fe9338c6632b36153db407`
+- `p-bd1ae88572110ee3073f4cc1`
+- `p-36bbf58431ce822e2e26d3f1`
+- `p-6040ae13145587c3973dec90`
+
+## rq-3fa9424a9baf1bf9760d7b17b7fca41e
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c874fbed71cbf9fa5258093c`
+- `p-35cc337f0cec1ee1bc9b6d6c`
+- `p-ff5592b528479e0e78d682c9`
+- `p-282e4aeedd5bce34e5c78f9f`
+- `p-0478a53262b7022dfbda5272`
+- `p-20c9948e917c61732b20b60b`
+- `p-794fe88793939ee93a4d5f70`
+- `p-317b382d728e4aedf534e2b2`
+- `p-ac31351e77e20a587f5acfef`
+- `p-e877197bdd0752e07fe8551d`
+- `p-abb1fed7d8048332feab71b1`
+- `p-14c5042811d589ffe45b7282`
+- `p-20564f5c63ede8fd04b0765d`
+- `p-9fbad37ef1c3bad2f0a19e7f`
+- `p-b9471733c7bf666a51c8eb98`
+- `p-b915e7d63c7d5a67fc5c0121`
+- `p-b025ff3c13803a71a6c473cf`
+- `p-a6accaf1889beb337d5e7098`
+- `p-8074c1c161ce04ecda63c06b`
+- `p-27173a5b183612ffce1ee63e`
+
+## rq-8433df88dabaaf795389ecb9cc66a018
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9e672fdac2f1bb03d020e779`
+- `p-3dcda21c31b9cbeed3a83a23`
+- `p-38af4a9f6089c2667ed18e56`
+- `p-387eb728b5747575de019900`
+- `p-27440d828ef21ab435e45874`
+- `p-950b4e1ae15baed664992257`
+- `p-e85b477cc2f0a9327f4f15b9`
+- `p-0e340f95d6f71693292fae24`
+- `p-e5a15e7529b42560f327746e`
+- `p-859ade3b869a7a773be0ad96`
+- `p-28d23baf89f9da7c4e4ca199`
+- `p-9d2fa70e6e2fba36ee8a706b`
+- `p-f8d60ae0641f857b8010c145`
+- `p-999cb663adfb0c39fb36dc4f`
+- `p-0008ff71141f1063c10f79da`
+- `p-da9d2f6073a3392812f906ec`
+- `p-16a34550f8c5a4409e64830e`
+- `p-b5b6fb01b557bf86882b4d39`
+- `p-53110bd719699a94b92e2e54`
+- `p-04d97f054147c365c6e1b04c`
+
+## rq-ec6af98edfc1147c91911a1b96aa9494
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-64f691b2ad8da920974f14ce`
+- `p-7940b9c36a8ce20b533ad376`
+- `p-ac574a181eaed6bc409059c4`
+- `p-5ec1585fcafd115ac2ec9cc1`
+- `p-e534eb6c36a8dd4106a08369`
+- `p-4a4a4b2681b23584ae43699c`
+- `p-6f51b65bb91d4d4eb2bcccf6`
+- `p-553fb6a1e0db0ab3b78520ac`
+- `p-629590aa670ba68e757c12e9`
+- `p-ed1229ceec0c1e6144529438`
+- `p-283f4a14e20fc3a8f8a7d18c`
+- `p-5df134cd83d4f5ccabadd43e`
+- `p-30a9a2c3a0d9ab1e7f0f34db`
+- `p-e386dd00a4e9cf6c2b26c2d2`
+- `p-731f9330678f512a8e90af0e`
+- `p-16df777c01d88d4edcaed68c`
+- `p-d80de0a8ea1f6ad41b86b7fe`
+- `p-87495bc825d795edb6a03ee2`
+- `p-d3a080b7192e390a03e8a454`
+- `p-993fc83c92b5e6437f45b2bf`
+
+## rq-3c0835da3d6f01453acb686444a94cdd
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9a6b9f9e6bb0ab4d48172905`
+- `p-9c861d4788f8572127ada97a`
+- `p-167272fbe09e302bb428fe6b`
+- `p-aae7d35401334c4236486287`
+- `p-6e31c6c9e78751b6e1b7724e`
+- `p-ae098d2fef9c700e63d49757`
+- `p-06597a6c73a841138ef50f8a`
+- `p-f9ae1a290c32b224945c2f4f`
+- `p-4258445336d8c899b45fe9af`
+- `p-3043d5c4ddbe4e2cee622660`
+- `p-e5cb73d2b8051fa83eb5dcb7`
+- `p-fd05f607506ac4476a1d98c9`
+- `p-a588122136efccae3a31a959`
+- `p-0d7ce133060fe56d2d46ae3e`
+- `p-83043c42dd929c05f6948c2f`
+- `p-69a4c4f3015be8777c52ccd8`
+- `p-11a83b64a117a804004fcbae`
+- `p-5dad64d0e7e17d27df3aabd3`
+- `p-fc2412e3573d5f475045f0ea`
+- `p-54f3ec62ed373299eca05b7f`
+
+## rq-1ea666f5b20d1495aa2f070d67ea8e8a
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 35
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-27f7fa255fff99583ff3f872`
+- `p-111a6f5bd393992290a3edc0`
+- `p-618b1652b728cb8244e3e9bd`
+- `p-59756d03100b743e5d0a09e4`
+- `p-ee6edf980867f5484d6d0ad1`
+- `p-79b114482106dfde8e76246f`
+- `p-be2bc2f11c237a74cb56fd2c`
+- `p-8abf0ae807b44669051f8608`
+- `p-3b8ad77e26db4d354f1def48`
+- `p-0ce17b33c8a0590985e3036a`
+- `p-373b9eda24372455d9b7e68c`
+- `p-a5884ed6c97ebc6fb7f848be`
+- `p-c726c33caa9021889534abf6`
+- `p-187da8d1418c412e24c04a77`
+- `p-17cc8c734c4dc5e8e5689ddd`
+- `p-14242a15f90ea59b7b943d33`
+- `p-31afde97e4a314d676bc6c5b`
+- `p-2ac2150b83ecde3059856bfc`
+- `p-3ac66bc3a245dbd55c81ea6d`
+- `p-cdb195a59fba3d18a9fbe199`

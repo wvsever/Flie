@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+  "kind": "financial",
+  "title": "PC 124 travel-cost reimbursement scales A and B",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-605abf84e2d27269a214178b",
+      "versionId": "",
+      "quote": "Voor de arbeiders die zich met de trein verplaatsten is het bedrag van de terugbetaling van de reiskosten opgenomen in barema A. Dit barema bepaalt het wekelijks verschuldigd bedrag per afstand in kilometer, zoals vermeld op de treinkaart."
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-605abf84e2d27269a214178b",
+      "versionId": "",
+      "quote": "Voor de arbeiders die zich op eigen kracht met een ander vervoermiddel dan de trein verplaatsen is het bedrag van de terugbetaling van de reiskosten opgenomen in barema B."
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-605abf84e2d27269a214178b",
+      "versionId": "",
+      "quote": "Bij elke wijziging van de tarieven van het spoorwegvervoer wordt het bedrag van de terugbetaling van de reiskosten vermeld in de barema's A en B aangepast."
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-605abf84e2d27269a214178b",
+      "versionId": "",
+      "quote": "moet de tegemoetkoming afzonderlijk berekend worden voor het traject dat de arbeider per trein aflegt (barema A) en voor het traject dat hij met andere vervoermiddelen aflegt (barema B), en worden de aldus bekomen bedragen opgeteld."
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24",
+      "passageId": "p-605abf84e2d27269a214178b",
+      "versionId": "",
+      "quote": "wordt voor de ontbrekende afstanden van minder dan 10 km gebruik gemaakt van een eenvormig valorisatietarief van 0,25 EUR per wekelijk afgelegde km."
+    }
+  ],
+  "actor": {
+    "text": "PC 124 employers reimbursing commuting costs.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Must reimburse weekly amounts from scale A (train, per ticket distance) or scale B (other own means, per actual total daily distance), adjusted at every rail tariff change.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "For multimodal trips, train and other segments are calculated separately on scales A and B and added.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Missing distances under 10 km not in the scales: flat 0.25 EUR per weekly travelled km.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "limitations": [
+    "Archived Belgisch Staatsblad text of the royal decree of 20 September 2012 making binding the PC 124 collective agreement of 13 October 2011 on working conditions (in force 1 January 2011, indefinite duration per Art. 35). This agreement has very likely been amended or replaced by later PC 124 agreements; the current consolidated version and amounts were not verified.",
+    "Amounts are historical (2011/2012 base) and subject to indexation and later sectoral agreements; do not use as current rates.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

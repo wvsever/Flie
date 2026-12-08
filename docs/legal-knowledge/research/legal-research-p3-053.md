@@ -2,232 +2,242 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-965b9808956607bc8870453c`
+Batch identity: `rb-7e9521850bb95a0912d733c4`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work.
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-393e222f97a5385ef9856dcd0b88442b
+## rq-6191cc4b0651cdb4c9adb369be4cbe3f
 
-- Source: [income-tax-code-art-315](../generated/sources/income-tax-code-art-315.md)
-- Archived SHA-256: `98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-44e17037c1a653c7cacf7409`
+- `p-521d555cba5c97866f08f22b`
+- `p-76091c9e4c311b278c5bd5b0`
+- `p-0cc1987e56eea22086438cbd`
+- `p-045c78685d1a0fd3205db4b9`
+- `p-1c0597f8381199cfb901d061`
+- `p-7369491d43cda0a5e5d451d5`
+- `p-eb4f1fcba6a4ab327cac71d9`
+- `p-d4ef46826c240355fcbd52d2`
+- `p-715bb5083867bac5854e0e12`
+
+## rq-27a9f1aafaf7e789d6e140db5f5a305d
+
+- Source: [fps-employment-basic-safety-training-faq](../generated/sources/fps-employment-basic-safety-training-faq.md)
+- Archived SHA-256: `de55766292f6404d4868eb2ac07cda171491d8ecda317e40852d0204d8feed6d`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-416807014370752277ec5946`
+
+## rq-c2e26fed80c54d801c6626279bd0daa3
+
+- Source: [fps-employment-internal-prevention-service-models](../generated/sources/fps-employment-internal-prevention-service-models.md)
+- Archived SHA-256: `d02f54c5a7b581fd9f7fcde33df1d113820c4008dcebe4bd37ed4f0c8a845012`
+- Authority: INSTRUCTION; extraction: EXTRACTED
 - Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-19bf9d7c02e4b179891ff14a`
+- `p-babe26c95dcfdd4dbb9d5758`
 
-## rq-077c62071aa946b21cdc59cf45de8c85
+## rq-5256433b115b1c9c6d265b0cb738d2e1
 
-- Source: [nar-cao-68-binding-royal-decree-1998](../generated/sources/nar-cao-68-binding-royal-decree-1998.md)
-- Archived SHA-256: `a38f39bbf165f833857b511533faefacc29724aa6f4861a6de87c732ecf77d11`
+- Source: [fps-welfare-forms-2026](../generated/sources/fps-welfare-forms-2026.md)
+- Archived SHA-256: `565d59a08be746468187a5ea3a327177c3556ccf89a94c8b1fcefe6d54b2338b`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2e24e80ecbdf0bdf47e7928f`
+
+## rq-0caf2e4d0dfdce61c4f0ea32e7908ad7
+
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-aac54a04598046209726d291`
-- `p-45f80c78add78a1c55a4c5f8`
-- `p-cebba5999f63dc7685530551`
-- `p-5e4f74aed70f9648d39a63fd`
-- `p-8c82c59b9cac0de71aefb133`
-- `p-c0364480ff1656ffb936254e`
-- `p-39f85eb7cf1a3cb37530764e`
-- `p-e84dca620541e6a068fa41e1`
-- `p-50f63c3d2d75aa830d973c33`
-
-## rq-05b1034f781c889c0c5fcec29377c8a4
-
-- Source: [nar-cao-68-camera-surveillance](../generated/sources/nar-cao-68-camera-surveillance.md)
-- Archived SHA-256: `fc91e6246d0ae7c656a9fdb4683792a3d4e110dec2b805ea4cd98af428016a9e`
-- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
-- Passages: 11; candidate signals: 12
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-842421425a0e4778b6b320ac`
-- `p-0b49bfcde410fed8c4c81433`
-- `p-c0065a3f980542b43018764e`
-- `p-f14f67be61148daa10c23e57`
-- `p-409247c3f089f5873b49e3a0`
-- `p-8fbe444b4316abd5215cbc08`
-- `p-e3a407b7f26357dedbe71dbe`
-- `p-31429841d49c91bbf249d713`
-- `p-1368a30838b1ef61987a445f`
-- `p-bd0d70191941531769e066fd`
-- `p-9a1faa638abfa3610349e701`
-
-## rq-26576ac57826c51264a6a40211dae4c1
-
-- Source: [nar-cao-81-binding-royal-decree-2002](../generated/sources/nar-cao-81-binding-royal-decree-2002.md)
-- Archived SHA-256: `a6fb44bc5305c314e8e9ca55c72ef6e7f7003727eea774798f4c35ce7b23e5dc`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-79d620853941f695259f7584`
-- `p-3f084c844621fc5bc1dea868`
-- `p-b4896a59299c131116f7665c`
-- `p-aff830256e4db33de90b4a7c`
-- `p-c76146d76baeac716b7404ce`
-- `p-f2f73cbd40137e34195d4746`
-- `p-04d68e6dd5c6305f506429f2`
-- `p-6cc4cbfba565a5496fc0b564`
-- `p-6a51b508aba02305da7593ff`
-- `p-2a11f79fceb378af31ddc126`
-- `p-273bf39765bbf7383e4321b5`
-- `p-c636d701caa1ef5238d9abfe`
-- `p-0d68118933b7bd6d0f52c2cf`
-- `p-774758d72427992f23fb11ff`
-- `p-cbbfd7064c25e248386dfd03`
-- `p-63944a967923426fe179b3d9`
-- `p-47cee3b95c45c25a059a23d5`
-- `p-78cf3fa0aefee4554cc23550`
-- `p-231bc430723975e6d2fa8480`
-
-## rq-aa801b4f1da243aa271129dac5b3d9c4
-
-- Source: [nar-cao-81-online-communication-monitoring](../generated/sources/nar-cao-81-online-communication-monitoring.md)
-- Archived SHA-256: `12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad`
-- Authority: CAO; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-435c5832b05394292e6d9913`
-- `p-08cfb05355fb3f0df1a480a0`
-- `p-814b9b21a2dfac45aef6e8c8`
-- `p-202727ec5ca0583b7caa2f70`
-- `p-bb22bf7f085dc3fabcad8294`
-- `p-8f6baa6ca88749b417481e82`
-- `p-85f4b34d8c464e1a44c4f9c7`
-- `p-f47ba97e5b66a81bbc0a3078`
-- `p-9d935bb66f3672190760aa54`
-- `p-6dffe003abb3db20188ade1c`
-- `p-560216728a7ec609952997a2`
-- `p-30dd519ee2781faa53031b3b`
-- `p-496ca81c2184eded7e3167b4`
-- `p-29bfc38727485614a4da0901`
-- `p-b624201c1aa7bbc4e5d96ac3`
-- `p-411c8d618cee01b3e28234ef`
-- `p-a72837c98c48f1219bd26a82`
-- `p-ae8ef889686f65f348e14aab`
-- `p-c26e64812115738e89aa9d2f`
-- `p-8170383df9e10d748a90f6b8`
+- `p-6e3d79a329b487fc1d4fae1c`
+- `p-c8daf397efddcdd5b5203cae`
+- `p-f01b3a29e0225f9d2d488baf`
+- `p-0e018d48d10a1426e366cb1a`
+- `p-1d9fd50adcbdfb81f03c2050`
+- `p-3096ef83034853a8599d4c2b`
+- `p-003ccc8c61bc526023a2fbb3`
+- `p-fb8c430878a01507347a6f39`
+- `p-6e592ba3ea44f22e2ef95a52`
+- `p-bf33ca537bfe22e195ab095e`
+- `p-82d99d12d2f4c82b0a09fa2a`
+- `p-2888b307067693aef1debbaa`
+- `p-24fe1c60805fb0ef36035161`
+- `p-6e3dc2f9e595e665a6229419`
+- `p-9cd45d0ea4081d2120ec1544`
+- `p-a66975e72d6c04bc6c4e6df4`
+- `p-6e8ea0c4e82e4db079a9044e`
+- `p-2d209592c5530bace57ff008`
+- `p-87f1e0659d3750ba005dfb46`
+- `p-b73ec36872752566cf99f5b5`
 
-## rq-975b23578e059ba3b3dd4416e5746402
+## rq-662eed9fc5faf821d57ff989ec32d6cc
 
-- Source: [nar-cao-81-online-communication-monitoring](../generated/sources/nar-cao-81-online-communication-monitoring.md)
-- Archived SHA-256: `12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 5; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-92b641f3e90bf427def66ab4`
-- `p-d8acc016df5b2aa5bdc47587`
-- `p-69d60f8f3c07577ad5efc31f`
-- `p-66e6761394c800311356818a`
-- `p-7c728b7b28bc5fc8f99faab0`
-
-## rq-6b6353b70527f674f9cbca14e5f6216c
-
-- Source: [accident-declaration-royal-decree-2003](../generated/sources/accident-declaration-royal-decree-2003.md)
-- Archived SHA-256: `b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3`
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 14
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fa30be9e62adaa659da7716f`
-- `p-57e16c03bc7abb13e4beefea`
-- `p-f5c6c5e230aa2cc75b32aea9`
-- `p-75248c1f962d00ee900c1108`
-- `p-d849206f8085e63236a6b82c`
-- `p-0ac8c2d0dc907baf85e56c13`
-- `p-4e3d0e2a17e26cec31637e0e`
-- `p-d6af2679e0052e9bf0ca09be`
+- `p-026474971f3f2b9f510623ee`
+- `p-0a1f162349f3b671c744711e`
+- `p-d28dbe5bda151262018f0869`
+- `p-8d9a0d454b83ec6737eecba4`
+- `p-9e515a10a963b75b6cac5638`
+- `p-9381386e613b46cceb2d2e3a`
+- `p-4dc6479d6675ef956391d903`
+- `p-0c3dec96a869a0896e2b41bd`
+- `p-1333c1ef1274bbb27ccb9636`
+- `p-5efefb4984d44fbdbd8c1c0e`
+- `p-2b0ced39872dcafd6ed0587d`
+- `p-9cb2071bf41fe9e9ee327f83`
+- `p-88ce35842f9d6692666c258e`
+- `p-93ef710549dbb421bd71f71e`
+- `p-0c7d82b1610b5e55622f4b02`
+- `p-2d8ef1a82ce644a9fe965346`
+- `p-924ca04c8059d3f6b78bc6a8`
+- `p-230ccca91d6f48cb49907e8e`
+- `p-8493796faffcaae0e8f763a8`
+- `p-82e001d2f840f07d46047a4c`
 
-## rq-0ef9ef70304aaf3ca5a3d5c9ce37fa1c
+## rq-0d4053164effbb6b7b0d973cf43f7a62
 
-- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
-- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7c01979d794bb59d324f3f84`
-- `p-ccf6b4152fe1702603750e11`
-- `p-1ff6640a0d8d314831f6908c`
-- `p-3ad54fbf286ce9f048251e86`
-- `p-0a0d0ae5e84c995c834f4ff2`
-- `p-778acb0dd10985f671f9b255`
-- `p-cd0f40f1175e15fd8c25dc10`
-- `p-9849a4ad3d6a354292ebf41c`
-- `p-371169b85c818c47eaf852f4`
-- `p-35c8286e5606fcb15fb3a3f8`
-- `p-27a93b74544e081b8fc8c70b`
-- `p-7bb0589758e416b5baba3a15`
-- `p-2d5dd168ea8658a9974abdac`
-- `p-efd1ee432ba10423077f66dd`
-- `p-04d11df27153f3b622fbbdfc`
-- `p-d8ece69f4cd7e70aec4e7ba7`
-- `p-3cbdba9200cf97f4d6f3b762`
-- `p-0a413299bc9fe95cb8f78ed6`
-- `p-980178dd6dee45a8b099dbd0`
-- `p-a9822c1196ad5c7bfea8771f`
+- `p-f11a9dd4aa60c311d85790ad`
+- `p-623820c552ae4b32b154f967`
+- `p-2137592871ac992feaa1e6bb`
+- `p-8b1c726b0d922265b3cde408`
+- `p-76f01e0f552e04a22ac31050`
+- `p-7c9fa23e110ce2cbde8bea54`
+- `p-94903c322f1f211bc4a35b0b`
+- `p-35cc7a06a677137c3a454a71`
+- `p-c65ecd02f78e0c616dc25a4b`
+- `p-d19bfba2077160091a364e63`
+- `p-f3175e5f543a43c55c290c75`
+- `p-d373101465cbb81e6d192977`
+- `p-a30cb54e8f99c90d521a8185`
+- `p-781bba62f5b59b4d5e0842c2`
+- `p-fdafb0c37ab19647c0666213`
+- `p-165827231e704ded982a0120`
+- `p-0e98fc6e754304c9ea7b8e16`
+- `p-471abab28fdb1cc188d0a930`
+- `p-9f9e4f0e979d8de52f1c6fef`
+- `p-bb6ed46ec60bf4617e7304fb`
 
-## rq-9fde29036d1abaddd77af67eea384f85
+## rq-5066f0b30c89fab96fbb149c27bade09
 
-- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
-- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ea229858af704f2d5603a765`
-- `p-7842898e04f758e09957512d`
-- `p-80900c74f8d103e947fcd9b2`
-- `p-905882e5a472cc52ccbdbab5`
-- `p-c57a9efb77aa090be0868add`
-- `p-8b1c42daf87d0202ffba4a84`
-- `p-da53590f6178d00e96aaf036`
-- `p-3840f49fd2bd0481314eb77e`
-- `p-41bcc7496812828039c316d4`
-- `p-84e66895250ee69f24f38900`
-- `p-c8e9d0dcd378b86139c09541`
-- `p-f8b81e5ae8dc1212dae11a79`
-- `p-c16f478f7b8f3a1296ca714c`
-- `p-1b3ffde6d6955a842ff0eea6`
-- `p-7fb70459fefe8509b68bb5b1`
-- `p-1965d6b11f8e17ec3359fc45`
-- `p-fcedebaa180c5db732cb4592`
-- `p-93141aef3a322e55c3be4437`
-- `p-8a9add5ae70801771fe87a86`
-- `p-f3dfcbad12891d8bf7747122`
+- `p-62d4945510b937926acd899c`
+- `p-0b47b8d2936ffbaf6b226cc4`
+- `p-2508d05341e3fad7107fc743`
+- `p-fda5297d4e5befc15e6e61c9`
+- `p-3ab875aa13c34c85a6763737`
+- `p-7e6afc9f2d309c35ccf3c8ec`
+- `p-342aad87f9d2493660fbeae6`
+- `p-b68fbd89d0da93c7d8faba9d`
+- `p-4a09067a10f0f005287d3bfe`
+- `p-b710cc6b390a169c526b72e5`
+- `p-63c7c0348ca4aa4489acd35d`
+- `p-4d9deb5d2b9167ced6f4fabe`
+- `p-54b92f14938a5472b095cb5e`
+- `p-05a42618471562fa5f10d74c`
+- `p-cacb1b252376673ca33a82e5`
+- `p-ee39eef7bcd27bde89f29a28`
+- `p-9cffeccd59254d8a09c7b0ce`
+- `p-d69288c156de86cc523a21c1`
+- `p-ee4d5393531a2aa2305ff2cb`
+- `p-eb91722476b6047e1b55d175`
 
-## rq-a2d8b48e101bfdde1972e67a843c1998
+## rq-f99e120304ccb8f344b1a8d49f09d6be
 
-- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
-- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 24
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5dc441d5bfa8fe712906423`
-- `p-c1b3326a531dfba79e564eea`
-- `p-c397fb236395c80e0f879111`
-- `p-59a7e53fc536caadc789babd`
-- `p-471004314aa9605ad2640f5c`
-- `p-a83c0c15cf5475686e29cc5e`
-- `p-6b2d3bf0d48e692f75815192`
-- `p-0d9eab2617785133ad803e46`
-- `p-85f3fae3a2011942947f1ab3`
-- `p-37dd3fe3998b69f171c7bf0a`
+- `p-c3677a48c5e8bf95089ed9bc`
+- `p-2d8d65b4f6f5ff751cf52588`
+- `p-283b4c50158b9588e1124213`
+- `p-38e66059a38d70cbfdddf3b5`
+- `p-ab35b7a3a88512572e56100f`
+- `p-8e8fd66aa88ff6879675d7fd`
+- `p-f2800787ef348e3616fa1e11`
+- `p-4203834ee45e15cb545bc0d9`
+- `p-5e324b82e324730c55502589`
+- `p-1c14244cc5960dbbcc29af9f`
+- `p-55122d9a2c2368899122d74b`
+- `p-c45fc1b526c642babae0fed1`
+- `p-a2bab809481e2feeaeecc42e`
+- `p-a7ed52e1eba652d83769d8a4`
+- `p-b27006bf5fe25ee48ff5b273`
+- `p-6b45302ac7ae0b5313aa89e7`
+- `p-4b469f829a0567f0f3901665`
+- `p-fb79ae6eddbc42fb278404ff`
+- `p-b8ea87726c4f20cd0f5d49b5`
+- `p-54e4f87b862630a24c939b9b`
+
+## rq-082109dd0b82347651ea64aee977e76b
+
+- Source: [royal-decree-2001-01-25](../generated/sources/royal-decree-2001-01-25.md)
+- Archived SHA-256: `0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 50
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-396facc136866264919b5af9`
+- `p-f1526882d090ce7ea2649cb3`
+- `p-4365d0975a5f4737185c8fd5`
+- `p-fa36f16447307b86d6f1f33a`
+- `p-7d9f59110285e28a51b491d7`
+- `p-17981b81b30bf843149fd866`
+- `p-33cb258f1f8e074dfe7b2d65`
+- `p-b9ec8569322046c04afae798`
+- `p-f3e364380466709d3a8f8caf`
+- `p-f23091d36a1b90996e9d9bb7`
+- `p-d6b91f0492a224ec7ee81bcd`
+- `p-207fa7f94e3ae5553902f13a`
+- `p-0cd93b461a2ff5fb15e5c8d6`
+- `p-772820a5d069014ace6b325a`
+- `p-acb892cd048b42e40b1ca3f8`
+- `p-95ec3769217bc522e570ce5a`
+- `p-c558bdb11bcb0778b10aa0a2`
+- `p-26bab6f7ae781f263688144a`
+- `p-74daac0bdf3f567dd1771337`
+- `p-913872b327d5a9814302c3ad`

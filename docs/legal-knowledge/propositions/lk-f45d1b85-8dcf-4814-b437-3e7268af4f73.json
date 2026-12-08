@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-f45d1b85-8dcf-4814-b437-3e7268af4f73",
+  "kind": "reference",
+  "title": "BillRetainment access and use restrictions; no tax-side payment preparation",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "kunt u een aanvraag indienen om toegang te krijgen tot de webservice BillRetainment door een e-mail te sturen naar billretainment30bis@rsz.fgov.be."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "Opgelet: de consultatie van deze gegevens is beperkt tot de wettelijke bepalingen en elk gebruik voor financiële doeleinden, prospectie, of exploitatie is uitgesloten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-86c00c41618dffb79526fc1d",
+      "versionId": "",
+      "quote": "Opgelet, via de webservice kunnen geen betalingen worden voorbereid voor het fiscale luik."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-86c00c41618dffb79526fc1d",
+      "versionId": "",
+      "quote": "Met deze webservice kunt u bovendien voor een lijst van ondernemingen de betalingen voor het sociale luik voorbereiden"
+    }
+  ],
+  "actor": {
+    "text": "Users wishing to check many undertakings or integrate status checks into an invoicing system.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Request BillRetainment access by e-mail to RSZ; the service can check a list of undertakings and prepare social-part payments, but cannot prepare tax-part payments.",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Consultation of the data is limited to the legal provisions; any use for financial purposes, prospecting or exploitation is excluded.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Access conditions, authentication and the technical contract are on a separate RSZ page not read here.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

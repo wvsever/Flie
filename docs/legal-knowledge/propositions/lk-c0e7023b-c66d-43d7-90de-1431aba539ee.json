@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
+  "kind": "exception",
+  "title": "No art. 30bis withholding on payments to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate (art. 30bis, § 4)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "REG-780d9ef1-f339-41fe-8732-1c158757b304"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "quote": "gevestigde werkgever is, die geen sociale schulden in Belgi"
+    },
+    {
+      "id": "e2",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "quote": "heeft en waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs, zijn de inhoudingen, bedoeld in deze paragraaf, niet van toepassing op de aan hem verschuldigde betaling."
+    },
+    {
+      "id": "e3",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-607c26f11d8a3271ab153e8c",
+      "versionId": "",
+      "quote": "heeft en waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs"
+    }
+  ],
+  "actor": {
+    "text": "A principal or contractor paying a contractor that is an employer not established in Belgium.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not apply the § 4 withholdings to the payment owed to that contractor.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The contractor has no social debts in Belgium and all its workers hold a valid posting certificate. The future-law version repeats this.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+    "The archive holds both the current text and a future-law ('toekomstig recht') version of art. 30bis; the future version also changes § 9 and inserts § 7/1 (the amending footnotes for those changes are outside the cited passages). Check which version applies on the date concerned.",
+    "What counts as a valid posting certificate (e.g. A1 under Regulation 987/2009) was not verified here."
+  ],
+  "review": null
+}

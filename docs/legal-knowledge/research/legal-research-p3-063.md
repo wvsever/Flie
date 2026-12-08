@@ -2,309 +2,260 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1d778c3f3054214796afa181`
+Batch identity: `rb-a93f4437f100b288f718ffe4`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work.
+Product relevance: Structured invoicing, VAT, payment terms and price revision.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-ec2f81aa937c8a8aea88877d5e63aff5
+## rq-50a32dfb73a7152cb4b45c74c0c52f24
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [e-invoicing-public-procurement-royal-decree-2022](../generated/sources/e-invoicing-public-procurement-royal-decree-2022.md)
+- Archived SHA-256: `44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
+- Passages: 8; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ac97b1ac5ba49c1cc99468f5`
-- `p-775d59d5ebdc98a4f22612b5`
-- `p-83f0271b5b732de0792dfc63`
-- `p-d5d8c9b08ae19b5153ca8d45`
-- `p-9871dff3f58f4067a72cbf3c`
-- `p-35d2f33ec5602d6707e47a30`
-- `p-fff5aa897918b53ab0eca300`
-- `p-142677046277de39743860bf`
-- `p-6f6d3ef237452751611baaf4`
-- `p-746fca20efb77037e88be0e6`
-- `p-d4673e9953f63912e2780462`
-- `p-68cf8520ac43b9878181fc89`
-- `p-0f3ab301be6e0c1122e6f2a3`
-- `p-e9514b31ec392582ccd5ba33`
-- `p-182259b54d4ca75a82b48534`
-- `p-664fcdd9241fe12fd83e120d`
-- `p-2e13fc2b194c1e38eafd1c97`
-- `p-978a7f39c401646ab7c828c8`
-- `p-1cd3cdbc6e3098192a3d1c97`
-- `p-3769324eb1928cbc0aaf20f7`
+- `p-c44242ae10c6fbec3eb9e0dd`
+- `p-b9c52176bf7a38c65868b57b`
+- `p-718bb590f1515bed62e45ee8`
+- `p-0c71a679d886f7a2caf3ea2a`
+- `p-ba965535245aab8f1d28ed83`
+- `p-e5fa7ac974d9e7eb28439c8d`
+- `p-dffeebdf42f130db84428352`
+- `p-d7e503c75f422d98a1da9b7a`
 
-## rq-b55a0930160b3018611860fe85864c21
+## rq-018978539b25b7443c66ee2c8f9b0bf6
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [late-payment-act-2002](../generated/sources/late-payment-act-2002.md)
+- Archived SHA-256: `ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 17; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-384e17a765ec9dfd03daf7aa`
-- `p-05b6a3aa755d61dd4be8ca47`
-- `p-cd56f192fe65cc5ccaa46f83`
-- `p-63b6848d457e8a17ba46cf6c`
-- `p-44aa4b666e8c68d2908a265e`
-- `p-335635e5d58af47e72689924`
-- `p-bfa6bf639d29fe79f662dfb4`
-- `p-dafa1b60548aeb55877dde80`
-- `p-c5b44692f244d98420060263`
-- `p-7e2318c5150cb3df83bb4440`
-- `p-68a7ada5eed0bc0e21a3165a`
-- `p-42d5e1f238306a45eb0e9092`
-- `p-5a8148887b3828d1b19372f6`
-- `p-0d74ee024bd93693ab839587`
-- `p-7097a4eb5d0462992e59c320`
-- `p-aa411e02577d8004a8b3bdf7`
-- `p-4953087724ae13c214291915`
-- `p-4a7c418b2750113797b2d824`
-- `p-939f778ab5a640532927e9c8`
-- `p-a99bb415220e37cd4ae44c34`
+- `p-fd7e98962a6896a3352a52e3`
+- `p-eb192b830a934d9d6518ffc3`
+- `p-27e5ad6f98951b1080db2200`
+- `p-ef9f3679e4e42fa01188d2aa`
+- `p-5a4dea06820a583a0eb35e10`
+- `p-148f58227d739272327ee82c`
+- `p-459f016c239e29f1ee5d590b`
+- `p-175a7fcdf75b80abb337fa7e`
+- `p-a3d6c5b09a9a1194818be622`
+- `p-9e11a9af1062a0b84ab1bab6`
+- `p-3fdf329e8d0269e8a3b7b0b2`
+- `p-1912915b20b445aedaa71c88`
+- `p-20547e0ba458190aac595e03`
+- `p-788bcc64bb20e674dace1e58`
+- `p-db733622f153db40cede9bc7`
+- `p-1e185db49cfcffcaf6568d65`
+- `p-4945a2ac136cef35fe4c677a`
 
-## rq-be2d51dfe7cca2bd36604cbcefda81b5
+## rq-5a9d92ca7cfdaf5173595dfcfc2af98e
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [peppol-bis-billing-3](../generated/sources/peppol-bis-billing-3.md)
+- Archived SHA-256: `379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-acbe9d7f65dce4e97e189e5e`
+- `p-6d3dd27aec02d08f70a43d20`
+
+## rq-b70ca788681905b40df24a38296acc67
+
+- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
+- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 36
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-011467923f2af6a51e246fa4`
-- `p-ee077b1b70ee34f7e9520e45`
-- `p-e7005e9e7291c5af686c8f12`
-- `p-3f3e8ac18137d616e24b1270`
-- `p-b6c52ac87b1b2fb09b9e1124`
-- `p-91f31a1292ea3033c10b6e28`
-- `p-aada1bb92509b43163007b78`
-- `p-868a44ae79ec05cde800a5f8`
-- `p-649a8cd4acaca84679f3f306`
-- `p-d43189c5d616bc1888942fe9`
-- `p-fdb14d0054d8a4a3675c0d38`
-- `p-c9d0a4d1eb521cbf009539ef`
-- `p-a051239207105fe89a1e49de`
-- `p-cf47b6219c6204e3073b8923`
-- `p-2b493694d273dbb5da7430c2`
-- `p-3a830ae57adb1306a5ce5577`
-- `p-9970137737a6eb60099c5dfa`
-- `p-95c447f67e2c230f6329a2d8`
-- `p-c132354c1958e3cd733fd669`
-- `p-235b4dc770f2d5a4d1bd49dc`
+- `p-65ec5cacb31a9f32c8297797`
+- `p-0b1d3111eca3ea568d48f181`
+- `p-cd6b014d592bfacf679c9647`
+- `p-e46fe49d025e134e88def9f2`
+- `p-397f0e5cbecb7422ce770b37`
+- `p-5b1b37cb8359e4491c560fa6`
+- `p-03b3b6bcba7e03d785476ffd`
+- `p-45d9af97af2870f216c38241`
+- `p-78232d36b75de8bfc92afd9e`
+- `p-5bd98ba2ee0fd5f4252612f7`
+- `p-039c3140272bd8a4f1788fce`
+- `p-29ee700039f7f17fcf62b563`
+- `p-7c367e60e68ea079ca414dc2`
+- `p-238b453d60596a89e11fccc7`
+- `p-6ae75c8fc9e0f5bdad3b4388`
+- `p-80dfc4e7429931ce2672dc1a`
+- `p-a1ecbdb750bfa0fafbfc78b0`
+- `p-3fc22224053c28b59405f098`
+- `p-0e34395863b736e7eb8fa612`
+- `p-70d3124682bb9cba856d6f9b`
 
-## rq-9a2a8ee74039c5d29122f7e445c6dc48
+## rq-1dbb95f625eecee8c6fd01c9a7ff24e0
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
+- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 44
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5eb214faff556db0a27447cb`
-- `p-a5cf78abec58b1bcd51278fb`
-- `p-671dc2d07d03b1cb94306e9b`
-- `p-d7f1023f2357478b0968bc72`
-- `p-9ecad8b5e5cfac59d2ac88e2`
-- `p-fcee25a180b50f854934d73e`
-- `p-50f132e517411d13cc3f2d94`
-- `p-141a9705f394f7afb09aaf45`
-- `p-b8e4aea47d81629084f67a13`
-- `p-b8a154c1c369f0be9f0a79bf`
-- `p-aaf79e1381ff04c0d2d96f80`
-- `p-49244b36f6dd41ed83f32f4f`
-- `p-8eb7b52e29ab464796529c3a`
-- `p-dbf52ac6ceec704ed159a042`
-- `p-dfb9ab5a79c742c3ac01f163`
-- `p-a308f2d651a0b23d89f4a21a`
-- `p-9b050df0d528bca5f9bbb969`
-- `p-8704336d2f9d51d15d0b2191`
-- `p-bb82c00554ee8dcece5bfe62`
-- `p-dd3de100f2258aaf1044383d`
+- `p-7d5982f06b351034e4772dab`
+- `p-1e96febd12047f87cf475b8e`
+- `p-f68a8af3d80caba457ca3c09`
+- `p-7f0846c235af92d978c9f98b`
+- `p-c53bcc1adedd27f6d3e8864c`
+- `p-120b36f33b452572ed145a98`
+- `p-3dbae593106bf77dd346ef8b`
+- `p-a4b559d1e09575aa93f98d5d`
+- `p-e7e969fcb3930e0c156025a3`
+- `p-5700c6ac28238d0cabb89d9b`
+- `p-8b39cdcda1783b3e0adbba2b`
+- `p-e7fb186c11b8ddee78556908`
+- `p-7027da6229c57d29826b59ce`
+- `p-ec364eab3788bf1651827855`
+- `p-d33f57dc585af4e48d9d8d55`
+- `p-67215294298d9f727959ce94`
+- `p-fa58954d8a864b6247b331bb`
+- `p-aaca4c36bf60e4daf996aa6f`
+- `p-c7e40971f899372709f2ae74`
+- `p-19c777947922027fe031bf38`
 
-## rq-b587b09fe282317a3f30ab907f940bb5
+## rq-0ba9bf12b7ddc7799d49cc0af22d68e3
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
+- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e4a7b85481b4d5390efd14b8`
-- `p-72c493d192676a8f37e35596`
-- `p-291d6718ae798568b4910b4a`
-- `p-0b1e44420158142497a03921`
-- `p-9b508560336bb57d9a463215`
-- `p-55be4c39ebfe693b4c5d1199`
-- `p-e867783428ce827191b33868`
-- `p-42ac1e244335c3fd1f87d323`
-- `p-2c5b879d3f60131867a74e66`
-- `p-f17c448869427323985d7475`
-- `p-4039a4927d22f4fc193f76a9`
-- `p-1f985fece975de7db3314d70`
-- `p-ff18f2940a18285ccbda77de`
-- `p-3e8ce3b4d9e38173d9ee318d`
-- `p-831dd2296d5827f1d12af325`
-- `p-acdaef4a89d0b041e699963a`
-- `p-e5ac9d1b89855a693415be64`
-- `p-6123066589cab9865d9539f2`
-- `p-832ba6d0258ee457c5d43f40`
-- `p-cc89496978b9a021ba27fcf5`
+- `p-7d4d1f5463937ec413c8395b`
+- `p-d4ccbf2e2c328afdea19ab8c`
+- `p-18ce0a54a1e4769fa28bdb6b`
+- `p-d63e7a5d0687b55d01687ccd`
+- `p-a3882145bb0d73f77ad2d201`
+- `p-dcf43330dd5e27f8a9960a72`
+- `p-a7f689956852ec354a80e0c4`
+- `p-e3ec40605ed762aebc91c909`
+- `p-ab774f2a408d45ed27bd39e4`
+- `p-39d5941ece6048d423a824e6`
+- `p-88bb500ed3d2a7a4d3c9fa16`
+- `p-924741af4a76964f41180d40`
+- `p-e55e32f11bf664b7abe1e56e`
+- `p-746b5c0b7c2bc236b9bab51a`
+- `p-8ae68dccdf667beb8fcd2c36`
+- `p-6ee0555be73939ad445066ff`
+- `p-60c43b4c1b1f7cd3e74e3888`
+- `p-ecc8b076c22fb104022598d0`
+- `p-889bc1766566f18c1c0fe2ee`
+- `p-5085728fb9134ed984f23deb`
 
-## rq-215593ef08feb58a0c5bb403542f822b
+## rq-c3419c2f2860f210d482e7ac8b6eb76a
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
+- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 16; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-00d99d26b4fac1c3b2f01f44`
-- `p-8e2e757b33f065c5fb6b2145`
-- `p-a78aa8bd2a3376ba5abc507d`
-- `p-e9ca5d8ab29c5cd6d714b4dc`
-- `p-191d5f1b7e42eeb66470e1c5`
-- `p-11cfab4adb045140c61d8c1b`
-- `p-df6733568c4183b1f0d53b92`
-- `p-efdb03187bd0ead7ffdbcadf`
-- `p-470e9596c02fe07d0ae70c60`
-- `p-b2d37ffc8c5bd8959347aa61`
-- `p-32d10fe06f9681ab3c36156f`
-- `p-144a236f295e33301f87ab61`
-- `p-8c46bd367e83ac087cdcd339`
-- `p-2c17d9be33ca30fd722732be`
-- `p-4e7c387f5baf555b3ceff307`
-- `p-e3834f1f5f8ceafa92884b1c`
-- `p-f30b698e467d42104897d323`
-- `p-cdc27900721e58b7c59b49d6`
-- `p-04fb944cda874e4dc5bbef45`
-- `p-04fca2c22aca0347d32e240c`
+- `p-b52d60c67befccf9232b05e5`
+- `p-32e933c980a305fde4f57909`
+- `p-d7b15e83550545021f185a81`
+- `p-3fdc4b23fb0d074ad00e5584`
+- `p-52f037ade944ba762e146b2f`
+- `p-2a8ef321ae81514dc0f8512c`
+- `p-2301222164a04927446d4cbb`
+- `p-324e17c6979d60507cd4dec6`
+- `p-70412bdf449524f6990e1404`
+- `p-aeaec61eed93f3f860280d2f`
+- `p-406d9d3d61d09af208ec4d74`
+- `p-848908e31a040f36d6605a8d`
+- `p-7d5e0c13a63365da94e19c95`
+- `p-c7b8e21819fe88453f0f5c42`
+- `p-dd629b951f50fab694354daa`
+- `p-7107ed97ed79b2cf52546de2`
 
-## rq-1a7f38b120b1e6298140a2c77b046dcd
+## rq-f0b65a4241cba9a2cdb2c106efa1d24a
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [vat-act-2026-02-10](../generated/sources/vat-act-2026-02-10.md)
+- Archived SHA-256: `7ebe749abba7f864283644c9a0677ebc1672f9d90cb50b1c938afb48713e0a87`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 19; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96abc1599e236e48d373ee35`
-- `p-aa1e6ea0de5cbc9eea650a03`
-- `p-f83c51610148bbdf1f32407a`
-- `p-59c8faa4c09cdbb4685653e3`
-- `p-9046a70a44380dffaefb28ea`
-- `p-e8144e812ac498ee79fb3b87`
-- `p-c802d3517209b09f3bb7fae9`
-- `p-fa4e8f1464556d357cdbae32`
-- `p-3f497cb7b25809e29fedae82`
-- `p-697c2f04c62733f0f55cd0c8`
-- `p-edfe05816aedea4d060a41fa`
-- `p-f3e254fba98cf7a5d521d06f`
-- `p-9f40e9dfdd82da0f12255ee2`
-- `p-28a852f03fde3fb452b13e4d`
-- `p-ae2f42e3cec8ab8e80a74f71`
-- `p-af0cbdd77efce3b9493b8061`
-- `p-6a6a954a4103effcf2e00e3c`
-- `p-7143d38e047dae2d71314139`
-- `p-671ec1c4e9770b0f82893a53`
-- `p-94235bf4282dcf0d15e378cb`
+- `p-d431da4db69d7a00969c917a`
+- `p-9aa43e973bc1b92dada8ad67`
+- `p-41c628518f199175024bb6a5`
+- `p-c89ee2be152180dba064a344`
+- `p-fe5ffe610c6314cac9da1d6d`
+- `p-36dcd14da3d6335e3b667a06`
+- `p-a5ba8b77cd75f98f33bed6f5`
+- `p-c985d7f4573e0c27947294e1`
+- `p-d6d04f3a9c94c4610d6d851c`
+- `p-949ff5293894432b66514bd2`
+- `p-d9d5b6332b4e8f674b6b1eaa`
+- `p-bd75ecab2b482174aef4a08a`
+- `p-4a9b6c16c720085d11b7d486`
+- `p-6bce7ad427c991fd006443ab`
+- `p-000d5f514736cb776de06719`
+- `p-0c7397045c7e62313e66a8a2`
+- `p-3b7d02cf989d043e3bc87949`
+- `p-73004f4e18877244839cbedf`
+- `p-8bd2777ad890a4792ee54968`
 
-## rq-2eb432c627c33b50ecb9a4372f4faafb
+## rq-267be89383876c8c7830ac445a11265b
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e53b2216b60bd7b29b66a89a`
-- `p-93b29b1ac408c019e32cf90d`
-- `p-399284864ef93c42b1817168`
-- `p-70ac69cf4a61e440aaa0dc5e`
-- `p-23eb2fbef4a8e7a82b946984`
-- `p-07f8a4d1a81513aa69db71ce`
-- `p-59104787635cff3dd2597ac5`
-- `p-c8b809b1ea2c5b9a6f432cd6`
-- `p-04ff78cf509a07c8c21265a6`
-- `p-3389aeba02981c29bfabe015`
-- `p-a34533028fefec88daa908b1`
-- `p-12317b65204c2aa0dac0a36a`
-- `p-12484616a8cd6ac98c012f6f`
-- `p-4d0cbc43b2eae5cb21b24e1a`
-- `p-152c44d500d1e55349e29c46`
-- `p-9e961403f7e787b53f217d27`
-- `p-138f255c3229d9e166c74051`
-- `p-476c2d6ec445aaf6bd3e89f2`
-- `p-800b47ac00067f7b1fef7d2f`
-- `p-43d82b11696c6ec52f44d1f9`
-
-## rq-b08b978d51738286deae341c0818be44
-
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Source: [vat-circular-2026-c-65](../generated/sources/vat-circular-2026-c-65.md)
+- Archived SHA-256: `4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7c762c7574c201f9982d4e27`
-- `p-e8b754d48c2aa852b8571177`
-- `p-095414f025812e544cda3f0c`
-- `p-03d37904f7790b565e74b729`
-- `p-0f26ea0455d977a9b72c660c`
-- `p-54962ea7dfa009f43dd06b34`
-- `p-153ad837da303e5e51afe520`
-- `p-ce08e35a74b5aac81083088a`
-- `p-332020572e5779965af9891f`
-- `p-255cb732d034914281dd861d`
-- `p-82fc63f06829dcadda0786d1`
-- `p-7b969ae2360a95d07335f4aa`
-- `p-ce88b6173587764d8cba9e3f`
-- `p-26bac85290a010d70e709813`
-- `p-3460b6b6b97618938ccff092`
-- `p-c07bbde4fd4455eff708ced1`
-- `p-3d654ebfcf9aa15cdca49c69`
-- `p-a2aa4aadfd448dbfa55c13dd`
-- `p-0c71f3277bb06b28f9b9f3ff`
-- `p-d7df454f1b0682dbdabe0208`
+- `p-21b6f8fff78560f0c8197e97`
+- `p-89ad560760af4f41ee5c70ab`
+- `p-bb678aea8b490750331a57d0`
+- `p-0e632bedfde2a64d39a789fb`
+- `p-a58103cbfce9507bb3201488`
+- `p-b2e2703c8f7d06fc535e923f`
+- `p-6e8c5acf3ac53e710b00c5c1`
+- `p-b5f1cf38bd8e07cbe3cff488`
+- `p-034cf0a40515230240894b59`
+- `p-303338e19a89cd4c86d3ade7`
+- `p-561a724c3d8760a1dbeac144`
+- `p-cf6d04babb9a182b7fdfb09a`
+- `p-616b232eb45cdddbb9ad145f`
+- `p-93a9e6200c17169f71f2962c`
+- `p-dbcfeba04ff612889b2ff6e8`
+- `p-91fd5ac7dda6b8142d7de107`
+- `p-77d08da5a64ba70403fa3794`
+- `p-64b3530d025592f5b2a82ed1`
+- `p-1627bbeb5bca1a9bb9411e05`
+- `p-1822cf40673123aecb3a074f`
 
-## rq-5b0666722966326d8eef74d5f2ffc209
+## rq-d1d4b318312a87ff695a7227774b98ea
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 29
+- Source: [vat-circular-2026-c-65](../generated/sources/vat-circular-2026-c-65.md)
+- Archived SHA-256: `4443bee6de1edf32df24da6cbec5789e9fbb33df9020c78f660e8ba3a5ce4230`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5cceb74c95d3f7fbe6dbaf0a`
-- `p-3f51cb6e646e76726e23a274`
-- `p-dada8eeb6cd16489854b95d0`
-- `p-153bcb5311412164ef3b1fbd`
-- `p-3d5640263500d30734763706`
-- `p-c45cfbcbaabebc161a357bf9`
-- `p-78832ee32f7e8b2b655864d4`
-- `p-5f1e174b799881b86cb5d4cd`
-- `p-9c12859718889ab867bf8fec`
-- `p-fbdb98407469154f1598eb6d`
-- `p-c96636cc1bcda838b55e95e5`
-- `p-86dcc734763e937c3bf00903`
-- `p-8d3e11e97d09572c71303f50`
-- `p-d0e83b956c1f3212386a2cf1`
-- `p-761901da3a1c14aeaa894a12`
-- `p-b47ad7474dc27f0f1bc4de1c`
-- `p-822f60ef9d14735625388b8b`
-- `p-e0c1f76a61a3b04e8ca8580f`
-- `p-793b7cf32c1eb69871031c39`
-- `p-a914db01c36125c1da83217a`
+- `p-157a1dcd43b35b034cdee4a1`
+- `p-ebef0918576f4f9236c99109`
+- `p-b08f3cf8cb66204d1c0b973e`
+- `p-46f6c7ab98063e8f4c5d5a24`
+- `p-820594dc14690ac4a12221ee`
+- `p-065c8af6d8ecc96ea5fff04b`
+- `p-0c707c999096dd70bcb42927`
+- `p-017285ab0be381d6a725d583`
+- `p-24ec53ddf59c1b9fb1ea6d14`

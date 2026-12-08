@@ -2,211 +2,250 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-75fb945765bfa4ea070c24eb`
+Batch identity: `rb-efe5a370fca1222122a90a0b`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-9d9158c234d3de5636c5fe83379a0362
+## rq-f1841034a092e761b7e8e32b41d70b31
 
-- Source: [joint-committees-royal-decree-1971-02-09](../generated/sources/joint-committees-royal-decree-1971-02-09.md)
-- Archived SHA-256: `eb40c7a21e24e3160f7034f2d23fe1d7718ffe31ee28a5757792312b48e63807`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 18
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5ae98a80961f2d0a3859a0e9`
-- `p-a995f59d0293ebe199f26c5b`
-- `p-0c3989b4673993f901ad34be`
-- `p-cf327083eb7ad92afd587a3e`
-
-## rq-f10d76934de47d81aea5f02bfb0c5093
-
-- Source: [joint-committees-royal-decree-1978-07-05](../generated/sources/joint-committees-royal-decree-1978-07-05.md)
-- Archived SHA-256: `5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 5
+- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
+- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 62
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1a210aa2abe5c51bc357dee0`
-- `p-64d886f52bb30a8074e1d8a5`
-- `p-7ff9f68555b0c56ba9b7fc67`
-- `p-cfcb18e556d3b82a5da9efbf`
+- `p-85e1ff983ebe350eaf48ef56`
+- `p-bd1c4091ef3c8f16ee1e6d27`
+- `p-110d16724ffc42cb67bd755d`
+- `p-d1a1f0811849b2dc27a55ffe`
+- `p-f434cf5c2271793cda31e142`
+- `p-4cbccd595557cf3aa1728443`
+- `p-fae96c201b46df57eaa899fc`
+- `p-849202d769a2bd0bd21c1405`
+- `p-5b4bec81a6f29b54a9e07fb5`
+- `p-ea9a12fc8486400494fa0966`
+- `p-e01ff46dd78e982d372cd5bf`
+- `p-c603a1be3a8cc33ef0680fda`
+- `p-b153d12455d58d2ada9e42d9`
+- `p-8f4ee4c3eddcd42a66f77c33`
+- `p-63d3123d63bc90c984f5ded3`
+- `p-ff4fab2d9dc9040a3b4f4f8e`
+- `p-b699af3c3138ed6b484961c7`
+- `p-f9067ba0ac580f4270931905`
+- `p-8afbcd50ed5009305b0cc396`
+- `p-cf2f751f43d0143cd8c7a445`
 
-## rq-759204a4789dbdd9c30b27da9c16311d
+## rq-46c312a793546df172597678485c0693
 
-- Source: [joint-subcommittees-royal-decree-1985-03-13](../generated/sources/joint-subcommittees-royal-decree-1985-03-13.md)
-- Archived SHA-256: `49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2327a7a3c7d0038eac9ca1f1`
-- `p-8965a4b8e62645e9a98440ca`
-- `p-6ed01121a9eb340ab3b83468`
-- `p-5e291e932b6dd5fbb5179260`
-
-## rq-df157c5cafebf3a8317995c298221c72
-
-- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
-- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 26
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4a567d99d653ffd71646fd5b`
-- `p-49fa5a726db7296a8e9e8175`
-- `p-9750a6422e6c01288594319b`
-- `p-49d2c55b00b7b22d26329226`
-- `p-53488fb97c44ec986dabbc3b`
-- `p-29ef78eef8252f46b3edde87`
-- `p-da84d9a4abf30d18d7ad2a71`
-- `p-acccf52ffe4885341e123dc1`
-- `p-626d808980b2b76dd667d38b`
-- `p-5902472b397e218566836e43`
-- `p-78061031b662ab4677c1253c`
-- `p-e8bf93b0d12c17b860d261b7`
-- `p-c62f72c79dc28680c1e51f52`
-- `p-65c485e814289e2bfdea58c7`
-- `p-09db5cdadd125c259465466a`
-- `p-dd3a64de64dbd7a7f1c84725`
-- `p-de1a8164b8024812ccc65f55`
-- `p-5b4383735ceb2220dd60863b`
-- `p-fee552451d211ac92e752561`
-- `p-0fe9a535654c563261a0b008`
-
-## rq-ce9f491687628e8d7dd80535a6db6fad
-
-- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
-- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 44
+- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
+- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-de86a0e7d2fcaf2061bddbec`
-- `p-0caa5459f5b3309f7532f80d`
-- `p-859cd72a5332ddaf32c69d31`
-- `p-dc7862084523992b76d447dc`
-- `p-1c1aa5f9cdfd7bbb7db4ce61`
-- `p-5d0a561bb84f5e46f9d4566b`
-- `p-732901de47fb9a9845ea42ae`
-- `p-89d4f0389f29a19cc1a11f78`
-- `p-9f7469cc6cb38d950e3de93f`
-- `p-9ff48c2827cfa21a54d20e86`
-- `p-5b67f18852dfb00ca8b013dd`
-- `p-c41018141022578d322ead46`
-- `p-cb2041321b97f068b281ac6e`
-- `p-a78e32927b256e29166ba5f4`
-- `p-a6e78a280b8b4f7b594cffef`
-- `p-30572a674f52503287340477`
-- `p-486dd6ab912ed2a5e57e6811`
-- `p-9489352f5707f2246a382bf7`
-- `p-1e130b79a7a83599013f3b5a`
-- `p-795b506a007f075e003e403d`
+- `p-754ec217d2a1f4ba5a2c3ba9`
+- `p-dc1c382462b3790a527217b4`
+- `p-b18026a42f9cecf326a9f88d`
+- `p-3b2eb2fe3c2e73dc16818712`
+- `p-ae10e65d2b14b7dc39f8d24a`
+- `p-826fcc1773b10adaabaa64c2`
+- `p-f6e9f7469992420884a2c1a4`
+- `p-1669e2bfa264d5f41a5cb518`
+- `p-1c9e5442543f368f5fad8425`
+- `p-0d2f65d91e5ca0c669ef5122`
+- `p-50003317ddbf674965c9323d`
+- `p-c48c7e928a9dda4ad258b6cb`
+- `p-14791ddea49229c8a78465ae`
+- `p-0267d4f6bffa953ca58ff160`
+- `p-7f1539fb58d4fa60da3219b3`
+- `p-8ead7829c1b19643e692a34b`
+- `p-491c64f5ab751b917871e70c`
+- `p-80a71aaa840cbd68dfb3dad1`
+- `p-b86231c5b42aec4efa9d70cb`
+- `p-27762598926a4a6086a1fe8e`
 
-## rq-482f5d4914c2bd4f45726a2a1e22fbb2
+## rq-44e487e04d7e643c72af5ac7c36a8d23
 
-- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
-- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bc84b747fc77c93d041603fe`
-- `p-aed6f064a130d2550d5d5ae8`
-- `p-e680b244339027f674172ea0`
-- `p-46e096d631cc5f1c5a58fbb5`
-- `p-a588de5e5dd15054a87adbce`
-- `p-d9190caa9eae66e3b8b1bee8`
-- `p-556855eba5bccfe33a59db75`
-- `p-cfefbe4c84cc587e828a584e`
-- `p-203d21970c6b22301ebedd20`
-- `p-6a2b66894f96f54910a726e9`
-- `p-3b0e14f2a77104df2593620e`
-- `p-fef20dec84c804978e1f5308`
-- `p-4d8d2dd7b7f08360e2fab129`
-- `p-56ef7561d29a4a536fc882e5`
-- `p-01d72f19ef5dc42781efb2d5`
-- `p-eae23364cd1a91315848ad16`
-- `p-c4c876eccc388ce23a582207`
-- `p-d2c35cf8404657f0265ab4b9`
-- `p-cc3fbdf7e7ab32e7bded26c0`
-- `p-14c0d9746ea2d2b1dc0542da`
-
-## rq-1d5df6b9c9bfcbd5e8779d0af869d507
-
-- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
-- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 13
+- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
+- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e883bc37d9fc53c9228f5d00`
-- `p-ff44c5735fdd08a798959557`
-- `p-b50971050216b5c0858cde9e`
-- `p-522c3e2655948b46077fdd6b`
-- `p-84e3bd57253653bb3ab68372`
-- `p-47240130bc211c9e9654880e`
-- `p-9e292b1a9f52109d9f35549e`
-- `p-f716fe177b57b6da229669f2`
-- `p-be9ca3d85e5bfe313c317e59`
+- `p-15d624a7b82bc7bb327799d3`
+- `p-8c773676840b4835506e28fe`
+- `p-01ba7b6a12d3087cc7c7d0ba`
+- `p-3209e39e5276e8fa2f40dc0f`
+- `p-f847a56994b44806b3cfd3c2`
+- `p-b329a3d546e3e5d554a6434c`
+- `p-c9193ac3896d8796b5a6f5c2`
+- `p-a3dc2c4bcb7313d4faed831d`
+- `p-e5361f062f926b56d3ab0dac`
+- `p-c32737637b3f1b2b4519b300`
+- `p-e5d66ea11cd43200b45c0dd7`
+- `p-d6902bd5b1d8886d91a09b4d`
+- `p-dbcdc2276a50940e23cfc77b`
+- `p-1cb175964a2c8a4ba378d5e7`
+- `p-c5c056a7dfb5d1b566f24184`
+- `p-9e5c380e537fdd7d0cda8e32`
+- `p-b543c1443ba151e40d603f3d`
+- `p-82bd36769174aa201a3c34f4`
+- `p-eb8a7b0a5d5ba982bad2b183`
+- `p-58c96fe1e2fed091cae853e3`
 
-## rq-1dab0053211e2578891ed687eeec1401
+## rq-469e42a59205fe97cdb53e2e40b02d13
 
-- Source: [limosa-royal-decree-2007-03-20](../generated/sources/limosa-royal-decree-2007-03-20.md)
-- Archived SHA-256: `583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 32
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d2535897c9c04dde9c4b3280`
-- `p-15e0a93c2735a945a8df770a`
-- `p-21961193017d453e27abae81`
-- `p-33a20ccffeca2ab946a4ff73`
-- `p-3ce913fdb589965d704d949f`
-- `p-f17a6adfa887a3bc73625a64`
-- `p-c774539dfdc38d6fb8efb672`
-- `p-93a16bef2647f78f880e1c1b`
-- `p-cc76e9ff358ad7a842bb5fb3`
-- `p-e8d59d5776f7ae5a0ed74da0`
-- `p-a586049302fe52c81436b91d`
-- `p-deb3343e0bfa15f26c86c1d4`
-- `p-4da786a5027e916a0f7d9fb8`
-- `p-0108df35d890517257c9833b`
-- `p-05f43cefe037edfcc55114da`
-- `p-6c6ba673e4983c8e6296bbea`
-- `p-d2bf3105e1e480993f7c513b`
-
-## rq-7e2ee4c02b59ecb074d4bf84a2cd2736
-
-- Source: [limosa-rsz-instructions-belgian-client](../generated/sources/limosa-rsz-instructions-belgian-client.md)
-- Archived SHA-256: `5e1cea596228cfe51a56cdc8a5759f00ac388fade61b5a1c565c6a8a9f997ceb`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
+- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
+- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3aea0e8899ea904cc43f0012`
-- `p-dc3c41365cc30e0ee1586472`
+- `p-9d70c22a3c2340ed438e372c`
+- `p-54ec1d8e8e9b75c45aece36f`
+- `p-d86577e0f8f7fcf818ce6c9e`
+- `p-da48c215715ab90b53066924`
+- `p-d9f099b91c976447a678d7f0`
+- `p-d050abf11ea8d4ea91c1eae8`
+- `p-54cefeb0979dbce8e3a684c4`
+- `p-a1d4109a1c083e9bbf7cac51`
+- `p-a232d4e72596bde805b2a7f4`
+- `p-35b5cb7e8fc6b9519192f413`
+- `p-8d39537f2166cff9a2d5aee9`
+- `p-880fcca1c7a1d99cdbbdc7c6`
+- `p-691823f1ef5e73316bbfc0e7`
+- `p-90263f0fc2552ac9f95f07f8`
+- `p-6c76498a61b748d9cc64c3d0`
+- `p-4086460974e7c83b50a0f149`
+- `p-65cbf437502698066445e098`
+- `p-05859442afe6deb64102b59c`
+- `p-d8b51e2aafc03b0507a12ceb`
+- `p-4b889920d4f35361945df9fb`
 
-## rq-21e9629de4ad3978df30771ba3ff1dd6
+## rq-2c0078de182bc57cfe2e0714d8e42d27
 
-- Source: [limosa-rsz-instructions-declaration](../generated/sources/limosa-rsz-instructions-declaration.md)
-- Archived SHA-256: `95888824695cf2f53e2ef1ea8bd986e9d99976d189d19d0f14c5fad89d13c63e`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
+- Source: [pc124-cao-2005-12-22-working-time](../generated/sources/pc124-cao-2005-12-22-working-time.md)
+- Archived SHA-256: `97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 5; candidate signals: 7
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96bd871026f0d34c6b516d57`
-- `p-13d70c374b595009ea866629`
+- `p-e99f1f7c8bc86c11877d6b00`
+- `p-9e3161c21f45c46206929701`
+- `p-c5681469e5427f637e734623`
+- `p-40b659c68b8696254e2e6fc6`
+- `p-d874513d79c7468c0ea331da`
+
+## rq-1346b05b389fb538a3bfa16b5b1f52d2
+
+- Source: [pc124-cao-2008-11-27-availability-time](../generated/sources/pc124-cao-2008-11-27-availability-time.md)
+- Archived SHA-256: `f02f7de439df7abe4d4a80261bc729e48d3e7a84e35e494a1fe17002ba3c1694`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e2083893f93c3b9109e1ac8c`
+- `p-7e335bf68b084bf5b22fc796`
+
+## rq-90ceca910693daba951fe43eeb7d9cb2
+
+- Source: [pc124-cao-2011-10-13-conditions](../generated/sources/pc124-cao-2011-10-13-conditions.md)
+- Archived SHA-256: `b3d9be2263ecc37c4c0d8c31b06861c75a9e316175b534bc2ae71f07561a6602`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 53
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-68f345e189b5fdf167607e8e`
+- `p-57097afed1d83c163d1e0d63`
+- `p-3fb282c60d24c596077a6f63`
+- `p-ec64d822868ef0b26cf4d85f`
+- `p-73982252e8f27e33d958be5f`
+- `p-e5e8607b80b08f8f57f34565`
+- `p-a3ada0d76f02ffb35bdd5ddf`
+- `p-365256fcf146c010bcf6f68c`
+- `p-9da7bda9cf3a4751d777e6ee`
+- `p-8067b2b2f3dadbe5e6c624b2`
+- `p-bcca13750bc50c47653bc179`
+- `p-1445dd1d4c93de41b62329c2`
+- `p-aa9b24e3af42754befd5feed`
+- `p-c18e2d562cb7d44be4711860`
+- `p-2d48ef158b3134fc1a7f694a`
+- `p-705c981d18f753746ea9484c`
+- `p-4ed7de896f59f7ed5b6f92ac`
+- `p-f11cc6629cceb4b3786db3c8`
+- `p-7c4296cc60e5c5d07cb8d749`
+- `p-1b7ec994dc5eab15575512f4`
+
+## rq-e536ea17792adaa4b96b23d802b2ee22
+
+- Source: [pc124-cao-2011-10-13-conditions](../generated/sources/pc124-cao-2011-10-13-conditions.md)
+- Archived SHA-256: `b3d9be2263ecc37c4c0d8c31b06861c75a9e316175b534bc2ae71f07561a6602`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 6; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f6ea749d90d316010203ffb0`
+- `p-bf12d8ca86439415c08334b4`
+- `p-d46be5e39404138ca48880dd`
+- `p-0c818ada964197a705f1ec86`
+- `p-0798a927418d668a06fc22be`
+- `p-b04065cb1ec95041924bde04`
+
+## rq-4b2f63ee5bbdeead3ec4db574cd4f6f6
+
+- Source: [pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps](../generated/sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md)
+- Archived SHA-256: `e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 20; candidate signals: 73
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1fb56fdf832ee502b54b5b18`
+- `p-29a693436467980c32bf0ae8`
+- `p-5e55bd029939f86d6572bca2`
+- `p-898952e792fb026a51b9d2c7`
+- `p-57200b9ccafdb4d5dc6ab68c`
+- `p-e4ddcc05045f1f43fe4ef40f`
+- `p-b6db89496f98da9b83db858d`
+- `p-cb40e4e4522861e740afadb4`
+- `p-0581386d1353dbc92c6d1a6d`
+- `p-9e1582088bfdea1e223535ee`
+- `p-c3dd5a8375a28c03ad157055`
+- `p-2b7d06506ac1239a240bde21`
+- `p-1ef41c6bbcd5b0a7d417d581`
+- `p-6d40a2ca2c7dfa47ef546b82`
+- `p-062dadcd8c054e01db6ebcec`
+- `p-fac020676ab1e47bab2a969e`
+- `p-057cf4107e1ce7828284160a`
+- `p-e632baeecbe12277ab42a3f2`
+- `p-7329c08847285396e552fe3d`
+- `p-1cba1b4bb30b6fdc3a82591f`
+
+## rq-def159e47906f6228da406a5db5ad46c
+
+- Source: [pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps](../generated/sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md)
+- Archived SHA-256: `e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 8; candidate signals: 27
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-21a2de1bee73ab3baef7bb2f`
+- `p-c9dc2aa58fb31d5277f63fd0`
+- `p-6c64ec1340783c7c14ad8296`
+- `p-f723b884b01eeca05d88282f`
+- `p-f68d6e9636c70cbb89519663`
+- `p-a0ac0d9e8a9b0ba3c39fd1b0`
+- `p-e9a21578915f7b5af45d0d58`
+- `p-47f50c9971774ba4fd72f2c4`

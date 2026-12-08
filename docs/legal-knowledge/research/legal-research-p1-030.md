@@ -2,208 +2,250 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a42f5ec0eff25a2e4b059e54`
+Batch identity: `rb-95940f4ef08a84960415481e`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-d1535e974ac8d1b01abe12ed87cd76f0
+## rq-a88bf040c8662a4917fc64e5dd528962
 
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 136
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-857c53215628b15fc99051c0`
-- `p-8b51738e74d33f34f98df983`
-- `p-451fd146a9729a9ca9b7dd23`
-- `p-380a85876ce192ad42e6f666`
-- `p-54e582109b981e4c1ed91ad2`
-- `p-3d8208a517e8d0226602b717`
-- `p-159be62291c5d2c48b943b8f`
-- `p-92fc923b77cb9205ac6074e7`
-- `p-f6a17ef20d0e4fb1134f48de`
-- `p-009024116de38904bb74d406`
-- `p-a2d2968d9c562b136a135df4`
-- `p-1ff764d49b8bd4664402c844`
-- `p-4ee3ee9cb436da1745fa55c1`
-- `p-a98a1dacbdc691482eaab98d`
-- `p-c62810d2148c117c84e50dc6`
-- `p-3219cbcb43cc7387bae6d9e9`
-- `p-d96136a277f89c8be59ac9f3`
-- `p-71acc1eae1c3f6457b08b9bb`
-- `p-22704dfbb1900e3462e8387d`
-- `p-c45b36694943ab18ef2cf119`
-
-## rq-be8e736a8265eb917e90568d1a72b6e2
-
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 44
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-995d9c210ad6d865ec04df83`
-- `p-3474fdf43876c74eaf8a053b`
-- `p-1740c7a92813cfe8a93dec38`
-- `p-84a7113fb4adee4aa17f1235`
-- `p-e3ddb0a734da9870ca4be8e1`
-- `p-2c5f937d295b9ef02b8dfd34`
-- `p-10b21b47cc5244507bb995d3`
-
-## rq-fd02685033047fe01abbe5349afa3561
-
-- Source: [threshold-royal-decree-2016-02-15](../generated/sources/threshold-royal-decree-2016-02-15.md)
-- Archived SHA-256: `47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-295d87f5bf81b3eddd7fe2c8`
-
-## rq-bb78b614a6e2f1b116bd3d3165dcfe16
-
-- Source: [withholding-exemption-amendment-royal-decree-2024-12-20](../generated/sources/withholding-exemption-amendment-royal-decree-2024-12-20.md)
-- Archived SHA-256: `edaa8b9c42ef15834a99cb90184aaa07cf7f5a60bd1390287f77b83948732215`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 131
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-dd476657fdbef3f5026adf5d`
-- `p-937f57b53049c12c6c380756`
-- `p-2a18768ecc7480fcd23b5f2e`
-- `p-b3345a16e9a0b9bd58730c9c`
-- `p-4dee10fea52811f788078542`
-- `p-5529f87312fe5b4010a1f939`
-- `p-74445ac48c0b5b98a4a41c69`
-- `p-1b5d3e37b99a18419c048d45`
-- `p-ef72e969dcd96fb71f971e83`
-- `p-141e866512378dda94ee4b0f`
-- `p-4025ec83925091df3ef7cc7e`
-- `p-dcda5d880c95a41919c0c26f`
-- `p-0834aa95e6785bbf4f8f4c0e`
-
-## rq-5498ef7649fc591d09bbe7d1402b4318
-
-- Source: [limosa-client-report-before-you-start](../generated/sources/limosa-client-report-before-you-start.md)
-- Archived SHA-256: `18c14930c48ec0a2f52b1a231122dab14a55cc1bb4323e3778487326fe0ba33c`
+- Source: [rva-infoblad-e29-construction-bad-weather](../generated/sources/rva-infoblad-e29-construction-bad-weather.md)
+- Archived SHA-256: `69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 9
-
-Topic hints: REG-780d9ef1-f339-41fe-8732-1c158757b304.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8eb8be606bb02e9eebcf1fe3`
-- `p-3ed7be3a3860dcebda7d59bb`
-- `p-67ad4d500fa26dc1a348d7b4`
-
-## rq-666b7864a6d95b7ccb75df759d87d0e7
-
-- Source: [limosa-rsvz-construction](../generated/sources/limosa-rsvz-construction.md)
-- Archived SHA-256: `f4d56557cfdb3cab5c0297d04207c05340a8df8e4c73d8a59814939ab7628baf`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 4
-
-Topic hints: REG-780d9ef1-f339-41fe-8732-1c158757b304.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-cd6b4a2a1c64ba2b4b311d32`
-- `p-a84955b8042414a50b59d682`
-- `p-323a791b6bcaf57be3bb7829`
-
-## rq-eff1b14e5d0169acce9df0e1122bb4fa
-
-- Source: [pc124-agency-work-binding-2015-10-26](../generated/sources/pc124-agency-work-binding-2015-10-26.md)
-- Archived SHA-256: `3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 45
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b8253394cb8ee94ef9ec5fbd`
-- `p-502fe3da9537254ce449a857`
-- `p-099f8d255a46c42b477cfa7e`
-- `p-8fda164f08f57466303ad630`
-- `p-df0003c42b20e391a06576f5`
-- `p-258fb3e61696574336d6bee5`
-- `p-9f893a01906e298c9311c594`
-- `p-05327ad65df6b7beca0dec82`
-- `p-6d469053bd19b9c942a87a5d`
-- `p-31d75e5b863cdd6875d7c201`
-- `p-678d0f38b769f0c626480bac`
-
-## rq-a9fe1d24b014db65b0411b46ef78b10e
-
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-a](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md)
-- Archived SHA-256: `63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 76
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-948013620fc8ef188e242203`
-- `p-f873fcda1d69ae500b49e940`
-- `p-54b25dbd55c9d19a80c164ce`
-- `p-0e21f99d86f3b07fa8741972`
-- `p-63d4fc4d62c2df3e029a038d`
-- `p-85809bdb7d406f58fe05f6a6`
-- `p-c3ef18a6eb5e9f1dd163031b`
-- `p-e534c30dabedefad43d0c96b`
-- `p-98289d18cea630c10b4f5fc9`
-- `p-882fa18d3cbeb63fe9f2c651`
-- `p-5a5776d92f1fffe336215e5b`
-- `p-1ff947e94d116ec1264d4bcc`
-- `p-afe74e8e30f4004fb79b57a3`
-- `p-638e29f8862107375ff24e08`
-- `p-5f7be50f40f1a0ddca275855`
-- `p-150b85320014a83cf4898dfc`
-- `p-605abf84e2d27269a214178b`
-- `p-4a124631df4b1cfc024252cc`
-- `p-dc6d5b648a364277e62c2b3a`
-- `p-cebd4326e27a88f31b4785d2`
-
-## rq-1ffba5ae83c01a13b85a642c129e8cd6
-
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-a](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md)
-- Archived SHA-256: `63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 14
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-dc569a3834620489a02da508`
-- `p-2df1826967734ad49ebf559c`
-- `p-c08c2d5735bed063f12ca113`
-- `p-3584e7c8b10aff7c282c4396`
-- `p-6eb79df602c7bac53e83d817`
-- `p-3db7e2cded4cebdef0d376f6`
-
-## rq-d15865afb0a4f060567c52e09717e3e8
-
-- Source: [pc124-economic-unemployment-royal-decree-2010](../generated/sources/pc124-economic-unemployment-royal-decree-2010.md)
-- Archived SHA-256: `81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 8
+- Passages: 3; candidate signals: 7
 
 Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5f875f1ea355f55e1ae571d2`
-- `p-f433197792a43328bd0072b8`
-- `p-3d3e89c08df0e2067bb0d40b`
+- `p-c9bb41f7d2dc08ffc6be9322`
+- `p-3885de1362b61c73ddb90346`
+- `p-13bf89e0d0ddb8795ff4267a`
+
+## rq-1fb1f46ae06db97f81e98a2432d889cd
+
+- Source: [rva-infoblad-t79-construction](../generated/sources/rva-infoblad-t79-construction.md)
+- Archived SHA-256: `a1109f126ff13c39475bf7d5389807f480bcf430130583a47fb5951aec9458d5`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 11
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-05c6a2eb389e35a2ba2bd8c2`
+- `p-7d35827c6b2e802af8e9836b`
+
+## rq-6cf576d3aad4600c4d534fe777702395
+
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 127
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f5c84a8c611c0207e234f48a`
+- `p-bda9bb1286c9aad27e70357c`
+- `p-e25426484d6351c8654c7e50`
+- `p-ce9a5da51bd28e85f0acfd64`
+- `p-23f3aedc3af4d12abe8e8c5b`
+- `p-41b40e110987896fe9cbc184`
+- `p-830cdc36b841dded7c11834a`
+- `p-9df26a6cdcbc9e5358502c03`
+- `p-a37b173057e3f1b4e1ac1a7a`
+- `p-e67564a7c888ac29fee27628`
+- `p-3307f104f5ebc0f2e7d7b0b5`
+- `p-1920858742278a965f7bd775`
+- `p-e7d5921f790e96a2876395f2`
+- `p-df48930c13a26336ee241b1b`
+- `p-6cc1a2a1b39fc6905d978cf7`
+- `p-367f10b0c8d2e8e0bded5cb0`
+- `p-02e167d53a448b03a02ae5f2`
+- `p-2bf723e0961dceca090944cb`
+- `p-a83ed6fec246cd5f9db6e09b`
+- `p-22b3b08beef5a35258d9cab3`
+
+## rq-02a1e5d4981943d60c9f8a392b943995
+
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 169
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7841e435efb11b08fa0b3cf5`
+- `p-389280251945e15b05da9428`
+- `p-5df32b5baffd415bf7f1f6b1`
+- `p-c0bebb8786b29194abc3f076`
+- `p-88da1d317f85b3d1a10bb0d3`
+- `p-cc3750937ef31ef23af1cefa`
+- `p-9052439fbf696a9503bbf2e1`
+- `p-c0046f1a4e03d033b3273773`
+- `p-e2a2e01ca70586b0fd15ead6`
+- `p-dd5bfa3ae394f4a5c55fe2fc`
+- `p-b98241ff51f7bb12884055a5`
+- `p-6d51120853a43f0f90bc5793`
+- `p-03305511ab4cc318d93f0804`
+- `p-68aa55bdb76fda5a25b80790`
+- `p-5c710ded282058a707127642`
+- `p-a460826bc3ccb625a145e480`
+- `p-9089900a416bfba65464d33d`
+- `p-cd611c1d445aaa09044ae903`
+- `p-71afdcd8107556b947b27397`
+- `p-bd2499c88bd94b78f54ae8fa`
+
+## rq-6aa1c3c8ace4ff418624ef6c5c73d43c
+
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 19; candidate signals: 184
+
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-873a4c4b5be6bfdd6850d57d`
+- `p-6c2483c3629f53c9deb89c41`
+- `p-dae12658753ef3822b16ec9b`
+- `p-3dab4a68efc9e4d5fc654a94`
+- `p-cf0aec14095a8f97eb6e1902`
+- `p-a974764809b07ef41909ef45`
+- `p-a96e09b7a1b9e63839bf4b7f`
+- `p-f892fcdec7138e6af414957b`
+- `p-2dec979bcbcffd1d28895603`
+- `p-3d45f60194c15d0646f74d76`
+- `p-912127301f9f5b88179381ec`
+- `p-deff2d08edc2fe25eacb98e1`
+- `p-b54ec6ed6165792f260e691f`
+- `p-548ee7abd47093639203523e`
+- `p-a48fb51e73bd2e797c703259`
+- `p-4433ffbb6664d45953b28a42`
+- `p-5ef66dabc9e8818e18945b72`
+- `p-0ac04d47e12198612b14d4dc`
+- `p-1673668ef490b1c9506693d0`
+
+## rq-8ccbf4a7c67404f2de5c3699372ab869
+
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 17; candidate signals: 101
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-71d1ba5f28630db8cc28db96`
+- `p-0d221035e1c5fdc54647b372`
+- `p-cb49f6570902d07fba1f17bf`
+- `p-567b0b5bb6ff7c0d176ee65a`
+- `p-6d0d6f6dd9798d7c19cdc3a6`
+- `p-4600dedc07860508b9071ada`
+- `p-7931a8303aa0c13ee5d5d658`
+- `p-fbf832bc071a218a617506dc`
+- `p-3d97215a073559b56563ca16`
+- `p-d156190044495989f6b7546f`
+- `p-d7df3f28a0cdc035c44f36d3`
+- `p-ce2aea4576a797bda9ab2dae`
+- `p-a833718de0977421aa054941`
+- `p-e5ba60d7d03478dd87bfd251`
+- `p-60b5d22395a1f2ee4b7c62a7`
+- `p-f56433d9a1af3f96bcc096b7`
+- `p-236b7dc551bd03967a8ef356`
+
+## rq-5b49627b739ea552c4884cb674f908ac
+
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 213
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9759009819ed6f980576a331`
+- `p-507557d924a1857f0563c6a8`
+- `p-13448e5963882ccc56dcd0a6`
+- `p-cf326c25c4ce9f8c0c8da0e1`
+- `p-46c9d4c76411604e6b0e3a45`
+- `p-72b21b0eedad62f37b63d4b0`
+- `p-1667f3c115106c9eb61dc4d0`
+- `p-60178956327fef8678741b68`
+- `p-b563d7be23efc5f483a5a830`
+- `p-e72a9447833bca47e7aa0279`
+- `p-c38cbd5dfab7430dd23601f9`
+- `p-e97480c933a72d5f696f1967`
+- `p-2c9931ca088087dbd3792716`
+- `p-3c29d8b7ca7f840b0151338a`
+- `p-0da397854cb62fbaab4e2f97`
+- `p-b91f1a86835650338c6caeba`
+- `p-4001b1c613d01c71646293f3`
+- `p-eba856fa8160e154d0de8ee3`
+- `p-7744cbff5037a04a46fdcf6a`
+- `p-774c94e04414badb26e18144`
+
+## rq-17954a616549f6ee0bad1a7ae2ce762c
+
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 84
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bd9b0845db93614fff882821`
+- `p-fd9a290e39acb66cf66f57fe`
+- `p-56987bf24b6df849c53404e2`
+- `p-fd82d5e3244f2363c3a17520`
+- `p-4d53e69ddffc509797be0be9`
+- `p-ac12092e720cf7628d87a75d`
+- `p-0fb7dea9cf960da2579317a2`
+- `p-1a6b6819cf7134e8e15dd991`
+- `p-7ba48c78433638cc862e43df`
+- `p-2f0e0d908d8fa23046b9e859`
+- `p-8ab884bc9d2aba340bc2ff02`
+- `p-84b213d8ea46f93aac0dadcf`
+- `p-86ae03a30f4919ad89c83615`
+
+## rq-810a00a1957f803b6ae7ef61f63ec332
+
+- Source: [bad-weather-wages-amendment-royal-decree-1999-05-03](../generated/sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md)
+- Archived SHA-256: `77911f1a4e87226fa94540960ca9c94f70b4ac833d1e408a1c176b89efa7ffeb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 15
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c311fd37fd73cb78ea3e716c`
+- `p-4c158fdaa97893cdcd6f69cd`
+- `p-9813e0d6734cd4736a396413`
+
+## rq-1b1a0963d83a795cedf2d2bfc4c8e018
+
+- Source: [cao-deposit-notice-2022-08-05](../generated/sources/cao-deposit-notice-2022-08-05.md)
+- Archived SHA-256: `58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 14; candidate signals: 22
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0c75ba14ebc99f6163438b06`
+- `p-f1a0ca1dae1094ec564576ee`
+- `p-f08c4db4f5c2158ffe361a5b`
+- `p-b02e0e80c41dec76a8f3cfec`
+- `p-d10f75546f2641921ece1ff6`
+- `p-37d9ace0c1876636354b51a3`
+- `p-8f8c34828de33aa57d48b576`
+- `p-4d6e9e9dc97ff42d11fd154f`
+- `p-74df0daf2d3a896c2a318706`
+- `p-433e714226ad97720d7b805f`
+- `p-d51c555f164865e4eed2ae5a`
+- `p-f14faf9bdf6c4f58fa12b485`
+- `p-b4729a988ff1bd357cf928f9`
+- `p-99d155dfa3eafa557393aba6`

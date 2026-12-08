@@ -2,273 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0daa81ba1e48b62e243ca0e3`
+Batch identity: `rb-d52c4426e9550a4ecc957dbf`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-27e8297e6a7952da2c59964643da7441
+## rq-85042187d1e578550ae2322796749d10
 
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
+- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
+- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 14; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f38c91906ef0fca42333a719`
-- `p-0e748b1bb6164254441439ce`
-- `p-866f20a837b0fe3cb965227d`
-- `p-c6e300ae9df18043000e9b62`
-- `p-77f1b04dbf2dc11dffafd171`
-- `p-9ebf4505bcaee99f76c08383`
-- `p-7934a942e012a0cb4fa2f732`
-- `p-166af796c055dedd7f99b82a`
-- `p-e4cc10806c2101401161b745`
-- `p-cbb4ba2a63d6784b2dbfdabe`
-- `p-c541a29eb1ed4647620baf8c`
-- `p-39ef149bfd36d9f0c4e1b8a0`
-- `p-6e5fadb2ebb5f77c2557de4f`
-- `p-3b4749bff8d940d64ebc7c31`
-- `p-b5c9073d61afd06ea705cf81`
-- `p-175bbad8204b5d4cea41270d`
-- `p-f4fa74c18343e54f963b757d`
-- `p-aef27079f9b3d05d081a739f`
-- `p-31f387e0d3b47336c7f42ee8`
-- `p-5cc45e254a124579a389f912`
+- `p-d66b590cafd687b8133f0a63`
+- `p-41162e41248f931067321899`
+- `p-b0b9fd3137c3b0875a923a2e`
+- `p-59fc907d650ac6bec4162dc0`
+- `p-f58b0aad2a7491be268759da`
+- `p-f6091ee8656163e6062b6a14`
+- `p-af104cc591c2e218fe00667c`
+- `p-9308e9d29d79533b653096c9`
+- `p-76a35d184ce9020781ab0dda`
+- `p-58a6492a859924d9ed5bfc72`
+- `p-b59be49e2b6ac5d413f192b7`
+- `p-ee32cec7213f13d9f4720507`
+- `p-424d5ce3993d9577d75c6e84`
+- `p-181b84a8b003d1299a66237f`
 
-## rq-d91596196c177a17c0362fab169f76ee
+## rq-5d9505ae111e8597aa3fd57f2c56b527
 
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
+- Source: [road-works-signalling-ministerial-decree-1999](../generated/sources/road-works-signalling-ministerial-decree-1999.md)
+- Archived SHA-256: `3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 8; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4abd2d8135e302324d56d00c`
-- `p-69d02a53abe9844e889a610e`
-- `p-c9344130e664c2601226a19d`
-- `p-bb85d793b43d03b2f06e3e53`
-- `p-4333129960bcf79241899034`
-- `p-e96920a30e7b4275ec360e7c`
-- `p-f77f0d34a82f74c438304a44`
-- `p-9ef74222df9a55fa93655ee0`
-- `p-90a45dd977fbad24daf4b3dd`
-- `p-61ad1f70e1323cc11e6a917b`
-- `p-8f5d2ffcb91bb51354e24fc9`
-- `p-2a725a92233cd1f108729050`
-- `p-d7fabd508c49ffbc74758a91`
-- `p-caaf6d07267f82acf38c96b3`
-- `p-5c3900c6bf13b16b112cfe6f`
-- `p-39d25dba56d032a2c6a83558`
-- `p-d09a3bd89837c4f3e7e85cb5`
-- `p-b64008ba6ae153429939bb03`
-- `p-75dd57024c792d2f638e034d`
-- `p-f959cc500167feb4e1e2a9fd`
+- `p-0e1c1236507093b25a89e30e`
+- `p-76fc0464c768bbdca9d63190`
+- `p-e9491b280a9a1e40bcb719c8`
+- `p-8d452a3daebcd2a3c36f6ae3`
+- `p-1f339e1eca489789b32249d8`
+- `p-8920ea556138f9cdc68bea61`
+- `p-2c02ea6f53a00df8f1f235a0`
+- `p-453252e6a5562c611f3f53e4`
 
-## rq-c3d5039742c18429d78241dcf65b59d5
+## rq-a41f8387953c093495eaf0042f68717c
 
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
+- Passages: 20; candidate signals: 120
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bc31ca9573a0bfb33e9d5d26`
-- `p-4f6e15fe00de1f803102957f`
-- `p-358fe29a9cb9c23808fb62b9`
-- `p-fc46e8bbaf1a5ebdc25585b9`
-- `p-52bb100df45a8d5fca9acac6`
-- `p-cd94979c85f08c7cd06fcd92`
-- `p-a88a983601806695dabe00bd`
-- `p-e5199118440c62f80b06ea05`
-- `p-4c8cd2491a0739d2e0dc4619`
-- `p-fdd2e33b99c4aafc0f03ce35`
-- `p-76de6e7c0333f4bf6d93b8c8`
-- `p-40e2e27e7431b3756fb5b42e`
-- `p-15cb848dd6c96b71a3768a0e`
-- `p-751eda7371b0ef0af4879ff4`
-- `p-e4ae660019f8ca19c8a5c5dc`
-- `p-ca14c92939d6a711ad5f1772`
-- `p-79555c7a9af8b5ae417c68ef`
-- `p-af9bc7f978bba2b2203cac7e`
-- `p-9cfd25dcccf568af239624bf`
-- `p-c795c132d8655f33f94e9231`
+- `p-d9924e1d86bbc5f9ae618988`
+- `p-50aba6794ad4b4dab829f6d0`
+- `p-bd095cf89569544686e8ef4a`
+- `p-814988dadbed13cdde480f0d`
+- `p-0cec1d9fbbf25d7444451d09`
+- `p-fa77656a0ca4922f19e60e24`
+- `p-b67f92a8f55335fe3c14ac39`
+- `p-76a4182792abdc25ba56ef40`
+- `p-2aae314a0d2b7463825e8745`
+- `p-bfe3e6f94dad65c306abcc23`
+- `p-2dd26c5f8bfd02f6997ea410`
+- `p-302aa1646114b8705f02d16c`
+- `p-62bde52c77f52ec92a36d02b`
+- `p-fefdfe33f823a96948f3e04b`
+- `p-a19a458ef24d47fdb5f89af7`
+- `p-3e6b55b5d815124d1b36e730`
+- `p-3068903d585b6e8169500bfa`
+- `p-02b06a6eb5ca837444912381`
+- `p-cf9fb154d2f2ccd4236e7b05`
+- `p-b7ec54f0c2fb1a0074753f2c`
 
-## rq-f992de09ec29a43cdf2f7d1f34b1f23c
+## rq-d79ed99439e36f330959bde80c0c3600
 
-- Source: [public-road-code-amendment-royal-decree-2026-06-30](../generated/sources/public-road-code-amendment-royal-decree-2026-06-30.md)
-- Archived SHA-256: `e192f24df3e572675851389f286d85864a340599a788da6d7959c3f48d4138cf`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
+- Passages: 20; candidate signals: 368
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5423c0a7a2f9965cfb422156`
-- `p-1bcd77df72b6cb8b95f988b7`
+- `p-9ece6f991420d77d20627d20`
+- `p-c30879ce5ff084d3020c203c`
+- `p-8abf64f494923aa07a3cf43d`
+- `p-5c9f54845f9076092641c5a6`
+- `p-0b3da85d67ce77cb86b58572`
+- `p-12e4485edcdd7c50cf4b0d2d`
+- `p-19fa345f3586ad1e74168b9b`
+- `p-5a37a17575b1e01a0dde832d`
+- `p-c77378305f89f818f2f942ce`
+- `p-5bcffbfc6c013f93e4b290c2`
+- `p-7ed171af32c97a59b38ceabb`
+- `p-921e7e554470faa67c242249`
+- `p-ceb90233d157c18c62ea2f38`
+- `p-046942bad01b013a878eeac9`
+- `p-3eccceae19c1b44b554632e0`
+- `p-9f7c87acf05b955068799c33`
+- `p-2d1311ec3ef93641ceff9d81`
+- `p-e61495ba1bc1fd6ac1c9838a`
+- `p-55bf5a0557128689e4321737`
+- `p-a75bae5adc7a8f7bb7304221`
 
-## rq-b3c2e51c0e6c88280f25df3f0c8d899e
+## rq-cae035076d8a81a62a6564c8d2bf8896
 
-- Source: [public-road-code-royal-decree-2024](../generated/sources/public-road-code-royal-decree-2024.md)
-- Archived SHA-256: `49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 199
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eb82decba47a0e74df7fe336`
-- `p-a485089878b72e55b9c0f8b0`
-- `p-0ee912e745b08d2b7ff35758`
-- `p-c50241ab0be5ced26621b657`
-- `p-4e086a277e80e9155d9ef607`
-- `p-340efe55eb76a4f35ca6cc87`
-- `p-e3d4f62daa54ba8e442d7df8`
-- `p-2d03ecd4b613d2a68c2eec8d`
-- `p-9a025ff05e6d39451999489c`
-- `p-b8aecbd788541b4dab4e4a47`
-- `p-a26dcc8d2073d8f2ffaa8169`
-- `p-755e5fc68929f91980326cb8`
-- `p-d67f42f26c56fca838c1dd43`
-- `p-35f8357bb9a90a2eb5217a98`
-- `p-7370b856088335e8f1ea2e76`
-- `p-b83de55cac0139dfc797dcec`
-- `p-9ca154fa1bd9087384472c91`
-- `p-f355e01c07f58ad60be14d3f`
-- `p-a0f38a18e60804f383d0b067`
-- `p-b7143bf7b5b2d232d62dd55c`
+- `p-85366260f3bfc1abb1d62690`
+- `p-e68baf23c2f24fa7b13099b7`
+- `p-a3ee85f466c6f4746012017b`
+- `p-d334dca30c53480c9040f043`
+- `p-0661b0fd4dc11dc6532b39da`
+- `p-9d182eba5dceeb2d1f0cf54e`
+- `p-5bfc73f69209aee1ddca646b`
+- `p-133baa1afbc795b775343d0f`
+- `p-99810c732d1b515227e6dac9`
+- `p-f19289bcebdde73e39c52e0d`
+- `p-3ddf5cf2e77d12e41eb7aaec`
+- `p-50972d7362cdc6ea09bca93e`
+- `p-1e69744eabc048de1a99a45c`
+- `p-6a2bb51f9eb976e0c18b20ce`
+- `p-979252b09088d05aa15bd25a`
+- `p-5f6fdeddf2c1c25a72e6eb2e`
+- `p-461c24c16609514d17cf1359`
+- `p-23445d43ab2bdbe1e76ab84b`
+- `p-cb6ff4bbcff74ee383891507`
+- `p-1e5a3c379a183f8aa343e1f3`
 
-## rq-c552cc5896872511e5c07ce9eb79c752
+## rq-a9a645b76f3ec518851b49c97b6463ea
 
-- Source: [public-road-code-royal-decree-2024](../generated/sources/public-road-code-royal-decree-2024.md)
-- Archived SHA-256: `49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 20; candidate signals: 103
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-73e3251649a98dbc269a2f6a`
-- `p-0880a0aadedb1822cb9da722`
-- `p-9a57e769d5a7191650671a4a`
-- `p-175bb04f5b159cb85a2754f2`
-- `p-dc5f232ad6585f0d1ba3a3b7`
-- `p-41f34cfeb0700f349dd195a7`
-- `p-db334a1cd90cab9c5de0e564`
-- `p-42eb4f5039ba2293f002ac33`
-- `p-686f3a4d619918b40e3d3c42`
-- `p-48848655076bbceb9d20eb16`
-- `p-f0982f5ac9537d6f11209fc6`
-- `p-dd8eb1df7721c5aa1b3c71e3`
-- `p-03dade0873928264add7aaf4`
-- `p-2d0206a28e062454791aaeab`
-- `p-8eb8212e8d55ee5a4be66acd`
-- `p-adb89e78fc08a1d45ebd5834`
-- `p-0ce82dda0ad1423d483906ec`
-- `p-3beb927a73a393f8ed9b5aa8`
-- `p-3da0fc20e74c3abefc2134f1`
-- `p-53beedc4ca04eba953dfaab8`
+- `p-badba81e5ae56fdda3a25d1d`
+- `p-823c0afede5fc9417e09aae6`
+- `p-0a3346c307dd94952cc1f9ba`
+- `p-42944b93198c2da95564beb8`
+- `p-5325e03944b75a274a83a802`
+- `p-3b35859ea6f347e0af36a825`
+- `p-7d69e7b4abfa2c590246c148`
+- `p-67564a484a668dc74d5de0e4`
+- `p-893c9216d9b2f2d7469da130`
+- `p-7fbe82798283439b4f157d65`
+- `p-7b3badce0ee15dba05fc8c8e`
+- `p-61d6e77a277c8e76beb1f35c`
+- `p-fa50f54de6bbd523fe4c19e7`
+- `p-dfef19504841c3a66a2c3977`
+- `p-be7ee007315538668011db76`
+- `p-acbc729dec1c86c6455866ec`
+- `p-c22c6c1fcfc51228cccb8642`
+- `p-13863329545b2d4d75086937`
+- `p-f733a595d6847f2b05bfbad8`
+- `p-dc48eed1d87f704580a89503`
 
-## rq-e36fea17323101b823514a5dec880c17
+## rq-d1a6bb2476bf6a10bd7297e8d4a73735
 
-- Source: [public-road-code-royal-decree-2024](../generated/sources/public-road-code-royal-decree-2024.md)
-- Archived SHA-256: `49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 205
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-304bcb548c520ace8a3f18c9`
-- `p-66989641a7680da526d05a44`
-- `p-b1c7b51198eaa35af0d8e414`
-- `p-195ef279a981813f99b363ad`
-- `p-770b88e67b611634f215a3e6`
-- `p-b7c904fe70685aec99306970`
-- `p-21a6b7e7bc6833ffbe11b624`
-- `p-8c4f765798348d4adb9bdaea`
-- `p-2f715c2b7770f9837f8f83e7`
-- `p-fe3a4889b1903a131ab523fb`
-- `p-396e8a160dcc45cb7fe98a32`
-- `p-1b9643f54cd38ae97ac3db88`
-- `p-f8b3793cec2a6046450c4a8b`
-- `p-72333dac1a20a6467933c6d7`
-- `p-ddaf971596f2871fb3751c4a`
-- `p-6cbb8a153eab82eb0d80ab34`
-- `p-419dbf0ad3dd4522ec3f25f5`
-- `p-1a732f9587413d0ac2659a46`
-- `p-7267a6e2a5fea480d47a85fd`
-- `p-b721f07e4ea634834157ff16`
+- `p-f360c8004fd9e4edef2bd4a5`
+- `p-1714d3485984d70873255f16`
+- `p-ec2fbd48838503e1fef0cb5e`
+- `p-692896ed6b5c9af83c5cbd75`
+- `p-e48ecd191833defd10a54cfe`
+- `p-86b7a0dfe435d0811e45153c`
+- `p-e2ad658956ca97e80bcd72a6`
+- `p-863c348a7af9963397dca40a`
+- `p-31eddbec01961e041b46e7dd`
+- `p-ce7139107916c4276a913fa8`
+- `p-eb7b858647d8eb99afa92252`
+- `p-15fd80e69b137ac55d653814`
+- `p-64aa6b75aadfc5d7db7b4b69`
+- `p-5c6ce5fc0131ea77020cecad`
+- `p-cb6591b8470096b8ecddeea1`
+- `p-6ee300a0958377221ca668b9`
+- `p-c8cc3056352d4d4010ec6841`
+- `p-eaefe7d91b15538e148326ad`
+- `p-c20b775e24549ac2a6e4b2fe`
+- `p-5ccdfe3d2fd4e97ac71b4a96`
 
-## rq-b069773c6f8ba108013fcf5f2dc48b23
+## rq-d147836c1b3d47f75f353542ed6fa3d1
 
-- Source: [public-road-code-royal-decree-2024](../generated/sources/public-road-code-royal-decree-2024.md)
-- Archived SHA-256: `49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 20; candidate signals: 265
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b37801a4d8b5a75bd1571e78`
-- `p-c8862ae5958db1d125d7fc4c`
-- `p-272231000e477dba8c7952c8`
-- `p-0a9f1425f5be259f0dd78730`
-- `p-8a359b709e6006646a5f8f43`
-- `p-7fcb4fa0088f7fa0c03981ab`
-- `p-7b41fec9e54feb418ed02bea`
-- `p-87439b7a7a594718ad537e10`
-- `p-4e1454b8a4b1a464843220f2`
-- `p-c23675074b6a877161c1ae2b`
-- `p-c5363a7fc6941345130b8a30`
-- `p-b20079ec7996e959ddbd1a91`
-- `p-d47c1efc5919075bba14db7d`
-- `p-b67fb74e436dcd761d73f94f`
-- `p-21576ab927040e5136b6c47b`
-- `p-4015beec41086ebd689d9366`
-- `p-647f2836206d014b2e1b03b1`
-- `p-cbf7a36dd4089bc56f1e6691`
-- `p-76340f2d1afac7a71ee254b0`
-- `p-6f888804403c9dbb43002074`
+- `p-1f6e386138cc4d261eac30bf`
+- `p-a5e4e57f1aa601ac22a7885a`
+- `p-a3855ea0ec0a2e4932f49933`
+- `p-bdbd42076a30db491fccab85`
+- `p-49e105b275bf59bc78e6dd93`
+- `p-fb3f1fde67f816bec557b01f`
+- `p-7d24965d62d3747287003c21`
+- `p-99fc8015b540836515473f0e`
+- `p-df1604870254c7b158a9efad`
+- `p-a10be0fed79aab60a1e10d87`
+- `p-4bbb083d9143d87b5dce0cf2`
+- `p-1e2398e345c278e21497245e`
+- `p-4ca03ed9505a6bb91312012d`
+- `p-af0ec9da4700ab94789edbf2`
+- `p-8bd7918728323aff7048b90a`
+- `p-727c27b3c8f2e3378336aad9`
+- `p-e4687f473a2d2b9b53521bdf`
+- `p-de73abe5339254837486a6b6`
+- `p-f3c77eaefece25e73be63260`
+- `p-d770ae8f43e63eca694a7919`
 
-## rq-b18c2282db63c52a979e966228853bd4
+## rq-673cca9f97ba87eff3cd82926e860d5d
 
-- Source: [public-road-code-royal-decree-2024](../generated/sources/public-road-code-royal-decree-2024.md)
-- Archived SHA-256: `49f298bf26f394ed66bd80a698198b7b30a5695fc9cfdf41f375ecb82125e9ce`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 3
+- Passages: 20; candidate signals: 178
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bcddf759c6bbf6ba194a34f6`
-- `p-b0e3a8cbe46f4161bd416676`
+- `p-d8d85e765d4820d8fe83653a`
+- `p-6aa7805ee86c970bfe9f3d37`
+- `p-2134c0c2ba45b95fcfe9182a`
+- `p-127c6c84b9459e215a3e0354`
+- `p-efbda664c0fcf364973a711b`
+- `p-73cb21f927960107bcb512aa`
+- `p-70962c623d78a5c8ae05e3a9`
+- `p-c38e6cf9d40743f5a2c20436`
+- `p-6c341ffa200a78b6f6033d3b`
+- `p-4554a8c9bb0e5c3ca1c8c20e`
+- `p-22c52a8fbf126b5a87ec3bf1`
+- `p-6a471804b01e2d87588c0a1e`
+- `p-b4514395a67c2fbaf330e1dd`
+- `p-e3f752a35ef8c12f7d7764a9`
+- `p-f3d54dc2ed9e387efe534a61`
+- `p-b7efabee075433403cba066c`
+- `p-38c9bf3a782f18fa77330844`
+- `p-0e3d4a7c83cff4445c017aba`
+- `p-a75dd73eb1f3d0c6567e84cb`
+- `p-d8659176ddf8fd390aaa3d9e`
 
-## rq-823f24b5da99f23f278e46c75cac4528
+## rq-572abce9c88e3677265eda023b15f4fa
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Passages: 20; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-52cfec0ca35175f8dc6d9738`
-- `p-b9078864a2c46cf168317e61`
-- `p-83470d925048da61f59b4416`
-- `p-b6b02de72c1539a641e25bc3`
-- `p-890f75c9547e78562020b9a9`
-- `p-c6baace48ab82f2e644fffa0`
-- `p-13c8a5eba0225631df187db6`
-- `p-f7be0d7bfe28ed67b86e8c70`
-- `p-1022f90ea6bc39f8f9bae87c`
-- `p-e169e076fa55311d7bbfee61`
-- `p-ba4c821de3576a13bacfd01e`
-- `p-a7bc069d25508c3febd3139c`
-- `p-c1704cd50d83ebada94f08c4`
-- `p-f23d934c3188799ac2c5d724`
-- `p-070841761f3b34a8837ee400`
-- `p-d283d9c6446d1c2773c48223`
-- `p-8e03c53ec048a01314cda029`
-- `p-3e0e8645aee5fb64676b34ac`
-- `p-104a68734bd18e7715cd855e`
-- `p-ddb657d272e2bc34cef5b770`
+- `p-25dbc7cc76fe6e9284ceada3`
+- `p-d40d63387b11a85b7393f100`
+- `p-76a0d3f1d38729445c6fb171`
+- `p-3d5831c4f5e7d01b8008c25e`
+- `p-17dee7442034fccbb488c34a`
+- `p-879a19218f771acb8327cf3e`
+- `p-06c29e87bbecd8779461365c`
+- `p-d237ea4166fdfd69bfc4bec4`
+- `p-9c1e6c32ca4a731315c0d722`
+- `p-eac7e671e886acb7529e4f3d`
+- `p-35ed5d330cfeb21666d29274`
+- `p-7b485da4d2a405c88e16c907`
+- `p-f6b72da566c60ed6ed67af76`
+- `p-a634c0aeffae94966d8a7019`
+- `p-2d4c5af3a76cdc44838bac04`
+- `p-22d77c06141624b585bfa67a`
+- `p-6ead34dd243d61b36c8ba86e`
+- `p-a19bbe0b44a629cc62299fbb`
+- `p-c0498d177eefbbe5e92d2e01`
+- `p-aea7be248ad1165c37aea45f`

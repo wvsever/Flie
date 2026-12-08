@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+  "kind": "obligation",
+  "title": "Invoice withholding for social and tax debts: check co-contractors and withhold if debts exist",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-82748d2754e0597e53edb95b",
+      "versionId": "",
+      "quote": "Opdrachtgevers, aannemers en onderaannemers die de hieronder beschreven activiteiten (laten) uitvoeren, moeten nagaan of hun (onder)aannemers fiscale schulden (bij de FOD Financiën) of sociale schulden (bij de RSZ, het PDOK/FBZB, en/of het RSVZ) hebben."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-82748d2754e0597e53edb95b",
+      "versionId": "",
+      "quote": "Als dat het geval is, moeten zij een bepaald percentage van hun facturen inhouden en storten op de daarvoor bedoelde rekening van de FOD Financiën in het geval van fiscale schulden, of op de daarvoor bedoelde rekening ‘Retenue Sociale Inhoudingen’ in het geval van sociale schulden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-82748d2754e0597e53edb95b",
+      "versionId": "",
+      "quote": "De verplichting tot inhouding op factuur is niet van toepassing op natuurlijke personen die uitsluitend voor privédoeleinden werken laten uitvoeren."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-7e97c5d518e9031e741e504a",
+      "versionId": "",
+      "quote": "Opmerking: opdrachtgevers die als natuurlijke persoon uitsluitend voor privédoeleinden werken laat uitvoeren, vallen niet onder deze verplichting."
+    }
+  ],
+  "actor": {
+    "text": "Principals, contractors and subcontractors who carry out or have carried out the covered activities.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Check whether their (sub)contractors have tax debts (FOD Financiën) or social debts (RSZ, PDOK/FBZB and/or RSVZ) and, if so, withhold a percentage of the invoices and pay it to the FOD Financiën account (tax) or the 'Retenue Sociale Inhoudingen' account (social).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The (sub)contractor has social or tax debts as published.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not applicable to natural persons who have works carried out exclusively for private purposes.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

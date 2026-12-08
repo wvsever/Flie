@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+  "kind": "deadline",
+  "title": "RSVZ refunds a withholding surplus within two months of a regular request, but the term cannot start during a judicial, criminal or inspection procedure",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-443122627e71cf3172e5c7c5",
+      "versionId": "",
+      "quote": "wordt zo snel mogelijk en uiterlijk binnen een termijn van twee maanden te rekenen vanaf de regelmatig ingediende aanvraag tot teruggave, door het Rijksinstituut aan de aanvrager overgemaakt op het door hem meegedeelde rekeningnummer."
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-443122627e71cf3172e5c7c5",
+      "versionId": "",
+      "quote": "Deze termijn kan evenwel niet aanvangen wanneer er een gerechtelijk onderzoek, een strafprocedure of een inspectieonderzoek lopende is."
+    }
+  ],
+  "actor": {
+    "text": "RSVZ/INASTI (art. 53bis/4, § 2).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays the surplus to the applicant on the account number the applicant communicated.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The term cannot start while a judicial investigation, criminal procedure or inspection investigation is ongoing.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "As soon as possible and at the latest within two months of a regularly submitted refund request.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Justel copy of the royal decree of 17 July 2024 saved on 4 December 2026; consolidated text, later amendments and the authentic Gazette publication of 26 July 2024 were not verified.",
+    "What makes a request 'regularly submitted', and whether interest is due on late refunds, were not verified.",
+    "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule."
+  ],
+  "review": null
+}

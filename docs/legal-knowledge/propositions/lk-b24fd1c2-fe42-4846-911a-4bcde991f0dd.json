@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd",
+  "kind": "obligation",
+  "title": "Checkinatwork: user undertaking registers presence of temporary agency workers",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "sourceSha256": "90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8",
+      "passageId": "p-ece70ab99569aedae306df63",
+      "versionId": "",
+      "quote": "Voor de melding van werken 30bis is het uitzendbureau onderaannemer van de onderneming die van de interimwerknemers gebruik maakt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "sourceSha256": "90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8",
+      "passageId": "p-ece70ab99569aedae306df63",
+      "versionId": "",
+      "quote": "De onderneming die van de interimwerknemer gebruik maakt, moet zijn aanwezigheid aangeven."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-checkinatwork-who-registers",
+      "sourceSha256": "90db7a39644ed7fceb7978830b4f02e19b2939b47ffef1428bf1b030c92d8bc8",
+      "passageId": "p-ece70ab99569aedae306df63",
+      "versionId": "",
+      "quote": "De band tussen de werknemer zelf, het uitzendbureau en de onderneming die van de interimwerknemer gebruikt maakt, wordt vastgesteld op basis van de Dimonagegevens van de werknemer."
+    }
+  ],
+  "actor": {
+    "text": "The undertaking that uses temporary agency workers (user undertaking).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Must declare the temporary agency worker's presence.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "For the 30bis declaration of works, the temporary work agency is treated as a subcontractor of the user undertaking.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The link between worker, agency and user undertaking is established from the worker's Dimona data.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
+    "The page does not say what happens if Dimona data are missing or inconsistent.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

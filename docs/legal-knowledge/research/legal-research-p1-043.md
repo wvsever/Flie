@@ -2,163 +2,212 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-5db7b7e304757c30d5dd1fcc`
+Batch identity: `rb-59bc1bc270b20caf7d385aa5`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-03467fbd22bc688ce510bbbab990c83e
+## rq-d708d598b8761c8a988612f635e0d84f
 
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-b](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-b.md)
-- Archived SHA-256: `28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-dbdc65da98e08760d0f47616`
-- `p-1faa9c33028c2e0ef7d9d32d`
-- `p-799243b4fad5c01f519fb8ee`
-- `p-96bee57af2769aa29afad7d3`
-
-## rq-5a098a11686771a0cd825a3391827d32
-
-- Source: [pc124-deposit-notice-2026-04-01](../generated/sources/pc124-deposit-notice-2026-04-01.md)
-- Archived SHA-256: `971325367c733e0212cfa26f91719f9650ee479a0fa32346a0f16e9c925e5e22`
+- Source: [pc124-training-employment-cao-2021-12-16](../generated/sources/pc124-training-employment-cao-2021-12-16.md)
+- Archived SHA-256: `eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 18; candidate signals: 94
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-acc3cc21040ffcb18262bd3c`
-- `p-e29fc59123ca0e308ec90a5c`
-- `p-af400531ace4e2a12d72d285`
-- `p-7470a23d3d458ce226692430`
-- `p-bc83e487a810dd572b255b97`
-- `p-f93dab5308979cc91b936ff6`
-- `p-94950dce0a2bf04108360fa6`
-- `p-f95867778b4ecb2b1c7325e1`
-- `p-c5faf68a758430be925d220b`
-- `p-ae128e204eef00d406019586`
-- `p-83cc8f26ed3a0eb4a76c103f`
-- `p-c250e476cea0fc7eca282abc`
-- `p-bcfa9857da7064ede4aad127`
-- `p-9996b5ab6304e57cb528a3ab`
-- `p-d7905e025d7b34621076b8e0`
-- `p-946f53652ef9c0ffac27ab84`
-- `p-d4af296be079a99942a60884`
-- `p-17e87a5cb8722e600408f4ae`
-- `p-7d539b135dc2614b6642d94d`
-- `p-6958276c5f4f232039fdb1be`
+- `p-69788da4426985f03bda3db5`
+- `p-fdc691ca89255ea38349680e`
+- `p-a39785f9b7637e4b03f8009e`
+- `p-8cfdaa60b914490ed133fda5`
+- `p-7d04da4d86608d92cf6b479c`
+- `p-da070d52527e8f0f112e3eb7`
+- `p-054a5e0c9242b579be43934f`
+- `p-cabef91df7cc445049761c0b`
+- `p-64f907bdd47ac3d1511e3f3c`
+- `p-50d0a4f8e20fcefb985feeac`
+- `p-97cf4ef9bf02cb59cfaae34f`
+- `p-3402db1ee9ff81d19e6cb4bf`
+- `p-1545778ab61106865117c066`
+- `p-059911f1c7bea4d412d29531`
+- `p-f036abf1f3dc25624e5b9984`
+- `p-7ccaba41649925fb4c23aae4`
+- `p-e2f47787ecdd29f3d43be7f4`
+- `p-0b13146e4b4da20d498c24e7`
 
-## rq-e371ea772b4601747ff619750a6980fa
+## rq-ee324df86c968725d52f71e877e291fd
 
-- Source: [pc124-deposit-notice-2026-04-01](../generated/sources/pc124-deposit-notice-2026-04-01.md)
-- Archived SHA-256: `971325367c733e0212cfa26f91719f9650ee479a0fa32346a0f16e9c925e5e22`
+- Source: [pc124-travel-cao-2019-binding-2020-09-06](../generated/sources/pc124-travel-cao-2019-binding-2020-09-06.md)
+- Archived SHA-256: `344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2ea7b7bdf00ece43f5a51340`
+- `p-a53255fc3d1bd0c39471a5c5`
+- `p-8f1e22026bff8b2811e48e85`
+- `p-8aa3cbef3ac35284d294b7b9`
+- `p-b89727b6d49ff2e7e3191202`
+- `p-07202676326dc00d245a7580`
+- `p-85a59317d3973ab6969be3e4`
+- `p-64c733c503a868bb4f127292`
+- `p-4aea565dda6372420894a8dd`
+- `p-aa57b5f23eae2327da3cbbb4`
+- `p-2766dfe674011b9d151672db`
+- `p-f0ca026f5264d89acb617943`
+- `p-5b840e083428d4c78d360f4c`
+- `p-47a0d51bd5e07fe4c6e6d87e`
+
+## rq-7b0817663e76b89ca8f6344850a5f8bf
+
+- Source: [pc124-travel-cao-binding-2024-09-01](../generated/sources/pc124-travel-cao-binding-2024-09-01.md)
+- Archived SHA-256: `c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e48e5738f9a37663b00c4bf9`
+- `p-e2546be1be955c0f2a6e3c91`
+- `p-48f90d63dc4170dea69a6f19`
+- `p-f10d37be0057b8e753a4cd24`
+- `p-6891b8ffff0f71a68f016629`
+- `p-c9161992e2d90cd627b15edb`
+- `p-764f2e088b03c8b93b717d9d`
+- `p-ec08af7588c73f51f927e13e`
+
+## rq-3f492a019aea9fcaef5ca9d4a6ec7f6a
+
+- Source: [pc124-wage-scales-cao-binding-2015-04-10](../generated/sources/pc124-wage-scales-cao-binding-2015-04-10.md)
+- Archived SHA-256: `2045d6f89dc0678c3b254adb3ffe5b73e57efdb2d03bb2caace2a4d2baccc869`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 14
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-559ea82fb4991c1eda4dda4c`
+- `p-e2b8c5b88e47eeee9a034075`
+- `p-67376f7778a81273a6319313`
+
+## rq-0a449029635846eb45b7d6453fe2e05a
+
+- Source: [pc124-wage-scales-cao-binding-2026-09-15](../generated/sources/pc124-wage-scales-cao-binding-2026-09-15.md)
+- Archived SHA-256: `4ac75f5cb4c106d565aabb8e068d9ac28aec45f2fffa9766a77938cd8984e025`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-02d65746d8bb6bf349f2f645`
+
+## rq-b00f82c842ddf3e201f910432b7abd2a
+
+- Source: [pc200-cao-2024-02-20-construction-white-collar-pension](../generated/sources/pc200-cao-2024-02-20-construction-white-collar-pension.md)
+- Archived SHA-256: `0212cb1936a405e213673ae1a76dd78c402b8e6b2d397075b66c62c22608eb4b`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 10; candidate signals: 18
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ec6bca71f66a732cc5b232e0`
-- `p-62c7bc45c81578c41a6eb944`
-- `p-16096e68f6742b8f322a6419`
-- `p-ac59c6577de2adf3ac2ace92`
-- `p-58e13e6e28eb4d4d1e98dfce`
-- `p-24d96beb24ea6faa31ef6c40`
-- `p-04a292b95421dfa22f587894`
-- `p-3adf8b90793bb432146a811a`
-- `p-5dcac972473fd758625f850f`
-- `p-32f21754273a16d9095958d1`
+- `p-0f6431fda817dfa762fada02`
 
-## rq-0ef0c66549072e1050203166f628d75b
+## rq-e8ae375108bdde254f61023db2931ea5
 
-- Source: [pc124-economic-unemployment-conditions-royal-decree-1999](../generated/sources/pc124-economic-unemployment-conditions-royal-decree-1999.md)
-- Archived SHA-256: `688d30c7cd3ed3868395a060742cb33b841d8a1feb7b2998fe2fca440558e0a0`
+- Source: [pc200-royal-decree-1974](../generated/sources/pc200-royal-decree-1974.md)
+- Archived SHA-256: `7ad5d5719da1f27608d1ef6cc9db16fae94aa0a2a66dd59c229626a9422c3c78`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ffb0389bcaac6c53b3b4149f`
-- `p-891ec3e063d3584d7b1b30f7`
+- `p-8443a25f3d7b1a6e4f200f9d`
 
-## rq-b0fc840150a4b3945affe2b6eadf8353
+## rq-7950c93e468a7aa280c7ce09ddaed74a
 
-- Source: [pc124-economic-unemployment-notice-royal-decree-2011-03-13](../generated/sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md)
-- Archived SHA-256: `9e873e07b3e8d5d759a960de589e8f3ba5ae31675a6cbf8efc6bb16d43a4de96`
+- Source: [posting-act-2002](../generated/sources/posting-act-2002.md)
+- Archived SHA-256: `9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
+- Passages: 17; candidate signals: 109
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b773abc0e2296a577a06ce7c`
+- `p-30d62c2128f5b25f3392475e`
+- `p-f04b6fa963e2b9ea466e9cbf`
+- `p-8a32ba4b89e327101300a253`
+- `p-d82efe54064af5d9954df742`
+- `p-0dce7d590b38522112e11886`
+- `p-d9cee5c8d2c750c3d3a3215f`
+- `p-f4c8bf998245631c246f1b98`
+- `p-03860e821d471c882af66ff6`
+- `p-9c5e94840b80d75c43a75686`
+- `p-92a0d3f7aed778547cea747a`
+- `p-a16b264f5dc946b5dc2e8a82`
+- `p-f249017e6f302403c854b228`
+- `p-963fa7e66d09dced1b8bf5f7`
+- `p-8e25edf7721ea80e0f6443e9`
+- `p-8d6a1eef80518c0bf0828fad`
+- `p-bdf01779297ee4fee379a7b0`
+- `p-a5cf809c95100a3fc716c265`
 
-## rq-5b7fb757f2bb01f37c6974ca5b6db628
+## rq-fca341f97a988aecb432fc237dd789b0
 
-- Source: [pc124-frost-allowance-cao-binding-2026-10-22](../generated/sources/pc124-frost-allowance-cao-binding-2026-10-22.md)
-- Archived SHA-256: `45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114`
+- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
+- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ce04b1587e2c6c7ba1095a3a`
+- `p-e4b315befbfbf3ab1d7d950a`
+- `p-6afcb3e39c77ac7c009a3a5f`
+- `p-a759cb699e3c9b53d007568c`
+- `p-109e3957d59e02d06f65a075`
+- `p-344e0bb6bcde4748a10e4b7e`
+- `p-8356ca1f9d5999bf0f37af13`
+- `p-150da3a5dcdf1203e83c8b14`
+- `p-38af7fb0e487673b02339df3`
+- `p-4af2ee65481b0f9eb3942aa6`
+- `p-9e03abb40bcb4d02d041e5b0`
+- `p-2e6dedc92f5bd1d99dd27e82`
+- `p-23fe07475b665f2b87d7ce4a`
+- `p-b2a5f4e21b98547ae895ad12`
+- `p-2c8bdc6b6f39a0c7c010a818`
+- `p-caf4d4a6eeb52bebc51dfd50`
+- `p-0df49b78a6cb1871f3009edd`
+- `p-2a38b990d780981e521ab4a1`
+- `p-58162a7a82afb4bd40b67b7e`
+- `p-9912590ecdf3cdf7e7c6c9c8`
+- `p-42b7717fcdb92bc14b96956a`
 
-## rq-b2f2ab07cb0133622279bc9be33d56a9
+## rq-925921b940429a637779fcc659b1ccbc
 
-- Source: [pc124-minimum-wages-2026](../generated/sources/pc124-minimum-wages-2026.md)
-- Archived SHA-256: `bf2f82f9346a3bb599aca5fa63af440b07eb5a3a49d2872a672ca2a763f1de16`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f05d945692af1c368dbca72d`
-- `p-f82e345e1b904a316887d7eb`
-- `p-8ef5530aac2a40f14c624623`
-
-## rq-e3fc31925c74c3b7bb376aac04355152
-
-- Source: [pc124-notice-repeal-royal-decree-2012-09-20](../generated/sources/pc124-notice-repeal-royal-decree-2012-09-20.md)
-- Archived SHA-256: `180494aff88b6139c3af2f5071563fa759bc7f9e11221a9c2ecfd0d77ef8ec2c`
+- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
+- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 19
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-beea7ca68d37595900f81359`
-- `p-45184e3b57c06a97c47f0a82`
-- `p-93acf1e3734afad9e035ad45`
-
-## rq-85207679932cbb5027e63c9c3b131fda
-
-- Source: [pc124-rest-days-cao-binding-2023-01-08](../generated/sources/pc124-rest-days-cao-binding-2023-01-08.md)
-- Archived SHA-256: `e95fa2babc1ae192604a0cb9e3e48683f6571e53b9f4e2d95f880d66d2fc30c1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-558d216e861e8ce1106c92aa`
-- `p-f690931e0c97c0c15ec3f688`
-- `p-a5301d39faeb2e6bc04fcb3a`
-- `p-297db637ccc0df0b8babec5b`
-- `p-e695ef4865e27bd2e32724ae`
-- `p-202b79592648a452fdb85218`
-- `p-b1b22c0b2c2d435922c11db8`
-
-## rq-fd50e23ec9619c0e862816a09892b7c5
-
-- Source: [pc124-rest-days-cao-binding-2026-03-05](../generated/sources/pc124-rest-days-cao-binding-2026-03-05.md)
-- Archived SHA-256: `5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-035ec41ab0312403a353a835`
-- `p-1a719c7fa7b86700863a2363`
-- `p-19f2f7ead8f9f0179d7e85e1`
+- `p-52dce2271fd71f484fe6887e`
+- `p-23ccee812a94e833752b33fc`
+- `p-cb58e1ec79060b9f94d07978`
+- `p-d8d3c239079c87437b07109d`
+- `p-98f5573a4ed4ba09be050873`
+- `p-20d506a9edcf65c69cc9aad6`
+- `p-391d230258e0393c540331f3`
+- `p-2a70331b81a5b42cc4c48f1e`
+- `p-5b614de046625d0b072833fa`
+- `p-52798aee038caddda7d29100`
+- `p-6c72e64c1326ee0e10bdf345`
+- `p-f7757eb879f16e8557457391`
+- `p-3cd2c493d8a2aa782216769d`
+- `p-d83eceb97403407752448796`
+- `p-55dcc6e26f09031d667a8f99`
+- `p-2565043c8716109288840a93`
+- `p-4e3532fc2003f559f699ce87`
+- `p-e658b7bf07075bb6aa790fd9`
+- `p-9229e99bb86e6f1443632bec`
+- `p-df22767b09201f8ef91e4cf2`

@@ -21,6 +21,18 @@ python3 scripts/test-legal-index.py
 
 Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source.
 
+## Personal data in archived sources
+
+The archive is public, so it holds no personal data of private persons ([ADR 0055](../adr/0055-personal-data-in-archived-legal-sources.md)). Save an Official Gazette source as an excerpt of the pages the project needs, record the original file's hash and the pages in the manifest's `excerptOf`, and keep no other copy in the repository, encrypted or not. A complete edition kept as evidence stays outside the repository, encrypted at rest with age to the owner's own key. Never copy notice text (names, addresses, birth dates, national register numbers) into propositions, reports or fixtures, and delete extracted text in `dist/` and scratch files after use.
+
+```bash
+python3 scripts/legal-pdf-excerpt.py ORIGINAL.pdf legal-sources/SOURCE_ID.pdf FIRST_PAGE LAST_PAGE
+python3 scripts/legal-personal-data.py --check
+python3 scripts/test-legal-personal-data.py
+```
+
+The check prints source IDs and counts only. It fails on a national register number with a valid check digit or on notice wording; five earlier copies awaiting the owner's decision are pinned by hash ([risk register](../risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a)).
+
 ## Generated data
 
 - [Master index](generated/README.md): all documents grouped by authority, with extraction coverage and links to individual source and topic pages.

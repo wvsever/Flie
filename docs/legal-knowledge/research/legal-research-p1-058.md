@@ -2,251 +2,190 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-b44fb2615edeb686ab22905a`
+Batch identity: `rb-ec908ee9fef897acfd375216`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Privacy, monitoring, retention, records and electronic signatures.
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-74f9733fb67f6b01d85abe1a611877bf
+## rq-7c287b2815657a4a996701f4a55ef653
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 94
+- Passages: 20; candidate signals: 237
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-09617a8566741afa08d1e4ef`
-- `p-aa121cd3db5bb0b1cb00b15c`
-- `p-f20364f67b00c37c71265a05`
-- `p-d7d9d5b98ed5854b2e0029a9`
-- `p-a4d917960aa61c7947707809`
-- `p-e94299e1a54101fe14d1ec8b`
-- `p-14f7df57ffbf38d40dce3f43`
-- `p-8d6d16c2f6aafe8bca728e37`
-- `p-269a896d1c93780bd93aa30b`
-- `p-6ac2cef1d849a51dfcb4448b`
-- `p-48f29fbcff36676a41f4c56a`
-- `p-9ac7761e81fbe2ab5fee0f16`
-- `p-0abdd9606a072f1a5ead5f54`
-- `p-68b27380e8959cf2adc57b87`
-- `p-986bea38fdd6fbe3aade9293`
-- `p-301b900b701100fae60161ee`
-- `p-cca0ca092afcde36dc4b2e65`
-- `p-faa0c71a35ca3a61f3f40190`
-- `p-1a9538bf3cb2737cd2b2fef4`
-- `p-0fdbd22adaa59f278b91815a`
+- `p-607c66e2f1ee24230d5f0e01`
+- `p-73cc1a51b5debd01730d8e59`
+- `p-8e159b3478147580a51c6efd`
+- `p-c721d4dec0ff08b3f6d5be6b`
+- `p-8f0c3f00426bcb0e2738cafb`
+- `p-525fc480f392449c8e68f01a`
+- `p-8633620cd567c18cfcb6ea32`
+- `p-1f426adc5e935c435ec3e557`
+- `p-ae441653f4cf4dec1008445a`
+- `p-c87e294c8664ceff8cd2f5ce`
+- `p-7e3a03a2cce2cae62d70cb4a`
+- `p-a7b22da85c8c694a815bd608`
+- `p-a9f15a3e23ce84fcb2081610`
+- `p-a63185d1457010bf76e168fa`
+- `p-9e02db9ab4e05842212ef0d6`
+- `p-77d8fdfe385810fdaf827835`
+- `p-17b212097acbaf8e9f20603b`
+- `p-c7dd50682a9d0171885dddd7`
+- `p-33c13b7483580916f302630d`
+- `p-5658b6601e2213c952e9ad13`
 
-## rq-850098c52b7f88b71c24522a4c7c682c
+## rq-d50de65f5e5f749a51c09be72d18779e
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 44
+- Passages: 10; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f65ce3882afecddf30021b2e`
-- `p-b88bf35798c2ae1855e30927`
-- `p-a4f77ecfaf26e5b816a5b588`
-- `p-0747ed607705b9c9a26f21aa`
-- `p-45f70d7782d19a1a752270d3`
-- `p-48b2bb2deb14110fa35d9790`
-- `p-da62e914a1bcf0bcae6ae8ef`
+- `p-41de4e83586e97895bf28805`
+- `p-aa37393c71c0cc54671c527f`
+- `p-b74c22c683aec9533d8ed971`
+- `p-48a60e8a94b0f525aee1c2e8`
+- `p-89c9b73c53f8c7bad428b3c8`
+- `p-db18d610da3475fe4304392a`
+- `p-3b05a19c256a5c5a3c32f0bd`
+- `p-440922c753ec1a8388d5959c`
+- `p-3506850a3ba9c4d7cc7bc846`
+- `p-76e8743cd95c169ede986d04`
 
-## rq-3fc096fba1835875a74c74f2ac730d62
+## rq-d588a49bf995db14ad27b23180c84cd0
 
-- Source: [eidas-regulation-910-2014](../generated/sources/eidas-regulation-910-2014.md)
-- Archived SHA-256: `72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 173
+- Passages: 20; candidate signals: 93
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6ae6d8b55ccb8a79731c233e`
-- `p-c4dc1c1059a82f440675326f`
-- `p-5f7ec583ad629d4234018978`
-- `p-6484830683b08f4a92371cef`
-- `p-01e39cb2552dd9e012222557`
-- `p-667ec1eabb7493f15bd88ad5`
-- `p-f9f46b9df1d9214936d1e151`
-- `p-e01a8c5cdc42c6e169689aca`
-- `p-9c780a2a76fcf35abbcd5193`
-- `p-8affb1b38944fd49df88d666`
-- `p-4d6b5ef989f2622eba377590`
-- `p-37b1d1261893c8e52a7e91c6`
-- `p-ff382fc4dcea769012626554`
-- `p-d0f1e11913ccbe0ebbe03e2c`
-- `p-fc9704940536eb793d3c2925`
-- `p-a7b920c9d40af09d3e2b4b82`
-- `p-67d06312b756324e53c0346a`
-- `p-ab0a89ff79f4e180a8a4a01e`
-- `p-d933d0ad8c07f36cb99f445b`
-- `p-4ed6f7aca51bdfd0e03210d1`
+- `p-6abe039b18d30bcf9ac223af`
+- `p-2a4aa099f1421c59fd6fd07b`
+- `p-1d6e007c77b9d4ce3a49fc49`
+- `p-c033d484843fbeb0de0a350c`
+- `p-9a723a8595af7de13e4cb034`
+- `p-06773ebbd131cb37189739e6`
+- `p-37ab19d80d90488fdadc88aa`
+- `p-33102513e834497c5da853e2`
+- `p-40150918f1635f8b4c68b2ca`
+- `p-0c12fe6350050f3917ab0e4b`
+- `p-e64752d0d4feb172021e1518`
+- `p-c24f0ac20720afb871dc5530`
+- `p-3b06ca722c66054e4b4eca98`
+- `p-c06938d32ff8b3cbfe6790e3`
+- `p-f16021452b9061c6423efdf5`
+- `p-5c3ed0c51279998d85a6ef18`
+- `p-5eb82931abe665c411d039b5`
+- `p-25af44541646766b22ff1769`
+- `p-2b95ead42a7c807bed3bb638`
+- `p-b4c18f7cca440bd9c3c1f554`
 
-## rq-086fed9fe7f4196f0ff83a2a7013f631
+## rq-334ac4834a4852294b005798232cf5c3
 
-- Source: [eidas-regulation-910-2014](../generated/sources/eidas-regulation-910-2014.md)
-- Archived SHA-256: `72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 6; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6dcfaaefa9ba72472d1743b6`
-- `p-c220c9f2f90c9f0d4b89f082`
-- `p-9b203b33a1e619f0b63e7cc2`
-- `p-ff0114a4c31de5a0e47075c4`
-- `p-c947b9ae3d5d6d6f23268da5`
-- `p-54820b4fdec60993579a490a`
-- `p-ac319270c162c879e338a2c5`
-- `p-13bae0121e50d1afeba5d5dc`
-- `p-20cef7523ad284bff1369f2c`
-- `p-2eff3b69f4dbce67df4304b6`
-- `p-710a2c0ff68f21b06c03aeb9`
-- `p-c44280f6c0ee9b7bfc869be6`
-- `p-79f6567719d10332f5f8288d`
-- `p-25e3e334d7cb05121b8b3643`
-- `p-8353de584807cecbcddc9e77`
-- `p-7848c4ceeb4621dfd9de6844`
-- `p-1089157b898f475d645fa5bf`
-- `p-552f99249e46514581358630`
-- `p-9e32c935fb447c34cd38a148`
-- `p-8cf67d336ae648ae0e0fc6cd`
+- `p-315c51ec6cab8ff62f0daab3`
+- `p-43d8a3673af76c0df7875102`
+- `p-f20c749dfb267c5c3d5b552c`
+- `p-94108d9ec4152bfc462a4d86`
+- `p-60b78326c55fad5a9e8590ab`
+- `p-f75ff931aeaab6924f4fc05a`
 
-## rq-9d22e1424d431d7fc9f96e6a26bde5d4
+## rq-565c66c7b68d665cf63ced0b5359491f
 
-- Source: [enterprise-number-royal-decree-2003-06-24](../generated/sources/enterprise-number-royal-decree-2003-06-24.md)
-- Archived SHA-256: `104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Source: [constructiv-basic-safety-training-faq](../generated/sources/constructiv-basic-safety-training-faq.md)
+- Archived SHA-256: `1c333f775ad2b2c479d2fcfc9aa71bc741f4bcb43a057bd398464600f19f6bea`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ec9b0a4d220beb68c25e47fc`
+- `p-a3f8438f2ca18b580887f9b5`
+- `p-801b7d9f0d2d59a009c2a919`
+- `p-e8b4a8341c0e538ea8017548`
+- `p-7c11a246032ae44f2024424d`
+- `p-9639a5ea357a8d096b707564`
+- `p-8a75b974740bac2f52a88dd3`
+- `p-e26860c9b4d1293d1d7579e4`
 
-## rq-65dd6c57e7b73ce36ef9f93f004246c1
+## rq-9ecbcc0eb17822ee4afa69fde6534439
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 463
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5d74566d2d6cb47474879c0a`
-- `p-726004c15952506b5af61495`
-- `p-2cb157d4d9150692b2139784`
-- `p-9c0b074f7a3a3e81739f7cad`
-- `p-feaed264473c5c6439e71334`
-- `p-53b5d18ab59c4fdd4354edd7`
-- `p-51b9166e8eaa7a00ef48f5c4`
-- `p-685ea66d115c4026ccf20561`
-- `p-605adfcbd6f6729041ffc637`
-- `p-e3f3e2f2648859e54cbd8418`
-- `p-0f9101c82b45df617d8a0758`
-- `p-ac36c0a53a98dbb5e05227cc`
-- `p-0043f15154add8718e812901`
-- `p-2b3b80f47da880fbb438bc98`
-- `p-08b64ae3298dff795373ccdc`
-- `p-326e17ed52adea803fabdb8f`
-- `p-8f3f8cf7d6dfb8239f71f201`
-- `p-430f2d09350ce659310dfd76`
-- `p-524c5b3a01ada182f475e759`
-- `p-888e75fd87c0e18a7ca3b330`
-
-## rq-bd56fd49b2cc7f0748eaea3fe0f5d4fc
-
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Source: [fedris-accident-declaration-procedure-private-sector](../generated/sources/fedris-accident-declaration-procedure-private-sector.md)
+- Archived SHA-256: `cbfa70ac18ed1f927f4dd2e6b455ba891b5bd8787882413f5f3a889019da704f`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-58edb8cc9e1eb49eb93b1fc9`
-- `p-c45ad11167847a99ab2867a3`
-- `p-228b43cb954c8193860f462e`
-- `p-aa7cda433e75185e5ca8c828`
-- `p-0b600878d9da485606fb7400`
-- `p-2ce6d20ddd6225878b309727`
-- `p-4b70cc6be82d8b3f882186c4`
-- `p-f77bb0579d13b221203b05dc`
-- `p-7e74b385b64091551650f5c9`
-- `p-5348d796a151a33d4e8b3b57`
-- `p-49768bc868be2156160767e0`
-- `p-bf71cfd6f749f4a82d74391f`
-- `p-11aab8da75cc8971a38d9694`
-- `p-194e1dc808954ffe655edc85`
-- `p-05e2187f5be3d8b0aa06f50b`
-- `p-b92227810ee17702c9d9d9c9`
-- `p-974ddbe718a738e1aba65024`
-- `p-f19d3ae34a2d7168472543f5`
-- `p-9bd474f9119dc66b1b8cff90`
-- `p-979f0adedb0d85383c3d2aca`
+- `p-c8e0bd46d44c37c7b3e80e6c`
+- `p-e832278539db8ce66a2ad256`
+- `p-b974077dd15f440a0d1cf067`
+- `p-5c19af3920a3d10845507490`
+- `p-89462a497601aba8de3ce736`
+- `p-f011e9bb235d13734e7a55be`
+- `p-7f88fc3e846304d80000368a`
+- `p-3b3a080f485cfc8395a35c0a`
+- `p-f7af1b31dcb0f4cb9c2a3575`
+- `p-8044d196ab679571fb9bacfc`
 
-## rq-09e73926aa09ac91a5950dc3ead80889
+## rq-321c6b73c26c99194a1784a6fce78a51
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
+- Source: [fedris-accident-form-a4](../generated/sources/fedris-accident-form-a4.md)
+- Archived SHA-256: `9965f71e077384c14fc91dc3570b507fa82be2598d5a14c2e1139374d464b15a`
+- Authority: FORM; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4d3006571ae3933897a56368`
-- `p-a49fd9d7e5a32a30ccf7a8c4`
-- `p-ac1e0bd09f2cf3701e730d06`
-- `p-3d97c35d47d756abe699d14d`
-- `p-f5a1c59951a9b775775f0720`
-- `p-1e69cc2be1cae2969d876645`
-- `p-11b195d896464807a0ace355`
-- `p-4e36b8bc3e1c39037e415844`
-- `p-82530e8d6c8fcb5907aadfbc`
-- `p-63fe17ce57351a312806a503`
-- `p-567edf5eea742265170865f8`
-- `p-9ede285b5f37386c9c734977`
-- `p-2765614f4442c9b786304290`
-- `p-d5bf80501ed258bb3a5b56ba`
-- `p-3c9fa3bd9d1048ff06e19e12`
-- `p-401360cd8502a29fefb25156`
-- `p-fca26c6cffebd7657704be85`
-- `p-28b81d5b0982b96f188cf310`
-- `p-2e0b2cf768f4e8be039d9687`
-- `p-b1b165200bf90dcbc3d1183c`
+- `p-44cdd56b368d19b98ba00953`
+- `p-69233c84a72ee40540117c28`
 
-## rq-08bebc13c16da4acf629115543134788
+## rq-99fd0bad7180d4bfc643774383ff2c55
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 71
+- Source: [fedris-accident-form-standard](../generated/sources/fedris-accident-form-standard.md)
+- Archived SHA-256: `03f719bb9e384eeae1afbd8042919d5d9901951f814eaac2c1f8fb86298ae2ba`
+- Authority: FORM; extraction: EXTRACTED
+- Passages: 2; candidate signals: 5
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d916bb25daf5a8c2d6ddcfcf`
-- `p-22c37c55bdfbe494a2a83423`
-- `p-3e505d8935b7823dec99dbee`
-- `p-0ba6d3dca2e3f6e28ad50d2c`
-- `p-78a3114d1261f4004bbdbf94`
-- `p-6397e329b2e4caa1aaf3595b`
-- `p-99b57e5c732394fca20b3efd`
-- `p-1dc638bf19173ffe0ea61d07`
-- `p-418f012b73025b0112a69a73`
-- `p-f710403f45e316aab3d4813f`
-- `p-acd70ed30ffe5140c950e7aa`
-- `p-784d28333bac90c290734ec9`
-- `p-8731bbc619450c4968f23b57`
+- `p-1aab744dd6cd721fc27fc925`
+- `p-3bbd13bb0220beaab140edbf`
 
-## rq-7ad44c366cbb5fba0240995104b684e3
+## rq-ae7734f613ea7aa62a57fae061ed212d
 
-- Source: [income-tax-code-art-315](../generated/sources/income-tax-code-art-315.md)
-- Archived SHA-256: `98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 11
+- Source: [fedris-asr-leaves-social-security-portal](../generated/sources/fedris-asr-leaves-social-security-portal.md)
+- Archived SHA-256: `a98f55fdf54c4452e6e5105c1f37cfbe1459f802b4477a6d0c7b1dab31f74f73`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 7
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-26c00c43a1bc8fb588f07987`
+- `p-b616033f2dc03017867569bd`
+- `p-d0f1d69657ae3aed42e1b51d`
+- `p-7e1d632445ab2aa7730b9525`
+
+## rq-eb39c4bc8c3fae91b8d31cfd20d71d26
+
+- Source: [fps-asbestos-amendment-guidance](../generated/sources/fps-asbestos-amendment-guidance.md)
+- Archived SHA-256: `9fa6f3a2b35e0314ac9dfa878d762756a6b822575baaa2e83c6aa280a569342a`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-709125ebd270c58bde7f4280`

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+  "kind": "deadline",
+  "title": "Monthly publication of withholding statuses on the Friday after the last Thursday",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-7e97c5d518e9031e741e504a",
+      "versionId": "",
+      "quote": "Maandelijkse publicatie: de statuten van ondernemingen worden maandelijks bijgewerkt. Dit gebeurt op elke vrijdag na de laatste donderdag van de maand."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "De databank wordt maandelijks bijgewerkt op elke vrijdag die volgt op de laatste donderdag van de maand."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "Een groen statuut (in orde) blijft geldig tot de volgende bijwerking."
+    }
+  ],
+  "actor": {
+    "text": "RSZ (database behind checkinhoudingsplicht.be).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Updates and publishes undertakings' withholding statuses monthly.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Each Friday following the last Thursday of the month; green status valid until the next update.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "An RSZ notice (not in the assigned passages) moves the December 2026 update to 1 January 2027; exceptional dates may occur.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

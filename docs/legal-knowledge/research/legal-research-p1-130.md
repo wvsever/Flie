@@ -2,276 +2,259 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-951e632a1c3cfb63b3401653`
+Batch identity: `rb-a77691ff933b7a36c04cd766`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-f1366680bc7f318151313e370e7a492d
+## rq-9fcea27009994205154b0b865f2e4070
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 176
+- Passages: 20; candidate signals: 103
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-16998829f916b2cbc2e0af1f`
-- `p-b4774531d4cc43ce6d6c97dd`
-- `p-3961474322ce117bb8903d61`
-- `p-73c488dc21aa5ac2379be7cd`
-- `p-adb2cb344a7c77ec8e122d90`
-- `p-681cf289b828c8e673931874`
-- `p-3395ff9880bfbfceae5e3823`
-- `p-c262ae5dac9a0b232901d1b4`
-- `p-3744a5125bb4f2a47751ddbe`
-- `p-2b5d7dcfe29fc99d4f1143e6`
-- `p-6b208730eb0c2b69938eca8a`
-- `p-d8a2e3fb5ba8f8e683c817f8`
-- `p-e7f728a0f612bf78dd005e14`
-- `p-bb44805166f7682da82a978c`
-- `p-c2bb554bfad7d69eadb36501`
-- `p-9f6aa981cd37a7c255fc80e0`
-- `p-b6386b4f444bc68197da06ca`
-- `p-d7da809cd6316d4f1535b69e`
-- `p-2b002150b658806f697229a3`
-- `p-dec692a1eb6000517e17a8c4`
+- `p-9c31c6a26efd1d3442bd8ff6`
+- `p-7f41586a222943c8ae154d67`
+- `p-3c20510266881239bf5bdf2e`
+- `p-49485fa345b47fa1e28a5d7c`
+- `p-73b056722200a2ffbd846b30`
+- `p-0cf2e25748a819685b2e97a0`
+- `p-7e242ca4900715e12262c2d4`
+- `p-bbfd73c37837314c14ffb79e`
+- `p-76b94036e57fd9b81295b46f`
+- `p-ba0c41c703894e5dfdc1413c`
+- `p-e6b4d2cbe6191b41fec78bec`
+- `p-b90f961f7430f54f18e3b514`
+- `p-72132a8b907ce1c2ea34c181`
+- `p-66e4e29cec6e5885d622476a`
+- `p-6a4cf1447d661ccf0a71f2c2`
+- `p-ed115da524c3ee7b75d7faa5`
+- `p-83a61446dcc8898f7f353b87`
+- `p-8419ce71afd371f56d317ce4`
+- `p-320b7a6ae3eecf8ebc033166`
+- `p-26b18c714c4a2bd4ebc17329`
 
-## rq-5ac839db1df1750f65b36e5dd6c11d6d
+## rq-688816899d067c1353d91f9e535c7e55
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 131
+- Passages: 14; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cd00a872dd2ca7502736bc6f`
-- `p-3648ccde546fc00a0bc9c089`
-- `p-dbde910d3e78606a6232047a`
-- `p-5ffb05a210771be67c9d5653`
-- `p-2f1f65004b3ca2144e497dd1`
-- `p-54d9dc2cc9bb23f773418cad`
-- `p-3fbd7c2e4242e94ac44c50c5`
-- `p-4e63cc4ed3a346babe53da64`
-- `p-2b27e71adb0b9079590d8263`
-- `p-5967a92542a12aca434a70a4`
-- `p-3c562bf6d84cf5f5c1e7869c`
-- `p-37bcc7417b5863a565b92be3`
-- `p-3c8dc2e3a6d5f8cf88ecbd9b`
-- `p-8c7590aaf16ad750a23b62e0`
-- `p-dcb26943772003aa84f37142`
-- `p-9e4f618759a7a40800b0bdbc`
-- `p-b3f415516615927788474732`
-- `p-2b1dedac0bcd49515cca219d`
-- `p-51edaa91f897d024451bb8b5`
-- `p-4d2de831bc1bf50416e711e2`
+- `p-3354e0c584ff3e38d20f947c`
+- `p-a8477581719b4606276befdb`
+- `p-fdaac704d79e16564a9c2c63`
+- `p-dd298dcbe24067eb88403ca8`
+- `p-02d7abcf3acc7cdb05d39d29`
+- `p-42641b2886ec98e128d085fe`
+- `p-b3ebc2483879dd1f0d43943d`
+- `p-e08b3225b4e4bbd3083c4b2f`
+- `p-fc23f8acad7a4724846a7cec`
+- `p-0ae8968b84a17774a4032ff8`
+- `p-37c1ab7afee5e4347b0bb4ce`
+- `p-3b2b17aced5b8baebdcd7223`
+- `p-7cdfba96c8aa49f7c073cb0a`
+- `p-b11c9058f32a4ad8b3f8be82`
 
-## rq-b6ea907041d8fea427f44f567097cf70
+## rq-e00f1f429caa59678dda3c6eadfe107f
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 146
+- Source: [wallonie-renovation-regime-news-2026](../generated/sources/wallonie-renovation-regime-news-2026.md)
+- Archived SHA-256: `06e27d6446aaeee4ecb5a6d0ce583da47f2d77111a007a8c1417a97129672fb8`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ef5f1f7cb0d23c0a5953d0db`
-- `p-ac12ca51ff8e565974570ae9`
-- `p-b469b84d64e9f49e16b000be`
-- `p-e4457791e5f9baa9259d1557`
-- `p-5e280f440e9c932e3ed640af`
-- `p-e6bb5d480e3c06a1597145ed`
-- `p-36d98b3594977b2210d4ca9d`
-- `p-dfc12063acc121cfd53b5f5d`
-- `p-56dbe99cd3e8b3551561e534`
-- `p-0fb349f0db0c781d3bddd0f1`
-- `p-f2d0f54b330bffa71513a8f1`
-- `p-9266bda6fa3ac056419b320e`
+- `p-ff9aac133eb548b8b7b3864e`
+- `p-3afd7bf4918f08f574c05a58`
 
-## rq-2d3ed49328d4b52135fe4d8e8944c633
+## rq-4275e18e98e66cabe4727966efd34c96
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [walloon-construction-waste-storage-2004](../generated/sources/walloon-construction-waste-storage-2004.md)
+- Archived SHA-256: `886a5845a62ed26a4877e1bf8f6fb85ed45eb8657d0fce8ddaeff518a7f4ff11`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 150
+- Passages: 4; candidate signals: 8
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e7b2a1ec3653171d2ff41ab`
-- `p-5ab171cc4e685a77a8d8e37d`
-- `p-af8dc7b49a4a6d95c435aa4c`
-- `p-0d598c244f26d11e867eadf0`
-- `p-d66d176875a63d02a76eced4`
-- `p-2b26a38b947327915c9276f6`
-- `p-497ded442efb03b8db0cea23`
-- `p-79dbdf4aa7d1a0321abe4090`
-- `p-05e4b5e7789de9b0da1e7b59`
-- `p-aef4eeb7851c9106d33f8a77`
-- `p-8ba04975a265b9285abf7890`
-- `p-8212d0a92a4df0b2da371444`
-- `p-723cc7c09c2a52e55ec9c5bd`
-- `p-ba4794e6007fdd90b372eb23`
-- `p-7ce3ade2f5cfc08a3bf6c1b7`
-- `p-9623714ea72d92b0d77dccd2`
-- `p-c400d27221c44d092cbd66aa`
-- `p-67736a5f3a0474521d93c0f7`
-- `p-8f30b9049e2057f3c24baf09`
-- `p-63ef7df2e4ca7c5f375c8ff2`
+- `p-69fb442d3e6b46da511f5c14`
+- `p-7a0b3a304369da18e7477780`
+- `p-d41373c27559d9c19d9e3766`
+- `p-970ac62060754daa0ac1e3a4`
 
-## rq-784adb55eea5930c2eb78eb653447768
+## rq-89cac4df16eddbf37bd746fa55bcb167
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 265
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-85b869909d5ca9ba5f33f3cb`
-- `p-58c81c3869cf04a9e7fddb6f`
-- `p-5709b7e7e3bcc41e03334970`
-- `p-a422e43552ee854a99a6acda`
-- `p-118e5551f5379d15636b8119`
-- `p-950307da946aaa0c292dbc5a`
-- `p-df3ebee351b31cae4e136fba`
-- `p-838d4d9c0b0d7783745126b0`
-- `p-3f38fcf95d5feb7a994657b3`
-- `p-d8a8ba4e3301c635d55a541d`
-- `p-c5d626fdf27ad4b367698d20`
-- `p-701216568c339e3389402b38`
-- `p-766bf29ac5b386966ed176e8`
-- `p-d49dd7165c3b768a8dfa39b3`
-- `p-ef0539a7a74d4b2385c01c11`
-- `p-49b51b8d058d0fa5cb75d518`
-- `p-67eb8fa1560ae107f3399057`
-- `p-c617ec8d0b02d6c9945c630e`
-- `p-7199e835f30c3b4c72817420`
-- `p-0eda8464413e21b1151fe75b`
+- `p-41f3ef38cdc3d69bd3dd0d0a`
+- `p-b8c280994c560ae7655c68d3`
+- `p-5cab9867eb52b73f44157b08`
+- `p-0886fd5fc9589f9456baaf45`
+- `p-1290bce7de89de6f5509835a`
+- `p-2d144bc07c25e2e9ce2091de`
+- `p-f0111b6bbb7e01f618accbec`
+- `p-edebef5b83394c5ed98efd7b`
+- `p-0824b20a48d3f6152b761156`
+- `p-16c9385343cd1616bb770c32`
+- `p-6714e9c6819b3b983649f93f`
+- `p-b9f6872ecc846d50ba2b1f6e`
+- `p-ffda83d2de7777d52815c9a2`
+- `p-4bd9487cea49acfb5f8a7abc`
+- `p-0510d5fc56b2765bfcd4049c`
+- `p-6cb7e2a31081ba67d9e0e081`
+- `p-d1b08fbc2e9e6deba109feb2`
+- `p-4fba436ffe68a384675a70da`
+- `p-7e7d8ee0a44c8cc1e26d9c6b`
+- `p-9cd2f05b8ea87b0111758b34`
 
-## rq-383dec5e5cde94c54a192b493a2aebc7
+## rq-c97713d75f09007488be30bb7e6f162f
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 260
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f253ab18709e2fab82d1ca81`
-- `p-10c694f074b2dbccb7b2475c`
-- `p-46bdd773ab06f21de8c59041`
-- `p-d0f4fe1d8f802b10ceaf760f`
-- `p-5bec123a7774cfecbbaa8fb3`
-- `p-43abdb66119f935c90bbc764`
-- `p-750c1b4027dabafa669e9b56`
-- `p-48f4e8cafb31a57cf5a6edad`
-- `p-d15e40618121ba977b3ddcfd`
-- `p-40f5eadebe1adbb52a4822dd`
-- `p-ab9d46e494c3079437e6ff14`
-- `p-18f3dcd5afe34d7c78ddd0ca`
-- `p-8c3de5f6e1561a4a87fbf14a`
-- `p-26a02d9273ddfa4ee9420ab4`
-- `p-cf11225336c483278a2f6d84`
-- `p-4bf9eaba802bdf0787dcb73b`
-- `p-b1bf7f94dd1793a6ed42f616`
-- `p-6e925ed92f949265b2375e50`
-- `p-e68a55a6a5e19875576f1e57`
-- `p-f2ad34079ad106d1accf848c`
+- `p-7119833614a3345d72e5045a`
+- `p-0fd6965a096bb5dad465d098`
+- `p-ed63432bd38134bce6aaa75f`
+- `p-c937a4e8875fe35e3c3f45eb`
+- `p-f3469f96029b64ce20b72161`
+- `p-43d441e1cb098124212d8226`
+- `p-467f85054bc4ac391e623e8c`
+- `p-3a0b7bff7b7fcdf3d5034bf0`
+- `p-17c4b65ac122351cf202fefa`
+- `p-79edcabf61ab518e6f0275f3`
+- `p-80ac51a2a5ddba8ac923983d`
+- `p-33e58f4ce4c7a76ce7cc8eb8`
+- `p-048e7b2bbf34a3c10578f2dd`
+- `p-540fdc6b7e3bccdf272f3c67`
+- `p-56925d6a2660b100c81a6830`
+- `p-83d8d32585c8e58d605bee12`
+- `p-441728887478ef4e32d9ac77`
+- `p-5116740ad43cc2537b47f255`
+- `p-019c1d8e7cfe229fbcf8d4b7`
+- `p-0b5e62113eb51dff74b8eef2`
 
-## rq-09f25ec2b9d76ce508a47c8f729e3ad9
+## rq-2b1756c5685ab67d462061869d3f73bd
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 206
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4ca71b402359251c054998c6`
-- `p-5da0c4b497da700e2b230c39`
-- `p-7e28bd9c183407ac8a8f95e2`
-- `p-86c42ea6053f89fb4f17ae1e`
-- `p-40759854db791e3676c2e53e`
-- `p-85e4cddee4be3160085906d5`
-- `p-43b255f4bf9a922dd20b90b3`
-- `p-fca96f826b2d1119f27e407b`
-- `p-e13cadf4b4ff736908a909c6`
-- `p-bd47d7414bf4e5b87bc688ca`
-- `p-ce4f8db076986c3d091c5496`
-- `p-357e142b7a9cef4fed47e9e7`
-- `p-28f358af88bf00835f38ed8e`
-- `p-e7db32533a103fa15881acf3`
-- `p-3929a3fe083da821f93a820c`
-- `p-ce992bcd797e008c38fc6421`
-- `p-7d9b71ef13b8f8f01dbcd7f2`
-- `p-4b13611744cb0dc42a200a4f`
-- `p-48afa8f56070a7546837e514`
-- `p-f0343004a684a2ac6ce3b26f`
+- `p-b1ac2c429871bd040bfd2426`
+- `p-7de89cca61a051515da3f59f`
+- `p-8ee0bf654f179dc566986a60`
+- `p-237dc4b0d41606a1f171f5e8`
+- `p-8a03e177596547b58317c772`
+- `p-0ff5b24d639953cd064e6b7b`
+- `p-1cc6f6359ccc94b125c0c173`
+- `p-d2b384343856ee2451a3dde7`
+- `p-ae097e9b297e5e90e270aae0`
+- `p-672ddc0a1f3f341fb0e75737`
+- `p-bb2b78a0e006549a1cf0485a`
+- `p-bf075c793047195e3e628f24`
+- `p-71d0c2411c008a8867766c8a`
+- `p-ba8bf1d28150b15157560e38`
+- `p-6ae61ddd40e98a84493490e7`
+- `p-67ba735b2d9ec5d6bbdcc899`
+- `p-2ed95435a1b64fc306dea0f1`
+- `p-5254373aa6ce86fd95d662e8`
+- `p-9f6f8887c1e490686f3bc64b`
+- `p-b681dd1f8614fc5f06efcbb4`
 
-## rq-b01103260d028e50b7380ccdbb6c6cd4
+## rq-87c43e45d1c8502db96626e6d00041e6
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 112
+- Passages: 20; candidate signals: 132
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2e1b35206d286ab22a4214f2`
-- `p-7bc1b7fe359337d3e6816380`
-- `p-347d3ddc0e63feb1fa49aa1f`
-- `p-3ff10cd60fda492802adbf27`
-- `p-26fbff183bd69951b404eb00`
-- `p-cce5614cd8e56422233eb969`
-- `p-d7657f4553e7a2a88402a7f8`
-- `p-fdbde295af46e4377e17070a`
-- `p-74a726c39198bd77f5e8206d`
-- `p-86d6823d6e64bd33e41ebc2a`
-- `p-6e6d1f368a9eaa8821c04fa4`
-- `p-cdc0ed638c945b1b71f025f3`
-- `p-3d324e80b1b63cb0d3aeb8c2`
+- `p-e64e5b8c09b32b8463585c09`
+- `p-a061d5c499a5cd59498c9479`
+- `p-54cba674d5d471d9ea217e49`
+- `p-5cbe508cc5e096c2e1afcf55`
+- `p-2faef6adea43202b9b06d91e`
+- `p-ddacf330868805bda07b1f09`
+- `p-9a4f066644089f6384093ce0`
+- `p-1a297f581a80ada681423892`
+- `p-3605ab54e7a9b7a140cd28a1`
+- `p-dabd26be646815b2532aea06`
+- `p-c8111da5872077babe2a63ca`
+- `p-f26b41b6b012438ab820cf65`
+- `p-c93d7d5f227e3d1c9a412e03`
+- `p-cc0431904c52f8e55f70a4a7`
+- `p-0827dc59e05515705ece0074`
+- `p-900c27e49a2db87d5490732f`
+- `p-4c82ac09a19ee17f58025c3b`
+- `p-55fb4f71078b6fe273752877`
+- `p-f6e8466b7fc058e6406b8261`
+- `p-b0621dec423828472c9b138b`
 
-## rq-7870947bd50d9990be58017f4f9942bd
+## rq-da1251ac27d5a33113bdd87ff8a6161b
 
-- Source: [road-works-signalling-ministerial-decree-1999](../generated/sources/road-works-signalling-ministerial-decree-1999.md)
-- Archived SHA-256: `3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 144
+- Passages: 10; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-63e386793d173c824a48ba9a`
-- `p-e4a64397e1703f69fb0c56e1`
-- `p-b0ea9bc2c303776ee07b102e`
-- `p-186b5b51ba86cadcc7612ea6`
-- `p-d13cd54c4b59c61c7d59f1c8`
-- `p-ffc71982070e188bdff3fc2d`
-- `p-b07c3d36c57c8303e9bf24b4`
-- `p-2ff4a3eb69f552100a8f5b3a`
-- `p-531bee79f0e545f0f4cac297`
-- `p-f700156632f75ea2e42c9cdd`
-- `p-b9f54714fe083f514e858f07`
-- `p-09163eaf5d12d26e7e46c833`
-- `p-395ec86b3b08b527bf0b65e8`
-- `p-60f4bf01e0b014bb43515700`
-- `p-a6c26dea559ef1f11c046861`
-- `p-b3b245ed458a04f704990fc2`
-- `p-bfd8f4a98f237b4cfc1906c1`
-- `p-8bb67c271bc860135daf8eca`
-- `p-88f1ea93476c2b7c054a6eb5`
-- `p-34a50a7c6341776c65a0290d`
+- `p-555e5649de367ed4b85cab21`
+- `p-7ab5733733d290eed3f04bf7`
+- `p-20356138e4646ad8f0b588ce`
+- `p-18e2bb648eb1429f13400dcc`
+- `p-eddd679d69ff7b57e4e59ef3`
+- `p-cc35ba7f771b7b1ade67eb26`
+- `p-e6e5562779b83446d114e5f9`
+- `p-abdb2d5715444e8d5c35934f`
+- `p-d1d189cd6020efe3f9634e17`
+- `p-37c63c90b00d4fc325ccf6d6`
 
-## rq-0370ba5ff4f17fe8be889f728dbc4cc8
+## rq-b3037b152e33f26f63f70cb1fdc5d9ee
 
-- Source: [road-works-signalling-ministerial-decree-1999](../generated/sources/road-works-signalling-ministerial-decree-1999.md)
-- Archived SHA-256: `3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c`
+- Source: [walloon-exceptional-vehicles-decree-2024](../generated/sources/walloon-exceptional-vehicles-decree-2024.md)
+- Archived SHA-256: `bfac8600d32eac6369465a047e575c293add7801e64e85010b62a9c37ed9c8fe`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a5189d61b69a91c56a96fb0a`
-- `p-e1016b0d3d90d132b7513f4f`
+- `p-e5a4ec8b8cf7a4be8a387aea`
+- `p-488d1a17b9b2e25ffa36173e`
+- `p-dc8ccb15dffa6efd137c85e1`
+- `p-7a4b1c8b4ab9c3a5c87145e9`
+- `p-3b3a4da71897a2b490882aef`
+- `p-33ad1ab5b6e3d380facb6a71`
+- `p-76b89a5b60485f81dae1e183`
+- `p-2cdef7ff676b76ad22406a92`
+- `p-c8fb234f431fc53ea1ce1a8f`
+- `p-9cd44f9c0275f71b9c111019`
+- `p-bca937a32d7a6025ae940844`
+- `p-01a345ba85f8aca977759619`
+- `p-650533708f588f28122e1d5e`
+- `p-f9b8837b1eeab015b469d698`
+- `p-98ae4731dcdec26b415a2431`
+- `p-8d99e29d1e2b984439c37f7c`
+- `p-388f324071ef0df2bf5566aa`
+- `p-4d7681a6c0117cd798d1c4f9`
+- `p-96cabc78ded5710119e74c92`
+- `p-0a0146badcd5e0c9a53c80ce`

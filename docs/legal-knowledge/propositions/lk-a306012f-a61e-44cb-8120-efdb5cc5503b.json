@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+  "kind": "deadline",
+  "title": "Withholding payment accounts and timing: immediately, together with the invoice payment",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "De inhouding op factuur voor het sociale luik moet worden gestort op de rekening ‘Retenue Sociale Inhoudingen’:\nBE76 6790 0001 9295; BIC: GEBABEBB."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "De inhouding op factuur voor het fiscale luik moet worden gestort op de rekening van de FOD Financiën:\nBE63 6792 0036 4008; BIC: GEBABEBB"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "In beide gevallen moet de betaling onmiddellijk, op hetzelfde moment als de betaling van de factuur, worden uitgevoerd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-66f6339d9ef92c4c4a52dab9",
+      "versionId": "",
+      "quote": "De inhouding op factuur voor het sociale luik moet onmiddellijk gestort worden op de rekening ‘Retenue Sociale Inhoudingen’: BE76 6790 0001 9295; BIC: GEBABEBB."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "quote": "De inhouding op factuur wordt gebruikt om de vervallen schulden van de onderneming die aan de inhoudingsplicht onderworpen is te dekken."
+    }
+  ],
+  "actor": {
+    "text": "Payer applying the withholding.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Pays the social-part withholding to the 'Retenue Sociale Inhoudingen' account and the tax-part withholding to the FOD Financiën account; the amounts are used to cover the withheld undertaking's due debts.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Immediately, at the same moment as the payment of the invoice.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Account numbers are published guidance and may change; never hard-code them without a dated source. No automatic money movement is implied.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

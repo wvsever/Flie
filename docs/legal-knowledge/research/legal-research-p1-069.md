@@ -2,265 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6df8f90e39bd638298a251a8`
+Batch identity: `rb-d043d945fa35756f7d191130`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Structured invoicing, VAT, payment terms and price revision.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-d4b224720db3a80e7da05b03252a7ef0
+## rq-7d976e6b8adb573ee189d41dd5948d2f
 
-- Source: [vat-royal-decree-1-art-20](../generated/sources/vat-royal-decree-1-art-20.md)
-- Archived SHA-256: `e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6bf980779106a5adeb6a37e7`
-- `p-832fa2b5680f41fcc33433a2`
-- `p-5b039e3ac045e1786116d7cf`
-- `p-750a82933ad415f728ef8f42`
-- `p-651e4f5054d7ac4bd28adce7`
-- `p-3b906d9756d671bf2c74e7ca`
-- `p-8c8e499ec877b64817490f3f`
-- `p-6633a707496854b95f2127dc`
-- `p-0e4e45fa5edf216dfa9c7491`
-- `p-8509de512fae1e7c94ff2014`
-- `p-1659cb43e94acd659a24ee2e`
-- `p-abd18f955db8a4c10376e8ae`
-- `p-8df40f7b4c3827738ecc651f`
-- `p-99cbbc3417c18562208211f2`
-- `p-916c9ef4d405f5d7e4dc502a`
-- `p-c5284360b6e9b7f805ec68f9`
-- `p-a3c51fd287a9ce14ae5501f0`
-- `p-8e092df75cd3832fe037e034`
-- `p-abce7d513a7c944e946b9b3c`
-- `p-6f574f3e96d09fa963120d10`
-
-## rq-3d963c9bbba6baca88a7cf82e10f3675
-
-- Source: [vat-royal-decree-1-art-20](../generated/sources/vat-royal-decree-1-art-20.md)
-- Archived SHA-256: `e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 11
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 106
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c33d5ebd1b72d8dae7a49a60`
-- `p-e676b9f3143f0fceefb5f75a`
-- `p-f6362763af4da54847b27ff6`
-- `p-5548a8031d1a849261ab5058`
-- `p-2f434abf8b14e79e77050af7`
+- `p-826264454d782fa2f5efc149`
+- `p-67cebad436c0141ae6b6ff48`
+- `p-755d0cd366526d3577b12ea0`
+- `p-89db45d8742e8845474f0ba5`
+- `p-ca4caa96dcfa60e867615c50`
+- `p-d88725d355c72334a2f234e0`
+- `p-3331480e2b3e84a6d9d7cbe5`
+- `p-e0f1a722cc874c2c4b865903`
+- `p-d7fb6cd50bf404fbe6191156`
+- `p-ab27946eca7c4e1e87982404`
+- `p-9049b27ec05a1dd9ed91d81b`
+- `p-0d9ac7c5e1f3d157a5cdd15b`
+- `p-8b6821e6b0396a2251592e78`
+- `p-2fc70177c8cef0e09c26708b`
+- `p-66fd54f7b32f6f1da4c05480`
+- `p-18b1657e19e28e1543deaec6`
+- `p-8b866766bed6e679103446bf`
+- `p-2a1d8b1b1ae07aefa32c4e05`
+- `p-0fc589c935fbfd436368cb3d`
+- `p-bcba80b05aeef0890e7dda7f`
 
-## rq-99edc6a598c56e06a074b5b1319c9de4
+## rq-48a4b151be14d875475ee55ab84ff636
 
-- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
-- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 202
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2e3df717c0f8bb4560e04240`
-- `p-4473801017b2bf760929211b`
-- `p-64169d2a51e33c8543729cd9`
-- `p-18adb1f0871357e6b405ddf1`
-- `p-25bf47bb7cc006640fcb2b18`
-- `p-884d25931975ac602cb3a69e`
-- `p-cdaf0ab6e5db672bd39be7fa`
-- `p-4ee7099236778eec4484c455`
-- `p-d9f96c003a1476f9db9c3d2a`
-- `p-3b7f2dc9431f6016f6c4925c`
-- `p-4d8af3a877ae08508916cc85`
-- `p-450fef987f1bce0e71e65e08`
-- `p-1fed9ed7b35a8e5e8c3b5cbc`
-- `p-0dde5dae5958c666def1e779`
-- `p-f57d6d39016e1e8334bc8a14`
-- `p-526a924e73fd84d6f3e21e81`
-- `p-daba291fd45f94f5975bcdff`
-- `p-08eecc463b59a703cb9c1bd8`
-- `p-de3a2e02e4de4f57ce3bddd7`
-- `p-ceaf2eaec896f01203113100`
-
-## rq-e74777b5ff50df32701cbdacbb5c0bbe
-
-- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
-- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 92
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 113
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-968c1ff36167f0d96b02b733`
-- `p-b3611be23cbcd5c078dd2e35`
-- `p-87ac518f4bf4282c72728ae0`
-- `p-f1e4d866722ce75240e602ce`
-- `p-4715296b7a285552c6bef994`
+- `p-8ab17cbb247d26c2578714d0`
+- `p-4f636a8279df6e0d8e1547b2`
+- `p-e6e36d6e80cb6790433f4166`
+- `p-629a27be2f2b87769428626b`
+- `p-b79698a86988ef492a3124db`
+- `p-e412a97801e928b828a7e402`
+- `p-d06a4c979f778a0a2037f78d`
+- `p-340dcf7ea690ee4a0c05c266`
+- `p-11cd338f714ca01a1631cd61`
+- `p-6e85ff63813f6c73eef26867`
+- `p-32c6a2680899c3d8c58a3b24`
+- `p-2f20da16ed2cf1ca9e6dde85`
+- `p-3fbe715b52c5d98bf47d5b40`
+- `p-014abec260c65e187a3d9ef3`
+- `p-8e4f3d6c99c1853e0caad1d7`
+- `p-618f5742a0adabdb8b511332`
+- `p-431f8623660c9eca8a45a649`
+- `p-6e01855f91ee971b24c3a694`
+- `p-68dea8ee0f9efb58f995dc5b`
+- `p-1e07e7db986409feabb09324`
 
-## rq-e333ac58d09a71e08af9477df87e7263
+## rq-9658cf26fdc8b1b4a1331e2cea11747f
 
-- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
-- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 191
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6574a147cbc0c2d78947867c`
-- `p-b8bfd5b63d5d1d8617306c55`
-- `p-f8accbbebd3b15bba74c3560`
-- `p-e2e461d262c23b930a855970`
-- `p-8327c79033a12f2ce2455064`
-- `p-97d4ad30523fd3fb1f7690ea`
-- `p-5d92e9d8e6bb36917069d1f6`
-- `p-0d8f8e40e8e126ddab7493e7`
-- `p-df74c2e043eb546b29bc2102`
-- `p-9f631e7e630a8f337d9768e5`
-- `p-6a64b324bdcdd18e2ca2a171`
-- `p-41c9111f70cf081b42da8d26`
-- `p-c4bb6d596aaa40bb947acde1`
-- `p-b90e52e3caeedf4b80665f62`
-- `p-0a4a4576c251256c16cd56cd`
-- `p-e8085d26270b2497e3e59e13`
-- `p-840fb36659105c99aa1a36af`
-- `p-1874f44c75f6716084071b7a`
-- `p-aad9d33309be8d81494b639a`
-- `p-7ae077d8565f985aa4d811b4`
-
-## rq-9cdc374a4d0c6f2c15006a0973278548
-
-- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
-- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 74
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 133
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fd2c10c38dd68892466e4a5c`
-- `p-e07fdad747cdf4973f2b2d74`
-- `p-b1e48b2870b3820c697e02ef`
-- `p-f92c19cd24b1adf0ba24fca8`
-- `p-f8c822c1e8c8788886122218`
-- `p-4c03bd477a1f891072dcf986`
-- `p-9063aa21e38d8d60521a8afc`
-- `p-64b72ab15ca3aa49aec6be72`
-- `p-245f584887d404080762edd8`
+- `p-4ae63fa3c98a9543e65cad96`
+- `p-dd1dd0ddc0f50a00950dc06c`
+- `p-90cc1d0dab3d9bc6fcc2bdec`
+- `p-697099ea72d620cd21348b38`
+- `p-494a263ea41ee026df8ef229`
+- `p-35adf96551b47f8ad172cdc5`
+- `p-7f193e6e479ea39362c7b560`
+- `p-4d47da74da3c79055fb91f3f`
+- `p-2f07d36a767a253068fa105d`
+- `p-8de41d35338e02dcbd91105e`
+- `p-7a92b69803c16ced407f176b`
+- `p-d398733301a855092d561eb9`
+- `p-cdf610e908a9116c8b785e1b`
+- `p-2a808bf4c20e25aaf271ab99`
+- `p-d34914dc7c3b3b754d46de06`
+- `p-90bbe969aebcb6dea0ddd835`
+- `p-24a89124151a7cc721d9f674`
+- `p-066b7b69d88c71b54ce94e81`
+- `p-b0d2f4ffa5c85b465710c02b`
+- `p-b9edf0ee13b7e79ded86ffbe`
 
-## rq-aa87cc65b7b5a29202676bd623aa6042
+## rq-021122226132fb24795c5e261b6b1554
 
-- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
-- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 120
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b2ffedb517ac20b2b9c612a5`
-- `p-fb14044e7c2e012432dd1f6e`
-- `p-f9aa51c36a39e82035c65fcf`
-- `p-f159966382739b6384f4446d`
-- `p-edfc4b232b0d7a5c77dfbbeb`
-- `p-24275a7bc2e28c35d1baa3b8`
-- `p-9e181ed803d7d2d68ed3d501`
-- `p-4db812f83d36959ffa5a3577`
-- `p-290839df8e4912b3201c878f`
-- `p-2c6765130b3fe433306a5fec`
-- `p-52c1f31e13e0c2695d9172e3`
-- `p-9bed6a4138af7f903fe35306`
-- `p-d6a5d0a5941dc6a4bae4b48d`
-- `p-c5c7d6e582e22a7441163463`
-- `p-6a17553c9ba56dd27cdbc6eb`
-- `p-3a4ae6293fc8ec3a5e3c8267`
-- `p-e27a06c6a7859215e23da0f1`
-- `p-07fbe2da04a5fee8cd46a6f0`
-- `p-4877b1eacf1f90c821de6c99`
-- `p-9ab068acc0109526a21a1709`
-
-## rq-8e4962b856c6241b9f957ba35c932aa7
-
-- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
-- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 138
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96e5c53838d8badc82bf7844`
-- `p-e192b918912c58bb54ac8bcf`
-- `p-65d8ccfdb7a00dc9062fed54`
-- `p-4b2faffdc329d8048e5794e8`
-- `p-b759e9d21fd65b3cd5946c95`
-- `p-270816a87a37e238023dfc21`
-- `p-599ea006efc01c22d788d40c`
-- `p-130e82c07914090e3eba3078`
-- `p-d1217386f61821d99bac18c8`
-- `p-7aa01d120d3d5ec68ca58d4f`
-- `p-fbf508876d0d8471419a933e`
-- `p-4c7776019885b982f6f4598c`
-- `p-9c5229b2dca3cb476f6c131a`
-- `p-bbcef8d964173aa61ffc9366`
-- `p-8a20c6c79a2692f828fea34e`
-- `p-b07af960c3392cd5c77418c7`
-- `p-def6ad8cdfdaa49ee81d8424`
-- `p-4e113f74759e7e2e57f1a68f`
-- `p-a39ea699d1d6f307a0b8ce63`
-- `p-0206eed09bdd7a66095fd298`
+- `p-e95179e4daab693c0d3daa62`
+- `p-49b5abd89cb1a18285cb9e9e`
+- `p-9a31d85bce4f133c1f2f3614`
+- `p-5b557e5c7378437665ed2893`
+- `p-49920c5381e52abb68ac4a9a`
+- `p-5f99a31acbff5d7a300bbfc2`
+- `p-0ea9518254db351ec0efd520`
+- `p-db24874b242b5360ba77936c`
+- `p-5eafc75b6e5b51075d5b68f6`
+- `p-7cccb7f2756fdf8ffb5036ee`
+- `p-8c34a9eb7daaea0d27b4ead2`
+- `p-5a9492eb9f60f05de0cc21a5`
+- `p-2c98570480607c50d7b2784d`
+- `p-8c549646e9c8eaafafcc45f7`
+- `p-3214750d0cb40eca7b3f44ce`
+- `p-cf6b91d530f3034b0c3036ec`
+- `p-85cda64d28c3a70b34cd147f`
+- `p-fdb3efa5f1c2c1805fe08b2b`
+- `p-8df55368d163107398d5fd38`
+- `p-29d367332865d101345b2717`
 
-## rq-2edab4b09f113d4dfeacf972c03d683c
+## rq-1c2e8033862969bc68c1faa64e9ea775
 
-- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
-- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 94
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9eb900ce133a2644c65ee883`
-- `p-e160e49746aaae7caf3eebbc`
-- `p-8830166444428cbb674d8c4e`
-- `p-ecaac85ae3a872b49a845c6c`
-- `p-1b8ec3d2c35559a971fdf49a`
-- `p-1bfae1778ed62c7fa70468b4`
-- `p-933cb9c3ba62f7088d9522c6`
-- `p-f6e05fab88fc1d9dded70856`
-- `p-ed16a020aecb5a423713e95b`
-- `p-03e02251a563f83662166220`
-- `p-ec071fd810d3d78b2664b83e`
-- `p-de2d5b6548d8408aeefc9434`
-- `p-bfc8a05ec8e3e1c104e6bf5f`
-- `p-45f75a697a916dd686ccc6e6`
-- `p-c47642cb974816a28d4d756e`
-- `p-fb248562aa689b69141f5ab2`
-- `p-3580d28231d604597bce8926`
-
-## rq-8f5cd8b55620de417bf4c55438189a9c
-
-- Source: [vat-royal-decree-3-art-11](../generated/sources/vat-royal-decree-3-art-11.md)
-- Archived SHA-256: `602b908235cc9ae33b25cce7c7194cca795c456f17f2c25964096efb95b24c44`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 98
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a0d77632d5f05072552e37c8`
-- `p-1acb7de00f5537b2c2db499c`
-- `p-12381e6771dbaefc175b402f`
-- `p-4c030a206dff641513de81f4`
-- `p-1126ccfce99954f069aca971`
-- `p-646a31d4fdecff5ad062d0ee`
-- `p-1c8d81632ff01df9cfb20557`
-- `p-98c91985ee25e255f4eaa374`
-- `p-192eafa64b7d7e5070365f5f`
-- `p-bc16b79389ec2e5d31836c82`
-- `p-08ef13edbfaa7f8de9d91da8`
-- `p-92ac81a71ff9f09919c91fd4`
-- `p-d65f4bb56217f36b7b7ac741`
-- `p-7fa4ec57f56a98a9741066aa`
-- `p-09534995a059a401eab2ce65`
-- `p-74f413488b26f9601daee360`
-- `p-ad8ebe0b1766f61939dd9242`
-- `p-b6fd64d94e1a0083ad31c737`
-- `p-a0aac9b81f9fc3ec1c938656`
-- `p-486cf0084bf60461bf5a303b`
+- `p-5f81bc6f9ae700cae051f63a`
+- `p-7daeb84252f00fb40e4653e8`
+- `p-52a73d79a33483d1eaee7127`
+- `p-867dda2a758a42cbf6a7f048`
+- `p-13bfcc5a395eb44c9f1a6d99`
+- `p-2987218342d83bbb426eb6a2`
+- `p-51dcd58cb303f5369055a5a8`
+- `p-f9fe2da251a6db96828f30c1`
+- `p-ce3ed582c241c772c375710c`
+- `p-0b062712fcd3948906ea8728`
+- `p-371d4431ba626b6ac5110cb1`
+- `p-255d4ddb29b77465a890d61c`
+- `p-86efa6224332982415dfaf06`
+- `p-277b80c76b455d3d6f5d4ec9`
+- `p-bcdc49c8de793f4b067a797d`
+- `p-c6ca823133735c4ec07991b7`
+- `p-ebf2a9fbe3fb8a6307033e73`
+- `p-cd34a7b6cf62d62055d3f2eb`
+- `p-279cee6fc9cf97246b27136f`
+- `p-378de22eb62b4a6435c47075`
+
+## rq-9b27722299051a9dbdec22193917e774
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 46
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9a62ab6cb5805ee46cac169e`
+- `p-99d7d79e8dd17d7485b85b4b`
+- `p-7163eb3a676c4c398420b77c`
+- `p-7b99e86ce0161cffd5a596e6`
+- `p-360d06c9de5562a143e7e463`
+- `p-2718fee4dc4d7d186e2145fe`
+- `p-50e6d2ac780add4c2025a333`
+- `p-3ecede8fedb1a34458e1d45a`
+- `p-2cef42e202b17d7d79776208`
+- `p-fabacba78e32fa2e5902b634`
+- `p-70e15ee76614e329133a9605`
+- `p-deca56dbe217e56508bd1ae9`
+- `p-2392e5f1a9eda2af5c6be0bc`
+- `p-ed749dfdf6da5d53b44722e4`
+- `p-461c93e213c9502f2f4f0e48`
+- `p-d4d2c8992ed4877d3f4f1a9e`
+- `p-2cee66137e5ca52693218e00`
+- `p-05ba3d8551e74c232a8fca81`
+- `p-97e3a0868546138bf82bb59a`
+- `p-5ef93b51aef24a8d32fee4c0`
+
+## rq-8b1f59a67564c707cd3570be4d763232
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 37
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-58e9e31ab3e762f51eecb8ca`
+- `p-a488fd8de5a954771c438391`
+- `p-b445673d9feb6118b40c9452`
+- `p-3fff416b59d22abfb4513e02`
+- `p-54e7b2061e406130132fabc0`
+- `p-1884c3f9d12e8170107cbe1c`
+- `p-c4ab5bfc46548012b5bfe3e8`
+- `p-223465927cbdc115833e8dba`
+- `p-79f70ce94973ebe3237e7352`
+- `p-58609aa6b082a023b8b821a2`
+- `p-71696fed701dd7e3c1126a7f`
+- `p-7791408a3d89b74a4de33d0f`
+- `p-29709c07dd0744baaf94def3`
+- `p-378d7189e6ef6aaed1741cd7`
+- `p-ac8973a9ead14108960412ab`
+- `p-9cfeff7421d9e6c1e46b2d41`
+- `p-10e7c36c7f431e8dad9140d2`
+- `p-0345a13ae791170f9856da3e`
+- `p-2cf77f7d4f7ad2e0b0d62968`
+- `p-67e2e1c2658327992b976467`
+
+## rq-256f8c101dedc7772213d41aacf408aa
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 63
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0833999875456424096d8c84`
+- `p-1ee8ce1ccf695f12ce5859d3`
+- `p-080d3570ea987fef0ac75697`
+- `p-6318a76212e897aac69a2eda`
+- `p-524ab7e6cf60b48ce5f7df6d`
+- `p-51d8c9c3898a58b82041fc60`
+- `p-97a30b9cb7f2025e3c373c67`
+- `p-f42f5cb9fbf50c36ee982f85`
+- `p-4daec1cbc5170275a5dedd43`
+- `p-ed6afb0e9ebe78cfba909b71`
+- `p-c6878685a159caa91da4d483`
+- `p-43f225b30231808b7646a2eb`
+- `p-3fb993421bf95b9f6c6a6db5`
+- `p-131a710a0107065c2222536c`
+- `p-50fd3210e31774232d10ee69`
+- `p-2388039012732119d0cf7630`
+- `p-2e51b027e4816637bca3baa6`
+- `p-fed7e19363cdd9b8b9195e21`
+- `p-5a6eb3f4f433569347d7f6d7`
+- `p-5643ab171a308fccf38fc0c1`
+
+## rq-3ae7e33a891ef2cdaaba8c67e2613871
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 127
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4e0df6b9c73c484a6475527c`
+- `p-a9bddad07d235ca6a7cb96cb`
+- `p-0f390e4c5995c09737bb206b`
+- `p-680066fde90e2ee5cf1adb99`
+- `p-7e2c19031979aec54c1e49c4`
+- `p-663bd22d9201a436ebe0c775`
+- `p-0e235c663bf2c6532ecb2c5b`
+- `p-cb66de3c5f69c0d93865cba0`
+- `p-a775fbebcbcae2c6e52ed42a`
+- `p-51c60c791a65baf6bb5cd443`
+- `p-0cb6234427011b4a96202403`
+- `p-195396a029e75dc5ff5bcbcf`
+- `p-60bf91e08965d9541e065e9c`
+- `p-a4987e055e89668a0f219879`
+- `p-7ef4770d559bd3226cdf2925`
+- `p-413d1a0e22d470ab10de0eef`
+- `p-1ddbf815dd976c1c9e706fd3`
+- `p-025f28cbc3956de3ec53443f`
+- `p-0b19bc9e1a46a8e061e9e88a`
+- `p-d9fa86dc23d3f5d8fa1721c4`
+
+## rq-24c3683a29880b391135e54a751ac56f
+
+- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
+- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 104
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d84d07348b269d31734bb4e3`
+- `p-d7e109bf8e8f2f14e6227cad`
+- `p-549b1b31f2b7d58e2803c1e5`
+- `p-270db61a4897cb705654e979`
+- `p-be3cf3c3006e8b6e89953b48`
+- `p-2b0ec020956ed4f50f028fcb`
+- `p-73704d7f73b7f7afd0ea514c`
+- `p-e65001b5711bb0a023caab04`
+- `p-e45624a085af6bf3ab5373d6`
+- `p-fe1cc45076a04fa2bc87bf09`
+- `p-f05a1c514e5ff2238210f940`
+- `p-9a5fd6a0c16435c2da6ab860`
+- `p-157e2210fd59adb9c5ce4ef6`
+- `p-b71b7511ea9d3c0ab6b4fe71`
+- `p-4d3d642375b976531dd7cdd3`
+- `p-62ffd03d83b072d1c93620d8`
+- `p-1784cc20190ec9d176f15b12`
+- `p-22be3410ebbfe135d477352d`
+- `p-40c15475ad9e0bb0315c558a`
+- `p-079c0e85300c9d515b743310`

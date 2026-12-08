@@ -2,293 +2,273 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6940c33eb80cba75656f4012`
+Batch identity: `rb-45476cf72daa89c9eb90924e`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-4402c99f695bbd54a5117319b7f2bdc9
+## rq-6b05b610d28b751fa05c7a0b77a9dcbf
 
-- Source: [brussels-lez-decree-2018](../generated/sources/brussels-lez-decree-2018.md)
-- Archived SHA-256: `2305d759a8375bf80c80f980fcb68b40c577163e8bcd73330bf4162deb7674c7`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 102
+- Passages: 20; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ed6ab233811665d8f3de93d4`
-- `p-8870b3c75181e81c4c0ab962`
-- `p-94abd6db931b76e700dc49a9`
-- `p-0f0f1b63555f874deb6f11dc`
-- `p-d707dbd13a7f05c28be02561`
-- `p-b3ea4e20b1294d8e0f15a547`
-- `p-b8a284f41651daa72bb20bfd`
-- `p-067a15848125a12cd32d51de`
-- `p-7c60c6d21806e38ddf94ec68`
-- `p-eccb3391b07fbc2298aa5d17`
-- `p-1993de7e9c4ea9f6a5bc17af`
-- `p-be047b4948f84d28857e77de`
+- `p-8e046f08c9b193c525444bec`
+- `p-bf2ceba6ab7f8a63db707167`
+- `p-001f77f706dfd26db0a86d20`
+- `p-cac60fde8069c591ce81f28e`
+- `p-4633469cea5daead80027b96`
+- `p-2baaa487f193a40c8e69daf4`
+- `p-60a3177a619d39426be90fbc`
+- `p-f05172a0731e05a25c453ee5`
+- `p-296deae14235a41a2835173e`
+- `p-adbb267dd7b62d90f8718212`
+- `p-cacbf01334557589ae6e0885`
+- `p-ff66ee90e780c75821d28a58`
+- `p-e5bad13d84744a72ca1310da`
+- `p-9b3ca3572d9aa85b261b090f`
+- `p-883e9b0bee2d2c977385f9c8`
+- `p-1e92b45d5211460577d7ace8`
+- `p-b8724f9e278cf9af9395e316`
+- `p-8750464401ff9ab1eec40038`
+- `p-bd3b4ba3401e3bace3a18c4f`
+- `p-0bc1267c2a9fedd604186179`
 
-## rq-534e315844aa1eb5e3e77c0a00a3a27e
+## rq-bc87e692a649fe6131bb838c5b721794
 
-- Source: [brussels-lez-decree-2018-consolidated-2026-11](../generated/sources/brussels-lez-decree-2018-consolidated-2026-11.md)
-- Archived SHA-256: `dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 102
+- Passages: 20; candidate signals: 121
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d38834dddedde8f7220c418e`
-- `p-f2fc9059583bcdf96a96d108`
-- `p-3929148ea663350266c4f04d`
-- `p-2870a172cbab2cf97a27f60d`
-- `p-99d42a57000233a4893b95ad`
-- `p-8aa4990fe358c97d792fb51a`
-- `p-61ad6382c8ce2c216485d577`
-- `p-756546e065983f62f9a84f8a`
-- `p-376702a5e35ed2a1a0106489`
-- `p-4fad49a1fd68227a6e892043`
-- `p-0201175b6ba69f80658a85c4`
-- `p-550b20685396844a876f436d`
+- `p-173b3799bba19e86cb47c9ae`
+- `p-2512de123ec4d9030f21e1d1`
+- `p-b6240dab4955c5565c45b76a`
+- `p-7a3cf89074e3787c5efa1864`
+- `p-9782c27f8697f0f14b473d53`
+- `p-64fdb79a713e8d0f323650fb`
+- `p-e623c288078dbab6317c344c`
+- `p-1ac8886b887ab18814b9a61d`
+- `p-3fbb203e3288de2a105cc253`
+- `p-76f59b1277de55795b53cbb9`
+- `p-eea72aef133e190c47573fc7`
+- `p-5ff89f29eaa1adf0fb208f5f`
+- `p-1bfc32e334b2a73396eba546`
+- `p-a96e93717e0c6eeadb058caf`
+- `p-8c0d078443c398eaee3fd538`
+- `p-77891110a01b13c9edc82143`
+- `p-442ccdfebc0a82bbb0c496e7`
+- `p-7c9b469f9e6329dbfca49a67`
+- `p-b96587d3ca88a18947a7e461`
+- `p-16ac6636bdca6e9c900f2c9e`
 
-## rq-eafb2d6a4ba00950af6cbfd661d52b43
+## rq-2ac820c7b9dc43f57f367d305903fccc
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 115
+- Passages: 20; candidate signals: 99
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-16c33fbf9f186225730cc8cc`
-- `p-60a9710817765524609ba729`
-- `p-f797be4e30085ef245f16dcf`
-- `p-c9dd512925347f227fe18452`
-- `p-f9a5267be3813f8a430e029c`
-- `p-dd72d7c4474285f1ae0b8412`
-- `p-2f7276c41d394f40a140c814`
-- `p-2b9bde8b633bc205c57b4eb3`
-- `p-4a5eedf6ffd117bc94a5351f`
-- `p-8ccabd66a30896d63ab6582a`
-- `p-e280b98111c7ad3d86cd010a`
-- `p-6f95c30739fd770d201c2c38`
-- `p-36fc11207dd457ca38482622`
-- `p-799e047598232b06805ac891`
-- `p-7170a0b24f9fac46fc8fe9a8`
-- `p-58f4a124d918f960d0d54989`
-- `p-88cd9ca4fcebdab40bf32893`
-- `p-f3fe84f70ad3010fc612c6fb`
-- `p-d41d9bb261ad69633187ed96`
-- `p-af0faf59293207c8f8b624af`
+- `p-1587779dd1bcf6771dd2c85d`
+- `p-45e8c80784c823afa9d11c52`
+- `p-9c54975f06bbdf7c0481c4c0`
+- `p-76363c73fa7499edc0605cbb`
+- `p-e24955c2f277534e28cab347`
+- `p-0da2607ff60bff3e50fdb46b`
+- `p-0faccd9a3318ef03807f5963`
+- `p-57c019861444605d3c5c045e`
+- `p-93609f1a122d083b79870e40`
+- `p-8af0c577150a1f3c1ad428bd`
+- `p-7379659b1f4bcc9d92bab0d3`
+- `p-45a164a47ed743747625be98`
+- `p-d05287700c4f8b59ab381659`
+- `p-031746bf864a44d44d075ba3`
+- `p-f435f464f50dfc8764d027e2`
+- `p-6b7acdf3deb451355a132d1a`
+- `p-320880fd90618392c1f17428`
+- `p-eb6a1dffca5658cbdcd4e2de`
+- `p-b28607cea85aab4e801ba3c2`
+- `p-8e78a4b6b071aa2b488199c9`
 
-## rq-94968345a294e8e7c87fd92e4b70def6
+## rq-98262cee55c69821ad0f72e492f6c110
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 115
+- Passages: 20; candidate signals: 130
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-120c560a1da06840a166e2c5`
-- `p-d315ea2bbb5afa5eb77d9d11`
-- `p-d31deaffaec4c629689e0d94`
-- `p-5db15c29b9b1af30c4cf91c6`
-- `p-8de5cea118c4f11e1656711f`
-- `p-39f6d277da15a643b37a0b89`
-- `p-d9cb0f2a81e30173bd2c04bd`
-- `p-b8d46b0149c1df08a75ab0b1`
-- `p-e7ac96830916d2527cdf6e4e`
-- `p-394b6472517d97c71302c083`
-- `p-1047b12ce4a89f29572af0ee`
-- `p-c7e1f48c6c492cad7780af88`
-- `p-754a22c48f0f3bac8d636762`
-- `p-65e3d0d7d2634a770104365b`
-- `p-a2ba4a32981da99fb7831187`
-- `p-10cf0bad3fadc9002a3bacf8`
-- `p-01d99790eff7b4f8fcd15002`
-- `p-06ba5e24017b5a797698d058`
-- `p-38d1a8a8e8a611ad44a2229d`
-- `p-4993b02e53521c0012d3343b`
+- `p-f155e2b972acac8cbb4fc2ae`
+- `p-3d1af81072f7a12b6fe5693c`
+- `p-9be592589690f944d17368e4`
+- `p-c2065c1bcfce6a88fde53529`
+- `p-285c6a3bf0e9520ae1c7fbe7`
+- `p-c7dea855dfa7d0dd96464403`
+- `p-c9bc27a820c4d2bf4e3ace7f`
+- `p-a0b24d106a67b034a1497a69`
+- `p-0f574acc2775ecf08c3faaf9`
+- `p-3fb2ecc1ba9bc2c8668025ea`
+- `p-1f89dbf80282c9c129e25b0f`
+- `p-d93e4ca5b188421129c5a661`
+- `p-d2bb1a242b672bf81016d91b`
+- `p-3e3d90bc1315cbe8ad54dfb7`
+- `p-97b9415e56ed525fa8f35f6b`
+- `p-13dbce459a93f82b287ae8fa`
+- `p-6ad99749dec447ed231e914b`
+- `p-1c8915de1522ac860f4c97fa`
+- `p-073fde2ea45d7a3864a65287`
+- `p-c7c0164964e9e855d8101c04`
 
-## rq-4c86f533ad435b4d356cba87b8b2993c
+## rq-71fcb65c09eed58a82b44748ed516b9e
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
+- Passages: 20; candidate signals: 121
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f39d6442174764adfed285ab`
-- `p-eac71dd9a296528bdd9843f3`
-- `p-d7713be904e34487698cc46f`
-- `p-3ccf08560be70566ce04e1b4`
-- `p-d0a4b54eeeb876e9ff6593c5`
-- `p-623e72a96f2411bc74eb12e5`
-- `p-0346a03be7bab62658a3a98d`
-- `p-0dc0c8420f77295715cf5f29`
-- `p-fef7836ec1e9f49dcfda9c69`
-- `p-3faa822b8c2676fb787c1bd4`
-- `p-92cae1fbe01e7b42a37bcd94`
-- `p-fea7fa79022d5ef7e800f8a1`
-- `p-a7f08cc9f37c5e200f42c4b8`
-- `p-3459fa26404ced9f8702985a`
-- `p-0c52644451638b3aa04dc9f5`
-- `p-77a31100335ffb7b41880a2e`
-- `p-48f63b8d20ba6f9b9d755bbb`
-- `p-878efb516985c177a1882a86`
-- `p-66925c3e1042c56d4906b129`
-- `p-29e120a03d0afeabbd55c869`
+- `p-e16c08df62f05f00c7dbc65e`
+- `p-6fca01a9a5ea406d57a545d5`
+- `p-2de32d8871f9de72ff34a6dd`
+- `p-b77261bfc7723ecc3c1d855e`
+- `p-7286d7573ffb89e6c128e3c4`
+- `p-5d4e0e5196f0f133079c8dcc`
+- `p-d55f80709b191a5bfa886274`
+- `p-8b2bb7f61147ce2bd384b2c5`
+- `p-32d6523488171ffd7062affe`
+- `p-71fffce735de7752808ffdee`
+- `p-b8c3a48b8054ead7c79dffb7`
+- `p-7be20801d3728e395d66044a`
+- `p-bd5ef2144fcc6c7cabe5b5c4`
+- `p-307584280f23aca84bad0e79`
+- `p-b4ea4c0aa777f78b9a2d5df6`
+- `p-bfbaef925ce8e8f212f8a137`
+- `p-8fcb86a818a519720579f0cc`
+- `p-d068bf6aaec333e42e8dfeb6`
+- `p-3a41730441e0fd4e2b0676b5`
+- `p-43fc510434b85ea94e5e19e1`
 
-## rq-a0bad7b1f22a6eb2acb1ac1c22856c6f
+## rq-3811e57190fd0e04d06670054483ea59
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
+- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 83
+- Passages: 3; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7a0c54d73d122a7139677ee3`
-- `p-a91f346138853403f710f7fe`
-- `p-abba583739640da43b6f8dce`
-- `p-2dee26b36a8aa969932e6c31`
-- `p-e93396383bc78a7e0bc3cc81`
-- `p-8d6998dceeca9fcfd83cc14d`
-- `p-e5db6c3a593038809375e356`
-- `p-c3068d1788823fc4d59b3135`
-- `p-ea878d9191ddf102690c80d1`
-- `p-346d6806cf8436039271cea5`
-- `p-feb6a00afdcf7dccf53a5fa0`
-- `p-22d575a39748881e55effe1c`
-- `p-57b2efd56d9d5898a3a8d4d8`
-- `p-e7496c1439a0f9b2c4241612`
-- `p-e0a32375f48ff0e21d6e0137`
-- `p-e77528766f491c72afbe4b29`
-- `p-8f02280cdf7a8401bdcf1840`
-- `p-d80d2d79087b26fd01f5e047`
-- `p-5d395f9bc724d5a51b154c56`
-- `p-e534904e52170eb2e55e614b`
+- `p-46b06b75966c20e799000b5f`
+- `p-c0b25a4d0114060cd88c6403`
+- `p-03c56c195bdac3266202140f`
 
-## rq-62d030472c08516e2facdbed3d91229b
+## rq-a8dda0585515c41e73127ee9da4d2d5e
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-public-road-code-2024](../generated/sources/brussels-public-road-code-2024.md)
+- Archived SHA-256: `064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 20; candidate signals: 123
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7ef18de13e003ee6de4c7e69`
-- `p-75ec99c226e5ac69535c5378`
-- `p-db34f46622b5117f904fedf4`
-- `p-5c5da17da4cd35eeb04a1ae8`
-- `p-09969a97acfbd9de429e076b`
-- `p-5773f7b28e83af19a9837504`
-- `p-1bb1d5908dcd6d88a7fafe46`
-- `p-f30e93cae16b204705c1e642`
-- `p-fc9e1da4220f4be2cd766389`
-- `p-7ef9eff7d1b7e5bff49d3e43`
-- `p-cd0931ca82103bbbf1f9b58f`
-- `p-9e3fb1cf94bc2fa16ab890fd`
-- `p-fd504ca0881e6a38d510e292`
-- `p-46fcd18edcf970f2df00c05f`
-- `p-0eeaf29c5908e79723179804`
-- `p-c05c305b377eaeb613369fdd`
-- `p-3ce03eed72842c2bf377bf26`
-- `p-3562ceafb301bd31a3a995da`
-- `p-9dd75e2cc323f90e7e299886`
-- `p-3fbc76a2379bab8c8db38527`
+- `p-81a945413652e9cd7317f575`
+- `p-881605a4836e3740491f9d56`
+- `p-45d0567dfd7e6e1b8bf8fed3`
+- `p-fcdb5c755f3298d55eb53cbc`
+- `p-498e0d7e8a7350900093648d`
+- `p-4a94efe2bb17a0b30d529401`
+- `p-cfe22c4fb6e4dcdf520f3782`
+- `p-3d544e667292d6f1393e5033`
+- `p-78e42d1afaa25040170fc066`
+- `p-94aec3bcca184be85361b0dd`
+- `p-94d151ccc05b848c0d093765`
+- `p-6014fcfd94fdac03bf7afe08`
+- `p-00285fc7c5d851576fc196d5`
+- `p-e0ca02d71bce4ed61f081b84`
+- `p-0aee095ebe4a522e8c562983`
+- `p-13e7549d444d60ec1ff7f202`
+- `p-3c9f3730c4123846a82daf57`
+- `p-13809dd6c3e77781282c85be`
+- `p-1c393b6842546e077d4fd3a9`
+- `p-9f1c98b3f1eaf27eb56e8470`
 
-## rq-d4e36e8fd08a7e027555e80d337bd60e
+## rq-991f60d8b125e062a53353f317d16441
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-public-road-code-2024](../generated/sources/brussels-public-road-code-2024.md)
+- Archived SHA-256: `064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 90
+- Passages: 1; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-929db8955e2092601f173d2c`
-- `p-1b3b5ec58fe2dce05decaad5`
-- `p-68082a2973c046ef8aff10fe`
-- `p-fc6b1744d68815c00b362e16`
-- `p-143921f9c2d8a928370942a4`
-- `p-4e44aa0a002cd4f3a3756fca`
-- `p-637486a91db0e1a9792f7066`
-- `p-333f208abf5b702f18839869`
-- `p-4fb0b3e18f00baeb5f799f12`
-- `p-70211e16bd271a7f8103d2e4`
-- `p-8145ccd3b708f9de734ab8f6`
-- `p-78069831563df8b17be55458`
-- `p-2e7a749ba89bba6cda03daf9`
-- `p-495ea51b22efcbdbe2da231a`
-- `p-8fc0c7640b4596ad47f8c470`
-- `p-45fb113c162cb1d3cff402ed`
-- `p-efa5adc165d9c9ad440108b8`
-- `p-9c4f718da4d2de787113b9a6`
-- `p-e5d4cf1dee41f73e1e153590`
-- `p-f944e4538b1688848266b3b1`
+- `p-c6188d3a919beb78120e861f`
 
-## rq-cbaab7d0a097977bb91f7fa20734bd90
+## rq-1c6195f8b122ea02dce7060a62f50371
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
+- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6789cea7870aaad20f5b3efe`
-- `p-854f20e67f118c61ef42aafd`
-- `p-780c8717d0830f1428e5169d`
-- `p-55dda51e686645674d942f31`
-- `p-e6f5422b3840dce37145827d`
-- `p-344293ceb9c4940df1ddfcaa`
-- `p-6e2fc868099738afa4dcc72f`
-- `p-2e50b9b3892788fee5f4b1e6`
-- `p-85ca1e226a11e6e7c7e67e5c`
-- `p-19b0a195ca713b7c7e05b0ea`
-- `p-afe47b60ce9c1472c1a40502`
-- `p-d1eb06f08321f0ee9fc05508`
-- `p-9445715c035538f34b6764d9`
-- `p-cba6e6c52b3923c2bbbbb144`
-- `p-4a89ac3bcfa3c4acab12dc4e`
-- `p-5efd2dc1ee9575788c36b4f3`
-- `p-e3c16b9388cb5e62b32ee262`
-- `p-a933935bf5ffb8e4487eca02`
-- `p-f81adfe75225aa555ec98f8e`
-- `p-e149f85eca946d1d83cb80cd`
+- `p-5536443cc032bfd98ac11b9f`
+- `p-1526e6e76a12658c3029cfe5`
+- `p-68c4fcdeffde31011fdca0bd`
+- `p-93ba9a7ed521b6787d66602e`
+- `p-2a1cc26bd938ac274ea7d785`
+- `p-e9423cc979e7764a70512e64`
+- `p-5d5b3b573057993c249797f3`
+- `p-82060a439406e3c6c59b6545`
+- `p-59b681e32a6dfee04542af2d`
+- `p-6c314d520526575a0be3c680`
+- `p-c656b1a54948f8229e12f55e`
+- `p-b04b668289b8272dbd48882d`
+- `p-e7df684d26c080f1ea5a4403`
+- `p-7c0d18ad0b65e06580a93b12`
+- `p-dfab9609212e5c370f79b053`
+- `p-f407cb04cdc1c49b360fa9ba`
+- `p-45418a3b3e498e09103c43d1`
+- `p-9b1aa4fab69be9604e47aadd`
+- `p-2897ee24f58827f6787dc8d7`
+- `p-8fd5a53dde6b0c7988329b3a`
 
-## rq-8097e2e3ceae71dcac84cb21fc593dd1
+## rq-63b31a94de63e19fe431b633903c5270
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
+- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b12735023a94754cca701db1`
-- `p-2acca9161182ab26b22eb581`
-- `p-7a4aecac397d97c05d3c91a7`
-- `p-5011c45d64afa39b63228533`
-- `p-a07317887f415230fddb6c2d`
-- `p-b7cf843f69bad7b652b1569e`
-- `p-b69d3de6eb78c23a37b05ca5`
-- `p-e55dce75934ac769d2e00afe`
-- `p-d2c0e30c286dcdef7a9e671e`
-- `p-c153dd4a8898752eeeffd836`
-- `p-7d4156fd39c12c6ef864a7a9`
-- `p-56a78d1a399226a13266f901`
-- `p-2b30efb1aadedf1e2aa12d6c`
-- `p-7214316a06834e6b455dc385`
-- `p-8c73fac0db86fa62494d9ebc`
-- `p-cb7b10651ea27812c411b838`
-- `p-ea9244bbe20307ba51e80528`
-- `p-ea2e847bb025df8def6e9214`
-- `p-3521096b02c2500afd35fee4`
-- `p-9d616975fc7d3794c78dd23b`
+- `p-ca90905b49478bc865cbf3dd`
+- `p-cb399f8e40104e8f40a3f27e`
+- `p-baa8870c1067fda7d15ad612`
+- `p-d99694be97a88db8ce34816c`
+- `p-1cee7f96081afcf038f3187d`
+- `p-9cfa586425a28e3be644e667`
+- `p-e5c928854f6467cff483cde3`
+- `p-af4f3c2973f443fad94c2528`
+- `p-94b97f2d540930087f62017f`
+- `p-f2a90b4dc1681f077459cdb6`
+- `p-731f741450df289ed4ed7933`
+- `p-7b81b97bd97f2c24d1ca2139`
+- `p-c207ab6320f1e3fb76981340`
+- `p-844eb326da04961da6ee8123`
+- `p-4e72f7354ff8b3edf0f098b9`
+- `p-9c7ea8d64fbe4baa0db53cc9`
+- `p-07b5cb1361b4a5b469b7ede9`
+- `p-f143aab933fc0c9944e5eb43`
+- `p-37448996c33a756b842bd569`
+- `p-462c06bc4713b48df00691f1`

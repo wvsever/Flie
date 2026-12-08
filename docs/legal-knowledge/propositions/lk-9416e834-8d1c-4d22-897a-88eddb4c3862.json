@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+  "kind": "threshold",
+  "title": "50% overall cap and neutralisation of the RSVZ 15% in published status",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "Een inhouding mag de drempelwaarde van 50% niet overschrijden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "quote": "De geneutraliseerde schuld blijft verschuldigd, maar wordt tijdelijk niet weergegeven."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-7e97c5d518e9031e741e504a",
+      "versionId": "",
+      "quote": "Neutralisatie: de inhouding op factuur van 15% omwille van het RSVZ-luik wordt niet weergegeven wanneer een algemene bovengrens van 50% inhouding op factuur voor zowel het fiscale als het sociale luik is bereikt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-other",
+      "sourceSha256": "9584667fa4393836bebc38abea011b47dc604eeb45139a34d5d4061709ce48a8",
+      "passageId": "p-978d12cecfdd5777c072eb8b",
+      "versionId": "",
+      "quote": "Dit geneutraliseerd statuut zal echter zichtbaar zijn zodra dit mogelijk is zonder de drempel van 50% te overschrijden."
+    }
+  ],
+  "actor": {
+    "text": "RSZ's status publication system (checkinhoudingsplicht.be / BillRetainment).",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Does not display the RSVZ 15% when the overall 50% cap across tax and social parts would be exceeded; the neutralised debt remains owed and reappears once it fits under the cap.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The combined withholding would exceed 50%.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Overall cap of 50%.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Percentages shown may therefore change within a monthly publication period; a payer should rely on the status at the time of payment.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "review": null
+}

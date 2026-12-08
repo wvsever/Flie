@@ -2,309 +2,281 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-979e601a21a7336e1007b738`
+Batch identity: `rb-44b11ed2cb2c08be3db5f8a9`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-2cbe4f0e28fae8287d6a372df9e6fac9
+## rq-32bc63b7d45cee1e0f332bebb78c5ab9
 
 - Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
 - Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5cb545f752aeec27fe2d2753`
+
+## rq-37a20083a8a0b8cb37e55d32c6a6dc45
+
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-33e1aa3dd430b751a8af2648`
-- `p-3d44adf5a10396357d053ddd`
-- `p-7b353709a5c8eb2effea11f5`
-- `p-4a92b60435ca3b0d67aa0f5e`
-- `p-dd3f6dae20eef1ed2bfc4b4b`
-- `p-24653bbbcb8f2ab060ece066`
-- `p-79420a2902ce54d5ee98755b`
-- `p-92591a0c21dcea88ef862024`
-- `p-5b26ae9668d4a7335d22a957`
-- `p-c1fe67a7b3c74335b16bbfeb`
-- `p-253feaeb190a8bf8dfc38d06`
-- `p-71432919dc6d90c4185d416c`
-- `p-45c5112876d45e37e8e9cabf`
-- `p-af356892ab26c68447662e5e`
-- `p-a450136541807e9ed9003be5`
-- `p-8b84ab66d4e40239b1498616`
-- `p-984ddd08b00518a10fdb63f9`
-- `p-910c2dc8e78779c4ad073283`
-- `p-2c6e3aa75bc2b77ef3e716da`
-- `p-f7fd0b507294b7c9411ef95f`
+- `p-16a8dd5fb6d52284cf230aa9`
+- `p-ec8b8538846cd13dfabb435b`
+- `p-cf1693b4e2fb87d067441905`
+- `p-6d479e6931181f4c4095dfd7`
+- `p-cd06b20d4cb39a2755464610`
+- `p-e12fbaa2030739f808e43e17`
+- `p-baa4acfbcff0654c97d981ea`
+- `p-7614d0f3fc3690fcea33b07c`
+- `p-c7236ea2b30ead483429b28e`
+- `p-42870d90cc107cdc249720cb`
+- `p-b39012c1058b915c51b16882`
+- `p-8aa844a2990017bb5c74eb9f`
+- `p-65320886b0e64d9127050e0d`
+- `p-b54f854aaf01fdd59ed88122`
+- `p-1a590407b9ba18ad74642cc6`
+- `p-37c60170860102cba0d30b4d`
+- `p-cc79bbb1d66dabdd2a410ae3`
+- `p-75ef67b97b41e6dcaa1098ca`
+- `p-dfd629f58b46ffdf44d38da4`
+- `p-ca6c209c7786e7bf36b8a4dd`
 
-## rq-cb61abfe0c99df566180a1d9d498531d
+## rq-4366a4ca79049d73f371bc04b57e1ccf
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-78dc9a25e3ae4e18dcc212df`
-- `p-13e45b5f07fc4e42ebb67b12`
-- `p-1e74e001ae68e78cb6e58123`
-- `p-2a44108719114517b048471f`
-- `p-140ab7bfcd844115019f9701`
-- `p-8a7255af732edd8327a54049`
-- `p-e35dda78a162adfb4d700160`
-- `p-9e2310e34040c5cc1d0979d8`
-- `p-50a9795a8e72653a8e415911`
-- `p-5c3341bfac740f38b8013a8d`
-- `p-39fbd5e834632f6085bdffbb`
-- `p-1e51242f66487d57f9f61024`
-- `p-7bebdf87988986079e0f652c`
-- `p-2b2a6787cc2750498a2f97aa`
-- `p-fd721300ec8135f4bf84c6fd`
-- `p-9657d15700a0fe6ffbbbbc72`
-- `p-a194ece95e032f03d47694c6`
-- `p-997506bd682d1167ac1df90f`
-- `p-79901b752e62de24917eb5d2`
-- `p-ac5fcb1649c2da0204af8bff`
+- `p-e23f55e2be2e31b741438de6`
+- `p-54cc1ddb330e5ae96f74ea3f`
+- `p-675678cb2ae4e30e1a0cba7f`
+- `p-9d22e9d9e32963880541a647`
+- `p-4940961a91478bf89d6ce291`
+- `p-fd47ea07f695c4a5fbbe59f0`
+- `p-0765e5a6c8506a85c020c74e`
+- `p-7ed9d9ffa9b2421d5dd10716`
+- `p-43e8546230b85aa3ab0a8f7a`
+- `p-6820aedcc1298eae4fe59d54`
+- `p-ed050cecd104ceee8a2e1a96`
+- `p-6e0d78429846d94f401380b6`
+- `p-55eb1c1f8759a11fc218d2c7`
+- `p-f9a8f7fdca7b1398cf771137`
+- `p-c85ec1f47442a9c784125e9f`
+- `p-6e11486217f0a620229e1391`
+- `p-357836455a08fd578d532c89`
+- `p-eba8096e20137ef6faf1bf8d`
+- `p-538c3d8f3540045be85ca13f`
+- `p-7ac6aa724035f9101a9a43ae`
 
-## rq-cd28b71e53299c03796f7c4da8cd5d0a
+## rq-107e8231e97abb9e186e278c22001c1a
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d37d50a7e4e8839a0bb98c38`
-- `p-db99f7d897de50cac5012193`
-- `p-d235753f4e50f5f693d619d1`
-- `p-9cc47d19388c8f2691e06b4f`
-- `p-b21726daa3737ead8bd2f867`
-- `p-19d333aa0c6cb411cc884178`
-- `p-d8ca592ded9c4f903367b03e`
-- `p-63d28be21afa648ada725c14`
-- `p-0ac2f11e83b64e370e9f79fa`
-- `p-31a182866b898c6a37f67bef`
-- `p-772dac37c5d57e980e0f9724`
-- `p-766b2bf27b3d24b36b007865`
-- `p-d5ec0df385a92aff4ef414fe`
-- `p-b68c18058f32ed0660faddc5`
-- `p-7358474becff73f052cc7478`
-- `p-98116236a887859489a06bb6`
-- `p-a8ff1dec69b1f7ce7133befe`
-- `p-d615c322d354ac6029db0731`
-- `p-39fe9f4e72cb3b660fcc43b4`
-- `p-828c1afb210f7d08eb372962`
+- `p-da8468710699ef060e487d89`
+- `p-7bc86563f9a5d31b1e501254`
+- `p-982f45cc0d9bff9cc338c9ad`
+- `p-aea9685a73023da976972efc`
+- `p-61d9c198190b28ef9343f360`
+- `p-3dae42a3b7878faa56895fca`
+- `p-5036cea2fe5ae496718c0ef3`
+- `p-4b7dfd4e58c524d90b210fcb`
+- `p-05fdf77b81fba7ee816f3a5f`
+- `p-44fec62f2be886f52222855c`
+- `p-154bd214c0a9b07e79be2ba7`
+- `p-c756cb6fa885c16a6e934d78`
+- `p-6c6accb4f80d1b8023b4ec3f`
+- `p-b20b395ea11531e4666f5cad`
+- `p-b6aef60ab90eeabe3e653316`
+- `p-a8d7a2997bf6be50e1779568`
+- `p-45b86e4342720368354c14c9`
+- `p-9a6cb58ceac990aeb89eb0a6`
+- `p-4d44e84faf6158248c97a896`
+- `p-a0d5fc8b60657f888e6e5667`
 
-## rq-7a07cf81c44e38b3731dbc308cc72be8
+## rq-4bf535bd429e58b7b6d98c0401d7675b
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4da01298a52a5530e1657515`
-- `p-1234652bb41bda825274c6dd`
-- `p-73fea860ee49cafe7f083431`
-- `p-72047417fa937fca024941fb`
-- `p-c2ee270e91c65be16d3e6efc`
-- `p-2c78b7f6e240e816d73b8285`
-- `p-943267308fbf2d0a37b7452f`
-- `p-0e041b680ff799aa6da21e2a`
-- `p-a23b0a34285ad31fca85244e`
-- `p-68e53a21cbb72122bc1fae2c`
-- `p-777c754606756f89076314e5`
-- `p-e9f782dc3c6c5bb3412d9d3c`
-- `p-526696b6a75c7ee3bf52f915`
-- `p-5e697b6fb81d87ca3e2b7a02`
-- `p-33a3f41c6f395bda2e174e1d`
-- `p-91b6fa1cdad845458acd4af4`
-- `p-f13244fd1ed64f07ffcb9b10`
-- `p-e48ea290786cedab8be669ca`
-- `p-ea24ec9048dac53be0a5fc62`
-- `p-37789b8625611d4cbc448f48`
+- `p-ae82d1ab7698ae75e697a1f4`
+- `p-788ee11147cdd3d78b0680be`
+- `p-fe7df2c11234031db424c18f`
+- `p-a78b0216d7b99b9c4030c4de`
+- `p-b3370ff0d017a76ff83737a0`
+- `p-d6ebe9234c0e85ed077fe3e9`
+- `p-e272f2ebf4b05f62c33aeb98`
+- `p-66166b22c38946ea95b37ada`
+- `p-08ec61405f1410d91eb2698d`
+- `p-a67b4a82e6878f1e4350476c`
+- `p-84f7f6d23af809b6adb46cca`
+- `p-c192a3ee91caf132d8345b2c`
+- `p-0508b7fe9ee66ebfb9933425`
+- `p-40aefb5468d29e04659bdc09`
+- `p-f3e625b2f3b11c130f5c9334`
+- `p-eeab0c4c0932ad2001290e42`
+- `p-6585721a9bc354ce76a6ef7c`
+- `p-2bd530fbd81b29458fb4ce85`
+- `p-b5824247b5814e3295069302`
+- `p-ffad9bfdf2af306725b3167a`
 
-## rq-a6b36e4cbbcd3e291dd2421315df32ec
+## rq-ec85ee963b5cf2912e5bc2460bea126e
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e1dbdf2da112141bc7fddf5e`
-- `p-6a3ae449bdd9b5c7349dca53`
-- `p-cb9f4ffa8eed0ef4e10bf2e7`
-- `p-8a743a84c56beb4a91cdf7c9`
-- `p-70a74b434a9ef115b628d263`
-- `p-1cdd5ff620c62b36108b9057`
-- `p-647e8fead338056ffd7110e2`
-- `p-940b5818bfebdb59f29f0395`
-- `p-e0411120845be4eb9e830897`
-- `p-7432880bb987b7fc11a6b886`
-- `p-d6a88da5bf05a6548aad8e33`
-- `p-6db793c6b1189fdeed780ba4`
-- `p-93e585f5c42ca209185a4973`
-- `p-d5d2475198d1029d911314a3`
-- `p-08711017ac62927e69efb05b`
-- `p-6b85b8b19d47b1a876ca6903`
-- `p-baffe1098dcad83cf9113e20`
-- `p-faca2b4aee4759b2220d2792`
-- `p-8f9b25c40f1492be60199ae6`
-- `p-b582527ee7215b014df47333`
+- `p-ec3ff82fb5c5f226ed871318`
+- `p-a45c94fe0e47071ec60b6866`
+- `p-3ed6ebeadecf13b8e8d09242`
+- `p-cbdda441e480fcd9ead83fe8`
+- `p-567b577762ed997912fbe53b`
+- `p-94fceda715ad4d1ce2b428de`
+- `p-410d34782500a91385bc5504`
+- `p-52153cac74f9a68be58691e9`
+- `p-cf0c76b3a097f93c1dd73708`
+- `p-3e190c55b571e5171d949c50`
+- `p-a74d8df6c349946ea5b7db1a`
+- `p-9730cfb634e2ecce7e7c297b`
+- `p-6a78130c5cda94bc7f27af05`
+- `p-b113986eba9e9ce4146a97c6`
+- `p-59f1d1aace6d99a79800596c`
+- `p-acfd90eec1170caa368d645f`
+- `p-af78a453d1e14c2fe8ade438`
+- `p-472033e053e98799b116791a`
+- `p-bdf7826fa125a43a0b98a908`
+- `p-5bcc1525eddb4258cf9c596d`
 
-## rq-c5e3f580b137780087eb75dff4517c4d
+## rq-76371217c4e52e67ec60d6986e22ac24
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-22ed13cd7b8f53e7d0a045ef`
-- `p-531024f30f57ddad2fc5f8c8`
-- `p-f3e12311be765dca518d48d2`
-- `p-5e0f2e724a9c9ccf4b8735f1`
-- `p-3cdabaaac03221840ef100bd`
-- `p-26a043937c5fd87d6eb00752`
-- `p-ade2861d20b62bbd501a101a`
-- `p-84b98130d853584393df6ae4`
-- `p-5ce1259be68e9be307240469`
-- `p-e8c4d5f62ea909727e9b1126`
-- `p-41f9072c6e65a1d3213a7013`
-- `p-4cd128e531a66fef4bbba260`
-- `p-b9488e3ec63151653035fa3e`
-- `p-ed7cefa43240f580ec331cf8`
-- `p-8c8724e1da5681baa57e64a1`
-- `p-1f43191a20a1b10c0b0f942c`
-- `p-d36ffe3afcce6d944a357709`
-- `p-98fc29d1ca1c2d744f8deb35`
-- `p-0c550bcd990f85f561a35d57`
-- `p-b9b273498d5a37e3d1401b19`
+- `p-e5873f3ebe513db033ac15da`
+- `p-57a395bd875c4f165411cc39`
+- `p-763d05c9043703e3796367da`
+- `p-f5cd3c38a3847c5800598f01`
+- `p-0c1889ea82f45bf9ad8467b8`
+- `p-6caf385b5c6fe63a629a1b64`
+- `p-c68d21170baa3d83e353270e`
+- `p-95c186984cc14e9baf61f513`
+- `p-491e2c2a0660b383fb5ffa11`
+- `p-ad36fa06fc2ac102bd82d4d1`
+- `p-cf02400dcfaa32ea1e8a0c18`
+- `p-212e6439d716273d537fbc02`
+- `p-4193d6f7992f9fe05b8e6127`
+- `p-717737defc86a4e60be9936e`
+- `p-e0148bb74c2ae34e8f4949f2`
+- `p-c1c461cc23c1609fa5efbc18`
+- `p-c1d1bd4b4c02dbdf4692047a`
+- `p-099d972ad85ccba920ac7729`
+- `p-9739d1f37b91bdbaf614846c`
+- `p-95a65397404bc75fe9b32a51`
 
-## rq-6f93ffa425c5f80ef5af9041cf3b2d2b
+## rq-e5a488b40b1b99af2a2599dd4ec79209
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-heritage-code-2023](../generated/sources/walloon-heritage-code-2023.md)
+- Archived SHA-256: `797ea42a86d6b0d08b021ae8e46ec75fb0c611bfeaefa101a4704a724a4dd4a6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 11; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-15b307978300a953ef7857cb`
-- `p-99732e50675399821ed91bf4`
-- `p-9c170acc67d2754d14005ec7`
-- `p-93ffb797d3496723bf30671a`
-- `p-97ae8817e5569cb93c0e913d`
-- `p-5e8dc28cca617bdd300aa47b`
-- `p-65ea7a021781c2b78818763e`
-- `p-bdbaf4ad9e7e33687034e2e8`
-- `p-74f51d1b5c39cc3e69e0e428`
-- `p-83551034d35b4044c32d554d`
-- `p-965051ffd49f9d03c5cbd0b1`
-- `p-6b8034a35aaecd9c62e97394`
-- `p-af4ef8a0d8aba21ba5a7c55f`
-- `p-fa68d3478a7d7ea9cd120215`
-- `p-5abbdb6f5311142abfea669f`
-- `p-a54eff50372e58d37129fe3d`
-- `p-590f90e41639768e263b20cf`
-- `p-f27e9a75493dfe4093c4b3fa`
-- `p-0a759b73bbe31730398e1acc`
-- `p-c4a904b97c1de35417902fc4`
+- `p-ba3d9c3de5d5bc8a4d7edfeb`
+- `p-3e1dd6098a2cb975170beaa8`
+- `p-721968e3bb95b9f9fe5d6e51`
+- `p-fc172d6391a8941657c22a0a`
+- `p-4333073f6dc833c8d04fb22c`
+- `p-847c110935e642d14fd1fd1f`
+- `p-5c7b83529973af171b07213a`
+- `p-88905d2da71d5e0e771e3f4d`
+- `p-980dad117e305c27acb80887`
+- `p-faf6d2eb808ddbb470941864`
+- `p-e30e3f2928c9e400b4563b0d`
 
-## rq-e00bddb18676dfd8381276aa9f0c1411
+## rq-2704335c70bd5afa68f9bced327c5895
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-housing-premiums-decree-2019](../generated/sources/walloon-housing-premiums-decree-2019.md)
+- Archived SHA-256: `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f1064b3476dcdf96dd7357ed`
-- `p-82821a73690eb468fd581012`
-- `p-3cee9db00aeb69a005a1a885`
-- `p-d48300be8b3b47a9a6e45226`
-- `p-a7657222af5dfa7f4e584ed2`
-- `p-b289e6646265e9740022a0f7`
-- `p-4604d005d895be6c01c65770`
-- `p-b8fc1fd53c861fcbd1c75c31`
-- `p-8cce9bc1a63eeb2ce7328078`
-- `p-ac49e93d24bbd6f762a12c99`
-- `p-d505352e77a07de19c90dcce`
-- `p-264dc4656720bd70032c5133`
-- `p-66a574ce846d8edb593dc2e3`
-- `p-a060d4ae1ceff01d2b3c7132`
-- `p-fa68a615671417f9c403ee6d`
-- `p-ec4813f1675bf8f464769b43`
-- `p-0317f6cfea6e22d3ec8e3dea`
-- `p-eb837aedc9f565eba6cafbf7`
-- `p-1277b18e33a21f5711c411e7`
-- `p-75fe9d1505355e35cfa5b967`
+- `p-172c4cfaf0512b471e83f853`
+- `p-a49af8ead4904289daea9f9d`
+- `p-8e59c3e42a80f6b730f4ad66`
+- `p-5ea1229b5564085cda2d29a9`
+- `p-209519e7099f6b05271c403c`
+- `p-ac8089d31b2375dffa2714e1`
+- `p-54d728f36f5f9212e8cb7075`
+- `p-59b67e29e7beaf38f3c04c3d`
+- `p-181ec1635adad56949e77063`
+- `p-f0fbd3e8b887ef4ef961cd89`
+- `p-1fb7ece785276fb58f477b78`
+- `p-03b5a73d48eb5823444fc99f`
+- `p-64ca111fb6883a7e6578feea`
+- `p-f50c26a448c3c0f1c1c0c9de`
+- `p-c9a02f7c166cea3ef00eefd3`
+- `p-4dd463c61ee50cacfa339900`
+- `p-954d4079c89d34ccb05b2b71`
+- `p-739b0ac8e49e956e20ad3cf6`
+- `p-20819741c1cb746626defcf4`
+- `p-5c355f1f15c12baf5040f725`
 
-## rq-1e1e13ba13056ba73d1a829c421b9423
+## rq-d016ca77c2f00002adc33f0599b1837c
 
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Source: [walloon-housing-premiums-decree-2019](../generated/sources/walloon-housing-premiums-decree-2019.md)
+- Archived SHA-256: `8ff571792c9365f9a93e07aafdd0f5f5e431a77a3017293eed5e10b7fc59b20e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8b9130e7afa1e685ec02f798`
-- `p-70fb5cbe53697e074ce7bcf1`
-- `p-78a818755bb0d2ca853a64c1`
-- `p-58cb39b39f42570b4ea15a81`
-- `p-2536e7af27af5dcc5bad32c7`
-- `p-d5d6777b4399d14b7716680c`
-- `p-3bd78223e949bca88bb6542c`
-- `p-a011f90d73f4758ed9d448a6`
-- `p-1354d93741c205140f10594f`
-- `p-197a834a5ecf07fca6c3817e`
-- `p-7ec76b56b257d406ec164239`
-- `p-f2a3a4027053755a666e1962`
-- `p-5b3d8259b8305a1f7fe5a150`
-- `p-3df7923a7ebe9dd467ab67c4`
-- `p-cf092e45d9a74ec3bfae3b16`
-- `p-c839e8889411d45eb2fd78a5`
-- `p-d61f9d11babde5f55fe45a46`
-- `p-c55fb8da39b72c55be0d8798`
-- `p-4a9afc34e3fa26087e59669b`
-- `p-5d00bff1511a36ab04e406f5`
-
-## rq-194dffb89ebbf7e0ba8249515c249117
-
-- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
-- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f8c06c6ae5790764dde314b3`
-- `p-3d8dce09738e264061380673`
-- `p-2368e0a1a712f3102ac7bf67`
-- `p-0b1f97b03cb02981d76dbe00`
-- `p-c4ab33aab0cb0aca5e1e7352`
-- `p-04228ad5898a005d0f0aac41`
-- `p-34d28875f52202d9b733a4fc`
-- `p-ad1dccfc2b787a1e3cbb55eb`
-- `p-a0b6f6f2f70a90499b82392b`
-- `p-aa96e6cba01812c7c8ae07ab`
-- `p-5aeb8e38a30c1dc93b3137ca`
-- `p-82c497779b33037c314f472f`
-- `p-ce2d6a4cc57ffbe91b7a16c5`
-- `p-43e19e5bc0a0839b28a15a82`
-- `p-a78ed2f4bba2a349d96f5e5d`
-- `p-cd2bd33525ef0268fc41dc65`
-- `p-3986993485095732bf3eb8d4`
-- `p-268dec7516defe8ecd655742`
-- `p-8b081735791c0e58c7850bd4`
-- `p-87c1d333410288315d6d2011`
+- `p-7d71af2e12a961fd75479a85`
+- `p-dafc977d386c3dff27e78e6a`
+- `p-40c1eec296b44c66df394330`
+- `p-72ad4a3a340b6cd19e678692`
+- `p-b65e551745210a9e83cfe931`
+- `p-e63b60a5133f7fe1530cc66b`
+- `p-4a12d465a5872891fd798c84`
+- `p-a439ddaac23e6a4228d16d11`
+- `p-247dd99b88ac0e34a885e991`
+- `p-a1bcd64a8d7e1c41e1eea5a8`
+- `p-7f4458050bd22751e97b53ba`
+- `p-15ab93d5b082db1adc207f8b`
+- `p-c2e362d8282bc7f576cff21e`
+- `p-1bacca10124a123da5770577`
+- `p-2daefff37e0b2ce1ec88a9ff`
+- `p-093209e08a97f482cca3d06b`
+- `p-09882f1bc5645f76b378a772`
+- `p-f7be0c48f68fc26f560a1b63`
+- `p-cc229aef50032f1df45c935d`
+- `p-58a99c7e9cee11d6d4e0dbca`
