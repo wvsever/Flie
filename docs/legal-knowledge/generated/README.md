@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 567. Passage ranges: 79843.
+Sources: 573. Passage ranges: 79948.
 
 ## Extraction status
 
-- EXTRACTED: 554
+- EXTRACTED: 560
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -90,8 +90,10 @@ Sources: 567. Passage ranges: 79843.
 | [PC 124 collective agreement of 26 June 2023 amending the travel cost agreement of 30 September 2019 (181686/CO/124)](sources/pc124-cao-2023-06-26-travel.md) | VERIFIED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 26 June 2023 amending agreements on working-time organisation](sources/pc124-cao-2023-06-26-working-time-organisation.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 CAO of 14 September 2023 amending the CAO of 12 May 2022 on basic safety training (deposit 183496)](sources/pc124-cao-2023-09-14-basic-safety.md) | VERIFIED | EXTRACTED | 7 |
+| [PC 124 agreement of 3 July 2025 extending to the end of 2025 certain agreements concluded under the sectoral agreement 2023-2024 (194542/CO/124); art. 9 replaces only art. 34, first paragraph, of the risk-groups agreement 181718/CO/124; binding royal decree of 11 January 2026 archived separately](sources/pc124-cao-2025-07-03-extension.md) | VERIFIED | EXTRACTED | 16 |
 | [PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 not in the copy](sources/pc124-cao-2025-09-25-risk-groups-extension.md) | VERIFIED | EXTRACTED | 3 |
 | [PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)](sources/pc124-cao-2025-10-28-rest-days-2026.md) | VERIFIED | EXTRACTED | 9 |
+| [PC 124 agreement of 5 February 2026 amending and extending to 31 December 2026 the agreements on employment, training and sectoral outplacement (198497/CO/124), including 181689/CO/124; does not cover the risk-groups agreement 181718/CO/124; binding royal decree of 27 August 2026 archived separately](sources/pc124-cao-2026-02-05-employment-training-extension.md) | VERIFIED | EXTRACTED | 16 |
 | [PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv](sources/pc124-cao-2026-02-05-special-frost-allowance.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance](sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md) | VERIFIED | EXTRACTED | 34 |
 | [PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)](sources/pc124-cao-2026-02-05-travel.md) | VERIFIED | EXTRACTED | 7 |
@@ -153,6 +155,7 @@ Sources: 567. Passage ranges: 79843.
 | [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Circular 2026/C/88 on the tax exemption of voluntary overtime and overtime in the hospitality sector, FisconetPlus (not law)](sources/circular-2026-c-88-overtime-voluntary-horeca.md) | VERIFIED | EXTRACTED | 30 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
+| [Constructiv web page on construction growth jobs (BouwIngroeiBanen, BIB), Dutch; advertises EUR 1,000 support per hired worker without a contract-date limit; guidance, not a legal text; page last modified 2 June 2025](sources/constructiv-bib-growth-jobs-page.md) | VERIFIED | EXTRACTED | 11 |
 | [CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law)](sources/cwape-regulations-and-contracts-register.md) | VERIFIED | EXTRACTED | 42 |
 | [DIV, Crossroads Bank for Vehicles business glossary v1.5 of 23 December 2025, incl. the Euro standard field V.9 (not law)](sources/div-vehicle-crossroads-bank-business-glossary.md) | VERIFIED | EXTRACTED | 127 |
 | [Data Protection Authority decision 01/2019 of 16 January 2019 with the list of processing that requires a DPIA (authority decision, binding for listed processing under GDPR art. 35(4))](sources/dpa-dpia-list-2019.md) | VERIFIED | EXTRACTED | 7 |
@@ -462,6 +465,8 @@ Sources: 567. Passage ranges: 79843.
 | [Royal decree of 18 May 2022 fixing the rest days granted as working-time reduction to PC 124 workers](sources/pc124-rest-days-royal-decree-2022-05-18.md) | VERIFIED | EXTRACTED | 17 |
 | [Royal decree of 19 December 2025 amending the royal decree of 18 May 2022 on PC 124 rest days (2026 dates)](sources/pc124-rest-days-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 4 October 2026 fixing the PC 124 rest days for 2027 and 2028](sources/pc124-rest-days-royal-decree-2026-10-04.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 25 January 2024 making binding the PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), with the agreement annexed; Gazette 13 February 2024](sources/pc124-risk-groups-cao-binding-2024-01-25.md) | VERIFIED | EXTRACTED | 44 |
+| [Royal decree of 23 January 2026 making binding the PC 124 agreement of 25 September 2025 (195667/CO/124) extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026, with the agreement annexed; Gazette 16 February 2026](sources/pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 3 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the basic safety training CAO, Official Gazette of 28 September 2026](sources/pc124-safety-cao-binding-2026-09-03.md) | VERIFIED | EXTRACTED | 17 |
 | [Royal decree of 28 April 2014 making binding the PC 124 agreement of 12 September 2013 on loyalty and bad-weather stamps](sources/pc124-stamps-cao-binding-2014-04-28.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 23 June 2019 making binding the PC 124 agreement of 14 February 2019 amending the loyalty and bad-weather stamps agreement of 12 September 2013](sources/pc124-stamps-cao-binding-2019-06-23.md) | VERIFIED | EXTRACTED | 9 |
@@ -478,6 +483,7 @@ Sources: 567. Passage ranges: 79843.
 | [Royal decree of 15 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the wage scales CAO of 12 June 2014, Official Gazette of 7 October 2026](sources/pc124-wage-scales-cao-binding-2026-09-15.md) | VERIFIED | EXTRACTED | 10 |
 | [Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day](sources/pc124-working-day-limits-cao-1997-gazette.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction](sources/pc124-working-day-limits-royal-decree-2002.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 (96322/CO/124) amending art. 54 of the working-time organisation agreement of 22 December 2005, with the agreement annexed; Gazette 20 August 2010](sources/pc124-working-time-cao-binding-2010-06-13.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 4 November 1974 setting up the auxiliary joint committee for white-collar workers (PC 200), consolidated](sources/pc200-royal-decree-1974.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 15 July 2026 reforming personal income tax](sources/personal-income-tax-reform-act-2026-07-15.md) | VERIFIED | EXTRACTED | 158 |
 | [Act of 12 April 1965 on the transport of gaseous and other products by pipeline, consolidated](sources/pipelines-act-1965.md) | VERIFIED | EXTRACTED | 240 |

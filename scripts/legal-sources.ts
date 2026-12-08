@@ -4463,6 +4463,72 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'a55ad9b4e3df8a12b76efac377fcb75f6023618fb2d715092dc08f418092f2e8',
   },
   {
+    id: 'pc124-working-time-cao-binding-2010-06-13',
+    title:
+      'Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 (96322/CO/124) amending art. 54 of the working-time organisation agreement of 22 December 2005, with the agreement annexed; Gazette 20 August 2010',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2010-08-20&numac=2010202987',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '06428bc360c402b8e22cc555ae65bfe303ed56594a88b2003d6dbc12ddcbc4fd',
+  },
+  {
+    id: 'pc124-risk-groups-cao-binding-2024-01-25',
+    title:
+      'Royal decree of 25 January 2024 making binding the PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), with the agreement annexed; Gazette 13 February 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-02-13&numac=2024200058',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bc56b6d544ca594740df4d0d01405d765bf3b126f863121e4f91c3c3f419673e',
+  },
+  {
+    id: 'pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23',
+    title:
+      'Royal decree of 23 January 2026 making binding the PC 124 agreement of 25 September 2025 (195667/CO/124) extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026, with the agreement annexed; Gazette 16 February 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-02-16&numac=2025203531',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ebf7345c94a1c24eccf47438882fd398d8ad31dc496c7515c939e85098956c6b',
+  },
+  {
+    id: 'pc124-cao-2025-07-03-extension',
+    title:
+      'PC 124 agreement of 3 July 2025 extending to the end of 2025 certain agreements concluded under the sectoral agreement 2023-2024 (194542/CO/124); art. 9 replaces only art. 34, first paragraph, of the risk-groups agreement 181718/CO/124; binding royal decree of 11 January 2026 archived separately',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2025-011176.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'bf9c4b0809ba1b11123bdf25c5d3834b2d6d7e460dbc3cada373a750e16c84bf',
+  },
+  {
+    id: 'pc124-cao-2026-02-05-employment-training-extension',
+    title:
+      'PC 124 agreement of 5 February 2026 amending and extending to 31 December 2026 the agreements on employment, training and sectoral outplacement (198497/CO/124), including 181689/CO/124; does not cover the risk-groups agreement 181718/CO/124; binding royal decree of 27 August 2026 archived separately',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-002591.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7',
+  },
+  {
+    id: 'constructiv-bib-growth-jobs-page',
+    title:
+      'Constructiv web page on construction growth jobs (BouwIngroeiBanen, BIB), Dutch; advertises EUR 1,000 support per hired worker without a contract-date limit; guidance, not a legal text; page last modified 2 June 2025',
+    url: 'https://constructiv.be/opleiding/instroomtrajecten-en-bijhorende-premies/bouwingroeibanen-bib/',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8dde461aed0434c91b1e028090b77a2bc94714151526ba7b09afad14b4b9ac14',
+  },
+  {
     id: 'pc124-cao-2008-11-27-availability-time',
     title:
       'PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)',
