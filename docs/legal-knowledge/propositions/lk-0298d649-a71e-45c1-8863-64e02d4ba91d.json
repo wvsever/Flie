@@ -13,6 +13,14 @@
       "passageId": "p-0cf4c9287c9d670db91a0564",
       "versionId": "",
       "quote": "Aanbestedende diensten en aanbestedende instanties mogen ervan uitgaan dat geraamde verschillen in de waarde van de opdracht van meer dan 10 %, op basis van objectieve en transparante gegevens, onevenredig zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17",
+      "passageId": "p-0cf4c9287c9d670db91a0564",
+      "versionId": "",
+      "quote": "Wanneer aanbestedende diensten en aanbestedende instanties gebruikmaken van de afwijking in dit lid, kan de aanbestedingsprocedure niet als ecologisch duurzaam worden beschouwd met betrekking tot de bouwproducten waarop de uitzonderingen zijn toegepast."
     }
   ],
   "actor": {
@@ -20,18 +28,27 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "May regard estimated differences in contract value above the specified threshold as disproportionate on objective and transparent evidence.",
+    "text": "May regard estimated differences in contract value strictly greater than 10% as disproportionate on objective and transparent evidence.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
     {
       "text": "This concerns the Article 83(6) derogation; it is not an automatic contractor entitlement.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Where this derogation is used, the procurement procedure cannot be considered environmentally sustainable with respect to the affected construction products.",
+      "evidenceIds": ["e2"]
     }
   ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Estimated difference in contract value > 10%; not a mandatory exclusion or automatic derogation.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "limitations": [
     "Draft reading of archived CPR Dutch text as published; package rq-db3a4a62ac3baba2696fa378f5967364. Verify authentic publication, amendments, referenced annexes and role-specific applicability.",
     "Article 20 scope, Article 95 product-family transition and implementing acts, and Article 96 dates require separate verification. No verified product-specific effective period or executable rule. Empty arrays do not establish absence of conditions or exceptions."

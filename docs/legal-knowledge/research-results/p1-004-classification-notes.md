@@ -1,8 +1,8 @@
 # P1-004 ninth pass — CLP classification notes and entries
 
-Batch `rb-09f1a2804f9e1b06138302bf`; [issue #28](https://github.com/wvsever/Flie/issues/28). Companion to [main progress report](p1-004.md). Separate file prevents conflict with pending PR #105. Package `rq-22841224c3fe06574c0d00e9255691e9` remains partial.
+Batch `rb-09f1a2804f9e1b06138302bf`; [issue #28](https://github.com/wvsever/Flie/issues/28). Companion to [main progress report](p1-004.md). Separate file was used to prevent conflict with PR #105; both PRs have merged. Package `rq-22841224c3fe06574c0d00e9255691e9` remains partial.
 
-Adds 28 proposed records and 17 previously uncited passages relative to PR #105. CI and independent legal review pending. Verify applicability of each note, full table columns and current amendments. Selected substance rows do not constitute exhaustive coverage. 0 candidate record(s) deferred due to ambiguous or unmatched quotation prefixes.
+Adds 28 proposed records and 17 previously uncited passages relative to PR #105. CI passed in PR #115; independent legal review pending. Verify applicability of each note, full table columns and current amendments. Selected substance rows do not constitute exhaustive coverage. 0 candidate record(s) deferred due to ambiguous or unmatched quotation prefixes.
 
 - [CLP Annex VI: harmonised aquatic M-factors](../propositions/lk-a4c73e1b-05f0-4b6a-91d1-1b3cfa028d86.json) — `p-448cc3f543ca53a8d02bfbe8`
 - [CLP Annex VI Note B: solution concentration on label](../propositions/lk-20ad863f-3b73-4493-9c52-a9c2cceaf21a.json) — `p-448cc3f543ca53a8d02bfbe8`
