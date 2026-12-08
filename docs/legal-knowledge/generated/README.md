@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 511. Passage ranges: 77929.
+Sources: 512. Passage ranges: 77931.
 
 ## Extraction status
 
-- EXTRACTED: 500
+- EXTRACTED: 501
 - EXTRACTED_WITH_GAPS: 8
 - MANUAL_REVIEW: 1
 - NO_COPY: 2
@@ -137,6 +137,7 @@ Sources: 511. Passage ranges: 77929.
 | [Brugel decision 260 of 21 February 2024 approving the Brussels gas distribution technical regulation, Gazette text](sources/brugel-decision-260-2024-gas-technical-regulation-gazette.md) | VERIFIED | EXTRACTED | 210 |
 | [Brugel decision 302 of 18 December 2024 on the model gas connection contract of Sibelga](sources/brugel-decision-302-2024-sibelga-gas-connection-contract.md) | VERIFIED | EXTRACTED | 5 |
 | [Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-80-2018-technical-regulations.md) | VERIFIED | EXTRACTED_WITH_GAPS | 913 |
+| [Check inhoudingsplicht, the online check of FOD Financien and RSZ whether an invoice must be withheld for a contractor (not law)](sources/check-inhoudingsplicht-service.md) | VERIFIED | EXTRACTED | 2 |
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
 | [Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)](sources/circular-2020-c-38-withholding-exemption-construction-teams.md) | VERIFIED | EXTRACTED | 38 |
 | [Circular 2021/C/99 on the calculation of the one-third norm for the payroll withholding exemptions, incl. team work on immovable works, FisconetPlus (not law)](sources/circular-2021-c-99-one-third-norm.md) | VERIFIED | EXTRACTED | 103 |
