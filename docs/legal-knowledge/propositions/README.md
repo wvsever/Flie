@@ -261,7 +261,7 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Royal decree 11 February 2014 art. 7, 4°: registration time is RSZ's receipt timestamp](lk-8dc12d7b-8b69-4c87-abbb-215226c7fedc.json) | PROPOSED |
 | [Royal decree 11 February 2014 art. 8: information derived from the registration keys](lk-38d3de0b-d1fb-4004-ac00-42b3322d7405.json) | PROPOSED |
 | [Royal decree 11 February 2014 art. 9: registration by another method uses an RSZ electronic interface](lk-4b84b0ee-711f-4b89-ab06-e85701bca69e.json) | PROPOSED |
-| [Royal decree 11 February 2014 art. 10: anticipatory registration up to 31 calendar days, cancellable until end of day](lk-3a60caae-c47c-45de-9958-a4f762dd081d.json) | PROPOSED |
+| [Royal decree 11 February 2014 art. 10: anticipatory registration up to 31 calendar days, cancellable until end of day (repealed from 1 January 2027)](lk-3a60caae-c47c-45de-9958-a4f762dd081d.json) | PROPOSED |
 | [Royal decree 11 February 2014 art. 11: equivalence guarantees for another automatic registration method](lk-179d1210-1833-41c0-93fc-18dbdd395a41.json) | PROPOSED |
 | [Royal decree 11 February 2014 art. 12: contractual reminder to subcontractors of the registration duty](lk-fff87989-8275-4cd8-a142-e807c5cdade3.json) | PROPOSED |
 | [Royal decree 11 February 2014 art. 13: registration through secured applications follows the federal user regulations](lk-56dbe30a-5d72-4170-8144-12602a9a96f3.json) | PROPOSED |
@@ -282,7 +282,7 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Amount withheld for RSVZ social debts is paid at the same time as the contractor and only by bank transfer to RSVZ](lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca.json) | PROPOSED |
 | [Data that must accompany a withholding transfer to RSVZ: enterprise number, invoice date, number, amount excluding VAT and an invoice copy](lk-35e6632a-8382-4615-93ea-23d3f29f188b.json) | PROPOSED |
 | [Report to the King: principals and contractors in construction and cleaning withhold 15% of an invoice for a (sub)contractor with self-employed social debts](lk-3a1a1a63-7bd5-411f-be27-e567c85388bf.json) | PROPOSED |
-| [Gazette of 25 September 2026 publishes the royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on site presence registration](lk-3c073326-274c-41a4-b7e3-217331ef2a2a.json) | PROPOSED |
+| [Royal decree of 16 September 2026 (Gazette 25 September 2026) amending the royal decree of 11 February 2014 on electronic presence registration: full title, amended articles and entry into force on 1 January 2027](lk-3c073326-274c-41a4-b7e3-217331ef2a2a.json) | PROPOSED |
 | [RSVZ refunds a withholding surplus within two months of a regular request, but the term cannot start during a judicial, criminal or inspection procedure](lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7.json) | PROPOSED |
 | [RSVZ is the GDPR controller for data processed under the withholding, fines and partner-and-helper register provisions of royal decree no. 38](lk-61c5a639-3a72-4ed2-9449-4723255d8915.json) | PROPOSED |
 | [Report to the King: RSVZ withholding database keeps personal data at most five years, including invoice data](lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7.json) | PROPOSED |
@@ -473,5 +473,9 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [PC 124 board and lodging allowance amounts and quarterly indexation](lk-a82a0bfb-4ea3-432e-b293-e200488e98bd.json) | PROPOSED |
 | [PC 124 employer bears tachograph driver card cost with pro-rata repayment](lk-45a78abf-ab69-40f4-be77-e9fc063eab9c.json) | PROPOSED |
 | [PC 124 mobility scales A and B annexed for 2011 and 2012](lk-aeab4141-11d3-4367-9a17-29192da1327c.json) | PROPOSED |
+| [Access to presence-registration data needs a prior deliberation of the information security committee (Programme Act 2026, art. 128, Welfare Act art. 31septies)](lk-d952d541-6347-4755-81a0-72dac444becd.json) | PROPOSED |
+| [Art. 2751 WIB 92 (overtime performed from 1 January 2026): overtime withholding exemption of 24.75% for the first 180 hours, 280 hours for imposed road/rail night or weekend works with electronic presence registration](lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7.json) | PROPOSED |
+| [Programme Act of 30 May 2026 art. 142: replaced art. 15/1 § 4 of royal decree no. 38 (notice by registered mail, fifteen calendar days, then listing in a public database with evidential value)](lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b.json) | PROPOSED |
+| [Royal decree of 25 November 2025: 2026 index fractions for self-employed contributions (art. 11 § 3: 676,50/630,85; art. 14 § 1: 676,50/142,75)](lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c.json) | PROPOSED |
 
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
