@@ -7,7 +7,7 @@ The first research pass on [P1-021](p1-021.md), [P1-022](p1-022.md), [P1-023](p1
 - `welfare-act-1996` arts. 31bis-31octies (`p-d03fc06e3dd6188a0260f476`, `p-fee3bfac3d569f2235fc79c7`, `p-0a8f45901d2b6dd94223209b`, `p-08e7192b9c52777d0f568d10`, `p-d8919dc1c0c81555db9cadb4`, `p-8e9bd7ac6be1801242e271d9`, `p-fd58771d2eff8f8c5d5849a5`, `p-47634b600e5998c07f35c260`), art. 6ter (`p-d3b004e1ab151490adc1c667`), title note (`p-39fcd8bccb18fe1c8f5a7e0f`): Justel text updated to 1 June 2026; threshold EUR 500,000; Programme Act 2026 arts. 124-128 already shown with in force 1 January 2027 ('en dagelijks' deleted; 'bij elke aankomst en vertrek' not displayed in 31sexies § 1).
 - `threshold-royal-decree-2016-02-15` art. 1 (`p-b867fd6f1e76d482cb9acb7a`): EUR 800,000 replaced by EUR 500,000, in force 1 March 2016.
 - `royal-decree-2014-02-11` arts. 2-18 (e.g. `p-83d021b5b8f853768ab857b0`, `p-05589211e3b61fe065fc616f`, `p-85048cb9293701581ed907fe`, `p-63490c14082e0a2dd21008eb`, `p-9fb7cf3eb66de4358913f285`): registration at the latest when entering, RSZ timestamp, 7-year retention, consultation, means, in force 1 April 2014; amendment list names RD of 16 September 2026.
-- `royal-decree-2026-09-16` arts. 1-8 (`p-4faae81ff230b675a60bb53b` ... `p-3347f31e3356473e5361583a`): removes anticipatory registration; art. 8 puts chapter 1 of title 6 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, matching the 'at the latest 1 January 2027' of arts. 129/131.
+- `royal-decree-2026-09-16` arts. 1-8 (`p-6300bf80eed500424e7432b0` ... `p-234af3c95525b1b18e73b4d0`): removes anticipatory registration; art. 8 puts chapter 1 of title 6 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, matching the 'at the latest 1 January 2027' of arts. 129/131.
 - `social-penal-code-2010` art. 101 (`p-ff956e1f5040ea3564f20762`, `p-a82d57cfa4ba78d7371d4f6a`): level 1 EUR 80-800 admin; level 2 EUR 400-4,000 criminal / 200-2,000 admin; level 3 EUR 1,600-16,000 criminal / 800-8,000 admin (art. 101 as replaced 16 March 2026, in force 1 September 2026); art. 132 (`p-b1d77c0e52bdc7abce03cc72`), 132/1 current and future (`p-003709fc1eb89b6a2cc393ee`, `p-d8fab7e6a3a2eb27b5c68cf8`), 137/3 and 137/4 (`p-f4757ca2ab640871041b1e6b`, `p-c387356c0c7ff835bc958666`, annotated in force 1 January 2024).
 - `social-security-act-1969` art. 30bis §§ 1, 4, 7-9 (`p-a964831a4a1f524fc32f8353`, `p-07a31f6a647d23be01194a45`, `p-d256381376ae461ceb970f84`, `p-424476065e5497d5fae724d0`; future version `p-af1069c8c6ad47cdba6ebd46`, `p-2cb6eaeb3ed75a7ea7fd01ac`): text updated to 2 July 2026; Programme Act 2022 art. 49 annotated 'Inwerkingtreding: onbepaald'.
 - `royal-decree-2007-12-27` arts. 30-31 (`p-9e18ba031018c4a426eeaef5`, `p-2846003fe10ab52a8ea7e457`): declaration of works exempt below EUR 30,000 (no subcontractor) and EUR 5,000 (one subcontractor), since 1 January 2014.
@@ -348,7 +348,7 @@ After main added nine sources, two further checks applied them to the same propo
 
 
 ### What the erratum corrects
-- Source `programme-act-2026-erratum-gazette-2026-06-19`, passage `p-cce9df174e61e67defb2fe54` (PDF page 105, Gazette p. 32763, reference [2026/201633]). Passages around it belong to other acts in the same Gazette issue.
+- Source `programme-act-2026-erratum-gazette-2026-06-19`, passage `p-43d2cc7ea641ddd3ef34418a` (PDF page 105, Gazette p. 32763, reference [2026/201633]). Passages around it belong to other acts in the same Gazette issue.
 - NL: "30 MEI 2026. — Programmawet. — Rechtzetting. In het Belgisch Staatsblad nr. 119 van 1 juni 2026, bladzijde 29.761, moet de volgende verbetering worden aangebracht: In de Franse tekst van Bijlage 1, Hoofdstuk 3, Afdeling 35, dient te worden gelezen ″VII.3.1.3. Demande d'autorisation de fermeture temporaire d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″″ in plaats van ″VII.3.1.3.Demande d'autorisation de fermeture temporaire ou définitive d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″″."
 - FR: "30 MAI 2026. — Loi-programme. — Avis rectificatif. Au Moniteur belge no 119 du 1er juin 2026, page 29.761, il y a lieu d'apporter la correction suivante : A l'Annexe 1ère, Chapitre 3, Section 35, dans le texte français, il faut lire « VII.3.1.3. Demande d'autorisation de fermeture temporaire d'une officine pharmaceutique, en vertu de l'article 9, § 4 ″LEP″ » au lieu de « … fermeture temporaire ou définitive … »."
 - So the erratum corrects only one item in the French text of Annex 1 (a pharmacy closure authorisation: "ou définitive" is dropped). It corrects no numbered article and no Dutch wording, so none of the construction-site registration articles (124 to 131) and none of the payroll, tax or social security articles cited here are affected.
@@ -458,3 +458,159 @@ All 17 team-work propositions had the shared line "no circular or FAQ later than
 - The Act of 28 June 2026 on flexi-jobs is not archived. Its transitional rules (arts. 14 and 15) are known only from the preamble and from the Council of State opinion.
 - Flexi-job income-tax provisions in their current form (CIT art. 38, § 1, 29°) were not checked, beyond the EUR 8,955 change already recorded.
 - Current force is not certified anywhere. A later royal decree could exclude PC 124 (normally from 1 January of a following year).
+
+## Second update with main's new downloads
+
+Main added further sources (consolidated art. 275/5 CIT 92, the flexi-job Act of 28 June 2026, PC 124 flexi-job agreements, the RSVZ index decree, the Act of 10 February 2026, the Checkinatwork amendment decree) and trimmed the archived copies of the 25 September 2026 Gazette and the 19 June 2026 erratum. Three further checks applied the new sources and replaced passage IDs from the trimmed copies; again only `limitations` changed.
+
+## Attendance and Checkinatwork
+
+
+### New sources applied
+- `royal-decree-2026-09-16` (trimmed Gazette copy, 25 September 2026, pp. 51471-51472). Stale IDs remapped by identical text and line numbers: art. 2 `p-4faae81f…` -> `p-6300bf80eed500424e7432b0`; art. 3 `p-cc5e3df5…` -> `p-7412a034d6f16461bb829bb7`; art. 4 `p-09bac40c…` -> `p-b90ddd7a25bc1dc89bc84294`; art. 5 `p-292dcd1a…` -> `p-8632a5194e337feac5cf1771`; art. 6 `p-85a309a7…` -> `p-c60d4822b09911c814937dc7`; art. 7 `p-09681eb3…` -> `p-4617b88c54dead12f42851db`; art. 8 `p-3347f31e…` -> `p-234af3c95525b1b18e73b4d0`. Art. 1 (`p-e714df71aa54a6e92c973d12`, `p-bd06b4a16c747bb6d75112a1`) is also used now.
+- `checkinatwork-amendment-royal-decree-2026-09-16` (Justel, FUTURE_EFFECTIVE, "Inwerkingtreding: 1 januari 2027"): arts. 1 to 9 (`p-3f238f838f8bc4529a23abea` … `p-98b23182f24e79625c7b15d8`) have the same wording as the Gazette copy. What it changes in royal-decree-2014-02-11, from 1 January 2027 (art. 8, `p-58a882a36626cf89fd8e3060`, together with chapter 1 of title 6 of the Programme Act of 30 May 2026):
+  - art. 1: replaces the security standards set by the Data Protection Authority with appropriate technical and organisational measures under GDPR art. 32;
+  - anticipatory registration: removed from art. 4 (art. 2), art. 9 limited to immediate registration (art. 5), art. 10 (advance registration for up to 31 days) repealed (art. 6), art. 11, 5° repealed (art. 7);
+  - data fields: last sentence of art. 7, 4° (days of actual presence for an advance registration) repealed (art. 3);
+  - moment of registration: art. 8, 6° replaced by one definition, the moment the sent data are recorded in the database, timestamped by the RSZ on receipt (art. 4).
+- `royal-decree-2014-02-11`: the archived Justel page lists the 16 September 2026 decree among its amendments (`p-5c8b0733cd9f1733d8c4d5b7`, articles 1, 4 and 7 to 11), but its text is updated to 19 December 2022 and still shows the old wording (art. 4 `p-83d021b5b8f853768ab857b0`, art. 8 `p-d09c68cacab759c5260617ca`, art. 10 `p-0b0c73c734c4188d398d4119`). So it does **not** show the 2026 amendments.
+- `programme-act-2026-erratum-gazette-2026-06-19` (trimmed to p. 32763): stale `p-cce9df17…` -> `p-43d2cc7ea641ddd3ef34418a` (the rectification notice, lines 62-74). The old copy's p. 32764 opened an unrelated Interior notice, so dropping it changes nothing. The earlier conclusion still holds: the only correction concerns the French text of Annex 1, chapter 3, section 35 (pharmacy closure item VII.3.1.3), and no article of title 6 is affected.
+- `fod-waso-part-time-monitoring` (FOD WASO guidance, not law, undated): describes the general art. 157/160 regime of the Programme Act of 22 December 1989 (copy or extract of the contract kept where the work rules are, time-tracking system, deviations document replaceable by an RD-set document or "een geschikt aanwezigheidsregister", `p-112feb6ac0e21ce7c5382e95`). It does not mention the exemption for an art. 24 presence-registration system (Programme Act 2022) in the RSZ database, so it neither settles nor contradicts lk-ffc013b2. No edit.
+
+### Propositions changed
+Stale IDs replaced only:
+- [lk-d27f9f02](../propositions/lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b.json): art. 8 ID.
+- [lk-f63431b6](../propositions/lk-f63431b6-3151-4d97-b396-72b7e7b1a205.json): erratum ID.
+- [lk-b1355821](../propositions/lk-b1355821-143f-4629-9d53-10aeaf1b8eb7.json): erratum ID.
+- [lk-6df412f6](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): RD 2026 IDs and erratum ID.
+- [lk-c7ee434a](../propositions/lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8.json): art. 8 ID and erratum ID.
+- [lk-6ecc6830](../propositions/lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c.json): erratum ID.
+- [lk-6c92090c](../propositions/lk-6c92090c-6c28-48df-b379-c858c73b7630.json): art. 8 ID and erratum ID.
+- [lk-3af77882](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): RD 2026 IDs and erratum ID.
+- [lk-a67d8e9b](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): RD 2026 IDs and erratum ID.
+
+Stale IDs replaced, plus one new cross-check line (Justel copy matches the Gazette; what changes on 1 January 2027 on anticipatory registration, the moment of registration and the data fields; the archived RD 2014 text is not yet updated):
+- [lk-092a37fd](../propositions/lk-092a37fd-953c-44e3-9bc1-cbb80ca68b6f.json): components and equivalent method (RD 2014 arts. 9 and 11).
+- [lk-abca707e](../propositions/lk-abca707e-abce-4eb0-89d6-ad5971efc74f.json): precise moment of sending data.
+- [lk-47f4364c](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): registration at each arrival and departure.
+- [lk-57eb9e5f](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): registered data fields.
+- [lk-8d0d007c](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): immediate transmission.
+
+New cross-check line only:
+- [lk-0f7f8acd](../propositions/lk-0f7f8acd-f12d-4440-b129-834dd5e1dc25.json): data fields (art. 7, 4° and art. 8, 6° changes).
+- [lk-62340e61](../propositions/lk-62340e61-eda4-44d2-9ca4-129f7623133a.json): RD 2026 art. 1 replaces the DPA security standards with GDPR art. 32 measures from 1 January 2027.
+
+### Contradictions
+- None new. The earlier cross-check lines on royal-decree-2026-09-16 (anticipatory registration removed, RSZ receipt timestamp as registration time, in force 1 January 2027) and on the erratum are confirmed by the new copies.
+
+### Still open
+- The archived royal-decree-2014-02-11 is not consolidated with the 2026 amendments (text update 19 December 2022). The amended wording can only be reconstructed from the amending decree.
+- lk-ffc013b2: no archived guidance or law beyond programme-act-2022-12-26 and programme-act-1989-12-22 addresses the part-time relief through presence registration. The FOD WASO page is silent on it.
+- RSZ's announced Checkinatwork service date (1 April 2027) still appears in no archived legal text. `rsvz-withholding-start-2026-10-30` is still not available (no copy).
+
+## RSVZ index, recovery code and RSVZ listing
+
+
+89 propositions checked (40 G2 + 49 G3); 11 changed (limitations only). No stale passage IDs in this list (stale.json lists none of them); every `p-…` ID left in the 89 files exists in search-index.jsonl. All 11 changed files pass checkprops.py, and prettier has been run on them.
+
+### New sources applied
+- `rsvz-index-royal-decree-2025-11-25` art. 1, 2° (`p-81cb17e8ca081ab0a73e28b2`), art. 2 (`p-cb7f929800f8beb7018a62ca`), title (`p-a1ccda9c0691cabdda4fbbec`): for 2026 contributions, the RD no. 38 art. 14, § 1 fraction is 676.50/142.75 (about 4.73905), in force on 1 January 2026 (Gazette 5 December 2025). Read with RD 38 art. 14, § 1 (`p-c52c3e95f94f083526d91b76`), art. 15/1, § 1, 5° (`p-598ed73ca5f65638c93131da`) and art. 17bis, § 1quinquies (`p-480d18105e50960318975559`): 558.55 × fraction = 2,646.9988, which rounds to EUR 2,647.00. 2,232.14 × fraction = 10,578.2326, which rounds to EUR 10,578.23. This settles the earlier "coefficient not archived" statements. What is still inferred: the decree names only arts. 11 and 14 of RD 38, and no archived text gives the rounding rule.
+- `various-fiscal-provisions-act-2026-02-10` art. 35 (`p-3a164d50b13e72f8ea9e37b1`), title (`p-3147883533a02d1112b5146c`; published 27 February 2026, Numac 2026001286, in force 9 March 2026): in recovery code art. 54, § 3, it replaces "De artikelen 1200 tot en met 1216 van het Burgerlijk Wetboek" with "De artikelen 5.160 tot en met 5.164 van het Burgerlijk Wetboek". This is only a terminology update; no other part of art. 54 changes. Art. 34 (`p-7539e7e53cab928dfeafc9c6`) makes a similar reference update in art. 1 of the code. This settles the earlier "amending act not archived" and "inference only" statements.
+- `programme-act-2026` art. 142 (`p-dc87e38539ba4a87762e31f5`): compared with the 2023 § 4, it keeps the notice by registered mail (or other means that guarantee date and delivery) and the 15 calendar days to pay or agree a payment plan before a debtor is listed. It changes only how the database is described (public, with evidential value for the § 6 duty) and moves the references in §§ 5 and 6 from § 2 to § 4. It sets no start date. Applied to the three listing propositions.
+- `constitutional-court-2026-40-gazette` (judgment 40/2026, `p-7a655f9c1e0b085c9c75e5bb`, `p-53aa39fdd74c6d3189e22eab`): a preliminary question on art. 11 of the French Community decree of 5 October 2023, the salary cap of EUR 245,000 for managers of Community bodies (Constitution art. 16, First Protocol ECHR art. 1). Not relevant to RSVZ or tax withholding, so not applied.
+- `rsvz-withholding-start-2026-10-30`: still NO_COPY. The existing limitations already say exactly that, so they were left as they are. The three listing propositions now also note that art. 142 sets no application date.
+
+### Propositions changed
+- [Committee report: client to pay 15% ... RSVZ](../propositions/lk-0b74a1da-3ade-4dc6-914c-f42eb924b493.json): "coefficient not found" corrected; index cross-check line added.
+- [RSVZ withholding: social debts counted and EUR 558.55 de minimis](../propositions/lk-06568953-81fa-433e-a50f-d0e96f0af424.json): same.
+- [RSVZ withholding: indexed threshold EUR 2,647.00 for 2026](../propositions/lk-7de305a5-c478-4dbd-bc93-071a8e083578.json): same.
+- [Committee report: administrative fines ... conflicting maxima](../propositions/lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134.json): "coefficient not archived" corrected; index line added.
+- [RSVZ withholding sanction capped at EUR 10,578.23 for 2026](../propositions/lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7.json): same.
+- [Administrative fine for not transferring the RSVZ withholding](../propositions/lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea.json): same.
+- [RSVZ public database, listing after fifteen calendar days](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json): art. 142 comparison added (listing procedure unchanged, no start date).
+- [Committee report: RSVZ database and check website](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json): same.
+- [RSVZ withholding: check the co-contractor before every payment](../propositions/lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json): same.
+- [Recovery code article 54: joint liability capped at 35%](../propositions/lk-b8c62e17-d86d-4673-86d4-9ed69327d93c.json): the "amending act not archived / inference only" line is rewritten: art. 35 is confirmed as the Civil Code reference update in § 3.
+- [Circular: principal or contractor jointly liable up to 35%](../propositions/lk-77865804-b4f7-419b-9ea1-da49ddfb6b77.json): "amending act is not archived" corrected; the paragraphs relied on are unchanged.
+
+### Contradictions
+- None new. The earlier statements that the index coefficient was not archived (6 propositions) and that the art. 54 amending act was not archived (2 propositions) were wrong and have been corrected in place with "Correction 2026-12-08" wording. Existing contradictions are kept: the EUR 2,500 figure in the committee report and the EUR 2,223.14 figure, which should be EUR 2,232.14.
+
+### Still open
+- The instrument that sets the 30 October 2026 start of the RSVZ withholding and its phases (`rsvz-withholding-start-2026-10-30`, NO_COPY).
+- No archived text states the rounding of the indexed amounts, and the index decree does not name arts. 15/1 or 17bis explicitly. No royal decree raising the EUR 558.55 threshold (up to EUR 5,000) was found.
+- Old Civil Code arts. 1200–1216 are still cited in art. 30bis § 3 of the Social Security Act 1969 (social side), which has not been updated as art. 54 was.
+
+## Team-work exemption, flexi-jobs and work bonus
+
+
+### New sources applied
+- `programme-act-2026-erratum-gazette-2026-06-19` (`p-43d2cc7ea641ddd3ef34418a`, the erratum page): the stale `p-43d2cc7ea641ddd3ef34418a` is replaced in the 7 A11 propositions. The erratum's only correction is still the French text of Annex 1, VII.3.1.3.
+- `income-tax-code-art-275-5-income-2026` § 5 (`p-8e67ee0e9ea68f8ac2f18d59`): teams of at least 2 persons, with students and alternating-training learners not counted. The teams do the same or complementary work. The works fall under art. 20 § 2 of VAT royal decree no. 1 and are declared to RSZ under art. 30bis where it applies. The withholding tax is withheld in full. The gross hourly wage must be at least **EUR 17.64 (indexed amount, income 2026)**, and this wage is deemed the shift premium. The exemption is **18 pct.** It applies only to pay of workers doing team works on location, and only where the **statutory one-third norm** (numerator and denominator defined in § 5) is met. It cannot be combined with another art. 275/5 exemption on the same pay. The amount is indexed on the smoothed health index of September 2017 (103.42), and the King may raise it by at most 10 pct. at a time. § 1 (`p-54f596b7fda72274795960da`) and § 2 (`p-943d61f6c2fe23976457d5ad`) contain the 2 pct. and 12 pct. premium definitions in force from 1 June 2026. §§ 1/1 and 3/1 apply only to pay until 31 December 2026.
+- `income-tax-code-art-275-5-income-2027` § 5 (`p-42491392f68060728172f5e4`): same conditions and still 18 pct., but it shows EUR 13.75 as the base amount, with no indexed figure for 2027. It adds a new paragraph, in force 1 January 2027: the amount not paid over can never exceed the withholding tax actually withheld, and it is reduced by the correction factor of art. 275/0/2. The same paragraph is added to §§ 1 to 4.
+- `income-tax-code-art-275-1-income-2027` (`p-813cbf9ad5acd7fb4020ffc9`): the same correction-factor paragraph is added to art. 275/1 from 2027.
+- `constitutional-court-2026-074` (dictum `p-db0e40337a33c3a3feff89d4`): art. 275/5 § 2, 1° (assessment year 2018, classic shift work) does not breach the Constitution by requiring teams to follow each other within the day. It does not touch § 5.
+- `various-fiscal-provisions-act-2022-12-21` art. 30 (`p-ccf12a835df92647c7290ca6`; application `p-8a973d72eaf3434e15de1e4b`): the only change is that agencies must obtain the user's agreement "in the manner set by the King". The § 5 percentage and amount are unchanged.
+- `overtime-withholding-royal-decree-2026-07-22` (`p-04d36f9705bd1ab1fca0244d`, `p-de2c815ea5778b759e45521d`, `p-6badeb4bff1d7ded2fefee5c`): it changes annex IIIbis and art. 95² for overtime and seasonal work only. Code 57 is untouched. It cites a royal decree of 16 September 2024 on proving agency agreement, which is not archived.
+- `withholding-rules-royal-decree-2026-07-24` preamble (`p-2c6e9e669a5b4fe02f66341f`): the work bonus's very-low-wage component goes from 52.54 to 63 pct. for assessment years 2027 and 2028.
+- `personal-income-tax-reform-act-2026-07-15` arts. 96 and 97 (`p-fa3fb45a8c3744853caf3d1b`, `p-7859d7db058d7e63c7598e94`, `p-c486a94a1427985de9fc7365`): fiscal work bonus part B 52.54 → 63 pct. and maximum EUR 765 → 970 from assessment year 2027; part A 33.14 → 35 pct. and part B 63 → 72 pct. from assessment year 2029. Art. 43 (`p-56813297ed71dcdcf1b433aa`) adds the 240 voluntary overtime hours (29°/1). No change to the flexi-job cap was found.
+- `flexi-job-amendment-act-2026-06-28` (in force 1 July 2026, art. 17):
+  - art. 5 replaces art. 2 of the 2015 Act: all sectors are in scope unless excluded by royal decree on a CAO request.
+  - arts. 3 and 4 adapt art. 38 CIT 92 (29° wording and § 5/1: no tax exemption for excluded sectors), and art. 16 keeps the old regime for work before 1 July 2026.
+  - art. 6 adds the agency and affiliated-company exceptions and changes T-2 to T; art. 7 sets the 150 pct. ceiling excluding allowances and a PC 302 ceiling of EUR 21; art. 9 makes the registration electronic.
+  - art. 11 repeals the royal decree of 18 April 2024; arts. 14 and 15 give the 2026 quarterly and transitional powers.
+- `pc124-cao-2026-10-15-flexi-jobs` (replaces `pc124-cao-2026-07-16-flexi-jobs`):
+  - It excludes flexi-job work as a manual worker for works realising the construction on temporary or mobile sites (art. 50bis of the royal decree of 25 January 2001, where basic safety training is required).
+  - Pensioners (statutory or early retirement) are excepted if they meet the basic safety training conditions. The July version required instead 5 years of site experience in the last 10 years.
+  - All other activities stay open to flexi-jobs.
+  - Flexi-job workers get no sector meal vouchers and no subsistence-fund contributions or benefits (loyalty and bad-weather stamps), and the union delegation must be informed.
+  - Validity runs from 1 July 2026 to 30 June 2027, and the exclusions lapse if no new agreement follows.
+  - The parties intend a royal decree, or failing that a generally-binding decree. Neither is archived: the royal decrees of 30 August and 29 November 2026 do not list PC 124.
+
+### Propositions changed
+- [Team-work legal basis](../propositions/lk-1201a773-339e-4076-a8e2-0f70cb3f609b.json): "no consolidated text" line replaced by the consolidated § 5 summary; judgment 74/2026 now archived.
+- [Team-work definition](../propositions/lk-7914444d-08c2-42bc-9745-c5131d69cde4.json): consolidated § 5; same or complementary work is statutory, a same-schedule condition is not; judgment 74/2026.
+- [EUR 13.75 hourly wage](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): EUR 17.64 indexed for income 2026; health-index link confirmed; Contradiction added.
+- [Hourly-wage per member](../propositions/lk-947a7889-0c75-4b3d-8346-cc35af856a2b.json): statutory wording does not settle the per-member reading.
+- [Employer conditions](../propositions/lk-e43c62b9-0e40-4c9a-86ab-810506fca10b.json): the 2 pct. premium definition does not govern § 5 on its wording.
+- [18 pct.](../propositions/lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json): 2022 Act checked; 18 pct. in both consolidated versions.
+- [Calculation base](../propositions/lk-af28442c-efe7-45ce-b7b3-15ea6f595905.json): statutory base and exclusions; from 2027 the withheld-tax cap is in the statute.
+- [Works in immovable property](../propositions/lk-4d60d02c-ea56-4d10-9be1-272747582804.json): VAT royal decree art. 20 § 2 plus the RSZ 30bis declaration condition.
+- [On location](../propositions/lk-02af8195-9926-48d0-acc2-2a3368cb80ba.json): "op locatie" is not defined in the statute.
+- [One-third norm](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): Contradiction: the norm is statutory in § 5, not only an administrative extension.
+- [No cumulation](../propositions/lk-703937d2-a775-46f2-aa61-334dafdd7dab.json): the statute speaks of the same remuneration; judgment 74/2026 is not on § 5; § 1/1 ends 31 December 2026.
+- [Burden of proof](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): § 5 has no proof clause of its own; the 2026 royal decree does not touch § 5.
+- [Return code 57](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): the royal decree of 22 July 2026 does not change code 57; correction factor confirmed.
+- [Manager or self-employed in team](../propositions/lk-395ebcfb-170c-4284-b31e-ea557031a86b.json): the statute says "persons".
+- [Students and learners](../propositions/lk-348de22f-1c68-4f54-96cc-fb21a2683481.json): their non-counting is statutory.
+- [Frontier workers](../propositions/lk-f8e1751c-6f67-4cce-9523-082ce148c825.json): not in the statute.
+- [Temporary work agencies](../propositions/lk-1559ffd5-a45e-4195-b03e-a346a35ea557.json): user-agreement condition and the 2022 Act.
+- [Correction factor](../propositions/lk-711fc805-b672-4921-a249-07837543b912.json): stale ID fixed; consolidated arts. 275/1 and 275/5 for 2027 show the reduction.
+- [Shift and night premium](../propositions/lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af.json): stale ID fixed; consolidated §§ 1 and 2; judgment 74/2026.
+- Stale ID only: [index moderation](../propositions/lk-9c245777-4bd8-40a0-b16b-6098eb3df50e.json), [moderation contribution](../propositions/lk-d56c9991-e973-482e-a213-5946826ecaba.json), [first hires](../propositions/lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab.json), [working-time reduction](../propositions/lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959.json), [monthly transmission](../propositions/lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f.json). An intermediate commit 50ec1d42 by the caller already contains these.
+- [Flexi-job EUR 12,000 cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): the 2026 Act is now archived; the art. 38 contradiction is resolved by its arts. 3, 4 and 16; PC 124 agreement added; the tax reform act does not change the cap.
+- [Fiscal work bonus](../propositions/lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed.json): Contradiction: new rates from the Act of 15 July 2026; withholding royal decree preamble.
+- [Flexi sector authorisation](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): 2026 Act archived (arts. 11, 14 and 15 explain the 1 July 2026 effect); PC 124 agreement added.
+- [Flexi exclusions](../propositions/lk-7db51bae-ff03-4731-b900-6f2ce2975612.json): art. 6 of the 2026 Act confirmed; PC 124 site exclusion noted.
+- [Flexi-wage](../propositions/lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9.json): art. 7 of the 2026 Act confirmed; PC 124 agreement sets no flexi-wage.
+- [Flexi declaration](../propositions/lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json): art. 9 of the 2026 Act confirmed; PC 124 exclusion noted.
+
+### Contradictions
+- [EUR 13.75 hourly wage](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): the circular amounts (13.75, 13.99, 14.19) are outdated. Consolidated art. 275/5 § 5 reads EUR 17.64 (indexed) for income 2026 (`p-8e67ee0e9ea68f8ac2f18d59`). The base amount 13.75 and the 18 pct. match.
+- [One-third norm](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): the earlier line said the norm for § 5 was administrative. § 5 contains its own statutory norm.
+- [Fiscal work bonus](../propositions/lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed.json): the Act of 15 July 2026 art. 96 changes the rates to 63 pct. and EUR 970 from assessment year 2027, and to 35 and 72 pct. from assessment year 2029. This corrects the earlier "no later amendment found".
+- Corrected earlier lines (not new contradictions):
+  - "Act of 28 June 2026 not archived" and "art. 15 not archived" are now wrong; the act is archived.
+  - "No PC 124 request for exclusion found" is now wrong; PC 124 agreements partly exclude site work, though no royal decree takes the exclusion over.
+  - Judgment 74/2026 "not archived / title only" is now wrong.
+
+### Still open
+- Indexed § 5 amount for income 2027, and whether EUR 17.64 includes an increase by the King under the eighth paragraph.
+- Consolidated art. 275/0/2 (correction factor).
+- Authentic Gazette texts of the Acts of 26 March 2018 and 28 April 2019.
+- Royal decree of 16 September 2024 on agency agreement.
+- Antwerp Court of Appeal judgments of 6 May 2025.
+- KB/WIB 92 annexes in consolidated form (code 57).
+- Art. 31 CIT 92 and consolidated art. 289ter/1 and art. 38.
+- Any royal decree taking over the PC 124 flexi exclusion, or a decree making the agreement generally binding.
+- `rsvz-withholding-start-2026-10-30` (no copy; not needed by these propositions).
