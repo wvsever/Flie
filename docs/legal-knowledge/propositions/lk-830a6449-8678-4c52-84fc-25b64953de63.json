@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-830a6449-8678-4c52-84fc-25b64953de63",
+  "kind": "deadline",
+  "title": "Late or incomplete unemployment dossier shifts the start of benefits to the date the complete dossier arrives",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "Het recht op uitkeringen wordt toegekend vanaf de datum van de uitkeringsaanvraag wanneer :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "het volledig dossier toekomt op het werkloosheidsbureau binnen de termijnen bepaald in artikel 92, "
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "Het recht op uitkeringen wordt toegekend vanaf de datum waarop het volledig dossier toekomt op het werkloosheidsbureau wanneer :"
+    },
+    {
+      "id": "e4",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "de directeur niet erkent dat het tijdelijk of blijvend onmogelijk is het dossier te vervolledigen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-0ac04d47e12198612b14d4dc",
+      "versionId": "",
+      "quote": "de directeur erkent dat het blijvend onmogelijk is het te vervolledigen."
+    }
+  ],
+  "actor": {
+    "text": "The unemployment office (director) deciding the start date of the right to benefits.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Benefits are granted from the date of the application when the complete dossier arrives within the article 92/93 periods; otherwise from the date the complete dossier arrives.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Late filing combined with no recognition by the director of a temporary or permanent impossibility to complete the dossier.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "An incomplete dossier filed in time also gives rights from the application date if the director recognises a permanent impossibility to complete it.",
+      "evidenceIds": ["e1", "e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
+    "Shows why timely employer documents matter to workers, but the passage imposes no employer obligation; employer documentation duties sit in the royal decree and RVA/ONEM instructions, not verified here.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+  ],
+  "review": null
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-5dd96c7c-4dda-4d30-9e65-dd7739a44c34",
+  "kind": "deadline",
+  "title": "Incomplete unemployment dossier returned with form C51 must be completed and re-filed within one month",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "quote": "zendt het werkloosheidsbureau het dossier terug naar de uitbetalingsinstelling vergezeld van een formulier \" terugzending van het dossier \" C 51 vermeldend alle ontbrekende stukken en inlichtingen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "quote": "Het dossier moet behoorlijk aangevuld op het werkloosheidsbureau toekomen, vergezeld van het formulier C 51, binnen een termijn van"
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "quote": "De laatste dag van deze herindieningstermijn mag echter niet gelegen zijn v"
+    },
+    {
+      "id": "e4",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-5ef66dabc9e8818e18945b72",
+      "versionId": "",
+      "quote": "kent hij een bijkomende indieningstermijn van twee maanden toe, ingaande de dag volgend op deze van de terugzending."
+    }
+  ],
+  "actor": {
+    "text": "The unemployment office and the payment institution handling an incomplete benefit dossier.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The office returns an incomplete dossier with form C51 listing missing items; the completed dossier must come back with the C51 within the re-filing period.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "If the director recognises a temporary impossibility to complete the dossier, an additional two-month filing period is granted from the day after the return.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The re-filing period runs from the day after the office returned the dossier (one month per the archived wording, partly unrendered).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The last day of the re-filing period may not fall before the last day of the article 92 period.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Additional period of two months where temporary impossibility is recognised.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
+    "The archived text renders 'één maand' with unreadable characters; the one-month figure is read from context and must be checked in the authentic text.",
+    "Payment-institution and RVA/ONEM procedure; no direct employer or Flie obligation follows from this passage.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+  ],
+  "review": null
+}
