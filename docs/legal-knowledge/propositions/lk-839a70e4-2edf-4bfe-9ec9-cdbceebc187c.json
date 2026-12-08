@@ -4,7 +4,7 @@
   "kind": "obligation",
   "title": "Royal Decree No. 38 art. 15/1 § 6: contractor must withhold 15% when paying a subcontractor with self-employed social debts",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
     {
       "id": "e1",
@@ -13,6 +13,30 @@
       "passageId": "p-b318df032fa7a5a808cf9e5c",
       "versionId": "",
       "quote": "De aannemer die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\nonderaannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van een voor het publiek\ntoegankelijke gegevensbank, dat hij sociale schulden heeft, is verplicht bij die betaling 15 pct. van het door hem\nverschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden en te storten aan het\nRijksinstituut, volgens de door de Koning bepaalde regels."
+    },
+    {
+      "id": "e2",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-dc87e38539ba4a87762e31f5",
+      "versionId": "",
+      "quote": "in paragraaf 6 worden de woorden \"voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 2\" vervangen door de woorden \"voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 4\"."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "quote": "publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting."
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "quote": "(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>"
     }
   ],
   "actor": {
@@ -27,6 +51,10 @@
     {
       "text": "At the moment of payment, a publicly accessible database shows that the subcontractor has social debts.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The replaced § 4 (art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 per Justel) gives the public database evidential value for the § 6 duty; art. 142, 3° changed the database reference only in the first paragraph of § 6.",
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "exceptions": [],
@@ -43,9 +71,9 @@
     }
   ],
   "limitations": [
-    "Justel consolidated Dutch text (amendments published up to 1 June 2026) only; verify the authentic Belgisch Staatsblad publication, the current consolidated version, the effective date of each amendment and any later amendments or implementing royal decrees before relying on it.",
+    "Justel consolidated Dutch text (amendments published up to 1 June 2026) and the Justel copies of the Programme Act of 30 May 2026 and the royal decree of 25 November 2025 only; verify the authentic Belgisch Staatsblad publications and any amendment or implementing decree published after 1 June 2026 before relying on them.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
-    "Unlike the first paragraph, this paragraph was not amended by the Law of 30 May 2026 to refer to the § 4 database and still says 'een voor het publiek toegankelijke gegevensbank'; confirm the intended database. The private-client exception of § 7 concerns clients and does not obviously apply here. Start date and payment rules depend on an unarchived royal decree."
+    "Confirmed 2026-12-08 against programme-act-2026 art. 142, 3°: it replaces only the words 'voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 2', which occur in the first paragraph of § 6; this second paragraph still reads 'een voor het publiek toegankelijke gegevensbank'. The replaced § 4 creates one public database with evidential value 'voor de uitvoering van de in § 6 bedoelde verplichting', which covers both paragraphs of § 6 and supports reading this paragraph as the same database, but the text does not say so. The private-client exception of § 7 concerns clients and does not obviously apply here. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable."
   ],
   "review": null
 }
