@@ -987,3 +987,157 @@ Checked 57 propositions (A05, A08, A09, A11). Changed 21. All 21 changed files p
 - Not bearing on this list: the Checkinatwork start date, the RSVZ withholding start and the RSVZ 50% cap were not in my propositions. None of my four sources address them.
 
 Validation: all 39 files OK (checkprops). Prettier applied to the 7 edited files. Stale p-IDs in the 39 files: 0. Nothing committed.
+
+## Sixth update with main's new downloads
+
+Main added RSZ guidance on Check in and out at work (employer page, who uses the service) and Catena (chain declaration FAQ), Chamber dossier pages for the Programme Act of 30 May 2026 (56K1378), the income tax reform Act of 15 July 2026 (56K1243) and the flexi-jobs Act of 28 June 2026 (56K1526), the FOD Financiën page on overtime for works in immovable property and three FOD WASO pages on part-time work. All are guidance or procedure pages, not law. Three checks applied them; only `limitations` changed. Conflicts with a law text are recorded as `Contradiction:`.
+
+## RSZ Check in and out at work pages and the Programme Act 2026 dossier
+
+
+### New sources applied
+- `chamber-dossier-56k1378-programme-act-2026` (procedure page, not law), `p-906b1be9578167fef9fab092`: bill 56K1378 filed 23/02/2026, art. 74 unicameral procedure, Chamber vote 28/05/2026, Act dated 30/05/2026, Gazette date 01/06/2026 (no. 119). `p-19a2df14c5e5976405af3aaf`: adopted text doc 042 of 28/05/2026. `p-9aa7146a99408c269974a09f` / `p-385192dfefd72be062971740`: social affairs committee handled bill arts. 52-84 and 97-137 (report 025 of 20/03/2026, supplementary report 039 of 27/05/2026). It matches the Justel header of `programme-act-2026` (`p-5769e094b53bee7945bbdfe1`: published 1 June 2026, no. 2026003986, p. 29687). It does not map bill articles to Act arts. 124-131, shows no sanction date, and none of the documents themselves is archived.
+- `rsz-ciao-employer-page` (guidance), `p-adde38ff67dfbc2ddda3fed0`, `p-1bf8629313e90e92cfb2937d`, `p-0641e6d451465f0caf204963`: IN/OUT for works in immovable property (except cleaning) and ready-mix concrete from 1 April 2027, threshold EUR 500,000 excl. VAT, citing Programme Act 2026 arts. 124-131; IN on arrival, OUT on leaving, no breaks, no advance registration. The page also carries a 23/10/2026 item, so it still says 1 April 2027 after the royal decree of 16 September 2026 was published, and it does not cite that decree. `p-6022d6527defab1c947d7bf2`, `p-bf2d5860fa9e4739d2bb0668`, `p-fe9d97a5a9be092557970fc6`, `p-1121e86ae98c5c6c83ab8281`: cleaning registration "since 1 September 2024", thresholds 30,000/5,000/none, breaks registered, legal basis Programme Act 2022 arts. 22-48 and 49, scope table (cleaning before or after renovation is in scope).
+- `rsz-ciao-who` (guidance), `p-ca7a5fa56c2b3d01fc9fceec`, `p-f4204a25ab33f47b40264dd8`, `p-1a5c618601d342f94901b74c`, `p-487602b358727ca124d4c4dc`, `p-bfa84f645166527572e18812`: the service is used now for cleaning and from 1 April 2027 for construction; employer, contractor and agency-user duties; consultation rights; 30-day error-correction window (no law text found for 30 days).
+- `rsz-catena-chain-declaration-faq` (guidance), `p-85f26ca7ca897d3fea272a0f`, `p-c1c796e0317a5ad8f77d655e`: the 30,000/5,000 exemption (matches royal-decree-2007-12-27 art. 31), thresholds computed per contract, and a declaration at least 15 calendar days before works on temporary or mobile sites (that period matches the RD 25 January 2001 art. 46 prior-notice rule, not art. 30bis § 7). `p-b6db50a680cb8d09b84670a7`: cleaning is declared under the same thresholds; who is declared as a subcontractor. `p-d18a234b5f012e7a559b194f`, `p-343c98d95556e67b58d27874`: concrete-plant lists, cross-matching with Checkinatwork, fields only RSZ can change. `p-1955a1c739da6f80118266e8`: Catena and CIaO apply from 1 April 2027.
+
+### Propositions changed
+- [Registration on construction sites at each arrival and departure, with own means when the social security onli](../propositions/lk-47f4364c-db3f-4846-b262-8988321a843c.json): dossier dates (filed 23 Feb, adopted 28 May, Act 30 May, Gazette 1 June 2026) match Justel header; RSZ CIaO pages: 1 April 2027, EUR 500,000, no breaks, no advance registration; Contradiction with 1 January 2027
+- [Registered data on construction sites: time of each arrival and departure, enterprise number of self-employed ](../propositions/lk-57eb9e5f-8aba-4471-a767-051a1448963e.json): dossier dates (filed 23 Feb, adopted 28 May, Act 30 May, Gazette 1 June 2026) match Justel header; RSZ CIaO pages: 1 April 2027, EUR 500,000, no breaks, no advance registration; Contradiction with 1 January 2027; Catena FAQ: concrete-plant approximate subcontractors, cross-matching with Checkinatwork, RSZ-only fields
+- [Contractors and subcontractors must enable registration before entering or leaving the site; data transmitted ](../propositions/lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json): dossier dates (filed 23 Feb, adopted 28 May, Act 30 May, Gazette 1 June 2026) match Justel header; RSZ CIaO pages: 1 April 2027, EUR 500,000, no breaks, no advance registration; Contradiction with 1 January 2027; rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Responsibility for delivery, placement and proper functioning of the registration device on the site (Programm](../propositions/lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc.json): dossier dates (filed 23 Feb, adopted 28 May, Act 30 May, Gazette 1 June 2026) match Justel header; RSZ CIaO pages: 1 April 2027, EUR 500,000, no breaks, no advance registration; Contradiction with 1 January 2027; rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Social Penal Code art. 132/1 aligned with registration at each arrival and departure (Programme Act 2026, arts](../propositions/lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8.json): dossier dates (filed 23 Feb, adopted 28 May, Act 30 May, Gazette 1 June 2026) match Justel header; RSZ CIaO pages: 1 April 2027, EUR 500,000, no breaks, no advance registration; Contradiction with 1 January 2027
+- [Bill text: each person in scope must register presence immediately and daily on arrival at the site](../propositions/lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b.json): CIaO: immediate on-site IN/OUT, no advance, no breaks; Contradiction on 1 April vs 1 January 2027
+- [Act of 8 December 2013: each person must register presence on site immediately and daily; employer supplies co](../propositions/lk-6c92090c-6c28-48df-b379-c858c73b7630.json): CIaO: immediate on-site IN/OUT, no advance, no breaks; Contradiction on 1 April vs 1 January 2027; rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Bill text: who must provide compatible registration means to workers and self-employed persons](../propositions/lk-b22b6eff-cefa-4e3f-b884-259556661389.json): rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Bill text: chain duty to provide and use the registration device from the execution manager down to every subc](../propositions/lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396.json): rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Act of 8 December 2013: execution directorate, contractors and subcontractors must make the registration syste](../propositions/lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c.json): rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Bill text: contractors and subcontractors must ensure correct registration and registration before entering th](../propositions/lk-5de874c9-0586-4b20-b126-c6261cc74b9c.json): rsz-ciao-who restates chain, transmission and compatible-means duties
+- [Bill text: employer presence-registration duties for agency workers rest on the user undertaking](../propositions/lk-020cdcb6-e8f2-4397-b781-e212327b8346.json): rsz-ciao-who: user provides means to agency worker or fixes method by contract
+- [Bill text: access to presence data by inspectors, social-security institutions and site actors](../propositions/lk-20919dea-8500-4819-9a2e-71005602170c.json): rsz-ciao-who: consultation rights; 30-day error correction is RSZ practice, not found in law
+- [Bill text: presence registration applies to sites with works of at least EUR 800,000 excluding VAT](../propositions/lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8.json): RSZ confirms EUR 500,000; start date contradiction noted
+- [Act of 8 December 2013: presence registration applies to temporary or mobile construction sites with works of ](../propositions/lk-6df412f6-e660-42d0-a5d9-636afcb042d9.json): RSZ confirms EUR 500,000; start date contradiction noted
+- [Bill text: persons within the personal scope of the presence-registration section (proposed art. 31bis § 1 Wel](../propositions/lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446.json): rsz-ciao-who user list omits directorates/coordinators; settles nothing
+- [Commencement of the cleaning/maintenance presence registration chapter: royal decree date, at the latest 1 Jan](../propositions/lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47.json): Contradiction: RSZ says cleaning duty since 1 September 2024 vs Justel 1 January 2024 annotations
+- [Royal decree of 15 May 2024 on cleaning presence registration enters into force on 1 September 2024](../propositions/lk-93775fe1-ceef-4825-9d10-0a111c8e9360.json): RSZ confirms 1 September 2024
+- [Presence and rest breaks of every natural person at a cleaning/maintenance workplace must be registered electr](../propositions/lk-32d255b2-eb78-4493-9f1a-b141ecd3166d.json): RSZ: IN at start, OUT at end, breaks registered (cleaning)
+- [Workers must register start, end and breaks, and employers/contractors their arrival and departure, at the mom](../propositions/lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07.json): RSZ: IN at start, OUT at end, breaks registered (cleaning)
+- [Each contractor and subcontractor must ensure correct registration and real-time start/end and break registrat](../propositions/lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5.json): RSZ: IN at start, OUT at end, breaks registered (cleaning)
+- [Scope of the presence registration regime for cleaning and/or maintenance activities (Programme Act 26 Decembe](../propositions/lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8.json): RSZ thresholds 30,000/5,000/none and scope table (post-renovation cleaning in scope)
+- [Construction-site presence registration (Wellbeing Act Chapter V Section 4) does not apply to persons and acti](../propositions/lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531.json): post-renovation cleaning falls under the cleaning regime per RSZ
+- [Article 30bis section 9 limitation of the declaration of works does not apply to cleaning and/or maintenance a](../propositions/lk-a6906751-21df-4b23-bc15-a6a134413e14.json): Contradiction: RSZ applies 30,000/5,000 thresholds to cleaning despite art. 49 wording (Justel: art. 49 version not in force)
+- [RSZ application to consult cleaning presence data and request rectification with supporting evidence](../propositions/lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa.json): rsz-ciao-who: 30-day correction window is RSZ practice, not in the decree
+- [Employer supplies compatible registration means; contractor checks self-employed; temp-work user bears employe](../propositions/lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb.json): rsz-ciao-who restates employer/contractor/agency duties for the CIaO (cleaning) service
+- [Contractors and subcontractors must use and pass down the presence registration system and keep the device wor](../propositions/lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887.json): rsz-ciao-who restates employer/contractor/agency duties for the CIaO (cleaning) service
+- [Bill text: the King may exempt small works from the declaration of works, with separate limits for no or one s](../propositions/lk-2165a54e-e51f-460e-835f-105accf21097.json): Catena FAQ confirms 30,000/5,000 exemption; per-contract calculation and notification are RSZ practice
+- [Act of 8 December 2013 empowers the King to limit art. 30bis §§ 7 and 8 (declaration of works) to works above ](../propositions/lk-b1355821-143f-4629-9d53-10aeaf1b8eb7.json): Catena FAQ confirms 30,000/5,000 exemption; per-contract calculation and notification are RSZ practice
+- [Annex base text of article 30bis § 7-8 (2013): declaration of works before starting, subcontractor notices and](../propositions/lk-bade9f6a-1460-4914-b2c1-3890a9550667.json): Catena FAQ 15 calendar days = prior-notice rule (RD 2001 art. 46), not art. 30bis § 7
+- [Explanatory memorandum: site-opening and safety declarations that were merged into the article 30bis declarati](../propositions/lk-9b7519fb-0ca3-4803-9a2d-834b0406800b.json): Catena FAQ 15 calendar days = prior-notice rule (RD 2001 art. 46), not art. 30bis § 7
+- [Bill text and memorandum: one prior declaration of works via the NSSO application, combining social-security a](../propositions/lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6.json): Catena FAQ 15 calendar days = prior-notice rule (RD 2001 art. 46), not art. 30bis § 7
+- [Bill text: who is assimilated to the contractor for the article 30bis § 7 declaration of works](../propositions/lk-5654ec6f-922a-4032-b790-9da26377e845.json): Catena FAQ: promoter declares when assimilated; partnerships declare via manager
+- [Act of 8 December 2013 redefines 'works' in art. 30bis § 1, 1° (VAT royal decree no. 1 art. 20 § 2 works, plus](../propositions/lk-f63431b6-3151-4d97-b396-72b7e7b1a205.json): Catena FAQ: only immovable-works subcontractors declared; private clients, no-staff subcontractors declared
+
+### Contradictions
+- Checkinatwork start date: RSZ CIaO employer page and who page, and the Catena FAQ (all guidance) give 1 April 2027. The employer page still says this in a version dated after 23 October 2026. royal-decree-2026-09-16 art. 8 (`p-234af3c95525b1b18e73b4d0`) and Programme Act 2026 arts. 129 and 131 give 1 January 2027. This is unresolved: guidance does not move a commencement set by law, and no archived legal text sets 1 April 2027. Recorded in the five A11 propositions and in lk-d27f9f02, lk-6c92090c, lk-fecc17a0 and lk-6df412f6.
+- Cleaning start date (lk-7a3e90a5): RSZ says the duty applies "since 1 September 2024", which is when the royal decree of 15 May 2024 took effect. The Justel annotations give 1 January 2024 for the Programme Act 2022 chapter.
+- Art. 30bis § 9 and cleaning (lk-a6906751): RSZ applies the 30,000/5,000 thresholds to cleaning and names art. 49 as part of the legal basis. Art. 49's wording would remove that limitation for cleaning. The RSZ practice matches Justel, which annotates the art. 49 version "Inwerkingtreding: onbepaald" (not yet in force), but guidance does not settle the point.
+- Chamber dossier against earlier citations: no conflict. The adoption and publication dates match the Justel header and the existing "Belgian Official Gazette of 1 June 2026" statements. No proposition in this list cited a 56K1378 document number.
+
+### Still open
+- Which bill articles of 56K1378 became Programme Act arts. 124-131. The bill (001), reports (024/025/039) and adopted text (042) are not archived.
+- The 1 April 2027 against 1 January 2027 commencement (see above). No archived legal text moves the date.
+- Ready-mix concrete delivery in the CIaO scope: not named in welfare-act-1996, programme-act-2026 or vat-royal-decree-1-art-20 (searched "stortklaar beton" and "beton").
+- RSZ's 30-day correction window and its per-contract threshold calculation: not traced to any archived law text.
+- The 23/10/2026 RSZ item suspending chain declaration, presence registration and withholding for moving (removal) activities under the Act of 15 May 2024 was not applied, because no proposition in this list covers moving activities.
+- `rsvz-withholding-start-2026-10-30` still has no archived copy (not relevant to this list).
+
+## Catena FAQ and chain liability
+
+
+Scope: 89 propositions (G2 + G3 lists). 16 changed (limitations only). All 16 pass checkprops; prettier applied; 0 stale p-IDs across all 89 files.
+
+### New sources applied
+- `chamber-dossier-56k1378-programme-act-2026` (procedure page, not law), `p-906b1be9578167fef9fab092`: bill DOC 56K1378/001 filed 23 Feb 2026, Chamber vote 28 May 2026, Act dated 30 May 2026, Belgian Official Gazette 1 June 2026 (no. 119). Confirms that the "in force 11 June 2026" already noted for the Act's amendments to RD no. 38 (arts. 142-144) is the tenth day after publication. Shows no article content or enacted numbering.
+- `rsz-catena-chain-declaration-faq` (RSZ guidance, not law):
+  - `p-85f26ca7ca897d3fea272a0f`, `p-c1c796e0317a5ad8f77d655e`: the contractor declares before the works start (15 calendar days before for temporary or mobile sites and asbestos). Exemption "from 1 Jan 2014" below EUR 30,000 without a subcontractor or EUR 5,000 with one, computed per contract, with an immediate declaration if a condition stops being met. The FAQ's example and its wording ("totaalbedrag") read EUR 5,000 as the contract total.
+  - `p-d18a234b5f012e7a559b194f`, `p-ac1b0827b605bb2838b9cc1b`: declaration number, adding subcontractors, end-date rules (continuous works at most 1 year since 1 Jan 2025).
+  - `p-b6db50a680cb8d09b84670a7`: cleaning under the Programme Act of 26 Dec 2022 is declared under art. 30bis with the same thresholds. A declaration is always required with more than one subcontractor.
+  - `p-d82cab9b44277444b636d4dc`: private-person works are still declared, but the private principal does not withhold. Subcontractors without staff are declared.
+  - `p-1955a1c739da6f80118266e8`: Catena and "Check in and out at work" are used from 1 April 2027.
+- Archived law texts read because the FAQ pointed to them:
+  - `programme-act-2026` art. 124 (`p-6393a50b6bff817441c78085`) and art. 129 (`p-47597634d45b168bbc6e784a`): the art. 30 works-declaration ID becomes part of each site presence registration, commencing at the latest 1 Jan 2027.
+  - `checkinatwork-amendment-royal-decree-2026-09-16` art. 8 (`p-58a882a36626cf89fd8e3060`): Title 6 ch. 1 of the Act of 30 May 2026 enters into force on 1 Jan 2027.
+  - `programme-act-2022-12-26` art. 49 (`p-27cb870173d7974c2e43d2a2`): no § 9 threshold limitation for cleaning. Art. 52 (`p-2751d491bbf7b924a6bd4afb`) leaves its entry into force to the King.
+  - `social-security-act-1969` art. 30bis §§ 9-10 (`p-d256381376ae461ceb970f84`, `p-424476065e5497d5fae724d0`, text updated to 2 July 2026): the art. 49 sentence is absent, and § 10 holds the private-principal exclusion.
+- Not applicable to these lists: 56K1243 (income tax reform), 56K1526 (flexi-jobs), the CIAO pages, fin-overtime and the FOD WASO part-time pages.
+
+### Propositions changed
+- [Art. 30 notification](../propositions/lk-03df5a3f-6303-4628-8b26-47e441be332f.json): adds the FAQ practice, the art. 124 link of the declaration ID to presence registration (1 Jan 2027), and a contradiction line on the 1 April 2027 date.
+- [Art. 31 exemptions](../propositions/lk-a256f07f-419a-49f2-85e4-27c0093d0a9b.json): "NSSO instructions not archived" corrected. The FAQ reads EUR 5,000 as the contract total. Adds the cleaning point under art. 49, whose commencement is left to the King.
+- [Report to the King, EUR 25,000](../propositions/lk-f7956d6b-7d00-445e-8ab8-c5feb7f447eb.json): the FAQ confirms 30,000/5,000 since 2014 and that more than one subcontractor always triggers a declaration. Catena from 1 April 2027.
+- [Flemish due-diligence thresholds](../propositions/lk-2661e5c8-284c-4221-b5c9-821a9f479f04.json): the FAQ applies the federal thresholds to cleaning. Art. 49 would remove them if brought into force.
+- [Recovery code art. 58](../propositions/lk-abd95904-7ee4-47cf-905d-4169aba39be0.json): parallel RSZ practice (private-person works declared, no withholding) and § 10.
+- [RD 38 art. 15/1 works](../propositions/lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053.json): 56K1378 dossier dates. The RSZ FAQ treats such cleaning as art. 30bis declaration work, which is consistent but does not settle the point.
+- 56K1378 dossier dates, with the note that 11 June 2026 is consistent with publication on 1 June 2026:
+  - [KBO register mandataries](../propositions/lk-e444775a-755b-4395-b6bf-274d1e920f87.json)
+  - [Bill: working partners](../propositions/lk-fe56980c-06a5-413e-b617-f2e78240fda6.json)
+  - [Bill: helpers](../propositions/lk-6b00cb7f-90e8-40eb-baa6-ff6ab218d957.json)
+  - [RSVZ database/check site](../propositions/lk-8cb77b51-f524-4cae-8b51-8edd0d334942.json)
+  - [RSVZ check before payment](../propositions/lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json)
+  - [RSVZ public database](../propositions/lk-5b923548-3f7a-429d-93fc-27cbe04083f9.json)
+- 56K1378 dossier dates only:
+  - [Register for inspectors](../propositions/lk-8ad73718-709b-419a-9d63-ccd02e910c52.json)
+  - [Twelve-month fine notice](../propositions/lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd.json)
+  - [Working-partner definition](../propositions/lk-ab6ec5ae-a6b2-4323-8644-3af7074ffa97.json)
+  - [RSVZ transfer fine](../propositions/lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea.json)
+
+### Contradictions
+- [Art. 30 notification](../propositions/lk-03df5a3f-6303-4628-8b26-47e441be332f.json): RSZ guidance (Catena FAQ `p-1955a1c739da6f80118266e8`; rsz-ciao-who `p-ca7a5fa56c2b3d01fc9fceec`) gives 1 April 2027 for Catena and Check in and out. The law gives 1 Jan 2027: checkinatwork-amendment-royal-decree-2026-09-16 art. 8 (`p-58a882a36626cf89fd8e3060`), bringing in programme-act-2026 Title 6 ch. 1. No archived instrument moving the date to 1 April was found by searching "1 april 2027"; Liantis (commentary) only reports RSZ's confirmation. The guidance does not settle the law.
+- Not a contradiction, but a gap: the FAQ applies the 30,000/5,000 thresholds to cleaning, while programme-act-2022-12-26 art. 49 would disapply them. Art. 49 is not commenced in the consolidated art. 30bis § 9 (copy of 2 July 2026), so the FAQ matches the current consolidated text.
+
+### Still open
+- The instrument behind the RSVZ withholding start on 30 Oct 2026 (`rsvz-withholding-start-2026-10-30`, NO_COPY). No new source addresses it.
+- Whether an instrument postponed the Checkinatwork/Catena start to 1 April 2027 (possibly the decree reported by beswic-check-out-at-work-2026-10-09; not checked here, since it belongs to the attendance lists).
+- Whether programme-act-2022-12-26 art. 49 has been brought into force.
+- The legal basis of the FAQ's 15-day lead time for temporary or mobile sites and asbestos (likely welfare-at-work prior notice; not traced).
+- The DOC 55 3697/010 and /016 citations (2023 Programme Act) cannot be checked against a dossier page; only 56K1378, 56K1243 and 56K1526 dossiers are archived.
+
+## Chamber dossiers and the FOD Financiën overtime page
+
+
+### New sources applied
+- `chamber-dossier-56k1243-income-tax-reform-2026` (procedure page, not law), `p-855b1ab689f05542785bbe94`, `p-b89bef2a190eac73c06201e9`, `p-c282f9e40e3408e25619549b`: bill 56K1243/001 filed 17 Dec 2025 (art. 74), urgency 15 Jan 2026, plenary adoption 9 Jul 2026, adopted text 56K1243/011, Gazette no. 167. The page gives "Datum wet 29/07/2026" and "Staatsblad datum 15/07/2026". The Justel text of the Act of 15 July 2026 shows it was signed on 15 Jul 2026 (`p-861875ccb1937cf26f7383f6`) and published on 29 Jul 2026 (`p-46da0a28d6f85078fc5b1bf1`). The dossier page appears to have the two dates swapped.
+- `chamber-dossier-56k1526-flexi-jobs-act-2026` (procedure page, not law), `p-278dc5ace3cc1fd22fd571e4`, `p-368910e35beffac6bab3f6af`, `p-307e6574642d962e9335739c`: bill 56K1526/001 filed 8 May 2026 (art. 74), urgency 13 May 2026, plenary adoption 18 Jun 2026, adopted text 56K1526/009, law dated 28 Jun 2026, Gazette of 2 Jul 2026, no. 144. This matches the Justel header of `flexi-job-amendment-act-2026-06-28` (`p-340eec42def611541c272f09`).
+- `fin-overtime-immovable-works-page` (FOD Financiën FAQ, guidance, undated): the page covers only the **overtime** withholding exemption, where works in immovable property raise the limit from 130 to 180 hours with an electronic attendance system (EARS). It says nothing about team work (art. 275/5 § 5), code 57 or a team-work hourly amount. Applied as follows:
+  - `p-381566e7501ccbc7225ed527`: definition of works in immovable property, consistent with the circulars and VAT royal decree no. 1, art. 20 § 2.
+  - `p-7e3cb7a84497d3e45311c674` and `p-05f37d00ace24f299db3e7ed`: definition of "bouwplaats"; head office excluded.
+  - `p-6c6316fc57e1164af723150e`: the second return uses codes 44/45/51/52 only, not code 57.
+  - `p-cee9295c2cafbe296559f787`: rates 32.19/41.25 pct., with no hourly amount.
+  - `p-fa9de019f89d3f1fb77d21ee` and `p-b992be0994d592688fa8c107`: nominative list and EARS proof for the overtime exemption; EARS stated as mandatory from EUR 800,000.
+- `fod-waso-part-time-extra-hours-premium`, `fod-waso-part-time-fixed-schedules`, `fod-waso-part-time-variable-schedules`: these pages bear on no G4 proposition. No G4 proposition covers part-time schedules or premiums for extra hours. Searches for fiscal, belasting, vrijstelling, flexi, werkbonus and bedrijfsvoorheffing found nothing. Nothing was applied.
+- `chamber-dossier-56k1378-programme-act-2026` (`p-906b1be9578167fef9fab092`): filed 23 Feb 2026, voted 28 May 2026, law of 30 May 2026, Gazette 1 Jun 2026, no. 119. This confirms what the A11 propositions already state ("Belgian Official Gazette of 1 June 2026"). It adds nothing they rely on, so it was not applied.
+
+### Propositions changed
+- [Flexi-job tax exemption cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json): added the 56K1243 dossier line with the date contradiction, and the 56K1526 dossier line confirming the Act of 28 June 2026.
+- [Fiscal work bonus](../propositions/lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed.json): added the 56K1243 dossier line (amendment of 15 July 2026) with the date contradiction.
+- [Flexi-job sector authorisation](../propositions/lk-da1ed738-1dc5-438b-9676-17b76ec29844.json): added the 56K1526 confirmation.
+- [Flexi-job exclusions](../propositions/lk-7db51bae-ff03-4731-b900-6f2ce2975612.json): added the 56K1526 confirmation.
+- [Flexi-wage floor and ceiling](../propositions/lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9.json): added the 56K1526 confirmation.
+- [Flexi-job declaration to RSZ](../propositions/lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json): added the 56K1526 confirmation.
+- [Works in immovable property](../propositions/lk-4d60d02c-ea56-4d10-9be1-272747582804.json): the FIN overtime FAQ definition is consistent, but it applies to the overtime measure, not § 5.
+- [On location](../propositions/lk-02af8195-9926-48d0-acc2-2a3368cb80ba.json): the FIN "bouwplaats" notion (overtime only) supports the circulars' reading but does not settle "op locatie".
+- [Return processing, code 57](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): the FIN page confirms the two-return practice for overtime codes only and does not mention code 57.
+- [Hourly wage threshold](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json): the FIN page gives no team-work amount, so the income 2027 amount remains open.
+- [Burden of proof and records](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): the FIN page's EARS and nominative-list proof applies to overtime only, not § 5. Recorded the contradiction on the EUR 800,000 threshold.
+
+### Contradictions
+- [lk-f492871d](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json), [lk-0e3b8cbe](../propositions/lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed.json): `chamber-dossier-56k1243-income-tax-reform-2026` (`p-855b1ab689f05542785bbe94`) gives the law date as 29/07/2026 and the Gazette date as 15/07/2026. `personal-income-tax-reform-act-2026-07-15` (Justel) shows signature on 15 Jul 2026 (`p-861875ccb1937cf26f7383f6`) and publication on 29 Jul 2026 (`p-46da0a28d6f85078fc5b1bf1`). The Justel text is followed.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): `fin-overtime-immovable-works-page` (`p-b992be0994d592688fa8c107`) says EARS is mandatory from EUR 800,000 excl. VAT. `beswic-check-out-at-work-2026-10-09` (`p-2dba88609328825894a05e79`) says EUR 800,000 applied from 1 Apr 2014 to 29 Feb 2016 and EUR 500,000 from 1 Mar 2016. Both are guidance, and neither settles the statutory threshold.
+- No contradiction for 56K1526: the procedure page and the Justel text agree on 28 June 2026, the Gazette of 2 July 2026 and entry into force on 1 July 2026.
+
+### Still open
+- The team-work hourly amount for income 2027: the FIN page is about overtime and gives no amount. The archive still holds only the EUR 17.64 amount for income 2026 and the EUR 13.75 base amount.
+- The code 57 wording still rests on the circular 2026/C/40 reproduction of annex IIIbis. The FIN page does not mention code 57.
+- The Belcotax flexi limits (EUR 18,440 / 18,000) against the statutory EUR 8,955: the new sources do not address this, so there is no change.
+- The 56K1243 and 56K1526 pages give procedure only. They do not settle the content of the law, and the adopted texts 56K1243/011 and 56K1526/009 are not archived as documents.
+- The Checkinatwork start date and the RSVZ instrument are outside G4. `rsvz-withholding-start-2026-10-30` is still not available.
