@@ -243,4 +243,52 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Residential renovation deadline following qualifying deed](lk-855f316f-6150-4839-8755-4d4662426483.json) | PROPOSED |
 | [Renovation requirement after change of building use](lk-06617db3-ca13-4d05-ba9b-ada3e6f87d6e.json) | PROPOSED |
 
+| [Contractor-installed air-to-air heat pump premium category](lk-b8e4ae92-1072-4c87-981d-696a758a9c31.json) | PROPOSED |
+| [Allocation of common and private works premiums in co-ownership](lk-29376d14-a0c2-42d7-9c70-680b72891fa5.json) | PROPOSED |
+| [Common-part residential premiums under March 2026 transition](lk-0c447f5e-e9cf-449c-b2d0-1cd4b1f26c2a.json) | PROPOSED |
+| [Noncommercial institution and cooperative energy premium scope](lk-66df33b5-1321-4973-b29f-68dfed097a1b.json) | PROPOSED |
+| [Historical glazing premium for 2020 final invoices](lk-27c9be9b-e20f-4ec1-a0e3-1ba385ea83ef.json) | PROPOSED |
+| [Quarter-hour meter data for active consumers from 2025](lk-1e5d6e0c-e3a3-4298-a245-9a65bd82ac34.json) | PROPOSED |
+| [Daily quarter-hour electricity data from 2026](lk-7b79ae80-b1be-4373-bc81-ead932d21826.json) | PROPOSED |
+| [Network personal-data processing information access](lk-b847e3e1-9cb6-48d4-85f4-65cc24d7da7e.json) | PROPOSED |
+| [Contractor-installed efficient interior lighting premium](lk-2ce1eec7-e67a-4ce8-84c0-437a820eb60a.json) | PROPOSED |
+| [Implementation of enterprise energy plan measures](lk-7ee3e41d-6d3f-4cc7-98fc-89613d565ad5.json) | PROPOSED |
+| [Private large-user PV peak-power escalation schedule](lk-20ef9295-bb7c-4c1b-b852-08ea5f608849.json) | PROPOSED |
+| [Private large-user PV consumption reduction exception](lk-fcb2784e-7cbe-4d34-a976-92dcc9625884.json) | PROPOSED |
+| [Public-building PV commissioning thresholds](lk-02dbc378-af34-42e5-bb53-aa18e10a0b0b.json) | PROPOSED |
+| [Public-building PV peak-power escalation schedule](lk-3c493d10-bb7a-4fd8-9468-3b04c1365cb7.json) | PROPOSED |
+| [Historical renovation interest subsidy resolutory condition](lk-51e5794e-7d79-44a7-a941-1172d1f6bc2b.json) | PROPOSED |
+| [Renovation interest subsidy new EPC deadline](lk-ec8b6ed0-9e4e-48f1-a45d-b8bf17e5c125.json) | PROPOSED |
+| [Renovation interest subsidy recovery for missed EPC](lk-a552598e-26e9-4bf1-b2c8-883ec95e7630.json) | PROPOSED |
+| [Energy expert central exam resit limit](lk-57d2be2a-0f76-4eba-bef1-f964745b6265.json) | PROPOSED |
+| [Residential EPC availability before sale publicity or deed](lk-3ca3146a-e2d3-4ad0-898f-838dc4a5a477.json) | PROPOSED |
+| [Residential EPC exception for specified expropriations](lk-398b0f41-807a-4975-b94b-d9d84131b9e2.json) | PROPOSED |
+| [Delivery of common-parts EPC to applicant](lk-2b88b980-799b-4a02-ac1e-963f288b85c1.json) | PROPOSED |
+| [Nonresidential EPC certification software](lk-29a4f5b5-7469-4ee3-bc46-dac57ed2643a.json) | PROPOSED |
+| [Adjacent parking area definition](lk-086454bb-f4aa-44dc-a8c7-75175ad68013.json) | PROPOSED |
+| [Useful green heat definition](lk-ac0997b3-6b28-41c5-9187-31b7a50a2482.json) | PROPOSED |
+| [District heating and cooling system definition](lk-9a9ee872-2590-42ea-9bb8-fb670920a50f.json) | PROPOSED |
+| [Gas digital meter installation deferral for large connections](lk-95c0ed20-3c79-4bef-996c-dd81b8fd1b5b.json) | PROPOSED |
+| [Household electricity billing and final invoice deadline](lk-e342e01c-b64b-47b6-923a-aa7f11289d26.json) | PROPOSED |
+| [Electricity bill notice of scheduled contract changes](lk-9e8d8fea-a4fa-4388-aae5-cf68b2d83140.json) | PROPOSED |
+| [Emergency dwelling repayment plan term](lk-9d6979d3-cf8e-4e8d-a523-bea0d257dff8.json) | PROPOSED |
+| [Green heat investment aid exclusion for unsigned energy agreement](lk-80e43dce-442f-4c7f-9f88-06fc1ba0a9a9.json) | PROPOSED |
+| [Green heat aid adjustment for additional support](lk-67a52c4e-19b0-426d-8e59-c4ab67c2eb71.json) | PROPOSED |
+| [Green heat aid project milestones and late commissioning consequences](lk-3b7cd5ca-f07f-493c-99b4-c63b1dc48cd4.json) | PROPOSED |
+| [Green heat subsidy recovery triggers](lk-94609585-4d51-4385-bcbc-9a84a1b9a2c3.json) | PROPOSED |
+| [VEKA on-site green heat support verification](lk-b67daaaa-5fda-4a86-a22a-4ab8d79df4b8.json) | PROPOSED |
+| [Small biogas cogeneration grant scope](lk-42075a12-90be-4828-aa85-a5f8618b3904.json) | PROPOSED |
+| [New residential EPW S-level and E-level alternative](lk-992046fc-090f-46a9-9b9b-0f899333cb74.json) | PROPOSED |
+| [Hydronic heating efficiency in deep energy renovation](lk-56bf7eb5-3ab5-42ec-a3d5-a7d4d7c68e73.json) | PROPOSED |
+| [Protected heritage renovation EPB derogations](lk-d11a90b9-57f0-424b-85bf-9065c2c4876b.json) | PROPOSED |
+| [Inventoried built heritage EPB derogations](lk-de3c94c4-aab6-4804-b5d7-53751b8d2b65.json) | PROPOSED |
+| [Small nonresidential units renovation EPC label C](lk-2be4fbc3-3cd1-4cc7-821d-25cc6f019aab.json) | PROPOSED |
+| [Existing compliant nonresidential EPC and replacement restriction](lk-3fb8fe0c-cbee-4f34-8894-743fa9991e98.json) | PROPOSED |
+| [Building systems requirement single-installation exception](lk-2b97d80c-73ec-40b5-a692-85bc4f3ec3df.json) | PROPOSED |
+| [Historical green heat project deadline suspension](lk-876c365d-6b1a-437a-bdb6-ad4047270f75.json) | PROPOSED |
+| [Historical residual heat project deadline suspension](lk-a080e4bc-1a3e-4eb6-84d2-f33e06c1a8ca.json) | PROPOSED |
+| [Historical biomethane project deadline suspension](lk-7024d5ab-a74a-4a37-9f1f-e7ca66e4bef1.json) | PROPOSED |
+| [Historical wind turbine project deadline suspension](lk-601b3382-d3cd-4fab-9153-4237e75644d1.json) | PROPOSED |
+| [Historical discretionary energy subsidy deadline suspension](lk-018f721d-5304-4c0c-9a54-f0ef2cc2fa35.json) | PROPOSED |
+
 Create a UUID v4 prefixed with lk- for each new proposition. Set review to null until the separate research review has been recorded. Never use an empty exceptions list to assert absence of exceptions. Keep raw quotes in the source language. Use the existing regulatory register for authoritative project interpretations and effective dates. Do not copy unreviewed propositions into application code.
