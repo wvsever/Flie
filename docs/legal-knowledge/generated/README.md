@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 750. Passage ranges: 96051.
+Sources: 753. Passage ranges: 96388.
 
 ## Extraction status
 
-- EXTRACTED: 737
+- EXTRACTED: 740
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -515,8 +515,11 @@ Sources: 750. Passage ranges: 96051.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
+| [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
+| [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |
+| [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), version for income 2027, FisconetPlus](sources/itc-royal-decree-art-95-2-income-2027.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1](sources/joint-committee-pc124-royal-decree-1975.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking](sources/joint-committee-royal-decree-1973-05-18.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 9 February 1971 setting up certain joint committees (cleaning)](sources/joint-committees-royal-decree-1971-02-09.md) | VERIFIED | EXTRACTED | 20 |

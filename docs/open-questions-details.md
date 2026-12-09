@@ -687,6 +687,12 @@ Not recorded as rows: a language difference the research reported in art. 17 of 
 
 Not recorded as rows: the PC 124 agency-work agreement of 2014 limits agency work to three cases while art. 23 of the Temporary Work Act forbids general sector bans from 9 April 2018 ([lk-c6511ff1](legal-knowledge/propositions/lk-c6511ff1-f178-42db-a812-00269de912c9.json)); that is a later law overriding an agreement, not two readings of one value. Birth leave counted from ten days in one text and fifteen in another gives 20 days in both for births from 1 January 2023, so it is documentation only.
 
+**Progress, 9 December 2026 (legal research P1-021 to P1-025, KB/WIB 92 texts)** — Art. 95² and annex IIIter of the KB/WIB 92 in the versions in force, now saved from FisconetPlus ([cross-check](legal-knowledge/research-results/p1-021-025-cross-check.md#kbwib-92-texts-in-force-9-december-2026)), add one conflict. It changes no behaviour of Flie.
+
+| # | Conflict | Readings and sources | Kind | Elsewhere |
+|---|---|---|---|---|
+| 46 | Nominative list for the construction team-work withholding exemption | Law against guidance: annex IIIter KB/WIB 92, point V/3 (version for income 2026, FisconetPlus), applying art. 95², § 4, says the employer "moet" keep a monthly nominative list per worker (hours of team work on site, paid suspended hours, total hours, sites, pay, tax withheld, gross hourly wage) and per site proof of the art. 30bis declaration; circular 2020/C/38 (*not law*) says the employer "may" keep a list with identity and period. Added on 9 December 2026 ([lk-251e81ce](legal-knowledge/propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json)). | Documentation only (Flie does not claim the exemption; its records must not be presented as proof) | — |
+
 ## Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c
 
 **PC 124 collective rest days: the regime of a Brussels employer that neither agrees nor decides**

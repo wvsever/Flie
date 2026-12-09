@@ -1347,3 +1347,31 @@ No new text bears on the other propositions or on the open points listed above:
 - the accident schemas;
 - the KB/WIB 92 overtime decrees of 2006, 2007 and 2017;
 - the Programme Act of 27 December 2021.
+
+## KB/WIB 92 texts in force, 9 December 2026
+
+The open item that the previous section left was the current text of art. 95² and annex IIIter. It was found on FisconetPlus and saved as administrative publications, together with the history of the article:
+
+- `itc-royal-decree-art-95-2-income-2027`
+- `itc-royal-decree-art-95-2-historical`
+- `itc-royal-decree-annex-iiiter-income-2026`
+
+Annex IIIbis for income 2026 was already saved.
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json):
+  - Team work has its own item in art. 95² since the royal decree of 19 May 2022, for pay from 1 April 2022: § 1, third paragraph, 5°, e) and § 3, c), 7°/4 (`p-e79243d24847a147c2edd324`, `p-f93b8491d5cb2174a6e1be9c`, `p-0e777326a0300cb9dd479221`). The negative amount is the lower of 18 % of the eligible pay and the tax withheld on it. Code 57 is in annex IIIbis (`p-8663481c0926d7a1f5c35eba`).
+  - The version from 1 January 2018 has no separate item for team work.
+  - Contradiction with the claim from 1 January 2027: the royal decree of 20 November 2026 requires three returns. The third return, under § 3/1, applies the correction factor, with codes 92 to 94 (`p-1c7be6c8c7e228d5c82032b9`, `p-1a6940b9484865d0605f22d2`).
+- [lk-711fc805](../propositions/lk-711fc805-b672-4921-a249-07837543b912.json): the same third return is the return side of the correction factor.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): contradiction, guidance against law. Annex IIIter, point V/3, *requires* the following (`p-1a304bfcedca2274bf8d636c`, `p-b1b11550d7a851c63c68f4d2`):
+  - a monthly nominative list per worker, with the hours of team work on site, the paid suspended hours, the total hours, the sites, the pay, the tax withheld and the gross hourly wage;
+  - per site, proof of the art. 30bis declaration.
+
+  The circular says the employer "may" keep a list. This is recorded as row 46 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).
+- [lk-b6fbd989](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): the list holds the hours from which the one-third share can be checked. The annex does not say how suspended hours count.
+
+Still open:
+
+- the royal decrees of 19 May 2022 and 20 November 2026 themselves, read here only through FisconetPlus;
+- how team work was declared from 2018 to March 2022;
+- which act wrote the one-third norm into art. 275/5, § 5.

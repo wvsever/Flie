@@ -7649,6 +7649,36 @@ const SOURCES: readonly LegalSource[] = [
   },
 
   {
+    id: 'itc-royal-decree-art-95-2-income-2027',
+    title: 'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), version for income 2027, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/971ed762-6728-4a00-a8d3-5d96fa8257f9',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'edf7d03c2c539b59870762dc0092834122b157d4dd69ebd3085444703e3b47b1',
+  },
+  {
+    id: 'itc-royal-decree-art-95-2-historical',
+    title: 'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/b46956b6-0ebb-4ff0-9567-81efed0c4614',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'af7c01cc7bd8dc67fec740b0b27235aafc3e01aec5190a4c2f501a706e0b9ae7',
+  },
+  {
+    id: 'itc-royal-decree-annex-iiiter-income-2026',
+    title: 'Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/efe4ab09-414c-44f0-b048-d2639846dfca',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
+  },
+  {
     id: 'news-flexi-job-scope-2026-06-22',
     title:
       'Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)',
