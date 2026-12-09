@@ -2,19 +2,23 @@
 """Deterministic offline legal navigation. Mechanical labels are not legal conclusions."""
 import argparse
 import collections
+import concurrent.futures
 import dataclasses
 import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
+import threading
 import xml.etree.ElementTree as ET
 import zipfile
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/legal-knowledge/generated"
+WORKERS = int(os.environ.get("LEGAL_INDEX_WORKERS") or min(16, (os.cpu_count() or 4) * 2))
 ID = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 ARTICLE = re.compile(r"^art(?:icle|ikel)?\.?\s+(premier|eerste|[0-9]+(?:[./:-][0-9]+)*[a-z]*|[A-Z]+(?:\.[A-Z0-9]+)+(?:-[0-9]+)?)(?=$|[\s.,:;§(\u2013-])", re.I)
 PARA = re.compile(r"^(§{1,2}\s*[0-9]+(?:er|bis|ter|quater)?|Absatz\s+[0-9]+)(?=$|[\s.,:;])", re.I)
@@ -129,6 +133,29 @@ def codex_text_dates(blocks):
     return found
 
 
+CACHE = ROOT / ".cache/legal-index"
+
+
+def pdf_text(path, raw):
+    """pdftotext stdout, cached by content hash (the key also covers the pdftotext command line)."""
+    key = sha(b"pdftotext -layout -enc UTF-8\0" + raw)
+    cached = CACHE / (key + ".txt")
+    try:
+        return cached.read_bytes()
+    except OSError:
+        pass
+    out = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
+                         capture_output=True, timeout=180, check=True).stdout
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = cached.with_name(f"{key}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_bytes(out)
+        os.replace(tmp, cached)
+    except OSError:
+        pass
+    return out
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -142,9 +169,7 @@ def extract(path, raw):
             notes.append("Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; "
                          "they are publisher metadata, not legal applicability.")
     elif ext == ".pdf":
-        result = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
-                                capture_output=True, timeout=180, check=True)
-        pages = result.stdout.decode("utf-8", errors="replace").split("\f")
+        pages = pdf_text(path, raw).decode("utf-8", errors="replace").split("\f")
         if pages and not pages[-1].strip():
             pages.pop()
         blocks, low = [], []
@@ -430,9 +455,11 @@ def build(root=ROOT):
     files, index, all_rows = {}, [], []
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
-    for source in sources:
+    # Extraction is I/O and subprocess bound: load sources concurrently, consume in manifest order.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        loaded = list(pool.map(lambda s: load_source(root, s), sources))
+    for source, (blocks, notes, state) in zip(sources, loaded):
         id_ = source["id"]
-        blocks, notes, state = load_source(root, source)
         rows = passages(source, blocks) if blocks else []
         counts[state] += 1
         all_rows.extend(rows)
