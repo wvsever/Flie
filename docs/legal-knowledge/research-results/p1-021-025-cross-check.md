@@ -1406,3 +1406,33 @@ Another session saved the FOD Financiën notices that set the tax-matters intere
 - 4 pct. for 2027: `legal-interest-rate-tax-notice-2026-07-02`, Gazette of 2 July 2026, `p-e689bf51aa9f19af2d1d902d`.
 
 [lk-61b93e1b](../propositions/lk-61b93e1b-7163-406b-92c0-852892a1e742.json) now cites them. The rate for 2026 and 2027 no longer rests on the FisconetPlus annotation alone. The notices for 2024 and 2025 are not archived.
+
+## Fable cross-check of new texts, 9 December 2026
+
+Four Fable reviewers read texts that other sessions archived on main against the 184 propositions, one group of texts each. Every quoted passage was then checked in the saved copies before a line was added. Only limitation lines were added, each starting "Cross-check 2026-12-09"; no claim, evidence or title changed. None of the parliamentary documents, advice, RSZ pages or API files is law.
+
+### Fines (Acts of 19 December 2025 and 16 March 2026, dossier 56-1373)
+
+- The Act of 19 December 2025 art. 2 raised the surcharge in art. 1 of the Act of 5 March 1952 from seventy to ninety decimes, in force on 1 February 2026 (Justel: published 30 December 2025). The Act of 16 March 2026 art. 2 then replaced "negentig decimes" by "2,5 opdecimes" from 1 September 2026 and left Social Penal Code arts. 102 and 103 unchanged.
+- Times 1.25 for 2.5 opdecimes, and times 10 for ninety decimes, is stated in the memorandum and by the minister in the committee report, not in an Act. The "Unsettled" multiplier point is narrowed, not settled.
+- The bill read "zeventig decimes"; the adopted text and the Act read "negentig decimes".
+- Lines added to lk-a67d8e9b, lk-1871f3a9, lk-db569018 and lk-08bec99c (level 2 amounts, which it did not give before). No transitional rule for facts before 1 February or 1 September 2026 is in the adopted text.
+- Open: the earlier art. 101 amounts (after the Act of 15 May 2024) are not archived, so the interim payable range is an inference; the FPS Employment training FAQ appears to give level 3 amounts from before 2024; the Act of 19 December 2025 arts. 3 to 5 (aggravating factor) are cited by no proposition.
+
+### Flexi-jobs (dossier 56-1526)
+
+- The published Act of 28 June 2026 was already cited. The bill of 7 May 2026 has the Act's 17 articles and numbering; all four amendments were rejected; commencement is 1 July 2026 throughout. Only the preliminary draft (start 1 April 2026, art. 7/1) is numbered differently, which matters when reading the Council of State opinion.
+- The memorandum reads art. 14 (quarterly basis in 2026) as a request to RSZ by 30 June 2026 for a decree in force on 1 October 2026. This explains the Liantis "vanaf 1 oktober 2026" reading but does not settle it in law. The dossier never mentions construction or PC 124.
+- "Reguliere voltijdse tewerkstelling" is defined only in the memorandum; the Council of State's advice to define it in the text was not followed.
+- Lines added to lk-da1ed738, lk-f492871d, lk-7db51bae, lk-3d38dfbf and lk-65c5f8f4.
+- Open: Chamber documents 56K1526/008 and /009 and the French text of the Act are not archived.
+
+### Invoice withholding (RSZ notice, BillRetainment page and OpenAPI v2, DPA advice 05/2024)
+
+- Three more RSZ sources pay the whole social withholding, including the RSVZ part, to the RSZ account "Retenue Sociale Inhoudingen". This is guidance against royal-decree-2024-07-17 art. 53bis/2 and stays unsettled.
+- The 50% cap rests on the notice and on art. 15/1, § 1, 5°; the API has no rule linking the tax and social percentages.
+- RSZ says there is no limiting certificate for the RSVZ part, which matches art. 15/1, § 6 as enacted. RSZ also puts the late and false affiliation fines in "a later phase", which narrows but does not settle the existing guidance conflict.
+- The DPA advice was given on 19 January 2024, after the Act of 22 December 2023. Its objections (public access, no starting point for the five years, controller) are not reflected in the enacted text. Its preliminary-draft article numbers are one higher than the Act's.
+- Lines added to lk-6269f266, lk-67bbe499, lk-ca3582d9, lk-851bdea3, lk-4a387049, lk-7de305a5, lk-06568953, lk-3c5f00f2, lk-bbe539e2, lk-5b923548, lk-8cb77b51, lk-0f5d6242 and lk-a256f07f.
+- Corrected before adding: a proposed amount for the RSZ limiting certificate was dropped because no archived text gives it, and the five-year retention was placed in § 2 of the 2023 Act, which the 2026 Act did not replace.
+- Open: the OpenAPI file has no indexed passages and its payment example is inconsistent (35% of 100,000 eurocents given as 50,000), so it must not be copied into mock fixtures; Council of State advice 74.803 and the RSZ test-scenario PDF are not archived.
