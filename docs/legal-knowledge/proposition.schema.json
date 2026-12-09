@@ -115,6 +115,33 @@
         "minLength": 1
       }
     },
+    "secondOpinions": {
+      "description": "Optional advisory second readings, oldest first, such as Fable's review against the saved texts. They are not a review decision and do not change the status.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reviewer", "reviewedOn", "verdict", "report"],
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "verdict": {
+            "enum": ["OK", "CORRECTED", "NEEDS_HUMAN", "REJECT_RECOMMENDED"]
+          },
+          "report": {
+            "type": "string",
+            "pattern": "^docs/legal-knowledge/research-results/[^#]+\\.md(#[a-z0-9-]+)?$"
+          }
+        }
+      }
+    },
     "review": {
       "oneOf": [
         {

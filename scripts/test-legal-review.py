@@ -53,6 +53,38 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             review.validate(proposal, *args)
 
+    def test_second_opinions_are_advisory_and_validated(self):
+        source, p, reg, proposal = fixture()
+        args = ({source["id"]: source}, {p["id"]: p}, {reg}, lambda sid, pid: "The worker must report.")
+        before = review.proposition_digest(proposal)
+        opinion = {"reviewer": "Fable", "reviewedOn": "2020-01-01", "verdict": "CORRECTED",
+                   "report": "docs/legal-knowledge/research-results/synthetic-review.md"}
+        proposal["secondOpinions"] = [opinion]
+        self.assertEqual(review.validate(proposal, *args), "PROPOSED")
+        self.assertEqual(review.proposition_digest(proposal), before)
+        proposal["review"] = {"decision": "RESEARCH_REVIEWED", "reviewer": "synthetic reviewer",
+            "reviewedOn": "2020-01-02", "registerId": reg, "propositionSha256": before,
+            "originalChecked": True, "applicabilityChecked": True, "notes": "Synthetic only."}
+        proposal["secondOpinions"].append(dict(opinion, reviewedOn="2020-01-03", verdict="OK"))
+        self.assertEqual(review.validate(proposal, *args), "RESEARCH_REVIEWED")
+        proposal["review"] = None
+        for change in [{"verdict": "APPROVED"}, {"reviewer": " "}, {"reviewedOn": "2999-01-01"},
+                       {"report": "docs/other.md"}, {"report": "docs/legal-knowledge/research-results/../x.md"},
+                       {"extra": "field"}]:
+            bad = copy.deepcopy(proposal)
+            bad["secondOpinions"] = [dict(opinion, **change)]
+            with self.assertRaises(ValueError):
+                review.validate(bad, *args)
+        bad = copy.deepcopy(proposal)
+        bad["secondOpinions"] = [dict(opinion, reviewedOn="2020-02-01"), opinion]
+        with self.assertRaises(ValueError):
+            review.validate(bad, *args)
+        bad["secondOpinions"] = []
+        with self.assertRaises(ValueError):
+            review.validate(bad, *args)
+        with self.assertRaises(ValueError):
+            review.validate(proposal, *args, report_exists=lambda path: False)
+
     def test_queue_groups_all_candidates_and_detects_missing(self):
         source, p, _, _ = fixture()
         with tempfile.TemporaryDirectory() as temp:
