@@ -1032,6 +1032,15 @@ Texts that the [follow-up of legal research P1-046 to P1-050](legal-knowledge/re
 | `rsz-dmfa-remuneration-codes` | [RSZ](https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/fill_in_dmfa/dmfa_fillinrules/salarydata/remunerationcode.html), DmfA instructions (latest), remuneration codes; *not law* | fetch | INSTRUCTION | VERIFIED | 230,102 | `08bf2db86cd85595582509a843d6b2c15a3e40f9a442c5e51d6cda7ce9be4aa2` |
 | `rsz-restructuring-reduction` | [RSZ](https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/instructions/deductions/structuralreduction_targetgroupreductions/restructuring.html), DmfA instructions (latest), target-group reduction for restructuring; *not law* | fetch | INSTRUCTION | VERIFIED | 207,582 | `bc8206fb5f1d06f942a9fef789b25b53af86fd25760174eaf3da76883837eef9` |
 
+## Copies taken on 9 December 2026 (P1-031 to P1-035 follow-up)
+
+Texts that the update of the P1-031 to P1-035 propositions named as missing. The binding royal decrees of agreements 155214 and 85650 and the PC 124 notice decree in force on 31 December 2013 are only in the Gazette or Justel, which answer scripted requests with a CAPTCHA; they stay on [texts to download](texts-to-download.md).
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `constitutional-court-2015-116` | [Constitutional Court](https://nl.const-court.be/public/n/2015/2015-116n.pdf), ruling 116/2015 of 17 September 2015 annulling art. 70, § 4 of the Act of 26 December 2013, Dutch, PDF | fetch | CASE_LAW | VERIFIED | 254,593 | `6b001c25a111f9da0d82eaf4ae6e9f26261abc3e9dc7af3fba6a48c69708a1d2` |
+| `pc124-cao-2007-09-13-fixed-term-replacement-contracts` | [FOD WASO](https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2007-004205.pdf), registration number 85650/CO/124, fixed-term and replacement contracts (seniority, probation); binding royal decree of 18 May 2008 per the FOD WASO search, PDF | fetch | CAO | VERIFIED | 27,388 | `1a38192adbf346de39340e63775912dbf916f45aa163f983b010f15d07046e8f` |
+
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.
