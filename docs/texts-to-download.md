@@ -165,3 +165,42 @@ The five batch reports in [research results](legal-knowledge/research-results/) 
 - [x] Texts the P1-058 report names as missing for accidents at work. *Saved 8 December 2026:* `aggravated-risk-royal-decree-2008-12-23` (the royal decree on disproportionately aggravated risks behind arts. 49bis and 49ter, Justel text to 6 March 2024) and `fedris-terminology-accidents-at-work` (Fedris, guidance: the base wage from 1 January 2026 is at most EUR 58,096.10 and at least EUR 8,666.78). Still missing: the FPS FAQ on equivalent basic safety trainings and the FPS lists of recognised asbestos removal companies, simple-handling companies and training organisers.
 - [x] The 2026 amounts of the attachable part of wages (Judicial Code art. 1409, § 2), named by the P1-051 to P1-055 follow-up. *Saved 8 December 2026:* `attachable-wage-amounts-royal-decree-2025-12-03`: from 1 January 2026 the brackets are 1,419, 1,524, 1,682 and 1,839 euro and the supplement per dependent child is 88 euro. The Walloon decree of 30 April 2009 named by the P1-060 report was already saved as `walloon-road-works-decree-2009` (Wallex, French).
 - [x] The royal decree that defines the protected-income code employers give their bank under Judicial Code art. 1411bis (P1-051 to P1-055 follow-up). *Saved 8 December 2026:* `protected-income-code-royal-decree-2006-07-04` (art. 1: the payer puts /A/ in the transfer order for wages under arts. 1409, § 1 and 1409bis; /B/ and /C/ for other protected amounts) and `protected-income-account-royal-decree-2006-12-13` (art. 1411quater).
+
+## From legal research P1-046 to P1-050 (9 December 2026)
+
+The [open-item follow-up of P1-046 to P1-050](legal-knowledge/research-results/p1-046-050-followup.md) names texts the saved archive does not hold. Nothing below has been saved yet. Items marked *not law* are guidance or registers.
+
+Temporary unemployment and social security (P1-046, P1-048, P1-049):
+
+- [ ] Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the unemployment royal decree (numac 2024203552) and the ministerial decree of the same date (numac 2024203551) (P1-046).
+- [ ] Programme Act (I) of 24 December 2002, title IV, chapter 7 (numac 2002021488), and its royal decree of 16 May 2003 (numac 2003012302): the structural reduction of social-security contributions (P1-046).
+- [ ] Royal decree of 18 July 2002 on the social maribel (numac 2002022549); Programme Act of 27 December 2004 (numac 2004021170) and Act of 22 December 2008 (I) (numac 2008021119) on hiring-linked reductions (P1-046).
+- [ ] Programme Act of 30 May 2026, art. 132 and following; the saved `programme-act-2026` holds arts. 124 to 131 only (P1-046).
+- [ ] Annex III to the royal decree implementing the Income Tax Code 1992 (withholding scales), for the withholding on temporary-unemployment benefits (P1-046).
+- [ ] RVA's current indexed temporary-unemployment amounts and its guidance on strike or lock-out communications, *not law* (P1-049); FOD WASO page with the indexed art. 29 allowance amounts, RSZ DmfA wage codes and restructuring request form, *not law* (P1-046).
+- [ ] A PC 124 decision on the 2027 building holiday under art. 63 of the royal decree of 30 March 1967, if one exists (P1-046).
+- [ ] An RVA instruction on correcting and cancelling temporary-unemployment notices, if one exists, *not law* (P1-048).
+- [ ] Any ministerial provision naming categories under art. 74, § 1 of the unemployment royal decree; regional rules that replaced or kept art. 152quater (P1-049).
+
+Agency work and the Social Penal Code (P1-047, P1-048, P1-050):
+
+- [ ] Act of 19 December 2025 raising surcharges and the fine for Social Penal Code infringements with an aggravating factor (numac 2025009854) and its explanatory memorandum (P1-047).
+- [ ] Belgian Official Gazette of 1 April 2026, numac 2026002190, Dutch and French: the published Act of 16 March 2026, to settle the commencement of its art. 40 (P1-047).
+- [ ] Act of 18 May 2026 on voluntary overtime and the Social Penal Code (numac 2026201466); the saved `labour-act-2026-05-18` is the other Act of that date (P1-047).
+- [ ] Act of 15 January 2018 on various labour provisions (numac 2018200516), arts. 22, 23 and its commencement article (P1-047).
+- [ ] Brussels ordinance of 1 February 2024 on economic migration (numac 2024001045) (P1-047).
+- [ ] Criminal Code of 29 February 2024, Book I (numac 2024002052), arts. 36, 38 and 78 and what "opzettelijk" means (P1-048, P1-050); Act of 30 March 2026 harmonising Justice legislation with the Criminal Code II (numac 2026002492) (P1-050).
+- [ ] National Labour Council agreement no. 108 coordinated with no. 108/2 (temporary work), and the PC 124 agency-work agreement 125614/CO/124 with any later one (P1-048); PC 322 agreements on agency workers' pay at construction users (P1-048).
+- [ ] Special Act of 8 August 1980, art. 6, § 1, IX, as amended by the Special Act of 6 January 2014 (P1-048).
+- [ ] Constitutional Court judgment no. 96/2026 of 10 September 2026 on art. 212, § 1 of the Programme Act of 18 July 2025 (P1-048).
+
+Social documents, wages and work rules (P1-047, P1-049, P1-050):
+
+- [ ] Royal decree of 17 June 1994 on the attendance register (numac 1994012463) and Justel's list of implementing decrees of royal decree no. 5; Justel's current pages of royal decree no. 5 and of the royal decree of 8 August 1980 (P1-047).
+- [ ] The other implementing decrees of the Act of 6 April 1960 (only the decree of 30 May 1960 is saved) (P1-047).
+- [ ] Royal decrees of 27 September 1966 (numac 1966092704, final pay statement), 26 December 2015 (numac 2015205796, cash wage payment) and 5 March 1986 (numac 1986012085, scriptural money), and the decree implementing art. 9quater of the Wage Protection Act (P1-049).
+- [ ] Act of 26 July 1996 promoting employment, art. 41 and its commencement (numac 1996021236) (P1-050).
+- [ ] Act of 25 November 2021 on the greening of mobility, consolidated (numac 2021033910), and the Income Tax Code 1992 arts. 36, 198bis and 550 on FisconetPlus for income years 2026 and 2027 (P1-050).
+- [ ] Implementing royal decrees of the National Register Act on reporting discrepancies (art. 4) and the certified register (art. 17) (P1-050).
+- [ ] National Labour Council agreement no. 103 (time credit), the royal decree setting the birth-leave benefit, the PC 124 agreement on the bad-weather complement, and Justel's page of the royal decree of 10 June 2001 for versions after 9 March 2022 (P1-050).
+- [ ] Low priority: Act of 24 December 2020 on association work, art. 51; Act of 2 June 2010 on social criminal law; Judicial Code arts. 1034ter to 1034sexies; NLC agreement no. 82 and the Act of 5 September 2001 on outplacement; the 2021 epidemic Acts; earlier Justel versions of Temporary Work Act arts. 8 and 20quater; Acts behind Work Rules Act art. 6, § 1; other decrees under Wage Protection Act arts. 2, 6 § 4, 20, 23 and 30 and Work Rules Act arts. 3 and 7; other royal decrees of 17 August 2013 under arts. 35/1 to 35/3.

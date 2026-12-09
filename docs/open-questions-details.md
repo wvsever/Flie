@@ -677,6 +677,16 @@ Corrected in this entry: ready-mixed concrete deliveries are not a conflict. Art
 
 Not recorded as rows: a language difference the research reported in art. 17 of the PC 124 risk-groups agreement of 16 December 2021 was not checked when the propositions were edited; the Programme Act's Justel header "Opheffing : 1 april 2007 (ART. 206)" is not a conflict (it marks the end of the temporary art. 206 under art. 207; the Act is not repealed).
 
+**Progress, 9 December 2026 (legal research P1-046 to P1-050)** — The [open-item follow-up of P1-046 to P1-050](legal-knowledge/research-results/p1-046-050-followup.md) adds three conflicts. None changes Flie's behaviour today: Flie neither sends nor reminds about temporary-unemployment notices. Both readings are recorded and neither is chosen; the decree is the legal instrument.
+
+| # | Conflict | Readings and sources | Kind | Elsewhere |
+|---|---|---|---|---|
+| 36 | Earliest day to confirm and send the eC3.2 for temporary unemployment | Law against guidance: unemployment royal decree art. 71ter, § 2, third paragraph, applied by § 4, "ten vroegste de voorlaatste werkdag van de maand"; RVA sheet E74 (update 1 July 2026, *not law*), "Vanaf de laatste werkdag van de maand". | Company value if built (a reminder) | [lk-f47d23e3](legal-knowledge/propositions/lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d.json) |
+| 37 | Cancelling a first-day notice of temporary unemployment for economic reasons | Law against guidance: royal decree of 14 November 2011, art. 1ter, third paragraph, from the fifth working day before the first day of suspension to the working day after it; the social-security portal (*not law*), until the 15th of the month after the first unemployment day. The portal's "must be sent electronically" also omits the registered-letter and fax cases of art. 3 of the decree. | Company value if built | [lk-63945f78](legal-knowledge/propositions/lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2.json) |
+| 38 | Commencement of art. 40 of the Act of 16 March 2026 (Social Penal Code art. 175/1, § 8) | Annotation against law: Justel's footnote in the consolidated Code gives 11 April 2026; art. 64 of the Act lists art. 40 among the provisions that enter into force with the new Criminal Code (1 September 2026). Justel's footnotes for arts. 40 to 44 and 7 look shifted against art. 64. | Documentation only | [lk-0393a23b](legal-knowledge/propositions/lk-0393a23b-7f1b-493c-850a-2df217395d3d.json) |
+
+Not recorded as rows: the PC 124 agency-work agreement of 2014 limits agency work to three cases while art. 23 of the Temporary Work Act forbids general sector bans from 9 April 2018 ([lk-c6511ff1](legal-knowledge/propositions/lk-c6511ff1-f178-42db-a812-00269de912c9.json)); that is a later law overriding an agreement, not two readings of one value. Birth leave counted from ten days in one text and fifteen in another gives 20 days in both for births from 1 January 2023, so it is documentation only.
+
 ## Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c
 
 **PC 124 collective rest days: the regime of a Brussels employer that neither agrees nor decides**
