@@ -40,6 +40,38 @@
       "passageId": "p-daba1ad11a1c421daa62aa5a",
       "versionId": "",
       "quote": "Ze zijn van toepassing alle ingedeelde inrichtingen of activiteiten, vermeld in artikel 5.1.1, 8°"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7a35ec4dea494716b8d145bf",
+      "versionId": "",
+      "quote": "Bijlage 2B LIJST VAN GEVAARLIJKE STOFFEN VOOR LOZING IN GRONDWATER"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7a35ec4dea494716b8d145bf",
+      "versionId": "",
+      "quote": "7. | minerale oliën en koolwaterstoffen"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7a35ec4dea494716b8d145bf",
+      "versionId": "",
+      "quote": "1) | De volgende metalloïden en metalen, alsook verbindingen ervan: 1. | zink 2. | koper 3. | nikkel 4. | chroom 5. | lood"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7a35ec4dea494716b8d145bf",
+      "versionId": "",
+      "quote": "4. | stoffen die in of via het water een kankerverwekkende, mutagene of teratogene werking hebben"
     }
   ],
   "actor": {
@@ -50,7 +82,12 @@
     "text": "Stores bulk solids that contain leachable substances of annex 2B and hazardous products under the CLP Regulation on a liquid-tight floor with a collection system.",
     "evidenceIds": ["e2"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Annex 2B (list of dangerous substances for discharge into groundwater) names, among others, in list I mineral oils and hydrocarbons and substances with a carcinogenic, mutagenic or teratogenic effect in or via water, and in list II metals and their compounds such as zinc, copper, nickel, chromium and lead.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Other applicable rules or the environmental permit may provide otherwise.",
@@ -65,9 +102,9 @@
   "quantities": [],
   "limitations": [
     "Research package rq-8f4beda718ca93cf4f8ba0a754dc463a (flemish-vlarem-ii-1995). Assigned passages p-eaa4555c75b276f1ba6e29dc; context passages p-daba1ad11a1c421daa62aa5a.",
-    "Source: Codex Vlaanderen open-data consolidation of VLAREM II (decree of the Flemish Government of 1 June 1995), archived as plain text; the file mixes historical and current versions and the passages carry no version ID. The archived table of contents lists the version of art. 4.1.7.1 quoted here as applying from 23 February 2017 with no end date. Force on 9 December 2026 and amendments after the archive date were not verified against the Belgian Official Gazette.",
-    "The Dutch text joins the two kinds of content with 'en' ('uitloogbare stoffen van bijlage 2B en gevaarlijke producten'); whether both must be present or either suffices is not clear from the passage. Annex 2B was not read.",
-    "For Flie: relevant to a yard storing, for example, contaminated soil or rubble in bulk; Flie can record the storage location the office enters, not classify the material.",
+    "Source: Codex Vlaanderen open-data consolidation of VLAREM II (decree of the Flemish Government of 1 June 1995), archived as plain text; the file mixes historical and current versions and the passages carry no version ID. The archived table of contents lists the version of art. 4.1.7.1 quoted here as applying from 23 February 2017 with no end date. Force: the Codex Vlaanderen consolidation, compared on 9 December 2026 (phase 2 follow-up), shows the versions quoted here of art. 4.1.7.1 and art. 3.1.1 (both from 23 February 2017) and of annex 2 with annex 2B (from 23 February 2017) as current, with no later or future version; the Official Gazette amending decrees were not read, so force rests on Codex alone.",
+    "The Dutch text joins the two kinds of content with 'en' ('uitloogbare stoffen van bijlage 2B en gevaarlijke producten'); whether both must be present or either suffices is not clear from the passage and was not resolved by reading annex 2B. Phase 2 (9 December 2026): annex 2B was read (p-7a35ec4dea494716b8d145bf and p-2f86736cd593167aa248f475 of flemish-vlarem-ii-1995). It lists families and groups of substances, not concentrations, so it does not say from which content a bulk material counts as containing 'leachable substances'; that threshold was not found in the archive.",
+    "For Flie: relevant to a yard storing, for example, contaminated soil, tar-containing rubble or metal-bearing residues in bulk; Flie can record the storage location the office enters, not classify the material.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null
