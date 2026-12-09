@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "lk-04d46482-78cb-4698-bada-1a88e1ab91dc",
   "kind": "deadline",
-  "title": "The medical surveillance department keeps the health file of a worker who left surveillance for at least fifteen years after departure (longer where specific Code provisions require, then sent to the general directorate), and on departure passes the core data with consent to the worker's chosen doctor (Code arts. I.4-89 and I.4-92 § 5)",
+  "title": "The medical surveillance department keeps the health file of a worker who left surveillance for at least fifteen years after departure (longer where specific Code provisions require, then sent to the general directorate); when the worker leaves the undertaking the occupational physician passes the core data, with the worker's consent, to the doctor holding his global medical file or a doctor he names (Code arts. I.4-89 and I.4-92 § 5)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
@@ -56,22 +56,54 @@
       "passageId": "p-35550366a06e290a841c1d65",
       "versionId": "",
       "quote": "ten minste vijftien jaar"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa5b2c7742de9646d1d53509",
+      "versionId": "",
+      "quote": "maakt de preventieadviseur-arbeidsarts de gegevens bedoeld in artikel I.4-85"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa5b2c7742de9646d1d53509",
+      "versionId": "",
+      "quote": "mits toestemming van de betrokken werknemer over aan de arts die het globaal medisch dossier van de werknemer bewaart, of aan een door de werknemer aangewezen arts."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-35550366a06e290a841c1d65",
+      "versionId": "",
+      "quote": "behalve indien hij het overeenkomstig artikel I.4-92 doorstuurt aan een ander departement of een andere afdeling belast met het medisch toezicht."
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-35550366a06e290a841c1d65",
+      "versionId": "",
+      "quote": "Eens die tijd verstreken mag de afdeling of het departement belast met het medisch toezicht het dossier vernietigen, of het aan de door de werknemer aangewezen arts bezorgen, indien deze werknemer dit bijtijds gevraagd heeft"
     }
   ],
   "actor": {
-    "text": "The department or section in charge of medical surveillance.",
-    "evidenceIds": ["e1"]
+    "text": "The department or section in charge of medical surveillance (retention); the occupational physician (transfer of the core data when the worker leaves).",
+    "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "Keep the file complete and in good order under conditions guaranteeing medical secrecy, unless transferred to another department; on departure transmit the core data, with the worker's consent, to the doctor holding his global medical file or another chosen doctor.",
-    "evidenceIds": ["e2", "e3"]
+    "text": "The department keeps the file complete and in good order under conditions guaranteeing medical secrecy, unless it transfers it to another department; when the worker leaves the undertaking, the occupational physician transmits the core data, with the worker's consent, to the doctor holding his global medical file or another doctor the worker names.",
+    "evidenceIds": ["e2", "e3", "e9", "e7", "e8"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
-      "text": "At least fifteen years after the worker's departure; afterwards the file may be destroyed or given to a doctor the worker named, unless specific provisions require longer, in which case it goes to the general directorate.",
-      "evidenceIds": ["e4", "e5"]
+      "text": "At least fifteen years after the worker's departure; afterwards the department may destroy the file, or give it to a doctor the worker named if the worker asked in time after being told of this possibility; where specific Code provisions require more than fifteen years, the file is not destroyed or handed over after that longer period but sent to the general directorate.",
+      "evidenceIds": ["e4", "e10", "e5"]
     }
   ],
   "quantities": [

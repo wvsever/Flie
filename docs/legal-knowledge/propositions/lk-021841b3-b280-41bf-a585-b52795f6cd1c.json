@@ -28,7 +28,7 @@
       "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
       "passageId": "p-697099ea72d620cd21348b38",
       "versionId": "",
-      "quote": "l'inscription sur le Compte-provisions T.V.A. a lieu au plus tard à la fin du deuxième ou du\ntroisième mois qui suit le mois au cours duquel cette déclaration est déposée"
+      "quote": "l'inscription sur le Compte-provisions T.V.A. a lieu au plus tard à la fin du deuxième ou du\ntroisième mois qui suit le mois au cours duquel cette déclaration est déposée, selon qu'il s'agisse\nrespectivement d'une déclaration mensuelle ou d'une déclaration trimestrielle."
     },
     {
       "id": "e4",
@@ -69,6 +69,38 @@
       "passageId": "p-680066fde90e2ee5cf1adb99",
       "versionId": "",
       "quote": "cette modification a effet le\npremier jour du deuxième mois qui suit la période à laquelle se rapporte cet excédent, lorsque cette\nmodification est introduite avant la fin du mois qui suit cette même période."
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-697099ea72d620cd21348b38",
+      "versionId": "",
+      "quote": "§ 2. Sous réserve de l'application du paragraphe 3"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5da6128bd231d7bf2961e829",
+      "versionId": "",
+      "quote": "cette restitution est\ntoujours censée demandée à concurrence de la dette d'impôt à apurer, lorsque, à la date de l'ordonnancement"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5da6128bd231d7bf2961e829",
+      "versionId": "",
+      "quote": "la somme due par l'Etat est affectée à due concurrence à l'apurement de la dette."
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d68259426c10f09300c470ba",
+      "versionId": "",
+      "quote": "l'ordonnancement de ce montant ou son inscription sur le Compte-provisions\nT.V.A. visé à l'article 83bis du Code n'a pas lieu et la somme due par l'Etat est retenue afin de permettre à\nl'administration de vérifier la véracité de ces données."
     }
   ],
   "actor": {
@@ -93,7 +125,12 @@
       "evidenceIds": ["e7"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 8/1, § 3 applies first: whether or not a refund was requested, restitution is deemed requested up to any VAT debt from infringements committed before the end of the return period, and the balance is set off against a certain, liquid and payable debt; where serious presumptions or proof show that returns contain inaccurate data, the balance is neither paid out nor entered on the provision account but retained while the administration verifies them.",
+      "evidenceIds": ["e9", "e10", "e11", "e12"]
+    }
+  ],
   "timing": [
     {
       "text": "Where the return is filed late, the entry on the provision account takes place at the latest at the end of the second (monthly return) or third (quarterly return) month after the month of filing.",
@@ -111,7 +148,7 @@
     }
   ],
   "limitations": [
-    "Research package rq-9658cf26fdc8b1b4a1331e2cea11747f (batch P1-069). Assigned passage p-697099ea72d620cd21348b38; p-680066fde90e2ee5cf1adb99 is in package rq-3ae7e33a891ef2cdaaba8c67e2613871. Art. 8/1, § 1 (p-8530d164426dfbb498f373c4, p-c4337ef2f081b42d527246a2, marked 'Texte à partir du 10.01.2026') was read as context and is not in this batch; its other conditions (returns of the previous six months filed on time) are not restated.",
+    "Research package rq-9658cf26fdc8b1b4a1331e2cea11747f (batch P1-069). Assigned passage p-697099ea72d620cd21348b38; p-680066fde90e2ee5cf1adb99 is in package rq-3ae7e33a891ef2cdaaba8c67e2613871. Art. 8/1, § 1 (p-8530d164426dfbb498f373c4, p-c4337ef2f081b42d527246a2, marked 'Texte à partir du 10.01.2026') was read as context and is not in this batch; its other conditions (returns of the previous six months filed on time) are not restated. Art. 8/1, § 3 (p-5da6128bd231d7bf2961e829, p-d68259426c10f09300c470ba) was read as context; its retention rules for disputed debts and unanswered information requests are not restated in full.",
     "Source: FPS Finance FisconetPlus collection of the VAT royal decrees ('Textes actuels, collection au 31.03.2026', updated to the royal decree of 14 February 2026), archived as a third-party PDF copy. It is a SECONDARY source: an unofficial coordination ('coordination officieuse'), not the Belgian Official Gazette, extracted with gaps. The text is royal decree no. 4 of 29 December 1969 on VAT restitutions; the extraction prints art. 8/1 and 8/3 as 'Art. 81' and 'Art. 83' (mechanical labels are wrong). Royal decree no. 10 of 29 December 1992 (options, notifications and start/change/stop declarations) art. 2 is marked as amended from 1 December 2022; the extraction prints 'article 8 1' for art. 8/1. Force on 8 December 2026 was not certified and amendments after 14 February 2026 were not checked.",
     "VAT Code art. 83bis (the provision account) and the rules on using or paying out the provision account were not archived or read.",
     "For Flie: construction companies working under the reverse-charge regime often have a structural VAT credit. Flie does not file VAT returns; this is background for the company's administration only.",

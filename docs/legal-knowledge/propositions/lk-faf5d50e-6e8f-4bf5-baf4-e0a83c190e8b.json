@@ -53,6 +53,46 @@
       "passageId": "p-b740a80c2f1726a78a3e9612",
       "versionId": "",
       "quote": "voor de werknemers die werkzaamheden moeten verrichten waarvoor de risicoanalyse wijst op een risico voor hun gezondheid."
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-f28dd0e0e048183ff003cb7e",
+      "versionId": "",
+      "quote": "Dat onderzoek omvat een anamnese met de beroepsantecedenten"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-8710d00027eb07645c71d973",
+      "versionId": "",
+      "quote": "ofwel een bloed- of serumonderzoek;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-8710d00027eb07645c71d973",
+      "versionId": "",
+      "quote": "ofwel bacteriologische, virologische, parasitaire of mycologische onderzoeken;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-8710d00027eb07645c71d973",
+      "versionId": "",
+      "quote": "ofwel een intradermotest."
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-8710d00027eb07645c71d973",
+      "versionId": "",
+      "quote": "zich uitspreken over alle te nemen beschermings- of preventiemaatregelen ten aanzien van elke individuele werknemer."
     }
   ],
   "actor": {
@@ -60,10 +100,19 @@
     "evidenceIds": ["e6"]
   },
   "action": {
-    "text": "Arrange prior, periodic and return-to-work health assessments; follow the physician's individual measures.",
-    "evidenceIds": ["e1", "e3", "e5"]
+    "text": "Arrange prior, periodic and return-to-work health assessments.",
+    "evidenceIds": ["e1", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The prior assessment includes an anamnesis with occupational history; the periodic targeted examinations are, where relevant, a blood or serum test, bacteriological, virological, parasitic or mycological tests, or an intradermal test.",
+      "evidenceIds": ["e7", "e8", "e9", "e10"]
+    },
+    {
+      "text": "After the periodic assessment the occupational physician pronounces on the protective or preventive measures for each worker, which may include removing the worker from exposure ('kunnen').",
+      "evidenceIds": ["e11", "e5"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {

@@ -64,6 +64,78 @@
       "passageId": "p-825e69065c58db1905037a48",
       "versionId": "",
       "quote": "de datum, duur en plaats van de werkzaamheden;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "de identificatie van de werkgever en van de opdrachtgever;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "de aard van de werkzaamheden en gebruikte arbeidsmiddelen;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "de samenstelling van de ademhalingsgassen;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "de druk bij blootstelling;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "het adres van het ziekenhuis of van de instelling waar de eerste hulp kan worden verstrekt;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "het adres van de dichtstbijzijnde decompressiekamer."
+    },
+    {
+      "id": "e14",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "in voorkomend geval, de inhoud van het in artikel V.4-28 bedoelde werkplan;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "In geval van reddingswerkzaamheden bevat het register van werkzaamheden in hyperbare omgeving de inlichtingen, bedoeld in het tweede lid, 2"
+    },
+    {
+      "id": "e16",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-825e69065c58db1905037a48",
+      "versionId": "",
+      "quote": "Het wordt bijgehouden op de zetel van het korps van de plaats waar de reddingswerkzaamheden worden uitgevoerd."
     }
   ],
   "actor": {
@@ -71,11 +143,30 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Give each worker a workbook; keep a register per activity, on site and available to workers and inspectors, including date, duration, place, names and functions of the workers and every accident or incident.",
-    "evidenceIds": ["e1", "e2", "e3", "e7", "e4", "e5"]
+    "text": "Give each worker a workbook; keep a register per activity, on site and available to workers and inspectors, stating employer and client, date, duration and place, the work plan where there is one, nature of the work and equipment, names and functions of the workers on the spot, breathing gases, pressure, the hospital or first-aid address, every accident or incident and the nearest decompression chamber.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e7",
+      "e4",
+      "e5",
+      "e8",
+      "e9",
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e14"
+    ]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For rescue operations the register holds only items 2 and 4 to 10 (not the employer and client or the work plan) and is kept at the seat of the corps of the place of the rescue, not on site.",
+      "evidenceIds": ["e15", "e16"]
+    }
+  ],
   "timing": [
     {
       "text": "Keep the register for 20 years.",
