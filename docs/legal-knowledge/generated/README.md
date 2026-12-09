@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 704. Passage ranges: 94165.
+Sources: 707. Passage ranges: 94464.
 
 ## Extraction status
 
-- EXTRACTED: 691
+- EXTRACTED: 694
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -264,6 +264,8 @@ Sources: 704. Passage ranges: 94165.
 | [RSZ, DmfA instructions, how to declare worker services (not law)](sources/rsz-dmfa-declaration-method-worker-services.md) | VERIFIED | EXTRACTED | 40 |
 | [RSZ, DmfA instructions, flexi-jobs, scope (not law)](sources/rsz-dmfa-flexi-scope.md) | VERIFIED | EXTRACTED | 37 |
 | [RSZ, DmfA instructions, codification of working time (not law)](sources/rsz-dmfa-working-time-codification.md) | VERIFIED | EXTRACTED | 37 |
+| [RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 4/2026 (situation on 1 October 2026), per employer category; not law](sources/rsz-fbz-table-2026-4.md) | VERIFIED | EXTRACTED | 17 |
+| [RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 1/2027 (situation on 1 January 2027), per employer category; not law](sources/rsz-fbz-table-2027-1.md) | VERIFIED | EXTRACTED | 22 |
 | [RSZ DmfA instructions 2026/4, first-recruitment reduction (text-only snapshot, not law)](sources/rsz-first-recruitment-reduction.md) | VERIFIED | EXTRACTED | 29 |
 | [RSZ DmfA instructions 2026/4, first-recruitment reduction, whole web page with the tables, saved 8 December 2026 (same wording as the text-only snapshot &#96;rsz-first-recruitment-reduction&#96;, which stays for the passages that cite it) (not law)](sources/rsz-first-recruitment-reduction-2026-12-08.md) | VERIFIED | EXTRACTED | 71 |
 | [RSZ DmfA instructions 2026/4, structural reduction (text-only snapshot, not law)](sources/rsz-structural-reduction.md) | VERIFIED | EXTRACTED | 4 |
@@ -785,6 +787,7 @@ Sources: 704. Passage ranges: 94165.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [Social security portal XML schemas of the accident-at-work declaration (ASR scenarios 1 to 4), version 2026/3](sources/asr-accident-xml-schemas-2026-3.md) | VERIFIED | EXTRACTED | 260 |
 | [Walloon gas connection regulation for a capacity of 250 m3 per hour or more, of 26 March 2015 (operator conditions, not law)](sources/cwape-gas-connection-regulation-2015-250m3.md) | VERIFIED | EXTRACTED | 70 |
 | [Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)](sources/fluvius-gas-connection-guide-low-pressure-2019.md) | VERIFIED | EXTRACTED | 10 |
 | [Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)](sources/fluvius-gas-connection-guide-medium-pressure-2021.md) | VERIFIED | EXTRACTED | 11 |
