@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a negative invoice (type 380 with negative amounts, prices stay positive); receivers must support both; a credit note or negative invoice may refer to the preceding invoice number, with its issue date when the number is not unique",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -89,26 +91,42 @@
   ],
   "actor": {
     "text": "Seller correcting or crediting an earlier Peppol invoice; receiving systems.",
-    "evidenceIds": ["e3"]
+    "evidenceIds": [
+      "e3"
+    ]
   },
   "action": {
     "text": "Correct by a credit note, where the document type does the crediting and amounts keep their sign, or by a negative invoice, where the sign does the crediting; receiving systems must accept both.",
-    "evidenceIds": ["e4", "e5", "e3"]
+    "evidenceIds": [
+      "e4",
+      "e5",
+      "e3"
+    ]
   },
   "conditions": [
     {
       "text": "Negative invoice: all document-level amounts are negative, while the item price stays positive.",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": [
+        "e6",
+        "e7"
+      ]
     },
     {
       "text": "Reference to the corrected invoice: invoice number (mandatory in each reference) and its issue date where the number is not unique; for corrections of many invoices, the invoicing period with an explanatory note may be given instead.",
-      "evidenceIds": ["e8", "e9", "e10"]
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e10"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Negative grand totals are supported, for example where a prepayment is settled through a final invoice.",
-      "evidenceIds": ["e1", "e2"]
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
     }
   ],
   "timing": [],
@@ -119,7 +137,7 @@
     "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Passages from package rq-d93148dbf4fbba63885d28e17a2c3088 and rq-3c37fff0eedea319c2092e0e078245f1 and context sections 5.6 and 5.6.1 are also cited.",
-    "Belgian VAT rules on correcting documents (royal decree no. 1, art. 12, amended by the royal decree of 17 December 2025) were not read here; REG-019a5498 records them as not saved. Whether a negative invoice is acceptable for Belgian VAT purposes was not established.",
+    "Belgian VAT rules on correcting documents (royal decree no. 1, art. 12, amended by the royal decree of 17 December 2025) were not read for this proposition. Both texts are archived (vat-royal-decree-1-1992 and vat-royal-decree-2025-12-17) and REG-019a5498 records the 2025 amendment. Whether a negative invoice is acceptable for Belgian VAT purposes was not established.",
     "For Flie: a final invoice after advance invoices, or a credit note, should keep a link to the earlier invoice numbers and dates so the reference can be filled.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],

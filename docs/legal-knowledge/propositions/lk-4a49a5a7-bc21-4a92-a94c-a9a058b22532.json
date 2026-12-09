@@ -4,7 +4,9 @@
   "kind": "deadline",
   "title": "Late Payment Act 2002, art. 4 § 2 and art. 3: where a public authority is the debtor, payment without an agreed date is due within 30 calendar days of receipt of the invoice; a longer term up to 60 calendar days only when objectively justified, and the public procurement rules on verification and payment take precedence",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -53,34 +55,79 @@
       "passageId": "p-148f58227d739272327ee82c",
       "versionId": "",
       "quote": "(3)<W 2016-06-17/19, art. 173, 006; Inwerkingtreding : 30-06-2017>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "late-payment-act-2002",
+      "sourceSha256": "ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b",
+      "passageId": "p-3a0ba7790339a75b17d2c9fd",
+      "versionId": "",
+      "quote": "van de ontvangst door de schuldenaar van de factuur of een gelijkwaardig verzoek tot betaling, of"
+    },
+    {
+      "id": "e8",
+      "sourceId": "late-payment-act-2002",
+      "sourceSha256": "ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b",
+      "passageId": "p-3a0ba7790339a75b17d2c9fd",
+      "versionId": "",
+      "quote": "van de ontvangst van de goederen of diensten, indien de datum van ontvangst van de factuur of het gelijkwaardig verzoek tot betaling niet vaststaat of indien de schuldenaar de factuur of het gelijkwaardig verzoek tot betaling eerder ontvangt dan"
+    },
+    {
+      "id": "e9",
+      "sourceId": "late-payment-act-2002",
+      "sourceSha256": "ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b",
+      "passageId": "p-3a0ba7790339a75b17d2c9fd",
+      "versionId": "",
+      "quote": "In geen geval mag de ontvangstdatum van de factuur bij contractuele overeenkomst tussen schuldenaar en schuldeiser worden vastgelegd."
     }
   ],
   "actor": {
     "text": "Public authorities that are debtors in commercial transactions with undertakings.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Pay within 30 calendar days from the day after receipt of the invoice (or of the goods or services where the invoice receipt date is uncertain or earlier), unless another date or term is validly agreed.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1",
+      "e7",
+      "e8"
+    ]
   },
   "conditions": [
     {
       "text": "A longer term may be agreed only where objectively justified by the particular nature or features of the contract, and never above 60 calendar days.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     },
     {
       "text": "A verification or acceptance procedure is part of the payment term.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
+    },
+    {
+      "text": "The invoice receipt date may never be fixed by contract between debtor and creditor.",
+      "evidenceIds": [
+        "e9"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Health organisations recognised by the federated authorities have a fixed 60-day term.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     },
     {
       "text": "The Act applies to these transactions subject to the public procurement and concessions rules on verification and payment in the general implementing rules (reservation added with effect from 30 June 2017).",
-      "evidenceIds": ["e5", "e6"]
+      "evidenceIds": [
+        "e5",
+        "e6"
+      ]
     }
   ],
   "timing": [],

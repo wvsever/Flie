@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): exempt (E), zero-rated (Z), export (G), intra-community (K) and not-subject (O) items carry rate 0 (O carries no rate), exactly one breakdown of that category with tax 0; E, G, K and O need an exemption reason, Z none; K also needs the buyer's VAT identifier, a delivery date or period and the deliver-to country; O excludes VAT identifiers and any other category on the same invoice",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -125,24 +127,80 @@
       "passageId": "p-f9d88779f7462d016aab17c6",
       "versionId": "",
       "quote": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Zero rated\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120)."
+    },
+    {
+      "id": "e16",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-fbdf07b93fe1c6ee78f1d416",
+      "versionId": "",
+      "quote": "A VAT breakdown (BG-23) with the VAT Category code (BT-118) \"Intra-community supply\" shall have a VAT exemption reason code (BT-121)"
+    },
+    {
+      "id": "e17",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-dadf2842df77243e52085d80",
+      "versionId": "",
+      "quote": "shall have a VAT exemption reason code (BT-121), meaning \" Not subject to VAT\" or a VAT exemption reason text (BT-120) \" Not subject to VAT\""
+    },
+    {
+      "id": "e18",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-917ded1ee944ad5c52c257f1",
+      "versionId": "",
+      "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Export outside the EU\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
+    },
+    {
+      "id": "e19",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-fbdf07b93fe1c6ee78f1d416",
+      "versionId": "",
+      "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Intracommunity supply\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     }
   ],
   "actor": {
     "text": "Seller issuing a Peppol BIS Billing 3.0 invoice with items that are exempt, zero-rated, exported, intra-community supplies or not subject to VAT.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Code these items with rate 0 (no rate for O), show exactly one breakdown of the category with tax 0, and add an exemption reason for E, G, K and O but not for Z.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e13", "e14", "e15", "e11"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e6",
+      "e13",
+      "e14",
+      "e15",
+      "e11",
+      "e16",
+      "e17",
+      "e18",
+      "e19"
+    ]
   },
   "conditions": [
     {
       "text": "Export (G) needs the seller's VAT identifier or tax representative VAT identifier; intra-community supply (K) also the buyer's VAT identifier, an actual delivery date or invoicing period and the deliver-to country code.",
-      "evidenceIds": ["e5", "e7", "e8", "e9"]
+      "evidenceIds": [
+        "e5",
+        "e7",
+        "e8",
+        "e9"
+      ]
     },
     {
       "text": "Not subject to VAT (O): no seller, tax representative or buyer VAT identifier, and no other VAT breakdown on the same invoice.",
-      "evidenceIds": ["e10", "e12"]
+      "evidenceIds": [
+        "e10",
+        "e12"
+      ]
     }
   ],
   "exceptions": [],

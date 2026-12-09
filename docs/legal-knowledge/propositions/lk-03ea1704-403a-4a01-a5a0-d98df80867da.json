@@ -73,39 +73,68 @@
       "passageId": "p-045c78685d1a0fd3205db4b9",
       "versionId": "",
       "quote": "Dit besluit treedt in werking op 22 december 2025."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-d4673e9953f63912e2780462",
+      "versionId": "",
+      "quote": "De werkgever organiseert de arbeidstijd volgens de bepalingen van bijlage VI.3-4, 3, na voorafgaand advies van het Comit"
     }
   ],
   "actor": {
     "text": "Employer whose workers work in a hermetically sealed asbestos zone.",
-    "evidenceIds": ["e1", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e3",
+      "e9"
+    ]
   },
   "action": {
     "text": "Organises working time on the basis of a risk analysis of the particular conditions, lets no worker work more than two hours without interruption in the zone, and builds in breaks to avoid strain; visual contact (windows or cameras) and auditory contact with a person outside the zone are possible at all times.",
-    "evidenceIds": ["e2", "e3", "e5", "e6"]
+    "evidenceIds": [
+      "e2",
+      "e3",
+      "e5",
+      "e6"
+    ]
   },
   "conditions": [
     {
+      "text": "The employer organises the working time after prior advice of the Committee for prevention and protection at work (Codex art. VI.3-66).",
+      "evidenceIds": [
+        "e9"
+      ]
+    },
+    {
       "text": "Recognised companies document their working-time measures, including the occupational physician's written advice, in the technical referential kept at the head office.",
-      "evidenceIds": ["e7"]
+      "evidenceIds": [
+        "e7"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Longer periods are allowed under well-defined conditions with the favourable advice of the prevention adviser-occupational physician.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "timing": [
     {
       "text": "In force from 22 December 2025.",
-      "evidenceIds": ["e8"]
+      "evidenceIds": [
+        "e8"
+      ]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Source: royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos (asbestos-codex-amendment-royal-decree-2025-12-19), archived Justel text of the amending decree. Its art. 64 sets entry into force on 22 December 2025; the FPS guidance states it was published in the Belgian Official Gazette on 30 December 2025. The consolidated Codex (book VI, titles 3 and 4, and their annexes) is not archived, so the amended articles are read only through this decree and the unamended surrounding provisions were not read. Later amendments were not verified.",
+    "Source: royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos (asbestos-codex-amendment-royal-decree-2025-12-19), archived Justel text of the amending decree. Its art. 64 sets entry into force on 22 December 2025; the FPS guidance states it was published in the Belgian Official Gazette on 30 December 2025. The Justel consolidated Codex is also archived (wellbeing-at-work-code-2017) and shows book VI, titles 3 and 4, and annexes VI.3-4 and VI.4-2 as amended by this decree; annex VI.3-2 is not reproduced there (image not included). Unamended surrounding provisions not named in this proposition were not read. Later amendments were not verified.",
     "The extracted text replaces accented characters, the degree sign and the section sign with a replacement character; quotes are cut to avoid them, so some stop mid-sentence. Read the original before relying on the wording.",
-    "Art. VI.3-66 is not archived; the rule is read from the annex text it refers to.",
+    "Art. VI.3-66 is read from the archived consolidated Codex (wellbeing-at-work-code-2017); it refers to annex VI.3-4, point 3, for the rule itself.",
     "Relevance for Flie: a time record could show continuous periods in a zone, but Flie does not track zone entries and must not add worker-screen steps by default; continuous location tracking is out of scope.",
     "Flie does not plan or supervise asbestos removal; the relevance is records the company may keep in Flie (site, people present, training, notifications). Asbestos removal needs a recognised or listed company and a specialist prevention set-up that Flie does not replace.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."

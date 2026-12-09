@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): an invoice must have a specification identifier, invoice number, issue date, type code, currency, seller and buyer, the totals (line sum, total without and with VAT, amount due) and at least one line; at most one document note (outside Germany); totals must add up (BR-CO-10 to BR-CO-16); line periods fall within the invoice period",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -85,32 +87,75 @@
       "passageId": "p-fb0d1bd05f6c7033acdb4349",
       "versionId": "",
       "quote": "If Invoicing period (BG-14) is used, the Invoicing period start date (BT-73) or the Invoicing period end date (BT-74) shall be filled, or both."
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "quote": "An Invoice shall have a Specification identifier (BT-24)."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "quote": "Invoice total amount without VAT (BT-109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108)."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "quote": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114)."
     }
   ],
   "actor": {
     "text": "Seller issuing a Peppol BIS Billing 3.0 invoice.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
-    "text": "Include the invoice number, issue date, type code and currency, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Include the specification identifier, invoice number, issue date, type code and currency, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e11"
+    ]
   },
   "conditions": [
     {
       "text": "Only one note at document level unless both parties are German organisations.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     },
     {
       "text": "An invoicing period has a start or end date (end not before start); line periods lie within the invoice period.",
-      "evidenceIds": ["e5", "e6", "e7", "e10"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7",
+        "e10"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [
     {
-      "text": "Line sum = sum of line net amounts; total with VAT = total without VAT + total VAT.",
-      "evidenceIds": ["e8", "e9"]
+      "text": "Line sum = sum of line net amounts; total without VAT = line sum - document-level allowances + document-level charges; total with VAT = total without VAT + total VAT; amount due = total with VAT - paid amount + rounding amount.",
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e12",
+        "e13"
+      ]
     }
   ],
   "limitations": [
