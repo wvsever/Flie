@@ -1331,3 +1331,19 @@ The date 3 August 2026 for the assessment year 2027 notice is the catalogue's; t
 - The fine multiplier after 1 September 2026.
 - The paragraph number in the cleaning texts.
 - The tax-matters interest rate for 2024 to 2027, which only the FisconetPlus annotation gives.
+
+## Texts saved on main later on 9 December 2026
+
+Main gained 33 source texts after the second Fable review, most of them for P1-026 to P1-035. Each was checked against the 184 propositions of P1-021 to P1-025. Two of the texts bear on them, both through the same royal decree:
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): the two withholding-tax returns rest on art. 95² KB/WIB 92, inserted by the royal decree of 22 August 2006, art. 2 (`kb-wib-92-amendment-royal-decree-2006-08-22` `p-b99e8f917fc38605f4d2fff3`, `p-14819a1ffb608d41d127c5c6`). In 2006 it covered shift and night work under art. 275/5, with code 06 in annex IIIbis (`p-47b422b4ef1749ad693351b8`), from 1 January 2006. Not archived: the instrument that brought construction team work and code 57 into art. 95² and annex IIIbis, and the article's current wording.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): § 4 of art. 95² refers proof to annex IIIter (`p-e4d210b7e97219b9d7ff6bf8`). Part V of that annex, for shift work, asks for a nominative list whose fields repeat those for overtime. The version in force is not archived.
+
+No new text bears on the other propositions or on the open points listed above:
+
+- the binding royal decrees of the eco-cheque and PC 124 agreements;
+- the notice-period acts;
+- the subsistence-fund tables;
+- the accident schemas;
+- the KB/WIB 92 overtime decrees of 2006, 2007 and 2017;
+- the Programme Act of 27 December 2021.
