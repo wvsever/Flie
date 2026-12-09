@@ -81,6 +81,42 @@ class LegalIndexTests(unittest.TestCase):
                          ["DOCX document.xml paragraph 1", "DOCX document.xml paragraph 3"])
         self.assertEqual(index.passages(self.source(), blocks)[1]["paragraph"], "§ 2")
 
+    def test_xlsx_rows_with_shared_strings(self):
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.xlsx"
+            with zipfile.ZipFile(file, "w") as archive:
+                archive.writestr("xl/sharedStrings.xml",
+                    f'<sst {ns}><si><t>Category</t></si><si><t>Rate</t></si></sst>')
+                archive.writestr("xl/worksheets/sheet2.xml",
+                    f'<worksheet {ns}><sheetData><row r="1"><c t="inlineStr"><is><t>Second</t></is></c></row></sheetData></worksheet>')
+                archive.writestr("xl/worksheets/sheet1.xml",
+                    f'<worksheet {ns}><sheetData><row r="1"><c t="s"><v>0</v></c><c t="s"><v>1</v></c></row>'
+                    '<row r="2"/><row r="3"><c><v>24</v></c><c><v>13.27</v></c></row></sheetData></worksheet>')
+            blocks, _ = index.extract(file, file.read_bytes())
+        self.assertEqual([(b.text, b.where) for b in blocks],
+                         [("Category | Rate", "XLSX sheet1 row 1"), ("24 | 13.27", "XLSX sheet1 row 3"),
+                          ("Second", "XLSX sheet2 row 1")])
+
+    def test_zip_text_members_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.zip"
+            with zipfile.ZipFile(file, "w") as archive:
+                archive.writestr("b.xsd", "<xs:schema>\n\n</xs:schema>")
+                archive.writestr("a.pdf", "%PDF-1.4")
+            blocks, notes = index.extract(file, file.read_bytes())
+        self.assertEqual([b.where for b in blocks], ["ZIP b.xsd line 1", "ZIP b.xsd line 3"])
+        self.assertIn("ZIP members not indexed: a.pdf.", notes)
+
+    def test_zip_member_size_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.zip"
+            with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("big.txt", "x" * 64)
+            with patch.object(index, "ZIP_MEMBER_LIMIT", 10):
+                with self.assertRaises(ValueError):
+                    index.extract(file, file.read_bytes())
+
     def test_hash_guard_and_stale_index(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

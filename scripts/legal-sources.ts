@@ -132,8 +132,11 @@ interface LegalSource {
    * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
    * Vlaanderen JSON document converted to plain text, without styling or images, and saved
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
+   * `xlsx` and `zip` are an Office Open XML spreadsheet and a ZIP archive, kept as published;
+   * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
-  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text';
+  readonly ext?:
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -1860,6 +1863,39 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'a1731e2130fc83f2660e572b826620b9ceb1f38bbd00d2b9321e51f6110d1a83',
+  },
+  {
+    id: 'rsz-fbz-table-2026-4',
+    title:
+      'RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 4/2026 (situation on 1 October 2026), per employer category; not law',
+    url: 'https://www.socialsecurity.be/site_nl/Infos/instructs/documents/xls/FBZ_4-2026.xlsx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'xlsx',
+    sha256: '01eb31def0cf9587976db45dc36dfc68c7d9fe68fc95f0dcbc93886d529f8021',
+  },
+  {
+    id: 'rsz-fbz-table-2027-1',
+    title:
+      'RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 1/2027 (situation on 1 January 2027), per employer category; not law',
+    url: 'https://www.socialsecurity.be/site_nl/Infos/instructs/documents/xls/FBZ_1-2027.xlsx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'xlsx',
+    sha256: '7fb7a2732bde9084a31ddca22a858032bd94eb5e99f3457f41ec7666c01a8003',
+  },
+  {
+    id: 'asr-accident-xml-schemas-2026-3',
+    title:
+      'Social security portal XML schemas of the accident-at-work declaration (ASR scenarios 1 to 4), version 2026/3',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/drs/fat/documents/zip/AOATZIP_2026_3.zip',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'zip',
+    sha256: '72d3bb22c1c2f57619fe52897ad97f9f433e7aa8290daa3cd40b5e8cb4b68017',
   },
   {
     id: 'flemish-klip-decree-2008',
@@ -8198,6 +8234,19 @@ function list(): void {
   }
 }
 
+/** Whether the bytes are a ZIP archive, as an `.xlsx` spreadsheet also is. */
+function isZip(bytes: Uint8Array): boolean {
+  return Buffer.from(bytes.subarray(0, 4)).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+}
+
+/** The media type a server must name for a source's `ext`. */
+function expectedType(ext: string): string {
+  if (ext === 'fisconet' || ext === 'codex-text') return 'json';
+  if (ext === 'eurlex-text') return 'html';
+  if (ext === 'xlsx') return 'spreadsheetml.sheet';
+  return ext;
+}
+
 /** Whether the bytes are a PDF file. */
 function isPdf(bytes: Uint8Array): boolean {
   return Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-'));
@@ -8471,7 +8520,7 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout
 function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean {
   if (headers.get('x-amzn-waf-action') !== null) return true;
   if (bytes.length === 0) return true;
-  if (type.includes('pdf') || type.includes('json')) return false;
+  if (/pdf|json|zip|spreadsheetml/.test(type)) return false;
   const text = Buffer.from(bytes).toString('latin1');
   if (/cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment)/i.test(text))
     return true;
@@ -8587,8 +8636,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
     const type = answer.type;
     let bytes: Uint8Array = answer.bytes;
     let ext: string = source.ext ?? 'pdf';
-    const expected =
-      ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+    const expected = expectedType(ext);
     if (answer.challenged) {
       console.error(
         `${source.id}: the publisher answered with a bot check or CAPTCHA page; not saved. Open the address in a browser and use add`,
@@ -8598,6 +8646,11 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
     }
     if (answer.status < 200 || answer.status >= 300 || !type.includes(expected)) {
       console.error(`${source.id}: expected ${expected}, got ${answer.status} ${type}; not saved`);
+      problems += 1;
+      continue;
+    }
+    if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes)) {
+      console.error(`${source.id}: expected a ZIP-based ${ext} file; not saved`);
       problems += 1;
       continue;
     }
@@ -8901,8 +8954,7 @@ async function monitor(output: string): Promise<void> {
       if (!response?.ok || response.body === null)
         return { ...base, outcome: 'NOT_DOWNLOADED', httpStatus: response?.status };
       let ext: string = source.ext ?? 'pdf';
-      const expected =
-        ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+      const expected = expectedType(ext);
       if (!(response.headers.get('content-type') ?? '').includes(expected)) {
         await response.body.cancel();
         return { ...base, outcome: 'REJECTED', reason: 'unexpected media type' };
@@ -8926,9 +8978,12 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
+      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'zip';
       if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
-      if (ext !== 'pdf') {
+      if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes))
+        return { ...base, outcome: 'REJECTED', reason: 'not a ZIP file' };
+      if (!binary) {
         const raw = new TextDecoder().decode(bytes);
         if (challengePattern.test(raw) || secretPattern.test(raw))
           return {
@@ -8948,7 +9003,7 @@ async function monitor(output: string): Promise<void> {
         bytes = new TextEncoder().encode(content);
         ext = 'txt';
       }
-      if (bytes.length < 100 || secretPattern.test(new TextDecoder().decode(bytes)))
+      if (bytes.length < 100 || (!binary && secretPattern.test(new TextDecoder().decode(bytes))))
         return {
           ...base,
           outcome: 'MANUAL_REVIEW',
