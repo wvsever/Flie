@@ -4,9 +4,7 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): header data such as contract, project, order-related document references, invoice period, due date, tax point date, seller, buyer, payee, tax representative and deliver-to information may occur at most once; a preceding-invoice reference needs the invoice number",
   "jurisdiction": "BE",
-  "regulatoryIds": [
-    "REG-019a5498-2f02-43db-8529-6529811af2ee"
-  ],
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
     {
       "id": "e1",
@@ -201,9 +199,7 @@
   ],
   "actor": {
     "text": "Sender (or its software) producing a Peppol BIS Billing 3.0 invoice or credit note in UBL.",
-    "evidenceIds": [
-      "e1"
-    ]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Includes each listed header element at most once (contract, despatch advice, preceding invoice reference, invoice period, seller and buyer identifiers, payee, tax representative, deliver-to, project reference, due date, tax point date), and states the preceding invoice number when a preceding invoice is referenced.",
@@ -227,26 +223,17 @@
   "conditions": [
     {
       "text": "Payee rules apply if the payee differs from the seller; tax representative rules apply if the seller has one.",
-      "evidenceIds": [
-        "e10",
-        "e11"
-      ]
+      "evidenceIds": ["e10", "e11"]
     },
     {
       "text": "The VAT identifier (CompanyID) must be given whenever a party tax scheme identifier is provided; the seller party tax scheme may occur at most twice; an address can have only one third line.",
-      "evidenceIds": [
-        "e14",
-        "e17",
-        "e18"
-      ]
+      "evidenceIds": ["e14", "e17", "e18"]
     }
   ],
   "exceptions": [
     {
       "text": "Including a delivery address under Delivery is only a warning ('should not').",
-      "evidenceIds": [
-        "e19"
-      ]
+      "evidenceIds": ["e19"]
     }
   ],
   "timing": [],
@@ -273,5 +260,14 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "ad4f5f7c2d3f6d9fa9d0b2f74a22a93d29d9e9056048b8f2304ada8f34e941cd",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the cited UBL-SR rows of Peppol BIS Billing 3.0 were read and match; one condition was reworded because rule UBL-SR-53 does not name the seller. A technical specification, not law, relevant to a company sending structured invoices."
+  }
 }
