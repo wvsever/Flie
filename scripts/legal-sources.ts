@@ -3714,6 +3714,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
   {
+    id: 'flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01',
+    title:
+      'Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042471/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c',
+  },
+  {
+    id: 'flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01',
+    title:
+      'Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042467/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0',
+  },
+  {
+    id: 'flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12',
+    title:
+      'Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041456/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e',
+  },
+  {
     id: 'vat-royal-decree-3',
     title:
       'Royal decree no. 3 of 10 December 1969 on VAT deductions, full text with arts. 6, 9 and 10 (art. 6 as in force from 20 February 2026), FisconetPlus',
@@ -8012,14 +8045,20 @@ interface CodexItem {
   readonly Titel?: string | null;
   readonly Items?: readonly CodexItem[] | null;
 }
-interface CodexArticleVersion {
-  readonly ArtikelVersie?: {
-    readonly Tekst?: string | null;
-    readonly ArtikelNummer?: string | null;
-    readonly ArtikelType?: string | null;
-    readonly StartDatum?: string | null;
-    readonly EindDatum?: string | null;
-  } | null;
+interface CodexArticleFields {
+  readonly Tekst?: string | null;
+  readonly ArtikelNummer?: string | null;
+  readonly ArtikelType?: string | null;
+  readonly StartDatum?: string | null;
+  readonly EindDatum?: string | null;
+}
+
+/**
+ * An article version as Codex lists it: wrapped in `ArtikelVersie` among the versions in
+ * force, bare among the future versions.
+ */
+interface CodexArticleVersion extends CodexArticleFields {
+  readonly ArtikelVersie?: CodexArticleFields | null;
 }
 
 /**
@@ -8062,7 +8101,8 @@ function codexText(json: Uint8Array): string {
   ): void => {
     if (!versions || versions.length === 0) return;
     parts.push('', heading);
-    for (const { ArtikelVersie: version } of versions) {
+    for (const item of versions) {
+      const version = item.ArtikelVersie ?? (item.ArtikelNummer === undefined ? null : item);
       if (!version) continue;
       const end = day(version.EindDatum);
       parts.push(
