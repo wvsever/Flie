@@ -165,6 +165,30 @@
       "passageId": "p-a42cb8f40f594f94bb255e67",
       "versionId": "",
       "quote": "il est tenu compte de la dernière rémunération perçue durant le cycle de travail en cours. La rémunération qui est prise en considération est toutefois plafonnée : il est tenu compte d’un montant de 3571,18 € au maximum par mois (montant indexé au 01.09.2026)"
+    },
+    {
+      "id": "e21",
+      "sourceId": "rva-temporary-unemployment-amounts",
+      "sourceSha256": "2ee23823e79dbf4d7ec1ff98f3e5b376817d0604b7d76d7ea868bf50408858ff",
+      "passageId": "p-00019d76a3ae26aff251f2b4",
+      "versionId": "",
+      "quote": "65% overmacht 60% andere"
+    },
+    {
+      "id": "e22",
+      "sourceId": "rva-temporary-unemployment-amounts",
+      "sourceSha256": "2ee23823e79dbf4d7ec1ff98f3e5b376817d0604b7d76d7ea868bf50408858ff",
+      "passageId": "p-00019d76a3ae26aff251f2b4",
+      "versionId": "",
+      "quote": "samenwonende met gezinslast 70,14 89,06 64,74 82,33"
+    },
+    {
+      "id": "e23",
+      "sourceId": "rva-temporary-unemployment-amounts",
+      "sourceSha256": "2ee23823e79dbf4d7ec1ff98f3e5b376817d0604b7d76d7ea868bf50408858ff",
+      "passageId": "p-00019d76a3ae26aff251f2b4",
+      "versionId": "",
+      "quote": "Bedragen geldig vanaf 01.09.2026"
     }
   ],
   "actor": {
@@ -207,13 +231,17 @@
       "evidenceIds": ["e5", "e14", "e20"]
     },
     {
-      "text": "Minimum daily benefit, whatever the family situation: EUR 38.72 (force majeure) or EUR 35.74 (other reason). These are base amounts: art. 115 stands in the same section (afdeling 2, the amount of the daily benefit) as art. 113, which links the benefit amounts of that section to pivot index 103.14 and indexes them from the base. The indexed minimums in force are not in a saved text.",
+      "text": "Minimum daily benefit, whatever the family situation: EUR 38.72 (force majeure) or EUR 35.74 (other reason). These are base amounts: art. 115 stands in the same section (afdeling 2, the amount of the daily benefit) as art. 113, which links the benefit amounts of that section to pivot index 103.14 and indexes them from the base.",
       "evidenceIds": ["e6", "e7", "e8", "e13"]
+    },
+    {
+      "text": "Indexed gross daily amounts according to RVA's amounts table (guidance, not law), valid from 1 September 2026 and the same for the three family situations: force majeure (65 %) minimum EUR 70.14 and maximum EUR 89.06; other reasons (60 %) minimum EUR 64.74 and maximum EUR 82.33. The two minimums equal the base amounts of art. 115, § 4 multiplied by 1.02^30 (70.14 and 64.74).",
+      "evidenceIds": ["e21", "e22", "e23"]
     }
   ],
   "limitations": [
     "Research package rq-8f17b8c569a255f60fc2b2326ca795e0; passages cited: p-03dbadce8be447883e897db5, p-338b1c5e102fd08ea4b1ea9c, p-812e7d89a3f267fa8b08755e, p-952ee0ac7d63fa7d6c270b7b, p-9d91d213d99ae2c6d64ed6fe, p-a6693f2deeef8759c1b2279f, p-c7806dc2c2ce4e8daa6f9909; p-952ee0ac7d63fa7d6c270b7b is context.",
-    "Art. 115 § 4 amounts are in context passage p-952ee0ac7d63fa7d6c270b7b. The two points left open by the research were settled in the follow-up of 9 December 2026: bad weather falls under 'another reason' (60 %), and the art. 115 § 4 minimums are base amounts. The T66 ceiling of EUR 3,571.18 is EUR 0.08 above 26 x 75.8270 x 1.02^30, so the exact base and rounding RVA uses were not reproduced; no indexed minimum was computed.",
+    "9 December 2026, archived texts: art. 115 § 4 amounts are in context passage p-952ee0ac7d63fa7d6c270b7b. RVA's amounts table (rva-temporary-unemployment-amounts, not law) was read and gives the indexed minimums and maximums valid from 1 September 2026. Two guidance pages do not agree with each other on the ceiling, and neither reading is chosen here: leaflet T66 gives a wage ceiling of EUR 3,571.18 a month, which is EUR 137.35 a day over 26 days and would give maximums of EUR 89.28 (65 %) and EUR 82.41 (60 %); the amounts table gives maximums of EUR 89.06 and EUR 82.33. Limit C of art. 111 indexed as 75.8270 x 1.02^30 is EUR 137.35 a day (EUR 3,571.10 a month, EUR 0.08 below T66). The base, rounding or reduction RVA applies to reach its table maximums was not reproduced from a saved legal text. Earlier points settled in the first follow-up of 9 December 2026: bad weather falls under 'another reason' (60 %), and the art. 115 § 4 minimums are base amounts.",
     "For Flie: Flie computes no benefits; this explains why the suspension ground recorded with temporary unemployment matters to workers. Related employer supplements: lk-ac81ed72-edfd-432d-9177-a8d669016410 and lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7.",
     "Archived consolidated Justel text of the royal decree of 25 November 1991 on unemployment regulation (legislation; Justel text updated to 14 October 2026). The passages have no recorded versionId. Later amendments, ministerial implementing rules, regional variants and the authentic Belgian Official Gazette wording were not verified.",
     "The saved Justel page renders some characters (section sign, degree sign, accented letters) as U+FFFD replacement characters in the extraction; evidence quotes keep the extracted text exactly and avoid those characters where possible.",
