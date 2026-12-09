@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2",
   "kind": "financial",
-  "title": "Unemployment royal decree arts. 114 § 6, 115 § 4 and 118 § 3 (from 1 March 2026): daily temporary unemployment benefit is 65 % of the capped average daily wage for force majeure, 60 % for other reasons, with minimums of EUR 38.72 and 35.74",
+  "title": "Unemployment royal decree arts. 114 § 6, 115 § 4 and 118 § 3 (from 1 March 2026): daily temporary unemployment benefit is 65 % of the capped average daily wage for force majeure, 60 % for other reasons, with minimums of EUR 38.72 and 35.74 (base amounts)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
   "evidence": [
@@ -185,6 +185,22 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het loon dat voorheen als berekeningsbasis gold, is hoger dan het laatste loon;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-245f33a0fb74531f9c007ba6",
+      "versionId": "",
+      "quote": "In geval van tijdelijke werkloosheid (behalve voor tijdelijke werkloosheid wegens overmacht) krijgen de werknemers een bedrag dat gelijk is aan 60% van hun begrensd gemiddeld loon."
+    },
+    {
+      "id": "e20",
+      "sourceId": "rva-temporary-unemployment-wage-ceiling-t66",
+      "sourceSha256": "371c9db0a0c329b3980b925188e884b9cca381b65e64b6eacaa55a720d0cc6e0",
+      "passageId": "p-a42cb8f40f594f94bb255e67",
+      "versionId": "",
+      "quote": "il est tenu compte de la dernière rémunération perçue durant le cycle de travail en cours. La rémunération qui est prise en considération est toutefois plafonnée : il est tenu compte d’un montant de 3571,18 € au maximum par mois (montant indexé au 01.09.2026)"
     }
   ],
   "actor": {
@@ -199,6 +215,10 @@
     {
       "text": "Art. 118 § 3: the average daily wage taken at the start of temporary unemployment remains the basis for later periods, but is revised whenever a new application is required under art. 133 § 1, 4°.",
       "evidenceIds": ["e11", "e12"]
+    },
+    {
+      "text": "Bad-weather temporary unemployment in construction falls under the 60 % rate: RVA information sheet E29 on bad weather in construction (guidance, not law) says workers receive 60 % of their capped average wage for temporary unemployment other than force majeure. This matches the text, which reserves 65 % for suspension for force majeure within the meaning of art. 26 of the Employment Contracts Act, while bad weather is the separate ground of art. 50.",
+      "evidenceIds": ["e1", "e2", "e19"]
     }
   ],
   "exceptions": [
@@ -219,17 +239,17 @@
   ],
   "quantities": [
     {
-      "text": "Limit C: EUR 75.8270 per day as a base amount linked to pivot index 103.14 (1 June 1999); current indexed value not computed.",
-      "evidenceIds": ["e5", "e14"]
+      "text": "Limit C: EUR 75.8270 per day as a base amount linked to pivot index 103.14 (1 June 1999). RVA leaflet T66 (guidance, not law) gives the indexed wage ceiling as EUR 3,571.18 a month on 1 September 2026.",
+      "evidenceIds": ["e5", "e14", "e20"]
     },
     {
-      "text": "Minimum daily benefit, whatever the family situation: EUR 38.72 (force majeure) or EUR 35.74 (other reason); the benefit amounts of this section are linked to the same pivot index (art. 113), so whether these figures are base or current amounts was not established.",
+      "text": "Minimum daily benefit, whatever the family situation: EUR 38.72 (force majeure) or EUR 35.74 (other reason). These are base amounts: art. 115 stands in the same section (afdeling 2, the amount of the daily benefit) as art. 113, which links the benefit amounts of that section to pivot index 103.14 and indexes them from the base. The indexed minimums in force are not in a saved text.",
       "evidenceIds": ["e6", "e7", "e8", "e13"]
     }
   ],
   "limitations": [
     "Research package rq-8f17b8c569a255f60fc2b2326ca795e0; passages cited: p-03dbadce8be447883e897db5, p-338b1c5e102fd08ea4b1ea9c, p-812e7d89a3f267fa8b08755e, p-952ee0ac7d63fa7d6c270b7b, p-9d91d213d99ae2c6d64ed6fe, p-a6693f2deeef8759c1b2279f, p-c7806dc2c2ce4e8daa6f9909; p-952ee0ac7d63fa7d6c270b7b is context.",
-    "Art. 115 § 4 amounts are in context passage p-952ee0ac7d63fa7d6c270b7b. Whether bad-weather temporary unemployment in construction counts as 'force majeure (art. 26)' or 'another reason' (art. 50 Employment Contracts Act) for the 65 %/60 % split was not established from these texts; art. 50 is a separate suspension ground.",
+    "Art. 115 § 4 amounts are in context passage p-952ee0ac7d63fa7d6c270b7b. The two points left open by the research were settled in the follow-up of 9 December 2026: bad weather falls under 'another reason' (60 %), and the art. 115 § 4 minimums are base amounts. The T66 ceiling of EUR 3,571.18 is EUR 0.08 above 26 x 75.8270 x 1.02^30, so the exact base and rounding RVA uses were not reproduced; no indexed minimum was computed.",
     "For Flie: Flie computes no benefits; this explains why the suspension ground recorded with temporary unemployment matters to workers. Related employer supplements: lk-ac81ed72-edfd-432d-9177-a8d669016410 and lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7.",
     "Archived consolidated Justel text of the royal decree of 25 November 1991 on unemployment regulation (legislation; Justel text updated to 14 October 2026). The passages have no recorded versionId. Later amendments, ministerial implementing rules, regional variants and the authentic Belgian Official Gazette wording were not verified.",
     "The saved Justel page renders some characters (section sign, degree sign, accented letters) as U+FFFD replacement characters in the extraction; evidence quotes keep the extracted text exactly and avoid those characters where possible.",
@@ -241,6 +261,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

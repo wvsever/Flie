@@ -65,6 +65,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De bij de artikelen 11 tot en met (14bis) voorgeschreven berichten en ontwerpen van reglementen of van wijziging in een bestaand reglement, moeten op dezelfde plaats worden aangeplakt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "versionId": "",
+      "quote": "De grenzen vastgesteld bij artikel 19 kunnen worden overschreden door middel van het arbeidsreglement of een collectieve arbeidsovereenkomst"
+    },
+    {
+      "id": "e8",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "versionId": "",
+      "quote": "zonder dat de dagelijkse arbeidsduur negen uren mag overschrijden"
+    },
+    {
+      "id": "e9",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-3187d811727ce7eb439c21fa",
+      "versionId": "",
+      "quote": "zonder dat de wekelijkse arbeidsduur vijfenveertig uren mag overschrijden."
+    },
+    {
+      "id": "e10",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "versionId": "",
+      "quote": "c) de aanvang en het einde van de arbeidsdag, het tijdstip en de duur van de rusttijden van de uurregelingen die als alternatief gelden voor die bepaald in het eerste lid."
+    },
+    {
+      "id": "e11",
+      "sourceId": "work-rules-act-1965",
+      "sourceSha256": "0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b",
+      "passageId": "p-7d86ce5d023ec0adfa04ea80",
+      "versionId": "",
+      "quote": "b) het begin en het einde van de periode waarbinnen de wekelijkse arbeidstijd gemiddeld moet worden nageleefd;"
     }
   ],
   "actor": {
@@ -83,6 +123,14 @@
     {
       "text": "The notice is posted at the same place as the notice stating where the work rules can be consulted (art. 15).",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "The alternative schedules must already be in the work rules: where art. 20bis of the Labour Act is applied, the work rules state the average weekly working time and the hours to be worked over the reference period, the start and end of the averaging period, and the start, end and rest breaks of each alternative schedule (art. 6 of the Work Rules Act).",
+      "evidenceIds": ["e11", "e10"]
+    },
+    {
+      "text": "Art. 20bis of the Labour Act lets the work rules or a collective agreement exceed the limits of art. 19, with at most two hours above or below the daily schedule and five hours above or below the weekly schedule, and never more than nine hours a day or forty-five hours a week.",
+      "evidenceIds": ["e7", "e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -104,12 +152,16 @@
     {
       "text": "Seven days of notice; retention of six months after the averaging period ends.",
       "evidenceIds": ["e2", "e5"]
+    },
+    {
+      "text": "Art. 20bis of the Labour Act: at most nine hours a day and forty-five hours a week.",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
   "limitations": [
     "Research package rq-7dcfe4fadca89533de970d30f743e923 (p-83fbcc521b5b16f817cf2bb6). Art. 15 (p-7fd53ed5abc9ae7491e10405, same package) is cited for the place of posting.",
     "Archived Justel consolidated text of the Act of 8 April 1965 establishing work rules (work-rules-act-1965, LEGISLATION, registry VERIFIED; Justel header: published 5 May 1965, in force 1 June 1965, text updated to 1 June 2026). Amendments after that date and the authentic Belgian Official Gazette text were not checked. The extraction replaces some characters (section sign, degree sign, accents) with placeholders.",
-    "Art. 20bis of the Labour Act and art. 6, § 1, 1°, fourth paragraph, c) of this Act (content of the work rules on alternative schedules) were not read here. Art. 14, 1° (p-14934ed1853f7af5150a274c, outside the package) separately allows a 24-hour posted notice for a temporary change of start and end times following a derogation from the general working-time rules; that regime was not analysed.",
+    "9 December 2026 follow-up: art. 20bis, § 1 of the Labour Act (labour-act-1971) and the part of art. 6 of the Work Rules Act on alternative schedules were read and are now in the claims. Art. 14, 1° (p-14934ed1853f7af5150a274c, outside the package) separately allows a 24-hour posted notice for a temporary change of start and end times following a derogation from the general working-time rules; that regime is covered by lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb. PC 124 agreements on flexible schedules were not read for this proposition.",
     "The text requires a notice posted in the premises of the establishment; whether a notice shown in an app or sent electronically, or one posted only at the head office and not on the construction site, satisfies this was not established.",
     "For Flie: a planner who switches a team to an alternative schedule could be reminded of the seven-day notice and the retention period; Flie cannot claim that an in-app message replaces the posted notice.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
@@ -120,6 +172,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
