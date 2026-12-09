@@ -45,6 +45,22 @@
       "passageId": "p-c26d4f6009ac29ab25356482",
       "versionId": "",
       "quote": "- La date de fin du chômage."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "versionId": "",
+      "quote": "Tijdens een periode van zeven dagen te rekenen vanaf de datum van deze technische stoornis, behoudt de werkman zijn recht op het normale loon."
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "versionId": "",
+      "quote": "moet beschouwd worden als de eerste dag van de periode van zeven dagen."
     }
   ],
   "actor": {
@@ -55,7 +71,12 @@
     "text": "According to the RVA manual, enters the nature and complications of the accident, the date of the technical accident, the start date of unemployment and its end date.",
     "evidenceIds": ["e1", "e4", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Art. 49, § 1 of the Employment Contracts Act: the manual worker keeps the normal wage for seven days counted from the date of the technical disruption, and the working day interrupted by the disruption counts as the first of those seven days. The first day without wage is therefore the eighth day, which is the date of the disruption plus seven days; this agrees with the manual's \"at least 7 days after the date of the accident\".",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -67,7 +88,7 @@
   "limitations": [
     "Research package rq-f346ce9ba09cdb5863f35fc4c81cd514 (p-c26d4f6009ac29ab25356482).",
     "Source type: RVA/ONEM user manual for entering temporary-unemployment communications on the social-security portal (French, extraction with gaps: screenshots and the NISS format example are missing); it describes an application, not legal duties.",
-    "Open doubt: the manual's 'at least 7 days after' must be reconciled with the statutory rule that a manual worker keeps the normal wage for the first seven days after a technical disruption (existing proposition lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055 on art. 49 of the Employment Contracts Act); whether the application counts day 7 or day 8 as the earliest start was not verified.",
+    "9 December 2026 follow-up: the doubt on day 7 or day 8 is settled from art. 49, § 1 of the Act of 3 July 1978 (saved consolidated text, now cited; see also lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055): the day of the disruption is day 1, wage is due up to and including day 7, and unemployment can start on day 8, that is seven days after the date of the disruption. How the portal validates the date was not tested, and art. 49 does not say whether the seven days are calendar days.",
     "For Flie: a planning interruption caused by machine breakdown does not establish temporary unemployment; Flie must not compute an official start date.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -77,6 +98,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
