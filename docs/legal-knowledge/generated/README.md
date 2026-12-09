@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 854. Passage ranges: 108927.
+Sources: 858. Passage ranges: 109527.
 
 ## Extraction status
 
-- EXTRACTED: 839
+- EXTRACTED: 843
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 3
 - NO_COPY: 3
@@ -577,7 +577,11 @@ Sources: 854. Passage ranges: 108927.
 | [Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text](sources/kb-wib-92-amendment-royal-decree-2006-12-21.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text](sources/kb-wib-92-amendment-royal-decree-2007-03-12.md) | VERIFIED | EXTRACTED | 24 |
 | [Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-12-20.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 27 January 2009 amending certain provisions of the KB/WIB 92, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-01-27.md) | VERIFIED | EXTRACTED | 29 |
+| [Royal decree of 31 July 2009 amending the KB/WIB 92 on the exemption from paying over withholding tax, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-07-31.md) | VERIFIED | EXTRACTED | 23 |
+| [Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax, Justel text](sources/kb-wib-92-amendment-royal-decree-2013-12-15.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text](sources/kb-wib-92-amendment-royal-decree-2017-05-22.md) | VERIFIED | EXTRACTED | 44 |
+| [Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidation is suspended, so the page holds the table of amending acts with the articles each changed](sources/kb-wib-92-justel-amendments-table.md) | VERIFIED | EXTRACTED | 534 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |
