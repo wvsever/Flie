@@ -9506,6 +9506,106 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '8617b5fce3addd14625c057ebea8a78b8f6ccc005294f85ff23290579c3f85c6',
   },
+  {
+    id: 'civil-code-book-1-general-provisions-2022',
+    title:
+      'Civil Code Book 1 (general provisions), act of 28 April 2022, Justel consolidated text (art. 1.5: when a notification reaches its addressee)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/04/28/2022A32057/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a057ad49bf076d001988137b3b1fadfe70a78423d13d4fde0601ff6080711231',
+  },
+  {
+    id: 'civil-code-book-1-act-2022-04-28',
+    title:
+      'Act of 28 April 2022 introducing Book 1 "General provisions" into the Civil Code, Justel text of the act (art. 3 transitional provisions, art. 5 commencement)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/04/28/2022032057/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '697c5ee5ebf5cc5e1ab70bb0190928b97476bb4ffe80c9065f0555ab88bd7452',
+  },
+  {
+    id: 'civil-code-book-5-act-2022-04-28',
+    title:
+      'Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending provisions, art. 64 transitional provisions, art. 65 commencement)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/04/28/2022032058/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1a14b80956132fcabb9015948b22211a52b379bf8c248d240aa8fd299b5e0ff7',
+  },
+  {
+    id: 'architect-exemption-royal-decree-1971-12-16',
+    title:
+      'Royal decree of 16 December 1971 setting the works and acts exempt from the cooperation of an architect, from the building permit or from the binding advice of the delegated official, Justel page (title and amendment list only; repealed for Brussels by the decree of 29 June 1992 and for Flanders by the decree of 23 May 2003)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1971/12/16/1971121601/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '32fdc153e886d3287e346f1c02df4b367d9ac86a6bd2a07f812686c1c91bbe8a',
+  },
+  {
+    id: 'flemish-permit-function-changes-decree-2000-04-14',
+    title:
+      'Flemish government decree of 14 April 2000 setting the function changes that require a permit, Codex Vlaanderen consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1007267/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '08f9ce986657bdecf5505bcca75e56a8e5479be656ccb7f7310fc6df2184f7d6',
+  },
+  {
+    id: 'contractor-joint-security-royal-decree-1926-03-11',
+    title:
+      "Royal decree of 11 March 1926 on contractors' securities, joint and several guarantee, Justel page (repealed from 29 March 2002 by the royal decree of 14 March 2002; title and amendment list only)",
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1926/03/11/1926031150/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2002-03-28',
+    ext: 'html',
+    sha256: '6e2d419b2c0083278293c97f908037fe6f8b2c68318b3bc78082f970f6590e19',
+  },
+  {
+    id: 'contractor-joint-security-royal-decree-2002-03-14',
+    title:
+      'Royal decree of 14 March 2002 on joint securities for public works, supply and service contracts, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/03/14/2002003170/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e38eace78e2578378672ac68f57ebcf2ae23b5dd84031a1caa51a2bac50187bb',
+  },
+  {
+    id: 'deposit-consignment-office-global-security-ministerial-decree-1937-01-23',
+    title:
+      'Ministerial decree of 23 January 1937 on the global security lodged with the Deposit and Consignment Office, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1937/01/23/1937012350/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ce0be5033dfd4df54457aa62b9175fb4742bed39e28b4b933727620ed83a8557',
+  },
+  {
+    id: 'deposit-consignment-office-royal-decree-2020-05-04',
+    title:
+      'Royal decree of 4 May 2020 on the Deposit and Consignment Office, in particular consignments in foreign currencies, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/05/04/2020041102/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

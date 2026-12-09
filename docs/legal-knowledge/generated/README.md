@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 898. Passage ranges: 111981.
+Sources: 907. Passage ranges: 112211.
 
 ## Extraction status
 
-- EXTRACTED: 880
+- EXTRACTED: 889
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 5
 - NO_COPY: 3
@@ -353,6 +353,7 @@ Sources: 898. Passage ranges: 111981.
 | [Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text](sources/annual-holidays-royal-decree-1967.md) | VERIFIED | EXTRACTED | 143 |
 | [Antwerp low-emission zone price regulation 2026-2027, approved by the council on 15 December 2025 (2025&#95;GR&#95;01030)](sources/antwerp-lez-price-regulation-2026-2027.md) | VERIFIED | EXTRACTED | 20 |
 | [Antwerp municipal regulation on the low-emission zone, coordinated text as amended by the council on 18 December 2023 (decision 2023&#95;GR&#95;00845), the latest change to the regulation itself](sources/antwerp-lez-regulation-2023-12-18.md) | VERIFIED | EXTRACTED | 69 |
+| [Royal decree of 16 December 1971 setting the works and acts exempt from the cooperation of an architect, from the building permit or from the binding advice of the delegated official, Justel page (title and amendment list only; repealed for Brussels by the decree of 29 June 1992 and for Flanders by the decree of 23 May 2003)](sources/architect-exemption-royal-decree-1971-12-16.md) | VERIFIED | EXTRACTED | 7 |
 | [Act of 20 February 1939 on the protection of the title and profession of architect](sources/architect-profession-act-1939-02-20.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)](sources/arei-amendment-royal-decree-2026-07-20.md) | VERIFIED | EXTRACTED | 47 |
 | [Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)](sources/arei-amendment-royal-decree-2026-08-13.md) | VERIFIED | EXTRACTED | 16 |
@@ -396,6 +397,9 @@ Sources: 898. Passage ranges: 111981.
 | [Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel](sources/cash-wage-payment-royal-decree-2015-12-26.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
+| [Act of 28 April 2022 introducing Book 1 "General provisions" into the Civil Code, Justel text of the act (art. 3 transitional provisions, art. 5 commencement)](sources/civil-code-book-1-act-2022-04-28.md) | VERIFIED | EXTRACTED | 20 |
+| [Civil Code Book 1 (general provisions), act of 28 April 2022, Justel consolidated text (art. 1.5: when a notification reaches its addressee)](sources/civil-code-book-1-general-provisions-2022.md) | VERIFIED | EXTRACTED | 20 |
+| [Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending provisions, art. 64 transitional provisions, art. 65 commencement)](sources/civil-code-book-5-act-2022-04-28.md) | VERIFIED | EXTRACTED | 107 |
 | [Civil Code Book 5 (obligations), act of 28 April 2022, consolidated](sources/civil-code-book-5-obligations-2022.md) | VERIFIED | EXTRACTED | 343 |
 | [Civil Code Book 6 (extracontractual liability), act of 7 February 2024](sources/civil-code-book-6-extracontractual-liability-2024.md) | VERIFIED | EXTRACTED | 137 |
 | [Civil Code Book 7 special contracts (incl. title 4 service and building contracts), in force 1 September 2027, Justel consolidated text](sources/civil-code-book-7-2026.md) | FUTURE_EFFECTIVE | EXTRACTED | 273 |
@@ -407,6 +411,8 @@ Sources: 898. Passage ranges: 111981.
 | [Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated](sources/construction-liability-insurance-act-2019.md) | VERIFIED | EXTRACTED | 60 |
 | [Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-act-1960.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 11 March 1926 on contractors' securities, joint and several guarantee, Justel page (repealed from 29 March 2002 by the royal decree of 14 March 2002; title and amendment list only)](sources/contractor-joint-security-royal-decree-1926-03-11.md) | SUPERSEDED | EXTRACTED | 7 |
+| [Royal decree of 14 March 2002 on joint securities for public works, supply and service contracts, Justel text](sources/contractor-joint-security-royal-decree-2002-03-14.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
 | [Royal decree of 16 May 2003 implementing title IV, chapter 7 of the Programme Act (I) of 24 December 2002 on harmonised and simplified reductions of social-security contributions, Justel consolidated text](sources/contribution-reductions-royal-decree-2003-05-16.md) | VERIFIED | EXTRACTED | 209 |
@@ -420,7 +426,9 @@ Sources: 898. Passage ranges: 111981.
 | [Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text](sources/data-protection-authority-act-2017.md) | VERIFIED | EXTRACTED | 158 |
 | [Decree-law of 28 December 1944 on the social security of workers, Justel (French)](sources/decree-law-1944-12-28-social-security-workers-fr.md) | VERIFIED | EXTRACTED | 93 |
 | [Act of 11 July 2018 on the Deposit and Consignment Office, Justel consolidated text](sources/deposit-consignment-office-act-2018-07-11.md) | VERIFIED | EXTRACTED | 60 |
+| [Ministerial decree of 23 January 1937 on the global security lodged with the Deposit and Consignment Office, Justel text](sources/deposit-consignment-office-global-security-ministerial-decree-1937-01-23.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree no. 150 of 18 March 1935 coordinating the laws on the organisation and working of the Deposit and Consignment Office, Justel page (repealed from 1 January 2019 by the Act of 11 July 2018; title and amendment list only)](sources/deposit-consignment-office-royal-decree-150-1935-03-18.md) | SUPERSEDED | EXTRACTED | 8 |
+| [Royal decree of 4 May 2020 on the Deposit and Consignment Office, in particular consignments in foreign currencies, Justel consolidated text](sources/deposit-consignment-office-royal-decree-2020-05-04.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
 | [Act of 27 December 2006 containing various provisions (I), Justel consolidated](sources/diverse-provisions-act-2006-12-27-i.md) | VERIFIED | EXTRACTED | 564 |
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
@@ -514,6 +522,7 @@ Sources: 898. Passage ranges: 111981.
 | [Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code](sources/flemish-notification-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 70 |
 | [Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)](sources/flemish-permit-decree-2014.md) | VERIFIED | EXTRACTED | 862 |
 | [Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit](sources/flemish-permit-free-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 108 |
+| [Flemish government decree of 14 April 2000 setting the function changes that require a permit, Codex Vlaanderen consolidated text](sources/flemish-permit-function-changes-decree-2000-04-14.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)](sources/flemish-permit-government-decree-2015.md) | VERIFIED | EXTRACTED | 1527 |
 | [Flemish government decree of 10 February 2023 on rainwater, Codex consolidation applicable on 7 December 2026](sources/flemish-rainwater-decree-2023.md) | VERIFIED | EXTRACTED | 102 |
 | [Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums](sources/flemish-single-desk-premiums-decree-2022-02-04.md) | VERIFIED | EXTRACTED | 93 |
