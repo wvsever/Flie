@@ -4,7 +4,7 @@ The research in batches [P1-026](p1-026.md) to [P1-030](p1-030.md) left points o
 
 > **Second-reader check:** all propositions of these batches were re-read and corrected where needed; see [the check](p1-026-030-check.md).
 
-> **Conflicts between sources** found in these passes are recorded once in the open-question register, [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) (conflicts 1, 4, 5, 6, 9, 10, 13 to 22 and 24 to 30), where the company settles those that change Flie's behaviour ([D-047877e9-2593-41f5-8123-bc55b8264a28](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)).
+> **Conflicts between sources** found in these passes are recorded once in the open-question register, [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) (conflicts 1, 4, 5, 6, 9, 10, 13 to 22, 24, 25, 36 to 42), where the company settles those that change Flie's behaviour ([D-047877e9-2593-41f5-8123-bc55b8264a28](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)).
 
 Still open after this pass: the legal text that sets the RSVZ withholding start of 30 October 2026 (`rsvz-withholding-start-2026-10-30`, existence unconfirmed); a consolidated Checkinatwork decree for 2027 (Justel has none yet) and how a departure is sent to RSZ; the formula and rounding for the indexed RSVZ amounts; the royal decree of 8 March 1990 on part-time deviation documents; whether the PC 124 flexi-job exclusion was adopted by royal decree.
 
