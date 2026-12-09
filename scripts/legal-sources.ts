@@ -3714,6 +3714,50 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
   {
+    id: 'flemish-central-heating-maintenance-decree-2006-12-08',
+    title:
+      'Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for buildings or domestic hot water (Gazette 27 April 2007, numac 2007035507), Codex consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1015740/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3',
+  },
+  {
+    id: 'flemish-vlarel-2010',
+    title:
+      'Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019973/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f',
+  },
+  {
+    id: 'flemish-environmental-enforcement-government-decree-2025-05-23',
+    title:
+      'Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28 July 2025, numac 2025005435), Codex consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041019/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b',
+  },
+  {
+    id: 'flemish-dabm-decree-1995',
+    title:
+      'Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1002838/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb',
+  },
+  {
     id: 'flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01',
     title:
       'Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text',
