@@ -18,7 +18,7 @@ Sources: 668. Passage ranges: 90774.
 - [Declaration of works and Catena](topics/reg-8bdcdf61-234c-4ec6-9741-8523cefe7819.md) (0 explicitly linked sources)
 - [CIAW and CIaO attendance](topics/reg-2c4bad74-a7af-4510-89b3-81d0c6065a48.md) (0 explicitly linked sources)
 - [Invoice withholding and joint liability](topics/reg-d2071c64-671b-403c-ba2f-cf46b0781181.md) (0 explicitly linked sources)
-- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (13 explicitly linked sources)
+- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (15 explicitly linked sources)
 - [Employment, PC 124 and mobility](topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md) (5 explicitly linked sources)
 - [Temporary unemployment and weather](topics/reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.md) (7 explicitly linked sources)
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
