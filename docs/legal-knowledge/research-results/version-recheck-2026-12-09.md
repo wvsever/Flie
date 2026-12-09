@@ -1,0 +1,33 @@
+# Re-check of propositions on ended or ending versions — 2026-12-09
+
+On 9 December 2026, `legal-review.py check` flagged 9 propositions whose quoted text version had ended (3) or would end within 60 days (6) ([ADR 0056](../../adr/0056-version-dates-of-quoted-legal-text.md)). This report compares each one with the version that replaces it. The successor versions were already in the archive, under the Codex future versions (`ToekomstigeArtikelVersies`) of the same saved files. The index now reads that list ([ADR 0056 amendment](../../adr/0056-version-dates-of-quoted-legal-text.md#amendment-future-codex-versions--9-december-2026)).
+
+All propositions are PROPOSED with `review: null`. They are unreviewed research, not legal advice and not executable rules. No new source was downloaded: the comparison uses the archived files `flemish-vlarebo-2007` and `flemish-energy-decree-2010` with their existing hashes. The Codex metadata does not name the amending acts, and they were not checked.
+
+Validation: `python3 scripts/legal-review.py check --today 2026-12-09` exits 0 with 4,657 propositions, all PROPOSED. Every new quote was checked as an exact substring of the new passage before writing, and `fill` derived the version dates.
+
+## Results
+
+| Old proposition | Old version (status) | New version | Successor | What changed |
+|---|---|---|---|---|
+| [lk-c00bdeb2](../propositions/lk-c00bdeb2-ea83-4b1d-90bb-2209bd34d4ae.json) VLAREBO art. 62, periodic exploratory soil investigation | 1310286, ended 2026-12-05 | 1553778, from 2026-12-06 | [lk-7f3e39cc](../propositions/lk-7f3e39cc-e918-4491-a7e2-f38299378b16.json) | Operators marked A, A* or B* are now found in column 8 of the classification list of art. 5.2.1, § 1 of the decree of 5 April 1995 on environmental policy (DABM), instead of the VLAREBO column of VLAREM I annex 1. The schedule is unchanged: first investigation, then every twenty years. |
+| [lk-f5dd9441](../propositions/lk-f5dd9441-ad12-4822-bb2e-a4a05cc4610c.json) VLAREBO art. 135, remediation organisation subsidy programme | 1520655, ended 2026-12-05 | 1553779, from 2026-12-06 | [lk-bf1690e5](../propositions/lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b.json) | The programme proposal (at least every five years) and the annual subsidy application go digitally to the minister. Previously they went by registered letter against receipt to the Flemish Government, for the attention of the minister. The start-subsidy paragraph is unchanged. |
+| [lk-4879bc58](../propositions/lk-4879bc58-d4e9-4435-8dd7-cfd2b61a326c.json) VLAREBO art. 140, subsidy payment timing | 1106197, ended 2026-12-05 | 1553781, from 2026-12-06 | [lk-ed9ceb21](../propositions/lk-ed9ceb21-0f25-4bb1-880d-7f37a187ca64.json) | The rule is unchanged: payment by 31 December of the subsidy year. Two paragraphs are added: the Flemish Government may defer payment until 31 December of the year in which the organisation shows its cumulated reserves are below the maximum set under art. 137, third paragraph, with proof from the art. 129, 6° documents or equivalent documents attested by a company auditor. |
+| [lk-8dd7889d](../propositions/lk-8dd7889d-af6a-4fb1-a544-18723cc51335.json) Energiebesluit art. 6.4.1/6 § 3, ten-year repeat restriction | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-bff6e9cc](../propositions/lk-bff6e9cc-5066-4ff8-b42b-7573220947cd.json) | Wording unchanged. |
+| [lk-9f291f8a](../propositions/lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684.json) same § 3, five-year repeat restriction | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-8048817a](../propositions/lk-8048817a-c9b4-48ef-9994-c50111bec685.json) | Wording unchanged. |
+| [lk-886f278a](../propositions/lk-886f278a-b436-49d1-9fff-245841989d20.json) same § 6, housing company exclusion | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-d33d491d](../propositions/lk-d33d491d-5d84-4b7d-b8f6-a04470e36413.json) | Wording unchanged. |
+| [lk-2d4d15d5](../propositions/lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1.json) same § 7, invoice reuse restriction | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-ffd6353d](../propositions/lk-ffd6353d-e799-4525-a826-e03746455450.json) | Wording unchanged. |
+| [lk-b1db21a5](../propositions/lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64.json) same § 5, 24-month invoice lookback | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-c3ff1747](../propositions/lk-c3ff1747-3904-4137-9f02-09acd500b88f.json) | Wording unchanged. |
+| [lk-c9514efe](../propositions/lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d.json) same § 5, application after the final invoice | 1527401, ends 2026-12-31 | 1545978, from 2027-01-01 | [lk-51506d46](../propositions/lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e.json) | The rule now covers the premiums of arts. 6.4.1/1 to 6.4.1/5/1. It no longer covers art. 6.4.1/5/2, § 1. From the same date, art. 6.4.1/5/2, §§ 1 and 2 (the lighting premium for non-residential buildings) show no text in the future version. § 3 (removing an asbestos roof together with new solar panels) remains. |
+
+Each old proposition keeps its text and gains a limitation naming its successor. The old ones will keep warning as `ENDED` (and the Energiebesluit ones from 1 January 2027): they are history and point to their successors. The six Energiebesluit successors report `NOT_YET_IN_FORCE` until 1 January 2027.
+
+## Findings for Flie
+
+- **Soil investigations:** whether a depot is a category A risk installation now follows the DABM classification list. A per-site soil record entered by the administrator should cite that list, not VLAREM I.
+- **Energy premiums from 2027:** the non-residential lighting premium (art. 6.4.1/5/2, § 1) no longer appears from 1 January 2027. The asbestos-roof-with-solar-panels premium (§ 3) remains. The other application rules are unchanged: the final invoice comes first, invoices must be at most 24 months old, and the repeat restrictions are five or ten years. Any advice Flie gives on premiums for a customer's invoice should take its rules from the version in force on the application date.
+
+## Open points
+
+- The amending acts behind the VLAREBO versions of 6 December 2026 and the Energiebesluit version of 1 January 2027 are not named in the Codex metadata, and their texts were not archived or read. The repeal of art. 6.4.1/5/2, §§ 1 and 2 is inferred from the "…" placeholders in the future version and needs confirmation in the amending act.
+- Other future versions now indexed, such as art. 6.4.1/5/2 § 3 and art. 7.9.1 from 2027 and VLAREBO arts. 137, 155, 157/1, 157/2, 211 and 212 from 6 December 2026, have no propositions yet.

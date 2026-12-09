@@ -4,7 +4,7 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 741. Passage ranges: 95699.
+Sources: 741. Passage ranges: 96444.
 
 ## Extraction status
 
@@ -424,14 +424,14 @@ Sources: 741. Passage ranges: 95699.
 | [Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated](sources/exceptional-vehicles-royal-decree-2010.md) | VERIFIED | EXTRACTED | 110 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
-| [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 812 |
-| [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1656 |
+| [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
+| [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
 | [Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer certification and renovation; consolidated articles, linked annex files not acquired](sources/flemish-energy-ministerial-decision.md) | VERIFIED | EXTRACTED | 302 |
 | [Flemish ministerial decree of 26 June 2025 on detailed rules and technical requirements of Energy Decree arts. 6.4.1/1 to 6.4.1/5/1, Gazette text](sources/flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26.md) | SUPERSEDED | EXTRACTED | 22 |
 | [Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette text](sources/flemish-energy-premiums-ministerial-decree-2022-05-20.md) | VERIFIED | EXTRACTED | 19 |
 | [Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated](sources/flemish-enforcement-framework-decree-2023.md) | VERIFIED | EXTRACTED | 206 |
 | [Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text](sources/flemish-enforcement-framework-decree-2023-codex.md) | VERIFIED | EXTRACTED | 214 |
-| [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 81 |
+| [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 100 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
 | [Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)](sources/flemish-foreign-workers-amendment-2024-04-26-gazette.md) | VERIFIED | EXTRACTED | 25 |
@@ -443,31 +443,31 @@ Sources: 741. Passage ranges: 95699.
 | [Flemish GIPOD decree of 4 April 2014 on occupying the public domain (Codex Vlaanderen open data)](sources/flemish-gipod-decree-2014.md) | VERIFIED | EXTRACTED | 57 |
 | [Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)](sources/flemish-gipod-government-decree-2016.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees](sources/flemish-gipod-klip-amendment-decree-2026-01-30.md) | VERIFIED | EXTRACTED | 13 |
-| [Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data](sources/flemish-heritage-decree-2013.md) | VERIFIED | EXTRACTED | 278 |
+| [Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data](sources/flemish-heritage-decree-2013.md) | VERIFIED | EXTRACTED | 285 |
 | [Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data](sources/flemish-heritage-government-decree-2014.md) | VERIFIED | EXTRACTED | 659 |
-| [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1927 |
+| [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
 | [Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)](sources/flemish-klip-decree-2008.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)](sources/flemish-klip-government-decree-2009.md) | VERIFIED | EXTRACTED | 15 |
 | [Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)](sources/flemish-lez-annex-gazette-2017-05-09.md) | VERIFIED | EXTRACTED | 1955 |
 | [Flemish decree of 27 November 2015 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-decree-2015.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-government-decree-2016.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)](sources/flemish-lez-government-decree-2025-11-28.md) | VERIFIED | EXTRACTED | 7 |
-| [Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)](sources/flemish-materials-decree-2011.md) | VERIFIED | EXTRACTED | 206 |
+| [Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)](sources/flemish-materials-decree-2011.md) | VERIFIED | EXTRACTED | 209 |
 | [Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and works near them, in force 26 July 2026](sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 118 |
 | [Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code](sources/flemish-notification-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 70 |
-| [Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)](sources/flemish-permit-decree-2014.md) | VERIFIED | EXTRACTED | 610 |
+| [Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)](sources/flemish-permit-decree-2014.md) | VERIFIED | EXTRACTED | 862 |
 | [Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit](sources/flemish-permit-free-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 108 |
 | [Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)](sources/flemish-permit-government-decree-2015.md) | VERIFIED | EXTRACTED | 1527 |
 | [Flemish government decree of 10 February 2023 on rainwater, Codex consolidation applicable on 7 December 2026](sources/flemish-rainwater-decree-2023.md) | VERIFIED | EXTRACTED | 102 |
 | [Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums](sources/flemish-single-desk-premiums-decree-2022-02-04.md) | VERIFIED | EXTRACTED | 93 |
 | [Flemish decree of 27 October 2023 amending the Foreign Workers Act of 30 April 1999, the social law supervision decree of 30 April 2004 and other decrees](sources/flemish-social-supervision-amendment-decree-2023-10-27.md) | VERIFIED | EXTRACTED | 32 |
-| [Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data](sources/flemish-soil-decree-2006.md) | VERIFIED | EXTRACTED | 391 |
-| [Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, in force 1 June 2027, Codex Vlaanderen](sources/flemish-traffic-regulation-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
+| [Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data](sources/flemish-soil-decree-2006.md) | VERIFIED | EXTRACTED | 458 |
+| [Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, in force 1 June 2027, Codex Vlaanderen](sources/flemish-traffic-regulation-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 90 |
 | [Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, consolidated](sources/flemish-traffic-regulation-government-decree-2024-07-19.md) | FUTURE_EFFECTIVE | EXTRACTED | 100 |
 | [Flemish government decree of 26 June 2026 amending the decree of 19 July 2024 as regards the date of entry into force (Gazette 10 July 2026), Codex text](sources/flemish-traffic-regulation-start-date-decree-2026-06-26.md) | VERIFIED | EXTRACTED | 4 |
-| [Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data](sources/flemish-vlarebo-2007.md) | VERIFIED | EXTRACTED | 630 |
+| [Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data](sources/flemish-vlarebo-2007.md) | VERIFIED | EXTRACTED | 639 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
-| [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1329 |
+| [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1469 |
 | [Act of 16 November 2015 on various social provisions, chapter 2 on flexi-jobs](sources/flexi-job-act-2015-11-16.md) | VERIFIED | EXTRACTED | 92 |
 | [Act of 28 June 2026 with various provisions on flexi-jobs](sources/flexi-job-amendment-act-2026-06-28.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 29 November 2026 amending the royal decree of 30 August 2026 on the scope of flexi-jobs](sources/flexi-job-scope-amendment-royal-decree-2026-11-29.md) | VERIFIED | EXTRACTED | 14 |
@@ -724,7 +724,7 @@ Sources: 741. Passage ranges: 95699.
 | [VAT royal decree no. 3 of 10 December 1969 on deductions, art. 11: books and documents on investment goods kept 15 years (buildings, art. 9, para. 2) or 25 years (art. 9, para. 3), and the table of investment goods (FisconetPlus, current version)](sources/vat-royal-decree-3-art-11.md) | VERIFIED | EXTRACTED | 77 |
 | [VAT royal decree no. 44, annex, section 2, rubric I, fines for invoices (points A, B and C), FisconetPlus](sources/vat-royal-decree-44-annex-section-2-rubric-1.md) | VERIFIED | EXTRACTED | 6 |
 | [VAT royal decree no. 8, art. 1, rounding of VAT, with the paragraph for structured electronic invoices, FisconetPlus](sources/vat-royal-decree-8-art-1.md) | VERIFIED | EXTRACTED | 16 |
-| [Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text](sources/vcro-codex.md) | VERIFIED | EXTRACTED | 1104 |
+| [Vlaamse Codex Ruimtelijke Ordening of 15 May 2009 (VCRO), Codex Vlaanderen consolidated text](sources/vcro-codex.md) | VERIFIED | EXTRACTED | 1131 |
 | [Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated](sources/vehicle-technical-royal-decree-1968.md) | VERIFIED | EXTRACTED | 749 |
 | [Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text](sources/wage-protection-act-1965.md) | VERIFIED | EXTRACTED | 128 |
 | [Walloon government decree of 27 May 2004 on temporary storage of waste on construction or demolition sites, unofficial coordination including 2009 and 2017 amendments](sources/walloon-construction-waste-storage-2004.md) | SECONDARY_SOURCE | EXTRACTED | 27 |

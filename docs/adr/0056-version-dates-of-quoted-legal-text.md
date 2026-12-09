@@ -39,3 +39,11 @@ The other 4,083 are `UNDATED`, because their sources (EUR-Lex, Justel, PDF and H
 - An optional, hand-authored field for a rule's own dates (commencement, transitional period, past deadline), each backed by quoted evidence, is a possible later amendment. It is not part of this decision.
 - Version dates for other formats (Justel consolidations, EUR-Lex) need their own parsers and are not part of this decision.
 - When a source is saved again, re-run `legal-index.py --build`, then `legal-review.py fill` and `check`. A changed source hash still invalidates citations as before ([legal knowledge workflow](../legal-knowledge/README.md)).
+
+## Amendment: future Codex versions — 9 December 2026
+
+Status: accepted by the agent on 2026-12-09 at the owner's request to re-check the propositions flagged by the first run against the new versions.
+
+The first run flagged 9 propositions whose quoted versions had ended or would end soon. Their successor versions were already in the archive: Codex JSON lists the versions that start later under `ToekomstigeArtikelVersies`, which the index did not read. `legal-index.py` now indexes those future versions after the current ones, so adding them moves no existing passage and changes no passage ID; on 9 December 2026 they added 745 passages. A future item has no `ArtikelVersie` wrapper, and its locator says `ToekomstigeArtikelVersies`. Publisher dates are kept as given: a start of `2900-01-01` is Codex's placeholder for a date the government or minister still has to set, so such a version reports `NOT_YET_IN_FORCE`.
+
+A proposition on an ended or ending version stays as history. The re-check writes a successor proposition that quotes the new version and records what changed, and adds a limitation to the old one that names the successor ([re-check report](../legal-knowledge/research-results/version-recheck-2026-12-09.md)).

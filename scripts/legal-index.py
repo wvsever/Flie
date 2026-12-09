@@ -160,10 +160,15 @@ def extract(path, raw):
                          + ". Inspect visually (possibly scans, diagrams or blank pages).")
         notes.append("PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.")
     elif ext == ".json":
-        versions = json.loads(raw)["Inhoud"]["ArtikelVersies"]
+        content = json.loads(raw)["Inhoud"]
+        # Current versions first, then the publisher's future versions (ADR 0056 amendment), so adding
+        # future versions never moves a current passage. A future item has no ArtikelVersie wrapper.
+        listed = [("ArtikelVersies", i, w["ArtikelVersie"], "/ArtikelVersie")
+                  for i, w in enumerate(content["ArtikelVersies"])]
+        listed += [("ToekomstigeArtikelVersies", i, w.get("ArtikelVersie", w), "/ArtikelVersie" if "ArtikelVersie" in w else "")
+                   for i, w in enumerate(content.get("ToekomstigeArtikelVersies") or [])]
         blocks = []
-        for index, wrapped in enumerate(versions):
-            version = wrapped["ArtikelVersie"]
+        for group, index, version, wrapper in listed:
             article = str(version.get("ArtikelNummer") or "").rstrip(".")
             label = ("Art. " + article) if article else "Unnumbered Codex item"
             version_id = str(version.get("Id") or "")
@@ -173,10 +178,13 @@ def extract(path, raw):
                 continue
             for number, block in enumerate(html_blocks(text), 1):
                 blocks.append(Block(block.text,
-                    f"JSON /Inhoud/ArtikelVersies/{index}/ArtikelVersie/Tekst block {number}",
+                    f"JSON /Inhoud/{group}/{index}{wrapper}/Tekst block {number}",
                     article=label, version=version_id,
                     start=str(version.get("StartDatum") or ""),
                     end=str(version.get("EindDatum") or ""), heading=block.heading))
+        if content.get("ToekomstigeArtikelVersies"):
+            notes.append("Future Codex versions (ToekomstigeArtikelVersies) follow the current ones; a start of "
+                         "2900-01-01 is the publisher's placeholder for a date still to be set by the government or minister.")
         notes.append("Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.")
     elif ext == ".docx":
         with zipfile.ZipFile(path) as archive:

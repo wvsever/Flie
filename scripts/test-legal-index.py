@@ -50,6 +50,21 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual(rows[1]["versionStart"], "2026-01-01")
         self.assertIn("/ArtikelVersies/1/", rows[1]["locator"])
 
+    def test_future_codex_versions_follow_current_ones(self):
+        current = [{"ArtikelVersie": {"ArtikelNummer": "2.", "Id": 10, "Tekst": "<p>§ 1. Old.</p>",
+                    "StartDatum": "2024-01-01T00:00:00", "EindDatum": "2026-12-31T00:00:00"}}]
+        future = [{"ArtikelNummer": "2.", "Id": 11, "Tekst": "<p>§ 1. New.</p>",
+                   "StartDatum": "2027-01-01T00:00:00", "EindDatum": None}]
+        before, _ = index.extract(pathlib.Path("test.json"), json.dumps({"Inhoud": {"ArtikelVersies": current}}).encode())
+        blocks, notes = index.extract(pathlib.Path("test.json"), json.dumps(
+            {"Inhoud": {"ArtikelVersies": current, "ToekomstigeArtikelVersies": future}}).encode())
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual(rows[0], index.passages(self.source(), before)[0])
+        self.assertEqual((rows[1]["versionId"], rows[1]["versionStart"], rows[1]["versionEnd"]),
+                         ("11", "2027-01-01T00:00:00", ""))
+        self.assertIn("/ToekomstigeArtikelVersies/0/Tekst", rows[1]["locator"])
+        self.assertTrue(any("Future Codex versions" in n for n in notes))
+
     def test_codex_text_version_dates(self):
         text = ("Besluit\nNumac 1\n\nINHOUDSTAFEL\n  ART. 1. (01/01/2019 - 10/12/2026)\n\nARTIKELEN\n\n"
                 "ART. 1. (vanaf 2019-01-01 tot 2026-12-10)\n§ 1. Old rule.\n§ 2. More.\n"
