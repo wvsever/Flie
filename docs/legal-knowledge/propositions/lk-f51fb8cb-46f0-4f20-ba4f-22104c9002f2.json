@@ -235,6 +235,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bedragen geldig vanaf 01.09.2026"
+    },
+    {
+      "id": "e24",
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8",
+      "passageId": "p-96f2fd1f660ca49c6a139648",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "er wordt rekening gehouden met een bedrag van hoogstens 3571,18 euro per maand (bedrag geïndexeerd op 01.09.2026)"
+    },
+    {
+      "id": "e25",
+      "sourceId": "rva-infosheet-e21-construction-economic-causes",
+      "sourceSha256": "36725d15eb0aca7d4cd465134150f137b728e77025e6274e8e17aca3ea5c5971",
+      "passageId": "p-59f30736457c4763b6ec06b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van tijdelijke werkloosheid ontvangen de arbeiders een bedrag gelijk aan 60% van hun gemiddeld loon (begrensd tot 3.500,99 euro bruto per maand), en dit ongeacht de gezinstoestand."
+    },
+    {
+      "id": "e26",
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8",
+      "passageId": "p-524144880a6043c368bc9a6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vanaf 01.01.2024 ontvangt u:"
+    },
+    {
+      "id": "e27",
+      "sourceId": "rva-infosheet-t66-temporary-unemployment-benefit-amount",
+      "sourceSha256": "32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8",
+      "passageId": "p-524144880a6043c368bc9a6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor alle vormen van tijdelijke werkloosheid (behalve tijdelijke werkloosheid wegens overmacht) 60% van uw (eventueel begrensd) loon."
     }
   ],
   "actor": {
@@ -269,6 +309,10 @@
     {
       "text": "Arts. 114 and 115 in this wording were introduced by the Act of 18 July 2025 (arts. 169 and 171), in force 1 March 2026 per the Justel footnotes.",
       "evidenceIds": ["e9", "e10"]
+    },
+    {
+      "text": "RVA's worker leaflet T66 (guidance, not law) dates the 60 % and 65 % rates from 1 January 2024, while the Justel footnotes date the present wording of arts. 114 and 115 from 1 March 2026 (Act of 18 July 2025). The wording that applied between those dates is not in the saved consolidated text, so the two dates are recorded side by side.",
+      "evidenceIds": ["e26", "e27", "e9", "e10"]
     }
   ],
   "quantities": [
@@ -283,11 +327,16 @@
     {
       "text": "Indexed gross daily amounts according to RVA's amounts table (guidance, not law), valid from 1 September 2026 and the same for the three family situations: force majeure (65 %) minimum EUR 70.14 and maximum EUR 89.06; other reasons (60 %) minimum EUR 64.74 and maximum EUR 82.33. The two minimums equal the base amounts of art. 115, § 4 multiplied by 1.02^30 (70.14 and 64.74).",
       "evidenceIds": ["e21", "e22", "e23"]
+    },
+    {
+      "text": "Wage ceiling in two further RVA leaflets (guidance, not law). The Dutch worker leaflet T66 gives the same figure as its French version: at most EUR 3,571.18 a month, indexed on 1 September 2026. The employer leaflet E21 on economic causes in construction gives another figure, 60 % of the average wage 'capped at EUR 3,500.99 gross a month', without saying on which date that amount applies. Neither figure is chosen here.",
+      "evidenceIds": ["e24", "e25"]
     }
   ],
   "limitations": [
     "Research package rq-8f17b8c569a255f60fc2b2326ca795e0; passages cited: p-03dbadce8be447883e897db5, p-338b1c5e102fd08ea4b1ea9c, p-812e7d89a3f267fa8b08755e, p-952ee0ac7d63fa7d6c270b7b, p-9d91d213d99ae2c6d64ed6fe, p-a6693f2deeef8759c1b2279f, p-c7806dc2c2ce4e8daa6f9909; p-952ee0ac7d63fa7d6c270b7b is context.",
     "9 December 2026, archived texts: art. 115 § 4 amounts are in context passage p-952ee0ac7d63fa7d6c270b7b. RVA's amounts table (rva-temporary-unemployment-amounts, not law) was read and gives the indexed minimums and maximums valid from 1 September 2026. Two guidance pages do not agree with each other on the ceiling, and neither reading is chosen here: leaflet T66 gives a wage ceiling of EUR 3,571.18 a month, which is EUR 137.35 a day over 26 days and would give maximums of EUR 89.28 (65 %) and EUR 82.41 (60 %); the amounts table gives maximums of EUR 89.06 and EUR 82.33. Limit C of art. 111 indexed as 75.8270 x 1.02^30 is EUR 137.35 a day (EUR 3,571.10 a month, EUR 0.08 below T66). The base, rounding or reduction RVA applies to reach its table maximums was not reproduced from a saved legal text. Earlier points settled in the first follow-up of 9 December 2026: bad weather falls under 'another reason' (60 %), and the art. 115 § 4 minimums are base amounts.",
+    "9 December 2026, later saved texts: the Dutch leaflet T66 (rva-infosheet-t66-temporary-unemployment-benefit-amount, not law) and the construction leaflet E21 (rva-infosheet-e21-construction-economic-causes, not law) were read. T66 repeats the ceiling of EUR 3,571.18 a month and so does not explain why RVA's amounts table gives lower maximums (EUR 89.06 and EUR 82.33) than that ceiling implies (EUR 89.28 and EUR 82.41); that disagreement between two guidance pages stays open. E21 adds a third guidance figure, EUR 3,500.99 a month, undated; it matches neither the T66 ceiling nor that ceiling one index step earlier (3,571.18 / 1.02 = 3,501.16). No saved legal text gives an indexed ceiling, so none of the three figures is chosen.",
     "For Flie: Flie computes no benefits; this explains why the suspension ground recorded with temporary unemployment matters to workers. Related employer supplements: lk-ac81ed72-edfd-432d-9177-a8d669016410 and lk-9f43e14c-0c87-4a61-b94c-bbe1cb3eb8c7.",
     "Archived consolidated Justel text of the royal decree of 25 November 1991 on unemployment regulation (legislation; Justel text updated to 14 October 2026). The passages have no recorded versionId. Later amendments, ministerial implementing rules, regional variants and the authentic Belgian Official Gazette wording were not verified.",
     "The saved Justel page renders some characters (section sign, degree sign, accented letters) as U+FFFD replacement characters in the extraction; evidence quotes keep the extracted text exactly and avoid those characters where possible.",
