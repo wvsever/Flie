@@ -8148,6 +8148,118 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'fisconet',
     sha256: '1c35c273cba41c8b7cf6137d9db8d6a1ea4992fcb6b1461f110a8b23ff92a08a',
   },
+  {
+    id: 'public-procurement-award-royal-decree-2017-04-18',
+    title:
+      'Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2017/04/18/2017020322/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d',
+  },
+  {
+    id: 'flemish-architect-exemption-decree-2003-05-23',
+    title:
+      'Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1011469/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '7dc6a5a62c62963ab5046dc47be5239563e27d5584ee99a3b5cdd7773b774233',
+  },
+  {
+    id: 'brussels-permit-architect-exemption-decree-2008-11-13',
+    title:
+      'Brussels government decree of 13 November 2008 setting the works exempt from an urban planning permit, from certain advice or from the cooperation of an architect, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2008/11/13/2008031599/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b',
+  },
+  {
+    id: 'product-liability-directive-2024-2853',
+    title:
+      'Directive (EU) 2024/2853 of 23 October 2024 on liability for defective products and repealing Council Directive 85/374/EEC, EUR-Lex, Dutch',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:32024L2853',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'a44df5ff760839272698c5ca54c63dc20a037c054433727350f689420624ebe8',
+  },
+  {
+    id: 'product-liability-directive-85-374',
+    title:
+      'Council Directive 85/374/EEC of 25 July 1985 on liability for defective products, as adopted (later amended by Directive 1999/34/EC), EUR-Lex, Dutch',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:31985L0374',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2026-12-08',
+    ext: 'eurlex-text',
+    sha256: '1e236ba3e8a020a5d74c26c38c290017926ef64914f21cd2a187e35d2337690f',
+  },
+  {
+    id: 'product-liability-act-1991-02-25',
+    title:
+      'Act of 25 February 1991 on liability for defective products, Justel page (repealed from 1 January 2025 by the Act of 7 February 2024, Civil Code Book 6; title and amendment list only)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1991/02/25/1991009354/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2024-12-31',
+    ext: 'html',
+    sha256: '0baf3149fb3d6c9ac75ceb98c79723fd43844521af63422d0d6befc7a8673f67',
+  },
+  {
+    id: 'deposit-consignment-office-royal-decree-150-1935-03-18',
+    title:
+      'Royal decree no. 150 of 18 March 1935 coordinating the laws on the organisation and working of the Deposit and Consignment Office, Justel page (repealed from 1 January 2019 by the Act of 11 July 2018; title and amendment list only)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1935/03/18/1935031850/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2018-12-31',
+    ext: 'html',
+    sha256: 'eca18d2f9de0ea30b93805a9ce431b4ac2c71a13462d080ccb42d43b86bb9d21',
+  },
+  {
+    id: 'deposit-consignment-office-act-2018-07-11',
+    title: 'Act of 11 July 2018 on the Deposit and Consignment Office, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2018/07/11/2018040362/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd74f8af8f4b2c32ba291e0dd4755067c89a6321d861150c2d15cd23d22557737',
+  },
+  {
+    id: 'fps-economy-price-revision-indices-page-2026-12-09',
+    title:
+      'FPS Economy page on price revision indices in construction (Mercuriale Index I-2021, K1, K2, public works indices, wages and social charges S and s), as on 9 December 2026 (guidance, not law)',
+    url: 'https://economie.fgov.be/nl/themas/ondernemingen/specifieke-sectoren/bouw/prijsherzieningsindexen',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '857f10bf9f78df9574763b570da23337d3d6486de997cda60867934592bfd84b',
+  },
+  {
+    id: 'fps-economy-wage-social-charges-s-values-2026',
+    title:
+      'FPS Economy summary of circular no. 544.901: construction wages, social charges and the values S and s for price revision from 1 October to 31 December 2026 (guidance, not law)',
+    url: 'https://economie.fgov.be/sites/default/files/Files/Entreprises/prijzen-bouw-waarden-S-s.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8617b5fce3addd14625c057ebea8a78b8f6ccc005294f85ff23290579c3f85c6',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'rsvz-withholding-start-2026-10-30',
@@ -8168,6 +8280,16 @@ const SOURCES: readonly LegalSource[] = [
     status: 'EXISTENCE_UNCONFIRMED',
     recheckAfter: '2027-01-06',
     find: 'the FOD WASO collective agreement search for joint committee 124; an unofficial page (securex-construction-calendar-2027) says the dates are only recommendations of the social partners',
+  },
+  {
+    id: 'belgian-product-liability-transposition-2024-2853',
+    title:
+      'The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'EXISTENCE_UNCONFIRMED',
+    recheckAfter: '2027-01-06',
+    find: 'Justel, the amendment list of the Act of 7 February 2024 (Civil Code Book 6, numac 2024001600); the Official Gazette from 9 December 2026 on; EUR-Lex national transposition measures for CELEX 32024L2853, which showed scripts a bot check on 9 December 2026',
   },
 ];
 

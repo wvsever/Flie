@@ -4,14 +4,14 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 741. Passage ranges: 95699.
+Sources: 752. Passage ranges: 96620.
 
 ## Extraction status
 
-- EXTRACTED: 728
+- EXTRACTED: 738
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
-- NO_COPY: 2
+- NO_COPY: 3
 
 ## Regulatory topics
 
@@ -220,6 +220,8 @@ Sources: 741. Passage ranges: 95699.
 | [FOD WASO, asbestos regulation amendment, 30 December 2025 (text-only snapshot, not the decree)](sources/fps-asbestos-amendment-guidance.md) | VERIFIED | EXTRACTED | 2 |
 | [FOD WASO, questions and answers on asbestos (text-only snapshot, not law)](sources/fps-asbestos-faq.md) | VERIFIED | EXTRACTED | 12 |
 | [FPS Economy guide on applying the Mercuriale Index I 2021 in a price revision formula (guidance, not law)](sources/fps-economy-index-i-2021-price-revision-guide.md) | VERIFIED | EXTRACTED | 4 |
+| [FPS Economy page on price revision indices in construction (Mercuriale Index I-2021, K1, K2, public works indices, wages and social charges S and s), as on 9 December 2026 (guidance, not law)](sources/fps-economy-price-revision-indices-page-2026-12-09.md) | VERIFIED | EXTRACTED | 15 |
+| [FPS Economy summary of circular no. 544.901: construction wages, social charges and the values S and s for price revision from 1 October to 31 December 2026 (guidance, not law)](sources/fps-economy-wage-social-charges-s-values-2026.md) | VERIFIED | EXTRACTED | 34 |
 | [FOD WASO, code tables for the accident record (tables A and following) (not law)](sources/fps-employment-accident-codes.md) | VERIFIED | EXTRACTED | 30 |
 | [FOD WASO questions and answers on the royal decree on basic safety training, version of 2 June 2026 (not law)](sources/fps-employment-basic-safety-training-faq.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 21 |
 | [FOD WASO news, administrative simplification and update of Codex provisions, including the accident models (not law)](sources/fps-employment-codex-simplification-news.md) | VERIFIED | EXTRACTED | 17 |
@@ -326,6 +328,7 @@ Sources: 741. Passage ranges: 95699.
 | [Royal decree of 3 December 2025 implementing art. 1409, § 2 of the Judicial Code (indexed amounts of the attachable and assignable part of wages for 2026), Justel text](sources/attachable-wage-amounts-royal-decree-2025-12-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 3 May 1999 amending the royal decree of 16 December 1981 on bad-weather wages in construction](sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 December 1981 on the wages of construction workers for working hours lost to bad weather, consolidated](sources/bad-weather-wages-royal-decree-1981.md) | VERIFIED | EXTRACTED | 18 |
+| [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
 | [Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated](sources/brussels-air-climate-energy-code-2013.md) | VERIFIED | EXTRACTED | 410 |
@@ -339,6 +342,7 @@ Sources: 741. Passage ranges: 95699.
 | [Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)](sources/brussels-lez-gazette-2022-07-11.md) | VERIFIED | EXTRACTED | 1108 |
 | [Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)](sources/brussels-lez-ordinance-2025-03-21.md) | SUPERSEDED | EXTRACTED | 13 |
 | [Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027](sources/brussels-lez-postponement-ordinance-2024-10-17.md) | VERIFIED | EXTRACTED | 12 |
+| [Brussels government decree of 13 November 2008 setting the works exempt from an urban planning permit, from certain advice or from the cooperation of an architect, Justel consolidated text](sources/brussels-permit-architect-exemption-decree-2008-11-13.md) | VERIFIED | EXTRACTED | 291 |
 | [Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text](sources/brussels-planning-code-cobat-2004.md) | VERIFIED | EXTRACTED | 734 |
 | [Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated](sources/brussels-public-road-code-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 62 |
 | [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text](sources/brussels-public-road-works-ordinance-2018.md) | VERIFIED | EXTRACTED | 203 |
@@ -372,6 +376,8 @@ Sources: 741. Passage ranges: 95699.
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
 | [Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text](sources/data-protection-authority-act-2017.md) | VERIFIED | EXTRACTED | 158 |
+| [Act of 11 July 2018 on the Deposit and Consignment Office, Justel consolidated text](sources/deposit-consignment-office-act-2018-07-11.md) | VERIFIED | EXTRACTED | 60 |
+| [Royal decree no. 150 of 18 March 1935 coordinating the laws on the organisation and working of the Deposit and Consignment Office, Justel page (repealed from 1 January 2019 by the Act of 11 July 2018; title and amendment list only)](sources/deposit-consignment-office-royal-decree-150-1935-03-18.md) | SUPERSEDED | EXTRACTED | 8 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
@@ -424,6 +430,7 @@ Sources: 741. Passage ranges: 95699.
 | [Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated](sources/exceptional-vehicles-royal-decree-2010.md) | VERIFIED | EXTRACTED | 110 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
+| [Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text](sources/flemish-architect-exemption-decree-2003-05-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 812 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1656 |
 | [Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer certification and renovation; consolidated articles, linked annex files not acquired](sources/flemish-energy-ministerial-decision.md) | VERIFIED | EXTRACTED | 302 |
@@ -632,6 +639,9 @@ Sources: 741. Passage ranges: 95699.
 | [Royal decree of 30 June 1996 on the indication of prices of products and services and the order form (bestelbon), Justel consolidated text](sources/price-indication-order-form-royal-decree-1996-06-30.md) | VERIFIED | EXTRACTED | 41 |
 | [Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data, consolidated](sources/privacy-act-2018.md) | VERIFIED | EXTRACTED | 399 |
 | [Royal decree of 14 January 2013 on the general execution rules of public procurement contracts, Justel consolidated text](sources/procurement-execution-rules-2013.md) | VERIFIED | EXTRACTED | 589 |
+| [Act of 25 February 1991 on liability for defective products, Justel page (repealed from 1 January 2025 by the Act of 7 February 2024, Civil Code Book 6; title and amendment list only)](sources/product-liability-act-1991-02-25.md) | SUPERSEDED | EXTRACTED | 7 |
+| [Directive (EU) 2024/2853 of 23 October 2024 on liability for defective products and repealing Council Directive 85/374/EEC, EUR-Lex, Dutch](sources/product-liability-directive-2024-2853.md) | VERIFIED | EXTRACTED | 58 |
+| [Council Directive 85/374/EEC of 25 July 1985 on liability for defective products, as adopted (later amended by Directive 1999/34/EC), EUR-Lex, Dutch](sources/product-liability-directive-85-374.md) | SUPERSEDED | EXTRACTED | 24 |
 | [Programme Act of 22 December 1989, consolidated](sources/programme-act-1989-12-22.md) | VERIFIED | EXTRACTED | 425 |
 | [Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting](sources/programme-act-2006-12-27.md) | VERIFIED | EXTRACTED | 558 |
 | [Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French](sources/programme-act-2006-12-27-fr.md) | VERIFIED | EXTRACTED | 554 |
@@ -650,6 +660,7 @@ Sources: 741. Passage ranges: 95699.
 | [Royal decree of 4 July 2006 implementing art. 1411bis, §§ 2 and 3 of the Judicial Code (the code that marks protected income paid into a bank account), Justel consolidated text](sources/protected-income-code-royal-decree-2006-07-04.md) | VERIFIED | EXTRACTED | 13 |
 | [Act of 4 January 1974 on public holidays, Justel consolidated text](sources/public-holidays-act-1974.md) | VERIFIED | EXTRACTED | 58 |
 | [Public Procurement Act of 17 June 2016, Justel consolidated text](sources/public-procurement-act-2016.md) | VERIFIED | EXTRACTED | 430 |
+| [Royal decree of 18 April 2017 on the award of public contracts in the classic sectors, Justel consolidated text](sources/public-procurement-award-royal-decree-2017-04-18.md) | VERIFIED | EXTRACTED | 415 |
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
 | [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
