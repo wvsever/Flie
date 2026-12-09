@@ -1169,6 +1169,9 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [Wooden building products: woodworking committee for makers, but construction working conditions for the workers who fit them](lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4.json) | PROPOSED |
 | [Purpose of the 2023 change: settle white-collar departure holiday pay in line with art. 23 of the Wage Protection Act](lk-54fce78e-6bc2-4c37-9332-48c6ed119245.json) | PROPOSED |
 | [Sunday work is prohibited, with limited exceptions for upkeep, accidents, urgent work and royally designated works](lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1.json) | PROPOSED |
+| [Labour Act art. 15: the King may allow Sunday work twelve times a year, at most four consecutive weeks, in seasonal undertakings and in open-air undertakings hampered by bad weather](lk-3494d022-062a-4e4d-89a4-df65c02cabec.json) | PROPOSED |
+| [Labour Act art. 15: an employer who has Sunday work done under the twelve-Sundays permission notifies the official designated by the King within 24 hours](lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6.json) | PROPOSED |
+| [Labour Act art. 16: employees who work on Sunday under arts. 12 to 15 get catch-up rest within the following six days: a full day after more than four hours, at least half a day otherwise](lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd.json) | PROPOSED |
 | [Child labour is prohibited: no work by children under 15 or still in full-time compulsory schooling](lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5.json) | PROPOSED |
 | [Labour Act scope: employees and employers, plus persons working under another's authority without an employment contract](lk-5c74040e-41bd-4c0a-b16f-e80d163069e4.json) | PROPOSED |
 | [Other metal-related sub-committees: bodywork, precious metals and metal trade (including sanitary and heating trade without fitting)](lk-5e6669cd-b650-4be2-8067-ff4f866660c9.json) | PROPOSED |
