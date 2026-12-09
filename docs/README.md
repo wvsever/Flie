@@ -18,6 +18,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
 | Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
+| Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |
