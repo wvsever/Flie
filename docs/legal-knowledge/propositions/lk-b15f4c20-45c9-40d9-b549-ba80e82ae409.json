@@ -53,6 +53,30 @@
       "passageId": "p-4aac447d9d3afb55857db8ca",
       "versionId": "",
       "quote": "ART. 5.6.2.1.6. (vanaf 2015-06-01)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de",
+      "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+      "versionId": "1553163",
+      "quote": "6.5. | brandstofverdeelinstallaties voor motorvoertuigen, namelijk installaties voor het vullen van brandstoftanks van motorvoertuigen met vloeibare koolwaterstoffen, bestemd voor de voeding van de erop geïnstalleerde motor(en):\n6.5. | 1° | | inrichtingen met maximaal 2 verdeelslangen | | | | | 3\n6.5. | 2° | | overige inrichtingen | | | | | 2 | | B | | B"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8ce2e1eb0d0e72cd9d78dae",
+      "versionId": "",
+      "quote": "- “gevaarlijke vloeistoffen van groep 1”: ontvlambare vloeistoffen van gevarencategorie 1, 2 en 3 volgens de CLP-verordening met een vlampunt lager dan 55 °C;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e8ce2e1eb0d0e72cd9d78dae",
+      "versionId": "",
+      "quote": "- “gevaarlijke vloeistoffen van groep 2”:\na) ontvlambare vloeistoffen van gevarencategorie 3, uitsluitend gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening, met een vlampunt gelijk aan of hoger dan 55 °C, en\nb) vloeibare brandstoffen en petroleumproducten gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening met een vlampunt gelijk aan of hoger dan 55 °C;"
     }
   ],
   "actor": {
@@ -67,6 +91,10 @@
     {
       "text": "The fill-point distances apply to group 1 dangerous liquids.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Group 1 dangerous liquids are CLP flammable liquids of hazard category 1, 2 or 3 with a flash point below 55 °C; GHS02-labelled liquid fuels and petroleum products with a flash point of 55 °C or more are group 2. A fuel with a flash point of 55 °C or more is therefore not group 1 under this definition.",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -75,13 +103,18 @@
     {
       "text": "Fill point at least 2 m (horizontal projection) from the group 1 tank edge and at least 3 m from any basement and third-party parcel boundaries.",
       "evidenceIds": ["e3", "e5"]
+    },
+    {
+      "text": "Rubric 6.5 (installations filling the fuel tanks of motor vehicles with liquid hydrocarbons for their own engines): at most 2 dispensing hoses class 3; other installations class 2.",
+      "evidenceIds": ["e7"]
     }
   ],
   "limitations": [
     "Research package rq-ebb1530eb4bac7ff75dc223fea48f096 (flemish-vlarem-ii-1995). Assigned passage p-4aac447d9d3afb55857db8ca.",
-    "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the archived copy's table of contents lists this article version as '01/06/2015 - ...' with no end date. The passages carry no version ID. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "Afdeling 5.6.2 applies to installations under rubric 6.5 of the classification list, fuel dispensing installations for motor vehicles (art. 5.6.2.1.1 § 1, version from 23 February 2017, context passage p-b7bb40509e778f8fc5bc94f2); the classification list and the definition of 'gevaarlijke vloeistoffen van groep 1' were not read; whether diesel used for site machinery is group 1 was not verified.",
+    "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the passages carry no version ID. Force check (phase-2 follow-up of 9 December 2026): Codex Vlaanderen's consolidation of 9 December 2026 shows art. 5.6.2.1.6 (version from 1 June 2015) as the current version, with no later or announced future version. A consolidation is not the Official Gazette: the Gazette texts of the amending decrees were not read.",
+    "Afdeling 5.6.2 applies to installations under rubric 6.5 of the classification list (art. 5.6.2.1.1 § 1, version from 23 February 2017, context passage p-b7bb40509e778f8fc5bc94f2). Phase-2 follow-up: rubric 6.5 (annex 1, version from 3 November 2026, no later or announced version in Codex on 9 December 2026) and the art. 1.1.2 definitions of groups 1 and 2 (unchanged in the versions announced from 11 and 12 December 2026) are now quoted. Rubric 6.5 speaks of motor vehicles ('motorvoertuigen'); whether a pump that fills only non-road construction machinery is covered was not established, and whether a particular depot pump is classified is not concluded here.",
     "For Flie: installer checklist item only; no computed check.",
+    "Phase-2 follow-up: the group definitions resolve the earlier open point on diesel only in part. Petrol is the typical group 1 fuel; a diesel with a flash point of 55 °C or more is group 2 if GHS02-labelled, group 3 if it carries only other CLP pictograms, and otherwise outside the three groups. The flash point of a particular fuel (its label, safety data sheet or product standard) was not checked, so these group 1 rules are not shown to apply to a diesel-only pump.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null
