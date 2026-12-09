@@ -5139,6 +5139,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c',
   },
   {
+    id: 'flemish-vlarem-chemical-waste-gas-decree-2025-09-12',
+    title:
+      'Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III title III for the BAT conclusions on waste gas treatment in the chemical sector (numac 2025008482)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/09/12/2025008482/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '294ea5af7ff5a2a87904e07d84c8bc8b6f7b1a59bf75cd4fb97ba974c720ea8d',
+  },
+  {
     id: 'vat-royal-decree-3',
     title:
       'Royal decree no. 3 of 10 December 1969 on VAT deductions, full text with arts. 6, 9 and 10 (art. 6 as in force from 20 February 2026), FisconetPlus',
@@ -7394,6 +7405,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '64249bc70969f8e8e626e07830d3594a5431b941873f9fed05ea8b89f5c8219f',
   },
   {
+    id: 'dpa-advice-2024-05-programme-act-withholding',
+    title:
+      'Data Protection Authority advice 05/2024 of 19 January 2024 on the draft Programme Act, title 5 self-employed, withholding duty (not law)',
+    url: 'https://gegevensbeschermingsautoriteit.be/publications/advies-nr.-05-2024.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '8e133c61edadd3f490759d7a84c5889172b1705afe08176f24c01546c4cea076',
+  },
+  {
     id: 'bouwunie-building-holiday-2027',
     title: 'Bouwunie, building holiday 2027 by region (not law)',
     url: 'https://www.bouwunie.be/sites/default/files/2026-10/Bouwvakantie%202027.pdf',
@@ -7948,6 +7970,21 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1',
+  },
+  {
+    id: 'fps-employment-posting-sheet-pc124-nl',
+    title:
+      'FOD WASO posting information sheet for joint committee 124, Dutch version, last changed 13 October 2026 (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Internationaal/Limosafiches/Detachering124.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '0897cd0d1e54745b0cefb45c1b55591b1a0489f0197637b73b021b850b4cd61c',
+    excerptOf: {
+      originalSha256: '2967e597060b5e18b5fb0e8e1b8d8ac40c1b55fce09ed8110ab59d18c5fc8e29',
+      pages: '1-36',
+    },
   },
   {
     id: 'constructiv-basic-safety-training-faq',
