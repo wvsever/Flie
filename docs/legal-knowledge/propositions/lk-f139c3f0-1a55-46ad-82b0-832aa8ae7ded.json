@@ -115,6 +115,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "An item classification identifier has a mandatory scheme attribute. The value shall be chosen from UN/CEFACT code list 7143, D.16B."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3856e1f18724ba3ffc73217f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each Invoice line (BG-25) shall have an Invoice line net amount (BT-131)."
     }
   ],
   "actor": {
@@ -123,7 +133,7 @@
   },
   "action": {
     "text": "Give each line an identifier, quantity, unit of measure code, net amount, item name and item net price; the net price and gross price are never negative.",
-    "evidenceIds": ["e3", "e4", "e1"]
+    "evidenceIds": ["e3", "e4", "e1", "e12"]
   },
   "conditions": [
     {
@@ -157,6 +167,12 @@
       "reviewedOn": "2026-12-09",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
   "review": null

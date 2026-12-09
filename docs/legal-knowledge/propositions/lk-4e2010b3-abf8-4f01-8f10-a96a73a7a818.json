@@ -135,6 +135,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An Invoice shall contain the Seller name (BT-27).\nBR-07 (fatal)\nAn Invoice shall contain the Buyer name (BT-44)."
     }
   ],
   "actor": {
@@ -142,8 +152,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include the specification identifier, invoice number, issue date, type code and currency, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
-    "evidenceIds": ["e1", "e2", "e3", "e11"]
+    "text": "Include the specification identifier, invoice number, issue date, type code and currency, the seller and buyer names, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
+    "evidenceIds": ["e1", "e2", "e3", "e11", "e14"]
   },
   "conditions": [
     {
@@ -178,6 +188,12 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
   "review": null
