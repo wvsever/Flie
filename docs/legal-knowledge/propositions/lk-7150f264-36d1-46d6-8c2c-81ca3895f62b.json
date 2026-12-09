@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-7150f264-36d1-46d6-8c2c-81ca3895f62b",
+  "kind": "obligation",
+  "title": "Royal decree no. 8 art. 1 (text from 1 January 2026): VAT due with more than two decimals is rounded to the nearest cent (up when the third decimal is 5 or more); rounding is done per document on invoices and other Code documents and in the books, and per box in returns; for accounting reasons it may be done per item, per rate or otherwise; structured electronic invoices under VAT Code art. 53, § 2bis follow the rounding rules of the standards referred to in royal decree no. 1, art. 13ter",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "(Tekst met ingang van 01.01.2026)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "Wanneer het bedrag van de verschuldigde belasting een fractie van een euro met meer dan twee decimalen bevat, moet die fractie op de hogere of op de lagere cent worden afgerond, naargelang de derde decimaal 5 bereikt of 5 niet bereikt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "1° per stuk, telkens wanneer het bedrag van de belasting moet worden vermeld ofwel op een factuur of een ander stuk dat is opgemaakt ter uitvoering van het Wetboek, ofwel in één van de boeken bedoeld in artikel 14 van het koninklijk besluit nr. 1"
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "2° per vak naargelang van het geval in de artikelen 53, § 1, eerste lid, 2°, 53ter, 1°, en 53nonies, § 1, van het Wetboek bedoelde aangiften."
+    },
+    {
+      "id": "e5",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "Om redenen van boekhoudorganisatie mag echter worden afgerond per goed of dienst, per tarief of anderzins, mits dat gebeurt conform het eerste lid."
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-00cdf85b4d72557923b5a90c",
+      "versionId": "",
+      "quote": "In afwijking van het eerste tot en met het derde lid, gelden voor krachtens artikel 53, § 2bis, van het Wetboek uitgereikte gestructureerde elektronische facturen, de afrondingsregels die onderdeel uitmaken van in de in artikel 13ter van het koninklijk besluit nr. 1 van 29 december 1992"
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-royal-decree-8-art-1",
+      "sourceSha256": "5a6f0df34a1faaa68fb7b564c9f029bd9eaa4e6fffa0b868eba710b504c5194c",
+      "passageId": "p-47ac64b366d7b02552d679c2",
+      "versionId": "",
+      "quote": "Art. 1, met ingang van 01.01.2026 (Art.10 , KB 17.12.2025, B.S. 31.12.2025, pg. 99228, Numac: 2025009888)"
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-03cae56a61cb76b21432187a",
+      "versionId": "",
+      "quote": "de la directive 2014/55/UE telles que concrétisées dans le format Peppol BIS dans la version UBL ;"
+    }
+  ],
+  "actor": {
+    "text": "Taxable person stating VAT on invoices, other documents, books or returns.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Rounds VAT amounts with more than two decimals to the cent: up when the third decimal reaches 5, down otherwise.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Rounding level: per document on invoices and other Code documents and in the books of royal decree no. 1 art. 14; per box in the returns.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For accounting reasons, rounding per good or service, per rate or otherwise is allowed if done with the same rule.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Structured electronic invoices issued under VAT Code art. 53, § 2bis follow the rounding rules of the standards referred to in royal decree no. 1 art. 13ter (the European standard as implemented in Peppol BIS UBL) instead of the first to third paragraphs.",
+      "evidenceIds": ["e6", "e8"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Text from 1 January 2026, inserted by art. 10 of the royal decree of 17 December 2025 (Official Gazette 31 December 2025) according to the publisher.",
+      "evidenceIds": ["e1", "e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Two decimals; threshold digit 5 at the third decimal.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-60fe64a258a3ab3804725ddb873bfd96.",
+    "Source: royal decree no. 8 of 12 March 1970, art. 1, as published on FisconetPlus in Dutch with its version history (vat-royal-decree-8-art-1). The passages have no version ID; dates are the publisher's version notes, not verified against the Belgian Official Gazette.",
+    "Evidence e8 (royal decree no. 1 art. 13ter, French unofficial collection) is outside this package and only resolves the reference. The Peppol BIS rounding rules themselves are covered by Peppol propositions (technical specification, not law). The guidance proposition on circular 2026/C/65 (lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068) reads the same change; it is guidance, not law.",
+    "For Flie: invoice VAT for display and exports should round per invoice (or per line or rate if the company chooses) half-up to the cent; structured e-invoices must follow the Peppol BIS calculation. Flie must not claim its file is a valid structured e-invoice without validation.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
