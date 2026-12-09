@@ -836,6 +836,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077',
   },
   {
+    id: 'pc14901-cao-2026-02-11-transport-costs',
+    title:
+      'PC 149.01 collective agreement of 11 February 2026 on transport costs (199103/CO/149.01)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/14901/14901-2026-004239.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6e8413b71e1cc965140611009c10b5b22beb45d2ca3f16ed44c4151acbcdce68',
+  },
+  {
+    id: 'pc14901-cao-2022-03-30-transport-costs',
+    title:
+      'PC 149.01 collective agreement of 30 March 2022 on transport costs (174155/CO/149.01), with erratum',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/14901/14901-2022-004962.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f59be71a4813a9610dfc52700a3c17dd3dba2ab8feaebb4742c8ca88ec36fc0e',
+  },
+  {
+    id: 'pc124-cao-2020-01-09-working-time-reduction',
+    title:
+      'PC 124 collective agreement of 9 January 2020 on working time reduction, rest days 2021-2022 (157426/CO/124)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2020-000361.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '7438f0153855f362d8b2284255e9d13c857f15cd7734cc787f9074cd073712b0',
+  },
+  {
     id: 'pc124-cao-2019-09-30-travel',
     title:
       'PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)',
@@ -9818,6 +9851,37 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'dfa20c710d079ca292390f578f9d558504bad4e1e76bae40ba1cd9c795c05739',
+  },
+  {
+    id: 'association-work-act-2020-12-24',
+    title: 'Act of 24 December 2020 on association work, consolidated (art. 51)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2020/12/24/2020205617/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a76d1a8b9e4042b58eb91b4f1f2e3da1c17fd089ab0ca08fab53e5b05fc617c1',
+  },
+  {
+    id: 'social-criminal-law-act-2010-06-02',
+    title: 'Act of 2 June 2010 containing provisions of social criminal law, consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2010/06/02/2010009590/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fa8f1fb15eda5b1451616e9331d8f51d75ac0b6a9f7e5241b27d21619dffcc31',
+  },
+  {
+    id: 'employment-rate-outplacement-act-2001-09-05',
+    title:
+      'Act of 5 September 2001 improving the employment rate of workers (outplacement), consolidated',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2001/09/05/2001012802/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7b4b3b57d6accc8a52da96eda40bbda80088b8a9a517458daa57d5604da2b6e6',
   },
   {
     id: 'criminal-code-harmonisation-act-ii-2026-03-30',
