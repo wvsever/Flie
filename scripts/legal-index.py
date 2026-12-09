@@ -157,9 +157,85 @@ def extract(path, raw):
             if value:
                 blocks.append(Block(value, f"DOCX document.xml paragraph {i}"))
         notes.append("DOCX physical paragraph order; headers, footers, images and layout not indexed.")
+    elif ext == ".xlsx":
+        blocks = xlsx_blocks(path)
+        notes.append("XLSX cell values per row, joined with ' | '; formulas, formatting, hidden state and merged cells are not interpreted.")
+    elif ext == ".zip":
+        blocks, skipped = zip_blocks(path)
+        if skipped:
+            notes.append("ZIP members not indexed: " + ", ".join(skipped) + ".")
+        notes.append("ZIP text members (XML, XSD, TXT, CSV) per line, in member-name order.")
     else:
         raise ValueError(f"unsupported archive type {ext}")
     return blocks, notes
+
+
+ZIP_MEMBER_LIMIT = 32 * 1024 * 1024
+SHEET_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def zip_member(archive, info):
+    """Bytes of one member, refusing one that unpacks beyond the limit."""
+    if info.file_size > ZIP_MEMBER_LIMIT:
+        raise ValueError(f"ZIP member {info.filename} is larger than {ZIP_MEMBER_LIMIT} bytes")
+    with archive.open(info) as handle:
+        data = handle.read(ZIP_MEMBER_LIMIT + 1)
+    if len(data) > ZIP_MEMBER_LIMIT:
+        raise ValueError(f"ZIP member {info.filename} unpacks beyond the limit")
+    return data
+
+
+def xlsx_blocks(path):
+    """One block per non-empty spreadsheet row, as `cell | cell | ...`."""
+    with zipfile.ZipFile(path) as archive:
+        members = {i.filename: i for i in archive.infolist()}
+        shared = []
+        if "xl/sharedStrings.xml" in members:
+            root = ET.fromstring(zip_member(archive, members["xl/sharedStrings.xml"]))
+            for item in root.iter(SHEET_NS + "si"):
+                shared.append("".join(t.text or "" for t in item.iter(SHEET_NS + "t")))
+        sheets = sorted((n for n in members if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)),
+                        key=lambda n: int(re.search(r"(\d+)", n.rsplit("/", 1)[1]).group(1)))
+        blocks = []
+        for name in sheets:
+            label = name.rsplit("/", 1)[1][:-4]
+            root = ET.fromstring(zip_member(archive, members[name]))
+            for row in root.iter(SHEET_NS + "row"):
+                values = []
+                for cell in row.iter(SHEET_NS + "c"):
+                    kind = cell.get("t")
+                    if kind == "inlineStr":
+                        value = "".join(t.text or "" for t in cell.iter(SHEET_NS + "t"))
+                    else:
+                        node = cell.find(SHEET_NS + "v")
+                        value = node.text if node is not None and node.text else ""
+                        if kind == "s" and value.isdigit() and int(value) < len(shared):
+                            value = shared[int(value)]
+                    value = clean(value)
+                    if value:
+                        values.append(value)
+                if values:
+                    number = row.get("r") or "?"
+                    blocks.append(Block(" | ".join(values), f"XLSX {label} row {number}",
+                                        line=int(number) if number.isdigit() else 0))
+    return blocks
+
+
+def zip_blocks(path):
+    """Lines of the text members of a ZIP archive; other members are only named."""
+    blocks, skipped = [], []
+    with zipfile.ZipFile(path) as archive:
+        for info in sorted(archive.infolist(), key=lambda i: i.filename):
+            if info.is_dir():
+                continue
+            if pathlib.PurePosixPath(info.filename).suffix.lower() not in (".xml", ".xsd", ".txt", ".csv"):
+                skipped.append(info.filename)
+                continue
+            text = zip_member(archive, info).decode("utf-8-sig", errors="replace")
+            for i, line in enumerate(text.splitlines(), 1):
+                if clean(line):
+                    blocks.append(Block(clean(line), f"ZIP {info.filename} line {i}", line=i))
+    return blocks, skipped
 
 
 def passages(source, blocks):

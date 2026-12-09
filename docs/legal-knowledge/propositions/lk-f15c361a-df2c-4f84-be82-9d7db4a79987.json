@@ -69,6 +69,38 @@
       "passageId": "p-ea46974a6a0f7778b0200d64",
       "versionId": "",
       "quote": "De periode van collectieve sluiting is opgenomen in het arbeidsreglement"
+    },
+    {
+      "id": "e9",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "versionId": "",
+      "quote": "de vakantie moet worden toegekend binnen de twaalf maanden die op het einde van het vakantiedienstjaar volgen;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "versionId": "",
+      "quote": "worden opgenomen in de vierentwintig maanden die volgen op het einde van het vakantiejaar waarop deze nog te nemen vakantiedagen betrekking hebben;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-23da641cab9149f5d3e9fb50",
+      "versionId": "",
+      "quote": "De wettelijke vakantie mag geen vier weken overstijgen"
+    },
+    {
+      "id": "e12",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-1a6b6819cf7134e8e15dd991",
+      "versionId": "",
+      "quote": "(2)<KB 2023-02-08/08, art. 5, 063; Inwerkingtreding : 01-01-2023>"
     }
   ],
   "actor": {
@@ -85,11 +117,20 @@
       "evidenceIds": ["e5", "e7"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Since 1 January 2023, holiday that could not be taken because of one of the suspensions listed in art. 64, 1°/1 of the royal decree of 30 March 1967 (referring to arts. 16 and 41, which were not analysed here) is taken within the twenty-four months after the end of the holiday year concerned, so the 31 December limit is not absolute.",
+      "evidenceIds": ["e10", "e12"]
+    }
+  ],
   "timing": [
     {
       "text": "In both cases the workers must still be able to take their holiday before 31 December; all 20 statutory holiday days must be taken by 31 December.",
       "evidenceIds": ["e4", "e6"]
+    },
+    {
+      "text": "Legal basis as saved: art. 64, 1° of the royal decree of 30 March 1967 requires the holiday to be granted within the twelve months following the end of the holiday service year, for collective measures and individual agreements alike; statutory holiday does not exceed four weeks (art. 35, § 2), which is 20 days in a five-day week.",
+      "evidenceIds": ["e9", "e11"]
     }
   ],
   "quantities": [
@@ -101,7 +142,7 @@
   "limitations": [
     "Research package rq-329c2cce759a44df5f3a1d0f36df1452 (p-ea46974a6a0f7778b0200d64, p-1cd15465e5b76f5cac95319a).",
     "Source type: secondary source (Securex Lex4You news item of 28 October 2026, 'Bouwkalender 2027 is bekend'); not legislation and not an official instruction.",
-    "The 20 days assume a full reference year and a five-day week; the annual holiday legislation itself was not read. 'Preferably in writing' is Securex's advice, not a stated legal requirement.",
+    "9 December 2026 follow-up: the 20 days assume a full holiday service year and a five-day week. Art. 35, § 2 and art. 64 of the royal decree of 30 March 1967 were read in the saved consolidated text and are now cited; the day table of art. 35, § 1 was not analysed. Securex does not mention the carry-over of art. 64, 1°/1. 'Preferably in writing' is Securex's advice, not a stated legal requirement.",
     "For Flie: planning a worker on a company closure day could show an office-side warning based on the company's own closure setting; no block on a worker.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -111,6 +152,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
