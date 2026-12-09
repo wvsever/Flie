@@ -42,4 +42,6 @@ The amending acts were archived later on 9 December 2026 and the successor propo
 
 ## Open points
 
+- Column 7 or column 8: since 3 November 2026 the classification list has no column 8 (decree of 1 October 2026 on industrial emissions, arts. 40 and 41), yet VLAREBO arts. 21, 61 and 62 still refer to column 8, including the version of art. 62 from 6 December 2026. Both readings are in [lk-7f3e39cc](../propositions/lk-7f3e39cc-e918-4491-a7e2-f38299378b16.json) and in [the amending-acts report](p1-081-085-amending-acts.md). No Flie behaviour depends on the column yet, so this is documentation only.
+
 - Other future versions now indexed, such as art. 6.4.1/5/2 § 3 and art. 7.9.1 from 2027 and VLAREBO arts. 137, 155, 157/1, 157/2, 211 and 212 from 6 December 2026, have no propositions yet.
