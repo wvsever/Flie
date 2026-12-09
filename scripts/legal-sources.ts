@@ -1419,6 +1419,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2',
   },
   {
+    id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr',
+    title:
+      'Royal decree of 7 October 2022 making the PC 124 training agreement of 16 December 2021 and its amendment of 12 May 2022 generally binding, French Gazette text of 30 January 2023 (numac 2022205126)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2023-01-30&numac=2022205126',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20196bdb48038f7d9aca90f17327d200f0d6d12f66b0b6a1b6b98a456ebd1335',
+  },
+  {
+    id: 'pc124-dredging-binding-royal-decree-2014-02-21-fr',
+    title:
+      'Royal decree of 21 February 2014 making the PC 124 dredging agreement of 13 June 2013 generally binding, French Gazette text of 5 August 2014 (numac 2014012000)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2014-08-05&numac=2014012000',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843',
+  },
+  {
+    id: 'programme-act-2006-12-27-gazette-fr',
+    title:
+      'Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362), French Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2006-12-28&numac=2006021362',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
@@ -6847,6 +6880,17 @@ const SOURCES: readonly LegalSource[] = [
     effectiveFrom: '2027-01-01',
     ext: 'fisconet',
     sha256: 'b12e1cbfed96414d21972011915172feb6001ca66810998f0400f9b6ee477f7f',
+  },
+  {
+    id: 'fisconet-automatic-indexation-aj-2027',
+    title:
+      'FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e3a471be-e270-4962-9fbf-67ce0d7571f0',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '24e4199cbe985aa4874a119d7d3dac53bd0109406209af3530399baafbd92fb5',
   },
   {
     id: 'news-flexi-job-scope-2026-06-22',

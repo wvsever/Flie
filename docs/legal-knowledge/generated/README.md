@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 675. Passage ranges: 91339.
+Sources: 679. Passage ranges: 92076.
 
 ## Extraction status
 
-- EXTRACTED: 662
+- EXTRACTED: 666
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -18,7 +18,7 @@ Sources: 675. Passage ranges: 91339.
 - [Declaration of works and Catena](topics/reg-8bdcdf61-234c-4ec6-9741-8523cefe7819.md) (0 explicitly linked sources)
 - [CIAW and CIaO attendance](topics/reg-2c4bad74-a7af-4510-89b3-81d0c6065a48.md) (0 explicitly linked sources)
 - [Invoice withholding and joint liability](topics/reg-d2071c64-671b-403c-ba2f-cf46b0781181.md) (0 explicitly linked sources)
-- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (13 explicitly linked sources)
+- [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (15 explicitly linked sources)
 - [Employment, PC 124 and mobility](topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md) (5 explicitly linked sources)
 - [Temporary unemployment and weather](topics/reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.md) (7 explicitly linked sources)
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
@@ -187,6 +187,7 @@ Sources: 675. Passage ranges: 91339.
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
 | [Fedris page on accidents-at-work terminology with the minimum and maximum base wage per year (from 1 January 2026: maximum EUR 58,096.10, minimum EUR 8,666.78); guidance, not law](sources/fedris-terminology-accidents-at-work.md) | VERIFIED | EXTRACTED | 59 |
 | [FOD Financien, overtime for works in immovable property, withholding tax exemption page (not law)](sources/fin-overtime-immovable-works-page.md) | VERIFIED | EXTRACTED | 18 |
+| [FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026](sources/fisconet-automatic-indexation-aj-2027.md) | VERIFIED | EXTRACTED | 99 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
 | [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
 | [Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)](sources/flemish-chain-liability-page.md) | VERIFIED | EXTRACTED | 26 |
@@ -519,6 +520,7 @@ Sources: 675. Passage ranges: 91339.
 | [Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions](sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md) | VERIFIED | EXTRACTED | 108 |
 | [Royal decree of 20 September 2012 making binding the PC 124 agreement of 13 October 2011 on working conditions for 2009-2010 (expired 31 December 2010; not the 2011 agreement in force)](sources/pc124-conditions-cao-2011-binding-2012-09-20-b.md) | SUPERSEDED | EXTRACTED | 104 |
 | [Royal decree of 21 February 2014 making binding the PC 124 agreement of 13 June 2013 on specific provisions for workers in dredging undertakings (116029/CO/124), with the agreement annexed; Gazette 5 August 2014](sources/pc124-dredging-binding-royal-decree-2014-02-21.md) | VERIFIED | EXTRACTED | 32 |
+| [Royal decree of 21 February 2014 making the PC 124 dredging agreement of 13 June 2013 generally binding, French Gazette text of 5 August 2014 (numac 2014012000)](sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 12 July 2009 on the working time of staff in some undertakings under the Joint Committee for Construction (PC 124): drivers carrying materials and tools to the sites, and drivers and loaders in the building-materials trade and ready-mixed concrete undertakings; replaces the decrees of 10 August 2005, 5 March 2006 and 12 August 2008, Justel consolidated text](sources/pc124-drivers-working-time-royal-decree-2009-07-12.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, temporary, expired on 1 June 2000 (history only)](sources/pc124-economic-unemployment-conditions-royal-decree-1999.md) | SUPERSEDED | EXTRACTED | 14 |
 | [Royal decree of 13 March 2011 obliging PC 124 employers to notify the RVA of the first day of an art. 51 suspension, original Gazette text (repealed from 1 October 2012)](sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md) | SUPERSEDED | EXTRACTED | 9 |
@@ -544,6 +546,7 @@ Sources: 675. Passage ranges: 91339.
 | [Royal decree of 23 June 2019 making binding the PC 124 agreement of 14 February 2019 amending the loyalty and bad-weather stamps agreement of 12 September 2013](sources/pc124-stamps-cao-binding-2019-06-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on supplementary unemployment allowances and the legal allowance](sources/pc124-supplementary-unemployment-cao-binding-2026-10-22.md) | VERIFIED | EXTRACTED | 31 |
 | [Royal decree of 7 October 2022 making binding the PC 124 agreement of 16 December 2021 on training (170940/CO/124), and its amending agreement of 12 May 2022 (174205/CO/124), with both annexed; Gazette 30 January 2023](sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07.md) | VERIFIED | EXTRACTED | 132 |
+| [Royal decree of 7 October 2022 making the PC 124 training agreement of 16 December 2021 and its amendment of 12 May 2022 generally binding, French Gazette text of 30 January 2023 (numac 2022205126)](sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.md) | VERIFIED | EXTRACTED | 132 |
 | [Royal decree of 27 August 2026 making binding the PC 124 agreement of 5 February 2026 amending and extending the training and employment agreements to 31 December 2026](sources/pc124-training-extension-cao-2026-02-05-binding-2026-08-27.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 8 January 2024 (headed 8 January 2023 in the Gazette) making binding the PC 124 agreement of 26 June 2023 on financing the sector training schemes (181690/CO/124), with the agreement annexed; Gazette 26 January 2024](sources/pc124-training-financing-cao-binding-2024-01-08.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 14 December 2023 making binding the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124), with the agreement annexed; Gazette 4 January 2024](sources/pc124-training-premium-cao-binding-2023-12-14.md) | VERIFIED | EXTRACTED | 18 |
@@ -579,6 +582,7 @@ Sources: 675. Passage ranges: 91339.
 | [Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting](sources/programme-act-2006-12-27.md) | VERIFIED | EXTRACTED | 558 |
 | [Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French](sources/programme-act-2006-12-27-fr.md) | VERIFIED | EXTRACTED | 554 |
 | [Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362, p. 75178), Gazette text](sources/programme-act-2006-12-27-gazette.md) | VERIFIED | EXTRACTED | 476 |
+| [Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362), French Gazette text](sources/programme-act-2006-12-27-gazette-fr.md) | VERIFIED | EXTRACTED | 474 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the parliamentary note)](sources/programme-act-2006-errata-2007-01-24.md) | VERIFIED | EXTRACTED | 3 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150)](sources/programme-act-2006-errata-2007-02-23.md) | VERIFIED | EXTRACTED | 3 |
 | [Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract](sources/programme-act-2006-limosa.md) | SUPERSEDED | EXTRACTED | 54 |
