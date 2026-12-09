@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-63945f78-47ed-4a7e-9ada-9d76aeb107b2",
+  "kind": "obligation",
+  "title": "Social security portal guidance: temporary unemployment communications to the RVA/ONEM must be sent electronically (online service or batch); corrections until the 15th of the following month",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-176c5ce6ad8e789febd0358c",
+      "versionId": "",
+      "quote": "Les communications chômage temporaire doivent obligatoirement être envoyées électroniquement, via le service en ligne sur ce site portail ou via le canal batch."
+    },
+    {
+      "id": "e2",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-176c5ce6ad8e789febd0358c",
+      "versionId": "",
+      "quote": "sont immédiatement enregistrées et restent disponibles pour consultation, modification et annulation."
+    },
+    {
+      "id": "e3",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-a5753c657a672bea6fa677c7",
+      "versionId": "",
+      "quote": "En cas de communication pour intempéries ou de communication du premier jour de chômage effectif pour causes économiques, une modification ou une annulation est possible jusqu’au 15ème jour du mois suivant le mois au cours duquel survient le premier jour de chômage."
+    },
+    {
+      "id": "e4",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-a5753c657a672bea6fa677c7",
+      "versionId": "",
+      "quote": "Toutefois, une modification portant sur la date de début du chômage temporaire n’est pas autorisée."
+    },
+    {
+      "id": "e5",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-a5753c657a672bea6fa677c7",
+      "versionId": "",
+      "quote": "Pour les autres types de chômage, une modification ou annulation est possible jusqu’au 15ème jour du mois suivant le mois au cours duquel survient le dernier jour de chômage."
+    },
+    {
+      "id": "e6",
+      "sourceId": "socialsecurity-temporary-unemployment-application-about",
+      "sourceSha256": "3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889",
+      "passageId": "p-2d9eda2380390bbf5bbf14fb",
+      "versionId": "",
+      "quote": "oblige l'employeur de communiquer électroniquement à l'ONEM le chômage temporaire qui est la conséquence d'une grève."
+    }
+  ],
+  "actor": {
+    "text": "Employer placing workers on temporary unemployment.",
+    "evidenceIds": ["e1", "e6"]
+  },
+  "action": {
+    "text": "Sends temporary unemployment communications to the RVA/ONEM electronically, through the portal's online service or the batch channel; the data are recorded centrally and remain available for consultation, modification and cancellation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Temporary unemployment caused by a strike must also be communicated electronically (the page cites art. 137 § 6 of the unemployment royal decree).",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The start date of temporary unemployment may not be changed by a modification.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Bad-weather communications and communications of the first actual day of economic unemployment can be modified or cancelled until the 15th of the month after the month of the first unemployment day; other types until the 15th of the month after the month of the last unemployment day.",
+      "evidenceIds": ["e3", "e5"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-4080d8fcddee38590630756c9c55ab8d (p-176c5ce6ad8e789febd0358c). Context passages: p-a5753c657a672bea6fa677c7 (modifications), p-2d9eda2380390bbf5bbf14fb (strike).",
+    "Administrative information page 'À propos du chômage temporaire' of the Belgian social security portal (French version) as archived; it is government guidance, not legislation. Its publication date and currency were not verified, and the statutory communication rules (royal decree of 14 November 2011 and arts. 49-51 of the Employment Contracts Act of 3 July 1978) were not read for this proposition.",
+    "The page also mentions registered letter or fax as 'traditional' channels in the same paragraph; its last sentence makes the electronic channel mandatory. Flie does not send these communications; it could prepare day lists for the payroll provider or employer.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": null
+}

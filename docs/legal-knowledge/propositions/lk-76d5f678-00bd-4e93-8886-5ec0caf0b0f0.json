@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-76d5f678-00bd-4e93-8886-5ec0caf0b0f0",
+  "kind": "obligation",
+  "title": "VAT Code art. 53, § 3 (from 1 January 2026, FisconetPlus): within a VAT unit, a member supplying goods or services to another member issues a special document and keeps a copy when no invoice under § 2 or § 2bis was issued; the self-billing conditions and, where a structured e-invoice would otherwise have been due, the § 2bis format rules apply to these documents",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-ebd5ebb2410ca74994b04280",
+      "versionId": "",
+      "quote": "In het kader van een btw-eenheid in de zin van artikel 4, § 2, is het lid dat goederen of diensten verschaft aan een ander lid ertoe gehouden een bijzonder stuk uit te reiken aan dat lid en een kopie daarvan op te stellen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-ebd5ebb2410ca74994b04280",
+      "versionId": "",
+      "quote": "als de in paragraaf 2 of 2bis bedoelde factuur niet werd uitgereikt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-ebd5ebb2410ca74994b04280",
+      "versionId": "",
+      "quote": "De in paragraaf 2bis, tweede tot en met vierde lid, bedoelde voorwaarden zijn van toepassing op de in het eerste lid bedoelde facturen en bijzondere stukken wanneer een gestructureerde elektronische factuur had moeten worden uitgereikt"
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-ebd5ebb2410ca74994b04280",
+      "versionId": "",
+      "quote": "De in paragraaf 2, tweede lid, bedoelde voorwaarden zijn van toepassing wanneer het in het eerste lid bedoelde stuk wordt uitgereikt door de medecontractant"
+    },
+    {
+      "id": "e5",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-357ac86d2ae359237d293e2f",
+      "versionId": "",
+      "quote": "De Koning kan andere verplichtingen bepalen om de juiste heffing van de belasting te waarborgen en om de fraude te vermijden."
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-27d95ba32baf843d295a5716",
+      "versionId": "",
+      "quote": "als de in paragraaf 2 bedoelde factuur niet werd uitgereikt."
+    }
+  ],
+  "actor": {
+    "text": "A member of a VAT unit (art. 4, § 2) supplying goods or services to another member.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Issues a special document to the other member and keeps a copy, or has it issued in its name, when no invoice under § 2 or § 2bis was issued.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Self-billing by the receiving member follows the § 2 conditions; the § 2bis format conditions apply where a structured e-invoice would have been due if the recipient had not been a member of the same VAT unit.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The King may set other obligations.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Before 1 January 2026 the text referred only to a § 2 invoice and had no § 2bis conditions.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-12f78bc09ee861fcd5eb1185f4f10f69: p-ebd5ebb2410ca74994b04280, p-357ac86d2ae359237d293e2f and p-27d95ba32baf843d295a5716 (version from 1 January 2025).",
+    "Source: VAT Code art. 53 as published on FisconetPlus (vat-code-art-53): the current Dutch text 'met ingang van 20.02.2026' followed by earlier versions and a history list. It is an administrative consolidation, not the Official Gazette text; the passages have no version ID, and force on 8 December 2026 and later amendments were not verified.",
+    "For Flie: low relevance; a construction company in a VAT unit would invoice group members as its accountant directs. Flie does not model VAT units.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

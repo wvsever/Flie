@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e49a8c7c-febb-443c-9f8c-b3232db75b2c",
+  "kind": "reference",
+  "title": "RVA portal manual: workers in a temporary-unemployment communication are selected from the employer's Dimona list or uploaded as an .xls/.xlsx list with the NISS in the first column",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-9795537045e276047761d39e",
+      "versionId": "",
+      "quote": "doit être au format .xls, .xlsx."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-9795537045e276047761d39e",
+      "versionId": "",
+      "quote": "doit reprendre le NISS des"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-2a967b8e678de7cb3281afc2",
+      "versionId": "",
+      "quote": "pouvez télécharger la liste des"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-9795537045e276047761d39e",
+      "versionId": "",
+      "quote": "récapitulatif du nombre de"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-1d94799db35ee37b904b49da",
+      "versionId": "",
+      "quote": "doit reprendre le NISS des"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-a37dbb0a673040fe8c8af5b3",
+      "versionId": "",
+      "quote": "doit être au format .xls, .xlsx."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-7579e1d3b1daae3be5aba9c9",
+      "versionId": "",
+      "quote": "liste doit reprendre le NISS"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-da013f70d83c1382d2b85ec2",
+      "versionId": "",
+      "quote": "doit reprendre le NISS des"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-57c0a891852b94224a06f74e",
+      "versionId": "",
+      "quote": "doit reprendre le NISS des"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-8e1fd36ed27485b2790a3661",
+      "versionId": "",
+      "quote": "travailleurs figurant dans la Dimona."
+    },
+    {
+      "id": "e11",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-0ebd46ddcfa2914e89b42847",
+      "versionId": "",
+      "quote": "- Attention : Il n'est pas possible\nd'ajouter un travailleur dans une\nnotification par le biais d’une"
+    }
+  ],
+  "actor": {
+    "text": "Employer (or its mandatary) entering a temporary-unemployment communication on the social-security portal: economic prior communication, first effective day, bad weather, technical disruption or force majeure.",
+    "evidenceIds": ["e1", "e6", "e7", "e8", "e9"]
+  },
+  "action": {
+    "text": "According to the RVA manual, selects the workers concerned either from the Dimona list of the company's employees or by uploading a list in .xls or .xlsx format whose first column holds the workers' NISS; the system counts the correctly uploaded workers and offers a downloadable error list.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Only workers present in Dimona can be added; a missing worker must first be checked or added in Dimona.",
+      "evidenceIds": ["e10"]
+    },
+    {
+      "text": "A worker cannot be added to an existing communication by modifying it.",
+      "evidenceIds": ["e11"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-f346ce9ba09cdb5863f35fc4c81cd514 (p-9795537045e276047761d39e, p-2a967b8e678de7cb3281afc2, p-a37dbb0a673040fe8c8af5b3, p-1d94799db35ee37b904b49da, p-7579e1d3b1daae3be5aba9c9, p-da013f70d83c1382d2b85ec2, p-57c0a891852b94224a06f74e); context p-8e1fd36ed27485b2790a3661 and p-0ebd46ddcfa2914e89b42847.",
+    "Source type: RVA/ONEM user manual for entering temporary-unemployment communications on the social-security portal (French, extraction with gaps: screenshots and the NISS format example are missing); it describes an application, not legal duties.",
+    "The exact NISS structure required in the upload is shown only in a screenshot that is not extracted ('La structure du NISS doit être indiquée comme ici'); it is unknown.",
+    "For Flie: a company-side export of selected workers' NISS for manual upload would process national register numbers, which Flie treats as restricted official identifiers; any such export needs a separate privacy decision and must not file anything itself.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": null
+}

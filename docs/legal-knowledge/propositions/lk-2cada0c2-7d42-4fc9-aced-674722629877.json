@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): amounts in a UBL invoice or credit note may have at most two decimals, and attachments must carry a MIME code and a file name (UBL-DT-01, -06, -07); several scheme and list attributes should be absent (warnings)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7329987ba1b74e9012835cbd",
+      "versionId": "",
+      "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "quote": "UBL-DT-01 (fatal)\nAmounts shall be decimal up to two fraction digits"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "quote": "UBL-DT-06 (fatal)\nBinary object elements shall contain the mime code attribute"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "quote": "UBL-DT-07 (fatal)\nBinary object elements shall contain the file name attribute"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "quote": "UBL-DT-08 (warning)\nScheme name attribute should not be present"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "quote": "UBL-DT-13 (warning)\nUnit code list identifier attribute should not be present"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "quote": "UBL-DT-25 (warning)\nCharacterSetCode attribute should not be present"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "quote": "UBL-DT-28 (warning)\nList Agency ID attribute should not be present"
+    }
+  ],
+  "actor": {
+    "text": "Sender (or its software) producing a Peppol BIS Billing 3.0 invoice or credit note in UBL.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Writes every amount with at most two fraction digits and gives each embedded binary object (attachment) a MIME code and a file name.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The rules apply to invoice and credit note transactions as used in this Peppol BIS.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Rules flagged 'warning' (for example scheme name, unit code list identifier, CharacterSetCode and list agency ID attributes) say the attribute should not be present; they are not flagged fatal.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Amounts: up to two fraction digits.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-fad6286388f758c12ccecf8b964df5b7.",
+    "Peppol BIS Billing 3.0 version 3.0.22 is a technical specification, not law. Appendix D lists EN 16931 UBL syntax rules flagged fatal or warning; the archived text does not define the effect of each flag, and whether a given access point or receiver rejects a document is not stated here. The version in force on the Peppol network on the research date was not verified.",
+    "Belgian law makes Peppol BIS the default format for structured e-invoices (see the e-invoicing royal decree propositions); this proposition only restates the specification's rules and does not establish a legal duty by itself.",
+    "For Flie: any export of invoices or credit notes in Peppol BIS should round amounts to two decimals and name attachments; Flie does not issue invoices in its current scope.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

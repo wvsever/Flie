@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-c7d3488b-104b-4bf9-a443-9eac594b9d48",
+  "kind": "financial",
+  "title": "RSZ DmfA instructions 2026/4: structural reduction amount Ps = R x µ x ßs and the category 1 formula from the third quarter of 2026",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "Ps = R x µ x ßs"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "Ps wordt afgerond tot op de eurocent waarbij 0,005 EUR wordt afgerond naar 0,01 EUR."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "R = F + α x (S0 – S) + γ x (S2 – S) + δ x (W – S1)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "en wordt als 0,00 EUR beschouwd mocht het resultaat van de berekening negatief zijn."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "categorie 1: werknemers die niet tot een van de twee volgende categorieën behoren"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "Vanaf het 3de kwartaal 2026 wijzigt de bovenste loongrens van de lagelonencomponent (S0) en de zeerlagelonencomponent (S2)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "Rcategorie 1 = 0,1400 x (11.687,74 – S) + 0,1600 x (9.738,14 - S); (algemene categorie)"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-structural-reduction",
+      "sourceSha256": "3dcf5a405bc46c09a3d6a0eb9b528ba9eb39f38553e3a996ffc16eafb0619d8d",
+      "passageId": "p-63ec696e632a2dcf3dac808f",
+      "versionId": "",
+      "quote": "Vanaf 2014 wordt ook S0 voor de algemene categorie en voor de categorie sociale maribel automatisch aangepast."
+    }
+  ],
+  "actor": {
+    "text": "Employer applying the structural reduction for a category 1 worker (general category: workers outside the social-maribel and sheltered-workshop categories).",
+    "evidenceIds": ["e5"]
+  },
+  "action": {
+    "text": "Computes the structural reduction per employment line as Ps = R x µ x ßs, where the flat reduction amount R = F + α x (S0 - S) + γ x (S2 - S) + δ x (W - S1), each component rounded to the cent and set to zero when negative.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The thresholds S0, S2 and S1 change from the third quarter of 2026; S0 for the general category is adjusted automatically with the work-bonus wage limits since 2014.",
+      "evidenceIds": ["e6", "e8"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Category 1 from Q3 2026: R = 0.1400 x (11,687.74 - S) + 0.1600 x (9,738.14 - S); category 1 has no flat amount F and no high-wage component in the formula shown.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-c293e482afc35062e4a589845f2ce71e (p-63ec696e632a2dcf3dac808f). The definitions of W, S and µ and the ßs multiplier are in the target-group introduction (rsz-target-group-reductions), covered by separate propositions.",
+    "Source type: RSZ administrative instructions for the DmfA (version 2026/4), archived as a text-only snapshot; administrative instruction, not legislation. The underlying statutory provisions (Programme Act of 24 December 2002 and its implementing royal decrees) were not read.",
+    "Amounts are indexed and change by quarter; the values shown were read for the third quarter of 2026 onwards and must not be reused for other quarters. Category 2 and 3 formulas were read but not proposed (not relevant for a construction employer).",
+    "For Flie: social-security contribution reductions are computed and declared by the payroll provider or social secretariat; Flie can at most supply working days, hours and temporary-unemployment days. No calculation should be built from this proposition.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): a Belgian enterprise number used as endpoint, party or legal registration identifier with scheme 0208 must be ten digits passing a modulo-97 check (PEPPOL-COMMON-R043, fatal); identifier schemes come from the ISO 6523 ICD list and endpoint schemes from the CEF electronic-address list",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-c2f837f07ba7593e78158c82",
+      "versionId": "",
+      "quote": "[PEPPOL-COMMON-R043]-Belgian enterprise number MUST be stated in the correct format."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-c2f837f07ba7593e78158c82",
+      "versionId": "",
+      "quote": "cbc:EndpointID[@schemeID = '0208'] | cac:PartyIdentification/cbc:ID[@schemeID = '0208'] | cbc:CompanyID[@schemeID = '0208']"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d0730762f450fb5da84bb28",
+      "versionId": "",
+      "quote": "matches(normalize-space(), '^[0-9]{10}$') and u:mod97-0208(normalize-space())"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7164b1ea8d41cab268b0f67e",
+      "versionId": "",
+      "quote": "All party identifiers and party legal registration identifier has an optional scheme attribute. If used, the value shall be chosen from the ICD list from ISO/IEC 6523"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-af41bd80fc01c0c0e73545d7",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-CL008]-Electronic address identifier scheme must be from the codelist \"Electronic Address Identifier Scheme\""
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1cf6bc999d5597c14efefc55",
+      "versionId": "",
+      "quote": "Any identifier identification scheme identifier MUST be coded using one of the ISO 6523 ICD list."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0a6b261f0a44a0a01afe85b8",
+      "versionId": "",
+      "quote": "Any registration identifier identification scheme identifier MUST be coded using one of the ISO 6523 ICD list."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-202595e09bc70bd2df470857",
+      "versionId": "",
+      "quote": "Endpoint identifier scheme identifier MUST belong to the CEF EAS code list"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-c2f837f07ba7593e78158c82",
+      "versionId": "",
+      "quote": "The following rules have been defined by OpenPeppol in addition to the rules adopted from EN 16931. These rules apply in all profiles that use this transaction specification."
+    }
+  ],
+  "actor": {
+    "text": "Sender of a Peppol BIS Billing 3.0 document identifying a Belgian party by its enterprise number.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Write the enterprise number under scheme 0208 as exactly ten digits that pass the modulo-97 check, whether used as endpoint, party identifier or legal registration identifier.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Party and legal registration identifier schemes, when used, come from the ISO/IEC 6523 ICD list; endpoint schemes must come from the CEF electronic address identifier scheme list (EAS).",
+      "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "This is an OpenPeppol rule added to EN 16931 and applies in all profiles using the transaction.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-bf571df94abdbd878e0b12b2bebca4c3.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from package rq-3c37fff0eedea319c2092e0e078245f1 are also cited. The exact mod97-0208 algorithm is implemented in the Schematron functions, which are not archived; the definition of the Belgian check digit was not read.",
+    "Other countries' identifier format rules in the same table (Norway, Denmark, Italy, Sweden, Australia, the Netherlands) were read and not turned into propositions.",
+    "For Flie: the company and client enterprise numbers can be format-checked in the browser before a structured invoice is built, as a convenience check; the network's validation remains decisive.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

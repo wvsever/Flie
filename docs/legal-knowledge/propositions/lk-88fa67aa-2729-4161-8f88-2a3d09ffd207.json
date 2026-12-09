@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-88fa67aa-2729-4161-8f88-2a3d09ffd207",
+  "kind": "definition",
+  "title": "RSZ DmfA instructions 2026/4: quarterly wage mass W and reference quarterly wage S for contribution reductions; construction catch-up rest days and bad-weather days are left out of the day count",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "W is de loonmassa die per tewerkstellingslijn driemaandelijks wordt aangegeven (tegen 100 %) met uitzondering van"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "de vergoedingen voor uren die geen arbeidsuren zijn (looncode 6),"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "voor de tewerkstelling uitsluitend aangegeven in dagen: S = W x (13 x D / J)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "de dagen inhaalrust bouwbedrijf en de dagen tijdelijke werkloosheid ingevolge slecht weer; het gaat m.a.w. om de prestatiecodes 1, 3, 4, 5, 20 en 38;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "voor de tewerkstelling aangegeven in uren en dagen wordt dit: S = W x (13 x U / H)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "met U = het gemiddeld aantal uren per week van de maatpersoon."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-6b3b0c073c4eb1793a77f5b2",
+      "versionId": "",
+      "quote": "S wordt afgerond tot op de eurocent waarbij 0,005 EUR wordt afgerond naar 0,01 EUR."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-8d4f6877ff27b440a15a5f4a",
+      "versionId": "",
+      "quote": "wordt het kwartaalloon (W) voor het 4de kwartaal verhoogd met 25%."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-target-group-reductions",
+      "sourceSha256": "e84e36fb27cbaf6e6caff14705f3f59462ea5f93a26027b783d3a828aba63356",
+      "passageId": "p-d9533858eb62acfb5ffa0891",
+      "versionId": "",
+      "quote": "Hierbij de lijst met paritaire comités waarvoor een eindejaarspremie wordt gestort door een fonds voor bestaanszekerheid."
+    }
+  ],
+  "actor": {
+    "text": "Employer (or its social secretariat) calculating the structural or a target-group reduction per employment line.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Uses W, the quarterly wage mass declared per employment line at 100% minus listed items (e.g. pay for hours that are not working hours, code 6), and converts it to the reference quarterly wage S = W x (13 x D / J) for employment declared in days, or S = W x (13 x U / H) for employment declared in hours and days.",
+    "evidenceIds": ["e1", "e2", "e3", "e5", "e6"]
+  },
+  "conditions": [
+    {
+      "text": "J (or H) is the count of days X (or hours Z) used for the performance fraction, without statutory holiday days of manual workers, collectively agreed holiday days not paid by the employer, carried-over and flexi holiday days, construction catch-up rest days ('inhaalrust bouwbedrijf') and bad-weather temporary-unemployment days, i.e. only performance codes 1, 3, 4, 5, 20 and 38.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Where an end-of-year premium is paid by a third party (e.g. a subsistence-security fund) W is increased by 25% in the fourth quarter, for the joint committees in the RSZ list.",
+      "evidenceIds": ["e8", "e9"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "S is rounded to the cent (0.005 rounded up).",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-23195649f1d64276d97a2ab9cc992669 (p-8d4f6877ff27b440a15a5f4a, p-6b3b0c073c4eb1793a77f5b2, p-d9533858eb62acfb5ffa0891).",
+    "Source type: RSZ administrative instructions for the DmfA (version 2026/4, introduction to reductions), archived as a text-only snapshot; administrative instruction, not legislation. The underlying statutory provisions (Programme Act of 24 December 2002 and its implementing royal decrees) were not read.",
+    "Joint committee 124 does not appear in the archived list of joint committees with a third-party end-of-year premium (passages p-d9533858eb62acfb5ffa0891 to p-90e0346691be1ab4e9dc4870, read as context); whether the 25% increase ever applies to PC 124 workers was not verified.",
+    "The DmfA performance and wage codes themselves are defined in other parts of the instructions that were not read.",
+    "For Flie: social-security contribution reductions are computed and declared by the payroll provider or social secretariat; Flie can at most supply working days, hours and temporary-unemployment days. No calculation should be built from this proposition.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": null
+}

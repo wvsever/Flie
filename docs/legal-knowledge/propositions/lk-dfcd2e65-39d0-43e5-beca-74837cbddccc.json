@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-dfcd2e65-39d0-43e5-beca-74837cbddccc",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): each invoice line has exactly one classified VAT category; line note, line period, item description, item price discount and referenced order line occur at most once; document-level allowance and charge reasons and the VAT exemption reason text occur at most once",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7329987ba1b74e9012835cbd",
+      "versionId": "",
+      "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "quote": "UBL-SR-48 (fatal)\nInvoice lines shall have one and only one classified tax category."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-34 (fatal)\nInvoice line note shall occur maximum once"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-35 (fatal)\nReferenced purchase order line identifier shall occur maximum once"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-36 (fatal)\nInvoice line period shall occur maximum once"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "quote": "UBL-SR-37 (fatal)\nItem price discount shall occur maximum once"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2779a385739ddeb816866c87",
+      "versionId": "",
+      "quote": "UBL-SR-50 (fatal)\nItem description shall occur maximum once"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-30 (fatal)\nDocument level allowance reason shall occur maximum once"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-31 (fatal)\nDocument level charge reason shall occur maximum once"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cc0c39844029811f69484b5c",
+      "versionId": "",
+      "quote": "UBL-SR-32 (fatal)\nVAT exemption reason text shall occur maximum once"
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4eb0462740c374894c6b846e",
+      "versionId": "",
+      "quote": "UBL-CR-679 (warning)\nA UBL invoice should not include the ClassifiedTaxCategory/ID schemeID"
+    }
+  ],
+  "actor": {
+    "text": "Sender (or its software) producing a Peppol BIS Billing 3.0 invoice or credit note in UBL.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Assigns each invoice line one and only one VAT category and keeps the line note, line period, item description, item price discount and referenced order line to one occurrence each.",
+    "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
+  },
+  "conditions": [
+    {
+      "text": "At document level, each allowance or charge has at most one reason, and the VAT exemption reason text occurs at most once.",
+      "evidenceIds": ["e8", "e9", "e10"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A scheme ID on the line's classified tax category should not be included (warning only).",
+      "evidenceIds": ["e11"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-fad6286388f758c12ccecf8b964df5b7.",
+    "Peppol BIS Billing 3.0 version 3.0.22 is a technical specification, not law. Appendix D lists EN 16931 UBL syntax rules flagged fatal or warning; the archived text does not define the effect of each flag, and whether a given access point or receiver rejects a document is not stated here. The version in force on the Peppol network on the research date was not verified.",
+    "Belgian law makes Peppol BIS the default format for structured e-invoices (see the e-invoicing royal decree propositions); this proposition only restates the specification's rules and does not establish a legal duty by itself.",
+    "For Flie: a work-order or time line mixing VAT rates (for example 6% renovation and 21% materials) must be split into separate invoice lines; Flie does not issue invoices in its current scope.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

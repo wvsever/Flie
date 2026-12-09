@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-18143612-d608-4140-9448-6410035fef1c",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): every document carries a business process type (ProfileID) and specification identifier (CustomizationID) starting with 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0'; profile 01 is billing, profile 02 billing with an invoice response; UBL is mandatory and CII optional",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b003f39f8accbd9e29a0e731",
+      "versionId": "",
+      "quote": "All messages contains Business process type (BT-23, ProfileID in UBL) and Specification identifier (BT-24, CustomizationID in UBL)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b003f39f8accbd9e29a0e731",
+      "versionId": "",
+      "quote": "Valid document instances shall contain corresponding Business process type and Specification identifier."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b003f39f8accbd9e29a0e731",
+      "versionId": "",
+      "quote": "Specification identifier is a string without spaces."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3491c70d5a2288a1a7e169e0",
+      "versionId": "",
+      "quote": "<cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-bdbcf26f6743a08d83bc3a20",
+      "versionId": "",
+      "quote": "This profile describes the billing process where a structured electronic invoice response is returned from the buyer to the seller."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-bdbcf26f6743a08d83bc3a20",
+      "versionId": "",
+      "quote": "<cbc:ProfileID>urn:peppol:bis:billing_with_response</cbc:ProfileID>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b98bbea7c51f80e57efaae50",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R004]-Specification identifier MUST begin with the value 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0' and follow the format rules for the identifier."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b98bbea7c51f80e57efaae50",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R001]-Business process MUST be provided."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-30c73b42c444ff47694f611f",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R007]-Business process MUST have an approved identifier."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-8154b379f3df9ff6e60918fe",
+      "versionId": "",
+      "quote": "(Remove spaces before use of value)"
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "quote": "An Invoice shall have a Specification identifier (BT-24)."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b1f8a94c4b0514b8fda7b91f",
+      "versionId": "",
+      "quote": "This Peppol BIS supports the optional use of the UN/CEFACT XML Cross Industry Invoice, D16B (CII), meaning that receivers of invoices can register in the SMP to receive CII invoices alongside the mandatory UBL version."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b1f8a94c4b0514b8fda7b91f",
+      "versionId": "",
+      "quote": "All invoice instances expressed in CII shall be compliant to the restrictions and rules made by this BIS"
+    }
+  ],
+  "actor": {
+    "text": "Software producing Peppol BIS Billing 3.0 invoices and credit notes.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Set the business process type to an approved profile and the specification identifier to the Peppol Billing 3.0 value without spaces.",
+    "evidenceIds": ["e1", "e2", "e3", "e7", "e8", "e9", "e10", "e11"]
+  },
+  "conditions": [
+    {
+      "text": "Profile 01 (billing) uses ProfileID urn:fdc:peppol.eu:2017:poacc:billing:01:1.0; profile 02 (billing with response), where the buyer returns a structured invoice response, uses urn:peppol:bis:billing_with_response.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Receivers may register to receive CII invoices alongside the mandatory UBL version; CII instances follow the same rules and identifiers.",
+      "evidenceIds": ["e12", "e13"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-bf571df94abdbd878e0b12b2bebca4c3.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b and the context profile 01 section are also cited.",
+    "Art. 13ter of royal decree no. 1 names Peppol BIS 'in de UBL-versie' (REG-019a5498); whether a CII invoice satisfies the Belgian default rule was not established. The Invoice Response BIS is not archived.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

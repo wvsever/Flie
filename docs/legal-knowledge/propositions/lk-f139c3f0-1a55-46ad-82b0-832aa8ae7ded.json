@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): each line has an identifier, quantity with unit code, net amount, item name and a non-negative net price; net price = gross price - price discount when gross is given; base quantity positive and in the invoiced unit; standard item identifiers and classifications need a scheme (ISO 6523 ICD, UNCL 7143, e.g. CPV 'STI')",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0256c448221fdbc08ee6fdcf",
+      "versionId": "",
+      "quote": "An invoice must contain information about the item net price and additional information such as gross price, item price base quantity and price discount may be added."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ec1283e9d571264ba0b8219b",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R046]-Item net price MUST equal (Gross price - Allowance amount) when gross price is provided."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3856e1f18724ba3ffc73217f",
+      "versionId": "",
+      "quote": "Each Invoice line (BG-25) shall have an Invoice line identifier (BT-126).\nBR-22 (fatal)\nEach Invoice line (BG-25) shall have an Invoiced quantity (BT-129).\nBR-23 (fatal)\nAn Invoice line (BG-25) shall have an Invoiced quantity unit of measure code (BT-130)."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3856e1f18724ba3ffc73217f",
+      "versionId": "",
+      "quote": "Each Invoice line (BG-25) shall contain the Item name (BT-153).\nBR-26 (fatal)\nEach Invoice line (BG-25) shall contain the Item net price (BT-146).\nBR-27 (fatal)\nThe Item net price (BT-146) shall NOT be negative.\nBR-28 (fatal)\nThe Item gross price (BT-148) shall NOT be negative."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-912dc53dbcfebc0578ffcc5b",
+      "versionId": "",
+      "quote": "Base quantity shall be a positive number above zero."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-912dc53dbcfebc0578ffcc5b",
+      "versionId": "",
+      "quote": "Unit code of price base quantity shall be same as invoiced quantity."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5abb0fa899e9d915f998e128",
+      "versionId": "",
+      "quote": "For sellers and buyers item identifiers, no scheme attribute is used, whilst the schemeID is mandatory for the standard item identification, and must be from the ISO 6523 ICD list."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7592d7652b306d733d0f0640",
+      "versionId": "",
+      "quote": "Several different item classification codes can be provided per invoice line, and the codes must be from one of the classification schemes in code list UNCL7143."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7592d7652b306d733d0f0640",
+      "versionId": "",
+      "quote": "code STI indicates this is a CPV classification"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-50df120b2b5c82ef5adda588",
+      "versionId": "",
+      "quote": "An item standard identifier has a mandatory scheme attribute. The value shall be chosen from the ICD list from ISO/IEC 6523"
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2aa1adc2567d0fd5a19ae91f",
+      "versionId": "",
+      "quote": "An item classification identifier has a mandatory scheme attribute. The value shall be chosen from UN/CEFACT code list 7143, D.16B."
+    }
+  ],
+  "actor": {
+    "text": "Seller describing invoiced items on a Peppol BIS Billing 3.0 invoice line.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Give each line an identifier, quantity, unit of measure code, net amount, item name and item net price; the net price and gross price are never negative.",
+    "evidenceIds": ["e3", "e4", "e1"]
+  },
+  "conditions": [
+    {
+      "text": "When a gross price and price discount are given, net price = gross price - discount.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "A price base quantity, if given, is above zero and uses the same unit code as the invoiced quantity.",
+      "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Seller's and buyer's item identifiers have no scheme; a standard item identifier needs an ISO 6523 ICD scheme; item classifications (several allowed) need a UNCL 7143 scheme, for example STI for CPV.",
+      "evidenceIds": ["e7", "e8", "e9", "e10", "e11"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-d93148dbf4fbba63885d28e17a2c3088.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-bf571df94abdbd878e0b12b2bebca4c3, rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
+    "For Flie: hours worked can be invoiced as a line with a time unit code from UN/ECE Recommendation 20 (the code values themselves are not in the passages read).",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

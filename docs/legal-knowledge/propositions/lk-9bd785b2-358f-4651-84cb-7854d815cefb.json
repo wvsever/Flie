@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+  "kind": "financial",
+  "title": "Accidents at Work Act art. 37bis: for a part-time worker, the base wage for temporary-incapacity compensation is set only from the pay due under the part-time contract, or from the pay due under all part-time contracts where the worker has several",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-7fa26339daaa23799b7adae9",
+      "versionId": "",
+      "quote": "wordt het basisloon voor de berekening van de vergoedingen voor tijdelijke arbeidsongeschiktheid vastgesteld uitsluitend met inachtneming van het loon dat verschuldigd is krachtens voormelde arbeidsovereenkomst."
+    },
+    {
+      "id": "e2",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-7fa26339daaa23799b7adae9",
+      "versionId": "",
+      "quote": "Wanneer de getroffene is tewerkgesteld krachtens meerdere arbeidsovereenkomsten (als deeltijdse werkenemer)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-7fa26339daaa23799b7adae9",
+      "versionId": "",
+      "quote": "vastgesteld met inachtneming van de lonen die hem krachtens voornoemde arbeidsovereenkomsten verschuldigd zijn."
+    },
+    {
+      "id": "e4",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-7fa26339daaa23799b7adae9",
+      "versionId": "",
+      "quote": "<KB 2001-06-10/58, art. 25, 038; Inwerkingtreding : 01-01-2003>"
+    },
+    {
+      "id": "e5",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-7fa26339daaa23799b7adae9",
+      "versionId": "",
+      "quote": "Wanneer de getroffene is tewerkgesteld krachtens een arbeidsovereenkomst (als deeltijdse werknemer)"
+    }
+  ],
+  "actor": {
+    "text": "Insurer computing temporary-incapacity compensation for a part-time worker, using pay data supplied by the employer.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "Sets the base wage for temporary incapacity solely from the pay due under the part-time employment contract; where the worker has several part-time contracts, from the pay due under all of them.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Current wording ('as part-time worker') in force since 1 January 2003.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-50f15b9e0deb27b3de740630c9923881. The base-wage rules for permanent incapacity of part-time workers (art. 37ter and following) and art. 34 were not read.",
+    "Source: Accidents at Work Act of 10 April 1971, Justel consolidated text as archived (accidents-at-work-act-1971; text updated to 5 June 2024). The passages have no version ID; force on the research date (8 December 2026) and later amendments were not verified. The title notes that several articles (22bis, 22ter, 23, 25, 32bis, 73, 77bis) were amended by the law of 13 July 2006 with an undetermined commencement date.",
+    "The Justel extraction replaces accented characters and the degree and section signs with a replacement character; quotes are cut to avoid them.",
+    "Whether a given event is a work accident is decided by the insurer, Fedris or the labour court, not by the employer or Flie.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

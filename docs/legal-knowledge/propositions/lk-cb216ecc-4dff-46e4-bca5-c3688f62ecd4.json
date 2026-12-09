@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): allowances and charges exist at document, line and price level; document-level ones carry VAT category and reason, line-level ones take the line's VAT and enter only the line amount, price-level ones are a single discount; amount = base x percentage / 100 when both are given, and base and percentage go together",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "Applies to the whole invoice and is included in the calculation of the invoice total amount."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "Specification of VAT for allowances and charges, cac:TaxCategory with sub elements, shall be supplied"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "Specification of VAT for allowances and charges shall not be specified, as the VAT category stated for the invoice line itself, applies also to the allowances or charges of that line."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "These line level allowances and charges shall not be calculated into the header level elements."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "The price itself shall always be the net price, i.e. the base amount reduced with a discount (allowance).\nOnly one occurence of allowance (discount) is allowed."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0d3b313f2961f9f533d1d35d",
+      "versionId": "",
+      "quote": "Allowance related to Price shall not be part of any other calculations."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5e753eb0affcdbffdf3b3ffc",
+      "versionId": "",
+      "quote": "If base amount is present, the percentage shall also be present, and if percentage is present, the base amount shall also be present, and the calculation of the amount shall be:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a7f4783c71b841a1c923ac01",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R040]-Allowance/charge amount must equal base amount * percentage/100 if base amount and percentage exists"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a7f4783c71b841a1c923ac01",
+      "versionId": "",
+      "quote": "[PEPPOL-EN16931-R044]-Charge on price level is NOT allowed. Only value 'false' allowed."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7ad0b1ba2b70d0c0491a4ccf",
+      "versionId": "",
+      "quote": "Allowance/charge base amount shall be provided when allowance/charge percentage is provided."
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b7fe8930565a5dc6a1ce7595",
+      "versionId": "",
+      "quote": "Each Document level allowance (BG-20) shall have a Document level allowance reason (BT-97) or a Document level allowance reason code (BT-98)."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b7fe8930565a5dc6a1ce7595",
+      "versionId": "",
+      "quote": "Each Document level charge (BG-21) shall have a Document level charge VAT category code (BT-102)."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-020dd48171abe2c1f7c5691e",
+      "versionId": "",
+      "quote": "Each Invoice line charge (BG-28) shall have an Invoice line charge amount (BT-141)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "quote": "Invoice total amount without VAT (BT-109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108)."
+    }
+  ],
+  "actor": {
+    "text": "Seller granting discounts (allowances) or adding charges on a Peppol BIS Billing 3.0 invoice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Record each allowance or charge at the right level: document level (with amount, VAT category and reason or reason code, counted in the invoice total), line level (no own VAT, counted only in the line net amount) or price level (one discount only, not used in other calculations).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e11", "e12", "e13"]
+  },
+  "conditions": [
+    {
+      "text": "When a base amount and a percentage are given, both must be present and the amount equals base x percentage / 100.",
+      "evidenceIds": ["e7", "e8", "e10"]
+    },
+    {
+      "text": "A charge is not allowed at price level.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Invoice total without VAT = sum of line net amounts - document-level allowances + document-level charges (BR-CO-13).",
+      "evidenceIds": ["e14"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-d93148dbf4fbba63885d28e17a2c3088.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

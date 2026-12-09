@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8994bcc6-b175-4334-a44b-29014b85400e",
+  "kind": "obligation",
+  "title": "RVA T71 guidance: only unsent eC3.2 cards can be changed; corrections must be explained, the RVA is informed and may check them, and a sent card can no longer be changed",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "quote": "Alleen niet-verzonden controlekaarten kunnen worden gewijzigd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "quote": "Het is mogelijk om wijzigingen aan te brengen als u uitzonderlijk een fout hebt gemaakt bij het invullen van de kaart."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "quote": "Wanneer u wijzigingen aanbrengt in uw controlekaart, moet u uw wijzigingen toelichten en opslaan"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "quote": "De RVA wordt geïnformeerd over de aangebrachte wijzigingen. De RVA kan daarop controles uitvoeren."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-e33b7a4d47e1d765985b1d4e",
+      "versionId": "",
+      "quote": "Zodra uw kaart is verstuurd, kunt u ze niet meer aanpassen!"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-e33b7a4d47e1d765985b1d4e",
+      "versionId": "",
+      "quote": "U kunt uw controlekaart ten vroegste versturen vanaf de dag die wordt aangegeven met het pictogram 'Vroegst mogelijke verzenddatum'."
+    }
+  ],
+  "actor": {
+    "text": "Worker who made an exceptional mistake when completing the eC3.2.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, may change only a card that has not been sent, and must explain and save each change; the RVA is informed of the changes and may check them.",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Once the card has been sent it can no longer be changed (see the separate impediment procedure for an unexpected recall after sending).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The card can be sent at the earliest from the date shown as 'earliest possible sending date'.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-ffa20d168fc2999fd403d26c); context p-e33b7a4d47e1d765985b1d4e.",
+    "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "The legislative basis (royal decree of 25 November 1991 on unemployment, arts. 71 and 71ter, and its ministerial decree) was not re-read in this batch; register REG-9275e5e6 records that art. 71, fifth paragraph and art. 71ter, § 4 impose the monthly electronic control duties on PC 124 workers.",
+    "For Flie: analogous to Flie's own correction model (explained corrections, audit), but the two records are independent; Flie must not backdate or rewrite official data.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": null
+}

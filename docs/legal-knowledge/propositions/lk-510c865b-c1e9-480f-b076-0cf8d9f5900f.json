@@ -93,6 +93,46 @@
       "passageId": "p-0f121f79560c13055d43ef34",
       "versionId": "",
       "quote": "Art. 14.. Under “team-leader” is to be understood: the blue-collar worker who is assisted by various"
+    },
+    {
+      "id": "e12",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae",
+      "passageId": "p-217e707b42c30b48cca0c5cc",
+      "versionId": "",
+      "quote": "Artikel 15. Deze CAO treedt in werking op 1 juli 2014"
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae",
+      "passageId": "p-217e707b42c30b48cca0c5cc",
+      "versionId": "",
+      "quote": "l er juillet 2014 et remplace les chapitres 3, 4 et 9 de"
+    },
+    {
+      "id": "e14",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae",
+      "passageId": "p-4450e199c96195c8fbfb7918",
+      "versionId": "",
+      "quote": "professionnelle la plus élevée, majoré de 10%."
+    },
+    {
+      "id": "e15",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae",
+      "passageId": "p-4450e199c96195c8fbfb7918",
+      "versionId": "",
+      "quote": "Le chef d'équipe est celui qui est aidé de plusieurs"
+    },
+    {
+      "id": "e16",
+      "sourceId": "pc124-cao-2014-06-12-worker-categories",
+      "sourceSha256": "ae1b5c72407e9764c715ef6fe0dbcd22a87a844a045e3a28b308795af77d21ae",
+      "passageId": "p-0b3f3f55c4cf977d0fece055",
+      "versionId": "",
+      "quote": "op een uurloon dat ten minste 20% hoger ligt dan het"
     }
   ],
   "actor": {
@@ -101,32 +141,48 @@
   },
   "action": {
     "text": "Must pay the team leader an hourly wage at least 10% above the wage of his own qualification; for a team of workers with different qualifications, at least the conventional wage of the highest-qualified worker plus 10%.",
-    "evidenceIds": ["e1", "e2", "e5"]
+    "evidenceIds": ["e1", "e2", "e5", "e14"]
   },
   "conditions": [
     {
       "text": "A team leader is a manual worker assisted by several workers whose manual work he supervises.",
-      "evidenceIds": ["e11"]
+      "evidenceIds": ["e11", "e15"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "The EN sheet gives 1 July 2014 as the start of the team-leader CLA; the FR sheet gives 1 January 2009 for the same CLA reference.",
-      "evidenceIds": ["e3", "e6"]
+      "text": "Agreement 123570 of 12 June 2014 enters into force on 1 July 2014 (art. 15) and replaces chapters 3, 4 and 9 of the agreement of 13 October 2011 on working conditions (106851); the EN sheet gives the same date. The FR sheet gives 1 January 2009 for the same CLA reference, which the agreement does not support.",
+      "evidenceIds": ["e3", "e6", "e12", "e13"]
     }
   ],
   "quantities": [
     {
       "text": "Scale shown (40-hour week, last update 01/10/2026): cat. IA EUR 19.680, cat. IV EUR 22.561, team leader (III) EUR 23.379 (cat. III + 10%), foreman EUR 27.003 (cat. IV + 20%); the full scale also lists cat. I, II, IIA, III and team leader (IV).",
-      "evidenceIds": ["e4", "e7", "e8", "e9", "e10"]
+      "evidenceIds": ["e4", "e7", "e8", "e9", "e10", "e16"]
     }
   ],
   "limitations": [
     "Research packages rq-71b508a05695838280846127844d2d4f, rq-7ced6afe4056f7cb5631b0145eae8fc5 (batch P1-034). Passages cited as surrounding context or as the parallel language version, outside these packages: p-477c493de4364d36d50e2b60.",
     "Source: FPS Employment (FOD WASO) posting information sheet for joint committee 124, English version (latest modification 13/10/2026) and FPS Employment (SPF ETCS) posting information sheet for joint committee 124, French version (dernière adaptation 13/10/2026). Official guidance (INSTRUCTION), not law: it summarises collective labour agreements (CLAs) and royal decrees of joint committee 124. Check the underlying CLA text, the royal decree declaring it generally binding, its Gazette publication and later amendments before relying on this reading.",
-    "Language-version conflict: EN p-b42c5c5e1624312c1f06590e says the CLA of 12 June 2014 (123570) \"comes into effect on 1 July 2014\"; FR p-96fb8e07d1421538dc84a3f1 says \"entre en vigueur le 1er janvier 2009\" for the same CLA. Check the CLA text. Hourly amounts are indexed (index January 2026 noted on the sheet) and change; read the current wage-scale CLA and indexation rather than these figures. EN wage table passage p-477c493de4364d36d50e2b60 is context outside the packages.",
-    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions."
+    "Sheet error: EN p-b42c5c5e1624312c1f06590e says the CLA of 12 June 2014 (123570) \"comes into effect on 1 July 2014\"; FR p-96fb8e07d1421538dc84a3f1 says \"entre en vigueur le 1er janvier 2009\" for the same CLA. Art. 15 of the agreement says 1 July 2014 in Dutch and French, so the French sheet is wrong on this point. Hourly amounts are indexed (index January 2026 noted on the sheet) and change; read the current wage-scale CLA and indexation rather than these figures. EN wage table passage p-477c493de4364d36d50e2b60 is context outside the packages.",
+    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions.",
+    "Text update 2026-12-08: checked against the deposited text of agreement 123570/CO/124 (pc124-cao-2014-06-12-worker-categories). Art. 15 settles the start date (1 July 2014); art. 14 confirms the team-leader definition and the two 10% rules, and art. 13 the foreman's 20% above category IV. Still open: the royal decree declaring 123570 binding is not in the copy; the archived 2019 amendment (pc124-cao-2019-09-30-worker-categories-amendment) changes art. 5 only; for the 2020 and 2022 amendments see the second text update. The hourly amounts come from the sheet only.",
+    "Text update 2026-12-08 (second): the 2020 and 2022 amending agreements are now archived and were read. Neither touches the subject of this proposition: The agreement of 9 January 2020 (157427/CO/124, pc124-cao-2020-01-09-worker-categories-amendment) replaces only the last indent of art. 5 (category IA, workers hired after an individual vocational training), and the agreement of 20 January 2022 (172483/CO/124, pc124-cao-2022-01-20-worker-categories-amendment) replaces only the asbestos indent of art. 6 and adds art. 11bis. Arts. 13, 14 and 15 of 123570 are unchanged by the 2019, 2020 and 2022 amendments; no claim changed. Still open: the binding royal decrees are not in the copies; amendments after 2022 were not searched for."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#update-with-texts-archived-on-8-december-2026"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-update-agreements-157427-172483-and-96323"
+    }
   ],
   "review": null
 }
