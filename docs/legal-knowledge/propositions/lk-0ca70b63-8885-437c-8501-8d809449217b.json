@@ -109,6 +109,38 @@
       "passageId": "p-1b8f474ac4b3599f8c5cdfb0",
       "versionId": "",
       "quote": "voor de werknemers tewerkgesteld bij erkende beschutte werkplaatsen en de maatwerkbedrijven, waar er geen ondergrens is"
+    },
+    {
+      "id": "e14",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-86134ec69646b0ed06219fce",
+      "versionId": "",
+      "quote": "de dagen van inhaalrust die in de bouwsector worden toegekend in het kader van de arbeidsduurvermindering;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-953515024bae198dda712600",
+      "versionId": "",
+      "quote": "Code 72: tijdelijke werkloosheid ingevolge slecht weer;"
+    },
+    {
+      "id": "e16",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-0d3b82aeb947f93f35941e04",
+      "versionId": "",
+      "quote": "afwezigheid eerste dag wegens slecht weer bouwbedrijf"
+    },
+    {
+      "id": "e17",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-953515024bae198dda712600",
+      "versionId": "",
+      "quote": "Code 71: economische werkloosheid;"
     }
   ],
   "actor": {
@@ -123,6 +155,10 @@
     {
       "text": "Days covered by a notice indemnity are not counted in X.",
       "evidenceIds": ["e12"]
+    },
+    {
+      "text": "In the RSZ list of working-time codes, three of the codes counted in X concern construction: code 4 is the first day of absence for bad weather in construction, code 12 includes construction catch-up rest days granted for working-time reduction, and code 72 is temporary unemployment for bad weather. Code 71 (economic unemployment) is not in X.",
+      "evidenceIds": ["e14", "e15", "e16", "e17", "e2"]
     }
   ],
   "exceptions": [
@@ -149,7 +185,7 @@
   "limitations": [
     "Research package rq-23195649f1d64276d97a2ab9cc992669 (p-6b3b0c073c4eb1793a77f5b2, p-1b8f474ac4b3599f8c5cdfb0, p-eb52083881c35f2ba1668323).",
     "Source type: RSZ administrative instructions for the DmfA (version 2026/4, introduction to reductions), archived as a text-only snapshot; administrative instruction, not legislation. The underlying statutory provisions (Programme Act of 24 December 2002 and its implementing royal decrees) were not read.",
-    "The meaning of each DmfA performance code was not read; the passage itself describes the codes as working days and bad-weather temporary-unemployment days.",
+    "9 December 2026 follow-up: the working-time codes were read in the saved RSZ page (rsz-dmfa-working-time-codification, guidance, not law) and the construction-related ones are now cited. Whether the royal decree of 16 May 2003 (numac 2003012302) defines µ with the same day types was not checked; it is not saved.",
     "For Flie: bad-weather days count as performance for µ while construction catch-up rest days do not count in J for S (see the W/S proposition); the calculation itself belongs to the payroll provider.",
     "For Flie: social-security contribution reductions are computed and declared by the payroll provider or social secretariat; Flie can at most supply working days, hours and temporary-unemployment days. No calculation should be built from this proposition.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
@@ -160,6 +196,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

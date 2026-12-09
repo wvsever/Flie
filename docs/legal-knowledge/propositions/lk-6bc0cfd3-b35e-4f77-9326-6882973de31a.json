@@ -85,6 +85,38 @@
       "passageId": "p-4119770423d9dea987d8737e",
       "versionId": "",
       "quote": "de aanvraag die uitsluitend valt onder de toepassing van deze littera"
+    },
+    {
+      "id": "e11",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "quote": "dan moet het dossier toekomen op het werkloosheidsbureau binnen een termijn van twee maanden ingaande :"
+    },
+    {
+      "id": "e12",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "quote": "in geval van tijdelijke werkloosheid, de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd."
+    },
+    {
+      "id": "e13",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "quote": "moet het dossier slechts toekomen binnen de termijn van drie jaar ingaande de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd, indien het een aanvraag betreft bedoeld in artikel 133, "
+    },
+    {
+      "id": "e14",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "quote": "moet het dossier slechts toekomen binnen een termijn van zes maanden, ingaande de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd"
     }
   ],
   "actor": {
@@ -92,7 +124,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must file a dossier with a benefit application at the payment institution at the first day of temporary unemployment for which he claims benefits, and again at the first such day after an interruption of temporary-unemployment benefits of at least 36 calendar months, after any change of factor Q or S, after starting with a new employer, and in each 1 October-30 September period if he wants a higher benefit. These are the occasions that require a dossier; the filing deadline itself is not in this text.",
+    "text": "Must file a dossier with a benefit application at the payment institution at the first day of temporary unemployment for which he claims benefits, and again at the first such day after an interruption of temporary-unemployment benefits of at least 36 calendar months, after any change of factor Q or S, after starting with a new employer, and in each 1 October-30 September period if he wants a higher benefit. These are the occasions that require a dossier; the filing deadline is in the ministerial decree (see timing).",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e7"]
   },
   "conditions": [],
@@ -106,13 +138,17 @@
     {
       "text": "Art. 148, 2°: the benefit card of a temporarily unemployed worker loses its validity from 1 October following the date of the application.",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "Ministerial decree of 26 November 1991, art. 92, § 2: for temporary unemployment the dossier must reach the unemployment office within two months from the first day of the month after the month for which benefits are claimed; within three years from that day for an application under art. 133, § 1, 4°, b) or d); and within six months from that day where the unemployment results directly or indirectly from a strike or lock-out.",
+      "evidenceIds": ["e11", "e12", "e13", "e14"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-8a4855137021105c1f12119266009556 and rq-eff9f501739e61b854c2803154f18e31; passages cited: p-022027babebce3263ebc4ae9, p-4119770423d9dea987d8737e.",
-    "The ministerial rules on the documents and filing deadlines (art. 138) were not read here; see lk-5c3def68-cf3f-479f-bf39-992551d347bd (two-month deadline) and lk-6da8e97e-1165-4022-873b-e67a73a71ffc (C3.2 forms).",
-    "Art. 133 also has a Flemish-region variant (p-5ab5e847249b6339b1561214, p-6b4a41ba21b9a70943997d0c, p-dfe99ae272362cd1fd1cc00f) with the same 4° text; the variant was read but not cited separately.",
+    "The filing deadlines of art. 92, § 2 of the ministerial decree were added in the follow-up of 9 December 2026; see also lk-5c3def68-cf3f-479f-bf39-992551d347bd (two-month deadline) and lk-6da8e97e-1165-4022-873b-e67a73a71ffc (C3.2 forms). The models of the documents (art. 138) were not read.",
+    "Art. 133 also has a Flemish-region variant (p-5ab5e847249b6339b1561214, p-6b4a41ba21b9a70943997d0c, p-dfe99ae272362cd1fd1cc00f). Its 4° was compared with the federal text in the follow-up of 9 December 2026: the wording is identical and only the footnote numbers differ, so the variant does not change this proposition. Which other provisions of art. 133 the variant changes, and for whom, was not examined.",
     "For Flie: the employer's second copy of the temporary-unemployment certificate is needed in cases a) to c) (art. 137, see the separate proposition); Flie can flag a worker's first temporary-unemployment day or a change of contractual weekly hours but files nothing.",
     "Archived consolidated Justel text of the royal decree of 25 November 1991 on unemployment regulation (legislation; Justel text updated to 14 October 2026). The passages have no recorded versionId. Later amendments, ministerial implementing rules, regional variants and the authentic Belgian Official Gazette wording were not verified.",
     "The saved Justel page renders some characters (section sign, degree sign, accented letters) as U+FFFD replacement characters in the extraction; evidence quotes keep the extracted text exactly and avoid those characters where possible.",
@@ -124,6 +160,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
