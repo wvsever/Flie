@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 797. Passage ranges: 102555.
+Sources: 803. Passage ranges: 102800.
 
 ## Extraction status
 
-- EXTRACTED: 783
+- EXTRACTED: 789
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 3
 - NO_COPY: 2
@@ -533,10 +533,13 @@ Sources: 797. Passage ranges: 102555.
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Income Tax Code 1992 art. 550 (transitional rules for company car costs), income 2026, FisconetPlus](sources/income-tax-code-art-550-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
+| [Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text](sources/income-tax-royal-decrees-amendment-2020-12-20.md) | VERIFIED | EXTRACTED | 51 |
 | [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
+| [Annex IIIbis KB/WIB 92 (income codes for exemptions from paying over withholding tax), historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiibis-historical.md) | VERIFIED | EXTRACTED | 37 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
+| [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiiter-historical.md) | VERIFIED | EXTRACTED | 107 |
 | [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
@@ -825,6 +828,9 @@ Sources: 797. Passage ranges: 102555.
 | [Codex on well-being at work of 28 April 2017 (Books I to X, incl. Book V title 2 temporary or mobile construction sites), Justel consolidated text](sources/wellbeing-at-work-code-2017.md) | VERIFIED | EXTRACTED | 1987 |
 | [Royal decree of 12 May 2024 on administrative simplification and updating of various provisions of the well-being at work Codex](sources/wellbeing-codex-simplification-royal-decree-2024-05-12.md) | VERIFIED | EXTRACTED | 147 |
 | [Royal decree of 20 December 2024 amending the KB/WIB 92 on the exemptions from paying over payroll withholding tax](sources/withholding-exemption-amendment-royal-decree-2024-12-20.md) | VERIFIED | EXTRACTED | 21 |
+| [Royal decree of 20 November 2026 amending the KB/WIB 92 on the exemption from paying over withholding tax after the correction factor of art. 275/0/2 WIB 92 (third return), Justel text](sources/withholding-exemption-correction-factor-royal-decree-2026-11-20.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 19 July 2018 amending the KB/WIB 92 on the exemption from paying over withholding tax under arts. 275/1, 275/3 and 275/7 WIB 92, Justel text](sources/withholding-exemption-royal-decree-2018-07-19.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 19 May 2022 amending the provisions on the exemption from paying over withholding tax in the KB/WIB 92 (art. 95/2 and annexes, construction team work), Justel text](sources/withholding-exemption-team-work-royal-decree-2022-05-19.md) | VERIFIED | EXTRACTED | 20 |
 | [Royal decree of 24 July 2026 amending the rules for applying payroll withholding tax](sources/withholding-rules-royal-decree-2026-07-24.md) | VERIFIED | EXTRACTED | 19 |
 | [Annex III to the royal decree implementing the Income Tax Code 1992 (withholding tax scales), income 2026, coordinated version, FisconetPlus](sources/withholding-scales-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 92 |
 | [Royal decree of 12 December 2024 amending the RD/CIT 92 on professional withholding tax](sources/withholding-tax-royal-decree-2024-12-12.md) | VERIFIED | EXTRACTED | 13 |
