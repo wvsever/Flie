@@ -30,7 +30,7 @@ Scope and definitions
 - [Art. 2, 10°-11° with art. 45: 'new' appliance = first use, boiler or burner replaced, rebuilt or moved after 1 June 2007](../propositions/lk-030d6808-eb3e-4e6d-b681-86201c0065db.json)
 
 Periodic maintenance (who, how often)
-- [Art. 8, 4°: solid fuel yearly by a trained professional; liquid ≥ 20 kW yearly by a recognised liquid-fuel technician; gas ≥ 20 kW 'tweejaarlijks' by a recognised gas technician GI/GII (fan burner GII)](../propositions/lk-00b63d79-caa6-485a-a2cf-d518d1bc842d.json)
+- [Art. 8, 4°: solid fuel yearly by a trained professional; liquid ≥ 20 kW yearly by a recognised liquid-fuel technician; gas ≥ 20 kW every two years ('tweejaarlijks') by a recognised gas technician GI/GII (fan burner GII)](../propositions/lk-00b63d79-caa6-485a-a2cf-d518d1bc842d.json)
 - [Art. 8, 4°, second paragraph: maximum gap between visits = frequency + 3 months](../propositions/lk-8d38ee07-6384-49fb-96da-77e7d462ba82.json)
 - [Art. 8, 1°-3°, 5°: user's duties on fuel, good and safe state, manufacturer instructions, minimal emissions](../propositions/lk-d4d29b2f-406c-4b2e-ba9a-bf93a8af3761.json)
 - [Art. 8, 4° and art. 13, § 5: chimney sweep only for the flue; flue first; technician starts only after seeing the flue cleaning certificate](../propositions/lk-2183b719-5e3f-4007-911a-286df4e5f530.json)
@@ -68,7 +68,7 @@ Transitional and structural
 ### 4. Findings, blockers and points for a human
 
 **Findings for Flie (heating installers):**
-- Maintenance planning: frequency depends on fuel and nominal output (art. 8, 4°), with a three-month tolerance. A reminder feature for customers' appliances fits the frontend, with the anchor date and the reading of 'tweejaarlijks' as company settings.
+- Maintenance planning: frequency depends on fuel and nominal output (art. 8, 4°), with a three-month tolerance. A reminder feature for customers' appliances fits the frontend with the anchor date as a company setting.
 - Technician qualifications: maintenance and certificates for gas and liquid fuel require a personal recognition (level GI/GII for gas). The rules sit in VLAREL; Flie may store a company-entered recognition number and expiry but must not claim validity.
 - Records: technicians keep duplicates of certificates and reports for at least one year; analysers need a check every two years with a certificate kept with the device. Both fit equipment and document tracking as company-entered data.
 - Reporting: the 30-day VEKA report after inspection or full maintenance may be filed by an appointee. Flie must not file or claim filing without VEKA's confirmation and explicit authorisation.
@@ -76,7 +76,7 @@ Transitional and structural
 **Blockers:** none for writing.
 
 **For a human to check:**
-- 'Tweejaarlijks' for gas appliances is read as every two years; confirm against the authentic text or official guidance.
+- ~~'Tweejaarlijks' for gas appliances is read as every two years; confirm against the authentic text or official guidance.~~ *Settled, 9 December 2026:* the project owner confirmed that 'tweejaarlijks' means once every two years ('halfjaarlijks' would be twice a year).
 - Whether liquid and gas appliances below 20 kW have any periodic maintenance duty (the table has no row for them).
 - The last sentence of art. 5, § 1 places appliances of unknown construction year in 'de eerste groep (gebouwd vóór 1/1/1988)', but the table has no such groups; likely a remnant.
 - Art. 15, § 6 refers to a recognition 'als vermeld in hoofdstuk IV', a chapter that contains no recognitions.
