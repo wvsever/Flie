@@ -2864,6 +2864,133 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7',
   },
   {
+    id: 'pc124-ready-mixed-work-regimes-cao-binding-2008-05-18',
+    title:
+      'Royal decree of 18 May 2008 making binding the PC 124 agreement on new work regimes in ready-mixed concrete firms (80435/CO/124; the decree dates it 26 June 2006, the agreement 22 June 2006), as published in the Belgian Official Gazette of 3 July 2008, fourth edition (excerpt: PDF pages 34 to 37)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2008/07/03_4.pdf#Page34',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'cf01b67e8e51c7f3f378198437c301fa94d7996f0246eb0057c1d1bf814fca65',
+    excerptOf: {
+      originalSha256: '0e823c74843670442698aa6a8538f4163c07085b6239ca793fda6db9c5813bef',
+      pages: '34-37',
+    },
+  },
+  {
+    id: 'pc124-ready-mixed-work-regimes-amendment-cao-binding-2010-06-13',
+    title:
+      'Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 amending agreement 80435 on ready-mixed concrete work regimes (96323/CO/124), as published in the Belgian Official Gazette of 20 August 2010, third edition (excerpt: PDF pages 36 to 38)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/08/20_3.pdf#Page36',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c30ef38871a6696cbcfb12a85fa1e126db1ed11e60272d95b49c7d9d3687333a',
+    excerptOf: {
+      originalSha256: 'da3676d5201861aa68cb0b5d95c68358615721be7a1a097dff5f1de688c20a76',
+      pages: '36-38',
+    },
+  },
+  {
+    id: 'pc124-seniority-bonus-cao-binding-2010-04-28',
+    title:
+      'Royal decree of 28 April 2010 making binding the PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), as published in the Belgian Official Gazette of 16 June 2010 (excerpt: PDF pages 44 and 45)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/06/16_1.pdf#Page44',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'db1c105c5413413137c86d93afd0184a1f49e2edddcffe209c3ceb8c9f9b7c42',
+    excerptOf: {
+      originalSha256: '22bfa9044aba40e0f620eed9bf303d2353672ed8d2deedc0e6fd33a989b2df43',
+      pages: '44-45',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-cao-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on worker categories (123570/CO/124), as published in the Belgian Official Gazette of 29 April 2015 (excerpt: PDF pages 28 to 33)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/04/29_1.pdf#Page28',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca',
+    excerptOf: {
+      originalSha256: 'c6ffa37fa804e27b7af027a4f97675825c86f43ba89d14bd32fd6125d7cbda4c',
+      pages: '28-33',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-amendment-cao-binding-2020-06-22',
+    title:
+      'Royal decree of 22 June 2020 making binding the PC 124 agreement of 9 January 2020 amending agreement 123570 on worker categories (157427/CO/124), as published in the Belgian Official Gazette of 3 August 2020 (excerpt: PDF pages 58 and 59)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2020/08/03_1.pdf#Page58',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '823b197a459c08cb4d75611aab430345bb813b60bf0687df7c397c068c02f7f3',
+    excerptOf: {
+      originalSha256: '2ec424dd24236fbdc7fb625ce1d9c8427f4a91507d3a1a2487f483bb823d342c',
+      pages: '58-59',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-amendment-cao-binding-2022-10-14',
+    title:
+      'Royal decree of 14 October 2022 making binding the PC 124 agreement of 20 January 2022 amending agreement 123570 on worker categories (172483/CO/124), as published in the Belgian Official Gazette of 22 December 2022 (excerpt: PDF pages 116 and 117)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2022/12/22_1.pdf#Page116',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6fc7b0cd5276723c84eddb64463cf00b8730f9b50ba29858eef66b448617b91c',
+    excerptOf: {
+      originalSha256: 'b11254010d292456d5a2c103dc986e789b42583f4ce5a30d43b13e3a7a2d96e2',
+      pages: '116-117',
+    },
+  },
+  {
+    id: 'nar-cao-109-binding-royal-decree-2014',
+    title:
+      'Royal decree of 9 March 2014 making binding national collective agreement No. 109 of 12 February 2014 on the reasons for dismissal, as published in the Belgian Official Gazette of 20 March 2014, second edition (excerpt: PDF pages 41 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/03/20_2.pdf#Page41',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '682acfe7b95c8a2e4557a50087dda660e4f1e8afae2fd27406eb73c103f9f05a',
+    excerptOf: {
+      originalSha256: 'b0b5d2e9b99b62f125dd43129f0ea67bbd9fa2dc16b73e813187b7111f189341',
+      pages: '41-47',
+    },
+  },
+  {
+    id: 'unified-status-act-2013-12-26',
+    title:
+      'Act of 26 December 2013 on the unified status of workers and employees (notice periods, waiting day, accompanying measures), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/12/26/2013012289/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678',
+  },
+  {
+    id: 'notice-periods-act-2026-06-03',
+    title:
+      'Act of 3 June 2026 amending art. 37/2 of the Employment Contracts Act on notice periods for up to six months of seniority, in force 1 August 2026, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/06/03/2026201577/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da',
+  },
+  {
     id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07',
     title:
       'Royal decree of 7 October 2022 making binding the PC 124 agreement of 16 December 2021 on training (170940/CO/124), and its amending agreement of 12 May 2022 (174205/CO/124), with both annexed; Gazette 30 January 2023',

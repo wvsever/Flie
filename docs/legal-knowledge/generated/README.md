@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 704. Passage ranges: 94165.
+Sources: 713. Passage ranges: 94517.
 
 ## Extraction status
 
-- EXTRACTED: 691
+- EXTRACTED: 700
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -521,6 +521,7 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)](sources/mobility-allowance-ceiling-royal-decree-2024-05-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Flemish ministerial decree of 28 June 2022 on the rules and technical requirements for works under art. 5.189, par. 2 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2026.md) | VERIFIED | EXTRACTED | 23 |
+| [Royal decree of 9 March 2014 making binding national collective agreement No. 109 of 12 February 2014 on the reasons for dismissal, as published in the Belgian Official Gazette of 20 March 2014, second edition (excerpt: PDF pages 41 to 47)](sources/nar-cao-109-binding-royal-decree-2014.md) | VERIFIED | EXTRACTED | 44 |
 | [Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)](sources/nar-cao-46-binding-gazette-1990-06-13.md) | VERIFIED | EXTRACTED | 64 |
 | [Royal decree of 20 September 1998 making binding National Labour Council agreement no. 68 on camera surveillance at work](sources/nar-cao-68-binding-royal-decree-1998.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 12 June 2002 making binding National Labour Council agreement no. 81 on monitoring electronic online communication data](sources/nar-cao-81-binding-royal-decree-2002.md) | VERIFIED | EXTRACTED | 41 |
@@ -530,6 +531,7 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)](sources/night-work-royal-decree-1998-04-16.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)](sources/normal-wage-bad-weather-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 3 May 1999 setting the normal wage for art. 51, par. 7, third and fourth paragraphs of the Employment Contracts Act](sources/normal-wage-economic-unemployment-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 12 |
+| [Act of 3 June 2026 amending art. 37/2 of the Employment Contracts Act on notice periods for up to six months of seniority, in force 1 August 2026, Justel consolidated text](sources/notice-periods-act-2026-06-03.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 18 August 2025 amending annex III of the RD/CIT 92 on overtime](sources/overtime-annex-iii-royal-decree-2025-08-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the Income Tax Code 1992 (overtime relief), Justel consolidated text](sources/overtime-relief-royal-decree-2007-06-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 22 July 2026 amending the RD/CIT 92 on the withholding exemption for overtime and seasonal fruit and vegetable workers (art. 275^13 CIT 92)](sources/overtime-withholding-royal-decree-2026-07-22.md) | VERIFIED | EXTRACTED | 22 |
@@ -552,6 +554,8 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 20 September 2012 implementing title 4, chapter 2 of the Programme Act of 22 June 2012 (art. 6 repeals the royal decree of 13 March 2011)](sources/pc124-notice-repeal-royal-decree-2012-09-20.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028, Gazette text with the annex](sources/pc124-public-holidays-replacement-2027-2028-gazette.md) | VERIFIED | EXTRACTED | 8 |
 | [Royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028 (annex with the dates not in the copy)](sources/pc124-public-holidays-replacement-binding-2026-09-07.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 amending agreement 80435 on ready-mixed concrete work regimes (96323/CO/124), as published in the Belgian Official Gazette of 20 August 2010, third edition (excerpt: PDF pages 36 to 38)](sources/pc124-ready-mixed-work-regimes-amendment-cao-binding-2010-06-13.md) | VERIFIED | EXTRACTED | 22 |
+| [Royal decree of 18 May 2008 making binding the PC 124 agreement on new work regimes in ready-mixed concrete firms (80435/CO/124; the decree dates it 26 June 2006, the agreement 22 June 2006), as published in the Belgian Official Gazette of 3 July 2008, fourth edition (excerpt: PDF pages 34 to 37)](sources/pc124-ready-mixed-work-regimes-cao-binding-2008-05-18.md) | VERIFIED | EXTRACTED | 37 |
 | [Royal decree of 8 January 2023 making binding the PC 124 CAO of 10 February 2022 on working-time reduction (rest days), Official Gazette of 30 March 2023](sources/pc124-rest-days-cao-binding-2023-01-08.md) | VERIFIED | EXTRACTED | 24 |
 | [Royal decree of 5 March 2026 making binding the PC 124 CAO of 28 October 2025 amending the CAO of 10 February 2022 on working-time reduction (rest days 2026), Official Gazette of 17 March 2026](sources/pc124-rest-days-cao-binding-2026-03-05.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 18 May 2022 fixing the rest days granted as working-time reduction to PC 124 workers](sources/pc124-rest-days-royal-decree-2022-05-18.md) | VERIFIED | EXTRACTED | 17 |
@@ -562,6 +566,7 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 25 January 2024 making binding the PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), with the agreement annexed; Gazette 13 February 2024](sources/pc124-risk-groups-cao-binding-2024-01-25.md) | VERIFIED | EXTRACTED | 44 |
 | [Royal decree of 23 January 2026 making binding the PC 124 agreement of 25 September 2025 (195667/CO/124) extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026, with the agreement annexed; Gazette 16 February 2026](sources/pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 3 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the basic safety training CAO, Official Gazette of 28 September 2026](sources/pc124-safety-cao-binding-2026-09-03.md) | VERIFIED | EXTRACTED | 17 |
+| [Royal decree of 28 April 2010 making binding the PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), as published in the Belgian Official Gazette of 16 June 2010 (excerpt: PDF pages 44 and 45)](sources/pc124-seniority-bonus-cao-binding-2010-04-28.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 28 April 2014 making binding the PC 124 agreement of 12 September 2013 on loyalty and bad-weather stamps](sources/pc124-stamps-cao-binding-2014-04-28.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 23 June 2019 making binding the PC 124 agreement of 14 February 2019 amending the loyalty and bad-weather stamps agreement of 12 September 2013](sources/pc124-stamps-cao-binding-2019-06-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on supplementary unemployment allowances and the legal allowance](sources/pc124-supplementary-unemployment-cao-binding-2026-10-22.md) | VERIFIED | EXTRACTED | 31 |
@@ -579,6 +584,9 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 26 June 2022 making binding the PC 124 agreement of 1 December 2021 amending the wage-scale agreement of 12 June 2014](sources/pc124-wage-scales-cao-binding-2022-06-26.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 8 January 2024 making binding the PC 124 agreement of 26 June 2023 amending the wage-scale agreement of 12 June 2014](sources/pc124-wage-scales-cao-binding-2024-01-08.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 15 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the wage scales CAO of 12 June 2014, Official Gazette of 7 October 2026](sources/pc124-wage-scales-cao-binding-2026-09-15.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 22 June 2020 making binding the PC 124 agreement of 9 January 2020 amending agreement 123570 on worker categories (157427/CO/124), as published in the Belgian Official Gazette of 3 August 2020 (excerpt: PDF pages 58 and 59)](sources/pc124-worker-categories-amendment-cao-binding-2020-06-22.md) | VERIFIED | EXTRACTED | 14 |
+| [Royal decree of 14 October 2022 making binding the PC 124 agreement of 20 January 2022 amending agreement 123570 on worker categories (172483/CO/124), as published in the Belgian Official Gazette of 22 December 2022 (excerpt: PDF pages 116 and 117)](sources/pc124-worker-categories-amendment-cao-binding-2022-10-14.md) | VERIFIED | EXTRACTED | 13 |
+| [Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on worker categories (123570/CO/124), as published in the Belgian Official Gazette of 29 April 2015 (excerpt: PDF pages 28 to 33)](sources/pc124-worker-categories-cao-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 31 |
 | [Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day](sources/pc124-working-day-limits-cao-1997-gazette.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction](sources/pc124-working-day-limits-royal-decree-2002.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 (96322/CO/124) amending art. 54 of the working-time organisation agreement of 22 December 2005, with the agreement annexed; Gazette 20 August 2010](sources/pc124-working-time-cao-binding-2010-06-13.md) | VERIFIED | EXTRACTED | 9 |
@@ -666,6 +674,7 @@ Sources: 704. Passage ranges: 94165.
 | [Royal decree of 15 February 2016 executing art. 31bis, para. 2 of the Welfare Act of 4 August 1996 (EUR 500,000 attendance registration threshold, in force 1 March 2016), Justel consolidated text](sources/threshold-royal-decree-2016-02-15.md) | VERIFIED | EXTRACTED | 12 |
 | [Ministerial decree of 26 November 1991 laying down the implementing rules of the unemployment rules, including the control card, consolidated](sources/unemployment-ministerial-decree-1991.md) | VERIFIED | EXTRACTED | 184 |
 | [Royal decree of 25 November 1991 on unemployment rules, consolidated (temporary unemployment, notices by construction employers)](sources/unemployment-royal-decree-1991.md) | VERIFIED | EXTRACTED | 504 |
+| [Act of 26 December 2013 on the unified status of workers and employees (notice periods, waiting day, accompanying measures), Justel consolidated text](sources/unified-status-act-2013-12-26.md) | VERIFIED | EXTRACTED | 157 |
 | [Act of 21 December 2022 with various fiscal provisions](sources/various-fiscal-provisions-act-2022-12-21.md) | VERIFIED | EXTRACTED | 102 |
 | [Act of 12 May 2024 on various fiscal provisions](sources/various-fiscal-provisions-act-2024-05-12.md) | VERIFIED | EXTRACTED | 152 |
 | [Act of 10 February 2026 with various fiscal provisions (art. 35 amends art. 54 of the recovery code)](sources/various-fiscal-provisions-act-2026-02-10.md) | VERIFIED | EXTRACTED | 86 |
