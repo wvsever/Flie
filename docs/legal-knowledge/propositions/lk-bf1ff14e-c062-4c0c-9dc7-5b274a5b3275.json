@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
   "kind": "definition",
   "title": "Peppol BIS Billing 3.0 (not law): invoice type codes are a subset of UNTDID 1001, including 380 commercial invoice, 386 prepayment invoice and the construction codes 875 partial construction invoice, 876 partial final construction invoice and 877 final construction invoice; all can be processed as 380, credit notes (381, 396, 81, 83, 532) as 381; 326, 384 and 389 are limited to German (384 also Slovak) parties",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0a4926765eb50aeccb157b6b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "all invoice types valid in this profile can be processed as a commercial invoice (380) and all credit note types as Commercial credit note (381)."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-38f4c37dba6605c5e3d318d8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "875\nPartial construction invoice\nPartial invoice in the context of a specific construction project."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-38f4c37dba6605c5e3d318d8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "876\nPartial final construction invoice\nInvoice concluding all previous partial construction invoices of a completed partial rendered service in the context of a specific construction project."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-38f4c37dba6605c5e3d318d8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "877\nFinal construction invoice\nInvoice concluding all previous partial invoices and partial final construction invoices in the context of a specific construction project."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0836480bfc45f6590b8391bb",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "386\nPrepayment invoice\nAn invoice to pay amounts for goods and services in advance; these amounts will be subtracted from the final invoice."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-6f1ae4e184e32e1690263922",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "not($profile = ('01','02')) or (some $code in tokenize('71 80 82 84 102 218 219 326 331 380 382 383 384 386 388 393 395 553 575 623 780 817 870 875 876 877', '\\s') satisfies normalize-space(text()) = $code)"
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-6f1ae4e184e32e1690263922",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "not($profile = ('01','02')) or (some $code in tokenize('381 396 81 83 532', '\\s') satisfies normalize-space(text()) = $code)"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-b98bbea7c51f80e57efaae50",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-P0112]-Invoice type codes 326 and 389 are only allowed when both buyer and seller are German organizations. Invoice type code 384 is only allowed when both buyer and seller are German organizations or both are Slovak organizations."
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-ae688854793488c11436beb6",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "875 (Partial construction invoice), 876 (Partial final construction invoice), 877 (Final construction invoice)."
     }
   ],

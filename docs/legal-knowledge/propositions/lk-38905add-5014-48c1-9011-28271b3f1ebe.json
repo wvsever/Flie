@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-38905add-5014-48c1-9011-28271b3f1ebe",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): exempt (E), zero-rated (Z), export (G), intra-community (K) and not-subject (O) items carry rate 0 (O carries no rate), exactly one breakdown of that category with tax 0; E, G, K and O need an exemption reason, Z none; K also needs the buyer's VAT identifier, a delivery date or period and the deliver-to country; O excludes VAT identifiers and any other category on the same invoice",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1adf3b79d4cf19c74121611e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall contain exactly one VAT breakdown (BG-23) with the VAT category code (BT-118) equal to \"Exempt from VAT\"."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2ef3a5d36180e88f90ac7df5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Exempt from VAT\", the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2ef3a5d36180e88f90ac7df5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The VAT category tax amount (BT-117) In a VAT breakdown (BG-23) where the VAT category code (BT-118) equals \"Exempt from VAT\" shall equal 0 (zero)."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2ef3a5d36180e88f90ac7df5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Exempt from VAT\" shall have a VAT exemption reason code (BT-121) or a VAT exemption reason text (BT-120)."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-917ded1ee944ad5c52c257f1",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall contain the Seller VAT Identifier (BT-31) or the Seller tax representative VAT identifier (BT-63)."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-917ded1ee944ad5c52c257f1",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with the VAT Category code (BT-118) \"Export outside the EU\" shall have a VAT exemption reason code (BT-121)"
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fbdf07b93fe1c6ee78f1d416",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Intra-community supply\" shall contain the Seller VAT Identifier (BT-31) or the Seller tax representative VAT identifier (BT-63) and the Buyer VAT identifier (BT-48)."
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fbdf07b93fe1c6ee78f1d416",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice with a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Intra-community supply\" the Actual delivery date (BT-72) or the Invoicing period (BG-14) shall not be blank."
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7fd1dd248f943e608b2d358d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice with a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Intra-community supply\" the Deliver to country code (BT-80) shall not be blank."
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7fd1dd248f943e608b2d358d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall not contain the Seller VAT identifier (BT-31), the Seller tax representative VAT identifier (BT-63) or the Buyer VAT identifier (BT-48)."
     },
     {
@@ -92,6 +112,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7fd1dd248f943e608b2d358d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice line (BG-25) where the VAT category code (BT-151) is \"Not subject to VAT\" shall not contain an Invoiced item VAT rate (BT-152)."
     },
     {
@@ -100,6 +122,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-dadf2842df77243e52085d80",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice that contains a VAT breakdown group (BG-23) with a VAT category code (BT-118) \"Not subject to VAT\" shall not contain other VAT breakdown groups (BG-23)."
     },
     {
@@ -108,6 +132,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a6e98c4831795be39942fb52",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Zero rated\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     },
     {
@@ -116,6 +142,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f9d88779f7462d016aab17c6",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Zero rated\" shall equal 0 (zero)."
     },
     {
@@ -124,6 +152,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f9d88779f7462d016aab17c6",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Zero rated\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120)."
     },
     {
@@ -132,6 +162,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fbdf07b93fe1c6ee78f1d416",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with the VAT Category code (BT-118) \"Intra-community supply\" shall have a VAT exemption reason code (BT-121)"
     },
     {
@@ -140,6 +172,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-dadf2842df77243e52085d80",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall have a VAT exemption reason code (BT-121), meaning \" Not subject to VAT\" or a VAT exemption reason text (BT-120) \" Not subject to VAT\""
     },
     {
@@ -148,6 +182,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-917ded1ee944ad5c52c257f1",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Export outside the EU\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     },
     {
@@ -156,6 +192,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fbdf07b93fe1c6ee78f1d416",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Intracommunity supply\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     }
   ],

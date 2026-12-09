@@ -15,6 +15,8 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; they are publisher metadata, not legal applicability.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-4fa1e8e7b3b7f4b310191cad"></a>p-4fa1e8e7b3b7f4b310191cad |  |  | text-range | [text line 1 — text line 25](../../../../legal-sources/flemish-traffic-regulation-start-date-decree-2026-06-26.txt#L1) |
