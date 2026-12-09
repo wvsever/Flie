@@ -84,7 +84,14 @@ The legal instruments themselves disagree on a column number Flie would depend o
 
 ### 6. Open points / remaining work
 
-- Not read or not archived: the decree of 5 April 1995 (DABM) art. 5.2.1 and title III (in particular art. 3.2.3 on the coordinator and art. 3.3.2 on environmental management systems); VLAREL (recognition regulation of 19 November 2010), including art. 6, 3° and the course rules for coordinators; annex 4.1.9.2.2 (fields of study); the decree of 10 July 2026 amending DABM (put in force on 3 November 2026 by art. 76, 1°); the Official Gazette PDFs of both decrees.
+- Not read or not archived: the decree of 5 April 1995 (DABM) art. 5.2.1 and title III (in particular art. 3.2.3 on the coordinator and art. 3.3.2 on environmental management systems); VLAREL (recognition regulation of 19 November 2010), including art. 6, 3° and the course rules for coordinators; the decree of 10 July 2026 amending DABM (put in force on 3 November 2026 by art. 76, 1°); the Official Gazette PDFs of both decrees.
 - Which construction-company installations are marked A or B in column 5, and which waste rubrics the decree newly marks M1 or M2 in column 6 (for example rubrics 2.2.1 to 2.2.6 for crushing or screening construction and demolition waste), with the duty to have an environmental management system by 1 July 2027 (M1) or 1 July 2028 (M2) under the new art. 4.1.9.3.1; this deserves its own proposition after the rubric rows are read.
 - The act that replaces section 4.4.6, art. 4.4.3.3, arts. 5.7.7.1, 5.7.11.1, 5.7.14.1 and subsection 5.17.4.5 from 12 December 2026 is not identified; none of the two decrees does it. The VLAREM II copy should be saved again after 12 December 2026.
 - The column 7/8 inconsistency (section 4) is not recorded in the open-question register; the main session decides whether to record it.
+
+## Follow-up of 9 December 2026
+
+- Annex 4.1.9.2.2 (fields of study for the environmental coordinator) is in the archived `flemish-vlarem-ii-1995` after all, as "Bijlage 4.1.9.2.2."; it was wrongly listed as not archived.
+- Seventeen propositions quote definitions in VLAREM II art. 1.1.2 whose Codex version ends on 10 December 2026. Art. 1 of the air-quality decree replaces only the air-quality definitions of that article ("Luchtverontreiniging: milieukwaliteitsnormen en beleidstaken (deel 2)"), so the quoted definitions should carry over. Each of those propositions now says so in a limitation; they are to be requoted once VLAREM II is resaved after 12 December 2026.
+- The decree behind the VLAREM II versions ending on 11 December 2026 is the decree of 12 September 2025 on waste gas treatment in the chemical sector (`flemish-vlarem-chemical-waste-gas-decree-2025-09-12`, art. 100, in force 12 December 2026). No proposition quotes the provisions it changes.
+- The decree of 5 April 1995 (DABM), VLAREL and the decree of 10 July 2026 amending DABM could not be downloaded from this session (Codex and the Gazette are not reachable) and are listed in [texts to download](../../texts-to-download.md).
