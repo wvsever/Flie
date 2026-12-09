@@ -7586,6 +7586,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '21fabee24d85a78542ad8318c9e9edd85a3d7511cfd190aa07e4e3440eff6485',
   },
   {
+    id: 'income-tax-code-art-275-1-historical',
+    title:
+      "Income Tax Code 1992, art. 275^1 (overtime withholding exemption), FisconetPlus's historical versions, including the version before the Act of 15 July 2026 (130 hours, 180 for pay up to 31 December 2025, 180 for immovable works with a registration system), FisconetPlus",
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/93bc5343-9485-49f8-b4a3-3ab8968c2652',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'c2dd1f8bb83afda8d57b217541974d71dc8cefaedf94e5e52ae732bf1a065e49',
+  },
+  {
+    id: 'itc-royal-decree-annex-iii-income-2025',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2502b5fe-c33a-41e3-ae55-efde64bd4b89',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'cf1c44b7363ae84f71e42abfa58148aa50ab0052c4ba0d554c5d9455438e2098',
+  },
+  {
+    id: 'itc-royal-decree-annex-iii-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7749a105-960f-4635-a817-1a20c15cc0fa',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '49c11c0cccd8bcdd531e4f8802f170853c451a184200abd4182c62d029e50fe2',
+  },
+  {
+    id: 'itc-royal-decree-annex-iiibis-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2780361c-469b-440b-8954-9487996d0c92',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'b7f92b519b609130d1d866ac6419b7f6852c748ab2bd5eebce4d94b870c72a97',
+  },
+  {
+    id: 'fisconet-notice-fiche-281-10-income-2025',
+    title:
+      'FOD Financien notice to employers on fiche 281.10 (wages), income 2025, version 1 of 23 January 2026, incl. box 18 a) on overtime for immovable works with a registration system (not law), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3a0c51e3-6a1c-4eb9-a305-81a2580a6bee',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'aa873703938ef4f8c49fdfc02be5ac31a7ad7306a230f8b88f0684cbd4d06bbb',
+  },
+  {
     id: 'income-tax-code-art-275-5-income-2026',
     title:
       'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus',
