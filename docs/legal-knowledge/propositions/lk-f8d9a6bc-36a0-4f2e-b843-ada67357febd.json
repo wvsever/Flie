@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd",
+  "kind": "obligation",
+  "title": "Labour Act art. 16: employees who work on Sunday under arts. 12 to 15 get catch-up rest within the following six days: a full day after more than four hours, at least half a day otherwise",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-56896541c7333c44d793c993",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 16. De werknemers die zondagsarbeid verrichten met toepassing van de artikelen 12, 13, 14 en 15, hebben recht op inhaalrust in de loop van de zes dagen die op de bewuste zondag volgen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-56896541c7333c44d793c993",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rusttijd bedraagt een volle dag, indien de zondagsarbeid langer dan vier uren heeft geduurd en ten minste een halve dag indien hij niet langer dan vier uren heeft geduurd;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-56896541c7333c44d793c993",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in dit laatste geval moet de inhaalrust worden verleend v��r of na 13 uur en op die dag mag niet langer dan vijf uur arbeid worden verricht."
+    },
+    {
+      "id": "e4",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-56896541c7333c44d793c993",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan een andere regeling voor inhaalrust voorschrijven. Hij mag evenwel de in het tweede lid bepaalde duur van de inhaalrust niet wijzigen, tenzij om deze vast te stellen op de werkelijke duur van de verrichte zondagsarbeid."
+    }
+  ],
+  "actor": {
+    "text": "Employees who do Sunday work under arts. 12, 13, 14 or 15 (the right); their employer grants the rest.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Are entitled to catch-up rest for the Sunday work.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Half-day rest (Sunday work of four hours or less) is granted before or after 13:00, and on that day no more than five hours of work may be done.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The King may prescribe another catch-up rest scheme, but may not change the duration set in the second paragraph except to set it at the actual duration of the Sunday work done.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Within the six days following the Sunday concerned.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "A full day if the Sunday work lasted more than four hours; at least half a day if it lasted four hours or less; at most five hours of work on a half-rest day.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Added 9 December 2026 outside the research queue: the Fable check of the P1-035 Labour Act propositions found arts. 15 and 16 uncovered. Reading of the Labour Act of 16 March 1971 (numac 1971031602), Justel consolidated text updated to 1 June 2026; the Act of 18 May 2026 amends only arts. 35 to 38, so these articles are unchanged by it.",
+    "The word \"vóór\" (\"before\") in the second paragraph is damaged in the extraction (two U+FFFD characters); quote e3 keeps the extracted characters. Read the original.",
+    "Second-reader check 2026-12-09: quote e3 extended from \"of na 13 uur ...\" to the whole clause starting \"in dit laatste geval moet de inhaalrust worden verleend\", because the shorter quote did not carry the duty to grant the half-day rest nor the \"before\" alternative that the condition states; claims unchanged. Also noted: art. 3 of the Act excludes certain persons from chapter III, section 1 (among others most public-sector staff, family undertakings, employees of educational institutions); those exclusions are not part of this proposition. Royal decree no. 213 art. 4 and the PC 124 rest-days agreements give their own catch-up rest for work on sector rest days (not Sundays); they do not prescribe another art. 16 scheme.",
+    "No royal decree prescribing another catch-up scheme under the third paragraph for construction (PC 124) is archived; sector rules or a collective agreement may change when the rest is taken. Young workers have their own catch-up rule in art. 33 (proposition lk-9159858f-fae9-474e-9543-e38d9e618a83).",
+    "The archived Justel HTML contains legacy-encoded characters rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
+    "No executable rule; empty collections do not imply absence of further conditions or exceptions."
+  ],
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-labour-act-arts-15-and-16"
+    }
+  ]
+}

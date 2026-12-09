@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): each line has an identifier, quantity with unit code, net amount, item name and a non-negative net price; net price = gross price - price discount when gross is given; base quantity positive and in the invoiced unit; standard item identifiers and classifications need a scheme (ISO 6523 ICD, UNCL 7143, e.g. CPV 'STI')",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0256c448221fdbc08ee6fdcf",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An invoice must contain information about the item net price and additional information such as gross price, item price base quantity and price discount may be added."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-ec1283e9d571264ba0b8219b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R046]-Item net price MUST equal (Gross price - Allowance amount) when gross price is provided."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-3856e1f18724ba3ffc73217f",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each Invoice line (BG-25) shall have an Invoice line identifier (BT-126).\nBR-22 (fatal)\nEach Invoice line (BG-25) shall have an Invoiced quantity (BT-129).\nBR-23 (fatal)\nAn Invoice line (BG-25) shall have an Invoiced quantity unit of measure code (BT-130)."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-3856e1f18724ba3ffc73217f",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each Invoice line (BG-25) shall contain the Item name (BT-153).\nBR-26 (fatal)\nEach Invoice line (BG-25) shall contain the Item net price (BT-146).\nBR-27 (fatal)\nThe Item net price (BT-146) shall NOT be negative.\nBR-28 (fatal)\nThe Item gross price (BT-148) shall NOT be negative."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-912dc53dbcfebc0578ffcc5b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Base quantity shall be a positive number above zero."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-912dc53dbcfebc0578ffcc5b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Unit code of price base quantity shall be same as invoiced quantity."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-5abb0fa899e9d915f998e128",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "For sellers and buyers item identifiers, no scheme attribute is used, whilst the schemeID is mandatory for the standard item identification, and must be from the ISO 6523 ICD list."
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7592d7652b306d733d0f0640",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Several different item classification codes can be provided per invoice line, and the codes must be from one of the classification schemes in code list UNCL7143."
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7592d7652b306d733d0f0640",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "code STI indicates this is a CPV classification"
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-50df120b2b5c82ef5adda588",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An item standard identifier has a mandatory scheme attribute. The value shall be chosen from the ICD list from ISO/IEC 6523"
     },
     {
@@ -92,6 +112,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2aa1adc2567d0fd5a19ae91f",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An item classification identifier has a mandatory scheme attribute. The value shall be chosen from UN/CEFACT code list 7143, D.16B."
     }
   ],
@@ -128,6 +150,14 @@
     "Passages from packages rq-bf571df94abdbd878e0b12b2bebca4c3, rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
     "For Flie: hours worked can be invoiced as a line with a time unit code from UN/ECE Recommendation 20 (the code values themselves are not in the passages read).",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

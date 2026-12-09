@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-72064e21-63f7-4e94-a74c-ea15809960af",
   "kind": "exception",
   "title": "Working-time chapter also excluded for homeworkers, doctors and aircrew, with royal power to extend it",
@@ -12,6 +12,8 @@
       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
       "passageId": "p-652c3ddbd48a1e971a078a4a",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "zijn niet van toepassing op de huisarbeiders."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
       "passageId": "p-652c3ddbd48a1e971a078a4a",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De Koning kan, op voorstel van het bevoegd paritair orgaan, en onder de door Hem bepaalde voorwaarden en modaliteiten, de in het eerste lid bedoelde bepalingen geheel of gedeeltelijk toepasselijk verklaren op de huisarbeiders."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
       "passageId": "p-f7e82da32a5c0b51abd959f6",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "zijn niet van toepassing op de artsen, veeartsen, tandartsen, geneesheren-specialisten in opleiding en op de studenten stagiairs die zich voorbereiden op de uitoefening van de beroepen van arts, veearts en tandarts."
     },
     {
@@ -36,7 +42,29 @@
       "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
       "passageId": "p-f1b8c62efd02123abf4c32cf",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "zijn niet van toepassing op het varend personeel tewerkgesteld aan werken van vervoer in de lucht."
+    },
+    {
+      "id": "e5",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-f1b8c62efd02123abf4c32cf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan, bij een besluit vastgesteld na overleg in de Ministerraad, en volgens de voorwaarden en nadere regelen die Hij bepaalt, de in het eerste lid bedoelde bepalingen geheel of gedeeltelijk van toepassing verklaren op het varend personeel tewerkgesteld aan werken van vervoer in de lucht."
+    },
+    {
+      "id": "e6",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-652c3ddbd48a1e971a078a4a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij ontstentenis van het in het tweede lid bedoeld voorstel en na advies van de Nationale Arbeidsraad, kan de Koning"
     }
   ],
   "actor": {
@@ -49,8 +77,8 @@
   },
   "conditions": [
     {
-      "text": "The King may declare the provisions wholly or partly applicable to homeworkers (on a proposal of the joint body or, failing one, after National Labour Council advice) and to flying crew.",
-      "evidenceIds": ["e2", "e4"]
+      "text": "The King may declare the provisions wholly or partly applicable to homeworkers (on a proposal of the joint body or, failing one, after National Labour Council advice) and, by a decree deliberated in the Council of Ministers, to flying crew.",
+      "evidenceIds": ["e2", "e6", "e5"]
     }
   ],
   "exceptions": [],
@@ -61,7 +89,16 @@
     "The consolidation is dated 1 June 2026; amendments after that date (for example any further changes by the Act of 18 May 2026 or later acts) were not checked. The effective date of each quoted wording is only as shown in the inline Justel amendment notes; current applicability is unverified.",
     "Not construction-specific. 'Huisarbeiders' (homeworkers) is defined in the Employment Contracts Act, not in this source; whether teleworkers are homeworkers in this sense is not established here.",
     "The archived Justel HTML contains legacy-encoded characters (for example § and °) rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
-    "No executable rule; empty collections do not imply absence of further conditions or exceptions."
+    "No executable rule; empty collections do not imply absence of further conditions or exceptions.",
+    "Second-reader check 2026-12-09: the royal power for flying crew cited only the exclusion sentence (e4); added e5 (art. 3quater, second paragraph) and e6 (art. 3bis, third paragraph) and added that the flying-crew decree must be deliberated in the Council of Ministers. Also compared with the archived Act of 18 May 2026 (labour-act-2026-05-18, the amending Act, not a consolidation): its arts. 11 to 16 change only arts. 35 to 38 of the Labour Act, and the cited consolidation already carries those changes (version 050, in force 1 June 2026), so the cited wording is unchanged by it."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-labour-act-1971"
+    }
+  ]
 }

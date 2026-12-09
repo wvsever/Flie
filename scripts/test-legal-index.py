@@ -50,6 +50,59 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual(rows[1]["versionStart"], "2026-01-01")
         self.assertIn("/ArtikelVersies/1/", rows[1]["locator"])
 
+    def test_future_codex_versions_follow_current_ones(self):
+        current = [{"ArtikelVersie": {"ArtikelNummer": "2.", "Id": 10, "Tekst": "<p>§ 1. Old.</p>",
+                    "StartDatum": "2024-01-01T00:00:00", "EindDatum": "2026-12-31T00:00:00"}}]
+        future = [{"ArtikelNummer": "2.", "Id": 11, "Tekst": "<p>§ 1. New.</p>",
+                   "StartDatum": "2027-01-01T00:00:00", "EindDatum": None}]
+        before, _ = index.extract(pathlib.Path("test.json"), json.dumps({"Inhoud": {"ArtikelVersies": current}}).encode())
+        blocks, notes = index.extract(pathlib.Path("test.json"), json.dumps(
+            {"Inhoud": {"ArtikelVersies": current, "ToekomstigeArtikelVersies": future}}).encode())
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual(rows[0], index.passages(self.source(), before)[0])
+        self.assertEqual((rows[1]["versionId"], rows[1]["versionStart"], rows[1]["versionEnd"]),
+                         ("11", "2027-01-01T00:00:00", ""))
+        self.assertIn("/ToekomstigeArtikelVersies/0/Tekst", rows[1]["locator"])
+        self.assertTrue(any("Future Codex versions" in n for n in notes))
+
+    def test_codex_text_version_dates(self):
+        text = ("Besluit\nNumac 1\n\nINHOUDSTAFEL\n  ART. 1. (01/01/2019 - 10/12/2026)\n\nARTIKELEN\n\n"
+                "ART. 1. (vanaf 2019-01-01 tot 2026-12-10)\n§ 1. Old rule.\n§ 2. More.\n"
+                "BIJLAGE 1. (vanaf 2026-12-11)\nAnnex text.\nART 2. (vanaf )\nUndated text.\n")
+        blocks, notes = index.extract(pathlib.Path("test.txt"), text.encode())
+        self.assertTrue(any("Codex text" in n for n in notes))
+        dates = {b.text: (b.start, b.end) for b in blocks}
+        self.assertEqual(dates["INHOUDSTAFEL"], ("", ""))
+        self.assertEqual(dates["§ 2. More."], ("2019-01-01", "2026-12-10"))
+        self.assertEqual(dates["Annex text."], ("2026-12-11", ""))
+        self.assertEqual(dates["Undated text."], ("", ""))
+        rows = index.passages(self.source(), blocks)
+        # Dates never change passage IDs.
+        plain = [index.Block(b.text, b.where, line=b.line) for b in blocks]
+        self.assertEqual([r["id"] for r in rows], [r["id"] for r in index.passages(self.source(), plain)])
+        by_text = {blocks[r["firstBlock"] - 1].text: r for r in rows}
+        self.assertEqual(by_text["§ 1. Old rule."]["versionEnd"], "2026-12-10")
+        # The paragraph passage straddles the unsplit annex header: two versions, so no dates.
+        straddling = by_text["§ 2. More."]
+        self.assertEqual(straddling["lastBlock"] - straddling["firstBlock"], 2)
+        self.assertEqual((straddling["versionStart"], straddling["versionEnd"]), ("", ""))
+        plain_text, _ = index.extract(pathlib.Path("test.txt"), b"ART. 1. (vanaf 2019-01-01)\nText.\n")
+        self.assertTrue(all(b.start == "" for b in plain_text))
+
+    def test_single_codex_version_table_spans(self):
+        table = ("<p>Bijlage 9.9.</p><table><tr><td>Afstand</td><td>groep 1</td><td>groep 2</td></tr>"
+                 "<tr><td rowspan=\"2\">limiet</td><td>1) 3</td><td rowspan=\"2\">7,5</td></tr>"
+                 "<tr><td>2) 5</td></tr><tr><td colspan=\"2\">noot</td><td>x</td></tr></table><p>Einde.</p>")
+        raw = json.dumps({"Tekst": table, "ArtikelType": "BIJLAGE", "ArtikelNummer": "9.9.",
+                          "Id": 12, "StartDatum": "2015-06-01T00:00:00"}).encode()
+        blocks, _ = index.extract(pathlib.Path("annex.json"), raw)
+        self.assertEqual([b.text for b in blocks],
+                         ["Bijlage 9.9.", "Afstand | groep 1 | groep 2", "limiet | 1) 3 | 7,5",
+                          "limiet | 2) 5 | 7,5", "noot | | x", "Einde."])
+        self.assertEqual({b.article for b in blocks}, {"Bijlage 9.9"})
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual(rows[0]["versionId"], "12")
+
     def test_unnumbered_ranges_and_version_hash(self):
         blocks = [index.Block(f"line {i}", f"text line {i}") for i in range(1, 44)]
         rows = index.passages(self.source(), blocks)
@@ -62,6 +115,7 @@ class LegalIndexTests(unittest.TestCase):
         class Result:
             stdout = ("Art. 1. This is a readable first page.\n§ 1. More text.\f"
                       "\fArt. 2. Readable third page.\f").encode()
+            stderr = b""
         with patch.object(index.subprocess, "run", return_value=Result()):
             blocks, notes = index.extract(pathlib.Path("test.pdf"), b"")
         self.assertEqual([b.page for b in blocks], [1, 1, 3])
@@ -80,6 +134,42 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual([b.where for b in blocks],
                          ["DOCX document.xml paragraph 1", "DOCX document.xml paragraph 3"])
         self.assertEqual(index.passages(self.source(), blocks)[1]["paragraph"], "§ 2")
+
+    def test_xlsx_rows_with_shared_strings(self):
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.xlsx"
+            with zipfile.ZipFile(file, "w") as archive:
+                archive.writestr("xl/sharedStrings.xml",
+                    f'<sst {ns}><si><t>Category</t></si><si><t>Rate</t></si></sst>')
+                archive.writestr("xl/worksheets/sheet2.xml",
+                    f'<worksheet {ns}><sheetData><row r="1"><c t="inlineStr"><is><t>Second</t></is></c></row></sheetData></worksheet>')
+                archive.writestr("xl/worksheets/sheet1.xml",
+                    f'<worksheet {ns}><sheetData><row r="1"><c t="s"><v>0</v></c><c t="s"><v>1</v></c></row>'
+                    '<row r="2"/><row r="3"><c><v>24</v></c><c><v>13.27</v></c></row></sheetData></worksheet>')
+            blocks, _ = index.extract(file, file.read_bytes())
+        self.assertEqual([(b.text, b.where) for b in blocks],
+                         [("Category | Rate", "XLSX sheet1 row 1"), ("24 | 13.27", "XLSX sheet1 row 3"),
+                          ("Second", "XLSX sheet2 row 1")])
+
+    def test_zip_text_members_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.zip"
+            with zipfile.ZipFile(file, "w") as archive:
+                archive.writestr("b.xsd", "<xs:schema>\n\n</xs:schema>")
+                archive.writestr("a.pdf", "%PDF-1.4")
+            blocks, notes = index.extract(file, file.read_bytes())
+        self.assertEqual([b.where for b in blocks], ["ZIP b.xsd line 1", "ZIP b.xsd line 3"])
+        self.assertIn("ZIP members not indexed: a.pdf.", notes)
+
+    def test_zip_member_size_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = pathlib.Path(tmp) / "test.zip"
+            with zipfile.ZipFile(file, "w", zipfile.ZIP_DEFLATED) as archive:
+                archive.writestr("big.txt", "x" * 64)
+            with patch.object(index, "ZIP_MEMBER_LIMIT", 10):
+                with self.assertRaises(ValueError):
+                    index.extract(file, file.read_bytes())
 
     def test_hash_guard_and_stale_index(self):
         with tempfile.TemporaryDirectory() as tmp:

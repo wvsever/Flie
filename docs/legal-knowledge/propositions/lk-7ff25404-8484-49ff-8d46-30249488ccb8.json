@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
   "kind": "definition",
   "title": "Civil Code Book 8 art. 8.11 §§ 2-3: an enterprise’s accounting has legal evidential value against another enterprise only where both accounts agree, none against non-enterprises, and may be invoked against the enterprise itself",
@@ -12,6 +12,8 @@
       "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
       "passageId": "p-498a3c8deb1d6748282b93af",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De boekhouding van een onderneming heeft slechts een wettelijke bewijswaarde tegen een andere onderneming indien de vermeldingen in de boekhouding van de onderscheiden partijen overeenstemmend zijn."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
       "passageId": "p-498a3c8deb1d6748282b93af",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In alle andere gevallen oordeelt de rechter vrij over de bewijswaarde van de boekhouding."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
       "passageId": "p-498a3c8deb1d6748282b93af",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De boekhouding van een onderneming levert geen wettelijke bewijswaarde op tegen personen die geen onderneming zijn."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
       "passageId": "p-498a3c8deb1d6748282b93af",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Deze boekhouding mag niet ten nadele van die onderneming worden gesplitst, behalve wanneer ze niet op regelmatige wijze gehouden is."
     },
     {
@@ -44,7 +52,29 @@
       "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
       "passageId": "p-498a3c8deb1d6748282b93af",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De rechter kan op verzoek of ambtshalve in de loop van een geding overlegging bevelen van het geheel of van een gedeelte van de boekhouding van een onderneming"
+    },
+    {
+      "id": "e6",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De boekhouding van een onderneming mag worden ingeroepen tegen deze onderneming."
+    },
+    {
+      "id": "e7",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rechter kan daarbij maatregelen opleggen om de vertrouwelijkheid van de desbetreffende stukken te vrijwaren."
     }
   ],
   "actor": {
@@ -53,12 +83,12 @@
   },
   "action": {
     "text": "The accounting has legal evidential value against another enterprise only if both parties’ accounting entries agree; otherwise the judge assesses it freely; it has no legal evidential value against non-enterprises; it may be invoked against the enterprise and not split to its detriment unless irregularly kept.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e6"]
   },
   "conditions": [
     {
       "text": "The judge may order production of all or part of the accounting relating to the dispute, with confidentiality measures.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": ["e5", "e7"]
     }
   ],
   "exceptions": [],
@@ -69,6 +99,14 @@
     "Civil Code Book 8 (Act of 13 April 2019), in force 1 November 2020 according to the archived Justel header; the archived consolidation is updated to 29 March 2024. Later amendments, if any, were not checked.",
     "Flie does not keep the company’s accounting; the relevance is indirect (exports used as accounting supporting documents). Accounting obligations themselves are in Code of Economic Law arts. III.82 ff. (separate propositions).",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
+    }
   ],
   "review": null
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-9dfbc8ff-a684-4eb9-b323-46f2c9b6fa94",
   "kind": "obligation",
   "title": "Asbestos inventory work can expose to asbestos, so Codex book VI title 3 applies to it; the inventory taker must have equipment to take representative samples, avoid cross-contamination and protect himself, such as a full-face mask with P3 filter and fan unit in containment, a half mask with P3 filter for destructive investigation, disposable overalls, a vacuum cleaner with absolute filter and barrier tape (Codex annex VI.3-5)",
@@ -15,6 +15,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-b3272ba0eb4173617d05fd2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Asbestinventarisering kan aanleiding geven tot blootstelling aan asbest : bijgevolg dienen de bepalingen van boek VI, titel 3 van de codex over het welzijn op het werk toegepast te worden bij asbestinventariseringswerkzaamheden."
     },
     {
@@ -23,6 +25,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-b3272ba0eb4173617d05fd2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De inventariseerder heeft de vereiste uitrusting ter beschikking om representatieve monsters te nemen, kruisebesmetting tussen monsters te voorkomen, de omgeving niet contamineren en zichzelf te beschermen :"
     },
     {
@@ -31,6 +35,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-b3272ba0eb4173617d05fd2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Volgelaatsmasker / P3 filter met aanblaasunit (bij onderzoek in containment)"
     },
     {
@@ -39,6 +45,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-b3272ba0eb4173617d05fd2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Halfgelaatsmasker P3 filter (bij destructief onderzoek en monsternames)"
     },
     {
@@ -47,7 +55,29 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-b3272ba0eb4173617d05fd2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Stofzuiger met absoluutfilter"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-b3272ba0eb4173617d05fd2b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wegwerpoverall"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-b3272ba0eb4173617d05fd2b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afzetband / asbestlint"
     }
   ],
   "actor": {
@@ -55,18 +85,26 @@
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Apply book VI title 3 to inventory work and have the equipment needed for representative sampling without cross-contamination and with self-protection, including the listed respiratory protection and an absolute-filter vacuum cleaner.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Apply book VI title 3 to inventory work and have the equipment needed for representative sampling without cross-contamination and with self-protection, including the listed respiratory protection, disposable overalls, an absolute-filter vacuum cleaner and barrier tape.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Research package rq-1b24a6ee7bf1ffea294c62cee70d27e0. Passages cited: p, -, b, 3, 2, 7, 2, b, a, 0, e, b, 4, 1, 7, 3, 6, 1, 7, d, 0, 5, f, d, 2, b.",
+    "Research package rq-1b24a6ee7bf1ffea294c62cee70d27e0. Passages cited: p-b3272ba0eb4173617d05fd2b.",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "Only the start of annex VI.3-5 is in this passage; the sampling method itself continues in passages not assigned. Existing propositions from the asbestos FAQ and the royal decree of 19 December 2025 cover who may draw up inventories (for example lk-59644f39-16ff-456e-b9ff-b6c1fc3d78bd).",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

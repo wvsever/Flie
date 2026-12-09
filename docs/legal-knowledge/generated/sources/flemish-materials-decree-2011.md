@@ -15,6 +15,7 @@
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Future Codex versions (ToekomstigeArtikelVersies) follow the current ones; a start of 2900-01-01 is the publisher's placeholder for a date still to be set by the government or minister.
 - Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
@@ -225,3 +226,6 @@ Navigation only. Article and paragraph labels are mechanical candidates, not ver
 | <a id="p-32df2c1b2328b7b230b4999b"></a>p-32df2c1b2328b7b230b4999b | Art. 3; version 1548713 (2026-08-20T00:00:00 to ?) | § 1 | text-range | JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 41 — JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 52 |
 | <a id="p-3a06740228cef90a730b76c8"></a>p-3a06740228cef90a730b76c8 | Art. 3; version 1548713 (2026-08-20T00:00:00 to ?) | § 2 | paragraph-candidate | JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 53 — JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 72 |
 | <a id="p-20488a47ae988cacdc628ca9"></a>p-20488a47ae988cacdc628ca9 | Art. 3; version 1548713 (2026-08-20T00:00:00 to ?) | § 2 | text-range | JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 73 — JSON /Inhoud/ArtikelVersies/108/ArtikelVersie/Tekst block 79 |
+| <a id="p-6f5bf045fae89160643411c2"></a>p-6f5bf045fae89160643411c2 | Art. 40; version 1429140 (3000-01-01T00:00:00 to ?) | §1 | paragraph-candidate | JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 3 |
+| <a id="p-928e813f5d1ea23c461e195d"></a>p-928e813f5d1ea23c461e195d | Art. 40; version 1429140 (3000-01-01T00:00:00 to ?) | § 2 | paragraph-candidate | JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 4 |
+| <a id="p-da98ba115b317ec9bd1e7e52"></a>p-da98ba115b317ec9bd1e7e52 | Art. 40; version 1429140 (3000-01-01T00:00:00 to ?) | § 3 | paragraph-candidate | JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 5 — JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 6 |

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-52fb547c-0681-407b-aaca-1b4ffa3923fc",
   "kind": "exception",
   "title": "No authorisation needed to read the National Register number from an eID or certificate, or to use it solely to identify and authenticate a person in an IT application of a Belgian-law institution, but no other use and only via an encrypted conversion file to the provider's own identifier (National Register Act art. 8, §§ 2, 3 and 5)",
@@ -12,6 +12,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "wordt de kennisneming van het Rijksregisternummer op zich niet beschouwd als een gebruik van het nummer waarvoor een voorafgaande machtiging vereist is."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Een machtiging tot gebruik van het Rijksregisternummer is niet vereist indien het Rijksregisternummer uitsluitend gebruikt wordt met het oog op de identificatie en authenticatie van een natuurlijk persoon in het kader van een informaticatoepassing aangeboden door een private of openbare instelling van Belgisch recht"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De aanbieder van een informaticatoepassing mag het Rijksregisternummer niet gebruiken voor andere doeleinden"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "crypteerd conversiebestand een link tussen het Rijksregisternummer en een identificatienummer eigen aan de aanbieder."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De informatie uit dat conversiebestand mag enkel gebruikt worden voor het terugvinden van het identificatienummer eigen aan de aanbieder"
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De elektronische handtekening- en/of authenticatiecertificaten die het Rijksregisternummer bevatten, mogen zonder voorafgaande toestemming bewaard worden zolang het nodig is om het bewijs te leveren van de elektronische handtekening of van de authenticatie."
     },
     {
@@ -60,7 +72,19 @@
       "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
       "passageId": "p-4ba614e5fb72acf6a03e0022",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Een machtiging om het Rijksregisternummer te gebruiken is niet vereist wanneer het Rijksregisternummer gebruikt wordt voor de identificatie van een natuurlijke persoon door een aanbieder van een dienst voor elektronische identificatie van het niveau hoog of substantieel"
+    },
+    {
+      "id": "e8",
+      "sourceId": "national-register-act-1983",
+      "sourceSha256": "876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa",
+      "passageId": "p-4ba614e5fb72acf6a03e0022",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in het kader van een informaticatoepassing aangeboden door een buitenlandse onderneming indien het gebruik voor dit doeleinde is gemachtigd door of krachtens een wet, een decreet of een ordonnantie, door de minister bevoegd voor Binnenlandse Zaken of door een andere bevoegde instantie."
     }
   ],
   "actor": {
@@ -85,6 +109,10 @@
     {
       "text": "An electronic-identification service of assurance level high or substantial recognised under the royal decree of 22 October 2017 (or a public user-and-access-management service) may use the number to identify a person who wants remote access to such an application, without authorisation.",
       "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Where the IT application is offered by a foreign undertaking, the use for identification and authentication is free of authorisation only if that use is itself authorised by or under a law, decree or ordinance, by the Minister of the Interior or by another competent body (art. 8, § 3, second paragraph).",
+      "evidenceIds": ["e8"]
     }
   ],
   "timing": [
@@ -97,7 +125,7 @@
   "limitations": [
     "Research package rq-2ce39eca6478d1ab756f58d9da33437a (p-4ba614e5fb72acf6a03e0022).",
     "Archived Justel consolidated text of the Act of 8 August 1983 organising a National Register of natural persons (national-register-act-1983, LEGISLATION, registry VERIFIED; Justel header: published 21 April 1984, in force 1 May 1984, text updated to 3 April 2026). Later amendments and implementing royal decrees (321 listed) were not checked. The extraction replaces some characters with placeholders.",
-    "'Private or public institution under Belgian law' is not defined here; whether a company that deploys Flie for itself, or Flie's sign-in through a third-party identity provider (OIDC), falls within § 3 was not established. The quote 'crypteerd conversiebestand' is cut after a placeholder character in the extraction (the word for 'encrypted').",
+    "9 December 2026 follow-up: art. 8, § 3, second paragraph was added to the claims: an application offered by a foreign undertaking needs its own authorisation. 'Private or public institution under Belgian law' is not defined in the Act as archived (arts. 2 to 8 were searched). A Belgian construction company running Flie for itself is a private institution under Belgian law on the ordinary meaning of the words, but no saved text confirms that reading, and it is not established whether sign-in through a third-party identity provider established abroad (OIDC) is an application 'offered by' the company or by a foreign undertaking. The quote 'crypteerd conversiebestand' is cut after a placeholder character in the extraction (the word for 'encrypted').",
     "For Flie: sign-in is provider-neutral OIDC and Flie does not implement authentication cryptography; if an identity provider returned the number, Flie should not store or reuse it beyond what this exception allows. Flie's design keeps official identifiers restricted; this proposition does not establish whether a construction company may hold or use a worker's National Register number in Flie, for example for Checkinatwork or Dimona, where another law may provide for that use.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -107,6 +135,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

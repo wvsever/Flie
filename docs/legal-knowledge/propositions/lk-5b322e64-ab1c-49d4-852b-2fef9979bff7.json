@@ -1,13 +1,10 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-5b322e64-ab1c-49d4-852b-2fef9979bff7",
   "kind": "obligation",
   "title": "An approved workplace-measurement laboratory carries out measurements, sampling and analyses within an acceptable time (or tells the employer it cannot) and redoes or completes incorrect or inconclusive ones at no extra cost to the employer (Code art. II.6-11 §§ 2-3)",
   "jurisdiction": "BE",
-  "regulatoryIds": [
-    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
-  ],
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
     {
       "id": "e1",
@@ -15,6 +12,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-3aa7b6c098008ec5c260041b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De metingen, monsternemingen en analyses worden binnen een aanvaardbare termijn uitgevoerd. Indien dit niet mogelijk blijkt, dient dit aan de"
     },
     {
@@ -23,6 +22,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-3aa7b6c098008ec5c260041b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Wanneer blijkt dat de metingen, monsternemingen of analysen niet correct werden uitgevoerd of tot geen besluit hebben geleid worden ze zonder bijkomende kosten voor de"
     },
     {
@@ -31,7 +32,29 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-3aa7b6c098008ec5c260041b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "werkgever die een beroep doet op het laboratorium"
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-3aa7b6c098008ec5c260041b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "te worden medegedeeld."
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-3aa7b6c098008ec5c260041b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "herdaan of aangevuld."
     }
   ],
   "actor": {
@@ -40,12 +63,12 @@
   },
   "action": {
     "text": "Performs measurements, sampling and analyses within an acceptable time and tells the employer if that is not possible.",
-    "evidenceIds": ["e1", "e3"]
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "conditions": [
     {
       "text": "Measurements, sampling or analyses that were not carried out correctly or led to no conclusion are redone or completed without additional cost for the employer.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e5"]
     }
   ],
   "exceptions": [],
@@ -57,6 +80,14 @@
     "Paragraphs 2 and 3 were amended by the royal decree of 9 April 2024 (in force 1 June 2024 per the Justel footnote). Arts. II.6-6, II.6-7, II.6-10, II.6-14 and the rest of II.6-11 (approval term, cooperation with inspectors, equipment and staffing criteria, ISO/IEC 17025 accreditation, annual report by 1 March, withdrawal of approval) were read and are not separately proposed; they bind laboratories.",
     "Relevance to Flie: informative for companies ordering dust, noise or fibre measurements; Flie does not handle laboratory results.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

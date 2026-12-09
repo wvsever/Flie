@@ -1247,3 +1247,153 @@ The session downloaded what it could from the [Fable review list](../../texts-to
 - **Not downloaded in this session:** art. 178 WIB 92 itself (CAPTCHA) and circular 2025/C/2 (no known document id). Another session saved the act that added conditions to art. 275/5, § 5 (`labour-charges-reduction-act-2022-03-28`), the Act of 16 March 2026 and the opdeciemen Act the same day (see the [download list](../../texts-to-download.md#from-the-fable-review-of-8-december-2026-legal-research-p1-021-to-p1-025)); they have not yet been read against these propositions.
 
 Changed: [lk-f492871d flexi cap](../propositions/lk-f492871d-6a9e-4376-95d2-131ee1a3cf58.json), [lk-65c5f8f4 flexi RSZ declaration](../propositions/lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json) and [lk-3efcbd27 team-work hourly wage](../propositions/lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json), each with one added "Cross-check 2026-12-08 (administrative notice, not law)" line; row 7 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) and [question 20](../../questions-for-rsz.md#questions-for-fod-financien).
+
+## Main's new texts, 9 December 2026
+
+Main archived 106 sources after the Fable review. Three agents read the 184 propositions against those that bear on them and added only "Cross-check 2026-12-09" lines to `limitations`; earlier lines, including the Fable corrections, and the recorded `secondOpinions` are unchanged. 21 propositions changed; no new contradiction was found. Fable's second opinions on these propositions were already recorded (127 OK, 53 CORRECTED, 4 NEEDS_HUMAN) and match the 57 files changed after the review.
+
+- **Fines (attendance):** `social-criminal-law-amendment-act-2026-03-16` art. 21 replaces Social Penal Code art. 101 with the same amounts (level 1 EUR 80–800 administrative; level 3 EUR 1,600–16,000 criminal or EUR 800–8,000 administrative), and its art. 2 sets the surcharge of the Act of 5 March 1952 at "2,5 opdecimes" (`criminal-surcharges-act-1952-03-05` `p-ffcd467d4bd7204ab2e43494`), which art. 102 applies to administrative fines. Neither act states the multiplier, so no payable amount is shown. If 2.5 opdecimes means the fine times 1.25, level 3 becomes EUR 2,000–20,000 or EUR 1,000–10,000, the ranges of the FPS basic-safety-training FAQ that another session recorded as not matching. Art. 64 ties these articles to the commencement of the new Criminal Code; the 1 September 2026 date comes from Justel's annotations only. Arts. 36 and 60 of the same act change the cleaning registration to "at arrival and at departure". Changed: lk-a67d8e9b, lk-1871f3a9, lk-db569018, lk-f9bf7acb.
+- **Team-work exemption (payroll and tax):** `labour-charges-reduction-act-2022-03-28` art. 10, 7° (`p-8ee59ea2849ecd2a10535bf0`) added the condition that works within art. 30bis were declared to RSZ, art. 10, 8° the agency conditions (proof of all conditions; the user's agreement for pay from 1 October 2022), and art. 10, 1° and 9° the no-cumulation rules, applicable to pay from 1 April 2022 (art. 11). This names the amending act the earlier contradictions in lk-7914444d and lk-1559ffd5 lacked; the contradictions with the claims stand. The indexation notice treats the EUR 970 work-bonus maximum (art. 289ter/1) as indexed to EUR 2,000; the RSZ first-recruitment page (guidance) matches the claim on the first-hire reductions. Changed: lk-1201a773, lk-7914444d, lk-4d60d02c, lk-e43c62b9, lk-703937d2, lk-1559ffd5, lk-251e81ce, lk-0e3b8cbe, lk-a1e63b42.
+- **Flemish chain liability and seizure (RSVZ and withholding):** the Flemish decrees of 26 April 2024 (art. 2) and 20 December 2024 (art. 1) moved commencement to 1 January 2026, matching the date already recorded; the Judicial Code seizure limits (`judicial-code-part-5-seizure-1967`) and their 2026 amounts (`attachable-wage-amounts-royal-decree-2025-12-03`: EUR 1,419, 1,524, 1,682 and 1,839, plus EUR 88 per child) are now archived; the FPS Finance interest note gives no rate for tax matters. Changed: lk-cceced12, lk-c7cd0d76, lk-4f9e9e77, lk-0c7e4bd4, lk-5836ab96, lk-b8c59b20, lk-61b93e1b, lk-1bfd87fe.
+- **Still open:** art. 178 WIB 92, the 2018 and 2019 acts amending art. 275/5 (and whether the "wet van 2 mei 2019" the 2022 act names is the Act of 28 April 2019 the propositions cite), the royal decree of 16 September 2024 on agency agreement, WMGI arts. 14 and 21, and a legal text for the Flemish tolerance period.
+
+## Missing texts downloaded, 9 December 2026
+
+The project script's `lookup fisconet` and `lookup justel` found the texts the follow-up named as missing, and `fetch` saved nine of them: `fisconet-automatic-indexation-aj-2026` (*administrative notice, not law*), `recovery-code-art-14`, `recovery-code-art-21`, `economic-growth-social-cohesion-act-2018-03-26`, `various-tax-provisions-act-2019-04-28`, `various-tax-provisions-act-2019-05-02`, `agency-agreement-team-work-royal-decree-2024-09-16`, `criminal-code-book-1-introduction-act-2024-02-29` and `criminal-code-book-2-introduction-act-2024-02-29`. Other sessions had saved art. 178 WIB 92 (`income-tax-code-art-178-income-2025`, `-2026`), circular 2025/C/2 (`vat-circular-2025-c-2`), circular 2026/C/6 (`fisconet-circular-2026-c-6-indexation-freeze`), the Flemish tolerance-period page and the royal decree of 9 February 1971 (`joint-committees-royal-decree-1971-02-09`). Two agents applied them with added "Cross-check 2026-12-09" lines only; 31 propositions changed, and one contradiction was added (guidance against law).
+
+- **Flexi-job limit (row 7): settled by the law text.** Art. 178, § 5 lists the amounts that are *not* indexed ("worden de volgende bedragen niet geïndexeerd", `p-67579f9422672bf94956a2a7`); from income 2025 its point 1° names only art. 38/1 (`p-816dcd5123d3a79204813064`). The notices give €18,000 for income 2025 and €18,440 for income 2026, matching both Belcotax brochures. Indexed amounts are rounded to the nearest €10 (§ 2), which also explains the work-bonus maximum of €2,000 (970 × 2.0592). *Contradiction (guidance against law):* circular 2026/C/6 quotes § 5, 1° as still naming the flexi-job amount (`p-5814a361b71554bca67eb836`), without art. 20 of the Act of 18 December 2025; the law governs (`lk-f492871d`).
+- **Team-work exemption:** the Act of 26 March 2018 (art. 74) put the 3, 6 and 18 pct. in the law and first treated agencies like their users without conditions; the Act of 28 April 2019 (art. 7) itself applies the hourly-wage and indexation changes to pay from 1 January 2018, so that date no longer rests on the circular alone; the "wet van 2 mei 2019" the Act of 28 March 2022 names only corrects the French text of § 2, 2° (art. 16). The royal decree of 16 September 2024 requires a written procedure with the user and the user's declaration after the work, kept for the tax administration, from 1 January 2025 (`lk-1559ffd5`, `lk-251e81ce`). Which act added the one-third norm to § 5 is in neither act.
+- **Fines:** the Acts introducing Books I and II of the Criminal Code enter into force on 1 September 2026 (art. 38, `p-f0803676ea34e8a468ce19c1`; art. 119, `p-ce2ef0664a868b7435acb04e`), the date art. 64 of the Act of 16 March 2026 ties the new amounts and the 2.5 opdecimes to. Book I art. 78 multiplies fines in special criminal laws that set no level by 8, except for facts before commencement (`p-2c025f9cf55afa75c207eb8e`); no text says whether that reaches the Social Penal Code, whose sanctions have levels, so no payable amount is shown.
+- **Cleaning, "vijfde" or "zesde lid":** art. 1, § 1 of the royal decree of 9 February 1971 numbers no paragraphs; counted one committee per paragraph, cleaning is the fifth, counted with the opening sentence the sixth. Both references most likely mean the same entry; left for a human reviewer (`lk-f51f8e8a`).
+- **Other:** circular 2025/C/2 confirms that the 1 July and 30 September 2025 dates come from an administrative reading, not a change in the law (`lk-44d305de`, `lk-2deaf700`); WMGI art. 14 does not state the legal interest rate in tax matters, which stays open; WMGI art. 21 relies on the Judicial Code limits for wages (`lk-1bfd87fe`).
+- **Still open:** the legal interest rate in tax matters; RSVZ's text for the 30 October 2026 start; the multiplier of the opdecimes; the team-work hourly wage for income 2027; the act adding the one-third norm; art. 31 WIB 92, WMGI art. 13, consolidated art. 289ter/1 and circular 2025/C/44.
+
+## Second set of downloads, 9 December 2026
+
+Saved with `lookup` and `fetch`: `interest-act-1865-05-05`, `legal-interest-rate-notice-2026-01-30`, `recovery-code-art-13`, `income-tax-code-art-289ter-1-income-2026` and `-2027`, `income-tax-code-art-31-income-2026`, `vat-circular-2025-c-44` (*guidance, not law*) and `criminal-code-harmonisation-act-2026-03-30-ii`. One agent added "Cross-check 2026-12-09" lines to 10 propositions; no contradiction was found.
+
+- **Interest in tax matters:** art. 2, § 2/1 of the Act of 5 May 1865 (`p-ca0fab96e0c74dfedb6eaade`) sets the rate yearly from reference index J, between 4 and 10 pct., 2 points lower on refunds, published in the Gazette in the third quarter of the year before. FisconetPlus's annotation gives 4 pct. for 2026 and 2027 (`p-6252c748dfc1ba71ce0902d6`); the Gazette notices themselves could not be saved, so the figure is recorded as an annotation. The 4.5% of the 2026 notice is the civil rate. WMGI art. 13 matches circular 2024/C/88 on the payment demand (`lk-61b93e1b`, `lk-2079be4f`).
+- **Fiscal work bonus:** art. 289ter/1 gives 33.14% of part A, 63% of part B and at most €2,000 (indexed amount) (`lk-0e3b8cbe`, `lk-d089d470`).
+- **Demolition and reconstruction VAT:** circular 2025/C/44 confirms the transitional measures ended on 30 June 2025 and allowed 6% in advance for supplies from 1 July 2025 until the Programme Act took effect; `lk-2deaf700` also corrects an earlier cross-check line that applied the 175 m² cap to social letting, which has no surface limit.
+- **Team-work calculation base:** art. 31 WIB 92 puts benefits in kind under 2° and termination indemnities and compensation for lost pay under 3° and 4°, consistent with the circular's exclusions (`lk-af28442c`).
+- **Criminal Code commencement:** arts. 252 and 253 of the Act of 30 March 2026 insert "op 1 september 2026" in the Acts introducing Books I and II; its art. 260 leaves chapters 44 to 49, which hold those articles, out of its general start date without naming another (`lk-1871f3a9`, `lk-db569018`, `lk-a67d8e9b`).
+- **On the download list:** the Gazette notice with the 2026 tax-matters rate, RSVZ's start text, the act adding the one-third norm, the parliamentary documents of the Act of 16 March 2026 on "2,5 opdecimes", and the indexation notice for income 2027.
+
+## Fable review, 9 December 2026
+
+Fable reviewed, read only, the 40 propositions whose limitations changed after its review of 8 December 2026: the "Cross-check 2026-12-08 (administrative notice, not law)" lines, all "Cross-check 2026-12-09" lines and the new contradiction in lk-f492871d. Four reviewers opened every cited passage. Each finding below was checked again in the saved copy before a file changed. Only `limitations` changed. Changed lines end "(Corrected after the Fable review of 9 December 2026.)"; added lines say "after the second Fable review" or "(Added after the Fable review of 9 December 2026.)". This is not legal advice.
+
+Verdicts: 9 OK, 31 corrected, none needing a person beyond the open points below, none recommended for rejection.
+
+### Corrections
+
+- **The 2018 and 2019 acts on team work (17 propositions):** lk-02af8195, lk-1201a773, lk-1559ffd5, lk-251e81ce, lk-348de22f, lk-395ebcfb, lk-3efcbd27, lk-4d60d02c, lk-703937d2, lk-7914444d, lk-88603477, lk-947a7889, lk-af28442c, lk-b6fbd989, lk-e43c62b9, lk-f8e1751c and lk-f9606072 share one line. It is corrected in four places:
+  - The Justel copies answer only in part the earlier statement that the acts are not archived. The Gazette images are still missing.
+  - Art. 5, 1° to 4°, of the Act of 28 April 2019 amend § 2 only. Point 5° amends § 3 and applies from 1 January 2018. Art. 7 also names art. 4, and gives no date for 10° and 11° (`various-tax-provisions-act-2019-04-28` `p-4fad49bc37918d611a6e22f7`, `p-95f24975b37324cb2eb091f1`).
+  - "Neither act contains the one-third norm" was too broad. The 2018 § 5 sets "de vrijstelling bedoeld in paragraaf 1" at 3 pct., and art. 74, 3° amends § 1, fourth paragraph, the paragraph that holds the norm in 2022 (`economic-growth-social-cohesion-act-2018-03-26` `p-2a1735492197e926af86c112`).
+  - Which act wrote the norm into § 5 is unsettled.
+- **lk-e43c62b9:** the 2 pct. test and, for premiums paid from 1 April 2024, the requirement of a CAO, work rules or contract were already in § 1 as replaced in 2022. Programme Act 2026 art. 34 did not introduce them (`labour-charges-reduction-act-2022-03-28` `p-943f579cb25197a054d3a7a0`).
+- **lk-3efcbd27:**
+  - The assessment year 2027 notice indexes the amount in its point 6°, not point C (`p-85728979ba2f46c1af71b3eb`).
+  - The assessment year 2026 notice's table sentence is at the end of point E, not in point B (`p-5794288d503f8f3ac665604d`).
+  - Art. 5, 9° of the Act of 28 April 2019 makes EUR 17.27 the amount from 1 January 2025.
+- **Flemish chain liability:**
+  - **lk-0c7e4bd4:** art. 79/1 never applied alone in its 2024 wording. The decree of 24 October 2025 amended it from the same day, 1 January 2026 (art. 3 and art. 6, `p-24e2c76e5a7c6a910761d0bf`).
+  - **lk-5836ab96:** the 2024 art. 79/2 has no reporting duty. Reporting through the online desk comes from that 2025 decree, art. 4 (`p-1ff8ba31df6de1d43363d572`).
+  - **lk-b8c59b20:** the controller and retention sentences apply as amended by the decree of 27 June 2025, which is known only from Justel's notes.
+  - **lk-cceced12:** Justel still annotates 1 January 2025, and the period from 1 to 10 January 2025 is unsettled.
+- **lk-1bfd87fe:** Judicial Code arts. 1539, 1452 and 1543 are archived and give the 15-day declaration and the 2-day payment (`judicial-code-part-5-seizure-1967` `p-deea7e6cdd3102e45e10ec94`). The claim that the wage limits are "presupposed" is softened.
+- **lk-2079be4f:**
+  - Art. 13, § 2 also covers taxes assimilated to income taxes, and the objection period runs from the date the sending takes effect.
+  - The future wording is attributed to neither amending act, so whether "bij gewone zending" is the wording in force today is unsettled.
+- **lk-d089d470:** 63 pct. and EUR 2,000 apply from assessment year 2027 (`personal-income-tax-reform-act-2026-07-15` art. 96 and art. 97, `p-7859d7db058d7e63c7598e94`). Before that the text read 52.54 pct. with a base of EUR 765.
+- **Fines (lk-1871f3a9, lk-a67d8e9b, lk-db569018):**
+  - Art. 261 of the Act of 30 March 2026 (II) brings chapters 44 to 49 into force the day after publication, 3 April 2026 (`p-556916083d80ee6504a7be6c`). The 1 September 2026 date is therefore stated in the law.
+  - Art. 2, 3° and art. 24 of the Act of 16 March 2026 and Social Penal Code art. 102 point to the 2.5 opdecimes rather than the multiplication by 8. No text states the multiplier, and no payable amount is shown.
+  - **lk-db569018:** the 11 April 2026 annotation is in `p-4bf3b5a5ab08ff3195a6f141`.
+- **lk-f9bf7acb:** contradiction with the claim. Art. 60 of the Act of 16 March 2026 *replaces* art. 38, second paragraph, of the Programme Act of 26 December 2022 (`p-635972b9950236b8a8a65ea2`). The registration duty therefore predates 2026.
+- **Cleaning (lk-f51f8e8a, lk-5654ec6f, lk-f63431b6):**
+  - The text does not show that the opening sentence of § 1 was "inserted"; it shows only that the sentence was changed.
+  - Justel notes a 2009 amendment it does not know, so the paragraph order is not certain.
+  - The "fifth or sixth paragraph" question stays with a person.
+
+### Found right
+
+lk-0e3b8cbe, lk-2deaf700, lk-44d305de, lk-4f9e9e77, lk-61b93e1b, lk-65c5f8f4, lk-a1e63b42, lk-c7cd0d76 and lk-f492871d.
+
+For the flexi-job cap, art. 178, § 5, 1° names only art. 38/1 from income 2025, and § 2 rounds to EUR 10. 8,955 × 2.0096 gives €18,000 and 8,955 × 2.0592 gives €18,440. Circular 2026/C/6 quotes the old wording.
+
+The date 3 August 2026 for the assessment year 2027 notice is the catalogue's; the archived notice does not contain it.
+
+### Still open
+
+- Which act wrote the one-third norm into § 5.
+- The fine multiplier after 1 September 2026.
+- The paragraph number in the cleaning texts.
+- The tax-matters interest rate for 2024 to 2027, which only the FisconetPlus annotation gives.
+
+## Texts saved on main later on 9 December 2026
+
+Main gained 33 source texts after the second Fable review, most of them for P1-026 to P1-035. Each was checked against the 184 propositions of P1-021 to P1-025. Two of the texts bear on them, both through the same royal decree:
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json): the two withholding-tax returns rest on art. 95² KB/WIB 92, inserted by the royal decree of 22 August 2006, art. 2 (`kb-wib-92-amendment-royal-decree-2006-08-22` `p-b99e8f917fc38605f4d2fff3`, `p-14819a1ffb608d41d127c5c6`). In 2006 it covered shift and night work under art. 275/5, with code 06 in annex IIIbis (`p-47b422b4ef1749ad693351b8`), from 1 January 2006. Not archived: the instrument that brought construction team work and code 57 into art. 95² and annex IIIbis, and the article's current wording.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): § 4 of art. 95² refers proof to annex IIIter (`p-e4d210b7e97219b9d7ff6bf8`). Part V of that annex, for shift work, asks for a nominative list whose fields repeat those for overtime. The version in force is not archived.
+
+No new text bears on the other propositions or on the open points listed above:
+
+- the binding royal decrees of the eco-cheque and PC 124 agreements;
+- the notice-period acts;
+- the subsistence-fund tables;
+- the accident schemas;
+- the KB/WIB 92 overtime decrees of 2006, 2007 and 2017;
+- the Programme Act of 27 December 2021.
+
+## KB/WIB 92 texts in force, 9 December 2026
+
+The open item that the previous section left was the current text of art. 95² and annex IIIter. It was found on FisconetPlus and saved as administrative publications, together with the history of the article:
+
+- `itc-royal-decree-art-95-2-income-2027`
+- `itc-royal-decree-art-95-2-historical`
+- `itc-royal-decree-annex-iiiter-income-2026`
+
+Annex IIIbis for income 2026 was already saved.
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json):
+  - Team work has its own item in art. 95² since the royal decree of 19 May 2022, for pay from 1 April 2022: § 1, third paragraph, 5°, e) and § 3, c), 7°/4 (`p-e79243d24847a147c2edd324`, `p-f93b8491d5cb2174a6e1be9c`, `p-0e777326a0300cb9dd479221`). The negative amount is the lower of 18 % of the eligible pay and the tax withheld on it. Code 57 is in annex IIIbis (`p-8663481c0926d7a1f5c35eba`).
+  - The version from 1 January 2018 has no separate item for team work.
+  - Contradiction with the claim from 1 January 2027: the royal decree of 20 November 2026 requires three returns. The third return, under § 3/1, applies the correction factor, with codes 92 to 94 (`p-1c7be6c8c7e228d5c82032b9`, `p-1a6940b9484865d0605f22d2`).
+- [lk-711fc805](../propositions/lk-711fc805-b672-4921-a249-07837543b912.json): the same third return is the return side of the correction factor.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): contradiction, guidance against law. Annex IIIter, point V/3, *requires* the following (`p-1a304bfcedca2274bf8d636c`, `p-b1b11550d7a851c63c68f4d2`):
+  - a monthly nominative list per worker, with the hours of team work on site, the paid suspended hours, the total hours, the sites, the pay, the tax withheld and the gross hourly wage;
+  - per site, proof of the art. 30bis declaration.
+
+  The circular says the employer "may" keep a list. This is recorded as row 48 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).
+- [lk-b6fbd989](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): the list holds the hours from which the one-third share can be checked. The annex does not say how suspended hours count.
+
+Still open:
+
+- the royal decrees of 19 May 2022 and 20 November 2026 themselves, read here only through FisconetPlus;
+- how team work was declared from 2018 to March 2022;
+- which act wrote the one-third norm into art. 275/5, § 5.
+
+## Amending royal decrees saved, 9 December 2026
+
+The instruments behind the FisconetPlus texts of the previous section are now saved as Justel texts:
+
+- the royal decrees of 19 July 2018, 20 December 2020, 19 May 2022 and 20 November 2026;
+- the historical versions of annexes IIIbis and IIIter.
+
+They confirm the readings above and settle how team work was declared from 2018 to March 2022:
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json):
+  - The royal decree of 20 December 2020, art. 12, c) to e), put construction team work into art. 95², § 3, c, 7°, with effect from 2018 (art. 19; `income-tax-royal-decrees-amendment-2020-12-20` `p-e0f16db811924f010d9b4bb5`, `p-5737770ba39ecc103a894521`). The rate was 3 pct. from 2018, 6 pct. from 2019 and 18 pct. from 2020.
+  - The same decree's art. 14 added code 57 (`p-21d591202982f7c111acb8a0`).
+  - The lower-of rule and the separate item date from the royal decree of 19 May 2022, from 1 April 2022 (`kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2` `p-56f5abbc0c28dcfad95d814a`, `p-55f322ab5f93bc0494595b75`).
+  - Three returns from 1 January 2027 rest on the royal decree of 20 November 2026 (`p-d0d0aaaf4afae404c69d6a0b`, `p-cecef2ba15bc42409d3b7211`).
+  - The earlier line saying the 2018 to 2022 period was unsettled is corrected.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): annex IIIter had no proof point for team work before point V/3, which the royal decree of 19 May 2022 inserted (art. 3, `p-c518f90fca711a7b6ff23143`). Until then only the circulars' optional list applied, so row 48 of the conflict register concerns pay from 1 April 2022.
+- [lk-f9606072](../propositions/lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json): the 3, 6 and 18 pct. appear in the return rules too.
+
+The royal decree of 19 July 2018 concerns arts. 275/1, 275/3 and 275/7 only, so it says nothing about team work.
+
+Still open on this subject: which act wrote the one-third norm into art. 275/5, § 5 WIB 92.

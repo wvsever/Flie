@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-7c3e5aa5-6b47-4b1a-b935-c0213e30a0ad",
   "kind": "definition",
   "title": "Data subject may mandate a Belgian non-profit body with legal personality, public-interest aims and at least three years of data-protection activity to file complaints and bring proceedings on their behalf (Privacy Act art. 220)",
@@ -12,6 +12,8 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De betrokkene heeft het recht om een orgaan, een organisatie, of een vereniging zonder winstoogmerk de opdracht te geven een klacht namens hem in te dienen en namens hem de administratieve of gerechtelijke beroepen uit te oefenen"
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "op geldige wijze zijn opgericht in overeenstemming met de Belgische wetgeving;"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "rechtspersoonlijkheid bezitten;"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "statutaire doelstellingen van openbaar belang hebben;"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "actief zijn op het gebied van de bescherming van de rechten en vrijheden van de betrokkenen in het kader van de bescherming van de persoonsgegevens en dit sedert ten minste drie jaar."
     },
     {
@@ -52,7 +62,19 @@
       "sourceSha256": "8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322",
       "passageId": "p-264ffe75aaa351d621def37b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "dat zijn activiteit minstens drie jaar effectief is geweest"
+    },
+    {
+      "id": "e7",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-418f012b73025b0112a69a73",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "opdracht te geven de klacht namens hem in te dienen, namens hem de in artikelen 77, 78 en 79 bedoelde rechten uit te oefenen en namens hem het in artikel 82 bedoelde recht op schadevergoeding uit te oefenen, indien het lidstatelijke recht daarin voorziet."
     }
   ],
   "actor": {
@@ -67,6 +89,10 @@
     {
       "text": "The body is validly set up under Belgian law, has legal personality and statutory aims of public interest, and has been active in protecting data subjects' rights for at least three years, proven by activity reports or other documents.",
       "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
+    },
+    {
+      "text": "Art. 80(1) GDPR gives the right to mandate such a body for complaints and for the remedies of arts. 77 to 79, and for compensation under art. 82 only where Member State law provides for it.",
+      "evidenceIds": ["e7"]
     }
   ],
   "exceptions": [],
@@ -80,7 +106,7 @@
   "limitations": [
     "Research package rq-4e1bd6971fdfd5ff6168c979a0d5a72a (p-264ffe75aaa351d621def37b).",
     "Archived Justel consolidated text of the Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data (privacy-act-2018, LEGISLATION; Justel header: published 5 September 2018, text updated to 2 April 2026). Regulation (EU) 2016/679 (GDPR), to which the Act refers, was not read for this proposition. The extraction replaces some characters with placeholders.",
-    "Implements art. 80.1 GDPR (not read). For Flie: no behaviour follows directly; a company should expect access or erasure requests to come through such a representative too. Not legal advice. Whether a particular Flie feature meets the GDPR and this Act is for the company as controller and its advisor to assess.",
+    "9 December 2026 follow-up: art. 80(1) GDPR (gdpr-2016-679) was read and is quoted. Art. 220 adds the Belgian conditions (legal personality, three years of activity). Whether Belgian law lets the body claim compensation under art. 82 GDPR on the data subject's behalf is not stated in art. 220 as read. For Flie: no behaviour follows directly; a company should expect access or erasure requests to come through such a representative too. Not legal advice. Whether a particular Flie feature meets the GDPR and this Act is for the company as controller and its advisor to assess.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -89,6 +115,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

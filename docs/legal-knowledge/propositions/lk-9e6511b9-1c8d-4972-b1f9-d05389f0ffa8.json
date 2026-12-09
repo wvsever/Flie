@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): a Belgian enterprise number used as endpoint, party or legal registration identifier with scheme 0208 must be ten digits passing a modulo-97 check (PEPPOL-COMMON-R043, fatal); identifier schemes come from the ISO 6523 ICD list and endpoint schemes from the CEF electronic-address list",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-c2f837f07ba7593e78158c82",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-COMMON-R043]-Belgian enterprise number MUST be stated in the correct format."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-c2f837f07ba7593e78158c82",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "cbc:EndpointID[@schemeID = '0208'] | cac:PartyIdentification/cbc:ID[@schemeID = '0208'] | cbc:CompanyID[@schemeID = '0208']"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d0730762f450fb5da84bb28",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "matches(normalize-space(), '^[0-9]{10}$') and u:mod97-0208(normalize-space())"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7164b1ea8d41cab268b0f67e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "All party identifiers and party legal registration identifier has an optional scheme attribute. If used, the value shall be chosen from the ICD list from ISO/IEC 6523"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-af41bd80fc01c0c0e73545d7",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-CL008]-Electronic address identifier scheme must be from the codelist \"Electronic Address Identifier Scheme\""
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1cf6bc999d5597c14efefc55",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Any identifier identification scheme identifier MUST be coded using one of the ISO 6523 ICD list."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0a6b261f0a44a0a01afe85b8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Any registration identifier identification scheme identifier MUST be coded using one of the ISO 6523 ICD list."
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-202595e09bc70bd2df470857",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Endpoint identifier scheme identifier MUST belong to the CEF EAS code list"
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-c2f837f07ba7593e78158c82",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The following rules have been defined by OpenPeppol in addition to the rules adopted from EN 16931. These rules apply in all profiles that use this transaction specification."
     }
   ],
@@ -110,6 +128,14 @@
     "Other countries' identifier format rules in the same table (Norway, Denmark, Italy, Sweden, Australia, the Netherlands) were read and not turned into propositions.",
     "For Flie: the company and client enterprise numbers can be format-checked in the browser before a structured invoice is built, as a convenience check; the network's validation remains decisive.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }
