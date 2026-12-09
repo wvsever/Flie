@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-318f3654-b53f-4e72-a4b7-08db1be633d3",
+  "kind": "threshold",
+  "title": "Flemish VLAREM II art. 5.6.1.3.7 (flammable liquids in above-ground storage, rubric 6.4): inside a water-catchment area or protection zone the bund holds the total capacity of all tanks or containers in it; outside such zones a bund for fixed tanks holds the capacity of the largest tank (double-walled tanks with permanent leak detection are not counted, and a raised edge suffices for sufficiently viscous products shown by the operator's risk analysis), and a bund for mobile containers may be limited to 10% of their total capacity but never less than the largest container; with rubric 17 dangerous liquids in the same bund the strictest rules apply",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3f709bf2fed2513da2c35910",
+      "versionId": "",
+      "quote": "§1. Voor opslagplaatsen in vaste houders of verplaatsbare recipiënten gelegen binnen een waterwingebied of beschermingszone, is de minimale capaciteit van de inkuiping gelijk aan het totale waterinhoudsvermogen van alle erin geplaatste houders of recipiënten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fda706a37f6bce5908d8dbc2",
+      "versionId": "",
+      "quote": "§2. Voor opslagplaatsen in vaste houders, gelegen buiten een waterwingebied of beschermingszone dient de minimale capaciteit van de inkuiping het waterinhoudsvermogen van de grootste houder te kunnen bevatten. Dubbelwandige houders uitgerust met een permanent lekdetectiesysteem hoeven niet in rekening te worden gebracht."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fda706a37f6bce5908d8dbc2",
+      "versionId": "",
+      "quote": "Als uit een risicoanalyse van de exploitant blijkt dat producten in opgeslagen toestand over een voldoende hoge dynamische viscositeit (zoals bijvoorbeeld extra zware stookolie) beschikken, volstaat echter een opstaande rand."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fda706a37f6bce5908d8dbc2",
+      "versionId": "",
+      "quote": "Bij opslag van brandbare vloeistoffen samen met gevaarlijke vloeistoffen ingedeeld in rubriek 17 in één inkuiping worden de strengste voorschriften nageleefd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bc30cc60d5c9a4cc6a569292",
+      "versionId": "",
+      "quote": "§3. Voor de opslagplaatsen gelegen buiten een waterwingebied of beschermingszone van brandbare vloeistoffen in verplaatsbare recipiënten mag de capaciteit van de inkuiping worden beperkt tot 10% van het totale waterinhoudsvermogen van de erin opgeslagen recipiënten. In ieder geval is de capaciteit van de inkuiping minstens gelijk aan het inhoudsvermogen van het grootste recipiënt geplaatst in de inkuiping."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9e61a5bce0b1ccc30e76113a",
+      "versionId": "",
+      "quote": "ART. 5.6.1.3.7. (vanaf 2015-06-01)"
+    }
+  ],
+  "actor": {
+    "text": "The operator of a classified storage of flammable liquids in fixed tanks or mobile containers.",
+    "evidenceIds": ["e6"]
+  },
+  "action": {
+    "text": "Provides a bund with at least the minimum capacity for its location and type of storage.",
+    "evidenceIds": ["e1", "e2", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Inside a water-catchment area or protection zone: total capacity of all tanks or containers.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Outside those zones: largest fixed tank, or for mobile containers 10% of the total but at least the largest container.",
+      "evidenceIds": ["e2", "e5"]
+    },
+    {
+      "text": "Flammable liquids stored together with rubric 17 dangerous liquids in one bund follow the strictest rules.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Double-walled tanks with a permanent leak-detection system are not counted (outside protection zones).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "A raised edge suffices if the operator's risk analysis shows a sufficiently high dynamic viscosity, such as extra heavy fuel oil.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "100% of all tanks (protection zones); 100% of the largest tank (fixed tanks elsewhere); 10% of the total but at least the largest container (mobile containers elsewhere).",
+      "evidenceIds": ["e1", "e2", "e5"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-ebb1530eb4bac7ff75dc223fea48f096 (flemish-vlarem-ii-1995). Assigned passages p-9e61a5bce0b1ccc30e76113a, p-fda706a37f6bce5908d8dbc2; context passages p-3f709bf2fed2513da2c35910, p-bc30cc60d5c9a4cc6a569292.",
+    "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the archived copy's table of contents lists this article version as '01/06/2015 - ...' with no end date. The passages carry no version ID. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Afdeling 5.6.1 applies to storage of flammable liquids classified under rubric 6.4 of the classification list (art. 5.6.1.1.1 § 1, context passage p-3635f90ffdd36990cb507b64); the classification list, its class thresholds and the definitions of flammable liquids and their groups were not read, so whether a given depot or site tank is classified, and in which class, is unknown.",
+    "The boundaries of water-catchment areas and protection zones are set elsewhere (decree of 27 March 1985 cited in art. 6.5.2.1) and were not read.",
+    "For Flie: relevant to a company's own depot (diesel tanks, jerrycans of fuel on a bund) and to installers of tanks. A depot checklist kept by the office could record bund capacity per storage; no computed compliance.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}

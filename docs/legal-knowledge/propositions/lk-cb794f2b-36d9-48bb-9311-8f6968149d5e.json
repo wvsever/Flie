@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-cb794f2b-36d9-48bb-9311-8f6968149d5e",
+  "kind": "threshold",
+  "title": "Flemish VLAREM II art. 5.6.1.2.3 (flammable liquids in underground tanks, rubric 6.4): the vent pipe ends in the open air at least 3 m above ground level and at least 3 m from any opening of a room and from third-party parcel boundaries, never under building parts such as roof overhangs; for storage that is not part of a fuel dispensing installation for motor vehicles this does not apply, but the vent must be placed so the neighbourhood is not unduly disturbed, in particular when the tanks are filled",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4597995bd96d75b208ca5a6",
+      "versionId": "",
+      "quote": "§1. De ontluchtingsleiding mondt uit in de open lucht op ten minste drie meter hoogte boven het maaiveld en op minstens drie meter van elke opening in een lokaal en de grenzen van de percelen van derden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b4597995bd96d75b208ca5a6",
+      "versionId": "",
+      "quote": "De plaatsing van de monding van ontluchtingspijpen onder constructiegedeelten, zoals bijvoorbeeld dakoversteken, is verboden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-494c4c0c513b9ebdd58bcef6",
+      "versionId": "",
+      "quote": "§2. Paragraaf 1 is niet van toepassing op de ontluchtingsleidingen behorende bij opslagplaatsen van brandbare vloeistoffen die geen deel uitmaken van een brandstofverdeelinstallatie voor motorvoertuigen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-494c4c0c513b9ebdd58bcef6",
+      "versionId": "",
+      "quote": "Voor deze opslagplaatsen wordt er voor gezorgd dat door de plaatsing en de hoogte waarop de ontluchtingsleidingen uitmonden de buurt niet overdreven gehinderd wordt, meer in het bijzonder ten gevolge van het vullen van de houders."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aa6d5319b61d86b85815926",
+      "versionId": "",
+      "quote": "ART. 5.6.1.2.3. (vanaf 2015-06-01)"
+    }
+  ],
+  "actor": {
+    "text": "The operator of a classified underground storage of flammable liquids, and the installer of its vent pipe.",
+    "evidenceIds": ["e5"]
+  },
+  "action": {
+    "text": "Has the vent pipe end in the open air at the prescribed height and distances, not under building parts.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "§ 1 applies to vent pipes of storage that is part of a fuel dispensing installation for motor vehicles.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For storage not part of a fuel dispensing installation for motor vehicles, § 1 does not apply; the vent position and height must instead avoid undue nuisance to the neighbourhood, in particular when filling.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least 3 m above ground level and at least 3 m from any room opening and third-party parcel boundaries.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-3bbb36bcb5d1053d4266ad364c46e1cb (flemish-vlarem-ii-1995). Assigned passages p-5aa6d5319b61d86b85815926, p-b4597995bd96d75b208ca5a6, p-494c4c0c513b9ebdd58bcef6.",
+    "Source: VLAREM II (Flemish government decree of 1 June 1995, numac 1995035883), Codex Vlaanderen open-data copy converted to plain text; the archived copy's table of contents lists this article version as '01/06/2015 - ...' with no end date. The passages carry no version ID. Force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Afdeling 5.6.1 applies to storage of flammable liquids classified under rubric 6.4 of the classification list (art. 5.6.1.1.1 § 1, context passage p-3635f90ffdd36990cb507b64); the classification list, its class thresholds and the definitions of flammable liquids and their groups were not read, so whether a given depot or site tank is classified, and in which class, is unknown.",
+    "For private heating-oil tanks under 5,000 kg, chapter 6.5 has its own vent rule (art. 6.5.1.3, 2°, version from 1 January 2025, outside this batch), not claimed here.",
+    "For Flie: an installer's placement checklist item, as the office's own template; no computed check.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
