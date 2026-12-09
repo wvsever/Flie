@@ -1267,3 +1267,67 @@ The project script's `lookup fisconet` and `lookup justel` found the texts the f
 - **Cleaning, "vijfde" or "zesde lid":** art. 1, § 1 of the royal decree of 9 February 1971 numbers no paragraphs; counted one committee per paragraph, cleaning is the fifth, counted with the opening sentence the sixth. Both references most likely mean the same entry; left for a human reviewer (`lk-f51f8e8a`).
 - **Other:** circular 2025/C/2 confirms that the 1 July and 30 September 2025 dates come from an administrative reading, not a change in the law (`lk-44d305de`, `lk-2deaf700`); WMGI art. 14 does not state the legal interest rate in tax matters, which stays open; WMGI art. 21 relies on the Judicial Code limits for wages (`lk-1bfd87fe`).
 - **Still open:** the legal interest rate in tax matters; RSVZ's text for the 30 October 2026 start; the multiplier of the opdecimes; the team-work hourly wage for income 2027; the act adding the one-third norm; art. 31 WIB 92, WMGI art. 13, consolidated art. 289ter/1 and circular 2025/C/44.
+
+## Second set of downloads, 9 December 2026
+
+Saved with `lookup` and `fetch`: `interest-act-1865-05-05`, `legal-interest-rate-notice-2026-01-30`, `recovery-code-art-13`, `income-tax-code-art-289ter-1-income-2026` and `-2027`, `income-tax-code-art-31-income-2026`, `vat-circular-2025-c-44` (*guidance, not law*) and `criminal-code-harmonisation-act-2026-03-30-ii`. One agent added "Cross-check 2026-12-09" lines to 10 propositions; no contradiction was found.
+
+- **Interest in tax matters:** art. 2, § 2/1 of the Act of 5 May 1865 (`p-ca0fab96e0c74dfedb6eaade`) sets the rate yearly from reference index J, between 4 and 10 pct., 2 points lower on refunds, published in the Gazette in the third quarter of the year before. FisconetPlus's annotation gives 4 pct. for 2026 and 2027 (`p-6252c748dfc1ba71ce0902d6`); the Gazette notices themselves could not be saved, so the figure is recorded as an annotation. The 4.5% of the 2026 notice is the civil rate. WMGI art. 13 matches circular 2024/C/88 on the payment demand (`lk-61b93e1b`, `lk-2079be4f`).
+- **Fiscal work bonus:** art. 289ter/1 gives 33.14% of part A, 63% of part B and at most €2,000 (indexed amount) (`lk-0e3b8cbe`, `lk-d089d470`).
+- **Demolition and reconstruction VAT:** circular 2025/C/44 confirms the transitional measures ended on 30 June 2025 and allowed 6% in advance for supplies from 1 July 2025 until the Programme Act took effect; `lk-2deaf700` also corrects an earlier cross-check line that applied the 175 m² cap to social letting, which has no surface limit.
+- **Team-work calculation base:** art. 31 WIB 92 puts benefits in kind under 2° and termination indemnities and compensation for lost pay under 3° and 4°, consistent with the circular's exclusions (`lk-af28442c`).
+- **Criminal Code commencement:** arts. 252 and 253 of the Act of 30 March 2026 insert "op 1 september 2026" in the Acts introducing Books I and II; its art. 260 leaves chapters 44 to 49, which hold those articles, out of its general start date without naming another (`lk-1871f3a9`, `lk-db569018`, `lk-a67d8e9b`).
+- **On the download list:** the Gazette notice with the 2026 tax-matters rate, RSVZ's start text, the act adding the one-third norm, the parliamentary documents of the Act of 16 March 2026 on "2,5 opdecimes", and the indexation notice for income 2027.
+
+## Fable review, 9 December 2026
+
+Fable reviewed, read only, the 40 propositions whose limitations changed after its review of 8 December 2026: the "Cross-check 2026-12-08 (administrative notice, not law)" lines, all "Cross-check 2026-12-09" lines and the new contradiction in lk-f492871d. Four reviewers opened every cited passage. Each finding below was checked again in the saved copy before a file changed. Only `limitations` changed. Changed lines end "(Corrected after the Fable review of 9 December 2026.)"; added lines say "after the second Fable review" or "(Added after the Fable review of 9 December 2026.)". This is not legal advice.
+
+Verdicts: 9 OK, 31 corrected, none needing a person beyond the open points below, none recommended for rejection.
+
+### Corrections
+
+- **The 2018 and 2019 acts on team work (17 propositions):** lk-02af8195, lk-1201a773, lk-1559ffd5, lk-251e81ce, lk-348de22f, lk-395ebcfb, lk-3efcbd27, lk-4d60d02c, lk-703937d2, lk-7914444d, lk-88603477, lk-947a7889, lk-af28442c, lk-b6fbd989, lk-e43c62b9, lk-f8e1751c and lk-f9606072 share one line. It is corrected in four places:
+  - The Justel copies answer only in part the earlier statement that the acts are not archived. The Gazette images are still missing.
+  - Art. 5, 1° to 4°, of the Act of 28 April 2019 amend § 2 only. Point 5° amends § 3 and applies from 1 January 2018. Art. 7 also names art. 4, and gives no date for 10° and 11° (`various-tax-provisions-act-2019-04-28` `p-4fad49bc37918d611a6e22f7`, `p-95f24975b37324cb2eb091f1`).
+  - "Neither act contains the one-third norm" was too broad. The 2018 § 5 sets "de vrijstelling bedoeld in paragraaf 1" at 3 pct., and art. 74, 3° amends § 1, fourth paragraph, the paragraph that holds the norm in 2022 (`economic-growth-social-cohesion-act-2018-03-26` `p-2a1735492197e926af86c112`).
+  - Which act wrote the norm into § 5 is unsettled.
+- **lk-e43c62b9:** the 2 pct. test and, for premiums paid from 1 April 2024, the requirement of a CAO, work rules or contract were already in § 1 as replaced in 2022. Programme Act 2026 art. 34 did not introduce them (`labour-charges-reduction-act-2022-03-28` `p-943f579cb25197a054d3a7a0`).
+- **lk-3efcbd27:**
+  - The assessment year 2027 notice indexes the amount in its point 6°, not point C (`p-85728979ba2f46c1af71b3eb`).
+  - The assessment year 2026 notice's table sentence is at the end of point E, not in point B (`p-5794288d503f8f3ac665604d`).
+  - Art. 5, 9° of the Act of 28 April 2019 makes EUR 17.27 the amount from 1 January 2025.
+- **Flemish chain liability:**
+  - **lk-0c7e4bd4:** art. 79/1 never applied alone in its 2024 wording. The decree of 24 October 2025 amended it from the same day, 1 January 2026 (art. 3 and art. 6, `p-24e2c76e5a7c6a910761d0bf`).
+  - **lk-5836ab96:** the 2024 art. 79/2 has no reporting duty. Reporting through the online desk comes from that 2025 decree, art. 4 (`p-1ff8ba31df6de1d43363d572`).
+  - **lk-b8c59b20:** the controller and retention sentences apply as amended by the decree of 27 June 2025, which is known only from Justel's notes.
+  - **lk-cceced12:** Justel still annotates 1 January 2025, and the period from 1 to 10 January 2025 is unsettled.
+- **lk-1bfd87fe:** Judicial Code arts. 1539, 1452 and 1543 are archived and give the 15-day declaration and the 2-day payment (`judicial-code-part-5-seizure-1967` `p-deea7e6cdd3102e45e10ec94`). The claim that the wage limits are "presupposed" is softened.
+- **lk-2079be4f:**
+  - Art. 13, § 2 also covers taxes assimilated to income taxes, and the objection period runs from the date the sending takes effect.
+  - The future wording is attributed to neither amending act, so whether "bij gewone zending" is the wording in force today is unsettled.
+- **lk-d089d470:** 63 pct. and EUR 2,000 apply from assessment year 2027 (`personal-income-tax-reform-act-2026-07-15` art. 96 and art. 97, `p-7859d7db058d7e63c7598e94`). Before that the text read 52.54 pct. with a base of EUR 765.
+- **Fines (lk-1871f3a9, lk-a67d8e9b, lk-db569018):**
+  - Art. 261 of the Act of 30 March 2026 (II) brings chapters 44 to 49 into force the day after publication, 3 April 2026 (`p-556916083d80ee6504a7be6c`). The 1 September 2026 date is therefore stated in the law.
+  - Art. 2, 3° and art. 24 of the Act of 16 March 2026 and Social Penal Code art. 102 point to the 2.5 opdecimes rather than the multiplication by 8. No text states the multiplier, and no payable amount is shown.
+  - **lk-db569018:** the 11 April 2026 annotation is in `p-4bf3b5a5ab08ff3195a6f141`.
+- **lk-f9bf7acb:** contradiction with the claim. Art. 60 of the Act of 16 March 2026 *replaces* art. 38, second paragraph, of the Programme Act of 26 December 2022 (`p-635972b9950236b8a8a65ea2`). The registration duty therefore predates 2026.
+- **Cleaning (lk-f51f8e8a, lk-5654ec6f, lk-f63431b6):**
+  - The text does not show that the opening sentence of § 1 was "inserted"; it shows only that the sentence was changed.
+  - Justel notes a 2009 amendment it does not know, so the paragraph order is not certain.
+  - The "fifth or sixth paragraph" question stays with a person.
+
+### Found right
+
+lk-0e3b8cbe, lk-2deaf700, lk-44d305de, lk-4f9e9e77, lk-61b93e1b, lk-65c5f8f4, lk-a1e63b42, lk-c7cd0d76 and lk-f492871d.
+
+For the flexi-job cap, art. 178, § 5, 1° names only art. 38/1 from income 2025, and § 2 rounds to EUR 10. 8,955 × 2.0096 gives €18,000 and 8,955 × 2.0592 gives €18,440. Circular 2026/C/6 quotes the old wording.
+
+The date 3 August 2026 for the assessment year 2027 notice is the catalogue's; the archived notice does not contain it.
+
+### Still open
+
+- Which act wrote the one-third norm into § 5.
+- The fine multiplier after 1 September 2026.
+- The paragraph number in the cleaning texts.
+- The tax-matters interest rate for 2024 to 2027, which only the FisconetPlus annotation gives.

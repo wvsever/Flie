@@ -387,7 +387,7 @@ After this follow-up, 44 of the texts it named were saved (commit `d5c5677`; lis
 | [P1-050](p1-050.md) | 42 | 26 |
 | **Total** | **222** | **95** |
 
-Some edits only rewrite a limitation (for example, that Justel's current page of a decree is identical to the saved copy, so no later amendment shows). The conflicts the pass found are in the [open-question register](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d), rows 37 to 40.
+Some edits only rewrite a limitation (for example, that Justel's current page of a decree is identical to the saved copy, so no later amendment shows). The conflicts the pass found are in the [open-question register](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d), rows 44 to 47.
 
 ### P1-046, archived texts
 
@@ -524,13 +524,13 @@ None.
 
 #### Conflicts between sources
 
-- **Cancelling the economic first-day notice (lk-63945f78, register row 37; I did not edit the register).** There are three readings:
+- **Cancelling the economic first-day notice (lk-63945f78, register row 44; I did not edit the register).** There are three readings:
   - Royal decree of 14 November 2011, art. 1ter, third paragraph: from the fifth working day before the first day of suspension to the working day after it.
   - Social-security portal (not law): until the 15th of the month after the first unemployment day.
   - RVA page E53 (not law, updated 20 September 2024): a notice "can be cancelled or changed where needed", with no period.
 
-  The RVA page confirms neither of the other two, so row 37 stands as written. It could note that the RVA page was read and is silent on the period.
-- **Channel of the notices (second half of row 37).** RVA page E53 itself states the three registered-letter cases of art. 3 of the decree, so the portal is incomplete and not in conflict with it. The RVA page does not mention that a fax counts as a registered letter; the decree does.
+  The RVA page confirms neither of the other two, so row 44 stands as written. It could note that the RVA page was read and is silent on the period.
+- **Channel of the notices (second half of row 44).** RVA page E53 itself states the three registered-letter cases of art. 3 of the decree, so the portal is incomplete and not in conflict with it. The RVA page does not mention that a fax counts as a registered letter; the decree does.
 - **Cancelling a strike or lock-out notice (lk-63945f78).** Two guidance pages differ and neither is law. The RVA strike page says until the date of the RVA management committee's decision. The portal says, for "other types", the 15th of the month after the last unemployment day. Flie's behaviour does not depend on this.
 - **Force majeure notice (lk-c164663d).** RVA page E53 lists the nature of the force majeure (other than medical) among the notices an employer must send. The portal says force majeure carries no notice obligation. Both are guidance; I did not read the statutory text on this.
 - **Daily agency contracts in construction (lk-e3535fea).** This is a difference of sanction between two agreements, not of rule. Both NLC agreement no. 108 (art. 11 § 1) and the PC 124 agreement ban them. Art. 41 of no. 108 lists art. 11 § 2 but not § 1 among the open-ended-contract cases; art. 15 of the PC 124 agreement does attach that consequence.

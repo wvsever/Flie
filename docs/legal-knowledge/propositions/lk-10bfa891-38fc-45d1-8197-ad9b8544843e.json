@@ -37,6 +37,22 @@
       "passageId": "p-ee2db0e5cc7af81b70ab3567",
       "versionId": "",
       "quote": "voor de rest van de maand: het begrensd loon betalen (*)."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "quote": "De werkgever die zich niet gedraagt naar de in het eerste en het derde lid bedoelde bepalingen, is gehouden aan de werkman zijn normaal loon te betalen tijdens een periode van zeven dagen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst; hij is tevens gehouden aan de werkman, in de daaropvolgende periode, voor de dagen tijdens welke de uitvoering van de overeenkomst krachtens dit artikel werkelijk geschorst is, een normaal loon te betalen waarvan de Koning het bedrag bepaalt."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "quote": "Leeft de werkgever de in het derde lid bedoelde verplichtingen laattijdig na, dan geldt de verplichting om het loon te betalen enkel gedurende de periode voorafgaand aan de mededeling.)"
     }
   ],
   "actor": {
@@ -47,7 +63,12 @@
     "text": "According to the RVA guidance (INSTRUCTION), must pay wage cumulatively for both missing communications.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Legal basis (law): art. 51, § 7, fourth paragraph, of the Act of 3 July 1978: an employer that complies with neither the provisions of the first nor of the third paragraph pays the normal wage for seven days from the first day of actual suspension and, in the following period, for the days actually suspended, a normal wage whose amount the King sets; on late compliance the duty covers only the period before the communication.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [
@@ -59,7 +80,8 @@
   "limitations": [
     "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
     "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
-    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule.",
+    "Follow-up 2026-12-09: legal basis added as evidence: art. 51, § 7, fourth paragraph, of the Act of 3 July 1978 (employment-contracts-act-1978, archived). The Act is read in the archived Justel consolidated text (employment-contracts-act-1978, updated to 15 June 2026); section signs are damaged in the extraction, so quotes start after them. Documentation-only difference: the Act gives seven days of normal wage and then a normal wage set by the King for the following suspended days; the leaflet reads this as 7 plus 7 days of normal wage (cumulative) and then a capped wage for the rest of the month. The second seven days at normal wage and the month limit are not in the Act text read; the King's implementing definition was not identified or read. No Flie behaviour depends on it (Flie does not compute these sanctions)."
   ],
   "secondOpinions": [
     {

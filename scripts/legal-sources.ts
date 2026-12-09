@@ -132,8 +132,11 @@ interface LegalSource {
    * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
    * Vlaanderen JSON document converted to plain text, without styling or images, and saved
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
+   * `xlsx` and `zip` are an Office Open XML spreadsheet and a ZIP archive, kept as published;
+   * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
-  readonly ext?: 'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text';
+  readonly ext?:
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -1584,6 +1587,240 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '85e9decaec0b68a0e6f1c047706aec9065e900b97b997e6b98b7202de717e776',
   },
   {
+    id: 'nar-cao-98-12-binding-royal-decree-gazette-2026-04-01',
+    title:
+      'Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 binding, with the agreement and its annexed list of eco-cheque products and services (Dutch and French, printed as images), as published in the Belgian Official Gazette of 1 April 2026, first edition (excerpt: PDF pages 49 to 55, Gazette pages 19635 to 19641)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/04/01_1.pdf#page=49',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '44277d56e67d6b78f8af02259992e987678cd0e635976d616a1bf18e1498fecc',
+    excerptOf: {
+      originalSha256: '2ff279d88ff8c97ad8e9b54bc4696ee7f91f36f19bd8addad99f84f2b02ec62d',
+      pages: '49-55',
+    },
+  },
+  {
+    id: 'pc200-cao-2016-06-09-eco-cheques',
+    title:
+      "PC 200 collective agreement of 9 June 2016 on eco-cheques (134425/CO/200), deposited text; binding royal decree of 31 January 2017 (Gazette 14 February 2017) per FOD WASO's agreement search, read 9 December 2026, not in the copy",
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/200/200-2016-009414.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    sha256: 'ee0f07e40353c8e95380cd4c4a06d1cb90bbfb1bb0e3841717d067cf986fabfd',
+    ext: 'pdf',
+  },
+  {
+    id: 'nar-cao-98bis-binding-royal-decree',
+    title:
+      'Royal decree of 24 March 2011 making binding National Labour Council agreement no. 98bis of 21 December 2010 amending agreement no. 98 on eco-cheques (102839/CO/300), with the agreement annexed; Gazette 2011-04-08',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-04-08&numac=2011200818',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '47377a75da73dfe40d70558649f73122c9875e0210a2d61c2a16fb86434d4630',
+  },
+  {
+    id: 'nar-cao-98ter-binding-royal-decree',
+    title:
+      'Royal decree of 28 April 2015 making binding National Labour Council agreement no. 98ter of 24 March 2015 amending agreement no. 98 on eco-cheques (126264/CO/300), with the agreement annexed; Gazette 2015-05-12',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-12&numac=2015201872',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b346f975151061223bb5f4cbfa973a5ec4110f486b948376b633cc2b95668277',
+  },
+  {
+    id: 'nar-cao-98quater-binding-royal-decree',
+    title:
+      'Royal decree of 13 May 2016 making binding National Labour Council agreement no. 98quater of 26 January 2016 amending agreement no. 98 on eco-cheques (131252/CO/300), with the agreement annexed; Gazette 2016-06-02',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2016-06-02&numac=2016201848',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3dab2c4f01e0e93051a1398ca33d1a4381797e19d331ea764b6bbce195ef2d7e',
+  },
+  {
+    id: 'nar-cao-98quinquies-binding-royal-decree',
+    title:
+      'Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 2017 amending agreement no. 98 on eco-cheques (139889/CO/300), with the agreement annexed; Gazette 2017-11-21',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-11-21&numac=2017205666',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '60b4bd1274a77588156e3b54df84d346b8e2cae1dca912dc2936faafca9d4cdf',
+  },
+  {
+    id: 'nar-cao-98-6-binding-royal-decree',
+    title:
+      'Royal decree of 17 August 2019 making binding National Labour Council agreement no. 98/6 of 16 July 2019 amending agreement no. 98 on eco-cheques (152788/CO/300), with the agreement annexed; Gazette 2019-09-10',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-09-10&numac=2019203597',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '726e1206e62d8febf6c3137b79dac98d0e62d1db2fcbeed88aa71e9a4462dec2',
+  },
+  {
+    id: 'nar-cao-98-7-binding-royal-decree',
+    title:
+      'Royal decree of 28 March 2021 making binding National Labour Council agreement no. 98/7 of 3 March 2021 amending agreement no. 98 on eco-cheques (163667/CO/300), with the agreement annexed; Gazette 2021-05-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2021-05-05&numac=2021040985',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bfef344d44313a53155496b5a86f69879deaf5bed2fac2b95b5ae8aaac4fb021',
+  },
+  {
+    id: 'nar-cao-98-8-binding-royal-decree',
+    title:
+      'Royal decree of 16 September 2021 making binding National Labour Council agreement no. 98/8 of 13 July 2021 amending agreement no. 98 on eco-cheques (166860/CO/300), with the agreement annexed; Gazette 2021-10-04',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2021-10-04&numac=2021032799',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '57f99bd9157607d3355c54d7e6801762a8efd491084ffbc95e9b17266156753e',
+  },
+  {
+    id: 'nar-cao-98-9-binding-royal-decree',
+    title:
+      'Royal decree of 15 March 2022 making binding National Labour Council agreement no. 98/9 of 21 December 2021 amending agreement no. 98 on eco-cheques (169873/CO/300), with the agreement annexed; Gazette 2022-05-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-05-05&numac=2022040424',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b7afed6a4c37eb0eca839ec6b51719ffee214d1afbb6ae92bd97b999ddc39c35',
+  },
+  {
+    id: 'nar-cao-98-10-binding-royal-decree',
+    title:
+      'Royal decree of 7 April 2023 making binding National Labour Council agreement no. 98/10 of 24 January 2023 amending agreement no. 98 on eco-cheques (178037/CO/300), with the agreement annexed; Gazette 2023-06-28',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-06-28&numac=2023041347',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd6ce2e57917e8746e9e4d0d1a59301e1cc9fc4fa01d58de559dfe1b93b306774',
+  },
+  {
+    id: 'nar-cao-98-11-binding-royal-decree',
+    title:
+      'Royal decree of 23 October 2025 making binding National Labour Council agreement no. 98/11 of 15 July 2025 amending agreement no. 98 on eco-cheques (194641/CO/300), with the agreement annexed; Gazette 2025-11-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-05&numac=2025006046',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '737541792e265d2ee8eb1078d7aa04506f7c9cffa06d795ab215c7be2fb8518f',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2017-05-22',
+    title:
+      'Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2017/05/22/2017030371/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9307dff0dce55fbccca862e3d8f6e17e4c3bc158e1fccdb923019c7f4d67a82d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2006-08-22',
+    title:
+      'Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/08/22/2006003400/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b2e325957c7bfcdc213d65a29d57773e63a83c1f3ec444bad91e61c175a38118',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2007-12-20',
+    title:
+      'Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/20/2007003618/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c2e0b0073a91cf2e2957c22b35c66c4332de909bf03c06a64d151bf43cfcabb0',
+  },
+  {
+    id: 'pc200-eco-cheques-binding-royal-decree-2017-01-31',
+    title:
+      'Royal decree of 31 January 2017 making binding the PC 200 agreement of 9 June 2016 on eco-cheques (134425/CO/200), with the agreement annexed; Gazette 14 February 2017',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-02-14&numac=2017010207',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3c90e28256f825b8bcd953d81403fc4902973b8f111ed13665bb8f393aff5873',
+  },
+  {
+    id: 'pc124-eco-cheques-binding-royal-decree-2024-09-12',
+    title:
+      'Royal decree of 12 September 2024 making binding the PC 124 agreement of 26 June 2023 on eco-cheques (181687/CO/124), with the agreement annexed; Gazette 7 October 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-07&numac=2024204310',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ed69dc976843598ea64fe012286caf985562faa893cbd95cd188258f85b2a9c7',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-eco-cheques',
+    title:
+      'PC 124 collective agreement of 26 June 2023 on eco-cheques (181687/CO/124), deposited text; ended on 31 March 2026 by the agreement of 19 March 2026',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011885.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c1a6802a9c7dcf4af7c0a467b23dbf2a2222daddab018d31ec18283a2b3edf94',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2006-12-21',
+    title:
+      'Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/12/21/2006003599/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0749c346579e0df5fb1057bc11dee54f9332acdbd771b8c86c70281abbb853dc',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2007-03-12',
+    title:
+      'Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/03/12/2007003134/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e',
+  },
+  {
+    id: 'programme-act-2021-12-27',
+    title:
+      'Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/12/27/2021043625/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5d0e2c6f7b1640925281b14c2df48a85b1f3f87cfd21859ee2699381197b5990',
+  },
+  {
     id: 'pc124-cao-2016-02-11-travel-baremas',
     title:
       'PC 124 collective agreement of 11 February 2016 (132620/CO/124) amending the 2014 travel agreement, with Baremas A and B from 1 February 2016 annexed (historical; the 2014 agreement ended on 30 November 2019)',
@@ -1626,6 +1863,39 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'a1731e2130fc83f2660e572b826620b9ceb1f38bbd00d2b9321e51f6110d1a83',
+  },
+  {
+    id: 'rsz-fbz-table-2026-4',
+    title:
+      'RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 4/2026 (situation on 1 October 2026), per employer category; not law',
+    url: 'https://www.socialsecurity.be/site_nl/Infos/instructs/documents/xls/FBZ_4-2026.xlsx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'xlsx',
+    sha256: '01eb31def0cf9587976db45dc36dfc68c7d9fe68fc95f0dcbc93886d529f8021',
+  },
+  {
+    id: 'rsz-fbz-table-2027-1',
+    title:
+      'RSZ table of the subsistence-fund contributions collected with the DmfA, quarter 1/2027 (situation on 1 January 2027), per employer category; not law',
+    url: 'https://www.socialsecurity.be/site_nl/Infos/instructs/documents/xls/FBZ_1-2027.xlsx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'xlsx',
+    sha256: '7fb7a2732bde9084a31ddca22a858032bd94eb5e99f3457f41ec7666c01a8003',
+  },
+  {
+    id: 'asr-accident-xml-schemas-2026-3',
+    title:
+      'Social security portal XML schemas of the accident-at-work declaration (ASR scenarios 1 to 4), version 2026/3',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/drs/fat/documents/zip/AOATZIP_2026_3.zip',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'zip',
+    sha256: '72d3bb22c1c2f57619fe52897ad97f9f433e7aa8290daa3cd40b5e8cb4b68017',
   },
   {
     id: 'flemish-klip-decree-2008',
@@ -2862,6 +3132,133 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7',
+  },
+  {
+    id: 'pc124-ready-mixed-work-regimes-cao-binding-2008-05-18',
+    title:
+      'Royal decree of 18 May 2008 making binding the PC 124 agreement on new work regimes in ready-mixed concrete firms (80435/CO/124; the decree dates it 26 June 2006, the agreement 22 June 2006), as published in the Belgian Official Gazette of 3 July 2008, fourth edition (excerpt: PDF pages 34 to 37)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2008/07/03_4.pdf#Page34',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'cf01b67e8e51c7f3f378198437c301fa94d7996f0246eb0057c1d1bf814fca65',
+    excerptOf: {
+      originalSha256: '0e823c74843670442698aa6a8538f4163c07085b6239ca793fda6db9c5813bef',
+      pages: '34-37',
+    },
+  },
+  {
+    id: 'pc124-ready-mixed-work-regimes-amendment-cao-binding-2010-06-13',
+    title:
+      'Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 amending agreement 80435 on ready-mixed concrete work regimes (96323/CO/124), as published in the Belgian Official Gazette of 20 August 2010, third edition (excerpt: PDF pages 36 to 38)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/08/20_3.pdf#Page36',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c30ef38871a6696cbcfb12a85fa1e126db1ed11e60272d95b49c7d9d3687333a',
+    excerptOf: {
+      originalSha256: 'da3676d5201861aa68cb0b5d95c68358615721be7a1a097dff5f1de688c20a76',
+      pages: '36-38',
+    },
+  },
+  {
+    id: 'pc124-seniority-bonus-cao-binding-2010-04-28',
+    title:
+      'Royal decree of 28 April 2010 making binding the PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), as published in the Belgian Official Gazette of 16 June 2010 (excerpt: PDF pages 44 and 45)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/06/16_1.pdf#Page44',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'db1c105c5413413137c86d93afd0184a1f49e2edddcffe209c3ceb8c9f9b7c42',
+    excerptOf: {
+      originalSha256: '22bfa9044aba40e0f620eed9bf303d2353672ed8d2deedc0e6fd33a989b2df43',
+      pages: '44-45',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-cao-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on worker categories (123570/CO/124), as published in the Belgian Official Gazette of 29 April 2015 (excerpt: PDF pages 28 to 33)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/04/29_1.pdf#Page28',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca',
+    excerptOf: {
+      originalSha256: 'c6ffa37fa804e27b7af027a4f97675825c86f43ba89d14bd32fd6125d7cbda4c',
+      pages: '28-33',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-amendment-cao-binding-2020-06-22',
+    title:
+      'Royal decree of 22 June 2020 making binding the PC 124 agreement of 9 January 2020 amending agreement 123570 on worker categories (157427/CO/124), as published in the Belgian Official Gazette of 3 August 2020 (excerpt: PDF pages 58 and 59)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2020/08/03_1.pdf#Page58',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '823b197a459c08cb4d75611aab430345bb813b60bf0687df7c397c068c02f7f3',
+    excerptOf: {
+      originalSha256: '2ec424dd24236fbdc7fb625ce1d9c8427f4a91507d3a1a2487f483bb823d342c',
+      pages: '58-59',
+    },
+  },
+  {
+    id: 'pc124-worker-categories-amendment-cao-binding-2022-10-14',
+    title:
+      'Royal decree of 14 October 2022 making binding the PC 124 agreement of 20 January 2022 amending agreement 123570 on worker categories (172483/CO/124), as published in the Belgian Official Gazette of 22 December 2022 (excerpt: PDF pages 116 and 117)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2022/12/22_1.pdf#Page116',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6fc7b0cd5276723c84eddb64463cf00b8730f9b50ba29858eef66b448617b91c',
+    excerptOf: {
+      originalSha256: 'b11254010d292456d5a2c103dc986e789b42583f4ce5a30d43b13e3a7a2d96e2',
+      pages: '116-117',
+    },
+  },
+  {
+    id: 'nar-cao-109-binding-royal-decree-2014',
+    title:
+      'Royal decree of 9 March 2014 making binding national collective agreement No. 109 of 12 February 2014 on the reasons for dismissal, as published in the Belgian Official Gazette of 20 March 2014, second edition (excerpt: PDF pages 41 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/03/20_2.pdf#Page41',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '682acfe7b95c8a2e4557a50087dda660e4f1e8afae2fd27406eb73c103f9f05a',
+    excerptOf: {
+      originalSha256: 'b0b5d2e9b99b62f125dd43129f0ea67bbd9fa2dc16b73e813187b7111f189341',
+      pages: '41-47',
+    },
+  },
+  {
+    id: 'unified-status-act-2013-12-26',
+    title:
+      'Act of 26 December 2013 on the unified status of workers and employees (notice periods, waiting day, accompanying measures), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/12/26/2013012289/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2e923110eda67bc9637b6dac5f0629e0af78e3882ac058acc4527d7f71d26678',
+  },
+  {
+    id: 'notice-periods-act-2026-06-03',
+    title:
+      'Act of 3 June 2026 amending art. 37/2 of the Employment Contracts Act on notice periods for up to six months of seniority, in force 1 August 2026, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/06/03/2026201577/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da',
   },
   {
     id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07',
@@ -7166,6 +7563,92 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc',
   },
   {
+    id: 'income-tax-code-art-31-income-2026',
+    title: 'Art. 31 WIB 92 (remuneration of employees), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/ea32d2c1-75e8-4b00-bec5-92c8b54608eb',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '9a8aae3c675ac7d9070067c3aefe310c70bc9431b16565c88d1b7ea235481d56',
+  },
+  {
+    id: 'recovery-code-art-13',
+    title:
+      'Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 13 (payment demand), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/be33d1b4-278b-4933-ae07-d9488008a95c',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '6fe5d0eafda2a7649d57e366e8d8e1ad8b46dbc47ede04db839d7c319c5f60d6',
+  },
+  {
+    id: 'income-tax-code-art-289ter-1-income-2026',
+    title: 'Art. 289ter/1 WIB 92 (fiscal work bonus), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/5403364d-120e-4c43-8945-ac770f1228f6',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '740a4a152765161313cebf4d070ee6d605b909c14ec1b4504b3d75cf2ab1144c',
+  },
+  {
+    id: 'income-tax-code-art-289ter-1-income-2027',
+    title: 'Art. 289ter/1 WIB 92 (fiscal work bonus), version for income 2027, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/a0f80cdc-2e3c-4d92-84f8-fe1a0949263d',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'e22d27bf98412d5b35901177dfdf0d7e0758e27d473cd87fa6e1f1f998c8f1e6',
+  },
+  {
+    id: 'vat-circular-2025-c-44',
+    title:
+      'VAT circular 2025/C/44 of 10 July 2025 on a tolerance for VAT on supplies under the demolition and reconstruction scheme from 1 July 2025, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/bdd08a9c-40d3-44c8-868e-5c65d30ef506',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '5590ac0a6cef78caf0d24b2773e1812af9a57ec7673d26ec490e81c6f7187e8c',
+  },
+  {
+    id: 'interest-act-1865-05-05',
+    title:
+      'Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/da7e0caf-3428-43aa-ab80-30410a15beca',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '33316120fe81c882ef7af1c9a3ae41088b032a8c90ac73d5cc3b54414eea1e9c',
+  },
+  {
+    id: 'legal-interest-rate-notice-2026-01-30',
+    title: 'Notice of 30 January 2026 on the legal interest rate for 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/38e5d908-8ee1-4bd5-a65d-dd30fa8e6b5e',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '0fd15e666ded41540ee39e11a99426c22457116af0ddb1b84808210ee3367a9d',
+  },
+
+  {
+    id: 'criminal-code-harmonisation-act-2026-03-30-ii',
+    title:
+      'Act of 30 March 2026 harmonising the statutory provisions of Justice with the Criminal Code of 29 February 2024 II, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/03/30/2026002492/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873',
+  },
+
+  {
     id: 'news-flexi-job-scope-2026-06-22',
     title:
       'Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)',
@@ -7681,6 +8164,61 @@ const SOURCES: readonly LegalSource[] = [
     effectiveFrom: '2027-01-01',
     ext: 'fisconet',
     sha256: '21fabee24d85a78542ad8318c9e9edd85a3d7511cfd190aa07e4e3440eff6485',
+  },
+  {
+    id: 'income-tax-code-art-275-1-historical',
+    title:
+      "Income Tax Code 1992, art. 275^1 (overtime withholding exemption), FisconetPlus's historical versions, including the version before the Act of 15 July 2026 (130 hours, 180 for pay up to 31 December 2025, 180 for immovable works with a registration system), FisconetPlus",
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/93bc5343-9485-49f8-b4a3-3ab8968c2652',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'c2dd1f8bb83afda8d57b217541974d71dc8cefaedf94e5e52ae732bf1a065e49',
+  },
+  {
+    id: 'itc-royal-decree-annex-iii-income-2025',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2502b5fe-c33a-41e3-ae55-efde64bd4b89',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'cf1c44b7363ae84f71e42abfa58148aa50ab0052c4ba0d554c5d9455438e2098',
+  },
+  {
+    id: 'itc-royal-decree-annex-iii-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7749a105-960f-4635-a817-1a20c15cc0fa',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '49c11c0cccd8bcdd531e4f8802f170853c451a184200abd4182c62d029e50fe2',
+  },
+  {
+    id: 'itc-royal-decree-annex-iiibis-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/2780361c-469b-440b-8954-9487996d0c92',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'b7f92b519b609130d1d866ac6419b7f6852c748ab2bd5eebce4d94b870c72a97',
+  },
+  {
+    id: 'fisconet-notice-fiche-281-10-income-2025',
+    title:
+      'FOD Financien notice to employers on fiche 281.10 (wages), income 2025, version 1 of 23 January 2026, incl. box 18 a) on overtime for immovable works with a registration system (not law), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3a0c51e3-6a1c-4eb9-a305-81a2580a6bee',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'aa873703938ef4f8c49fdfc02be5ac31a7ad7306a230f8b88f0684cbd4d06bbb',
   },
   {
     id: 'income-tax-code-art-275-5-income-2026',
@@ -8300,6 +8838,19 @@ function list(): void {
   }
 }
 
+/** Whether the bytes are a ZIP archive, as an `.xlsx` spreadsheet also is. */
+function isZip(bytes: Uint8Array): boolean {
+  return Buffer.from(bytes.subarray(0, 4)).equals(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+}
+
+/** The media type a server must name for a source's `ext`. */
+function expectedType(ext: string): string {
+  if (ext === 'fisconet' || ext === 'codex-text') return 'json';
+  if (ext === 'eurlex-text') return 'html';
+  if (ext === 'xlsx') return 'spreadsheetml.sheet';
+  return ext;
+}
+
 /** Whether the bytes are a PDF file. */
 function isPdf(bytes: Uint8Array): boolean {
   return Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-'));
@@ -8573,7 +9124,7 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout
 function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean {
   if (headers.get('x-amzn-waf-action') !== null) return true;
   if (bytes.length === 0) return true;
-  if (type.includes('pdf') || type.includes('json')) return false;
+  if (/pdf|json|zip|spreadsheetml/.test(type)) return false;
   const text = Buffer.from(bytes).toString('latin1');
   if (/cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment)/i.test(text))
     return true;
@@ -8689,8 +9240,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
     const type = answer.type;
     let bytes: Uint8Array = answer.bytes;
     let ext: string = source.ext ?? 'pdf';
-    const expected =
-      ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+    const expected = expectedType(ext);
     if (answer.challenged) {
       console.error(
         `${source.id}: the publisher answered with a bot check or CAPTCHA page; not saved. Open the address in a browser and use add`,
@@ -8700,6 +9250,11 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
     }
     if (answer.status < 200 || answer.status >= 300 || !type.includes(expected)) {
       console.error(`${source.id}: expected ${expected}, got ${answer.status} ${type}; not saved`);
+      problems += 1;
+      continue;
+    }
+    if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes)) {
+      console.error(`${source.id}: expected a ZIP-based ${ext} file; not saved`);
       problems += 1;
       continue;
     }
@@ -9003,8 +9558,7 @@ async function monitor(output: string): Promise<void> {
       if (!response?.ok || response.body === null)
         return { ...base, outcome: 'NOT_DOWNLOADED', httpStatus: response?.status };
       let ext: string = source.ext ?? 'pdf';
-      const expected =
-        ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
+      const expected = expectedType(ext);
       if (!(response.headers.get('content-type') ?? '').includes(expected)) {
         await response.body.cancel();
         return { ...base, outcome: 'REJECTED', reason: 'unexpected media type' };
@@ -9028,9 +9582,12 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
+      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'zip';
       if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
-      if (ext !== 'pdf') {
+      if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes))
+        return { ...base, outcome: 'REJECTED', reason: 'not a ZIP file' };
+      if (!binary) {
         const raw = new TextDecoder().decode(bytes);
         if (challengePattern.test(raw) || secretPattern.test(raw))
           return {
@@ -9050,7 +9607,7 @@ async function monitor(output: string): Promise<void> {
         bytes = new TextEncoder().encode(content);
         ext = 'txt';
       }
-      if (bytes.length < 100 || secretPattern.test(new TextDecoder().decode(bytes)))
+      if (bytes.length < 100 || (!binary && secretPattern.test(new TextDecoder().decode(bytes))))
         return {
           ...base,
           outcome: 'MANUAL_REVIEW',
