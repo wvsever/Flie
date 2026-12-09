@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 721. Passage ranges: 94851.
+Sources: 729. Passage ranges: 95199.
 
 ## Extraction status
 
-- EXTRACTED: 708
+- EXTRACTED: 716
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -233,6 +233,7 @@ Sources: 721. Passage ranges: 94851.
 | [National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table](sources/holiday-office-days-per-week.md) | VERIFIED | EXTRACTED | 9 |
 | [INASTI, withholding in the social status of the self-employed, French page (not law)](sources/inasti-withholding-fr.md) | VERIFIED | EXTRACTED | 18 |
 | [Administrative Commission for the regulation of the labour relationship, annual report 2023, Dutch (excerpt: PDF pages 45 and 46, its reproduction of the royal decree of 7 June 2013 implementing art. 337/2, § 3 of the Programme Act (I) of 27 December 2006 for certain immovable works); the rest of the report, which reproduces appointment decrees naming the Commission's members, is not kept (ADR 0055); a reproduction, not the Gazette text](sources/labour-relations-commission-annual-report-2023.md) | SECONDARY_SOURCE | EXTRACTED | 7 |
+| [Notice of 30 January 2026 on the legal interest rate for 2026, FisconetPlus](sources/legal-interest-rate-notice-2026-01-30.md) | VERIFIED | EXTRACTED | 1 |
 | [Social security portal, duty to report (meldingsplicht): before you start, the data a Limosa declaration asks (not law)](sources/limosa-client-report-before-you-start.md) | VERIFIED | EXTRACTED | 16 |
 | [Social security portal, duty to report (meldingsplicht): if you do not report (not law)](sources/limosa-client-report-if-not-reported.md) | VERIFIED | EXTRACTED | 12 |
 | [RSVZ page on the Limosa declaration for self-employed people in construction](sources/limosa-rsvz-construction.md) | VERIFIED | EXTRACTED | 9 |
@@ -286,6 +287,7 @@ Sources: 721. Passage ranges: 94851.
 | [Social security portal, about the temporary unemployment application for employers (not law)](sources/socialsecurity-temporary-unemployment-application-about.md) | VERIFIED | EXTRACTED | 17 |
 | [SWCS, new renovation aid regime: who is concerned, 30 September 2026 (not law)](sources/swcs-renovation-regime-news-2026-09-30.md) | VERIFIED | EXTRACTED | 18 |
 | [VAT circular 2025/C/2 of 8 January 2025 on the reduced VAT rate for demolition and reconstruction of dwellings, extension of the transitional measures, FisconetPlus](sources/vat-circular-2025-c-2.md) | VERIFIED | EXTRACTED | 2 |
+| [VAT circular 2025/C/44 of 10 July 2025 on a tolerance for VAT on supplies under the demolition and reconstruction scheme from 1 July 2025, FisconetPlus](sources/vat-circular-2025-c-44.md) | VERIFIED | EXTRACTED | 3 |
 | [Circular 2026/C/65 on the royal decree of 17 December 2025 amending VAT royal decrees (not law)](sources/vat-circular-2026-c-65.md) | VERIFIED | EXTRACTED | 56 |
 | [Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures, a general complaint form (web page, not law)](sources/vsi-reporting-desk.md) | VERIFIED | EXTRACTED | 8 |
 | [Wallonie.be news, the new renovation support regime takes effect on 1 October (not law)](sources/wallonie-renovation-regime-news-2026.md) | VERIFIED | EXTRACTED | 10 |
@@ -361,6 +363,7 @@ Sources: 721. Passage ranges: 94851.
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
 | [Act of 29 February 2024 introducing Book I of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-1-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 166 |
 | [Act of 29 February 2024 introducing Book II of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-2-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 913 |
+| [Act of 30 March 2026 harmonising the statutory provisions of Justice with the Criminal Code of 29 February 2024 II, Justel text](sources/criminal-code-harmonisation-act-2026-03-30-ii.md) | VERIFIED | EXTRACTED | 324 |
 | [Act of 5 March 1952 on criminal surcharges (opdeciemen) on criminal fines, Justel consolidated text](sources/criminal-surcharges-act-1952-03-05.md) | VERIFIED | EXTRACTED | 14 |
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
@@ -498,9 +501,13 @@ Sources: 721. Passage ranges: 94851.
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
+| [Art. 289ter/1 WIB 92 (fiscal work bonus), version for income 2026, FisconetPlus](sources/income-tax-code-art-289ter-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
+| [Art. 289ter/1 WIB 92 (fiscal work bonus), version for income 2027, FisconetPlus](sources/income-tax-code-art-289ter-1-income-2027.md) | VERIFIED | EXTRACTED | 1 |
+| [Art. 31 WIB 92 (remuneration of employees), version for income 2026, FisconetPlus](sources/income-tax-code-art-31-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus](sources/income-tax-code-art-315.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
+| [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
@@ -635,6 +642,7 @@ Sources: 721. Passage ranges: 94851.
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
 | [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
+| [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 13 (payment demand), FisconetPlus](sources/recovery-code-art-13.md) | VERIFIED | EXTRACTED | 7 |
 | [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 14 (interest), FisconetPlus](sources/recovery-code-art-14.md) | VERIFIED | EXTRACTED | 2 |
 | [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 21 (seizure limits), FisconetPlus](sources/recovery-code-art-21.md) | VERIFIED | EXTRACTED | 10 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus](sources/recovery-code-art-53.md) | VERIFIED | EXTRACTED | 5 |
