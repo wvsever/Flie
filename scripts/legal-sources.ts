@@ -7485,6 +7485,38 @@ const SOURCES: readonly LegalSource[] = [
     recheckAfter: '2027-01-06',
     find: 'the FOD WASO collective agreement search for joint committee 124; an unofficial page (securex-construction-calendar-2027) says the dates are only recommendations of the social partners',
   },
+  {
+    id: 'en-16931-1-2017',
+    title:
+      'EN 16931-1:2017+A1:2019 (with AC:2020), Electronic invoicing, Part 1: semantic data model of the core elements of an electronic invoice (not law)',
+    url: 'https://app.nbn.be/data/r/platform/frontend/detail?p40_detail_id=91994&p40_id=172487&p40_language_code=en',
+    how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'NOT_PUBLICLY_AVAILABLE',
+    effectiveTo: '2026-03-18',
+    find: 'NBN copy licensed to one user: it may not be reproduced or published, so the repository keeps no copy; access sponsored by the European Commission. NBN marks it withdrawn on 18 March 2026; the Commission says it stays compliant during the migration period',
+  },
+  {
+    id: 'en-16931-1-2026',
+    title: 'EN 16931-1:2026, Electronic invoicing, Part 1: semantic data model (not law)',
+    url: 'https://app.nbn.be/data/r/platform/frontend/detail?p40_id=3501411&p_lang=en',
+    how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'NOT_PUBLICLY_AVAILABLE',
+    effectiveFrom: '2026-03-18',
+    find: 'sold by NBN (EUR 205.00 on 9 December 2026, no sponsored access shown); amendment prA1 in preparation',
+  },
+  {
+    id: 'cen-ts-16931-2-2017',
+    title:
+      'CEN/TS 16931-2:2017, Electronic invoicing, Part 2: list of syntaxes that comply with EN 16931-1 (not law)',
+    url: 'https://app.nbn.be/data/r/platform/frontend/detail?p40_detail_id=82593&p40_id=217496&p40_language_code=en',
+    how: 'browser',
+    authority: 'TECHNICAL_SPEC',
+    status: 'NOT_PUBLICLY_AVAILABLE',
+    effectiveFrom: '2017-06-30',
+    find: 'NBN copy licensed to one user, read on 9 December 2026: it may not be reproduced or published, so the repository keeps no copy; derivative use is allowed. Facts recorded in docs/legal-knowledge/standards/cen-ts-16931-2-2017.json',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');

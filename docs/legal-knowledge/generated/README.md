@@ -4,14 +4,14 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 679. Passage ranges: 92076.
+Sources: 682. Passage ranges: 92076.
 
 ## Extraction status
 
 - EXTRACTED: 666
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
-- NO_COPY: 2
+- NO_COPY: 5
 
 ## Regulatory topics
 
@@ -761,7 +761,10 @@ Sources: 679. Passage ranges: 92076.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [CEN/TS 16931-2:2017, Electronic invoicing, Part 2: list of syntaxes that comply with EN 16931-1 (not law)](sources/cen-ts-16931-2-2017.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
 | [Walloon gas connection regulation for a capacity of 250 m3 per hour or more, of 26 March 2015 (operator conditions, not law)](sources/cwape-gas-connection-regulation-2015-250m3.md) | VERIFIED | EXTRACTED | 70 |
+| [EN 16931-1:2017+A1:2019 (with AC:2020), Electronic invoicing, Part 1: semantic data model of the core elements of an electronic invoice (not law)](sources/en-16931-1-2017.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
+| [EN 16931-1:2026, Electronic invoicing, Part 1: semantic data model (not law)](sources/en-16931-1-2026.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
 | [Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)](sources/fluvius-gas-connection-guide-low-pressure-2019.md) | VERIFIED | EXTRACTED | 10 |
 | [Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)](sources/fluvius-gas-connection-guide-medium-pressure-2021.md) | VERIFIED | EXTRACTED | 11 |
 | [ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014 (operator conditions, not law)](sources/ores-gas-connection-regulation-2014.md) | VERIFIED | EXTRACTED | 70 |
