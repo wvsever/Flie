@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4",
+  "kind": "definition",
+  "title": "Environmental Permit Decree art. 68 (version from 20 August 2026): an environmental permit applies for an indefinite period; the competent authority can grant it wholly or partly for a fixed period in listed cases, among them at the applicant's request, for projects comprising only temporary installations or activities (DABM art. 5.2.1, § 2), for groundwater extraction or quarrying, and for constructions that are temporary by nature; the Flemish Government can set minimum and maximum validity periods",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-355db5c0208954f5d64d9c19",
+      "versionId": "1548804",
+      "versionStart": "2026-08-20",
+      "versionEnd": "2999-12-31",
+      "quote": "De omgevingsvergunning geldt voor onbepaalde duur."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-355db5c0208954f5d64d9c19",
+      "versionId": "1548804",
+      "versionStart": "2026-08-20",
+      "versionEnd": "2999-12-31",
+      "quote": "In afwijking van het eerste lid kan de bevoegde overheid een omgevingsvergunning geheel of gedeeltelijk voor een bepaalde duur verlenen in de volgende gevallen:\n1° op verzoek van de vergunningsaanvrager;\n2° voor projecten die uitsluitend tijdelijke inrichtingen of activiteiten omvatten, vermeld in artikel 5.2.1, § 2, tweede lid, van het DABM;\n3° als de exploitatie betrekking heeft op een grondwaterwinning of een ontginning;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-355db5c0208954f5d64d9c19",
+      "versionId": "1548804",
+      "versionStart": "2026-08-20",
+      "versionEnd": "2999-12-31",
+      "quote": "8° voor constructies die door de aard ervan een tijdelijk karakter hebben;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-355db5c0208954f5d64d9c19",
+      "versionId": "1548804",
+      "versionStart": "2026-08-20",
+      "versionEnd": "2999-12-31",
+      "quote": "De Vlaamse Regering kan voor de toepassing van het tweede lid de minimale en maximale geldigheidsduur van de omgevingsvergunning vaststellen."
+    }
+  ],
+  "actor": {
+    "text": "Competent authority granting an environmental permit, and the applicant who may ask for a fixed period.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "The permit is granted for an indefinite period unless the authority grants it, wholly or partly, for a fixed period in one of the listed cases.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Fixed-period cases relevant to construction work include the applicant's request, projects with only temporary installations or activities, groundwater extraction or quarrying, and constructions that are temporary by nature.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The Flemish Government may set minimum and maximum validity periods for fixed-period permits.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 68 is shown in its version from 20 August 2026 (Codex version 1548804). Whether these versions are still the ones in force on 9 December 2026, and any later amendment, was not verified.",
+    "The archive also holds a future version of art. 68 (Codex version 1513513) with start date 3000-01-01, which the source notes describe as the publisher's placeholder for a date still to be set; its text was not compared in detail and is not covered here.",
+    "Other fixed-period cases (trial permits, relocation, planning-based cases, retail up to 12 months, ammonia test techniques) were read but not detailed. Related: lk-52700450-92a7-4988-a02d-52a21845f344 (DABM definition of temporary installations: at most one year when linked to a construction site).",
+    "For Flie: a site may hold the end date of a fixed-period permit (for example for a temporary site installation or dewatering) as company-entered data for reminders.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
