@@ -1,4 +1,4 @@
-# Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or custom on cash wage payment, Justel text
+# Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel
 
 [Back to generated index](../README.md)
 

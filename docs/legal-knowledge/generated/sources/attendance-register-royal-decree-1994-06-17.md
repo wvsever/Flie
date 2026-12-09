@@ -1,4 +1,4 @@
-# Royal decree of 17 June 1994 on keeping an attendance register, Justel consolidated text
+# Royal decree of 17 June 1994 on keeping an attendance register, Justel
 
 [Back to generated index](../README.md)
 

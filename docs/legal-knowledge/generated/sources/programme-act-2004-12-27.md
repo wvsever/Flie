@@ -1,4 +1,4 @@
-# Programme Act of 27 December 2004, Justel consolidated text
+# Programme Act of 27 December 2004, Justel consolidated text, with the hiring-linked reductions
 
 [Back to generated index](../README.md)
 

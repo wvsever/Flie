@@ -1,4 +1,4 @@
-# Royal decree of 27 September 1966 setting, for the private sector, the data of the pay statement handed over at each final wage payment, Justel consolidated text
+# Royal decree of 27 September 1966 on the data of the statement handed over at each final payment of wages in the private sector, Justel
 
 [Back to generated index](../README.md)
 
