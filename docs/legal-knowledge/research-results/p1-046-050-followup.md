@@ -373,3 +373,303 @@ None on a value Flie's behaviour depends on. Documentation only: birth leave sta
 - Whether the offline store and session cookie are "strictly necessary" under Privacy Act art. 10/2 (lk-261a2229): an assessment, not a text.
 - All tax points until the texts above are saved; no Flie behaviour depends on them.
 - lk-d3e7ffa5 has the same surcharge point as lk-82df3ad6 in its quantities and was left unchanged.
+
+## Second pass with the newly archived texts — 9 December 2026
+
+After this follow-up, 44 of the texts it named were saved (commit `d5c5677`; listed in [legal sources](../../legal-sources.md#copies-taken-on-9-december-2026-legal-research-p1-046-to-p1-050) and ticked in [texts to download](../../texts-to-download.md#from-legal-research-p1-046-to-p1-050-9-december-2026)). Five Fable agents, one per batch, read them against the propositions and corrected those the texts settle. Changed limitations start "9 December 2026, archived texts:". Every new quote was checked as an exact substring of the re-extracted passage; every edited proposition keeps `review: null` and has one Fable `CORRECTED` entry for 2026-12-09 pointing to this page. No proposition was created. `python3 scripts/legal-review.py check` exits 0.
+
+| Batch | Propositions | Edited in this pass |
+|---|---:|---:|
+| [P1-046](p1-046.md) | 28 | 14 |
+| [P1-047](p1-047.md) | 65 | 25 |
+| [P1-048](p1-048.md) | 43 | 20 |
+| [P1-049](p1-049.md) | 44 | 10 |
+| [P1-050](p1-050.md) | 42 | 26 |
+| **Total** | **222** | **95** |
+
+Some edits only rewrite a limitation (for example, that Justel's current page of a decree is identical to the saved copy, so no later amendment shows). The conflicts the pass found are in the [open-question register](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d), rows 44 to 47.
+
+### P1-046, archived texts
+
+14 of the 28 proposition files were corrected in place; `review` stays `null`, ids unchanged, no new propositions. Every new quote was verified as an exact substring of the re-extracted passage. Nothing committed.
+
+#### Settled
+
+| File | What was open | Source id, passage | Change made |
+|---|---|---|---|
+| lk-df01222d | PC 327 paper-card exception not in any saved article | `temporary-unemployment-control-card-royal-decree-2024-07-09`, art. 6 (p-ce4dbde2…), art. 7 (p-65314ef2…) | e18–e21. The exception is art. 6 of the amending decree (it names the committee, not "327"). Added the 1 January 2025 commencement and the transition to 30 June 2025 (31 December 2025 at most). Limitation rewritten. |
+| lk-af5f303f | Whether either decree of 9 July 2024 has a (transitional) revocation for the temporarily unemployed | Same decree, arts. 2, 3, 7; `temporary-unemployment-control-card-ministerial-decree-2024-07-09`, art. 1 | e12–e17. Neither decree gives it, so C3E-Herroeping for the temporarily unemployed rests on guidance alone. The validation-book link is not readable in a saved text. |
+| lk-ea62d999 | 26.75% withholding not in any saved source | `withholding-scales-annex-iii-income-2026`, nr. 79.2.2 (p-52df1ab2…); `rva-temporary-unemployment-amounts` (p-00019d76…) | e10–e13. 26.75% without reduction, on statutory and extra-statutory allowances. RVA page confirms 65%/60%, same for every family situation. |
+| lk-985397d7 | Daily amounts from 1 September 2026 | `rva-temporary-unemployment-amounts` (p-00019d76…) | e17–e18. Min/max 70.14/89.06 (65%) and 64.74/82.33 (60%), *not law*. Arithmetic mismatch recorded (see Still open). |
+| lk-82b067c1 | Is the EUR 4,000 threshold indexed; 2026 amount; PC 124 agreement to confirm against the Gazette annex | `employment-contracts-act-1978`, art. 131 (p-64839e5c…); `fod-waso-employment-contracts-amounts-2026-01-01` (p-bd059509…); `pc124-supplementary-unemployment-cao-binding-2026-10-22`, art. 13 (p-ab474cfd…) | e22–e26. Threshold follows art. 131 (yearly, conventional wage index): EUR 4,284 from 1 January 2026 (*not law*). The Gazette annex covers only the art. 51 § 8 indemnity and has no mention of art. 29. |
+| lk-84a69e14 | Programme Act not read | `programme-act-i-2002-12-24`, arts. 329, 328 | e9–e10. Statutory basis added; code 3000 and the excluded groups remain the instructions' own. |
+| lk-11ecf93e | Programme Act not read; meaning of wage codes; basis of refusal | Same Act, art. 326; `contribution-reductions-royal-decree-2003-05-16`, art. 2; `rsz-dmfa-remuneration-codes` (codes 3, 6, 9, 14, 22) | e10–e18. Ceiling and capping order confirmed; codes defined (*not law*). Refusal basis not found. |
+| lk-0c05ba56 | Programme Act not read; is PC 124 within the social maribel | Same Act, arts. 324 6°, 325, 326; `social-maribel-royal-decree-2002-07-18`, art. 1 | e8–e13. Art. 325 matches the instructions. The art. 1 scope list does not name construction. |
+| lk-2e4f4acd | "Limitation period = art. 42" was only a reading | `programme-act-i-2002-12-24`, art. 328 | e7–e9. Art. 328 names art. 42 of the Act of 27 June 1969 expressly, as a whole (no choice between 3 and 10 years). |
+| lk-c7d3488b | Decree not read | `contribution-reductions-royal-decree-2003-05-16`, arts. 2 and 3; Programme Act art. 331 | e9–e18. Formulas identical. Category 1: F 0.00, alpha 0.1400, gamma 0.16, delta 0.00; base S0 9,035.00 and S2 9,360.00, +2% per work-bonus increase. My arithmetic reproduces 11,687.74 and 9,738.14. |
+| lk-0ca70b63 | Does the decree define µ with the same day types | Same decree, art. 2, 2° | e18–e25. X = J + manual-worker holidays + "inhaalrust bouwbedrijf" + art. 50 (bad weather) days; ß thresholds 0.80 / 0.55 / 0.275 identical. Art. 51 days are not added. |
+| lk-88fa67aa | Art. 2 on the 25% increase; wage codes "not saved" | Same decree, art. 2; `rsz-dmfa-remuneration-codes` | e14–e21. J, W, S and the 1.25 factor confirmed; codes 6 and 14 defined. The decree names no joint committee. |
+| lk-7a14b33f | Art. 132 and transitional rule not read; what subsections 4, 6, 9, 16 and art. 38 § 1 are | `programme-act-2026-05-30-justel`, arts. 111, 120, 123, 132, 135, 136; `programme-act-i-2002-12-24` headings; `social-security-principles-act-1981`, art. 38 § 1 | e17–e27. Chapter in force 1 July 2026, no transitional provision. Subsection 4 = first hires, 16 = paid sportspersons; 6 and 9 repealed by the same Act on the same date. Art. 38 § 1 = quarterly ceiling on employer contributions and its apportionment. |
+| lk-0b95d760 | Acts of 2004 and 2008 not read; model form | `programme-act-i-2002-12-24`, arts. 353ter, 353quater; `programme-act-2004-12-27` (inserting article); `various-provisions-act-i-2008-12-22`, art. 201 | e11–e17. Written agreement, RSZ model declaration and joint liability are statutory (present wording since 1 January 2022). "Beforehand", the receiving RSZ service and the remaining quarters rest on the instructions. |
+
+Not changed (no newly archived text bears on them): lk-00ca6925, lk-1323b870, lk-2f718af8, lk-55c65946, lk-649c172c, lk-828acfbf, lk-8994bcc6, lk-9132f0da, lk-ad9687e8, lk-ca4d676b, lk-dbbc5a2e, lk-e49a8c7c, lk-f15c361a, lk-f47d23e3.
+
+#### Created
+None.
+
+#### Conflicts between sources
+- **Temporary revocation of the eC3.2 (lk-af5f303f).** RVA sheets T71/E74 (*not law*): a temporarily unemployed worker can file C3E-Herroeping and use a paper card for two months. Royal decree of 9 July 2024, art. 2, and consolidated art. 71ter §§ 1 and 4: revocation is worded for the fully unemployed, and only §§ 2–3 apply to the temporarily unemployed. Both recorded, neither chosen.
+- **Earliest day to confirm the eC3.2 (lk-f47d23e3).** Unchanged from the first follow-up: decree "penultimate working day", E74 "from the last working day". The new texts do not touch it.
+- **Not a conflict:** EUR 4,155 (E21, 2025) and EUR 4,284 (FOD WASO, from 1 January 2026) are the same art. 29 threshold in two years. The related proposition lk-86a57bd3 (outside this batch) still states the 2025 amount.
+
+#### Still open
+- **Daily maxima against the monthly ceiling (lk-985397d7).** 60% and 65% of 1/26 of EUR 3,571.18 would be 82.41 and 89.28 (my arithmetic); the RVA page shows 82.33 and 89.06. No saved text explains the gap; both are guidance.
+- **Refusal of reductions for employers in default or using undeclared work (lk-11ecf93e).** Not found in arts. 324–353quater or in the decree of 16 May 2003; basis, deciding body and procedure unread.
+- **"Long-term job seekers" not combinable with the social maribel (lk-0c05ba56).** Not found in the saved Act or decree; the EUR 504.10 flat amount was not checked against the decree of 18 July 2002.
+- **25% fourth-quarter increase for PC 124 (lk-88fa67aa).** The decree speaks only of "categories of workers whose end-of-year premium is paid through a third party"; PC 124 is not in the RSZ list.
+- **Quarter amounts of S0 and S2 (lk-c7d3488b).** Matched by arithmetic only; the dates of the work-bonus increases were not read.
+- **Art. 107/1/1 (lk-7a14b33f).** It names subsections 6 and 9, repealed the same day; their titles are no longer in the saved text. Whether quarters before 1 July 2026 can be affected is a criminal-law-in-time question, not analysed.
+- **RSZ model declaration for continuation (lk-0b95d760).** Still not archived: the saved `rsz-restructuring-reduction` page is about a different subject (hiring workers dismissed in a restructuring). The royal rule against double use of the first-hire reduction was not looked up.
+- **Indexed EUR 5 art. 29 allowance after 1 February 2025 (lk-82b067c1).** In no saved text.
+- **Commencement of the 60%/65% rates on 1 January 2024 (lk-ea62d999).** Amending decree not identified; annex III was read for income 2026 only.
+- **Validation book (lk-af5f303f).** The repealed provisions are saved without their former wording.
+- **Transition end date (lk-df01222d).** Whether the Minister moved 30 June 2025 is in no saved text.
+- **Excluded groups for the structural reduction (lk-84a69e14).** The under-18 and other exclusions were not traced to an article.
+- Unchanged from the first follow-up: NISS upload format (lk-e49a8c7c); who pays after day 7 when only the prior communication is missing (lk-828acfbf); calendar days in art. 49 (lk-ca4d676b); a PC 124 decision on the 2027 building holiday (lk-9132f0da); pivot-index dates (lk-985397d7).
+
+#### Final check
+`python3 scripts/legal-review.py check > /dev/null; echo $?` printed 0. Prettier was run on the batch files, no `scripts/__pycache__` is left, and only files from `all-046.txt` were edited.
+
+### P1-047, archived texts
+
+25 of the 65 proposition files were edited (11 with new evidence from the archived texts, 14 with a limitation rewrite only); the other 40 are untouched. Every new quote passed the checker's substring test, `id` and `review: null` are unchanged, and each edited file has exactly one Fable 2026-12-09 CORRECTED entry. Nothing was committed, downloaded or archived, and I did not edit the open-question register.
+
+**Row 38 (art. 40 commencement):** the Official Gazette of 1 April 2026 (numac 2026002190), in Dutch and in French, lists article 40 in article 64. Under the Act as published, the art. 175/1 § 8 amendment enters into force with the new Criminal Code, not on 11 April 2026. The saved Acts introducing Books I and II set that day at 1 September 2026 (art. 38 and art. 119, as replaced by the Act of 30 March 2026). Justel's footnote in the consolidated Code still says 11 April 2026.
+
+#### Settled
+
+| File | What was open | Source id, passage | Change made |
+|---|---|---|---|
+| lk-0393a23b (SPC 175/1 § 8) | Art. 40 date: Justel footnote vs art. 64 | `…-gazette-nl` p-c09a7923 (art. 40), p-da6e4b65 (art. 64); `…-gazette-fr` p-b42050dd; `criminal-code-book-1-introduction-act-2024-02-29` p-f0803676; `criminal-code-book-2-…` p-ce2ef066 | Timing rewritten to what the published Act says; limitation keeps both readings. |
+| lk-79fc0b3b (SPC 183/1) | Gazette page not read | gazette-nl p-2d97319f (art. 45), art. 64; gazette-fr art. 64 | Timing: only "45, 1°" is listed, so the trafficking-victim exemption follows ordinary commencement; "opzettelijk" 1 September 2026. |
+| lk-997196a6 (SPC 110, 115) | Art. 30 date from Justel only | gazette-nl p-65989a59, art. 64 | Timing and limitation confirmed against the Gazette. |
+| lk-77edb521 (SPC 184/1/2) | § 5 date from footnote only | gazette-nl p-c4457ca8 (art. 47), art. 64 | Timing: art. 47 is not listed, so ordinary commencement; 11 April 2026 remains Justel's figure. |
+| lk-8109f285 (SPC 59) | Art. 12 date from footnote only | gazette-nl p-3aa453f9, art. 64 | Condition: "article 458" replaced by "article 352", with the new Criminal Code. |
+| lk-3c20644c (SPC 106, 107) | Arts. 25 and 26 dates | gazette-nl p-7ffd0408, p-901c825f, art. 64 | Timing confirmed; added that "opzettelijke" was inserted in § 4 of both. |
+| lk-e2ea1d15 (SPC 107/1) | Art. 27 date | gazette-nl p-1ba7c41e, art. 64 | Timing confirmed. |
+| lk-9635572e (SPC 110/1, 115/1) | Act of 19 December 2025 not saved; scope of the floors | `social-penal-code-aggravation-act-2025-12-19` p-44dbff1e, p-c7e74f3d, p-f41f1540, p-896b7e4c; `chamber-doc-56-1094-001` p-562978da, p-ecb6294d, p-eaad7c97 (*not law*) | Timing: art. 6 plus publication on 30 December 2025 gives 1 February 2026. Two new conditions: scope of the floors, and relation to mitigating circumstances. |
+| lk-f9f373e8 (SPC 201 § 2) | Act 2026-05-18/09 and Act of 15 January 2018 not saved | `voluntary-overtime-social-penal-code-act-2026-05-18` p-67d14e3c (art. 12), p-22000d71 (art. 13); `various-labour-provisions-act-2018-01-15` p-5ef62580 (art. 23), p-92b8b930 (art. 24); `economic-law-code-2013` p-b4901006 | Footnote (5) confirmed: § 1, 1° only, 1 June 2026, and the stray "f" is "of". Item 12° waits for the date the King sets for art. XII.25, § 5, third paragraph, of the Code of Economic Law, which the saved Code shows as undetermined. |
+| lk-0a89f633 (SPC 28 § 1/1, future) | Why "onbepaald" | 2018 Act p-1553893e (art. 22), p-92b8b930 (art. 24); `economic-law-code-2013` p-b4901006 | Timing and limitation: same trigger as above. |
+| lk-f203e795 (SPC 175) | Brussels ordinance not saved | `brussels-economic-migration-ordinance-2024-02-01` p-5317d64a (art. 19), p-390b8881 (art. 25), p-d2e3666f (art. 27), p-8dbbff29 | New condition: Brussels has its own penalty article 19 with euro amounts and per-worker multiplication, and no contractor chain liability in the ordinance. Art. 25 repeals the 1999 Act for Brussels; commencement is left to the Brussels Government (Justel: 1 October 2024). |
+| lk-22741d4b (RD No. 5 arts. 4 to 6bis) | Is construction designated for an attendance register | `attendance-register-royal-decree-1994-06-17` p-9d65c8e7 (preamble), p-654f9b3e, p-6fc41a91 (art. 15), p-f0a15e22 | New condition: the 1994 decree is in force for the horticulture joint committee only; the saved text (updated to 7 March 2001) sets no date for construction. |
+| lk-7a1cbeb9 (commencement 1981) | When art. 4 § 2 took effect | same source, preamble and art. 15 | New timing: art. 4 § 2 first applied from 1 July 1994 in horticulture. The date of the original § 2 itself is still not traced. |
+| lk-738f8d47 (RD 1980 art. 11) | Other implementing decrees of the 1960 Act | `pc124-working-day-limits-royal-decree-2002` p-a2fc8cd3; `pc124-working-day-limits-cao-1997-gazette` p-e01f2c84; `construction-works-royal-decree-1960-05-30` p-a8ec6fa2 | Condition: none of the three saved implementing decrees changes the art. 1 list (preambles cite arts. 3, 5 and 6, or art. 4). |
+| 14 files on RD 1980 and RD No. 5 | "Later amendments were not checked" | `social-documents-royal-decree-1980-justel-2026-12-09`, `social-documents-royal-decree-5-1978-justel-2026-12-09` | Source limitation rewritten: the pages retrieved on 9 December 2026 are byte-identical (same SHA-256) to the saved copies, so Justel shows no amendment after 29 July 2019 and 11 July 2022. An amendment Justel has not processed would not appear. |
+
+The 14 files are lk-01eeb078, 1ba9b1d1, 22741d4b, 3ad3a46a, 4859c3bd, 511c9f9b, 738f8d47, 77887598, 7a1cbeb9, 8171a223, b4552a84, d9707a41, d9e9f59b and e97c56f9; lk-511c9f9b's second "later amendments" line was rewritten too.
+
+#### Created
+None.
+
+#### Conflicts between sources
+- **Art. 40 of the Act of 16 March 2026 (SPC art. 175/1 § 8).** Both readings are recorded in lk-0393a23b and neither is chosen.
+  - Reading A: 11 April 2026, the Justel footnote in the consolidated Code (`social-penal-code-2010`, p-7259d611), an editorial annotation.
+  - Reading B: 1 September 2026, from art. 64 as published in the Gazette in both languages, read with the two Criminal Code introduction Acts.
+  - Justel's footnotes also give 11 April 2026 for arts. 42 and 43 although art. 64 lists them, and 1 September 2026 for arts. 41 and 44 although it does not. Those concern SPC arts. 181, 181/1, 177 and 182, outside this batch.
+  - No Flie behaviour depends on it.
+- **Scope of the half-maximum floor (lk-9635572e).** The Act of 19 December 2025 writes the floor as a separate paragraph without repeating that the aggravating factor must be present. The explanatory memorandum (*not law*) presents it as a rule for infringements committed with an aggravating factor. Both are recorded.
+- Not a conflict: Justel's header for the Act of 18 May 2026 shows 11 June 2026 as general entry into force, while art. 13 sets 1 June 2026 for the chapter amending the Code. The Code footnote agrees with art. 13.
+
+#### Still open
+- **Mitigating circumstances vs the floor (lk-9635572e):** whether arts. 110 and 115 can bring a fine below half the maximum. The Act is silent and the Council of State opinion quoted in the memorandum does not decide it. This is a legal-judgment question.
+- **Brussels and SPC art. 175 (lk-f203e795):** the ordinance neither amends nor repeals art. 175, so whether anything of the federal text (for example § 3/1 on contractors) still applies in Brussels beyond young au pairs is not stated. The French text and the three implementing decrees were not read.
+- **Art. XII.25, § 5, third paragraph, Code of Economic Law (lk-0a89f633, lk-f9f373e8):** whether a royal decree has set its date since the saved consolidations was not established.
+- **Attendance and working-time registers in construction (lk-22741d4b):** the royal decree of 14 October 2005 on an attendance register in certain sectors (numac 2005012500) is not saved, and no decree under art. 4 § 3 was read.
+- **Original art. 4 § 2 of RD No. 5 (lk-7a1cbeb9):** its own commencement date is not in the saved texts.
+- **The date "11 April 2026" itself:** the Gazette states no date for the provisions art. 64 does not list, so it remains Justel's figure.
+- Unchanged from the first follow-up: footnote (2) of RD No. 5 art. 1 (lk-e97c56f9, the Act of 24 December 2020 is not saved), the inspectorate's present name and electronic notice channel (lk-b4552a84, lk-4859c3bd), the forms for SPC art. 150 (lk-d8af65ba), and the three non-part-time conditions of the SIOD checklist (lk-d5bd52f3).
+- The French and German texts of the Social Penal Code, and Gazette originals of amending Acts other than the one of 16 March 2026, were not checked.
+
+#### Final check
+`python3 scripts/legal-review.py check > /dev/null; echo $?` printed 0, and prettier reports all edited files formatted. I removed an untracked `scripts/__pycache__` that appeared during the run.
+
+### P1-048, archived texts
+
+20 of the 43 proposition files were corrected in place; the other 23 are unchanged. Nothing was committed, no new propositions were created, and no register was edited. New or rewritten limitation lines start "9 December 2026, archived texts:".
+
+#### Settled
+
+| File | What was open | Source id, passage | Change made |
+|---|---|---|---|
+| lk-ae6219ed (Temporary Work Act art. 1) | Text of NLC agreement no. 108 not read | `nar-cao-108-temporary-work-coordinated`, arts. 1 § 1, 2 § 2 1°, 3 § 1, 5 § 1, 6 §§ 1-2, 11 §§ 1-2, 43 | Two conditions added: procedure and durations for temporary work without an agency (3 months replacement, union consent for a temporary increase, exceptional work at most 3 months), and the construction rules of art. 11. Limitations rewritten. |
+| lk-e3535fea (art. 8bis) | How the user shows the need for flexibility | Same, arts. 33 § 3, 34, 35, 11 § 1 (as amended by no. 108/2) | Two conditions added: the proof criteria, the semester information and yearly consultation, the joint-committee step before court; and the ban on daily contracts for PC 124 in agreement no. 108 itself. |
+| lk-c6511ff1 (arts. 20, 21, 23) | Procedure under agreement no. 108; was the PC 124 agreement replaced after 2015 | Same, arts. 7 § 4, 10 § 1, 11, 19, 41 | Two conditions added: union consent, strike ban, the open-ended contract of art. 41, and the PC 124 rules. The limitation now cites the source register's note that the FOD WASO search (a register, not law) lists no later PC 124 agency-work agreement. |
+| lk-1a8dd339 (art. 4) | Agreement no. 108 not read | Same, arts. 1 § 1, 3 §§ 1-2, 5 § 1, 6 § 2 | Condition added: the durations and consent that bind the reason and duration stated in the contract. |
+| lk-380fd0bf (art. 32) | NLC definitions of "limited time" and "specialised tasks" | Same, arts. 1 and 6 § 1 5° (limitation only, no evidence) | Limitation rewritten: agreement no. 108 covers temporary and agency work only and defines nothing for art. 32. |
+| lk-07d042c8, lk-f0e8b51a (arts. 10, 10bis) | PC 322 agreements on agency work in construction | `pc322-construction-agency-work-cao-2001-12-10` (scan, no passages) | Limitation only. I read the two-page scan by eye: the agency registers with the construction existence-security fund, files a quarterly declaration for weather and loyalty stamps, and makes a yearly activity report. It sets no wage and says nothing on facilities. |
+| lk-c22859ae (art. 79bis, PWA) | Which authority's version applies | `special-act-institutional-reform-1980-08-08`, art. 6 § 1 IX 11°, note (12), art. 94 § 1 | Condition added: PWA is a regional matter from 1 July 2014, and existing rules stay until the region changes them. The allocation per region is recorded as a reading. |
+| lk-c8aef8b9 (art. 36quater) | Same | Same, art. 6 § 1 IX 2° and 7° b, art. 94 § 1 | Condition added on competence. The Special Act does not name the entry traineeship. |
+| lk-a1937daa (art. 32bis) | Same | Same, art. 6 § 1 IX 13° | Condition added: agency work within employment trajectories is regional. The item is worded for agency work, while art. 32bis concerns making workers available. |
+| lk-f5ba7c1a (arts. 30, 33, 42bis) | Scope of judgment 96/2026 | `constitutional-court-2026-096`, operative part and B.55 | Timing claim added: art. 212 § 1, second paragraph, 4° to 6° is annulled only in so far as it gives less than twelve months (the Act gave nine, eight or six). The rest is rejected. |
+| lk-63945f78 (portal: electronic notices) | RVA instruction on cancelling notices | `rva-temporary-unemployment-electronic-communication` (E53, updated 20 September 2024); `rva-temporary-unemployment-strike-lockout` | One exception and two timing claims added; see conflicts below. |
+| lk-c164663d (portal: valid suspension) | Rested on portal guidance plus the Act | Same two RVA pages | Condition added: the RVA words the consequence as normal wage plus repayment of gross benefits (guidance, not law). |
+| lk-7cf34716, lk-26f40e4d (Social Penal Code art. 233), lk-851e9ada, lk-9f7197ed (art. 234) | Meaning of "opzettelijk"; the date rested on Justel | `criminal-code-book-1-introduction-act-2024-02-29`, arts. 7, 77, 38; `criminal-code-harmonisation-act-ii-2026-03-30`, art. 252 | Condition added with the statutory definition of general and special intent and its application to special laws. 1 September 2026 now rests on art. 38 as amended by art. 252. |
+| Those four plus lk-1adcd478, lk-4926044d | Which penalty regime applies around 1 September 2026 | Book I, arts. 2 and 77 | Timing claim added: no heavier penalty than at the time of the offence, and the most favourable provisions apply after a change. |
+| Same six | Surcharge before 1 September 2026 was recorded as one factor 10 | `social-penal-code-aggravation-act-2025-12-19`, art. 2 and header | Corrected: "negentig" replaced "zeventig" on 1 February 2026, so there are three periods (factor 8, 10, 1.25 by my arithmetic). In lk-1adcd478 the minimum-fine timing now cites art. 5 of that Act. |
+| lk-d314cbe7 (art. 71) | Not named in the follow-up; found while reading | `temporary-unemployment-control-card-royal-decree-2024-07-09`, arts. 6, 7 | Timing and exception added: in force 1 January 2025, a transitional paper card until 30 June 2025 (31 December 2025 at the latest), and no application to the sheltered-workshop joint committee. |
+
+#### Created
+
+None.
+
+#### Conflicts between sources
+
+- **Cancelling the economic first-day notice (lk-63945f78, register row 44; I did not edit the register).** There are three readings:
+  - Royal decree of 14 November 2011, art. 1ter, third paragraph: from the fifth working day before the first day of suspension to the working day after it.
+  - Social-security portal (not law): until the 15th of the month after the first unemployment day.
+  - RVA page E53 (not law, updated 20 September 2024): a notice "can be cancelled or changed where needed", with no period.
+
+  The RVA page confirms neither of the other two, so row 44 stands as written. It could note that the RVA page was read and is silent on the period.
+- **Channel of the notices (second half of row 44).** RVA page E53 itself states the three registered-letter cases of art. 3 of the decree, so the portal is incomplete and not in conflict with it. The RVA page does not mention that a fax counts as a registered letter; the decree does.
+- **Cancelling a strike or lock-out notice (lk-63945f78).** Two guidance pages differ and neither is law. The RVA strike page says until the date of the RVA management committee's decision. The portal says, for "other types", the 15th of the month after the last unemployment day. Flie's behaviour does not depend on this.
+- **Force majeure notice (lk-c164663d).** RVA page E53 lists the nature of the force majeure (other than medical) among the notices an employer must send. The portal says force majeure carries no notice obligation. Both are guidance; I did not read the statutory text on this.
+- **Daily agency contracts in construction (lk-e3535fea).** This is a difference of sanction between two agreements, not of rule. Both NLC agreement no. 108 (art. 11 § 1) and the PC 124 agreement ban them. Art. 41 of no. 108 lists art. 11 § 2 but not § 1 among the open-ended-contract cases; art. 15 of the PC 124 agreement does attach that consequence.
+
+#### Still open
+
+- **Art. 233/234 intent:** whether these articles require general or special intent, and whether "wetens en willens" meant the same in practice. Book I defines both kinds but does not classify the offences; case law was not read. The harmonisation Act II holds nothing on the Social Penal Code.
+- **Offence continuing across 1 September 2026**, and whether art. 2 of Book I reaches administrative fines: the text does not say.
+- **Regional allocation (lk-c8aef8b9, lk-c22859ae, lk-a1937daa):** art. 6 § 1, IX has no rule on which region is competent for a given undertaking or person. It names neither the entry traineeship nor making-available under art. 32bis. The transfer of the competence to the German-speaking Community is not archived. The federal-or-regional answer is recorded as a reading only; the PWA cheque price follows that reading.
+- **Agreement no. 108 art. 7 § 4:** the section on agency replacement of a worker whose contract ended "cannot be applied" to PC 124 undertakings. What that means next to the three cases of the PC 124 agreement, and how sector restrictions relate to the present art. 23 of the Act, are questions of law.
+- **Reference wage for an agency worker at a PC 124 user, and Constructiv rules (lk-07d042c8):** the PC 322 agreement of 2001 sets no wage and the scan cannot be quoted through the index.
+- **Judgment 96/2026:** the operative part sets no date and maintains no effects. How the RVA applies it to rights already ended, and any repair legislation, is not in the saved texts.
+- **Cancellation period for bad-weather notices:** still rests on portal guidance alone. The portal page's publication date is still unverified.
+- **Control card:** whether the Minister moved the transitional end date beyond 30 June 2025; moot now.
+- **Unchanged from the first follow-up**, because no newly archived text addresses them:
+  - sickness and temporary unemployment on the same day (lk-19e0c468);
+  - "suitable job" criteria (lk-27874e4c);
+  - no-hire clause and placement fees (lk-f3611271);
+  - per-employer or per-worker three months (lk-ab054304);
+  - date of the reworded art. 65 of Regulation 883/2004 (lk-c30bb3f4);
+  - epidemic Acts of 2021 (lk-4926044d);
+  - earlier Justel versions (lk-3d5fe835, lk-92d528b7, lk-4735cff0);
+  - outplacement texts (lk-cc8ee435).
+
+#### Final check (exit code)
+
+`python3 scripts/legal-review.py check > /dev/null; echo $?` printed 0 after prettier ran on the 20 edited files. No `scripts/__pycache__` was left behind; helper scripts are in the scratchpad only.
+
+### P1-049, archived texts
+
+Ten of the 44 propositions were corrected in place from the newly saved texts; the other 34 are unchanged. Nothing was committed, and only batch files were edited.
+
+#### Settled
+
+| File | What was open | Source id, passage | Change made |
+|---|---|---|---|
+| `lk-cfd33865` | "The royal decree on pay-statement content … not read" | `final-pay-statement-royal-decree-1966-09-27` art. 1 (`p-f1efd229c12c643d038c57ac`), art. 2 (`p-bb015348b19fff40ff78cf77`, `p-5f3f2c3409dae2115b7b58be`), art. 3 (`p-35a2f3118c27d60ca4b06e7a`); `pay-statement-data-royal-decree-2009-09-20` art. 1 (`p-a8107d617e106002a349e1f7`), art. 1bis (`p-7c453b01514b3258112d047c`), art. 2 (`p-6d46d237964290576e275a53`) | Two conditions and a timing added. The 1966 decree lists 15 items but applies only where no joint committee had a generally binding decision on 1 January 1967. The 2009 decree requires separate headings for overtime with and without tax reduction (it names the royal decree no. 213 construction hours) and, since 1 April 2024, the social and fiscal work bonus. e4 to e16 |
+| `lk-c20d2f0c` | Payment methods; how a sectoral implicit agreement or custom on cash is established; the Act's "transitional rules, not read" | `scriptural-wage-payment-royal-decree-1986-03-05` art. 1 (`p-95c9d2c4246e69f302e6fbd9`), art. 3 (`p-27861bf59b3c5ef04e7b34d0`); `cash-wage-payment-royal-decree-2015-12-26` arts. 1 to 5 and header (`p-c9377d0c3df0ab2ba98e7426`, `p-b293c82364029c9befa72259`, `p-71e84d16370dda74282c0e05`, `p-e99ab5c9a81a95298db07760`, `p-8495c8a99acb297e84839ffd`, `p-0d7fe93b1330172fe6517217`) | Two conditions added: scriptural payment is only by circular cheque or transfer (item 1° deleted from 26 November 2026); a custom counts only after notification within 12 months, a 6-month contest period and publication on the FOD WASO site, and cash ends 2 months after a published contestation or termination. Garnishment exception and timing rewritten. e8 to e21 |
+| `lk-48cf27ab` | "Only relevant where cash payment is allowed" | `cash-wage-payment-royal-decree-2015-12-26` (read; recorded in `lk-c20d2f0c`) | Limitation rewritten only: points to the 2015 procedure and says the PC 124 notice is not in the archive |
+| `lk-0b8817b7` | When a wage paid in scriptural money counts as paid | `scriptural-wage-payment-royal-decree-1986-03-05` art. 2 (`p-08d687e7c48e9bba1e238134`) | Timing added: the day the account is credited; third working day after the date on a posted circular cheque; first working day after hand-over. Limitation added. e14 to e18 |
+| `lk-3ec0cb20` | Implementing decree of art. 9quater (form, frequency) "not in the archive" | `performance-statement-royal-decree-1984-01-18` arts. 1 to 5 (`p-34f01c2983b667a71b5770ab`, `p-d0f1a5019edeb954f863ac3a`, `p-98d262cb4fd3a57c35f66287`, `p-1066feb2731e0bd86a6cdd30`, `p-1a406a298f12c668e35c8535`, `p-5f5a23a7ef36d7bab26aea35`, `p-7327777f226fa5f3e3e02825`) | Conditions added: the statement goes with each final pay statement; content per regime (arts. 2, 3, 3bis); daily entries the worker can consult; the art. 3ter relief for an employer whose register or devices record exact start and end times; retention under art. 25 of the 1980 social documents decree. Exception (art. 22, 3° regimes) and timing (1 January 1984; arts. 3bis and 3ter from the decree of 11 April 1985) added. Flie limitation rewritten. e6 to e19 |
+| `lk-f51fb8cb` | "The indexed minimums in force are not in a saved text" | `rva-temporary-unemployment-amounts` (`p-00019d76a3ae26aff251f2b4`), *not law* | Quantity added: from 1 September 2026, 65 % minimum EUR 70.14 and maximum 89.06; 60 % minimum 64.74 and maximum 82.33. The minimums equal the art. 115 § 4 base amounts x 1.02^30. Limitation rewritten with the ceiling discrepancy below. e21 to e23 |
+| `lk-e24d6632` | "RVA's guidance on strike and lock-out communications is not archived" | `rva-temporary-unemployment-strike-lockout` (`p-a4802f96af797152fe5174f9`, `p-2b60fa64225da59b4314b0ee`, `p-9fc2acd90e88095f27b27231`), *not law* | Timing added: the guidance confirms there is no specific deadline and asks for the communication as soon as the circumstances are known. Condition added: it can be changed until the management committee decides; the agency makes it for agency workers. e14 to e18 |
+| `lk-59d3fab5` | Whether any exception to the full-day rule covers construction | Same RVA page (`p-2313fb39aa34f75e83eff1de`), *not law* | Condition added: the guidance states the full-day rule (no half days) and names no construction exception. Limitation says this does not settle whether a ministerial category exists. e19 |
+| `lk-a23edc8c` | What the royal decree of 9 July 2024 removed from art. 137 | `temporary-unemployment-control-card-royal-decree-2024-07-09` title, arts. 3, 6, 7 (`p-9751d0a51633fe1f252ccadd`, `p-ad82bdd618fcca0120e2e2fd`, `p-ce4dbde25e4ffa6388fe6d64`, `p-65314ef2051f38a3b72de3a2`); RVA strike page (`p-aef2d303c2986f3b6d8a3df4`), *not law* | Timing rewritten: the decree repeals § 1, 2°, a), § 2, 3°, a), § 3 first paragraph and § 4 without reproducing them; it concerns the mandatory electronic control card, excludes the sheltered-workshop joint committee, and kept the old wording until 30 June 2025 for paper-card requests. Condition added from guidance: the paper C3.2A may no longer be handed out. e12 to e19 |
+| `lk-24b4292e` | Regional competence cited from a text that was not saved | `special-act-institutional-reform-1980-08-08` art. 6, § 1, IX, 7°, b) (`p-118839aca43a2b1cecc96324`) | Condition added: activation of unemployment benefits is regional, with the federal institutions as sole operators. Limitation rewritten. e15, e16 |
+
+#### Created
+
+None.
+
+#### Conflicts between sources
+
+- **Temporary-unemployment maximum (`lk-f51fb8cb`):** two RVA guidance pages disagree, and no legal text settles it. Both readings are recorded and neither is chosen.
+  - `rva-temporary-unemployment-wage-ceiling-t66` (*not law*): wage ceiling EUR 3,571.18 a month, which is EUR 137.35 a day and would give maximums of EUR 89.28 (65 %) and EUR 82.41 (60 %).
+  - `rva-temporary-unemployment-amounts` (*not law*): maximums of EUR 89.06 and EUR 82.33, valid from 1 September 2026.
+  - Limit C of art. 111 (legal text), indexed as 75.8270 x 1.02^30, gives EUR 137.35 a day, which matches T66 to within EUR 0.08 a month. How RVA reaches its table maximums was not reproduced.
+- No other conflict. On the strike communication deadline the guidance and art. 137 § 6 agree (none).
+
+#### Still open
+
+- **Cash payment in PC 124** (`lk-c20d2f0c`, `lk-48cf27ab`): the 2015 decree only sets the procedure. The notices themselves are on the FOD WASO website and are not archived; the Act of 23 August 2015 (transitional art. 4) is not archived either.
+- **1966 pay-statement list for PC 124** (`lk-cfd33865`): it applies only if the Joint Committee for Construction had no generally binding art. 15 decision on 1 January 1967; no such decision is archived.
+- **Hours statement** (`lk-3ec0cb20`): the 1984 decree is silent on variable part-time schedules (art. 11bis) and on the electronic form. Whether Flie's time records are a "register or suitable device" under art. 3ter, and meet the art. 25 retention rule, is a legal-judgment question; it is recorded as not established.
+- **Repealed art. 137, § 1, 2°, a)** (`lk-a23edc8c`): the wording is still not in a saved text. The link with the paper control card rests on the decree's title and RVA guidance. Whether the Minister extended the 30 June 2025 date was not checked.
+- **Deleted items 1°** of arts. 1 and 2 of the 1986 decree (royal decree of 19 November 2026): former content is not in the saved text.
+- **Regional activation schemes** (`lk-24b4292e`): which ones exist is not in a saved text.
+- **Ministerial category under art. 74, § 1** (`lk-59d3fab5`): still not found.
+- Unchanged from the first follow-up, because none of the saved texts address them:
+  - electronic notice and temporary sites under Work Rules Act art. 14 (`lk-a0505f3f`);
+  - scope of the one-fifth cap (`lk-316fbc7e`);
+  - PC 124 supplements as "wage" (`lk-41d3e82c`);
+  - decrees under Wage Protection Act arts. 2, 6 § 4, 20, 23 and 30 and Work Rules Act arts. 3 and 7;
+  - the acts behind Work Rules Act art. 6, § 1 (`lk-78b0ec4a`);
+  - the pre-2026 wording of art. 6, § 1, 1° (`lk-35b121b4`);
+  - the other sector decrees of 17 August 2013 (`lk-94396d73`).
+
+#### Final check (exit code)
+
+`python3 scripts/legal-review.py check > /dev/null; echo $?` printed 0. Prettier passes on all 44 batch files, every new quote was asserted as a substring of the re-extracted passage, and `scripts/__pycache__` was removed.
+
+### P1-050, archived texts
+
+26 of the 42 proposition files in the batch were edited; no file outside the batch was touched, nothing was committed and no proposition was created. Every new quote was asserted as an exact substring of the re-extracted passage before saving. All edited files keep `id` and `review: null` and carry the Fable 2026-12-09 CORRECTED entry, with no duplicates.
+
+#### Settled
+
+| File | What was open | Source id, passage | Change made |
+|---|---|---|---|
+| lk-15b54cc4 | What a level-1 penalty contains; penalty wording before 1 September 2026 | `criminal-code-book-1-introduction-act-2024-02-29` art. 36 (p-e5cdd8b34dc2904f7a1e8667, p-09892c27c0214f81e12315f4), art. 38 (p-257c8a997bf1e58b58c4c415, p-91ad39c1d294233194014d48), section headings (p-7ea4c9161d0067fdb1c1ef8e, p-528951bb091f0dbc9c5cedba), commencement (p-f0803676ea34e8a468ce19c1); `criminal-code-harmonisation-act-ii-2026-03-30` art. 194 (p-2fc9fa9acc19e1dffb531618) | Two conditions listing the level-1 penalties for natural and for legal persons. One timing claim: the fine was EUR 250 to 15,000 until 31 August 2026. Limitation rewritten. |
+| lk-f66d9fd2 | Same, for art. 227 | Same Criminal Code passages; harmonisation act art. 199 (p-67905d0da3e2bca2d1084cc4) | Same two conditions. Timing: the fine was EUR 100 to 20,000 before. New limitation. |
+| lk-82df3ad6 | What art. 78 does to the art. 13 penalties of the National Register Act | Criminal Code art. 78 (p-2c025f9cf55afa75c207eb8e), commencement (p-f0803676ea34e8a468ce19c1) | Two conditions: the fine of a special law is multiplied by 8 for facts from 1 September 2026, earlier facts take the surcharges of the time, and § 6 caps the penalty; the conversion list of 5° and 6° is quoted. Limitation rewritten; two points left open (below). |
+| lk-d3e7ffa5 | Same surcharge point, left unchanged in the first follow-up | Same art. 78 passage | Quantity added (multiplication by 8) and a limitation pointing to lk-82df3ad6. |
+| lk-8853bc0c | Art. 13 penalty; what "certified" means | Same art. 78 passage | Quantity added. Limitation rewritten: the source register records that Justel's list of 321 implementing decrees names none on the certified register, so that stays open. |
+| lk-0071098e | Royal decree on reporting discrepancies "not read" | `national-register-discrepancies-royal-decree-2008-03-19` art. 1 (p-9965afbc5bc81ae4a0191206), art. 2 (p-311fa63c2dedb5a1fe8b40eb), header (p-0d9a6bd19e124acabbcce64e), Report to the King (p-d669113b0f44ea34674328a3) | Two conditions: report by letter or electronically to the National Register service, with the reporter's identity, the difference and any supporting documents; per the Report (not normative) the Register only passes it on. Timing: in force 25 April 2008. Limitation rewritten. |
+| lk-5ec1c671 | Commencement of art. 24 and of the amended provisions | `mobility-greening-act-2021-11-25` art. 3 (p-78dcf183b96861ead3d84a27), art. 12 (p-f2442ddfa06dc2013ea551e6); `various-fiscal-provisions-act-2026-02-10` art. 56 (p-8aa6d1345de630f7de00e4de), art. 59 (p-11cc97f496b772ab84fd1b2c) | Two timing claims: in force 1 January 2026, applying from assessment year 2027; art. 24's amendment in effect 9 January 2026; the Act of 10 February 2026 amends ITC art. 66, § 4 again. Limitation rewritten. |
+| lk-8f265af6 | Commencement of ITC art. 550; art. 198bis not read; later version not analysed | Mobility act art. 10 (p-e903df95884981c8c569454f, p-cecee296d6ca5514a7d8f976), art. 12 (p-f2442ddfa06dc2013ea551e6, p-cb56690c50b409575ef277d4, p-0e24ddbdf2027d887a039dff); Act of 10 February 2026 arts. 58 and 59 (p-d82bff811c87c3cfe1073acb, p-11cc97f496b772ab84fd1b2c); `income-tax-code-art-550-income-2026` (p-e44961524d97eeeb04d4aceb, p-3969ee234b58fe72aa3d9a72); `income-tax-code-art-198bis-income-2026` (p-5e40cd9b1b25219759e8b43a) | Three timing claims: 1 January 2026 and assessment year 2027; art. 550 replaced again by art. 58 of the Act of 10 February 2026; changes scheduled for 2027 and 2028. Exception updated with the art. 198bis text. Limitations rewritten. |
+| lk-43fdf21d | ITC art. 36, § 2, tenth paragraph; the art. 66, § 1 percentage; art. 198bis | `income-tax-code-art-36-income-2026` (p-0471b2f284b2b7ccaa6e47b2); mobility act arts. 3, 5° and 4 (p-78dcf183b96861ead3d84a27, p-d0b8aaad34c28b54ebc1fa48); art. 198bis (p-5e40cd9b1b25219759e8b43a) | Two conditions: the definition of a plug-in hybrid; the zero-emission rates from 100 down to 67.5 pct. Exception updated. Limitations rewritten. |
+| lk-cebcfded | Consequence in art. 36, § 2, ninth paragraph inferred from anchor words | `income-tax-code-art-36-income-2026` (p-0471b2f284b2b7ccaa6e47b2, p-35717f969557edfd56e3e1aa); the income 2027 copy is identical for that paragraph | Condition with the full consolidated sentence and the FisconetPlus application note. Limitation rewritten; art. 66, § 1, fourth paragraph is still inferred. |
+| lk-ab893221 | Which sentence of art. 15 the "onbepaald" note concerns, and whether it is in force | `employment-competitiveness-act-1996-07-26` art. 41 (p-9b98c5e13ff09d6c2bcaedaa), art. 42 (p-9c613b790b105f0c04bdf611), art. 51 (p-4b2195e033e123ece9a7d14a), chapter V heading (p-2a6ddc46e9f1c1d0e452be0a) | Timing claim rewritten: only the last sentence (copy to the joint committee chair) is concerned; in force six months after chapter V, itself at the latest 1 May 1997. Limitation rewritten. |
+| lk-cfdcc921 | Amount of the birth-leave benefit | `health-insurance-royal-decree-1996-07-03` art. 223bis (p-aee04f01c77c03989f35e77e) | Art. 223bis does set the benefit. Quantity: the last seventeen days, 82 pct. of lost wage, wage counted up to EUR 104.1568 a day from 1 September 2026. Timing: amendment notes of 24 April and 12 November 2026. New limitation. |
+| lk-c55d8418 | Benefit that tops up a lower wage after a maternity-protection measure | Same decree, art. 219ter (p-388f82c6f62020a408995c50) | Condition: maternity benefit of 60 pct. of the difference. New limitation. Not on your list, but the same saved text settles it. |
+| lk-065ddfdb | Whether the Fund pays the complement to the half wage | `pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps` art. 3 (p-29a693436467980c32bf0ae8); `pc124-cao-2019-02-14-stamps` art. 2 (p-7e97273d9b6875796b1c1dc1) | Condition: 2.10 pct. contribution, of which 2 pct. is for bad-weather stamps; foreign employers outside the stamp rules owe the full guaranteed day wage. Partly settled only (below). |
+| lk-7b9c29e6 | Whether time credit falls under art. 62 | `nar-cao-103-time-credit-coordinated` art. 7 (p-e81351336c195d8909f87164), arts. 22 and 23 (p-e10c648094ef4d91721bbaf3, p-067db7e46c41be2f2d4e34fa) | Limitation rewritten only: agreement no. 103 is not among the bases art. 62 lists and treats career break under the Recovery Act as a separate scheme. Not settled. |
+| 15 files on the royal decree of 10 June 2001 | "Amendments after 9 March 2022 were not checked" | `docs/texts-to-download.md`: Justel's page retrieved again on 9 December 2026, still updated to 9 March 2022 | Sentence removed and a "9 December 2026, archived texts:" limitation added. |
+
+The 15 files are lk-065ddfdb, 25faa330, 486ae3d4, 4d056a14, 66714027, 7809be0b, 7b9c29e6, 83dfe980, c55d8418, ca98e31f, cfdcc921, e50aead9, eb04a59f, ec417d63 and ffd44207. For 486ae3d4, 66714027, 7809be0b and ec417d63 this limitation is the only change, yet they carry the CORRECTED entry as the brief's rule requires.
+
+Three items are my own reading or arithmetic, and the limitations say so:
+- **Fine minimum:** that the Code's EUR 200 minimum survives the derogation in Privacy Act arts. 222 and 227.
+- **Art. 13 fine:** EUR 16,000 to 320,000, being 2,000 to 40,000 multiplied by 8.
+- **Art. 41 date:** 1 November 1997 as the latest commencement.
+
+One small deviation: in the four tax files the old "Archived Justel text…" limitation line was edited in place without the "9 December 2026, archived texts:" prefix; the prefixed line sits beside it.
+
+#### Created
+
+None.
+
+#### Conflicts between sources
+
+None on a value Flie's behaviour depends on. Documentation only:
+- **ITC art. 550, end dates:** the Act of 18 December 2025 (art. 26) reads "tot en met 31 december 2025" and "tot en met 30 juni 2023". The Act of 10 February 2026 (art. 58), which replaced the article, and FisconetPlus read "tot 31 december 2025" and "tot 30 juni 2023". Both are recorded in lk-8f265af6; neither is chosen.
+- **ITC art. 66, § 4:** two amending routes lead to the same reference to §§ 1 and 1/1 and art. 550 (art. 3, 8° of the 2021 Act as rewritten in 2025, and art. 56, 3° of the Act of 10 February 2026). Recorded in lk-5ec1c671.
+- **Download list versus the text:** `docs/texts-to-download.md` says the bad-weather complement is in `pc124-cao-2026-02-05-supplementary-unemployment-allowances`. That agreement's "wettelijke vergoeding" is the art. 51, § 8 supplement for temporary-unemployment days (EUR 2 a day, arts. 13 and 14), not the complement to the half wage of the interrupted day. Recorded in lk-065ddfdb; the download list was not edited because it is outside the batch.
+
+#### Still open
+
+- **Art. 13 prison term (lk-82df3ad6, d3e7ffa5, 8853bc0c):** art. 78, § 1 names up to five years of "gevangenisstraf" (6°) and five to ten years of "opsluiting of hechtenis" (5°), both level 3, but not ten years of "gevangenisstraf". This is a legal-judgment point.
+- **Surcharges:** how the "2,5 opdecimes" of the 1952 Act from 1 September 2026 relate to the multiplication by 8. The Act of 3 March 2026 (harmonisation I) is not saved; harmonisation II does not mention the National Register Act (full-text search).
+- **"Certified" register (lk-8853bc0c):** no implementing text exists in Justel's list.
+- **Reporting duty (lk-0071098e):** the texts say "anyone" and attach no sanction; whether a private employer without Register access can "find" a difference is a question of application.
+- **Bad-weather complement (lk-065ddfdb):** no saved agreement says in terms that the stamp is the complement of art. 2 of the 1981 decree. Whether the 2013 agreement is still in force unchanged, and the stamp's value, are not established.
+- **Time credit (lk-7b9c29e6):** sub-sections 3 and 3bis of the Recovery Act and the RSZ instructions on declaring time credit are not saved.
+- **Tax:** ITC arts. 32/1, 32/2 and 66 were not saved, so lk-68abbdd5 is unchanged and art. 66, § 1, fourth paragraph is still inferred. The saved art. 198bis has no title heading, so the taxpayers it concerns are not shown.
+- **Work rules (lk-ab893221):** the royal decree setting the commencement of chapter V of the 1996 Act is not saved, so the exact date is unknown.
+- **Birth leave (lk-cfdcc921):** the art. 223bis wording between 2023 and the 2026 amendment, and how the lost wage is calculated, were not read.
+- **Unchanged from the first follow-up:** Judicial Code arts. 1034ter to 1034sexies (lk-45558677), the app or head-office notice questions, "dagloon" for hourly workers, good-conduct certificates and "strictly necessary" storage.
+
+#### Final check (exit code)
+
+`python3 scripts/legal-review.py check > /dev/null; echo $?` printed 0. Prettier reports all 26 edited files formatted. `scripts/__pycache__` was removed. The working tree has 25 other modified proposition files; they are outside this batch and were not touched by me.
