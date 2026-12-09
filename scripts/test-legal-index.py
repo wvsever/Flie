@@ -101,6 +101,7 @@ class LegalIndexTests(unittest.TestCase):
         class Result:
             stdout = ("Art. 1. This is a readable first page.\n§ 1. More text.\f"
                       "\fArt. 2. Readable third page.\f").encode()
+            stderr = b""
         with patch.object(index.subprocess, "run", return_value=Result()):
             blocks, notes = index.extract(pathlib.Path("test.pdf"), b"")
         self.assertEqual([b.page for b in blocks], [1, 1, 3])
