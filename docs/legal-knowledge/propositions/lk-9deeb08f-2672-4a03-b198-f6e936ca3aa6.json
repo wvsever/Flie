@@ -63,7 +63,7 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-05679021c8c8cf0f052094e5",
       "versionId": "",
-      "quote": "of die voor eigen rekening wordt uitgebaat door een openbare instantie of een natuurlijke persoon of rechtspersoon die zich houdt aan de bepalingen van dezelfde titel en dezelfde bijlage"
+      "quote": "of die voor eigen rekening wordt uitgebaat door een openbare instantie of een natuurlijke persoon of rechtspersoon die zich houdt aan de bepalingen van dezelfde titel en dezelfde bijlage met uitzondering van de bepalingen onder e), i), j) en k);"
     },
     {
       "id": "e8",
@@ -88,30 +88,70 @@
       "passageId": "p-bfcbf714b305cd30f6ed95c0",
       "versionId": "",
       "quote": "Voor via een gekwalificeerde elektronische archiveringsdienst bewaarde elektronische gegevens en elektronische documenten geldt het vermoeden van integriteit van de gegevens en van juistheid van de oorsprong van de gegevens"
+    },
+    {
+      "id": "e11",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-dec1a974420223aa3997ce06",
+      "versionId": "",
+      "quote": "Het gewaarmerkt afschrift dat gemaakt werd overeenkomstig artikel 1, vierde lid, van de wet van 16 maart 1803 op het notarisambt of overeenkomstig artikel 126 van de nieuwe gemeentewet heeft dezelfde wettelijke bewijswaarde als het geschrift waarvan het, tot betichting van valsheid, verondersteld wordt een getrouwe en duurzame kopie te zijn."
+    },
+    {
+      "id": "e12",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-dec1a974420223aa3997ce06",
+      "versionId": "",
+      "quote": "(1)<W 2024-03-28/60, art. 44, 002; Inwerkingtreding : 08-04-2024>"
     }
   ],
   "actor": {
     "text": "A party producing a copy of a private writing as evidence (for Flie: a company relying on digitised or archived documents such as signed forms or photos of paper documents).",
-    "evidenceIds": ["e1", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e3"
+    ]
   },
   "action": {
     "text": "A copy made through a qualified electronic archiving service has the same legal evidential value as the private writing it is presumed, until proven otherwise, to copy faithfully and durably, without the original having to be produced; in all other cases, unless the law provides otherwise, a copy is a factual presumption or a beginning of proof in writing.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
   },
   "conditions": [
     {
-      "text": "A qualified electronic archiving service is an electronic archiving service (storing electronic data or digitising paper documents) provided by a qualified trust service provider complying with Book XII title 2 and annex I, or operated for own account by a public body, natural or legal person complying with the same title and annex (with some exceptions).",
-      "evidenceIds": ["e5", "e6", "e7"]
+      "text": "A qualified electronic archiving service is an electronic archiving service (storing electronic data or digitising paper documents) provided by a qualified trust service provider complying with Book XII title 2 and annex I, or operated for own account by a public body, natural or legal person complying with the same title and annex with the exception of the provisions under e), i), j) and k).",
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7"
+      ]
     },
     {
       "text": "The eIDAS Regulation as amended by Regulation (EU) 2024/1183 now also defines a qualified electronic archiving service at EU level (provided by a qualified trust service provider meeting art. 45 undecies): data it keeps are presumed intact and of correct origin, and data kept by any other electronic archiving service may not be denied legal effect or admissibility solely because they are electronic or not kept by a qualified service.",
-      "evidenceIds": ["e8", "e9", "e10"]
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e10"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "If the original still exists, its production can always be demanded for copies that are not made by a qualified service.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
+    },
+    {
+      "text": "A certified copy made under art. 1, fourth paragraph, of the Notaries Act of 16 March 1803 or art. 126 of the New Municipal Act also has the same legal evidential value as the writing, of which it is presumed a faithful and durable copy until a forgery claim; this paragraph was inserted by the Act of 28 March 2024, in force 8 April 2024 (amendment note 1). “In all other cases” in the action therefore means copies that are neither such certified copies nor made by a qualified archiving service.",
+      "evidenceIds": [
+        "e11",
+        "e12"
+      ]
     }
   ],
   "timing": [],

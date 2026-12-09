@@ -4,9 +4,7 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a negative invoice (type 380 with negative amounts, prices stay positive); receivers must support both; a credit note or negative invoice may refer to the preceding invoice number, with its issue date when the number is not unique",
   "jurisdiction": "BE",
-  "regulatoryIds": [
-    "REG-019a5498-2f02-43db-8529-6529811af2ee"
-  ],
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
     {
       "id": "e1",
@@ -91,42 +89,26 @@
   ],
   "actor": {
     "text": "Seller correcting or crediting an earlier Peppol invoice; receiving systems.",
-    "evidenceIds": [
-      "e3"
-    ]
+    "evidenceIds": ["e3"]
   },
   "action": {
     "text": "Correct by a credit note, where the document type does the crediting and amounts keep their sign, or by a negative invoice, where the sign does the crediting; receiving systems must accept both.",
-    "evidenceIds": [
-      "e4",
-      "e5",
-      "e3"
-    ]
+    "evidenceIds": ["e4", "e5", "e3"]
   },
   "conditions": [
     {
       "text": "Negative invoice: all document-level amounts are negative, while the item price stays positive.",
-      "evidenceIds": [
-        "e6",
-        "e7"
-      ]
+      "evidenceIds": ["e6", "e7"]
     },
     {
       "text": "Reference to the corrected invoice: invoice number (mandatory in each reference) and its issue date where the number is not unique; for corrections of many invoices, the invoicing period with an explanatory note may be given instead.",
-      "evidenceIds": [
-        "e8",
-        "e9",
-        "e10"
-      ]
+      "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
   "exceptions": [
     {
       "text": "Negative grand totals are supported, for example where a prepayment is settled through a final invoice.",
-      "evidenceIds": [
-        "e1",
-        "e2"
-      ]
+      "evidenceIds": ["e1", "e2"]
     }
   ],
   "timing": [],

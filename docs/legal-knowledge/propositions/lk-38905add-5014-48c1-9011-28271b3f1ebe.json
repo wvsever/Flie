@@ -4,9 +4,7 @@
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): exempt (E), zero-rated (Z), export (G), intra-community (K) and not-subject (O) items carry rate 0 (O carries no rate), exactly one breakdown of that category with tax 0; E, G, K and O need an exemption reason, Z none; K also needs the buyer's VAT identifier, a delivery date or period and the deliver-to country; O excludes VAT identifiers and any other category on the same invoice",
   "jurisdiction": "BE",
-  "regulatoryIds": [
-    "REG-019a5498-2f02-43db-8529-6529811af2ee"
-  ],
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
     {
       "id": "e1",
@@ -163,9 +161,7 @@
   ],
   "actor": {
     "text": "Seller issuing a Peppol BIS Billing 3.0 invoice with items that are exempt, zero-rated, exported, intra-community supplies or not subject to VAT.",
-    "evidenceIds": [
-      "e1"
-    ]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Code these items with rate 0 (no rate for O), show exactly one breakdown of the category with tax 0, and add an exemption reason for E, G, K and O but not for Z.",
@@ -188,19 +184,11 @@
   "conditions": [
     {
       "text": "Export (G) needs the seller's VAT identifier or tax representative VAT identifier; intra-community supply (K) also the buyer's VAT identifier, an actual delivery date or invoicing period and the deliver-to country code.",
-      "evidenceIds": [
-        "e5",
-        "e7",
-        "e8",
-        "e9"
-      ]
+      "evidenceIds": ["e5", "e7", "e8", "e9"]
     },
     {
       "text": "Not subject to VAT (O): no seller, tax representative or buyer VAT identifier, and no other VAT breakdown on the same invoice.",
-      "evidenceIds": [
-        "e10",
-        "e12"
-      ]
+      "evidenceIds": ["e10", "e12"]
     }
   ],
   "exceptions": [],
