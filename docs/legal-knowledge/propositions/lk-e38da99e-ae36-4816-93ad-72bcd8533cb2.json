@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-e38da99e-ae36-4816-93ad-72bcd8533cb2",
+  "kind": "obligation",
+  "title": "Place, time and imputation of payment (Civil Code arts. 5.203 and 5.208): payment is made at the place the contract designates, failing that for a specific object where it was when the obligation arose, otherwise at the debtor's domicile, and as soon as the debt is due; a debtor of several debts may declare which debt it pays unless that imputation conflicts with the law or the contract",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-f21d2e9b2f890a6e4d171db6",
+      "versionId": "",
+      "quote": "De betaling moet worden gedaan op de plaats die door het contract is aangewezen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-f21d2e9b2f890a6e4d171db6",
+      "versionId": "",
+      "quote": "Indien geen plaats is aangewezen, moet, wanneer het een zeker voorwerp betreft, de betaling worden gedaan op de plaats waar het voorwerp van de verschuldigde prestatie, zich bevond ten tijde van het ontstaan van de verbintenis."
+    },
+    {
+      "id": "e3",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-f21d2e9b2f890a6e4d171db6",
+      "versionId": "",
+      "quote": "Buiten deze twee gevallen moet de betaling worden gedaan aan de woonplaats van de schuldenaar."
+    },
+    {
+      "id": "e4",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-f21d2e9b2f890a6e4d171db6",
+      "versionId": "",
+      "quote": "Ze moet worden gedaan zodra de schuld opeisbaar is."
+    },
+    {
+      "id": "e5",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-008c11d1fe336d45eb401126",
+      "versionId": "",
+      "quote": "De schuldenaar van verscheidene schulden heeft het recht om, wanneer hij betaalt, te verklaren welke schuld hij wil voldoen, tenzij die toerekening in strijd is met de wet of met het contract."
+    }
+  ],
+  "actor": {
+    "text": "A debtor making a payment.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "Pay at the contractually designated place, as soon as the debt is due; when paying several debts, the debtor may declare which debt the payment settles.",
+    "evidenceIds": ["e1", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Without a designated place: for a specific object, where the object was when the obligation arose; otherwise at the debtor's domicile.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The debtor's imputation does not apply where it conflicts with the law or the contract.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Payment is due as soon as the debt is due (opeisbaar).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-c4d9cff9b2a53cefc0d895cb8b02227d (civil-code-book-5-obligations-2022). Assigned passages p-f21d2e9b2f890a6e4d171db6, p-008c11d1fe336d45eb401126.",
+    "Source: Justel consolidated Dutch text of Civil Code Book 5 (Act of 28 April 2022; in force 1 January 2023 and updated to 1 July 2024 per the source register). Justel lists the Act of 22 July 2026 amending other Book 5 articles (5.11, 5.74, 5.80, 5.89, 5.160), not in this copy; amendments to the cited articles and their force on 9 December 2026 were not verified. The extraction shows '§' and '°' as replacement characters.",
+    "Book 5 applies to legal acts and facts according to the transitional rules of the Act of 28 April 2022 (not read in this batch); contracts concluded before 1 January 2023 may remain under the old Civil Code.",
+    "Arts. 5.209-5.210 (imputation when the debtor makes no choice) were not read. Payment terms for commercial transactions are governed by the late-payment Act of 2 August 2002, not read here.",
+    "For Flie: an invoice export may show the contractual due date and payment place as office data; Flie must not compute which debt a payment settles.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
