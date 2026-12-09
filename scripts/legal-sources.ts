@@ -3856,6 +3856,28 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'flemish-industrial-emissions-decree-2026-10-01',
+    title:
+      'Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/10/01/2026008277/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f930a0e89f286c2435ad67828b375137569c5ac5f058222d1bf2e87732bacb86',
+  },
+  {
+    id: 'flemish-air-quality-decree-2026-10-01',
+    title:
+      'Flemish government decree of 1 October 2026 amending VLAREM II and other decrees to implement European rules on air quality, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/10/01/2026008291/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f',
+  },
+  {
     id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07',
     title:
       'Royal decree of 7 October 2022 making binding the PC 124 agreement of 16 December 2021 on training (170940/CO/124), and its amending agreement of 12 May 2022 (174205/CO/124), with both annexed; Gazette 30 January 2023',

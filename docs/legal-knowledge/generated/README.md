@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 854. Passage ranges: 108927.
+Sources: 856. Passage ranges: 109332.
 
 ## Extraction status
 
-- EXTRACTED: 839
+- EXTRACTED: 841
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 3
 - NO_COPY: 3
@@ -461,6 +461,7 @@ Sources: 854. Passage ranges: 108927.
 | [Royal decree of 27 September 1966 on the data of the statement handed over at each final payment of wages in the private sector, Justel](sources/final-pay-statement-royal-decree-1966-09-27.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
+| [Flemish government decree of 1 October 2026 amending VLAREM II and other decrees to implement European rules on air quality, Justel](sources/flemish-air-quality-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 170 |
 | [Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text](sources/flemish-architect-exemption-decree-2003-05-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
@@ -484,6 +485,7 @@ Sources: 854. Passage ranges: 108927.
 | [Flemish decree of 12 July 2013 on immovable heritage, Codex Vlaanderen open data](sources/flemish-heritage-decree-2013.md) | VERIFIED | EXTRACTED | 285 |
 | [Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data](sources/flemish-heritage-government-decree-2014.md) | VERIFIED | EXTRACTED | 659 |
 | [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
+| [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions, Justel](sources/flemish-industrial-emissions-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 235 |
 | [Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)](sources/flemish-klip-decree-2008.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)](sources/flemish-klip-government-decree-2009.md) | VERIFIED | EXTRACTED | 15 |
 | [Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)](sources/flemish-lez-annex-gazette-2017-05-09.md) | VERIFIED | EXTRACTED | 1955 |

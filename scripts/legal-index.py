@@ -4,6 +4,7 @@ import argparse
 import collections
 import concurrent.futures
 import dataclasses
+import functools
 import hashlib
 import json
 import os
@@ -136,9 +137,16 @@ def codex_text_dates(blocks):
 CACHE = ROOT / ".cache/legal-index"
 
 
+@functools.cache
+def pdftotext_version():
+    """Version banner of the pdftotext on PATH; poppler and xpdf lay out text differently."""
+    run = subprocess.run(["pdftotext", "-v"], capture_output=True)
+    return run.stdout + run.stderr
+
+
 def pdf_text(path, raw):
-    """pdftotext stdout, cached by content hash (the key also covers the pdftotext command line)."""
-    key = sha(b"pdftotext -layout -enc UTF-8\0" + raw)
+    """pdftotext stdout, cached by content hash (the key also covers the pdftotext version and command line)."""
+    key = sha(pdftotext_version() + b"\0pdftotext -layout -enc UTF-8\0" + raw)
     cached = CACHE / (key + ".txt")
     try:
         return cached.read_bytes()
