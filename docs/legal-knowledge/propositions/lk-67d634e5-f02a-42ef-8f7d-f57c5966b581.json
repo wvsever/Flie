@@ -2,9 +2,11 @@
   "schemaVersion": "1.0.0",
   "id": "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
   "kind": "threshold",
-  "title": "Employer assesses indoor air quality in work rooms and keeps CO2 usually below 900 ppm or ventilation at least 40 m³/h per person (1200 ppm or 25 m³/h if pollution sources are removed and advice was sought); rooms permitted after 1 January 2020 must comply, others need an action plan (Code art. III.1-34)",
+  "title": "Employer assesses indoor air quality in work rooms and keeps CO2 usually below 900 ppm or ventilation at least 40 m³/h per person (1200 ppm or 25 m³/h if pollution sources are removed and advice was sought); rooms in buildings built, converted or renovated with a building application after 1 January 2020 must comply, others need an action plan (Code art. III.1-34)",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -53,33 +55,99 @@
       "passageId": "p-be909e52383b16784785c640",
       "versionId": "",
       "quote": "stelt de werkgever een actieplan op, in overleg met de bevoegde preventieadviseur en met het comit"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "Daartoe voert de werkgever overeenkomstig artikel I.2-6 een risicoanalyse uit van de binnenluchtkwaliteit in de werklokalen"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "de werkgever kan op basis van de resultaten van de risicoanalyse aantonen dat de werknemers een gelijkwaardig of beter beschermingsniveau genieten wat de binnenluchtkwaliteit betreft, doordat de verontreinigingsbronnen bedoeld in"
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "werden uitgeschakeld of aanzienlijk werden verminderd, bijvoorbeeld door het gebruik van emissiearme materialen;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "de werkgever heeft hierover voorafgaand het advies gevraagd van de bevoegde preventieadviseur en van het comit"
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "waarin de nodige technische en/of organisatorische maatregelen op korte, middellange en lange termijn worden vastgelegd, evenals een tijdspad voor de implementatie van deze maatregelen"
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "quote": "en het actieplan worden opgenomen in het globaal preventieplan."
     }
   ],
   "actor": {
     "text": "Employer, for work rooms in its own premises.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Ensures good indoor air quality, assesses it in a risk analysis, and takes measures so that CO2 is usually below 900 ppm or ventilation is at least 40 m³/h per person present.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e7"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "1200 ppm or 25 m³/h per person suffice if the risk analysis shows equivalent protection because pollution sources were removed or strongly reduced and the prevention adviser and Committee were consulted beforehand.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3",
+        "e8",
+        "e9",
+        "e10"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Rooms in buildings built, converted or renovated under a building application after 1 January 2020 must meet the values; other rooms that cannot need an action plan with short-, medium- and long-term measures and a timetable, included in the global prevention plan.",
-      "evidenceIds": ["e5", "e6"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e11",
+        "e12"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "'Usually below' means below the value 95% of the time of use, calculated over at most 8 hours, assuming an outdoor concentration of 400 ppm.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "limitations": [

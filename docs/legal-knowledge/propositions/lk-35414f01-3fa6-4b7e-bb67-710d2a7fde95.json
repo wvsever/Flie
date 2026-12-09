@@ -4,7 +4,9 @@
   "kind": "prohibition",
   "title": "Portable containers of extremely flammable, highly flammable and flammable liquids may only be stored in open stores, closed stores or safety cabinets, never in basements; stores have impermeable non-combustible bunded floors, outward-opening self-closing doors and ventilation, and liquids stay in closed containers protected from sun and heat (Code arts. III.5-6 to III.5-9, III.5-11, III.5-12, III.5-14)",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -101,31 +103,83 @@
       "passageId": "p-fa5050a705ffa9b1818c9f2d",
       "versionId": "",
       "quote": "moet eveneens voldoen aan de bepalingen van bijlage III.5-1."
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-740fd908ee1308e9663732a4",
+      "versionId": "",
+      "quote": "mag enkel geschieden op plaatsen daartoe bestemd, te weten:"
+    },
+    {
+      "id": "e14",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-f458fdfc6a825c0309e84f4c",
+      "versionId": "",
+      "quote": "De vloer van de open en gesloten opslagplaatsen en de bodem van de veiligheidskasten moeten kuipvormig uitgevoerd worden en geconstrueerd uit onbrandbare materialen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-4f11c4744fc8a013e256e654",
+      "versionId": "",
+      "quote": "Indien dit om bedrijfstechnische redenen vereist is mogen de deuren in afwijking van artikel 52 van het ARAB tijdelijk geopend blijven."
     }
   ],
   "actor": {
     "text": "Employer storing extremely flammable, highly flammable or flammable liquids in portable containers above the art. III.5-1 thresholds.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Stores them only in open stores, closed stores or safety cabinets; building such stores in basements is forbidden.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e13"
+    ]
   },
   "conditions": [
     {
       "text": "Safety cabinets have a drip tray and doors that close by themselves in a fire; store-room doors open outward and close automatically in a fire.",
-      "evidenceIds": ["e5", "e6", "e7"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7"
+      ]
     },
     {
       "text": "Floors of stores and bottoms of cabinets are bunded, non-combustible, impermeable and resistant to the liquids; all stores are adequately ventilated; storage also meets annex III.5-1.",
-      "evidenceIds": ["e8", "e9", "e12"]
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e12",
+        "e14"
+      ]
     },
     {
       "text": "The liquids are kept in closed containers protected from sunlight and any heat source.",
-      "evidenceIds": ["e10", "e11"]
+      "evidenceIds": [
+        "e10",
+        "e11"
+      ]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Store-room doors may temporarily stay open where operational reasons require it, by derogation from ARAB art. 52; they must still close automatically in a fire.",
+      "evidenceIds": [
+        "e15",
+        "e7"
+      ]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
