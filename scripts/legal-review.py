@@ -23,6 +23,10 @@ PROP_ID = re.compile(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}
 CAND_ID = re.compile(r"k-[a-f0-9]{32}\Z")
 PASSAGE_ID = re.compile(r"p-[a-f0-9]{24}\Z")
 HEX = re.compile(r"[a-f0-9]{64}\Z")
+REQUIRED = ["schemaVersion", "id", "kind", "title", "jurisdiction", "regulatoryIds", "evidence", "actor",
+            "action", "conditions", "exceptions", "timing", "quantities", "limitations", "review"]
+VERDICTS = {"OK", "CORRECTED", "NEEDS_HUMAN", "REJECT_RECOMMENDED"}
+REPORT = re.compile(r"docs/legal-knowledge/research-results/[^#/]+\.md(#[a-z0-9-]+)?\Z")
 
 
 def encoded(value):
@@ -178,14 +182,30 @@ def date(value):
 
 
 def proposition_digest(proposal):
-    return digest(encoded({k: v for k, v in proposal.items() if k != "review"}))
+    """Hash the claims only: a review record or a second opinion does not change what is claimed."""
+    return digest(encoded({k: v for k, v in proposal.items() if k not in {"review", "secondOpinions"}}))
 
 
-def validate(proposal, registry, indexed, topics, load_text):
+def second_opinions(proposal, report_exists):
+    """Advisory second readings (for example by Fable). They never change the review status."""
+    opinions = proposal.get("secondOpinions", [])
+    if not isinstance(opinions, list) or ("secondOpinions" in proposal and not opinions):
+        raise ValueError("secondOpinions must be a non-empty array when present")
+    previous = None
+    for item in opinions:
+        exact_keys(item, ["reviewer", "reviewedOn", "verdict", "report"])
+        day = date(item["reviewedOn"])
+        report = item["report"]
+        if (not nonempty(item["reviewer"]) or item["verdict"] not in VERDICTS or day > datetime.date.today()
+                or (previous and day < previous) or not isinstance(report, str)
+                or not REPORT.fullmatch(report) or not report_exists(report.split("#")[0])):
+            raise ValueError("invalid second opinion")
+        previous = day
+
+
+def validate(proposal, registry, indexed, topics, load_text, report_exists=lambda path: True):
     """No automatic promotion. Verify quotation and metadata, not legal entailment."""
-    exact_keys(proposal, ["schemaVersion", "id", "kind", "title", "jurisdiction", "regulatoryIds",
-        "evidence", "actor", "action", "conditions", "exceptions", "timing", "quantities",
-        "limitations", "review"])
+    exact_keys(proposal, REQUIRED + (["secondOpinions"] if "secondOpinions" in proposal else []))
     if (proposal["schemaVersion"] != VERSION or not PROP_ID.fullmatch(proposal["id"])
             or proposal["kind"] not in KINDS or not nonempty(proposal["title"])
             or proposal["jurisdiction"] not in {"BE", "BE-VLG", "BE-WAL", "BE-BRU", "EU", "UNKNOWN"}):
@@ -227,6 +247,7 @@ def validate(proposal, registry, indexed, topics, load_text):
         raise ValueError("unused evidence")
     if not isinstance(proposal["limitations"], list) or not proposal["limitations"] or not all(nonempty(x) for x in proposal["limitations"]):
         raise ValueError("limitations are required")
+    second_opinions(proposal, report_exists)
     review = proposal["review"]
     if review is None:
         return "PROPOSED"
@@ -273,12 +294,13 @@ def check(root, output=None):
             raise ValueError("duplicate or misnamed proposition")
         seen.add(pid)
         try:
-            state = validate(proposal, registry, indexed, topics, text)
+            state = validate(proposal, registry, indexed, topics, text, lambda path: (root / path).is_file())
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError(f"{path.name}: {error}") from error
         report.append({"id": pid, "title": proposal["title"], "status": state,
                        "sha256": proposition_digest(proposal), "kind": proposal["kind"],
                        "regulatoryIds": proposal["regulatoryIds"],
+                       "secondOpinions": [o["verdict"] for o in proposal.get("secondOpinions", [])],
                        "sourceIds": sorted({e["sourceId"] for e in proposal["evidence"]})})
     result = {"schemaVersion": VERSION, "propositionCount": len(report),
               "byStatus": dict(collections.Counter(p["status"] for p in report)), "propositions": report}
