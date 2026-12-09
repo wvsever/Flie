@@ -56,6 +56,38 @@
       "passageId": "p-9705091efaebe8b9f3f9b9b6",
       "versionId": "",
       "quote": "automatisch een einde aan elke aanvullende overeenkomst, zonder kosten voor de consument"
+    },
+    {
+      "id": "e7",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-726448d68da9af4d4b143b3c",
+      "versionId": "",
+      "quote": "tenzij de consument uitdrukkelijk met een ander betaalmiddel heeft ingestemd"
+    },
+    {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-726448d68da9af4d4b143b3c",
+      "versionId": "",
+      "quote": "mag de onderneming, voor wat betreft verkoopovereenkomsten, wachten met de terugbetaling totdat hij alle goederen heeft teruggekregen, of totdat de consument heeft aangetoond dat hij de goederen heeft teruggezonden, naar gelang welk tijdstip eerst valt."
+    },
+    {
+      "id": "e9",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-726448d68da9af4d4b143b3c",
+      "versionId": "",
+      "quote": "Behoudens wanneer de onderneming heeft aangeboden zelf de goederen af te halen"
+    },
+    {
+      "id": "e10",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-92adad804eed7cc165cff70c",
+      "versionId": "",
+      "quote": "de consument er niet uitdrukkelijk om heeft verzocht met de uitvoering van de dienst te beginnen tijdens de herroepingstermijn overeenkomstig artikel VI.65"
     }
   ],
   "actor": {
@@ -64,7 +96,7 @@
   },
   "action": {
     "text": "Refunds all payments received, including delivery costs where applicable, without delay and within 14 days, using the original payment method unless the consumer expressly agreed otherwise; collects at its own cost goods delivered to the consumer's home at conclusion that cannot be returned by ordinary post.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1", "e2", "e3", "e7"]
   },
   "conditions": [
     {
@@ -75,11 +107,15 @@
   "exceptions": [
     {
       "text": "The consumer bears no cost for services performed during the withdrawal period if the enterprise failed to give the withdrawal information (or the information on proportionate costs) or no express request was made.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": ["e5", "e10"]
     },
     {
       "text": "Withdrawal automatically ends any ancillary contract without cost to the consumer.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "For sales contracts the enterprise may wait with the refund until it has received all the goods back or the consumer has shown that the goods were sent back, whichever comes first, unless it offered to collect the goods itself (art. VI.70 § 3).",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
   "timing": [],

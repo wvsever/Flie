@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "From 1 January 2026 a taxable person established in Belgium (not under the small-business exemption scheme of VAT Code art. 56, nor a bankrupt for the bankrupt activity) must issue, or have issued in its name, a structured electronic invoice for non-exempt supplies of goods or services to a taxable person that must give its Belgian VAT number (or a VAT-unit member), including invoices for advance payments; a structured electronic invoice is one drawn up, sent and received in a structured electronic form allowing automatic processing (Act of 6 February 2024 arts. 2, 3 and 6; VAT Code arts. 1 § 13, 3° and 53 § 2bis)",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -77,34 +79,81 @@
       "passageId": "p-d87d3365b15a57a74670e78f",
       "versionId": "",
       "quote": "of laat hij in zijn naam en voor zijn rekening, door zijn medecontractant of door een derde, een dergelijke factuur uitreiken:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "e-invoicing-act-2024-02-06",
+      "sourceSha256": "987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40",
+      "passageId": "p-d87d3365b15a57a74670e78f",
+      "versionId": "",
+      "quote": "ofwel, een btw-eenheid in de zin van artikel 4,"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "versionId": "",
+      "quote": "De in het eerste lid bedoelde belastingplichtige is er niet toe gehouden een gestructureerde elektronische factuur uit te reiken of te laten uitreiken wanneer de bestemmeling van die in deze paragraaf bedoelde gestructureerde elektronische factuur om technische redenen niet in staat is om die factuur zelf of via een derde in zijn naam en voor zijn rekening te ontvangen."
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "versionId": "",
+      "quote": "De in het eerste lid bedoelde belastingplichtige blijft in dat geval echter onderworpen aan de verplichting om een factuur uit te reiken overeenkomstig paragraaf 2."
     }
   ],
   "actor": {
     "text": "Taxable person established in Belgium, excluding those under the art. 56 small-business exemption scheme and bankrupt taxable persons for the bankrupt activity.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "action": {
     "text": "Issue (or have issued in its name by the customer or a third party) a structured electronic invoice for supplies not exempt under VAT Code art. 44 to a taxable person that must communicate its Belgian VAT number for the transaction, or to a VAT unit through a member's sub-number; also when VAT becomes chargeable on (part of) the price in advance.",
-    "evidenceIds": ["e2", "e3", "e4", "e5", "e9"]
+    "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e9",
+      "e10"
+    ]
   },
   "conditions": [
     {
       "text": "A structured electronic invoice is drawn up, sent and received in a structured electronic form allowing its automatic and electronic processing (new VAT Code art. 1 § 13, 3°).",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6"
+      ]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The consolidated VAT Code art. 53 § 2bis (FisconetPlus copy, archived as vat-code-art-53) has a last paragraph that the Act of 6 February 2024 did not contain: no structured electronic invoice is due when the recipient cannot, for technical reasons, receive it itself or through a third party; an ordinary invoice under § 2 is then still due (see lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1 for the amending act and its date).",
+      "evidenceIds": [
+        "e11",
+        "e12"
+      ]
+    }
+  ],
   "timing": [
     {
       "text": "In force from 1 January 2026 (Act art. 6, first paragraph; Justel header).",
-      "evidenceIds": ["e7", "e8"]
+      "evidenceIds": [
+        "e7",
+        "e8"
+      ]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-fb45ed2cfe34533f4f5bd1488dfd73f8. Passages cited: p, -, 3, 1, 9, c, 7, f, d, 7, 0, f, b, 4, 7, c, 8, 9, 9, 1, 6, 7, 0, c, f, 3, ,,  , p, -, d, 8, 7, d, 3, 3, 6, 5, b, 1, 5, a, 5, 7, a, 7, 4, 6, 7, 0, e, 7, 8, f, ,,  , p, -, c, 1, 9, f, 7, a, 0, b, 7, 3, d, 1, a, 6, 5, 8, 0, 1, f, a, 0, 7, 4, 9. Context: art. 2 p-e170a4554de73e6f41a2b130 (outside the package).",
+    "Research package rq-fb45ed2cfe34533f4f5bd1488dfd73f8. Passages cited: p-319c7fd70fb47c8991670cf3, p-d87d3365b15a57a74670e78f, p-c19f7a0b73d1a65801fa0749. Context: art. 2 p-e170a4554de73e6f41a2b130 (outside the package).",
     "Text read in the archived Justel copy of the Act of 6 February 2024 introducing structured e-invoicing (e-invoicing-act-2024-02-06, Dutch), with text updates to 20 February 2026 per its title note; it is an amending act, so the consolidated VAT Code and Income Tax Code articles it changes were not read in their current wording here. Force on 8 December 2026 was not verified. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
-    "Art. 6 had a second paragraph that was removed by the Act of 10 February 2026 (in force 2 March 2026); its former content was not read, so any transitional tolerance it held is unknown here. The technical standards (Peppol by default) are in the royal decree of 8 July 2025, covered by existing propositions such as lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59 and lk-d7e5b888-c01e-4d13-b322-099301f2c4b0. The consolidated VAT Code art. 53 (archived as vat-code-art-53) was not compared. For Flie: invoices to business customers need a structured e-invoice route (an export to the company's Peppol provider); Flie must not claim an invoice was delivered unless the provider confirms it.",
+    "Art. 6 had a second paragraph that was removed by the Act of 10 February 2026 (in force 2 March 2026); its former content was not read, so any transitional tolerance it held is unknown here. The technical standards (Peppol by default) are in the royal decree of 8 July 2025, covered by existing propositions such as lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59 and lk-d7e5b888-c01e-4d13-b322-099301f2c4b0. The consolidated VAT Code art. 53 § 2bis (archived as vat-code-art-53, FisconetPlus, p-72f5aef3b5b710f5b8d1cbdc) was compared in the second-opinion review: its first paragraph matches the text quoted here except that point a) names only the VAT number of art. 50, § 1, first paragraph, 1° where the Act of 6 February 2024 says \"1° of 3°\" (lk-99e8ade9-067c-49b8-9429-8d0eca0867d0 records that the FisconetPlus copies differ on this), and it adds the technical-reasons paragraph stated under exceptions. For Flie: invoices to business customers need a structured e-invoice route (an export to the company's Peppol provider); Flie must not claim an invoice was delivered unless the provider confirms it.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "review": null

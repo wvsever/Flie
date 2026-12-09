@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "lk-9aa426a2-98b5-4166-bc66-de0000eb4e86",
   "kind": "obligation",
-  "title": "A controller may use only processors giving sufficient guarantees, under a written contract (electronic form allowed) that sets out the processing and binds the processor to documented instructions, confidentiality, security, sub-processor approval, assistance, deletion or return at the end, and audits; a processor that determines purposes and means becomes a controller (GDPR art. 28, recital 81)",
+  "title": "A controller may use only processors giving sufficient guarantees, under a written contract (electronic form allowed) that sets out the processing and binds the processor to written instructions, confidentiality, security, sub-processor approval, assistance, deletion or return at the end, and audits; a processor that determines purposes and means becomes a controller (GDPR art. 28, recital 81)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"],
   "evidence": [
@@ -117,6 +117,14 @@
       "passageId": "p-36f235da62bfe09e1ad6619e",
       "versionId": "",
       "quote": "Zij is van toepassing met ingang van 25 mei 2018."
+    },
+    {
+      "id": "e15",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-00b7082649a96f33f9f045e0",
+      "versionId": "",
+      "quote": "worden aan deze andere verwerker bij een overeenkomst of een andere rechtshandeling krachtens Unierecht of lidstatelijk recht dezelfde verplichtingen inzake gegevensbescherming opgelegd"
     }
   ],
   "actor": {
@@ -124,13 +132,13 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Uses only processors providing sufficient guarantees of appropriate technical and organisational measures, and binds them by a contract or other legal act describing the subject matter, duration, nature and purpose of the processing, the types of data and categories of data subjects, and requiring the processor to act only on documented instructions (including on transfers), ensure confidentiality, take art. 32 security measures, assist with data subject requests, delete or return all data at the end, and allow and contribute to audits.",
+    "text": "Uses only processors providing sufficient guarantees of appropriate technical and organisational measures, and binds them by a contract or other legal act describing the subject matter, duration, nature and purpose of the processing, the types of data and categories of data subjects, and requiring the processor to act only on written instructions (including on transfers), ensure confidentiality, take art. 32 security measures, assist with data subject requests, delete or return all data at the end, and allow and contribute to audits.",
     "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7", "e8", "e12"]
   },
   "conditions": [
     {
       "text": "A processor may engage another processor only with the controller's prior specific or general written authorisation and must impose the same obligations on it, remaining fully liable to the controller for it.",
-      "evidenceIds": ["e2", "e9"]
+      "evidenceIds": ["e2", "e15", "e9"]
     },
     {
       "text": "The contract must be in writing, including in electronic form.",

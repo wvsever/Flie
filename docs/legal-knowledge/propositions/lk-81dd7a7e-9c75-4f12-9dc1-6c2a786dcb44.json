@@ -85,20 +85,60 @@
       "passageId": "p-9172eb1756e2307550c10b98",
       "versionId": "",
       "quote": "Deze beschermingsconstructies zijn niet vereist wanneer het arbeidsmiddel tijdens het gebruik wordt gestabiliseerd of wanneer het arbeidsmiddel zodanig is ontworpen dat het niet kan kantelen of omvallen."
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-685153e1a2e4d346c18054c9",
+      "versionId": "",
+      "quote": "moeten door de werkgever ten volle in aanmerking worden genomen bij de toepassing van de algemene minimumvoorschriften van bijlage IV.2-2 en de specifieke minimumvoorschriften van titel 3, hoofdstuk I en titel 4, hoofdstuk I van dit boek."
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-9172eb1756e2307550c10b98",
+      "versionId": "",
+      "quote": "hetzij een constructie die ervoor zorgt dat er rond de meegevoerde werknemer(s) voldoende vrije ruimte voorhanden is, wanneer het arbeidsmiddel zich meer dan een kwartslag kan bewegen;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-29fca285325490240506693a",
+      "versionId": "",
+      "quote": "Mobiele arbeidsmiddelen met eigen aandrijving waarvan de verplaatsing risico's voor de werknemers kan opleveren, moeten aan de volgende voorwaarden voldoen:"
+    },
+    {
+      "id": "e14",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-29fca285325490240506693a",
+      "versionId": "",
+      "quote": "als zij 's nachts of op donkere plaatsen gebruikt moeten worden, moeten zij zijn voorzien van een verlichtingsinstallatie die aangepast is aan het uit te voeren werk, en aan de werknemers voldoende veiligheid bieden;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-29fca285325490240506693a",
+      "versionId": "",
+      "quote": "indien zij zelf of door hun aanhangers en/of ladingen brandrisico's opleveren waardoor werknemers in gevaar kunnen worden gebracht, moeten zij van passende brandbestrijdingsmiddelen zijn voorzien, tenzij de plaats van gebruik hiermee op voldoende korte afstand van het arbeidsmiddel is uitgerust;"
     }
   ],
   "actor": {
     "text": "Employer providing mobile work equipment, whether self-propelled or not.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e11"]
   },
   "action": {
     "text": "Ensures mobile equipment carrying workers limits risks during travel and from rolling over (a roll-over protective structure, enough clearance, or equivalent, plus a restraint where crushing is possible), forklifts with riders limit tipping risks, and power-transmission elements cannot jam.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e9"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e9", "e12"]
   },
   "conditions": [
     {
       "text": "Self-propelled mobile equipment whose movement can endanger workers is protected against unauthorised starting, has braking and stopping devices (with emergency braking where needed), visibility aids where the driver's view is insufficient, suitable lighting for night or dark use, fire-fighting means where needed, and stops automatically when remote-controlled equipment leaves its control range.",
-      "evidenceIds": ["e5", "e6", "e7", "e8"]
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e13", "e14", "e15"]
     }
   ],
   "exceptions": [
@@ -112,7 +152,7 @@
   "limitations": [
     "Research package rq-698d9fb5b33b88363934cf95dffaebc4 (wellbeing-at-work-code-2017). Passages: p-ffe7d147ee3d03bdcc690d55 (Art. IV.3-1), p-9172eb1756e2307550c10b98 (Art. IV.3-4), p-8b5e0e63aeb48d914ee31761 (Art. IV.3-5), p-29fca285325490240506693a (Art. IV.3-6), p-e02ccad9b86a75ce8f9db447 (Art. IV.3-2).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
-    "Art. IV.3-3 (supports for drag-prone transmission elements) was read and is summarised only. These are equipment requirements; product conformity of new machines falls under the machinery rules, not read. Relevance to Flie: informative; Flie could hold equipment-type attributes only if the company wants.",
+    "Art. IV.3-3 (supports for drag-prone transmission elements) was read and is summarised only. Arts. IV.3-1 to IV.3-6 are worded as requirements for the equipment; the employer as actor follows from arts. IV.2-1 and IV.2-2 (context passage outside the package: p-685153e1a2e4d346c18054c9). Art. IV.3-6 b) (collision protection for rail-mounted equipment) and h) (protection against running into or crushing workers for remote-controlled equipment) are not restated. These are equipment requirements; product conformity of new machines falls under the machinery rules, not read. Relevance to Flie: informative; Flie could hold equipment-type attributes only if the company wants.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "review": null
