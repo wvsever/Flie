@@ -10017,6 +10017,171 @@ const SOURCES: readonly LegalSource[] = [
     recheckAfter: '2027-01-06',
     find: 'Justel, the amendment list of the Act of 7 February 2024 (Civil Code Book 6, numac 2024001600); the Official Gazette from 9 December 2026 on; EUR-Lex national transposition measures for CELEX 32024L2853, which showed scripts a bot check on 9 December 2026',
   },
+  {
+    id: 'flemish-sewage-plant-discharge-decree-2014',
+    title:
+      'Flemish government decree of 21 February 2014 on discharging industrial wastewater onto a public sewage treatment plant (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023994/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553161',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 16 to 18.7, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553166',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 2.3.4.2 to 3.7, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553162',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 30 to 36.4, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553169',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 4 to 7.14, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553163',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 57 to 63, version from 3 November 2026, one Codex Vlaanderen article version with its tables',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553172',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '1a8f075d2bb912ebce8687e2823570d3809128d0644bcae86c1ef35d91aa6d66',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-4-5-4-2014-10-04',
+    title:
+      'VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1255925',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'eaaf6f52faa71f4ca535ea83c6ec310b69eab84e3f0d46866e4527158f33377d',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-17-1-2015-06-01',
+    title:
+      'VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1255941',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '5dbc34b4f04a72cffdb5d713439f7e780f8cb4d6d3f8a6635eb15f4ac2c4f6de',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-6-1-2015-06-01',
+    title:
+      'VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1255933',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '243763c9094c6cea98e26202bd4c1331418f6874616195849fd697f301981a0c',
+  },
+  {
+    id: 'flemish-water-catchment-activities-decree-1985',
+    title:
+      'Flemish Executive decree of 27 March 1985 regulating activities within water-catchment areas and protection zones (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1007914/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '4b95f943e540c02b68e8e840a0b41f107bb1e7c0a24c23720e2662f206ef75ae',
+  },
+  {
+    id: 'flemish-water-catchment-delineation-decree-1985',
+    title:
+      'Flemish government decree of 27 March 1985 on the delineation of water-catchment areas and protection zones (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1002781/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'e903fa9187ca1002a0ddc83fb2a4836568790169c5320b92b94430df33ab099a',
+  },
+  {
+    id: 'propane-butane-stores-royal-decree-1968',
+    title:
+      'Royal decree of 21 October 1968 on stores of liquefied commercial propane, commercial butane or their mixtures in fixed unrefrigerated tanks, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1968/10/21/1968102103/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '893a6c1eba1b289f947d055ba74ba67063b377f518772d162dec544e6075afb4',
+  },
+  {
+    id: 'public-procurement-placement-special-royal-decree-2017',
+    title:
+      'Royal decree of 18 June 2017 on the award of public contracts in the special sectors, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2017/06/18/2017203313/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc',
+  },
+  {
+    id: 'regulation-1182-71-time-limits',
+    title:
+      'Regulation (EEC, Euratom) No 1182/71 of the Council of 3 June 1971 determining the rules applicable to periods, dates and time limits, EUR-Lex, Dutch',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:31971R1182',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '6abdb3b5ad99c3d6a63eb5f39e1912f1e8c30716590386006ddf4583cfcb4750',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
