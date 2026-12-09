@@ -1,4 +1,4 @@
-# Brussels-Capital Region ordinance of 1 February 2024 on economic migration, Justel text
+# Brussels ordinance of 1 February 2024 on economic migration, Justel
 
 [Back to generated index](../README.md)
 

@@ -1,4 +1,4 @@
-# Royal decree of 5 March 1986 on wage payment in scriptural money and the transfer of or seizure on the account it is paid into, Justel consolidated text
+# Royal decree of 5 March 1986 on paying wages in scriptural money and the transfer or attachment of the account balance, Justel
 
 [Back to generated index](../README.md)
 

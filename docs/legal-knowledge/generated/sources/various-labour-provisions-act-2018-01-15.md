@@ -1,4 +1,4 @@
-# Act of 15 January 2018 on various labour provisions, Justel consolidated text
+# Act of 15 January 2018 on various labour provisions, Justel
 
 [Back to generated index](../README.md)
 

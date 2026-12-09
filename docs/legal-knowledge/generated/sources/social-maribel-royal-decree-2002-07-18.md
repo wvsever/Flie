@@ -1,4 +1,4 @@
-# Royal decree of 18 July 2002 on measures promoting employment in the non-profit sector (social maribel), Justel consolidated text
+# Royal decree of 18 July 2002 on measures to promote employment in the non-profit sector (social maribel), Justel
 
 [Back to generated index](../README.md)
 

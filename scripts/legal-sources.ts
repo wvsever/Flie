@@ -136,7 +136,14 @@ interface LegalSource {
    * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -3259,6 +3266,157 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '172b4fa955c375a9c027d02ea5f676d4a66b30c72182448897e69f606478d1da',
+  },
+  {
+    id: 'social-maribel-royal-decree-2002-07-18',
+    title:
+      'Royal decree of 18 July 2002 on measures to promote employment in the non-profit sector (social maribel), Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/07/18/2002022549/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '773e5ec7ab9bf3fb72a57f88ec0eb06fa00774b40ddbada345f49e50bb385eef',
+  },
+  {
+    id: 'programme-act-2004-12-27',
+    title:
+      'Programme Act of 27 December 2004, Justel consolidated text, with the hiring-linked reductions',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2004/12/27/2004021170/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4db3a9e69be1337de449df4592088f8ce94a60309cffd71f1fdf82771fdb28cb',
+  },
+  {
+    id: 'various-labour-provisions-act-2018-01-15',
+    title: 'Act of 15 January 2018 on various labour provisions, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2018/01/15/2018200516/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '709aff5070c6c04a19a99808fd38a4ca85b2c6058f3361de703b7afd61d4d923',
+  },
+  {
+    id: 'brussels-economic-migration-ordinance-2024-02-01',
+    title: 'Brussels ordinance of 1 February 2024 on economic migration, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2024/02/01/2024001045/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b5b9610c41e84bd492e24f36ca2fb35897ad3cee2ae452802ae7b04c6ebc7c33',
+  },
+  {
+    id: 'attendance-register-royal-decree-1994-06-17',
+    title: 'Royal decree of 17 June 1994 on keeping an attendance register, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/06/17/1994012463/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '407a1ebb13b2759171a7fc65f589e77da14711fdfde24f78cf4f0c1a1ba2533e',
+  },
+  {
+    id: 'final-pay-statement-royal-decree-1966-09-27',
+    title:
+      'Royal decree of 27 September 1966 on the data of the statement handed over at each final payment of wages in the private sector, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1966/09/27/1966092704/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a8c5355be9cc20460058ea2dc7f1f6b04e504455d5dbbd27afb19b792076e886',
+  },
+  {
+    id: 'cash-wage-payment-royal-decree-2015-12-26',
+    title:
+      'Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2015/12/26/2015205796/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '940650cc618e5781b95d19f3a74ee47dc37397370d35a206c2612ef637e355c0',
+  },
+  {
+    id: 'scriptural-wage-payment-royal-decree-1986-03-05',
+    title:
+      'Royal decree of 5 March 1986 on paying wages in scriptural money and the transfer or attachment of the account balance, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1986/03/05/1986012085/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '35b7266e859852420b3bb6b9f89170971eb1d6e453601e758fcbd6ad50129d62',
+  },
+  {
+    id: 'mobility-greening-act-2021-11-25',
+    title:
+      'Act of 25 November 2021 on the fiscal and social greening of mobility, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/11/25/2021033910/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499',
+  },
+  {
+    id: 'annual-holidays-art-18-amendment-act-2026-02-11',
+    title:
+      'Act of 11 February 2026 amending art. 18, section 3, second paragraph, of the annual holidays laws coordinated on 28 June 1971, Justel',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/02/11/2026001422/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b44496998003cc070751ec21a9347385ca53f72fe12281bffdd99f4e2eacf64b',
+  },
+  {
+    id: 'social-security-act-1969-fr',
+    title:
+      'Loi du 27 juin 1969 revisant l arrete-loi du 28 decembre 1944 concernant la securite sociale des travailleurs, Justel, French',
+    url: 'https://www.ejustice.just.fgov.be/eli/loi/1969/06/27/1969062710/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c',
+  },
+  {
+    id: 'unemployment-ministerial-decree-1991-11-26-fr',
+    title:
+      'Arrete ministeriel du 26 novembre 1991 portant les modalites d application de la reglementation du chomage, Justel, French',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/1991/11/26/1992013272/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e4873f75bfcb558b446e5ee133750c26b38a1bbf5eee166eeb9ecae0136ad764',
+  },
+  {
+    id: 'programme-act-2025-07-18-erratum',
+    title:
+      'Programme Act of 18 July 2025, correction published in the Belgian Official Gazette of 29 August 2025',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-08-29&numac=2025202568',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '636b36a0f8366265ac3ac99de702f66376ad8c8fd84d058e51054e4cfbae8abc',
+  },
+  {
+    id: 'legal-interest-rate-tax-notice-2025-07-01',
+    title:
+      'Notice on the interest rate for calendar year 2026 under art. 2, section 2/1, second paragraph, of the Act of 5 May 1865, Belgian Official Gazette of 1 July 2025',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-07-01&numac=2025004733',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0c7804f39694205ef68250ddc909b419dd4a4530382c44f8e2e58f679eb76203',
   },
   {
     id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07',
@@ -7650,7 +7808,8 @@ const SOURCES: readonly LegalSource[] = [
 
   {
     id: 'itc-royal-decree-art-95-2-income-2027',
-    title: 'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), version for income 2027, FisconetPlus',
+    title:
+      'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), version for income 2027, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/971ed762-6728-4a00-a8d3-5d96fa8257f9',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -7660,7 +7819,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'itc-royal-decree-art-95-2-historical',
-    title: 'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus',
+    title:
+      'Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/b46956b6-0ebb-4ff0-9567-81efed0c4614',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -7670,7 +7830,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'itc-royal-decree-annex-iiiter-income-2026',
-    title: 'Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus',
+    title:
+      'Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus',
     url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/efe4ab09-414c-44f0-b048-d2639846dfca',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -8351,27 +8512,6 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '30cd7fb39ed2475f135a100acd0b200f4af9f633d360f62db2ebd8f42dd68b49',
   },
   {
-    id: 'social-maribel-royal-decree-2002-07-18',
-    title:
-      'Royal decree of 18 July 2002 on measures promoting employment in the non-profit sector (social maribel), Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/07/18/2002022549/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '773e5ec7ab9bf3fb72a57f88ec0eb06fa00774b40ddbada345f49e50bb385eef',
-  },
-  {
-    id: 'programme-act-2004-12-27',
-    title: 'Programme Act of 27 December 2004, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2004/12/27/2004021170/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '4db3a9e69be1337de449df4592088f8ce94a60309cffd71f1fdf82771fdb28cb',
-  },
-  {
     id: 'various-provisions-act-i-2008-12-22',
     title: 'Act of 22 December 2008 on various provisions (I), Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/2008/12/22/2008021119/justel',
@@ -8447,27 +8587,6 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'dfa20c710d079ca292390f578f9d558504bad4e1e76bae40ba1cd9c795c05739',
   },
   {
-    id: 'various-labour-provisions-act-2018-01-15',
-    title: 'Act of 15 January 2018 on various labour provisions, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2018/01/15/2018200516/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '709aff5070c6c04a19a99808fd38a4ca85b2c6058f3361de703b7afd61d4d923',
-  },
-  {
-    id: 'brussels-economic-migration-ordinance-2024-02-01',
-    title:
-      'Brussels-Capital Region ordinance of 1 February 2024 on economic migration, Justel text',
-    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2024/02/01/2024001045/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: 'b5b9610c41e84bd492e24f36ca2fb35897ad3cee2ae452802ae7b04c6ebc7c33',
-  },
-  {
     id: 'criminal-code-harmonisation-act-ii-2026-03-30',
     title:
       'Act of 30 March 2026 harmonising the Justice legislation in force with the Criminal Code of 29 February 2024 II, Justel text',
@@ -8501,17 +8620,6 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ef89af8e583c499328cb4748916511a427faa74d5f6dbc7fb93163015e4a4493',
   },
   {
-    id: 'attendance-register-royal-decree-1994-06-17',
-    title:
-      'Royal decree of 17 June 1994 on keeping an attendance register, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1994/06/17/1994012463/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '407a1ebb13b2759171a7fc65f589e77da14711fdfde24f78cf4f0c1a1ba2533e',
-  },
-  {
     id: 'social-documents-royal-decree-5-1978-justel-2026-12-09',
     title:
       'Royal decree no. 5 of 23 October 1978 on keeping social documents, Justel consolidated page as retrieved on 9 December 2026',
@@ -8534,39 +8642,6 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349',
   },
   {
-    id: 'final-pay-statement-royal-decree-1966-09-27',
-    title:
-      'Royal decree of 27 September 1966 setting, for the private sector, the data of the pay statement handed over at each final wage payment, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1966/09/27/1966092704/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: 'a8c5355be9cc20460058ea2dc7f1f6b04e504455d5dbbd27afb19b792076e886',
-  },
-  {
-    id: 'cash-wage-payment-royal-decree-2015-12-26',
-    title:
-      'Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or custom on cash wage payment, Justel text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2015/12/26/2015205796/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '940650cc618e5781b95d19f3a74ee47dc37397370d35a206c2612ef637e355c0',
-  },
-  {
-    id: 'scriptural-wage-payment-royal-decree-1986-03-05',
-    title:
-      'Royal decree of 5 March 1986 on wage payment in scriptural money and the transfer of or seizure on the account it is paid into, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1986/03/05/1986012085/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: '35b7266e859852420b3bb6b9f89170971eb1d6e453601e758fcbd6ad50129d62',
-  },
-  {
     id: 'employment-competitiveness-act-1996-07-26',
     title:
       'Act of 26 July 1996 promoting employment and safeguarding competitiveness, Justel consolidated text',
@@ -8576,17 +8651,6 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'e44ed96b3e2c134f85384c2e479bd0437f6cd8aa298f5b305ab9bd1b269a889c',
-  },
-  {
-    id: 'mobility-greening-act-2021-11-25',
-    title:
-      'Act of 25 November 2021 on the fiscal and social greening of mobility, Justel consolidated text',
-    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/11/25/2021033910/justel',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'html',
-    sha256: 'f1d234e09edd413a56ff82ef666af80a11e3398d43f231d12e0cf382880f9499',
   },
   {
     id: 'income-tax-code-art-36-income-2026',
