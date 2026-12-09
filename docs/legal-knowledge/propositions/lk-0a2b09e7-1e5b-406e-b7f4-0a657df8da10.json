@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+  "kind": "obligation",
+  "title": "Fixed battery-charging installations, including vehicle charging points above 10 kW (VLAREM II arts. 6.13.2.4 and 6.13.2.6, from 12 December 2022): they are at least 2.5 m from building materials not of fire class A1 or from combustible goods, or in a separate room; rooms with batteries or charging installations are ventilated per NBN EN 62485-3; a vehicle parked for charging above 10 kW is kept 5 m from above-ground storage of GHS02 products and flammable liquids and 7.5 m from large group 1 gas storage",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4e2c2e692efa65a0db5cc381",
+      "versionId": "",
+      "quote": "De lokalen waarin de vast opgestelde batterijen en de vaste inrichtingen voor het laden van batterijen zijn ondergebracht, worden bestendig en doeltreffend verlucht conform NBN EN 62485-3."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fd76128f3e8b032d22383fab",
+      "versionId": "",
+      "quote": "Vaste inrichtingen voor het laden van batterijen zijn minstens 2,5 meter verwijderd van bouwmaterialen die niet voldoen aan de brandklasse A1 of van brandbare goederen, of zijn ondergebracht in een afzonderlijk lokaal, zoals vereist voor vast opgestelde batterijen conform artikel 6.13.2.3."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+      "versionId": "",
+      "quote": "Tussen de bovengrondse opslag van gevaarlijke producten die worden gekenmerkt door het gevarenpictogram GHS02 conform de CLP-verordening, en brandbare vloeistoffen enerzijds, en de plaats om het voertuig te stationeren tijdens het laden door een inrichting met een geïnstalleerd vermogen van meer dan 10 kW anderzijds, wordt een scheidingsafstand van vijf meter gerespecteerd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+      "versionId": "",
+      "quote": "Tussen een bovengrondse opslagplaats van een gas van groep 1 in verplaatsbare recipiënten met opslagcapaciteit van meer dan 5000 liter of in een vast ongekoeld gasreservoir met een opslagcapaciteit van meer dan 10.000 liter enerzijds en de plaats om het voertuig te stationeren tijdens het laden door een inrichting met een geïnstalleerd vermogen van meer dan 10 kW anderzijds, wordt een scheidingsafstand van 7,5 meter gerespecteerd."
+    }
+  ],
+  "actor": {
+    "text": "The operator of a fixed charging installation with more than 10 kW total installed power (art. 6.13.1.1, 4°), for example at a company depot.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Place fixed charging installations at least 2.5 m from non-A1 building materials or combustible goods, or in a separate room built as required for fixed batteries; ventilate rooms with batteries and charging installations permanently and effectively under NBN EN 62485-3; keep the separation distances between the vehicle charging place and dangerous-product or gas storage.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The 7.5 m distance applies to above-ground storage of a group 1 gas in mobile receptacles of more than 5,000 litres or in a fixed uncooled gas tank of more than 10,000 litres.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Distances: 2.5 m (from non-A1 materials or combustible goods), 5 m (from above-ground GHS02 products and flammable liquids), 7.5 m (from large group 1 gas storage). Power threshold: more than 10 kW.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Passage p-fe38a89c61bd96dcf5a9d92d also contains the heading of annex 5.3.2, 48°, used in another proposition. Electrical and technical charging conditions under the Energy Decree are in other propositions (for example lk-9972e52d-3d6c-4c75-9e44-4c104986450e).",
+    "Whether a charging point is 'fixed' and how installed power is counted across several points was not verified.",
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…), plain text without version IDs; the article heading gives the start date of the archived wording. Whether this wording is still in force on the date of use, and later amendments, were not verified against the Belgian Official Gazette.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked."
+  ],
+  "review": null
+}
