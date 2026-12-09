@@ -1452,6 +1452,182 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb',
   },
   {
+    id: 'eea-joint-committee-decision-14-2013',
+    title:
+      'EEA Joint Committee Decision No 14/2013 of 1 February 2013 amending Annex VI (social security) to take in Regulation (EU) No 465/2012',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22013D0014',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'c765b9a774ea52dc0dd4c561a291bc9b5dd5239203d29747b5709e2d54ce60d8',
+  },
+  {
+    id: 'eea-joint-committee-decision-101-2015',
+    title:
+      'EEA Joint Committee Decision No 101/2015 of 30 April 2015 amending Annex VI (social security) to take in Regulations (EU) No 1372/2013 and No 1368/2014',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22016D1284',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'a085f2ec2d6b793eb7185897bd978b50a4ca98a4de3d1d9baaf2d4d34b9963c2',
+  },
+  {
+    id: 'eea-joint-committee-decision-246-2018',
+    title:
+      'EEA Joint Committee Decision No 246/2018 of 5 December 2018 amending Annex VI (social security) to take in Regulation (EU) 2017/492',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22019D0340',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '2ba5e77728f99fba52089ad57414f9da04e2be240d006cb4d77805535d51df45',
+  },
+  {
+    id: 'eea-joint-committee-decision-319-2023',
+    title:
+      'EEA Joint Committee Decision No 319/2023 of 8 December 2023 amending Annexes V and VI and Protocol 31 to take in Regulation (EU) 2019/1149 (European Labour Authority)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22024D1409',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '7399536c58b82ff329d0bade6d2937f11e1a2059092da46223fc1921d0c1e9c0',
+  },
+  {
+    id: 'eea-constitutional-requirements-fulfilled-notice-2012-c-394-12',
+    title:
+      'Notice 2012/C 394/12 listing the EEA Joint Committee decisions whose constitutional requirements (EEA Agreement art. 103) were fulfilled, with their dates of entry into force (including Decision 76/2011: 1 June 2012)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22012D1220(01)',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'a2f060f8c99088a961d0cb265b680fcdfc4e3043e9616ac354ed70e01b18c273',
+  },
+  {
+    id: 'eu-switzerland-joint-committee-decision-1-2014',
+    title:
+      'EU-Switzerland Joint Committee Decision No 1/2014 of 28 November 2014 amending Annex II (social security) to take in Regulations (EU) No 1244/2010, 465/2012 and 1224/2012',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22014D0947',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '562676abe01e1bc2bfd6b19f6081d9d832d477d7f86c52d5f901b2d05ad28708',
+  },
+  {
+    id: 'eu-switzerland-joint-committee-decision-1-2020',
+    title:
+      'EU-Switzerland Joint Committee Decision No 1/2020 of 15 December 2020 amending Annex II (social security), rules for the United Kingdom after the transition period',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:22021D0137',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '0b052dd38cd894cab360ee6fd8bbd9ee1aafe9fb4e561e98d21fd9e16cdb7161',
+  },
+  {
+    id: 'eu-uk-withdrawal-agreement-2020',
+    title:
+      'Agreement on the withdrawal of the United Kingdom from the EU and Euratom (OJ L 29, 31.1.2020), with Part Two, Title III on social security coordination',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/HTML/?uri=CELEX:12020W/TXT',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29',
+  },
+  {
+    id: 'astrid-safety-commission-royal-decree-2008-07-25',
+    title:
+      'Royal decree of 25 July 2008 on the composition and working of the ASTRID safety commission, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2008/07/25/2008000755/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2ac5ede218af6922871d030054ccd3699e3df8e3542e220ebf32528856357474',
+  },
+  {
+    id: 'astrid-coverage-criteria-royal-decree-2013-12-15',
+    title:
+      'Royal decree of 15 December 2013 setting the criteria for new building and infrastructure works that need ASTRID radio coverage, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013000848/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8b9bb8ecdf396268dd99ace792c140156a362252451fca132efb807e74abd3d4',
+  },
+  {
+    id: 'nar-cao-98-12-eco-cheques',
+    title:
+      'National Labour Council collective agreement no. 98/12 of 24 February 2026 amending agreement no. 98 on eco-cheques (new list of products and services, from 1 June 2026)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-cct-98-12_2.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'a6288e93461d106e145be3ba20c1592c4650be71f3b8537480fd039e66ac150e',
+  },
+  {
+    id: 'nar-cao-98-12-binding-royal-decree-2026-03-22',
+    title:
+      'Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 generally binding (Gazette 1 April 2026), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/03/22/2026002149/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '85e9decaec0b68a0e6f1c047706aec9065e900b97b997e6b98b7202de717e776',
+  },
+  {
+    id: 'pc124-cao-2016-02-11-travel-baremas',
+    title:
+      'PC 124 collective agreement of 11 February 2016 (132620/CO/124) amending the 2014 travel agreement, with Baremas A and B from 1 February 2016 annexed (historical; the 2014 agreement ended on 30 November 2019)',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2016-001778.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8fa826c0804b9a7a987be6b1ad122f252fcb1784b96e04142b19ffda81e215ae',
+  },
+  {
+    id: 'synergrid-g6-02-gas-non-conformity-2005-fr',
+    title:
+      'Synergrid G6/02 (French), procedure for a non-conforming customer gas installation when a meter is opened, version of 11 April 2005',
+    url: 'https://www.synergrid.be/images/downloads/g6-02-fr-procedure-non-conformite-installation-client-final-v20050411.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8eaa76e5382ba08eb6bd0313f96add6c8393dadac6492528a8c248766091d20f',
+  },
+  {
+    id: 'flemish-traffic-regulation-start-date-decree-2026-06-26',
+    title:
+      'Flemish government decree of 26 June 2026 amending the decree of 19 July 2024 as regards the date of entry into force (Gazette 10 July 2026), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042175/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '1e033cb0c005746b5b58276951c230182a253db87e80460adc4c0a93e5e16a78',
+  },
+  {
+    id: 'fisconet-circular-2026-c-6-indexation-freeze',
+    title:
+      'FOD Financien circular 2026/C/6 on not indexing certain tax amounts (Income Tax Code art. 178, para. 5), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3ee153b5-6411-4ba0-9d35-1b857dfb233f',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'a1731e2130fc83f2660e572b826620b9ceb1f38bbd00d2b9321e51f6110d1a83',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
@@ -7894,7 +8070,7 @@ async function download(
 function publicationsOffice(url: string): { url: string; headers: Record<string, string> } | null {
   const address = new URL(url);
   if (address.hostname.replace(/^www\./, '') !== 'eur-lex.europa.eu') return null;
-  const celex = /CELEX:([0-9A-Z()-]+)/i.exec(decodeURIComponent(address.search))?.[1];
+  const celex = /CELEX:([0-9A-Z()/-]+)/i.exec(decodeURIComponent(address.search))?.[1];
   if (celex === undefined) return null;
   const language = /\/legal-content\/([A-Z]{2})\//i.exec(address.pathname)?.[1] ?? 'NL';
   return {
