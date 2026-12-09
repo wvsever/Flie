@@ -1584,6 +1584,138 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '85e9decaec0b68a0e6f1c047706aec9065e900b97b997e6b98b7202de717e776',
   },
   {
+    id: 'nar-cao-98bis-binding-royal-decree',
+    title:
+      'Royal decree of 24 March 2011 making binding National Labour Council agreement no. 98bis of 21 December 2010 amending agreement no. 98 on eco-cheques (102839/CO/300), with the agreement annexed; Gazette 2011-04-08',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-04-08&numac=2011200818',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '47377a75da73dfe40d70558649f73122c9875e0210a2d61c2a16fb86434d4630',
+  },
+  {
+    id: 'nar-cao-98ter-binding-royal-decree',
+    title:
+      'Royal decree of 28 April 2015 making binding National Labour Council agreement no. 98ter of 24 March 2015 amending agreement no. 98 on eco-cheques (126264/CO/300), with the agreement annexed; Gazette 2015-05-12',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-12&numac=2015201872',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b346f975151061223bb5f4cbfa973a5ec4110f486b948376b633cc2b95668277',
+  },
+  {
+    id: 'nar-cao-98quater-binding-royal-decree',
+    title:
+      'Royal decree of 13 May 2016 making binding National Labour Council agreement no. 98quater of 26 January 2016 amending agreement no. 98 on eco-cheques (131252/CO/300), with the agreement annexed; Gazette 2016-06-02',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2016-06-02&numac=2016201848',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3dab2c4f01e0e93051a1398ca33d1a4381797e19d331ea764b6bbce195ef2d7e',
+  },
+  {
+    id: 'nar-cao-98quinquies-binding-royal-decree',
+    title:
+      'Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 2017 amending agreement no. 98 on eco-cheques (139889/CO/300), with the agreement annexed; Gazette 2017-11-21',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-11-21&numac=2017205666',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '60b4bd1274a77588156e3b54df84d346b8e2cae1dca912dc2936faafca9d4cdf',
+  },
+  {
+    id: 'nar-cao-98-6-binding-royal-decree',
+    title:
+      'Royal decree of 17 August 2019 making binding National Labour Council agreement no. 98/6 of 16 July 2019 amending agreement no. 98 on eco-cheques (152788/CO/300), with the agreement annexed; Gazette 2019-09-10',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-09-10&numac=2019203597',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '726e1206e62d8febf6c3137b79dac98d0e62d1db2fcbeed88aa71e9a4462dec2',
+  },
+  {
+    id: 'nar-cao-98-7-binding-royal-decree',
+    title:
+      'Royal decree of 28 March 2021 making binding National Labour Council agreement no. 98/7 of 3 March 2021 amending agreement no. 98 on eco-cheques (163667/CO/300), with the agreement annexed; Gazette 2021-05-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2021-05-05&numac=2021040985',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bfef344d44313a53155496b5a86f69879deaf5bed2fac2b95b5ae8aaac4fb021',
+  },
+  {
+    id: 'nar-cao-98-8-binding-royal-decree',
+    title:
+      'Royal decree of 16 September 2021 making binding National Labour Council agreement no. 98/8 of 13 July 2021 amending agreement no. 98 on eco-cheques (166860/CO/300), with the agreement annexed; Gazette 2021-10-04',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2021-10-04&numac=2021032799',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '57f99bd9157607d3355c54d7e6801762a8efd491084ffbc95e9b17266156753e',
+  },
+  {
+    id: 'nar-cao-98-9-binding-royal-decree',
+    title:
+      'Royal decree of 15 March 2022 making binding National Labour Council agreement no. 98/9 of 21 December 2021 amending agreement no. 98 on eco-cheques (169873/CO/300), with the agreement annexed; Gazette 2022-05-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-05-05&numac=2022040424',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b7afed6a4c37eb0eca839ec6b51719ffee214d1afbb6ae92bd97b999ddc39c35',
+  },
+  {
+    id: 'nar-cao-98-10-binding-royal-decree',
+    title:
+      'Royal decree of 7 April 2023 making binding National Labour Council agreement no. 98/10 of 24 January 2023 amending agreement no. 98 on eco-cheques (178037/CO/300), with the agreement annexed; Gazette 2023-06-28',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-06-28&numac=2023041347',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd6ce2e57917e8746e9e4d0d1a59301e1cc9fc4fa01d58de559dfe1b93b306774',
+  },
+  {
+    id: 'nar-cao-98-11-binding-royal-decree',
+    title:
+      'Royal decree of 23 October 2025 making binding National Labour Council agreement no. 98/11 of 15 July 2025 amending agreement no. 98 on eco-cheques (194641/CO/300), with the agreement annexed; Gazette 2025-11-05',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-05&numac=2025006046',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '737541792e265d2ee8eb1078d7aa04506f7c9cffa06d795ab215c7be2fb8518f',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2017-05-22',
+    title:
+      'Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2017/05/22/2017030371/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9307dff0dce55fbccca862e3d8f6e17e4c3bc158e1fccdb923019c7f4d67a82d',
+  },
+  {
+    id: 'programme-act-2021-12-27',
+    title:
+      'Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/12/27/2021043625/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5d0e2c6f7b1640925281b14c2df48a85b1f3f87cfd21859ee2699381197b5990',
+  },
+  {
     id: 'pc124-cao-2016-02-11-travel-baremas',
     title:
       'PC 124 collective agreement of 11 February 2016 (132620/CO/124) amending the 2014 travel agreement, with Baremas A and B from 1 February 2016 annexed (historical; the 2014 agreement ended on 30 November 2019)',

@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 695. Passage ranges: 92583.
+Sources: 707. Passage ranges: 92978.
 
 ## Extraction status
 
-- EXTRACTED: 682
+- EXTRACTED: 694
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -503,6 +503,7 @@ Sources: 695. Passage ranges: 92583.
 | [Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction](sources/joint-liability-construction-royal-decree-2013-08-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
 | [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
+| [Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text](sources/kb-wib-92-amendment-royal-decree-2017-05-22.md) | VERIFIED | EXTRACTED | 44 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |
@@ -519,8 +520,18 @@ Sources: 695. Passage ranges: 92583.
 | [Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)](sources/nar-cao-46-binding-gazette-1990-06-13.md) | VERIFIED | EXTRACTED | 64 |
 | [Royal decree of 20 September 1998 making binding National Labour Council agreement no. 68 on camera surveillance at work](sources/nar-cao-68-binding-royal-decree-1998.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 12 June 2002 making binding National Labour Council agreement no. 81 on monitoring electronic online communication data](sources/nar-cao-81-binding-royal-decree-2002.md) | VERIFIED | EXTRACTED | 41 |
+| [Royal decree of 7 April 2023 making binding National Labour Council agreement no. 98/10 of 24 January 2023 amending agreement no. 98 on eco-cheques (178037/CO/300), with the agreement annexed; Gazette 2023-06-28](sources/nar-cao-98-10-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 23 October 2025 making binding National Labour Council agreement no. 98/11 of 15 July 2025 amending agreement no. 98 on eco-cheques (194641/CO/300), with the agreement annexed; Gazette 2025-11-05](sources/nar-cao-98-11-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 generally binding (Gazette 1 April 2026), Justel text](sources/nar-cao-98-12-binding-royal-decree-2026-03-22.md) | VERIFIED | EXTRACTED | 13 |
+| [Royal decree of 17 August 2019 making binding National Labour Council agreement no. 98/6 of 16 July 2019 amending agreement no. 98 on eco-cheques (152788/CO/300), with the agreement annexed; Gazette 2019-09-10](sources/nar-cao-98-6-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 28 March 2021 making binding National Labour Council agreement no. 98/7 of 3 March 2021 amending agreement no. 98 on eco-cheques (163667/CO/300), with the agreement annexed; Gazette 2021-05-05](sources/nar-cao-98-7-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 16 September 2021 making binding National Labour Council agreement no. 98/8 of 13 July 2021 amending agreement no. 98 on eco-cheques (166860/CO/300), with the agreement annexed; Gazette 2021-10-04](sources/nar-cao-98-8-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 15 March 2022 making binding National Labour Council agreement no. 98/9 of 21 December 2021 amending agreement no. 98 on eco-cheques (169873/CO/300), with the agreement annexed; Gazette 2022-05-05](sources/nar-cao-98-9-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 28 June 2009 making binding National Labour Council agreement no. 98 of 20 February 2009 on eco-cheques; text as published in the Gazette of 13 July 2009](sources/nar-cao-98-binding-royal-decree-2009-06-28.md) | VERIFIED | EXTRACTED | 18 |
+| [Royal decree of 24 March 2011 making binding National Labour Council agreement no. 98bis of 21 December 2010 amending agreement no. 98 on eco-cheques (102839/CO/300), with the agreement annexed; Gazette 2011-04-08](sources/nar-cao-98bis-binding-royal-decree.md) | VERIFIED | EXTRACTED | 16 |
+| [Royal decree of 13 May 2016 making binding National Labour Council agreement no. 98quater of 26 January 2016 amending agreement no. 98 on eco-cheques (131252/CO/300), with the agreement annexed; Gazette 2016-06-02](sources/nar-cao-98quater-binding-royal-decree.md) | VERIFIED | EXTRACTED | 11 |
+| [Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 2017 amending agreement no. 98 on eco-cheques (139889/CO/300), with the agreement annexed; Gazette 2017-11-21](sources/nar-cao-98quinquies-binding-royal-decree.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 28 April 2015 making binding National Labour Council agreement no. 98ter of 24 March 2015 amending agreement no. 98 on eco-cheques (126264/CO/300), with the agreement annexed; Gazette 2015-05-12](sources/nar-cao-98ter-binding-royal-decree.md) | VERIFIED | EXTRACTED | 10 |
 | [Act of 8 August 1983 organising a National Register of natural persons, consolidated](sources/national-register-act-1983.md) | VERIFIED | EXTRACTED | 42 |
 | [Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)](sources/night-work-royal-decree-1998-04-16.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 3 May 1999 determining the normal wage for art. 50, last paragraph, of the Employment Contracts Act (bad weather)](sources/normal-wage-bad-weather-royal-decree-1999-05-03.md) | VERIFIED | EXTRACTED | 11 |
@@ -601,6 +612,7 @@ Sources: 695. Passage ranges: 92583.
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the parliamentary note)](sources/programme-act-2006-errata-2007-01-24.md) | VERIFIED | EXTRACTED | 3 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150)](sources/programme-act-2006-errata-2007-02-23.md) | VERIFIED | EXTRACTED | 3 |
 | [Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract](sources/programme-act-2006-limosa.md) | SUPERSEDED | EXTRACTED | 54 |
+| [Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)](sources/programme-act-2021-12-27.md) | VERIFIED | EXTRACTED | 250 |
 | [Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities](sources/programme-act-2022-12-26.md) | VERIFIED | EXTRACTED | 334 |
 | [Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)](sources/programme-act-2023-12-22.md) | VERIFIED | EXTRACTED | 290 |
 | [Programme Act of 18 July 2025](sources/programme-act-2025-07-18.md) | VERIFIED | EXTRACTED | 314 |
