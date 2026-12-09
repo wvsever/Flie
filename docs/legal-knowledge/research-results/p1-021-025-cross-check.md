@@ -1367,7 +1367,7 @@ Annex IIIbis for income 2026 was already saved.
   - a monthly nominative list per worker, with the hours of team work on site, the paid suspended hours, the total hours, the sites, the pay, the tax withheld and the gross hourly wage;
   - per site, proof of the art. 30bis declaration.
 
-  The circular says the employer "may" keep a list. This is recorded as row 46 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).
+  The circular says the employer "may" keep a list. This is recorded as row 48 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).
 - [lk-b6fbd989](../propositions/lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json): the list holds the hours from which the one-third share can be checked. The annex does not say how suspended hours count.
 
 Still open:

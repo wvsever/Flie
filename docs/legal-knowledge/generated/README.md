@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 890. Passage ranges: 110921.
+Sources: 894. Passage ranges: 111523.
 
 ## Extraction status
 
-- EXTRACTED: 872
+- EXTRACTED: 876
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 5
 - NO_COPY: 3
@@ -583,7 +583,6 @@ Sources: 890. Passage ranges: 110921.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Annex IIIter of the KB/WIB 92, all historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiiter-historical.md) | VERIFIED | EXTRACTED | 107 |
 | [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
-| [Annex IIIter of the KB/WIB 92, version for income 2027, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2027.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |
@@ -601,10 +600,15 @@ Sources: 890. Passage ranges: 110921.
 | [Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text](sources/kb-wib-92-amendment-royal-decree-2006-12-21.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text](sources/kb-wib-92-amendment-royal-decree-2007-03-12.md) | VERIFIED | EXTRACTED | 24 |
 | [Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-12-20.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 27 January 2009 amending certain provisions of the KB/WIB 92, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-01-27.md) | VERIFIED | EXTRACTED | 29 |
+| [Royal decree of 31 July 2009 amending the KB/WIB 92 on the exemption from paying over withholding tax, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-07-31.md) | VERIFIED | EXTRACTED | 23 |
+| [Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax (published 18 December 2013; replaces Annex III from 1 January 2014; does not amend art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2013-12-15.md) | VERIFIED | EXTRACTED | 14 |
+| [Royal decree of 15 December 2013 amending the KB/WIB 92 on the exemption from paying over withholding tax under art. 275/7, fourth paragraph, ITC 92 (published 20 December 2013; adds a third paragraph to art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2013-12-15-art-275-7.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text](sources/kb-wib-92-amendment-royal-decree-2017-05-22.md) | VERIFIED | EXTRACTED | 44 |
 | [Royal decree of 19 July 2018 amending the KB/WIB 92 on the exemption from paying over withholding tax under arts. 275 1, 275 3 and 275 7 ITC](sources/kb-wib-92-amendment-royal-decree-2018-07-19-art-95-2.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 19 May 2022 amending the exemption from paying over withholding tax in the KB/WIB 92 (art. 95 2, annexes IIIbis and IIIter)](sources/kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2.md) | VERIFIED | EXTRACTED | 20 |
 | [Royal decree of 20 November 2026 amending the KB/WIB 92 on the exemption from paying over withholding tax and the correction factor of art. 275 0/2 ITC](sources/kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidation is suspended, so the page holds the table of amending acts with the articles each changed](sources/kb-wib-92-justel-amendments-table.md) | VERIFIED | EXTRACTED | 534 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |

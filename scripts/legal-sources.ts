@@ -1810,6 +1810,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e',
   },
   {
+    id: 'kb-wib-92-justel-amendments-table',
+    title:
+      'Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidation is suspended, so the page holds the table of amending acts with the articles each changed',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1993/08/27/1993082751/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2009-01-27',
+    title:
+      'Royal decree of 27 January 2009 amending certain provisions of the KB/WIB 92, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/01/27/2009003049/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '544da8d9c9a5197a5f38266d24b99a3e97d6b44cccf1c09af4207ebad3f4d4c9',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2009-07-31',
+    title:
+      'Royal decree of 31 July 2009 amending the KB/WIB 92 on the exemption from paying over withholding tax, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/07/31/2009003292/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6acdf90af3d9a2d919db7fdce32c0b5308bec4a4dc7f54c9fb0fc6c7ea0afe5d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2013-12-15',
+    title:
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax (published 18 December 2013; replaces Annex III from 1 January 2014; does not amend art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003416/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1abde6e869c49bbbad71c396180f7b8f415ccf7e164ed0ed965d5e2328b94c3d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2013-12-15-art-275-7',
+    title:
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on the exemption from paying over withholding tax under art. 275/7, fourth paragraph, ITC 92 (published 20 December 2013; adds a third paragraph to art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003421/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '26aa32436106da9692c038e7e1d4642afe3f1227ec748dcd9140bd66966f4c21',
+  },
+  {
     id: 'programme-act-2021-12-27',
     title:
       'Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)',
@@ -4008,16 +4063,6 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'fisconet',
     sha256: 'a1ced51b1a4bc9b3bc543f14dac61a21b5b27590e47447eb78dd637422338800',
-  },
-  {
-    id: 'itc-royal-decree-annex-iiiter-income-2027',
-    title: 'Annex IIIter of the KB/WIB 92, version for income 2027, FisconetPlus',
-    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/9bb12a94-0009-455d-b55a-4913b02b5e2d',
-    how: 'fetch',
-    authority: 'LEGISLATION',
-    status: 'VERIFIED',
-    ext: 'fisconet',
-    sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
   },
   {
     id: 'itc-royal-decree-annex-iiibis-historical',
