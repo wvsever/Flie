@@ -37,6 +37,38 @@
       "passageId": "p-8f81190847ad6cfd750ffd4d",
       "versionId": "",
       "quote": "zijn hoofdelijk aansprakelijk voor de betaling van de sociale bijdragen, lonen, vergoedingen en voordelen die uit de bij"
+    },
+    {
+      "id": "e5",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-40c68aff2b8d81cb2c1407ab",
+      "versionId": "",
+      "quote": "Met een sanctie van niveau 3 wordt bestraft :\n1° iedere persoon die, in overtreding met de wet van 24 juli 1987 betreffende de tijdelijke arbeid, de\nuitzendarbeid en het ter beschikking stellen van werknemers ten behoeve van gebruikers, een werknemer die hij\nheeft aangenomen ter beschikking stelt van een derde die hem gebruikt en op hem [1 enig gedeelte]1 van het\ngezag uitoefent, dat de werkgever toebehoort, buiten de bepalingen met betrekking tot de uitzendarbeid;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-40c68aff2b8d81cb2c1407ab",
+      "versionId": "",
+      "quote": "iedere gebruiker die een werknemer tewerkstelt die hem door een onderneming ter beschikking werd gesteld\nen die op hem [1 enig gedeelte]1 van het gezag uitoefent, dat de werkgever toebehoort, buiten de bepalingen\nmet betrekking tot de uitzendarbeid voorgeschreven door de voormelde wet van 24 juli 1987."
+    },
+    {
+      "id": "e7",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-40c68aff2b8d81cb2c1407ab",
+      "versionId": "",
+      "quote": "Voor de in het eerste lid en het tweede lid bedoelde inbreuken wordt de geldboete vermenigvuldigd met het\naantal betrokken werknemers."
+    },
+    {
+      "id": "e8",
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99",
+      "passageId": "p-40c68aff2b8d81cb2c1407ab",
+      "versionId": "",
+      "quote": "De inbreuken bedoeld in het eerste lid worden bestraft met de sanctie van niveau 4 wanneer er samenloop\nis met twee of meerdere inbreuken"
     }
   ],
   "actor": {
@@ -51,6 +83,10 @@
     {
       "text": "The workers may end that open-ended contract without notice or indemnity until the date on which they would normally no longer have been made available to the user.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Besides the civil consequences, art. 177 § 1 of the Social Penal Code punishes with a level 3 sanction both the person who makes a worker available in breach of the Act and the user who employs that worker and exercises any part of the employer's authority; the fine is multiplied by the number of workers concerned, and the sanction is level 4 when the offence concurs with two or more of a list of other offences.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
     }
   ],
   "exceptions": [],
@@ -59,7 +95,7 @@
   "limitations": [
     "Research package rq-005719b7e473404a6e94f2dfaf32a7f4 (p-8f81190847ad6cfd750ffd4d).",
     "Consolidated Dutch text of the Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users (Justel, text updated to 1 June 2026) as archived; implementing royal decrees, the National Labour Council and Joint Committee 322 collective agreements the Act refers to, and case law were not read. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
-    "Criminal sanctions for prohibited making-available sit in the Social Penal Code (art. 35 of the Act refers to it; context passage p-de0b9bfabb4cc8a410724506 not quoted) and were not read here.",
+    "9 December 2026 follow-up: the criminal sanction was read in the archived Social Penal Code (source social-penal-code-2010, art. 177 § 1) and is now recorded. Level 3 is, from 1 September 2026, a criminal fine of EUR 1,600 to 16,000 or an administrative fine of EUR 800 to 8,000 before surcharge (art. 101, not quoted here); the list of concurring offences that raises it to level 4 is not reproduced.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -68,6 +104,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

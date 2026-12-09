@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 712. Passage ranges: 94513.
+Sources: 717. Passage ranges: 94804.
 
 ## Extraction status
 
-- EXTRACTED: 699
+- EXTRACTED: 704
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -194,6 +194,7 @@ Sources: 712. Passage ranges: 94513.
 | [FOD Financien circular 2026/C/6 on not indexing certain tax amounts (Income Tax Code art. 178, para. 5), FisconetPlus](sources/fisconet-circular-2026-c-6-indexation-freeze.md) | VERIFIED | EXTRACTED | 25 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
 | [FAQ on night and shift work, calculation of the one-third norm, FisconetPlus (not law)](sources/fisconet-faq-shift-night-work-one-third-norm.md) | VERIFIED | EXTRACTED | 24 |
+| [FOD Financien notice to employers on fiche 281.10 (wages), income 2025, version 1 of 23 January 2026, incl. box 18 a) on overtime for immovable works with a registration system (not law), FisconetPlus](sources/fisconet-notice-fiche-281-10-income-2025.md) | VERIFIED | EXTRACTED | 123 |
 | [Flemish government page on chain liability for illegal employment: documents to request, reminder, report to the Flemish Social Inspection via the reporting desk (guidance, not law)](sources/flemish-chain-liability-page.md) | VERIFIED | EXTRACTED | 26 |
 | [Flemish department of work, the tolerance period for chain liability for illegal employment ends (not law)](sources/flemish-chain-liability-tolerance-period-ends.md) | VERIFIED | EXTRACTED | 5 |
 | [Vlaanderen, energy performance requirements for non-residential buildings (text-only snapshot, not law)](sources/flemish-nonresidential-energy-guidance.md) | VERIFIED | EXTRACTED | 4 |
@@ -495,6 +496,7 @@ Sources: 712. Passage ranges: 94513.
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2027, FisconetPlus](sources/income-tax-code-art-154bis-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2025, FisconetPlus](sources/income-tax-code-art-178-income-2025.md) | VERIFIED | EXTRACTED | 11 |
 | [Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2026; FisconetPlus's version for income 2027 (document dbd1d1fd-5338-4abf-81e1-68f5b37093cf) was byte-identical on 9 December 2026, FisconetPlus](sources/income-tax-code-art-178-income-2026.md) | VERIFIED | EXTRACTED | 11 |
+| [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), FisconetPlus's historical versions, including the version before the Act of 15 July 2026 (130 hours, 180 for pay up to 31 December 2025, 180 for immovable works with a registration system), FisconetPlus](sources/income-tax-code-art-275-1-historical.md) | VERIFIED | EXTRACTED | 46 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
@@ -506,6 +508,9 @@ Sources: 712. Passage ranges: 94513.
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
 | [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
+| [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
+| [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1](sources/joint-committee-pc124-royal-decree-1975.md) | VERIFIED | EXTRACTED | 15 |

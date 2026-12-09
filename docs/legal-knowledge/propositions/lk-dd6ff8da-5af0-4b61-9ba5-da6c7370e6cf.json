@@ -93,6 +93,30 @@
       "passageId": "p-630609f8f0500581af69a94f",
       "versionId": "",
       "quote": "wordt de vergoeding ontvangen door de leerling in het kader van een leerovereenkomst niet beschouwd als een loon dat voldoet aan"
+    },
+    {
+      "id": "e12",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-da09357910d233b4492d5997",
+      "versionId": "",
+      "quote": "Voor een ononderbroken voltijdse tewerkstelling gedurende een volledig kwartaal worden 78 arbeidsdagen in rekening gebracht."
+    },
+    {
+      "id": "e13",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-da09357910d233b4492d5997",
+      "versionId": "",
+      "quote": "A/R x 6, waarbij\nA overeenstemt met het aantal dagen waarop arbeidsprestaties werden verricht overeenkomstig artikel 37 van het koninklijk besluit\nR overeenstemt met de gemiddelde wekelijkse arbeidsduur uitgedrukt in dagen,\nen waarbij het aldus bekomen aantal dagen gemiddeld per kwartaal 78 niet mag overschrijden."
+    },
+    {
+      "id": "e14",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-da09357910d233b4492d5997",
+      "versionId": "",
+      "quote": "Voor een deeltijdse tewerkstelling wordt het aantal arbeidsdagen bekomen door het aantal arbeidsuren te delen door ��n zesde van deze van de maatpersoon."
     }
   ],
   "actor": {
@@ -129,11 +153,16 @@
       "evidenceIds": ["e7"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Conversion into working days (ministerial decree of 26 November 1991, art. 7): an uninterrupted full-time employment during a full quarter counts for 78 working days; otherwise, for full-time work, days = A/R x 6 (A the days on which work was performed under art. 37, R the average weekly working time in days), with at most 78 a quarter on average; for part-time work, the hours divided by one sixth of the reference person's weekly hours, rounded up, with the same cap.",
+      "evidenceIds": ["e12", "e13", "e14"]
+    }
+  ],
   "limitations": [
     "Research package rq-02c424b01aca8784044125388dc7007f (p-630609f8f0500581af69a94f, p-a48d7b463b579f023ff88acf). Context passages outside the package: p-91ca336f898d1309dc37b3c6 and p-145af015f50c2b846f46d071 (art. 38 and its amendment footnotes), p-4b3fd2bdf70af1226cbb3f35 (art. 108).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
-    "Conversion of work performances into working days is left to the Minister and was not read. For Flie, accurate paid-hours exports support working-day counts kept by payroll, not by Flie.",
+    "9 December 2026 follow-up: the conversion rule was read in the archived ministerial decree of 26 November 1991 (source unemployment-ministerial-decree-1991, art. 7; art. 8 doubles the result into half days for voluntary part-time workers) and is now recorded as a quantity. The special rules of arts. 9 to 13 of that decree were not recorded. For Flie, accurate paid-hours exports support working-day counts kept by payroll, not by Flie.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -142,6 +171,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

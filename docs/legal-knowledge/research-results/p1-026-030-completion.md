@@ -4,7 +4,7 @@ The research in batches [P1-026](p1-026.md) to [P1-030](p1-030.md) left points o
 
 > **Second-reader check:** all propositions of these batches were re-read and corrected where needed; see [the check](p1-026-030-check.md).
 
-> **Conflicts between sources** found in these passes are recorded once in the open-question register, [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) (conflicts 1, 4, 5, 6, 9, 10, 13 to 22 and 24 to 30), where the company settles those that change Flie's behaviour ([D-047877e9-2593-41f5-8123-bc55b8264a28](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)).
+> **Conflicts between sources** found in these passes are recorded once in the open-question register, [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) (conflicts 1, 4, 5, 6, 9, 10, 13 to 22, 24, 25, 36 to 42), where the company settles those that change Flie's behaviour ([D-047877e9-2593-41f5-8123-bc55b8264a28](../../decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)).
 
 Still open after this pass: the legal text that sets the RSVZ withholding start of 30 October 2026 (`rsvz-withholding-start-2026-10-30`, existence unconfirmed); a consolidated Checkinatwork decree for 2027 (Justel has none yet) and how a departure is sent to RSZ; the formula and rounding for the indexed RSVZ amounts; the royal decree of 8 March 1990 on part-time deviation documents; whether the PC 124 flexi-job exclusion was adopted by royal decree.
 
@@ -580,3 +580,218 @@ The three new files are not yet listed in docs/legal-knowledge/propositions/READ
 - **Collective closure:** RVA guidance says workers must use their paid holiday during the closure first, or are treated as voluntarily unemployed for those days. Closure for compensatory rest is not a suspension ground except for recent hires. A Flie closure calendar could warn the office about workers short of holiday days, as advice only.
 - **Other batch, for P1-021..025:** lk-70f10500 (ours) says the royal decree of 3 May 1999 is not archived. pc124-economic-unemployment-conditions-royal-decree-1999 and normal-wage-economic-unemployment-royal-decree-1999-05-03 are in legal-sources/ and may be that decree. Not checked or edited here.
 - `python3 scripts/legal-review.py check` exits 0 with all files, including the concurrent edits by other agents. Scratch extracts were deleted.
+
+## Follow-up of 9 December 2026: current texts and gaps
+
+After the [second-reader check](p1-026-030-check.md), four agents wrote propositions from the current consolidated texts where the checked ones describe superseded wording, pointed each historical proposition to the current rule with a "Follow-up 2026-12-09:" limitation, filled gaps the check found and fixed the stale wage-sanction limitations. New: 13 propositions (2007 decree arts. 23 to 25 as now in force; PC 124 art. 6 of the 2014 wage-scales agreement; Social Penal Code arts. 182 and 183 on Limosa; the 2026 rest-days binding decree; holiday decree arts. 35 and 37quinquies to 37duodecies; art. 17 of the 2014 presence-registration decree; Welfare Act art. 31septies, third paragraph). Art. 154 of the 2006 Programme Act is settled: the Dutch "artikel 150" is a renumbering slip for art. 153. A search of the Gazette and Justel for the RSVZ start, the 1 April 2027 date and a PC 124 flexi-job decree was blocked by the sites' bot check; what was tried is in [texts to download](../../texts-to-download.md), with the texts still needed. These new propositions have no second opinion yet.
+
+### rd2007: royal decree of 27 December 2007, current consolidated text
+
+#### New propositions (all cite `royal-decree-2007-12-27`, regulatoryIds REG-d2071c64-671b-403c-ba2f-cf46b0781181)
+
+- [Royal decree of 27 December 2007, article 24: RSZ allocates a paid social withholding (30bis/30ter, § 4) to the (sub)contractor's debts within ten working days](../propositions/lk-9f9b860f-684f-4c3c-a814-8a698180cfdf.json) — `p-a54ee50b6b3feac572865b74`
+- [Royal decree of 27 December 2007, article 25, § 1: RSZ refunds an unallocated social withholding on request within three months, with start-of-term limits](../propositions/lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a.json) — `p-c239040729e2b95b2c9be4ce`
+- [Royal decree of 27 December 2007, article 25, § 2: RSZ informs the requester when the paid withholding was used for social security debts](../propositions/lk-43246147-c5d2-4f78-bd91-ed50c6db27ca.json) — `p-367d1b5ba568b7eb4d93d588`
+- [Royal decree of 27 December 2007, article 23, last paragraph: RSZ may ask for information or documents showing the 30bis/30ter, § 4 withholding was applied correctly](../propositions/lk-0701aa37-7621-499d-ac87-b74a2fa0608f.json) — `p-c965d1374b1549b8d5246d64`
+
+#### Edited propositions (one "Follow-up 2026-12-09:" limitation each; claims, ids, review and secondOpinions untouched)
+
+- lk-04d6f150 (art. 23 para 1): current rule in lk-0f5d6242; allocation in lk-9f9b860f.
+- lk-14fad8d6 (art. 28): repealed by Act 28 Feb 2022 art. 22, in force 12 Nov 2020; surcharge now art. 30bis § 5 of the Act (lk-849308a8, lk-0f8a2b7a).
+- lk-2da9e444 (art. 36): unchanged, spent; registration abolished.
+- lk-36750a22 (art. 22): see lk-4954f3a4 (historical); current refund rule RD 2019 art. 6 (lk-b0ce378a).
+- lk-3fbb504f (art. 20): see lk-4954f3a4 (historical); current rules lk-c72a7d90, lk-9de34325.
+- lk-49633d77 (art. 23 paras 3-5): current text in lk-0f5d6242, lk-0701aa37, lk-9f9b860f.
+- lk-501f9038, lk-a5852833, lk-c25a0abb (art. 6), lk-b8f4f1dd, lk-ff882596 (art. 5), lk-dcdb6316 (art. 12): repealed by RD 3 Aug 2012 art. 1 from 1 Sept 2012; no current rule in the decree.
+- lk-65e66af8 (art. 26 § 3): same text in lk-f838fc1a.
+- lk-7abe16ad (art. 3 § 2): art. 3 restored in 2015 with a meat-sector rule; registration abolished.
+- lk-7b78e4c8 (art. 31): current thresholds in lk-a256f07f; delegation lk-b916c4ee.
+- lk-b2ea0eab (art. 23 para 2): current text in lk-0f5d6242.
+- lk-b62565af (art. 26 § 2), lk-c75d68a8 (art. 26 § 1): repealed by Act 21 Dec 2018 art. 47 from 1 April 2019; now art. 30bis §§ 3, 3/1 of the Act (lk-779d3696, lk-498e3469).
+- lk-d2c9c337 (arts. 32-33): unchanged, spent.
+- lk-d47495fe (art. 29): same article in lk-d82a33bc; records the "up to" vs "by" 50% reading difference.
+- lk-d5241150 (art. 30 § 1): current text in lk-03df5a3f; content and timing lk-8db5036b.
+- lk-d7ba004e (art. 38): unchanged, spent; scope now art. 30bis § 1 of the Act (lk-6c89c928).
+- lk-df8ac719 (art. 39): unchanged, spent; current rule lk-03df5a3f, lk-8db5036b.
+
+#### Duplicates found (not re-authored)
+
+Already covered from the consolidated text by P1-025: art. 23 paras 1-5 (lk-0f5d6242), arts. 20-22 (lk-4954f3a4), art. 26 § 3 (lk-f838fc1a), art. 29 (lk-d82a33bc), art. 30 §§ 1-2 (lk-03df5a3f), art. 31 (lk-a256f07f). Old art. 27 (KB/WIB art. 210) is referenced in lk-90c1b646. Arts. 1-3 (security and meat sectors), 35, 37, 40-44 were left out: either spent, not about construction, or amending other texts.
+
+#### Open points
+
+- Art. 29: lk-d82a33bc (consolidated, Dutch) says the sum may be reduced "up to 50 percent"; lk-d47495fe after the 2026-12-08 check reads the French "diminuée de 50 p.c." as a fixed 50%. Only the Dutch consolidated text is archived. lk-d82a33bc was not edited (outside this task); a reviewer should settle the reading.
+- Arts. 24-25 have no RSZ guidance cross-check; how a refund is requested (form or online service) was not checked.
+
+#### For Q-e694eb3e
+
+Nothing new. The art. 29 reading above is a difference between language versions or between two readings, not a conflict that changes Flie's behaviour; it is documentation only.
+
+Validation: `python3 scripts/legal-review.py check > /dev/null` exit 0 (after one retry; the first run failed on lk-39faef93, a file another batch was editing). Files formatted with prettier. Scratch extracts deleted.
+
+### pc124: follow-up on the 2011 PC 124 working-conditions propositions (P1-026..030)
+
+Validation: `python3 scripts/legal-review.py check > /dev/null` exit 0 (9 December 2026); all 14 touched files formatted with prettier. No commit. Scratch files deleted.
+
+#### New propositions (1)
+
+- [PC 124 wage-scales CAO 2014 art. 6, fourth paragraph (generally binding, royal decree of 10 April 2015): an employer paying above the minimum adds the agreed increases, including quarterly index adjustments, to all wages actually paid](../propositions/lk-1d03b9ac-7087-448d-8b51-6aa666b3bead.json) — `p-e2b8c5b88e47eeee9a034075` (context `p-069a7d65cf9989efc6ed0de6`, `p-efd654be7d561dbf05b1eae7`)
+
+This is the current text of the rule in lk-350a901b. No other proposition stated it from the 2014 text. lk-d8a8fb64 only mentions it inside an exception, without a quote.
+
+#### Edited propositions (13)
+
+Each got one limitation line starting "Follow-up 2026-12-09: historical text only; do not use as the current rule." The line names the replacing article and the propositions that state the current rule, and says whether the replacing text was made binding. Claims, id, `review: null` and `secondOpinions` are unchanged.
+
+- lk-23236fa4: employer contribution and mobility allowance. Current rule: 2019 travel agreement art. 2 (lk-940116fc), plus lk-110377b1 and lk-1983b488.
+- lk-238ccbaf: actual km and 10 km threshold. Current rule: 2019 art. 3 (lk-ce83c28d, Google Maps replaces Mappy) and art. 5 § 1 (lk-110377b1).
+- lk-27d24a82: foreman +20%. Current rule: worker-categories 2014 art. 13 (lk-97bd6450, lk-510c865b); amounts in lk-9cf39851 (guidance).
+- lk-350a901b: increases added to actual wages. Current rule: wage-scales 2014 art. 6 (new lk-1d03b9ac, lk-d27f29c3, lk-d8a8fb64).
+- lk-8b66ad3e: scales A and B. Current rule: 2019 art. 4 (lk-9747ec07); scales from 1 February 2026 in lk-5309b0e4 and lk-e50847e7.
+- lk-94d596fb: quarterly km detail. The detail is now monthly: 2019 art. 9 (lk-c065dfa8); for 2014–2019 see lk-4cdca7b6.
+- lk-aca396ce: travel between sites. Current rule: wage-scales 2014 art. 8 (lk-b5cfa4a8).
+- lk-aeab4141: 2011/2012 scale annexes. Current scales: lk-5309b0e4, lk-e50847e7, lk-b8a1565d, lk-110377b1, lk-626f9514.
+- lk-c6ec76a3: pay timing and final pay. Current rule: wage-scales 2014 art. 6 (lk-d8a8fb64).
+- lk-d8834d9f: category IV for machines of at least 50 hp. Current rule: worker-categories 2014 art. 9, not art. 10 (lk-97bd6450).
+- lk-e66b3a26: equal pay. Current rule: wage-scales 2014 art. 6 (lk-ec262ecf).
+- lk-e6c17041: category II A. Current rule: worker-categories 2014 art. 7 (lk-b6b5e930, lk-97bd6450); the asbestos route is in lk-69851fdc and lk-123d339b.
+- lk-fe18a541: mobility allowance rates. Current rule: 2019 art. 5 (lk-110377b1, lk-4c0758e1, lk-4da50b71, lk-626f9514); 2026 amounts in lk-5309b0e4 and lk-b8a1565d.
+
+#### Binding status of the replacing agreements (archived texts only)
+
+- **Wage scales of 12 June 2014 (123027):** made binding by the royal decree of 10 April 2015. The decree is archived.
+- **Wage-scale amendments:** the binding royal decrees of 12 December 2016, 31 January 2018, 3 December 2019, 26 June 2022, 8 January 2024 and 15 September 2026 (for the 2026-03-19 agreement) are all archived. They amend art. 4 (§§ 2–5), replace art. 10 or insert art. 8/1. None of them amends art. 6 or art. 8.
+- **Worker categories of 12 June 2014 (123570) and its amendments of 2019, 2020 and 2022:** no binding royal decree is archived.
+  - The posting sheet (guidance) gives royal decrees of 10 April 2015, 6 March 2020, 22 June 2020 and 14 October 2022. The minimum-wage database gives 10 April 2015 for 123570.
+  - These dates were not verified from the decrees.
+  - The amendments change only arts. 5 and 6 and add art. 11bis. Arts. 7, 9 and 13 are unchanged.
+- **Travel costs of 12 June 2014 (123377):** no binding royal decree is archived. The agreement was replaced from 1 December 2019.
+- **Travel agreement of 30 September 2019 (156421):** made binding by the royal decree of 6 September 2020. The decree is archived.
+- **Travel amendment of 26 June 2023 (181686):** made binding by the royal decree of 1 September 2024. The decree is archived.
+- **Travel amendment of 5 February 2026 (198496):** no binding royal decree is archived. The French posting sheet of 13 October 2026 says "La force obligatoire est demandée".
+
+#### Duplicates found (not written)
+
+- **Category II A from art. 7 of the 2014 text:** already in lk-b6b5e930, which is posting-sheet guidance. I compared it with the deposited art. 7 and the text is the same.
+- **Category IV / 50 hp and foreman +20% from the 2014 text:** already in lk-97bd6450.
+- **All travel rules:** already stated from the 2019, 2023 and 2026 texts by batches P1-039 and P1-041 and the binding-decree propositions.
+
+#### Open points
+
+- **lk-b6b5e930 rests on guidance only.** A reviewer may want to add evidence from the deposited art. 7 (`p-29428bb129ef0b7681e39688`, `p-1b64a89200ca7adeb71294a9`). I did not edit it because it was not one of the named propositions.
+- **2014 wage-scales art. 12 condition still unverified.** Art. 12 makes the 5-minute loading exception depend on a royal decree under art. 19 of the Labour Act. Whether that decree exists was not checked.
+- **Board-and-lodging chapter may have been replaced.** lk-d942da52 gives board-and-lodging amounts "at 1 July 2014". That suggests chapter 14 of the 2011 agreement may also have been replaced or restated, but the check report found no replacement. This concerns lk-0bf95f62 and lk-a82a0bfb, which are outside these 13 and were not checked.
+
+#### For Q-e694eb3e
+
+Nothing new. No conflict between legal sources was found: the 2014 texts repeat or supersede the 2011 rules. The quarterly-to-monthly kilometre detail is a change of version, not a conflict.
+
+#### Follow-up: chapter 14 (board and lodging) and lk-b6b5e930
+
+- **Was chapter 14 replaced? Probably, but not verified.** Only guidance supports it: the FPS Employment posting sheet for PC 124 (EN and FR, 13/10/2026). The sheet gives board and lodging under a PC 124 agreement of 12 June 2014 (123026/CO/124).
+  - It says that agreement is in force from 1 July 2014 for an indefinite period, made binding by royal decree of 21 April 2015 (Gazette 8 May 2015).
+  - Its new base amounts are EUR 12.47 for lodging and EUR 26.11 for board, with starting index 100.355; the indexed amounts in October 2026 are EUR 16.95 and EUR 35.48.
+  - Neither the agreement nor its binding decree is archived. Its wording, and that it replaced chapter 14 (arts. 31–32 of 2011), were therefore not verified. The sheet does not say "replaces chapter 14".
+- **Edited (2):** I added one "Follow-up 2026-12-09:" limitation to each of the two propositions below. Each names agreement 123026 and lk-d942da52 (guidance) as the current rule, and lk-506b6c2c for posted workers. Claims, `review` and `secondOpinions` are unchanged.
+  - lk-0bf95f62 (board and lodging when daily return home is impossible)
+  - lk-a82a0bfb (allowance amounts and indexation)
+- **New propositions:** none. The current rule is already stated in lk-d942da52 from the sheet. No archived agreement text exists to write a better-sourced one.
+- **Open point:** archive the agreement of 12 June 2014 (123026/CO/124) and the royal decree of 21 April 2015 that made it binding. Until then the current board-and-lodging rule rests on guidance only.
+- **lk-b6b5e930 not edited.** It is not in /tmp/claude-0/s/513928618397/scratchpad/all.txt.
+  - The deposited art. 7 is archived: `pc124-cao-2014-06-12-worker-categories`, passages `p-1b64a89200ca7adeb71294a9` (heading and first line) and `p-29428bb129ef0b7681e39688` (rest of art. 7).
+  - Suggested quotes: "Tot de categorie II A behoren de arbeiders bedoeld in", "geven van een meer dan gemiddelde bekwaamheid.", "tikel 6 beschouwd ais arbeiders van de categorie II A." (OCR "ais").
+- `python3 scripts/legal-review.py check` exit 0 after these edits; prettier was run on both files.
+
+### Limosa follow-up (P1-026 to P1-030), 9 December 2026
+
+#### New propositions
+
+- [Social Penal Code art. 183 (Programme Act (I) 2006 art. 156): Belgian end user or client who does not report persons without a Limosa receipt to RSZ/RSVZ before work starts — level 3, fine multiplied per person](../propositions/lk-538b2bc3-781a-4a02-b451-c88c7e40ad35.json) — `p-af1e4ee61fa5e68faa6b8c3c`
+- [Social Penal Code art. 182 (Programme Act (I) 2006 art. 156): no Limosa declaration before a posted employee starts, or no new declaration before an extended posting's declared end (from 1 July 2024) — level 4 for the employer, per employee; posted self-employed person without RSVZ declaration — level 3](../propositions/lk-39faef93-3381-4c7b-913d-b8d620f0baeb.json) — `p-ac363ed9af0e03996bd29793`
+
+Both quote the consolidated Social Penal Code (Justel PDF, footer 10-09-2026), art. 101 level amounts as in force from 1 September 2026, art. 103 cap (100 times the maximum), and the consolidated Programme Act art. 156 (`p-65b7ad063f5d0db8646f82b7`). REG-780d9ef1-f339-41fe-8732-1c158757b304.
+
+#### Edited propositions (one "Follow-up 2026-12-09:" limitation each; id, review, secondOpinions untouched)
+
+- lk-13331255-48a8-434a-a8c1-879138db2b42 — art. 139 (2006): points to lk-a322e43e and SPC art. 182 (lk-39faef93).
+- lk-36a0ac7a-607f-483a-86cd-ed11444ef9a0 — art. 153 (2006): points to lk-f25a5845 (risk sectors from 1 January 2019, no trainees from 1 July 2013), lk-f77164ce, SPC art. 182 § 2.
+- lk-3c848726-9eb3-4028-9c32-4d22393f8743 — art. 141 (2006): points to lk-f6ab9fb8 and SPC art. 183 (lk-538b2bc3).
+- lk-3dd49322-ad40-4a81-8a6f-caaf56c4e0bc — art. 148 §§ 2, 5 (2006): points to Wage Protection Act art. 15bis (lk-5a37d7d7) and lk-68807b89.
+- lk-5d9897ee-ea6c-487d-8a94-b506aebe3dd0 — art. 155 (2006): points to lk-d00e697b and SPC art. 183, 2°.
+- lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a — trainee paragraph: repealed, no current trainee duty; employee rule lk-a322e43e.
+- lk-95e303d4-7fe2-488e-a09b-9ff48893daf9 — RD No. 5 art. 6sexies: the Programme Act art. 146 evidence is historical; current rule is the RD No. 5 text in the same proposition and lk-d9e9f59b.
+- lk-ad11ec94-8c45-427a-b96a-bfea4de21a26 — art. 139 fallback/extension (2006): points to lk-a322e43e, Limosa RD art. 6 (lk-bf2d3057), SPC art. 182 § 1, 4°.
+- lk-ba69f4f9-81ea-41b5-97fb-b9134c2900ea — art. 140 (2006): points to lk-a322e43e (unchanged).
+- lk-c1d6b229-c603-43d4-9e7a-64babc6a332c — art. 154 Gazette slip: settled (see below); points to lk-f25a5845.
+- lk-c4b16ab1-699a-455c-933d-455f0c233db2 — RD No. 5 arts. 6quater/6septies: Programme Act arts. 144/147 evidence historical; current rule in the same proposition, lk-d9e9f59b, lk-68807b89.
+- lk-f57fc8ab-0571-4fa8-8cc7-2d1a5b574567 — art. 148 §§ 3, 4 (two years, 2006): points to lk-5a37d7d7 (one year) and lk-68807b89.
+
+Eleven of the twelve lines also note that the official Gazette text is now archived as `programme-act-2006-12-27-gazette` / `-fr`.
+
+#### Gazette error (art. 154)
+
+Settled, and was already documented in lk-c1d6b229 (committed in "Read the 2006 Gazette and the current overtime articles", evidence e17 to e22): the Dutch text as published on 28 December 2006 (`p-def3153e633d38b2c8109f1b`) reads "zoals bedoeld in artikel 150", the French (`p-494875a935f9e4ee1752cd9a`) "visée à l'article 153"; the Dutch art. 153 creates the declaration "opgemaakt overeenkomstig artikel 154", and Dutch art. 150 amends the Act of 30 June 1971 on administrative fines. Both consolidations keep the same wording; neither 2007 erratum touches art. 154. Renumbering slip in the published Dutch text, never corrected; art. 153 is meant. Documentation only, no Flie behaviour depends on it. Only the follow-up line was added.
+
+#### Duplicates found (no new proposition written)
+
+The current consolidated duties are already covered: prior declaration for employees lk-a322e43e (arts. 139-140, with arts. 137-138 as context); self-employed in risk sectors lk-f25a5845 (arts. 153-154, art. 137, 6° and 8°); the client's L-1 check and report lk-f6ab9fb8 (art. 141) and lk-d00e697b (art. 155); risk sectors lk-f77164ce (Limosa RD art. 3); exclusions lk-64f26606, lk-d2e06824, lk-293d35e4, lk-9e090a82; RSZ guidance lk-1ba03ece, lk-99b7f10a, lk-de112538. No existing proposition covered Social Penal Code arts. 182-183, so the two new ones are the sanction side that art. 156 points to.
+
+#### Open points
+
+- The published art. 150 (both languages) itself cites "programmawet (I) van 27 december 2007" / "loi-programme (I) du 27 décembre 2007" for art. 138 (a year slip; the February 2007 erratum corrected art. 150 only as to "artikel 141" for "artikel 138", per lk-c1d6b229). Historical only: art. 150's fines were replaced by the Social Penal Code from 1 July 2011. Not recorded elsewhere.
+- SPC art. 182 § 2 (posted self-employed): the multiplication sentence is in § 1 and names employees and drivers; whether the § 2 fine is multiplied per person is not stated. Noted as a limitation.
+- Surcharge decimes (art. 102) not read; amounts in the new propositions are the base amounts.
+- Programme Act consolidation is to 4 June 2024; the Social Penal Code copy is newer (to 10-09-2026), so amendments to chapter VIII after 4 June 2024 were not checked.
+
+#### For Q-e694eb3e
+
+Nothing new: the art. 154 cross-reference is a documentation-only discrepancy (no behaviour depends on it) and no legal conflict on a value Flie uses was found.
+
+#### Checks
+
+`npx prettier --write` on the 14 files; `python3 scripts/legal-review.py check > /dev/null` exit 0. Scratch extracts deleted. No personal data quoted; only Limosa articles (and SPC arts. 101, 103, 182, 183) quoted.
+
+### Gaps follow-up (P1-026 to P1-030 check), 9 December 2026
+
+#### New propositions (6)
+
+- [Royal decree of 5 March 2026 declares the PC 124 agreement of 28 October 2025 on the 2026 rest days generally binding; regime A and B dates; binding from 1 January to 31 December 2026](../propositions/lk-b3476447-3ee5-414e-889f-2e1d11ea7fcf.json) — `p-ca6ad86ad4b9023c526ab096`, `p-2ce1eef9587b705d2cb86c02`, `p-46f9a1f20e8aa686bf6380fc`, `p-0920d4583f58b258014450e4`, `p-abddc378476a2135ce324f22`, `p-035ec41ab0312403a353a835`, `p-1a719c7fa7b86700863a2363`, `p-dd4a6679fe7e0795e1d0a49a` (pc124-rest-days-cao-binding-2026-03-05); `p-b10d7b922e4e22a2a1200b1c`, `p-577d811dd337a771f8867700`, `p-0bdd4ed71d11f396d4bbc92d`, `p-6f9801d9ef90a1d85a94b6e4` (collective-agreements-act-1968, arts. 28, 31-33)
+- [Royal decree 30 March 1967 art. 35: legal holiday length of manual workers (table, A x 5/R x Q/S, rounding, four-week cap)](../propositions/lk-2d8cc420-cf7a-487d-b880-c3fef7f466ef.json) — `p-2f19a68b6d080a1efd497222`, `p-23da641cab9149f5d3e9fb50` (context `p-9b5b3a3f2ffee5294af38ca8`, `p-a5987d035575725f53a15fb2`, `p-a3947e53321173d3d4dc5a2c`)
+- [Royal decree 30 March 1967 arts. 37quinquies to 37decies (with arts. 22, 23 § 3, 33): manual workers' supplementary holiday pay 7.69%, form to RJV or special holiday fund, paid through the employer's holiday fund, deducted next year up to 50% of the art. 14 amount](../propositions/lk-714e98fc-fb82-4ab6-91a1-3952f34bbd92.json) — `p-ce43c2d256dfac7a6f19a66a`, `p-2c566286af668f1d5dff945b`, `p-4180ee6ebb75fbd9c394d94d`, `p-e2cc7a0a071f3a419cbba012`, `p-5800bd7dc0bf984dfd2a36c4`, `p-e5672cab91f1014977e01cf8` (with `p-70a7ce9f545d6f1cfdfd9b95` art. 22, `p-2c9931ca088087dbd3792716` art. 23, `p-b5e541b622e6949e066ea435` art. 33)
+- [Royal decree 30 March 1967 arts. 37undecies and 37duodecies: supplementary holiday length (art. 35 less art. 3 days; days counted as work days)](../propositions/lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54.json) — `p-f3f42e3e4a06e79e0f13e73f`, `p-713efade2b2108166422b111`
+- [Royal decree of 11 February 2014 art. 17: RSZ's secure application through which employers consult their own workers' presence data, workers and self-employed their own, site actors those present](../propositions/lk-cea26ca9-4014-4808-8dcc-7624a5cd845b.json) — `p-6308b1783fcaa4e9c3dc3a29` (context `p-2e8ae3f48a88e0b23afd6aae`, `p-9fb7cf3eb66de4358913f285`; Welfare Act `p-d03fc06e3dd6188a0260f476`)
+- [Welfare Act art. 31septies, third paragraph: the King sets the conditions for consultation of the presence-registration database by each category (own work, client for its site, public administration, site management, coordinator)](../propositions/lk-a93c4693-b249-4546-8700-a35d53b47d5e.json) — `p-fd58771d2eff8f8c5d5849a5`
+
+All `review: null`, no `secondOpinions`. Regulatory IDs: REG-f8914123 (first four), REG-2c4bad74 and REG-5a30188b (last two).
+
+#### Edited propositions (4, task 5)
+
+Each got the Act of 3 July 1978 (`employment-contracts-act-1978`) as new evidence, one new condition naming the legal basis, and a limitation starting "Follow-up 2026-12-09:". Id, filename, `review: null` and `secondOpinions` unchanged.
+
+- lk-ecca8dbe-f091-47f9-ab08-c772da9457b6 — late prior communication: art. 51, § 7, first paragraph (7 days normal wage for notice formalities of §§ 1, 2, 5) plus the § 2 same-day RVA communication; the "not identified" limitation is marked superseded.
+- lk-a01e8745-ac82-4101-b703-db2c69ea38d9 — late monthly communication: art. 51, § 3quater and § 7, third paragraph (wage only for the period before the communication; King defines "normaal loon").
+- lk-e252f0ce-ed3d-46fb-8d0f-fc7f3249d2d0 — missing or premature monthly communication: art. 51, § 3quater and § 7, third paragraph.
+- lk-10bfa891-38fc-45d1-8197-ad9b8544843e — both communications missing: art. 51, § 7, fourth paragraph.
+
+#### Duplicates found (nothing new written)
+
+- Task 1: the 2026 and 2027-2028 rest days are already covered: statutory days by lk-84e79a18 (royal decree of 19 December 2025, 2026) and lk-745b7aab (royal decree of 4 October 2026, 2027-2028); agreement days by lk-f6b5eca5, lk-05eeba3d, lk-5c39045c (2026, deposited copy) and lk-c3dc6a5e, lk-c19b412f, lk-29269499, lk-80c4b108 and others (2027-2028). The only gap was the binding decree of 5 March 2026, which had no proposition citing it as evidence; that is the new proposition above.
+- Task 4: the King's power to raise the RSVZ debt threshold to EUR 5,000 (royal decree no. 38, art. 15/1, § 1) is already quoted and claimed in lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9 (evidence e2, quantity "may be raised to at most 5,000 euro"). No new proposition.
+
+#### Open points
+
+- 2027 agreement days (CAO of 2 July 2026) are still not shown to be generally binding; no binding royal decree is archived (as lk-c3dc6a5e already records).
+- The 2026 agreement's regime-choice deadlines (1 and 15 December 2025) fall before the agreement's start and before the binding decree's publication; whether they bound non-affiliated employers needs a legal judgement (limitation in lk-b3476447). Documentation only, since Flie treats the regime as an administrator setting.
+- Art. 22 (fund pays manual-worker holiday pay) and art. 4 (contributions flow RSZ to RJV to the special funds) of the 1967 decree had no proposition; art. 22 is now evidence in lk-714e98fc, art. 4 is still uncovered. The special holiday fund for PC 124 is not named in any archived law text read.
+- Royal decree of 11 February 2014 art. 17 refers to art. 31bis, § 1, 1° to 6°; the current art. 31bis has eight categories. The mapping against the 2013 numbering was not verified. Art. 17 names no consultation route for the client (31septies, third paragraph, 2°).
+- The King's definition of "normaal loon" for art. 51, § 7 (source of the EUR 3,500.99 capped wage) was not identified in the archive.
+- Art. 31septies in the archived Welfare Act reads "Ministeraad" (typo in source); the quote keeps it.
+
+#### For Q-e694eb3e (documentation only, not added there)
+
+- Art. 51, § 7, fourth paragraph, of the Act of 3 July 1978 (law) gives seven days of normal wage and then a normal wage set by the King when both communications are missing; RVA leaflet E21 (guidance) gives 7 plus 7 days of normal wage and then a capped wage for the rest of the month. Flie does not compute these sanctions, so no behaviour changes; recorded in lk-10bfa891.
+- E21's "from the working day before the sending" for a late monthly communication versus the Act's "the period before the communication" (§ 7, third paragraph): wording difference, no Flie behaviour; recorded in lk-a01e8745.
+
+#### Validation
+
+`npx prettier --write` run on the 10 files; `python3 scripts/legal-review.py check > /dev/null` exited 0 (9 December 2026). Scratch extracts deleted.
