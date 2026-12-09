@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 729. Passage ranges: 95199.
+Sources: 733. Passage ranges: 95291.
 
 ## Extraction status
 
-- EXTRACTED: 716
+- EXTRACTED: 720
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -125,6 +125,7 @@ Sources: 729. Passage ranges: 95199.
 | [Gazette notice of 1 April 2026 on deposited collective agreements, incl. PC 124 travel agreement 198496 (notice, not law in itself)](sources/pc124-deposit-notice-2026-04-01.md) | VERIFIED | EXTRACTED | 65 |
 | [PC 124 decision of 2 July 2026 on replacing public holidays in 2027-2028, Justel record](sources/pc124-public-holidays-replacement-decision-2026-07-02.md) | VERIFIED | EXTRACTED | 11 |
 | [PC 124 collective agreement of 16 December 2021 on the organisation of training and employment schemes (170940/CO/124), valid until 31 December 2022, made binding by royal decree of 7 October 2022 (Gazette 30 January 2023) per FOD WASO's agreement search, read 8 December 2026](sources/pc124-training-employment-cao-2021-12-16.md) | SUPERSEDED | EXTRACTED | 133 |
+| [PC 200 collective agreement of 9 June 2016 on eco-cheques (134425/CO/200), deposited text; binding royal decree of 31 January 2017 (Gazette 14 February 2017) per FOD WASO's agreement search, read 9 December 2026, not in the copy](sources/pc200-cao-2016-06-09-eco-cheques.md) | VERIFIED | EXTRACTED | 21 |
 | [PC 200 agreement of 8 December 2022 naming the construction pension fund as organiser of the white-collar sector pension (177843/CO/200), deposited text with an erratum first; binding royal decree of 28 June 2023 (Gazette 7 August 2023) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc200-cao-2022-12-08-construction-pension-organiser.md) | VERIFIED | EXTRACTED | 103 |
 | [PC 200 agreement of 8 December 2022 on the sector pension for white-collar staff in construction activity, with the pension rules (177842/CO/200), deposited text; in force 8 December 2022, applies from 1 January 2023; replaced from 1 January 2026 by 192922/CO/200 (art. 12, § 1 of that agreement); binding royal decree of 28 June 2023 (Gazette 10 July 2023) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc200-cao-2022-12-08-construction-white-collar-pension.md) | SUPERSEDED | EXTRACTED | 229 |
 | [PC 200 agreement of 14 September 2023 amending the white-collar sector pension agreement of 8 December 2022 (182603/CO/200), deposited text; in force 1 January 2023; replaced from 1 January 2026 by 192922/CO/200; binding royal decree of 21 February 2024 (Gazette 6 March 2024) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc200-cao-2023-09-14-construction-white-collar-pension.md) | SUPERSEDED | EXTRACTED | 78 |
@@ -520,6 +521,8 @@ Sources: 729. Passage ranges: 95199.
 | [Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction](sources/joint-liability-construction-royal-decree-2013-08-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
 | [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
+| [Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2006-08-22.md) | VERIFIED | EXTRACTED | 31 |
+| [Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-12-20.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text](sources/kb-wib-92-amendment-royal-decree-2017-05-22.md) | VERIFIED | EXTRACTED | 44 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
@@ -540,6 +543,7 @@ Sources: 729. Passage ranges: 95199.
 | [Royal decree of 7 April 2023 making binding National Labour Council agreement no. 98/10 of 24 January 2023 amending agreement no. 98 on eco-cheques (178037/CO/300), with the agreement annexed; Gazette 2023-06-28](sources/nar-cao-98-10-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 23 October 2025 making binding National Labour Council agreement no. 98/11 of 15 July 2025 amending agreement no. 98 on eco-cheques (194641/CO/300), with the agreement annexed; Gazette 2025-11-05](sources/nar-cao-98-11-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 generally binding (Gazette 1 April 2026), Justel text](sources/nar-cao-98-12-binding-royal-decree-2026-03-22.md) | VERIFIED | EXTRACTED | 13 |
+| [Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 binding, with the agreement and its annexed list of eco-cheque products and services (Dutch and French, printed as images), as published in the Belgian Official Gazette of 1 April 2026, first edition (excerpt: PDF pages 49 to 55, Gazette pages 19635 to 19641)](sources/nar-cao-98-12-binding-royal-decree-gazette-2026-04-01.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 17 August 2019 making binding National Labour Council agreement no. 98/6 of 16 July 2019 amending agreement no. 98 on eco-cheques (152788/CO/300), with the agreement annexed; Gazette 2019-09-10](sources/nar-cao-98-6-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 28 March 2021 making binding National Labour Council agreement no. 98/7 of 3 March 2021 amending agreement no. 98 on eco-cheques (163667/CO/300), with the agreement annexed; Gazette 2021-05-05](sources/nar-cao-98-7-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 16 September 2021 making binding National Labour Council agreement no. 98/8 of 13 July 2021 amending agreement no. 98 on eco-cheques (166860/CO/300), with the agreement annexed; Gazette 2021-10-04](sources/nar-cao-98-8-binding-royal-decree.md) | VERIFIED | EXTRACTED | 9 |

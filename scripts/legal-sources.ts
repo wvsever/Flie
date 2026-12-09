@@ -1584,6 +1584,31 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '85e9decaec0b68a0e6f1c047706aec9065e900b97b997e6b98b7202de717e776',
   },
   {
+    id: 'nar-cao-98-12-binding-royal-decree-gazette-2026-04-01',
+    title:
+      'Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 binding, with the agreement and its annexed list of eco-cheque products and services (Dutch and French, printed as images), as published in the Belgian Official Gazette of 1 April 2026, first edition (excerpt: PDF pages 49 to 55, Gazette pages 19635 to 19641)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/04/01_1.pdf#page=49',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '44277d56e67d6b78f8af02259992e987678cd0e635976d616a1bf18e1498fecc',
+    excerptOf: {
+      originalSha256: '2ff279d88ff8c97ad8e9b54bc4696ee7f91f36f19bd8addad99f84f2b02ec62d',
+      pages: '49-55',
+    },
+  },
+  {
+    id: 'pc200-cao-2016-06-09-eco-cheques',
+    title:
+      "PC 200 collective agreement of 9 June 2016 on eco-cheques (134425/CO/200), deposited text; binding royal decree of 31 January 2017 (Gazette 14 February 2017) per FOD WASO's agreement search, read 9 December 2026, not in the copy",
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/200/200-2016-009414.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    sha256: 'ee0f07e40353c8e95380cd4c4a06d1cb90bbfb1bb0e3841717d067cf986fabfd',
+    ext: 'pdf',
+  },
+  {
     id: 'nar-cao-98bis-binding-royal-decree',
     title:
       'Royal decree of 24 March 2011 making binding National Labour Council agreement no. 98bis of 21 December 2010 amending agreement no. 98 on eco-cheques (102839/CO/300), with the agreement annexed; Gazette 2011-04-08',
@@ -1703,6 +1728,28 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '9307dff0dce55fbccca862e3d8f6e17e4c3bc158e1fccdb923019c7f4d67a82d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2006-08-22',
+    title:
+      'Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/08/22/2006003400/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b2e325957c7bfcdc213d65a29d57773e63a83c1f3ec444bad91e61c175a38118',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2007-12-20',
+    title:
+      'Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/12/20/2007003618/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c2e0b0073a91cf2e2957c22b35c66c4332de909bf03c06a64d151bf43cfcabb0',
   },
   {
     id: 'programme-act-2021-12-27',
