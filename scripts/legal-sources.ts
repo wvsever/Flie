@@ -1752,6 +1752,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'c2e0b0073a91cf2e2957c22b35c66c4332de909bf03c06a64d151bf43cfcabb0',
   },
   {
+    id: 'pc200-eco-cheques-binding-royal-decree-2017-01-31',
+    title:
+      'Royal decree of 31 January 2017 making binding the PC 200 agreement of 9 June 2016 on eco-cheques (134425/CO/200), with the agreement annexed; Gazette 14 February 2017',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2017-02-14&numac=2017010207',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3c90e28256f825b8bcd953d81403fc4902973b8f111ed13665bb8f393aff5873',
+  },
+  {
+    id: 'pc124-eco-cheques-binding-royal-decree-2024-09-12',
+    title:
+      'Royal decree of 12 September 2024 making binding the PC 124 agreement of 26 June 2023 on eco-cheques (181687/CO/124), with the agreement annexed; Gazette 7 October 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-07&numac=2024204310',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ed69dc976843598ea64fe012286caf985562faa893cbd95cd188258f85b2a9c7',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-eco-cheques',
+    title:
+      'PC 124 collective agreement of 26 June 2023 on eco-cheques (181687/CO/124), deposited text; ended on 31 March 2026 by the agreement of 19 March 2026',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2023-011885.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c1a6802a9c7dcf4af7c0a467b23dbf2a2222daddab018d31ec18283a2b3edf94',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2006-12-21',
+    title:
+      'Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2006/12/21/2006003599/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0749c346579e0df5fb1057bc11dee54f9332acdbd771b8c86c70281abbb853dc',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2007-03-12',
+    title:
+      'Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/03/12/2007003134/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e',
+  },
+  {
     id: 'programme-act-2021-12-27',
     title:
       'Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)',

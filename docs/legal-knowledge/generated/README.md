@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 733. Passage ranges: 95291.
+Sources: 738. Passage ranges: 95400.
 
 ## Extraction status
 
-- EXTRACTED: 720
+- EXTRACTED: 725
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -100,6 +100,7 @@ Sources: 733. Passage ranges: 95291.
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
 | [PC 124 CAO of 12 May 2022 on basic safety training (deposit 174204)](sources/pc124-cao-2022-05-12-basic-safety.md) | VERIFIED | EXTRACTED | 24 |
 | [PC 124 agreement of 26 June 2023 on the application procedures for the training and employment schemes for workers (181722/CO/124), executing art. 35 of 181689/CO/124; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by 198497/CO/124; binding royal decree of 24 January 2024 (Gazette 12 February 2024) per the FPS Employment register, not archived](sources/pc124-cao-2023-06-26-application-procedures.md) | VERIFIED | EXTRACTED | 15 |
+| [PC 124 collective agreement of 26 June 2023 on eco-cheques (181687/CO/124), deposited text; ended on 31 March 2026 by the agreement of 19 March 2026](sources/pc124-cao-2023-06-26-eco-cheques.md) | VERIFIED | EXTRACTED | 15 |
 | [PC 124 agreement of 26 June 2023 on lasting integration, reintegration and training of risk groups (181718/CO/124), including the construction growth jobs (ingroeibanen bouw) of chapter 5; first 1 January 2023 to 31 December 2024, extended to 31 December 2026 by the agreements of 3 July 2025 and 25 September 2025; binding royal decree of 25 January 2024 archived separately as pc124-risk-groups-cao-binding-2024-01-25](sources/pc124-cao-2023-06-26-risk-groups.md) | VERIFIED | EXTRACTED | 40 |
 | [PC 124 agreement of 26 June 2023 on a special frost allowance (181716/CO/124), deposited text; 1 October 2023 to 30 September 2025; winters 2022-2023 and 2023-2024 (art. 2), EUR 5.35 a day (art. 3), paid in June 2024 and June 2025 (art. 4); binding royal decree of 25 January 2024 (Gazette 15 February 2024) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2023-06-26-special-frost-allowance.md) | SUPERSEDED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), first 2023 to 2024, extended to 31 December 2026 by the agreements of 3 July 2025, 11 December 2025 and 5 February 2026, except the open-ended individual training right (arts. 17 and 18); binding royal decree of 12 August 2024 not in the copy](sources/pc124-cao-2023-06-26-training-employment.md) | VERIFIED | EXTRACTED | 142 |
@@ -522,6 +523,8 @@ Sources: 733. Passage ranges: 95291.
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
 | [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
 | [Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2006-08-22.md) | VERIFIED | EXTRACTED | 31 |
+| [Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text](sources/kb-wib-92-amendment-royal-decree-2006-12-21.md) | VERIFIED | EXTRACTED | 30 |
+| [Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text](sources/kb-wib-92-amendment-royal-decree-2007-03-12.md) | VERIFIED | EXTRACTED | 24 |
 | [Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-12-20.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 22 May 2017 with various provisions amending the royal decree implementing the Income Tax Code 1992 (KB/WIB 92); art. 7 rewrites art. 63/19 (overtime), Justel text](sources/kb-wib-92-amendment-royal-decree-2017-05-22.md) | VERIFIED | EXTRACTED | 44 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
@@ -569,6 +572,7 @@ Sources: 733. Passage ranges: 95291.
 | [Royal decree of 21 February 2014 making binding the PC 124 agreement of 13 June 2013 on specific provisions for workers in dredging undertakings (116029/CO/124), with the agreement annexed; Gazette 5 August 2014](sources/pc124-dredging-binding-royal-decree-2014-02-21.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 February 2014 making the PC 124 dredging agreement of 13 June 2013 generally binding, French Gazette text of 5 August 2014 (numac 2014012000)](sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 12 July 2009 on the working time of staff in some undertakings under the Joint Committee for Construction (PC 124): drivers carrying materials and tools to the sites, and drivers and loaders in the building-materials trade and ready-mixed concrete undertakings; replaces the decrees of 10 August 2005, 5 March 2006 and 12 August 2008, Justel consolidated text](sources/pc124-drivers-working-time-royal-decree-2009-07-12.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 12 September 2024 making binding the PC 124 agreement of 26 June 2023 on eco-cheques (181687/CO/124), with the agreement annexed; Gazette 7 October 2024](sources/pc124-eco-cheques-binding-royal-decree-2024-09-12.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 3 May 1999 on the conditions for economic unemployment in the PC 124 construction sector, temporary, expired on 1 June 2000 (history only)](sources/pc124-economic-unemployment-conditions-royal-decree-1999.md) | SUPERSEDED | EXTRACTED | 14 |
 | [Royal decree of 13 March 2011 obliging PC 124 employers to notify the RVA of the first day of an art. 51 suspension, original Gazette text (repealed from 1 October 2012)](sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md) | SUPERSEDED | EXTRACTED | 9 |
 | [Royal decree of 30 July 2010 on temporary unemployment for economic reasons of workers in the PC 124 construction sector, consolidated](sources/pc124-economic-unemployment-royal-decree-2010.md) | VERIFIED | EXTRACTED | 15 |
@@ -609,6 +613,7 @@ Sources: 733. Passage ranges: 95291.
 | [Official Gazette of 29 March 2002 with the royal decree of 17 January 2002 and, as annex, the PC 124 CAO of 18 September 1997 (46986/CO/124) on the start and end limits of the working day](sources/pc124-working-day-limits-cao-1997-gazette.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 17 January 2002 making binding the PC 124 CAO of 18 September 1997 extending the start and end limits of the working day in construction](sources/pc124-working-day-limits-royal-decree-2002.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 13 June 2010 making binding the PC 124 agreement of 8 October 2009 (96322/CO/124) amending art. 54 of the working-time organisation agreement of 22 December 2005, with the agreement annexed; Gazette 20 August 2010](sources/pc124-working-time-cao-binding-2010-06-13.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 31 January 2017 making binding the PC 200 agreement of 9 June 2016 on eco-cheques (134425/CO/200), with the agreement annexed; Gazette 14 February 2017](sources/pc200-eco-cheques-binding-royal-decree-2017-01-31.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 26 September 2024 making binding the PC 200 agreement of 20 February 2024 amending the construction white-collar supplementary pension agreement of 8 December 2022 (186314/CO/200), with the agreement annexed; Gazette 31 October 2024](sources/pc200-pension-binding-royal-decree-2024-09-26.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 29 August 2025 making binding the PC 200 agreement of 13 March 2025 on the construction white-collar supplementary pension (192922/CO/200), with the agreement annexed; Gazette 2 October 2025](sources/pc200-pension-binding-royal-decree-2025-08-29.md) | VERIFIED | EXTRACTED | 170 |
 | [Royal decree of 1 March 2026 making binding the PC 200 agreement of 11 September 2025 amending the construction white-collar pension agreement of 13 March 2025 (195635/CO/200), with the agreement annexed; Gazette 13 March 2026](sources/pc200-pension-binding-royal-decree-2026-03-01.md) | VERIFIED | EXTRACTED | 10 |
