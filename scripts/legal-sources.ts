@@ -1810,6 +1810,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e',
   },
   {
+    id: 'kb-wib-92-justel-amendments-table',
+    title:
+      'Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidation is suspended, so the page holds the table of amending acts with the articles each changed',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1993/08/27/1993082751/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2009-01-27',
+    title:
+      'Royal decree of 27 January 2009 amending certain provisions of the KB/WIB 92, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/01/27/2009003049/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '544da8d9c9a5197a5f38266d24b99a3e97d6b44cccf1c09af4207ebad3f4d4c9',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2009-07-31',
+    title:
+      'Royal decree of 31 July 2009 amending the KB/WIB 92 on the exemption from paying over withholding tax, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2009/07/31/2009003292/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6acdf90af3d9a2d919db7fdce32c0b5308bec4a4dc7f54c9fb0fc6c7ea0afe5d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2013-12-15',
+    title:
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax (published 18 December 2013; replaces Annex III from 1 January 2014; does not amend art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003416/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1abde6e869c49bbbad71c396180f7b8f415ccf7e164ed0ed965d5e2328b94c3d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2013-12-15-art-275-7',
+    title:
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on the exemption from paying over withholding tax under art. 275/7, fourth paragraph, ITC 92 (published 20 December 2013; adds a third paragraph to art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003421/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '26aa32436106da9692c038e7e1d4642afe3f1227ec748dcd9140bd66966f4c21',
+  },
+  {
     id: 'programme-act-2021-12-27',
     title:
       'Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)',
@@ -2635,6 +2690,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229',
+  },
+  {
+    id: 'constitutional-court-2015-116',
+    title:
+      'Constitutional Court ruling 116/2015 of 17 September 2015 annulling art. 70, § 4 of the Act of 26 December 2013 on the unified status (structurally shortened notice periods), effects kept until 31 December 2017',
+    url: 'https://nl.const-court.be/public/n/2015/2015-116n.pdf',
+    how: 'fetch',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6b001c25a111f9da0d82eaf4ae6e9f26261abc3e9dc7af3fba6a48c69708a1d2',
   },
   {
     id: 'constitutional-court-2025-115',
@@ -5880,6 +5946,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '16b5d592e546c625a97f6f203dad92075b81c9bdb8a3ac910d0a79387fef1951',
+  },
+  {
+    id: 'pc124-cao-2007-09-13-fixed-term-replacement-contracts',
+    title:
+      'PC 124 agreement of 13 September 2007 on fixed-term and replacement contracts (85650/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2007-004205.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1a38192adbf346de39340e63775912dbf916f45aa163f983b010f15d07046e8f',
   },
   {
     id: 'pc124-cao-2020-01-09-worker-categories-amendment',
