@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 668. Passage ranges: 90774.
+Sources: 675. Passage ranges: 91339.
 
 ## Extraction status
 
-- EXTRACTED: 655
+- EXTRACTED: 662
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -174,6 +174,7 @@ Sources: 668. Passage ranges: 90774.
 | [Circular 2024/C/6 on the tax reduction and withholding exemption for overtime, temporary increase of the number of tax-favoured overtime hours, FisconetPlus (not law)](sources/circular-2024-c-6-overtime.md) | VERIFIED | EXTRACTED | 16 |
 | [FOD Financiën circular 2024/C/88 on the Code on amicable and forced recovery (administrative guidance), FisconetPlus](sources/circular-2024-c-88.md) | VERIFIED | EXTRACTED | 104 |
 | [Circular 2025/C/53 on the tax reduction and withholding exemption for overtime, extension of the temporary increase, FisconetPlus (not law)](sources/circular-2025-c-53-overtime.md) | VERIFIED | EXTRACTED | 9 |
+| [Income tax circular 2026/C/102 of 3 December 2026 on the yearly indexation of the amounts for assessment years 2024, 2025 and 2026, its annexes (the circular itself is a cover note linking to them), FisconetPlus](sources/circular-2026-c-102-yearly-indexation.md) | VERIFIED | EXTRACTED | 63 |
 | [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Circular 2026/C/88 on the tax exemption of voluntary overtime and overtime in the hospitality sector, FisconetPlus (not law)](sources/circular-2026-c-88-overtime-voluntary-horeca.md) | VERIFIED | EXTRACTED | 30 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
@@ -278,6 +279,7 @@ Sources: 668. Passage ranges: 90774.
 | [SIOD construction checklist, version 31 March 2026](sources/siod-checklist-2026.md) | VERIFIED | EXTRACTED | 9 |
 | [Social security portal, about the temporary unemployment application for employers (not law)](sources/socialsecurity-temporary-unemployment-application-about.md) | VERIFIED | EXTRACTED | 17 |
 | [SWCS, new renovation aid regime: who is concerned, 30 September 2026 (not law)](sources/swcs-renovation-regime-news-2026-09-30.md) | VERIFIED | EXTRACTED | 18 |
+| [VAT circular 2025/C/2 of 8 January 2025 on the reduced VAT rate for demolition and reconstruction of dwellings, extension of the transitional measures, FisconetPlus](sources/vat-circular-2025-c-2.md) | VERIFIED | EXTRACTED | 2 |
 | [Circular 2026/C/65 on the royal decree of 17 December 2025 amending VAT royal decrees (not law)](sources/vat-circular-2026-c-65.md) | VERIFIED | EXTRACTED | 56 |
 | [Flemish Social Inspection reporting desk for breaches of Flemish work and social economy measures, a general complaint form (web page, not law)](sources/vsi-reporting-desk.md) | VERIFIED | EXTRACTED | 8 |
 | [Wallonie.be news, the new renovation support regime takes effect on 1 October (not law)](sources/wallonie-renovation-regime-news-2026.md) | VERIFIED | EXTRACTED | 10 |
@@ -468,6 +470,8 @@ Sources: 668. Passage ranges: 90774.
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2025, FisconetPlus](sources/income-tax-code-art-154bis-income-2025.md) | VERIFIED | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2026, FisconetPlus](sources/income-tax-code-art-154bis-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2027, FisconetPlus](sources/income-tax-code-art-154bis-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
+| [Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2025, FisconetPlus](sources/income-tax-code-art-178-income-2025.md) | VERIFIED | EXTRACTED | 11 |
+| [Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2026; FisconetPlus's version for income 2027 (document dbd1d1fd-5338-4abf-81e1-68f5b37093cf) was byte-identical on 9 December 2026, FisconetPlus](sources/income-tax-code-art-178-income-2026.md) | VERIFIED | EXTRACTED | 11 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
@@ -475,6 +479,8 @@ Sources: 668. Passage ranges: 90774.
 | [Income Tax Code 1992 art. 315 (producing books and documents on request), income 2026, FisconetPlus](sources/income-tax-code-art-315.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
+| [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
+| [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1](sources/joint-committee-pc124-royal-decree-1975.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking](sources/joint-committee-royal-decree-1973-05-18.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 9 February 1971 setting up certain joint committees (cleaning)](sources/joint-committees-royal-decree-1971-02-09.md) | VERIFIED | EXTRACTED | 20 |
@@ -572,6 +578,7 @@ Sources: 668. Passage ranges: 90774.
 | [Programme Act of 22 December 1989, consolidated](sources/programme-act-1989-12-22.md) | VERIFIED | EXTRACTED | 425 |
 | [Programme Act (I) of 27 December 2006, consolidated, including the Limosa prior notice of posting](sources/programme-act-2006-12-27.md) | VERIFIED | EXTRACTED | 558 |
 | [Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French](sources/programme-act-2006-12-27-fr.md) | VERIFIED | EXTRACTED | 554 |
+| [Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362, p. 75178), Gazette text](sources/programme-act-2006-12-27-gazette.md) | VERIFIED | EXTRACTED | 476 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the parliamentary note)](sources/programme-act-2006-errata-2007-01-24.md) | VERIFIED | EXTRACTED | 3 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150)](sources/programme-act-2006-errata-2007-02-23.md) | VERIFIED | EXTRACTED | 3 |
 | [Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract](sources/programme-act-2006-limosa.md) | SUPERSEDED | EXTRACTED | 54 |
