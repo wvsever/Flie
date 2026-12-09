@@ -77,6 +77,22 @@
       "passageId": "p-09cc6711d03d84f8f1c5dbed",
       "versionId": "",
       "quote": "als u uw smartphone kwijt bent, als uw itsme-account is geblokkeerd"
+    },
+    {
+      "id": "e10",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "quote": "werkloze tijdelijk, voor de lopende en de volgende maand, of volledig worden herroepen via een gemotiveerde verklaring die ingediend wordt bij de uitbetalingsinstelling en die door haar ingediend wordt bij het werkloosheidsbureau."
+    },
+    {
+      "id": "e11",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+      "versionId": "",
+      "quote": "De bepalingen van de paragrafen 2 en 3, met uitzondering van paragraaf 2, tweede lid, zijn van toepassing op de in het eerste lid bedoelde tijdelijk werkloze."
     }
   ],
   "actor": {
@@ -91,6 +107,10 @@
     {
       "text": "The employer is informed in writing by the RVA and need not enter these paper cards in a validation book.",
       "evidenceIds": ["e4", "e5", "e7"]
+    },
+    {
+      "text": "In the saved royal decree of 25 November 1991, the temporary revocation for the current and the next month, by a reasoned declaration filed with the payment institution and passed on to the unemployment office, stands in art. 71ter, § 1, which since 1 January 2025 is worded for the fully unemployed; § 4 applies only §§ 2 and 3 to the temporarily unemployed. The saved decree therefore does not itself state this revocation for a temporarily unemployed worker; for such a worker it rests on the RVA guidance.",
+      "evidenceIds": ["e10", "e11"]
     }
   ],
   "exceptions": [],
@@ -105,7 +125,7 @@
     "Research packages rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-fe342e0329a748a4c6f16781, p-09cc6711d03d84f8f1c5dbed) and rq-a41d08681495226b11ae9a4798e8adb6 (p-7d702eae7a448376e69d28ee). The E74 example uses an invented first name, which is not reproduced.",
     "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
     "Source type: RVA/ONEM employer information sheet E74 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
-    "The legislative basis (royal decree of 25 November 1991 on unemployment, arts. 71 and 71ter, and its ministerial decree) was not re-read in this batch; register REG-9275e5e6 records that art. 71, fifth paragraph and art. 71ter, § 4 impose the monthly electronic control duties on PC 124 workers.",
+    "9 December 2026 follow-up: art. 71ter of the royal decree of 25 November 1991 was read in the saved consolidated text. Its revocation rule (§ 1, third paragraph) matches the procedure and the two-month period of the guidance but is limited to the fully unemployed by the royal decree of 9 July 2024 (in force 1 January 2025), and § 4 does not make § 1 applicable to the temporarily unemployed. Whether that decree of 9 July 2024 (numac 2024203552, Gazette 16 July 2024) or the ministerial decree of the same date (numac 2024203551) has its own or a transitional provision for the temporarily unemployed was not read: neither is saved. The validation book is no longer mentioned in the saved arts. 137 and 138bis; the form names C3E-Herroeping and C3.2A are not in the decree.",
     "For Flie: no product behaviour; the employer receives a written RVA notice that the company may want to file with the worker's records outside Flie.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -115,6 +135,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

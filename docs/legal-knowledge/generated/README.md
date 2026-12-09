@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 707. Passage ranges: 92978.
+Sources: 716. Passage ranges: 94560.
 
 ## Extraction status
 
-- EXTRACTED: 694
+- EXTRACTED: 703
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -189,6 +189,7 @@ Sources: 707. Passage ranges: 92978.
 | [Fedris news, the ASR accident declaration leaves the social security portal (not law)](sources/fedris-asr-leaves-social-security-portal.md) | VERIFIED | EXTRACTED | 8 |
 | [Fedris page on accidents-at-work terminology with the minimum and maximum base wage per year (from 1 January 2026: maximum EUR 58,096.10, minimum EUR 8,666.78); guidance, not law](sources/fedris-terminology-accidents-at-work.md) | VERIFIED | EXTRACTED | 59 |
 | [FOD Financien, overtime for works in immovable property, withholding tax exemption page (not law)](sources/fin-overtime-immovable-works-page.md) | VERIFIED | EXTRACTED | 18 |
+| [FOD Financien notice on the automatic indexation of income taxes, income 2025, assessment year 2026 (art. 178 WIB 92 coefficients and indexed amounts), FisconetPlus](sources/fisconet-automatic-indexation-aj-2026.md) | VERIFIED | EXTRACTED | 114 |
 | [FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026](sources/fisconet-automatic-indexation-aj-2027.md) | VERIFIED | EXTRACTED | 99 |
 | [FOD Financien circular 2026/C/6 on not indexing certain tax amounts (Income Tax Code art. 178, para. 5), FisconetPlus](sources/fisconet-circular-2026-c-6-indexation-freeze.md) | VERIFIED | EXTRACTED | 25 |
 | [Administrative commentary on art. 275^5 CIT 92 with the list of circulars on the shift-work withholding exemptions, FisconetPlus (not law)](sources/fisconet-commentary-art-275-5-cit92.md) | VERIFIED | EXTRACTED | 11 |
@@ -301,6 +302,7 @@ Sources: 707. Passage ranges: 92978.
 | [Accidents at Work Act of 10 April 1971, Justel consolidated text](sources/accidents-at-work-act-1971.md) | VERIFIED | EXTRACTED | 215 |
 | [Act of 18 December 2025 containing various provisions (retention back to seven years: arts. 91, 92, 96, 97 and 101), as published](sources/act-2025-12-18-various-tax.md) | VERIFIED | EXTRACTED | 225 |
 | [Flemish ministerial decree of 26 February 2019 on the conditions of the adaptation premium, arts. 5.196 to 5.207 of the Besluit Vlaamse Codex Wonen van 2021 (Codex Vlaanderen open data)](sources/adaptation-premium-ministerial-decree-2019.md) | VERIFIED | EXTRACTED | 9 |
+| [Royal decree of 16 September 2024 setting how recognised temporary work agencies prove the agreement for the art. 275/5 WIB 92 team-work withholding exemption, and correcting art. 95/2 KB/WIB 92, Justel text](sources/agency-agreement-team-work-royal-decree-2024-09-16.md) | VERIFIED | EXTRACTED | 20 |
 | [Royal decree of 23 December 2008 implementing the Accidents at Work Act of 10 April 1971 on disproportionately aggravated risks (prevention contribution of arts. 49bis and 49ter), Justel consolidated text](sources/aggravated-risk-royal-decree-2008-12-23.md) | VERIFIED | EXTRACTED | 26 |
 | [Laws on the annual holidays of employees, coordinated on 28 June 1971, Justel consolidated text](sources/annual-holidays-laws-1971.md) | VERIFIED | EXTRACTED | 102 |
 | [Royal decree of 30 March 1967 on the general implementing rules of the annual holidays laws, Justel consolidated text](sources/annual-holidays-royal-decree-1967.md) | VERIFIED | EXTRACTED | 143 |
@@ -356,6 +358,8 @@ Sources: 707. Passage ranges: 92978.
 | [Royal decree of 30 May 1960 implementing the Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-royal-decree-1960-05-30.md) | VERIFIED | EXTRACTED | 15 |
 | [Act of 20 March 1991 on the recognition of contractors of works, Justel consolidated text](sources/contractor-recognition-act-1991.md) | VERIFIED | EXTRACTED | 46 |
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
+| [Act of 29 February 2024 introducing Book I of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-1-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 166 |
+| [Act of 29 February 2024 introducing Book II of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-2-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 913 |
 | [Act of 5 March 1952 on criminal surcharges (opdeciemen) on criminal fines, Justel consolidated text](sources/criminal-surcharges-act-1952-03-05.md) | VERIFIED | EXTRACTED | 14 |
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
@@ -364,6 +368,7 @@ Sources: 707. Passage ranges: 92978.
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 8 July 2025 amending royal decrees nos. 1, 8 and 44 on structured electronic invoicing (Peppol BIS over Peppol, royal decree no. 1, art. 13ter; fine for lacking the means)](sources/e-invoicing-royal-decree-2025-07-08.md) | VERIFIED | EXTRACTED | 41 |
+| [Act of 26 March 2018 on strengthening economic growth and social cohesion, Justel text](sources/economic-growth-social-cohesion-act-2018-03-26.md) | VERIFIED | EXTRACTED | 186 |
 | [Code of Economic Law of 28 February 2013, Justel consolidated text (art. III.86: keeping of books and records)](sources/economic-law-code-2013.md) | VERIFIED | EXTRACTED | 2795 |
 | [Notice 2012/C 394/12 listing the EEA Joint Committee decisions whose constitutional requirements (EEA Agreement art. 103) were fulfilled, with their dates of entry into force (including Decision 76/2011: 1 June 2012)](sources/eea-constitutional-requirements-fulfilled-notice-2012-c-394-12.md) | VERIFIED | EXTRACTED | 2 |
 | [EEA Joint Committee Decision No 101/2015 of 30 April 2015 amending Annex VI (social security) to take in Regulations (EU) No 1372/2013 and No 1368/2014](sources/eea-joint-committee-decision-101-2015.md) | VERIFIED | EXTRACTED | 5 |
@@ -625,6 +630,8 @@ Sources: 707. Passage ranges: 92978.
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
 | [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
+| [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 14 (interest), FisconetPlus](sources/recovery-code-art-14.md) | VERIFIED | EXTRACTED | 2 |
+| [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 21 (seizure limits), FisconetPlus](sources/recovery-code-art-21.md) | VERIFIED | EXTRACTED | 10 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 53 (definitions of works, principal, contractor, subcontractor and debts), FisconetPlus](sources/recovery-code-art-53.md) | VERIFIED | EXTRACTED | 5 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 54 (joint liability for tax debts), FisconetPlus](sources/recovery-code-art-54.md) | VERIFIED | EXTRACTED | 11 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 55 (15% withholding and the €7,143 certificate), FisconetPlus](sources/recovery-code-art-55.md) | VERIFIED | EXTRACTED | 7 |
@@ -674,6 +681,8 @@ Sources: 707. Passage ranges: 92978.
 | [Act of 21 December 2022 with various fiscal provisions](sources/various-fiscal-provisions-act-2022-12-21.md) | VERIFIED | EXTRACTED | 102 |
 | [Act of 12 May 2024 on various fiscal provisions](sources/various-fiscal-provisions-act-2024-05-12.md) | VERIFIED | EXTRACTED | 152 |
 | [Act of 10 February 2026 with various fiscal provisions (art. 35 amends art. 54 of the recovery code)](sources/various-fiscal-provisions-act-2026-02-10.md) | VERIFIED | EXTRACTED | 86 |
+| [Act of 28 April 2019 on various tax provisions and amending art. 1, § 1ter, of the Act of 5 April 1955, Justel text](sources/various-tax-provisions-act-2019-04-28.md) | VERIFIED | EXTRACTED | 94 |
+| [Act of 2 May 2019 on various tax provisions 2019-I, Justel text](sources/various-tax-provisions-act-2019-05-02.md) | VERIFIED | EXTRACTED | 77 |
 | [Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)](sources/vat-act-2026-02-10.md) | VERIFIED | EXTRACTED | 39 |
 | [VAT Code, art. 48 (revision of deductions), FisconetPlus](sources/vat-code-art-48.md) | VERIFIED | EXTRACTED | 28 |
 | [VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus](sources/vat-code-art-49.md) | VERIFIED | EXTRACTED | 9 |

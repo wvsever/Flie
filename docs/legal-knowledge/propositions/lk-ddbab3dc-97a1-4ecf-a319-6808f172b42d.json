@@ -45,6 +45,30 @@
       "passageId": "p-d4815a8e7abd01dc64bde7ef",
       "versionId": "",
       "quote": "<Ingevoegd bij W 2002-12-18/55, art. 8; Inwerkingtreding : 01-07-2003>"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "versionId": "",
+      "quote": "de krachtens het werkplaatsreglement opgelegde geldboeten;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "versionId": "",
+      "quote": "van het bij elke uitbetaling verschuldigde loon in specie na aftrek van de inhoudingen op grond van de belastingwetgeving, van de wetgeving op de sociale zekerheid"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wage-protection-act-1965",
+      "sourceSha256": "a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8",
+      "passageId": "p-3f69170cd77c1eb8dee69627",
+      "versionId": "",
+      "quote": "Op het loon van de werknemer mogen alleen in mindering worden gebracht:"
     }
   ],
   "actor": {
@@ -59,6 +83,10 @@
     {
       "text": "Where a works council exists, the use of the proceeds is decided after consulting it.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Fines imposed under the work rules are among the only deductions allowed from wages (art. 23, first paragraph, 2° of the Wage Protection Act), and the total of the deductions of art. 23 is capped at one fifth of the cash wage due at each payment, after tax and social-security deductions.",
+      "evidenceIds": ["e8", "e6", "e7"]
     }
   ],
   "exceptions": [
@@ -72,12 +100,16 @@
     {
       "text": "At most one fifth of the daily wage in fines per day.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Second cap: all art. 23 deductions together at most one fifth of the net cash wage due at each payment (Wage Protection Act art. 23).",
+      "evidenceIds": ["e7"]
     }
   ],
   "limitations": [
     "Research package rq-7dcfe4fadca89533de970d30f743e923 (p-6ae8df0f967e47c7af5eac72, p-d4815a8e7abd01dc64bde7ef). Art. 18 (p-2b5a10c4824fcdd6bcf8c73b) lies outside the package and is cited for the cap.",
     "Archived Justel consolidated text of the Act of 8 April 1965 establishing work rules (work-rules-act-1965, LEGISLATION, registry VERIFIED; Justel header: published 5 May 1965, in force 1 June 1965, text updated to 1 June 2026). Amendments after that date and the authentic Belgian Official Gazette text were not checked. The extraction replaces some characters (section sign, degree sign, accents) with placeholders.",
-    "'Dagloon' (daily wage) is not defined in these articles; how it is computed for hourly-paid PC 124 workers and how this cap relates to the Wage Protection Act's limits on deductions was not analysed.",
+    "9 December 2026 follow-up: art. 23 of the Wage Protection Act (wage-protection-act-1965) was read: work-rules fines are a permitted deduction and fall under its own cap of one fifth of the cash wage per payment, after tax and social-security deductions. The two caps stand side by side (per day on the daily wage in art. 18; per payment on the net cash wage in art. 23). 'Dagloon' (daily wage) is still not defined in arts. 18 to 19bis, and how it is computed for hourly-paid PC 124 workers was not found in a saved text.",
     "For Flie: no fine or wage-deduction feature exists; a payroll export must not compute fines automatically.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -87,6 +119,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null

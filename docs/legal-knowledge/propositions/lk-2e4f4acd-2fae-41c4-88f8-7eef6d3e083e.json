@@ -21,6 +21,38 @@
       "passageId": "p-9ff90a10a9c4615531a98ec5",
       "versionId": "",
       "quote": "De stukken ter staving van de doelgroepvermindering moet hij gedurende de verjaringstermijn bijhouden en op vraag van de Rijksdienst voor Sociale Zekerheid kunnen voorleggen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-f1486ab62c6bdf8d735ea882",
+      "versionId": "",
+      "quote": "verjaren na drie jaar vanaf de dag van de opeisbaarheid van de bedoelde schuldvorderingen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-f1486ab62c6bdf8d735ea882",
+      "versionId": "",
+      "quote": "indien de schuldvorderingen van voormelde Rijksdienst het gevolg zijn van ambtshalve regularisaties na de vaststelling, bij de werkgever, van bedrieglijke handelingen of valse of opzettelijk onvolledige aangiften."
+    },
+    {
+      "id": "e5",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-f1486ab62c6bdf8d735ea882",
+      "versionId": "",
+      "quote": "In afwijking van deze regel wordt de verjaringstermijn verlengd tot [9 tien]9 jaar"
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-f1486ab62c6bdf8d735ea882",
+      "versionId": "",
+      "quote": "door een aangetekende brief van de Rijksdienst voor sociale zekerheid aan de werkgever"
     }
   ],
   "actor": {
@@ -35,16 +67,21 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Supporting documents are kept for the limitation period (length not stated in the passage).",
+      "text": "Supporting documents are kept for the limitation period (length not stated in the passage; see the quantity from art. 42 of the Act of 27 June 1969).",
       "evidenceIds": ["e2"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Limitation period for the RSZ's claims against employers under art. 42 of the Act of 27 June 1969: three years from the day the claim falls due; ten years where the claim follows from regularisations of the RSZ's own motion after fraudulent acts or false or deliberately incomplete declarations were found at the employer. The period can be interrupted, among others by a registered letter from the RSZ. The instructions do not say which of these periods they mean by \"the limitation period\".",
+      "evidenceIds": ["e3", "e4", "e5", "e6"]
+    }
+  ],
   "limitations": [
     "Research package rq-23195649f1d64276d97a2ab9cc992669 (p-9ff90a10a9c4615531a98ec5).",
     "Source type: RSZ administrative instructions for the DmfA (version 2026/4, introduction to reductions), archived as a text-only snapshot; administrative instruction, not legislation. The underlying statutory provisions (Programme Act of 24 December 2002 and its implementing royal decrees) were not read.",
-    "The length of the limitation period for social-security contributions was not read in this batch.",
-    "For Flie: where Flie holds records that support a target-group reduction (e.g. hiring dates or performance), retention rules must not delete them earlier than the company's configured limitation period; Flie must not set that period itself without a recorded source.",
+    "9 December 2026 follow-up: the limitation period was read in art. 42 of the Act of 27 June 1969 (saved as social-security-act-1969) and is now cited: three years, or ten years in case of fraud, both open to interruption. That the \"limitation period\" of the instructions is the one of art. 42 is a reading; the instructions name no article.",
+    "9 December 2026 follow-up: for Flie (product question): where Flie holds records that support a target-group reduction (e.g. hiring dates or performance), retention must not delete them before the period the company applies. The Act gives three years and, for fraud, ten years, and interruption can lengthen either, so the company's administrator sets the retention value; Flie must not derive a single period from this proposition.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -53,6 +90,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
