@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 856. Passage ranges: 109332.
+Sources: 858. Passage ranges: 109442.
 
 ## Extraction status
 
-- EXTRACTED: 841
+- EXTRACTED: 843
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 3
 - NO_COPY: 3
@@ -84,6 +84,7 @@ Sources: 856. Passage ranges: 109332.
 | [PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)](sources/pc124-cao-2001-07-05-fbz-contribution.md) | VERIFIED | MANUAL_REVIEW | 0 |
 | [PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124)](sources/pc124-cao-2005-12-22-working-time.md) | VERIFIED | EXTRACTED | 158 |
 | [PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md) | VERIFIED | EXTRACTED | 29 |
+| [PC 124 agreement of 13 September 2007 on fixed-term and replacement contracts (85650/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2007-09-13-fixed-term-replacement-contracts.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy](sources/pc124-cao-2009-05-14-seniority-bonus.md) | VERIFIED | EXTRACTED | 8 |
 | [PC 124 agreement of 8 October 2009 on new work regimes (96323/CO/124), amending the agreement of 22 June 2006 for undertakings producing or delivering ready-mixed concrete, deposited text; binding royal decree of 13 June 2010 per the FOD WASO search, not in the copy](sources/pc124-cao-2009-10-08-ready-mixed-work-regimes-amendment.md) | VERIFIED | EXTRACTED | 17 |
@@ -149,6 +150,7 @@ Sources: 856. Passage ranges: 109332.
 
 | Source | Status | Extraction | Passages |
 |---|---|---|---:|
+| [Constitutional Court ruling 116/2015 of 17 September 2015 annulling art. 70, § 4 of the Act of 26 December 2013 on the unified status (structurally shortened notice periods), effects kept until 31 December 2017](sources/constitutional-court-2015-116.md) | VERIFIED | EXTRACTED | 105 |
 | [Constitutional Court ruling 115/2025 of 11 September 2025 suspending the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-115.md) | VERIFIED | EXTRACTED | 47 |
 | [Constitutional Court ruling 174/2025 of 11 December 2025 annulling the Brussels ordinance of 21 March 2025 on the LEZ](sources/constitutional-court-2025-174.md) | VERIFIED | EXTRACTED | 52 |
 | [Constitutional Court judgment 74/2026 of 18 June 2026 on consecutive shifts in art. 275^5 CIT 92](sources/constitutional-court-2026-074.md) | VERIFIED | EXTRACTED | 31 |
