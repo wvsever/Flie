@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 802. Passage ranges: 102934.
+Sources: 843. Passage ranges: 108006.
 
 ## Extraction status
 
-- EXTRACTED: 788
+- EXTRACTED: 829
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 3
 - NO_COPY: 2
@@ -63,7 +63,13 @@ Sources: 802. Passage ranges: 102934.
 | [PC 124 CAO of 30 June 2016 (134501/CO/124) amending and coordinating the statutes of the subsistence fund for construction workers, Constructiv](sources/constructiv-statutes-cao-2016.md) | VERIFIED | EXTRACTED | 130 |
 | [PC 124 CAO of 19 March 2026 (199672/CO/124) amending the statutes of the subsistence fund Constructiv](sources/constructiv-statutes-cao-2026.md) | VERIFIED | EXTRACTED | 6 |
 | [National Labour Council collective agreement no. 102 on maintaining workers' rights when the employer changes in a transfer of an undertaking under judicial reorganisation, coordinated version](sources/nar-cao-102-insolvency-transfer.md) | VERIFIED | EXTRACTED | 37 |
+| [National Labour Council agreement no. 103/4 of 29 January 2018 amending agreement no. 103](sources/nar-cao-103-4-time-credit-2018.md) | VERIFIED | EXTRACTED | 10 |
+| [National Labour Council agreement no. 103/5 of 7 October 2020 amending agreement no. 103](sources/nar-cao-103-5-time-credit-2020.md) | VERIFIED | EXTRACTED | 9 |
+| [National Labour Council agreement no. 103/6 of 27 September 2022 amending agreement no. 103](sources/nar-cao-103-6-time-credit-2022.md) | VERIFIED | EXTRACTED | 7 |
+| [National Labour Council agreement no. 103/7 of 21 October 2025 amending agreement no. 103](sources/nar-cao-103-7-time-credit-2025.md) | VERIFIED | EXTRACTED | 46 |
+| [National Labour Council agreement no. 103 ter of 20 December 2016 amending agreement no. 103](sources/nar-cao-103-ter-time-credit-2016.md) | VERIFIED | EXTRACTED | 58 |
 | [National Labour Council collective agreement no. 103 of 27 June 2012 on time credit, career reduction and landing jobs, as amended by no. 103bis of 27 April 2015, coordinated text](sources/nar-cao-103-time-credit-coordinated.md) | VERIFIED | EXTRACTED | 141 |
+| [National Labour Council agreement no. 108/3 of 29 November 2022 amending agreement no. 108](sources/nar-cao-108-3-temporary-agency-work-2022.md) | VERIFIED | EXTRACTED | 8 |
 | [National Labour Council collective agreement no. 108 of 16 July 2013 on temporary work and agency work, as amended by no. 108/2 of 24 July 2018, coordinated text](sources/nar-cao-108-temporary-work-coordinated.md) | VERIFIED | EXTRACTED | 143 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
@@ -85,6 +91,7 @@ Sources: 802. Passage ranges: 102934.
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
 | [PC 124 agreement of 13 June 2013 on the wage and working conditions of workers in dredging undertakings (116029/CO/124), deposited text; open-ended, in force 1 August 2013 (art. 23), replaces 113954/CO/124; binding royal decree of 21 February 2014 (Gazette 5 August 2014) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2013-06-13-dredging-conditions.md) | VERIFIED | EXTRACTED | 36 |
 | [PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps](sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md) | VERIFIED | EXTRACTED | 48 |
+| [PC 124 collective agreement of 12 June 2014 on various working conditions incl. board and lodging (123026/CO/124)](sources/pc124-cao-2014-06-12-board-lodging.md) | VERIFIED | EXTRACTED | 13 |
 | [PC 124 collective agreement of 12 June 2014 on the contribution to travel costs (123377/CO/124), replaced from 1 December 2019 by the agreement of 30 September 2019 (history only)](sources/pc124-cao-2014-06-12-travel-costs.md) | SUPERSEDED | EXTRACTED | 36 |
 | [PC 124 collective agreement of 12 June 2014 on sector wage scales (123027/CO/124)](sources/pc124-cao-2014-06-12-wage-scales.md) | VERIFIED | EXTRACTED | 20 |
 | [PC 124 collective agreement of 12 June 2014 on worker categories](sources/pc124-cao-2014-06-12-worker-categories.md) | VERIFIED | EXTRACTED | 30 |
@@ -242,6 +249,7 @@ Sources: 802. Passage ranges: 102934.
 | [Administrative Commission for the regulation of the labour relationship, annual report 2023, Dutch (excerpt: PDF pages 45 and 46, its reproduction of the royal decree of 7 June 2013 implementing art. 337/2, § 3 of the Programme Act (I) of 27 December 2006 for certain immovable works); the rest of the report, which reproduces appointment decrees naming the Commission's members, is not kept (ADR 0055); a reproduction, not the Gazette text](sources/labour-relations-commission-annual-report-2023.md) | SECONDARY_SOURCE | EXTRACTED | 7 |
 | [Notice of 30 January 2026 on the legal interest rate for 2026, FisconetPlus](sources/legal-interest-rate-notice-2026-01-30.md) | VERIFIED | EXTRACTED | 1 |
 | [Notice on the interest rate for calendar year 2026 under art. 2, section 2/1, second paragraph, of the Act of 5 May 1865, Belgian Official Gazette of 1 July 2025](sources/legal-interest-rate-tax-notice-2025-07-01.md) | VERIFIED | EXTRACTED | 3 |
+| [FOD Finance notice of 2 July 2026: interest rate for calendar year 2027 under art. 2, par. 2/1 of the Act of 5 May 1865](sources/legal-interest-rate-tax-notice-2026-07-02.md) | VERIFIED | EXTRACTED | 3 |
 | [Social security portal, duty to report (meldingsplicht): before you start, the data a Limosa declaration asks (not law)](sources/limosa-client-report-before-you-start.md) | VERIFIED | EXTRACTED | 16 |
 | [Social security portal, duty to report (meldingsplicht): if you do not report (not law)](sources/limosa-client-report-if-not-reported.md) | VERIFIED | EXTRACTED | 12 |
 | [RSVZ page on the Limosa declaration for self-employed people in construction](sources/limosa-rsvz-construction.md) | VERIFIED | EXTRACTED | 9 |
@@ -291,6 +299,9 @@ Sources: 802. Passage ranges: 102934.
 | [RVA information sheet E74 on the electronic control card eC3.2 for employers, update of 1 July 2026](sources/rva-infoblad-e74-control-card-employer.md) | VERIFIED | EXTRACTED | 15 |
 | [RVA information sheet T71 on the electronic control card eC3.2, update of 1 July 2026](sources/rva-infoblad-t71-control-card.md) | VERIFIED | EXTRACTED | 40 |
 | [RVA information sheet T79 on temporary unemployment in construction, update of 16 June 2026](sources/rva-infoblad-t79-construction.md) | VERIFIED | EXTRACTED | 14 |
+| [RVA employer leaflet E14: the C4 unemployment certificate form](sources/rva-infosheet-e14-c4-unemployment-certificate.md) | VERIFIED | EXTRACTED | 99 |
+| [RVA employer leaflet E21: construction sector, temporary unemployment for economic reasons (blue-collar workers)](sources/rva-infosheet-e21-construction-economic-causes.md) | VERIFIED | EXTRACTED | 96 |
+| [RVA worker leaflet T66: amount of the temporary-unemployment benefit](sources/rva-infosheet-t66-temporary-unemployment-benefit-amount.md) | VERIFIED | EXTRACTED | 12 |
 | [RVA, legal bases of the RVA (not law)](sources/rva-legal-bases.md) | VERIFIED | EXTRACTED | 20 |
 | [RVA table of gross temporary-unemployment benefit amounts (not law)](sources/rva-temporary-unemployment-amounts.md) | VERIFIED | EXTRACTED | 6 |
 | [RVA, temporary unemployment for closure during the annual holiday (not law)](sources/rva-temporary-unemployment-annual-holiday-closure.md) | VERIFIED | EXTRACTED | 34 |
@@ -389,6 +400,7 @@ Sources: 802. Passage ranges: 102934.
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |
 | [Royal decree of 28 June 2009 on the transport of dangerous goods by road or rail, except explosive and radioactive substances, consolidated](sources/dangerous-goods-royal-decree-2009.md) | VERIFIED | EXTRACTED | 96 |
 | [Act of 3 December 2017 establishing the Data Protection Authority, Justel consolidated text](sources/data-protection-authority-act-2017.md) | VERIFIED | EXTRACTED | 158 |
+| [Decree-law of 28 December 1944 on the social security of workers, Justel (French)](sources/decree-law-1944-12-28-social-security-workers-fr.md) | VERIFIED | EXTRACTED | 93 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
 | [Act of 6 February 2024 introducing structured e-invoicing in the VAT Code and the Income Tax Code 1992](sources/e-invoicing-act-2024-02-06.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 9 March 2022 on the e-invoicing obligation of economic operators in public procurement, consolidated (3000 euro threshold)](sources/e-invoicing-public-procurement-royal-decree-2022.md) | VERIFIED | EXTRACTED | 21 |
@@ -535,7 +547,9 @@ Sources: 802. Passage ranges: 102934.
 | [Income Tax Code 1992, art. 393 (the fine for a missed tax withholding), version "inkomsten 2027", FisconetPlus](sources/income-tax-code-art-393.md) | VERIFIED | EXTRACTED | 3 |
 | [Income Tax Code 1992 art. 550 (transitional rules for company car costs), income 2026, FisconetPlus](sources/income-tax-code-art-550-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
+| [Act of 11 December 2025 ratifying royal decrees on income taxes, Justel](sources/income-tax-ratifying-act-2025-12-11.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 17 May 2025 amending annex III to the royal decree implementing the CIT 92 on student work, Justel](sources/itc-annex-iii-student-work-royal-decree-2025-05-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
@@ -544,6 +558,7 @@ Sources: 802. Passage ranges: 102934.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), version for income 2027, FisconetPlus](sources/itc-royal-decree-art-95-2-income-2027.md) | VERIFIED | EXTRACTED | 10 |
+| [Act of 23 March 2019 amending the CIT 92 as to the tax provisions of the job deal, Justel](sources/jobsdeal-act-2019-03-23.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 4 March 1975 setting up the Joint Committee for construction (PC 124), art. 1](sources/joint-committee-pc124-royal-decree-1975.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 18 May 1973 setting up the Joint Committee for upholstery and woodworking](sources/joint-committee-royal-decree-1973-05-18.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 9 February 1971 setting up certain joint committees (cleaning)](sources/joint-committees-royal-decree-1971-02-09.md) | VERIFIED | EXTRACTED | 20 |
@@ -639,6 +654,7 @@ Sources: 802. Passage ranges: 102934.
 | [Royal decree of 8 January 2024 (headed 8 January 2023 in the Gazette) making binding the PC 124 agreement of 26 June 2023 on financing the sector training schemes (181690/CO/124), with the agreement annexed; Gazette 26 January 2024](sources/pc124-training-financing-cao-binding-2024-01-08.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 14 December 2023 making binding the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124), with the agreement annexed; Gazette 4 January 2024](sources/pc124-training-premium-cao-binding-2023-12-14.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 6 September 2020 making binding the PC 124 agreement of 30 September 2019 on travel cost allowances](sources/pc124-travel-cao-2019-binding-2020-09-06.md) | VERIFIED | EXTRACTED | 26 |
+| [Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on travel costs, as published in the Belgian Official Gazette of 6 May 2015](sources/pc124-travel-cao-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 40 |
 | [Royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023 amending the travel agreement of 30 September 2019](sources/pc124-travel-cao-binding-2024-09-01.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on sectoral wage scales](sources/pc124-wage-scales-cao-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 17 |
 | [Royal decree of 12 December 2016 making binding the PC 124 agreement of 10 December 2015 amending the wage-scale agreement of 12 June 2014](sources/pc124-wage-scales-cao-binding-2016-12-12.md) | VERIFIED | EXTRACTED | 9 |
@@ -712,6 +728,8 @@ Sources: 802. Passage ranges: 102934.
 | [Regulation (EC) No 987/2009 implementing Regulation 883/2004, Dutch text (arts. 15-19: applicable legislation, A1)](sources/regulation-987-2009.md) | VERIFIED | EXTRACTED | 126 |
 | [Regulation (EC) No 987/2009 implementing Regulation 883/2004, consolidated to 1 January 2018 (version 007.001; EUR-Lex lists no consolidation between it and 1 November 2026), Dutch text; the wording of arts. 14 to 16 before Regulation (EU) 2026/2359; EUR-Lex consolidation, for information only ("dient louter ter informatie en is juridisch niet bindend"); only the Official Journal texts are authentic](sources/regulation-987-2009-consolidated-2018-01-01.md) | VERIFIED | EXTRACTED | 119 |
 | [Regulation (EC) No 987/2009 implementing Regulation 883/2004, consolidated to 1 November 2026 (version 008.001, M7 being Regulation (EU) 2026/2359), Dutch text; EUR-Lex consolidation, for information only ("dient louter ter informatie en is juridisch niet bindend"); only the Official Journal texts are authentic; prints the wording of Regulation (EU) 2026/2359 that applies only from 2 November 2028 (art. 91 of Regulation 883/2004 and art. 97 of Regulation 987/2009 as inserted by it), so read it with the transitional rules](sources/regulation-987-2009-consolidated-2026-11-01.md) | VERIFIED | EXTRACTED | 180 |
+| [Royal decree of 19 February 2013 implementing art. 189, second paragraph of the Act of 27 December 2006, Justel](sources/research-risk-groups-royal-decree-2013-02-19-art-189-2.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 19 February 2013 implementing art. 189, fourth paragraph of the Act of 27 December 2006, Justel](sources/research-risk-groups-royal-decree-2013-02-19-art-189-4.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works](sources/road-code-1975.md) | VERIFIED | EXTRACTED | 337 |
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |
@@ -733,6 +751,7 @@ Sources: 802. Passage ranges: 102934.
 | [Royal decree of 14 November 2011 implementing arts. 49, 50 and 51 of the Act of 3 July 1978 as regards communications to the RVA, consolidated](sources/rva-communications-royal-decree-2011.md) | VERIFIED | EXTRACTED | 20 |
 | [Royal decree of 3 February 2014 amending the unemployment rules, art. 3 amending art. 1ter of the royal decree of 14 November 2011 on the notice to the RVA; text as published in the Gazette of 13 March 2014](sources/rva-first-day-notice-royal-decree-2014-02-03.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 5 March 1986 on paying wages in scriptural money and the transfer or attachment of the account balance, Justel](sources/scriptural-wage-payment-royal-decree-1986-03-05.md) | VERIFIED | EXTRACTED | 14 |
+| [Act of 12 December 2021 implementing the social agreement of the interprofessional negotiations 2021-2022, Justel](sources/social-agreement-act-2021-12-12.md) | VERIFIED | EXTRACTED | 47 |
 | [Act of 16 March 2026 amending the Act of 5 March 1952 on criminal surcharges, the Social Penal Code and various provisions of social criminal law (new art. 101 sanction levels; in force with Books I and II of the Criminal Code), Justel text](sources/social-criminal-law-amendment-act-2026-03-16.md) | VERIFIED | EXTRACTED | 83 |
 | [Act of 16 March 2026 amending the Act of 5 March 1952 on criminal surcharges, the Social Penal Code and various provisions of social criminal law, Official Gazette of 1 April 2026, p. 19627, French](sources/social-criminal-law-amendment-act-2026-03-16-gazette-fr.md) | VERIFIED | EXTRACTED | 70 |
 | [Act of 16 March 2026 amending the Act of 5 March 1952 on criminal surcharges, the Social Penal Code and various provisions of social criminal law, Official Gazette of 1 April 2026, p. 19627, Dutch](sources/social-criminal-law-amendment-act-2026-03-16-gazette-nl.md) | VERIFIED | EXTRACTED | 70 |
@@ -759,6 +778,7 @@ Sources: 802. Passage ranges: 102934.
 | [Royal decree of 25 November 1991 on unemployment rules, consolidated (temporary unemployment, notices by construction employers)](sources/unemployment-royal-decree-1991.md) | VERIFIED | EXTRACTED | 504 |
 | [Act of 26 December 2013 on the unified status of workers and employees (notice periods, waiting day, accompanying measures), Justel consolidated text](sources/unified-status-act-2013-12-26.md) | VERIFIED | EXTRACTED | 157 |
 | [Act of 21 December 2022 with various fiscal provisions](sources/various-fiscal-provisions-act-2022-12-21.md) | VERIFIED | EXTRACTED | 102 |
+| [Act of 31 July 2023 on various fiscal provisions, Justel](sources/various-fiscal-provisions-act-2023-07-31.md) | VERIFIED | EXTRACTED | 54 |
 | [Act of 12 May 2024 on various fiscal provisions](sources/various-fiscal-provisions-act-2024-05-12.md) | VERIFIED | EXTRACTED | 152 |
 | [Act of 10 February 2026 with various fiscal provisions (art. 35 amends art. 54 of the recovery code)](sources/various-fiscal-provisions-act-2026-02-10.md) | VERIFIED | EXTRACTED | 86 |
 | [Act of 15 January 2018 on various labour provisions, Justel](sources/various-labour-provisions-act-2018-01-15.md) | VERIFIED | EXTRACTED | 84 |
@@ -835,6 +855,7 @@ Sources: 802. Passage ranges: 102934.
 | [Royal decree of 12 December 2024 amending the RD/CIT 92 on professional withholding tax](sources/withholding-tax-royal-decree-2024-12-12.md) | VERIFIED | EXTRACTED | 13 |
 | [Act of 8 April 1965 establishing work rules, Justel consolidated text](sources/work-rules-act-1965.md) | VERIFIED | EXTRACTED | 72 |
 | [Royal decree of 10 June 2001 on uniform definitions of working-time data for social security](sources/working-time-definitions-royal-decree-2001.md) | VERIFIED | EXTRACTED | 108 |
+| [Royal decree of 25 June 1990 equating some work of part-time workers with overtime, Justel](sources/working-time-part-time-overtime-royal-decree-1990-06-25.md) | VERIFIED | EXTRACTED | 17 |
 
 ## PARLIAMENTARY
 
@@ -857,9 +878,29 @@ Sources: 802. Passage ranges: 102934.
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
+| [Chamber dossier 56K1373: bill amending the Social Penal Code (document 001)](sources/chamber-doc-56-1373-001-social-penal-code-bill.md) | SECONDARY_SOURCE | EXTRACTED | 1096 |
+| [Chamber dossier 56K1373: committee report (document 002)](sources/chamber-doc-56-1373-002-social-penal-code-report.md) | SECONDARY_SOURCE | EXTRACTED | 86 |
+| [Chamber dossier 56K1373: text adopted by the committee (document 003)](sources/chamber-doc-56-1373-003-social-penal-code-text-adopted.md) | SECONDARY_SOURCE | EXTRACTED | 90 |
+| [Chamber dossier 56K1373: text adopted in plenary (document 004)](sources/chamber-doc-56-1373-004-social-penal-code-text-plenary.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
+| [Chamber dossier 56K1378: bill of the programme act (document 001)](sources/chamber-doc-56-1378-001-programme-act-bill.md) | SECONDARY_SOURCE | EXTRACTED | 2005 |
+| [Chamber dossier 56K1378: amendment in the Social Affairs committee (document 003)](sources/chamber-doc-56-1378-003-amendment-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 10 |
+| [Chamber dossier 56K1378: amendment in the Social Affairs committee (document 017)](sources/chamber-doc-56-1378-017-amendment-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
+| [Chamber dossier 56K1378: amendments in the Social Affairs committee (document 019)](sources/chamber-doc-56-1378-019-amendments-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 58 |
+| [Chamber dossier 56K1378: supplementary report of the Social Affairs committee, arts. 56 to 88 (document 039)](sources/chamber-doc-56-1378-039-supplementary-report-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 114 |
+| [Chamber dossier 56K1526: bill (document 001)](sources/chamber-doc-56-1526-001-flexi-job-bill.md) | SECONDARY_SOURCE | EXTRACTED | 365 |
+| [Chamber dossier 56K1526: amendments (document 002)](sources/chamber-doc-56-1526-002-flexi-job-amendments.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
+| [Chamber dossier 56K1526: committee report (document 003)](sources/chamber-doc-56-1526-003-flexi-job-report.md) | SECONDARY_SOURCE | EXTRACTED | 312 |
+| [Chamber dossier 56K1526: text adopted by the committee (document 004)](sources/chamber-doc-56-1526-004-flexi-job-text-adopted.md) | SECONDARY_SOURCE | EXTRACTED | 46 |
+| [Chamber dossier 56K1526: amendments (document 005)](sources/chamber-doc-56-1526-005-flexi-job-amendments.md) | SECONDARY_SOURCE | EXTRACTED | 19 |
+| [Chamber dossier 56K1526: second committee report (document 006)](sources/chamber-doc-56-1526-006-flexi-job-second-report.md) | SECONDARY_SOURCE | EXTRACTED | 136 |
+| [Chamber dossier 56K1526: text adopted in second reading (document 007)](sources/chamber-doc-56-1526-007-flexi-job-text-adopted.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Chamber of Representatives, dossier 56K1243, personal income tax reform Act of 15 July 2026 (not law)](sources/chamber-dossier-56k1243-income-tax-reform-2026.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Chamber of Representatives, dossier 56K1378, Programme Act of 30 May 2026 (not law)](sources/chamber-dossier-56k1378-programme-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 36 |
 | [Chamber of Representatives, dossier 56K1526, Act of 28 June 2026 on flexi-jobs (not law)](sources/chamber-dossier-56k1526-flexi-jobs-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
+| [Constructiv annual report 2025, page on growth jobs (BIB) and dual learning](sources/constructiv-annual-report-2025-growth-jobs.md) | SECONDARY_SOURCE | EXTRACTED | 3 |
+| [Constructiv growth job (ETC) evaluation-interview form, French](sources/constructiv-growth-job-evaluation-form-fr.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
+| [Constructiv growth job (BIB) evaluation-interview form, Dutch](sources/constructiv-growth-job-evaluation-form-nl.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
+| [Council of State advice 79.084/16 of 15 April 2026 on the draft royal decree amending the royal decree of 11 February 2014 (Checkinatwork)](sources/council-of-state-advice-79084-checkinatwork-2026-04-15.md) | SECONDARY_SOURCE | EXTRACTED | 11 |
 | [Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; footnote 3 names the royal decree of 3 June 2007 and arts. 63/19 and 95/1 of the royal decree implementing the Income Tax Code; an advisory body's advice, not law](sources/crb-advice-2009-251-overtime.md) | SECONDARY_SOURCE | EXTRACTED | 48 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
