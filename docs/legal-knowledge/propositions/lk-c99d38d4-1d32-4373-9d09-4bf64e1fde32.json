@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32",
+  "kind": "prohibition",
+  "title": "Central heating appliances decree, art. 7, § 3 and art. 10, § 1: a new central heating appliance may only be put into use if the inspection report expressly allows it; without a report it is deemed not to comply and may not be used; if the report shows that the appliance, boiler room or flue must be altered, the owner alters it and proves this with a new inspection report before use",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-a2067287e0999c06e9f27028",
+      "versionId": "",
+      "quote": "§ 3. Een nieuw centraal stooktoestel mag enkel in gebruik genomen worden als het keuringsrapport dat uitdrukkelijk toestaat. Als het keuringsrapport ontbreekt, dan wordt het centrale stooktoestel geacht niet te voldoen aan de bepalingen van dit besluit en dan mag het niet in gebruik worden genomen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-8f5663dcacfda175572be72c",
+      "versionId": "",
+      "quote": "§1. Als na de keuring vóór de eerste ingebruikname uit het keuringsrapport blijkt dat een verbouwing of een aanpassing van het centrale stooktoestel, het stooklokaal of het rookgasafvoerkanaal noodzakelijk is, omdat de goede en veilige staat van werking onvoldoende gegarandeerd is, dan mag het toestel niet in gebruik worden genomen en heeft de eigenaar de plicht om het centrale stooktoestel, het stooklokaal of het rookgasafvoerkanaal te verbouwen of aan te passen en om hiervan het bewijs te leveren. Het bewijs bestaat uit een nieuw keuringsrapport."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-3642298554dd4c81331c71e9",
+      "versionId": "",
+      "quote": "ART. 10. (vanaf 2014-10-04)"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-dff0a7c7fb70f6ad900e563d",
+      "versionId": "",
+      "quote": "ART. 7. (vanaf 2014-10-04)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+      "versionId": "",
+      "quote": "34° keuringsrapport: het rapport dat opgemaakt wordt na de keuring voor de eerste ingebruikname van het centrale stooktoestel;"
+    }
+  ],
+  "actor": {
+    "text": "The owner and the user of a new central heating appliance.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "May not put a new appliance into use unless the inspection report (the report drawn up after the first-use inspection) expressly allows it; where the report shows that alterations to the appliance, boiler room or flue are needed, the owner makes them and proves it with a new inspection report.",
+    "evidenceIds": ["e1", "e2", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Missing inspection report: the appliance is deemed not to comply with the decree and may not be put into use.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Alteration needed because good and safe working order is insufficiently guaranteed: no use until altered; proof is a new inspection report.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Arts. 7 and 10 in this wording since 4 October 2014. No deadline is set for the alteration; the appliance simply may not be used until then.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: arts. 7 and 10 from 4 October 2014; art. 2 from 1 July 2024 to 10 December 2026. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
+    "For an installer, this means the commissioning workflow should not record a new appliance as 'in use' without a report that allows it; Flie must not infer that a report allows use, only record what the technician entered.",
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "review": null
+}

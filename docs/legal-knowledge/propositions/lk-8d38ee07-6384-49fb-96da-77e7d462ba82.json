@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-8d38ee07-6384-49fb-96da-77e7d462ba82",
+  "kind": "deadline",
+  "title": "Central heating appliances decree, art. 8, 4°, second paragraph: the time between two successive maintenance visits may not exceed the maintenance frequency plus 3 months, and that extra margin does not shift the maintenance frequency",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-fa551b41682a182ef68991cc",
+      "versionId": "",
+      "quote": "De tijd tussen twee opeenvolgende onderhoudsbeurten mag niet langer zijn dan de weergegeven onderhoudsfrequentie, vermeerderd met 3 maanden. Die vermeerdering verstoort de onderhoudsfrequentie, vermeld in het eerste lid, niet."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-fa551b41682a182ef68991cc",
+      "versionId": "",
+      "quote": "ART. 8. (vanaf 2016-09-05)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-fa551b41682a182ef68991cc",
+      "versionId": "",
+      "quote": "4° Het centraal stooktoestel periodiek een onderhoudsbeurt laten geven in overeenstemming met de bepalingen in onderstaande tabel :"
+    }
+  ],
+  "actor": {
+    "text": "The user of a central heating appliance subject to periodic maintenance under art. 8, 4°.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Ensures that no more than the applicable maintenance frequency plus 3 months elapses between two successive maintenance visits.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Maximum gap: the frequency from the art. 8, 4° table (one year or, for gas, two years) plus 3 months; the margin does not change the frequency itself. In force in this wording since 5 September 2016.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Tolerance of 3 months on top of the maintenance frequency.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 8 from 5 September 2016. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
+    "How 'Die vermeerdering verstoort de onderhoudsfrequentie ... niet' applies in practice (whether the next due date is counted from the previous due date or from the actual visit) is not explained in the text; a scheduler that reminds customers should treat the anchor date as a company setting until a human confirms it.",
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "review": null
+}
