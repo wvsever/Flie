@@ -887,6 +887,12 @@ Texts the research on those three decrees named as missing (taken later on 9 Dec
 | `flemish-environmental-enforcement-government-decree-2025-05-23` | [Codex open data](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041019/VolledigDocument), full document, converted to plain text; Omgevingshandhavingsbesluit, Flemish government decree of 23 May 2025 on environmental enforcement (Gazette 28 July 2025); amended by the decrees of 1 October 2026 | fetch | LEGISLATION | VERIFIED | 1,005,122 | `243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b` |
 | `flemish-dabm-decree-1995` | [Codex open data](https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1002838/VolledigDocument), full document, converted to plain text; DABM, Flemish decree of 5 April 1995 containing general provisions on environmental policy (Gazette 3 June 1995), including title IX (environmental quality standards) | fetch | LEGISLATION | VERIFIED | 507,189 | `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb` |
 
+The annex III models of the heating decree, which Codex gives only as links: the owner saved the Gazette edition of 26 September 2019 from a browser (the script got a bot check), and only the pages with art. 221 are kept.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-central-heating-annex-iii-forms-gazette-2019-09-26` | [Belgian Official Gazette](https://www.ejustice.just.fgov.be/mopdf/2019/09/26_1.pdf#page=192), 26 September 2019, first edition, PDF pages 192 to 196 (pp. 88846 to 88850): art. 221 of the Flemish government decree of 3 May 2019 replacing the models of the cleaning certificate, combustion certificate and inspection report in annex III of the decree of 8 December 2006; the forms' text layer does not extract, so they were read from the rendered pages | browser | LEGISLATION | VERIFIED | 200,271 | `bca0258682194bad274e8a90b1572c4e90d0bafb69483751b0718962edda365d` |
+
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.

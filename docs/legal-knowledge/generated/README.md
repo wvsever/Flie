@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 711. Passage ranges: 97024.
+Sources: 712. Passage ranges: 97064.
 
 ## Extraction status
 
-- EXTRACTED: 698
+- EXTRACTED: 699
 - EXTRACTED_WITH_GAPS: 9
 - MANUAL_REVIEW: 2
 - NO_COPY: 2
@@ -416,6 +416,7 @@ Sources: 711. Passage ranges: 97024.
 | [Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated](sources/exceptional-vehicles-royal-decree-2010.md) | VERIFIED | EXTRACTED | 110 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
+| [Belgian Official Gazette of 26 September 2019, first edition: art. 221 of the Flemish government decree of 3 May 2019 amending various environment and agriculture decrees, replacing the models of annex III (cleaning certificate, combustion certificate, inspection report) of the central heating decree of 8 December 2006 (excerpt: PDF pages 192 to 196, pp. 88846 to 88850; the forms are tables whose text layer does not extract)](sources/flemish-central-heating-annex-iii-forms-gazette-2019-09-26.md) | VERIFIED | EXTRACTED | 40 |
 | [Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for buildings or domestic hot water (Gazette 27 April 2007, numac 2007035507), Codex consolidated text](sources/flemish-central-heating-maintenance-decree-2006-12-08.md) | VERIFIED | EXTRACTED | 101 |
 | [Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text](sources/flemish-dabm-decree-1995.md) | VERIFIED | EXTRACTED | 986 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 812 |

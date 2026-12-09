@@ -84,3 +84,7 @@ Transitional and structural
 - The annex III model forms (cleaning certificate, combustion certificate, inspection report) are not in the archived plain text; their fields were not read.
 - The NBN standards (B 61-001, B 61-002, D 51-003, D 51-004, D 51-006, EN 50379-1), VLAREL, the Energy Decree art. 12.5.1 and the VEKA reporting format were not read.
 - Force, consolidated wording and any correction were not verified against the Belgian Official Gazette.
+
+### Follow-up, 9 December 2026: annex III models
+
+The owner saved the Gazette of 26 September 2019 from a browser; PDF pages 192 to 196 (art. 221 of the decree of 3 May 2019) are archived as `flemish-central-heating-annex-iii-forms-gazette-2019-09-26`. The forms' text layer does not extract, so only the opening of art. 221 is quoted; the fields of the cleaning certificate, combustion certificate and inspection report were read from the rendered pages and are listed in the limitations of [lk-d8b8d156-fe8d-408f-8d33-b7554df10b6c](../propositions/lk-d8b8d156-fe8d-408f-8d33-b7554df10b6c.json), to be confirmed by a human. lk-2c2378f8 now points to it. The cited NBN standards remain unarchived (paid standards; owner's decision).
