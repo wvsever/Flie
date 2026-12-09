@@ -1,4 +1,4 @@
-# Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax, Justel text
+# Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax (published 18 December 2013; replaces Annex III from 1 January 2014; does not amend art. 95/1), Justel text
 
 [Back to generated index](../README.md)
 

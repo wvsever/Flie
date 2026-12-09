@@ -1845,13 +1845,24 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'kb-wib-92-amendment-royal-decree-2013-12-15',
     title:
-      'Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax, Justel text',
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on withholding tax (published 18 December 2013; replaces Annex III from 1 January 2014; does not amend art. 95/1), Justel text',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003416/justel',
     how: 'fetch',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     ext: 'html',
     sha256: '1abde6e869c49bbbad71c396180f7b8f415ccf7e164ed0ed965d5e2328b94c3d',
+  },
+  {
+    id: 'kb-wib-92-amendment-royal-decree-2013-12-15-art-275-7',
+    title:
+      'Royal decree of 15 December 2013 amending the KB/WIB 92 on the exemption from paying over withholding tax under art. 275/7, fourth paragraph, ITC 92 (published 20 December 2013; adds a third paragraph to art. 95/1), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/12/15/2013003421/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '26aa32436106da9692c038e7e1d4642afe3f1227ec748dcd9140bd66966f4c21',
   },
   {
     id: 'programme-act-2021-12-27',
