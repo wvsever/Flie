@@ -8721,6 +8721,16 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
   },
   {
+    id: 'income-tax-royal-decrees-amendment-2020-12-20',
+    title: 'Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/12/20/2020044549/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a96b3eb4d59f3f4afd5777a518cd2b2ac73d6d1d04e576792e4f66c7468ae63f',
+  },
+  {
     id: 'news-flexi-job-scope-2026-06-22',
     title:
       'Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)',

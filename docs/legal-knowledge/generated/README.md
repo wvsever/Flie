@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 894. Passage ranges: 111523.
+Sources: 895. Passage ranges: 111574.
 
 ## Extraction status
 
-- EXTRACTED: 876
+- EXTRACTED: 877
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 5
 - NO_COPY: 3
@@ -575,6 +575,7 @@ Sources: 894. Passage ranges: 111523.
 | [Income Tax Code 1992 art. 550 (transitional rules for company car costs), income 2026, FisconetPlus](sources/income-tax-code-art-550-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Royal decree executing the Income Tax Code 1992, art. 210 (reduced fine for a missed tax withholding), FisconetPlus](sources/income-tax-decree-art-210.md) | VERIFIED | EXTRACTED | 1 |
 | [Act of 11 December 2025 ratifying royal decrees on income taxes, Justel](sources/income-tax-ratifying-act-2025-12-11.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text](sources/income-tax-royal-decrees-amendment-2020-12-20.md) | VERIFIED | EXTRACTED | 51 |
 | [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 17 May 2025 amending annex III to the royal decree implementing the CIT 92 on student work, Justel](sources/itc-annex-iii-student-work-royal-decree-2025-05-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
