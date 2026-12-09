@@ -4,14 +4,23 @@
  * with the list, the addresses and the SHA-256 of each copy. A copy is the
  * text as retrieved on its recorded date, not the law in force today.
  *
- * Codex Vlaanderen texts come from its open data API. Justel and the Belgian Official Gazette answer automated requests with a
- * CAPTCHA page. This script does not get around it: those sources are saved
- * by a person in a browser and then added with `add`.
+ * Codex Vlaanderen texts come from its open data API and FisconetPlus texts from its public
+ * REST service. Justel and the Belgian Official Gazette have answered this script without a
+ * CAPTCHA since December 2026; when one answers with a CAPTCHA or bot-check page instead, the
+ * page is not saved, and the text is saved by a person in a browser and added with `add`. This
+ * script does not get around such a check: an EUR-Lex text EUR-Lex refuses is taken from the
+ * EU Publications Office, which publishes the same documents.
  *
  * Usage:
  *   node scripts/legal-sources.ts list             what to get and from where; texts awaiting
  *                                                  publication or evidence only once their recheck day has come
  *   node scripts/legal-sources.ts fetch [id...]    download the sources a script may fetch (all, or those named)
+ *   node scripts/legal-sources.ts lookup justel <kind> <YYYY-MM-DD> [word...]
+ *                                                  Justel's texts of a kind and date, with numac and address
+ *   node scripts/legal-sources.ts lookup gazette <YYYY-MM-DD> [word...]
+ *                                                  what the Official Gazette published that day
+ *   node scripts/legal-sources.ts lookup fisconet [--circular|--legislation|...] <word...>
+ *                                                  FisconetPlus's search, with document addresses
  *   node scripts/legal-sources.ts add <id> <file>  copy a file saved in a browser
  *   node scripts/legal-sources.ts verify           check each source's authority, status and dates, the
  *                                                  tables in docs/legal-sources.md, and local copies against hashes
@@ -1333,6 +1342,116 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '9d78ae13c66d9685357e3d7fbb290deb0c7ad9d6be14d0d7aaa1d30f57e70cca',
   },
   {
+    id: 'vat-circular-2025-c-2',
+    title:
+      'VAT circular 2025/C/2 of 8 January 2025 on the reduced VAT rate for demolition and reconstruction of dwellings, extension of the transitional measures, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/6c9cbdbe-fc05-4ad7-84d3-dcb7d255e57e',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '9e71e29636fd2096275a0a5888a65422078371bf30617673f6cd757b19699871',
+  },
+  {
+    id: 'income-tax-code-art-178-income-2025',
+    title:
+      'Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2025, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/8aa9e0f7-fb51-4892-82ec-97ba8c0844da',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '8076805f315f24342538615efc58cc347ab6077782fbe154234a5bd78189d75f',
+  },
+  {
+    id: 'income-tax-code-art-178-income-2026',
+    title:
+      "Income Tax Code 1992 art. 178 (indexation of amounts), version for income 2026; FisconetPlus's version for income 2027 (document dbd1d1fd-5338-4abf-81e1-68f5b37093cf) was byte-identical on 9 December 2026, FisconetPlus",
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/35053cb0-84b5-4efc-8492-07eed8ecb68b',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '36211c9081d72f144ded6ddfa5bf03305d30f734112c222de1227134e8336442',
+  },
+  {
+    id: 'circular-2026-c-102-yearly-indexation',
+    title:
+      'Income tax circular 2026/C/102 of 3 December 2026 on the yearly indexation of the amounts for assessment years 2024, 2025 and 2026, its annexes (the circular itself is a cover note linking to them), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/911556e0-6465-4e3c-9d9f-a1817a357811',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '818f1c6ee1120f2b171ecbbe6997ca9b8a1008cdb4e0ce7ca7dbf00c6c671943',
+  },
+  {
+    id: 'itc-royal-decree-art-63-19-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/3041637e-6e3f-4341-b98d-c4c0e40b96a3',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '21f6d99b2ed106ac7ddd56c32aaa1131fc140cf29a31148d0b7a222f48450954',
+  },
+  {
+    id: 'itc-royal-decree-art-95-1-income-2026',
+    title:
+      'Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/7feb69be-d2c6-460d-b329-32a85dba60bc',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'ae74c5eac30621b4434c8310ffb6393b24a789def5fe776c36b390fda0c79164',
+  },
+  {
+    id: 'programme-act-2006-12-27-gazette',
+    title:
+      'Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362, p. 75178), Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2006-12-28&numac=2006021362',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2',
+  },
+  {
+    id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr',
+    title:
+      'Royal decree of 7 October 2022 making the PC 124 training agreement of 16 December 2021 and its amendment of 12 May 2022 generally binding, French Gazette text of 30 January 2023 (numac 2022205126)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2023-01-30&numac=2022205126',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20196bdb48038f7d9aca90f17327d200f0d6d12f66b0b6a1b6b98a456ebd1335',
+  },
+  {
+    id: 'pc124-dredging-binding-royal-decree-2014-02-21-fr',
+    title:
+      'Royal decree of 21 February 2014 making the PC 124 dredging agreement of 13 June 2013 generally binding, French Gazette text of 5 August 2014 (numac 2014012000)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2014-08-05&numac=2014012000',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843',
+  },
+  {
+    id: 'programme-act-2006-12-27-gazette-fr',
+    title:
+      'Programme Act (I) of 27 December 2006 as published in the Belgian Official Gazette of 28 December 2006 (numac 2006021362), French Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2006-12-28&numac=2006021362',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb',
+  },
+  {
     id: 'flemish-klip-decree-2008',
     title:
       'Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)',
@@ -2567,6 +2686,236 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7',
+  },
+  {
+    id: 'pc124-training-cao-2021-binding-royal-decree-2022-10-07',
+    title:
+      'Royal decree of 7 October 2022 making binding the PC 124 agreement of 16 December 2021 on training (170940/CO/124), and its amending agreement of 12 May 2022 (174205/CO/124), with both annexed; Gazette 30 January 2023',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-01-30&numac=2022205126',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22',
+  },
+  {
+    id: 'pc124-risk-groups-binding-royal-decree-2022-05-01',
+    title:
+      'Royal decree of 1 May 2022 making binding the PC 124 agreement of 16 December 2021 on risk groups (169183/CO/124), with the agreement annexed; Gazette 20 September 2022',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-09-20&numac=2022202102',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4f12360a4c97fa2dec926f1d90e88479d6f6ce4e5ce561edae60d97c0d9d52ed',
+  },
+  {
+    id: 'pc124-dredging-binding-royal-decree-2014-02-21',
+    title:
+      'Royal decree of 21 February 2014 making binding the PC 124 agreement of 13 June 2013 on specific provisions for workers in dredging undertakings (116029/CO/124), with the agreement annexed; Gazette 5 August 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2014-08-05&numac=2014012000',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8468c5239c89e44e58eba208a1c6afdc634c4bb3de308c62c906655da0866068',
+  },
+  {
+    id: 'pc124-frost-allowance-binding-royal-decree-2024-01-25',
+    title:
+      'Royal decree of 25 January 2024 making binding the PC 124 agreement of 26 June 2023 on the special frost allowance (181716/CO/124), with the agreement annexed; Gazette 15 February 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-02-15&numac=2024200094',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '241f2b37a7e973b8b1ef2139707021c8b2c06f3979653f4b1f4cae86b188a339',
+  },
+  {
+    id: 'pc200-pension-binding-royal-decree-2024-09-26',
+    title:
+      'Royal decree of 26 September 2024 making binding the PC 200 agreement of 20 February 2024 amending the construction white-collar supplementary pension agreement of 8 December 2022 (186314/CO/200), with the agreement annexed; Gazette 31 October 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-10-31&numac=2024204705',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3df0633b477a2160140eb97304a3281365447659262e1bd9b22e0d1068af9a2f',
+  },
+  {
+    id: 'pc200-pension-binding-royal-decree-2025-08-29',
+    title:
+      'Royal decree of 29 August 2025 making binding the PC 200 agreement of 13 March 2025 on the construction white-collar supplementary pension (192922/CO/200), with the agreement annexed; Gazette 2 October 2025',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-10-02&numac=2025005287',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8fdf75e5beddc5814dea6d4053aa2d61560269748d65a8d806a354b9a3a9aab8',
+  },
+  {
+    id: 'pc200-pension-binding-royal-decree-2026-03-01',
+    title:
+      'Royal decree of 1 March 2026 making binding the PC 200 agreement of 11 September 2025 amending the construction white-collar pension agreement of 13 March 2025 (195635/CO/200), with the agreement annexed; Gazette 13 March 2026',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-03-13&numac=2025203576',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e7df2a642bc763bfdc23e25a1ae7f12a4aae7e1924d0458d4bbfa0b5ed627798',
+  },
+  {
+    id: 'pc124-rest-days-royal-decree-2022-05-18-gazette',
+    title:
+      'Royal decree of 18 May 2022 fixing the rest days in construction (PC 124), text as first published in the Gazette of 13 June 2022, numac 2022202768',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-06-13&numac=2022202768',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ab2225ccde590aa0cde7bf329049fcf511c4792b3a85961a50a6321d4add3e9f',
+  },
+  {
+    id: 'rva-first-day-notice-royal-decree-2014-02-03',
+    title:
+      'Royal decree of 3 February 2014 amending the unemployment rules, art. 3 amending art. 1ter of the royal decree of 14 November 2011 on the notice to the RVA; text as published in the Gazette of 13 March 2014',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2014-03-13&numac=2014200559',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '71a1df76981d518596407226f5e077e1db095fae1d1f64550828588ccf50464c',
+  },
+  {
+    id: 'asbestos-fund-royal-decree-2007-05-11',
+    title:
+      'Royal decree of 11 May 2007 implementing chapter VI of title IV of the Programme Act (I) of 27 December 2006 establishing the Asbestos Fund, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/05/11/2007022862/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256',
+  },
+  {
+    id: 'programme-act-2006-errata-2007-01-24',
+    title:
+      'Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the parliamentary note)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2007-01-24&numac=2007200103',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2323a53918845d4646baf7a7159b5f93d1f0724121005e82de3b63606a6b3fae',
+  },
+  {
+    id: 'programme-act-2006-errata-2007-02-23',
+    title:
+      'Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2007-02-23&numac=2007022162',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5b44ec82c77896b6a95c3cf2887179d3fd22f1f754f60558fefac027c53da011',
+  },
+  {
+    id: 'programme-act-2006-12-27-fr',
+    title: 'Loi-programme (I) du 27 décembre 2006, Justel consolidated text in French',
+    url: 'https://www.ejustice.just.fgov.be/eli/loi/2006/12/27/2006021362/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569',
+  },
+  {
+    id: 'construction-labour-relations-royal-decree-2013-06-07',
+    title:
+      'Royal decree of 7 June 2013 under art. 337/2, § 3 of the Programme Act (I) of 27 December 2006 setting the criteria for the nature of the labour relationship in certain immovable works; text as published in the Gazette of 25 June 2013',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2013-06-25&numac=2013203501',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ccf89bf10e268680971c9a2dbdc846781686f3a49aaa10bad507408f1210868b',
+  },
+  {
+    id: 'posting-act-royal-decree-2002-03-29',
+    title:
+      'Royal decree of 29 March 2002 on the simplified social documents for undertakings posting workers to Belgium and naming the construction activities of art. 6, § 2 of the Posting Act of 5 March 2002, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2002/03/29/2002012514/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ec0ef72348ac97d75121d154cd4a948f506532b1b6caa478076e25b66d1fcdf4',
+  },
+  {
+    id: 'posting-act-royal-decree-2007-04-01',
+    title:
+      'Royal decree of 1 April 2007 with various implementing measures on the posting of workers to Belgium, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/04/01/2007012139/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5fc4f4d6bc394456fe0e6281161a6bc67e56c9ab674389e89b1916255a64f04d',
+  },
+  {
+    id: 'posting-act-royal-decree-2020-07-15',
+    title:
+      'Royal decree of 15 July 2020 with various measures on the posting of workers, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2020/07/15/2020203057/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f647c427d1d1f6af8896c051a9395159e8d5f92a740a03fff74394403a03353a',
+  },
+  {
+    id: 'overtime-relief-royal-decree-2007-06-03',
+    title:
+      'Royal decree of 3 June 2007 implementing arts. 154bis, third paragraph, and 275^1, fourth paragraph, of the Income Tax Code 1992 (overtime relief), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/06/03/2007003204/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2d7dd1b5330886a241f6e19051f9df3d031bac7a83b6e440222e3cdb156cf7b4',
+  },
+  {
+    id: 'social-security-principles-act-1981',
+    title:
+      'Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated text (art. 23bis, departure holiday pay)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1981/06/29/1981001048/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4',
+  },
+  {
+    id: 'astrid-act-1998',
+    title:
+      'Act of 8 June 1998 on the radio communications of the emergency and security services (ASTRID), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1998/06/08/1998000389/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd129bd3a6c5a4818db58f65804fbd5c362cc81ec294723dbae908b22682175bd',
+  },
+  {
+    id: 'nar-cao-98-binding-royal-decree-2009-06-28',
+    title:
+      'Royal decree of 28 June 2009 making binding National Labour Council agreement no. 98 of 20 February 2009 on eco-cheques; text as published in the Gazette of 13 July 2009',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2009-07-13&numac=2009202707',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '912ca99d3c75c73603b26333854e0cc0bc4ed21c6dd8fe2990dd2f9974d4baf9',
   },
   {
     id: 'flemish-foreign-workers-amendment-2025-11-28',
@@ -6533,6 +6882,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'b12e1cbfed96414d21972011915172feb6001ca66810998f0400f9b6ee477f7f',
   },
   {
+    id: 'fisconet-automatic-indexation-aj-2027',
+    title:
+      'FOD Financien notice on the automatic indexation of income taxes, income 2026, assessment year 2027 (art. 178 WIB 92 coefficients and indexed amounts, including the flexi-job exemption and the team-work hourly wage), FisconetPlus, updated to the Act of 15 July 2026',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e3a471be-e270-4962-9fbf-67ce0d7571f0',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '24e4199cbe985aa4874a119d7d3dac53bd0109406209af3530399baafbd92fb5',
+  },
+  {
     id: 'news-flexi-job-scope-2026-06-22',
     title:
       'Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)',
@@ -7190,7 +7550,15 @@ function list(): void {
   }
 }
 
-/** The article's HTML from a FisconetPlus document answer, `data.content.content` in base64. */
+/** Whether the bytes are a PDF file. */
+function isPdf(bytes: Uint8Array): boolean {
+  return Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-'));
+}
+
+/**
+ * The document from a FisconetPlus answer, `data.content.content` in base64: an article's or
+ * circular's HTML, or for some annexes a PDF file, which is saved as `.pdf`.
+ */
 function fisconetHtml(json: Uint8Array): Uint8Array | null {
   const body = JSON.parse(new TextDecoder().decode(json)) as {
     data?: { content?: { content?: unknown } };
@@ -7436,6 +7804,109 @@ function codexText(json: Uint8Array): string {
   return parts.join('\n') + '\n';
 }
 
+/** A downloaded answer: its status, media type and body. */
+interface Download {
+  readonly status: number;
+  readonly type: string;
+  readonly bytes: Uint8Array;
+  /** The publisher refused the script with a bot check instead of the document. */
+  readonly challenged: boolean;
+}
+
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Whether an answer is a bot check or CAPTCHA page rather than the document: EUR-Lex's
+ * firewall answers with `x-amzn-waf-action` and an empty body, and Justel and the Gazette
+ * with a CAPTCHA page that holds no article.
+ */
+function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean {
+  if (headers.get('x-amzn-waf-action') !== null) return true;
+  if (bytes.length === 0) return true;
+  if (type.includes('pdf') || type.includes('json')) return false;
+  const text = Buffer.from(bytes).toString('latin1');
+  if (/cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment)/i.test(text))
+    return true;
+  return /captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text);
+}
+
+/**
+ * GET (or POST, with `body`) one address. Waits and tries again, at most four times, when the
+ * publisher is busy (429 or 5xx, as Justel answers a quick series of requests) or the
+ * connection fails. Redirects are followed by hand, at most five, and must stay on https;
+ * the Publications Office redirects to plain http on its own host, which is upgraded.
+ */
+async function download(
+  url: string,
+  headers: Record<string, string> = {},
+  body?: string,
+): Promise<Download> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    try {
+      let address = new URL(url);
+      for (let redirects = 0; ; redirects += 1) {
+        const response = await fetch(address, {
+          method: body === undefined ? 'GET' : 'POST',
+          headers:
+            body === undefined ? headers : { ...headers, 'content-type': 'application/json' },
+          body,
+          redirect: 'manual',
+          signal: AbortSignal.timeout(180_000),
+        });
+        const location = response.headers.get('location');
+        if (response.status >= 300 && response.status < 400 && location !== null) {
+          await response.body?.cancel();
+          if (redirects >= 5) throw new Error(`too many redirects from ${url}`);
+          const next = new URL(location, address);
+          if (next.protocol === 'http:' && next.hostname === 'publications.europa.eu')
+            next.protocol = 'https:';
+          if (next.protocol !== 'https:') throw new Error(`redirect away from https: ${next.href}`);
+          address = next;
+          continue;
+        }
+        const type = response.headers.get('content-type') ?? '';
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if ((response.status === 429 || response.status >= 500) && attempt < 4) {
+          await sleep(5_000 * attempt);
+          break;
+        }
+        return {
+          status: response.status,
+          type,
+          bytes,
+          challenged: response.ok && isChallenge(response.headers, bytes, type),
+        };
+      }
+    } catch (error) {
+      lastError = error;
+      if (attempt < 4) await sleep(5_000 * attempt);
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(`no answer from ${url}`);
+}
+
+/**
+ * For an EUR-Lex address with `uri=CELEX:…`, the same document from the Publications
+ * Office's repository, which serves the text EUR-Lex shows (consolidated versions too) without
+ * EUR-Lex's bot check. The language comes from the EUR-Lex path, such as `/legal-content/NL/`.
+ */
+function publicationsOffice(url: string): { url: string; headers: Record<string, string> } | null {
+  const address = new URL(url);
+  if (address.hostname.replace(/^www\./, '') !== 'eur-lex.europa.eu') return null;
+  const celex = /CELEX:([0-9A-Z()-]+)/i.exec(decodeURIComponent(address.search))?.[1];
+  if (celex === undefined) return null;
+  const language = /\/legal-content\/([A-Z]{2})\//i.exec(address.pathname)?.[1] ?? 'NL';
+  return {
+    // The repository answers 404 to a bare "(01)" suffix; it wants the brackets encoded.
+    url: `https://publications.europa.eu/resource/celex/${encodeURIComponent(celex).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))}`,
+    headers: {
+      accept: 'application/xhtml+xml, text/html;q=0.9',
+      'accept-language': language.toLowerCase(),
+    },
+  };
+}
+
 async function fetchAll(ids: readonly string[]): Promise<number> {
   mkdirSync(folder, { recursive: true });
   let problems = 0;
@@ -7449,16 +7920,36 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
   for (const source of SOURCES.filter(fetchable).filter(
     (s) => ids.length === 0 || ids.includes(s.id),
   )) {
-    const response = await fetch(source.url, { redirect: 'follow' });
-    const type = response.headers.get('content-type') ?? '';
-    let bytes: Uint8Array = new Uint8Array(await response.arrayBuffer());
+    let answer: Download;
+    let via = '';
+    try {
+      answer = await download(source.url);
+      const mirror = answer.challenged ? publicationsOffice(source.url) : null;
+      if (mirror !== null) {
+        answer = await download(mirror.url, mirror.headers);
+        via = ' (EUR-Lex refused the script; from the Publications Office)';
+      }
+    } catch (error) {
+      console.error(
+        `${source.id}: not downloaded, ${error instanceof Error ? error.message : String(error)}`,
+      );
+      problems += 1;
+      continue;
+    }
+    const type = answer.type;
+    let bytes: Uint8Array = answer.bytes;
     let ext: string = source.ext ?? 'pdf';
     const expected =
       ext === 'fisconet' || ext === 'codex-text' ? 'json' : ext === 'eurlex-text' ? 'html' : ext;
-    if (!response.ok || !type.includes(expected)) {
+    if (answer.challenged) {
       console.error(
-        `${source.id}: expected ${expected}, got ${response.status} ${type}; not saved`,
+        `${source.id}: the publisher answered with a bot check or CAPTCHA page; not saved. Open the address in a browser and use add`,
       );
+      problems += 1;
+      continue;
+    }
+    if (answer.status < 200 || answer.status >= 300 || !type.includes(expected)) {
+      console.error(`${source.id}: expected ${expected}, got ${answer.status} ${type}; not saved`);
       problems += 1;
       continue;
     }
@@ -7470,7 +7961,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
         continue;
       }
       bytes = html;
-      ext = 'html';
+      ext = isPdf(bytes) ? 'pdf' : 'html';
     } else if (ext === 'eurlex-text' || ext === 'codex-text') {
       const text =
         ext === 'codex-text' ? codexText(bytes) : htmlToText(new TextDecoder().decode(bytes));
@@ -7486,9 +7977,216 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
           ? 'unchanged'
           : 'CHANGED since recorded';
     if (state.startsWith('CHANGED')) problems += 1;
-    console.log(`${source.id}: saved, ${state}, sha256 ${hash}`);
+    console.log(`${source.id}: saved${via}, ${state}, sha256 ${hash}`);
   }
   return problems;
+}
+
+/** One text in Justel's list of the texts of a day. */
+interface JustelEntry {
+  readonly numac: string;
+  readonly title: string;
+  readonly published: string;
+  readonly publisher: string;
+  readonly url: string;
+}
+
+/**
+ * The texts Justel lists for one kind and date, from its ELI page, such as
+ * `https://www.ejustice.just.fgov.be/eli/besluit/2022/10/07`. Each row of that page holds the
+ * title, then the publication date and publisher, then the ELI links; the title belongs to the
+ * links after it, not before.
+ */
+function justelEntries(html: string): JustelEntry[] {
+  const entries: JustelEntry[] = [];
+  for (const row of html.split(/<tr>\s*<A name=\d+>/i).slice(1)) {
+    const link =
+      /href=\s*"?(https?:\/\/www\.ejustice\.just\.fgov\.be\/eli\/[a-z]+\/\d{4}\/\d\d\/\d\d\/(\d{10})\/justel)/i.exec(
+        row,
+      );
+    const href = link?.[1];
+    const numac = link?.[2];
+    if (href === undefined || numac === undefined) continue;
+    const text = (pattern: RegExp): string =>
+      decodeEntities((pattern.exec(row)?.[1] ?? '').replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ')
+        .trim();
+    entries.push({
+      numac,
+      title: text(/size=2>\s*(?!<B>)([^]*?)<br>\s*<br>/i),
+      published: text(/(?:Gepubliceerd op|Publi[ée] le) :([^]*?)<\/font>/i),
+      publisher: text(/(?:Bron|Source) :([^]*?)<\/font>/i),
+      url: href.replace(/^http:/, 'https:'),
+    });
+  }
+  return entries;
+}
+
+/**
+ * The texts in the Belgian Official Gazette of one publication day, from its table of contents
+ * (`cgi/summary.pl?sum_date=…`). Each item holds the publisher, the title and the numac. This
+ * finds texts Justel does not consolidate, such as royal decrees making a collective agreement
+ * binding; the address given is the one the Gazette serves the text at.
+ */
+function gazetteEntries(html: string, day: string): JustelEntry[] {
+  const entries: JustelEntry[] = [];
+  for (const item of html.split(/<div class="list-item">/i).slice(1)) {
+    const numac = /numac_search=(\d{10})/.exec(item)?.[1];
+    if (numac === undefined) continue;
+    const text = (pattern: RegExp): string =>
+      decodeEntities((pattern.exec(item)?.[1] ?? '').replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ')
+        .trim();
+    entries.push({
+      numac,
+      title: text(/class="list-item--title">([^]*?)<\/a>/i),
+      published: day,
+      publisher: text(/class="list-item--subtitle">([^]*?)<\/p>/i),
+      url: `https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=${day}&numac=${numac}`,
+    });
+  }
+  return entries;
+}
+
+/** The FisconetPlus search the public site runs, by words and optionally by document type. */
+const FISCONET_TYPES: Readonly<Record<string, string>> = {
+  circular: '184c188f-aa63-4b4a-b703-3a5f07a08869',
+  legislation: 'ba081907-ca3d-4fe6-a16d-d1fc1c9599ba',
+  comment: 'c2d03ba9-fd69-4359-93dd-7e2eb73515b2',
+  'parliamentary-question': '8e6de482-93c4-4428-a988-070824aa81cb',
+};
+
+/** Prints the entries whose title holds every word, ignoring case. */
+function show(entries: readonly JustelEntry[], words: readonly string[]): number {
+  const wanted = words.map((word) => word.toLowerCase());
+  const kept = entries.filter((entry) =>
+    wanted.every((word) => entry.title.toLowerCase().includes(word)),
+  );
+  for (const entry of kept) {
+    console.log(`${entry.numac}  published ${entry.published}  ${entry.publisher}`);
+    console.log(`  ${entry.title}`);
+    console.log(`  ${entry.url}`);
+  }
+  if (kept.length === 0) console.log(`nothing listed (${entries.length} texts that day)`);
+  return 0;
+}
+
+/**
+ * Finds the address of a text to record as a `fetch` source:
+ * `lookup justel <kind> <YYYY-MM-DD> [word...]` lists what Justel holds of that kind (wet,
+ * besluit, decreet, ordonnantie, ...) dated that day, keeping titles with every word;
+ * `lookup gazette <YYYY-MM-DD> [word...]` lists what the Official Gazette published that day;
+ * `lookup fisconet [--circular|--legislation|--comment|--parliamentary-question] <word...>`
+ * runs FisconetPlus's search. Neither needs a browser.
+ */
+async function lookup(args: readonly string[]): Promise<number> {
+  const [where, ...rest] = args;
+  if (where === 'gazette') {
+    const [date, ...words] = rest;
+    if (date === undefined || !validDate(date)) {
+      console.error(
+        'Usage: node scripts/legal-sources.ts lookup gazette <publication YYYY-MM-DD> [word...]',
+      );
+      return 2;
+    }
+    // A day can have several editions; the page shows one and links to the others.
+    const entries: JustelEntry[] = [];
+    const editions: string[] = [''];
+    for (let index = 0; index < editions.length; index += 1) {
+      const edition = editions[index] ?? '';
+      const answer = await download(
+        `https://www.ejustice.just.fgov.be/cgi/summary.pl?language=nl&sum_date=${date}${edition === '' ? '' : `&s_editie=${edition}`}`,
+      );
+      if (answer.challenged || answer.status !== 200) {
+        console.error(
+          `The Gazette answered ${answer.status}${answer.challenged ? ' with a CAPTCHA page' : ''}`,
+        );
+        return 1;
+      }
+      const html = Buffer.from(answer.bytes).toString('latin1');
+      for (const entry of gazetteEntries(html, date))
+        if (!entries.some((known) => known.numac === entry.numac)) entries.push(entry);
+      // The page shown first is one of the numbered editions; reading it again adds nothing.
+      for (const [, other] of html.matchAll(/sum_date=[\d-]+&s_editie=(\d+)/g))
+        if (other !== undefined && !editions.includes(other)) editions.push(other);
+    }
+    return show(entries, words);
+  }
+  if (where === 'justel') {
+    const [kind, date, ...words] = rest;
+    if (kind === undefined || !/^[a-z]+$/.test(kind) || date === undefined || !validDate(date)) {
+      console.error(
+        'Usage: node scripts/legal-sources.ts lookup justel <kind> <YYYY-MM-DD> [word...]',
+      );
+      return 2;
+    }
+    const answer = await download(
+      `https://www.ejustice.just.fgov.be/eli/${kind}/${date.replaceAll('-', '/')}`,
+    );
+    if (answer.challenged || answer.status !== 200) {
+      console.error(
+        `Justel answered ${answer.status}${answer.challenged ? ' with a CAPTCHA page' : ''}`,
+      );
+      return 1;
+    }
+    return show(justelEntries(Buffer.from(answer.bytes).toString('latin1')), words);
+  }
+  if (where === 'fisconet') {
+    const typeFlag = rest.find((word) => word.startsWith('--'));
+    const type = typeFlag === undefined ? undefined : FISCONET_TYPES[typeFlag.slice(2)];
+    const words = rest.filter((word) => !word.startsWith('--'));
+    if (words.length === 0 || (typeFlag !== undefined && type === undefined)) {
+      console.error(
+        `Usage: node scripts/legal-sources.ts lookup fisconet [--${Object.keys(FISCONET_TYPES).join('|--')}] <word...>`,
+      );
+      return 2;
+    }
+    // The search now and then answers 400 to a query it accepts a moment later.
+    const search = (): Promise<Download> =>
+      download(
+        'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/search',
+        { accept: 'application/json' },
+        JSON.stringify({
+          searchCriteria: {
+            language: 'nl',
+            taxonomies: [],
+            documentTypes: type === undefined ? [] : [type],
+            keywords: [],
+            orderBy: 'RELEVANCE',
+            searchTerms: words.join(' '),
+          },
+          paginationParameters: { currentPageNumber: 0, pageSize: 15 },
+        }),
+      );
+    let answer = await search();
+    for (let attempt = 1; answer.status === 400 && attempt < 3; attempt += 1) {
+      await sleep(3_000);
+      answer = await search();
+    }
+    if (answer.status !== 200 || !answer.type.includes('json')) {
+      console.error(`FisconetPlus answered ${answer.status} ${answer.type}`);
+      return 1;
+    }
+    const body = JSON.parse(new TextDecoder().decode(answer.bytes)) as {
+      data?: {
+        pageProperties?: { total?: number };
+        pageContents?: { guid?: string; title?: string; documentDate?: string }[];
+      };
+    };
+    const results = body.data?.pageContents ?? [];
+    console.log(`${body.data?.pageProperties?.total ?? 0} found, best ${results.length}:`);
+    for (const result of results) {
+      console.log(`${result.documentDate ?? '?'}  ${result.title ?? ''}`);
+      console.log(
+        `  https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/${result.guid ?? ''}  (ext: 'fisconet')`,
+      );
+    }
+    return 0;
+  }
+  console.error(
+    'Usage: node scripts/legal-sources.ts lookup justel <kind> <YYYY-MM-DD> [word...] | lookup gazette <YYYY-MM-DD> [word...] | lookup fisconet [--type] <word...>',
+  );
+  return 2;
 }
 
 /** A monitoring run never replaces an accepted copy, even when the publisher changes it. */
@@ -7580,7 +8278,7 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
-      if (ext === 'pdf' && !Buffer.from(bytes.subarray(0, 5)).equals(Buffer.from('%PDF-')))
+      if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
       if (ext !== 'pdf') {
         const raw = new TextDecoder().decode(bytes);
@@ -7595,7 +8293,7 @@ async function monitor(output: string): Promise<void> {
         const html = fisconetHtml(bytes);
         if (html === null) return { ...base, outcome: 'REJECTED', reason: 'no Fisconet document' };
         bytes = html;
-        ext = 'html';
+        ext = isPdf(bytes) ? 'pdf' : 'html';
       } else if (ext === 'eurlex-text' || ext === 'codex-text') {
         const content =
           ext === 'codex-text' ? codexText(bytes) : htmlToText(new TextDecoder().decode(bytes));
@@ -7672,7 +8370,9 @@ function add(id: string | undefined, file: string | undefined): number {
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function validDate(value: string): boolean {
-  return DATE.test(value) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+  if (!DATE.test(value)) return false;
+  const day = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(value);
 }
 
 /** Problems with a source's authority, status and dates; none means the entry is complete. */
@@ -7816,10 +8516,11 @@ else if (command === 'manifest') manifest();
 else if (command === 'fetch') process.exitCode = (await fetchAll(rest)) === 0 ? 0 : 1;
 else if (command === 'monitor' && rest[0] !== undefined) await monitor(rest[0]);
 else if (command === 'add') process.exitCode = add(rest[0], rest[1]);
+else if (command === 'lookup') process.exitCode = await lookup(rest);
 else if (command === 'verify') process.exitCode = verify() === 0 ? 0 : 1;
 else {
   console.error(
-    'Usage: node scripts/legal-sources.ts list | manifest | fetch [id...] | monitor <review-directory> | add <id> <file> | verify',
+    'Usage: node scripts/legal-sources.ts list | manifest | fetch [id...] | lookup justel|gazette|fisconet ... | monitor <review-directory> | add <id> <file> | verify',
   );
   process.exitCode = 2;
 }
