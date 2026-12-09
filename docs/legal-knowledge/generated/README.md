@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 922. Passage ranges: 112718.
+Sources: 930. Passage ranges: 115617.
 
 ## Extraction status
 
-- EXTRACTED: 904
+- EXTRACTED: 912
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 5
 - NO_COPY: 3
@@ -486,6 +486,9 @@ Sources: 922. Passage ranges: 112718.
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and other decrees to implement European rules on air quality, Justel](sources/flemish-air-quality-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 170 |
 | [Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text](sources/flemish-architect-exemption-decree-2003-05-23.md) | VERIFIED | EXTRACTED | 9 |
+| [Belgian Official Gazette of 26 September 2019, first edition: art. 221 of the Flemish government decree of 3 May 2019 amending various environment and agriculture decrees, replacing the models of annex III (cleaning certificate, combustion certificate, inspection report) of the central heating decree of 8 December 2006 (excerpt: PDF pages 192 to 196, pp. 88846 to 88850; the forms are tables whose text layer does not extract)](sources/flemish-central-heating-annex-iii-forms-gazette-2019-09-26.md) | VERIFIED | EXTRACTED | 40 |
+| [Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for buildings or domestic hot water (Gazette 27 April 2007, numac 2007035507), Codex consolidated text](sources/flemish-central-heating-maintenance-decree-2006-12-08.md) | VERIFIED | EXTRACTED | 101 |
+| [Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text](sources/flemish-dabm-decree-1995.md) | VERIFIED | EXTRACTED | 986 |
 | [Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit amendments)](sources/flemish-energy-climate-amending-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 103 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
@@ -496,6 +499,7 @@ Sources: 922. Passage ranges: 112718.
 | [Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text](sources/flemish-enforcement-framework-decree-2023-codex.md) | VERIFIED | EXTRACTED | 214 |
 | [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 100 |
 | [Flemish government decree of 16 October 2026 on technical and legal-technical changes to decrees in the Environment policy area (incl. VLAREBO)](sources/flemish-environment-technical-amending-decree-2026-10-16.md) | VERIFIED | EXTRACTED | 81 |
+| [Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28 July 2025, numac 2025005435), Codex consolidated text](sources/flemish-environmental-enforcement-government-decree-2025-05-23.md) | VERIFIED | EXTRACTED | 328 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
 | [Belgian Official Gazette of 4 June 2024, first edition, with the Flemish government decree of 26 April 2024 on data to be supplied by subcontractors as first published (excerpt: PDF pages 33 to 36, pp. 70069 to 70072, Dutch and French)](sources/flemish-foreign-workers-amendment-2024-04-26-gazette.md) | VERIFIED | EXTRACTED | 25 |
@@ -533,8 +537,10 @@ Sources: 922. Passage ranges: 112718.
 | [Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation, consolidated](sources/flemish-traffic-regulation-government-decree-2024-07-19.md) | FUTURE_EFFECTIVE | EXTRACTED | 100 |
 | [Flemish government decree of 26 June 2026 amending the decree of 19 July 2024 as regards the date of entry into force (Gazette 10 July 2026), Codex text](sources/flemish-traffic-regulation-start-date-decree-2026-06-26.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 14 December 2007 establishing VLAREBO, Codex Vlaanderen open data](sources/flemish-vlarebo-2007.md) | VERIFIED | EXTRACTED | 639 |
+| [Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text](sources/flemish-vlarel-2010.md) | VERIFIED | EXTRACTED | 578 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III title III for the BAT conclusions on waste gas treatment in the chemical sector (numac 2025008482)](sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 186 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
+| [Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text](sources/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 209 |
 | [VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 16 to 18.7, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 1 (classification list), rubrics 2.3.4.2 to 3.7, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
@@ -544,6 +550,8 @@ Sources: 922. Passage ranges: 112718.
 | [VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-4-5-4-2014-10-04.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-5-17-1-2015-06-01.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
+| [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
+| [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text](sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 266 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1469 |
 | [Flemish Executive decree of 27 March 1985 regulating activities within water-catchment areas and protection zones (Codex Vlaanderen open data)](sources/flemish-water-catchment-activities-decree-1985.md) | VERIFIED | EXTRACTED | 16 |
 | [Flemish government decree of 27 March 1985 on the delineation of water-catchment areas and protection zones (Codex Vlaanderen open data)](sources/flemish-water-catchment-delineation-decree-1985.md) | VERIFIED | EXTRACTED | 40 |
