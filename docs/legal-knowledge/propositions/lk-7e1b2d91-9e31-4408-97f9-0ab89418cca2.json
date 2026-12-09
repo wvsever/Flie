@@ -4,7 +4,9 @@
   "kind": "definition",
   "title": "Accident record code tables (instruction, not law): table D records the consequences of an accident as expected temporary incapacity in calendar days until presumed return, and expected permanent incapacity as lost days, 7,500 for death or 100% incapacity, with a flat table for partial incapacity when no medical determination exists",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -99,16 +101,26 @@
   ],
   "actor": {
     "text": "Whoever fills in the accident record sheet (in practice the employer's prevention service).",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Records in table D the expected temporary incapacity as the number of calendar days between the accident date and the presumed date of return to work, and the expected permanent incapacity as lost days based on 7,500 days for death or 100% incapacity.",
-    "evidenceIds": ["e1", "e2", "e3", "e9"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e9"
+    ]
   },
   "conditions": [
     {
       "text": "Partial permanent incapacity is assessed with the information available when the sheet is drawn up: the medical determination of permanent incapacity, or, failing that, the flat table of the source.",
-      "evidenceIds": ["e4", "e5"]
+      "evidenceIds": [
+        "e4",
+        "e5"
+      ]
     }
   ],
   "exceptions": [],
@@ -116,7 +128,11 @@
   "quantities": [
     {
       "text": "Examples from the flat table (items 13 to 22 in the assigned passage): loss of a leg above the knee 6,000; loss of sight of one eye 2,800; loss of a big toe or several toes 500 lost days.",
-      "evidenceIds": ["e7", "e6", "e8"]
+      "evidenceIds": [
+        "e7",
+        "e6",
+        "e8"
+      ]
     }
   ],
   "limitations": [
@@ -134,5 +150,14 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "propositionSha256": "7bc80b545f00e26ce75e2e60fa032d117f5fe62a94ee6cd101b4b0f10093aacf",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read table D of the FPS accident code list with its flat table; the figures match, it is marked as an instruction and not law, and it concerns an employer that fills in the accident record sheet."
+  }
 }
