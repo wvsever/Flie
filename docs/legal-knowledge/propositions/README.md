@@ -719,7 +719,6 @@ Each JSON file is a source-backed research proposition, not a regulatory rule. S
 | [PC 124 flexible regimes: 12-month period for the 40-hour average, by default 1 April to 31 March](lk-1f17d862-d935-454f-b17d-35ef4784392e.json) | PROPOSED |
 | [PC 124 sectoral flexible week: employer undertakings in the adhesion act, including monthly performance statements to the FBZ](lk-af9c0123-6bc7-4edd-9db2-a6f43e4ae4c5.json) | PROPOSED |
 | [PC 124 sectoral flexible week: documents to annex to the adhesion act](lk-8ef6ca16-a676-470b-8342-84fb56745290.json) | PROPOSED |
-| [PC 124 sectoral 10-hours-a-day regime: attestations and undertakings in the adhesion act](lk-953d09a8-8595-47a7-b7d9-a8bd8746dded.json) | PROPOSED |
 | [PC 124 sectoral flexible week: extra hours paid at the normal hourly rate when the rest days are granted](lk-f7267aaa-4d51-433a-84a9-945468ee851d.json) | PROPOSED |
 | [PC 124 building-materials trade: foreseeable availability time for drivers needs joint-committee authorisation](lk-2913503c-da2f-4fd6-bde1-13e67043a102.json) | PROPOSED |
 | [PC 124 lorry drivers: 18 tonnes or more payload, or 3 years' experience, assimilated to category III](lk-ef249b10-115b-424c-9502-a48d47669865.json) | PROPOSED |
