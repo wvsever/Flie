@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-514e6521-ce73-44f3-95b5-4b53bd3e37fd",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): standard-rated items (category S) need a rate above zero and the seller's VAT identifier, tax registration identifier or tax representative; one S breakdown per rate, with tax = taxable amount x rate, and no exemption reason",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-dadf2842df77243e52085d80",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall contain in the VAT breakdown (BG-23) at least one VAT category code (BT-118) equal with \"Standard rated\"."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-dadf2842df77243e52085d80",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Standard rated\" shall contain the Seller VAT Identifier (BT-31), the Seller tax registration identifier (BT-32) and/or the Seller tax representative VAT identifier (BT-63)."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-dadf2842df77243e52085d80",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Standard rated\" the Invoiced item VAT rate (BT-152) shall be greater than zero."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a6e98c4831795be39942fb52",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "For each different value of VAT category rate (BT-119) where the VAT category code (BT-118) is \"Standard rated\", the VAT category taxable amount (BT-116) in a VAT breakdown (BG-23) shall equal the sum of Invoice line net amounts (BT-131) plus the sum of document level charge amounts (BT-99) minus the sum of document level allowance amounts (BT-92)"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a6e98c4831795be39942fb52",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where VAT category code (BT-118) is \"Standard rated\" shall equal the VAT category taxable amount (BT-116) multiplied by the VAT category rate (BT-119)."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a6e98c4831795be39942fb52",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Standard rate\" shall not have a VAT exemption reason code (BT-121) or VAT exemption reason text (BT-120)."
     }
   ],
@@ -85,6 +97,14 @@
     "Passages of package rq-24673657938076960505361bb4a1b08b only.",
     "Inference for review: Belgian reduced rates (6%, 12%) are not a separate category in the code list read, so they would be coded S with their rate.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

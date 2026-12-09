@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-4d9c0391-97ac-45d9-a0ed-932d2a000c44",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): an invoice must carry a buyer reference ('Your ref') or a purchase order reference (PEPPOL-EN16931-R003, fatal); a reference the customer gave must be used in the right element; an invoiced object (e.g. a meter or vehicle) may be identified with document type 130, at most one per line",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-15bb4e8befbcf629342d2a2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An invoice shall have either the buyer reference or the order reference"
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-15bb4e8befbcf629342d2a2b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "If neither buyer reference nor a reference to an order is supplied by the customer, the name of the person ordering or appointed for the customer can be supplied in buyer reference if known by the supplier.\nWhen reference is provided by the customer, the correct element shall contain the provided reference."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-b98bbea7c51f80e57efaae50",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R003]-A buyer reference or purchase order reference MUST be provided."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-4a76704772b658bf53a8bf22",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A buyer reference or purchase order reference shall be provided."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-d5bb915c3eee479b3b324609",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The customer will issue an order with a unique order number. This unique purchase order number should be supplied as the order reference on the invoice."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-9311e41a50d148920e596539",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The invoiced object identifier is the identifier for an object on which the invoice is based, given by the Seller. Examples may be a subscription number, telephone number, meter point, vehicle, person etc., as applicable."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-9311e41a50d148920e596539",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The invoiced object reference is provided by using the element cac:AdditionalDocumentReference with the document type code = 130"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The invoiced object identifier scheme shall be from UN/CEFACT code list 1153, D.16B"
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-189ab52c630f4cb09dd34918",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R100]-Only one invoiced object is allowed pr line"
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-189ab52c630f4cb09dd34918",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R080]-Only one project reference is allowed on document level"
     }
   ],
@@ -116,6 +136,14 @@
     "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1, rq-24673657938076960505361bb4a1b08b and rq-bf571df94abdbd878e0b12b2bebca4c3 are also cited.",
     "For Flie: a work order or project can store the client's order number or 'your reference' so that the invoice can fill it; if the office has neither, the invoice would fail Peppol validation.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

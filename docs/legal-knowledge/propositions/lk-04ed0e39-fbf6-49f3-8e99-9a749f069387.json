@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-04ed0e39-fbf6-49f3-8e99-9a749f069387",
   "kind": "definition",
   "title": "Royal decree no. 3 on VAT deductions arts. 1-2: a taxable person deducts VAT on goods and services used for operations giving a right to deduct under VAT Code art. 45, never for private or non-business purposes (partial private use excludes deduction in proportion, set by the taxable person under the administration's control); mixed taxable persons follow arts. 46 and 48 of the Code; the right to deduct arises when the VAT on the supply becomes chargeable",
@@ -12,6 +12,8 @@
       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
       "passageId": "p-9e181ed803d7d2d68ed3d501",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "brengt de belastingplichtige, onder de voorwaarden gesteld bij de artikelen 2 tot 4 van dit besluit, de belasting in aftrek geheven van de goederen en diensten die hij bestemt voor het verrichten van in artikel 45, § 1, 1° tot 5°, van het Wetboek bedoelde handelingen."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
       "passageId": "p-9e181ed803d7d2d68ed3d501",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Indien de belastingplichtige in de uitoefening van zijn economische activiteit andere handelingen verricht waarvoor geen aanspraak op aftrek bestaat, gedraagt hij zich, voor het vaststellen van de te verrichten aftrek, naar het bepaalde in de artikelen 46 en 48 van het Wetboek en 12 tot 21 van dit besluit."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
       "passageId": "p-4db812f83d36959ffa5a3577",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Voor aftrek komt in geen geval in aanmerking de belasting geheven van de goederen en diensten die een belastingplichtige bestemt voor privé-doeleinden of voor andere doeleinden dan die van zijn economische activiteit."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
       "passageId": "p-4db812f83d36959ffa5a3577",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Wanneer een goed of een dienst bestemd is om gedeeltelijk voor zulke doeleinden te worden gebruikt, is het recht op aftrek naar verhouding van dat gebruik uitgesloten. Die verhouding dient door de belastingplichtige te worden bepaald onder controle van de administratie belast met de belasting over de toegevoegde waarde."
     },
     {
@@ -44,7 +52,19 @@
       "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
       "passageId": "p-290839df8e4912b3201c878f",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "ten aanzien van de belasting geheven van de aan de belastingplichtige geleverde goederen en verleende diensten, op het tijdstip waarop de belasting opeisbaar wordt krachtens de artikelen 16, § 1, 17, 22, § 1 en 22bis van het Wetboek;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-royal-decree-3",
+      "sourceSha256": "e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb",
+      "passageId": "p-9e181ed803d7d2d68ed3d501",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onder voorbehoud van de toepassing van artikel 45, §§ 1bis, 2 en 3, van het Wetboek van de belasting over de toegevoegde waarde"
     }
   ],
   "actor": {
@@ -56,6 +76,10 @@
     "evidenceIds": ["e1"]
   },
   "conditions": [
+    {
+      "text": "The rule applies subject to VAT Code art. 45, §§ 1bis, 2 and 3 (limits on the deduction set in the Code itself; not read here).",
+      "evidenceIds": ["e6"]
+    },
     {
       "text": "A taxable person that also performs operations without a right to deduct follows VAT Code arts. 46 and 48 and arts. 12 to 21 of the decree.",
       "evidenceIds": ["e2"]
@@ -80,6 +104,14 @@
     "Art. 2 also sets the moment for self-supplies, imports, intra-Community acquisitions and other cases, not summarised. VAT Code arts. 45, 46 and 48 are covered only partly by existing propositions (art. 48).",
     "For Flie: mixed private and business use of company vans or tools is relevant to vehicle and equipment records (E3). Flie could keep the office's own business-use percentage as unvalidated company data; it must not compute deductible VAT.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
+    }
   ],
   "review": null
 }

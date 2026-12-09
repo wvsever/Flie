@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-9e3f7b8e-8b98-49ab-b2c1-b67b6e88c693",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): the invoice must let buyer and auditors determine the VAT regime and tax under Directive 2006/112/EC, supporting standard-rated, exempt, reverse-charge, intra-community and out-of-scope supplies, with total VAT, taxable amount per rate, exemption reasons and codes, VAT and legal registration numbers and official addresses",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f303a3a1aef375b91f78883c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An invoice should contain sufficient information to enable the Buyer and any auditor to determine whether the invoice is correct from a VAT point of view."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f303a3a1aef375b91f78883c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The invoice shall allow the determination of the VAT regime, the calculation and description of the tax, in accordance with the Directive 2006/112/EC and subsequent amendments."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Invoices for supplies for which VAT is charged;\nInvoices for supplies for which VAT is not charged based on an exemption reason;\nInvoices for supplies for which the Seller’s goods and services are exempt from VAT at line level;\nInvoices for supplies that are issued under reverse charge;"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Invoices for supplies outside the scope of the Directive 2006/112/EC (non-VAT invoices);"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "the total VAT amount at document level;\nR50\ntotal taxable amount per VAT rate at document level;\nR51\nany additional information required to support the exemption evidence in case VAT is not charged based on an exemption reason at document and at invoice line level;"
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "the legal registration number and the VAT registration number of the Seller and Buyer and the VAT registration number of the Tax representative of the Supplier;"
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "the official postal address of the Buyer, Seller and Tax representative of the Supplier and their place of business and registered office;"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-62e9edc05d5bc5388b7eb7a0",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "the invoice currency and the VAT accounting currency at document level if different from the invoice currency;"
     },
     {
@@ -76,7 +92,19 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-3f738ceb181033986d0139dd",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "codes for exemption reasons at document and invoice line level."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-62e9edc05d5bc5388b7eb7a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Invoices for exempt intra-community supplies for which an intra-community acquisition shall be done;"
     }
   ],
   "actor": {
@@ -90,7 +118,7 @@
   "conditions": [
     {
       "text": "Use cases supported (R48): VAT charged, VAT not charged on an exemption ground, line-level exemption, reverse charge, exempt intra-community supplies and supplies outside the scope of the Directive.",
-      "evidenceIds": ["e3", "e4"]
+      "evidenceIds": ["e3", "e4", "e10"]
     },
     {
       "text": "Content (R49-R55): total VAT at document level, taxable amount per rate, exemption evidence and exemption reason codes at document and line level, legal and VAT registration numbers of seller, buyer and tax representative, official postal addresses, and invoice and VAT accounting currency.",
@@ -106,6 +134,14 @@
     "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
     "The Belgian legal statements (for example 'Btw verlegd' for reverse charge, art. 5, § 1, 9°bis of royal decree no. 1, and the art. 20 reverse-charge sentence) are not stated in the specification; how they map to the exemption reason text or code was not established here.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

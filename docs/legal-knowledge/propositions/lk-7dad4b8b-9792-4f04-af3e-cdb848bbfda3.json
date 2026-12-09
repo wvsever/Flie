@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-7dad4b8b-9792-4f04-af3e-cdb848bbfda3",
   "kind": "reference",
   "title": "Peppol BIS Billing 3.0 (not law): documents are validated in stages (UBL 2.1 syntax, EN 16931 rules in a forked version, Peppol general rules, then country-qualified rules triggered by the seller's country code); national rules in appendix C affect only invoices from sellers in that country, and the archived version lists no Belgian national rules",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-78803b698a0dc20cd85d7a8d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Tag names and attributes shall be correctly written and follow the UBL 2.1 sequence\nAll UBL 2.1 mandatory elements shall be present."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-78803b698a0dc20cd85d7a8d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Logical correlations between information element, i.e. that start date is lower than or equal to end date, calculations give the correct result etc."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-78803b698a0dc20cd85d7a8d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "General rule that applies to all invoices and are triggered by the existence of one or more specific business term(s)."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-eaf2bbfbab237dc5d5f8de15",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Applies only for invoices issued in a specific country. The rule is triggered by the given country code of the seller (BT-40)."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f858d5874929c71cafff7ec3",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "This Peppol BIS uses a forked version of the validation rules from EN 16931."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1007a4bdbd255e59dfd61413",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "These rules are affected based on the country of the seller, and will not affect invoices issued in other countries. They apply in all profiles that use this transaction specification."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1007a4bdbd255e59dfd61413",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "National rules are provided by each country’s Peppol Authority"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-e93b00ee8a20f34911747a06",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[NL-R-002]-For suppliers in the Netherlands the supplier’s address"
     }
   ],
@@ -97,6 +113,14 @@
     "Absence: a search of the archived text for 'BE-R' found no Belgian national rule set in appendix C (rules for Germany, Denmark, Greece, Iceland, Italy, the Netherlands, Norway and Sweden were read). An empty search does not prove that the Belgian Peppol Authority has no rules in another release.",
     "For Flie: a Belgian seller's invoice is not subject to the other countries' national rules even when the buyer is foreign, except rules written for both parties in one country (for example the German rules require both supplier and customer in Germany).",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

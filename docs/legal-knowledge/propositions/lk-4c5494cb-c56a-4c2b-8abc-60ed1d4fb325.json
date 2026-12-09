@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): reverse-charge lines (category AE) need rate 0, exactly one AE VAT breakdown with tax 0 and the exemption reason code or text 'Reverse charge', and both the seller's VAT or tax registration identifier and the buyer's VAT or legal registration identifier",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "shall contain in the VAT Breakdown (BG-23) exactly one VAT category code (BT-118) equal with \"VAT reverse charge\"."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice that contains an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Reverse charge\" shall contain the Seller VAT Identifier (BT-31), the Seller Tax registration identifier (BT-32) and/or the Seller tax representative VAT identifier (BT-63) and the Buyer VAT identifier (BT-48) and/or the Buyer legal registration identifier (BT-47)."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Reverse charge\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "the VAT category taxable amount (BT-116) shall equal the sum of Invoice line net amounts (BT-131) minus the sum of Document level allowance amounts (BT-92) plus the sum of Document level charge amounts (BT-99) where the VAT category codes (BT-151, BT-95, BT-102) are \"Reverse charge\"."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Reverse charge\" shall be 0 (zero)."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "A VAT breakdown (BG-23) with VAT Category code (BT-118) \"Reverse charge\" shall have a VAT exemption reason code (BT-121), meaning \"Reverse charge\" or the VAT exemption reason text (BT-120) \"Reverse charge\" (or the equivalent standard text in another language)."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-47a8038887a410109a94f3d4",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "In a Document level allowance (BG-20) where the Document level allowance VAT category code (BT-95) is \"Reverse charge\" the Document level allowance VAT rate (BT-96) shall be 0 (zero)."
     }
   ],
@@ -93,6 +107,14 @@
     "Belgian law requires the words 'Btw verlegd' and, for construction reverse charge under art. 20 of royal decree no. 1, the 'Verlegging van heffing' statement (REG-019a5498). Whether the exemption reason text should carry those Belgian words, or the VATEX code suffices, was not established; both readings are open.",
     "For Flie: a construction company invoicing a registered contractor under reverse charge would code the lines AE; the company decides whether reverse charge applies.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

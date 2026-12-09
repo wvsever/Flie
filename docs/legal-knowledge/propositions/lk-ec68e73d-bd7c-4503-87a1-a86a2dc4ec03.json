@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-ec68e73d-bd7c-4503-87a1-a86a2dc4ec03",
   "kind": "obligation",
   "title": "Trust service providers are liable for damage caused intentionally or negligently by failing to meet eIDAS obligations; the claimant must prove fault of a non-qualified provider, while fault of a qualified provider is presumed; providers are not liable beyond usage limits they announced and third parties can recognise (Regulation (EU) No 910/2014 art. 13)",
@@ -12,6 +12,8 @@
       "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
       "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "zijn verleners van vertrouwensdiensten aansprakelijk voor opzettelijk of uit onachtzaamheid toegebrachte schade aan een natuurlijke persoon of rechtspersoon die is te wijten aan een verzuim de verplichtingen uit hoofde van deze verordening na te leven."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
       "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De bewijslast voor het aantonen van opzet of nalatigheid van een niet gekwalificeerde verlener van vertrouwensdiensten ligt bij de natuurlijke persoon of de rechtspersoon die zich op de in de eerste alinea 1 bedoelde schade beroept."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
       "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De opzet of nalatigheid van een gekwalificeerde verlener van vertrouwensdiensten wordt vermoed tenzij die gekwalificeerde verlener van vertrouwensdiensten bewijst"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
       "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Indien verleners van vertrouwensdiensten hun klanten van te voren goed informeren over de beperkingen bij het gebruik van de aangeboden diensten en als deze beperkingen voor derden herkenbaar zijn"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "72707b1b8d2d5149f3a6479e114c9ebe520ff6451c56f9728451185f00c253a0",
       "passageId": "p-d0f1e11913ccbe0ebbe03e2c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De leden 1 en 2 worden toegepast volgens de nationale voorschriften inzake aansprakelijkheid."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186",
       "passageId": "p-fa78ec51c0bcdff405e8a404",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "hebben het recht schadevergoeding te vorderen overeenkomstig het Unierecht en het nationaal recht."
     },
     {
@@ -60,7 +72,19 @@
       "sourceSha256": "f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186",
       "passageId": "p-fa78ec51c0bcdff405e8a404",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Opzet of nalatigheid van een gekwalificeerde verlener van vertrouwensdiensten wordt vermoed"
+    },
+    {
+      "id": "e8",
+      "sourceId": "eidas-regulation-910-2014-consolidated-2024-05-20",
+      "sourceSha256": "f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186",
+      "passageId": "p-fa78ec51c0bcdff405e8a404",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Niettegenstaande lid 2 van dit artikel en onverminderd Verordening (EU) 2016/679"
     }
   ],
   "actor": {
@@ -90,7 +114,7 @@
   "timing": [
     {
       "text": "The consolidated text of 20 May 2024 reworded paragraph 1, adding that it is without prejudice to the GDPR and that persons who suffered material or non-material damage may claim compensation under EU and national law.",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": ["e8", "e6", "e7"]
     }
   ],
   "quantities": [],
@@ -99,6 +123,14 @@
     "Sources: Regulation (EU) No 910/2014 (eidas-regulation-910-2014), Dutch text as published in 2014, and the EUR-Lex consolidated Dutch text of 20 May 2024 including Regulation (EU) 2024/1183 (eidas-regulation-910-2014-consolidated-2024-05-20). The passages have no version ID and the registry records no effective dates; amendments after 20 May 2024, implementing acts and the application dates of the 2024 amendments were not verified.",
     "Relevance for Flie: when a company relies on an external signing or timestamp provider, the provider's qualified status changes who must prove fault after an incident. Flie itself is not a trust service provider; whether a company running Flie offers a trust service to others was not assessed.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
+    }
   ],
   "review": null
 }

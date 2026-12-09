@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+  "kind": "threshold",
+  "title": "VLAREM II art. 5.17.4.3.8: unless the permit says otherwise, tanks for dangerous liquids stand at least 0.5 m from each other and at least half the tank height from the inner walls of the bund or the foot of the dykes; the second distance does not apply to double-walled or jacketed tanks (or equivalent shielding keeping leaks inside the bund) or to liquids with a flash point above 100 °C and enough viscosity to keep leaks inside the bund",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-632154b9-1590-46b5-90ea-d48b126b1246"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4ee8dada5cebd4daac655f77",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit bedraagt de afstand tussen de houders onderling ten minste 0,5 m en tussen de houders en de binnenwanden van de inkuiping of de onderkant van de dammen ten minste de helft van de hoogte van de houders."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4ee8dada5cebd4daac655f77",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "1° bij opslag van gevaarlijke vloeistoffen in dubbelmantelhouders of houders met ringmantel of een gelijkwaardige afscherming, die er voor zorgt dat eventuele lekvloeistof binnen de inkuiping terechtkomt, of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4ee8dada5cebd4daac655f77",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "2° bij opslag van vloeistoffen met een vlampunt hoger dan 100 °C en voldoende viscositeit waardoor de eventuele lekvloeistof binnen de inkuiping terechtkomt."
+    }
+  ],
+  "actor": {
+    "text": "Operator of a classified store of dangerous liquids in fixed tanks (section 5.17.4.3), and the installer who places the tanks.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Place tanks at least 0.5 m apart and at least half the tank height from the bund's inner walls or the foot of the dykes.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Applies unless the environmental permit provides otherwise.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The bund-wall distance lapses for double-walled or jacketed tanks or equivalent shielding that keeps leaks inside the bund.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The bund-wall distance lapses for liquids with a flash point above 100 °C and sufficient viscosity to keep leaks inside the bund.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least 0.5 m between tanks; at least half the tank height to the bund walls; flash point above 100 °C for the second exception.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists art. 5.17.4.3.8 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Art. 5.17.4.3.1 (bunds and the ban on group 1 tanks under buildings) has a version from 1 January 2025 in the copy that was not analysed for this proposition; whether a depot's fuel tanks fall under section 5.17.4.3 or under chapter 5.6 (rubric 6.4) was not established.",
+    "Unreviewed research proposition, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

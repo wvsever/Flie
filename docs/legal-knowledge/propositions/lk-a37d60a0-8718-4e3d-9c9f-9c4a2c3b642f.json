@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-a37d60a0-8718-4e3d-9c9f-9c4a2c3b642f",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): document-level amounts and the invoice line net amount are rounded to two decimals (maximum two decimals for amounts), sums of already rounded amounts are not rounded again; line net amount = quantity x (net price / base quantity), rounded, + line charges - line allowances, with a 0.02 tolerance in validation; the payable amount may be rounded with a separate rounding amount",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-b75d3b6751e6d97d839e8041",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "All document level amounts shall be rounded to two decimals for accounting\nInvoice line net amount shall be rounded to two decimals\nResults from calculations involving already rounded amounts are not subject to rounding, like payable amounts and total amounts included VAT."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f6e36d98b5609d6ad9917b32",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "This value shall be added to the value in cac:LegalMonetaryTotal/cbc:PayableAmount."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-f6e36d98b5609d6ad9917b32",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Example: Amount 999.81 rounded to 1000. PayableRounding Amount = 0.19"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-300380ee8db64ee89c196dc5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The invoice line net amount (BT-131) is as the name implies the net amount without VAT, and inclusive of line level allowance and charges."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-300380ee8db64ee89c196dc5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "As the line net amount must be rounded to two decimals, please note that the different parts of the calculation must be rounded separately."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7e2174215d1d44caf0ad1963",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Calculation shall equal \\$ (\"Invoiced quantity\" times (\"Item net price\" div \"item price base quantity\"))\\$\n\\$ + \"Invoice line charge amount\"\\$\n\\$ - \"Invoice line allowance amount\"\\$"
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-ed3512e8c46618a872d9ebc7",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "u:slack($lineExtensionAmount, ($quantity * ($priceAmount div $baseQuantity)) + $chargesTotal - $allowancesTotal, 0.02)"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1adf3b79d4cf19c74121611e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The allowed maximum number of decimals for the Rounding amount (BT-114) is 2."
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1adf3b79d4cf19c74121611e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The allowed maximum number of decimals for the Invoice line net amount (BT-131) is 2."
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fb0d1bd05f6c7033acdb4349",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The allowed maximum number of decimals for the Document level allowance amount (BT-92) is 2."
     },
     {
@@ -92,6 +112,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-d0e858987c928135604af4e3",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114)."
     }
   ],
@@ -125,6 +147,14 @@
     "This is one of 'the rounding rules that are part of the standards of art. 13ter' to which royal decree no. 8, art. 1, fourth paragraph, refers since 1 January 2026 (REG-019a5498 records them as not saved; this archived specification now supplies the Peppol part). EN 16931 itself is not archived. Interpretation that this specification is the applicable rounding rule is an inference for review.",
     "Whether a payable-amount rounding (for example to a whole euro) is acceptable for Belgian VAT invoices was not established.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

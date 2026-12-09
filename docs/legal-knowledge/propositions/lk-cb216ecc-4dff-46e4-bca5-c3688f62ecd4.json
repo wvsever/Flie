@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): allowances and charges exist at document, line and price level; document-level ones carry VAT category and reason, line-level ones take the line's VAT and enter only the line amount, price-level ones are a single discount; amount = base x percentage / 100 when both are given, and base and percentage go together",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Applies to the whole invoice and is included in the calculation of the invoice total amount."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Specification of VAT for allowances and charges, cac:TaxCategory with sub elements, shall be supplied"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Specification of VAT for allowances and charges shall not be specified, as the VAT category stated for the invoice line itself, applies also to the allowances or charges of that line."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "These line level allowances and charges shall not be calculated into the header level elements."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The price itself shall always be the net price, i.e. the base amount reduced with a discount (allowance).\nOnly one occurence of allowance (discount) is allowed."
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-0d3b313f2961f9f533d1d35d",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Allowance related to Price shall not be part of any other calculations."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-5e753eb0affcdbffdf3b3ffc",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "If base amount is present, the percentage shall also be present, and if percentage is present, the base amount shall also be present, and the calculation of the amount shall be:"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a7f4783c71b841a1c923ac01",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R040]-Allowance/charge amount must equal base amount * percentage/100 if base amount and percentage exists"
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-a7f4783c71b841a1c923ac01",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "[PEPPOL-EN16931-R044]-Charge on price level is NOT allowed. Only value 'false' allowed."
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7ad0b1ba2b70d0c0491a4ccf",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Allowance/charge base amount shall be provided when allowance/charge percentage is provided."
     },
     {
@@ -92,6 +112,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-b7fe8930565a5dc6a1ce7595",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each Document level allowance (BG-20) shall have a Document level allowance reason (BT-97) or a Document level allowance reason code (BT-98)."
     },
     {
@@ -100,6 +122,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-b7fe8930565a5dc6a1ce7595",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each Document level charge (BG-21) shall have a Document level charge VAT category code (BT-102)."
     },
     {
@@ -108,6 +132,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-020dd48171abe2c1f7c5691e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each Invoice line charge (BG-28) shall have an Invoice line charge amount (BT-141)."
     },
     {
@@ -116,6 +142,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-d0e858987c928135604af4e3",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Invoice total amount without VAT (BT-109) = Σ Invoice line net amount (BT-131) - Sum of allowances on document level (BT-107) + Sum of charges on document level (BT-108)."
     }
   ],
@@ -152,6 +180,14 @@
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

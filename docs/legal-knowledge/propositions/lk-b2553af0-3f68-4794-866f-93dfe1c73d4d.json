@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
   "kind": "exception",
   "title": "The workplace rules of book III title 1 apply to buildings and grounds of the undertaking, not to temporary or mobile construction sites, transport means outside the undertaking, extractive industries, fishing vessels or outlying farm and forest land (Code art. III.1-1)",
@@ -12,6 +12,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-aa0e03bae59da47b0a11d80b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-aa0e03bae59da47b0a11d80b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "tijdelijke of mobiele bouwplaatsen;"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-aa0e03bae59da47b0a11d80b",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "buiten de onderneming of inrichting gebruikte transportmiddelen, noch op de arbeidsplaatsen binnen transportmiddelen;"
     },
     {
@@ -36,7 +42,49 @@
       "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
       "passageId": "p-136bf54f67c1ab78226412ff",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Deze titel is van toepassing op de arbeidsplaatsen bedoeld in artikel III.1-1."
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "winningsindustrie"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vissersvaartuigen;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "velden, bossen en andere terreinen die deel uitmaken van een landbouwbedrijf of bosbouwbedrijf doch buiten het bebouwde gebied van dat bedrijf gelegen zijn."
     }
   ],
   "actor": {
@@ -47,15 +95,16 @@
     "text": "Apply book III title 1 (basic requirements for workplaces: rooms, doors, traffic routes, lighting, ventilation, welfare facilities) to workplaces in the undertaking's buildings and to other places on its grounds that workers access for their work.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [
-    {
-      "text": "Title 1 does not apply to temporary or mobile construction sites, nor to transport means used outside the undertaking.",
-      "evidenceIds": ["e2", "e3"]
-    },
+  "conditions": [
     {
       "text": "The fire-prevention title (book III title 3) uses the same scope (art. III.3-1, context passage).",
       "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Title 1 does not apply to temporary or mobile construction sites, nor to transport means used outside the undertaking or workplaces inside transport means, extractive industries, fishing vessels, or fields, woods and other land of a farm or forestry undertaking outside its built-up area.",
+      "evidenceIds": ["e2", "e3", "e5", "e6", "e7", "e8"]
     }
   ],
   "timing": [],
@@ -66,6 +115,14 @@
     "Temporary or mobile construction sites have their own rules in the royal decree of 25 January 2001 (researched in batch P1-059, e.g. annex III welfare facilities and first aid). This batch's book III title 1 and title 3 propositions therefore concern a construction company's own premises (office, depot, workshop, yard), not its sites.",
     "Relevance to Flie: Flie should not show title 1 requirements (toilets, refectory, CO2 levels) as site obligations.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-495c081d-b365-446a-a6dc-56202c62b98a",
   "kind": "deadline",
   "title": "A consumer may withdraw from a distance contract within 14 days without giving reasons; for service contracts the period runs from conclusion, and it is extended by 12 months if withdrawal information was not given (Code of Economic Law arts. VI.47-VI.48)",
@@ -12,6 +12,8 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-c0466a7265e2ca8d1f77e705",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "beschikt de consument over een termijn van 14 dagen om de overeenkomst op afstand zonder opgave van redenen te herroepen"
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-c0466a7265e2ca8d1f77e705",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "voor dienstenovereenkomsten, de dag waarop de overeenkomst wordt gesloten;"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-c0466a7265e2ca8d1f77e705",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "voor verkoopovereenkomsten, de dag waarop de consument of een door de consument aangewezen derde partij, die niet de vervoerder is, de goederen fysiek in bezit neemt"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-c0466a7265e2ca8d1f77e705",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Onverminderd artikel VI.53"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-cb8a661d11754190c25e82f2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "loopt de herroepingstermijn af twaalf maanden na het einde van de oorspronkelijke"
     },
     {
@@ -52,7 +62,29 @@
       "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
       "passageId": "p-cb8a661d11754190c25e82f2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "verstrijkt de herroepingstermijn 14 dagen na de dag waarop de consument die informatie heeft ontvangen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-c0466a7265e2ca8d1f77e705",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en zonder andere kosten te moeten dragen dan die welke in artikel VI.50,"
+    },
+    {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-c0466a7265e2ca8d1f77e705",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het laatste goed fysiek in bezit neemt"
     }
   ],
   "actor": {
@@ -61,7 +93,7 @@
   },
   "action": {
     "text": "May withdraw from the contract within 14 days without giving reasons and without costs other than those of arts. VI.50 § 2 and VI.51.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e7"]
   },
   "conditions": [],
   "exceptions": [
@@ -73,7 +105,7 @@
   "timing": [
     {
       "text": "The 14 days end 14 days after conclusion for service contracts and 14 days after physical possession of the (last) goods for sales contracts.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e8"]
     },
     {
       "text": "If the withdrawal information of art. VI.45 § 1 8° was not given, the period ends 12 months after the end of the original period; if it is given within those 12 months, the period ends 14 days after receipt.",
@@ -93,6 +125,14 @@
     "Applies to contracts between an enterprise and a consumer; the definitions of consumer, enterprise and product (art. I.1) and the Book VI definitions (art. I.8) were not re-read in full for this batch, so whether a given customer (for example a private homeowner acting partly for a business) is a consumer is not established.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
+    }
   ],
   "review": null
 }

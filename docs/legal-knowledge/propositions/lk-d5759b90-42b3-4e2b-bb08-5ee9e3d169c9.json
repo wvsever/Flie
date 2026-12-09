@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): supporting-document references and attachments: an additional document reference may not point to both an invoiced-object identifier and a description or attachment; the scheme identifier is only for invoiced objects (document type 130 or 50); originator, invoiced-object and document references occur at most once",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7329987ba1b74e9012835cbd",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-4eb0462740c374894c6b846e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-CR-673 (fatal)\nA UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Document Description"
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-1bbdc845b8cb2a48786fac49",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-SR-43 (fatal)\nScheme identifier shall only be used for invoiced object (document type code with value 130 or 50)"
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-7c761a24f39888601f7be253",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-SR-04 (fatal)\nInvoice object identifier shall occur maximum once"
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2779a385739ddeb816866c87",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-SR-52 (fatal)\nDocument reference shall occur maximum once"
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-2779a385739ddeb816866c87",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-SR-56 (fatal)\nAn Invoice shall contain maximum one Originator document reference identifier (BT-17)."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-cc0c39844029811f69484b5c",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-SR-33 (fatal)\nSupporting document description shall occur maximum once"
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-4493c71b4f197abccc955524",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "UBL-DT-07 (fatal)\nBinary object elements shall contain the file name attribute"
     }
   ],
@@ -99,6 +115,14 @@
     "Block 3963 of the same table (UBL-CR-666, outside this package) also forbids combining an invoiced-object identifier with an attachment in one reference; it was read but not cited. The meaning of document type codes 130 and 50 comes from the UNTDID 1001 code list, which is not archived.",
     "For Flie: site reports, time sheets or photos attached to an exported invoice need one supporting-document reference each, with a file name and MIME code; Flie does not issue invoices in its current scope.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
   ],
   "review": null
 }
