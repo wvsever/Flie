@@ -101,6 +101,38 @@
       "passageId": "p-87c7db0c17cf41ba5492a5b3",
       "versionId": "",
       "quote": "zijn eveneens van toepassing op de leerling van wie de leerovereenkomst wordt geschorst in dezelfde gevallen en onder dezelfde voorwaarden"
+    },
+    {
+      "id": "e13",
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85",
+      "passageId": "p-65314ef2051f38a3b72de3a2",
+      "versionId": "",
+      "quote": "Dit besluit treedt in werking op 1 januari 2025."
+    },
+    {
+      "id": "e14",
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85",
+      "passageId": "p-65314ef2051f38a3b72de3a2",
+      "versionId": "",
+      "quote": "een gemotiveerde aanvraag heeft ingediend om in geval van tijdelijke werkloosheid de verplichtingen voorzien in artikel 71 van het voormelde koninklijk besluit van 25 november 1991 te laten vervullen door het gebruik van een papieren controlekaart;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85",
+      "passageId": "p-65314ef2051f38a3b72de3a2",
+      "versionId": "",
+      "quote": "de in de paragrafen 2 en 3 vermelde datum van 30 juni 2025 vervangen door een datum die niet mag gelegen zijn na 31 december 2025."
+    },
+    {
+      "id": "e16",
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85",
+      "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+      "versionId": "",
+      "quote": "Dit besluit is niet van toepassing op de werkgevers en de werknemers die ressorteren onder het paritair comit"
     }
   ],
   "actor": {
@@ -129,11 +161,20 @@
       "evidenceIds": ["e12"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The royal decree of 9 July 2024 does not apply to employers and workers under the joint committee for sheltered workshops, social workshops and 'maatwerkbedrijven' (art. 6), so the mandatory electronic application does not reach them.",
+      "evidenceIds": ["e16"]
+    }
+  ],
   "timing": [
     {
       "text": "PC 124 rule from 1 July 2009; electronic-application wording from 1 January 2025.",
       "evidenceIds": ["e11", "e10"]
+    },
+    {
+      "text": "The electronic-application wording comes from the royal decree of 9 July 2024, in force on 1 January 2025. Its art. 7 kept the earlier rules (paper control card) for temporary unemployment up to and including 30 June 2025 where the employer had filed a reasoned request with the unemployment office, or the worker had told the employer by form that he wished to use a paper card; the Minister could move that date to 31 December 2025 at the latest. Those transitional periods have ended.",
+      "evidenceIds": ["e13", "e14", "e15"]
     }
   ],
   "quantities": [],
@@ -141,6 +182,7 @@
     "Research package rq-7b3940248240b3f545863a06bda4a58d (p-87c7db0c17cf41ba5492a5b3, p-23a1eafc9d2c02dcd0e8482a).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
     "Related existing proposition lk-d5c114f0-b082-438b-b34c-d15747e36503 (RVA E21 guidance on the mandatory electronic eC3.2 from 1 January 2025) also cites p-23a1eafc9d2c02dcd0e8482a; this proposition records the decree's own text and the PC 124 'always' rule, not the guidance. For Flie, the worker's control-card entries are the worker's own duty; Flie must not fill them in or claim them.",
+    "9 December 2026, archived texts: the amending royal decree of 9 July 2024 (source temporary-unemployment-control-card-royal-decree-2024-07-09) and the ministerial decree of the same day repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (source temporary-unemployment-control-card-ministerial-decree-2024-07-09) were read; the commencement, the ended transitional paper-card regime and the art. 6 exclusion are recorded. Whether the Minister used art. 7 § 4 to move the end date beyond 30 June 2025 is not in the saved texts; either way the latest possible date, 31 December 2025, has passed.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -149,6 +191,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
   "review": null
