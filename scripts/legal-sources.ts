@@ -1214,6 +1214,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9',
   },
   {
+    id: 'nlc-cba-82-outplacement-45-plus',
+    title:
+      'NLC collective agreement no. 82 of 10 July 2002 on outplacement for workers aged 45 and over who are dismissed, as amended by no. 82bis of 17 July 2007 (coordinated, Dutch)',
+    url: 'https://cnt-nar.be/sites/default/files/documents/CAO-COORD/cao-082.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6a1d6e60f4dd0b60c6b0217617355167e609ed68d5fea4a825e6a8ef47813ce5',
+  },
+  {
+    id: 'judicial-code-part-4-civil-procedure-1967',
+    title:
+      'Judicial Code, Part IV: civil procedure (arts. 664 to 1385octiesdecies, incl. arts. 1034ter to 1034sexies), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101055/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2',
+  },
+  {
+    id: 'epidemic-emergency-police-measures-act-2021-08-14',
+    title:
+      'Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/08/14/2021021663/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7c930aeec8bf4ff86f993341d9243bf9016c96596af69c998581221c75939c85',
+  },
+  {
+    id: 'covid-temporary-support-measures-act-2021-07-04',
+    title:
+      'Act of 4 July 2021 on temporary support measures following the COVID-19 pandemic, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/07/04/2021021315/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '80f0d5a4bced4f1a0c4b0508cf40295d9ab60b34d888723d1e5b1980fe991815',
+  },
+  {
+    id: 'rva-t66-temporary-unemployment-amount-archive-2025-06-13',
+    title:
+      'RVA worker leaflet T66 on the temporary-unemployment benefit amount, Internet Archive copy of 13 June 2025 (not law)',
+    url: 'https://web.archive.org/web/20250613033942/https://www.rva.be/burgers/tijdelijke-werkloosheid/hoeveel-bedraagt-uw-uitkering-bij-tijdelijke-werkloosheid',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b826c9f2eec98dbabaf62bf24a7fbe79b42660476f6edb67f2188a9ca149ae2c',
+  },
+  {
     id: 'pc124-drivers-working-time-royal-decree-2009-07-12',
     title:
       'Royal decree of 12 July 2009 on the working time of staff in some undertakings under the Joint Committee for Construction (PC 124): drivers carrying materials and tools to the sites, and drivers and loaders in the building-materials trade and ready-mixed concrete undertakings; replaces the decrees of 10 August 2005, 5 March 2006 and 12 August 2008, Justel consolidated text',
@@ -3927,6 +3982,20 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'constructiv-annual-report-2025-key-figures',
+    title: 'Constructiv annual report 2025, page 4 key figures',
+    url: 'https://constructiv.be/media/ib1dede5/cons_jvs_2025_nl_web.pdf',
+    how: 'browser',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '94eabb6638697a69bdb15a7a3ff05bbd6211d25fe90a3fee52ecbef657221b31',
+    excerptOf: {
+      originalSha256: 'bde3f5557076caf5a07fc130bd23861b3ea28d502608839beeb019289fc60726',
+      pages: '4',
+    },
+  },
+  {
     id: 'constructiv-growth-job-evaluation-form-nl',
     title: 'Constructiv growth job (BIB) evaluation-interview form, Dutch',
     url: 'https://constructiv.be/media/v2bhqvcx/bib-etc-document-functioneringsgesprek_nl.pdf',
@@ -5240,6 +5309,32 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'codex-text',
     sha256: 'a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb',
+  },
+  {
+    id: 'flemish-dabm-amendment-decree-2026-07-10',
+    title:
+      'Flemish decree of 10 July 2026 amending the decree of 5 April 1995 (DABM) and the decree of 25 April 2014 on the environmental permit, transposing Directive (EU) 2024/1785',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2026/07/10/2026006084/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb',
+  },
+  {
+    id: 'social-documents-simplification-act-1951-01-26-gazette-excerpt',
+    title:
+      'Act of 26 January 1951 on the simplification of the documents that social legislation requires to be kept (Gazette excerpt)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1951/01/31_1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'a10f7ab1671baf1669100854f8ac3f7023d8ea358881b430ed8dc4f12c32e1e2',
+    excerptOf: {
+      originalSha256: 'a80bdff99c2fedd7acba92f953364e3be4b007c2ad76400d468c1683c28f1a18',
+      pages: '14-15',
+    },
   },
   {
     id: 'flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01',
@@ -9575,6 +9670,18 @@ const SOURCES: readonly LegalSource[] = [
     effectiveTo: '2026-12-08',
     ext: 'eurlex-text',
     sha256: '1e236ba3e8a020a5d74c26c38c290017926ef64914f21cd2a187e35d2337690f',
+  },
+  {
+    id: 'product-liability-directive-85-374-consolidated-1999',
+    title:
+      'Council Directive 85/374/EEC on liability for defective products, consolidated with Directive 1999/34/EC (04.06.1999), EUR-Lex, Dutch',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/PDF/?uri=CELEX:01985L0374-19990604',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2026-12-08',
+    ext: 'pdf',
+    sha256: '4d82a1cc26cc0db43fc571c684e762df32c0b34f246ea1dac8eeb0b480ae7e7a',
   },
   {
     id: 'product-liability-act-1991-02-25',
