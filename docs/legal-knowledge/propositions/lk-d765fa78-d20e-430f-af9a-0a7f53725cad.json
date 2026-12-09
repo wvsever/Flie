@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lk-d765fa78-d20e-430f-af9a-0a7f53725cad",
+  "kind": "deadline",
+  "title": "Royal decree no. 1 on VAT art. 4: an invoice (and the art. 3 self-supply document) must be issued at the latest on the fifteenth day of the month after the month of the chargeable event, or after the month in which VAT becomes chargeable on an advance payment; for successive settlements or payments by the fifteenth of the month after the period they cover, and for continuous services without settlement for over a year by the fifteenth of the month after each calendar year",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-9b7e31a2318b41c376be7cd1",
+      "versionId": "",
+      "quote": "De factuur en het in artikel 3 bedoeld stuk worden respectievelijk uitgereikt of opgesteld uiterlijk de vijftiende dag van de maand na die waarin het belastbare feit van de belasting heeft plaatsgevonden overeenkomstig de artikelen 16 en 22 van het Wetboek."
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-9b7e31a2318b41c376be7cd1",
+      "versionId": "",
+      "quote": "worden de factuur en het in artikel 3 bedoeld stuk respectievelijk uitgereikt of opgesteld uiterlijk de vijftiende dag van de maand na die waarin de belasting overeenkomstig de artikelen 17"
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-9b7e31a2318b41c376be7cd1",
+      "versionId": "",
+      "quote": "die aanleiding geven tot opeenvolgende afrekeningen of betalingen, wordt de factuur uitgereikt uiterlijk de vijftiende dag van de maand na het verstrijken van de periode waarop de afrekening of de betaling betrekking heeft."
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-9b7e31a2318b41c376be7cd1",
+      "versionId": "",
+      "quote": "wordt de factuur uitgereikt uiterlijk de vijftiende dag van de maand na het verstrijken van elk kalenderjaar."
+    }
+  ],
+  "actor": {
+    "text": "The supplier or service provider that must issue an invoice, and a taxable person that must draw up the art. 3 document.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Issues the invoice, or draws up the art. 3 document, within the time limit.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Where VAT becomes chargeable on all or part of the price before the chargeable event (advance payment under VAT Code arts. 17 and 22bis), the deadline runs from the month in which VAT became chargeable.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Supplies and services giving rise to successive settlements or payments (VAT Code arts. 16, § 2 and 22, § 2): deadline counted from the end of the period the settlement or payment covers.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Continuous services without settlement or payment for more than a year: deadline counted from the end of each calendar year.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At the latest on the fifteenth day of the month following the month of the chargeable event (VAT Code arts. 16 and 22).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Advance payments: at the latest on the fifteenth day of the month following the month in which VAT became chargeable.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Successive settlements: fifteenth day of the month after the end of the period concerned; long continuous services: fifteenth day of the month after each calendar year.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-b4f2f20e4e6568a29cc765c01d90cfa3. Assigned passages cited: p-9b7e31a2318b41c376be7cd1.",
+    "Source: royal decree no. 1 of 29 December 1992 on the payment of VAT, Justel consolidated Dutch text marked 'tekstbijwerking tot 31-12-2025'. The Justel copy replaces section signs, degree signs and accented letters with U+FFFD; quotes avoid those characters. Whether every amendment up to that date is included was not verified: art. 28 already shows the change made by the royal decree of 17 December 2025, art. 17, § 2 does not (see the art. 17 proposition).",
+    "When the chargeable event occurs for works (completion, partial acceptance, payment) is set by VAT Code arts. 16, 17, 22 and 22bis, which were not read in this batch. Art. 4, §§ 2 and 4 (intra-Community supplies and VAT-unit documents) are not summarised.",
+    "Royal decree no. 3 art. 4 (separate proposition) moves the deduction to a later return when an invoice is issued after this deadline.",
+    "For Flie: an invoicing helper could show the latest issue date from the completion or payment date the office enters. It is a reminder, not a statement that the date is legally right.",
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
