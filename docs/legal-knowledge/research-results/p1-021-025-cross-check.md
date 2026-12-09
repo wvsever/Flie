@@ -1397,3 +1397,12 @@ They confirm the readings above and settle how team work was declared from 2018 
 The royal decree of 19 July 2018 concerns arts. 275/1, 275/3 and 275/7 only, so it says nothing about team work.
 
 Still open on this subject: which act wrote the one-third norm into art. 275/5, § 5 WIB 92.
+
+## Interest-rate notices, 9 December 2026
+
+Another session saved the FOD Financiën notices that set the tax-matters interest rate of art. 2, § 2/1, first paragraph, 1° of the Act of 5 May 1865:
+
+- 4 pct. for 2026: `legal-interest-rate-tax-notice-2025-07-01`, Gazette of 1 July 2025, `p-da3ff512e198aa4b1eac9629`;
+- 4 pct. for 2027: `legal-interest-rate-tax-notice-2026-07-02`, Gazette of 2 July 2026, `p-e689bf51aa9f19af2d1d902d`.
+
+[lk-61b93e1b](../propositions/lk-61b93e1b-7163-406b-92c0-852892a1e742.json) now cites them. The rate for 2026 and 2027 no longer rests on the FisconetPlus annotation alone. The notices for 2024 and 2025 are not archived.
