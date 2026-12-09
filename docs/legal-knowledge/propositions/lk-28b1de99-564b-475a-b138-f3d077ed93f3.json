@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-28b1de99-564b-475a-b138-f3d077ed93f3",
   "kind": "obligation",
   "title": "Peppol BIS Billing 3.0 (not law): every line and document-level allowance or charge carries a VAT category code and, except for 'not subject to VAT', a rate; one VAT breakdown per distinct category and rate (trailing zeros ignored) with taxable amount = line net amounts + charges - allowances and tax = taxable amount x rate / 100 rounded to two decimals; at least one breakdown",
@@ -12,6 +12,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-35f7565003258254984ef25f",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each invoice line shall have the invoiced item VAT category code (BT-151), and for all VAT categories except \"Not subject to VAT\" (O), the VAT rate shall be provided."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-9b3e16644c83b2f94d40db46",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each document level charge or allowance must have the Document level allowance or charge VAT category code (BT-95 and BT-102), and for all VAT categories except \"Not subject to VAT\" (O), the VAT rate shall be provided."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-5e7fd0d3446a81487e1bb9c2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "One VAT Breakdown shall be provided for each distinct combination of VAT category code and VAT rate found in either the line VAT information or the Document level allowance or charges."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-5e7fd0d3446a81487e1bb9c2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Please note that for the VAT rate, only significant decimals should be considered, i.e any difference in trailing zeros should not result in different VAT breakdowns."
     },
     {
@@ -44,6 +52,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-6c92c82565771faa22ef49a8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "\\$\"VAT category taxable amount (BT-116)\" = sum(\"Invoice line net amounts (BT-131)\")\\$\n\\$+ \"Document level charge amount (BT-99)\" - \"Document level allowance amount (BT-92)\"\\$"
     },
     {
@@ -52,6 +62,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-6c92c82565771faa22ef49a8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "For VAT Breakdown where the VAT Category is \"Not subject to VAT\" (O), the VAT category tax amount shall be zero."
     },
     {
@@ -60,6 +72,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-d0e858987c928135604af4e3",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "VAT category tax amount (BT-117) = VAT category taxable amount (BT-116) x (VAT category rate (BT-119) / 100), rounded to two decimals."
     },
     {
@@ -68,6 +82,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-fb0d1bd05f6c7033acdb4349",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "An Invoice shall at least have one VAT breakdown group (BG-23)."
     },
     {
@@ -76,6 +92,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-020dd48171abe2c1f7c5691e",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Each VAT breakdown (BG-23) shall have a VAT category rate (BT-119), except if the Invoice is not subject to VAT."
     },
     {
@@ -84,6 +102,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-81eb8041895b90f79ad43bb8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Only one tax total with tax subtotals shall be provided"
     },
     {
@@ -92,6 +112,8 @@
       "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
       "passageId": "p-d0e858987c928135604af4e3",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Invoice total VAT amount (BT-110) = Σ VAT category tax amount (BT-117)."
     }
   ],

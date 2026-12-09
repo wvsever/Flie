@@ -101,6 +101,34 @@ def html_blocks(value):
     return parser.blocks
 
 
+CODEX_BODY = {"ARTIKELEN", "TOEKOMSTIGE ARTIKELVERSIES"}
+CODEX_HEADER = re.compile(r"\S.*?\(vanaf (\d{4}-\d{2}-\d{2})?(?: tot (\d{4}-\d{2}-\d{2}))?\)\Z")
+
+
+def codex_text_dates(blocks):
+    """Date the article versions of a Codex document that legal-sources.ts converted to plain text.
+
+    The converter writes each version as a header line `<type> <number> (vanaf START[ tot END])`
+    followed by its text, after an `ARTIKELEN` (or `TOEKOMSTIGE ARTIKELVERSIES`) line. Every block
+    of the version carries the header's dates; END is the version's last day. Only the dates are
+    set: passage boundaries and IDs do not change. Returns whether the text had that layout.
+    """
+    if not any(b.text == "INHOUDSTAFEL" for b in blocks[:6]):
+        return False
+    body, start, end, found = False, "", "", False
+    for block in blocks:
+        if block.text in CODEX_BODY:
+            body, start, end = True, "", ""
+            continue
+        if not body:
+            continue
+        header = CODEX_HEADER.fullmatch(block.text)
+        if header:
+            start, end, found = header.group(1) or "", header.group(2) or "", True
+        block.start, block.end = start, end
+    return found
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -110,6 +138,9 @@ def extract(path, raw):
         blocks = [Block(clean(t), f"text line {i}", line=i)
                   for i, t in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1)
                   if clean(t)]
+        if codex_text_dates(blocks):
+            notes.append("Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; "
+                         "they are publisher metadata, not legal applicability.")
     elif ext == ".pdf":
         result = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
                                 capture_output=True, timeout=180, check=True)
@@ -170,6 +201,9 @@ def passages(source, blocks):
         if end <= start:
             return
         first, last = blocks[start], blocks[end - 1]
+        # A passage that straddles two dated versions (an unsplit annex header) gets no dates.
+        dates = {(b.start, b.end) for b in blocks[start:end]}
+        version_start, version_end = dates.pop() if len(dates) == 1 else ("", "")
         locator = first.where if start + 1 == end else first.where + " — " + last.where
         key = "|".join([source["id"], source["sha256"], str(start), str(end),
                         article, paragraph, version, kind])
@@ -177,8 +211,8 @@ def passages(source, blocks):
                      "sourceSha256": source["sha256"], "authority": source["authority"],
                      "status": source["status"], "article": article, "paragraph": paragraph,
                      "kind": kind, "heading": first.text[:160] if first.heading else "",
-                     "versionId": version, "versionStart": first.start,
-                     "versionEnd": first.end, "firstBlock": start + 1, "lastBlock": end,
+                     "versionId": version, "versionStart": version_start,
+                     "versionEnd": version_end, "firstBlock": start + 1, "lastBlock": end,
                      "locator": locator, "page": first.page, "line": first.line})
 
     for i, block in enumerate(blocks):

@@ -50,6 +50,30 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual(rows[1]["versionStart"], "2026-01-01")
         self.assertIn("/ArtikelVersies/1/", rows[1]["locator"])
 
+    def test_codex_text_version_dates(self):
+        text = ("Besluit\nNumac 1\n\nINHOUDSTAFEL\n  ART. 1. (01/01/2019 - 10/12/2026)\n\nARTIKELEN\n\n"
+                "ART. 1. (vanaf 2019-01-01 tot 2026-12-10)\n§ 1. Old rule.\n§ 2. More.\n"
+                "BIJLAGE 1. (vanaf 2026-12-11)\nAnnex text.\nART 2. (vanaf )\nUndated text.\n")
+        blocks, notes = index.extract(pathlib.Path("test.txt"), text.encode())
+        self.assertTrue(any("Codex text" in n for n in notes))
+        dates = {b.text: (b.start, b.end) for b in blocks}
+        self.assertEqual(dates["INHOUDSTAFEL"], ("", ""))
+        self.assertEqual(dates["§ 2. More."], ("2019-01-01", "2026-12-10"))
+        self.assertEqual(dates["Annex text."], ("2026-12-11", ""))
+        self.assertEqual(dates["Undated text."], ("", ""))
+        rows = index.passages(self.source(), blocks)
+        # Dates never change passage IDs.
+        plain = [index.Block(b.text, b.where, line=b.line) for b in blocks]
+        self.assertEqual([r["id"] for r in rows], [r["id"] for r in index.passages(self.source(), plain)])
+        by_text = {blocks[r["firstBlock"] - 1].text: r for r in rows}
+        self.assertEqual(by_text["§ 1. Old rule."]["versionEnd"], "2026-12-10")
+        # The paragraph passage straddles the unsplit annex header: two versions, so no dates.
+        straddling = by_text["§ 2. More."]
+        self.assertEqual(straddling["lastBlock"] - straddling["firstBlock"], 2)
+        self.assertEqual((straddling["versionStart"], straddling["versionEnd"]), ("", ""))
+        plain_text, _ = index.extract(pathlib.Path("test.txt"), b"ART. 1. (vanaf 2019-01-01)\nText.\n")
+        self.assertTrue(all(b.start == "" for b in plain_text))
+
     def test_unnumbered_ranges_and_version_hash(self):
         blocks = [index.Block(f"line {i}", f"text line {i}") for i in range(1, 44)]
         rows = index.passages(self.source(), blocks)
