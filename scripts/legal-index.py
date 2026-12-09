@@ -4,6 +4,7 @@ import argparse
 import collections
 import dataclasses
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -101,6 +102,98 @@ def html_blocks(value):
     return parser.blocks
 
 
+class TableRows(HTMLParser):
+    """Rows of one HTML table as cell texts, with row and column spans filled in."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows, self.row, self.cell, self.depth = [], None, None, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.depth += 1
+        if self.depth != 1:
+            return
+        if tag == "tr":
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            spans = dict(attrs)
+            span = lambda name: max(1, int(spans.get(name) or 1)) if str(spans.get(name) or 1).isdigit() else 1
+            self.cell = {"text": [], "rows": span("rowspan"), "cols": span("colspan")}
+        elif tag in HtmlBlocks.boundary and self.cell is not None:
+            self.cell["text"].append(" ")
+
+    def handle_endtag(self, tag):
+        if self.depth == 1 and tag in {"td", "th"} and self.cell is not None:
+            self.row.append(self.cell)
+            self.cell = None
+        elif self.depth == 1 and tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+        if tag == "table":
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell["text"].append(data)
+
+
+def table_lines(table):
+    """One line per table row, cells joined by " | ". A cell spanning rows is repeated in
+    each row it covers; a cell spanning columns is followed by empty cells, so every row
+    has its cells in the columns the publisher's layout gives them."""
+    parser = TableRows()
+    parser.feed(table)
+    parser.close()
+    pending, lines = {}, []
+    for row in parser.rows:
+        cells, column, queue = [], 0, list(row)
+        while queue or column in pending:
+            if column in pending:
+                text, left = pending[column]
+                cells.append(text)
+                if left > 1:
+                    pending[column] = (text, left - 1)
+                else:
+                    del pending[column]
+                column += 1
+                continue
+            cell = queue.pop(0)
+            text = clean("".join(cell["text"]))
+            for offset in range(cell["cols"]):
+                value = text if offset == 0 else ""
+                cells.append(value)
+                if cell["rows"] > 1:
+                    pending[column + offset] = (value, cell["rows"] - 1)
+            column += cell["cols"]
+        line = " | ".join(cells).rstrip(" |")
+        if line.replace("|", "").strip():
+            lines.append(line)
+    return lines
+
+
+def codex_tables(value):
+    """The article HTML with each top-level table replaced by one paragraph per row."""
+    out, position = [], 0
+    for match in re.finditer(r"<table\b", value, re.I):
+        if match.start() < position:
+            continue
+        depth, end = 0, None
+        for tag in re.finditer(r"<(/?)table\b[^>]*>", value[match.start():], re.I):
+            depth += -1 if tag.group(1) else 1
+            if depth == 0:
+                end = match.start() + tag.end()
+                break
+        if end is None:
+            break
+        rows = table_lines(value[match.start():end])
+        out.append(value[position:match.start()])
+        out.append("".join("<p>" + html.escape(line) + "</p>" for line in rows))
+        position = end
+    out.append(value[position:])
+    return "".join(out)
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -128,6 +221,24 @@ def extract(path, raw):
             notes.append("Low/no text on physical PDF pages: " + ", ".join(map(str, low))
                          + ". Inspect visually (possibly scans, diagrams or blank pages).")
         notes.append("PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.")
+    elif ext == ".json" and "Inhoud" not in json.loads(raw):
+        # One Codex article version (`/api/WetgevingArtikelVersie/<id>`), such as an annex
+        # kept for its tables: table rows become blocks with their spans filled in.
+        version = json.loads(raw)
+        article = str(version.get("ArtikelNummer") or "").strip().rstrip(".")
+        kind = str(version.get("ArtikelType") or "").strip().upper()
+        label = ("Bijlage " if kind.startswith("BIJLAGE") else "Art. ") + article if article else "Unnumbered Codex item"
+        text = version.get("Tekst")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("Codex article version without text")
+        blocks = [Block(block.text, f"JSON /Tekst block {number}", article=label,
+                        version=str(version.get("Id") or ""),
+                        start=str(version.get("StartDatum") or ""),
+                        end=str(version.get("EindDatum") or ""), heading=block.heading)
+                  for number, block in enumerate(html_blocks(codex_tables(text)), 1)]
+        notes.append("One Codex article version; each table row is one block with cells joined by ' | ', "
+                     "a cell spanning rows repeated in each row and a cell spanning columns followed by empty cells. "
+                     "Images are not indexed. Codex version IDs/dates are publisher metadata.")
     elif ext == ".json":
         versions = json.loads(raw)["Inhoud"]["ArtikelVersies"]
         blocks = []
