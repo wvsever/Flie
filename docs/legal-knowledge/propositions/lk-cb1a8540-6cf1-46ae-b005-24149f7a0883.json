@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "handelingen die tot voorwerp hebben zowel de levering als de aanhechting aan een gebouw van de bestanddelen of een gedeelte van de bestanddelen van het specifieke gedeelte van een installatie voor centrale verwarming die werkt op fossiele brandstoffen, daaronder begrepen de branders en de regel- en controletoestellen verbonden aan de ketel."
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-rates-table-a-xxxi",
+      "sourceSha256": "b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0",
+      "passageId": "p-8f708916146447fc63d156cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het verlaagd tarief is in geen geval van toepassing op:"
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-rates-table-a-xxxi",
+      "sourceSha256": "b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0",
+      "passageId": "p-8f708916146447fc63d156cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° werk in onroerende staat en andere onroerende handelingen die geen betrekking hebben op de eigenlijke woning, zoals bebouwingswerkzaamheden, tuinaanleg en oprichten van afsluitingen;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-rates-table-a-xxxi",
+      "sourceSha256": "b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0",
+      "passageId": "p-8f708916146447fc63d156cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° werk in onroerende staat en andere onroerende handelingen die tot voorwerp hebben de bestanddelen of een gedeelte van de bestanddelen van zwembaden, sauna's, midget-golfbanen, tennisterreinen en dergelijke installaties."
     }
   ],
   "actor": {
@@ -86,6 +116,10 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
+    {
+      "text": "The current § 4 says the reduced rate applies in no case to three groups: 1° work not concerning the dwelling itself (such as landscaping, gardens and fences), 2° parts of swimming pools, saunas, mini-golf courses, tennis courts and similar installations, and 3° the fossil-fuel central-heating part.",
+      "evidenceIds": ["e8", "e9", "e10", "e1"]
+    },
     {
       "text": "Before 29 July 2025 § 4 listed only the exclusions for work not on the dwelling itself (landscaping, gardens, fences) and for pools, saunas, mini-golf, tennis courts and similar installations.",
       "evidenceIds": ["e4", "e5"]
@@ -102,7 +136,7 @@
   "limitations": [
     "Research package rq-b7d63c4bff3fd42a0444c03eaa9be19a. Passages cited: p-8f708916146447fc63d156cd (current § 4 and history), p-8b482425cd3402278d457b06 (second copy), p-2144de0e229a1102ce25ae51 (version from 1 January 2024) and p-9a1c91b3b72437c2a4ccce67 (version from 3 November 2022).",
     "Source: royal decree no. 20 on VAT rates, annex table A, rubric XXXI, as published on FisconetPlus (vat-rates-table-a-xxxi): the current text 'met ingang van 29.07.2025', a history list and earlier versions back to 1 January 1993. It is an administrative consolidation, not the Official Gazette text; the passages have no version ID, the start date of each version is FisconetPlus's, and force on 8 December 2026 was not verified.",
-    "Adds the start date missing from lk-462f280b-9139-4073-9155-beda30cbb9ae. The Programme Act of 18 July 2025 is archived (programme-act-2025-07-18, Justel text); its chapter on the reduced rates (arts. 52 to 55) has no transitional rule for contracts or invoices from before its entry into force, and administrative comments on that point were not searched. Heat pumps fall under a separate 6% rule (lk-40a87494-ab3b-4944-a54e-fce900c88cbc).",
+    "The Programme Act of 18 July 2025 is archived (programme-act-2025-07-18, Justel text); its chapter on the reduced rates (arts. 52 to 55) has no transitional rule for contracts or invoices from before its entry into force, and administrative comments on that point were not searched. Heat pumps fall under a separate 6% rule (lk-40a87494-ab3b-4944-a54e-fce900c88cbc). The unofficial FisconetPlus coordination of royal decree no. 20 (vat-rates-royal-decree-20-coordinated, a secondary source; § 4 in passage p-f28ccbca03deb6c33de4c2c9) shows the same three exclusions and the same note on 3°; a proposition from batch P1-063 that read § 4 there was merged here on 9 December 2026.",
     "For Flie: a heating job may need two VAT rates on one invoice (the fossil-fuel boiler part at 21%, other work at 6%); Flie should allow a rate per line chosen by the office.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -112,6 +146,12 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md#duplicates-settled-9-december-2026"
     }
   ],
   "review": null
