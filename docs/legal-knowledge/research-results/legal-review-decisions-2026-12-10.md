@@ -6,27 +6,29 @@ A reviewed proposition is reviewed by Fable or Opus against the saved texts; it 
 
 After the decisions, the stock limitation "Unreviewed research proposition" on each decided proposition was replaced by "Research proposition reviewed by Fable (or Opus) against the saved texts, not validated", or "rejected by Fable (or Opus)", and each review's `propositionSha256` was recorded again for the changed text; the decision and notes did not change.
 
-Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 reviewed and 1161 rejected; 494 are left proposed.
+While this review ran, other sessions recorded review decisions and second-opinion corrections on main for some of the same propositions. When the branches were merged, main's decision was kept on the 148 propositions it had already decided. On 142 others, main's corrections changed text that a reviewer here had already decided; Opus re-read those against the saved texts after the merge and recorded the decision again for the merged text, adopting main's correction where it was more accurate.
+
+The counts below are taken from the propositions after the merge. Fable recorded 698 reviewed and 67 rejected decisions; Opus recorded 2707 reviewed and 1165 rejected; 493 are left proposed.
 
 
 | List | Propositions | Fable reviewed | Fable rejected | Opus reviewed | Opus rejected | Left proposed |
 |---|---:|---:|---:|---:|---:|---:|
-| list-000 | 45 | 39 | 1 | 0 | 0 | 5 |
-| list-001 | 45 | 35 | 7 | 0 | 0 | 3 |
-| list-002 | 45 | 0 | 0 | 22 | 3 | 20 |
-| list-003 | 45 | 22 | 0 | 0 | 0 | 23 |
-| list-004 | 45 | 42 | 3 | 0 | 0 | 0 |
+| list-000 | 45 | 39 | 0 | 0 | 1 | 5 |
+| list-001 | 45 | 29 | 7 | 6 | 0 | 3 |
+| list-002 | 45 | 9 | 0 | 13 | 3 | 20 |
+| list-003 | 45 | 9 | 0 | 13 | 0 | 23 |
+| list-004 | 45 | 30 | 2 | 12 | 1 | 0 |
 | list-005 | 45 | 41 | 3 | 0 | 0 | 1 |
 | list-006 | 45 | 44 | 0 | 0 | 0 | 1 |
-| list-007 | 45 | 37 | 3 | 0 | 0 | 5 |
-| list-008 | 45 | 39 | 5 | 0 | 0 | 1 |
+| list-007 | 45 | 24 | 3 | 13 | 0 | 5 |
+| list-008 | 45 | 32 | 3 | 7 | 2 | 1 |
 | list-009 | 45 | 42 | 1 | 0 | 0 | 2 |
 | list-010 | 45 | 41 | 0 | 1 | 0 | 3 |
-| list-011 | 45 | 0 | 0 | 41 | 0 | 4 |
+| list-011 | 45 | 35 | 0 | 6 | 0 | 4 |
 | list-012 | 45 | 40 | 5 | 0 | 0 | 0 |
 | list-013 | 45 | 39 | 5 | 0 | 0 | 1 |
-| list-014 | 45 | 32 | 12 | 0 | 0 | 1 |
-| list-015 | 45 | 0 | 0 | 35 | 9 | 1 |
+| list-014 | 45 | 30 | 12 | 2 | 0 | 1 |
+| list-015 | 45 | 7 | 0 | 28 | 9 | 1 |
 | list-016 | 45 | 36 | 8 | 0 | 0 | 1 |
 | list-017 | 45 | 33 | 0 | 10 | 0 | 2 |
 | list-018 | 45 | 38 | 0 | 0 | 0 | 7 |
@@ -66,7 +68,7 @@ Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 review
 | list-052 | 45 | 0 | 0 | 12 | 33 | 0 |
 | list-053 | 45 | 0 | 0 | 41 | 4 | 0 |
 | list-054 | 45 | 0 | 0 | 45 | 0 | 0 |
-| list-055 | 45 | 0 | 0 | 44 | 0 | 1 |
+| list-055 | 45 | 2 | 0 | 42 | 0 | 1 |
 | list-056 | 45 | 0 | 0 | 27 | 17 | 1 |
 | list-057 | 45 | 0 | 0 | 4 | 37 | 4 |
 | list-058 | 45 | 0 | 0 | 7 | 27 | 11 |
@@ -78,7 +80,7 @@ Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 review
 | list-064 | 45 | 0 | 0 | 23 | 0 | 22 |
 | list-065 | 45 | 0 | 0 | 30 | 1 | 14 |
 | list-066 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-067 | 45 | 0 | 0 | 43 | 2 | 0 |
+| list-067 | 45 | 1 | 0 | 42 | 2 | 0 |
 | list-068 | 45 | 0 | 0 | 36 | 5 | 4 |
 | list-069 | 45 | 0 | 0 | 26 | 14 | 5 |
 | list-070 | 45 | 0 | 0 | 6 | 8 | 31 |
@@ -96,11 +98,11 @@ Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 review
 | list-082 | 45 | 0 | 0 | 34 | 8 | 3 |
 | list-083 | 45 | 0 | 0 | 42 | 3 | 0 |
 | list-084 | 45 | 0 | 0 | 38 | 3 | 4 |
-| list-085 | 45 | 0 | 0 | 38 | 0 | 7 |
+| list-085 | 45 | 2 | 0 | 36 | 0 | 7 |
 | list-086 | 45 | 0 | 0 | 43 | 0 | 2 |
-| list-087 | 45 | 0 | 0 | 41 | 0 | 4 |
+| list-087 | 45 | 1 | 0 | 40 | 0 | 4 |
 | list-088 | 45 | 0 | 0 | 39 | 6 | 0 |
-| list-089 | 45 | 0 | 0 | 43 | 1 | 1 |
+| list-089 | 45 | 1 | 0 | 42 | 1 | 1 |
 | list-090 | 45 | 0 | 0 | 40 | 0 | 5 |
 | list-091 | 45 | 0 | 0 | 44 | 0 | 1 |
 | list-092 | 45 | 0 | 0 | 44 | 0 | 1 |
@@ -108,10 +110,10 @@ Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 review
 | list-094 | 45 | 0 | 0 | 44 | 1 | 0 |
 | list-095 | 45 | 0 | 0 | 41 | 0 | 4 |
 | list-096 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-097 | 45 | 0 | 0 | 44 | 1 | 0 |
-| list-098 | 45 | 0 | 0 | 41 | 3 | 1 |
+| list-097 | 45 | 28 | 0 | 16 | 1 | 0 |
+| list-098 | 45 | 18 | 0 | 23 | 3 | 1 |
 | list-099 | 45 | 0 | 0 | 43 | 0 | 2 |
-| list-100 | 45 | 0 | 0 | 42 | 1 | 2 |
+| list-100 | 45 | 20 | 0 | 23 | 1 | 1 |
 | list-101 | 45 | 0 | 0 | 45 | 0 | 0 |
 | list-102 | 45 | 0 | 0 | 26 | 19 | 0 |
 | list-103 | 45 | 0 | 0 | 24 | 0 | 21 |
@@ -125,7 +127,7 @@ Fable recorded 627 reviewed and 71 rejected decisions; Opus recorded 2777 review
 | list-111 | 45 | 0 | 0 | 26 | 9 | 10 |
 | list-112 | 45 | 0 | 0 | 40 | 0 | 5 |
 | list-113 | 45 | 0 | 0 | 40 | 0 | 5 |
-| **Total** | **5130** | **627** | **71** | **2777** | **1161** | **494** |
+| **Total** | **5130** | **698** | **67** | **2707** | **1165** | **493** |
 
 ## Follow-up for the registers
 
@@ -183,6 +185,115 @@ The reviewers noted the points below. They are not resolved by this report; each
 - annexes 1, 2/1, 3/1 and 4/1 of the fire decree of 7 July 1994, which are images in the saved text;
 - art. 13/6 of the Flemish social supervision decree of 2004, arts. 25ter and 25quinquies of the Walloon gas decree, VAT Code art. 19 § 2 and art. 4 of the Act of 24 July 1987;
 - the current Synergrid G6/02 edition, the Energy Order's solar-panel obligation, and the binding royal decrees for the PC 124 agreements of 30 September 2019 and 199091.
+
+## Re-check after the merge
+
+### Re-check list 0
+
+- Held: 35 (32 RESEARCH_REVIEWED, 3 REJECTED: lk-06e60156, lk-074bf45a, lk-27b82057). All were re-recorded as Opus with "Re-checked by Opus after merging later corrections (first decided by Fable|Opus)". Twelve were first decided by Fable, 23 by Opus. Every file kept its registerId.
+- Changed decision: 0. Left PROPOSED: 0.
+- lk-220d70e6's digest was still valid because its merged claims equal ours. It was re-recorded for uniformity.
+
+#### Merge conflicts and main's corrections
+- In every file the merge had already taken main's versions of title, claims, limitations and most evidence. I checked those against the saved texts and kept them all.
+- lk-1c921da6 had a merge bug. Main's new condition (rubric 53 flows count the total of one environmental-technical unit) cited e7. In the merged file, e7 is a DABM permit quote. I added main's VLAREM rubric 53 quote as e9 and the condition now cites e9.
+- lk-177535e9: the exception cites e5, but the merge kept ours' shorter art. 10 § 2 quote. I took main's full quote, which includes the pedestrian-way exclusion.
+- lk-2a87b1a9: in the limitation, I replaced ours' vague "Osiris follows from other provisions" with main's art. 7, § 1 reference, checked against the Gazette text.
+- lk-0acfdf22: in the title, I kept ours' "after sending" (the source says "qui suivent l'envoi") instead of main's "following".
+- lk-189406a7, lk-1897df65, lk-1c921da6, lk-220d70e6 and lk-321b50e7: where ours had added more evidence than main, I kept ours' extra evidence.
+- I verified main's added limitations on two topics against the saved texts:
+  - the VLAREM art. 1.1.2 successor decrees (in force 11 and 12 December 2026)
+  - the Flemish LEZ decree art. 10 amounts
+- I verified main's art. 5 door-width correction (lk-075e9aba) against the saved text.
+
+#### Wording
+- Before re-recording, I replaced stale limitation text in 13 files with wording that matches Opus as the final reviewer.
+  - "Unreviewed research (PROPOSED)" in 5 files
+  - "Research proposition only (PROPOSED, review null)" in 8 files
+- The new wording is "Research proposition reviewed by Opus against the saved texts, not validated" or, for the two rejected files, "Research proposition rejected by Opus".
+
+#### Points to note
+- Some recorded discrepancies stay limitations, because Flie does not rely on them:
+  - lk-22eb521c: French "voirie" against Dutch "rijbaan"
+  - lk-13e180eb: Book V against Book VI
+  - lk-1912c637: the EPB-adviseur/EPB-deskundige version note
+  - lk-1b320aad: access holder in IX.d against URD in IX.e
+- fill changed nothing. I ran prettier on all 35 files. All 35 pass validate (quotes, dates, review digest).
+
+### Re-check list 1
+
+All 35 earlier decisions hold for the merged claims and were recorded again by Opus with the same register entry: 34 research reviewed, 1 rejected (lk-34697d72). Where the merge had kept this branch's wording over main's: lk-33fb6d9b adopts main's group 1 condition (dispenser filling zones); lk-45e3b5d9 combines both (full § 2 group 3 quote, tanks keep existing status on permit renewal); lk-5ee016cc and lk-6e336f4e keep this branch's wording because main's additions (terrace heaters; contractor supplies on-site evidence) are not in the saved text; lk-5bbd26c3 and lk-714022ba keep this branch's wording with the same meaning. All of main's other corrections were kept.
+
+### Re-check list 2
+
+All 35 earlier decisions still hold against the merged claims and the saved texts. Each one was re-recorded with Opus as reviewer: 32 RESEARCH_REVIEWED and 3 REJECTED (a6449655, a95704cc, a9c102d4). No decision changed, no proposition was left PROPOSED, and every file kept its register ID.
+
+#### Main's corrections
+
+- The merge had already taken most of main's corrections, and they are accurate against the saved texts: added quotes, wider conditions or exceptions, and limitation notes on the CWaPE register, future law, art. 103 and so on. They were kept.
+- **lk-94da6fb3:** the merge kept main's new condition (connection type and flow, citing e7 and e8) but dropped main's evidence e7 and e8, which broke validation. Both quotes were restored from main. Ours' longer e3 quote, which includes the technical-standards clause, was kept.
+- **lk-ae5b90a3:** main's quantity wording was adopted (the owner bears removal costs also on the URD's written request), because ours left the URD case out. That wording now also matches the merged title. Main's conflict limitation (the text and section IV.b do not settle who pays) replaced ours' shorter "Opus review" note.
+- **lk-8321a951:** the merge had dropped main's second opinion (Claude Opus 5.5, CORRECTED, p1-101-105-review.md). It was restored after ours' entry.
+- **Kept ours where it is more accurate:**
+  - lk-9ffdf5b3 action: the row gives only the class, not a notification or permit duty.
+  - lk-76fc1da8 title wording.
+  - The longer quotes in lk-8321a951 and lk-94da6fb3.
+
+#### Wording fixes
+
+- **"PROPOSED, review null" limitation:** replaced with "reviewed by Opus against the saved texts, not validated" in 77eba064, 94da6fb3, 9f3f0afc, 9ffdf5b3 and ae5b90a3, and with "rejected by Opus" in a95704cc.
+- **"reviewed by Fable" limitation:** changed to Opus in 7b86797a, a9d074ce and adc7b0c5.
+- **Capital letter:** "not law; The CWaPE" became "the CWaPE" in ab57f615 and ae17c398.
+
+#### Checks
+
+- The validator was run on these 35 files only: all pass, with the current digest bound in each review record.
+- `legal-review.py fill` filled 0 propositions.
+- Prettier was run on the 35 files.
+- A `scripts/__pycache__` folder appeared while the checks ran, created by importing legal-review.py. It is gitignored and was removed.
+
+### Re-check list 3
+
+#### Result
+
+- **Held: 37.** 36 stay RESEARCH_REVIEWED and 1 stays REJECTED (lk-eae1d8c0, Brussels road-works decree art. 8, which only tells authorities what to upload to Osiris). Opus re-recorded each with the same registerId.
+- **Changed decisions: 0. Left PROPOSED: 0.**
+- All 37 validate with the repository's `validate()`: every quote is in its passage, the version dates are filled and the review digest matches. Formatted with prettier.
+
+#### What the merge had done
+
+- **27 files:** main's corrected claims were already in place. Our side had added only the review. I checked main's corrections against the saved texts and kept them all.
+- **2 files were broken** (claims pointed to evidence the merge had dropped): lk-b27e60c0 and lk-e0e11ee4. Both sides had made overlapping corrections, and main's were the fuller set, so I took main's claims.
+- **8 files mixed both sides:**
+  - **Main adopted in full:**
+    - lk-b7416d44: quotes the art. 22 § 1 duty to repay, not only the 2° ground.
+    - lk-e3229298: same grandfathering quotes on both sides; main's wording and overlap note were taken.
+    - lk-f5745b27: all three conditions of art. 2.2.12, the EPB-proposal scope and the deed-information quote.
+  - **Combined:**
+    - lk-ba18c6a4: main's full art. 3 priority order (e15-e20), plus our quote that the derogation is granted in the site execution permit (now e21).
+    - lk-d3995bd6: our § 5 scope and hermetic-exception structure, with main's title and main's full logbook list a) to j) (now e13).
+    - lk-fbaf7e1e: our action and limitation correction (no notification or permit consequence asserted), plus main's rubric 53 total-capacity condition.
+  - **Main's correction already in place:**
+    - lk-d5e7414b: art. 38 quotes.
+    - lk-feb5532c: art. 10 § 2 quotes.
+
+#### Main's corrections spot-checked in the source text
+
+- Footnote (2) of the Brussels waste ordinance gives 22 May 2021.
+- COBRACE footnote (6) gives 1 April 2024 for "EPB-deskundige".
+- VLAREM art. 6.5.3.1 § 2 covers tanks in a pit ("groeve").
+- The coordinator letters in rubrics 2.1.1 and 2.1.2 are as main states.
+- Rubrics 53.1, 53.2 and 53.5 cover returning groundwater.
+- Art. 13 of the accessibility regulation defines "gidslijn".
+- COBRACE art. 2.2.12 sets three conditions.
+- Art. 2.2.3 says "en of".
+
+#### Wording edits
+
+- The limitation text now matches the final reviewer and decision:
+  - "PROPOSED, review null", "Unreviewed research" and "reviewed by Fable" became "Research proposition reviewed by Opus against the saved texts, not validated" in 13 files.
+  - In lk-eae1d8c0 it became "Research proposition rejected by Opus".
+- lk-f7f01d06: corrected "not law; The" to "not law. The".
 
 ## list-000
 
