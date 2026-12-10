@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
   "kind": "obligation",
-  "title": "PC 124 training CAO 2021 art. 41 (historical, 2021-2022): employer keeps the master-mentor at the same workplace as the worker and replaces a mentor absent for six continuous weeks, informing Constructiv",
+  "title": "PC 124 training CAO 2021 art. 41 (historical, 2021-2022, with art. 75 survival for mentor tracks concluded in that period): employer keeps the master-mentor at the same workplace as the worker and replaces a mentor absent for six continuous weeks (Dutch text) or more than six weeks (French text), informing Constructiv",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -165,6 +165,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "L'employeur est tenu de remplacer le ma�tre-mentor qui est absent de l'entreprise pendant une p�riode continue de plus de six semaines et d'en informer Constructiv."
+    },
+    {
+      "id": "e17",
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969",
+      "passageId": "p-24eb0f022bb574667f1d0703",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ze behoudt echter haar uitwerking tijdens de"
     }
   ],
   "actor": {
@@ -172,8 +182,8 @@
     "evidenceIds": ["e1", "e4"]
   },
   "action": {
-    "text": "HISTORICAL rule (1 September 2021 - 31 December 2022): Ensures that the master-mentor works at the same workplace as the worker in his charge, and replaces a master-mentor who is absent for a continuous period of six weeks and informs Constructiv.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "text": "HISTORICAL rule (1 September 2021 - 31 December 2022, and under art. 75 for the duration of master-mentor agreements concluded in that period): Ensures that the master-mentor works at the same workplace as the worker in his charge, and replaces a master-mentor who is absent for a continuous period of six weeks (Dutch text; the French text reads more than six weeks, see timing) and informs Constructiv.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e17"]
   },
   "conditions": [],
   "exceptions": [],
@@ -189,7 +199,7 @@
   ],
   "quantities": [
     {
-      "text": "Six weeks of continuous absence.",
+      "text": "Six weeks of continuous absence (Dutch text) or more than six weeks of continuous absence (French text); both Gazette texts keep the difference, so the boundary is open.",
       "evidenceIds": ["e5", "e6"]
     }
   ],
@@ -202,7 +212,34 @@
     "The archived PDF is a two-column Dutch/French text extracted line by line; quotes are fragments of the Dutch column on one extracted line and keep extraction errors exactly.",
     "For Flie, planning could warn when a mentor and the mentored worker are planned on different sites, and absence records could show a mentor absent for more than six weeks (French reading; the Dutch reading is six weeks); the replacement and notice to Constructiv remain the employer's own steps.",
     "Gazette annexes (evidence e14 and e16): annex 1 to the royal decree of 7 October 2022 reproduces the Dutch art. 41 with 'gedurende een aaneengesloten periode van zes weken', as in the deposited Dutch column, and the French annex 1 (pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, passage p-31ae32217acf978e6150811a, read 9 December 2026) keeps 'pendant une période continue de plus de six semaines', as in the deposited French column. Both languages of the Official Gazette therefore keep the difference; the publication does not settle it. The extraction of the French Gazette text replaces accented letters with U+FFFD and writes 'maîtrementor' without a hyphen in the first sentence; quotes keep the text exactly. The difference stays documentation only (row 32 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Initial review: art. 41 holds two duties of the same employer (same workplace; replacement and notice after an absence). One article and one actor, so the record is kept as one historical proposition; if the successor art. 48 proposition (lk-980b24a1-2a8e-4202-8cee-cfe65f348610) is split, this record can follow."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-30cf10dd-c5a2",
+      "propositionSha256": "c9920a4d9be499167dba9c136576b110909ebea921b416e174f9deda99233b41",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-30cf10dd-c5a2",
+      "reviewedAt": "2026-12-10T15:12:46Z",
+      "result": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-FINAL_REVIEW-run-fin-fable-30cf10dd-c5a2.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "c9920a4d9be499167dba9c136576b110909ebea921b416e174f9deda99233b41",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Formal review: read art. 41 and art. 75 of the PC 124 CAO of 16 December 2021 (deposited bilingual text), art. 41 in the Dutch and French Gazette annexes of the royal decree of 7 October 2022 and the registry erratum to the 2023 successor; the historical scope, survival, binding decree and language difference are stated correctly. Applicability checked: yes (PC 124 employers running master-mentor tracks concluded from 2021 to 2022).",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-30cf10dd-71d4",
+    "reviewedAt": "2026-12-10T15:12:36Z",
+    "result": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-FINAL_REVIEW-run-fin-opus-30cf10dd-71d4.json"
+  }
 }

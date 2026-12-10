@@ -50,11 +50,11 @@
       "id": "e5",
       "sourceId": "flemish-dabm-decree-1995",
       "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
-      "passageId": "p-7910c11216aeb1b8bd4a234e",
+      "passageId": "p-ec5cdcd0879c053c42d62abb",
       "versionId": "",
-      "versionStart": "1995-06-03",
-      "versionEnd": "2026-12-10",
-      "quote": "ART. 2.2.8. (vanaf 1995-06-03 tot 2026-12-10)"
+      "versionStart": "2026-12-11",
+      "versionEnd": "",
+      "quote": "De regeling, vermeld in het eerste lid, omvat de informatie- en alarmdrempels voor luchtverontreiniging van de Intergewestelijke Cel voor het Leefmilieu waarvan de overschrijding, naargelang van het geval, aanleiding geeft tot de inwerkingstelling van de informatiefase, vermeld in het derde lid, of de alarmfase, vermeld in het vierde lid."
     },
     {
       "id": "e6",
@@ -77,15 +77,15 @@
   },
   "conditions": [
     {
-      "text": "Applies only when the alarm phase is triggered by exceedance of the alert thresholds set in the Government's scheme; the information phase only informs the public and gives advice.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "Applies only when the alarm phase is set in motion by exceedance of the alert thresholds for air pollution of the Interregional Cell for the Environment (Intergewestelijke Cel voor het Leefmilieu) that the Government's scheme includes; the information phase only informs the public and gives advice.",
+      "evidenceIds": ["e2", "e3", "e5"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Art. 9.2.1 applies from 11 December 2026; the previous art. 2.2.8 applies until 10 December 2026 and is repealed from 11 December 2026.",
-      "evidenceIds": ["e1", "e5", "e6"]
+      "text": "Art. 9.2.1 applies from 11 December 2026; from that day art. 2.2.8 has a new version (see limitations).",
+      "evidenceIds": ["e1", "e6"]
     }
   ],
   "quantities": [],
@@ -94,16 +94,25 @@
     "Title IX was archived as a future version on 9 December 2026 (in force 11 December 2026); its inserting decree (13 May 2026 according to lk-4c0f421c) was not archived. Which sources count as 'significant' and which measures apply are in the Government's implementing scheme (VLAREM II part 2 as amended on 1 October 2026), not in the DABM.",
     "The previous art. 2.2.8 § 4 had a similar duty for operators of significant sources during the alarm phase; the differences were not analysed.",
     "Construction sites are not classified installations as such; whether a site's generators, crushers or other classified equipment are 'significant sources' was not established.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Period: every quotation is from versions that start on 11 December 2026. The previous art. 2.2.8 (heading 'ART. 2.2.8. (vanaf 1995-06-03 tot 2026-12-10)', passage p-7910c11216aeb1b8bd4a234e) applies until 10 December 2026 and is not quoted, so this proposition says nothing about the rule before 11 December 2026.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8eeb6030357511d8a311be54e6214180478bed9eba0274dc5ec49f0322909025",
+    "propositionSha256": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: DABM art. 9.2.1 (from 11 December 2026), the definition of operator in art. 9.1.1, § 2, 6° and the end of the former art. 2.2.8 support the claim. It concerns a company only where it operates a classified installation that the Government's scheme treats as a significant source, which the limitations leave open."
-  }
+    "notes": "Reviewed by Fable against the saved texts: DABM art. 9.2.1 and the definition of 'exploitant' in art. 9.1.1, § 2, 6° (versions from 11 December 2026) were read; the second paragraph on the thresholds of the Interregional Cell was added as evidence for the condition. The duty reaches operators of classified installations that are significant sources, and the measures are left to the Government's scheme, as the limitations say. It applies from 11 December 2026."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
+  ]
 }

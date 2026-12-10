@@ -5520,6 +5520,28 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'flemish-environment-agriculture-amendment-decree-2019-05-03',
+    title:
+      'Flemish government decree of 3 May 2019 amending various decrees on environment and agriculture (Gazette 26 September 2019, numac 2019014243), Justel text; art. 221 replaces the models of annex III of the central heating decree of 8 December 2006',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/05/03/2019014243/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf',
+  },
+  {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-10',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
+  },
+  {
     id: 'flemish-vlarel-2010',
     title:
       'Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text',
@@ -11108,6 +11130,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677',
   },
   {
+    id: 'reach-clp-implementation-royal-decree-2010-02-11',
+    title:
+      'Royal decree of 11 February 2010 amending the royal decrees of 24 May 1982 and 11 January 1993 and repealing the royal decrees of 25 February 1996, 5 October 1998 and 18 June 2003, implementing Regulations (EC) No 1907/2006 and No 1272/2008 in Belgian law, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/02/11/2010024059/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd75386111cfa9032f2831a0ebf1c4442c68e4b735d65a5910fc7aebc90dcbabc',
+  },
+  {
     id: 'order-of-architects-act-1963-06-26',
     title: 'Act of 26 June 1963 establishing an Order of Architects, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1963/06/26/1963062602/justel',
@@ -11239,6 +11272,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f',
   },
   {
+    id: 'brussels-pesticides-ordinance-2013-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels ordinance of 20 June 2013 on a use of pesticides compatible with sustainable development (numac 2013031469)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2013031469&cn_search=2013062002&caller=eli&&view_numac=2013062002nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'ff1b68943181189f8284b594d0e4c7d14db8fd1dda619cebff1edfbab7fcb053',
+  },
+  {
+    id: 'brussels-plant-protection-low-risk-decree-2024-06-06',
+    title:
+      'Brussels government decree of 6 June 2024 regulating the use of plant protection products other than low-risk ones, adding conditions of use to the derogations of art. 9 of the ordinance of 20 June 2013 and amending the decree of 16 July 2015, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/06/06/2024006081/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659',
+  },
+  {
     id: 'brussels-phytolicence-training-decree-2017-03-31',
     title:
       'Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text',
@@ -11270,6 +11325,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'json',
     sha256: 'b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8',
+  },
+  {
+    id: 'flemish-permit-free-acts-architect-amendment-decree-2026-07-10',
+    title:
+      'Flemish government decree of 10 July 2026 amending the decree of 1 July 1997 on vacant and neglected business premises and the Flemish Tax Code decree of 20 December 2013 (repeal of the clean-up subsidy), and amending the permit-free acts decree of 16 July 2010 (architect condition for stability works, arts. 14 and 15) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042291/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7',
   },
   {
     id: 'flemish-lez-amendment-decree-2019-09-06',
@@ -11592,6 +11658,524 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
+  },
+  {
+    id: 'flemish-environment-technical-update-decree-2011-12-23',
+    title:
+      'Flemish government decree of 23 December 2011 amending VLAREM I and VLAREM II to bring them up to date with the evolution of technology (Gazette 21 March 2012, numac 2012035294), Codex text; art. 197 repeals VLAREM II section 6.2.1 (arts. 6.2.1.1 to 6.2.1.4)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021368/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 3 November 2026 to 25 September 2027, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553171',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2026-11-03',
+    effectiveTo: '2027-09-25',
+    ext: 'json',
+    sha256: 'c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 26 September 2027, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1517813',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-09-26',
+    ext: 'json',
+    sha256: 'd2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b',
+  },
+  {
+    id: 'council-of-state-judgment-52260-1995-03-16',
+    title:
+      "Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties' lawyers, are not kept)",
+    url: 'https://www.raadvst-consetat.be/arr.php?nr=52260',
+    how: 'browser',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '7eb1951f4625e36c2224d77cfca2073a3d2a7319581ffdab74ac2422526f0fef',
+    excerptOf: {
+      originalSha256: '3b5e80a5069db338d7d9b8eec2868045853e22a4b00d842d4f809b3c2ee84cac',
+      pages: '5-7',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10',
+    title:
+      'VLAREM II annex 4.1.12 (form for notifying an incident, "Melding van een voorval"), annex 5 to the Flemish government decree of 7 June 2013, as published in the Belgian Official Gazette of 10 September 2013, first edition (excerpt: PDF pages 186 to 190, printed pages 63662 to 63666; the form is printed as images)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2013/09/10_1.pdf#page=186',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6c0118305fd20b0e0386a0b11d1b9fb006aff0fb458bdfbad0ddeca388983533',
+    excerptOf: {
+      originalSha256: '22e9b6ca9e3012863c852ddf0cf07e2b72009c2c1dbd87c2d4eb17321302fcea',
+      pages: '186-190',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10-transcription',
+    title:
+      'VLAREM II annex 4.1.12 (form for notifying an incident), Belgian Official Gazette of 10 September 2013, first edition (text-only transcription by hand of PDF pages 186 to 190, printed pages 63662 to 63666; the original form is images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2013/09/10_1.pdf#page=186',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '4690f0c95949cc7bf6b631eeb000b8bf02578ac687a151f2872ebaf4bf368b8f',
+    excerptOf: {
+      originalSha256: '22e9b6ca9e3012863c852ddf0cf07e2b72009c2c1dbd87c2d4eb17321302fcea',
+      pages: '186-190',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1',
+    title:
+      'VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/01/27_1_3.pdf#page=108',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '55985a0e8e8c6cacf97d835fefddeae15ce04c2c9571a5fbef58c156b56869d1',
+    excerptOf: {
+      originalSha256: '38e21deadd558c6b8a6f66c2d7cd7688063eaa5e4b0d94b7738c36886d156d3d',
+      pages: '108-120',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2',
+    title:
+      'VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/01/27_1_4.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c92ae7cb13ecbb02491afcef30aa60fa3fac137f2faaecb7cb239f7fb8ce7865',
+    excerptOf: {
+      originalSha256: '08f30b4c05c703b70679f5df646b88517a97c412f446fd42d84a87f9dfe71f57',
+      pages: '1-42',
+    },
+  },
+  {
+    id: 'flemish-integral-water-policy-decree-2018-codified',
+    title:
+      'Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratified by the decree of 30 November 2018, Gazette 18 December 2018, numac 201815130, in force 1 January 2019), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030008/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b',
+  },
+  {
+    id: 'omg-veka-2022-1-renovation-obligation-scope-circular',
+    title:
+      'Circular OMG/VEKA 2022/1 of 23 December 2022 on the scope of the renovation obligation for residential and non-residential buildings (not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1654787887/VEKA_-_omzendbrief_over_fusie-opslorping-overdracht_zyhftd.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6a494c9051bdf04f096a656b56f04af8de75d77b1ce07244c8a1f791578b8ea3',
+  },
+  {
+    id: 'ciw-rainwater-regulation-2023-technical-background-v1-3',
+    title:
+      'CIW technical background document to the Flemish regional urban planning regulation on rainwater of 2023, version 1.3 of 7 April 2026 (not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/documenten/technisch-document-gsv-2023_v1-3_def.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241',
+    excerptOf: {
+      originalSha256: '7e2a2b3d528b3da3181ed7c99a180dcc811d078ff32fd802c5fa19977247b808',
+      pages: '1-76',
+    },
+  },
+  {
+    id: 'klip-amendment-decree-2014-01-17',
+    title:
+      'Flemish decree of 17 January 2014 amending the KLIP decree of 14 March 2008 as regards the handling of a plan request (Gazette 10 February 2014), Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023797/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f',
+  },
+  {
+    id: 'klip-gigabit-decree-2026-justel',
+    title:
+      'Flemish decree of 3 July 2026 amending various regulations to implement Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP and GIPOD decrees (Gazette 13 July 2026, numac 2026005305), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2026/07/03/2026005305/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ea52b9e9c3bb0b75974a2edc7d997ae723eb6fd47ad5eaf9bdccc4bd62bd0d36',
+  },
+  {
+    id: 'eu-gigabit-infrastructure-act-2024-1309',
+    title:
+      'Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks (Gigabit Infrastructure Act), as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1309',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d',
+  },
+  {
+    id: 'eu-space-heater-energy-labelling-regulation-811-2013',
+    title:
+      'Commission Delegated Regulation (EU) No 811/2013 supplementing Directive 2010/30/EU with regard to the energy labelling of space heaters, combination heaters, packages of space heater, temperature control and solar device and packages of combination heater, temperature control and solar device, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013R0811',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede',
+  },
+  {
+    id: 'council-of-state-judgment-266069-2026-03-18',
+    title:
+      'Council of State judgment no. 266.069 of 18 March 2026 (Flemish Region v. Belgian State) on the annulment of art. 8, par. 2 of the royal decree of 3 June 2024 on the Code of the public road',
+    url: 'https://www.raadvst-consetat.be/arr.php?nr=266069',
+    how: 'fetch',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '16db413bbbb4956cc03ce271435f6399a34c634ea3e2cbbf3c2258f5ccd43d97',
+  },
+  {
+    id: 'pipelines-act-1965-implementing-decrees-list',
+    title:
+      'Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other products by pipeline',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=1965041214&cn_search=1965041230&caller=eli&&view_numac=1965041230nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'd737029bb2f9de110e7992ed0b6ad7f3e3de92d1f4ce440446f375147ba701e6',
+  },
+  {
+    id: 'flemish-epb-ministerial-decree-2024-10-29-gazette',
+    title:
+      'Flemish ministerial decree of 29 October 2024 amending the ministerial decree of 28 December 2018 on energy performance (art. 9 replaces annex 18/4 from 1 July 2025), as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 2 to 8, printed pages 125724 to 125730)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/11/08_1.pdf#Page2',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'adb02720697a50350f29963ceaeefb91962e94d8ee7d53902b14085d6627a362',
+      pages: '2-8',
+    },
+    ext: 'pdf',
+    sha256: '206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165',
+  },
+  {
+    id: 'flemish-epb-annex-18-4-ventilation-gazette',
+    title:
+      'Annex 18/4 (inspection protocol for the energy performance certificate, valid from 1 July 2025) to the Flemish ministerial decree of 28 December 2018, part IX: ventilation, as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 393 to 412, printed pages 126115 to 126134)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/11/08_1.pdf#Page393',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'adb02720697a50350f29963ceaeefb91962e94d8ee7d53902b14085d6627a362',
+      pages: '393-412',
+    },
+    ext: 'pdf',
+    sha256: '0526a8a8eccc00496a0f991813cd08c50cadbdb58fd0ed2896965af8a28679a3',
+  },
+  {
+    id: 'ghent-public-peace-safety-police-regulation-2026',
+    title:
+      'Ghent police regulation on public peace and safety, approved by the council on 29 September 2026 (published 1 October 2026)',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/d7a128a4-4b99-4f53-83e9-94a3f3867dd2',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f8a6e3c10cfe393033d94bc8ad255914abc2de84ddf3e296730d353397cd6031',
+  },
+  {
+    id: 'ghent-public-domain-works-tax-page',
+    title:
+      'City of Ghent regulation page for the tax on occupying the public domain for works, listing each version with its validity period (city web page, not law)',
+    url: 'https://stad.gent/nl/reglementen/belasting-op-de-inname-van-het-openbaar-domein-voor-het-uitvoeren-van-werken',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ad58b5ce52420b1d5ef5e9261b6931bc55f32a1abf9109155060dcfd1f978d3',
+  },
+  {
+    id: 'ghent-lez-page-verapaz',
+    title:
+      'City of Ghent low-emission zone page, stating that the small ring road moved after the Verapaz bridge opened in July 2025 (city web page, not law)',
+    url: 'https://stad.gent/nl/mobiliteit-openbare-werken/lage-emissiezone',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1812e4549a50f6432f638bd04e545ac01c7f4c26b2b145dd5578483c26ba6cd0',
+  },
+  {
+    id: 'ghent-lez-boundaries-page',
+    title:
+      'City of Ghent page describing where the low-emission zone lies, including the exception for the area around the Verapaz bridge (city web page, not law)',
+    url: 'https://stad.gent/nl/mobiliteit-openbare-werken/lage-emissiezone/waar-ligt-de-lage-emissiezone-precies',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bcbe1f36951db28b8e2c381d003818d8c15c6b3ac71ac4dbdc2053863bb6fac7',
+  },
+  {
+    id: 'mvp-guidance-roof',
+    title:
+      "Mijn VerbouwPremie page for dak on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-dak',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c',
+  },
+  {
+    id: 'mvp-guidance-outer-wall',
+    title:
+      "Mijn VerbouwPremie page for buitenmuur on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-buitenmuur',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c',
+  },
+  {
+    id: 'mvp-guidance-floor',
+    title:
+      "Mijn VerbouwPremie page for vloer on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-vloer',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '10d2efd439baa02749e697b3bcbc8b054f9f7a98a00242a2b85bac3c2c6e6b34',
+  },
+  {
+    id: 'mvp-guidance-windows-doors',
+    title:
+      "Mijn VerbouwPremie page for ramen en deuren on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-ramen-en-deuren',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619',
+  },
+  {
+    id: 'mvp-guidance-heat-pump',
+    title:
+      "Mijn VerbouwPremie page for warmtepomp on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepomp',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26',
+  },
+  {
+    id: 'mvp-guidance-heat-pump-boiler',
+    title:
+      "Mijn VerbouwPremie page for warmtepompboiler on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepompboiler',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e90ffd740a14b189b4c36fea40b88103974f60a7dada038ecaf2107088819e09',
+  },
+  {
+    id: 'walloon-heritage-code-2023-fr',
+    title:
+      'Walloon Heritage Code (Code wallon du patrimoine) of 28 September 2023, decretal part, consolidated, French (authentic text)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&lg_txt=f&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829fr',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0e7b38fb0f8ebc7f4b1e7258eb4cbb3baafdb15023f1e69d17175d99ef64e2',
+  },
+  {
+    id: 'flemish-vlarem-ii-explosives-amendment-decree-2026-09-11',
+    title:
+      'Flemish government decree of 11 September 2026 amending VLAREM II as regards explosives (Gazette 2 October 2026, numac 2026007109, in force 3 November 2026), Codex text; the last amendment of VLAREM II annex 1 before the industrial emissions decree of 1 October 2026',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042380/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'a5a092932a6f5538a2147aa221efbfffc2a0bd0fd4f2bf8c177feb8a68a12de8',
+  },
+  {
+    id: 'flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06',
+    title:
+      'Flemish government decree of 6 September 2024 amending VLAREM II as regards plastic pellets, fuels and flammable liquids, the storage of dangerous products and private fuel-oil tanks (Gazette 30 October 2024, numac 2024009829, in force 1 January 2025), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040313/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7',
+  },
+  {
+    id: 'flemish-vlarem-ii-water-amendment-decree-2024-06-21',
+    title:
+      'Flemish government decree of 21 June 2024 amending VLAREM II, VLAREL and the environmental permit decree of 27 November 2015 as regards water rules (Gazette 26 September 2024, numac 2024008551), Codex text; behind the VLAREM II versions from 8 April 2025 of arts. 5.53.6.1.1, 5.53.6.1.3 and 6.2.2.1.2, although Codex dates its art. 47 on art. 6.2.2.1.2 from 26 September 2025',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040221/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5',
+  },
+  {
+    id: 'flemish-vlarem-dust-amendment-decree-2013-01-18',
+    title:
+      'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1022857/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'dcf5d7c9b84191e9df738794204eb34cdf2dfb7da7bb0c7e1bebbab4f84f5742',
+  },
+  {
+    id: 'flemish-environment-eu-directives-amendment-decree-2013-06-07',
+    title:
+      'Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directives and other amendments (Gazette 10 September 2013, numac 2013035649, Codex start date 20 September 2013), Codex text; art. 203 inserts VLAREM II annex 4.1.12',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023228/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a',
+  },
+  {
+    id: 'flemish-environment-clp-technical-update-decree-2014-05-16',
+    title:
+      'Flemish government decree of 16 May 2014 amending various environmental decrees to adapt them to the evolution of technology and to the CLP Regulation (Gazette 24 September 2014, numac 2014036521), Codex text; behind the VLAREM II versions from 4 October 2014 and 1 June 2015',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1024591/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1',
+  },
+  {
+    id: 'flemish-environment-amendment-decree-2016-03-18',
+    title:
+      'Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, Codex start date 5 September 2016), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027169/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896',
+  },
+  {
+    id: 'flemish-water-codification-implementing-amendment-decree-2019-04-26',
+    title:
+      'Flemish government decree of 26 April 2019 amending various implementing decrees after the coordination and codification of the integral water policy decree (Gazette 19 July 2019, numac 2019030695, in force 1 January 2019), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1031924/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '3546332a48108a1db58d3012e66c0ca7b5c12a8861fd23b33c442817dac90158',
+  },
+  {
+    id: 'flemish-environment-agriculture-amendment-decree-2019-05-03-codex',
+    title:
+      'Flemish government decree of 3 May 2019 amending various environmental and agricultural decrees (Gazette 26 September 2019, numac 2019014243, in force 1 October 2019), Codex text; art. 193 amends the form of VLAREM II annex 4.1.12',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1032290/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77',
+  },
+  {
+    id: 'flemish-vlarem-corrections-amendment-decree-2009-04-24',
+    title:
+      'Flemish government decree of 24 April 2009 amending VLAREM I and VLAREM II for corrections and to implement the decree of 12 December 2008 (Gazette 15 July 2009, numac 2009035652, Codex start date 25 July 2009), Codex text; arts. 36 to 48 amend VLAREM II annex 5.53.1',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018132/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '0ef7ec044679a3db4bf4543e93d8c968e97c601521d6fc00a84c350823fc8829',
+  },
+  {
+    id: 'flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10',
+    title:
+      'Flemish government decree of 10 February 2017 amending various decrees on the entry into force of the environmental permit (Gazette 23 February 2017, numac 2017010859, in force 23 February 2017), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027943/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '1ff823fa7a48ecc117c8eafdad146499006c02a0c300e9413792e70cb0be5164',
+  },
+  {
+    id: 'flemish-vlarema-amendment-decree-2026-06-05',
+    title:
+      'Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, Codex start date 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042176/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '4811ab94f18239c13799b4e1b6ec349e6e2fc6cc8f997afda1fdb15074fb8227',
+  },
+  {
+    id: 'flemish-materials-regulation-amendment-decree-2024-06-07',
+    title:
+      'Flemish government decree of 7 June 2024 amending the rules on the sustainable management of material cycles and waste (Gazette 8 August 2024, numac 2024007418), Codex text; art. 6 replaces VLAREMA art. 4.3.2, of which § 1, 30° to 32° apply from 1 January 2027 under art. 35',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040038/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'd265b970c9094952caa0376d84743cc3b9621c5d7c0cc0f435f28f15f6af3af2',
+  },
+  {
+    id: 'flemish-programme-decree-2026-budget-2025-12-19',
+    title:
+      'Flemish programme decree of 19 December 2025 accompanying the 2026 budget (Gazette 30 December 2025, numac 2025009813), Codex text; arts. 86 and 87 amend art. 46 of the Materials Decree from 1 January 2026',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041619/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'd872c0777692a47b437a34d896eff269421bea3e0a5186b78670adb918f48d13',
   },
   {
     id: 'covid-temporary-support-measures-act-2021-12-23',
@@ -12006,7 +12590,16 @@ function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean
   const text = Buffer.from(bytes).toString('latin1');
   if (/cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment)/i.test(text))
     return true;
-  return /captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text);
+  return looksLikeCaptcha(text);
+}
+
+/**
+ * A CAPTCHA page holds the word and no article. The site key a page carries in its script
+ * settings for a form further down (vlaanderen.be's `MTCAPTCHA_SITE_KEY`) is not a check.
+ */
+function looksLikeCaptcha(text: string): boolean {
+  const rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  return /captcha/i.test(rest) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(rest);
 }
 
 /**
@@ -12536,7 +13129,7 @@ function add(id: string | undefined, file: string | undefined): number {
   }
   const bytes = readFileSync(file);
   const text = bytes.toString('latin1');
-  if (/captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text)) {
+  if (looksLikeCaptcha(text)) {
     console.error(
       `${file} looks like a CAPTCHA page, not the text; open the address in a browser and save the page itself`,
     );

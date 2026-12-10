@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
   "kind": "exception",
   "title": "No art. 30bis withholding on payments to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate (art. 30bis, § 4)",
@@ -38,6 +38,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "heeft en waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs"
+    },
+    {
+      "id": "e4",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "sourceSha256": "ae94964ccf38917ccfe82e240b2ccca1eabc1154483666b25e18dfce67fbb361",
+      "passageId": "p-0b02ff427c2d6dc39768c825",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op verzoek van de betrokkene of de werkgever verstrekt het bevoegde orgaan van de lidstaat waarvan de wetgeving op grond van een bepaling van titel II van de basisverordening van toepassing is, een verklaring dat die wetgeving van toepassing is en vermeldt het eventueel tot welke datum en onder welke voorwaarden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "regulation-987-2009-consolidated-2018-01-01",
+      "sourceSha256": "ae94964ccf38917ccfe82e240b2ccca1eabc1154483666b25e18dfce67fbb361",
+      "passageId": "p-36c34636f9d88308efa9443d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn voor de organen van de andere lidstaten bindend zolang de documenten of bewijsstukken niet door de lidstaat waar zij zijn afgegeven, zijn ingetrokken of ongeldig verklaard."
     }
   ],
   "actor": {
@@ -52,6 +72,10 @@
     {
       "text": "The contractor has no social debts in Belgium and all its workers hold a valid posting certificate. The future-law version repeats this.",
       "evidenceIds": ["e1", "e2", "e3"]
+    },
+    {
+      "text": "Interpretive note, not a prerequisite stated in art. 30bis, § 4: Art. 30bis does not define a 'geldig detacheringsbewijs' or refer to EU law. Within the EU, Regulation 987/2009 provides a statement by the competent institution, on request of the person or the employer, that its legislation applies, with its end date and conditions where appropriate (art. 19(2)), and such documents bind the institutions of other Member States until the issuing State withdraws them or declares them invalid (art. 5(1)). Reading the Belgian term as that statement is an interpretation, not a text.",
+      "evidenceIds": ["e2", "e4", "e5"]
     }
   ],
   "exceptions": [],
@@ -61,7 +85,9 @@
     "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
     "The archive holds both the current text and a future-law ('toekomstig recht') version of art. 30bis; the future version also changes § 9 and inserts § 7/1 (the amending footnotes for those changes are outside the cited passages). Check which version applies on the date concerned.",
-    "What counts as a valid posting certificate (e.g. A1 under Regulation 987/2009) was not verified here."
+    "Follow-up 2026-12-10: the stale limitation 'not verified' is replaced by the EU texts now archived: Regulation 987/2009, consolidated to 1 January 2018, arts. 19(2) and 5(1) (legislation, directly applicable). They settle what the EU attestation of applicable legislation is and its binding effect; they do not settle that art. 30bis, § 4 means that attestation, which stays an interpretation (no RSZ instruction was read).",
+    "What counts as a valid posting certificate: the Act does not say. Regulation 987/2009 arts. 5(1) and 19(2) are now quoted from the EUR-Lex consolidation of 1 January 2018 (regulation-987-2009-consolidated-2018-01-01; EUR-Lex consolidations are information only, the Official Journal text is authentic), which is the wording that applies until 2 November 2028; the consolidation of 1 November 2026 (regulation-987-2009-consolidated-2026-11-01) prints the amendments of Regulation (EU) 2026/2359, which apply only from 2 November 2028 (lk-14e72688-266a-47f4-b127-7fffcce29fb2). The name 'A1' is not in the regulation's text. Certificates under bilateral social-security agreements with non-EU States, and whether RSZ accepts a pending A1 request, were not read.",
+    "Application to payments to a non-established subcontractor rests on the definition of 'aannemer' in § 1, 3° (each subcontractor is a contractor towards the following ones), not on explicit wording: the text reads 'Wanneer de aannemer een niet in België gevestigde werkgever is' and § 4 pays both an 'aannemer' (first paragraph) and an 'onderaannemer' (second paragraph). The exemption covers only 'de inhoudingen, bedoeld in deze paragraaf' (the § 4 withholdings); it does not by its terms exempt the tax withholding (art. 55 of the Recovery Code) or the RSVZ withholding (art. 15/1 of royal decree no. 38)."
   ],
   "secondOpinions": [
     {
@@ -69,6 +95,17 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-a20426bb-f2c8",
+      "propositionSha256": "b97c432aaf2842c900d70340d5ccdf9dc18a47b8cc1925efbfdc862e1f9178f4",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-a20426bb-f2c8",
+      "reviewedAt": "2026-12-10T15:19:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
   "review": {
@@ -76,9 +113,13 @@
     "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "b460d1b999b75973adc42551450a88f661eaab9e95fbfe25be60612abfac047d",
+    "propositionSha256": "b97c432aaf2842c900d70340d5ccdf9dc18a47b8cc1925efbfdc862e1f9178f4",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 30bis § 4 of the Act of 27 June 1969, current and future-law versions, was read; no withholding applies to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate. It applies to construction companies paying foreign subcontractors."
+    "notes": "Formal review: read art. 30bis § 4 of the Act of 27 June 1969 (current and future-law versions: 35% withholding, limitation to the amount of the debts, and the exception for a non-established employer without Belgian social debts whose workers all hold a valid posting certificate) and arts. 5(1) and 19(2) of Regulation 987/2009 (consolidation 2018); the exception is stated as written, the A1 reading is marked as interpretation, and the subcontractor and other-withholdings limits are stated. Relevant to a construction company using foreign subcontractors. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-a20426bb-6d15",
+    "reviewedAt": "2026-12-10T15:18:06Z",
+    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
   }
 }

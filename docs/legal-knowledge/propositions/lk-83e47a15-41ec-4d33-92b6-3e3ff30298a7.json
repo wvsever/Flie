@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7",
   "kind": "threshold",
-  "title": "Report to the King: RSVZ withholding database keeps personal data at most five years, including invoice data",
+  "title": "RSVZ withholding database: data kept at most five years (royal decree no. 38 art. 15/1, § 2; the Report to the King adds that personal data and invoice data are included)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
@@ -28,28 +28,58 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze gegevensbank omvat niet enkel een overzicht van sociale schulden en de gegevens van de aannemers of onderaannemers, maar ook de facturatiegegevens die door het Rijksinstituut voor de Sociale Verzekeringen der Zelfstandigen worden opgevraagd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "dpa-advice-2024-05-programme-act-withholding",
+      "sourceSha256": "8e133c61edadd3f490759d7a84c5889172b1705afe08176f24c01546c4cea076",
+      "passageId": "p-c28070fc8a285fe5845d6974",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bepaalt dat gegevens met betrekking tot sociale schulden maximaal vijf jaar in de databank"
+    },
+    {
+      "id": "e4",
+      "sourceId": "dpa-advice-2024-05-programme-act-withholding",
+      "sourceSha256": "8e133c61edadd3f490759d7a84c5889172b1705afe08176f24c01546c4cea076",
+      "passageId": "p-c28070fc8a285fe5845d6974",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aanvrager het beginpunt van deze periode van 5 jaar aan te geven."
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-14a69a76698aa81f86c18665",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank."
     }
   ],
   "actor": {
-    "text": "RSVZ/INASTI as operator of the withholding database.",
-    "evidenceIds": ["e2"]
+    "text": "RSVZ/INASTI as operator of the withholding database, which according to the Report to the King holds an overview of social debts, contractor and subcontractor data and invoice data requested by RSVZ (the law text names the social debts of contractors and subcontractors and does not mention invoice data).",
+    "evidenceIds": ["e2", "e5"]
   },
   "action": {
-    "text": "Keeps personal data processed for the withholding duty in a database for at most five years.",
-    "evidenceIds": ["e1"]
+    "text": "Keeps the data in the database for at most five years (law: 'Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank'; Report to the King: the personal data processed for the withholding duty).",
+    "evidenceIds": ["e1", "e5"]
   },
-  "conditions": [
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
     {
-      "text": "The database holds an overview of social debts, contractor and subcontractor data and invoice data requested by RSVZ.",
-      "evidenceIds": ["e2"]
+      "text": "The starting point of the five years is not stated in art. 15/1, § 2. SECONDARY (DPA advice 05/2024, not law): the Authority wrote 'Indien een periode van 5 jaar passend lijkt' (if, or while, a period of five years seems appropriate) and asked the applicant to state the starting point.",
+      "evidenceIds": ["e3", "e4"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
   "quantities": [
     {
       "text": "Maximum retention: five years.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e5"]
     }
   ],
   "limitations": [
@@ -57,7 +87,10 @@
     "This limit concerns RSVZ's database, not how long a company must or may keep its own withholding records; Flie's retention periods need their own legal basis.",
     "Justel copy of the royal decree of 17 July 2024 saved on 4 December 2026; consolidated text, later amendments and the authentic Gazette publication of 26 July 2024 were not verified.",
     "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule.",
-    "Follow-up 2026-12-09: art. 15/1, § 2, of royal decree no. 38 (archived as `royal-decree-38-1967`) was read now: RSVZ keeps a database of the social debts of contractors and subcontractors, may use the declaration-of-works database of art. 30bis, § 7, of the Act of 27 June 1969, and 'Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank.' This confirms the five-year maximum. The article does not mention invoice data; that part of the condition comes from the report to the King only. Claims unchanged."
+    "Follow-up 2026-12-09: art. 15/1, § 2, of royal decree no. 38 (archived as `royal-decree-38-1967`) was read now: RSVZ keeps a database of the social debts of contractors and subcontractors, may use the declaration-of-works database of art. 30bis, § 7, of the Act of 27 June 1969, and 'Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank.' This confirms the five-year maximum. The article does not mention invoice data; that part of the condition comes from the report to the King only. Claims unchanged.",
+    "Follow-up 2026-12-10: DPA advice 05/2024 (`dpa-advice-2024-05-programme-act-withholding`, SECONDARY) was added (new condition). It asked for the start of the five-year period; the sentence of art. 15/1, § 2 read on 9 December 2026 ('Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank') states none, so from when the five years run stays unknown on the saved texts. This concerns RSVZ's database, not a company's records.",
+    "Fable review 2026-12-10: the condition on DPA advice 05/2024 said the five-year maximum 'was found acceptable in principle'; the advice only says 'Indien een periode van 5 jaar passend lijkt' before asking for the starting point, so the condition now quotes those words instead of stating an approval.",
+    "Since art. 142 of the Programme Act of 30 May 2026 the public listing is 'een voor het publiek toegankelijke gegevensbank' in § 4, while the five-year limit sits in § 2 for 'de gegevensbank'. The saved text does not say whether the § 4 public database is the same database and so subject to the same limit."
   ],
   "secondOpinions": [
     {
@@ -65,6 +98,17 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-a20426bb-f2c8",
+      "propositionSha256": "412810fffa1f9c2bb3c3521e1d6acdf066cade07018f927a2b6473bbf13eeaae",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-a20426bb-f2c8",
+      "reviewedAt": "2026-12-10T15:19:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
   "review": {
@@ -72,9 +116,13 @@
     "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "1f0fd379788f4de7810fb48a92ad737dee724b6e92ac92a8b4fe8830f041b40b",
+    "propositionSha256": "412810fffa1f9c2bb3c3521e1d6acdf066cade07018f927a2b6473bbf13eeaae",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the report to the King of the royal decree of 17 July 2024 and art. 15/1 § 2 of royal decree no. 38, which sets the five-year maximum; the invoice-data part rests on the report only, as the limitations say. It describes the database a company consults for the RSVZ withholding, not the company's own retention."
+    "notes": "Formal review: read art. 15/1 § 2 of royal decree no. 38 (consolidated), the Report to the King of the royal decree of 17 July 2024 and DPA advice 05/2024 points 37-39; the five-year maximum is now carried by the binding sentence ('Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank'), invoice data and personal data are attributed to the Report only, the DPA text is quoted rather than paraphrased as approval, and the undefined start of the period and the § 2/§ 4 database question are stated as unknowns. Concerns RSVZ's database, not a construction company's own record keeping, which the record says. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-a20426bb-6d15",
+    "reviewedAt": "2026-12-10T15:18:06Z",
+    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
   "kind": "obligation",
   "title": "Principal or contractor paying for article 30bis works must withhold 15% (excl. VAT) and pay it to RSVZ when the payee is listed with self-employed social debts",
@@ -8,17 +8,13 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "At the payment, withhold 15 percent of the amount owed, excluding VAT, and pay it to RSVZ according to rules set by the King.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "At the payment, withhold 15 percent of the amount owed, excluding VAT, and pay it to RSVZ according to rules set by the King. The article also continues to apply in bankruptcy or any other concurrence of creditors, and in case of assignment, garnishment, pledge, giving in payment or a direct claim under article 5.110 of the Civil Code (§ 8).",
+    "evidenceIds": ["e1", "e2", "e5"]
   },
   "conditions": [
     {
-      "text": "At the moment of payment it has been established, on the basis of the publicly accessible database, that the payee has social debts.",
-      "evidenceIds": ["e1", "e2"]
-    },
-    {
-      "text": "The article continues to apply in bankruptcy or any other concurrence of creditors, and in case of assignment, garnishment, pledge, giving in payment or a direct claim under article 5.110 of the Civil Code.",
-      "evidenceIds": ["e5"]
+      "text": "At the moment of payment it has been established, on the basis of the publicly accessible database, that the payee has social debts (art. 15/1, § 6; since art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026, the consolidated § 6 refers to the database of § 4).",
+      "evidenceIds": ["e1", "e2", "e6", "e7"]
     }
   ],
   "exceptions": [
@@ -41,7 +37,7 @@
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Evidence is the archived Dutch consolidated eJustice text of the Programme Act of 22 December 2023 (NUMAC 2023048600, published 29 December 2023, text updated to 2 July 2026). It shows the amending article as enacted, not the current consolidated wording of the amended instrument; check later amendments of Royal Decree no. 38 (or the Code of Economic Law) and the French text in the Belgian Official Gazette.",
+    "Evidence is the archived Dutch consolidated eJustice text of the Programme Act of 22 December 2023 (NUMAC 2023048600, published 29 December 2023, text updated to 2 July 2026). It shows the amending article as enacted, not the current consolidated wording of the amended instrument; later amendments of Royal Decree no. 38 were checked on 2026-12-10: art. 142 of the Programme Act of 30 May 2026 (in force 11 June 2026) replaced § 4 and repointed §§ 5 and 6 to the § 4 database (e6, e7); the French text in the Belgian Official Gazette and the Code of Economic Law were not checked.",
     "Cross-check 2026-12-08: royal-decree-2024-07-17 art. 2, inserting art. 53bis/2 in the general regulation of 19 December 1967 (passage p-b9d6773462014da9695788aa), requires the withheld amount to be paid at the same time as the payment to the (sub)contractor and exclusively by transfer to the bank account of the RSVZ ('het Rijksinstituut'), with the information needed for allocation; arts. 53bis/3-53bis/4 (p-443122627e71cf3172e5c7c5) govern allocation to funds within 10 working days and refunds. Art. 3 (p-f0991cc899676379ce52ffa8) and the Justel header (p-2dd29c1cbcebe8f1d9358d0a, in force 1 July 2024) tie its commencement to Title 5 chapter 1 of the Programme Act of 22 December 2023. Current force not certified. Cross-check 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) notes give art. 15/1 (p-d1fd1bc5f33efbce48d7361d), art. 17bis §§ 1ter-1quinquies (p-c287c94742d6a704410f9234 notes, footnote 5) and arts. 23bis/1-23bis/3 (p-79e03f34c9e05ef215393aee, p-b0609055748760742e101aa4, p-d4fc40376c422faa2f6e736c) an entry into force of 1 July 2024 (Programme Act of 22 December 2023). The 30 October 2026 application date and the phased introduction come only from guidance (rsvz-withholding p-1240245f018e3618a0ddb72c, p-fc4f6ce8d1e9452c02bf26cd); whether any legal instrument sets them is unconfirmed: the text registered for one, rsvz-withholding-start-2026-10-30, has no copy and its existence is unconfirmed (NO_COPY, EXISTENCE_UNCONFIRMED). Current force not certified. (corrected after the Fable review of 2026-12-08)",
     "Flie does not process invoices or payments; any feature should at most surface an office-side reminder to check the official RSVZ service, never compute or claim a withholding as done.",
     "The enacted article 15/1 text in this archive provides a withholding-and-transfer obligation and an administrative fine; it does not itself contain a joint and several liability of the principal for the contractor's self-employed social debts comparable to article 30bis of the Law of 27 June 1969. Do not infer such liability from this proposition; the only liability reference is to amounts owed as jointly liable under article 15, paragraph 1, third paragraph, of Royal Decree no. 38 (a pre-existing company liability for partners' contributions).",
@@ -55,7 +51,9 @@
     "Note (Fable review 2026-12-08): whether any instrument sets 30 October 2026 is itself unconfirmed; the start instrument is unconfirmed rather than shown to be missing. On the archived texts art. 15/1 has been in force since 1 July 2024 (royal-decree-38-1967 p-d1fd1bc5f33efbce48d7361d); the § 6 duty arises only for a payee that the public database lists as a debtor at the time of payment (p-b318df032fa7a5a808cf9e5c); listing follows a notice and fifteen calendar days without settlement or payment plan (p-128cadafd96d426933a3f9ca); and RSVZ updates the database monthly 'chaque vendredi qui suit le dernier jeudi du mois' (inasti-withholding-fr p-69dc0b3e271b7290618c9d68; Dutch rsvz-withholding p-ce1e3209ab973ec87bfae7b9). 30 October 2026 is the Friday after the last Thursday (29 October) of October 2026, so with notices from 1 October 2026 it may simply be the first monthly publication of listed debtors, an operational date needing no deferring instrument; Liantis derives the date from those steps (liantis-rsvz-withholding p-42e1640fab4bce60885bc4d4) and OECCBB could not identify a decree (oeccbb-inasti-withholding-2026-10-26 p-9225c39e4c3c859b1bd8a4c6). The weekday match is an inference, not a text, and Liantis's 'uitgesteld' leaves open whether some decision postponed the start.",
     "Cross-check 2026-12-09 (RSZ notice, web page and OpenAPI file; guidance and a technical contract, not law; rsz-withholding-contractors-clients-notice p-45b42e3806f7a33108c54560, p-3b47ea8befe15ace3cfdb5c0; rsz-withholding-billretainment-webservice-page p-e98e921627d5e7089f18a3f5; rsz-withholding-billretainment-rest-openapi-v2, no indexed passage, member 'billretainmentV2.1 extern.yaml'): RSZ counts RSVZ debts among the 'sociale schulden', returns one social percentage (0, 15, 35 or 50) and one structured communication, and has the whole social withholding paid to the RSZ account 'Retenue Sociale Inhoudingen' (BE76 6790 0001 9295). These are three further RSZ sources on the guidance side of the conflict with royal-decree-2024-07-17 art. 53bis/2 (payment exclusively to the RSVZ account). Guidance against law: the conflict remains unsettled, and no archived amendment of art. 53bis/2 was found.",
     "Cross-check 2026-12-09 (RSZ notice, not law; rsz-withholding-contractors-clients-notice p-336c6516056c7f964822f266): RSZ states that 'De wetgeving inzake de verplichting tot inhouding op factuur voor sociale schulden van zelfstandigen voorziet geen beperking': the certificate that the same notice describes for limiting the RSZ withholding has no RSVZ counterpart. This matches art. 15/1, § 6 as enacted (programme-act-2023-12-22 p-79932ee0d71129741260fe12), which provides only for refund of any excess; the full 15% is withheld whatever the size of the debt.",
-    "Cross-check 2026-12-10 (Council of State advice 74.803 of 10 November 2023 on the preliminary draft, not law; council-of-state-advice-74803-programme-act-2023 passage p-ecee34de15814329a7994ff8): the Council describes the draft art. 15/1 as requiring the principal to withhold fifteen per cent 'en te storten aan het Rijksinstituut' (the RSVZ), and notes that, unlike arts. 30bis and 30ter of the Act of 27 June 1969, the withholding is 'niet beperkt tot het bedrag van de schulden' of the contractor. This only restates the draft wording that was enacted as art. 15/1, § 6 (payment to the RSVZ under rules set by the King); the advice predates the royal decree of 17 July 2024 and the RSZ guidance, says nothing about the bank account and takes no side in the account conflict, which stays unsettled. (Corrected after the Fable review of 10 December 2026.)"
+    "Cross-check 2026-12-10 (Council of State advice 74.803 of 10 November 2023 on the preliminary draft, not law; council-of-state-advice-74803-programme-act-2023 passage p-ecee34de15814329a7994ff8): the Council describes the draft art. 15/1 as requiring the principal to withhold fifteen per cent 'en te storten aan het Rijksinstituut' (the RSVZ), and notes that, unlike arts. 30bis and 30ter of the Act of 27 June 1969, the withholding is 'niet beperkt tot het bedrag van de schulden' of the contractor. This only restates the draft wording that was enacted as art. 15/1, § 6 (payment to the RSVZ under rules set by the King); the advice predates the royal decree of 17 July 2024 and the RSZ guidance, says nothing about the bank account and takes no side in the account conflict, which stays unsettled. (Corrected after the Fable review of 10 December 2026.)",
+    "The consolidated § 6 is quoted as e6: its first paragraph refers to the publicly accessible database 'bedoeld in paragraaf 4' (a database with evidential value in which a debtor is listed only after notice and fifteen calendar days; see lk-2927c93f-04ea-4a12-93be-570ac89d159b), whereas the enacted wording quoted as e1 refers to the database of paragraph 2. The second paragraph of § 6 (contractor paying a subcontractor, quoted as e2) says 'een voor het publiek toegankelijke gegevensbank' without a paragraph reference, in both versions.",
+    "Overlap: this record combines both payers; the consolidated text is also carried per payer by lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a (principal) and lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c (contractor), and the same duty as bill text by lk-6269f266-f26d-419c-bed4-074fe42cdc1a. The exclusions from 'social debts' (art. 15/1, § 1, 5°) are in lk-06568953-81fa-433e-a50f-d0e96f0af424 and lk-581d76b9-3466-41bc-acbe-1a7546151bda. No canonical record among them has been chosen."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -109,6 +107,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "� 8. Dit artikel blijft van toepassing in geval van faillissement of elke andere samenloop van schuldeisers alsook bij cessie, beslag onder derden, inpandgeving, inbetalinggeving of in artikel 5.110 van het Burgerlijk Wetboek bedoelde rechtstreekse vordering.\"."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 6. De opdrachtgever die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\naannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van de [2 voor het publiek\ntoegankelijke gegevensbank bedoeld in paragraaf 4]2, dat hij sociale schulden heeft, is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, volgens de door de Koning\nbepaalde regels."
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>"
     }
   ],
   "secondOpinions": [
@@ -123,16 +141,31 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-a20426bb-f2c8",
+      "propositionSha256": "d773712ba63a2f4e63fa0acbd820219c2e8d112d11c2bc41457912cdac3c06ab",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-a20426bb-f2c8",
+      "reviewedAt": "2026-12-10T15:19:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
+    "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "bf717bf2b5126e9ecac25ab032a6b2f40615c8167033e1db61994eeb129ab3ac",
+    "propositionSha256": "d773712ba63a2f4e63fa0acbd820219c2e8d112d11c2bc41457912cdac3c06ab",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 15/1, §§ 6 to 8, as inserted by art. 65 of the Programme Act of 22 December 2023 and art. 142 of the Programme Act of 30 May 2026, which only repoints the database reference in § 6; they support the 15 percent excluding VAT, the private-purpose exception and the continued application in insolvency for a company paying contractors or subcontractors. The 10 December line on Council of State advice 74.803 was checked against its passage and corrected: the advice says nothing about the payment account."
+    "notes": "Formal review: read art. 65 of the Programme Act of 22 December 2023 (art. 15/1 §§ 6-8 as enacted) and the consolidated § 6 of royal decree no. 38 with note (2) (art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026); the withholding of 15% of the amount owed excl. VAT, payment to RSVZ under rules set by the King, the § 7 private-purpose exception and the database trigger (now pointing to the § 4 database) are correctly stated, and § 8 is now in the action as a continuity rule rather than a condition. Directly relevant to a construction company paying contractors. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-a20426bb-6d15",
+    "reviewedAt": "2026-12-10T15:18:06Z",
+    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
   }
 }

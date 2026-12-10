@@ -1,11 +1,11 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
   "kind": "amendment",
   "title": "PC 124 stamps amending CAO of 14 February 2019 (151099/CO/124): registry erratum corrects art. 2 (French fourth and Dutch fifth paragraphs); CAO declared generally binding by royal decree of 23 June 2019",
   "actor": {
     "text": "Employers and workers within the scope of the PC 124 fidelity and bad-weather stamps CAO of 12 September 2013, in particular foreign employers posting workers to Belgium.",
-    "evidenceIds": ["e7", "e8"]
+    "evidenceIds": ["e7", "e8", "e10", "e9"]
   },
   "action": {
     "text": "Art. 2 of the 2019 CAO (replacing art. 1 § 2 of the 2013 stamps CAO) must be read as corrected by the registry erratum: the French fourth paragraph (a scheme comparable to fidelity stamps obliges the employer, under its home-country rules, to pay a premium on top of normal wages) and the Dutch fifth paragraph (bad-weather stamp contributions do not apply to foreign employers and their temporarily posted workers, who remain bound by the Belgian statutory guaranteed daily wage on bad-weather interruptions) are replaced by the corrected wording.",
@@ -23,8 +23,9 @@
   "limitations": [
     "Research package rq-38a404d93d62da4f2b3ca7e81434bffb (batch P1-039).",
     "Source is the deposited PC 124 collective agreement of 14 February 2019 (151099/CO/124) with the registry's erratum. It was declared generally binding by royal decree of 23 June 2019 (archived as pc124-stamps-cao-binding-2019-06-23, Belgian Official Gazette table of contents of 11 July 2019), which reproduces the agreement. Art. 4 (context): in force 1 January 2019, same duration and termination as the CAO of 12 September 2013 it amends (indefinite). Later amendments of the 2013 stamps CAO after 2019 were not searched.",
-    "The substance of the posted-worker rules (stamps as conditions to respect, the EU-employer fidelity exemption, the bad-weather exclusion and the Limosa registration) is already covered by proposition lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c; this proposition only adds the erratum and the generally binding decree, which that proposition marks as not verified. The Dutch text annexed to the royal decree (archived Dutch Gazette page) carries the corrected Dutch fifth paragraph ending in 'te respecteren'; the French Gazette text is not archived, so whether it carries the corrected French fourth paragraph ('prime de Noël') was not checked.",
-    "Research proposition only (PROPOSED, review null), not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist."
+    "The substance of the posted-worker rules (stamps as conditions to respect, the EU-employer fidelity exemption, the bad-weather exclusion and the Limosa registration) is already covered by proposition lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c; that proposition now also records the royal decree of 23 June 2019 as read, so what this proposition adds is the registry erratum to art. 2; the generally binding status is recorded in both records. The Dutch text annexed to the royal decree (archived Dutch Gazette page) carries the corrected Dutch fifth paragraph ending in 'te respecteren'; the French Gazette text is not archived, so whether it carries the corrected French fourth paragraph ('prime de Noël') was not checked.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+    "Initial review (Opus, Fable): the scope of the 2019 agreement (employers and workers of the construction joint committee) is art. 1 of the agreement (evidence e10); the focus on foreign employers comes from art. 2 (evidence e9). The Dutch annex of the royal decree of 23 June 2019 was read and carries the corrected fifth paragraph; the uncorrected deposited Dutch fifth paragraph was not compared, so what exactly the erratum changed in the Dutch text is not stated here."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -121,6 +122,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Artikel 2. Artikel 1, § 2 van de voormelde cao van Article 2. L'article 1er, §2 de la CCT précitée du 12"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-cao-2019-02-14-stamps",
+      "sourceSha256": "55e204f49a03884039f776648a52105e45aaba9e0598dbac56d390dc9ed83e3c",
+      "passageId": "p-3394423aebe19728bd0da889",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 1. Deze CAO is van toepassing op de"
     }
   ],
   "review": {
@@ -128,10 +139,14 @@
     "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "58576f617ddb70d1d26c6bb59b5c3d0132a604e0ecb56c1940be28232d4fdfbd",
+    "propositionSha256": "eed0bcafe67356a3b5a8023774e0159ba0108a84da6d7814838ebefdfa4e1459",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the registry erratum and Art. 2 and 4 of the PC 124 stamps CAO of 14 February 2019, and Art. 1 and the annex of the royal decree of 23 June 2019, support the corrected paragraphs and the generally binding status. It concerns the stamp rules for foreign employers posting workers to Belgian construction sites."
+    "notes": "Formal review: read the registry erratum (both corrections), arts. 1 and 2 of the PC 124 CAO of 14 February 2019 and art. 1 of the binding royal decree of 23 June 2019; the erratum's paragraphs and languages, the registration date and the binding decree are stated correctly. Applicability checked: yes (PC 124; relevant to construction companies that post workers to Belgium or work with posting subcontractors).",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-30cf10dd-71d4",
+    "reviewedAt": "2026-12-10T15:12:36Z",
+    "result": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-FINAL_REVIEW-run-fin-opus-30cf10dd-71d4.json"
   },
   "secondOpinions": [
     {
@@ -139,6 +154,17 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-30cf10dd-c5a2",
+      "propositionSha256": "eed0bcafe67356a3b5a8023774e0159ba0108a84da6d7814838ebefdfa4e1459",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-30cf10dd-c5a2",
+      "reviewedAt": "2026-12-10T15:12:46Z",
+      "result": "docs/legal-knowledge/review/results/lp-30cf10dd82e2fcd797d3e3d8-FINAL_REVIEW-run-fin-fable-30cf10dd-c5a2.json"
     }
   ]
 }

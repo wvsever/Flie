@@ -15,6 +15,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De gegevens die tijdelijk in het apparaat kunnen worden opgeslagen vormen geen bewijs van de correcte registratie van de aanwezigheid van een bepaalde persoon op de arbeidsplaats."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-1926ae2ebd268f41dcf50512",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de registraties moeten in real time plaatsvinden; registraties met"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-1926ae2ebd268f41dcf50512",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een vertraging van meer dan 10 minuten worden niet aanvaard."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-eefa8d21888b7ebcdd0a1e58",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "createdPresenceRegistration: deze eigenschap beschrijft de gecreëerde"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vrijgesteld van de verplichting om op dat moment aanwezigheden te registreren."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die u inroept om geen aanwezigheden te laten registreren kan eventueel geverifieerd"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dat geval is er geen aanwezigheidsregistratie gebeurd. Deze situatie kan niet rechtgezet"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-b76043a35b1691c05c290d6d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "betrokken persoon riskeert een sanctie bij een"
     }
   ],
   "actor": {
@@ -25,13 +95,24 @@
     "text": "Data temporarily stored in the device do not prove that the presence of a given person at the workplace was correctly registered.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "RSZ's REST user guide 1.4 of 3 September 2026 (rsz-checkinatwork-rest-user-guide-1-4, technical guidance, INSTRUCTION, not law): the webservice accepts only registrations made in real time, not those sent more than 10 minutes late, and confirms each created registration in its answer; a time held in a device and sent later than that is not accepted as a registration.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "RSZ procedures v5.0 (INSTRUCTION, not law, undated): a failure of the infrastructure exempts workers from registering at that moment, if verifiable; a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Read from the archived Justel consolidated text of royal-decree-2014-02-11, updated only to 19 December 2022. The royal decree of 16 September 2026 (checkinatwork-amendment-royal-decree-2026-09-16, in force 1 January 2027) amends arts. 1, 4, 7, 8, 9 and 11 and repeals art. 10 but does not amend art. 2, so this paragraph keeps its wording before and after 1 January 2027 as far as that decree is concerned. Amendments between 19 December 2022 and 16 September 2026, if any, and the Programme Act of 30 May 2026 were not checked; Justel has no 2027 consolidation yet.",
-    "Relevant to offline operation: an offline-queued check-in is not an official registration until it reaches the RSZ database. Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Read from the archived Justel consolidated text of royal-decree-2014-02-11, updated only to 19 December 2022. The royal decree of 16 September 2026 (checkinatwork-amendment-royal-decree-2026-09-16, in force 1 January 2027) amends arts. 1, 4, 7, 8, 9 and 11 and repeals art. 10 but does not amend art. 2, so this paragraph keeps its wording before and after 1 January 2027 as far as that decree is concerned. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked; the Programme Act of 30 May 2026 (programme-act-2026, arts. 124 to 131) does not amend the decree and requires data to be sent immediately to the database (art. 126, recorded in lk-8d0d007c-fcb1-432b-9199-299fdf755dfe); Justel has no 2027 consolidation yet.",
+    "Relevant to offline operation: an offline-queued check-in is not an official registration until it reaches the RSZ database. Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and procedures v5.0 (guidance, not law) were added: late data are not accepted and a forgotten registration cannot be corrected, which agrees with art. 2. The limitation that the Programme Act of 30 May 2026 was not checked was corrected (it does not amend art. 2). Committee report 024 says nothing on device data."
   ],
   "secondOpinions": [
     {
@@ -43,12 +124,12 @@
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "f08bacee24b824eb8b35ac7056b6083b287b851054756c73a8abb297a63cd4a2",
+    "propositionSha256": "76dccefa3028bfc58879f441d0730445ec73fe9097a307db5230e791960eacf1",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 2, last paragraph was read and is not amended by the 2026 decree; data held in a device are no proof of registration. It applies to offline check-ins a company's workers make on a device."
+    "notes": "Reviewed by Fable against the saved texts: art. 2 of the royal decree of 11 February 2014 was read in full with the cited pages of RSZ's REST user guide 1.4 and procedures v5.0, which are marked as guidance; every claim has a quote that says it. It applies to a construction company whose app queues check-ins offline: data held in a device are not the official registration."
   }
 }

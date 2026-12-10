@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
   "kind": "threshold",
   "title": "Royal decree of 27 December 2007, article 31: declaration-of-works exemptions below 30,000 and 5,000 euro",
@@ -13,7 +13,12 @@
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The EUR 30,000 and EUR 5,000 limits are annotated as inserted by royal decree 2013-12-21/07, art. 3, with entry into force on 1 January 2014; the annotation is not itself the legal instrument.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "quantities": [
     {
       "text": "Below 30,000.00 EUR excluding VAT with no subcontractor.",
@@ -56,6 +61,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "toepassing op aannemers die een beroep doen op één enkel onderaannemer voor de hen toevertrouwde\nwerkzaamheden waarvan het totale bedrag zonder belasting op de toegevoegde waarde lager is dan 5.000,00\nEUR.]1"
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b",
+      "passageId": "p-2846003fe10ab52a8ea7e457",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<KB 2013-12-21/07, art. 3, 007; Inwerkingtreding : 01-01-2014>"
     }
   ],
   "secondOpinions": [
@@ -72,14 +87,13 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819",
-    "propositionSha256": "bfe050f8c5da25f9760f3b786a4aa206638113a0d5d672788d82ea8136fa8bc9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 31 of the royal decree of 27 December 2007 sets the thresholds as claimed."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "SUPERSEDES",
+      "target": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "evidenceIds": ["e1"],
+      "note": "Replaces the first-publication wording of art. 31 (EUR 25,000 without a subcontractor, lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea) with the consolidated thresholds of EUR 30,000 and EUR 5,000 in force from 1 January 2014. The claims of this record are unchanged; only the relationship is added."
+    }
+  ]
 }
