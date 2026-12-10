@@ -1163,6 +1163,14 @@ The annex III models of the heating decree, which Codex gives only as links: the
 |---|---|---|---|---|---|---|
 | `flemish-central-heating-annex-iii-forms-gazette-2019-09-26` | [Belgian Official Gazette](https://www.ejustice.just.fgov.be/mopdf/2019/09/26_1.pdf#page=192), 26 September 2019, first edition, PDF pages 192 to 196 (pp. 88846 to 88850): art. 221 of the Flemish government decree of 3 May 2019 replacing the models of the cleaning certificate, combustion certificate and inspection report in annex III of the decree of 8 December 2006; the forms' text layer does not extract, so they were read from the rendered pages | browser | LEGISLATION | VERIFIED | 200,271 | `bca0258682194bad274e8a90b1572c4e90d0bafb69483751b0718962edda365d` |
 
+## Copies taken on 10 December 2026 (conflict row 49)
+
+Saved to check whether art. 78 of the Criminal Code was changed to multiply fines of special laws by ten, as the Council of State advised (row 49 of [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d)). It does not amend art. 78 or the National Register Act. Justel's page of the Act of 29 February 2024 introducing Book I, retrieved again the same day, was byte-identical to `criminal-code-book-1-introduction-act-2024-02-29` (text updated to 2 April 2026), so no second copy was kept.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `criminal-code-harmonisation-act-i-2026-03-03` | [Justel](https://www.ejustice.just.fgov.be/eli/wet/2026/03/03/2026001612/justel), Act of 3 March 2026 harmonising the Justice legislation in force with the Criminal Code of 29 February 2024 (I); enters into force with Books I and II (art. 130 as replaced); text updated to 2 April 2026 | fetch | LEGISLATION | VERIFIED | 101,268 | `ac14421bbfa717d04f61d9bc77790002e47e1fb7470d6ef7e8ecf775450031bf` |
+
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.

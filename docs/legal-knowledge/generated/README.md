@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 951. Passage ranges: 117581.
+Sources: 952. Passage ranges: 117763.
 
 ## Extraction status
 
-- EXTRACTED: 929
+- EXTRACTED: 930
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -426,6 +426,7 @@ Sources: 951. Passage ranges: 117581.
 | [Act of 29 February 2024 introducing Book I of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-1-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 166 |
 | [Act of 29 February 2024 introducing Book II of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-2-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 913 |
 | [Act of 30 March 2026 harmonising the statutory provisions of Justice with the Criminal Code of 29 February 2024 II, Justel text](sources/criminal-code-harmonisation-act-2026-03-30-ii.md) | VERIFIED | EXTRACTED | 324 |
+| [Act of 3 March 2026 harmonising the Justice legislation in force with the Criminal Code of 29 February 2024 (I), Justel text](sources/criminal-code-harmonisation-act-i-2026-03-03.md) | VERIFIED | EXTRACTED | 182 |
 | [Act of 30 March 2026 harmonising the Justice legislation in force with the Criminal Code of 29 February 2024 II, Justel text](sources/criminal-code-harmonisation-act-ii-2026-03-30.md) | VERIFIED | EXTRACTED | 324 |
 | [Act of 5 March 1952 on criminal surcharges (opdeciemen) on criminal fines, Justel consolidated text](sources/criminal-surcharges-act-1952-03-05.md) | VERIFIED | EXTRACTED | 14 |
 | [Act of 15 January 1990 on the Crossroads Bank for Social Security, Justel consolidated text (art. 8: national register and BIS numbers)](sources/crossroads-bank-act-1990.md) | VERIFIED | EXTRACTED | 155 |

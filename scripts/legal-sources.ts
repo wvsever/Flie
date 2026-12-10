@@ -136,7 +136,14 @@ interface LegalSource {
    * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -10032,6 +10039,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873',
+  },
+  {
+    id: 'criminal-code-harmonisation-act-i-2026-03-03',
+    title:
+      'Act of 3 March 2026 harmonising the Justice legislation in force with the Criminal Code of 29 February 2024 (I), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2026/03/03/2026001612/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ac14421bbfa717d04f61d9bc77790002e47e1fb7470d6ef7e8ecf775450031bf',
   },
   {
     id: 'special-act-institutional-reform-1980-08-08',
