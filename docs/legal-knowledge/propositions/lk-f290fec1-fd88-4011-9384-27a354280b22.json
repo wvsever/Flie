@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f290fec1-fd88-4011-9384-27a354280b22",
   "kind": "exception",
-  "title": "Royal decree no. 1 on VAT art. 13: a simplified invoice is allowed when the amount is at most EUR 100 excluding VAT, under ministerial conditions for sector practice, for documents treated as an invoice, and since 1 January 2025 under the small-business exemption scheme; it still needs date and sequential number, supplier identity and VAT number, the customer's VAT number or name and address, the nature of the goods or services and the taxable amount and VAT per rate, but is excluded when the customer owes the VAT under VAT Code art. 51, § 2",
+  "title": "Royal decree no. 1 on VAT art. 13: a simplified invoice is allowed when the amount is at most EUR 100 excluding VAT, under ministerial conditions for sector practice, for documents treated as an invoice, and since 1 January 2025 under the small-business exemption scheme; it still needs date and sequential number, supplier identity and VAT number, the customer's VAT number or name and address, the nature of the goods or services and the taxable amount and VAT per rate, but is excluded when the customer owes the VAT under VAT Code art. 51, §§ 2 or 4",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -142,10 +142,10 @@
   "limitations": [
     "Research package rq-b4f2f20e4e6568a29cc765c01d90cfa3. Assigned passages cited: p-7d515bffaa82d4d782428ab9.",
     "Source: royal decree no. 1 of 29 December 1992 on the payment of VAT, Justel consolidated Dutch text marked 'tekstbijwerking tot 31-12-2025'. The Justel copy replaces section signs, degree signs and accented letters with U+FFFD; quotes avoid those characters. Whether every amendment up to that date is included was not verified: art. 28 already shows the change made by the royal decree of 17 December 2025, art. 17, § 2 does not (see the art. 17 proposition).",
-    "The exclusion also covers certain cross-border operations (VAT Code arts. 14, § 3, 15, §§ 1-2, 25ter and 39bis), not summarised. Royal decree no. 3 art. 3, § 2 lets the deduction follow ministerial conditions in these cases; those conditions were not read. That the art. 20 reverse charge falls under VAT Code art. 51, § 2 is a reading of the cross-reference, not quoted text.",
+    "The exclusion also covers certain cross-border operations (VAT Code arts. 14, § 3, 15, §§ 1-2, 25ter and 39bis), not summarised. Royal decree no. 3 art. 3, § 2 lets the deduction follow ministerial conditions in these cases; those conditions were not read. That the art. 20 reverse charge falls under VAT Code art. 51, §§ 2 or 4 is a reading of the cross-reference, not quoted text.",
     "The 1 January 2025 date of case 4° comes from Justel's amendment note (2) under the article, which also marks mention 2° as changed; the note is an annotation of the consolidation, not rule text, and the amending royal decree of 15 December 2024 was not read.",
     "For Flie: small repair invoices of at most EUR 100 excluding VAT may use fewer mentions, but not for reverse-charge construction work between contractors. Flie should not reduce invoice fields automatically.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -153,7 +153,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "a19f3e892d4e61e6dbbaa2c100ca10cd8e188e08824bc41d4e49f8b5ff576c89",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: royal decree no. 1 art. 13 read in full; the four cases, the remaining mentions and the exclusion where the customer owes the VAT under VAT Code art. 51, §§ 2 or 4 match, and the 2025 date is disclosed as an annotation. It applies to small invoices of a company running Flie, not to reverse-charge works."
+  }
 }

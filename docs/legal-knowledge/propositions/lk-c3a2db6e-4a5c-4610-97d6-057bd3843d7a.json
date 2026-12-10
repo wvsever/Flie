@@ -27,7 +27,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "kan de aanbestedende overheid eisen dat de ondernemer en die entiteiten hoofdelijk aansprakelijk zijn voor de uitvoering van de opdracht"
+      "quote": "kan de aanbestedende overheid eisen dat de ondernemer en die entiteiten hoofdelijk aansprakelijk zijn voor de uitvoering van de opdracht, voor zover deze mogelijkheid om hoofdelijke aansprakelijkheid te eisen niet werd uitgesloten in de opdrachtdocumenten."
     },
     {
       "id": "e3",
@@ -58,6 +58,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In het geval van overheidsopdrachten voor werken, diensten en plaatsings- of installatiewerkzaamheden in het kader van een opdracht voor leveringen kan de aanbestedende overheid eisen dat bepaalde kritieke taken rechtstreeks door de inschrijver zelf worden verricht"
+    },
+    {
+      "id": "e6",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-fdbf943c15acaf6f12a06d14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "of wanneer de offerte door een combinatie van ondernemers als bedoeld in artikel 8,"
     }
   ],
   "actor": {
@@ -65,13 +75,13 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "The operator may rely on other entities' capacities for a given contract; the authority may require joint and several liability for economic and financial criteria and may require critical tasks to be done by the tenderer itself.",
-    "evidenceIds": ["e1", "e2", "e5"]
+    "text": "The operator may rely on other entities' capacities for a given contract; the authority may require joint and several liability for economic and financial criteria and may require critical tasks to be done by the tenderer itself or, for a combination of operators, by one of its members.",
+    "evidenceIds": ["e1", "e2", "e5", "e6"]
   },
   "conditions": [
     {
-      "text": "Joint liability is effective only if the entity relied on accepts it in writing; without that acceptance its capacity cannot be relied on.",
-      "evidenceIds": ["e3"]
+      "text": "The authority may require joint liability only if the contract documents did not exclude that possibility; it is effective only if the entity relied on accepts it in writing, and without that acceptance its capacity cannot be relied on.",
+      "evidenceIds": ["e2", "e3"]
     }
   ],
   "exceptions": [
@@ -88,7 +98,24 @@
     "The Act governs the award (and some execution aspects) of public contracts by contracting authorities; private construction contracts are outside it.",
     "The detailed rules the King may set and the art. 71 selection criteria were not read.",
     "For Flie: subcontractors working on a public-works site can be recorded in Flie with their company details; a contractual requirement that certain critical tasks be done by the company's own staff could be shown to the office as a site note, not enforced on workers.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
+    "propositionSha256": "688a2e9d644ba3ddf5960147f91e44c1d96acf990b4451d3be9ca5c71c9d0b3d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 78 was read in full; reliance on other entities, the joint liability with its written acceptance, the saving of other joint-liability regimes and the critical tasks are each quoted. It applies to a construction company that tenders with the capacity of a subcontractor or group company, or that lends its capacity to another tenderer."
+  }
 }

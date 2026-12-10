@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+  "kind": "exception",
+  "title": "Vlaanderen guidance pages (not law) on the demolition exemption from the general EPC NR and minimum-label duties for non-residential buildings: buildings with a granted demolition permit are exempt if the owner (or long or building leaseholder) reports this at the latest one month before the EPC must be renewed and proves completion of the demolition within five years according to the EPC guidance page, or within six years according to the renovation-obligation page; the exemption never applies to transfers",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c",
+      "passageId": "p-0d44efd78f554f65197013ac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Gebouwen waarvoor een sloopvergunning werd verleend, krijgen een vrijstelling van deze verplichtingen. De eigenaar (of erfpachter/opstalhouder) meldt dit uiterlijk één maand voor het EPC vernieuwd moet worden en bewijst binnen vijf jaar dat de sloopwerken werden voltooid. Let op: deze uitzondering geldt niet in geval van overdracht. Bij alle notariële overdrachten blijft een EPC NR nodig."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-a9214ca26b4ce482ab2913d6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Gebouwen waarvoor een sloopvergunning werd verleend, moeten niet voldoen aan de EPC-plicht. De eigenaar (of erfpachter/opstalhouder) meldt dit uiterlijk één maand voor het EPC vernieuwd moet worden en bewijst binnen 6 jaar dat de sloopwerken werden voltooid."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c",
+      "passageId": "p-0d44efd78f554f65197013ac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zo moet elke niet-residentiële gebouweenheid binnen de 5 jaar na verkoop en andere overdrachten, en bij erfpacht en opstalrecht, verplicht aan een aantal energiebesparende maatregelen voldoen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zo moet elke niet-residentiële gebouweenheid binnen de 6 jaar na verkoop en andere overdrachten verplicht aan een aantal energiebesparende maatregelen voldoen,"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-a9214ca26b4ce482ab2913d6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Let op: deze uitzondering geldt niet in geval van overdracht (bovenstaand puntje 2023)."
+    }
+  ],
+  "actor": {
+    "text": "The owner, long leaseholder or building leaseholder of a non-residential building with a granted demolition permit.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Reports the demolition permit before the EPC renewal date and later proves the demolition was completed, to be exempt from the general EPC NR and label duties.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "A demolition permit has been granted.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The exemption does not apply on transfer: every notarial transfer still needs an EPC NR.",
+      "evidenceIds": ["e1", "e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Report at the latest one month before the EPC must be renewed.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Proof of completed demolition: within five years (EPC guidance page) or within six years (renovation-obligation page). The same pages also differ on the renovation term itself, five against six years.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "flemish-nonresidential-energy-guidance and flemish-nonresidential-renovation-obligation is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
+    "The two guidance pages conflict (five or six years). The six-year renovation term is confirmed by the archived Energiebesluit art. 9.3.1 (see the companion proposition on the measures); the legal basis and term of the demolition exemption were not found in the archived passages read. Until the instrument is read the proof term is unknown; neither page is a legal source for it.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

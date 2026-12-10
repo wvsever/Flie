@@ -55,7 +55,6 @@ NOTICE = re.compile(
 # decision: source ID -> SHA-256 of the copy. Any other copy, or a changed copy, must pass.
 KNOWN = {
     "brussels-lez-gazette-2022-07-11": "3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c",
-    "brussels-roadworks-decree-2019-gazette-annexes": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
     "flemish-lez-annex-gazette-2017-05-09": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
     "gazette-1999-05-21-works-signalling-annexes": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac",
     "gazette-2025-04-29-codt-r-iv-1-1": "fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66",

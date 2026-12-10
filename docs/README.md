@@ -16,6 +16,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
+| Standards in structured form (EN 16931 for invoicing) | [docs/legal-knowledge/standards/README.md](legal-knowledge/standards/README.md) |
 | Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
 | Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
