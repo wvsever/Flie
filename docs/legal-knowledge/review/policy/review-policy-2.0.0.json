@@ -1,15 +1,36 @@
 {
- "policyVersion": "2.0.0",
- "acceptedOn": "2026-12-10",
- "basis": ["ADR 0058 amendment of 10 December 2026", "D-837fb9d3-b08d-4746-a4c2-f556658b28f7"],
- "honours": ["1.0.0"],
- "scheduledFamilies": ["Opus", "Sonnet"],
- "qualifyingFamilies": ["Fable", "Opus", "Sonnet"],
- "tiers": {
-  "P0": {"requirements": [{"families": ["Opus"], "sessions": 2, "blind": true}], "audit": null},
-  "P1": {"requirements": [{"families": ["Sonnet", "Opus"], "sessions": 1}, {"families": ["Opus"], "sessions": 1}], "audit": null},
-  "P2": {"requirements": [{"families": ["Sonnet", "Opus"], "sessions": 1}], "audit": {"families": ["Opus"], "rate": 0.10, "seed": "lr5-audit-2.0.0"}},
-  "P3": {"requirements": [{"families": ["Sonnet", "Opus"], "sessions": 1}], "audit": {"families": ["Opus"], "rate": 0.05, "seed": "lr5-audit-2.0.0"}},
-  "UNKNOWN": {"requirements": [{"families": ["Sonnet", "Opus"], "sessions": 1}, {"families": ["Opus"], "sessions": 1}], "audit": null}
- }
+  "policyVersion": "2.0.0",
+  "acceptedOn": "2026-12-10",
+  "basis": ["ADR 0058 amendment of 10 December 2026", "D-837fb9d3-b08d-4746-a4c2-f556658b28f7"],
+  "honours": ["1.0.0"],
+  "scheduledFamilies": ["Opus", "Sonnet"],
+  "qualifyingFamilies": ["Fable", "Opus", "Sonnet"],
+  "tiers": {
+    "P0": {
+      "requirements": [{ "families": ["Opus"], "sessions": 2, "blind": true }],
+      "audit": null
+    },
+    "P1": {
+      "requirements": [
+        { "families": ["Sonnet", "Opus"], "sessions": 1 },
+        { "families": ["Opus"], "sessions": 1 }
+      ],
+      "audit": null
+    },
+    "P2": {
+      "requirements": [{ "families": ["Sonnet", "Opus"], "sessions": 1 }],
+      "audit": { "families": ["Opus"], "rate": 0.1, "seed": "lr5-audit-2.0.0" }
+    },
+    "P3": {
+      "requirements": [{ "families": ["Sonnet", "Opus"], "sessions": 1 }],
+      "audit": { "families": ["Opus"], "rate": 0.05, "seed": "lr5-audit-2.0.0" }
+    },
+    "UNKNOWN": {
+      "requirements": [
+        { "families": ["Sonnet", "Opus"], "sessions": 1 },
+        { "families": ["Opus"], "sessions": 1 }
+      ],
+      "audit": null
+    }
+  }
 }

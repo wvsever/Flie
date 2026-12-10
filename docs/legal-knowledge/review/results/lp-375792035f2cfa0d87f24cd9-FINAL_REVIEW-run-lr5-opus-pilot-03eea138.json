@@ -1,361 +1,337 @@
 {
- "schemaVersion": "1.1.0",
- "protocolVersion": "1.1.0",
- "policyVersion": "2.0.0",
- "packageId": "lp-375792035f2cfa0d87f24cd9",
- "phase": "FINAL_REVIEW",
- "actor": {
-  "role": "REVIEWER",
-  "family": "Opus",
-  "sessionId": "run-lr5-opus-pilot-03eea138",
-  "assignedBy": "run-lr5-orchestrator"
- },
- "baseCommit": "fb783000f67d41954b52d59dceb5e06dd88c85d0",
- "startedAt": "2026-12-10T19:23:24Z",
- "completedAt": "2026-12-10T19:31:17Z",
- "assigned": [
-  "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
-  "lk-3a795633-5e0a-42de-84ba-1a78e882d91f"
- ],
- "items": [
-  {
-   "propositionId": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
-   "inputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "AUTHORITY",
-     "severity": "MAJOR",
-     "path": "/action/text",
-     "explanation": "The art. 30ter scope (activities of security services under the royal decree of 7 November 1983, and the listed meat-sector activities) is evidenced only by RSZ guidance (e3, e24, e25). Art. 30ter, § 1, 1° itself leaves the activities to the King. The binding instrument is archived: royal decree of 27 December 2007 art. 1 (security, in force 1 September 2013) and art. 2 (meat sector, from 1 November 2013). For the fiscal part these same articles define art. 53, first paragraph, 1°, b) of the Recovery Code. A construction company that engages a guarding firm for a site is within this scope, so the binding source matters. (Reviewer's root-cause note: Guidance used where binding text was archived.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e3",
-      "e24",
-      "e25"
-     ],
-     "proposedCorrection": "Cite art. 30ter, § 1, 1° (social-security-act-1969) and royal decree of 27 December 2007 arts. 1 and 2 (royal-decree-2007-12-27) as the binding definition, and keep RSZ's notice as corroborating guidance."
-    },
-    {
-     "id": "f2",
-     "code": "COVERAGE",
-     "severity": "MINOR",
-     "path": "/title",
-     "explanation": "The title says 'Scope of invoice withholding' without restricting it to the social part. The fiscal part's definition (Recovery Code art. 53, first paragraph, 1°, a) and b)) is archived and was apparently read (the limitation cites its 'vierde lid'), but it is not cited as evidence. It matches art. 30bis, § 1, 1°, a) and the RD 2007 arts. 1-2 sectors. (Reviewer's root-cause note: Fiscal part implied but not evidenced.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e4"
-     ],
-     "proposedCorrection": "Either restrict the title to the social (RSZ/PDOK/FBZB and RSVZ) part, or cite recovery-code-art-53 for the fiscal part."
-    },
-    {
-     "id": "f3",
-     "code": "MODALITY",
-     "severity": "MINOR",
-     "path": "/conditions/3/text",
-     "explanation": "The RSZ FAQ sentence 'geldt de verplichting alleen voor werken in onroerende staat' can be read as excluding the art. 30ter sectors (security, meat) from the RSVZ part, rather than excluding ready-mix concrete. On that reading the FAQ and RD 38 art. 15/1, § 1, 1° do not conflict. The record presents only the ready-mix concrete reading of the FAQ, which may overstate the open question. (Reviewer's root-cause note: Single reading of ambiguous guidance.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e5",
-      "e17"
-     ],
-     "proposedCorrection": "Add the alternative reading of the FAQ (contrast with the art. 30ter sectors) next to the ready-mix concrete reading. Keep the legal-instrument default unchanged."
-    },
-    {
-     "id": "f4",
-     "code": "ATOMICITY",
-     "severity": "MINOR",
-     "path": "/action",
-     "explanation": "One definition record holds three independently amendable scopes: art. 30bis, § 1, 1°, a) (Act); the art. 30ter sectors (royal decree); and the RSVZ part (RD 38 art. 15/1). It also notes a guidance conflict. The actor text names only art. 30bis, § 4, although the RSVZ trigger (art. 15/1, § 6: debts shown in RSVZ's public database at the time of payment) differs. (Reviewer's root-cause note: Several instruments merged.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e17",
-      "e19",
-      "e20",
-      "e21"
-     ],
-     "proposedCorrection": "Consider splitting by instrument, or at least name art. 30ter, § 4 and RD 38 art. 15/1, § 6 as the withholding duties for their scopes."
-    }
-   ],
-   "passages": [
-    {
-     "passageId": "p-82748d2754e0597e53edb95b",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-f4cb9a08f36715be585e07a5",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-49530b685da9d5e9832473a1",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-7e97c5d518e9031e741e504a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-39724ffff6e0abd8e3c59e11",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-3facccfc250e8073957717a1",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "50% cap and neutralisation; not scope."
-    },
-    {
-     "passageId": "p-7cd56ef9fff3f91ac7a313ec",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Website navigation."
-    },
-    {
-     "passageId": "p-1625af96d7713c7c1d20f6bb",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-f65e2c724b361ed10522c2c9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-f95d6ca468b7c394cc827a0a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-3f90f29074a4579c24f04cf0",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-10a64382f6f0dd09f0c3f5fc",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-faf430ac29c89365f6b2adfa",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-8d14f69d7037e52330230aff",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-835cea407a08e525d4611153",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-c50b6145b1048f05bb01948d",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Art. 30 (mandataries); unrelated."
-    },
-    {
-     "passageId": "p-e912ae67d2080c9e4ec2ce1c",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-a964831a4a1f524fc32f8353",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-692043f80134e76e962c7885",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-2568cc1f49a6be9966f4b97e",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-598ed73ca5f65638c93131da",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-2e81f493b150b2b7a3791242",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-d256381376ae461ceb970f84",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-424476065e5497d5fae724d0",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-1cb965b4c927929995ec5798",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-07a31f6a647d23be01194a45",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-5db32d1792ae9049d88c4cdb",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-23d186a4b7dc169a2794c7f9",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Programme Act art. 64 (budget); unrelated."
-    },
-    {
-     "passageId": "p-b42e1df68b467648f98073f6",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-79932ee0d71129741260fe12",
-     "outcome": "CONTEXT_ONLY",
-     "note": "RD 38 art. 15/1 §§ 4-8 (RSVZ withholding trigger and 15%)."
-    }
-   ],
-   "unreadSources": [
-    "Royal decree of 4 March 1975 (PC 124) art. 1, a, fourth/fifth paragraph, 28th indent (ready-mix concrete)",
-    "VAT royal decree no. 1 of 29 December 1992 art. 20, § 2",
-    "Royal decree of 7 November 1983 establishing the joint committee for security services"
-   ],
-   "attestation": {
-    "propositionSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "It defines which works trigger the invoice-withholding duties of a construction company acting as principal or contractor, including when it engages security firms.",
-    "blind": true
-   },
-   "notes": "The art. 30bis, § 1, 1°, a) definition, the 33 agricultural exclusions, the § 1, 1°, b) carve-out and the RSVZ default from RD 38 art. 15/1 (in force 1 July 2024 per annotation) are correct."
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-375792035f2cfa0d87f24cd9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-pilot-03eea138",
+    "assignedBy": "run-lr5-orchestrator"
   },
-  {
-   "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
-   "inputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "findings": [
+  "baseCommit": "fb783000f67d41954b52d59dceb5e06dd88c85d0",
+  "startedAt": "2026-12-10T19:23:24Z",
+  "completedAt": "2026-12-10T19:31:17Z",
+  "assigned": [
+    "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f"
+  ],
+  "items": [
     {
-     "id": "f1",
-     "code": "CONDITIONS",
-     "severity": "MAJOR",
-     "path": "/action/text",
-     "explanation": "The action reduces the statutory mechanism of Recovery Code art. 55, § 5 to RSZ's two branches. The cited passage also provides (a) that the payer, having found through the database that it must withhold, invites the co-contractor to provide a certificate, and (b) that the payer must withhold 15% of the amount it owes excluding VAT if the co-contractor does not provide the certificate within the month after the request (or confirms debts above the withholding). Neither is in the record. A feature built from it could wait indefinitely for a certificate. (Reviewer's root-cause note: Guidance branches used as the whole mechanism.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e5",
-      "e6"
-     ],
-     "proposedCorrection": "Add as conditions or actions: the payer's invitation to the co-contractor (art. 55, § 5, second paragraph), and the fallback to the full 15% when no certificate is provided within one month after the request, citing p-2bba2ae34f1f7d38f95a79c2."
+      "propositionId": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+      "inputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The art. 30ter scope (activities of security services under the royal decree of 7 November 1983, and the listed meat-sector activities) is evidenced only by RSZ guidance (e3, e24, e25). Art. 30ter, § 1, 1° itself leaves the activities to the King. The binding instrument is archived: royal decree of 27 December 2007 art. 1 (security, in force 1 September 2013) and art. 2 (meat sector, from 1 November 2013). For the fiscal part these same articles define art. 53, first paragraph, 1°, b) of the Recovery Code. A construction company that engages a guarding firm for a site is within this scope, so the binding source matters. (Reviewer's root-cause note: Guidance used where binding text was archived.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e24", "e25"],
+          "proposedCorrection": "Cite art. 30ter, § 1, 1° (social-security-act-1969) and royal decree of 27 December 2007 arts. 1 and 2 (royal-decree-2007-12-27) as the binding definition, and keep RSZ's notice as corroborating guidance."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'Scope of invoice withholding' without restricting it to the social part. The fiscal part's definition (Recovery Code art. 53, first paragraph, 1°, a) and b)) is archived and was apparently read (the limitation cites its 'vierde lid'), but it is not cited as evidence. It matches art. 30bis, § 1, 1°, a) and the RD 2007 arts. 1-2 sectors. (Reviewer's root-cause note: Fiscal part implied but not evidenced.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Either restrict the title to the social (RSZ/PDOK/FBZB and RSVZ) part, or cite recovery-code-art-53 for the fiscal part."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "The RSZ FAQ sentence 'geldt de verplichting alleen voor werken in onroerende staat' can be read as excluding the art. 30ter sectors (security, meat) from the RSVZ part, rather than excluding ready-mix concrete. On that reading the FAQ and RD 38 art. 15/1, § 1, 1° do not conflict. The record presents only the ready-mix concrete reading of the FAQ, which may overstate the open question. (Reviewer's root-cause note: Single reading of ambiguous guidance.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e17"],
+          "proposedCorrection": "Add the alternative reading of the FAQ (contrast with the art. 30ter sectors) next to the ready-mix concrete reading. Keep the legal-instrument default unchanged."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "One definition record holds three independently amendable scopes: art. 30bis, § 1, 1°, a) (Act); the art. 30ter sectors (royal decree); and the RSVZ part (RD 38 art. 15/1). It also notes a guidance conflict. The actor text names only art. 30bis, § 4, although the RSVZ trigger (art. 15/1, § 6: debts shown in RSVZ's public database at the time of payment) differs. (Reviewer's root-cause note: Several instruments merged.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e19", "e20", "e21"],
+          "proposedCorrection": "Consider splitting by instrument, or at least name art. 30ter, § 4 and RD 38 art. 15/1, § 6 as the withholding duties for their scopes."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4cb9a08f36715be585e07a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49530b685da9d5e9832473a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "50% cap and neutralisation; not scope."
+        },
+        {
+          "passageId": "p-7cd56ef9fff3f91ac7a313ec",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Website navigation."
+        },
+        {
+          "passageId": "p-1625af96d7713c7c1d20f6bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f65e2c724b361ed10522c2c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95d6ca468b7c394cc827a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f90f29074a4579c24f04cf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10a64382f6f0dd09f0c3f5fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faf430ac29c89365f6b2adfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d14f69d7037e52330230aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-835cea407a08e525d4611153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 30 (mandataries); unrelated."
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5db32d1792ae9049d88c4cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Programme Act art. 64 (budget); unrelated."
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD 38 art. 15/1 §§ 4-8 (RSVZ withholding trigger and 15%)."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124) art. 1, a, fourth/fifth paragraph, 28th indent (ready-mix concrete)",
+        "VAT royal decree no. 1 of 29 December 1992 art. 20, § 2",
+        "Royal decree of 7 November 1983 establishing the joint committee for security services"
+      ],
+      "attestation": {
+        "propositionSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It defines which works trigger the invoice-withholding duties of a construction company acting as principal or contractor, including when it engages security firms.",
+        "blind": true
+      },
+      "notes": "The art. 30bis, § 1, 1°, a) definition, the 33 agricultural exclusions, the § 1, 1°, b) carve-out and the RSVZ default from RD 38 art. 15/1 (in force 1 July 2024 per annotation) are correct."
     },
     {
-     "id": "f2",
-     "code": "AUTHORITY",
-     "severity": "MINOR",
-     "path": "/timing/0/text",
-     "explanation": "'Certificate valid for 20 days' is stated without qualification in the structured timing. Its only archived support is RSZ guidance. Art. 55, § 5 leaves the period to the King, and that royal decree is not archived. The limitation bounds this, but the structured field reads as law. (Reviewer's root-cause note: Guidance value presented in a structured field.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e2"
-     ],
-     "proposedCorrection": "Reword the timing entry as 'RSZ guidance: 20 days; binding period set by royal decree, unread'."
-    },
-    {
-     "id": "f3",
-     "code": "ACTOR",
-     "severity": "MINOR",
-     "path": "/actor/text",
-     "explanation": "The actor names the (sub)contractor requesting the certificate and the payer applying it, but omits the payer's statutory step of inviting the co-contractor to provide it. (Reviewer's root-cause note: Statutory step omitted.)",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e5"
-     ],
-     "proposedCorrection": "Add the payer's invitation to the actor/action."
-    },
-    {
-     "id": "f4",
-     "code": "QUANTITY",
-     "severity": "INFO",
-     "path": "/conditions/0/text",
-     "explanation": "The threshold reading is correct: 'hoger is dan of gelijk aan 7.143 euro' (inclusive, no VAT basis in the law) versus the FAQ's 'hoger dan 7143 euro (excl. btw)'. The default from the legal instrument and the conflict register row are handled as the project policy requires. The 15% base ('door hem verschuldigde bedrag' versus 'totaalbedrag van de factuur') is correctly distinguished.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e5",
-      "e8"
-     ],
-     "proposedCorrection": "None required."
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action reduces the statutory mechanism of Recovery Code art. 55, § 5 to RSZ's two branches. The cited passage also provides (a) that the payer, having found through the database that it must withhold, invites the co-contractor to provide a certificate, and (b) that the payer must withhold 15% of the amount it owes excluding VAT if the co-contractor does not provide the certificate within the month after the request (or confirms debts above the withholding). Neither is in the record. A feature built from it could wait indefinitely for a certificate. (Reviewer's root-cause note: Guidance branches used as the whole mechanism.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add as conditions or actions: the payer's invitation to the co-contractor (art. 55, § 5, second paragraph), and the fallback to the full 15% when no certificate is provided within one month after the request, citing p-2bba2ae34f1f7d38f95a79c2."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "'Certificate valid for 20 days' is stated without qualification in the structured timing. Its only archived support is RSZ guidance. Art. 55, § 5 leaves the period to the King, and that royal decree is not archived. The limitation bounds this, but the structured field reads as law. (Reviewer's root-cause note: Guidance value presented in a structured field.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword the timing entry as 'RSZ guidance: 20 days; binding period set by royal decree, unread'."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor names the (sub)contractor requesting the certificate and the payer applying it, but omits the payer's statutory step of inviting the co-contractor to provide it. (Reviewer's root-cause note: Statutory step omitted.)",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the payer's invitation to the actor/action."
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "The threshold reading is correct: 'hoger is dan of gelijk aan 7.143 euro' (inclusive, no VAT basis in the law) versus the FAQ's 'hoger dan 7143 euro (excl. btw)'. The default from the legal instrument and the conflict register row are handled as the project policy requires. The 15% base ('door hem verschuldigde bedrag' versus 'totaalbedrag van de factuur') is correctly distinguished.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "None required."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Contact details."
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Also contains the payer invitation and the one-month fallback not carried into the record."
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 55 in force 1 January 2020."
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Social-part cap; not the tax certificate."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the validity period of the certificate under Recovery Code art. 55, § 5",
+        "FOD Finance circular 2024/C/88 (cited by the record, not in the bundle)"
+      ],
+      "attestation": {
+        "propositionSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The fiscal invoice withholding of Recovery Code art. 55 applies when a construction company pays a contractor or subcontractor for art. 53 works.",
+        "blind": true
+      },
+      "notes": "The threshold conflict and the 15% base are well handled. The statutory one-month fallback and the payer's invitation are missing."
     }
-   ],
-   "passages": [
+  ],
+  "blocked": [],
+  "checks": [
     {
-     "passageId": "p-15bee4ef2a912785b70b9baa",
-     "outcome": "YIELDED_CLAIMS"
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
     },
     {
-     "passageId": "p-950a1d0cbbf0d17303d83c3b",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-07125259ff11e2a43ec71a65",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Contact details."
-    },
-    {
-     "passageId": "p-bb3b7b39b51fa15c5cb201df",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-2bba2ae34f1f7d38f95a79c2",
-     "outcome": "YIELDED_CLAIMS",
-     "note": "Also contains the payer invitation and the one-month fallback not carried into the record."
-    },
-    {
-     "passageId": "p-09cd636441a49a7fcd17daae",
-     "outcome": "CONTEXT_ONLY",
-     "note": "Art. 55 in force 1 January 2020."
-    },
-    {
-     "passageId": "p-0092b24d6492a5a0f04cfbbd",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-0efd8e5d3aecc5d521db4e14",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-ca666b97bb201a4a20e8cb9b",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-3facccfc250e8073957717a1",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Social-part cap; not the tax certificate."
+      "command": "python3 scripts/legal-factory.py metrics (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
     }
-   ],
-   "unreadSources": [
-    "Royal decree fixing the validity period of the certificate under Recovery Code art. 55, § 5",
-    "FOD Finance circular 2024/C/88 (cited by the record, not in the bundle)"
-   ],
-   "attestation": {
-    "propositionSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "The fiscal invoice withholding of Recovery Code art. 55 applies when a construction company pays a contractor or subcontractor for art. 53 works.",
-    "blind": true
-   },
-   "notes": "The threshold conflict and the 15% base are well handled. The statutory one-month fallback and the payer's invitation are missing."
+  ],
+  "effort": {
+    "toolCalls": 40
   }
- ],
- "blocked": [],
- "checks": [
-  {
-   "command": "python3 scripts/legal-review.py check",
-   "result": "PASS",
-   "kind": "EVIDENCE",
-   "seconds": 16
-  },
-  {
-   "command": "python3 scripts/legal-factory.py metrics (graph)",
-   "result": "PASS",
-   "kind": "GRAPH"
-  }
- ],
- "effort": {
-  "toolCalls": 40
- }
 }

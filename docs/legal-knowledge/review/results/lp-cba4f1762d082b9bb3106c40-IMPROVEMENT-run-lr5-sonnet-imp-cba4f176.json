@@ -1,502 +1,457 @@
 {
- "schemaVersion": "1.1.0",
- "protocolVersion": "1.1.0",
- "policyVersion": "2.0.0",
- "packageId": "lp-cba4f1762d082b9bb3106c40",
- "phase": "IMPROVEMENT",
- "actor": {
-  "role": "IMPROVER",
-  "family": "Sonnet",
-  "sessionId": "run-lr5-sonnet-imp-cba4f176",
-  "assignedBy": "run-lr5-orchestrator"
- },
- "baseCommit": "f0ba5a77b77a121ffd3f9bd14f8c5c76a466568c",
- "startedAt": "2026-12-10T19:41:30Z",
- "completedAt": "2026-12-10T19:44:17Z",
- "assigned": [
-  "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
-  "lk-b22b6eff-cefa-4e3f-b884-259556661389",
-  "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
-  "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
-  "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8"
- ],
- "items": [
-  {
-   "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
-   "inputSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
-   "outputSha256": "023a65c3ebb50fb21decab27aa77e11602545d55922f57b89e4b5bd2e9f974c2",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "changeKind": "SUBSTANTIVE",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "EXCEPTIONS",
-     "severity": "MAJOR",
-     "path": "/exceptions/0",
-     "explanation": "[a] The exception entry gives consequences, not an exception: that a forgotten registration cannot be put right and that a person with a forgotten smartphone or flat battery cannot register and risks a sanction. The same cited source (rsz-checkinatwork-procedures-v5, p-247a43fafc1c1c262ba9acf9 and the table around p-b76043a35b1691c05c290d6d) gives the actual derogation and the proposition leaves it out: if no channel works and the cause is infrastructure outside the undertaking (power cut, internet down, an external provider) or the Check in and out at work service is unavailable, workers are exempted from registering for the duration, which must be verifiable, and register at the next registration moment (start or end of work) once fixed; the undertaking must first contact its software supplier and try another channel. This matters for Flie's offline operation. The procedure is RSZ guidance for Check in and out at work (the new IN/OUT regime), not law and not the Checkinatwork regime of the main claim.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e11",
-      "e12"
-     ],
-     "proposedCorrection": "Replace the exception with: 'RSZ procedures v5.0 for Check in and out at work (INSTRUCTION, not law): if registration fails through every channel because of infrastructure outside the undertaking's control (for example a power cut or internet outage, an external provider) or because Check in and out at work is unavailable, workers need not register for the verifiable duration of the outage and register at the next registration moment once it is fixed; the undertaking must first contact its supplier and try another channel. No legal text for this tolerance is cited.' Move the forgotten-registration and smartphone/battery statements to a limitation or consequence line, labelled as the same guidance.",
-     "rootCause": "MISSING_CONTEXT",
-     "resolutionNote": "Exception rewritten: RSZ procedures v5.0 relief during a verifiable infrastructure outage outside the company's control, register at the next registration moment, supplier and other channel first; consequences (forgotten registration, no phone) moved to a separate non-exception condition. Marked as belonging to the Check in and out at work regime.",
-     "resolutionEvidence": [
-      "e13",
-      "e14",
-      "e15",
-      "e11",
-      "e12",
-      "p-247a43fafc1c1c262ba9acf9",
-      "p-b76043a35b1691c05c290d6d"
-     ]
-    },
-    {
-     "id": "f2",
-     "code": "TIME",
-     "severity": "MINOR",
-     "path": "/timing/0",
-     "explanation": "[a] The timing claim dates the self-registration regime only from RSZ's 1 April 2027. The royal decree of 16 September 2026 art. 8 puts Programme Act 2026 title 6, chapter 1 (arts. 126, 127: registration at each arrival and departure) in force on 1 January 2027; under D-047877e9 the instrument in force is the default and both readings are shown. The limitation points to lk-aa1ec90e, but the claim and the main claim (relying on the employer's registration, a feature of the current Checkinatwork service) give no end for the old reading.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e6",
-      "e7"
-     ],
-     "proposedCorrection": "Add to timing: 'Legislation (royal decree of 16 September 2026, art. 8) brings the IN and OUT regime into force on 1 January 2027; RSZ guidance gives 1 April 2027 (conflict recorded in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). The option of relying on the employer's registration is described only for the current Checkinatwork service.'",
-     "rootCause": "MISSING_CONTEXT",
-     "resolutionNote": "New first timing entry gives both end dates of the current regime with the royal decree as default; the RSZ-guidance timing entry cross-refers to it.",
-     "resolutionEvidence": [
-      "e16",
-      "e17",
-      "p-58a882a36626cf89fd8e3060"
-     ]
-    },
-    {
-     "id": "f3",
-     "code": "EXCEPTIONS",
-     "severity": "MAJOR",
-     "path": "/exceptions/0",
-     "explanation": "[b] The only 'exception' is not an exception: that a forgotten registration cannot be put right and that a person with a forgotten phone or a flat battery risks a sanction are consequences, not derogations. The same cited CIaO procedure v5.0 passages (p-247a43fafc1c1c262ba9acf9, p-b76043a35b1691c05c290d6d, with p-9261597446c6e84e22dc01ae) state the real exception, which is omitted: if registration fails because of infrastructure or a third party not caused by the undertaking or its means (power cut, internet or telephone operator outage, Check In and Out at Work unavailable), workers need not register for the duration of the unavailability, which must be verifiable, and must register at the next registration moment once the defect is fixed. This is guidance (INSTRUCTION), and it belongs to the Check in and out at work regime, not to the Checkinatwork page on which the action rests. It bears directly on offline operation.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e11",
-      "e12"
-     ],
-     "rootCause": "MISREAD_TEXT",
-     "proposedCorrection": "Replace exceptions[0] by: 'RSZ Check in and out at work procedures v5.0 (INSTRUCTION, not law; new regime): where registration is impossible because of infrastructure or a third party not caused by the undertaking or the means it provides (e.g. power cut, internet outage, Check in and out at work unavailable), workers need not register for the duration of the unavailability, which must be verifiable; they register at the next registration moment (start or end of work).' Move 'a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction on inspection' to limitations or a consequence claim, still labelled as guidance.",
-     "resolutionNote": "Same finding as the other reviewer: Exception rewritten: RSZ procedures v5.0 relief during a verifiable infrastructure outage outside the company's control, register at the next registration moment, supplier and other channel first; consequences (forgotten registration, no phone) moved to a separate non-exception condition. Marked as belonging to the Check in and out at work regime.",
-     "resolutionEvidence": [
-      "e13",
-      "e14",
-      "e15",
-      "e11",
-      "e12",
-      "p-247a43fafc1c1c262ba9acf9",
-      "p-b76043a35b1691c05c290d6d"
-     ]
-    },
-    {
-     "id": "f4",
-     "code": "ATOMICITY",
-     "severity": "MAJOR",
-     "path": "/conditions/0",
-     "explanation": "[b] The proposition mixes two regimes with opposite rules. Action and condition come from the current Checkinatwork page (employees may self-register only where agreed with the employer, or check the employer's registration), while timing[0], timing[1] and the exception describe the Check in and out at work regime (workers register themselves immediately and on site; the employer can no longer register in their place). Read as one proposition, 'self-registration only where agreed with the employer' is wrong for the new regime. The claim also gives no end for the current-regime statement: the royal decree of 16 September 2026, art. 8 (legislation) brings the new regime into force on 1 January 2027, and RSZ guidance gives 1 April 2027; only the RSZ date appears in the claims, and the legal date appears only via a cross-reference in the limitations.",
-     "resolution": "BOUNDED",
-     "evidenceIds": [
-      "e1",
-      "e2",
-      "e3",
-      "e6",
-      "e7",
-      "e8"
-     ],
-     "rootCause": "COMPOUND",
-     "proposedCorrection": "Restrict this proposition to the current Checkinatwork guidance and state in the claims that it applies until the Check in and out at work regime starts: 1 January 2027 under royal decree of 16 September 2026 art. 8 (legislation, the default), 1 April 2027 according to RSZ guidance (conflict recorded in lk-aa1ec90e). Move the worker self-registration, 30-day error reporting and memorandum claims (e3-e10) and the corrected CIaO exception from f1 to a separate (new or existing) proposition on the worker's duty under the Check in and out at work regime, or keep them here only as limitations clearly marked as the next regime.",
-     "resolutionNote": "Not split: both regimes put the same core duty on the worker (see to it that his presence is registered); they differ only in how (employer registration may be checked vs self-registration immediately and on site). Each condition, exception and timing entry now names its regime, so no entry reads across regimes, and a limitation records the reasoning. The current-regime end shows both dates: 1 January 2027 (royal decree of 16 September 2026, art. 8, default) and 1 April 2027 (RSZ guidance), per Q-e694eb3e conflict 1.",
-     "resolutionEvidence": [
-      "e16",
-      "e17",
-      "p-58a882a36626cf89fd8e3060",
-      "e6"
-     ]
-    }
-   ],
-   "notes": "LR5 improvement 2026-12-10; review field set to null.",
-   "passages": [
-    {
-     "passageId": "p-5ae4797c472da929137286c8",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-1a5c618601d342f94901b74c",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-bfa84f645166527572e18812",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-4edcc0eb2095a8d3b70bae2e",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-adb995d376d6050a86c68b41",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b44acee27e44d941da2e6c1a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cc1ac5656cb7c8a297212a25",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-247a43fafc1c1c262ba9acf9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b76043a35b1691c05c290d6d",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ]
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cba4f1762d082b9bb3106c40",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-cba4f176",
+    "assignedBy": "run-lr5-orchestrator"
   },
-  {
-   "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
-   "inputSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
-   "outputSha256": "cefe9404e12e4360994f4366aef4068698acececa7fcc8b9ee39d0c9b780d078",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "changeKind": "SUBSTANTIVE",
-   "findings": [
+  "baseCommit": "f0ba5a77b77a121ffd3f9bd14f8c5c76a466568c",
+  "startedAt": "2026-12-10T19:41:30Z",
+  "completedAt": "2026-12-10T19:44:17Z",
+  "assigned": [
+    "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+    "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+    "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+    "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+    "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8"
+  ],
+  "items": [
     {
-     "id": "f1",
-     "code": "EXCEPTIONS",
-     "severity": "MAJOR",
-     "path": "/exceptions",
-     "explanation": "[b] Cross-referenced exception omitted. The same bill (Chamber DOC 53 3053/001) inserts art. 31octies (p-e1bc45f5fb209a93cc74c21b): the presence-registration obligations that the section places on the employer are, under art. 19 of the Act of 24 July 1987 on temporary work, borne by the user undertaking; the memorandum (p-515e119f883aea33f7932606) says they are obligations of the user, not of the temporary-work agency. So for agency workers the duty to provide a compatible registration means falls on the user, not on the employer (agency). The memorandum passage cited as e6 (p-07885e2068cc65c96076895c) itself announces this provision. The adopted welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260, in force 1 April 2014) has the same rule. The actor claim 'Employer' is therefore incomplete for agency workers, which a construction company using agency workers needs.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e1",
-      "e6"
-     ],
-     "rootCause": "MISSING_CONTEXT",
-     "proposedCorrection": "Add an exception citing chamber-doc-53-3053-001 p-e1bc45f5fb209a93cc74c21b (and memorandum p-515e119f883aea33f7932606): 'For temporary agency workers, the employer's presence-registration obligations under this section, including providing a compatible registration means, are borne by the user undertaking (proposed art. 31octies, with art. 19 of the Act of 24 July 1987), not by the temporary-work agency.' Add a limitation noting that welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260) keeps this rule.",
-     "resolutionNote": "Verified in the archived texts: welfare-act-1996 art. 31octies (in force 1 April 2014) and the bill's art. 31octies put the employer's presence-registration obligations on the user undertaking for agency workers (art. 19 of the Act of 24 July 1987). Exception added with a new evidence quote from the adopted text; the 1987 Act itself is not archived and is flagged as unread.",
-     "resolutionEvidence": [
-      "e7",
-      "p-47634b600e5998c07f35c260",
-      "p-e1bc45f5fb209a93cc74c21b"
-     ]
+      "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inputSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
+      "outputSha256": "023a65c3ebb50fb21decab27aa77e11602545d55922f57b89e4b5bd2e9f974c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[a] The exception entry gives consequences, not an exception: that a forgotten registration cannot be put right and that a person with a forgotten smartphone or flat battery cannot register and risks a sanction. The same cited source (rsz-checkinatwork-procedures-v5, p-247a43fafc1c1c262ba9acf9 and the table around p-b76043a35b1691c05c290d6d) gives the actual derogation and the proposition leaves it out: if no channel works and the cause is infrastructure outside the undertaking (power cut, internet down, an external provider) or the Check in and out at work service is unavailable, workers are exempted from registering for the duration, which must be verifiable, and register at the next registration moment (start or end of work) once fixed; the undertaking must first contact its software supplier and try another channel. This matters for Flie's offline operation. The procedure is RSZ guidance for Check in and out at work (the new IN/OUT regime), not law and not the Checkinatwork regime of the main claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Replace the exception with: 'RSZ procedures v5.0 for Check in and out at work (INSTRUCTION, not law): if registration fails through every channel because of infrastructure outside the undertaking's control (for example a power cut or internet outage, an external provider) or because Check in and out at work is unavailable, workers need not register for the verifiable duration of the outage and register at the next registration moment once it is fixed; the undertaking must first contact its supplier and try another channel. No legal text for this tolerance is cited.' Move the forgotten-registration and smartphone/battery statements to a limitation or consequence line, labelled as the same guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception rewritten: RSZ procedures v5.0 relief during a verifiable infrastructure outage outside the company's control, register at the next registration moment, supplier and other channel first; consequences (forgotten registration, no phone) moved to a separate non-exception condition. Marked as belonging to the Check in and out at work regime.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e11",
+            "e12",
+            "p-247a43fafc1c1c262ba9acf9",
+            "p-b76043a35b1691c05c290d6d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[a] The timing claim dates the self-registration regime only from RSZ's 1 April 2027. The royal decree of 16 September 2026 art. 8 puts Programme Act 2026 title 6, chapter 1 (arts. 126, 127: registration at each arrival and departure) in force on 1 January 2027; under D-047877e9 the instrument in force is the default and both readings are shown. The limitation points to lk-aa1ec90e, but the claim and the main claim (relying on the employer's registration, a feature of the current Checkinatwork service) give no end for the old reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to timing: 'Legislation (royal decree of 16 September 2026, art. 8) brings the IN and OUT regime into force on 1 January 2027; RSZ guidance gives 1 April 2027 (conflict recorded in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). The option of relying on the employer's registration is described only for the current Checkinatwork service.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New first timing entry gives both end dates of the current regime with the royal decree as default; the RSZ-guidance timing entry cross-refers to it.",
+          "resolutionEvidence": ["e16", "e17", "p-58a882a36626cf89fd8e3060"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[b] The only 'exception' is not an exception: that a forgotten registration cannot be put right and that a person with a forgotten phone or a flat battery risks a sanction are consequences, not derogations. The same cited CIaO procedure v5.0 passages (p-247a43fafc1c1c262ba9acf9, p-b76043a35b1691c05c290d6d, with p-9261597446c6e84e22dc01ae) state the real exception, which is omitted: if registration fails because of infrastructure or a third party not caused by the undertaking or its means (power cut, internet or telephone operator outage, Check In and Out at Work unavailable), workers need not register for the duration of the unavailability, which must be verifiable, and must register at the next registration moment once the defect is fixed. This is guidance (INSTRUCTION), and it belongs to the Check in and out at work regime, not to the Checkinatwork page on which the action rests. It bears directly on offline operation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "rootCause": "MISREAD_TEXT",
+          "proposedCorrection": "Replace exceptions[0] by: 'RSZ Check in and out at work procedures v5.0 (INSTRUCTION, not law; new regime): where registration is impossible because of infrastructure or a third party not caused by the undertaking or the means it provides (e.g. power cut, internet outage, Check in and out at work unavailable), workers need not register for the duration of the unavailability, which must be verifiable; they register at the next registration moment (start or end of work).' Move 'a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction on inspection' to limitations or a consequence claim, still labelled as guidance.",
+          "resolutionNote": "Same finding as the other reviewer: Exception rewritten: RSZ procedures v5.0 relief during a verifiable infrastructure outage outside the company's control, register at the next registration moment, supplier and other channel first; consequences (forgotten registration, no phone) moved to a separate non-exception condition. Marked as belonging to the Check in and out at work regime.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e11",
+            "e12",
+            "p-247a43fafc1c1c262ba9acf9",
+            "p-b76043a35b1691c05c290d6d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[b] The proposition mixes two regimes with opposite rules. Action and condition come from the current Checkinatwork page (employees may self-register only where agreed with the employer, or check the employer's registration), while timing[0], timing[1] and the exception describe the Check in and out at work regime (workers register themselves immediately and on site; the employer can no longer register in their place). Read as one proposition, 'self-registration only where agreed with the employer' is wrong for the new regime. The claim also gives no end for the current-regime statement: the royal decree of 16 September 2026, art. 8 (legislation) brings the new regime into force on 1 January 2027, and RSZ guidance gives 1 April 2027; only the RSZ date appears in the claims, and the legal date appears only via a cross-reference in the limitations.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e7", "e8"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Restrict this proposition to the current Checkinatwork guidance and state in the claims that it applies until the Check in and out at work regime starts: 1 January 2027 under royal decree of 16 September 2026 art. 8 (legislation, the default), 1 April 2027 according to RSZ guidance (conflict recorded in lk-aa1ec90e). Move the worker self-registration, 30-day error reporting and memorandum claims (e3-e10) and the corrected CIaO exception from f1 to a separate (new or existing) proposition on the worker's duty under the Check in and out at work regime, or keep them here only as limitations clearly marked as the next regime.",
+          "resolutionNote": "Not split: both regimes put the same core duty on the worker (see to it that his presence is registered); they differ only in how (employer registration may be checked vs self-registration immediately and on site). Each condition, exception and timing entry now names its regime, so no entry reads across regimes, and a limitation records the reasoning. The current-regime end shows both dates: 1 January 2027 (royal decree of 16 September 2026, art. 8, default) and 1 April 2027 (RSZ guidance), per Q-e694eb3e conflict 1.",
+          "resolutionEvidence": ["e16", "e17", "p-58a882a36626cf89fd8e3060", "e6"]
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-10; review field set to null.",
+      "passages": [
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+      "inputSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
+      "outputSha256": "cefe9404e12e4360994f4366aef4068698acececa7fcc8b9ee39d0c9b780d078",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[b] Cross-referenced exception omitted. The same bill (Chamber DOC 53 3053/001) inserts art. 31octies (p-e1bc45f5fb209a93cc74c21b): the presence-registration obligations that the section places on the employer are, under art. 19 of the Act of 24 July 1987 on temporary work, borne by the user undertaking; the memorandum (p-515e119f883aea33f7932606) says they are obligations of the user, not of the temporary-work agency. So for agency workers the duty to provide a compatible registration means falls on the user, not on the employer (agency). The memorandum passage cited as e6 (p-07885e2068cc65c96076895c) itself announces this provision. The adopted welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260, in force 1 April 2014) has the same rule. The actor claim 'Employer' is therefore incomplete for agency workers, which a construction company using agency workers needs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add an exception citing chamber-doc-53-3053-001 p-e1bc45f5fb209a93cc74c21b (and memorandum p-515e119f883aea33f7932606): 'For temporary agency workers, the employer's presence-registration obligations under this section, including providing a compatible registration means, are borne by the user undertaking (proposed art. 31octies, with art. 19 of the Act of 24 July 1987), not by the temporary-work agency.' Add a limitation noting that welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260) keeps this rule.",
+          "resolutionNote": "Verified in the archived texts: welfare-act-1996 art. 31octies (in force 1 April 2014) and the bill's art. 31octies put the employer's presence-registration obligations on the user undertaking for agency workers (art. 19 of the Act of 24 July 1987). Exception added with a new evidence quote from the adopted text; the 1987 Act itself is not archived and is flagged as unread.",
+          "resolutionEvidence": ["e7", "p-47634b600e5998c07f35c260", "p-e1bc45f5fb209a93cc74c21b"]
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-10; review field set to null.",
+      "passages": [
+        {
+          "passageId": "p-952b56f6c6975de8ab80b15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07885e2068cc65c96076895c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inputSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
+      "outputSha256": "03322d578e55ffffb33cd2e6410ce2b260790c8a0546f8f069664d92de8f763f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[b] Art. 10 only operates within the registration duty of welfare-act-1996 art. 31bis § 2 (sites with works of at least EUR 500,000 excluding VAT); conditions is empty. The generic limitation covers this, so it is not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add a condition that art. 10 applies only to registration on sites within welfare-act-1996 art. 31bis § 2."
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-10; review field set to null.",
+      "passages": [
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883da65f073eb4ee91a62985",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60d4822b09911c814937dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c603c4996ac6e7824e269587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+      "inputSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
+      "outputSha256": "2d2b0a7fee2e62add0265a366b0b334ea3ffa03ffd2dd104600c7176f18bfea8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[a] The cross-check says the adopted chain duty is welfare-act-1996 art. 31quater § 1 without noting a wording change: the bill (e14) has the execution directorate make the 'registratieapparaat' (device) available, while the adopted Act of 8 December 2013 (presence-registration-act-2013-12-08) and the consolidated welfare-act-1996 art. 31quater § 1 read 'stelt het registratiesysteem ter beschikking' and require each contractor and subcontractor to use and pass on the 'registratiesysteem'. § 2 (from 1 January 2027, Programme Act 2026 art. 125, verified) still speaks of the device on site. The title and action are correctly limited to the bill, so this is not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add to the 2026-12-08 cross-check line: 'The adopted text (Act of 8 December 2013; consolidated art. 31quater § 1) makes the registration system, not the registration device, available along the chain; § 2 keeps the device on site.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "[b] The bill's art. 31quater § 1 speaks of the registration device ('appareil d'enregistrement' / 'registratieapparaat'); the consolidated welfare-act-1996 art. 31quater § 1 (p-08e7192b9c52777d0f568d10) reads 'registratiesysteem'. The claim correctly states the bill wording; the limitation pointing to the adopted § 1 does not mention this wording change. Checked also: art. 31quater § 2 as replaced by Programme Act 2026 art. 125 from 1 January 2027 and Social Penal Code art. 132, 9° and 10° (level 3, fine times persons concerned) match the limitations; Act of 15 May 2024 art. 45 gives level 3 as EUR 200-2,000 / 100-1,000 as stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e14"]
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-10; review field set to null.",
+      "passages": [
+        {
+          "passageId": "p-8b3e3494a4c986cf16e2c327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd203d51077217a19db228df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-702ac9a3a3577e0095d41114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c916e0ec102fa9c387fa5a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6034b8655033cfead70f01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89733b324a991629b260781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d3df1a6a94e206b986dba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140e9d47a03416ebbec2e0e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77da3347496daf3a56b51bf5",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-c6bbdc6e82c89a0f6c1f9b3f",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-37028b7a36c88fd9283395af",
+          "outcome": "DUPLICATE"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+      "inputSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
+      "outputSha256": "7738dcfaecb444a21fa0c9d48f1b45709c3302e7ad76ec459a3e19e867a7776e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[a] Part of what the conditions give as the memorandum's own statement is the National Labour Council's opinion 1753 as reported by the memorandum: 'not only PC 124', 'whatever the country of origin' and 'for whom, where and when' are in the Council's paragraph (p-07da121ec75bb63013697c3f, p-ae1b672883d8d9bdd27012d9). Only 'whatever their legal status' (p-b82df9af81039fc7120f0426) and 'the construction-site notion goes beyond the construction sector' (art. 8 commentary, p-b358518c0823e9567c47da15) are the government's own statements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Reword: 'The memorandum states that all persons must register whatever their legal status, and reports the National Labour Council's opinion 1753 that registration should cover every natural person whatever the joint committee (not only PC 124) and country of origin, and should show for whom, where and when the work is done; in its art. 8 commentary it states that the construction-site notion goes beyond the construction sector.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "notes": "LR5 improvement 2026-12-10; review field set to null.",
+      "passages": [
+        {
+          "passageId": "p-89da4db7a0f16d4de349b084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c3ee7d2b490adc58304418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33b1c31ea1eea46c26839ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82df9af81039fc7120f0426",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07da121ec75bb63013697c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1b672883d8d9bdd27012d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
     }
-   ],
-   "notes": "LR5 improvement 2026-12-10; review field set to null.",
-   "passages": [
+  ],
+  "blocked": [],
+  "checks": [
     {
-     "passageId": "p-952b56f6c6975de8ab80b15a",
-     "outcome": "YIELDED_CLAIMS"
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 60
     },
     {
-     "passageId": "p-50979f4bb1bd747bfff41914",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-6c74bc426594fc00257ceb62",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-07885e2068cc65c96076895c",
-     "outcome": "YIELDED_CLAIMS"
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
     }
-   ]
-  },
-  {
-   "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
-   "inputSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
-   "outputSha256": "03322d578e55ffffb33cd2e6410ce2b260790c8a0546f8f069664d92de8f763f",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "changeKind": "SUBSTANTIVE",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "CONDITIONS",
-     "severity": "MINOR",
-     "path": "/conditions",
-     "explanation": "[b] Art. 10 only operates within the registration duty of welfare-act-1996 art. 31bis § 2 (sites with works of at least EUR 500,000 excluding VAT); conditions is empty. The generic limitation covers this, so it is not material.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e1"
-     ],
-     "proposedCorrection": "Optionally add a condition that art. 10 applies only to registration on sites within welfare-act-1996 art. 31bis § 2."
-    }
-   ],
-   "notes": "LR5 improvement 2026-12-10; review field set to null.",
-   "passages": [
-    {
-     "passageId": "p-0b0c73c734c4188d398d4119",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-883da65f073eb4ee91a62985",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-e13d5c7e2ad47ec29a7c9659",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c60d4822b09911c814937dc7",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-58a882a36626cf89fd8e3060",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-acdc708404197f2bf4df9764",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-21f732a0a8e2cc773b8ef4da",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-7f9e5914699349f4138ce20a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-11c7b10b1ca25d1f0689c960",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-9a3725d80fd54c835bfa2c88",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b9aa19ddf939783e8d85abfa",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-79e9124f888cb4daa6157adf",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-d84646e9001b33a9e79f8fb3",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b278fda4a3de262f73aafe01",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-0641e6d451465f0caf204963",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-97a1cba0740e7e32089681ac",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-29d41f2b2f3dd64539e86322",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c603c4996ac6e7824e269587",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-8277d5f64c7644bb84f890c4",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-f546d0b63c25d6d5a5e07ee9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-4ee23068a98e01805696b683",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-fce0ffc083ee50d5236494c6",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-7fc486dba6e7deb19aa02d81",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-159ec6f84c25fb86a640d588",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cc1ac5656cb7c8a297212a25",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b44acee27e44d941da2e6c1a",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ]
-  },
-  {
-   "propositionId": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
-   "inputSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
-   "outputSha256": "2d2b0a7fee2e62add0265a366b0b334ea3ffa03ffd2dd104600c7176f18bfea8",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "changeKind": "SUBSTANTIVE",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "CURRENCY",
-     "severity": "MINOR",
-     "path": "/limitations/3",
-     "explanation": "[a] The cross-check says the adopted chain duty is welfare-act-1996 art. 31quater § 1 without noting a wording change: the bill (e14) has the execution directorate make the 'registratieapparaat' (device) available, while the adopted Act of 8 December 2013 (presence-registration-act-2013-12-08) and the consolidated welfare-act-1996 art. 31quater § 1 read 'stelt het registratiesysteem ter beschikking' and require each contractor and subcontractor to use and pass on the 'registratiesysteem'. § 2 (from 1 January 2027, Programme Act 2026 art. 125, verified) still speaks of the device on site. The title and action are correctly limited to the bill, so this is not material.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e14"
-     ],
-     "proposedCorrection": "Add to the 2026-12-08 cross-check line: 'The adopted text (Act of 8 December 2013; consolidated art. 31quater § 1) makes the registration system, not the registration device, available along the chain; § 2 keeps the device on site.'",
-     "rootCause": "MISSING_CONTEXT"
-    },
-    {
-     "id": "f2",
-     "code": "EVIDENCE",
-     "severity": "INFO",
-     "path": "/action",
-     "explanation": "[b] The bill's art. 31quater § 1 speaks of the registration device ('appareil d'enregistrement' / 'registratieapparaat'); the consolidated welfare-act-1996 art. 31quater § 1 (p-08e7192b9c52777d0f568d10) reads 'registratiesysteem'. The claim correctly states the bill wording; the limitation pointing to the adopted § 1 does not mention this wording change. Checked also: art. 31quater § 2 as replaced by Programme Act 2026 art. 125 from 1 January 2027 and Social Penal Code art. 132, 9° and 10° (level 3, fine times persons concerned) match the limitations; Act of 15 May 2024 art. 45 gives level 3 as EUR 200-2,000 / 100-1,000 as stated.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e12",
-      "e14"
-     ]
-    }
-   ],
-   "notes": "LR5 improvement 2026-12-10; review field set to null.",
-   "passages": [
-    {
-     "passageId": "p-8b3e3494a4c986cf16e2c327",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cd203d51077217a19db228df",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-702ac9a3a3577e0095d41114",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c916e0ec102fa9c387fa5a8d",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-e6034b8655033cfead70f01b",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-d89733b324a991629b260781",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-60d3df1a6a94e206b986dba2",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-140e9d47a03416ebbec2e0e2",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-77da3347496daf3a56b51bf5",
-     "outcome": "DUPLICATE"
-    },
-    {
-     "passageId": "p-c6bbdc6e82c89a0f6c1f9b3f",
-     "outcome": "DUPLICATE"
-    },
-    {
-     "passageId": "p-37028b7a36c88fd9283395af",
-     "outcome": "DUPLICATE"
-    }
-   ]
-  },
-  {
-   "propositionId": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
-   "inputSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
-   "outputSha256": "7738dcfaecb444a21fa0c9d48f1b45709c3302e7ad76ec459a3e19e867a7776e",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "changeKind": "SUBSTANTIVE",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "AUTHORITY",
-     "severity": "MINOR",
-     "path": "/conditions",
-     "explanation": "[a] Part of what the conditions give as the memorandum's own statement is the National Labour Council's opinion 1753 as reported by the memorandum: 'not only PC 124', 'whatever the country of origin' and 'for whom, where and when' are in the Council's paragraph (p-07da121ec75bb63013697c3f, p-ae1b672883d8d9bdd27012d9). Only 'whatever their legal status' (p-b82df9af81039fc7120f0426) and 'the construction-site notion goes beyond the construction sector' (art. 8 commentary, p-b358518c0823e9567c47da15) are the government's own statements.",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e5",
-      "e6",
-      "e7",
-      "e8",
-      "e9"
-     ],
-     "proposedCorrection": "Reword: 'The memorandum states that all persons must register whatever their legal status, and reports the National Labour Council's opinion 1753 that registration should cover every natural person whatever the joint committee (not only PC 124) and country of origin, and should show for whom, where and when the work is done; in its art. 8 commentary it states that the construction-site notion goes beyond the construction sector.'",
-     "rootCause": "MISREAD_TEXT"
-    }
-   ],
-   "notes": "LR5 improvement 2026-12-10; review field set to null.",
-   "passages": [
-    {
-     "passageId": "p-89da4db7a0f16d4de349b084",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-45c3ee7d2b490adc58304418",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-33b1c31ea1eea46c26839ae0",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b82df9af81039fc7120f0426",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-07da121ec75bb63013697c3f",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-ae1b672883d8d9bdd27012d9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b358518c0823e9567c47da15",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ]
+  ],
+  "effort": {
+    "toolCalls": 30
   }
- ],
- "blocked": [],
- "checks": [
-  {
-   "command": "python3 scripts/legal-review.py check",
-   "result": "PASS",
-   "kind": "EVIDENCE",
-   "seconds": 60
-  },
-  {
-   "command": "python3 scripts/legal-factory.py graph",
-   "result": "PASS",
-   "kind": "GRAPH"
-  }
- ],
- "effort": {
-  "toolCalls": 30
- }
 }

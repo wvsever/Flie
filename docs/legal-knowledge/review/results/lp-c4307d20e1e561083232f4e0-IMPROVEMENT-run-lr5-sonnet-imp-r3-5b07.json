@@ -1,199 +1,176 @@
 {
- "schemaVersion": "1.1.0",
- "protocolVersion": "1.1.0",
- "policyVersion": "2.0.0",
- "packageId": "lp-c4307d20e1e561083232f4e0",
- "phase": "IMPROVEMENT",
- "actor": {
-  "role": "IMPROVER",
-  "family": "Sonnet",
-  "sessionId": "run-lr5-sonnet-imp-r3-5b07",
-  "assignedBy": "run-lr5-orchestrator"
- },
- "baseCommit": "49fbf01102a0d1e207d41f0457b8e7ee7a7be234",
- "startedAt": "2026-12-10T19:31:43Z",
- "completedAt": "2026-12-10T19:38:30Z",
- "assigned": [
-  "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12"
- ],
- "items": [
-  {
-   "propositionId": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
-   "inputSha256": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698",
-   "digestVersion": "2",
-   "outputSha256": "b5253af0f6c3c1cb0cbedf4eaaa437e35c6df4b5e3f6fa7bf653066c56a9fa77",
-   "changeKind": "SUBSTANTIVE",
-   "disposition": "CORRECT",
-   "findings": [
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c4307d20e1e561083232f4e0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-r3-5b07",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "49fbf01102a0d1e207d41f0457b8e7ee7a7be234",
+  "startedAt": "2026-12-10T19:31:43Z",
+  "completedAt": "2026-12-10T19:38:30Z",
+  "assigned": ["lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12"],
+  "items": [
     {
-     "id": "f1",
-     "code": "SCOPE",
-     "severity": "MAJOR",
-     "path": "/actor/text",
-     "explanation": "Art. 1 of the CAO limits it to 'de werkgevers en de arbeiders' of PC 124 undertakings (manual workers). The actor and action do not say that the 10-hour-day regime concerns manual workers only. White-collar staff of a construction company are outside PC 124 and this CAO. An attendance or scheduling feature built from the record could apply the regime to them. (Reviewer's root-cause note: Personal scope of the CAO not carried over.)",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e1",
-      "e2"
-     ],
-     "proposedCorrection": "State in the actor/action that the regime applies to manual workers (arbeiders) of PC 124 undertakings (CAO art. 1), citing pc124-cao-2005-12-22-working-time art. 1.",
-     "resolutionNote": "Actor and action now say the regime concerns manual workers (arbeiders and arbeidsters) of PC 124 undertakings only, citing art. 1 (e18); white-collar staff are outside it.",
-     "resolutionEvidence": [
-      "e18",
-      "p-85e1ff983ebe350eaf48ef56"
-     ]
-    },
-    {
-     "id": "f2",
-     "code": "QUANTITY",
-     "severity": "MINOR",
-     "path": "/quantities/0/text",
-     "explanation": "The quantities field reads '±10 hours a week; ±2 hours a day', which can be read as fixed amounts. The CAO says 'met maximum 10 uur' and 'maximaal 2 uur per dag'. The title and action say 'at most', but the structured quantity does not. (Reviewer's root-cause note: Maxima written as fixed values.)",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e4",
-      "e7"
-     ],
-     "proposedCorrection": "Write 'up to 10 hours a week more or less; up to 2 hours a day more or less than the daily working time in the work rules; minimum 6 hours a day in shorter schedules'.",
-     "resolutionNote": "Quantities reworded as maxima ('up to 10 hours more or less', 'up to 2 hours a day', minimum 6 hours in shorter schedules).",
-     "resolutionEvidence": [
-      "e4",
-      "e7"
-     ]
-    },
-    {
-     "id": "f3",
-     "code": "AUTHORITY",
-     "severity": "MINOR",
-     "path": "/limitations/0",
-     "explanation": "The binding force of the CAO beyond signatory organisations is unverified. The posting sheet (guidance) reports a royal decree of 24 September 2006 that is not archived. The record bounds this correctly. (Reviewer's root-cause note: Generally binding royal decree not archived.)",
-     "resolution": "BOUNDED",
-     "evidenceIds": [
-      "e10"
-     ],
-     "proposedCorrection": "Archive the royal decree of 24 September 2006 (if it exists) and record its effective date, or keep applicability bounded.",
-     "resolutionNote": "Binding force beyond the signatories stays unverified and bounded in the first limitation; no royal decree for the CAO of 22 December 2005 is archived.",
-     "resolutionEvidence": [
-      "e10"
-     ]
-    },
-    {
-     "id": "f4",
-     "code": "CONDITIONS",
-     "severity": "MINOR",
-     "path": "/conditions/0/text",
-     "explanation": "'Only after joining the sector regime (art. 35)': joining follows chapter 6 procedures, including approval by the Restricted Committee of PC 124 and a time-limited adhesion (art. 39: one to two 12-month application periods). The record lists these as not covered, but the condition does not mention that approval is required. (Reviewer's root-cause note: Procedure kept outside the record.)",
-     "resolution": "RESOLVED",
-     "evidenceIds": [
-      "e8"
-     ],
-     "proposedCorrection": "Add 'after approval of the adhesion by the Restricted Committee, for the approved adhesion period' or reference the record that holds the procedure.",
-     "resolutionNote": "The accession condition now names the one-to-two-period adhesion (art. 39) and the Restricted Committee's approval (art. 44); the rest of the procedure stays outside the record.",
-     "resolutionEvidence": [
-      "e19",
-      "e20"
-     ]
+      "propositionId": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+      "inputSha256": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698",
+      "digestVersion": "2",
+      "outputSha256": "b5253af0f6c3c1cb0cbedf4eaaa437e35c6df4b5e3f6fa7bf653066c56a9fa77",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 1 of the CAO limits it to 'de werkgevers en de arbeiders' of PC 124 undertakings (manual workers). The actor and action do not say that the 10-hour-day regime concerns manual workers only. White-collar staff of a construction company are outside PC 124 and this CAO. An attendance or scheduling feature built from the record could apply the regime to them. (Reviewer's root-cause note: Personal scope of the CAO not carried over.)",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State in the actor/action that the regime applies to manual workers (arbeiders) of PC 124 undertakings (CAO art. 1), citing pc124-cao-2005-12-22-working-time art. 1.",
+          "resolutionNote": "Actor and action now say the regime concerns manual workers (arbeiders and arbeidsters) of PC 124 undertakings only, citing art. 1 (e18); white-collar staff are outside it.",
+          "resolutionEvidence": ["e18", "p-85e1ff983ebe350eaf48ef56"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The quantities field reads '±10 hours a week; ±2 hours a day', which can be read as fixed amounts. The CAO says 'met maximum 10 uur' and 'maximaal 2 uur per dag'. The title and action say 'at most', but the structured quantity does not. (Reviewer's root-cause note: Maxima written as fixed values.)",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Write 'up to 10 hours a week more or less; up to 2 hours a day more or less than the daily working time in the work rules; minimum 6 hours a day in shorter schedules'.",
+          "resolutionNote": "Quantities reworded as maxima ('up to 10 hours more or less', 'up to 2 hours a day', minimum 6 hours in shorter schedules).",
+          "resolutionEvidence": ["e4", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The binding force of the CAO beyond signatory organisations is unverified. The posting sheet (guidance) reports a royal decree of 24 September 2006 that is not archived. The record bounds this correctly. (Reviewer's root-cause note: Generally binding royal decree not archived.)",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Archive the royal decree of 24 September 2006 (if it exists) and record its effective date, or keep applicability bounded.",
+          "resolutionNote": "Binding force beyond the signatories stays unverified and bounded in the first limitation; no royal decree for the CAO of 22 December 2005 is archived.",
+          "resolutionEvidence": ["e10"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "'Only after joining the sector regime (art. 35)': joining follows chapter 6 procedures, including approval by the Restricted Committee of PC 124 and a time-limited adhesion (art. 39: one to two 12-month application periods). The record lists these as not covered, but the condition does not mention that approval is required. (Reviewer's root-cause note: Procedure kept outside the record.)",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add 'after approval of the adhesion by the Restricted Committee, for the approved adhesion period' or reference the record that holds the procedure.",
+          "resolutionNote": "The accession condition now names the one-to-two-period adhesion (art. 39) and the Restricted Committee's approval (art. 44); the rest of the procedure stays outside the record.",
+          "resolutionEvidence": ["e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c9e5442543f368f5fad8425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e56c354bf1d27a5207b4c4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d2f65d91e5ca0c669ef5122",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30 § 2 availability time; not covered by the record."
+        },
+        {
+          "passageId": "p-8ead7829c1b19643e692a34b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 34 refers to the CAO of 29 September 2005, repealed per the 2014 CAO."
+        },
+        {
+          "passageId": "p-491c64f5ab751b917871e70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c48c7e928a9dda4ad258b6cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14791ddea49229c8a78465ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f79b9ef684a895991786326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Postal address."
+        },
+        {
+          "passageId": "p-7f91a79682ca0a0caf4dd2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92827e4fef6b1243f03a6eb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829c3af4cb3e2e90fe57dde8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a71aaa840cbd68dfb3dad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 reported as making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding",
+        "CAO of 29 September 2005 implementing art. 26bis of the Labour Act (referred to by art. 34)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: edited to resolve the findings above."
     }
-   ],
-   "passages": [
+  ],
+  "blocked": [],
+  "checks": [
     {
-     "passageId": "p-1c9e5442543f368f5fad8425",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-2e56c354bf1d27a5207b4c4c",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-0d2f65d91e5ca0c669ef5122",
-     "outcome": "CONTEXT_ONLY",
-     "note": "Art. 30 § 2 availability time; not covered by the record."
-    },
-    {
-     "passageId": "p-8ead7829c1b19643e692a34b",
-     "outcome": "CONTEXT_ONLY",
-     "note": "Art. 34 refers to the CAO of 29 September 2005, repealed per the 2014 CAO."
-    },
-    {
-     "passageId": "p-491c64f5ab751b917871e70c",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-a20fc9ad7ae77bdaffa6e630",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c48c7e928a9dda4ad258b6cb",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-14791ddea49229c8a78465ae",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-1f79b9ef684a895991786326",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-f1b48c3367ead4ddac11371f",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-58aaff95c440fed03e42dc72",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-a0583a6602a169e2ac122523",
-     "outcome": "NO_RELEVANT_CLAIM",
-     "note": "Postal address."
-    },
-    {
-     "passageId": "p-7f91a79682ca0a0caf4dd2b9",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-92827e4fef6b1243f03a6eb6",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-829c3af4cb3e2e90fe57dde8",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-80a71aaa840cbd68dfb3dad1",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-b86231c5b42aec4efa9d70cb",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-914ef690f303c9b0135d8c17",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-27762598926a4a6086a1fe8e",
-     "outcome": "CONTEXT_ONLY"
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 30
     }
-   ],
-   "unreadSources": [
-    "Royal decree of 24 September 2006 reported as making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding",
-    "CAO of 29 September 2005 implementing art. 26bis of the Labour Act (referred to by art. 34)"
-   ],
-   "notes": "LR5 improvement 2026-12-10: edited to resolve the findings above."
-  }
- ],
- "blocked": [],
- "checks": [
-  {
-   "command": "python3 scripts/legal-review.py check",
-   "result": "PASS",
-   "kind": "EVIDENCE",
-   "seconds": 30
-  }
- ],
- "effort": {
-  "toolCalls": 60
- },
- "notes": "Timestamps set by the orchestrator from the measured run (406 s, finished before the commit that added this file); the session had written invented times."
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Timestamps set by the orchestrator from the measured run (406 s, finished before the commit that added this file); the session had written invented times."
 }

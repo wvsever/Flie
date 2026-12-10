@@ -1,643 +1,625 @@
 {
- "schemaVersion": "1.1.0",
- "protocolVersion": "1.1.0",
- "policyVersion": "2.0.0",
- "packageId": "lp-cba4f1762d082b9bb3106c40",
- "phase": "INITIAL_REVIEW",
- "actor": {
-  "role": "REVIEWER",
-  "family": "Opus",
-  "sessionId": "run-lr5-opus-cba4f176-b",
-  "assignedBy": "run-lr5-orchestrator"
- },
- "baseCommit": "72bd3486b34ae1bc9617891f28df52e534402b30",
- "startedAt": "2026-12-10T19:36:03Z",
- "completedAt": "2026-12-10T19:40:01Z",
- "assigned": [
-  "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
-  "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
-  "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
-  "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
-  "lk-62340e61-eda4-44d2-9ca4-129f7623133a",
-  "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
-  "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
-  "lk-b22b6eff-cefa-4e3f-b884-259556661389",
-  "lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446",
-  "lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8"
- ],
- "items": [
-  {
-   "propositionId": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
-   "inputSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "EVIDENCE",
-     "severity": "INFO",
-     "path": "/action",
-     "explanation": "The bill's art. 31quater § 1 speaks of the registration device ('appareil d'enregistrement' / 'registratieapparaat'); the consolidated welfare-act-1996 art. 31quater § 1 (p-08e7192b9c52777d0f568d10) reads 'registratiesysteem'. The claim correctly states the bill wording; the limitation pointing to the adopted § 1 does not mention this wording change. Checked also: art. 31quater § 2 as replaced by Programme Act 2026 art. 125 from 1 January 2027 and Social Penal Code art. 132, 9° and 10° (level 3, fine times persons concerned) match the limitations; Act of 15 May 2024 art. 45 gives level 3 as EUR 200-2,000 / 100-1,000 as stated.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e12",
-      "e14"
-     ]
-    }
-   ],
-   "passages": [
-    {
-     "passageId": "p-8b3e3494a4c986cf16e2c327",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cd203d51077217a19db228df",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-702ac9a3a3577e0095d41114",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c916e0ec102fa9c387fa5a8d",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-e6034b8655033cfead70f01b",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-d89733b324a991629b260781",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-60d3df1a6a94e206b986dba2",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-140e9d47a03416ebbec2e0e2",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-77da3347496daf3a56b51bf5",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c6bbdc6e82c89a0f6c1f9b3f",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-37028b7a36c88fd9283395af",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Bill text faithfully stated (FR/NL agree); chain, exception and memorandum claims entailed. Contradiction with the 2027 text of § 2 and the sanction lines are recorded and, where spot-checked, correct."
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cba4f1762d082b9bb3106c40",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-cba4f176-b",
+    "assignedBy": "run-lr5-orchestrator"
   },
-  {
-   "propositionId": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
-   "inputSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
+  "baseCommit": "72bd3486b34ae1bc9617891f28df52e534402b30",
+  "startedAt": "2026-12-10T19:36:03Z",
+  "completedAt": "2026-12-10T19:40:01Z",
+  "assigned": [
+    "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+    "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+    "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+    "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
+    "lk-62340e61-eda4-44d2-9ca4-129f7623133a",
+    "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
+    "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+    "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+    "lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446",
+    "lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8"
+  ],
+  "items": [
     {
-     "passageId": "p-89da4db7a0f16d4de349b084",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+      "inputSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "The bill's art. 31quater § 1 speaks of the registration device ('appareil d'enregistrement' / 'registratieapparaat'); the consolidated welfare-act-1996 art. 31quater § 1 (p-08e7192b9c52777d0f568d10) reads 'registratiesysteem'. The claim correctly states the bill wording; the limitation pointing to the adopted § 1 does not mention this wording change. Checked also: art. 31quater § 2 as replaced by Programme Act 2026 art. 125 from 1 January 2027 and Social Penal Code art. 132, 9° and 10° (level 3, fine times persons concerned) match the limitations; Act of 15 May 2024 art. 45 gives level 3 as EUR 200-2,000 / 100-1,000 as stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b3e3494a4c986cf16e2c327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd203d51077217a19db228df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-702ac9a3a3577e0095d41114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c916e0ec102fa9c387fa5a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6034b8655033cfead70f01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89733b324a991629b260781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d3df1a6a94e206b986dba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140e9d47a03416ebbec2e0e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77da3347496daf3a56b51bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6bbdc6e82c89a0f6c1f9b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37028b7a36c88fd9283395af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "114c20401d8ce1acdc6635b2a65c7edcd77d0975c85ad6dee578eac302c3eb52",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Bill text faithfully stated (FR/NL agree); chain, exception and memorandum claims entailed. Contradiction with the 2027 text of § 2 and the sanction lines are recorded and, where spot-checked, correct."
     },
     {
-     "passageId": "p-45c3ee7d2b490adc58304418",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+      "inputSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89da4db7a0f16d4de349b084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c3ee7d2b490adc58304418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33b1c31ea1eea46c26839ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82df9af81039fc7120f0426",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07da121ec75bb63013697c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1b672883d8d9bdd27012d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Statement of purpose and NLC opinion 1753 accurately paraphrased; labelled as policy narrative, not normative."
     },
     {
-     "passageId": "p-33b1c31ea1eea46c26839ae0",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inputSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 10 only operates within the registration duty of welfare-act-1996 art. 31bis § 2 (sites with works of at least EUR 500,000 excluding VAT); conditions is empty. The generic limitation covers this, so it is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add a condition that art. 10 applies only to registration on sites within welfare-act-1996 art. 31bis § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60d4822b09911c814937dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c603c4996ac6e7824e269587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883da65f073eb4ee91a62985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 11 February 2014 art. 10 governs anticipatory presence registration by employers and self-employed persons on Belgian construction sites within the registration duty, until its repeal on 1 January 2027.",
+        "blind": true
+      },
+      "notes": "31 calendar days, positive receipt and cancellation until end of day entailed; repeal by RD 16 Sept 2026 arts. 6 and 8 verified (arts. 2-7 checked). The 1 Jan vs 1 April 2027 conflict and the open transitional point are recorded with both readings; the law date is the default, per D-047877e9."
     },
     {
-     "passageId": "p-b82df9af81039fc7120f0426",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
+      "inputSha256": "9af40aa4fbd3d4af1047824b8fbec7865b3d9180a97041fa82bb08c3d397b80f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c72b01a35c280c10ba8e305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c7e34e7df671e871663b579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a737d603da2feb68ec895ec6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9af40aa4fbd3d4af1047824b8fbec7865b3d9180a97041fa82bb08c3d397b80f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Bill art. 31quinquies three duties correctly stated; 2027 amendment and date conflict recorded in limitations."
     },
     {
-     "passageId": "p-07da121ec75bb63013697c3f",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-62340e61-eda4-44d2-9ca4-129f7623133a",
+      "inputSha256": "867e8d94222bb1c8570e5898802a26903770630035c3331a8c5d246519f9eeb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-880fa6b9c1ae2de04db9e81a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7b3cf68bb2e0f68a7676ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecf85fbe1fe8a02254dc1ed7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Data Protection Authority advice on the draft royal decree of 16 September 2026 (not archived; already recorded in limitations; does not affect the bill-text claims)"
+      ],
+      "attestation": {
+        "propositionSha256": "867e8d94222bb1c8570e5898802a26903770630035c3331a8c5d246519f9eeb3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Social personal data classification, FPS controller and integrity guarantee entailed; the 1992 privacy-act reference is flagged as pre-GDPR."
     },
     {
-     "passageId": "p-ae1b672883d8d9bdd27012d9",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
+      "inputSha256": "5bfb0186e29fc4fc84c1dccab4d177bac1989613c2bc79a1b171050697f5f966",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a72d7e58f5a2a9e5943d3cd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a4b2d73938371b2fe08b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c5deea8257cebd864c7468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e465e1037955e1abc4482d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5bfb0186e29fc4fc84c1dccab4d177bac1989613c2bc79a1b171050697f5f966",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Delegation list 1-6 entailed. Limitation on RD 16 Sept 2026 checked against its arts. 2-7 (art. 7 repeals art. 11, 5°; art. 4, second paragraph, and art. 11, 3° untouched): correct."
     },
     {
-     "passageId": "p-b358518c0823e9567c47da15",
-     "outcome": "YIELDED_CLAIMS"
+      "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inputSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The only 'exception' is not an exception: that a forgotten registration cannot be put right and that a person with a forgotten phone or a flat battery risks a sanction are consequences, not derogations. The same cited CIaO procedure v5.0 passages (p-247a43fafc1c1c262ba9acf9, p-b76043a35b1691c05c290d6d, with p-9261597446c6e84e22dc01ae) state the real exception, which is omitted: if registration fails because of infrastructure or a third party not caused by the undertaking or its means (power cut, internet or telephone operator outage, Check In and Out at Work unavailable), workers need not register for the duration of the unavailability, which must be verifiable, and must register at the next registration moment once the defect is fixed. This is guidance (INSTRUCTION), and it belongs to the Check in and out at work regime, not to the Checkinatwork page on which the action rests. It bears directly on offline operation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "rootCause": "MISREAD_TEXT",
+          "proposedCorrection": "Replace exceptions[0] by: 'RSZ Check in and out at work procedures v5.0 (INSTRUCTION, not law; new regime): where registration is impossible because of infrastructure or a third party not caused by the undertaking or the means it provides (e.g. power cut, internet outage, Check in and out at work unavailable), workers need not register for the duration of the unavailability, which must be verifiable; they register at the next registration moment (start or end of work).' Move 'a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction on inspection' to limitations or a consequence claim, still labelled as guidance."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The proposition mixes two regimes with opposite rules. Action and condition come from the current Checkinatwork page (employees may self-register only where agreed with the employer, or check the employer's registration), while timing[0], timing[1] and the exception describe the Check in and out at work regime (workers register themselves immediately and on site; the employer can no longer register in their place). Read as one proposition, 'self-registration only where agreed with the employer' is wrong for the new regime. The claim also gives no end for the current-regime statement: the royal decree of 16 September 2026, art. 8 (legislation) brings the new regime into force on 1 January 2027, and RSZ guidance gives 1 April 2027; only the RSZ date appears in the claims, and the legal date appears only via a cross-reference in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e7", "e8"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Restrict this proposition to the current Checkinatwork guidance and state in the claims that it applies until the Check in and out at work regime starts: 1 January 2027 under royal decree of 16 September 2026 art. 8 (legislation, the default), 1 April 2027 according to RSZ guidance (conflict recorded in lk-aa1ec90e). Move the worker self-registration, 30-day error reporting and memorandum claims (e3-e10) and the corrected CIaO exception from f1 to a separate (new or existing) proposition on the worker's duty under the Check in and out at work regime, or keep them here only as limitations clearly marked as the next regime."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9261597446c6e84e22dc01ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ guidance on the attendance registration duty of employees working on Belgian construction sites within the registration scope.",
+        "blind": true
+      },
+      "notes": "Guidance-only proposition correctly labelled, but the exception field misstates the CIaO procedure and omits its outage exemption, and two regimes are combined."
+    },
+    {
+      "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+      "inputSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Cross-referenced exception omitted. The same bill (Chamber DOC 53 3053/001) inserts art. 31octies (p-e1bc45f5fb209a93cc74c21b): the presence-registration obligations that the section places on the employer are, under art. 19 of the Act of 24 July 1987 on temporary work, borne by the user undertaking; the memorandum (p-515e119f883aea33f7932606) says they are obligations of the user, not of the temporary-work agency. So for agency workers the duty to provide a compatible registration means falls on the user, not on the employer (agency). The memorandum passage cited as e6 (p-07885e2068cc65c96076895c) itself announces this provision. The adopted welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260, in force 1 April 2014) has the same rule. The actor claim 'Employer' is therefore incomplete for agency workers, which a construction company using agency workers needs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add an exception citing chamber-doc-53-3053-001 p-e1bc45f5fb209a93cc74c21b (and memorandum p-515e119f883aea33f7932606): 'For temporary agency workers, the employer's presence-registration obligations under this section, including providing a compatible registration means, are borne by the user undertaking (proposed art. 31octies, with art. 19 of the Act of 24 July 1987), not by the temporary-work agency.' Add a limitation noting that welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260) keeps this rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-952b56f6c6975de8ab80b15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07885e2068cc65c96076895c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Main claims correctly entailed; only the agency-worker exception (art. 31octies) is missing."
+    },
+    {
+      "propositionId": "lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446",
+      "inputSha256": "b4b63d284b95fb9102790f1b59dc228f75c489c7c1ac16fc86a776041f0164e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-291f32722e325c422260a432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e3b1b07124223c3d9b0dbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc27f317717809fc13be140b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150f9ff797bfa72286c1f915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ce6756b24d736306380c57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd414e7358d5291013d8823e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88851c2730ef9df7fcbf843a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b4b63d284b95fb9102790f1b59dc228f75c489c7c1ac16fc86a776041f0164e0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "Eight categories and the art. 30bis assimilation entailed; avant-projet numbering difference correctly noted."
+    },
+    {
+      "propositionId": "lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8",
+      "inputSha256": "befa4ba6daadad3b7472fcc67de461dbd425f57ad07ae9c51f538d21ea71e161",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-596d7e61f80c89d34267a9b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-150f9ff797bfa72286c1f915",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfa2ad2445171aeb55470c52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-229170abe6d900212e0498df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "befa4ba6daadad3b7472fcc67de461dbd425f57ad07ae9c51f538d21ea71e161",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
+        "blind": true
+      },
+      "notes": "EUR 800,000 inclusive ('égal ou supérieur'), excluding VAT, whole site including lots: entailed. Replacement by EUR 500,000 from 1 March 2016 recorded as a contradiction; title says bill text."
     }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "9ee86bd9f5e84f237da0ba5df4fc2ee9a268d842b01bf1e10086fd585bd40fa4",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Statement of purpose and NLC opinion 1753 accurately paraphrased; labelled as policy narrative, not normative."
-  },
-  {
-   "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
-   "inputSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [
+  ],
+  "blocked": [],
+  "checks": [
     {
-     "id": "f1",
-     "code": "CONDITIONS",
-     "severity": "MINOR",
-     "path": "/conditions",
-     "explanation": "Art. 10 only operates within the registration duty of welfare-act-1996 art. 31bis § 2 (sites with works of at least EUR 500,000 excluding VAT); conditions is empty. The generic limitation covers this, so it is not material.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e1"
-     ],
-     "proposedCorrection": "Optionally add a condition that art. 10 applies only to registration on sites within welfare-act-1996 art. 31bis § 2."
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py metrics (graph.errors)",
+      "result": "PASS",
+      "kind": "GRAPH"
     }
-   ],
-   "passages": [
-    {
-     "passageId": "p-0b0c73c734c4188d398d4119",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-e13d5c7e2ad47ec29a7c9659",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c60d4822b09911c814937dc7",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-58a882a36626cf89fd8e3060",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-c603c4996ac6e7824e269587",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-8277d5f64c7644bb84f890c4",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-f546d0b63c25d6d5a5e07ee9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-4ee23068a98e01805696b683",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-883da65f073eb4ee91a62985",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-acdc708404197f2bf4df9764",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-21f732a0a8e2cc773b8ef4da",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-7f9e5914699349f4138ce20a",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-11c7b10b1ca25d1f0689c960",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-9a3725d80fd54c835bfa2c88",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-b9aa19ddf939783e8d85abfa",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-79e9124f888cb4daa6157adf",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-d84646e9001b33a9e79f8fb3",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-b278fda4a3de262f73aafe01",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-0641e6d451465f0caf204963",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-97a1cba0740e7e32089681ac",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-29d41f2b2f3dd64539e86322",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-fce0ffc083ee50d5236494c6",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-7fc486dba6e7deb19aa02d81",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-159ec6f84c25fb86a640d588",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-cc1ac5656cb7c8a297212a25",
-     "outcome": "CONTEXT_ONLY"
-    },
-    {
-     "passageId": "p-b44acee27e44d941da2e6c1a",
-     "outcome": "CONTEXT_ONLY"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "6692962096d56399c90299c19921f7badd7749d96b681239a5b83c68d2fdf569",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Royal decree of 11 February 2014 art. 10 governs anticipatory presence registration by employers and self-employed persons on Belgian construction sites within the registration duty, until its repeal on 1 January 2027.",
-    "blind": true
-   },
-   "notes": "31 calendar days, positive receipt and cancellation until end of day entailed; repeal by RD 16 Sept 2026 arts. 6 and 8 verified (arts. 2-7 checked). The 1 Jan vs 1 April 2027 conflict and the open transitional point are recorded with both readings; the law date is the default, per D-047877e9."
-  },
-  {
-   "propositionId": "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
-   "inputSha256": "9af40aa4fbd3d4af1047824b8fbec7865b3d9180a97041fa82bb08c3d397b80f",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
-    {
-     "passageId": "p-1c72b01a35c280c10ba8e305",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-7c7e34e7df671e871663b579",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-a737d603da2feb68ec895ec6",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "9af40aa4fbd3d4af1047824b8fbec7865b3d9180a97041fa82bb08c3d397b80f",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Bill art. 31quinquies three duties correctly stated; 2027 amendment and date conflict recorded in limitations."
-  },
-  {
-   "propositionId": "lk-62340e61-eda4-44d2-9ca4-129f7623133a",
-   "inputSha256": "867e8d94222bb1c8570e5898802a26903770630035c3331a8c5d246519f9eeb3",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
-    {
-     "passageId": "p-880fa6b9c1ae2de04db9e81a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-ed7b3cf68bb2e0f68a7676ac",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-ecf85fbe1fe8a02254dc1ed7",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [
-    "Data Protection Authority advice on the draft royal decree of 16 September 2026 (not archived; already recorded in limitations; does not affect the bill-text claims)"
-   ],
-   "attestation": {
-    "propositionSha256": "867e8d94222bb1c8570e5898802a26903770630035c3331a8c5d246519f9eeb3",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Social personal data classification, FPS controller and integrity guarantee entailed; the 1992 privacy-act reference is flagged as pre-GDPR."
-  },
-  {
-   "propositionId": "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
-   "inputSha256": "5bfb0186e29fc4fc84c1dccab4d177bac1989613c2bc79a1b171050697f5f966",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
-    {
-     "passageId": "p-a72d7e58f5a2a9e5943d3cd7",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-39a4b2d73938371b2fe08b1a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-13c5deea8257cebd864c7468",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-72e465e1037955e1abc4482d",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "5bfb0186e29fc4fc84c1dccab4d177bac1989613c2bc79a1b171050697f5f966",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Delegation list 1-6 entailed. Limitation on RD 16 Sept 2026 checked against its arts. 2-7 (art. 7 repeals art. 11, 5°; art. 4, second paragraph, and art. 11, 3° untouched): correct."
-  },
-  {
-   "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
-   "inputSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "EXCEPTIONS",
-     "severity": "MAJOR",
-     "path": "/exceptions/0",
-     "explanation": "The only 'exception' is not an exception: that a forgotten registration cannot be put right and that a person with a forgotten phone or a flat battery risks a sanction are consequences, not derogations. The same cited CIaO procedure v5.0 passages (p-247a43fafc1c1c262ba9acf9, p-b76043a35b1691c05c290d6d, with p-9261597446c6e84e22dc01ae) state the real exception, which is omitted: if registration fails because of infrastructure or a third party not caused by the undertaking or its means (power cut, internet or telephone operator outage, Check In and Out at Work unavailable), workers need not register for the duration of the unavailability, which must be verifiable, and must register at the next registration moment once the defect is fixed. This is guidance (INSTRUCTION), and it belongs to the Check in and out at work regime, not to the Checkinatwork page on which the action rests. It bears directly on offline operation.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e11",
-      "e12"
-     ],
-     "rootCause": "MISREAD_TEXT",
-     "proposedCorrection": "Replace exceptions[0] by: 'RSZ Check in and out at work procedures v5.0 (INSTRUCTION, not law; new regime): where registration is impossible because of infrastructure or a third party not caused by the undertaking or the means it provides (e.g. power cut, internet outage, Check in and out at work unavailable), workers need not register for the duration of the unavailability, which must be verifiable; they register at the next registration moment (start or end of work).' Move 'a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction on inspection' to limitations or a consequence claim, still labelled as guidance."
-    },
-    {
-     "id": "f2",
-     "code": "ATOMICITY",
-     "severity": "MAJOR",
-     "path": "/conditions/0",
-     "explanation": "The proposition mixes two regimes with opposite rules. Action and condition come from the current Checkinatwork page (employees may self-register only where agreed with the employer, or check the employer's registration), while timing[0], timing[1] and the exception describe the Check in and out at work regime (workers register themselves immediately and on site; the employer can no longer register in their place). Read as one proposition, 'self-registration only where agreed with the employer' is wrong for the new regime. The claim also gives no end for the current-regime statement: the royal decree of 16 September 2026, art. 8 (legislation) brings the new regime into force on 1 January 2027, and RSZ guidance gives 1 April 2027; only the RSZ date appears in the claims, and the legal date appears only via a cross-reference in the limitations.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e1",
-      "e2",
-      "e3",
-      "e6",
-      "e7",
-      "e8"
-     ],
-     "rootCause": "COMPOUND",
-     "proposedCorrection": "Restrict this proposition to the current Checkinatwork guidance and state in the claims that it applies until the Check in and out at work regime starts: 1 January 2027 under royal decree of 16 September 2026 art. 8 (legislation, the default), 1 April 2027 according to RSZ guidance (conflict recorded in lk-aa1ec90e). Move the worker self-registration, 30-day error reporting and memorandum claims (e3-e10) and the corrected CIaO exception from f1 to a separate (new or existing) proposition on the worker's duty under the Check in and out at work regime, or keep them here only as limitations clearly marked as the next regime."
-    }
-   ],
-   "passages": [
-    {
-     "passageId": "p-5ae4797c472da929137286c8",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-1a5c618601d342f94901b74c",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-bfa84f645166527572e18812",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-4edcc0eb2095a8d3b70bae2e",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-adb995d376d6050a86c68b41",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b44acee27e44d941da2e6c1a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cc1ac5656cb7c8a297212a25",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-247a43fafc1c1c262ba9acf9",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b76043a35b1691c05c290d6d",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-9261597446c6e84e22dc01ae",
-     "outcome": "CONTEXT_ONLY"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "53795af30fa14bd7dc735b0f212decd4970bfcb42665e561c3a18e7122c9d00f",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "RSZ guidance on the attendance registration duty of employees working on Belgian construction sites within the registration scope.",
-    "blind": true
-   },
-   "notes": "Guidance-only proposition correctly labelled, but the exception field misstates the CIaO procedure and omits its outage exemption, and two regimes are combined."
-  },
-  {
-   "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
-   "inputSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
-   "digestVersion": "2",
-   "disposition": "CORRECT",
-   "findings": [
-    {
-     "id": "f1",
-     "code": "EXCEPTIONS",
-     "severity": "MAJOR",
-     "path": "/exceptions",
-     "explanation": "Cross-referenced exception omitted. The same bill (Chamber DOC 53 3053/001) inserts art. 31octies (p-e1bc45f5fb209a93cc74c21b): the presence-registration obligations that the section places on the employer are, under art. 19 of the Act of 24 July 1987 on temporary work, borne by the user undertaking; the memorandum (p-515e119f883aea33f7932606) says they are obligations of the user, not of the temporary-work agency. So for agency workers the duty to provide a compatible registration means falls on the user, not on the employer (agency). The memorandum passage cited as e6 (p-07885e2068cc65c96076895c) itself announces this provision. The adopted welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260, in force 1 April 2014) has the same rule. The actor claim 'Employer' is therefore incomplete for agency workers, which a construction company using agency workers needs.",
-     "resolution": "OPEN",
-     "evidenceIds": [
-      "e1",
-      "e6"
-     ],
-     "rootCause": "MISSING_CONTEXT",
-     "proposedCorrection": "Add an exception citing chamber-doc-53-3053-001 p-e1bc45f5fb209a93cc74c21b (and memorandum p-515e119f883aea33f7932606): 'For temporary agency workers, the employer's presence-registration obligations under this section, including providing a compatible registration means, are borne by the user undertaking (proposed art. 31octies, with art. 19 of the Act of 24 July 1987), not by the temporary-work agency.' Add a limitation noting that welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260) keeps this rule."
-    }
-   ],
-   "passages": [
-    {
-     "passageId": "p-952b56f6c6975de8ab80b15a",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-50979f4bb1bd747bfff41914",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-6c74bc426594fc00257ceb62",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-07885e2068cc65c96076895c",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "01cd4213ef881c08c4c9391135fdfe35ec84fcc4aa13fac841a3441ef91e5dd0",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Main claims correctly entailed; only the agency-worker exception (art. 31octies) is missing."
-  },
-  {
-   "propositionId": "lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446",
-   "inputSha256": "b4b63d284b95fb9102790f1b59dc228f75c489c7c1ac16fc86a776041f0164e0",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
-    {
-     "passageId": "p-291f32722e325c422260a432",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-b3e3b1b07124223c3d9b0dbe",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cc27f317717809fc13be140b",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-150f9ff797bfa72286c1f915",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-50979f4bb1bd747bfff41914",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-4ce6756b24d736306380c57d",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-dd414e7358d5291013d8823e",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-88851c2730ef9df7fcbf843a",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "b4b63d284b95fb9102790f1b59dc228f75c489c7c1ac16fc86a776041f0164e0",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "Eight categories and the art. 30bis assimilation entailed; avant-projet numbering difference correctly noted."
-  },
-  {
-   "propositionId": "lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8",
-   "inputSha256": "befa4ba6daadad3b7472fcc67de461dbd425f57ad07ae9c51f538d21ea71e161",
-   "digestVersion": "2",
-   "disposition": "PASS",
-   "findings": [],
-   "passages": [
-    {
-     "passageId": "p-596d7e61f80c89d34267a9b5",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-150f9ff797bfa72286c1f915",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-cfa2ad2445171aeb55470c52",
-     "outcome": "YIELDED_CLAIMS"
-    },
-    {
-     "passageId": "p-229170abe6d900212e0498df",
-     "outcome": "YIELDED_CLAIMS"
-    }
-   ],
-   "unreadSources": [],
-   "attestation": {
-    "propositionSha256": "befa4ba6daadad3b7472fcc67de461dbd425f57ad07ae9c51f538d21ea71e161",
-    "policyVersion": "2.0.0",
-    "evidenceRead": true,
-    "contextRead": true,
-    "applicability": "CONFIRMED",
-    "applicabilityBasis": "Bill text (Chamber DOC 53 3053/001) on presence registration on temporary or mobile construction sites; the subject concerns Belgian construction companies, and the proposition states itself as background bill text, not the current rule.",
-    "blind": true
-   },
-   "notes": "EUR 800,000 inclusive ('égal ou supérieur'), excluding VAT, whole site including lots: entailed. Replacement by EUR 500,000 from 1 March 2016 recorded as a contradiction; title says bill text."
+  ],
+  "effort": {
+    "toolCalls": 31
   }
- ],
- "blocked": [],
- "checks": [
-  {
-   "command": "python3 scripts/legal-review.py check",
-   "result": "PASS",
-   "kind": "EVIDENCE",
-   "seconds": 16
-  },
-  {
-   "command": "python3 scripts/legal-factory.py metrics (graph.errors)",
-   "result": "PASS",
-   "kind": "GRAPH"
-  }
- ],
- "effort": {
-  "toolCalls": 31
- }
 }

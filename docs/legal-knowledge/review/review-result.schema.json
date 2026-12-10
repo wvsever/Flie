@@ -20,50 +20,28 @@
   ],
   "properties": {
     "schemaVersion": {
-      "enum": [
-        "1.0.0",
-        "1.1.0"
-      ]
+      "enum": ["1.0.0", "1.1.0"]
     },
     "protocolVersion": {
-      "enum": [
-        "1.0.0",
-        "1.1.0"
-      ]
+      "enum": ["1.0.0", "1.1.0"]
     },
     "packageId": {
       "type": "string",
       "pattern": "^lp-[a-f0-9]{24}$"
     },
     "phase": {
-      "enum": [
-        "INITIAL_REVIEW",
-        "IMPROVEMENT",
-        "FINAL_REVIEW"
-      ]
+      "enum": ["INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW"]
     },
     "actor": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "role",
-        "family",
-        "sessionId"
-      ],
+      "required": ["role", "family", "sessionId"],
       "properties": {
         "role": {
-          "enum": [
-            "REVIEWER",
-            "IMPROVER"
-          ]
+          "enum": ["REVIEWER", "IMPROVER"]
         },
         "family": {
-          "enum": [
-            "Fable",
-            "Opus",
-            "Sonnet",
-            "Haiku"
-          ],
+          "enum": ["Fable", "Opus", "Sonnet", "Haiku"],
           "description": "Model family as assigned by the orchestrator; a REVIEWER must be in the qualifyingFamilies of the policy (Fable or Opus for 1.0.0 results)."
         },
         "sessionId": {
@@ -98,10 +76,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "sourceId",
-          "sourceSha256"
-        ],
+        "required": ["sourceId", "sourceSha256"],
         "properties": {
           "sourceId": {
             "type": "string",
@@ -133,10 +108,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "propositionId",
-          "reason"
-        ],
+        "required": ["propositionId", "reason"],
         "properties": {
           "propositionId": {
             "$ref": "#/$defs/propositionId"
@@ -156,21 +128,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "command",
-          "result"
-        ],
+        "required": ["command", "result"],
         "properties": {
           "command": {
             "type": "string",
             "minLength": 1
           },
           "result": {
-            "enum": [
-              "PASS",
-              "FAIL",
-              "NOT_RUN"
-            ]
+            "enum": ["PASS", "FAIL", "NOT_RUN"]
           },
           "seconds": {
             "type": "number",
@@ -180,12 +145,7 @@
             "type": "string"
           },
           "kind": {
-            "enum": [
-              "EVIDENCE",
-              "GRAPH",
-              "SCHEMA",
-              "OTHER"
-            ],
+            "enum": ["EVIDENCE", "GRAPH", "SCHEMA", "OTHER"],
             "description": "1.1.0 only. A result with a PASS item needs a PASS check of kind EVIDENCE and one of kind GRAPH."
           }
         }
@@ -285,10 +245,7 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "passageId",
-              "outcome"
-            ],
+            "required": ["passageId", "outcome"],
             "properties": {
               "passageId": {
                 "type": "string",
@@ -354,11 +311,7 @@
               "type": "boolean"
             },
             "applicability": {
-              "enum": [
-                "CONFIRMED",
-                "NOT_APPLICABLE",
-                "NOT_CHECKED"
-              ]
+              "enum": ["CONFIRMED", "NOT_APPLICABLE", "NOT_CHECKED"]
             },
             "applicabilityBasis": {
               "type": "string",
@@ -382,11 +335,7 @@
           "description": "1.1.0 only: current digest of each DEPENDS_ON, EXCEPTION_TO or DEFINES target the actor read."
         },
         "changeKind": {
-          "enum": [
-            "SUBSTANTIVE",
-            "NON_MATERIAL",
-            "STALE_LIMITATION"
-          ],
+          "enum": ["SUBSTANTIVE", "NON_MATERIAL", "STALE_LIMITATION"],
           "description": "1.1.0 only; required on an IMPROVEMENT item whose outputSha256 differs from inputSha256."
         }
       }
@@ -394,14 +343,7 @@
     "finding": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "id",
-        "code",
-        "severity",
-        "path",
-        "explanation",
-        "resolution"
-      ],
+      "required": ["id", "code", "severity", "path", "explanation", "resolution"],
       "properties": {
         "id": {
           "type": "string",
@@ -428,12 +370,7 @@
           ]
         },
         "severity": {
-          "enum": [
-            "CRITICAL",
-            "MAJOR",
-            "MINOR",
-            "INFO"
-          ]
+          "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"]
         },
         "path": {
           "type": "string",
@@ -474,12 +411,7 @@
           ]
         },
         "resolution": {
-          "enum": [
-            "OPEN",
-            "RESOLVED",
-            "BOUNDED",
-            "DISMISSED"
-          ],
+          "enum": ["OPEN", "RESOLVED", "BOUNDED", "DISMISSED"],
           "description": "BOUNDED: kept as an explicit limitation or unknown; DISMISSED: the reviewer or a later reviewer found it unfounded."
         },
         "resolutionNote": {
@@ -508,9 +440,7 @@
             "const": "1.0.0"
           }
         },
-        "required": [
-          "protocolVersion"
-        ]
+        "required": ["protocolVersion"]
       },
       "then": {
         "properties": {
@@ -522,19 +452,13 @@
               "not": {
                 "anyOf": [
                   {
-                    "required": [
-                      "attestation"
-                    ]
+                    "required": ["attestation"]
                   },
                   {
-                    "required": [
-                      "dependencyDigests"
-                    ]
+                    "required": ["dependencyDigests"]
                   },
                   {
-                    "required": [
-                      "changeKind"
-                    ]
+                    "required": ["changeKind"]
                   }
                 ]
               }
@@ -543,17 +467,13 @@
           "checks": {
             "items": {
               "not": {
-                "required": [
-                  "kind"
-                ]
+                "required": ["kind"]
               }
             }
           }
         },
         "not": {
-          "required": [
-            "policyVersion"
-          ]
+          "required": ["policyVersion"]
         }
       }
     },
@@ -564,14 +484,10 @@
             "const": "1.1.0"
           }
         },
-        "required": [
-          "protocolVersion"
-        ]
+        "required": ["protocolVersion"]
       },
       "then": {
-        "required": [
-          "policyVersion"
-        ],
+        "required": ["policyVersion"],
         "properties": {
           "schemaVersion": {
             "const": "1.1.0"
@@ -602,15 +518,11 @@
                       }
                     },
                     "then": {
-                      "required": [
-                        "attestation"
-                      ]
+                      "required": ["attestation"]
                     },
                     "else": {
                       "not": {
-                        "required": [
-                          "attestation"
-                        ]
+                        "required": ["attestation"]
                       }
                     }
                   }
@@ -646,10 +558,7 @@
                             "const": "PASS"
                           }
                         },
-                        "required": [
-                          "kind",
-                          "result"
-                        ]
+                        "required": ["kind", "result"]
                       }
                     },
                     {
@@ -662,10 +571,7 @@
                             "const": "PASS"
                           }
                         },
-                        "required": [
-                          "kind",
-                          "result"
-                        ]
+                        "required": ["kind", "result"]
                       }
                     }
                   ]
@@ -691,25 +597,15 @@
                           "if": {
                             "properties": {
                               "severity": {
-                                "enum": [
-                                  "CRITICAL",
-                                  "MAJOR"
-                                ]
+                                "enum": ["CRITICAL", "MAJOR"]
                               },
                               "resolution": {
-                                "enum": [
-                                  "RESOLVED",
-                                  "BOUNDED",
-                                  "DISMISSED"
-                                ]
+                                "enum": ["RESOLVED", "BOUNDED", "DISMISSED"]
                               }
                             }
                           },
                           "then": {
-                            "required": [
-                              "resolutionNote",
-                              "resolutionEvidence"
-                            ]
+                            "required": ["resolutionNote", "resolutionEvidence"]
                           }
                         }
                       }
