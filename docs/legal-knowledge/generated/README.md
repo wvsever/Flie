@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 984. Passage ranges: 120241.
+Sources: 990. Passage ranges: 123431.
 
 ## Extraction status
 
-- EXTRACTED: 961
+- EXTRACTED: 967
 - EXTRACTED_WITH_GAPS: 11
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -391,6 +391,7 @@ Sources: 984. Passage ranges: 120241.
 | [Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated](sources/brussels-brudalex-2016.md) | VERIFIED | EXTRACTED | 576 |
 | [Brussels government decree of 8 September 2011 on the display and the warning required for authorised planning works (COBAT art. 194/2), French text](sources/brussels-cobat-194-2-notice-decree-2011-09-08.md) | VERIFIED | EXTRACTED | 19 |
 | [Brussels ordinance of 1 February 2024 on economic migration, Justel](sources/brussels-economic-migration-ordinance-2024-02-01.md) | VERIFIED | EXTRACTED | 45 |
+| [Brugel decision 259 of 21 February 2024 approving the technical regulation for the management of and access to the Brussels electricity distribution network, with the regulation, as published in the Belgian Official Gazette of 18 March 2024 (excerpt: PDF pages 58 to 409, printed pages 32422 to 32773)](sources/brussels-electricity-technical-regulation-2024-gazette.md) | VERIFIED | EXTRACTED | 2781 |
 | [Brussels government decree of 3 October 2019 amending art. 32bis of the royal decree of 15 March 1968 and the royal decree of 2 June 2010 on exceptional vehicles](sources/brussels-exceptional-vehicles-amendment-decree-2019-10-03.md) | VERIFIED | EXTRACTED | 13 |
 | [Brussels government decree of 17 September 2026 replacing the names of the Brussels Fiscality department (touches the low-emission zone decree of 25 January 2018)](sources/brussels-fiscaliteit-rename-decree-2026-09-17.md) | VERIFIED | EXTRACTED | 56 |
 | [Brussels government decree of 17 September 2026 replacing the designations of Brussels Fiscality; arts. 29 and 30 amend arts. 1 and 7 of the LEZ decree of 25 January 2018](sources/brussels-lez-amendment-2026-09-17.md) | VERIFIED | EXTRACTED | 96 |
@@ -621,6 +622,7 @@ Sources: 984. Passage ranges: 120241.
 | [Royal decree of 8 February 2023 amending the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-02-08.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 28 September 2023 amending arts. 46, 48 and 49 of the royal decree of 30 March 1967 on annual holidays of employees](sources/holiday-royal-decree-2023-09-28.md) | VERIFIED | EXTRACTED | 20 |
 | [Income Tax Code 1992, Justel page: title and list of amending acts only, no article text (Justel stopped updating it in 2002)](sources/income-tax-code-1992.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 83 |
+| [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), all historical versions, FisconetPlus](sources/income-tax-code-art-154bis-historical.md) | VERIFIED | EXTRACTED | 42 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2025, FisconetPlus](sources/income-tax-code-art-154bis-income-2025.md) | VERIFIED | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2026, FisconetPlus](sources/income-tax-code-art-154bis-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), version for income 2027, FisconetPlus](sources/income-tax-code-art-154bis-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
@@ -630,6 +632,7 @@ Sources: 984. Passage ranges: 120241.
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), FisconetPlus's historical versions, including the version before the Act of 15 July 2026 (130 hours, 180 for pay up to 31 December 2025, 180 for immovable works with a registration system), FisconetPlus](sources/income-tax-code-art-275-1-historical.md) | VERIFIED | EXTRACTED | 46 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
+| [Income Tax Code 1992, art. 275 3 (withholding exemption for research staff), all historical versions, FisconetPlus](sources/income-tax-code-art-275-3-historical.md) | VERIFIED | EXTRACTED | 134 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275 9/1 (natural-disaster exemption from paying over withholding tax), historical versions, FisconetPlus](sources/income-tax-code-art-275-9-1-historical.md) | VERIFIED | EXTRACTED | 36 |
@@ -670,6 +673,7 @@ Sources: 984. Passage ranges: 120241.
 | [Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2006-08-22.md) | VERIFIED | EXTRACTED | 31 |
 | [Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text](sources/kb-wib-92-amendment-royal-decree-2006-12-21.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text](sources/kb-wib-92-amendment-royal-decree-2007-03-12.md) | VERIFIED | EXTRACTED | 24 |
+| [Royal decree of 8 June 2007 amending the KB/WIB 92 on the withholding-tax return (art. 95 2, annexes IIIbis and IIIter), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-06-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 20 December 2007 amending the KB/WIB 92 to implement art. 275/6, last paragraph, ITC 92 (sports practitioners), Justel text](sources/kb-wib-92-amendment-royal-decree-2007-12-20.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 27 January 2009 amending certain provisions of the KB/WIB 92, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-01-27.md) | VERIFIED | EXTRACTED | 29 |
 | [Royal decree of 31 July 2009 amending the KB/WIB 92 on the exemption from paying over withholding tax, Justel text](sources/kb-wib-92-amendment-royal-decree-2009-07-31.md) | VERIFIED | EXTRACTED | 23 |
@@ -916,6 +920,8 @@ Sources: 984. Passage ranges: 120241.
 | [Act of 22 December 2008 on various provisions (I), Justel consolidated text](sources/various-provisions-act-i-2008-12-22.md) | VERIFIED | EXTRACTED | 358 |
 | [Act of 28 April 2019 on various tax provisions and amending art. 1, § 1ter, of the Act of 5 April 1955, Justel text](sources/various-tax-provisions-act-2019-04-28.md) | VERIFIED | EXTRACTED | 94 |
 | [Act of 2 May 2019 on various tax provisions 2019-I, Justel text](sources/various-tax-provisions-act-2019-05-02.md) | VERIFIED | EXTRACTED | 77 |
+| [Act of 2 May 2019 on various tax provisions 2019-I as published in the Belgian Official Gazette of 15 May 2019 (numac 2019012436, p. 46579), Gazette text](sources/various-tax-provisions-act-2019-05-02-gazette.md) | VERIFIED | EXTRACTED | 57 |
+| [Act of 27 June 2021 on various tax provisions and amending the anti-money-laundering Act of 18 September 2017, Justel text](sources/various-tax-provisions-act-2021-06-27.md) | VERIFIED | EXTRACTED | 161 |
 | [Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)](sources/vat-act-2026-02-10.md) | VERIFIED | EXTRACTED | 39 |
 | [VAT Code, art. 48 (revision of deductions), FisconetPlus](sources/vat-code-art-48.md) | VERIFIED | EXTRACTED | 28 |
 | [VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus](sources/vat-code-art-49.md) | VERIFIED | EXTRACTED | 9 |

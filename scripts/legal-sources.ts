@@ -4333,6 +4333,61 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '7f4216bbd72b7e5b7dd153fc09aa3b1f6d88d30ed27db7dc6bab29a0827248d5',
   },
   {
+    id: 'kb-wib-92-amendment-royal-decree-2007-06-08',
+    title:
+      'Royal decree of 8 June 2007 amending the KB/WIB 92 on the withholding-tax return (art. 95 2, annexes IIIbis and IIIter), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2007/06/08/2007003317/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1d7bc7678baf9fcad3e902030062e8ee1fe67f9b026c7b02d4180803c0082bad',
+  },
+  {
+    id: 'various-tax-provisions-act-2021-06-27',
+    title:
+      'Act of 27 June 2021 on various tax provisions and amending the anti-money-laundering Act of 18 September 2017, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/06/27/2021021157/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'dd05c9c2c4ecd4e36b8edc0e41b652cf0bd52052ff87224c4fb6fb1f14ac0803',
+  },
+  {
+    id: 'various-tax-provisions-act-2019-05-02-gazette',
+    title:
+      'Act of 2 May 2019 on various tax provisions 2019-I as published in the Belgian Official Gazette of 15 May 2019 (numac 2019012436, p. 46579), Gazette text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2019-05-15&numac=2019012436',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c7b84653f33ab0cae4f5a8d2ab7bf91dbbf68090ad6084ec75e6f3cd53645fe2',
+  },
+  {
+    id: 'income-tax-code-art-154bis-historical',
+    title:
+      'Income Tax Code 1992, art. 154bis (tax reduction for overtime with overtime pay), all historical versions, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/815331cf-7401-4fc4-9fd7-a4e84f7fe89b',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'e1d288181c2efe1f9203dd0cf2a3f26c6ed5c8a4b01c5b08d2dbf154cb5d1060',
+  },
+  {
+    id: 'income-tax-code-art-275-3-historical',
+    title:
+      'Income Tax Code 1992, art. 275 3 (withholding exemption for research staff), all historical versions, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/d53fd85a-67e3-45b3-a6e8-64de0b4fa5ed',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'e74a138ef45bc16edb355d09072e4621eb7ca29a0a9fb9e547dbf045c546a073',
+  },
+  {
     id: 'income-tax-code-art-275-9-1-historical',
     title:
       'Income Tax Code 1992, art. 275 9/1 (natural-disaster exemption from paying over withholding tax), historical versions, FisconetPlus',
@@ -10792,6 +10847,21 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a',
+  },
+  {
+    id: 'brussels-electricity-technical-regulation-2024-gazette',
+    title:
+      'Brugel decision 259 of 21 February 2024 approving the technical regulation for the management of and access to the Brussels electricity distribution network, with the regulation, as published in the Belgian Official Gazette of 18 March 2024 (excerpt: PDF pages 58 to 409, printed pages 32422 to 32773)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/03/18_1.pdf#page=58',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '138ba8909a090b7c22728fe79e89806781c739554a1385295a9e0d6edf5f096d',
+    excerptOf: {
+      originalSha256: 'd96a972162458d1416cb71e6d0db452272f4865859cb847dc37188df4f1ae8b9',
+      pages: '58-409',
+    },
   },
   {
     id: 'brugel-decision-260-2024-gas-technical-regulation',
