@@ -37,16 +37,6 @@
       "quote": "om - op het ogenblik van de betaling - 15% van het factuurbedrag (exclusief btw) van de aannemer of onderaannemer waarop ze een beroep doen, in te houden als blijkt dat die laatste sociale schulden heeft in het kader van het sociaal statuut van de zelfstandigen."
     },
     {
-      "id": "e4",
-      "sourceId": "rsvz-withholding",
-      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
-      "passageId": "p-1240245f018e3618a0ddb72c",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "Opgelet! Er bestaat ook een inhoudingsplicht voor de RSZ en de FOD Financiën."
-    },
-    {
       "id": "e5",
       "sourceId": "programme-act-2026",
       "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
@@ -225,15 +215,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 77. Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024."
+    },
+    {
+      "id": "e23",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inhoudingsplicht in het sociaal statuut van de zelfstandigen geldt voor alle opdrachtgevers, aannemers en onderaannemers die:\nwerken in onroerende staat (laten) uitvoeren zoals bedoeld in artikel 30bis, §1, 1°, a), van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e24",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, volgens de door de Koning\nbepaalde regels."
+    },
+    {
+      "id": "e25",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 7. Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken\nuitsluitend voor privédoeleinden laat uitvoeren."
+    },
+    {
+      "id": "e26",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Opgelet! De inhoudingsplicht geldt niet voor particulieren die werken laten uitvoeren uitsluitend voor privédoeleinden."
     }
   ],
   "actor": {
-    "text": "Clients and contractors that have activities carried out in the construction and cleaning sectors.",
-    "evidenceIds": ["e2"]
+    "text": "Any principal paying a contractor, or contractor paying a subcontractor, who has works in immovable property within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 (construction and cleaning sectors) carried out. The guidance's wording 'clients and contractors that have activities carried out in the construction and cleaning sectors' names the kind of works, not a sector test on the payer.",
+    "evidenceIds": ["e2", "e23", "e24"]
   },
   "action": {
-    "text": "Must, at the time of payment, withhold 15% of the invoice amount (excluding VAT) of the contractor or subcontractor if that party has social debts under the self-employed social status.",
-    "evidenceIds": ["e3"]
+    "text": "Must, at the time of payment, withhold 15% of the amount owed (guidance: the invoice amount excluding VAT) to the contractor or subcontractor and pay it over to the RSVZ under the rules set by the King, if that party has social debts under the self-employed social status.",
+    "evidenceIds": ["e3", "e24"]
   },
   "conditions": [
     {
@@ -241,15 +271,16 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Separate withholding obligations exist for the RSZ and the FPS Finance.",
-      "evidenceIds": ["e4"]
-    },
-    {
       "text": "Law: a (sub)contractor is listed in the public database only after RSVZ has notified it of its social debts by registered or equivalent assured-delivery means and it has neither settled them nor agreed an instalment plan with its fund within fifteen calendar days.",
       "evidenceIds": ["e5", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Does not apply to a principal who is a natural person having the works carried out exclusively for private purposes (art. 15/1, § 7; RSVZ guidance: 'particulieren' having works carried out exclusively for private purposes).",
+      "evidenceIds": ["e25", "e26"]
+    }
+  ],
   "timing": [
     {
       "text": "Applies from 30 October 2026 according to the guidance.",
@@ -282,18 +313,19 @@
   ],
   "quantities": [
     {
-      "text": "15% of the invoice amount excluding VAT.",
-      "evidenceIds": ["e3"]
+      "text": "15% of the amount owed excluding VAT (guidance: of the invoice amount excluding VAT).",
+      "evidenceIds": ["e3", "e24"]
     }
   ],
   "limitations": [
-    "e1 to e4 are RSVZ web guidance (instruction, not legislation); the archived page's publication date is not recorded. e5 to e9 are legislation: programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026). e10 to e12 are a DLPA law-firm article, e13 to e15 a Liantis web page (liantis-rsvz-withholding, date not recorded) and e16 to e20 an OECCBB article of 26 October 2026 in French (oeccbb-inasti-withholding-2026-10-26); all three are SECONDARY commentary, not law and not official guidance.",
+    "e1 to e3, e23 and e26 are RSVZ web guidance (instruction, not legislation); the archived page's publication date is not recorded. e5 to e9, e24 and e25 are legislation: programme-act-2026 art. 142 and royal-decree-38-1967 (Justel consolidation to 1 June 2026). (e4 was removed on 2026-12-10, see the last limitation.) e10 to e12 are a DLPA law-firm article, e13 to e15 a Liantis web page (liantis-rsvz-withholding, date not recorded) and e16 to e20 an OECCBB article of 26 October 2026 in French (oeccbb-inasti-withholding-2026-10-26); all three are SECONDARY commentary, not law and not official guidance.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
     "Checked 2026-12-08: art. 142 of the Programme Act of 30 May 2026 replaces art. 15/1 § 4 and corrects the cross-references in §§ 5 and 6; it sets no start date, and Title 8 chapter 1 has no entry-into-force article of its own (art. 141 governs the preceding chapter). The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
     "Securex (securex-withholding-construction-cleaning-faq, FAQ last updated 19 August 2026) and DLPA (dlpa-withholding-self-employed-2026-10-01, article of 16 September 2026) are SECONDARY commentary, not law and not official guidance. Neither names a legal instrument for the 1 October or 30 October 2026 dates or for any phasing, so they cannot settle the start text (registry rsvz-withholding-start-2026-10-30), which stays EXISTENCE_UNCONFIRMED. DLPA's statement that the start was first planned for 1 January 2026 and postponed is not confirmed by any archived text: the Justel note dates art. 15/1 from 1 July 2024, and no archived text sets 1 January 2026, 1 October 2026 or 30 October 2026. DLPA's heading says 'vanaf 1 oktober 2026' while its body dates the first withholdings to 30 October 2026, matching RSVZ's page (e1); a product must not read the 1 October date as the withholding start. The history of postponement is a further reason to keep the date configurable.",
     "Liantis and OECCBB (SECONDARY) add no legal start text. OECCBB states expressly that the decree fixing 30 October 2026 could not be identified and that the date is the one RSVZ communicated, which matches this research: the start text (registry rsvz-withholding-start-2026-10-30) stays EXISTENCE_UNCONFIRMED. OECCBB's statement that the entry into force was to be set by royal decree deliberated in the Council of Ministers cites an RSVZ annual report, not the Act; checked 2026-12-08, it matches art. 77 of the archived Programme Act of 22 December 2023 (e22), which adds 'uiterlijk op 1 juli 2024'. Liantis's sequence (debt established from 1 October 2026, warning, period to settle, withholding from 30 October 2026) is the same practical reading as the last limitation, now stated by a commentator, but it names no legal instrument and does not say whether the warning is the art. 15/1 § 4 notice. Liantis repeats DLPA's postponement from 1 January 2026, still unconfirmed by any archived legal text. OECCBB's reading that payments from 30 October 2026 for earlier invoices are covered is commentary only.",
     "Checked 2026-12-08: news-rsvz-withholding-2026-09-28 (the news.belgium.be web page of RSVZ's release of 28 September 2026; INSTRUCTION, not law) has the same body text as rsvz-withholding-press-release-2026-09-28 (only the contact block is missing), so it adds no new fact and is not cited. Both name the Programme Act of 22 December 2023 as the act that introduced the withholding. That act (programme-act-2023-12-22, LEGISLATION) puts the withholding in Title 5 chapter 1 ('HOOFDSTUK 1. - Register en werkende vennoten en helpers en inhoudingsplicht voor zelfstandigen') and art. 77 lets that chapter enter into force on a date set by the King after deliberation in the Council of Ministers, 'uiterlijk op 1 juli 2024' (e21, e22); this matches the Justel note dating art. 15/1 from 1 July 2024. The Act the release names therefore gives no legal basis for a start at the end of October 2026: it sets 1 July 2024 as the latest entry into force, not a later application date. Nothing archived defers application to 30 October 2026, so the start text (rsvz-withholding-start-2026-10-30) stays EXISTENCE_UNCONFIRMED and the October dates rest on RSVZ guidance only.",
-    "Possible explanation, stated in no text: the § 6 duty arises only once the public database shows a debt, and a listing needs a notice and fifteen calendar days, so the practical start depends on when RSVZ first notifies and lists debtors. Treat this as an unverified reading."
+    "Possible explanation, stated in no text: the § 6 duty arises only once the public database shows a debt, and a listing needs a notice and fifteen calendar days, so the practical start depends on when RSVZ first notifies and lists debtors. Treat this as an unverified reading.",
+    "Separate withholding obligations exist for the RSZ and the FPS Finance (RSVZ guidance, rsvz-withholding p-1240245f018e3618a0ddb72c: 'Opgelet! Er bestaat ook een inhoudingsplicht voor de RSZ en de FOD Financiën.'); this is a cross-reference to other duties, not a condition of the RSVZ withholding. The exclusions from 'social debts' (threshold, term not expired, respected payment plan, concurrent art. 30bis/30ter and art. 55 debt) are in separate propositions (lk-06568953-81fa-433e-a50f-d0e96f0af424, lk-581d76b9-3466-41bc-acbe-1a7546151bda). The same RSVZ start statement and private-purpose exception are also carried by lk-67bbe499-47ca-4496-aae6-fbfbfd282967 (from the French INASTI page); this record keeps the Dutch RSVZ page and the statutory listing condition (art. 15/1, § 4), which that record does not carry; the dated commentary on the start date overlaps lk-e93bd9f2-6752-4fd0-bff9-e8e309675362. The two records were not merged because their conditions and timing differ."
   ],
   "secondOpinions": [
     {
