@@ -125,17 +125,6 @@ jobs:
             --coverage "${RUNNER_TEMP}/knowledge-coverage/coverage.json" \
             --output "${RUNNER_TEMP}/legal-review"
           cat "${RUNNER_TEMP}/legal-review/README.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Render legal research assignments
-        run: |
-          python3 scripts/legal-research-markdown.py \
-            --queue "${RUNNER_TEMP}/legal-review" \
-            --output "${RUNNER_TEMP}/legal-research-markdown"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: legal-research-markdown
-          path: ${{ runner.temp }}/legal-research-markdown/
-          retention-days: 7
-          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: legal-review-packages
@@ -146,5 +135,16 @@ jobs:
         with:
           name: legal-knowledge-coverage
           path: ${{ runner.temp }}/knowledge-coverage/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Render legal research assignments
+        run: |
+          python3 scripts/legal-research-markdown.py \
+            --queue "${RUNNER_TEMP}/legal-review" \
+            --output "${RUNNER_TEMP}/legal-research-markdown"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-research-markdown
+          path: ${{ runner.temp }}/legal-research-markdown/
           retention-days: 7
           if-no-files-found: error

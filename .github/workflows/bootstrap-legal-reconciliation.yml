@@ -1,0 +1,45 @@
+# Temporary branch-only snapshot publisher. Removed before PR merge.
+name: Bootstrap reconciled legal research snapshot
+
+on:
+  push:
+    branches: [fix/legal-research-queue-reconciliation]
+    paths:
+      - '.github/workflows/bootstrap-legal-reconciliation.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/fix/legal-research-queue-reconciliation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download successful extraction shards for the pinned main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 48644688709 --pattern 'legal-knowledge-shard-*' --dir "$RUNNER_TEMP/knowledge-shards"
+      - name: Validate and reconcile
+        run: |
+          python3 scripts/test-legal-research-markdown.py
+          python3 scripts/legal-knowledge.py aggregate --input "$RUNNER_TEMP/knowledge-shards" --output "$RUNNER_TEMP/coverage" --shards 6
+          python3 scripts/legal-review.py queue --input "$RUNNER_TEMP/knowledge-shards" --coverage "$RUNNER_TEMP/coverage/coverage.json" --output "$RUNNER_TEMP/queue"
+          python3 scripts/legal-research-markdown.py --queue "$RUNNER_TEMP/queue" --output docs/legal-knowledge/research
+          python3 scripts/legal-research-markdown.py --queue "$RUNNER_TEMP/queue" --output docs/legal-knowledge/research --check
+          python3 scripts/legal-factory.py navindex
+          python3 scripts/legal-factory.py navindex --check
+      - name: Publish only generated navigation on feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/legal-knowledge/research/ docs/legal-knowledge/propositions/README.md
+          if [ -d docs/legal-knowledge/review/navigation ]; then
+            git add docs/legal-knowledge/review/navigation/
+          fi
+          git diff --cached --stat
+          git commit -m "Reconcile current legal research queue and refresh proposition navigation"
+          git push origin HEAD:refs/heads/fix/legal-research-queue-reconciliation

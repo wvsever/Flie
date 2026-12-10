@@ -88,6 +88,28 @@ class MarkdownTests(unittest.TestCase):
             (root / "coverage.json").write_text(json.dumps(coverage))
             with self.assertRaisesRegex(ValueError, "frozen batch"):
                 md.build(root, out, batch_size=1, order_path=root / "order.json")
+            # Deliberate reconciliation preserves all published numbers and appends new work.
+            self.assertEqual(md.build(root, out, batch_size=1, order_path=root / "order.json", history_path=out), 4)
+            self.assertIn(md.RETIRED_NOTE, (out / "legal-research-p1-001.md").read_text())
+            self.assertIn(packages[1]["packageId"], (out / "legal-research-p1-001.md").read_text())
+            self.assertIn(packages[0]["packageId"], (out / "legal-research-p1-003.md").read_text())
+            self.assertNotIn(md.RETIRED_NOTE, (out / "legal-research-p1-003.md").read_text())
+            self.assertIn("Retired historical package IDs: 3", (out / "reconciliation.md").read_text())
+            self.assertEqual(md.build(root, out, batch_size=1, order_path=root / "order.json", history_path=out, check=True), 4)
+            # A replacement with the same exact passage in another priority is new work, not a transfer.
+            replacement = package("alpha-chemicals", 2)
+            replacement["priority"] = "STRUCTURAL_SIGNAL"
+            key = json.dumps(["1.0.0", replacement["sourceId"], replacement["priority"],
+                              [replacement["passages"][0]["passageId"]]], separators=(",", ":")) + "\\n"
+            replacement["packageId"] = "rq-" + md.digest(key.encode())[:32]
+            (root / "packages.jsonl").write_text(json.dumps(gone[0]) + "\\n" + json.dumps(replacement) + "\\n")
+            coverage.update(packageCount=2, matchedPassages=2, candidateCount=2,
+                            packagesByPriority={"ACTIONABLE_SIGNAL": 1, "STRUCTURAL_SIGNAL": 1})
+            (root / "coverage.json").write_text(json.dumps(coverage))
+            self.assertEqual(md.build(root, out, batch_size=1, order_path=root / "order.json", history_path=out), 5)
+            self.assertIn(replacement["packageId"], (out / "legal-research-p2-001.md").read_text())
+            self.assertIn(replacement["packageId"], (out / "reconciliation.md").read_text())
+            self.assertEqual(md.build(root, out, batch_size=1, order_path=root / "order.json", history_path=out, check=True), 5)
             # A frozen batch whose identity does not bind its package IDs is rejected.
             order["frozen"]["p1"][0]["batchIdentity"] = "rb-" + "0" * 24
             (root / "order.json").write_text(json.dumps(order))
