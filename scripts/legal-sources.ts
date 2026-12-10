@@ -137,7 +137,15 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'docx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -11074,6 +11082,227 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'eurlex-text',
     sha256: '0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591',
+  },
+  {
+    id: 'flemish-unnavigable-watercourses-act-1967-12-28',
+    title:
+      'Act of 28 December 1967 on unnavigable watercourses, Flemish consolidated version (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1008791/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '8fe7bd30128eb0eb74b6ede986e344bfbe832c9939ee6f250810961633d4c1c1',
+  },
+  {
+    id: 'dangerous-mixtures-royal-decree-1993-01-11',
+    title:
+      'Royal decree of 11 January 1993 on the classification, packaging and labelling of dangerous preparations (since 2010 "mixtures") for placing on the market or use, Justel consolidated text (updated to 3 April 2014), repealed from 1 June 2015',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1993/01/11/1993025052/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '1993-05-17',
+    effectiveTo: '2015-05-31',
+    ext: 'html',
+    sha256: 'c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677',
+  },
+  {
+    id: 'order-of-architects-act-1963-06-26',
+    title: 'Act of 26 June 1963 establishing an Order of Architects, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1963/06/26/1963062602/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'eadc85bd58efe9519233131330160023732acc2d996c270b9ae25b5790413edd',
+  },
+  {
+    id: 'flemish-supplementary-traffic-regulations-decree-2008-05-16',
+    title:
+      'Flemish decree of 16 May 2008 on supplementary road traffic regulations and the placing and cost of traffic signs (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1016816/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '3277cd857cf944da50042933e6560092c134ce75cfb3f766858ee81d1edfdc92',
+  },
+  {
+    id: 'vehicle-registration-ministerial-decree-2001-07-23',
+    title:
+      'Ministerial decree of 23 July 2001 on the registration of vehicles, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2001/07/23/2001014154/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '8c124ea16939ec1d13e050808acfa8bb20e0aefd21265f96607174521337cb34',
+  },
+  {
+    id: 'flemish-notification-acts-amendment-decree-2026-02-06',
+    title:
+      'Flemish government decree of 6 February 2026 amending the decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041787/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985',
+  },
+  {
+    id: 'flemish-permit-free-acts-amendment-decree-2026-02-06',
+    title:
+      'Flemish government decree of 6 February 2026 amending the decree of 16 July 2010 on urban planning acts that need no environmental permit and the decree of 7 May 2021 implementing the Act of 28 December 1967 on unnavigable watercourses (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041786/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657',
+  },
+  {
+    id: 'flemish-municipal-permit-acts-list-decree-2026-02-06',
+    title:
+      'Flemish government decree of 6 February 2026 setting the limitative list of acts municipalities may make subject to a permit, art. 4.2.5 of the Flemish Spatial Planning Code (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1041788/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'b660c8885b7fe0fab488461290240717f52214cff86782f4d201a613a6d2988a',
+  },
+  {
+    id: 'flemish-renovation-obligation-circular-omg-veka-2022-1',
+    title:
+      'Circular OMG/VEKA 2022/1 of 23 December 2022 on the scope of the renovation obligation for residential and non-residential buildings (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1037853/VolledigDocument',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '10be3f3d18c2fd2030ddcb1e102a6459ac88a7e87713c603ce41406cae9c06ae',
+  },
+  {
+    id: 'income-tax-code-art-21-income-2026',
+    title:
+      'Income Tax Code 1992 art. 21 (income from movable property that is exempt), income 2026, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/ac5b4955-e02d-4ae5-aa34-7eb078540755',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '38f94e110bed81149fdb85ebfb79a712a76d7b81e9a7d1a00211a79c64ed6993',
+  },
+  {
+    id: 'income-tax-code-art-21-income-2027',
+    title:
+      'Income Tax Code 1992 art. 21 (income from movable property that is exempt), income 2027, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/0619a58a-4dfe-448a-92ec-af84bb320412',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'cc944dc850fd466f0d10d94b979e70044791e63b652617c034154ee2c91b3bb0',
+  },
+  {
+    id: 'kb-wib-92-art-2bis-income-2026',
+    title:
+      "Royal decree executing the Income Tax Code 1992 (KB/WIB 92), art. 2bis (yearly document for start-up loans), income 2026 (FisconetPlus's page for income 2027 was byte-identical), FisconetPlus",
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/32d91161-7f2f-4671-b314-99d9348799e1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '0e5c3677dbdbe7f650516dec18179499c08e09f89c85edf8b646fc4bb0d4659b',
+  },
+  {
+    id: 'plant-protection-sustainable-use-royal-decree-2013-03-19',
+    title:
+      'Royal decree of 19 March 2013 on the sustainable use of plant protection products and adjuvants (phytolicence), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2013/03/19/2013024124/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161',
+  },
+  {
+    id: 'brussels-pesticides-ordinance-2013-06-20',
+    title:
+      'Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2013/06/20/2013031469/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f',
+  },
+  {
+    id: 'brussels-phytolicence-training-decree-2017-03-31',
+    title:
+      'Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2017/03/31/2017011564/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a',
+  },
+  {
+    id: 'flemish-permit-free-acts-decree-2010-07-16-codex',
+    title:
+      'Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit (vrijstellingsbesluit), with article versions (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1019375/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a',
+  },
+  {
+    id: 'flemish-permit-free-acts-amendment-decree-2016-07-15',
+    title:
+      'Flemish government decree of 15 July 2016 amending the decree of 16 July 2010 on acts that need no urban planning permit and other decrees (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027414/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8',
+  },
+  {
+    id: 'flemish-lez-amendment-decree-2019-09-06',
+    title:
+      'Flemish government decree of 6 September 2019 amending various provisions of the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1032307/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314',
+  },
+  {
+    id: 'flemish-lez-amendment-decree-2023-09-22',
+    title:
+      'Flemish government decree of 22 September 2023 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1038882/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366',
+  },
+  {
+    id: 'flemish-lez-amendment-decree-2024-04-26',
+    title:
+      'Flemish government decree of 26 April 2024 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1039727/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4',
   },
 ];
 
