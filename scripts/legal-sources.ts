@@ -5520,6 +5520,28 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'flemish-environment-agriculture-amendment-decree-2019-05-03',
+    title:
+      'Flemish government decree of 3 May 2019 amending various decrees on environment and agriculture (Gazette 26 September 2019, numac 2019014243), Justel text; art. 221 replaces the models of annex III of the central heating decree of 8 December 2006',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/05/03/2019014243/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf',
+  },
+  {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-10',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
+  },
+  {
     id: 'flemish-vlarel-2010',
     title:
       'Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text',
@@ -11784,6 +11806,223 @@ const SOURCES: readonly LegalSource[] = [
       pages: '1-76',
     },
   },
+  {
+    id: 'klip-amendment-decree-2014-01-17',
+    title:
+      'Flemish decree of 17 January 2014 amending the KLIP decree of 14 March 2008 as regards the handling of a plan request (Gazette 10 February 2014), Codex Vlaanderen open data',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023797/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f',
+  },
+  {
+    id: 'klip-gigabit-decree-2026-justel',
+    title:
+      'Flemish decree of 3 July 2026 amending various regulations to implement Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP and GIPOD decrees (Gazette 13 July 2026, numac 2026005305), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/decreet/2026/07/03/2026005305/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ea52b9e9c3bb0b75974a2edc7d997ae723eb6fd47ad5eaf9bdccc4bd62bd0d36',
+  },
+  {
+    id: 'eu-gigabit-infrastructure-act-2024-1309',
+    title:
+      'Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks (Gigabit Infrastructure Act), as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1309',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d',
+  },
+  {
+    id: 'eu-space-heater-energy-labelling-regulation-811-2013',
+    title:
+      'Commission Delegated Regulation (EU) No 811/2013 supplementing Directive 2010/30/EU with regard to the energy labelling of space heaters, combination heaters, packages of space heater, temperature control and solar device and packages of combination heater, temperature control and solar device, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32013R0811',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: 'bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede',
+  },
+  {
+    id: 'council-of-state-judgment-266069-2026-03-18',
+    title:
+      'Council of State judgment no. 266.069 of 18 March 2026 (Flemish Region v. Belgian State) on the annulment of art. 8, par. 2 of the royal decree of 3 June 2024 on the Code of the public road',
+    url: 'https://www.raadvst-consetat.be/arr.php?nr=266069',
+    how: 'fetch',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '16db413bbbb4956cc03ce271435f6399a34c634ea3e2cbbf3c2258f5ccd43d97',
+  },
+  {
+    id: 'pipelines-act-1965-implementing-decrees-list',
+    title:
+      'Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other products by pipeline',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=1965041214&cn_search=1965041230&caller=eli&&view_numac=1965041230nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'd737029bb2f9de110e7992ed0b6ad7f3e3de92d1f4ce440446f375147ba701e6',
+  },
+  {
+    id: 'flemish-epb-ministerial-decree-2024-10-29-gazette',
+    title:
+      'Flemish ministerial decree of 29 October 2024 amending the ministerial decree of 28 December 2018 on energy performance (art. 9 replaces annex 18/4 from 1 July 2025), as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 2 to 8, printed pages 125724 to 125730)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/11/08_1.pdf#Page2',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'adb02720697a50350f29963ceaeefb91962e94d8ee7d53902b14085d6627a362',
+      pages: '2-8',
+    },
+    ext: 'pdf',
+    sha256: '206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165',
+  },
+  {
+    id: 'flemish-epb-annex-18-4-ventilation-gazette',
+    title:
+      'Annex 18/4 (inspection protocol for the energy performance certificate, valid from 1 July 2025) to the Flemish ministerial decree of 28 December 2018, part IX: ventilation, as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 393 to 412, printed pages 126115 to 126134)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/11/08_1.pdf#Page393',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'adb02720697a50350f29963ceaeefb91962e94d8ee7d53902b14085d6627a362',
+      pages: '393-412',
+    },
+    ext: 'pdf',
+    sha256: '0526a8a8eccc00496a0f991813cd08c50cadbdb58fd0ed2896965af8a28679a3',
+  },
+  {
+    id: 'ghent-public-peace-safety-police-regulation-2026',
+    title:
+      'Ghent police regulation on public peace and safety, approved by the council on 29 September 2026 (published 1 October 2026)',
+    url: 'https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/d7a128a4-4b99-4f53-83e9-94a3f3867dd2',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'f8a6e3c10cfe393033d94bc8ad255914abc2de84ddf3e296730d353397cd6031',
+  },
+  {
+    id: 'ghent-public-domain-works-tax-page',
+    title:
+      'City of Ghent regulation page for the tax on occupying the public domain for works, listing each version with its validity period (city web page, not law)',
+    url: 'https://stad.gent/nl/reglementen/belasting-op-de-inname-van-het-openbaar-domein-voor-het-uitvoeren-van-werken',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4ad58b5ce52420b1d5ef5e9261b6931bc55f32a1abf9109155060dcfd1f978d3',
+  },
+  {
+    id: 'ghent-lez-page-verapaz',
+    title:
+      'City of Ghent low-emission zone page, stating that the small ring road moved after the Verapaz bridge opened in July 2025 (city web page, not law)',
+    url: 'https://stad.gent/nl/mobiliteit-openbare-werken/lage-emissiezone',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1812e4549a50f6432f638bd04e545ac01c7f4c26b2b145dd5578483c26ba6cd0',
+  },
+  {
+    id: 'ghent-lez-boundaries-page',
+    title:
+      'City of Ghent page describing where the low-emission zone lies, including the exception for the area around the Verapaz bridge (city web page, not law)',
+    url: 'https://stad.gent/nl/mobiliteit-openbare-werken/lage-emissiezone/waar-ligt-de-lage-emissiezone-precies',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bcbe1f36951db28b8e2c381d003818d8c15c6b3ac71ac4dbdc2053863bb6fac7',
+  },
+  {
+    id: 'mvp-guidance-roof',
+    title:
+      "Mijn VerbouwPremie page for dak on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-dak',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c',
+  },
+  {
+    id: 'mvp-guidance-outer-wall',
+    title:
+      "Mijn VerbouwPremie page for buitenmuur on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-buitenmuur',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c',
+  },
+  {
+    id: 'mvp-guidance-floor',
+    title:
+      "Mijn VerbouwPremie page for vloer on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-vloer',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '10d2efd439baa02749e697b3bcbc8b054f9f7a98a00242a2b85bac3c2c6e6b34',
+  },
+  {
+    id: 'mvp-guidance-windows-doors',
+    title:
+      "Mijn VerbouwPremie page for ramen en deuren on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-ramen-en-deuren',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619',
+  },
+  {
+    id: 'mvp-guidance-heat-pump',
+    title:
+      "Mijn VerbouwPremie page for warmtepomp on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepomp',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26',
+  },
+  {
+    id: 'mvp-guidance-heat-pump-boiler',
+    title:
+      "Mijn VerbouwPremie page for warmtepompboiler on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)",
+    url: 'https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-warmtepompboiler',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e90ffd740a14b189b4c36fea40b88103974f60a7dada038ecaf2107088819e09',
+  },
+  {
+    id: 'walloon-heritage-code-2023-fr',
+    title:
+      'Walloon Heritage Code (Code wallon du patrimoine) of 28 September 2023, decretal part, consolidated, French (authentic text)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&lg_txt=f&type=&sort=&numac_search=&cn_search=2023092829&caller=eli&&view_numac=2023092829fr',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0e7b38fb0f8ebc7f4b1e7258eb4cbb3baafdb15023f1e69d17175d99ef64e2',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -12147,7 +12386,16 @@ function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean
   const text = Buffer.from(bytes).toString('latin1');
   if (/cf-chl-|challenge-platform|<title[^>]*>[^<]*(?:access denied|just a moment)/i.test(text))
     return true;
-  return /captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text);
+  return looksLikeCaptcha(text);
+}
+
+/**
+ * A CAPTCHA page holds the word and no article. The site key a page carries in its script
+ * settings for a form further down (vlaanderen.be's `MTCAPTCHA_SITE_KEY`) is not a check.
+ */
+function looksLikeCaptcha(text: string): boolean {
+  const rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  return /captcha/i.test(rest) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(rest);
 }
 
 /**
@@ -12677,7 +12925,7 @@ function add(id: string | undefined, file: string | undefined): number {
   }
   const bytes = readFileSync(file);
   const text = bytes.toString('latin1');
-  if (/captcha/i.test(text) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(text)) {
+  if (looksLikeCaptcha(text)) {
     console.error(
       `${file} looks like a CAPTCHA page, not the text; open the address in a browser and save the page itself`,
     );
