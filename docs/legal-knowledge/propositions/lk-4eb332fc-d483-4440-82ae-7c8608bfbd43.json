@@ -4,7 +4,9 @@
   "kind": "reference",
   "title": "Brussels Planning Code art. 87: regional and municipal urban planning regulations may lay down rules on, among other things, building safety including fire and flood protection, thermal and acoustic quality, utility connections, and the prevention of noise, dust and smoke during works, including a ban on works at certain hours and days",
   "jurisdiction": "BE-BRU",
-  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -45,20 +47,39 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de aanleg van voorzieningen van openbaar nut ten behoeve van de gebouwen, met name wat betreft de water-, gas- en elektriciteitsvoorziening, de verwarming, de telecommunicatie en de vuilnisophaling;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-cf86615e2fedae7f1819bc90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de thermische en akoestische kwaliteit van de bouwwerken, de energiebesparingen en de energieterugwinning;"
     }
   ],
   "actor": {
     "text": "Brussels Government (regional regulations) and municipal councils (municipal regulations); indirectly, contractors carrying out works.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "May adopt urban planning regulations with provisions on the quality of life and the convenience of slow traffic, notably by preventing noise, dust and smoke during works and by prohibiting works at certain hours and days.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "conditions": [
     {
-      "text": "Other listed subjects include health, upkeep, stability, appearance and safety of buildings (fire and flood protection) and the equipment of buildings with water, gas, electricity, heating, telecommunications and refuse collection.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Other listed subjects include health, upkeep, stability, appearance and safety of buildings (fire and flood protection) the thermal and acoustic quality of buildings, and the equipment of buildings with water, gas, electricity, heating, telecommunications and refuse collection.",
+      "evidenceIds": [
+        "e3",
+        "e4",
+        "e5"
+      ]
     }
   ],
   "exceptions": [],
@@ -71,5 +92,22 @@
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "135ebfbd34c124477fc4c435c73166a3e23b3608ccb01c06adac686af1ff744f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read the cited articles of the saved Brussels Planning Code (text to 27 October 2026) with their surrounding paragraphs; art. 87 only empowers regional and municipal regulations, including limits on noise, dust and working hours on sites, and the proposition says so. A quote was added for the thermal and acoustic item named in the title."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
