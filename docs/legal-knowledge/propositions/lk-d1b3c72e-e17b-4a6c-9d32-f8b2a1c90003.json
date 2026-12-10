@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+  "kind": "exception",
+  "title": "AETR scope for EU or AETR-party registered company vehicles on international journeys",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De AETR is, in plaats van deze verordening, van toepassing op internationale vervoersactiviteiten over de weg die gedeeltelijk buiten de in lid 2 gedefinieerde gebieden plaatsvinden, met:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitsluitend binnen de Gemeenschap; of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tussen de Gemeenschap, Zwitserland en de landen die partij zijn bij de Overeenkomst betreffende de Europese Economische Ruimte."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voertuigen die zijn ingeschreven in de Gemeenschap of in landen die overeenkomstsluitende partij zijn bij de AETR, voor de gehele rit."
+    }
+  ],
+  "actor": {
+    "text": "Transport undertaking or driver operating a vehicle registered in the EU or an AETR contracting party",
+    "evidenceIds": ["e4"]
+  },
+  "action": {
+    "text": "For international road transport partly outside the territorial area specified in Article 2(2), the AETR applies instead of Regulation (EC) No 561/2006 for the entire journey when the vehicle is registered in the EU or an AETR contracting party.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The route is an international road transport operation partly outside the EU, Switzerland and the EEA countries identified in Article 2(2).",
+      "evidenceIds": ["e1", "e2", "e3"]
+    },
+    {
+      "text": "The vehicle is registered in the EU or an AETR contracting party.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read Articles 2 and 3 together and verify the current AETR contracting parties, relevant route, vehicle registration, operation and exemptions before assessing applicability. This record identifies the governing regime, not the substantive AETR driving or rest requirements.",
+    "The distinct Article 2(3)(b) rule for vehicles registered in a non-AETR third country is outside the scope of this proposition; do not infer whole-journey application for those vehicles.",
+    "Version dates are absent in the archived EUR-Lex HTML extraction; they are not legal effective dates. Check the authentic act, later amendments and current treaty applicability. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
+    "Proposed research only. No formal independent review or executable compliance rule. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null,
+  "priority": {
+    "level": "P3",
+    "rationale": "Conditional international transport scope for construction or field-service companies operating vehicles outside the ordinary EU/EEA/Swiss area; not a routine domestic workforce obligation."
+  },
+  "authorityType": "LEGISLATION"
+}
