@@ -1,0 +1,785 @@
+{
+ "schemaVersion": "1.1.0",
+ "protocolVersion": "1.1.0",
+ "policyVersion": "2.0.0",
+ "packageId": "lp-6060a577ff056ba169f1e553",
+ "phase": "INITIAL_REVIEW",
+ "actor": {
+  "role": "REVIEWER",
+  "family": "Opus",
+  "sessionId": "run-lr5-opus-6060a577-b",
+  "assignedBy": "run-lr5-orchestrator"
+ },
+ "baseCommit": "72bd3486b34ae1bc9617891f28df52e534402b30",
+ "startedAt": "2026-12-10T19:36:02Z",
+ "completedAt": "2026-12-10T19:40:37Z",
+ "assigned": [
+  "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+  "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+  "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+  "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+  "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+  "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+  "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+  "lk-a5c735e6-512e-4d89-8d46-95ee073a3342",
+  "lk-cea528cd-24b3-4235-8518-a8dad3138083",
+  "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29"
+ ],
+ "items": [
+  {
+   "propositionId": "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+   "inputSha256": "4ab992ca53680672d0a7bcc363d5d1faf68f9ab551d5af5d467f249d9181d3e5",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-971fc297d1ed247a2000ce8d",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "4ab992ca53680672d0a7bcc363d5d1faf68f9ab551d5af5d467f249d9181d3e5",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Art. 12, first sentence, read in full: actor (art. 23, 1°, g), 2° and 3° persons), contractual information duty and object (types of art. 5 means usable at the workplace) are exact. Only a MINOR scope note."
+  },
+  {
+   "propositionId": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+   "inputSha256": "b7b2daf55e038227d4157222816f406ac4335025e98e0756c00f4e09bc390d5c",
+   "digestVersion": "2",
+   "disposition": "CORRECT",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "SCOPE",
+     "severity": "MAJOR",
+     "path": "/action",
+     "explanation": "The action applies to the construction team-work exemption (art. 275/5, § 5) the proof clause of § 1 ('moet de werkgever, ter gelegenheid van zijn aangifte ... het bewijs leveren dat de werknemers ... ploegenarbeid hebben verricht'), quoted from the circular's reproduction of § 1 (e4, p-6490e9c4b767e939e1318d64). That clause refers to 'de in het eerste lid bedoelde vrijstelling' (shift or night work with a shift premium). The archived consolidated art. 275/5 (income 2026) repeats such clauses only for §§ 1 and 2, in their current form also requiring proof that shift premiums were received; § 5 has only the agency clause ('het bewijs kunnen leveren dat zij aan al de toepassingsvoorwaarden van dit artikel voldoen') and § 6 leaves the formalities to the King. The proposition's own limitations say § 5 has no proof clause of its own, contradicting the action.",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e4"
+     ],
+     "proposedCorrection": "Remove the § 1 sentence from the action (or keep it only as context explicitly limited to § 1). State the § 5 basis instead: § 6 delegates the formalities to the King; for agencies § 5 requires proof that all conditions are met and, from 1 October 2022, the user's agreement in the manner set by the King.",
+     "rootCause": "MISREAD_TEXT"
+    },
+    {
+     "id": "f2",
+     "code": "AUTHORITY",
+     "severity": "MAJOR",
+     "path": "/conditions/1",
+     "explanation": "The claims rest only on circular 2020/C/38 (guidance). The binding formality for pay from 1 April 2022 is annex IIIter, point V/3 KB/WIB 92 (art. 95², § 4; inserted by the royal decree of 19 May 2022, art. 3, applicable under its art. 4): the employer 'moeten een nominatieve lijst ter beschikking van de administratie houden met daarin per maand' per worker (identity, hours of team work in immovable property on location, suspended paid hours, total hours, the site(s), taxable pay, withholding tax, gross hourly wage) and keep per site proof of the art. 30bis declaration (verified in itc-royal-decree-annex-iiiter-income-2026). This is stated only in limitations, without evidence entries, while condition 2 still presents the circular's optional ('kunnen') yearly list as a current condition. Guidance is thus carrying the claim where a royal decree governs.",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e2"
+     ],
+     "proposedCorrection": "Rebuild the action and conditions on the royal decree: add evidence from itc-royal-decree-annex-iiiter-income-2026 (p-1a304bfcedca2274bf8d636c, p-b1b11550d7a851c63c68f4d2) and kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2 (p-c518f90fca711a7b6ff23143, p-55f322ab5f93bc0494595b75) for the required monthly list and per-site 30bis proof from 1 April 2022; keep the circular's optional list and 'registration on the worksites is a possible means of proof' as guidance for pay from 2018 to 31 March 2022 with timing to match. Consider splitting the agency agreement and post-work declaration (the KB/WIB 92 article inserted by art. 2 of the royal decree of 16 September 2024, from 1 January 2025) into its own proposition.",
+     "rootCause": "STALE_VERSION"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-b48bf6f85b557ca01570ac17",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-6490e9c4b767e939e1318d64",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "Consolidated art. 95² KB/WIB 92 as currently in force (only the 2006 text and the 2022 amending decree are archived)",
+    "Authentic Belgian Official Gazette texts of the Acts of 26 March 2018 and 28 April 2019 (Justel copies only)"
+   ],
+   "attestation": {
+    "propositionSha256": "b7b2daf55e038227d4157222816f406ac4335025e98e0756c00f4e09bc390d5c",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Art. 275/5, § 5 WIB 92 targets undertakings carrying out team works in immovable property on location, i.e. Belgian construction employers.",
+    "blind": true
+   },
+   "notes": "Circular passages and the consolidated art. 275/5 and annex IIIter (income 2026) checked. Two MAJOR findings: the § 1 proof clause is applied to § 5, and the binding monthly list of annex IIIter V/3 (from 1 April 2022) is only in limitations while the circular's optional list is still a condition."
+  },
+  {
+   "propositionId": "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+   "inputSha256": "8ba58815e284aaf840a8b4eaa7f0dc59f93a332093f4c49a30e0ccbe8c209775",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-c592341104ba9553ccff9876",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "8ba58815e284aaf840a8b4eaa7f0dc59f93a332093f4c49a30e0ccbe8c209775",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Art. 11 read in full: RSZ application, consultation by art. 23, 2° employers and by natural persons, rectification request ('kunnen') with all supporting evidence ('moeten indienen') are correctly stated; the 30-day period is correctly kept as RSZ practice. Compound (RSZ duty plus persons' right) but one article and one procedure; acceptable."
+  },
+  {
+   "propositionId": "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+   "inputSha256": "9ebe6c34245a51d3572d76b135ab417daa61b59e9a92949ff6ab8f640883de1b",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-598e2e53e1da91a14f50da5c",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-971fc297d1ed247a2000ce8d",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "9ebe6c34245a51d3572d76b135ab417daa61b59e9a92949ff6ab8f640883de1b",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Art. 5 and art. 12, second and third sentences, read in full. The five means, the identification, workplace identification and anti-forgery conditions, and the device rule (one of 1°, 2°, 4°, 5°; 3° optional) are exact. The note that the text does not say 'all four' is a literal statement, not a conclusion that one suffices; acceptable."
+  },
+  {
+   "propositionId": "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+   "inputSha256": "5c5037b5d2c347172718086095d3dd444223195fbb7afc8144b13750efc67779",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [],
+   "passages": [
+    {
+     "passageId": "p-f52df19615d30c8ddf5c4a05",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-0fe97914b0906c9da9b863e0",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-58a882a36626cf89fd8e3060",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-234af3c95525b1b18e73b4d0",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-3f238f838f8bc4529a23abea",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-c603c4996ac6e7824e269587",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-8277d5f64c7644bb84f890c4",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-4ee23068a98e01805696b683",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-98b23182f24e79625c7b15d8",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-217a232c81a3b94c5be967dc",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-6393a50b6bff817441c78085",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-53b2450c31c8663d5ce8efed",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-28c919c227d4b4a905e3c395",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-6f45c7903d3e138bf58d2fab",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-47597634d45b168bbc6e784a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b279b0d240c651b857093dd1",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-06a50aa47a73d628a4081a40",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-acdc708404197f2bf4df9764",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-11c7b10b1ca25d1f0689c960",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-7f9e5914699349f4138ce20a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-86fb15875223b8fe6e2ff18a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-a88c1f49963a53d3602439b5",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-3b680f377d402f932ce39af3",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-23fbd5817c4c90410a355e2d",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-9a3725d80fd54c835bfa2c88",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b9aa19ddf939783e8d85abfa",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-906b1be9578167fef9fab092",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-2930d3634d838e7ad836b8fe",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b278fda4a3de262f73aafe01",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-264ef9a640accfa1e686f2dc",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-fce0ffc083ee50d5236494c6",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-4507aefd9b2661495eef0229",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-8682cab9d0bf2bdcb82cb559",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b4bdfe12e05e792dfd89132c",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-7fc486dba6e7deb19aa02d81",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "Data Protection Authority advice on the draft royal decree of 16 September 2026 (not archived)",
+    "Consolidated royal decree of 11 February 2014 as from 1 January 2027 (not yet published)"
+   ],
+   "attestation": {
+    "propositionSha256": "5c5037b5d2c347172718086095d3dd444223195fbb7afc8144b13750efc67779",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Programme Act 2026 title 6, ch. 1 and the royal decree of 16 September 2026 govern presence registration on temporary or mobile construction sites for works in immovable property, which a Belgian construction company performs.",
+    "blind": true
+   },
+   "notes": "Checked arts. 1 to 9 of the decree in both the Justel and Gazette copies and arts. 123 to 131 of the Programme Act: every amended article and the art. 8 entry into force (1 January 2027 for the decree and title 6, ch. 1) are correct. The 1 April 2027 date is correctly kept as RSZ/FOD WASO guidance and commentary with no legal instrument; the instrument in force (1 January 2027) is the default, matching D-047877e9 and conflict 1 of Q-e694eb3e. Preparatory texts are labelled as not law and their dates match the passages."
+  },
+  {
+   "propositionId": "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+   "inputSha256": "4dd8d1b79a07e59ac4ff28c9d7885dc55e2afb6ff924773bebed314487fc04e7",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-a4a229587f45bd0443c55ec9",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-946893e47b54672a0914c1b9",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "4dd8d1b79a07e59ac4ff28c9d7885dc55e2afb6ff924773bebed314487fc04e7",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Art. 6 read in full: immediate registration and transmission with positive receipt at the moment of entering the workplace are exact; art. 7 receipt 'if the device provides for it' correctly added. The decree names no actor; the stated actor is a fair reading."
+  },
+  {
+   "propositionId": "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+   "inputSha256": "f5d5dae60392a5880176b77a504e070872a2a27b9c9a8e0fe84b10201356b712",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "LOGIC",
+     "severity": "MINOR",
+     "path": "/exceptions/0",
+     "explanation": "Art. 4, fifth paragraph ('De gegevens die tijdelijk in het apparaat kunnen worden opgeslagen vormen geen bewijs ...') is not a derogation from the device requirements; it is a separate rule on the evidential value of buffered data. Filed under exceptions it could be read as narrowing the obligation, which is the opposite of its effect for offline designs.",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e5"
+     ],
+     "proposedCorrection": "Move the claim from exceptions to the action (or a limitation) as: 'Data stored temporarily in the device are not proof of correct registration of start, end and rest breaks.' Leave exceptions empty.",
+     "rootCause": "OTHER"
+    },
+    {
+     "id": "f2",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-273e8ffee38d7aad92867bb5",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "f5d5dae60392a5880176b77a504e070872a2a27b9c9a8e0fe84b10201356b712",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Art. 4 read in full: online transmission (IT or mobile telephony), RSZ/BOSA secured channel, non-falsification and security, optional geolocation and the non-proof rule are exact. MINOR: the non-proof rule is filed as an exception."
+  },
+  {
+   "propositionId": "lk-a5c735e6-512e-4d89-8d46-95ee073a3342",
+   "inputSha256": "37ced0fce7199fb3cc9cc129965f3f2e4b8605fe95504a8255b06d1d86384777",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "COVERAGE",
+     "severity": "MINOR",
+     "path": "/action",
+     "explanation": "Art. 9, 4° defines the registration time as the RSZ timestamp on a formally valid registration of (a) start and end of activities and rest breaks for natural persons of art. 23, 1°, and (b) arrival and departure for natural persons of art. 23, 2° and 3°. The proposition keeps only 'the RSZ timestamp' and drops which events are timestamped for which persons, which matters for what a registration records (rest breaks for workers).",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e6"
+     ],
+     "proposedCorrection": "Extend the action: the registration time is the RSZ timestamp on a formally valid registration of start, end and rest breaks (art. 23, 1° persons) or of arrival and departure (art. 23, 2° and 3° persons). Optionally move the art. 10 'condition' (derived information) to the action or a limitation, as it is not a condition.",
+     "rootCause": "MISSING_CONTEXT"
+    },
+    {
+     "id": "f2",
+     "code": "SCOPE",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "The cross-check limitation summarises art. 22, 2° of the Programme Act of 26 December 2022 only as a reference to the royal decree of 9 February 1971 and art. 19, § 2 VAT Code. The archived text (programme-act-2022-12-26) also requires that the cleaning or maintenance is work in immovable property subject to a declaration under art. 30bis, § 7 of the Act of 27 June 1969, 'ongeacht het paritair comité waartoe de onderneming die deze activiteit uitvoert, behoort'. A PC 124 construction company doing such cleaning or maintenance is therefore within this regime; the limitation 'Do not transpose this decree to construction sites' can be misread as excluding construction companies.",
+     "resolution": "OPEN",
+     "evidenceIds": [],
+     "proposedCorrection": "Add to the limitation: the regime applies to cleaning/maintenance that is work in immovable property declared under art. 30bis, § 7, whatever the joint committee of the undertaking, so a construction company can be in scope for such activities; the construction-site regime (Welfare Act ch. V, sect. 4) remains separate.",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-55e01744a8f9f2e5db68f3ca",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-d766a665bd65894d18c75b62",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "VAT Code art. 19, § 2 (referenced by Programme Act 2022 art. 22, 2°; not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "37ced0fce7199fb3cc9cc129965f3f2e4b8605fe95504a8255b06d1d86384777",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Applies to a Belgian construction company only where it carries out, or is (sub)contractor at a workplace with, cleaning or maintenance that is also work in immovable property subject to an art. 30bis, § 7 declaration, whatever its joint committee (Programme Act of 26 December 2022, art. 22, 2°).",
+    "blind": true
+   },
+   "notes": "Arts. 9 and 10 read in full: identifiers, L1 substitution for posted workers and self-employed, enterprise number, declaration-of-works number (art. 30 RD 27 December 2007) and RSZ timestamp are exact. MINOR: the event types behind the timestamp are omitted."
+  },
+  {
+   "propositionId": "lk-cea528cd-24b3-4235-8518-a8dad3138083",
+   "inputSha256": "9dd5fa6c15bc6642abb977770986f3f63d9787872c177df601bdf6f6977e24bc",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "AUTHORITY",
+     "severity": "MINOR",
+     "path": "/exceptions/0",
+     "explanation": "The only exception (no registration duty during an infrastructure failure, register at the next moment; a forgotten registration cannot be corrected) comes from RSZ procedures v5.0, guidance. It is labelled 'INSTRUCTION, not law', but filed under exceptions of a proposition on art. 4 of the royal decree it can be taken as a legal derogation; no archived law text provides it. The guidance also limits it to failures not caused by the employer or by means it provides and notes the reason can be checked.",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e30",
+      "e31",
+      "e32"
+     ],
+     "proposedCorrection": "Move the claim to timing or limitations as RSZ practice ('no legal text archived provides this exemption'), and add the guidance's own limits: only for failures not caused by the employer or its means, and the invoked reason may be verified.",
+     "rootCause": "GUIDANCE_AS_LAW"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-83d021b5b8f853768ab857b0",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-c603c4996ac6e7824e269587",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-58a882a36626cf89fd8e3060",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-acdc708404197f2bf4df9764",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-1525ce967fc7662bf0065994",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-04e791e223909a40d165830a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-21f732a0a8e2cc773b8ef4da",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-7f9e5914699349f4138ce20a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-1bf8629313e90e92cfb2937d",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-0641e6d451465f0caf204963",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-adb995d376d6050a86c68b41",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-3b680f377d402f932ce39af3",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-8945046442ec80d69e8d90cc",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-86fb15875223b8fe6e2ff18a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-1926ae2ebd268f41dcf50512",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-eefa8d21888b7ebcdd0a1e58",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b98d0f43702bce13aae722c8",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-247a43fafc1c1c262ba9acf9",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-cc1ac5656cb7c8a297212a25",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-b4bdfe12e05e792dfd89132c",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [
+    "Consolidated royal decree of 11 February 2014 after 19 December 2022 (Justel consolidation not archived)",
+    "Data Protection Authority advice on the draft royal decree of 16 September 2026 (not archived)"
+   ],
+   "attestation": {
+    "propositionSha256": "9dd5fa6c15bc6642abb977770986f3f63d9787872c177df601bdf6f6977e24bc",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "Art. 4 of the royal decree of 11 February 2014 governs electronic presence registration on temporary or mobile construction sites, which a Belgian construction company operates.",
+    "blind": true
+   },
+   "notes": "Art. 4 (2014 text) and art. 2 and 8 of the royal decree of 16 September 2026 read: transmission and receipt at entry, receipt only if the device provides for it, and removal of 'tegelijk' and anticipatory registration from 1 January 2027 are correct; the reconstructed first paragraph is flagged as reconstructed. The 1 January / 1 April 2027 conflict is kept with the instrument in force as default. Guidance timing items are labelled. MINOR on the guidance-only exemption in exceptions."
+  },
+  {
+   "propositionId": "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29",
+   "inputSha256": "d6829b976a53746993e090fbf566c1111998addb30508f4f83e2f1e90ff90acd",
+   "digestVersion": "2",
+   "disposition": "PASS",
+   "findings": [
+    {
+     "id": "f1",
+     "code": "CONDITIONS",
+     "severity": "MINOR",
+     "path": "/conditions",
+     "explanation": "In both the pre-2026 art. 275/1 (p-0550529dd339d4094583f07d) and art. 154bis (e18) texts the 280-hour ceiling requires that the employer uses an electronic presence registration system under Welfare Act ch. V, sect. 4. The conditions mention this only for agency work (at the user); for the direct employer it appears only inside a timing note. This is the statutory link between attendance registration and the overtime ceiling and should be explicit.",
+     "resolution": "OPEN",
+     "evidenceIds": [
+      "e18"
+     ],
+     "proposedCorrection": "Add a condition (legislation, not circular): the employer (for agency workers, the user) uses an electronic presence registration system within ch. V, sect. 4 of the Act of 4 August 1996; cite art. 275/1 historical (extend e27 to the registration clause) and art. 154bis (e18).",
+     "rootCause": "MISSING_CONTEXT"
+    }
+   ],
+   "passages": [
+    {
+     "passageId": "p-aa00c3b5da4207dc76905d84",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-6020d3f6273baf0bde43375b",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-649b141c8c5c9cf338028392",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-530d79d826043ee9ecd20da4",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-71d51ec4984d0c1bd8aae3db",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-596e6752503f43ff94af052a",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-1156b18bc7e5d201eeb89536",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-c35789d6576604266c7d7b47",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-9a454a626b374c263eaa3d4b",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-bd5564e7bd99a335b4e4526d",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-4d5df833993fc858c5ad4607",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-35121709d459f320b5bdbdd0",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-8f51c4d254188891ed8d1d75",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-980a8e01e7306a54855f5784",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-ff31efde1626f3f3401068be",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-811de9cd5127e512dff09065",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-0550529dd339d4094583f07d",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-328394a86a3ae9478b4af5b5",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "unreadSources": [],
+   "attestation": {
+    "propositionSha256": "d6829b976a53746993e090fbf566c1111998addb30508f4f83e2f1e90ff90acd",
+    "policyVersion": "2.0.0",
+    "evidenceRead": true,
+    "contextRead": true,
+    "applicability": "CONFIRMED",
+    "applicabilityBasis": "The 280-hour road/rail overtime ceiling of arts. 154bis and 275/1 WIB 92 targets construction employers mainly doing road or rail works, their subcontractors and agency users.",
+    "blind": true
+   },
+   "notes": "Circular 2026/C/40 nos. 25-28, 37-42, 48, 57 and the statutory texts read: 'mainly' as a question of fact, indirect imposition for subcontractors, workshop hours excluded, per-worker yearly 180/280 choice for the exemption versus 'to the extent' for the reduction, user-side conditions for agency work, and the 1 June 2024 start are all correct and correctly labelled as guidance; the 2026 statutory changes and the Programme Act 2025 scope are accurate."
+  }
+ ],
+ "blocked": [],
+ "checks": [
+  {
+   "command": "python3 scripts/legal-review.py check",
+   "result": "PASS",
+   "kind": "EVIDENCE",
+   "seconds": 17
+  },
+  {
+   "command": "python3 scripts/legal-factory.py metrics (graph.errors)",
+   "result": "PASS",
+   "kind": "GRAPH"
+  }
+ ],
+ "effort": {
+  "toolCalls": 30
+ }
+}
