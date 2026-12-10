@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Document tel qu’approuvé par le comité de direction de la CWaPE le 26 mars 2015"
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-fb0fe00dca7551fa38463e34",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Un point d'accès n'est mis en service qu'après que les données relatives à ce point d'accès aient été enregistrées dans le registre d'accès du GRD et que les dispositions du présent Code aient été respectées."
+    },
+    {
+      "id": "e8",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-fe2ccd7ed11a51a396946b1f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si elle est supérieure ou égale à 250 m³(n) par heure, ce délai est convenu entre les parties."
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-cc99e39db68823dbb0240879",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Avant la mise en service d'un point d'accès, le GRD peut exiger de l'URD la preuve que ses installations répondent aux obligations légales et réglementations en vigueur."
     }
   ],
   "actor": {
@@ -87,13 +117,22 @@
     {
       "text": "Applies to Walloon gas distribution connections with a capacity of 250 m³(n)/h or more; regulation approved by the CWaPE management committee on 26 March 2015.",
       "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "R.T. Gaz: an access point is put into service only after its data are recorded in the GRD's access register and the R.T. Gaz has been complied with (art. 97); before commissioning the GRD may require proof that the URD's installations meet the legal and regulatory obligations (art. 98, § 1).",
+      "evidenceIds": ["e7", "e9"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "R.T. Gaz art. 96, § 2: for a connection capacity of 250 m³(n)/h or more the commissioning period is agreed between the parties.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Research package rq-f3085808a9311a23f0f256d6f648c62c (batch P1-104); the title-page passage p-41c35e49509a1e5c2b471484 is cited for scope only. Source: CWaPE-approved connection regulation of the distribution system operators (GRD) for gas connections of 250 m³(n)/h or more, version of 26 March 2015 as archived: operator conditions approved by the regulator, not legislation, and subordinate to the Walloon technical regulation (R.T. Gaz) of 12 July 2007, which was not read. The regulation itself says a new version published on the operator's website replaces it. The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 26 March 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
+    "Research package rq-f3085808a9311a23f0f256d6f648c62c (batch P1-104); the title-page passage p-41c35e49509a1e5c2b471484 is cited for scope only. Source: CWaPE-approved connection regulation of the distribution system operators (GRD) for gas connections of 250 m³(n)/h or more, version of 26 March 2015 as archived: operator conditions approved by the regulator, not legislation, and subordinate to the Walloon technical regulation (R.T. Gaz) of 12 July 2007; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: arts. 96 to 98, recorded above; its other provisions were not compared. The regulation itself says a new version published on the operator's website replaces it. The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 26 March 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
     "For a contractor, the practical point is planning: gas commissioning on a new building depends on the client's supply contract and registration, not on the contractor's work alone. Flie may record the EAN and commissioning date given by the client; it holds no supplier data.",
     "Small connections (below 250 m³(n)/h, typical housing) fall under the separate regulation for connections below 250 m³(n)/h approved on 24 April 2014, which the CWaPE register lists for all operators (the ORES copy of that date is archived as ores-gas-connection-regulation-2014 and was read in batch P1-093), not this one; batch P1-105 wrote further propositions on other sections of this same regulation. Research proposition only; no executable rule and not legal advice. Empty claim collections mean nothing was recorded, not that no further conditions, exceptions or deadlines exist."
   ],
@@ -103,6 +142,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": null

@@ -4,7 +4,10 @@
   "kind": "prohibition",
   "title": "Brussels road-works decree of 4 April 2019, art. 40: except in an emergency or with a derogation in the authorisation, a site subject to authorisation may not run during the end-of-year period set by the site coordination Commission; a site not finished when the period starts is interrupted until it ends, and the impétrant either restores the road provisionally or limits the footprint as the administrator asks",
   "jurisdiction": "BE-BRU",
-  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -45,6 +48,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2� pendant la p�riode de fin d'ann�e, se conforme � l'invitation de l'administrateur de soit restaurer provisoirement la viabilit� de la voirie, soit limiter autant que possible l'emprise du chantier dans le respect des obligations impos�es par l'ordonnance, le pr�sent arr�t� et l'autorisation d'ex�cution de chantier."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-c80d4272e852ed84996a179e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ningsplichtige werken niet plaatsvinden tijdens de door de Commissie"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-c80d4272e852ed84996a179e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vastgestelde eindejaarsperiode."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-c80d4272e852ed84996a179e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 40. Interdiction d’exécution de chantier soumis à autorisation"
     }
   ],
   "actor": {
@@ -53,7 +86,7 @@
   },
   "action": {
     "text": "The site does not run during the end-of-year period fixed by the Commission.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e5", "e6", "e7"]
   },
   "conditions": [
     {
@@ -63,6 +96,10 @@
     {
       "text": "During the period the impétrant follows the administrator's request either to restore the road's usability provisionally or to limit the footprint as far as possible.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Only sites subject to a site-execution authorisation are covered (heading and first paragraph); sites under the declaration regime are not named.",
+      "evidenceIds": ["e7"]
     }
   ],
   "exceptions": [
@@ -84,6 +121,7 @@
     "The 'impétrant' is, under the ordinance of 3 May 2018 (art. 2, 6°, Dutch text 'verzoeker'), every person who intends to carry out, carries out or has carried out a site, or for whose account it is carried out; whether that is the contractor, its client or both on a given site is not settled here.",
     "The period's dates for a given year must be taken from the Commission's decision; they are not in the saved texts.",
     "For Flie: Planning could carry an office-entered end-of-year freeze period for Brussels road-works sites, with its source, as a planning note. Flie connects to no regional system (Osiris), does not decide whether a site needs an authorisation and never blocks a worker on this proposition.",
+    "Compared on 10 December 2026 with the authentic bilingual text in the Belgian Official Gazette of 29 April 2019 (source brussels-roadworks-decree-2019-gazette-annexes, an excerpt of PDF pages 220 to 266 of that issue; French column left, Dutch column right on one extracted line, m² rendered as 'm_'): same wording. The duplicate reading of this article from that text, lk-3f0b60f6-9193-4554-8f80-6fa5f258e58f (batch P1-103), was merged into this proposition and deleted; its quotes and remarks that this file lacked are carried over here, including the Dutch wording quoted from the Gazette. That reading also carried REG-bc1cc87f (municipal noise and working-hour limits), which is now on this file. Flie must show the period's dates as unknown unless the company records them from the Commission's decision.",
     "Unreviewed research proposition (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
   ],
   "secondOpinions": [
@@ -92,6 +130,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": null

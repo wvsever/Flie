@@ -136,7 +136,14 @@ interface LegalSource {
    * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -2113,6 +2120,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb',
   },
   {
+    id: 'brussels-public-road-works-ordinance-2018-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2018012008&cn_search=2018050308&caller=eli&&view_numac=2018050308nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'bb4c70ea75963b9303f65f6133da75092e1389b7df4d4e92041fc4bb05a343c4',
+  },
+  {
     id: 'brussels-planning-code-cobat-2004',
     title: 'Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel',
@@ -2245,6 +2263,17 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     sha256: '1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28',
+  },
+  {
+    id: 'brussels-renovation-premiums-decree-2022-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2022031617&cn_search=2022033114&caller=eli&&view_numac=2022033114nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'b00fe34edd9b8984453085325ab34aa4c8c7d76e4fa29ab2d5eca844e002bc29',
   },
   {
     id: 'walloon-road-works-decree-2009',
@@ -2811,6 +2840,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89',
+  },
+  {
+    id: 'constitutional-court-special-act-1989-01-06',
+    title:
+      'Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1989/01/06/1989021001/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c',
   },
   {
     id: 'flemish-lez-annex-gazette-2017-05-09',
@@ -4985,6 +5025,40 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
   },
   {
+    id: 'brussels-soil-ordinance-2009',
+    title:
+      'Brussels ordinance of 5 March 2009 on the management and remediation of polluted soils, consolidated (Justel, Dutch)',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2009/03/05/2009031120/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9',
+  },
+  {
+    id: 'eu-waste-shipment-regulation-1013-2006',
+    title:
+      'Regulation (EC) No 1013/2006 on shipments of waste, as published in the Official Journal (Dutch), with annex I B (movement document)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1013',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2026-05-21',
+    ext: 'eurlex-text',
+    sha256: '99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272',
+  },
+  {
+    id: 'eu-waste-shipment-regulation-2024-1157',
+    title:
+      'Regulation (EU) 2024/1157 on shipments of waste, amending Regulations (EU) No 1257/2013 and (EU) 2020/1056 and repealing Regulation (EC) No 1013/2006, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1157',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92',
+  },
+  {
     id: 'walloon-soil-decree-2018',
     title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
@@ -6710,6 +6784,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70',
   },
   {
+    id: 'brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels government decree of 4 April 2019 executing the road-works ordinance (numac 2019011867), French',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&arrexec=1&lg_txt=f&type=&sort=&numac_search=2019011867&cn_search=2019040434&caller=eli&&view_numac=2019040434fr',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: '13e31bc53ac7f9d6c1a8356210011796b9129c0eca7c84a883d80904699f9ae7',
+  },
+  {
     id: 'limosa-client-report-before-you-start',
     title:
       'Social security portal, duty to report (meldingsplicht): before you start, the data a Limosa declaration asks (not law)',
@@ -8322,13 +8407,32 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'brussels-roadworks-decree-2019-gazette-annexes',
     title:
-      'Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263',
-    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf',
-    how: 'fetch',
+      'Brussels government decree of 4 April 2019 executing the road-works ordinance, with its annexes 1 to 6, and the Brussels decree of 28 March 2019 on alternative-fuels infrastructure, as published in the Belgian Official Gazette of 29 April 2019 (excerpt: PDF pages 220 to 266, printed pages 41244 to 41290)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf#Page220',
+    how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     ext: 'pdf',
-    sha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+    sha256: '1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4',
+    excerptOf: {
+      originalSha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+      pages: '220-266',
+    },
+  },
+  {
+    id: 'federal-grid-code-royal-decree-2019-04-22-gazette',
+    title:
+      'Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transmission grid and access to it (federal grid code), as published in the Belgian Official Gazette of 29 April 2019, first edition (excerpt: PDF pages 16 to 151, printed pages 41040 to 41175)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf#Page16',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42',
+    excerptOf: {
+      originalSha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+      pages: '16-151',
+    },
   },
   {
     id: 'asbestos-codex-amendment-royal-decree-2025-12-19',
@@ -8458,6 +8562,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060',
+  },
+  {
+    id: 'flemish-accessibility-amendment-decree-2011-02-18',
+    title:
+      'Flemish government decree of 18 February 2011 amending various provisions of the Flemish government decree of 5 June 2009 on the regional urban-planning regulation on accessibility (Codex Vlaanderen open data, with its report to the government)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1020108/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0',
   },
   {
     id: 'flemish-rainwater-guidance',

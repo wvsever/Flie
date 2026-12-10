@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 957. Passage ranges: 118416.
+Sources: 966. Passage ranges: 118480.
 
 ## Extraction status
 
-- EXTRACTED: 935
+- EXTRACTED: 944
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -29,6 +29,7 @@ Sources: 957. Passage ranges: 118416.
 - [Customer signatures on completed work](topics/reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d.md) (0 explicitly linked sources)
 - [Low-emission zones](topics/reg-a369e077-a654-4e3f-b307-d2831aaaa87f.md) (5 explicitly linked sources)
 - [Regional renovation premiums](topics/reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b.md) (0 explicitly linked sources)
+- [Building accessibility](topics/reg-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.md) (2 explicitly linked sources)
 - [Occupational medical surveillance (P0)](topics/reg-8e0f99f0-88ee-4621-995c-e5ee181a2b66.md) (0 explicitly linked sources)
 - [KBO registration of working partners and helpers (P0)](topics/reg-96ac678f-1845-4ae9-9916-89baa3ad985f.md) (0 explicitly linked sources)
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
@@ -396,8 +397,9 @@ Sources: 957. Passage ranges: 118416.
 | [Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text](sources/brussels-renovation-premiums-decree-2022.md) | VERIFIED | EXTRACTED | 45 |
 | [Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text](sources/brussels-renovation-premiums-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 19 |
 | [Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-road-works-implementing-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 84 |
-| [Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 1840 |
+| [Brussels government decree of 4 April 2019 executing the road-works ordinance, with its annexes 1 to 6, and the Brussels decree of 28 March 2019 on alternative-fuels infrastructure, as published in the Belgian Official Gazette of 29 April 2019 (excerpt: PDF pages 220 to 266, printed pages 41244 to 41290)](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 207 |
 | [Brussels ministerial decree of 4 April 2019 delegating powers for arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 23 |
+| [Brussels ordinance of 5 March 2009 on the management and remediation of polluted soils, consolidated (Justel, Dutch)](sources/brussels-soil-ordinance-2009.md) | VERIFIED | EXTRACTED | 221 |
 | [Brussels ordinance of 14 June 2012 on waste, consolidated](sources/brussels-waste-ordinance-2012.md) | VERIFIED | EXTRACTED | 131 |
 | [Act of 21 March 2007 regulating the installation and use of surveillance cameras (camera act), Justel consolidated text](sources/camera-act-2007.md) | VERIFIED | EXTRACTED | 40 |
 | [Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel](sources/cash-wage-payment-royal-decree-2015-12-26.md) | VERIFIED | EXTRACTED | 15 |
@@ -413,6 +415,7 @@ Sources: 957. Passage ranges: 118416.
 | [Civil Code Book 8 (evidence), act of 13 April 2019, consolidated](sources/civil-code-book-8-evidence-2019.md) | VERIFIED | EXTRACTED | 66 |
 | [Royal decree of 15 May 2024 implementing articles 24, 25, 31 and 37 of the Programme Act of 26 December 2022 (registration of presence for cleaning, in force 1 September 2024), Justel consolidated text](sources/cleaning-attendance-royal-decree-2024.md) | VERIFIED | EXTRACTED | 29 |
 | [Act of 5 December 1968 on collective labour agreements and joint committees, consolidated](sources/collective-agreements-act-1968.md) | VERIFIED | EXTRACTED | 102 |
+| [Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch)](sources/constitutional-court-special-act-1989-01-06.md) | VERIFIED | EXTRACTED | 205 |
 | [Royal decree of 7 June 2013 under art. 337/2, § 3 of the Programme Act (I) of 27 December 2006 setting the criteria for the nature of the labour relationship in certain immovable works; text as published in the Gazette of 25 June 2013](sources/construction-labour-relations-royal-decree-2013-06-07.md) | VERIFIED | EXTRACTED | 8 |
 | [Act of 9 May 2019 on the compulsory professional liability insurance of architects, surveyors, safety and health coordinators and other construction service providers, consolidated](sources/construction-liability-insurance-act-2019.md) | VERIFIED | EXTRACTED | 60 |
 | [Act of 6 April 1960 on the execution of construction works, consolidated](sources/construction-works-act-1960.md) | VERIFIED | EXTRACTED | 22 |
@@ -489,9 +492,13 @@ Sources: 957. Passage ranges: 118416.
 | [Regulation (EU) No 165/2014, tachographs, Dutch consolidated text of 31 December 2024](sources/eu-tachograph-regulation-165-2014.md) | VERIFIED | EXTRACTED | 93 |
 | [EU-UK Trade and Cooperation Agreement, consolidated to 4 January 2025, Dutch text, whole (11 MB), including the Protocol on social security coordination: art. SSC.11 (postings up to 24 months) and Annex SSC-8 (Belgium in category A); EUR-Lex consolidation, for information only ("dient louter ter informatie en is juridisch niet bindend"); only the Official Journal texts are authentic; a later consolidation of 1 January 2027 exists and was not checked](sources/eu-uk-trade-cooperation-agreement-consolidated-2025-01-04.md) | VERIFIED | EXTRACTED | 2460 |
 | [Agreement on the withdrawal of the United Kingdom from the EU and Euratom (OJ L 29, 31.1.2020), with Part Two, Title III on social security coordination](sources/eu-uk-withdrawal-agreement-2020.md) | VERIFIED | EXTRACTED | 323 |
+| [Regulation (EC) No 1013/2006 on shipments of waste, as published in the Official Journal (Dutch), with annex I B (movement document)](sources/eu-waste-shipment-regulation-1013-2006.md) | SUPERSEDED | EXTRACTED | 192 |
+| [Regulation (EU) 2024/1157 on shipments of waste, amending Regulations (EU) No 1257/2013 and (EU) 2020/1056 and repealing Regulation (EC) No 1013/2006, as published in the Official Journal (Dutch)](sources/eu-waste-shipment-regulation-2024-1157.md) | VERIFIED | EXTRACTED | 230 |
 | [Royal decree of 2 June 2010 on the movement of exceptional vehicles, consolidated](sources/exceptional-vehicles-royal-decree-2010.md) | VERIFIED | EXTRACTED | 110 |
+| [Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transmission grid and access to it (federal grid code), as published in the Belgian Official Gazette of 29 April 2019, first edition (excerpt: PDF pages 16 to 151, printed pages 41040 to 41175)](sources/federal-grid-code-royal-decree-2019-04-22-gazette.md) | VERIFIED | EXTRACTED | 792 |
 | [Royal decree of 27 September 1966 on the data of the statement handed over at each final payment of wages in the private sector, Justel](sources/final-pay-statement-royal-decree-1966-09-27.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 7 July 1994 setting the basic fire and explosion prevention standards for new buildings, consolidated](sources/fire-safety-royal-decree-1994.md) | VERIFIED | EXTRACTED | 71 |
+| [Flemish government decree of 18 February 2011 amending various provisions of the Flemish government decree of 5 June 2009 on the regional urban-planning regulation on accessibility (Codex Vlaanderen open data, with its report to the government)](sources/flemish-accessibility-amendment-decree-2011-02-18.md) | VERIFIED | EXTRACTED | 49 |
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and other decrees to implement European rules on air quality, Justel](sources/flemish-air-quality-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 170 |
 | [Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text](sources/flemish-architect-exemption-decree-2003-05-23.md) | VERIFIED | EXTRACTED | 9 |
@@ -985,6 +992,9 @@ Sources: 957. Passage ranges: 118416.
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
+| [Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)](sources/brussels-public-road-works-ordinance-2018-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
+| [Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)](sources/brussels-renovation-premiums-decree-2022-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
+| [Justel list of the implementing decrees of the Brussels government decree of 4 April 2019 executing the road-works ordinance (numac 2019011867), French](sources/brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Chamber dossier 56K1373: bill amending the Social Penal Code (document 001)](sources/chamber-doc-56-1373-001-social-penal-code-bill.md) | SECONDARY_SOURCE | EXTRACTED | 1096 |
 | [Chamber dossier 56K1373: committee report (document 002)](sources/chamber-doc-56-1373-002-social-penal-code-report.md) | SECONDARY_SOURCE | EXTRACTED | 86 |
 | [Chamber dossier 56K1373: text adopted by the committee (document 003)](sources/chamber-doc-56-1373-003-social-penal-code-text-adopted.md) | SECONDARY_SOURCE | EXTRACTED | 90 |

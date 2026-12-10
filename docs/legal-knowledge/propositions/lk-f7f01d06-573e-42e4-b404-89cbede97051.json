@@ -58,6 +58,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "les deux Parties en ce qui concerne la sécurité et le bon fonctionnement du raccordement. L’URD s’engage à\n52 supporter les coûts afférant à ces modifications du raccordement."
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-4862f4c9f106164e806e8253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lorsque des parties du réseau de distribution risquent d'être endommagées ou influencées par des travaux exécutés à proximité du raccordement par l'URD ou le propriétaire de l'immeuble, l'URD ou le propriétaire de l'immeuble doit se concerter au préalable avec le GRD."
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-c7b48c9b59ea4edd87bccd7a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'URD ou le propriétaire de l'immeuble a l'obligation d'informer les tiers qu'il charge de l'exécution de travaux pour son compte, dans les environs du branchement, de l'existence de celui-ci, et de leur imposer les obligations qui pèsent sur lui-même."
     }
   ],
   "actor": {
@@ -80,6 +100,10 @@
     {
       "text": "Advice duty (IV.k): works or constructions to be carried out in the immediate vicinity of the pipes.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The R.T. Gaz itself (art. 57): the URD or the building owner consults the GRD before works near the connection that risk damaging or affecting the network, informs the third parties it has carry out works for its account near the service line of its existence and imposes its own obligations on them.",
+      "evidenceIds": ["e6", "e7"]
     }
   ],
   "exceptions": [],
@@ -92,7 +116,7 @@
   ],
   "limitations": [
     "Packages rq-6a4f751081ee5e1dd1d68005fa02f5bf (passages p-44045bdc…, p-f0b2de0e…, p-3e6d1711…). Source: the model connection regulation for gas distribution connections with a capacity of 250 m³(n)/h or more ('Règlement de raccordement Gaz Ind'), document as approved by the CWaPE management committee on 26 March 2015 (archived PDF, SHA-256 4a7b8d7d…). It is a network operator's conditions under the connection contract, not law; The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
-    "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict and was not read for this proposition.",
+    "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: art. 57, recorded above; it does not mention a change of real rights such as a sale, and the R.T. Gaz's other provisions were not compared.",
     "The duty falls on the network user or owner, not on the contractor; a contractor working for that customer is one of the 'tiers' to be informed. The parallel general consultation rule of IV.e and the demolition rule of IV.f (request removal of the connection before demolition) are in passages assigned to batch P1-104 (p-5ccaeb58…, p-a34c5f38…) and are not cited here.",
     "No time limit, form or GRD response deadline is given. Utility-plan and excavation rules (for example the Walloon cadastre of underground pipes) are separate and were not read.",
     "Flie could show this as a reminder on a Walloon site with a large gas connection (ask the customer whether the GRD was consulted); it cannot know whether the GRD was consulted or what it advised.",
@@ -104,6 +128,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": null
