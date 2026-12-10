@@ -112,3 +112,4 @@
 | [D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28) | Conflicts between legal sources that Flie depends on are settled by the company, which can provide its own value |
 | [D-17105b00-3bfb-4133-9f07-1270a1caa43b](decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b) | Fable records the research review decision on legal propositions; no human reviewer is required |
 | [D-9583b168-c77c-49d4-9987-ef999f187fab](decisions-details.md#d-9583b168-c77c-49d4-9987-ef999f187fab) | Opus also records the research review decision on legal propositions while Fable is unavailable |
+| [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](decisions-details.md#d-837fb9d3-b08d-4746-a4c2-f556658b28f7) | The legal review factory follows a versioned review policy: two Opus sessions for P0, Sonnet with Opus verification or audit below; Fable no longer scheduled |

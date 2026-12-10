@@ -21,3 +21,24 @@ Nothing in this workstream becomes an executable rule. A semantic claim is a res
 ## Consequences
 
 Legacy second opinions without a digest remain visible history and do not satisfy the new gate. Review effort is measurable per package. Reviewers must record which passages they read; an empty coverage list is not evidence of completeness.
+
+## Amendment: versioned review policy and LR5 rollout (accepted by the agent on 2026-12-10)
+
+The owner accepted the pilot and asked for LR5 with these changes ("Do not use Fable. Token consumption is a major constraint."). This amendment replaces the hard-coded reviewer families of decision 4 and authorizes Sonnet as a factory reviewer under [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](../decisions-details.md#d-837fb9d3-b08d-4746-a4c2-f556658b28f7). It changes no application code, sign-in, session or personal-data handling, and no compliance rule.
+
+1. **Versioned policy.** The gate reads a policy file `docs/legal-knowledge/review/policy/review-policy-<version>.json`; the highest version is current. Each priority lists requirements (`families`, number of distinct `sessions`, `blind`) and an optional deterministic audit. Policy 1.0.0 restates decision 4 (P0: Fable and Opus; otherwise Fable or Opus). Policy 2.0.0:
+
+   | Priority | Requirement |
+   |---|---|
+   | P0 | Two independent Opus sessions, each attesting a blind initial assessment |
+   | P1 | A Sonnet (or Opus) review and a separate Opus verification |
+   | P2 | A Sonnet (or Opus) review; an Opus audit for the 10% of IDs selected by SHA-256 of seed and ID |
+   | P3 | As P2 with a 5% audit |
+   | UNKNOWN | As P1 until a priority is derived |
+
+   Fable is no longer scheduled. A gate met under an honoured earlier policy (2.0.0 honours 1.0.0) stays met for as long as the digest it bound is unchanged, so valid Fable attestations keep their effect and are never removed. Two Opus sessions are separate sessions of the same model family; they do not give the diversity of two families, and the documentation says so.
+2. **Revision- and policy-bound results.** Results with protocol 1.1.0 name `policyVersion`; every qualifying review item carries a structured attestation bound to the digest it read (evidence read, context read, applicability `CONFIRMED`, `NOT_APPLICABLE` or `NOT_CHECKED` with a basis, blind initial assessment) and the digests of its material dependencies (`DEPENDS_ON`, `EXCEPTION_TO`, `DEFINES`). A changed dependency digest withdraws the readiness it supported. Free-text "Applicability checked: yes" is accepted only in 1.0.0 results.
+3. **Explicit validation.** Readiness needs an explicit successful evidence validation and graph validation of the current digest. A missing result is *not validated*, never success. A 1.1.0 PASS names the checks it ran.
+4. **Resolution evidence.** An improver that marks a CRITICAL or MAJOR finding RESOLVED, BOUNDED or DISMISSED gives an explanation and the evidence (evidence item or passage) it rests on, and classifies its edit as substantive, non-material or a stale limitation.
+5. **Shared claim ledger.** Leases may live in a git-backed ledger on a dedicated branch; a push that is not a fast-forward is a compare-and-set conflict, so agents in separate environments share one authoritative ledger without a paid service. A `guard` check refuses changes that rewrite or delete review results or overwrite a proposition whose digest moved on `main` since the improver read it.
+6. **Formal status unchanged.** Factory readiness, structural validation, semantic research review (formal `RESEARCH_REVIEWED`) and applicability verification are reported separately. Only Fable or Opus write the formal `review`, as D-17105b00 and D-9583b168 require; a Sonnet pass counts toward factory readiness under the policy and is otherwise visible history.
