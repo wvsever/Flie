@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
   "kind": "obligation",
   "title": "Technical disruption: contract suspended, seven days' normal pay, electronic notices to RVA/ONEM the first working day and within six days, monthly first-day notice",
@@ -88,6 +88,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In dat geval blijft het loon van de werknemer ten laste van de werkgever voor de volledige duur van de schorsing van de uitvoering van de arbeidsovereenkomst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever wordt van deze mededeling vrijgesteld indien gedurende de kalendermaand voor de betrokken werknemer reeds mededeling werd gedaan met toepassing van artikel 50, derde lid, of artikel 51"
+    },
+    {
+      "id": "e10",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1480a7883b2375ca735b67a7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitvoering van de arbeidsovereenkomst kan bij toepassing van de artikelen 49, 50 en 51 maar worden geschorst, wanneer de werknemer al zijn volledige dagen inhaalrust waarop hij recht heeft"
     }
   ],
   "actor": {
@@ -100,14 +120,22 @@
   },
   "conditions": [
     {
-      "text": "Late or missing notices: normal pay for six days from the first unemployment day; if RVA refuses recognition, pay stays with the employer for the whole suspension.",
-      "evidenceIds": ["e4", "e8"]
+      "text": "Late or missing notices: normal pay for six days from the first unemployment day.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "If the RVA/ONEM office director refuses to recognise the technical disruption, the wage stays with the employer for the whole suspension.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [
     {
       "text": "The worker loses the seven-day pay if he refuses suitable replacement work.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "No monthly first-day notice for a worker for whom a notice was already made that calendar month under art. 50, third paragraph, or art. 51, § 3quater, first paragraph.",
+      "evidenceIds": ["e9"]
     }
   ],
   "timing": [
@@ -122,24 +150,24 @@
     "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
     "The training-plan statement (§ 2, 2nd para.) has an undetermined entry into force. For Flie: mark these as official filings not made by Flie; never claim them filed.",
     "No executable rule; empty collections do not imply absence.",
-    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (wage stays with the employer when recognition is refused). No claim text changed."
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (wage stays with the employer when recognition is refused). No claim text changed.",
+    "LR5 improvement 2026-12-10: reviews found the monthly-notice exemption of § 2, third paragraph, missing and the condition joining two unrelated triggers; the exemption was added (e9), the condition split into the notice sanction and the refusal of recognition, and a DEPENDS_ON link to art. 51bis (e10) added."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "7fc0ffba3a5709d8da8e60634fb04784d16efc7b5031f93d89828d846c99c0e1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 49 was read in full and supports the seven days' pay, the electronic notices to the unemployment office with their terms, the notice to the works council or union delegation, the monthly first-day notice and the sanctions. It applies to an employer of manual workers hit by a technical disruption; not legal advice."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219",
+      "evidenceIds": ["e10"],
+      "note": "Art. 51bis: a suspension under art. 49 is possible only after all full compensatory rest days due have been granted (target record)."
     }
   ]
 }
