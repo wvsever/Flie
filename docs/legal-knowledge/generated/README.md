@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 966. Passage ranges: 118480.
+Sources: 967. Passage ranges: 118483.
 
 ## Extraction status
 
-- EXTRACTED: 944
+- EXTRACTED: 945
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -243,6 +243,7 @@ Sources: 966. Passage ranges: 118480.
 | [FPS Economy page on price revision indices in construction (Mercuriale Index I-2021, K1, K2, public works indices, wages and social charges S and s), as on 9 December 2026 (guidance, not law)](sources/fps-economy-price-revision-indices-page-2026-12-09.md) | VERIFIED | EXTRACTED | 15 |
 | [FPS Economy summary of circular no. 544.901: construction wages, social charges and the values S and s for price revision from 1 October to 31 December 2026 (guidance, not law)](sources/fps-economy-wage-social-charges-s-values-2026.md) | VERIFIED | EXTRACTED | 34 |
 | [FOD WASO, code tables for the accident record (tables A and following) (not law)](sources/fps-employment-accident-codes.md) | VERIFIED | EXTRACTED | 30 |
+| [FOD WASO, model I.6-1 accident record (arbeidsongevallensteekkaart), Dutch DOCX form without the person names in its file properties (not law)](sources/fps-employment-accident-record-model-i-6-1.md) | VERIFIED | EXTRACTED | 3 |
 | [FOD WASO questions and answers on the royal decree on basic safety training, version of 2 June 2026 (not law)](sources/fps-employment-basic-safety-training-faq.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 21 |
 | [FOD WASO news, administrative simplification and update of Codex provisions, including the accident models (not law)](sources/fps-employment-codex-simplification-news.md) | VERIFIED | EXTRACTED | 17 |
 | [FOD WASO, how the competent joint committee is determined (not law)](sources/fps-employment-competent-joint-committee.md) | VERIFIED | EXTRACTED | 18 |
