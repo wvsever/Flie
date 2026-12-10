@@ -137,15 +137,7 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    | 'pdf'
-    | 'json'
-    | 'html'
-    | 'fisconet'
-    | 'eurlex-text'
-    | 'codex-text'
-    | 'xlsx'
-    | 'docx'
-    | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
