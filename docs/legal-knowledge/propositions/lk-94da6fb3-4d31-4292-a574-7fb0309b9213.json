@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section III.a: the GRD sets the connection type from the requested flow; one installation may have only one connection; connection costs depend notably on the requested flow and are borne by the URD; the route in private land and the meter location are agreed on the GRD's proposal and, failing written detail, run straight and perpendicular to the road; the URD or holder of real rights grants the GRD the easements needed to lay and keep the connection; execution terms and lead times are given in the offer, which the GRD respects once accepted",
+  "title": "ORES gas connection regulation (2014), section III.a: the GRD sets the connection type from the requested flow, on the basis of the R.T. Gaz and the existing network; one installation may have only one connection; connection costs depend notably on the requested flow and are borne by the URD; the route in private land and the meter location are agreed on the GRD's proposal and, failing written detail, run straight and perpendicular to the road; the URD or holder of real rights grants the GRD the easements needed to lay and keep the connection; execution terms and lead times are given in the offer, which the GRD respects once accepted",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -68,6 +68,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les modalités d’exécution et les délais de réalisation d’un raccordement ou d’une adaptation d’un\nraccordement existant sont transmis à l’URD dans le cadre de l’offre qui lui est transmise. Pour\nl’exécution des travaux de raccordement, le GRD respectera les modalités de l’offre acceptée par\nl’URD."
+    },
+    {
+      "id": "e7",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD définit, sur base des dispositions du R.T. GAZ et des caractéristiques du réseau existant, le\ntype de raccordement en fonction du débit de raccordement demandé."
+    },
+    {
+      "id": "e8",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le débit du raccordement est défini de commun accord entre le GRD et l’URD dans les limites du seuil\nde capacité fixé dans le R.T. Gaz."
     }
   ],
   "actor": {
@@ -86,6 +106,10 @@
     {
       "text": "One installation may not have more than one connection.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The GRD sets the connection type on the basis of the R.T. Gaz and the characteristics of the existing network, according to the requested connection flow; the flow itself is agreed between the GRD and the URD within the capacity threshold of the R.T. Gaz.",
+      "evidenceIds": ["e7", "e8"]
     }
   ],
   "exceptions": [],
@@ -103,6 +127,14 @@
     "p-c5d4c5c2af0631f5aeed6dbb is a context passage before the assigned p-d0d127b90871b35f057e8c1f.",
     "For Flie: a site or work order could record the accepted offer reference, the agreed route and planned connection date as company data; Flie must not treat the offer's lead time as a guaranteed date (see the late-connection proposition of this batch).",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

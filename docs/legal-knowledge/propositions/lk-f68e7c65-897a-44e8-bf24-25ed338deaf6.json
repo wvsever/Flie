@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
   "kind": "definition",
-  "title": "VLAREM II annex 1, classification list, column 7 'VLAREBO' (version from 3 November 2026): O marks an installation for which the Soil Decree and VLAREBO require an exploratory soil investigation on transfer, closure and bankruptcy; A also every twenty years; B also every ten years; for storage marked A* or B*, the regime depends on whether storage is only above ground (A*: on transfer, closure and bankruptcy; B*: also every twenty years) or underground or combined (A*: also every twenty years; B*: also every ten years); S marks IED installations with a soil investigation before the permit application",
+  "title": "VLAREM II annex 1, classification list, column 7 'VLAREBO' (version from 3 November 2026): O marks an installation for which the Soil Decree and VLAREBO require an exploratory soil investigation on transfer, closure and bankruptcy; A also every twenty years; B also every ten years; for storage marked A* or B*, the regime depends on whether storage is only above ground (A*: on transfer, closure and bankruptcy; B*: also every twenty years) or underground or combined (A*: also every twenty years; B*: also every ten years); S marks an installation for which, under art. 33bis of the Soil Decree (transposition of the Industrial Emissions Directive), the operator has an exploratory soil investigation made and sent to OVAM at the moment set for its case",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -68,7 +68,7 @@
     }
   ],
   "actor": {
-    "text": "The operator of a classified installation (for a contractor, for example a fuel store or waste-storage area at its yard) that carries a VLAREBO letter in column 7, and its successor on a transfer of the land.",
+    "text": "The operator of a classified installation (for a contractor, for example a fuel store or waste-storage area at its yard) that carries a VLAREBO letter in column 7.",
     "evidenceIds": ["e2", "e3"]
   },
   "action": {
@@ -100,8 +100,16 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Toelichting (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
-    "The duty itself and its triggers are in the Soil Decree of 27 October 2006 and VLAREBO, which were not read here; the column only designates which installations are risk installations and the frequency. The extraction spells 'failissement' in the A*/B* rows and 'faillissement' in the O/A/B rows.",
+    "The duty itself and its triggers are in the Soil Decree of 27 October 2006 and VLAREBO, which were not read here; the column only designates which installations are risk installations and the frequency. The extraction spells 'failissement' in the A*/B* rows and 'faillissement' in the O/A/B rows. For letter S only the opening sentence is quoted; the three timing cases that follow it (before the permit application; before 7 January 2014 or, for listed rubrics, 7 July 2015; before the installation is taken into use) were read but are not claimed.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }
