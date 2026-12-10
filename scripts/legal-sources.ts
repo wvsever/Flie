@@ -11593,6 +11593,127 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'pdf',
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
+  {
+    id: 'flemish-environment-technical-update-decree-2011-12-23',
+    title:
+      'Flemish government decree of 23 December 2011 amending VLAREM I and VLAREM II to bring them up to date with the evolution of technology (Gazette 21 March 2012, numac 2012035294), Codex text; art. 197 repeals VLAREM II section 6.2.1 (arts. 6.2.1.1 to 6.2.1.4)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1021368/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 3 November 2026 to 25 September 2027, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553171',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2026-11-03',
+    effectiveTo: '2027-09-25',
+    ext: 'json',
+    sha256: 'c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 26 September 2027, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1517813',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-09-26',
+    ext: 'json',
+    sha256: 'd2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b',
+  },
+  {
+    id: 'council-of-state-judgment-52260-1995-03-16',
+    title:
+      'Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties\' lawyers, are not kept)',
+    url: 'https://www.raadvst-consetat.be/arr.php?nr=52260',
+    how: 'browser',
+    authority: 'CASE_LAW',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '7eb1951f4625e36c2224d77cfca2073a3d2a7319581ffdab74ac2422526f0fef',
+    excerptOf: {
+      originalSha256: '3b5e80a5069db338d7d9b8eec2868045853e22a4b00d842d4f809b3c2ee84cac',
+      pages: '5-7',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10',
+    title:
+      'VLAREM II annex 4.1.12 (form for notifying an incident, "Melding van een voorval"), annex 5 to the Flemish government decree of 7 June 2013, as published in the Belgian Official Gazette of 10 September 2013, first edition (excerpt: PDF pages 186 to 190, printed pages 63662 to 63666; the form is printed as images)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2013/09/10_1.pdf#page=186',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6c0118305fd20b0e0386a0b11d1b9fb006aff0fb458bdfbad0ddeca388983533',
+    excerptOf: {
+      originalSha256: '22e9b6ca9e3012863c852ddf0cf07e2b72009c2c1dbd87c2d4eb17321302fcea',
+      pages: '186-190',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10-transcription',
+    title:
+      'VLAREM II annex 4.1.12 (form for notifying an incident), Belgian Official Gazette of 10 September 2013, first edition (text-only transcription by hand of PDF pages 186 to 190, printed pages 63662 to 63666; the original form is images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2013/09/10_1.pdf#page=186',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '4690f0c95949cc7bf6b631eeb000b8bf02578ac687a151f2872ebaf4bf368b8f',
+    excerptOf: {
+      originalSha256: '22e9b6ca9e3012863c852ddf0cf07e2b72009c2c1dbd87c2d4eb17321302fcea',
+      pages: '186-190',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1',
+    title:
+      'VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/01/27_1_3.pdf#page=108',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '55985a0e8e8c6cacf97d835fefddeae15ce04c2c9571a5fbef58c156b56869d1',
+    excerptOf: {
+      originalSha256: '38e21deadd558c6b8a6f66c2d7cd7688063eaa5e4b0d94b7738c36886d156d3d',
+      pages: '108-120',
+    },
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2',
+    title:
+      'VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/01/27_1_4.pdf',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c92ae7cb13ecbb02491afcef30aa60fa3fac137f2faaecb7cb239f7fb8ce7865',
+    excerptOf: {
+      originalSha256: '08f30b4c05c703b70679f5df646b88517a97c412f446fd42d84a87f9dfe71f57',
+      pages: '1-42',
+    },
+  },
+  {
+    id: 'flemish-integral-water-policy-decree-2018-codified',
+    title:
+      'Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratified by the decree of 30 November 2018, Gazette 18 December 2018, numac 201815130, in force 1 January 2019), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1030008/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
