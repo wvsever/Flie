@@ -2373,7 +2373,8 @@ async function agencyInvoices(): Promise<{ readonly lines: number; readonly open
  * information before the first day and training within a month of it, advice and not a gap. The
  * exempt roofer's ground comes from the decree and needs proof. Dries and the exempt roofer are
  * marked as PC 124 blue-collar workers, so the dossier shows Dries's refresher-due date and, for
- * the roofer without a day of entry into the sector, that the first refresher is unknown.
+ * the roofer, that the refresher is unknown: her decree ground is not one of art. 6 of the PC 124
+ * agreement (Fable review, 7 December 2026).
  */
 async function safety(): Promise<{
   records: number;

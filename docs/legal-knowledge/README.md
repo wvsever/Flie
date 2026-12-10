@@ -21,12 +21,30 @@ python3 scripts/test-legal-index.py
 
 Requires the repository Node version, Python 3 and Poppler's pdftotext (Ubuntu: poppler-utils). No network, external AI API or vector service is required. Search is case-insensitive AND matching across a bounded passage range; use words in the source language. Search returns original locators, the version-bound passage ID, a linkable index path and a short excerpt. Exact retrieval re-extracts only the named source.
 
+## Personal data in archived sources
+
+The archive is public, so it holds no personal data of private persons ([ADR 0055](../adr/0055-personal-data-in-archived-legal-sources.md)). Save an Official Gazette source as an excerpt of the pages the project needs, record the original file's hash and the pages in the manifest's `excerptOf`, and keep no other copy in the repository, encrypted or not. A complete edition kept as evidence stays outside the repository, encrypted at rest with age to the owner's own key. Never copy notice text (names, addresses, birth dates, national register numbers) into propositions, reports or fixtures, and delete extracted text in `dist/` and scratch files after use.
+
+```bash
+python3 scripts/legal-pdf-excerpt.py ORIGINAL.pdf legal-sources/SOURCE_ID.pdf FIRST_PAGE LAST_PAGE
+python3 scripts/legal-docx-clean.py ORIGINAL.docx legal-sources/SOURCE_ID.docx
+python3 scripts/legal-personal-data.py --check
+python3 scripts/test-legal-personal-data.py
+python3 scripts/test-legal-docx-clean.py
+```
+
+A DOCX whose file properties name its author or last editor is saved with `legal-docx-clean.py`, which clears those names and keeps the document itself; its `excerptOf` records the original's hash with `pages: 'all'`.
+
+The check prints source IDs and counts only. It fails on a national register number with a valid check digit or on notice wording; four earlier copies awaiting the owner's decision are pinned by hash ([risk register](../risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a)).
+
 ## Generated data
 
 - [Master index](generated/README.md): all documents grouped by authority, with extraction coverage and links to individual source and topic pages.
 - [Source metadata](generated/sources.jsonl): one record per source, with SHA-256, registry status and explicit topic links.
-- [Passage index](generated/search-index.jsonl): article and paragraph candidates, headings, publisher version metadata, physical locators, and first/last extraction blocks. The passage ID incorporates the source hash and extraction range, so it remains stable for unchanged bytes and extraction. It is not a permanent legal article identifier across amendments. For cross-version comparison, use the source ID, article label, publisher version ID and original text.
+- [Passage index](generated/passages/): one file per source, `passages/<source-id>.jsonl` ([ADR 0057](../adr/0057-per-source-passage-index.md)). Rows omit `source`, `sourceSha256`, `authority` and `status`; the file name and `sources.jsonl` hold them, and `read_passages` in `scripts/legal-index.py` restores them. Article and paragraph candidates, headings, publisher version metadata, physical locators, and first/last extraction blocks. The passage ID incorporates the source hash and extraction range, so it remains stable for unchanged bytes and extraction. It is not a permanent legal article identifier across amendments. For cross-version comparison, use the source ID, article label, publisher version ID and original text.
 - [Coverage](generated/coverage.json): distinguishes successful extraction, gaps, manual review and unavailable copies.
+
+Version dates (`versionStart`, `versionEnd`) come from the publisher: Codex JSON records (current versions, then the future versions listed under `ToekomstigeArtikelVersies`, where a start of `2900-01-01` means a date still to be set), and the `(vanaf START tot END)` article headers of Codex documents converted to plain text, where END is the version's last day. A passage whose lines belong to two dated versions has none. Other formats are undated. A version date says when the wording was the publisher's current version, not that a rule applies ([ADR 0056](../adr/0056-version-dates-of-quoted-legal-text.md)).
 
 HTML locators use original file line and extraction-block number; PDF locators use physical page and Poppler layout lines, not printed page numbers. Codex JSON uses the exact article-version object's JSON path and recorded version metadata. Plain text uses original lines; DOCX uses physical document.xml paragraph ordinals. Unnumbered ranges are navigation aids, not fabricated legal paragraphs. Multi-column PDFs, OCR, embedded images, separately linked annexes, quoted amending provisions, headings and repeated article numbers require human review. Extraction may include navigation or historical passages and cannot establish completeness or current applicability. An empty search does not prove a provision is absent.
 
@@ -83,14 +101,22 @@ The [workflow](../../.github/workflows/legal-json.yml) publishes six candidate J
 
 ## From candidate signals to reviewed research propositions
 
+For the planned systematic review and improvement initiative, start at the [Legal knowledge review and improvement factory](review/README.md). It defines the semantic review protocol, schema and graph extension, orchestration, metrics and 100-proposition pilot; it does not replace the current workflow until implemented.
+
 [Proposition schema](proposition.schema.json) and [authored propositions](propositions/README.md) define a separate review layer. The workflow now groups candidate IDs by version-bound passage, groups passages by source and research priority, and emits deterministic packages of at most 20 passages. Actionable signals come first, then structural signals, then references alone; explicit regulatory-topic links are hints, not legal classifications. Each passage retains every candidate ID, counts per category and one context example per category. Full source text and all signals remain in the existing artifacts. The final job checks the queue against corpus coverage and publishes a review-packages artifact.
 
-Agents should take one package, read the exact source passage and surrounding provisions, resolve references and exceptions, and author one JSON proposition per distinct research claim. Each actor, action, condition, exception, timing or quantity claim references one or more exact quotations in a version-bound passage. An empty array means nothing was recorded, not that no conditions or exceptions exist. Keep unverified effective periods and applicability in limitations. The checked-in examples are two draft readings of GIPOD articles 7 and 13, not legal certifications.
+Agents should take one package, read the exact source passage and surrounding provisions, resolve references and exceptions, and author one JSON proposition per distinct research claim. Each actor, action, condition, exception, timing or quantity claim references one or more exact quotations in a version-bound passage. An empty array means nothing was recorded, not that no conditions or exceptions exist. Keep a rule's unverified effective period and applicability in limitations; the version dates of the quoted text are added by `fill`, not typed. The checked-in examples are two draft readings of GIPOD articles 7 and 13, not legal certifications.
 
 ```bash
 python3 scripts/test-legal-review.py
+python3 scripts/legal-review.py fill
 python3 scripts/legal-review.py check
+python3 scripts/legal-review.py check --today 2027-01-01 --ends-soon-days 30
 ```
+
+Every evidence item also carries the version dates of the archived lines its quotation stands on (`versionStart`, `versionEnd`, schema 1.1.0). Never type them: write the proposition with the other fields, then run `fill`, which adds the dates and keeps the file's formatting. `check` re-derives them and fails if they differ, and fails on a 1.0.0 file; `fill` fixes both. For each proposition, `check` reports the period in which every quoted version applies and a status: `IN_FORCE`, `ENDS_SOON` (within 60 days), `ENDED`, `NOT_YET_IN_FORCE`, `EMPTY` (the quoted versions never overlap) or `UNDATED`. It warns about the ones that need a re-check on standard error. A warning does not fail the check, because research on an ended version stays valid history; re-read the new version, write a successor proposition that quotes it and says what changed, and add a limitation naming the successor to the old one. The dates are left out of the proposition hash, so they never invalidate a review ([ADR 0056](../adr/0056-version-dates-of-quoted-legal-text.md)).
+
+Propositions may use schema [1.2.0](proposition-1.2.0.schema.json) next to 1.1.0 ([ADR 0058](../adr/0058-legal-review-factory.md)). It adds only optional fields (priority, applicability, legal validity, relationships, semantic claims, coverage, lifecycle) and revision-bound second opinions and review records; a missing field means *not researched*. `check` accepts both versions and reports `schemaVersion`, `digestVersion` and stale second opinions. Digest version 2 equals the earlier digest for any file without the new fields, so a review stays valid when a file is migrated. Migrate a file when you touch it with `python3 scripts/legal-review.py migrate --ids ID [ID ...]` (or `--package FILE`, or an explicit `--all`; add `--dry-run` to preview). It changes only the `schemaVersion` line and is idempotent. No review is implied by the new schema.
 
 With local candidate shards and coverage output:
 
@@ -103,11 +129,13 @@ python3 scripts/legal-review.py queue \
 
 For the second command the candidate folders must have names `legal-knowledge-shard-0`, etc. The queue checks all IDs/counts and retains missing/extraction-gap visibility via the upstream coverage report. A source change invalidates old proposition citations: re-extract and review the new version rather than replacing evidence silently. CI checks the authored records and exact quotations against archived sources; it cannot establish that the interpretation follows from the quotation.
 
-A proposition is PROPOSED until an independent reviewer explicitly records a research decision, checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
+A proposition is PROPOSED until a reviewer explicitly records a research decision. Since 9 December 2026 that reviewer is Fable, which records the decision itself as `"reviewer": "Fable"`, meaning reviewed by Fable against the saved texts, not validated ([D-17105b00-3bfb-4133-9f07-1270a1caa43b](../decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b)). Since 10 December 2026 Opus may record the decision under the same rules, as `"reviewer": "Opus"` ([D-9583b168-c77c-49d4-9987-ef999f187fab](../decisions-details.md#d-9583b168-c77c-49d4-9987-ef999f187fab)). The reviewer checks the original and applicability, records the regulatory register entry and binds the review to the proposition SHA-256 printed by the check command. A changed proposition invalidates that decision. The reviewer field is an attestation, not authenticated by this tool: repository review and the existing regulatory research process remain necessary. RESEARCH_REVIEWED does not authorize an application rule. Executable rules require the separate accepted process in [ADR 0025](../adr/0025-compliance-engine.md), including dates, conditions, test cases and rule versions. No AI API, automatic review or runtime deployment is introduced.
+
+A proposition may also carry `secondOpinions`: advisory second readings, oldest first, each with the reviewer, the date, a verdict (`OK`, `CORRECTED`, `NEEDS_HUMAN` or `REJECT_RECOMMENDED`) and the report under `research-results/` that explains it. Fable, the project's specialist reviewer ([D-d511adb2-9424-490a-a640-d6a153b274d6](../decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)), is recorded as `"reviewer": "Fable"`, meaning reviewed by Fable against the saved texts. `CORRECTED` means the file was changed after that reading, so the current text already holds the correction. A second opinion is not a review decision: it never changes the status, is left out of the proposition hash, and does not replace `review`. Record one only where the report names the reviewer and gives a verdict for that proposition. The check validates the verdict, the date order and that the report exists, and lists each proposition's verdicts in its output.
 
 ## Research assignment Markdown
 
-Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
+Open the [research assignment index](research/README.md) and assign one batch at a time to an agent. The renderer creates priority-separated Markdown pages of at most ten packages. Within each priority, the [research order](research-order.json) sets the sequence: batches P1-001 to P1-020 keep the package membership and order they had when they were assigned, and every later batch puts packages from sources in Flie's most needed relevance group first (official attendance, declarations and withholding; then employment, working time, leave and payroll; then privacy; site safety; invoicing; contracts and public works; regional site obligations; and last product, chemical, machinery and vehicle rules), keeping queue order within a group. A source matches the first group with one of its prefixes; a source no group names comes last. Relevance follows the product's ticket priorities in the [construction expansion](../belgian-construction-plan.md), not legal severity or applicability. When a new source is archived, add its ID prefix to the right group. If a frozen package leaves the queue because its source changed, the renderer stops; update the frozen list deliberately with whoever coordinates those batches. Each package lists its stable ID, source hash, source navigation link, candidate count and every exact passage ID, without duplicating legal text. The committed index is a navigation snapshot, not mutable work status. Use package IDs to coordinate claims; ordinal filenames can shift after regeneration. Keep assignment decisions and completed/blocked package records separate from generated pages.
 
 The read-only structured legal documents workflow publishes fresh Markdown assignments in its legal-research-markdown artifact. Refresh the repository snapshot deliberately after corpus changes using the latest verified legal-review-packages artifact (or a local queue):
 
@@ -115,6 +143,9 @@ The read-only structured legal documents workflow publishes fresh Markdown assig
 python3 scripts/legal-research-markdown.py \
   --queue dist/legal-review \
   --output docs/legal-knowledge/research
+python3 scripts/legal-research-markdown.py \
+  --queue dist/legal-review \
+  --output docs/legal-knowledge/research --check
 python3 scripts/test-legal-research-markdown.py
 ```
 

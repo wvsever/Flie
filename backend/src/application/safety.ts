@@ -50,6 +50,32 @@ export interface FirstSiteDay {
 }
 
 /**
+ * A worker's first planned or recorded day on one construction site. The site information of
+ * art. 50bis, § 4 of the royal decree of 25 January 2001 is due "voorafgaand aan de tewerkstelling
+ * op de bouwplaats"; the decree does not say whether once or for each site, so Flie reminds of it
+ * up to the first day on each site (owner decision of 8 December 2026,
+ * D-470ba215-7ab8-42d4-859a-212bd28412c4). The first month for the training still counts from
+ * the first day on any construction site (`FirstSiteDay`).
+ */
+export interface SiteFirstDay {
+  readonly workerId: string;
+  readonly worksiteId: string;
+  readonly firstDay: LocalDate;
+}
+
+/** Each worker's earliest day over all construction sites, by worker. */
+export function firstDayPerWorker(rows: readonly SiteFirstDay[]): FirstSiteDay[] {
+  const first = new Map<string, LocalDate>();
+  for (const row of rows) {
+    const known = first.get(row.workerId);
+    if (known === undefined || row.firstDay < known) first.set(row.workerId, row.firstDay);
+  }
+  return [...first]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([workerId, firstDay]) => ({ workerId, firstDay }));
+}
+
+/**
  * Whether the company marked a worker as a blue-collar worker of a PC 124 employer, and when
  * they entered the construction sector, if known: what the PC 124 refresher-due date reads.
  */
@@ -100,8 +126,11 @@ export interface SafetyStore {
     answer: TemporaryMobile,
     now: string,
   ): Promise<void>;
-  /** The first day of each worker given, or of every worker with null; one row per worker. */
-  firstSiteDays(workerIds: readonly string[] | null): Promise<FirstSiteDay[]>;
+  /**
+   * The first day of each worker given, or of every worker with null, on each construction site;
+   * one row per worker and site.
+   */
+  firstSiteDays(workerIds: readonly string[] | null): Promise<SiteFirstDay[]>;
   /** The profiles of active workers; a worker without one is not marked. */
   listProfiles(): Promise<SafetyProfile[]>;
   /** Writes and audits only a change. */
@@ -127,6 +156,8 @@ export interface SiteSafety extends SiteRequirements {
     readonly workerName: string;
     /** Null while the worker has no planned or recorded day on a construction site. */
     readonly firstSiteDay: LocalDate | null;
+    /** The first planned or recorded day on this site, null while it is not one yet. */
+    readonly firstDayHere: LocalDate | null;
     readonly qualifications: readonly QualificationValidity[];
   }[];
 }
@@ -152,12 +183,13 @@ export async function readSafety(
     readonly requirements: SiteRequirements[];
     readonly temporaryMobile: SiteTemporaryMobile[];
     readonly firstSiteDays: FirstSiteDay[];
+    readonly siteFirstDays: SiteFirstDay[];
     readonly profiles: SafetyProfile[];
   }>
 > {
   const allowed = administrator(actor);
   if (!allowed.ok) return allowed;
-  const [qualifications, requirements, temporaryMobile, firstSiteDays, profiles] =
+  const [qualifications, requirements, temporaryMobile, siteFirstDays, profiles] =
     await Promise.all([
       deps.safety.list(),
       deps.safety.listRequirements(),
@@ -165,7 +197,15 @@ export async function readSafety(
       deps.safety.firstSiteDays(null),
       deps.safety.listProfiles(),
     ]);
-  return ok({ qualifications, requirements, temporaryMobile, firstSiteDays, profiles });
+  const firstSiteDays = firstDayPerWorker(siteFirstDays);
+  return ok({
+    qualifications,
+    requirements,
+    temporaryMobile,
+    firstSiteDays,
+    siteFirstDays,
+    profiles,
+  });
 }
 
 /** Adds a record; the id is chosen by the browser, so the same request again returns it. */
@@ -305,7 +345,14 @@ export async function readSiteSafety(
     deps.safety.getTemporaryMobile(worksiteId),
     workerIds.length === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays(workerIds),
   ]);
-  const first = new Map(firstDays.map((entry) => [entry.workerId, entry.firstDay]));
+  const first = new Map(
+    firstDayPerWorker(firstDays).map((entry) => [entry.workerId, entry.firstDay]),
+  );
+  const here = new Map(
+    firstDays
+      .filter((entry) => entry.worksiteId === worksiteId)
+      .map((entry) => [entry.workerId, entry.firstDay]),
+  );
   return ok({
     ...requirements,
     temporaryMobile,
@@ -313,6 +360,7 @@ export async function readSiteSafety(
       workerId,
       workerName,
       firstSiteDay: first.get(workerId) ?? null,
+      firstDayHere: here.get(workerId) ?? null,
       qualifications: held
         .filter((qualification) => qualification.workerId === workerId)
         .map((qualification) => ({

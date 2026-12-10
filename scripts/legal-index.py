@@ -2,19 +2,25 @@
 """Deterministic offline legal navigation. Mechanical labels are not legal conclusions."""
 import argparse
 import collections
+import concurrent.futures
 import dataclasses
+import functools
 import hashlib
+import html
 import json
+import os
 import pathlib
 import re
 import subprocess
 import sys
+import threading
 import xml.etree.ElementTree as ET
 import zipfile
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/legal-knowledge/generated"
+WORKERS = int(os.environ.get("LEGAL_INDEX_WORKERS") or min(16, (os.cpu_count() or 4) * 2))
 ID = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 ARTICLE = re.compile(r"^art(?:icle|ikel)?\.?\s+(premier|eerste|[0-9]+(?:[./:-][0-9]+)*[a-z]*|[A-Z]+(?:\.[A-Z0-9]+)+(?:-[0-9]+)?)(?=$|[\s.,:;§(\u2013-])", re.I)
 PARA = re.compile(r"^(§{1,2}\s*[0-9]+(?:er|bis|ter|quater)?|Absatz\s+[0-9]+)(?=$|[\s.,:;])", re.I)
@@ -101,6 +107,156 @@ def html_blocks(value):
     return parser.blocks
 
 
+CODEX_BODY = {"ARTIKELEN", "TOEKOMSTIGE ARTIKELVERSIES"}
+CODEX_HEADER = re.compile(r"\S.*?\(vanaf (\d{4}-\d{2}-\d{2})?(?: tot (\d{4}-\d{2}-\d{2}))?\)\Z")
+
+
+def codex_text_dates(blocks):
+    """Date the article versions of a Codex document that legal-sources.ts converted to plain text.
+
+    The converter writes each version as a header line `<type> <number> (vanaf START[ tot END])`
+    followed by its text, after an `ARTIKELEN` (or `TOEKOMSTIGE ARTIKELVERSIES`) line. Every block
+    of the version carries the header's dates; END is the version's last day. Only the dates are
+    set: passage boundaries and IDs do not change. Returns whether the text had that layout.
+    """
+    if not any(b.text == "INHOUDSTAFEL" for b in blocks[:6]):
+        return False
+    body, start, end, found = False, "", "", False
+    for block in blocks:
+        if block.text in CODEX_BODY:
+            body, start, end = True, "", ""
+            continue
+        if not body:
+            continue
+        header = CODEX_HEADER.fullmatch(block.text)
+        if header:
+            start, end, found = header.group(1) or "", header.group(2) or "", True
+        block.start, block.end = start, end
+    return found
+
+
+CACHE = ROOT / ".cache/legal-index"
+
+
+@functools.cache
+def pdftotext_version():
+    """Version banner of the pdftotext on PATH; poppler and xpdf lay out text differently."""
+    run = subprocess.run(["pdftotext", "-v"], capture_output=True)
+    return run.stdout + run.stderr
+
+
+def pdf_text(path, raw):
+    """pdftotext stdout, cached by content hash (the key also covers the pdftotext version and command line)."""
+    key = sha(pdftotext_version() + b"\0pdftotext -layout -enc UTF-8\0" + raw)
+    cached = CACHE / (key + ".txt")
+    try:
+        return cached.read_bytes()
+    except OSError:
+        pass
+    out = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
+                         capture_output=True, timeout=180, check=True).stdout
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = cached.with_name(f"{key}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_bytes(out)
+        os.replace(tmp, cached)
+    except OSError:
+        pass
+    return out
+
+
+class TableRows(HTMLParser):
+    """Rows of one HTML table as cell texts, with row and column spans filled in."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows, self.row, self.cell, self.depth = [], None, None, 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.depth += 1
+        if self.depth != 1:
+            return
+        if tag == "tr":
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            spans = dict(attrs)
+            span = lambda name: max(1, int(spans.get(name) or 1)) if str(spans.get(name) or 1).isdigit() else 1
+            self.cell = {"text": [], "rows": span("rowspan"), "cols": span("colspan")}
+        elif tag in HtmlBlocks.boundary and self.cell is not None:
+            self.cell["text"].append(" ")
+
+    def handle_endtag(self, tag):
+        if self.depth == 1 and tag in {"td", "th"} and self.cell is not None:
+            self.row.append(self.cell)
+            self.cell = None
+        elif self.depth == 1 and tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+        if tag == "table":
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell["text"].append(data)
+
+
+def table_lines(table):
+    """One line per table row, cells joined by " | ". A cell spanning rows is repeated in
+    each row it covers; a cell spanning columns is followed by empty cells, so every row
+    has its cells in the columns the publisher's layout gives them."""
+    parser = TableRows()
+    parser.feed(table)
+    parser.close()
+    pending, lines = {}, []
+    for row in parser.rows:
+        cells, column, queue = [], 0, list(row)
+        while queue or column in pending:
+            if column in pending:
+                text, left = pending[column]
+                cells.append(text)
+                if left > 1:
+                    pending[column] = (text, left - 1)
+                else:
+                    del pending[column]
+                column += 1
+                continue
+            cell = queue.pop(0)
+            text = clean("".join(cell["text"]))
+            for offset in range(cell["cols"]):
+                value = text if offset == 0 else ""
+                cells.append(value)
+                if cell["rows"] > 1:
+                    pending[column + offset] = (value, cell["rows"] - 1)
+            column += cell["cols"]
+        line = " | ".join(cells).rstrip(" |")
+        if line.replace("|", "").strip():
+            lines.append(line)
+    return lines
+
+
+def codex_tables(value):
+    """The article HTML with each top-level table replaced by one paragraph per row."""
+    out, position = [], 0
+    for match in re.finditer(r"<table\b", value, re.I):
+        if match.start() < position:
+            continue
+        depth, end = 0, None
+        for tag in re.finditer(r"<(/?)table\b[^>]*>", value[match.start():], re.I):
+            depth += -1 if tag.group(1) else 1
+            if depth == 0:
+                end = match.start() + tag.end()
+                break
+        if end is None:
+            break
+        rows = table_lines(value[match.start():end])
+        out.append(value[position:match.start()])
+        out.append("".join("<p>" + html.escape(line) + "</p>" for line in rows))
+        position = end
+    out.append(value[position:])
+    return "".join(out)
+
+
 def extract(path, raw):
     notes = []
     ext = path.suffix.lower()
@@ -110,10 +266,11 @@ def extract(path, raw):
         blocks = [Block(clean(t), f"text line {i}", line=i)
                   for i, t in enumerate(raw.decode("utf-8-sig", errors="replace").splitlines(), 1)
                   if clean(t)]
+        if codex_text_dates(blocks):
+            notes.append("Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; "
+                         "they are publisher metadata, not legal applicability.")
     elif ext == ".pdf":
-        result = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(path), "-"],
-                                capture_output=True, timeout=180, check=True)
-        pages = result.stdout.decode("utf-8", errors="replace").split("\f")
+        pages = pdf_text(path, raw).decode("utf-8", errors="replace").split("\f")
         if pages and not pages[-1].strip():
             pages.pop()
         blocks, low = [], []
@@ -128,11 +285,34 @@ def extract(path, raw):
             notes.append("Low/no text on physical PDF pages: " + ", ".join(map(str, low))
                          + ". Inspect visually (possibly scans, diagrams or blank pages).")
         notes.append("PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.")
+    elif ext == ".json" and "Inhoud" not in json.loads(raw):
+        # One Codex article version (`/api/WetgevingArtikelVersie/<id>`), such as an annex
+        # kept for its tables: table rows become blocks with their spans filled in.
+        version = json.loads(raw)
+        article = str(version.get("ArtikelNummer") or "").strip().rstrip(".")
+        kind = str(version.get("ArtikelType") or "").strip().upper()
+        label = ("Bijlage " if kind.startswith("BIJLAGE") else "Art. ") + article if article else "Unnumbered Codex item"
+        text = version.get("Tekst")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("Codex article version without text")
+        blocks = [Block(block.text, f"JSON /Tekst block {number}", article=label,
+                        version=str(version.get("Id") or ""),
+                        start=str(version.get("StartDatum") or ""),
+                        end=str(version.get("EindDatum") or ""), heading=block.heading)
+                  for number, block in enumerate(html_blocks(codex_tables(text)), 1)]
+        notes.append("One Codex article version; each table row is one block with cells joined by ' | ', "
+                     "a cell spanning rows repeated in each row and a cell spanning columns followed by empty cells. "
+                     "Images are not indexed. Codex version IDs/dates are publisher metadata.")
     elif ext == ".json":
-        versions = json.loads(raw)["Inhoud"]["ArtikelVersies"]
+        content = json.loads(raw)["Inhoud"]
+        # Current versions first, then the publisher's future versions (ADR 0056 amendment), so adding
+        # future versions never moves a current passage. A future item has no ArtikelVersie wrapper.
+        listed = [("ArtikelVersies", i, w["ArtikelVersie"], "/ArtikelVersie")
+                  for i, w in enumerate(content["ArtikelVersies"])]
+        listed += [("ToekomstigeArtikelVersies", i, w.get("ArtikelVersie", w), "/ArtikelVersie" if "ArtikelVersie" in w else "")
+                   for i, w in enumerate(content.get("ToekomstigeArtikelVersies") or [])]
         blocks = []
-        for index, wrapped in enumerate(versions):
-            version = wrapped["ArtikelVersie"]
+        for group, index, version, wrapper in listed:
             article = str(version.get("ArtikelNummer") or "").rstrip(".")
             label = ("Art. " + article) if article else "Unnumbered Codex item"
             version_id = str(version.get("Id") or "")
@@ -142,10 +322,13 @@ def extract(path, raw):
                 continue
             for number, block in enumerate(html_blocks(text), 1):
                 blocks.append(Block(block.text,
-                    f"JSON /Inhoud/ArtikelVersies/{index}/ArtikelVersie/Tekst block {number}",
+                    f"JSON /Inhoud/{group}/{index}{wrapper}/Tekst block {number}",
                     article=label, version=version_id,
                     start=str(version.get("StartDatum") or ""),
                     end=str(version.get("EindDatum") or ""), heading=block.heading))
+        if content.get("ToekomstigeArtikelVersies"):
+            notes.append("Future Codex versions (ToekomstigeArtikelVersies) follow the current ones; a start of "
+                         "2900-01-01 is the publisher's placeholder for a date still to be set by the government or minister.")
         notes.append("Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.")
     elif ext == ".docx":
         with zipfile.ZipFile(path) as archive:
@@ -157,9 +340,85 @@ def extract(path, raw):
             if value:
                 blocks.append(Block(value, f"DOCX document.xml paragraph {i}"))
         notes.append("DOCX physical paragraph order; headers, footers, images and layout not indexed.")
+    elif ext == ".xlsx":
+        blocks = xlsx_blocks(path)
+        notes.append("XLSX cell values per row, joined with ' | '; formulas, formatting, hidden state and merged cells are not interpreted.")
+    elif ext == ".zip":
+        blocks, skipped = zip_blocks(path)
+        if skipped:
+            notes.append("ZIP members not indexed: " + ", ".join(skipped) + ".")
+        notes.append("ZIP text members (XML, XSD, TXT, CSV) per line, in member-name order.")
     else:
         raise ValueError(f"unsupported archive type {ext}")
     return blocks, notes
+
+
+ZIP_MEMBER_LIMIT = 32 * 1024 * 1024
+SHEET_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+
+
+def zip_member(archive, info):
+    """Bytes of one member, refusing one that unpacks beyond the limit."""
+    if info.file_size > ZIP_MEMBER_LIMIT:
+        raise ValueError(f"ZIP member {info.filename} is larger than {ZIP_MEMBER_LIMIT} bytes")
+    with archive.open(info) as handle:
+        data = handle.read(ZIP_MEMBER_LIMIT + 1)
+    if len(data) > ZIP_MEMBER_LIMIT:
+        raise ValueError(f"ZIP member {info.filename} unpacks beyond the limit")
+    return data
+
+
+def xlsx_blocks(path):
+    """One block per non-empty spreadsheet row, as `cell | cell | ...`."""
+    with zipfile.ZipFile(path) as archive:
+        members = {i.filename: i for i in archive.infolist()}
+        shared = []
+        if "xl/sharedStrings.xml" in members:
+            root = ET.fromstring(zip_member(archive, members["xl/sharedStrings.xml"]))
+            for item in root.iter(SHEET_NS + "si"):
+                shared.append("".join(t.text or "" for t in item.iter(SHEET_NS + "t")))
+        sheets = sorted((n for n in members if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)),
+                        key=lambda n: int(re.search(r"(\d+)", n.rsplit("/", 1)[1]).group(1)))
+        blocks = []
+        for name in sheets:
+            label = name.rsplit("/", 1)[1][:-4]
+            root = ET.fromstring(zip_member(archive, members[name]))
+            for row in root.iter(SHEET_NS + "row"):
+                values = []
+                for cell in row.iter(SHEET_NS + "c"):
+                    kind = cell.get("t")
+                    if kind == "inlineStr":
+                        value = "".join(t.text or "" for t in cell.iter(SHEET_NS + "t"))
+                    else:
+                        node = cell.find(SHEET_NS + "v")
+                        value = node.text if node is not None and node.text else ""
+                        if kind == "s" and value.isdigit() and int(value) < len(shared):
+                            value = shared[int(value)]
+                    value = clean(value)
+                    if value:
+                        values.append(value)
+                if values:
+                    number = row.get("r") or "?"
+                    blocks.append(Block(" | ".join(values), f"XLSX {label} row {number}",
+                                        line=int(number) if number.isdigit() else 0))
+    return blocks
+
+
+def zip_blocks(path):
+    """Lines of the text members of a ZIP archive; other members are only named."""
+    blocks, skipped = [], []
+    with zipfile.ZipFile(path) as archive:
+        for info in sorted(archive.infolist(), key=lambda i: i.filename):
+            if info.is_dir():
+                continue
+            if pathlib.PurePosixPath(info.filename).suffix.lower() not in (".xml", ".xsd", ".txt", ".csv"):
+                skipped.append(info.filename)
+                continue
+            text = zip_member(archive, info).decode("utf-8-sig", errors="replace")
+            for i, line in enumerate(text.splitlines(), 1):
+                if clean(line):
+                    blocks.append(Block(clean(line), f"ZIP {info.filename} line {i}", line=i))
+    return blocks, skipped
 
 
 def passages(source, blocks):
@@ -170,6 +429,9 @@ def passages(source, blocks):
         if end <= start:
             return
         first, last = blocks[start], blocks[end - 1]
+        # A passage that straddles two dated versions (an unsplit annex header) gets no dates.
+        dates = {(b.start, b.end) for b in blocks[start:end]}
+        version_start, version_end = dates.pop() if len(dates) == 1 else ("", "")
         locator = first.where if start + 1 == end else first.where + " — " + last.where
         key = "|".join([source["id"], source["sha256"], str(start), str(end),
                         article, paragraph, version, kind])
@@ -177,8 +439,8 @@ def passages(source, blocks):
                      "sourceSha256": source["sha256"], "authority": source["authority"],
                      "status": source["status"], "article": article, "paragraph": paragraph,
                      "kind": kind, "heading": first.text[:160] if first.heading else "",
-                     "versionId": version, "versionStart": first.start,
-                     "versionEnd": first.end, "firstBlock": start + 1, "lastBlock": end,
+                     "versionId": version, "versionStart": version_start,
+                     "versionEnd": version_end, "firstBlock": start + 1, "lastBlock": end,
                      "locator": locator, "page": first.page, "line": first.line})
 
     for i, block in enumerate(blocks):
@@ -216,6 +478,30 @@ def md(value):
 
 def jsonline(row):
     return json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+PASSAGE_DROPPED = ("source", "sourceSha256", "authority", "status")
+
+
+# Passage rows are stored per source in passages/<source-id>.jsonl without the fields that
+# sources.jsonl already holds (source, sourceSha256, authority, status).
+def read_passages(index_dir):
+    """Yield full passage rows, files sorted by name, row order kept within a source."""
+    sources = {}
+    with (index_dir / "sources.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                row = json.loads(line)
+                sources[row["id"]] = row
+    for path in sorted((index_dir / "passages").glob("*.jsonl")):
+        meta = sources.get(path.stem)
+        if meta is None:
+            raise ValueError(f"passage file for unknown source: {path.name}")
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip():
+                    yield {**json.loads(line), "source": path.stem, "sourceSha256": meta.get("sha256"),
+                           "authority": meta.get("authority"), "status": meta.get("status")}
 
 
 def manifest(root=ROOT):
@@ -309,15 +595,18 @@ def topics_for(root, sources):
 def build(root=ROOT):
     sources = manifest(root)
     topics, links = topics_for(root, sources)
-    files, index, all_rows = {}, [], []
+    files, index, all_rows, by_source = {}, [], [], {}
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
-    for source in sources:
+    # Extraction is I/O and subprocess bound: load sources concurrently, consume in manifest order.
+    with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        loaded = list(pool.map(lambda s: load_source(root, s), sources))
+    for source, (blocks, notes, state) in zip(sources, loaded):
         id_ = source["id"]
-        blocks, notes, state = load_source(root, source)
         rows = passages(source, blocks) if blocks else []
         counts[state] += 1
         all_rows.extend(rows)
+        by_source[id_] = rows
         files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
         index.append({"id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
@@ -343,7 +632,10 @@ def build(root=ROOT):
                 lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
     files["README.md"] = "\n".join(lines) + "\n"
     files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
-    files["search-index.jsonl"] = "".join(jsonline(row) + "\n" for row in all_rows)
+    for id_, rows in by_source.items():
+        if rows:
+            files[f"passages/{id_}.jsonl"] = "".join(
+                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
     files["coverage.json"] = json.dumps({"sources": len(sources), "passages": len(all_rows),
                                          "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
     print(f"Indexed {len(sources)} sources, {len(all_rows)} ranges: {dict(counts)}", file=sys.stderr)

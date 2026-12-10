@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ab5f2dfb-8d67-451e-b857-b2ce1a39cf21",
+  "kind": "exception",
+  "title": "Ministerial decree of 28 December 2018 on energy performance, art. 55 (version from 19 December 2022): in renovation or change of use, the minimum system efficiency for space heating does not apply when the existing heat pump or gas or liquid-fuel boiler is kept, is at most 15 years old at the planning-permit application, and new or renewed heat emitters heat less than 25% of the total floor area",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 55. ( 19/12/2022 - ... )"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt in een algemene vrijstelling voorzien op het minimaal systeemrendement voor ruimteverwarming, vermeld in tabel 1 van hoofdstuk 5 van bijlage XII van het Energiebesluit van 19 november 2010, wanneer aan elk van onderstaande voorwaarden is voldaan:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° het betreft een renovatie of functiewijziging waarbij de bestaande warmtepomp of ketel op gasvormige of vloeibare brandstof behouden blijft;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° de warmtepomp of ketel op gasvormige of vloeibare brandstof is op het moment van de aanvraag tot stedenbouwkundige vergunning niet ouder dan 15 jaar;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-62726b0f7d7f5a94f9db1e6a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° de vloeroppervlakte die verwarmd wordt door de nieuwe/vernieuwde afgifte-elementen, bedraagt minder dan 25 % van de totale vloeroppervlakte."
+    }
+  ],
+  "actor": {
+    "text": "Declarant of a renovation or change of use and the heating installer advising on it.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "The minimum system efficiency for space heating (Energy Decree annex XII, chapter 5, table 1) does not apply.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "All conditions apply cumulatively: renovation or change of use keeping the existing heat pump or gas or liquid-fuel boiler.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "The kept generator is not older than 15 years at the time of the planning-permit application.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "New or renewed heat emitters heat less than 25% of the total floor area.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Article version from 19 December 2022.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "15 years; 25% of the total floor area.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a…); linked annex files were not acquired. Article start dates are those shown in the archive; whether the version is still in force on 9 December 2026 was not verified.",
+    "The minimum system efficiency values themselves (Energy Decree annex XII) are not in this source and were not checked.",
+    "The age of the boiler and the floor-area share are facts the EPB reporter establishes; Flie can at most record them as the company's own notes.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
+  ],
+  "review": null
+}

@@ -3,11 +3,17 @@
 import argparse
 import collections
 import hashlib
+import importlib.util
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
+legal_index = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = legal_index
+SPEC.loader.exec_module(legal_index)
 TIERS = {"ACTIONABLE_SIGNAL": "p1", "STRUCTURAL_SIGNAL": "p2", "REFERENCE_ONLY": "p3"}
 LABELS = {"p1": "Actionable signals", "p2": "Structural signals", "p3": "Article references"}
 PACKAGE = re.compile(r"rq-[a-f0-9]{32}\Z")
@@ -16,6 +22,8 @@ SOURCE = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 HASH = re.compile(r"[a-f0-9]{64}\Z")
 CANDIDATE = re.compile(r"k-[a-f0-9]{32}\Z")
 BATCH = re.compile(r"legal-research-p[123]-[0-9]{3,}\.md\Z")
+ORDER = ROOT / "docs/legal-knowledge/research-order.json"
+GROUP = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 
 
 def rows(path):
@@ -29,15 +37,67 @@ def digest(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def build(queue, output, batch_size=10, index=None, check=False):
+def load_order(path, batch_size):
+    """Validate the research order: frozen published batches and source relevance groups."""
+    order = json.loads(path.read_bytes())
+    if order.get("schemaVersion") != "1.0.0" or set(order["frozen"]) - set(TIERS.values()):
+        raise ValueError("invalid research order")
+    seen = set()
+    for tier, batches in order["frozen"].items():
+        for batch in batches:
+            ids = batch["packageIds"]
+            if (not 1 <= len(ids) <= batch_size or any(not PACKAGE.fullmatch(i) or i in seen for i in ids)
+                    or batch["batchIdentity"] != "rb-" + digest("\n".join(ids).encode())[:24]):
+                raise ValueError("invalid frozen research batch")
+            seen.update(ids)
+    groups = order["relevance"] + [order["unmatched"]]
+    if (len({g["id"] for g in groups}) != len(groups) or any(not GROUP.fullmatch(g["id"]) or not g["label"] for g in groups)
+            or any(not g["sourcePrefixes"] or any(not SOURCE.fullmatch(x) for x in g["sourcePrefixes"])
+                   for g in order["relevance"])):
+        raise ValueError("invalid relevance group")
+    return order
+
+
+def relevance(order, source_id):
+    """Index and label of the first relevance group with a matching source ID prefix."""
+    for rank, group in enumerate(order["relevance"]):
+        if any(source_id.startswith(prefix) for prefix in group["sourcePrefixes"]):
+            return rank, group["label"]
+    return len(order["relevance"]), order["unmatched"]["label"]
+
+
+def arrange(tier, values, order, batch_size):
+    """Frozen batches first, unchanged; then the rest by relevance group, keeping queue order within a group."""
+    if order is None:
+        return [(values[i:i + batch_size], None) for i in range(0, len(values), batch_size)]
+    by_id = {p["packageId"]: p for p in values}
+    batches, frozen = [], set()
+    for batch in order["frozen"].get(tier, []):
+        missing = [i for i in batch["packageIds"] if i not in by_id]
+        if missing:
+            raise ValueError(f"frozen batch {batch['batchIdentity']} no longer matches the queue: {missing[0]}; "
+                             "refresh research-order.json deliberately")
+        batches.append(([by_id[i] for i in batch["packageIds"]], None))
+        frozen.update(batch["packageIds"])
+    rest = sorted((p for p in values if p["packageId"] not in frozen),
+                  key=lambda p: relevance(order, p["sourceId"])[0])
+    for offset in range(0, len(rest), batch_size):
+        batch = rest[offset:offset + batch_size]
+        labels = list(dict.fromkeys(relevance(order, p["sourceId"])[1] for p in batch))
+        batches.append((batch, labels))
+    return batches
+
+
+def build(queue, output, batch_size=10, index=None, check=False, order_path=None):
     if not 1 <= batch_size <= 25:
         raise ValueError("batch size must be 1..25")
     coverage = json.loads((queue / "coverage.json").read_bytes())
+    order = load_order(order_path, batch_size) if order_path is not None else None
     grouped = collections.defaultdict(list)
     packages, passages, candidates = set(), set(), set()
     indexed = None
     if index is not None:
-        indexed = {p["id"]: p for p in rows(index / "search-index.jsonl")}
+        indexed = {p["id"]: p for p in legal_index.read_passages(index)}
         if len(indexed) != coverage["indexedPassageCount"]:
             raise ValueError("stale corpus passage count")
         sources = {p["id"]: p for p in rows(index / "sources.jsonl")}
@@ -82,15 +142,16 @@ def build(queue, output, batch_size=10, index=None, check=False):
         raise ValueError("incomplete review queue")
     files, summary = {}, []
     for tier in TIERS.values():
-        values = grouped[tier]
-        for offset in range(0, len(values), batch_size):
-            batch = values[offset:offset + batch_size]
-            name = f"legal-research-{tier}-{offset // batch_size + 1:03d}.md"
+        for number, (batch, labels) in enumerate(arrange(tier, grouped[tier], order, batch_size), 1):
+            name = f"legal-research-{tier}-{number:03d}.md"
             fingerprint = digest("\n".join(p["packageId"] for p in batch).encode())[:24]
-            lines = [f"# Legal research {tier.upper()} — batch {offset // batch_size + 1:03d}", "",
+            lines = [f"# Legal research {tier.upper()} — batch {number:03d}", "",
                      "[Back to assignment index](README.md) · [Research protocol](../README.md)", "",
                      f"Batch identity: `rb-{fingerprint}`",
-                     f"Packages: {len(batch)}. Research priority: {LABELS[tier]}.", "",
+                     f"Packages: {len(batch)}. Research priority: {LABELS[tier]}.", ""]
+            if labels:
+                lines += [f"Product relevance: {'; '.join(labels)}.", ""]
+            lines += [
                      "Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; "
                      "write evidence-backed propositions with review set to null. Report completion separately. "
                      "This is an unreviewed research assignment, not a legal conclusion.", ""]
@@ -107,8 +168,10 @@ def build(queue, output, batch_size=10, index=None, check=False):
                 lines += [f"- `{r['passageId']}`" for r in p["passages"]]
                 lines.append("")
             files[name] = "\n".join(lines)
+            relevance_cell = ("frozen (assigned before relevance ordering)" if order is not None and labels is None
+                              else "; ".join(labels or []))
             summary.append((tier, name, fingerprint, len(batch), sum(len(p["passages"]) for p in batch),
-                            sum(p["candidateCount"] for p in batch)))
+                            sum(p["candidateCount"] for p in batch), relevance_cell))
     lines = ["# Legal research assignments", "",
              "[Legal knowledge workflow](../README.md) · [Propositions](../propositions/README.md)", "",
              "Generated navigation snapshot. Do not edit these assignment pages to track progress.", "",
@@ -122,12 +185,27 @@ def build(queue, output, batch_size=10, index=None, check=False):
              "batch ordinal names may change when the corpus changes. Claim by package ID, not filename.", "",
              "The orchestrator owns assignment coordination. Researchers must not self-approve; "
              "keep results in the proposition files and report completed, blocked and duplicate packages separately.", ""]
+    if order is not None:
+        frozen = {t: len(b) for t, b in order["frozen"].items() if b}
+        kept = ", ".join(f"{t.upper()}-001 to {t.upper()}-{n:03d}" for t, n in frozen.items())
+        lines += [f"Batches {kept} keep the order in which they were assigned. All later batches follow "
+                  "[the research order](../research-order.json): packages from sources in Flie's most needed "
+                  "relevance group come first, then the next group, keeping queue order within a group. "
+                  "Relevance follows the product's ticket priorities, not legal severity or applicability.", "",
+                  "| Rank | Relevance group | Tickets |", "|---:|---|---|"]
+        lines += [f"| {rank} | {g['label']} | {g['tickets']} |" for rank, g in enumerate(order["relevance"], 1)]
+        lines += [f"| {len(order['relevance']) + 1} | {order['unmatched']['label']} | — |", ""]
     for tier in TIERS.values():
-        lines += [f"## {tier.upper()} — {LABELS[tier]}", "",
-                  "| Assignment | Batch identity | Packages | Passages | Signals |",
-                  "|---|---|---:|---:|---:|"]
-        lines += [f"| [{name}]({name}) | `rb-{fingerprint}` | {n} | {np} | {nc} |"
-                  for t, name, fingerprint, n, np, nc in summary if t == tier]
+        lines += [f"## {tier.upper()} — {LABELS[tier]}", ""]
+        if order is None:
+            lines += ["| Assignment | Batch identity | Packages | Passages | Signals |", "|---|---|---:|---:|---:|"]
+            lines += [f"| [{name}]({name}) | `rb-{fingerprint}` | {n} | {np} | {nc} |"
+                      for t, name, fingerprint, n, np, nc, _ in summary if t == tier]
+        else:
+            lines += ["| Assignment | Batch identity | Packages | Passages | Signals | Relevance |",
+                      "|---|---|---:|---:|---:|---|"]
+            lines += [f"| [{name}]({name}) | `rb-{fingerprint}` | {n} | {np} | {nc} | {rel} |"
+                      for t, name, fingerprint, n, np, nc, rel in summary if t == tier]
         lines.append("")
     files["README.md"] = "\n".join(lines)
     existing = {p.name for p in output.glob("*.md") if p.name == "README.md" or BATCH.fullmatch(p.name)}
@@ -151,9 +229,11 @@ def main():
     parser.add_argument("--output", type=pathlib.Path, required=True)
     parser.add_argument("--index", type=pathlib.Path, default=ROOT / "docs/legal-knowledge/generated")
     parser.add_argument("--batch-size", type=int, default=10)
+    parser.add_argument("--order", type=pathlib.Path, default=ORDER,
+                        help="research order with frozen batches and relevance groups")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    build(args.queue, args.output, args.batch_size, args.index, args.check)
+    build(args.queue, args.output, args.batch_size, args.index, args.check, args.order)
 
 
 if __name__ == "__main__":

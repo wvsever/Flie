@@ -1,0 +1,30 @@
+# Legal knowledge review and improvement factory
+
+Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) awaits the owner's rollout decision. LR5 has not started. A factory-ready proposition is reviewed research, not a compliance rule.
+
+[Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md)
+
+## Objective
+
+Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable or Opus is not professional legal validation, a compliance certification or authorization to implement a rule.
+
+| Workstream | Owning document | Deliverable |
+|---|---|---|
+| LR1 | [Review protocol](review-protocol.md) | Claim-level review rubric, dispositions, separation of duties |
+| LR2 | [Schema and graph](schema-and-graph.md) | Compatible schema migration, version-bound attestations and typed relationships |
+| LR3 | [Orchestration](orchestration.md) | Deterministic packages, exclusive claims, results and quality dashboard |
+| LR4 | [Implementation plan](implementation-plan.md) | Stratified 100-proposition pilot, measurable gates and backlog rollout |
+
+Follow the ordered tickets in the implementation plan. Existing research generation must continue throughout. Read [AGENTS.md](../../../AGENTS.md), the [existing research workflow](../README.md#from-candidate-signals-to-reviewed-research-propositions), [schema](../proposition.schema.json) and [compliance engine ADR](../../adr/0025-compliance-engine.md) before implementation.
+
+## Boundaries
+
+- No executable rules, production deployment, external paid services, government submissions or customer data as part of this initiative.
+- Legislation, official guidance and secondary commentary remain separately identified; current publisher wording does not prove applicability. Unresolved conflict remains unknown, using the existing open-question register for behaviour-changing conflicts.
+- Maintain fast deterministic CI; no model calls in CI. AI review runs outside CI.
+- Preserve the existing formal status vocabulary and regulatory-register linkage. Existing Fable and Opus review authorizations remain in force; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
+- Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
+
+## Tooling
+
+- `scripts/legalfactory/graph.py`: pure checks over a dict of propositions (`check_graph`, `inverse`, `impact`, `duplicate_candidates`, `validate_semantics`). It rejects missing targets, self-edges, duplicate edges, replacement cycles, inconsistent lifecycle/successor links and edge evidence IDs the record does not have. Cycles over dependency and reference edges are reported in `dependencyCycles`, not rejected. Duplicate candidates and impact lists are advisory reasons, never legal conclusions or automatic merges. Tests: `python3 scripts/test-legal-factory-graph.py`.

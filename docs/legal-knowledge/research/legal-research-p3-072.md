@@ -2,280 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ad4da5c953983d2796f12567`
+Batch identity: `rb-e457f5797b17647d29f605d8`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-42f80eb986b7702912f8ecc320d199d4
+## rq-3f2dd91dcf66d01de31eb390dcd2bdcd
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8a8c785cd0ffa1a36c4daf47`
-- `p-af97bbb4ee1861379d77827f`
-- `p-9c9de998b8b72c1c1279108a`
-- `p-cdc3b245237124dac129d985`
-- `p-a77b1387117c61b663938b45`
-- `p-0c9cdf0eab524f799946740b`
-- `p-2755cefc0c9f4ae30201f220`
-- `p-1c85710a2be6f189e1be65f2`
-- `p-789e8015c2ff709765acf6a5`
-- `p-4fd5c1d310bc345354487f86`
-- `p-b182a8c50fc9ba1838e6fa27`
-- `p-68011d9e519f0c34d9567e67`
-- `p-c5dcb7b6f2a6cab6751ece17`
-- `p-5d53c50c4b078d09beadfbea`
-- `p-1ae096ccd9887be74d668880`
-- `p-3424bb1e7bba5f2f6bc84125`
-- `p-64071db213b1c48fdae7a639`
-- `p-53fbfe91374babedf5262c16`
-- `p-f5ae574ef9deed42bef518fc`
-- `p-6e57b68b25f39290de16ef85`
+- `p-ed037947711ec1f539dcf021`
+- `p-aa7d0c4715d13e15c664a548`
+- `p-b1034edb0aaf169d8ac451dd`
+- `p-f6cbff7f2bfd3e0ca81820fd`
+- `p-20a1a3a9b525717359369e58`
+- `p-edbac395fe412f25695b56df`
+- `p-6863d2c626f538a31de6b82c`
+- `p-c902822146c2655f8b670987`
+- `p-39ca410efd9d88af4c5fd825`
+- `p-64de4c58dcb23cee86b6cd6e`
+- `p-0467cb21f3f848ff54c810be`
+- `p-f29acb2e65b2f54bf21513a2`
+- `p-a9ba66b3adb94537e6bb1447`
+- `p-f5de3963dbf30f6c8c41ad14`
+- `p-d3c458a29ec1a8304f084f65`
+- `p-7aecb9c0c9de97b32623897c`
+- `p-4b840f568295a2b0ee3667f4`
+- `p-a11fb93bdadc4ba55e586739`
+- `p-4957a232d83be5c96a7464fd`
+- `p-cc6e28c49b019403c83a0815`
 
-## rq-7782980c67b08a3b6428a6a7ebd0c562
+## rq-e1f842a4ff05b1cbfc208ccfbf787501
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c04e7e18e8cf05d691a21865`
-- `p-aa5055c2b2f6fc2bf7c8c20f`
-- `p-30489588880d68c6a25a7c96`
-- `p-8d72a46bfa44bb4930cddefe`
-- `p-eae9327c9672ab7363e2c19b`
-- `p-7e53ed9cc6d44431e04dab52`
-- `p-a740f31836100fc6438a0af0`
-- `p-584d121b06700fa55556b9ea`
-- `p-201174ce0b3f5cc15f6e26fd`
-- `p-1e5e5a023bf88f547cebfa2c`
-- `p-0ae5f7d503a932af33cf85d4`
-- `p-40fb658e3b67d7951e47a25d`
-- `p-2fd3c3dfdd045187a77f1432`
-- `p-7955a5f09ca6f99b7e152fed`
-- `p-dd91845a02e3196e2955a6f8`
-- `p-f2809d3106f5078e14a9695c`
-- `p-feebedb11410becf62b5e1d6`
-- `p-b0388565af69f60a2829874a`
-- `p-4a530c64a4509796bee78ead`
-- `p-69bd4870865a1843a1f46b34`
+- `p-06a974082c598ab6c55d99cc`
+- `p-9d02952e56ee190146abfe9a`
+- `p-a509a95c3b3c463d3f84a1b9`
+- `p-30967dd2998f113e5f113bc6`
+- `p-7f61ffe7b710c9da3df6ea45`
+- `p-21dedf40d54e90ae080bae8e`
+- `p-fa013531c6af9f16bdc85dd1`
+- `p-2ee2ebc18d64c9306be98312`
+- `p-76aab57f306eaec7f8cc1f50`
+- `p-384ec32a00ba053c860a7ce8`
+- `p-bbfb4dfb96c5ccd7eebe0df8`
+- `p-48d562de05427a0829d46a8c`
+- `p-e97fa3fb7400897e9561e897`
+- `p-f649e517e561f48b0a421516`
+- `p-08f616a2263b3c84c34f64d3`
+- `p-beffc9af1cdf29e2130f4fbd`
+- `p-14ed09cd6c83e523e6c28821`
+- `p-53ce7874fcc607c90050a8d9`
+- `p-644af558bf4599d59a0233e9`
+- `p-86036105db2b9482a0394f6c`
 
-## rq-f9d2c272ea31cf5f75dd5e6bdbfb2e21
+## rq-aedcfc2b722a3872d3fd94542fc3bfac
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 20; candidate signals: 27
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5c9dcc4131a6dec65f12d276`
-- `p-b2edfce4cc45ef01bf265fc6`
-- `p-089088bc9bbee762278386d4`
-- `p-66a0bea77b4e1ce4e4d48022`
-- `p-413d99b1b4dc29ea33eebb4f`
-- `p-94e24c47692ce520db945f10`
-- `p-6193099c1c82b4b01e690a82`
-- `p-d0d1cc824d11bd1f58e83542`
-- `p-92ed50a9d2e882e17e9dce8f`
-- `p-66491eb59da6060d64d45aac`
-- `p-5aa3e98467d515c4a00d1fda`
-- `p-03894d01fee170bd79d5ebd6`
-- `p-6db37decee338c872ca139d4`
-- `p-df6e3c0c699611718ddb0741`
-- `p-eecb88b83751e1795ac4f036`
-- `p-ce4f731cfb16645688aa94d6`
-- `p-515c6fd23010e2c38332038c`
-- `p-54125c4b0c4f6db28de9e797`
-- `p-70d96e2aa8e611b75c5a69c0`
-- `p-9220a81f4381118fe2131aff`
+- `p-e199816897bbed864b00c184`
+- `p-e4b8a9c0df07b6ba97b472f8`
+- `p-1fbb1412b8f4c4ae277f1fd9`
+- `p-314eca099749daefa197f118`
+- `p-acb76c95698e0d6e520203d5`
+- `p-31956e0bd46e9cd9d3717630`
+- `p-03fee845d2e74509eb642b67`
+- `p-ee4f90474f0f05cd16c10117`
+- `p-623dcaf8e4bad772b3ed85a0`
+- `p-a6d5f8605d833975b0a89ed5`
+- `p-f52ff220ac6a18d7d154adac`
+- `p-7399f8cae189ba95a72db54e`
+- `p-f5a1cbd5de4c265b3112fa72`
+- `p-21fd11cd0aef059717939bdf`
+- `p-1855ebf89754737472468b26`
+- `p-47892035ea1b77ca16f1c3a8`
+- `p-82b5f6a50119ff5d8961add8`
+- `p-f4db0681be0b4d22efcb0872`
+- `p-ad39a2aa39ed32e9712d4e77`
+- `p-71db183fe46394f504cfeb17`
 
-## rq-22a81f40d58fac8671ce0c890a57424b
+## rq-ad57943d89e8f5690d807731cd9d3bd8
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b2ba53ac0351188c52c8eb36`
-- `p-d4be39af6c0a336df776d394`
-- `p-1b9d7b3a4648ebfba67e08e6`
-- `p-1d0fe11dba8c56f2bdcf9687`
-- `p-e5e0d51ab22d41b5e9b37582`
-- `p-fe2f64a5ea55fe6f132a5bfd`
-- `p-f297e9ef7d01e541f1ff79f4`
-- `p-e769e22d7c7d871129606473`
-- `p-0cf94b923ff0d0ba25f193c9`
-- `p-f55f8f05f4b3dc44d80915cf`
-- `p-a188049bd9434b2ea8accef6`
-- `p-21ed11299bd0d2e59196939a`
-- `p-604611f2af038687e2c91510`
-- `p-b5dd2cae5717c16e1e124341`
-- `p-a209ee27205fb3dad8df301e`
-- `p-abb05e692099894f13641e69`
-- `p-dd9a45890411d63dc62ef6d3`
-- `p-8f2c0f1b7ceb1fd4eb51df89`
-- `p-7cd05401356fec60241e47ff`
-- `p-2dd3546829eb5edef7965d94`
+- `p-3ff9b817ad647a126006930a`
+- `p-e1474cd8df5a7a2aa4f5c236`
+- `p-c3df19d5a6d0536c6b2c0861`
+- `p-5dfd9a276b028523af0a3696`
+- `p-33cd58351b893bde9d773eae`
+- `p-aee20165fe398fc41f644b71`
+- `p-7da68a332d2bc34fe2f24305`
+- `p-ed711670e9a2945ffdeaa65c`
+- `p-5548b5d1deba13507d94f524`
+- `p-afdbff0f0b32c1f789283396`
+- `p-f2cacd9826b66dab9f0b8083`
+- `p-958f037a3b35e38a47d52776`
+- `p-975f5cbbdc6741c87af8bb2c`
+- `p-0b966a076d471f2b24c66020`
+- `p-0ce626f4a6bc07b060d82303`
+- `p-15515f00726c9d7e0cfe2daf`
+- `p-5e1b7984a9fe3a2f94e57d11`
+- `p-75b5b18404c60357a46d8069`
+- `p-db181a5b100d587cd5f0941a`
+- `p-ec084d7b5a23195cdd88221b`
 
-## rq-8ac289cfd7c181f2bda56b36ed5a2018
+## rq-50283b601322498d3167bc50b09d8fb4
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7b979fe88644c0f52329eb86`
-- `p-3f27f593e7eea33ab4ca3674`
-- `p-c6217b968390facb620008dd`
-- `p-1e89745f3f3dcb1c7980cab4`
-- `p-735ef504f54346734f9aee1d`
-- `p-7c5306aa2eb3db4a9601288f`
-- `p-ae00de951ceceb83b8f288c5`
-- `p-ad238a1cd29ebcc025fddaa3`
-- `p-8b21c9c207d02329b6933764`
-- `p-899b90bcd466a4ac03423699`
-- `p-dd71e6435acd4ea805a6587e`
-- `p-338eaeb77794835b28386d51`
-- `p-db20d09bb2387f0d2d26add7`
-- `p-caaf4e0e5196ed9239b7c8fa`
-- `p-efb1e4a64fc48c1938a5a2a7`
-- `p-49711541c63fc37a7cdad3b7`
-- `p-baba3e7a688c85f3800973f9`
-- `p-9777b2c41eb5e3a41c1bb5dc`
-- `p-8c5c6e86031abdc498a28843`
-- `p-92309d6ac0ecb6afaaf815c4`
+- `p-d3d1d12b31cef571a246f688`
+- `p-d7f26047a9dd0b927b388309`
+- `p-4d09500022caa9ea04408a2a`
+- `p-7cb03df4ad9bf4850a490381`
+- `p-ccfdc165d8a46749e1ff3466`
+- `p-7c1d3cba0d868df05992deff`
+- `p-49c02289a5085faf5840d74a`
+- `p-37aee817b9d5e8d58e0a6646`
+- `p-075e1baded8a587780b740eb`
+- `p-29067de434c63d62ba0437be`
+- `p-e47235b2237d8566002f0bf2`
+- `p-f7e8d6dcc16364a34d096983`
+- `p-77a5d5c1edcc27e5f5eacfda`
+- `p-2b1cc484206fac86aa958465`
+- `p-e0d6c97f83b3022cd890c1df`
+- `p-9be3847a1e4ddaeadd898567`
+- `p-0747357a4172efedf8ebc955`
+- `p-f996f43ee7bbfe43abce74fc`
+- `p-91e711fa62c39dcdfac508f4`
+- `p-261bef4324dc9790aa299952`
 
-## rq-060f2ef04aaeefbf3a6aff969053f2c3
+## rq-34798fabaec7a56a591c94b02824ec8e
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8dbd40c89f5973870f30a8a8`
-- `p-beee742fd4393d4f04c0fb2b`
-- `p-b875ba35343a0ae627d73a52`
-- `p-0fd4aafbbc926e7d33543cca`
-- `p-1a93f6fbdce43b7e4c2a6478`
-- `p-de7d5d839dd3f559c8e3c0f6`
-- `p-3259e4897a4b81e6150f826a`
-- `p-c4fd51259e6c38757a85a2c9`
-- `p-8968d9eaaf4af3ead3009563`
-- `p-1385d60bf9e669a1b35c1b58`
-- `p-f51c777112e332c4ff82cc3d`
-- `p-a5019c9f6a2c5c3898d3b768`
-- `p-56c8d981137f5e8f5e0e29a7`
-- `p-abeee59a5a0e5034d523b32a`
-- `p-1a92e6fef357e3c5f45bb97f`
-- `p-f6994f8c5453bd8f534208ca`
-- `p-d27700292eb280638c616eae`
-- `p-440830c07ba6e7ebb97129f3`
-- `p-30586d8d335130a422b6a5c5`
-- `p-e63e14ea323fd24929910f71`
+- `p-fae4e77a529fac2fa5a3b10d`
+- `p-3d449333ffdb38a91cad4d8d`
+- `p-3e020ef3847f0f63099a23d5`
+- `p-504a57c97496ff888644585d`
+- `p-a4c27e07f73383cb3896f907`
+- `p-c95b2ae845feaa6d33ea561e`
+- `p-1e2af4d99af0d0b96311dd8a`
+- `p-e30cf58467f0375691f18c1a`
+- `p-55f6924f82f1ce8bb71b0355`
+- `p-06cbeababe433282d0ec8be7`
+- `p-64682e80df02e3d9c87f0a62`
+- `p-5bf1dfa0dc1ee824701e3d98`
+- `p-63d4b396d10d31efe289f217`
+- `p-ef860e575475d401afe77b65`
+- `p-8c1b4f034c9ab949977d86d6`
+- `p-34a91880b18583d95f5a5239`
+- `p-d1e9623bace09ab41ece9bf2`
+- `p-437e126c59fbc694fa593827`
+- `p-2226c7958f25612cbb4e63cf`
+- `p-06dd37345f06c7b76fe66ef8`
 
-## rq-2e191808019e057bd46e0280ad157983
+## rq-d10cdb35cb9f6ceb9b8a978a67e1db95
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 72
+- Passages: 20; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96f2e6436ef3a19667d63fd4`
-- `p-a17e115f45eb5fe8cdeff52b`
-- `p-ad9c539ad3d985caebaaf8c2`
-- `p-b58bb0b8977fd9ba9881ae4f`
-- `p-dd8a6517f3abd6e39323d374`
-- `p-d9eafa8de91e8fe312c24278`
-- `p-b981fe88c09aa2275dc766b2`
-- `p-95d70d7ff8a141d26976c791`
-- `p-b04a11b479bd55542b820543`
-- `p-1df1d8233edb248e152cdbad`
-- `p-9ab79783b794fcc300096e86`
-- `p-4d501e2fbb0eb1880dd90bdc`
-- `p-bf79c7cf8272e74c435370ee`
-- `p-68a74f24fd5315fd7a9fe1af`
-- `p-03e5f9d34f12d2008fe0b539`
-- `p-ccf13d8f864476b645619047`
-- `p-b3dd25db92e1ab6a7ff83ec7`
-- `p-489ee0f133eaa9dea77b7c5f`
-- `p-2ccfc514f4612bdadee1c7f2`
-- `p-a57a3dfecf18db368b4da0a7`
+- `p-b245efafe82681a9e9014017`
+- `p-5cc564fb335f4eaaf54a17d4`
+- `p-e5c35a2580eadc1d758e4364`
+- `p-4c6bb4fbc5aeaba79e79cf80`
+- `p-b272b8cf8879f4825731e3b1`
+- `p-c577a4febadf3fabcfd709c3`
+- `p-ad4bcc8efe2e339f25d12695`
+- `p-53f32d60f03aa459f8026927`
+- `p-dc354089af5768e2bf261c2e`
+- `p-3541391c7e68921d2f4befaa`
+- `p-dd6029373251daab1a03404b`
+- `p-f7a8d734b3e529e6c2ed842f`
+- `p-29aef2c0fbb6724a9a687b3c`
+- `p-f75f3311ac0d27280b17b695`
+- `p-576f700027f76f80b17e1a54`
+- `p-e0375bad89b62e5af42c87e6`
+- `p-d342ec71729ae8d7d339cf1c`
+- `p-390a9c0578cb176462d70f21`
+- `p-940bb037270a45bf680df4a1`
+- `p-a0b6727e8f65e7b3ba7f549a`
 
-## rq-5290d2b102eac335c850e09151cf38d4
+## rq-66582419857ba5b5bff4447839707c76
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0dc1629de0c07e1c69b728d5`
-- `p-5b0f16625c5660bcdf5d26c6`
-- `p-702d74d0af409f3b042d17be`
-- `p-3a4ebd88d0048a4cc74cf845`
-- `p-ba5875c8df938e99a39d1c80`
-- `p-3dc0b3ca0a950ae3cc61180a`
-- `p-16323b6721531e03146dcc5d`
-- `p-db0c81a321b662147d2fe297`
-- `p-4b8fdaeeb76165a11018bf78`
-- `p-c9f8ee6a29020b2fc8c49b4a`
-- `p-331d040abf122bc987e202bd`
-- `p-fddee848e97830902f84b279`
-- `p-12246341b8288dcbb4c28821`
-- `p-59552e72ace6d12e5f06905a`
-- `p-228550e02ad94164b40891d1`
-- `p-f40c0b68353c3844d03aeecc`
-- `p-6f6fa730d40abaa33da3092f`
-- `p-2f3737d5fa70db1903a24c46`
-- `p-95235df0600ea4e27abc3a82`
-- `p-104114bcdde7882455f16206`
+- `p-2f3829d7589dbf6e993af4e8`
+- `p-6fe7b54cc27495d7ea9953c1`
+- `p-a0fd8ac44f85dcb2f0f0f0d0`
+- `p-67b36b5a1615f7429f959f63`
+- `p-b11ae646dd37ab8f0e665b6f`
+- `p-1bad352831e4454158a8154f`
+- `p-ab2522f901d37bc77e301195`
+- `p-754a97653fc46aa27eacfb78`
+- `p-0d5ff04aa88cca858f0ab21b`
+- `p-0df7206bdcb791a085f35a9d`
+- `p-f38cbceeb683bd2c2dd46844`
+- `p-5d328a4e8f8c3e20510c5741`
+- `p-94b4b5cfd866355acc7f98e3`
+- `p-5362c3160bc92cf78d264f50`
+- `p-edd1bc31c517874f60895419`
+- `p-cd705daf122820490d6e6116`
+- `p-6ba0c909e80a8f8ab3d88358`
+- `p-6a06eea9a86fa3e75e0d9643`
+- `p-5b445d2a2961b434ce2a2d3b`
+- `p-0e3aee1e5e30b1d5251cca49`
 
-## rq-56288d8dc20db8bd82a412e32b2dd14b
+## rq-07bf1cc477a260d4514e8acbefd0421f
 
-- Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
-- Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 10
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-80dacc5bc5b026dd529643de`
-- `p-b6840116ef69f8741adaccfa`
-- `p-4f05ca89fc3d28af3e085dd1`
-- `p-bb9d90c521aea4ccb0946958`
-- `p-3931100bbdfe51becc98bb97`
-- `p-3d6b0d509f8696a2e42d3185`
-- `p-8541a0f9732c46842ada4b44`
+- `p-5f68291bca7fc1441c07e15f`
+- `p-1aee7b083ca3e66d04622e9b`
+- `p-91c534f81de38ea1aa72b518`
+- `p-d872f15e2b2628863313ef09`
+- `p-f208910214cc3ef32e286658`
+- `p-a1e9271c25e573f8b45a5246`
+- `p-2e05546a013080460ade4e99`
+- `p-46ab9af1fdce6c2362742aab`
+- `p-2454b79ab50d3faf8bc2fdfd`
+- `p-4aeff47fdf0ca1f3d60c14e3`
+- `p-419ba592eec096904c29839f`
+- `p-e07a3ea7381e92db5fabd7bf`
+- `p-2b42c15a403f32801af28f23`
+- `p-4ae8bae68cfc401300598707`
+- `p-89891767430a6f611b29f2a1`
+- `p-30060c46d3892b9338b98dc6`
+- `p-1bc9f6ff136622179cfa6c73`
+- `p-d969dd516f81ed2db5307541`
+- `p-83b599c20212fd7460c1bd96`
+- `p-fdf667857188b4ed03fefe99`
 
-## rq-b3242c6e8a873577f38d3caecd8b18dd
+## rq-bf9acd9802f4b53223be0ed7a9e3ae8b
 
-- Source: [flemish-klip-decree-2008](../generated/sources/flemish-klip-decree-2008.md)
-- Archived SHA-256: `c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 8
+- Passages: 20; candidate signals: 27
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3aada5f1f55ce876ebe96f4b`
-- `p-e2cd548aba5789c4fb3a55c0`
-- `p-4cc263be7c9ddcb2913f73a1`
-- `p-360d849d67e2c853a928d4f2`
-- `p-7bd7a9c73cc494c4dabd3fe9`
-- `p-834a9359ca1481b248433b6b`
+- `p-c57c706bebd78dcd6c11d786`
+- `p-c62df8efa9d0b1a64b7bb69d`
+- `p-b8e5da3868540f506a6f720b`
+- `p-4fc26108be3d53d412ec7bfa`
+- `p-0ad5099a28aee7480191a780`
+- `p-a6f466b9b037a9312554856c`
+- `p-eef2e2f732bc5806f4b709b7`
+- `p-216c7367fdda9bad4e413d1e`
+- `p-e20db73f335750e781830ce7`
+- `p-10020b0f131452d89cbb1bed`
+- `p-58ea78958e86917b8b6765f6`
+- `p-dcf66fd1668c7ce09c17c694`
+- `p-477594a67a8adf650ac12470`
+- `p-31e11604e32731d1016fe3d6`
+- `p-82a1b13705d8542f0711b853`
+- `p-68b23f80d946a5e7d0a3f42e`
+- `p-756967a9cb645db38aa0ced3`
+- `p-0f64b4707216950614daf15c`
+- `p-021b4afe09d573240dbaebdd`
+- `p-5a8536b5444b8e643cfff009`

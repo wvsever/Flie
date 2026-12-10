@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b18d3f6f428fb613ef84b00c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-b18d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1eb0cc0599b6e11a123bea4a93661c3c2a10b3c4",
+  "startedAt": "2026-12-10T20:16:52Z",
+  "completedAt": "2026-12-10T20:21:01Z",
+  "assigned": [
+    "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+    "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+    "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+    "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+    "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+      "inputSha256": "a00d66485475c106899c935ba066eeb907d0c9c572163088827279976b6fe1a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Art. 2 names 'de werkgever, zijn aangestelde of lasthebber' for the declaration, but art. 5 (medical certificate) names only 'de werkgever'. The record's actor covers both acts; the difference is not material for Flie, which records and reminds only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75248c1f962d00ee900c1108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82d3335aa0489de35399e972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5c6c5e230aa2cc75b32aea9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0bf58d79d257f0a87d521748",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c3d932576ad1000bc7a31179",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c5b7b6ac8604a761a9af5db8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Archived Justel versions of the royal decree of 12 March 2003 in force on 10 December 2026 (later amendments not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a00d66485475c106899c935ba066eeb907d0c9c572163088827279976b6fe1a9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as a private-sector employer under the Accidents at Work Act of 10 April 1971, to which the royal decree of 12 March 2003 gives effect.",
+        "blind": true
+      },
+      "notes": "Verified art. 2 first and third paragraphs, art. 1 definitions, arts. 3 and 5 against the archive; checked art. 62 of the Act (archived): it bases the declaration duty and the King's power to exempt light accidents. Eight-day period, start day, light-accident carve-out and worsening rule are correctly stated. Art. 6 (wage statement within 10 working days) is a separate duty, correctly left out."
+    },
+    {
+      "propositionId": "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+      "inputSha256": "92b89e3b997cadf42a78254a899229ebedc61f2cc0ad8564decec3f549bf2243",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The footnote marker [3 ...]3 shows that the royal decree of 24 April 2024 (art. 29, in force 13 May 2024) replaced the earlier register reference in art. 2, third paragraph; the exception itself, with a register condition, has existed since 20 April 2014. 'Inserted' could be read as if no register condition applied before 13 May 2024. The earlier wording is not in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Say the reference to Codex art. I.5-6 § 3 was substituted (not inserted) by the royal decree of 24 April 2024, in force 13 May 2024, and that the earlier register reference was not read.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-58583efa-c85d-4eba-8db6-6f0e89729f03": "a00d66485475c106899c935ba066eeb907d0c9c572163088827279976b6fe1a9"
+      },
+      "unreadSources": [
+        "Wording of art. 2, third paragraph, of the royal decree of 12 March 2003 before the amendment of 24 April 2024 (earlier register reference)"
+      ],
+      "attestation": {
+        "propositionSha256": "92b89e3b997cadf42a78254a899229ebedc61f2cc0ad8564decec3f549bf2243",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as a private-sector employer under the Accidents at Work Act of 10 April 1971, to which the royal decree of 12 March 2003 gives effect.",
+        "blind": true
+      },
+      "notes": "Definition of a light accident (art. 1, 4°), the derogation 'in afwijking van het eerste lid', the register condition and the eight-day worsening rule match the archive. Codex art. I.5-6 § 3 (archived) confirms the register content described. EXCEPTION_TO edge to lk-58583efa is correct; dependency read at the bundled digest."
+    },
+    {
+      "propositionId": "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+      "inputSha256": "fbf0bad8e0f701847adc4900bf7dcbba5a269624f342154e93dc66d391f879f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1d3aed68ceddd1511203c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74cb9c0b52ca19c382f9243c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde0f181825a017783f22ac3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "fbf0bad8e0f701847adc4900bf7dcbba5a269624f342154e93dc66d391f879f6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs a public service contract of at least EUR 30,000 within the scope of the royal decree of 14 January 2013 (arts. 5 and 6), subject to derogations in the contract documents (art. 9), as the record's limitations state.",
+        "blind": true
+      },
+      "notes": "Art. 147 §§ 1-2 fully and correctly stated: units of the period, working-day exclusions, closure days not counted for day/week/month periods unless the period was an award criterion, start day and preparation time. Scope limitation checked against art. 5 (EUR 30,000, without prejudice to art. 6 § 5). Typo '..' in the first limitation is cosmetic."
+    },
+    {
+      "propositionId": "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+      "inputSha256": "d5cf289102a3272ced2d34a95dbbab7a1cfdb6367c8ec8de869eb8ef7feae825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 151 § 2 (changes priced at the offer's unit prices or, failing those, at unit prices to be agreed) and § 3, second paragraph (without agreement the contracting authority sets the new unit prices ex officio, all the provider's rights reserved) are not stated, although the record presents itself as holding art. 151. The timing item on § 4 also omits its trigger (additional services or changes to the planned services). No stated claim is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Add § 2 (pricing at offer unit prices or agreed unit prices) and § 3, second paragraph (ex officio setting of new unit prices with the provider's rights reserved) with verbatim evidence, and state that § 4 applies in case of additional services or changes to the planned services.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d1b28b2b7abce02ecdf3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bb6a3e15f27d3a6791055e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "d5cf289102a3272ced2d34a95dbbab7a1cfdb6367c8ec8de869eb8ef7feae825",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs a public service contract of at least EUR 30,000 within the scope of the royal decree of 14 January 2013 (arts. 5 and 6), subject to derogations in the contract documents (art. 9), as the record's limitations state.",
+        "blind": true
+      },
+      "notes": "Written-order rule, oral-order deeming (48 hours, registered or equivalent dated electronic sending, three working days to refute), 30-day price proposal, continuation duty and the 10% flat compensation of § 5 (inserted 2014, in force 3 March 2014) match the archive. Grouping all of art. 151 is acceptable as one change-order unit."
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "60ad2ca2e5cbf5873b8afcf8e4dd680ed665397da8656bd017aab775e30efca2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 155 § 1 also states that the extra costs disregard the price revisions of art. 38/7 § 2 and the reductions for lesser value of art. 71, and that the prices used are increased by VAT where applicable. These bases of the extra-cost computation are omitted; § 2 (inspection of services performed for account, the defaulting provider's right to attend) is also not stated. No stated claim is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add to the extra-cost condition, with verbatim evidence from art. 155 § 1, that price revisions (art. 38/7 § 2) and lesser-value reductions (art. 71) are disregarded and that prices are increased by VAT where applicable; mention § 2 at least in the limitations.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title says the authority 'may take' an ex officio measure, the action says it 'takes' one; art. 153 says the redoing 'geschiedt' by an ex officio measure. The general power to take ex officio measures (art. 47) was not read. Not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "60ad2ca2e5cbf5873b8afcf8e4dd680ed665397da8656bd017aab775e30efca2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs a public service contract of at least EUR 30,000 within the scope of the royal decree of 14 January 2013 (arts. 5 and 6), subject to derogations in the contract documents (art. 9), as the record's limitations state.",
+        "blind": true
+      },
+      "notes": "Art. 153 redo duty and art. 155 §§ 1 and 3 (extra costs only on services actually reordered or done in own management, delay fines running until actual performance or the end of the ex officio period, 1% of the original sum capped at EUR 15,000 whatever the award procedure) match the archive."
+    },
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "80d329fb0904aac6e6a84b5b2778fa8059b3751bf841af93551cfaef2043b75f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 154, sixth paragraph, second sentence: where the contract documents make partial periods binding, missing them is penalised by the special fines in the contract documents or, failing those, by fines computed under the first paragraph. The record states only the non-binding case (final period only), so the binding case could be read as exempt from fines.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add, with verbatim evidence, that binding partial periods are sanctioned by the special fines in the contract documents or, failing those, by fines under the first paragraph.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "80d329fb0904aac6e6a84b5b2778fa8059b3751bf841af93551cfaef2043b75f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs a public service contract of at least EUR 30,000 within the scope of the royal decree of 14 January 2013 (arts. 5 and 6), subject to derogations in the contract documents (art. 9), as the record's limitations state.",
+        "blind": true
+      },
+      "notes": "0.1% per day, 7.5% cap, up to 10% where the period is an award criterion (in proportion to its weight, first paragraph if no method stated), the EUR 75 'does not reach' threshold and parts or phases as separate contracts match the archive. The value-basis sentence keeps the source's own ambiguity on art. 71 reductions, faithfully."
+    },
+    {
+      "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "inputSha256": "7715ee6de4e54ba90563d861e32f220bca448b8d854a191061256de1634c0455",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da70ac94711832271e868e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f44fcd0365f84ef34456b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 May 2014, art. 21 (transitional rule referred to in the art. 157 footnote)",
+        "Amendments to the royal decree of 14 January 2013 after 16 September 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "7715ee6de4e54ba90563d861e32f220bca448b8d854a191061256de1634c0455",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs a public service contract of at least EUR 30,000 within the scope of the royal decree of 14 January 2013 (arts. 5 and 6), subject to derogations in the contract documents (art. 9), as the record's limitations state.",
+        "blind": true
+      },
+      "notes": "Arts. 157 and 158 are quoted in full and correctly rendered (acceptance of art. 156 final and bond releasable at once after acceptance of all services, both unless the contract documents provide otherwise). Art. 156 as replaced from 1 January 2025 is correctly left out."
+    },
+    {
+      "propositionId": "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+      "inputSha256": "dce189aa17ea44a1a362a4f7c927d9c57a8b5fc41d27ffc80b3787e1db6091c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says the art. 35bis ceiling 'is not in the archived text' and 'was not read in an archived source'. The law of 29 June 1981 is archived (social-security-principles-act-1981); its art. 38 § 3novies states the ceiling per calendar year, per worker, per employer, in an amount that is indexed. Not stating an amount is safe; saying no archived source holds it is inaccurate. The limitation sentence 'not exhaustive of the carve-outs in art. 35bis' is also unclear: the title omits two art. 35 exclusions (eviction indemnity, amounts owed for the employer's breach), which the conditions list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Point to art. 38 § 3novies of the archived law of 29 June 1981 for the ceiling, and either quote it with its date and indexation or keep it unstated as not verified for the current year; reword the limitation to say the title omits two art. 35 exclusions listed in the conditions.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71f15286f7d35ade17e9733c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8dcc4b436c41b1f6d5b001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f054f14e2668d904a6111ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees made under art. 35, third paragraph, of the Accidents at Work Act widening or restricting the notion of pay"
+      ],
+      "attestation": {
+        "propositionSha256": "dce189aa17ea44a1a362a4f7c927d9c57a8b5fc41d27ffc80b3787e1db6091c7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as a private-sector employer whose workers are covered by the Accidents at Work Act; the base wage is computed by the insurer from pay data the employer supplies.",
+        "blind": true
+      },
+      "notes": "Art. 35 definition, sources of entitlement, seven exclusions, holiday-pay rule and its white-collar end-of-contract derogation, and the collectively agreed minimum match the archive; art. 35bis correctly added as an exception in force since 17 August 2008."
+    },
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as a private-sector employer whose workers are covered by the Accidents at Work Act; the base wage is computed by the insurer from pay data the employer supplies.",
+        "blind": true
+      },
+      "notes": "Art. 37bis §§ 1-2 (temporary incapacity only; pay under the part-time contract or all part-time contracts) and the art. 37, d) pensioner exception (in force 27 January 2019) match the archive. Art. 37ter applies 'without prejudice to' art. 37bis, and the record correctly leaves its interaction unassessed. The actor's 'using pay data supplied by the employer' is an inference, not material."
+    },
+    {
+      "propositionId": "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+      "inputSha256": "cc260051e095344fe01ee39dea7d234ae9b66c08c8decec201af48a821cadd61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc260051e095344fe01ee39dea7d234ae9b66c08c8decec201af48a821cadd61",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns Belgian construction employers whose workers wear a full-face mask during asbestos work; the record is guidance only and no duty is claimed.",
+        "blind": true
+      },
+      "notes": "Now correctly typed as guidance: FAQ wording quoted exactly, page date 30/06/2026 and the royal decree of 19 December 2025 confirmed in the archived snapshot, no legal duty inferred, Labour Act art. 19 given as context without a conclusion. Placing that context under conditions is odd but harmless."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 29
+  }
+}

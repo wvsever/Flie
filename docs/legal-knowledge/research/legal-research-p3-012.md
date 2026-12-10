@@ -2,327 +2,286 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-d7df6dbcb508a8f41b1a5c66`
+Batch identity: `rb-f21b57514f63c09daf0b418e`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-6da600e704fa2e7b4a742a911d8288c7
+## rq-346bfd39e31933b4e449cad3830fd677
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Source: [rva-infoblad-e29-construction-bad-weather](../generated/sources/rva-infoblad-e29-construction-bad-weather.md)
+- Archived SHA-256: `69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 3
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-53e28047df65be5c2472a84d`
-- `p-948473c7c2244fb9aa22e48e`
-- `p-44e13f58bbfab40f0e409d16`
-- `p-7c76c767d4ec196f4e06f9fe`
-- `p-33460f576ff6e66dae59d238`
-- `p-da72582075f692916e8e3ce4`
-- `p-08869216514b6c99a32c8ff8`
-- `p-038f2d555721668d4f415991`
-- `p-1d05b9d7a99bdce567b4a4f3`
-- `p-0e587bbb3d063670ca0b3e0f`
-- `p-9d5a258908b878b054cc8bf4`
-- `p-eb4b3483f7f99d7b293c2745`
-- `p-6d2e8d7658818ded2b13826a`
-- `p-16328f0355696b293e8cc77c`
-- `p-e8e3105aa43861764e20ec08`
-- `p-83d7acb7aba35a4a2b429fef`
-- `p-88a73dc5df85f3d42086b79f`
-- `p-9a6a65494f40c0537e8cfd34`
-- `p-734132ecfb3351ceb0757896`
-- `p-93c385416cbd8743ddcd98ee`
-
-## rq-d8ce502bc6a67d82206a9b773b3982a3
-
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2ccf0f2c11504991d30384d6`
-- `p-a465503b0d3a7eb6d31d2137`
-- `p-a09e13350bdd134d96dfd7ea`
-- `p-121ae2b6c2732ad77b1087b6`
-- `p-3c1fb54c628cdb674adb4f28`
-- `p-acff12bd932aacd2083d7bda`
-- `p-12e2e565d9b86926634e69ea`
-- `p-741e8971c18f0ddc6742e10d`
-- `p-d16733db86b5d91cd6bb3562`
-- `p-4efb7169e202214785766d1a`
-- `p-23adbd206be39fd65b0364f4`
-- `p-70aea6aae375ef9bf84a0ca4`
-- `p-c7fc1bf36cd6984e6a52babf`
-- `p-200b90243fac7a87990518ac`
-- `p-f9f33f346d76927ffed6fe5b`
-- `p-ebf24127c3e86e8cf2da0327`
-- `p-416c4fdfb446e4271c9e12cf`
-- `p-d6ed6580a94d73f10610f954`
-- `p-bab9919b0d7e5e9dcd2c2007`
-- `p-fcd4f28435de16d6758d8d10`
+- `p-d611d547ca9b9fea03aa5ab0`
+- `p-5ee73e4e6a6b4cb7f9a309bb`
+- `p-245f33a0fb74531f9c007ba6`
 
-## rq-125c0b7ca023b04345bf7814010d342f
+## rq-412af8a458d8e23d4bf1293edc2ecc8e
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 35
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ae85c814c98e603b9278deb5`
-- `p-c620b5bdba1ed819a46072c4`
-- `p-12e4fcfea8502e844789f81b`
-- `p-b75c02cf584d83060a3417a1`
-- `p-14ca638abecba55c1a36bfbd`
-- `p-3f380ab3853cfd86cdf42238`
-- `p-e9c2b47bf43aa5c4ec08ba3a`
-- `p-26a90008bcfcdb4e9469ff67`
-- `p-628830fab1759754647d881c`
-- `p-59037c7db77b41b2e0fd59ba`
-- `p-56211516564f996e840ebad1`
-- `p-f8fceb0195eb7d9a43806b75`
-- `p-8494e97f5cf3f51d4769caa1`
-- `p-710c725e2b2ed1ed67e2228d`
-- `p-5c88aed03c29fe6097d1df79`
-- `p-06e6035e188102b4787a11ae`
-- `p-8ae51d345787757a8921f93e`
-- `p-aa0193d8a5bd21c6ffec12a3`
-- `p-fdbf6cf18342689b895b7a61`
-- `p-07d4ccf9ab15e7f17bc6d351`
+- `p-58e97c0f2bbf656d8c799bcc`
+- `p-3323019416e906d6d87b9fa5`
+- `p-6d70ed70b7a2bddf0b8eb4d9`
+- `p-7ddd1e56b3675ff830e61af3`
+- `p-d6ac365693d3a81e8bf131c9`
+- `p-2eced098228ce3781abf2a1a`
+- `p-2da9d2b9494e57cf9ba99587`
+- `p-eb28c72a073247f857a9245d`
+- `p-b9eb71ed87f1c8c1975a4374`
+- `p-5876072fc5c420edd87d2224`
+- `p-e3eec33325796ce02194f1cd`
+- `p-9af6a3142ff68e0e3195c4ae`
+- `p-d45da8baab80d8234e6dd5cb`
+- `p-c62f102e5327f5af14128644`
+- `p-82eebe25116b190affd291f1`
+- `p-760d1866f36539e01e4d9ded`
+- `p-19efd0686875f015b197960f`
+- `p-e859766155201b9b683608a3`
+- `p-13dd7b93858294dd9be664d6`
+- `p-e559572e61460924a3ad07a6`
 
-## rq-37b3c261ff842056c232d54e991fe418
+## rq-641a673a2af1c06479dc3500fc14774a
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 20; candidate signals: 57
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-374f6cc4ad1defdd99195159`
-- `p-8c6cbadcf78e14c89a474212`
-- `p-0f3d583ce448324f4baff332`
-- `p-1fcb983536f16b0c5bfc1f7d`
-- `p-6751c3074b90ecefc7e07d74`
-- `p-8159c577a8b486ad5b96f201`
-- `p-720fab3d5b051e655d336494`
-- `p-bd0e295635dd199a3c9195b7`
-- `p-e7e54fcad2c3767cc082c9b3`
-- `p-6539b831d3af27f900976320`
-- `p-d829e496105b77846119a726`
-- `p-5831548bb5f33fc78437175d`
-- `p-443b233cb87557f15a486a75`
-- `p-a1e38a6833b1061944e51a1e`
-- `p-b2e445a985a71329d4433b61`
-- `p-9a5e7e759341e67962870056`
-- `p-a8eef307baf779ab13627129`
-- `p-f336fbbfbc91a41880442467`
-- `p-e6151c9d0d51f24a257c5625`
-- `p-3d3cc717ab6a6b14610652f5`
+- `p-72aa764938108d883eb3af6e`
+- `p-bb6baf0566f684eaeef2d054`
+- `p-7e0cb1c62cbcf6ba2ec45e29`
+- `p-c211ce19babc3309280d9a90`
+- `p-2eb3cb971f971b309c65a6fa`
+- `p-d9eeddaaee57636a8a5d7ffa`
+- `p-d67367c72331c29bca1a8d11`
+- `p-36ffad23b2baa59529fedd74`
+- `p-3c10795cc53f11075bee003a`
+- `p-d1940a1d2797af94a9bae488`
+- `p-eebc9c938a0b9b75f145e49d`
+- `p-50dcfb9b071738ec5421f4fe`
+- `p-d2c301eed609b50e5d6431de`
+- `p-954b39e93e8fb68bf8421a4e`
+- `p-3654ebd1fdee8e8983b1961d`
+- `p-8b6a0c31386ce5dd72746892`
+- `p-1659265976e8c822d6f2d3e2`
+- `p-874a9f2b385e3940bd3667c8`
+- `p-d9b871c5b56a82e2d1cb08fc`
+- `p-98b1b7f2fa03bd7689ac0f99`
 
-## rq-177a8eb937b56b966961e97a5034c626
+## rq-68c9072b9696ae0129ebf211ed8c3140
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 20; candidate signals: 41
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-399f1794379e91ae0bde2d4f`
-- `p-c343fe159d70166217e5de36`
-- `p-f5a705706bd2e8e714b6f3c7`
-- `p-18ab5a8be6fcf830a2d31982`
-- `p-909ab6ad706a6b057fa4b34b`
-- `p-46293e74aeade92b4b582a94`
-- `p-a07e59abe6ce6a257cf4663e`
-- `p-a516c142be9f0ba47cdf26b0`
-- `p-93be0d32fdb1073899e5698b`
-- `p-269d31e5a449d71a381d0e5b`
-- `p-a1227713a1370f5d9372cfe3`
-- `p-31e2f81472c5c7cea3486404`
-- `p-677c47f670d676ff4dd30f86`
-- `p-72d55e2c54917f101fdabf77`
-- `p-ce62d6221169e33b459b893d`
-- `p-e3cd86f772145b2d1e15b623`
-- `p-ca9878b91f3d72593e710fe8`
-- `p-124f07b186847863d782af4c`
-- `p-e9e77c49d6e497125d3b4a87`
-- `p-158b4416fbf47fb336c86426`
+- `p-a9a5002a57a3c1d865ed27bc`
+- `p-5440eedbdc4c04b48bc75f61`
+- `p-b90a68350ac47c5f7a7ded96`
+- `p-c2b84994bf92c15b1f92f623`
+- `p-ede672d4dbbf092fb26f550c`
+- `p-d67b873abadf33841d89f781`
+- `p-5fdd71dae1d6a37db1ca31d1`
+- `p-fa4a609e2fbf4df2a2ae3821`
+- `p-3d74306040330b5a3dba528a`
+- `p-05496d590511a6486a63bd8d`
+- `p-a71f82bd3849de776a360dda`
+- `p-ad94885eadd790de933548ef`
+- `p-29f80ccb0cdb10d96faaf519`
+- `p-be5e42e88e48561214c3935e`
+- `p-ae37d7671224c3668fa56b44`
+- `p-dbaeb7a6623f0a10db6592f7`
+- `p-da6c232331f949bd195b2431`
+- `p-c9f6d87eafbc2a83d8707da5`
+- `p-b5e629245f154bb3cdbf87c0`
+- `p-81cb9280437b0208354e3ece`
 
-## rq-b01a5161916badf5f309730dbd526966
+## rq-b9ac5a7e778712b38e75a72d01edda7e
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Passages: 20; candidate signals: 72
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d3f8c53597c7bfbbfa394c97`
-- `p-4f2ea341d2af0e23963eeaf1`
-- `p-4b3c26cab256393a1a7d0f9a`
-- `p-c23d19a4eb5e1421740b7f8f`
-- `p-0c23d750fe40e1836fc15e17`
-- `p-e86bfabc6420ebd95df76a7b`
-- `p-1d7ab227ffe63dcc8a2ffaf6`
-- `p-8114b6b0cdc118440b05399d`
-- `p-0d37e490c40ba8087fb25da6`
-- `p-7eb75b67b5ca38cb6265be8f`
-- `p-906f87216bb1e7267c81c395`
-- `p-3cbb402c087ad441271a4c77`
-- `p-524b1d5acae730af3f4518dd`
-- `p-38e85a8e01c91154dee2c75b`
-- `p-e765d8665acc703a15eaa85d`
-- `p-4072c083c026441e4c311545`
-- `p-c39bc89c65925fb645ddcbf6`
-- `p-075ab31c63f7f29ae3e4d361`
-- `p-c5736643628584d86f697552`
-- `p-5cfe7fd66a57bb53ff59ecfd`
+- `p-e75929aa7d724b70b8e4d18e`
+- `p-4d6c4c0e402d9c3500cfd279`
+- `p-7a5e01943e62cc2afc041d19`
+- `p-011377660b06c2bb4fb92393`
+- `p-78d9b84d04c69e1e75adeb0f`
+- `p-1cd9582fd75ae6b05328703e`
+- `p-67c61ed99e1d27230cdbf110`
+- `p-4a8023cb06926508c38bb853`
+- `p-5fb8a971d25db9d54ee2b96f`
+- `p-2e0551f52879bb59d278345f`
+- `p-77ad4d0ba566a69524b338fa`
+- `p-1137812c133c4985a47ec933`
+- `p-47d60bc31e056494fb16cb3c`
+- `p-79fbb6cae8f41be62f15a669`
+- `p-524d9f3122d515ed434371a8`
+- `p-e67a48bd3d7a8c30f53d07e1`
+- `p-84ea6f57458d26c2bc5fd583`
+- `p-452362346e153752a1203164`
+- `p-216f699f9c628258f5af18e3`
+- `p-b2140cacc568b59bc5a530b2`
 
-## rq-53b8afb8b9dd48dba6f93761864aa8b3
+## rq-26ecbca90d0c05cef2474bbc8627176d
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
+- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 17; candidate signals: 50
 
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4a258c3f825d5194af240b63`
-- `p-d266632b65f37f80b46b82e7`
-- `p-3b6bace6ccec56025528b8bb`
-- `p-908888633125a3442611743c`
-- `p-533e44df960da6e2920214d5`
-- `p-60e95df92bd870a64fb4c941`
-- `p-9fbf19c62f8d959366b3cbbe`
-- `p-116ad72b511c8cbf30ba6ea9`
-- `p-11945111d0a237d5274bf56b`
-- `p-8e61d3c1963b14edf00343dd`
-- `p-9ded2500f43095c3ff0c819c`
-- `p-55e5596f2422ffee4a464350`
-- `p-5561159ce0d769565667701e`
-- `p-3fe7a324506620e9bcd60e6d`
-- `p-7f73f2b8db6ce9ea0f82995f`
-- `p-6e87eeaf7d6adaa3ae314ee7`
-- `p-ff2321ab3cf3e9e2235c1c47`
-- `p-ecf43a8fbdd277a399c90840`
-- `p-f19cde915c7647c1fb72b014`
-- `p-af8fdce9d5e562bffb360513`
+- `p-7651352ca4f49745a1861ccb`
+- `p-8c7dbc176455c460da3c78f8`
+- `p-2b5eed69c73cc26c2618e7a0`
+- `p-241b991d17db85a646b2950a`
+- `p-a184e0c63e53578afa298e08`
+- `p-d2cc518a98e6765f13913147`
+- `p-004b1616554861b0854875ba`
+- `p-68f7c31700453a42eb9176a0`
+- `p-114333a0e050918ec60f96d0`
+- `p-10f9f39f11d6da00c25d57b2`
+- `p-fb921249b2d0aa3eb8fcc3d7`
+- `p-cf14c8ec0ce0166aac975fc1`
+- `p-93e37845c6f19767b48751bb`
+- `p-748ba8aabd7a1c7ec138e417`
+- `p-7cf94e8b525e3738189f030e`
+- `p-cb6c4b76f3baa0beb4d85de6`
+- `p-9174f470ce1c9a9a8dc745e1`
 
-## rq-66aeda74e8c9ef2da68ac1eb8ce5a6a3
+## rq-7fa317a4c23c659f31722d0f04d25435
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [absences-resumption-royal-decree-1999](../generated/sources/absences-resumption-royal-decree-1999.md)
+- Archived SHA-256: `5fb774c7c48c1e03ffdbf2505acf989af3d8e52b49c50aa78ca4b9ea097d17b4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+- Passages: 5; candidate signals: 7
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-87d961c3d8c6d3a1ebabd4fb`
-- `p-34f19f81f2c4c426c343d1c6`
-- `p-80d10a25b195762c16cb5062`
-- `p-ff83755af0b85603c1f6b24c`
-- `p-1f42736233b2719d9d2aa5b1`
-- `p-056225591161ad9f2d6b5944`
-- `p-1cc426031160277f1e31b4eb`
-- `p-628cc862baeace4113642172`
-- `p-e27e703488a684083de6f732`
-- `p-c1bd7ff91e1e6804818b7f0f`
-- `p-47716e6117764d39183601f5`
-- `p-126e10928c23e8065fef6e3d`
-- `p-eced4a9acffa467c4f1cf552`
-- `p-1a833081c0fe9a1f1f1b5aff`
-- `p-f207a6a863ab948fe1dcd86f`
-- `p-865aea62023f1ea43f94911e`
-- `p-53a37ccbd81c61f5904c706b`
-- `p-4d081d0bea5726fed372247b`
-- `p-10bd269bc9ac16cce5d469ad`
-- `p-ce1cd28c53493f98daa5c38f`
+- `p-b18b651f23b8b33d99020740`
+- `p-135d07756544afe1390a6762`
+- `p-dd99af3c2fdd3c3d603b2cd2`
+- `p-f2eb87418509e86c8f926cc8`
+- `p-887890a35c3ac1b86cff47ee`
 
-## rq-11a91d9c877138af03265f91ed642cc1
+## rq-a49b997f6c870f969c169a1554ddef9b
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-40d9ee2428aff79af109ad80`
-- `p-b255fdc980c7765bacf62d78`
-- `p-49f01847f40ea99efdfae329`
-- `p-9fbcc0639290df04dc579a2d`
-- `p-9d62be92f4274a5408fe9481`
-- `p-8f52882567223b498b5d5d31`
-- `p-bcf37ea5e53a537a08000f2c`
-- `p-759bcece955d48a7d846ab5d`
-- `p-bab2bcf3b01500492f962d83`
-- `p-86b42ca98dd929afad0bc9ca`
-- `p-9b895b6ad4bb82628590f6df`
-- `p-e6fda6e4a0b63f6c039bff83`
-- `p-89e6be43add11a1121dc1890`
-- `p-edafd9cef68dfe1587ce7e66`
-- `p-ecc8d67e8ee43e9d87331e20`
-- `p-dd7fe7c7b0b83aa05278fe40`
-- `p-8365f76e4566d04997d4aef0`
-- `p-eead70fd32cd38618467da73`
-- `p-7a68e31ce1610bdbb2368b72`
-- `p-bd9cdd88e4cb389009611d64`
+- `p-81999cd4365d82d70c686dd3`
+- `p-45c1af92d57528d80ae9c9a5`
+- `p-86273876d0597477973aa273`
+- `p-600d9d0ada3c48b703bbee96`
+- `p-8185822a908bc7e22a45c606`
+- `p-11e7dd3aff4b575c7af755d4`
+- `p-52fc0eb134b49eede743edf4`
+- `p-e639a78640296aa8fbdb6922`
+- `p-dc3f8f21c99dc1d50fcbd71e`
+- `p-0ad5aef87d19bbcf9d2fabfb`
+- `p-40d18bf5fe712b23e41187e6`
+- `p-127c9ecbaa7124430d8f5612`
+- `p-817661202079bb535495ccdd`
+- `p-4ca8d00da8507e0280ce2d2b`
+- `p-a5e28b1038a3cd8b42930cc4`
+- `p-ad57ac3dc673637635aacd72`
+- `p-0c283cdc0063b1fcf42f9577`
+- `p-79149387101701d4544feb11`
+- `p-f1fa640e9528b2542b5f049e`
+- `p-62d71eed1e0a64c3d695d67e`
 
-## rq-46dc9ab0b505505565386511fac116e5
+## rq-a215ccbd34b5d2aae0062d97080fc482
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8e2ee151ba15ba1a24617153`
-- `p-74a06468da931e80d3153d2b`
-- `p-53cc2d1c60b9a94265eddfb6`
-- `p-81420ea41c11bbcbad85f728`
-- `p-e487a1c26dd98bcd437093f4`
-- `p-2d066eba178678d86229a934`
-- `p-2fe2c259fcf1c68bacdda3cc`
-- `p-5a252356cdd22724771aeb05`
-- `p-3fd1e822bbea722d7d8cf6d5`
-- `p-cf8995ceebdfcfac157a9654`
-- `p-68c3112a4fde65ce9a06f81c`
-- `p-8810550f1424db579fe3e7a9`
-- `p-9166581a049e650042ec4e41`
-- `p-efc41901444476d5c077801f`
-- `p-46ce2f5007677c94e8e80ee6`
-- `p-a86804e49fd66af16e2ffd83`
-- `p-34b42fe5030ab2eb1abba2fb`
-- `p-0fdc0d7f6e04bc44b7ba19a2`
-- `p-289e38529b2b276abab16bfc`
-- `p-8081c2e26645f14627a0c849`
+- `p-63224a6eba805ba3257f5b75`
+- `p-bbe24291ddf7960362303460`
+- `p-8b1eb9f7c7c4380ee0901068`
+- `p-936e0c5bb5e3dd7f9fde7d2c`
+- `p-d73ac4397e4e0c80ead390c0`
+- `p-d101bde6e282b76d3a822f24`
+- `p-250b9a53cf39ebf361e3976d`
+- `p-ea8f378d53a4d95e4ca9f26d`
+- `p-635dece37edd1ba79c69a3f3`
+- `p-579c11f2245f20510339a5fc`
+- `p-6ee590dbec949f5451d6fd3c`
+- `p-f74582756d59661f5b26cf04`
+- `p-0cdeada9c0b69d8bc7c95f07`
+- `p-929d8cdda5c954b83b8610b6`
+- `p-6b3303aa3cb9a6bc43d6b855`
+- `p-8ef56f1049f5575d2bd2d53c`
+- `p-ec9ce801f1ab72afe1d0c6b1`
+- `p-340e90e8b39dc0fc231d499d`
+- `p-5d49be1b79434c588ddd4dbb`
+- `p-4c227d81a5533893e2b54231`
+
+## rq-84e39014ed6865abc6b463a866c66b95
+
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d677987cd06fb708e8782a04`
+- `p-52867b97546e5c912bb1c85a`
+- `p-53b8f2cb753d90bd7243a63a`
+- `p-f3efca0f5cbf80b109968694`
+- `p-ef5772a1665ad97605ad5320`
+- `p-4dfb2cd820596c84fe9f5b21`
+- `p-af238a8a0567a21e7194cf78`
+- `p-b09ba72f935f377d6cd04cf3`
+- `p-14cadf0dea7948b0341d20eb`
+- `p-35add48af3eeb50e994f561f`
+- `p-393341a36ee2de19d5aa3a19`
+- `p-167fc18c6d3ef15ca54889aa`
+- `p-fc931d0bf62f5ac7c54ada33`
+- `p-b37d21c64f623f8a7b031c3e`
+- `p-be2579a3d8164fcd9f66b19e`
+- `p-f8ecbcefe86d33fed61fba10`
+- `p-5430d384cd60c8644bce1526`
+- `p-f2c65aedf93b86ef2b1bd6b2`
+- `p-d2def2aa5f4ab3ac7b0eb060`
+- `p-27a01de3e060ab0d71522b5f`

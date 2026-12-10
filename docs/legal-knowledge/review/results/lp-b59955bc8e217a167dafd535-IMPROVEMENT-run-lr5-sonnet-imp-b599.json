@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b59955bc8e217a167dafd535",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-b599",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d458d7b3e15496957dbfae10fd933961f396108b",
+  "startedAt": "2026-12-10T20:41:16Z",
+  "completedAt": "2026-12-10T20:42:26Z",
+  "assigned": ["lk-9c22cd0e-38b7-4367-9da8-55d17be233e9"],
+  "items": [
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "ed9d0e38a3ddee074c358566fad4bf5689c45337a5607a703543ab96885ad763",
+      "outputSha256": "c6ef1b7b495753ed856f1738c9c366a8e59f39bd471cfb65351a3bd19b126284",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a] Both readings of the third trigger of art. 7 § 3 are faithful to the Dutch and French wording (\"een van de ... gelijkstellingen niet kan worden ingeroepen\" / \"qu'une des dispenses ... ne peut être invoquée\" can be read as 'any one cannot be invoked' or as 'the worker cannot invoke one', i.e. none). The record sets out a structural argument for reading B based on art. 6 (proof of any one equivalence meets the obligation), labels it as interpretation, says it does not decide, and leaves the value to the company under D-047877e9 with no Flie behaviour. This reviewer does not resolve the ambiguity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e13", "e14"],
+          "resolutionNote": "Reviewer a found both readings faithful and made no demand. The argued preference for reading B that it described has been removed (see reviewer b f1); the exception now states both readings and their consequences without preference and the point stays unresolved for the company (D-047877e9).",
+          "resolutionEvidence": ["e8", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Opus b] The two readings of the third trigger of art. 7 § 3 ('wanneer een van de door artikel 6 ... voorziene gelijkstellingen niet kan worden ingeroepen') are each faithful to the text, but the record goes beyond the text: it states that 'the structure of arts. 6 and 7 supports reading B' and that reading A 'would leave §§ 1-2 and art. 6 without effect', and labels only reading A as 'literal'. That is the record's own systematic interpretation favouring one reading of an unresolved P0 trigger (who must be trained within the month); no binding text, authority or guidance in the evidence decides it. Saying 'this is an interpretation' and 'the record does not decide it' does not neutralise an argued preference that a company would read as the record's answer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e13", "e14"],
+          "proposedCorrection": "Keep both readings and drop the sentence 'The structure of arts. 6 and 7 supports reading B: ... without effect.' Present the readings symmetrically, e.g. 'Reading A: training is due as soon as any one of the art. 6 equivalences cannot be invoked. Reading B: training is due only when none of the art. 6 equivalences can be invoked. Under reading A a worker who proves one equivalence but cannot invoke another must still follow the training; under reading B he need not.' Use neutral labels (or none) instead of 'literal' and 'systematic', and keep 'the record does not decide it; the company decides with its advisor (D-047877e9)'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Removed the sentence arguing that the structure of arts. 6 and 7 supports reading B and the labels literal and systematic. The exception now states reading A and reading B and the consequence of each for a worker who proves one art. 6 equivalence but cannot invoke another, and says the record gives no preference. The limitation that the point is unresolved and is for the administrator and advisor (D-047877e9) is kept.",
+          "resolutionEvidence": ["e8", "e13", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus b] The limitation says Dutch and French 'share the same wording'; they share the structure, but the French uses 'dispenses' (exemptions) where the Dutch uses 'gelijkstellingen' (equivalences), as e13 shows.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e13"],
+          "proposedCorrection": "Say that the Dutch and French texts have the same structure ('een van de ... gelijkstellingen' / 'une des dispenses'), noting the different noun.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The limitation now quotes both versions, notes the different noun (dispenses vs gelijkstellingen) and says both are equally ambiguous on the point instead of saying they share the same wording.",
+          "resolutionEvidence": ["e8", "e13"]
+        }
+      ],
+      "passages": [
+        { "passageId": "p-abb01d0f12b8298090ad777c", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-54e9b07bb94761a21a63fa0b", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-8ac3abfd0ba41c0e74324dbd", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-be96b5989740ebfad73651cb", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-c7980e7aac062f34d613907a", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-e9ec1e765e8492caca75ca2b", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-16f45454e1bbba0147a397d8", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-073fd42fb36d3093f47ed18f", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-a43633d23f1dcaf078e8eba9", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-7ef5f5aecb9df77b3b37590c", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-cafe608f19836975f51d89ce", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-08546f96345aea0ace976af8", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-3e3e7cc14ac054ace4ce94e7", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-3e5edb304551f208e3752f96", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-23ba29215566651968521fb0", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-b14f8248f188cd10de314836", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-069cab15d631b3b09edfecee", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-c97fa6069e0c752861bd8cb8", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-e93b822744bb31839a0ecbea", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-c3964d893c86fb56cd8f344a", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-f9a7648cdb89092beb297a46", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-c08b3b04c5ff1bf98a1fe0d0", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-01bdb63b39dc6afd25f4a582", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-fce8c08416647bd6887a55cc", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-2b788659ecdcd1bef4cfc351", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later PC 124 agreements amending art. 7 (only the 2023 and 2026 amending agreements were read)"
+      ],
+      "changeKind": "NON_MATERIAL",
+      "notes": "See the limitation line \"LR5 improvement 2026-12-10\" in the record. No legal claim changed: the point stays unresolved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    { "command": "python3 scripts/legal-review.py check", "result": "PASS", "kind": "EVIDENCE" },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    { "command": "python3 scripts/legal-factory.py graph", "result": "PASS", "kind": "GRAPH" }
+  ],
+  "effort": { "toolCalls": 12 },
+  "notes": "Only lk-9c22cd0e edited. Review stays null."
+}
