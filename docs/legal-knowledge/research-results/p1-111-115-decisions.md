@@ -1,6 +1,67 @@
 # P1-111 to P1-115 review decisions — 2026-12-10
 
-Fable recorded the research review decision on the propositions of batches P1-111 to P1-115, as the owner decided ([D-17105b00-3bfb-4133-9f07-1270a1caa43b](../../decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b)). Sections follow.
+Fable recorded the research review decision on the 127 propositions of batches P1-111 to P1-115, as the owner decided ([D-17105b00-3bfb-4133-9f07-1270a1caa43b](../../decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b)). 4 Fable agents read each proposition again against the cited passages and their context in the saved texts, checked that it applies to a company running Flie and fits its register entry, and recorded the decision in the proposition's `review` field, bound to its SHA-256. The second opinions of the same day are in [P1-111 to P1-115 second-opinion review](p1-111-115-review.md).
+
+A reviewed proposition is reviewed by Fable against the saved texts; it is not validated and not legal advice. `RESEARCH_REVIEWED` authorises no application rule: an executable rule still needs the process of [ADR 0025](../../adr/0025-compliance-engine.md). Propositions left PROPOSED keep `review: null` for the reason given below. On decided propositions the stock limitation was replaced by "Research proposition reviewed by Fable against the saved texts, not validated" before the SHA-256 was recorded.
+
+| List | Propositions | Research reviewed | Rejected | Left proposed |
+|---|---:|---:|---:|---:|
+| list-111 | 25 | 23 | 0 | 2 |
+| list-112-115 | 30 | 29 | 0 | 1 |
+| list-113 | 37 | 34 | 0 | 3 |
+| list-114 | 35 | 34 | 0 | 1 |
+| **Total** | **127** | **120** | **0** | **7** |
+
+Choices the owner may want to revisit: the pending Council of State annulment case against the LEZ government decree of 28 November 2025 did not keep the seven propositions on that text proposed, because the saved text is in force and nothing saved suspends it (each names the case and asks for a re-check); the five-versus-six-year renovation term follows the six years of the saved Energiebesluit art. 9.3.1, with the five-year guidance page recorded as documentation; propositions describing authority tasks in the permit procedure and asbestos duties of public owners were reviewed as context for an applicant or contractor.
+
+## Review decisions, list-111 (25 propositions)
+
+The list covers the royal decree of 18 April 2017 on the award of public contracts in the classic sectors (16 propositions on prices, abnormal prices, groups, signatures, deadlines, selection evidence, the content and correction of tenders and the conclusion of the contract), the 2017 wording of art. 2 of the Flemish LEZ decree (7), the yearly document for interest on start-up loans (1) and the Brussels phytolicence certificates (1), all quoted from the Gazette of 9 May 2017. For each proposition I read the JSON, every cited passage in full with the neighbouring articles and headings, the consolidated texts that are saved (procurement to 14 January 2026, LEZ from 15 December 2025) and the register entry it names. 23 are recorded as RESEARCH_REVIEWED and 2 stay PROPOSED; none is rejected. 21 of the 23 were corrected at the second opinion before the decision ([second opinions](p1-111-115-review.md)). The seven LEZ propositions are reviewed as history: they state the 2017 wording, say so, and name the proposition on the wording now in force. Reviewed by Fable against the saved texts; not validated and not legal advice. `python3 scripts/legal-review.py check` exits 0.
+
+| File | Decision | Register | Reason |
+|---|---|---|---|
+| lk-0a7645d9-aedb-4ab5-a721-1fad8c5c0cef.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 88 read with arts. 89 and 95; matches; corrected (limited to the open or restricted procedure, art. 95 named) |
+| lk-119db3de-69cc-4a9b-b31d-d1634e4a77ab.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 67 and annex 11 read; turnover cap matches; corrected (art. 93 exception, reasons for a higher turnover) |
+| lk-16c0c153-cbda-4a83-9c57-65cd1dba6df6.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 65 and 68 read in full; reference periods match; corrected (older references, art. 93 exception) |
+| lk-1daf7393-9e67-464e-bec5-c29d7a57374e.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 57, 83 and 92 read in full; corrected (art. 57 § 2 on late tenders by registered mail is in the 2017 text; Title 2 scope) |
+| lk-3b47fd5f-8448-46cd-ba6d-f5675c3e554f.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 § 5 (2017 wording) read against the current text; 24 hours match; history, successor named |
+| lk-45e3c306-66ce-447b-96ab-71dcfdacf2b7.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 § 6 (2017 wording) read in full against the current text; definitions match; history, successor named |
+| lk-5a1885e3-2288-401c-9292-3ac30e689ff8.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 78 read in full and compared with the consolidation; matches; corrected (Title 2 scope) |
+| lk-67011b2d-b791-44e3-a830-19af9a184999.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 §§ 3-4 (2017 wording) read; light-vehicle tables same as the current text; the French date is a slip in the translation; history |
+| lk-676dac31-6049-4efc-8015-6664d1c266d2.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 § 1, 4° (2017 wording) read in full against the current text; list matches; history, successor named |
+| lk-877ae1d6-dfbe-4383-b8d7-4b723de7b4ce.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 80 read in full; order of precedence matches; corrected (Title 2 scope) |
+| lk-8caeeb73-5f58-47b5-babf-2ba5eab45ae0.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 40 and 44 read in full; matches; corrected (ESPD quote added, art. 44 § 2 is already in the 2017 text) |
+| lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c.json | PROPOSED | - | Quotes match the Brussels decree of 31 March 2017, but no current text of it is saved, and who needs a phytolicence, its types, validity and renewal rest on the royal decree of 19 March 2013 and the ordinance of 20 June 2013, which are not saved |
+| lk-9f8a076b-3603-4a90-a431-c50606d984b6.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 54 read in full; matches; corrected (quotes added for negotiations and later tenders) |
+| lk-a9d84fae-47ea-4832-a99c-6c176e589bcd.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 81-82 read in full; ten days match; corrected (Title 2 scope, art. 82 as context) |
+| lk-ba84c5a5-395e-476f-94b1-af3f48ea459e.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 36 read in full; twelve days and § 6 match; corrected (second questioning may shorten the period, negligible items) |
+| lk-bffff4e5-fd40-4d86-8b02-deca459886f3.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 § 1, 3° (2017 wording) read against the current text; T stages match; history, successor named |
+| lk-c23b6f79-dd90-4c3d-972d-6ee23c450fae.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 29 read with arts. 27-31 and the consolidation; levies and VAT in prices match, 2017 evaluation rule marked as history |
+| lk-ccf8efdf-6448-45cc-bf90-e29fc3fd436b.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 58 and 89 read in full; ninety days match; corrected (condition reworded to the text, Title 2 scope) |
+| lk-d6a72485-8e76-48fb-9e1d-f4da92a61d07.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Arts. 41-44 read in full; matches; corrected (art. 42 § 3 is in the 2017 text and is now claimed) |
+| lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452.json | PROPOSED | - | Quotes match the decree of 28 April 2017, but which companies and loans it covers rests on Income Tax Code 1992 art. 21, first paragraph, 13°, whose text is not saved, and no current text of KB/WIB 92 art. 2bis is saved, so whether the duty still stands is not settled |
+| lk-e0904a91-7b6c-4027-b321-0b7dd601d5ca.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 86 read in full with art. 79 § 2; matches; corrected (quotes for the authority's check, art. 79 § 2 read, Title 2 scope) |
+| lk-e0d7d39f-078d-457f-ad0b-6feefbd2a561.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 32 §§ 2-3 read; lists match; corrected (the consolidation changed 'metingen en prestaties' to 'maatregelen en lasten') |
+| lk-e0d92153-7351-4c90-af85-44b80950ee16.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 § 1, 2° (2017 wording) read in Dutch and French and against the current text; stages match; history, successor named |
+| lk-e88d9151-760b-42ed-b9a7-e920d6fd85a1.json | RESEARCH_REVIEWED | REG-600e2dda-9c52-4d23-9743-554e20fddcca | Art. 32 § 1 read in full and compared with the consolidation; list of included costs matches |
+| lk-f4b11823-646d-41e2-ae82-fc50b75a0a9e.json | RESEARCH_REVIEWED | REG-a369e077-a654-4e3f-b307-d2831aaaa87f | Art. 2 §§ 2-3, 4°-6° (2017 wording) read and compared with the current text; matches; history |
+
+### Left proposed
+
+- lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452.json (start-up loans: yearly document before 31 March): Quotes match the decree of 28 April 2017, but which companies and loans it covers rests on Income Tax Code 1992 art. 21, first paragraph, 13°, whose text is not saved (the saved Justel page of the Code has no article text), and no current text of KB/WIB 92 art. 2bis is saved, so whether the duty still stands is not settled. The register entry on invoicing, tax and payment fits only loosely.
+- lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c.json (Brussels phytolicence: examination and training certificates): Quotes match the Brussels decree of 31 March 2017, but no current text of it is saved, and who needs a phytolicence, its types, validity and renewal rest on the royal decree of 19 March 2013 and the Brussels ordinance of 20 June 2013, which are not saved.
+
+To settle the first, archive Income Tax Code 1992 art. 21 and a current text of KB/WIB 92 art. 2bis. To settle the second, archive the current Brussels decree, the royal decree of 19 March 2013 and the ordinance of 20 June 2013.
+
+### Rejected
+
+None.
+
+### Points kept as stated limitations
+
+- **Procurement, date of the text.** The 16 procurement propositions quote the 2017 Gazette text. Each was compared with the Justel consolidation to 14 January 2026; amendments after that date are not verified. Differences found: art. 29, last paragraph (replaced in 2018), 'limietdatum en limietuur' in arts. 57, 83, 89 and 92, and 'maatregelen en lasten' in art. 32 §§ 2 and 3.
+- **Procurement, scope.** Arts. 78, 80, 81, 83, 86, 88 and 89 stand in Title 2 (open or restricted procedure); whether they apply in the other procedures is not settled by the cited passages. Arts. 65 to 70 do not apply to a negotiated procedure without prior publication below the EU threshold unless the documents say otherwise (art. 93).
+- **LEZ, history.** The 2017 wording is not in force. The decrees of 6 September 2019, 22 September 2023 and 26 April 2024 are not saved and the decree of 31 March 2017 states no date of entry into force, so the period in which each 2017 stage applied is not settled; Flie ships no zone criteria (ADR 0035).
 
 ## Review decisions, list-112-115 (30 propositions)
 
@@ -54,62 +115,6 @@ None.
 - Authority tasks: seven permit propositions describe what an authority or advisory body does (heritage, water manager and ASTRID advice, notice to neighbours, content and delivery of the decision, stop of the simplified procedure). They were reviewed because the register entry covers the permit procedure and a company meets these steps as applicant or as contractor for the applicant; each says in its limitations or review note that the task is the authority's.
 - `lk-1605dee7` also names REG-d6256ca1 (water management and groundwater extraction), whose scope is dewatering and discharge; its review is recorded under REG-21d350fa.
 - No proposition on the list is an executable rule. The deadlines read here (registration the day after entering a zone, 30 days to pay or defend a fine, poster within ten days for thirty days, appeal within thirty days against a suspension) still need the process of ADR 0025 before Flie applies any of them.
-
-## Review decisions, list-114 (35 propositions)
-
-The list covers the Environmental Permit Decree of 25 April 2014 (18 propositions), the Flemish Government decree of 16 July 2010 on acts that need no environmental permit (16) and art. 20 of the Environmental Permit Government Decree of 27 November 2015 on the public-inquiry poster (1). For each proposition I read the JSON, every cited passage in full with the neighbouring articles and amendment notes, the consolidated VCRO arts. 4.2.2 and 5.3.1 where the decree only amends them, and the register entries it names; the [second-opinion section](p1-111-115-review.md) lists what was read and what was corrected first. All apply to a construction or field-service company working in Flanders, as permit holder, as executor of permitted or notified works, or as the contractor who relies on an exemption, and all fit REG-21d350fa-36ce-433c-9ee8-9e67afa27362 (regional permits, environment and utilities). 34 are recorded as RESEARCH_REVIEWED and 1 stays PROPOSED; none is rejected. 16 files were corrected before their decision, and the review is bound to the corrected text. The 16 propositions on the permit-free acts decree rest on a Justel consolidation without version dates, so the check reports them as UNDATED; that is stated in each. `python3 scripts/legal-review.py check` exits 0.
-
-| File | Decision | Register | Reason |
-|---|---|---|---|
-| lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 77 § 6 read with the rest of art. 77; coercion decision, period and costs match |
-| lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 17 read in full; corrected (quote for § 2, 3°), then the cases and exclusions match |
-| lk-094b16cf-3765-4d54-9197-718ba89652df.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 16, 18, 19 and 20 and the report read; corrected (art. 16 and art. 18 quoted), then matches |
-| lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7 read in full; joint filing and the execution-phase exception match |
-| lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 68 read in full; indefinite duration and the named fixed-period cases match |
-| lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 101 read in full; corrected (quote for the planning-compensation sentence), then matches |
-| lk-16f9c461-c017-4f9c-95de-f48eee389a6e.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 79 read in full with art. 77 § 1; transfer rules and liability for charges match |
-| lk-2e8a6068-877a-4b31-9d1f-92be269b39e1.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 4.1 to 4.4 read in full; corrected (missing conditions for buildings and pavements), then matches |
-| lk-35b1e930-5f1d-48d5-9bd7-472391689055.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; corrected (conditions of art. 2.2, 2° and 3°), then matches |
-| lk-37918b28-150f-45ba-89e1-b637527bc4bf.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 11.1 and 11.9 read in full with arts. 11.2 to 11.8; limits and exclusions match |
-| lk-37e9d586-bb62-4535-84c5-998610ba3c5e.json | PROPOSED | none recorded | Art. 1.3 differs between the Justel consolidation and the amending article it cites; see below |
-| lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 114/8 read in full; periods and thresholds match |
-| lk-44311a43-16ed-4519-bd6e-ccdd6460d09f.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; corrected (item 10°, party-wall rule, art. 2.2, 2° and 3°), then matches |
-| lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7.2 read in full with art. 7.1; periods and conditions match |
-| lk-677c1046-23cf-4c04-a947-a2af4639bcd8.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 77 and art. 75 § 3 read in full; guarantee, amounts and release rules match |
-| lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 346 and the consolidated VCRO art. 5.3.1 read; corrected (issuing authority, two-year validity), then matches |
-| lk-71fb303c-ed3c-44b4-9396-f747b9547572.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 114/7 read in both versions; corrected (one quote, one exception), then periods and the 100 kW rule match |
-| lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 13.1 to 13.3 read in full; corrected (one quote completed), then matches |
-| lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 32 read in full; deemed refusal, the exception and the 105/120 days match |
-| lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 99 and art. 393/1 read in full; lapse grounds, periods and partial lapse match |
-| lk-93afb03b-d702-4a86-925f-1ab497e9aa96.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 11.8 and 11.9 read in full; corrected (one quote completed), then matches |
-| lk-9a679cc0-65bd-4581-98f5-96e2351f7695.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 32, 46 and 66 read in full; corrected (one limitation), the refusal rule matches |
-| lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 12.1 read in full with arts. 12.2 and 12.3; corrected (quote for 8°), then matches |
-| lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 297 and the consolidated VCRO art. 4.2.2 read; corrected to show the version of 1 March 2026, then matches |
-| lk-b9f100f9-527d-4020-9add-1587b770eb6b.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 99 § 1 read in full; extension request, deadline, refusal grounds and deemed approval match |
-| lk-c2687d0a-492a-4e32-97b2-782ba483e9da.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 8.1 and 8.2 read in full; corrected (quote for items 1° to 5°), then matches |
-| lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 14/1 read in full; the list of digital filings and the exception match |
-| lk-d00297ce-8b00-49bd-b636-0989a40a2161.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 106 to 113 read; corrected (quote completed, art. 110 derogation added), then periods, deemed acknowledgement and start day match |
-| lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; items 1° to 4°, their limits and the conditions of art. 2.2 match |
-| lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 6.1 read in full; conditions, distances and the definition match |
-| lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 10 read in full; items and limits match |
-| lk-ee178905-8769-4ce3-8812-a3e4156cf2e5.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7.1 read in full; temporary acts, periods and limits match |
-| lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 55 read in full with arts. 52 to 54; suspension and its three exceptions match |
-| lk-f2644987-b68c-4ce4-8c21-9baede56723d.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 12.4 read in full with arts. 12.1 to 12.3; exemptions and the building exclusion match |
-| lk-fb7f3634-2929-4dc1-a733-20ca35877d34.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 3.1 and 3.2 read in full; corrected (quotes for items 1° to 3°), then matches |
-
-### Left proposed
-
-- **lk-37e9d586-bb62-4535-84c5-998610ba3c5e.json** (permit-free acts decree arts. 1.2 to 1.6, the general limits of every exemption): a conflict between two saved texts on art. 1.3. The Justel consolidation reads that the acts must not conflict with the prescriptions of regional, provincial or municipal "omgevingsvergunningen voor stedenbouwkundige handelingen", or with the express conditions of "stedenbouwkundige vergunningen", and cites art. 664 of the decree of 27 November 2015 for the first of those phrases. That art. 664, saved in `flemish-permit-government-decree-2015`, replaces the words "stedenbouwkundige vergunningen", which in the consolidation still stand unchanged at the end of the sentence. The consolidation seems to have applied the replacement to other words. On either reading the acts must not conflict with the express conditions of a permit; which regional, provincial or municipal prescriptions the first part names is not settled by the saved texts. The proposition now shows both readings with a quote of art. 664. To settle it: archive the Codex Vlaanderen text of the decree of 16 July 2010 (or the Official Gazette texts of the amending decrees of 27 November 2015 and 15 July 2016) and read art. 1.3 there. The other claims of the proposition (arts. 1.2, 1.4, 1.5 and 1.6) are supported. The 15 other propositions on this decree name it as their companion for the general limits; they do not depend on the wording of art. 1.3 and were decided.
-
-### Rejected
-
-None.
-
-### Notes
-
-- **VCRO is archived.** The batch report says the VCRO could not be checked. `vcro-codex` holds it. lk-b6ffdd19 (permit decree art. 297) now quotes VCRO art. 4.2.2 in its version from 1 March 2026, which limits the notification duty to permit-bound acts of a temporary character and excepts park areas; lk-68d2055a (art. 346) notes that VCRO art. 5.3.1 is unchanged since 2017. Both were reviewed on the corrected text.
-- **Placeholder future versions.** Eight cited articles of the permit decree also have a version with the publisher's placeholder start (3000-01-01, or 2100-01-01 for arts. 114/7 and 114/8). I read them: they differ on points that matter (one thirty-day period in art. 111, no exceptions in art. 55, more fixed-period cases in art. 68, notice by secured mail in art. 79). The propositions describe the versions in force and say the placeholder versions are not covered. When a real start date is published, these eight need a successor proposition.
-- **Explanatory report.** lk-094b16cf cites the report to the Flemish Government for two points (A3 print on an A2 poster; text generated by the Omgevingsloket). The proposition marks them as explanation, not law; the duties themselves rest on arts. 16, 18 and 20.
 
 ## Review decisions, list-113 (37 propositions)
 
@@ -173,3 +178,59 @@ None.
 - lk-3ddf9ab8 and lk-6253dc63 state duties of owners of public constructions. They are reviewed because the asbestos register entry covers them and a contractor plans removal work by them, not because the duty rests on a company running Flie.
 - lk-9fd3a4b1: the 31 December 2026 date for the common-parts certificate of co-owned buildings falls three weeks after this review; whether the government postponed it was not verified.
 - lk-6df7f579, lk-fda7d3ee and lk-ed8ae202 (other batches, not edited here) quote or summarise arts. 2 to 5 of the notification decree from forms dated after or shortly before their repeal; they should carry the same open point as lk-72979cee.
+
+## Review decisions, list-114 (35 propositions)
+
+The list covers the Environmental Permit Decree of 25 April 2014 (18 propositions), the Flemish Government decree of 16 July 2010 on acts that need no environmental permit (16) and art. 20 of the Environmental Permit Government Decree of 27 November 2015 on the public-inquiry poster (1). For each proposition I read the JSON, every cited passage in full with the neighbouring articles and amendment notes, the consolidated VCRO arts. 4.2.2 and 5.3.1 where the decree only amends them, and the register entries it names; the [second-opinion section](p1-111-115-review.md) lists what was read and what was corrected first. All apply to a construction or field-service company working in Flanders, as permit holder, as executor of permitted or notified works, or as the contractor who relies on an exemption, and all fit REG-21d350fa-36ce-433c-9ee8-9e67afa27362 (regional permits, environment and utilities). 34 are recorded as RESEARCH_REVIEWED and 1 stays PROPOSED; none is rejected. 16 files were corrected before their decision, and the review is bound to the corrected text. The 16 propositions on the permit-free acts decree rest on a Justel consolidation without version dates, so the check reports them as UNDATED; that is stated in each. `python3 scripts/legal-review.py check` exits 0.
+
+| File | Decision | Register | Reason |
+|---|---|---|---|
+| lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 77 § 6 read with the rest of art. 77; coercion decision, period and costs match |
+| lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 17 read in full; corrected (quote for § 2, 3°), then the cases and exclusions match |
+| lk-094b16cf-3765-4d54-9197-718ba89652df.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 16, 18, 19 and 20 and the report read; corrected (art. 16 and art. 18 quoted), then matches |
+| lk-0bad2a4a-28f7-41e3-8d06-48f7b2960f87.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7 read in full; joint filing and the execution-phase exception match |
+| lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 68 read in full; indefinite duration and the named fixed-period cases match |
+| lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 101 read in full; corrected (quote for the planning-compensation sentence), then matches |
+| lk-16f9c461-c017-4f9c-95de-f48eee389a6e.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 79 read in full with art. 77 § 1; transfer rules and liability for charges match |
+| lk-2e8a6068-877a-4b31-9d1f-92be269b39e1.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 4.1 to 4.4 read in full; corrected (missing conditions for buildings and pavements), then matches |
+| lk-35b1e930-5f1d-48d5-9bd7-472391689055.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; corrected (conditions of art. 2.2, 2° and 3°), then matches |
+| lk-37918b28-150f-45ba-89e1-b637527bc4bf.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 11.1 and 11.9 read in full with arts. 11.2 to 11.8; limits and exclusions match |
+| lk-37e9d586-bb62-4535-84c5-998610ba3c5e.json | PROPOSED | none recorded | Art. 1.3 differs between the Justel consolidation and the amending article it cites; see below |
+| lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 114/8 read in full; periods and thresholds match |
+| lk-44311a43-16ed-4519-bd6e-ccdd6460d09f.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; corrected (item 10°, party-wall rule, art. 2.2, 2° and 3°), then matches |
+| lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7.2 read in full with art. 7.1; periods and conditions match |
+| lk-677c1046-23cf-4c04-a947-a2af4639bcd8.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 77 and art. 75 § 3 read in full; guarantee, amounts and release rules match |
+| lk-68d2055a-8a37-4a0b-ac5a-1f6178b67443.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 346 and the consolidated VCRO art. 5.3.1 read; corrected (issuing authority, two-year validity), then matches |
+| lk-71fb303c-ed3c-44b4-9396-f747b9547572.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 114/7 read in both versions; corrected (one quote, one exception), then periods and the 100 kW rule match |
+| lk-7c49be52-b2ac-41c1-a4ea-802e398bcdc5.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 13.1 to 13.3 read in full; corrected (one quote completed), then matches |
+| lk-8cf2d647-9b84-4440-ae92-6f9cb5f57f86.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 32 read in full; deemed refusal, the exception and the 105/120 days match |
+| lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 99 and art. 393/1 read in full; lapse grounds, periods and partial lapse match |
+| lk-93afb03b-d702-4a86-925f-1ab497e9aa96.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 11.8 and 11.9 read in full; corrected (one quote completed), then matches |
+| lk-9a679cc0-65bd-4581-98f5-96e2351f7695.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 32, 46 and 66 read in full; corrected (one limitation), the refusal rule matches |
+| lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 12.1 read in full with arts. 12.2 and 12.3; corrected (quote for 8°), then matches |
+| lk-b6ffdd19-469d-4501-bd5e-ad3b4c505c15.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 297 and the consolidated VCRO art. 4.2.2 read; corrected to show the version of 1 March 2026, then matches |
+| lk-b9f100f9-527d-4020-9add-1587b770eb6b.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 99 § 1 read in full; extension request, deadline, refusal grounds and deemed approval match |
+| lk-c2687d0a-492a-4e32-97b2-782ba483e9da.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 8.1 and 8.2 read in full; corrected (quote for items 1° to 5°), then matches |
+| lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 14/1 read in full; the list of digital filings and the exception match |
+| lk-d00297ce-8b00-49bd-b636-0989a40a2161.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 106 to 113 read; corrected (quote completed, art. 110 derogation added), then periods, deemed acknowledgement and start day match |
+| lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 2.1 and 2.2 read in full; items 1° to 4°, their limits and the conditions of art. 2.2 match |
+| lk-dc8a2a02-aa06-4e78-a633-7ba36b355ddf.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 6.1 read in full; conditions, distances and the definition match |
+| lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 10 read in full; items and limits match |
+| lk-ee178905-8769-4ce3-8812-a3e4156cf2e5.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 7.1 read in full; temporary acts, periods and limits match |
+| lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 55 read in full with arts. 52 to 54; suspension and its three exceptions match |
+| lk-f2644987-b68c-4ce4-8c21-9baede56723d.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 12.4 read in full with arts. 12.1 to 12.3; exemptions and the building exclusion match |
+| lk-fb7f3634-2929-4dc1-a733-20ca35877d34.json | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Arts. 3.1 and 3.2 read in full; corrected (quotes for items 1° to 3°), then matches |
+
+### Left proposed
+
+- **lk-37e9d586-bb62-4535-84c5-998610ba3c5e.json** (permit-free acts decree arts. 1.2 to 1.6, the general limits of every exemption): a conflict between two saved texts on art. 1.3. The Justel consolidation reads that the acts must not conflict with the prescriptions of regional, provincial or municipal "omgevingsvergunningen voor stedenbouwkundige handelingen", or with the express conditions of "stedenbouwkundige vergunningen", and cites art. 664 of the decree of 27 November 2015 for the first of those phrases. That art. 664, saved in `flemish-permit-government-decree-2015`, replaces the words "stedenbouwkundige vergunningen", which in the consolidation still stand unchanged at the end of the sentence. The consolidation seems to have applied the replacement to other words. On either reading the acts must not conflict with the express conditions of a permit; which regional, provincial or municipal prescriptions the first part names is not settled by the saved texts. The proposition now shows both readings with a quote of art. 664. To settle it: archive the Codex Vlaanderen text of the decree of 16 July 2010 (or the Official Gazette texts of the amending decrees of 27 November 2015 and 15 July 2016) and read art. 1.3 there. The other claims of the proposition (arts. 1.2, 1.4, 1.5 and 1.6) are supported. The 15 other propositions on this decree name it as their companion for the general limits; they do not depend on the wording of art. 1.3 and were decided.
+
+### Rejected
+
+None.
+
+### Notes
+
+- **VCRO is archived.** The batch report says the VCRO could not be checked. `vcro-codex` holds it. lk-b6ffdd19 (permit decree art. 297) now quotes VCRO art. 4.2.2 in its version from 1 March 2026, which limits the notification duty to permit-bound acts of a temporary character and excepts park areas; lk-68d2055a (art. 346) notes that VCRO art. 5.3.1 is unchanged since 2017. Both were reviewed on the corrected text.
+- **Placeholder future versions.** Eight cited articles of the permit decree also have a version with the publisher's placeholder start (3000-01-01, or 2100-01-01 for arts. 114/7 and 114/8). I read them: they differ on points that matter (one thirty-day period in art. 111, no exceptions in art. 55, more fixed-period cases in art. 68, notice by secured mail in art. 79). The propositions describe the versions in force and say the placeholder versions are not covered. When a real start date is published, these eight need a successor proposition.
+- **Explanatory report.** lk-094b16cf cites the report to the Flemish Government for two points (A3 print on an A2 poster; text generated by the Omgevingsloket). The proposition marks them as explanation, not law; the duties themselves rest on arts. 16, 18 and 20.

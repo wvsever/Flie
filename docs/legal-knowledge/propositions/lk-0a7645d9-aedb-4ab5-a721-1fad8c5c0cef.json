@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-0a7645d9-aedb-4ab5-a721-1fad8c5c0cef",
   "kind": "obligation",
-  "title": "Public contracts, conclusion of the contract (royal decree of 18 April 2017 on award in the classic sectors, art. 88, original 2017 text): the contract is concluded by notifying the successful tenderer of the approval of its tender, without any reservation; the notification is made through the e-procurement platforms, by e-mail or by fax and, the same day, by registered mail, and is valid and timely within the tender binding period, as extended",
+  "title": "Public contracts, conclusion of the contract in the open or restricted procedure (royal decree of 18 April 2017 on award in the classic sectors, art. 88, original 2017 text): the contract is concluded by notifying the successful tenderer of the approval of its tender, without any reservation; the notification is made through the e-procurement platforms, by e-mail or by fax and, the same day, by registered mail, and is valid and timely within the tender binding period, as extended",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "werking op 30 juni 2017."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53",
+      "passageId": "p-dc68af44690d9fa1a1e3f8cc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "TITEL 2. — Gunning bij openbare of niet-openbare procedure"
     }
   ],
   "actor": {
@@ -116,6 +126,10 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
+    {
+      "text": "Art. 88 stands in Title 2 of the decree, award in the open or restricted procedure.",
+      "evidenceIds": ["e11"]
+    },
     {
       "text": "Notification through the electronic platforms, by e-mail or by fax and, the same day, by registered mail.",
       "evidenceIds": ["e4", "e5", "e6"]
@@ -136,7 +150,26 @@
   "limitations": [
     "Quoted from the original publication of the royal decree of 18 April 2017 on the award of public contracts in the classic sectors in the Belgian Official Gazette of 9 May 2017, archived as source flemish-lez-annex-gazette-2017-05-09 (SHA-256 2788a896…; the archive is the whole Gazette issue, although the source is named after the Flemish low-emission-zone annex). The page is set in two columns, French and Dutch, extracted line by line, so each quotation is a fragment of one column line; the other language version was read alongside. Passage labels such as 'Art. 164' or 'Art. 50' are mechanical and sometimes name a cross-reference rather than the article.",
     "Compared with the Justel consolidation archived as public-procurement-award-royal-decree-2017-04-18 (text updated to 14 January 2026): art. 88 reads the same in passage p-25784563062b67d58249dcba. Whether that wording is still in force on 9 December 2026, and any amendment after the consolidation date, was not verified.",
-    "Research proposition only, not legal advice and not an executable rule; whether the provision applies to a given contract (procedure, estimated value, contract documents that derogate) was not verified, and empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "For the competitive procedure with negotiation and the negotiated procedure without prior publication, art. 95 of the same decree (passage p-f70ca48c680f369ae9e74f4d, read as context) gives other ways of concluding the contract: correspondence according to commercial usage (negotiated procedure without prior publication), notification of the approval of the tender in the manner of art. 88, second paragraph, or signature of an agreement by the parties. That article is not claimed here.",
+    "Whether the provision applies to a given contract (procedure, estimated value, contract documents that derogate) was not verified.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "7d23d531c4eebf172eeabe6f4a1cb33dadd05dbc7e70c72959cb68ea0a0449c8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. 88 with arts. 89 and 95; conclusion by notification without reservation, the means of notification and the binding period are as stated; art. 88 stands in Title 2 (open or restricted procedure), now said in the title and a condition, with art. 95 named for the negotiated procedures. The Dutch wording was compared with the Justel consolidation to 14 January 2026 and is the same. It applies to a company that tenders for public contracts in the classic sectors."
+  }
 }
