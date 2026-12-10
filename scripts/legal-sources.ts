@@ -11122,6 +11122,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677',
   },
   {
+    id: 'reach-clp-implementation-royal-decree-2010-02-11',
+    title:
+      'Royal decree of 11 February 2010 amending the royal decrees of 24 May 1982 and 11 January 1993 and repealing the royal decrees of 25 February 1996, 5 October 1998 and 18 June 2003, implementing Regulations (EC) No 1907/2006 and No 1272/2008 in Belgian law, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2010/02/11/2010024059/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd75386111cfa9032f2831a0ebf1c4442c68e4b735d65a5910fc7aebc90dcbabc',
+  },
+  {
     id: 'order-of-architects-act-1963-06-26',
     title: 'Act of 26 June 1963 establishing an Order of Architects, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/wet/1963/06/26/1963062602/justel',
@@ -11253,6 +11264,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f',
   },
   {
+    id: 'brussels-pesticides-ordinance-2013-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels ordinance of 20 June 2013 on a use of pesticides compatible with sustainable development (numac 2013031469)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2013031469&cn_search=2013062002&caller=eli&&view_numac=2013062002nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'ff1b68943181189f8284b594d0e4c7d14db8fd1dda619cebff1edfbab7fcb053',
+  },
+  {
+    id: 'brussels-plant-protection-low-risk-decree-2024-06-06',
+    title:
+      'Brussels government decree of 6 June 2024 regulating the use of plant protection products other than low-risk ones, adding conditions of use to the derogations of art. 9 of the ordinance of 20 June 2013 and amending the decree of 16 July 2015, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/06/06/2024006081/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659',
+  },
+  {
     id: 'brussels-phytolicence-training-decree-2017-03-31',
     title:
       'Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text',
@@ -11284,6 +11317,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'json',
     sha256: 'b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8',
+  },
+  {
+    id: 'flemish-permit-free-acts-architect-amendment-decree-2026-07-10',
+    title:
+      'Flemish government decree of 10 July 2026 amending the decree of 1 July 1997 on vacant and neglected business premises and the Flemish Tax Code decree of 20 December 2013 (repeal of the clean-up subsidy), and amending the permit-free acts decree of 16 July 2010 (architect condition for stability works, arts. 14 and 15) (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042291/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7',
   },
   {
     id: 'flemish-lez-amendment-decree-2019-09-06',

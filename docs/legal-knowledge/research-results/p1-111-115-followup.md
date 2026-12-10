@@ -243,3 +243,141 @@ None. The points still open are peripheral to each claim and stated in the limit
 #### Rejected
 
 None. Opus earlier recommended rejecting lk-1605dee7 and lk-2ddfadb2 because they bind an advisory body only; they are reviewed again, as in the first round, as procedure context for an applicant or contractor. The three form propositions (lk-fda7d3ee, lk-6df7f579, lk-ed8ae202) describe a notification route repealed on 1 March 2026; they are reviewed as history, with the repeal quoted, rather than rejected.
+
+## Second follow-up: texts saved on owner's request
+
+The owner asked for the three texts that the follow-up still named as missing. Four copies were saved with `scripts/legal-sources.ts fetch`. They are listed in [legal sources](../../legal-sources.md#copies-taken-on-10-december-2026-p1-111-to-p1-115-second-follow-up) and ticked in [texts to download](../../texts-to-download.md#from-legal-research-p1-111-to-p1-115-and-its-review-10-december-2026). An AI research agent (Claude Opus) then applied them: it changed six propositions and wrote two new ones. Every changed proposition that had a review was set back to PROPOSED, with the stock limitation and its second opinions kept, so that Fable can decide it again. The two new propositions are PROPOSED. After `python3 scripts/legal-review.py fill` and `npx prettier --write`, these checks pass:
+
+- `python3 scripts/legal-review.py check`
+- `python3 scripts/legal-index.py --build` and `--check`
+- `node scripts/legal-sources.ts verify`
+- the seven `scripts/test-legal-*.py` tests
+- `python3 scripts/legal-personal-data.py --check`
+- `npm run -s check:docs`
+
+This is research against the saved texts. It is not validated and not legal advice.
+
+### What was saved, and what was not found
+
+- **`flemish-permit-free-acts-architect-amendment-decree-2026-07-10`**: the Flemish government decree of 10 July 2026, numac 2026006258, Gazette 26 August 2026, Codex Vlaanderen document 1042291.
+  - **How it was found:** through the article relations of the Codex version of art. 2.1 from 5 September 2026 (document 1019375, article version 1549449). Justel's `lookup` lists the same numac.
+  - **What it contains:** most of the decree is about vacant business premises and the Flemish Tax Code. Arts. 14 and 15 add the architect sentence to points 2° and 4° of arts. 2.1 and 3.1.
+  - **Not found:** a report to the government or the Council of State advice (79.481/1).
+- **`reach-clp-implementation-royal-decree-2010-02-11`**: the royal decree of 11 February 2010, Justel, numac 2010024059.
+  - Its art. 27 repealed the royal decree of 11 January 1993 from 1 June 2015.
+  - It puts nothing in that decree's place. By its art. 1 it implements articles of REACH and of CLP.
+  - CLP itself (`eu-clp-regulation-1272-2008`) was already archived.
+- **Brussels pesticides ordinance**: no later version or amending act was found.
+  - Justel's Dutch page is byte-identical to the archived copy. It is still "updated to 18 June 2014", and the French page gives the same date. The only amendment Justel marks is art. 22, which the copy already shows.
+  - Justel's yearly lists of ordinances for 2014 to 2026 have no ordinance whose title names pesticides or the 2013 ordinance. An amendment inside an ordinance with another title would not show there, so later amendments are not ruled out.
+  - Saved instead:
+    - **`brussels-pesticides-ordinance-2013-implementing-decrees-list`**: Justel's list of the 17 implementing decrees, the newest dated 6 June 2024.
+    - **`brussels-plant-protection-low-risk-decree-2024-06-06`**: the Brussels government decree of 6 June 2024, which adds conditions to the art. 9 derogations.
+  - The other 15 implementing decrees were not saved.
+
+### What each text settled
+
+- **Architect condition, 1 March to 4 September 2026.** Settled on the wording of the saved instruments:
+  - From 1 March 2026, arts. 2 and 4 of the free-acts amendment decree of 6 February 2026 replaced points 2° and 4° of arts. 2.1 and 3.1. The new point 4° reads only "binnenverbouwingen". Neither point says anything about stability works or an architect.
+  - Arts. 14 and 15 of the decree of 10 July 2026 add "Als de handelingen gepaard gaan met stabiliteitswerken geldt de vrijstelling alleen als een architect wordt aangesteld voor het ontwerp en de controle van de handelingen". Codex dates this from 5 September 2026.
+  - Art. 19 backdates only arts. 1, 11, 12, 13 and 16, 2° (to 1 January 2025), not arts. 14 and 15.
+  - Art. 4 of the Act of 20 February 1939 ties the general architect duty to works that need a prior application for permission to build.
+  - **Result:** in that period the exemption for façade and roof works and for interior renovations, including those with stability works, carried no architect condition. Other rules were not checked: the general limits of arts. 1.2 to 1.6, heritage rules, permit conditions and municipal regulations.
+  - **New point:** Codex Vlaanderen notes that actions for annulment of arts. 14 and 15 are pending before the Council of State (G/A 249.568/X-19.424 and G/A 249.573/X-19.423). The note is the document's commentary field, not an indexed passage.
+- **Art. 35, § 17 (ASTRID).** Not settled:
+  - Nothing Belgian replaced the 1993 decree.
+  - CLP repealed Directive 1999/45/EC from 1 June 2015, and its art. 3 now defines when a substance or mixture is hazardous.
+  - No saved text says that § 17 now refers to CLP. Reading it that way is an interpretation, so the point stays open.
+  - § 17 binds an advisory body and changes nothing in Flie.
+- **Brussels pesticides:**
+  - **Low-risk products only.** From the first day of the thirteenth month after publication on 17 July 2024, only low-risk plant protection products may be used in the Region. By our count that day is 1 August 2025; the text gives no calendar date. Other products may be used only under art. 9, §§ 1 and 4 of the ordinance, or under the decree's exceptions: organic products used by producers on production surfaces, basic substances, and temporary exemptions from the Minister.
+  - **Publicly accessible spaces.** The conditions of art. 10 apply to any use there of products that are not low-risk.
+  - **Report before a derogated use.** Under art. 5, in force 27 July 2024, the owner or manager makes sure the user reports the use to Leefmilieu Brussel by e-mail at least 2 working days ahead. The report gives the date, the enterprise number, the reason and the product.
+  - **Phytolicence rules.** Arts. 13 to 16 of the ordinance, on knowledge and training, are not touched.
+
+### Changed propositions
+
+- [lk-db306c74](../propositions/lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2.json) (art. 2.1, 1° to 4°):
+  - **New evidence:** art. 14 and art. 19 of the decree of 10 July 2026, and art. 2 (points 2° and 4°) of the decree of 6 February 2026.
+  - **Timing:** now says that points 2° and 4° carried no architect condition from 1 March to 4 September 2026.
+  - **New limitation:** the pending annulment actions.
+  - **Review:** set to null, stock limitation added.
+- [lk-fb7f3634](../propositions/lk-fb7f3634-2929-4dc1-a733-20ca35877d34.json) (arts. 3.1 and 3.2):
+  - **New evidence:** art. 15 and art. 19 of the decree of 10 July 2026, and art. 4 (points 2° and 4°) of the decree of 6 February 2026.
+  - **Timing:** a new entry for the same window.
+  - **Limitations:** the "by analogy with art. 2.1" wording now names art. 15. The annulment limitation was added.
+  - **Review:** set to null, stock limitation added.
+- [lk-72979cee](../propositions/lk-72979cee-72b3-41bc-a522-72c4120461fc.json) (notification decree amendment):
+  - **Condition on old arts. 2 and 3:** extended with the window without an architect condition, citing arts. 14, 15 and 19 and the replaced point 4°.
+  - **Limitations:** the one saying the July decree was "not archived" was replaced. The annulment limitation was added.
+  - **Review:** set to null, stock limitation added.
+- [lk-2ddfadb2](../propositions/lk-2ddfadb2-0573-4b76-adda-4fe084915f44.json) (art. 35, § 17):
+  - **New condition:** cites the royal decree of 2010 (arts. 1 and 27) and CLP arts. 3, 60 and 61.
+  - **Limitations:** the "successor not archived" limitation was replaced. It now says that no Belgian successor was found and that how § 17 reads stays open.
+  - **Review:** set to null, stock limitation added.
+- [lk-b42ab5b7](../propositions/lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378.json) (Brussels ban in public spaces):
+  - **New condition:** the report to Leefmilieu Brussel 2 working days ahead (decree of 6 June 2024, art. 5).
+  - **Limitations:** the amendment limitation now records the Justel check and points to the new proposition.
+  - **Review:** set to null, stock limitation added.
+- [lk-a3b1430c](../propositions/lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed.json) (Brussels phytolicence knowledge):
+  - **Claims:** unchanged.
+  - **Limitations:** the amendment limitation now records the Justel check, and notes that the 2024 decree does not touch arts. 13 to 16.
+  - **Review:** set to null, stock limitation added.
+
+### New propositions
+
+- [Permit-free acts decree arts. 2.1 and 3.1, points 2° and 4°: no architect condition from 1 March to 4 September 2026; from 5 September 2026 an architect is required where stability works are involved (decree of 10 July 2026, arts. 14 and 15); annulment actions pending](../propositions/lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3.json).
+  - **Free-acts amendment decree of 6 February 2026:** p-241d78e420519f38a6642a94, p-5bdd3ceba6c2aa7471c5fa5c, p-bdb6328e58f4f655ae2c666b, p-4855c3f73881fb555dd4389d.
+  - **Decree of 10 July 2026:** p-6ec7e2272857d66f9ddc5c96, p-d54638ea71939790ebb0e894, p-71edb344e542537ab763445b.
+  - **Other texts:** p-0642fcdaf89b6abda839df3c (permit-free acts decree, Codex text), p-9577bc8fee6fbbd1487ca55a (notification amendment decree, report), p-be6b9043b17948e01a76cc64 (Act of 20 February 1939, art. 4).
+- [Brussels government decree of 6 June 2024: only low-risk plant protection products; derogations under art. 9, §§ 1 and 4 of the ordinance and the decree's exceptions; art. 10 in publicly accessible spaces; report to Leefmilieu Brussel 2 working days ahead](../propositions/lk-cb2e1073-29db-4f17-a645-f226e914ad10.json). Passages: p-3b9b9a2d18feb320c241ce6e, p-a5c55e3ec9739a6bf12c034b, p-9f0486a9efbb3b6f222c0044, p-54c6428dcc29edf62d96a294, p-f8472ad5ad8e3b9464339b53, p-180df51dda5bcc5f252becfe, p-628544ef645a1ebcce64f842, p-a92553b65c94b748fa7e75e3.
+
+lk-ee178905 (art. 7.1) and the other P1-114 free-acts propositions do not quote points 2° or 4° and were not changed.
+
+### What stays open
+
+- **Annulment actions against arts. 14 and 15 of the decree of 10 July 2026.** Their outcome, and what it would mean for the architect condition, was not researched.
+- **Missing papers on the decree of 10 July 2026.** No report to the government or Council of State advice on it is saved.
+- **Works spanning 5 September 2026.** No transitional rule for works started before that day and continuing after it was found.
+- **Art. 35, § 17.** How it reads after the 1993 decree was repealed is not settled by any saved text.
+- **Brussels pesticides ordinance.** Amendments made in an ordinance with an unrelated title cannot be ruled out. 15 of its 17 implementing decrees are neither saved nor read, among them:
+  - announcement and marking (2016)
+  - the application plan in public spaces (2016)
+  - aquatic risk zones (2017)
+  - the glyphosate and neonicotinoid bans
+  - the storage decree of 16 July 2015, which the 2024 decree amends
+- **Which products are low-risk.** That follows from Regulation (EC) No 1107/2009 and the federal authorisations, which were not read.
+
+### Fable review
+
+Second opinion and review decision on the 8 propositions changed or created by the second follow-up (6 changed, 2 new). For each I read the JSON, every cited passage in full and the provisions around it, among them: every article version of the Flemish government decree of 10 July 2026 with Codex Vlaanderen's commentary field, arts. 2, 4 and 27 of the permit-free acts amendment decree of 6 February 2026 and its report, the report of the notification amendment decree, art. 4 of the Act of 20 February 1939, the royal decree of 11 February 2010 (all 30 articles, chapter headings), CLP arts. 3, 60 and 61, the Brussels government decree of 6 June 2024 (all nine articles and the preamble), arts. 9 and 10 of the Brussels pesticides ordinance and the list of its 17 implementing decrees. 5 OK, 3 corrected; all 8 recorded as RESEARCH_REVIEWED, none rejected, none left proposed. Reviewed by Fable against the saved texts; not validated and not legal advice. `python3 scripts/legal-review.py check` exits 0.
+
+| File | Title | Second opinion | Decision | Register | Finding |
+|---|---|---|---|---|---|
+| lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2.json | Permit-free acts decree art. 2.1, 1° to 4°, with art. 2.2: works at dwellings | **CORRECTED** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 14 adds the architect sentence to points 2° and 4°; art. 2 of the decree of 6 February 2026 gave both points wording without it from 1 March 2026; art. 19 backdates arts. 1, 11, 12, 13 and 16, 2° only. The window 1 March to 4 September 2026 is as stated. Corrected: the decree of 10 July 2026 states no start date for art. 14; 5 September 2026 is the date the Justel footnote and Codex give, now said in the limitation. Annulment actions named. |
+| lk-fb7f3634-2929-4dc1-a733-20ca35877d34.json | Permit-free acts decree arts. 3.1 and 3.2: works at buildings other than dwellings | **CORRECTED** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 15 and art. 4 of the decree of 6 February 2026 read as quoted (art. 3.1 says "fysiek", art. 2.1 "fysieke" bouwvolume, both quoted correctly). Same correction as lk-db306c74 for art. 15. Annulment actions named. |
+| lk-72979cee-72b3-41bc-a522-72c4120461fc.json | Decree of 6 February 2026: notification decree arts. 2 to 5 repealed | **OK** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | The extended condition on old arts. 2 and 3 has a quote for each step (replacement of point 4°, arts. 14 and 15, art. 19); 5 September 2026 is given as Codex's date; the missing report and Council of State advice 79.481/1 and the annulment actions are in the limitations. |
+| lk-2ddfadb2-0573-4b76-adda-4fe084915f44.json | Permit decree art. 35 § 17: ASTRID safety commission | **OK** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 27 ("Hetzelfde besluit wordt opgeheven op 1 juni 2015") closes chapter III, which amends the royal decree of 11 January 1993, so it repeals that decree; art. 1 names REACH and CLP articles only. CLP arts. 60 and 61 give 1 June 2015 for Directive 1999/45/EC. No saved text says § 17 now refers to CLP; kept open in the limitations, no effect on Flie. |
+| lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378.json | Brussels ban on plant protection products in public spaces | **OK** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | Art. 5 of the decree of 6 June 2024 adds the report to the conditions of art. 9, § 4 of the ordinance, as stated; 27 July 2024 is marked as Justel's date. The list has 17 implementing decrees; 15 are not saved, as the limitation says. |
+| lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed.json | Brussels phytolicence knowledge requirement | **OK** | RESEARCH_REVIEWED | REG-1f24a830-60a9-4314-9290-4bfaa728e3d2 | Claims unchanged. The decree of 6 June 2024 does not touch arts. 13 to 16; the limitation on later amendments is honest. |
+| lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3.json | Arts. 2.1 and 3.1, points 2° and 4°: no architect condition 1 March to 4 September 2026; architect for stability works from 5 September 2026 | **OK** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | New. Every statement has its quote; the reports are marked as explanation; the limitations say that 5 September 2026 is Codex's date and not a quoted rule, that no transitional rule was found, that other architect rules were not checked beyond art. 4 of the 1939 Act (whose third paragraph lets a royal decree name works without an architect, not read), and name the annulment actions. No duplicate: lk-db306c74 and lk-fb7f3634 cover the whole articles and point here. |
+| lk-cb2e1073-29db-4f17-a645-f226e914ad10.json | Brussels government decree of 6 June 2024: only low-risk plant protection products | **CORRECTED** | RESEARCH_REVIEWED | REG-21d350fa-36ce-433c-9ee8-9e67afa27362 | New. Arts. 2 to 5 and 8 are as quoted. Art. 8 gives "the first day of the thirteenth month" and "the seventy-third month" after publication, no calendar date; 1 August 2025 and August 2030 are a correct count from the Gazette of 17 July 2024 and are marked as counted. Corrected: (1) the basic-substances exception left out "onverminderd artikel 6 tot 8 en artikel 12 van de ordonnantie", now quoted; (2) the ministerial exemption can be extended, now quoted; (3) new limitation: art. 2, § 1 does not say how it relates to the ordinance's bans in public spaces, and is not read as lifting them; (4) new limitation: the preamble names a detailed opinion of the European Commission against the draft (C(2024) 1284). |
+
+Findings beyond single files:
+
+- **5 September 2026.** The decree of 10 July 2026 has no entry-into-force article for arts. 14 and 15; art. 19 only backdates arts. 1, 11, 12, 13 and 16, 2° to 1 January 2025 and ties articles of the decree of 12 December 2025 to its art. 4. The date comes from Codex Vlaanderen (document and article start dates) and the Justel footnote, Gazette of 26 August 2026. No source disagrees, so there is no conflict to record under D-047877e9; lk-db306c74, lk-fb7f3634 and lk-4018dec9 now say the date is not a quoted rule, and lk-72979cee gives it as the date Codex sets.
+- **Annulment actions.** Named in all four Flemish propositions from Codex's commentary field (G/A 249.568/X-19.424 and G/A 249.573/X-19.423). Not an indexed passage, so no quote; outcome not researched.
+- **Brussels low-risk decree.** In force by count since 1 August 2025; the proposition should not be read as allowing low-risk products where the ordinance bans pesticides (arts. 6 to 8). The Commission's detailed opinion in the preamble is a new point not in the researcher's report.
+- **Register.** REG-21d350fa and REG-1f24a830 fit; REG-7fa5f48d (heritage) stays a second entry on lk-db306c74 and lk-fb7f3634.
+
+#### Left proposed
+
+None. Open points are stated in the limitations and are peripheral to each claim: the outcome of the annulment actions, works spanning 5 September 2026, how art. 35 § 17 reads after the 1993 decree's repeal, later amendments of the Brussels ordinance and its 15 unread implementing decrees, and which products are low-risk.
+
+#### Rejected
+
+None. Opus earlier recommended rejecting lk-2ddfadb2 (binds the commission only); it is reviewed again, as before, as procedure context.
+
+#### Points for the owner (second follow-up)
+
+The Fable review found that the preamble of the Brussels decree of 6 June 2024 names a detailed opinion of the European Commission against the draft (C(2024) 1284); whether the decree is contested was not researched. The annulment actions before the Council of State against arts. 14 and 15 of the decree of 10 July 2026 (G/A 249.568/X-19.424 and G/A 249.573/X-19.423) could remove the architect condition again. The date of 5 September 2026 rests on Codex Vlaanderen and Justel, as the decree states no entry into force for those articles. Not read: 15 of the 17 Brussels implementing decrees, and the report and Council of State advice 79.481/1 on the decree of 10 July 2026.

@@ -1,23 +1,40 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
   "kind": "financial",
-  "title": "RSVZ withholding sanction: administrative fine of 15% of the total invoice amount, capped at €10,578.23 for 2026, and possible red status of the defaulting company",
+  "title": "RSVZ withholding sanction: administrative fine of the art. 15/1, § 6 amount (15% of the amount owed excluding VAT) per infringement, capped at EUR 2,232.14 indexed (RSVZ guidance: EUR 10,578.23 for 2026), and possible red status of the defaulting company",
   "actor": {
-    "text": "Principal, contractor or subcontractor that fails to apply a required RSVZ withholding (INASTI supervises).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Principal or contractor that has not made the payment over required by art. 15/1, § 6 of royal decree no. 38 (the 15% withheld from the amount paid to a contractor or subcontractor with social debts), where the infringement has been established by a competent official of the RSVZ (INASTI supervises, per guidance).",
+    "evidenceIds": ["e1", "e5", "e6"]
   },
   "action": {
-    "text": "May be fined an administrative fine equal to 15% of the total invoice amount; the fine may in turn make the company show red in the Check withholding obligation service.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "Is liable to an administrative fine of the amount referred to in art. 15/1, § 6 per established infringement, limited to the indexed cap (statute: 'loopt ... een administratieve geldboete ... op'; guidance: the fine 'peut être infligée'). Guidance only: the fine may in turn make the company show red in the Check withholding obligation service.",
+    "evidenceIds": ["e2", "e3", "e5", "e6"]
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The possibility of imposing the fine must be notified at the latest within twelve months after the establishment of the infringement (art. 17ter, for the cases of art. 17bis, §§ 1ter, 1quater or 1quinquies).",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "quantities": [
     {
-      "text": "15% of the total invoice amount, maximum €10,578.23 for 2026, indexed annually.",
+      "text": "Per established infringement: the amount referred to in art. 15/1, § 6 (15 pct. of the amount owed, excluding VAT), limited to EUR 2,232.14; that amount is linked to the index of art. 14, § 1 and adjusted each 1 January.",
+      "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Guidance wording: 15% of the total invoice amount, maximum EUR 10,578.23 for 2026, indexed annually (INASTI page; Embuild item). The base 'total invoice amount' is the guidance's wording, not the statutory base (the amount owed excluding VAT); the EUR 10,578.23 cap is the indexed statutory EUR 2,232.14 for 2026 as published by RSVZ.",
       "evidenceIds": ["e2", "e4"]
+    },
+    {
+      "text": "Mitigating circumstances: the fine may be set below the art. 17bis, § 1quinquies amount, but not lower than 40 pct. of that amount.",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Repetition within the year following notification of the decision imposing the § 1quinquies fine: a fine of double the amount referred to in art. 15/1, § 6 may be imposed; the passage states no cap for it.",
+      "evidenceIds": ["e8"]
     }
   ],
   "limitations": [
@@ -74,6 +91,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "riskeert uw onderneming een administratieve geldboete van 15% van het totale factuurbedrag, met een maximum van 10.578,23 euro in 2026."
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-480d18105e50960318975559",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 1quinquies. Loopt een administratieve geldboete ten bedrage van het bedrag bedoeld in artikel 15/1, § 6, op\nper vastgestelde inbreuk, doch evenwel begrensd tot een bedrag van 2.232,14 euro, de opdrachtgever of\naannemer die de in artikel 15/1, § 6, bedoelde storting niet verricht heeft en wanneer deze inbreuk vastgesteld is\ndoor een bevoegde ambtenaar van het Rijksinstituut voor de sociale verzekeringen der zelfstandigen. Het bedrag\nvan 2.232,14 euro is gekoppeld aan het indexcijfer bedoeld in artikel 14, § 1, en wordt op 1 januari van ieder jaar\naangepast."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, volgens de door de Koning\nbepaalde regels."
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-072f5b1e24ca60449d04edec",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan, wanneer verzachtende omstandigheden aanwezig zijn, een\nadministratieve geldboete onder het in § 1, § 1ter en § 1quater vermelde minimumbedrag of onder het in §\n1quinquies vermelde bedrag opleggen zonder dat de geldboete lager mag zijn dan 40 pct. van dat bedrag."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2f2ee966dc507a7bc4fe10a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij herhaling binnen het jaar dat volgt op de datum van kennisgeving van de beslissing tot oplegging van de\nadministratieve geldboete bedoeld in § 1quinquies, kan een administratieve geldboete van het dubbele van het\nbedrag bedoeld in artikel 15/1, § 6, worden opgelegd."
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-18a048a20d4381df95883dd1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De kennisgeving van de mogelijkheid tot het opleggen van de administratieve geldboete dient te gebeuren\nuiterlijk binnen een termijn van twaalf maanden na:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-18a048a20d4381df95883dd1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- de vaststelling van de inbreuk, voor wat betreft de gevallen bedoeld in artikel 17bis, §§ 1ter, 1quater of\n1quinquies."
     }
   ],
   "secondOpinions": [
@@ -88,16 +165,31 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-a20426bb-f2c8",
+      "propositionSha256": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-a20426bb-f2c8",
+      "reviewedAt": "2026-12-10T15:19:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
+    "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "46979f7c1b7c60b9c62642b7fb58b409174ac8e4943a7e853e29d702142a1412",
+    "propositionSha256": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the INASTI page and the Embuild Antwerpen item, which give the fine and the EUR 10,578.23 maximum for 2026 as guidance, beside art. 17bis, § 1quinquies as enacted (the withholding amount, capped at indexed EUR 2,232.14); the difference in base wording is recorded in the limitations. The 10 December line on Council of State advice 74.803 was checked against its passages and corrected."
+    "notes": "Formal review: read art. 17bis §§ 1quinquies, 2 and 2/1 and art. 17ter (notification within twelve months) of the consolidated royal decree no. 38, art. 15/1 § 6, the INASTI and Embuild guidance passages and the 2026 index decree figures; the MAJOR quantity findings are resolved: the fine is the art. 15/1 § 6 amount (15% of the amount owed excl. VAT) per established infringement, capped at EUR 2,232.14 indexed, the guidance's 'total invoice amount' and EUR 10,578.23 are labelled as guidance, and I recomputed 2,232.14 x 676.50/142.75 = 10,578.2326 (EUR 10,578.23); the 40% mitigation floor, the uncapped doubling on repetition within a year and the twelve-month notification period match the text. Relevant to a construction principal or contractor that fails to pay over the withholding. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-a20426bb-6d15",
+    "reviewedAt": "2026-12-10T15:18:06Z",
+    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
   "kind": "obligation",
   "title": "Contractors and subcontractors must enable registration before entering or leaving the site; data transmitted immediately (Programme Act 2026, art. 126)",
@@ -8,10 +8,15 @@
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Takes the necessary measures so that each such person can register before entering or leaving the site (new third paragraph of art. 31quinquies). Art. 126 also inserts 'onmiddellijk worden' so that registered data are immediately transmitted to the database.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Takes the necessary measures so that each person who enters the temporary or mobile construction site on its instructions can register before entering or leaving the site (third paragraph of art. 31quinquies). Art. 126 also inserts 'onmiddellijk worden' in the first paragraph, under which each contractor and each subcontractor ensures that the data of art. 31ter § 2, first paragraph, that relate to its own undertaking are actually and correctly registered and immediately forwarded to the database.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Scope of the section: it applies to temporary or mobile construction sites where works are carried out whose total amount excluding VAT is equal to or higher than EUR 500,000 (Welfare Act art. 31bis § 2).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -19,7 +24,12 @@
       "evidenceIds": ["e2", "e3"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "EUR 500,000 excluding VAT, boundary included ('gelijk is aan of hoger is dan').",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "Source is the archived Justel page of the Programme Act of 30 May 2026 as published (Belgian Official Gazette of 1 June 2026). It shows the amending wording only, not the consolidated Welfare Act of 4 August 1996 or Social Penal Code; read the consolidated articles before relying on the resulting text.",
@@ -72,6 +82,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze afdeling treedt in werking op de door de Koning te bepalen datum en uiterlijk op 1 januari 2027."
+    },
+    {
+      "id": "e4",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke aannemer en elke onderaannemer zorgt er voor dat de in artikel 31ter"
+    },
+    {
+      "id": "e5",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d8919dc1c0c81555db9cadb4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die betrekking hebben op zijn onderneming, daadwerkelijk en correct worden geregistreerd en [3 onmiddellijk worden]3 doorgestuurd naar de gegevensbank"
+    },
+    {
+      "id": "e6",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan [2 500.000]2 euro"
     }
   ],
   "secondOpinions": [
@@ -86,16 +126,31 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-7e9aa120-b3a6",
+      "propositionSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-7e9aa120-b3a6",
+      "reviewedAt": "2026-12-10T15:19:05Z",
+      "result": "docs/legal-knowledge/review/results/lp-7e9aa120c9d502ed50ef15ae-FINAL_REVIEW-run-fin-fable-7e9aa120-b3a6.json"
     }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
+    "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "01252c9a7998a05f62ce81c892cdb1dd6fc2cec87c283c07d3da1d2cee256e77",
+    "propositionSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 126 and 129 of the Programme Act of 30 May 2026 and art. 31bis of the saved Welfare Act; they support immediate transmission and each contractor's and subcontractor's measures so that its people can register before entering or leaving the site. The new line on Chamber documents 028, 037 and 042 matches those documents, which are not law and change no rule; it applies to a contractor or subcontractor on a site within the attendance registration."
+    "notes": "Formal review: read Programme Act 2026 arts. 125 to 130 and the consolidated Welfare Act arts. 31, 31bis to 31septies; the action now states both changes of art. 126 with the duty-holder and the 'own undertaking' limit of the first paragraph, the scope condition (EUR 500,000 excluding VAT, inclusive) is quoted from art. 31bis § 2, and the commencement (King, at the latest 1 January 2027; RD 16 September 2026 art. 8 sets 1 January 2027) and the RSZ/Beswic 1 April 2027 guidance conflict are recorded with the legal instrument as default. Applies to construction contractors and subcontractors on sites of at least EUR 500,000. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-7e9aa120-58d2",
+    "reviewedAt": "2026-12-10T15:18:49Z",
+    "result": "docs/legal-knowledge/review/results/lp-7e9aa120c9d502ed50ef15ae-FINAL_REVIEW-run-fin-opus-7e9aa120-58d2.json"
   }
 }
