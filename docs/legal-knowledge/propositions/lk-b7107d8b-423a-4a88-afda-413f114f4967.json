@@ -99,6 +99,16 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "ART. 12. (vanaf 2019-10-01)"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-106972f6665d7c325021f19f",
+      "versionId": "",
+      "versionStart": "2024-07-01",
+      "versionEnd": "2026-12-10",
+      "quote": "10° nieuw centraal stooktoestel : een centraal stooktoestel dat na de inwerkingtreding van dit besluit een van onderstaande handelingen heeft ondergaan :\na) het stooktoestel werd voor het eerst in gebruik genomen;\nb) de ketel of brander van het stooktoestel werd vervangen;\nc) het stooktoestel werd verbouwd;\nd) het stooktoestel werd verplaatst."
     }
   ],
   "actor": {
@@ -111,8 +121,8 @@
   },
   "conditions": [
     {
-      "text": "The appliance is 'new' within art. 2, 10° (first use, boiler or burner replaced, rebuilt or moved after 1 June 2007).",
-      "evidenceIds": ["e3"]
+      "text": "The appliance is 'new' within art. 2, 10°: after the decree's entry into force it was put into use for the first time, its boiler or burner was replaced, or it was rebuilt or moved.",
+      "evidenceIds": ["e3", "e10"]
     },
     {
       "text": "Liquid fuel: the inspector holds a recognition as liquid-fuel technician; gaseous fuel: as gas technician.",
@@ -137,19 +147,29 @@
   ],
   "quantities": [],
   "limitations": [
-    "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 7 from 4 October 2014; art. 12 from 1 October 2019. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
+    "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 7 from 4 October 2014; art. 12 from 1 October 2019; art. 2 from 1 July 2024 to 10 December 2026. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
     "Art. 7, § 2 and art. 12, § 4 read slightly differently for solid fuel (§ 2 adds the trained professional 'eveneens'; § 4 lists only gas and liquid recognitions); who else may inspect a solid-fuel appliance is not settled here.",
     "Recognition of technicians (categories, levels GI and GII, conditions, training, validity and withdrawal) is governed by VLAREL (decree of 19 November 2010), which this proposition does not read; arts. 16 to 30 of this decree (the former recognition chapters V and VI) appear only as '...' in the archived text.",
+    "Art. 2, 10° refers to the decree's entry into force without giving the date; that date was not taken from the saved text and is not claimed here.",
+    "Successor version: the saved Codex copy holds a new version of art. 2 from 11 December 2026 (passage p-d9bec3a37834d84cdc3003e3). It changes only 5° (the supervisor); definition 10° keeps the same wording there. This proposition quotes art. 2 in the version from 1 July 2024 to 10 December 2026; the reading it records is unchanged from 11 December 2026 as far as the saved text shows.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "1ca5372ad7bf3d8cba2e01fc0f92a51d314e4f63d283f3a9fd92f781b1e3695b",
+    "propositionSha256": "7e30150ed474e0146f4009fdaa3d41e751663a71322c9f54498aefafc0da25a3",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 2, 7 and 12 of the Flemish central heating decree were read; the owner's first-use inspection, who may inspect and the exemption for gas appliances first used before 1 June 2010 match. It applies to a heating installer or maintenance company working on central heating appliances in Flanders."
+    "notes": "Reviewed by Fable against the saved texts: arts. 2, 7 and 12 of the Flemish central heating decree were read. The definition of a new appliance (art. 2, 10°) had no quote and named a date the text does not give; the quote was added and the date removed. The quoted art. 2 version ends on 10 December 2026; the version from 11 December 2026 was compared and differs only in point 5°."
   }
 }

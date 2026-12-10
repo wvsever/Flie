@@ -45,17 +45,42 @@
       "versionStart": "2025-12-01",
       "versionEnd": "",
       "quote": "3° bouw- en infrastructuurwerken die al dan niet toegankelijk zijn voor het publiek waarvan de grondoppervlakte meer dan 2.500 m2 bedraagt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "dangerous-mixtures-royal-decree-1993-01-11",
+      "sourceSha256": "c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677",
+      "passageId": "p-6c6f8dcdbdf738d15bd34070",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(NOTA : opgeheven bij KB 2010-02-11/11, art. 27, 012; Inwerkingtreding : 01-06-2015)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "dangerous-mixtures-royal-decree-1993-01-11",
+      "sourceSha256": "c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677",
+      "passageId": "p-adb8c976c0bc35340c762255",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2. \" Gevaarlijk \" in de zin van dit besluit zijn de volgende stoffen en [3 mengsels]3 :"
     }
   ],
   "actor": {
-    "text": "The ASTRID safety commission (radio coverage for emergency services), as advisory body in the environmental permit procedure.",
+    "text": "The ASTRID safety commission referred to in the royal decree of 25 July 2008, as advisory body in the environmental permit procedure.",
     "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Is asked for advice and may give advice on permit applications for the listed building and infrastructure works.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The \"dangerous substances or preparations within the meaning of art. 1, § 2\" of the royal decree of 11 January 1993 are the substances and mixtures that article lists as dangerous (explosive, oxidising, flammable, toxic, harmful, corrosive, irritant, sensitising, carcinogenic, mutagenic, toxic for reproduction and dangerous for the environment). That royal decree was repealed with effect from 1 June 2015, so § 17 refers to a repealed text.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [
@@ -75,16 +100,37 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 35 is shown in its version from 1 December 2025. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "What the ASTRID commission may require (for example indoor radio coverage) is not stated in this paragraph and was not checked; the royal decrees referred to were not read.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "The royal decree of 11 January 1993 was read in its last Justel consolidation (dangerous-mixtures-royal-decree-1993-01-11, updated to 3 April 2014), which notes its repeal by the royal decree of 11 February 2010, art. 27, from 1 June 2015. No successor classification rules are archived (the decree itself refers in art. 1, § 1 to Regulation (EC) No 1272/2008, which was not read); how the reference in § 17 is to be read after the repeal is not settled by the saved texts.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "REJECT_RECOMMENDED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
+    }
   ],
   "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "5d66449045e611e0145605b7657f357cd30d4d2a62783a647f1f5c417e805ddb",
+    "propositionSha256": "d26b86be5a3da27157f2e74c912e9329972e3a05c0e6927db484551d66baddb7",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 35 § 17 of the 2015 permit decree was read and the quotes are exact, and 'kan advies verlenen' is correctly read as a power. It only sets when the ASTRID safety commission is consulted in the permit procedure, binds that body and the permit authority, and is of no use to a company running Flie."
+    "notes": "Reviewed by Fable against the saved texts: art. 35 § 17 was read again with the royal decree of 11 January 1993 now saved; the three cases (150 people, 25 m² underground, 2,500 m²) are as stated, the decree's repeal from 1 June 2015 is in its header note and the dangerous categories are listed in art. 1 § 2, a) to o). Reviewed, as before, as context for larger building projects; how the reference reads after the repeal stays open in the limitations."
   }
 }

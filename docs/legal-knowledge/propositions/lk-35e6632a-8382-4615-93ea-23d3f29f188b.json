@@ -55,6 +55,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het Rijksinstituut kan desgevallend bijkomende inlichtingen of de voorlegging van documenten vragen"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer u de webapplicatie CheckInhoudingsplicht of de webservice BillRetainment consulteert ter"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vermeld deze gestructureerde mededeling bij de betaling van de inhouding"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-45b42e3806f7a33108c54560",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moeten nagaan of hun aannemers of onderaannemers sociale schulden hebben (bij RSZ, PDOK/FBZB,"
     }
   ],
   "actor": {
@@ -69,6 +99,10 @@
     {
       "text": "RSVZ may, where appropriate, ask for additional information or documents showing that the withholding was applied correctly (third paragraph).",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Guidance (RSZ notice, INSTRUCTION; differs from this law text): for the social part, which in the notice includes RSVZ debts, the payer prepares the payment in Check Inhoudingsplicht or BillRetainment and states the structured communication obtained with the payment; the notice does not mention sending invoice data or an invoice copy to RSVZ.",
+      "evidenceIds": ["e6", "e7", "e8"]
     }
   ],
   "exceptions": [],
@@ -82,8 +116,9 @@
   "limitations": [
     "Justel copy of the royal decree of 17 July 2024 saved on 4 December 2026; consolidated text, later amendments and the authentic Gazette publication of 26 July 2024 were not verified.",
     "Art. 3 of the decree (not cited here) ties its entry into force to chapter 1 of title 5 of the Programme Act of 22 December 2023, while the Justel header states 1 July 2024; the date from which withholding toward RSVZ applies in practice was not verified (the regulatory register still records the RSVZ start as unfound).",
-    "The channel or format for sending this information (form, web service, payment communication) is not stated in this passage; RSVZ guidance was not checked.",
-    "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule."
+    "The decree states no channel or format for sending this information. RSZ guidance (`rsz-withholding-contractors-clients-notice`, INSTRUCTION) routes the RSVZ part through RSZ's payment preparation and structured communication (new condition). The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage. No saved text says that this preparation fulfils art. 53bis/2, and none mentions the invoice copy. RSVZ's own guidance was not checked for the channel.",
+    "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Follow-up 2026-12-10: RSZ's notice and the (unquoted) BillRetainment OpenAPI v2.1 were read for the channel; they cover invoice number, date and amount through the payment preparation but not the invoice copy, and they send the payment to RSZ's account (register conflict 24). The RSVZ start date (register conflict 4) stays open. Claims from the decree unchanged."
   ],
   "secondOpinions": [
     {
@@ -93,14 +128,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "61712103ae07ee051ea1c8ab885e8fa613580fe408ff5a5d3a2f9fc57e098559",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 53bis/2 as inserted by the royal decree of 17 July 2024 with arts. 53bis/1 and 53bis/3; the quotes support the information to send with the transfer and RSVZ's power to ask for more. It applies to a company that must apply the RSVZ withholding."
-  }
+  "review": null
 }

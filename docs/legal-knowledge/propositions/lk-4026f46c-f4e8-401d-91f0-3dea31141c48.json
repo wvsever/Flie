@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
   "kind": "prohibition",
-  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 40: without the distribution network operator's prior written agreement, the height of the cover above a pipe may not be changed (the text adds \"so that the required burial depth is respected\"), the pipe may not come to lie in a foundation layer or masonry, no hard material may be within 10 cm of a distribution installation, and no other underground installations may be placed lengthwise in the vertical plane above distribution installations",
+  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 40: without the distribution network operator's prior written agreement, the cover above a pipe may not be changed so that the required burial depth is no longer respected, the pipe may not come to lie in a foundation layer or masonry, no hard material may be within 10 cm of a distribution installation, and no other underground installations may be placed lengthwise in the vertical plane above distribution installations",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -80,7 +80,7 @@
   },
   "conditions": [
     {
-      "text": "Applies also to existing distribution installations (art. 7).",
+      "text": "Applies also to existing distribution installations (art. 3, third paragraph).",
       "evidenceIds": ["e6"]
     }
   ],
@@ -94,25 +94,32 @@
   ],
   "limitations": [
     "Archived Justel text of the Flemish government decree of 29 May 2026 (Gazette 16 July 2026, in force 26 July 2026 per the Justel header; SHA-256 c9692fa8…). The passages carry no version dates; whether the text was amended after it was archived, and whether it is in force unchanged on 9 December 2026, was not verified. The extraction replaced the degree and section signs (and some accented letters) with U+FFFD, so the quotations avoid them and numbered points are paraphrased.",
-    "Point 1 reads literally that the height of the cover may not be changed without the operator's prior written agreement \"so that\" the required burial depth is respected; it is read here in that literal, wider sense (any change of the cover height needs the agreement, the clause giving its purpose), not only as a ban on changes that break the depth. The Gazette text was not compared.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Point 1 reads literally that the cover may not be changed \"so that\" the required depth is respected; read here as meaning the cover may not be changed in a way that breaks the required burial depth, which should be checked against the Gazette text.",
+    "The rule on existing installations is art. 3, third paragraph (art. 78 cites it so); the index labels that passage \"Art. 7\" only because its sentence begins with \"Artikel 7 tot en met 10\".",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "f5152689b797e245bbe077009285bc08cd01cbc80b899b8db508e6cd88c4fb0f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 7 and 40 of the Flemish gas distribution safety decree were read; the title now follows the literal text of point 1, and the four acts needing the operator's prior written agreement match. It applies to road, paving and utility contractors working above gas pipes."
-  },
   "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
-      "verdict": "CORRECTED",
+      "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "9f13199b9119be32f56441739f7305e3df315f7cd1f85f3bca2361cf6bafe0d9",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 40 was read in full with arts. 37 to 42; the four points needing the operator's prior written agreement and the 10 cm figure match, and the awkward wording of point 1 is named in the limitations. It applies to road, paving and utility contractors."
+  }
 }

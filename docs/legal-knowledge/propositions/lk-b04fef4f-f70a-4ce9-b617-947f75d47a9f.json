@@ -55,6 +55,16 @@
       "versionStart": "2025-12-01",
       "versionEnd": "",
       "quote": "1° de toezichthouder die conform titel XVI van het DABM bevoegd is als de vergunningsaanvraag betrekking heeft op de exploitatie van een ingedeelde inrichting of activiteit;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-860da2b5703d0d37a7f32299",
+      "versionId": "1533857",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "Het bevoegde bestuur stelt de beslissing met een digitale zending uiterlijk tien dagen na de datum waarop de beslissing is genomen of de beslissingstermijn is verstreken, ter beschikking van de volgende instanties :\n1° het college van burgemeester en schepenen;"
     }
   ],
   "actor": {
@@ -62,8 +72,8 @@
     "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Makes the decision available by secure delivery to the applicant, any appellant and, on request, the supervising architect, and sends it to listed bodies, including the water distribution operator and sewer manager for demolition permits and the environmental supervisor for classified installations.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Makes the decision available by secure delivery to the applicant, any appellant and, on request, the supervising architect; makes it available digitally to listed authorities, the college of mayor and aldermen among them; and sends it to further listed bodies, including the water distribution operator and sewer manager for demolition permits and the environmental supervisor for classified installations.",
+    "evidenceIds": ["e1", "e2", "e6", "e3", "e4", "e5"]
   },
   "conditions": [
     {
@@ -79,23 +89,37 @@
   "timing": [
     {
       "text": "At the latest ten days after the date of the decision or the expiry of the decision period (tacit decision).",
-      "evidenceIds": ["e1", "e3"]
+      "evidenceIds": ["e1", "e6", "e3"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 62 is shown in its version from 1 December 2025. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
     "The first part of art. 62 (passage p-860da2b5…) was read as context outside the assigned passages. VCRO art. 4.2.1 was not checked, nor what the water and sewer operators do with the decision; nothing here creates a duty for the contractor.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "REJECT_RECOMMENDED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "78b91c3d55a5cd4b9416125f645a3108c128ac009b0e73d0048656b21a34605f",
+    "propositionSha256": "3000c57eb51ff8730d21793ee28aecb097158ebee06bb23afa9f368b76697e5b",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 62 of the 2015 permit decree (version from 1 December 2025) was read in full and the quotes are exact, but it only sets to whom and when the authority sends its decision. It binds the authority, creates nothing for the contractor, and is of no use to a company running Flie."
+    "notes": "Reviewed by Fable against the saved texts: read art. 62 in full; delivery within ten days to the applicant, an appellant and on request the supervising architect, digital delivery to the listed authorities and sending to the water and sewer operators for demolition are as stated. Added first: the quote for the digital delivery. It applies to a company as applicant; the delivery is the authority's task."
   }
 }

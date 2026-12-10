@@ -105,10 +105,20 @@
       "versionStart": "2025-12-15",
       "versionEnd": "",
       "quote": "§5. Als uit het EEG-certificaat van overeenstemming of uit een ander document dat door een overheidsinstantie is aanvaard, een andere emissienorm, een andere categorie of een ander brandstoftype voor het voertuig kan worden afgeleid dan de emissienorm, de categorie of het brandstoftype die in de LEZ-databank is opgenomen, dan kan de titularis van het voertuig de emissienorm, de categorie of het brandstoftype in de LEZ-databank laten aanpassen aan de hand van de voormelde documenten."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1",
+      "passageId": "p-cbb1937937a4eed606065065",
+      "versionId": "1535122",
+      "versionStart": "2025-12-15",
+      "versionEnd": "",
+      "quote": "1° voor voertuigen van de categorie M1:"
     }
   ],
   "actor": {
-    "text": "The LEZ database manager deriving a standard, and the holder of a vehicle whose standard is unknown or wrongly recorded.",
+    "text": "The holder (titularis) of a vehicle of category M, N or T whose emission standard is unknown or wrongly recorded. The text does not name who derives the standard; it only says that the derived standard is entered in the LEZ database.",
     "evidenceIds": ["e1", "e7", "e10"]
   },
   "action": {
@@ -117,12 +127,12 @@
   },
   "conditions": [
     {
-      "text": "Unknown means: for Belgian vehicles, not recorded in the Crossroads Bank for Vehicles; for foreign vehicles, not on the registration certificate and not in the foreign register data reachable through the national contact point.",
+      "text": "Unknown means: for Belgian vehicles, not recorded in the Crossroads Bank for Vehicles; for foreign vehicles, not on the registration certificate, or not in the foreign register data reachable through the national contact point.",
       "evidenceIds": ["e1"]
     },
     {
       "text": "Tables exist for M1, N1 weight class I, M2 and N1 weight classes II and III, N2 up to 2610 kg reference mass, M3/N2 over 2610 kg/N3, and T vehicles of 130 kW or more.",
-      "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
+      "evidenceIds": ["e11", "e2", "e3", "e4", "e5", "e6"]
     },
     {
       "text": "Weight classes I to III are those of a van in annex I to Regulation (EC) No 715/2007; reference mass is that of art. 3, point 3, of that regulation.",
@@ -159,16 +169,30 @@
     "Archived Codex Vlaanderen consolidation of the Flemish government decree of 26 February 2016 on low-emission zones (SHA-256 17924cb5…), which already contains the changes of the government decree of 28 November 2025 (in force 15 December 2025). Codex records, in the metadata of the 28 November 2025 decree and not in a quotable passage, an action for annulment before the Council of State (G/A 247.278/XIV-40.059) still pending; its outcome, and whether the quoted versions are still in force on 9 December 2026, were not verified.",
     "Only some rows of each table are quoted; the M1, N2 up to 2610 kg and T tables and the later rows (Euro 6, 6d-temp, 6d) were read in the passages but not quoted. A derived standard is a fallback, not the vehicle's actual standard.",
     "Flie can show the derived standard as an estimate next to the company's own recorded standard, but must not present it as the official value in the LEZ database.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "29677ad926b6e3cd5158a6be6adc5cd062a1128f465c919be26de6225da5a079",
+    "propositionSha256": "4c91391264142293720aa613e9f51150b5d9a05c7a47de65da8505c84d3f1607",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 2 §§ 3-6 of the LEZ government decree (version from 15 December 2025) were read; the meaning of an unknown standard, the quoted table rows and the correction by registration by the day after entering match. It applies to a company whose vehicles' Euro standard is not recorded."
+    "notes": "Reviewed by Fable against the saved texts: read art. 2 §§ 3 to 6 of the government decree of 26 February 2016 with every table; the quoted rows and dates match. Corrected first: a foreign standard is unknown when it is not on the certificate or not in the register data (the text says 'of'), the M1 table is now quoted and the actor no longer names who derives the standard. It applies to a company that records the Euro standard of its vehicles. The annulment action pending before the Council of State against the decree of 28 November 2025 is named in the limitations; the saved text shows this version in force and the outcome must be re-checked."
   }
 }
