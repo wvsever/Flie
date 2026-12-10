@@ -65,6 +65,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De omtreklichten en reflectoren, vermeld in het eerste lid, die aan de voorzijde zichtbaar zijn, zijn wit. De omtreklichten en reflectoren, vermeld in het eerste lid, die aan de achterzijde zichtbaar zijn, zijn rood."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+      "passageId": "p-1657207a17d5bc7540b1eeff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de ladingen die zodanig buiten de zijkant van het voertuig komen dat hun uiterste zijkant zich op meer dan 0,40 meter van de buitenrand van het lichtdoorlatende gedeelte van het standlicht bevindt, door omtreklichten en reflectoren gesignaleerd"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45",
+      "passageId": "p-1657207a17d5bc7540b1eeff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij een voertuig dat krachtens het koninklijk besluit van 15 maart 1968 zijreflectoren moet hebben, worden naast die zijreflectoren bijkomend een of meer oranje zijreflectoren op de lading aangebracht"
     }
   ],
   "actor": {
@@ -73,12 +93,20 @@
   },
   "action": {
     "text": "Signal the projecting load with the striped board and, when lights are required, with a red light, orange reflectors and outline lamps as prescribed.",
-    "evidenceIds": ["e1", "e2", "e3", "e6"]
+    "evidenceIds": ["e1", "e2", "e3", "e6", "e7"]
   },
   "conditions": [
     {
       "text": "The rear marking is needed when the load projects more than one metre behind the vehicle.",
       "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "Outline lamps and reflectors for a sideways projection apply when the vehicle must be lit and the load reaches more than 0.40 m beyond the outer edge of the position lamp.",
+      "evidenceIds": ["e7", "e6"]
+    },
+    {
+      "text": "Extra orange side reflectors on the load are required only for a vehicle that must have side reflectors under the royal decree of 15 March 1968, and only where the distance to the rearmost vehicle reflector exceeds three metres; for other vehicles they are optional (art. 37 § 3).",
+      "evidenceIds": ["e8", "e5"]
     }
   ],
   "exceptions": [],
@@ -91,9 +119,26 @@
   ],
   "limitations": [
     "Archived Justel consolidation of the Flemish government decree of 19 July 2024 establishing the Flemish traffic regulation (Gazette 20 September 2024, text updated to 10 July 2026; SHA-256 2edd9dd4…). The extraction replaces some characters (§, °, ë) with a replacement character; the quotations keep it. Art. 62, as amended by the decree of 26 June 2026, sets entry into force on 1 June 2027, while the document header still reads 1 September 2026; on 9 December 2026 this rule is read as not yet in force, and the 1975 Road Code applies until then. Not verified against the Belgian Official Gazette.",
-    "Art. 36 (not in the assigned batch) was read for the board's description. The side-projection threshold (more than 0.40 m from the outer edge of the position lamp) is in art. 37 § 4, whose opening words contain extraction artefacts and are summarised rather than quoted.",
+    "Art. 36 (not in the assigned batch) was read for the board's description. Review on 10 December 2026 added quotations of art. 37 § 4 (sideways projection over 0.40 m, when the vehicle must be lit) and § 2 (extra side reflectors only for vehicles that must have side reflectors under the royal decree of 15 March 1968).",
     "Terms take the meaning of the federal royal decree of 3 June 2024 on the Code of the public road (art. 2), which is not archived with this source and was not read.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
+    "propositionSha256": "e2bc612f064cc1631f7e0feea28f0931c84917e6423771f4357d70382e2c9a25",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: added quotations of art. 37 §§ 2 and 4, so the side-projection threshold and the vehicles needing extra side reflectors are now quoted. The rule applies from 1 June 2027 and is not yet in force."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
   "kind": "exception",
-  "title": "VLAREM II arts. 5.6.1.2.11 §§ 1-3 and 5.17.4.2.11 §§ 1-4 (underground tanks, versions from 1 January 2025): tanks permitted on 1 January 1993 (or with a renewal pending then), in use on 1 September 1991 without classification under the ARAB, or notified before 1 July 1993 are existing tanks for flammable liquids and for group 1 and 2 dangerous liquids, and remain so on permit renewal (also gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995; group 3 dangerous liquids: tanks permitted on 1 May 1999 or with a renewal pending then); the distance and prohibition rules and the construction and installation rules for tanks, pipes and filling point do not apply to them, but their first general inspection was due by dates between 1997 and 2003 and periodic inspections follow afterwards",
+  "title": "VLAREM II arts. 5.6.1.2.11 §§ 1-3 and 5.17.4.2.11 §§ 1-4 (underground tanks, versions from 1 January 2025): tanks for flammable liquids and for dangerous liquids of groups 1 and 2 permitted on 1 January 1993 (or with a renewal pending then), in use on 1 September 1991 without classification under the ARAB, or notified before 1 July 1993 are existing tanks (group 3 tanks: permitted on 1 May 1999 or with a renewal pending then), and remain so on permit renewal (also gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995); the distance and prohibition rules and the construction and installation rules for tanks, pipes and filling point do not apply to them, but their first general inspection was due by dates between 1997 and 2003 and periodic inspections follow afterwards",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -140,16 +140,16 @@
   },
   "conditions": [
     {
-      "text": "Existing tanks for flammable liquids and for group 1 and 2 dangerous liquids are those permitted on 1 January 1993 or with a permit renewal pending on that date, those already in use on 1 September 1991 that were not classified under title I of the ARAB, and those notified before 1 July 1993 under title I of VLAREM; they keep that status on permit renewal.",
+      "text": "For flammable liquids and dangerous liquids of groups 1 and 2, existing tanks are those permitted on 1 January 1993 or with a permit renewal pending on that date, those already in use on 1 September 1991 that were not classified under title I of the ARAB, and those notified before 1 July 1993 under title I of VLAREM; they keep that status on permit renewal.",
       "evidenceIds": ["e2", "e7"]
+    },
+    {
+      "text": "For dangerous liquids of group 3, existing tanks are those whose operation was permitted on 1 May 1999 or whose permit renewal was pending on that date; they keep that status on permit renewal.",
+      "evidenceIds": ["e12"]
     },
     {
       "text": "For dangerous liquids, gas-oil or fuel-oil tanks under rubric 17.3.2.1.1, 1°, a), first filled before 1 August 1995 are also existing tanks.",
       "evidenceIds": ["e8"]
-    },
-    {
-      "text": "For group 3 dangerous liquids, existing tanks are those permitted on 1 May 1999 or with a permit renewal pending on that date; they keep that status on permit renewal.",
-      "evidenceIds": ["e12"]
     }
   ],
   "exceptions": [],
@@ -173,11 +173,26 @@
   ],
   "secondOpinions": [
     {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "1ed36e79484132fb2e9075cf979993498a12831cb2f84e9f7c9d2a5281eeab86",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): adopted main's full § 2 quote for group 3 tanks with its retention sentence and added 'they keep that status on permit renewal' to our condition; the rest of our wording kept."
+  }
 }

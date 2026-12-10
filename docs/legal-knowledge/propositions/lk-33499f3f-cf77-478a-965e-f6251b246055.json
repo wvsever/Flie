@@ -4,7 +4,7 @@
   "kind": "threshold",
   "title": "Arbitration clause valid only for senior employees above an indexed annual wage threshold",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
     {
       "id": "e1",
@@ -25,6 +25,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(NOTA : het bedrag van 32.200 EUR wordt bij indexering gebracht op 66.441 EUR <VARIA 2015-11-04/01, art. M; Inwerkingtreding : 01-01-2016>)"
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-c9caaca4f9d198e00dbe85e2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "of in een afdeling of bedrijfseenheid van de onderneming beheersverantwoordelijkheid heeft die kan worden vergeleken met die voor de gehele onderneming"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e900bc22f5372b9d493768e1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werknemers en hun werkgevers mogen zich niet vooraf verbinden geschillen die uit de overeenkomst kunnen ontstaan, aan scheidsrechters voor te leggen."
     }
   ],
   "actor": {
@@ -33,7 +53,7 @@
   },
   "action": {
     "text": "An arbitration clause, otherwise excluded by article 13, is valid only for an employee earning above the threshold who is in charge of day-to-day management or has comparable management responsibility for a division or business unit.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "conditions": [],
   "exceptions": [],
@@ -47,15 +67,31 @@
   "limitations": [
     "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
     "Article 69. Article 13 was not read. Current indexed amount not verified.",
-    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
+    "Review 2026-12-10 (Opus, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns arbitration clauses in employment contracts of senior white-collar employees, part of the employment and payroll scope of that entry, as for the other propositions on this Act. Art. 13 (no prior agreement to arbitrate disputes arising from the contract) is saved and now quoted, and the division or business-unit management alternative of art. 69 is quoted."
   ],
-  "review": null,
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: arts. 13 and 69 of the Employment Contracts Act were read; art. 13 bars agreeing in advance to arbitration and art. 69 allows it only for an employee above the indexed wage threshold with general or comparable management duties. It applies to an employer of senior staff; the current indexed amount is not in the saved text and the proposition says so."
+  },
   "secondOpinions": [
     {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ]
 }

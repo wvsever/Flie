@@ -1668,3 +1668,19 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — Legal research propositions (P1, P2 and P3 batches) and every ticket that relies on them.
 
 **Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)
+
+## D-9583b168-c77c-49d4-9987-ef999f187fab
+
+**Opus also records the research review decision on legal propositions**
+
+**Status** — Decided by the project owner on 10 December 2026 ("Use Opus"), after the account reached its Fable usage limit partway through the review of the remaining propositions.
+
+**Decision and reason** — Under the same rules and conditions as [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b), Opus may record the `review` decision of a proposition, so the review need not wait for the Fable limit to reset. The record names `"reviewer": "Opus"`, so it stays clear which model reviewed which proposition. Decisions already recorded by Fable stand.
+
+**Conditions** — A proposition reviewed by Opus is "reviewed by Opus against the saved texts", never "validated", and not legal advice. All conditions of [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b) apply unchanged, including the separate process of [ADR 0025](adr/0025-compliance-engine.md) for executable rules.
+
+**Alternatives considered** — Waiting until the Fable limit resets on 15 December 2026, or stopping the review where it stood.
+
+**Affected tickets** — Legal research propositions (P1, P2 and P3 batches).
+
+**Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)

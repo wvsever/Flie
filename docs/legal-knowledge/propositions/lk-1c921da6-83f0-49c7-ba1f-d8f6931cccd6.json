@@ -68,6 +68,26 @@
     },
     {
       "id": "e7",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-3ba4554a7fab5e107f0d3313",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Voor de exploitatie van een ingedeelde inrichting of activiteit van de eerste of de tweede klasse of voor de verandering ervan is een omgevingsvergunning vereist"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-3ba4554a7fab5e107f0d3313",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Voor de exploitatie van een ingedeelde inrichting of activiteit van de derde klasse of voor de verandering ervan is een meldingsakte vereist"
+    },
+    {
+      "id": "e9",
       "sourceId": "flemish-vlarem-ii-1995",
       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
       "passageId": "p-e81a5ebb6b77c37ef6410193",
@@ -83,7 +103,7 @@
   },
   "action": {
     "text": "Must notify (class 3) or obtain an environmental permit (classes 2 and 1) for such dewatering according to its net pumped flow, unless the exception for at most 150 m³ a year outside protection zone type III applies.",
-    "evidenceIds": ["e1", "e2", "e3", "e5", "e6"]
+    "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"]
   },
   "conditions": [
     {
@@ -96,7 +116,7 @@
     },
     {
       "text": "The flows in rubric 53 are the total capacity of all groundwater extractions that, with other installations, form one environmental-technical unit (art. 1.1.2), not the flow of a single pump or well.",
-      "evidenceIds": ["e7"]
+      "evidenceIds": ["e9"]
     }
   ],
   "exceptions": [
@@ -123,9 +143,15 @@
     "Distinct from subrubric 53.2 (dewatering technically needed for carrying out works or laying utilities), whose classes are recorded in lk-5875fe4f-d972-44ae-8b6a-f33198eb3a8d; whether a pump left in a finished building is 53.2 or 53.5 depends on the facts and was not determined here. The sectoral conditions for 53.5 (arts. 5.53.6.1/1.x) were researched in P1-090.",
     "Read as context but not claimed: subrubric 53.5, 2° (water management in mining-subsidence areas).",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
     {
       "reviewer": "Claude Opus",
       "reviewedOn": "2026-12-10",
@@ -133,5 +159,14 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "282b608a7b3ec10bdeec087a59608ca508ecd54ce7c166f8a8c433415ddf9180",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): rubric 53.5 and exception c still support the classes; main's condition on total flow per environmental-technical unit cited e7, which the merge had given to a DABM quote, so main's rubric 53 quote was added as e9 and the condition now cites it."
+  }
 }
