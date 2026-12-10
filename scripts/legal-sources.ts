@@ -7947,6 +7947,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8e133c61edadd3f490759d7a84c5889172b1705afe08176f24c01546c4cea076',
   },
   {
+    id: 'dpa-advice-2026-24-programme-act-social-fraud-attendance',
+    title:
+      'Data Protection Authority advice 24/2026 of 23 February 2026 on the draft Programme Act, title 6 social fraud, attendance registration (not law)',
+    url: 'https://www.autoriteprotectiondonnees.be/publications/avis-n0-24-2026.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '928e01d815b55cfeeb41cb06046d99699613a65f79c6fdd9770126d74953a554',
+  },
+  {
+    id: 'dpa-advice-2026-142-construction-attendance-royal-decree',
+    title:
+      'Data Protection Authority advice 142/2026 of 1 July 2026 on the draft royal decree amending the royal decree of 11 February 2014 on electronic attendance registration on temporary or mobile sites (not law)',
+    url: 'https://www.autoriteprotectiondonnees.be/publications/avis-n0-142-2026.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'ed4e876a7c344132ccdd4e72e275028c0154e8231cf3829d5ea1b0bfac9ec7a6',
+  },
+  {
     id: 'bouwunie-building-holiday-2027',
     title: 'Bouwunie, building holiday 2027 by region (not law)',
     url: 'https://www.bouwunie.be/sites/default/files/2026-10/Bouwvakantie%202027.pdf',
@@ -8196,6 +8218,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '3aa4aa357c83ae715d1ec8a6ea6157129ccdfbff27fde8cd466df87bc7ef4eb0',
+  },
+  {
+    id: 'fps-employment-labour-law-modernisation-2026-06-01-news',
+    title:
+      'FOD WASO news, modernisation of labour law from 1 June 2026: the two Acts of 18 May 2026 (voluntary overtime, work rules and other measures) (not law)',
+    url: 'https://werk.belgie.be/nl/news/modernisering-van-het-arbeidsrecht-vanaf-1-juni-2026-nieuwe-maatregelen-die-uitvoering-geven',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd626a6e07ba20f4e97368b864a28d735ae3dd0ced27b64f7a5df6d85ef7c81f5',
   },
   {
     id: 'brugel-decision-80-2018-technical-regulations',
