@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+  "kind": "threshold",
+  "title": "VLAREMA art. 5.5.4.4 (version from 1 July 2024 to 31 December 2026): every 10 m3 batch of business residual waste sent to incineration may hold, since 1 January 2023, at most three pieces each of recyclable paper and cardboard, wood, rubble, EPS and hard plastics over 0.5 m2, three metal pieces over 0.25 m2 or 1 m, 60 litres of rubble, and no tyres, hazardous waste, WEEE, asbestos-cement or asbestos-containing or asbestos-suspect waste, non-tar asphalt rubble, cellular concrete or plasterboard over 0.5 m2; sorting residues may not be landfilled",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-02e9ea97f5d2d17760d511ca",
+      "versionId": "1499467",
+      "versionStart": "2024-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Elke willekeurige partij van 10 m3 bedrijfsrestafval, ongeacht de dichtheid, die naar verbranding wordt afgevoerd of verbrand, mag voor de afvalstromen, vermeld in punt 1° en 2°, samengesteld zijn uit:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-02e9ea97f5d2d17760d511ca",
+      "versionId": "1499467",
+      "versionStart": "2024-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "a) maximum drie stukken recycleerbaar papier en karton met een oppervlakte van meer dan 0,5 m2;\nb) maximum dertig liter samen verpakt papier en karton;\nc) maximum drie stukken houtafval met een oppervlakte van meer dan 0,5 m2 met inbegrip van stukken houtafval waar metalen aan vastgemaakt zijn;\nd) maximum dertig liter samen verpakt houtafval;\ne) maximum drie stukken groenafval met een lengte van meer dan 0,5 m;\nf) maximum zestig liter samen verpakt groenafval;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-924f69bc071cf068795c0e01",
+      "versionId": "1499467",
+      "versionStart": "2024-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "g) maximum drie stukken metaal met een oppervlakte van meer dan 0,25 m2 of met een lengte van meer dan 1 m;\nh) maximum drie stukken recycleerbaar textielafval met een oppervlakte van meer dan 0,25 m2;\ni) maximum drie stukken puin met een oppervlakte van meer dan 0,5 m2;\nj) maximum zestig liter puinafval;\nk) maximum één pakket transparante of witte kunststoffolie van meer dan 30 liter;\nl) maximum drie stukken EPS en recycleerbare harde kunststoffen met een oppervlakte van meer dan 0,5 m2;\nm) maximum vijftig stukken PMD;\nn) nul afvalbanden;\no) nul stukken gevaarlijk afval, AEEA, kga, asbestcement en asbesthoudende en asbestverdachte afvalstoffen;\np) Nul stukken niet-teerhoudend asfaltpuin, funderingsmaterialen die niet conform de bepalingen van het eenheidsreglement gerecycleerde granulaten kunnen verwerkt worden met een korrelgrootte boven 60 mm;\nq) Nul stukken cellenbeton met een korrelgrootte boven 60 mm;\nr) Nul stukken gipskartonplaten, gipsblokken met een oppervlakte van meer dan 0,5 m²;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-924f69bc071cf068795c0e01",
+      "versionId": "1499467",
+      "versionStart": "2024-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "4° het sorteer(zeef)residu van bedrijfsrestafval wordt als brandbare afvalstof beschouwd en mag dus conform artikel 4.5.1 niet gestort worden, ook niet na verdere verwerking. Dit materiaal komt niet in aanmerking voor de afwijkingen, vermeld in artikel 4.5.1, tweede lid, ook niet na verdere verwerking."
+    }
+  ],
+  "actor": {
+    "text": "The collector, dealer or broker of business residual waste, or the processor that sends it to incineration; indirectly the producer whose container is checked.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Ensures that each 10 m3 batch of business residual waste sent to incineration, after any post-sorting, stays within the listed piece and volume limits.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The sorting residue of business residual waste counts as combustible waste and may not be landfilled, even after further treatment.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Per 10 m3 since 1 January 2023: at most 3 pieces of recyclable paper and cardboard over 0.5 m2 and 30 litres packed together; 3 pieces of wood over 0.5 m2 and 30 litres packed; 3 pieces of green waste over 0.5 m and 60 litres packed.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Per 10 m3: at most 3 metal pieces over 0.25 m2 or 1 m long, 3 textile pieces over 0.25 m2, 3 rubble pieces over 0.5 m2, 60 litres of rubble, one package of transparent or white film over 30 litres, 3 pieces of EPS and hard plastics over 0.5 m2, 50 pieces of PMD; zero tyres, hazardous waste, WEEE, small hazardous waste, asbestos-cement and asbestos-containing or asbestos-suspect waste, non-tar asphalt rubble and unfit foundation material over 60 mm, cellular concrete over 60 mm, and plasterboard or gypsum blocks over 0.5 m2.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.5.4.4 is shown in its version from 1 July 2024 to 31 December 2026. The archived file holds a future version from 1 January 2027 (Codex ID 1499469, not in the passage index) which, read in the raw file, adds zero pieces of glass wool and rock wool and of bituminous roofing or sealing material over 0.5 m2. Re-check from 1 January 2027.",
+    "The limits bind the collector or processor; the producer's own duty is separate collection under art. 4.3.2. The pre-2023 limits in the same article are historical.",
+    "For Flie: at most an office reminder or a field on the site's waste record, kept as the company's own unvalidated record; never a block on workers, and Flie must not decide that the rule applies or is met.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
