@@ -4,7 +4,7 @@
 
 You are a REVIEWER session of the legal review factory. The orchestrator gives you: your `sessionId`, your model family, the package ID, the base commit, the bundle file and the result file path. You write that one result file and nothing else: no proposition edits, no commits.
 
-**Blindness.** Do not open `docs/legal-knowledge/review/results/`, `docs/legal-knowledge/research-results/` or `docs/legal-knowledge/review/pilot/`, and do not read the `review` or `secondOpinions` fields of the propositions under review. The bundle (made by `scripts/legal-review-package.py`) leaves them out. Set `attestation.blind` to `true` only if this held.
+**Blindness.** Do not run `legal-factory.py metrics`, `record` or `legal-pilot.py`: they print other reviewers' conclusions. Do not open `docs/legal-knowledge/review/results/`, `docs/legal-knowledge/research-results/` or `docs/legal-knowledge/review/pilot/`, and do not read the `review` or `secondOpinions` fields of the propositions under review. The bundle (made by `scripts/legal-review-package.py`) leaves them out. Set `attestation.blind` to `true` only if this held.
 
 **Reading.** Use the bundle: each proposition, its `inputSha256`, its `dependencyDigests` and the cited passages with neighbouring passages. For more context, grep `docs/legal-knowledge/generated/sources/<sourceId>.md`; do not read whole large files. Surrounding provisions, definitions, exceptions, amendments and in-force dates matter. Binding legislation outranks guidance and commentary; guidance stated as law is a finding. Never invent wording, dates, thresholds or conclusions. A text that is not archived goes into `unreadSources`, and a claim that depends on it must be stated as limited.
 
@@ -25,7 +25,7 @@ You are a REVIEWER session of the legal review factory. The orchestrator gives y
    "notes":"short"}],
  "blocked":[],
  "checks":[{"command":"python3 scripts/legal-review.py check","result":"PASS|FAIL","kind":"EVIDENCE","seconds":0},
-           {"command":"python3 scripts/legal-factory.py metrics (graph.errors)","result":"PASS|FAIL","kind":"GRAPH"}],
+           {"command":"python3 scripts/legal-factory.py graph","result":"PASS|FAIL","kind":"GRAPH"}],
  "effort":{"toolCalls":0}}
 ```
 
