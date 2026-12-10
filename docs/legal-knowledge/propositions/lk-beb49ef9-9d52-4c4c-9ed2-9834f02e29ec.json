@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "VLAREM archived groundwater level monitoring for large groundwater abstractions",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": [
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -45,44 +47,77 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "ART. 5.53.4.6. (vanaf 2019-10-01)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e5105981344cd985ee9aa7db",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "",
+      "quote": "§ 1. Deze afdeling is alleen van toepassing op activiteiten die in de eerste klasse ingedeeld zijn van rubriek 53.5.2°, c), 53.6, 53.7, 53.8 en 53.12."
     }
   ],
   "actor": {
-    "text": "Operator of a groundwater abstraction in section 5.53.4 (permitted volume above 30,000 m3 a year).",
-    "evidenceIds": ["e4"]
+    "text": "Operator of a groundwater abstraction to which section 5.53.4 applies: since 8 April 2025 only activities classified in the first class of rubrics 53.5, 2°, c), 53.6, 53.7, 53.8 and 53.12 (the section heading in the table of contents still speaks of a permitted volume above 30,000 m3 a year).",
+    "evidenceIds": [
+      "e5",
+      "e4"
+    ]
   },
   "action": {
     "text": "Measure the groundwater level in the most central production well and the monitoring wells at least monthly, and once a year after stopping abstraction for at least 24 hours.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "The 24-hour stop is not required with automatic level recording at least every 6 hours in the central well and every monitoring filter.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     },
     {
       "text": "The annual stop duration can differ if the permit says otherwise.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "timing": [
     {
       "text": "At least monthly; once a year after a stop of at least 24 hours.",
-      "evidenceIds": ["e1", "e2"]
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Automatic recording at least every 6 hours.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "limitations": [
-    "The section scope ('vergunde volume meer dan 30.000 kubieke meter per jaar') comes from the section heading in the source table of contents (passage p-8865362775946ceefe7fda60, outside this batch). Whether temporary construction dewatering (bemaling) falls under section 5.53.4 rather than other rules was not verified.",
+    "Scope: art. 5.53.4.1 § 1 (version from 8 April 2025, quoted as e5) limits section 5.53.4 to first-class activities of rubrics 53.5, 2°, c), 53.6, 53.7, 53.8 and 53.12; the older section heading ('vergunde volume meer dan 30.000 kubieke meter per jaar', table-of-contents passage p-8865362775946ceefe7fda60) no longer describes the scope on its own. Construction dewatering of subrubric 53.2 is not in that list and has its own rules in subsection 5.53.6.1.",
     "The register duty in paragraph 2 (passage p-4ece3137865d15b43b3ee835, outside this batch) is not cited.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
