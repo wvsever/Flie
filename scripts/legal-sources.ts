@@ -137,7 +137,15 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'docx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -9418,6 +9426,71 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530',
+  },
+  {
+    id: 'income-tax-code-art-275-5-historical',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), historical versions, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e4feeac7-f4d7-4d8f-9293-07923e286755',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '1f536598d8a65463c74eec5ceb7d900b06039a506b991976a26140f13e93328b',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2020',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2020, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/0326ef5d-17a7-4b0d-99fa-3d96baeeb0e5',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd324448fe6a65a9c5c2843806e4bc1926bc86a166b4f8fae5d4371b7a3f7fad8',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2021',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2021, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/eb7540a6-ee23-4b24-99a2-374c4761d6ce',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '4304f0d989e8363c37e28519f45fde45b820ac9f409e9580cf272c2fe9c045df',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2022',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2022, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/9031c83a-a844-47ab-8450-feb240340f59',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd8c0e5541a860bffadf0f5e2997a88ce3231e64ff9cbb7d330e2484c6b8a8068',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2025',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2025, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/62594124-fdb2-4f9c-88d8-5a15bca513cf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '1b8c8ba1f8313ebf1081d16297fc5201f462955e74ca3d7b56dcdce7a58db293',
+  },
+  {
+    id: 'tax-financial-provisions-act-2022-11-20',
+    title: 'Act of 20 November 2022 on various tax and financial provisions, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/11/20/2022034191/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20c0433c5e64ab4794cec4d6e49c463e8ca8fc045b1f1aaf728ef7f6bcb3c173',
   },
   {
     id: 'news-flexi-job-scope-2026-06-22',

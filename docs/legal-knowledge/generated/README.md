@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1000. Passage ranges: 125763.
+Sources: 1006. Passage ranges: 126115.
 
 ## Extraction status
 
-- EXTRACTED: 976
+- EXTRACTED: 982
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -636,6 +636,11 @@ Sources: 1000. Passage ranges: 125763.
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275 3 (withholding exemption for research staff), all historical versions, FisconetPlus](sources/income-tax-code-art-275-3-historical.md) | VERIFIED | EXTRACTED | 134 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), historical versions, FisconetPlus](sources/income-tax-code-art-275-5-historical.md) | VERIFIED | EXTRACTED | 165 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2020, FisconetPlus](sources/income-tax-code-art-275-5-income-2020.md) | VERIFIED | EXTRACTED | 11 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2021, FisconetPlus](sources/income-tax-code-art-275-5-income-2021.md) | VERIFIED | EXTRACTED | 8 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2022, FisconetPlus](sources/income-tax-code-art-275-5-income-2022.md) | VERIFIED | EXTRACTED | 9 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2025, FisconetPlus](sources/income-tax-code-art-275-5-income-2025.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275 9/1 (natural-disaster exemption from paying over withholding tax), historical versions, FisconetPlus](sources/income-tax-code-art-275-9-1-historical.md) | VERIFIED | EXTRACTED | 36 |
@@ -906,6 +911,7 @@ Sources: 1000. Passage ranges: 125763.
 | [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text](sources/sunday-work-education-boarding-royal-decree-1979-11-09.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated](sources/tachograph-royal-decree-2016.md) | VERIFIED | EXTRACTED | 94 |
+| [Act of 20 November 2022 on various tax and financial provisions, Justel text](sources/tax-financial-provisions-act-2022-11-20.md) | VERIFIED | EXTRACTED | 151 |
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
 | [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users](sources/temporary-work-act-1987.md) | VERIFIED | EXTRACTED | 92 |
