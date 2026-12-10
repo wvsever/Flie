@@ -137,7 +137,15 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'docx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -11705,6 +11713,32 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'codex-text',
     sha256: '76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b',
+  },
+  {
+    id: 'omg-veka-2022-1-renovation-obligation-scope-circular',
+    title:
+      'Circular OMG/VEKA 2022/1 of 23 December 2022 on the scope of the renovation obligation for residential and non-residential buildings (not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1654787887/VEKA_-_omzendbrief_over_fusie-opslorping-overdracht_zyhftd.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6a494c9051bdf04f096a656b56f04af8de75d77b1ce07244c8a1f791578b8ea3',
+  },
+  {
+    id: 'ciw-rainwater-regulation-2023-technical-background-v1-3',
+    title:
+      'CIW technical background document to the Flemish regional urban planning regulation on rainwater of 2023, version 1.3 of 7 April 2026 (not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/documenten/technisch-document-gsv-2023_v1-3_def.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241',
+    excerptOf: {
+      originalSha256: '7e2a2b3d528b3da3181ed7c99a180dcc811d078ff32fd802c5fa19977247b808',
+      pages: '1-76',
+    },
   },
 ];
 

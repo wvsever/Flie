@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1055. Passage ranges: 128972.
+Sources: 1057. Passage ranges: 129090.
 
 ## Extraction status
 
-- EXTRACTED: 1030
+- EXTRACTED: 1032
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -288,6 +288,7 @@ Sources: 1055. Passage ranges: 128972.
 | [Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)](sources/news-flexi-job-scope-2026-06-22.md) | VERIFIED | EXTRACTED | 3 |
 | [Council of Ministers, draft royal decree excluding joint committee 121 (cleaning) from flexi-jobs, news.belgium.be, 2 October 2026 (not law)](sources/news-pc121-flexi-exclusion-2026-10-02.md) | VERIFIED | EXTRACTED | 1 |
 | [news.belgium.be, RSVZ guides companies before the invoice withholding starts, 28 September 2026 (not law)](sources/news-rsvz-withholding-2026-09-28.md) | VERIFIED | EXTRACTED | 6 |
+| [Circular OMG/VEKA 2022/1 of 23 December 2022 on the scope of the renovation obligation for residential and non-residential buildings (not law)](sources/omg-veka-2022-1-renovation-obligation-scope-circular.md) | VERIFIED | EXTRACTED | 5 |
 | [Joint committee 124 (construction) minimum hourly wages by category, in force on 5 December 2026 (FOD WASO minimumlonen.be)](sources/pc124-minimum-wages-2026.md) | VERIFIED | EXTRACTED | 19 |
 | [PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2022-2023 (period 1 April to 31 December 2022), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the EUR 1,000 premium procedure); a report, not a legal text](sources/pc124-risk-groups-project-2022-2023-interim-report.md) | VERIFIED | EXTRACTED | 4 |
 | [PC 124 interim report to the FPS Employment on the supplementary risk-groups project 2024-2025 (period 1 January to 31 July 2024), written by the sector and published by the FPS, Dutch (excerpt: PDF pages 1 and 2, the growth-job conditions and the premium procedure); a report, not a legal text](sources/pc124-risk-groups-project-2024-2025-interim-report.md) | VERIFIED | EXTRACTED | 4 |
@@ -1100,6 +1101,7 @@ Sources: 1055. Passage ranges: 128972.
 | [Chamber of Representatives, dossier 56K1243, personal income tax reform Act of 15 July 2026 (not law)](sources/chamber-dossier-56k1243-income-tax-reform-2026.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Chamber of Representatives, dossier 56K1378, Programme Act of 30 May 2026 (not law)](sources/chamber-dossier-56k1378-programme-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 36 |
 | [Chamber of Representatives, dossier 56K1526, Act of 28 June 2026 on flexi-jobs (not law)](sources/chamber-dossier-56k1526-flexi-jobs-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
+| [CIW technical background document to the Flemish regional urban planning regulation on rainwater of 2023, version 1.3 of 7 April 2026 (not law)](sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md) | SECONDARY_SOURCE | EXTRACTED | 113 |
 | [Constructiv annual report 2025, page on growth jobs (BIB) and dual learning](sources/constructiv-annual-report-2025-growth-jobs.md) | SECONDARY_SOURCE | EXTRACTED | 3 |
 | [Constructiv annual report 2025, page 4 key figures](sources/constructiv-annual-report-2025-key-figures.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Constructiv growth job (ETC) evaluation-interview form, French](sources/constructiv-growth-job-evaluation-form-fr.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
