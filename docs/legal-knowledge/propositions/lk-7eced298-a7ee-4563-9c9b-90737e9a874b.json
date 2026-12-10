@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De rechter kan bepalen dat de veroordeelde pas na verloop van een zekere termijn de dwangsom zal kunnen verbeuren"
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-d3f2f576f6a10b407806a76b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Geen veroordelende beslissing kan worden ten uitvoer gelegd dan nadat zij aan de partij is betekend."
     }
   ],
   "actor": {
@@ -38,22 +48,23 @@
   "conditions": [
     {
       "text": "Service (betekening) of the decision that sets the penalty is a precondition of forfeiture.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e3"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Forfeiture starts at the earliest on service, or after the period the judge fixed, whichever the decision provides.",
+      "text": "Both conditions apply together: no forfeiture before service of the decision and, where the judge set a period, also not before that period has run. When that period starts is whatever the decision says.",
       "evidenceIds": ["e1", "e2"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
-    "Service means formal service by a bailiff under the Judicial Code; whether a decision has been served, on whom and when are case facts Flie cannot know and must ask for. A copy received by e-mail or post is not shown by this text to be service.",
+    "What service (betekening) is, is defined in Judicial Code Part I (art. 32), which is not saved; it is understood to mean service by a bailiff. Whether a decision has been served, on whom and when are case facts Flie cannot know and must ask for. Part V art. 1495 (e3) likewise bars enforcing any order before service.",
     "The quotation of the third paragraph includes a broken character in the saved copy's extraction (\"vóór\" is read as \"before\").",
     "For Flie (proposed DSP-P4, not built): the restriction record needs the service date and the operative grace period as verified inputs; without them any penalty exposure is shown as unknown, never as accruing (scenarios DSP-S02, DSP-S10, DSP-S16).",
+    "LR5 improvement 2026-12-10: timing corrected — service and the grace period are cumulative, not alternatives (reviews run-dsp-opus-58bf-a f1, run-dsp-opus-58bf-b f1, MAJOR); bailiff definition marked as from an unsaved text and art. 1495 cited (f2).",
     "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null
