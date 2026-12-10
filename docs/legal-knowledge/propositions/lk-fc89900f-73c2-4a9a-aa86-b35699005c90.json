@@ -9,7 +9,7 @@
   },
   "action": {
     "text": "Show: identification of the natural person; address or geographic description of the workplace; the capacity in which the person is present; employer identification for employees; for self-employed persons, identification of the person on whose behalf work is done; and the time of arrival, departure and rest breaks.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1", "e8", "e2", "e9", "e10", "e3"]
   },
   "conditions": [
     {
@@ -35,7 +35,8 @@
     "Title 4 Chapter 1 of the archived consolidated Programme Act (I) of 26 December 2022 (NUMAC 2022043127, Dutch text consolidated up to 1 April 2026) governs presence registration at workplaces where cleaning and/or maintenance activities are carried out; it is a regime distinct from the construction-site presence registration in Chapter V Section 4 of the Wellbeing at Work Act of 4 August 1996 (Checkinatwork for construction).",
     "The archived eJustice HTML contains legacy-encoded characters rendered as U+FFFD by the current UTF-8 extractor (e.g. the paragraph and degree signs); evidence quotes avoid or retain them exactly as extracted. Consult the original before independent review.",
     "Commencement of Title 4 Chapter 1 depends on a royal decree (article 48, at the latest 1 January 2024). Cross-check 2026-12-08: no commencement royal decree was found in the archive (search for 'programmawet van 26 december 2022' across sources); the Justel annotations of social-penal-code-2010 art. 137/3 (passage p-f4757ca2ab640871041b1e6b, inserted by art. 41 of this Act) and of programme-act-1989-12-22 arts. 157, 159, 164 and 169 (e.g. passage p-a2214e8810700ba60336c21a, arts. 43 to 46 of this Act) give 1 January 2024 as entry into force. The implementing royal decree of 15 May 2024 (executing arts. 24 § 1, 25 § 3, 31 and 37 fifth paragraph) is archived as cleaning-attendance-royal-decree-2024, in force 1 September 2024 (art. 13, passage p-1f28e9376a85a3ca085e3fd0). Current force not certified.",
-    "Transmission timing and the exact field list are set by implementing royal decree. Cross-check 2026-12-08: cleaning-attendance-royal-decree-2024 art. 6 (passage p-a4a229587f45bd0443c55ec9) requires transmission and a positive receipt when the person enters the workplace, and arts. 9 and 10 (passages p-55e01744a8f9f2e5db68f3ca, p-d766a665bd65894d18c75b62) list the communicated keys and derived data. No official payload or schema can be derived from these texts."
+    "Transmission timing and the exact field list are set by implementing royal decree. Cross-check 2026-12-08: cleaning-attendance-royal-decree-2024 art. 6 (passage p-a4a229587f45bd0443c55ec9) requires transmission and a positive receipt when the person enters the workplace, and arts. 9 and 10 (passages p-55e01744a8f9f2e5db68f3ca, p-d766a665bd65894d18c75b62) list the communicated keys and derived data. No official payload or schema can be derived from these texts.",
+    "The two 'conditions' (classification of the data as social personal data and transmission to an RSZ database) are legal characterisations and a consequence of registration, not prerequisites of the duty to show the data. The duty-bearer for registering is not named in this article: the system and method 'geven ... weer' the data."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -112,6 +113,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de nadere regels voor het doorsturen van de gegevens, inzonderheid het tijdstip van doorsturen;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-6c7148898fa1096b613572df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "al naargelang het geval, het adres of de geografische omschrijving van de arbeidsplaats;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-6c7148898fa1096b613572df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de identificatiegegevens van de werkgever, wanneer de natuurlijke persoon een werknemer is;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "programme-act-2022-12-26",
+      "sourceSha256": "2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee",
+      "passageId": "p-6c7148898fa1096b613572df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer de natuurlijke persoon een zelfstandige is, de identificatiegegevens van de natuurlijke persoon of rechtspersoon in wiens opdracht een werk wordt verricht;"
     }
   ],
   "secondOpinions": [
@@ -122,14 +153,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "33802ee774d60f8faaa3e6928fe4317f8391554d05b0e634159ac4ee787f805b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 25 and 26 of the Programme Act of 26 December 2022 support the data elements, their status as social personal data and the RSZ database; the King's powers are read as powers. It tells a company in the cleaning and maintenance registration what the official record holds."
-  }
+  "review": null
 }
