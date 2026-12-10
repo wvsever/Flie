@@ -137,15 +137,7 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    | 'pdf'
-    | 'json'
-    | 'html'
-    | 'fisconet'
-    | 'eurlex-text'
-    | 'codex-text'
-    | 'xlsx'
-    | 'docx'
-    | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -11055,6 +11047,175 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'eurlex-text',
     sha256: '0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591',
+  },
+  {
+    id: 'flemish-notification-acts-amendment-decree-2026-02-06',
+    title:
+      'Flemish government decree of 6 February 2026 amending the Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/02/06/2026001334/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a27e0ccf4d04f678ce71caeac11739dcdebd129711ccf3d6120abd1b4c813750',
+  },
+  {
+    id: 'flemish-permit-free-acts-amendment-decree-2026-02-06',
+    title:
+      'Flemish government decree of 6 February 2026 amending the Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit and the decree of 7 May 2021 on unnavigable watercourses, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/02/06/2026001335/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '84d05a4bfe4ec5d614c66402409d86aef804f254f33299d5018cee3e80c16433',
+  },
+  {
+    id: 'flemish-sewer-code-ministerial-decree-2012-08-20',
+    title:
+      'Flemish ministerial decree of 20 August 2012 establishing the code of good practice for the design and construction of sewer systems, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2012/08/20/2012205032/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3552a6669a771060b22e4011f07331a16d8e42ceca1e9e79af0523b907b13d05',
+  },
+  {
+    id: 'ciw-sewer-systems-code-of-good-practice-2012',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, combined PDF of August 2012 (guidance published by the authority, not the Gazette text)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/Code%20Van%20Goede%20Praktijk%20Rioleringssystemen.pdf/@@download/file/Code%20Van%20Goede%20Praktijk%20Rioleringssystemen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-ministerial-decree-2011-07-25',
+    title:
+      'Flemish ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates (OVAM eenheidsreglement), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2011/07/25/2011035674/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7b097b9114799af9c94699f761c1ef48118629fcce37a2724195b534cec7db15',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-04-19',
+    title:
+      'Flemish ministerial decree of 19 April 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (8 May 2018, numac 2018012013)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2018-05-08&numac=2018012013',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '89d486f43826014c9574d2d340a04f4de887520f3103c77edd8d632e6d54d1e0',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-2018-gazette',
+    title:
+      'Flemish ministerial decree of 19 April 2018 replacing the annex (the unit regulation for recycled granulates) to the ministerial decree of 25 July 2011, with the annex, as published in the Belgian Official Gazette of 8 May 2018, first edition (excerpt: PDF pages 122 to 211, printed pages 38620 to 38709)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2018/05/08_1.pdf#page=122',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'af0f5792babe1c51e3b98e37eeacbaf7de355e705736dcb7dbdb664021ab092b',
+    excerptOf: {
+      originalSha256: 'd9a3721f8577c32972607125f5145a74a887c04fd075981b7f155eedebb4b893',
+      pages: '122-211',
+    },
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-07-03',
+    title:
+      'Flemish ministerial decree of 3 July 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (8 August 2018, numac 2018013199)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2018-08-08&numac=2018013199',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1b4fa6e2ccdb0cb3bcb3086f9f7dac269bafff63f8e373f20cb9861580912269',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2019-12-19',
+    title:
+      'Flemish ministerial decree of 19 December 2019 amending the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates and the ministerial decree of 3 July 2018, Gazette text (28 January 2020, numac 2020020032)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-01-28&numac=2020020032',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7819ac02bef1bffc356b226903ea1852445f9a4b7ea7957e71af1927670feff4',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2021-12-14',
+    title:
+      'Flemish ministerial decree of 14 December 2021 amending art. 7.6.1.1 of the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (27 January 2022, numac 2021034465)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-01-27&numac=2021034465',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7d49358ab0bc068d2a30471c4f1a1ecac3ac6def7abfb2e63e18f8cf98409cff',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2022-12-02',
+    title:
+      'Flemish ministerial decree of 2 December 2022 amending art. 7.6.1.1 of the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (1 February 2023, numac 2022034757)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-02-01&numac=2022034757',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3223ee6a9981638b411db775c3c905897c85fe4f09c2e57e67e597f29a52ed68',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2024-07-05',
+    title:
+      'Flemish ministerial decree of 5 July 2024 amending the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (9 December 2024, numac 2024011086)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-12-09&numac=2024011086',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'cda77ca5ef25553bb0b2337fab22743a405c491ee940bb45b7517db58b533657',
+  },
+  {
+    id: 'road-signs-dimensions-ministerial-decree-1976-10-11',
+    title:
+      'Ministerial decree of 11 October 1976 setting the minimum dimensions and the special placement conditions of road signs, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1976/10/11/1976101105/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0e553316644fc85783afe5656a90cdcbf732c3f7d3308c2f8c71846113006ccc',
+  },
+  {
+    id: 'road-discs-ministerial-decree-1975-12-01',
+    title:
+      'Ministerial decree of 1 December 1975 setting the characteristics of certain discs, markings and plates prescribed by the road traffic regulation (parking disc), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1975/12/01/1975120125/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '5db9360c11d644262b06b57728fbd785ee2fcaec290197633b5977a8fcfadf6c',
+  },
+  {
+    id: 'fluvius-gas-connection-regulation-2020',
+    title:
+      'Fluvius connection regulation for the low-pressure or medium-pressure natural gas distribution network, version 2020 (network operator rule, not law)',
+    url: 'https://www.fluvius.be/sites/fluvius/files/2020-04/aansluitingsreglement_aardgas_lagedruk_of_middendruk_v2020_0.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
 ];
 

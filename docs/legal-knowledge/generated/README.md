@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 998. Passage ranges: 124888.
+Sources: 1013. Passage ranges: 125744.
 
 ## Extraction status
 
-- EXTRACTED: 974
+- EXTRACTED: 989
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -208,6 +208,7 @@ Sources: 998. Passage ranges: 124888.
 | [Income tax circular 2026/C/102 of 3 December 2026 on the yearly indexation of the amounts for assessment years 2024, 2025 and 2026, its annexes (the circular itself is a cover note linking to them), FisconetPlus](sources/circular-2026-c-102-yearly-indexation.md) | VERIFIED | EXTRACTED | 63 |
 | [Circular 2026/C/40 on the number of tax-favoured overtime hours for road and railway works, FisconetPlus (not law)](sources/circular-2026-c-40-overtime-road-rail-works.md) | VERIFIED | EXTRACTED | 29 |
 | [Circular 2026/C/88 on the tax exemption of voluntary overtime and overtime in the hospitality sector, FisconetPlus (not law)](sources/circular-2026-c-88-overtime-voluntary-horeca.md) | VERIFIED | EXTRACTED | 30 |
+| [Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, combined PDF of August 2012 (guidance published by the authority, not the Gazette text)](sources/ciw-sewer-systems-code-of-good-practice-2012.md) | VERIFIED | EXTRACTED | 110 |
 | [Constructiv FAQ on basic safety training, with the trainings recognised as equivalent by its management committee (not law)](sources/constructiv-basic-safety-training-faq.md) | VERIFIED | EXTRACTED | 15 |
 | [Constructiv web page on construction growth jobs (BouwIngroeiBanen, BIB), Dutch; advertises EUR 1,000 support per hired worker without a contract-date limit; guidance, not a legal text; page last modified 2 June 2025](sources/constructiv-bib-growth-jobs-page.md) | VERIFIED | EXTRACTED | 11 |
 | [CWaPE, register of approved connection regulations and contracts of the Walloon network operators (not law)](sources/cwape-regulations-and-contracts-register.md) | VERIFIED | EXTRACTED | 42 |
@@ -561,13 +562,16 @@ Sources: 998. Passage ranges: 124888.
 | [Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)](sources/flemish-lez-government-decree-2025-11-28.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Codex Vlaanderen open data)](sources/flemish-materials-decree-2011.md) | VERIFIED | EXTRACTED | 209 |
 | [Flemish government decree of 29 May 2026 on safety measures for natural gas distribution installations and works near them, in force 26 July 2026](sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 118 |
+| [Flemish government decree of 6 February 2026 amending the Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code, Justel text](sources/flemish-notification-acts-amendment-decree-2026-02-06.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 16 July 2010 on acts subject to notification under the Flemish Spatial Planning Code](sources/flemish-notification-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 70 |
 | [Flemish decree of 25 April 2014 on the environmental permit (Codex Vlaanderen open data)](sources/flemish-permit-decree-2014.md) | VERIFIED | EXTRACTED | 862 |
+| [Flemish government decree of 6 February 2026 amending the Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit and the decree of 7 May 2021 on unnavigable watercourses, Justel text](sources/flemish-permit-free-acts-amendment-decree-2026-02-06.md) | VERIFIED | EXTRACTED | 96 |
 | [Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit](sources/flemish-permit-free-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 108 |
 | [Flemish government decree of 14 April 2000 setting the function changes that require a permit, Codex Vlaanderen consolidated text](sources/flemish-permit-function-changes-decree-2000-04-14.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)](sources/flemish-permit-government-decree-2015.md) | VERIFIED | EXTRACTED | 1527 |
 | [Flemish government decree of 10 February 2023 on rainwater, Codex consolidation applicable on 7 December 2026](sources/flemish-rainwater-decree-2023.md) | VERIFIED | EXTRACTED | 102 |
 | [Flemish government decree of 21 February 2014 on discharging industrial wastewater onto a public sewage treatment plant (Codex Vlaanderen open data)](sources/flemish-sewage-plant-discharge-decree-2014.md) | VERIFIED | EXTRACTED | 40 |
+| [Flemish ministerial decree of 20 August 2012 establishing the code of good practice for the design and construction of sewer systems, Justel text](sources/flemish-sewer-code-ministerial-decree-2012-08-20.md) | VERIFIED | EXTRACTED | 13 |
 | [Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums](sources/flemish-single-desk-premiums-decree-2022-02-04.md) | VERIFIED | EXTRACTED | 93 |
 | [Flemish decree of 27 October 2023 amending the Foreign Workers Act of 30 April 1999, the social law supervision decree of 30 April 2004 and other decrees](sources/flemish-social-supervision-amendment-decree-2023-10-27.md) | VERIFIED | EXTRACTED | 32 |
 | [Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), Codex Vlaanderen open data](sources/flemish-soil-decree-2006.md) | VERIFIED | EXTRACTED | 458 |
@@ -853,6 +857,14 @@ Sources: 998. Passage ranges: 124888.
 | [Code on amicable and forced recovery of 13 April 2019, art. 57 (use and refund of the withheld amount), FisconetPlus](sources/recovery-code-art-57.md) | VERIFIED | EXTRACTED | 4 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 58 (private principals excluded), FisconetPlus](sources/recovery-code-art-58.md) | VERIFIED | EXTRACTED | 2 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 59 (insolvency and assignment), FisconetPlus](sources/recovery-code-art-59.md) | VERIFIED | EXTRACTED | 2 |
+| [Flemish ministerial decree of 19 April 2018 replacing the annex (the unit regulation for recycled granulates) to the ministerial decree of 25 July 2011, with the annex, as published in the Belgian Official Gazette of 8 May 2018, first edition (excerpt: PDF pages 122 to 211, printed pages 38620 to 38709)](sources/recycled-granulates-unit-regulation-2018-gazette.md) | VERIFIED | EXTRACTED | 257 |
+| [Flemish ministerial decree of 19 April 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (8 May 2018, numac 2018012013)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-04-19.md) | VERIFIED | EXTRACTED | 6 |
+| [Flemish ministerial decree of 3 July 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (8 August 2018, numac 2018013199)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-07-03.md) | VERIFIED | EXTRACTED | 12 |
+| [Flemish ministerial decree of 19 December 2019 amending the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates and the ministerial decree of 3 July 2018, Gazette text (28 January 2020, numac 2020020032)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2019-12-19.md) | VERIFIED | EXTRACTED | 9 |
+| [Flemish ministerial decree of 14 December 2021 amending art. 7.6.1.1 of the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (27 January 2022, numac 2021034465)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2021-12-14.md) | VERIFIED | EXTRACTED | 4 |
+| [Flemish ministerial decree of 2 December 2022 amending art. 7.6.1.1 of the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (1 February 2023, numac 2022034757)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2022-12-02.md) | VERIFIED | EXTRACTED | 4 |
+| [Flemish ministerial decree of 5 July 2024 amending the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (9 December 2024, numac 2024011086)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2024-07-05.md) | VERIFIED | EXTRACTED | 9 |
+| [Flemish ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates (OVAM eenheidsreglement), Justel text](sources/recycled-granulates-unit-regulation-ministerial-decree-2011-07-25.md) | VERIFIED | EXTRACTED | 12 |
 | [Regulation (EEC, Euratom) No 1182/71 of the Council of 3 June 1971 determining the rules applicable to periods, dates and time limits, EUR-Lex, Dutch](sources/regulation-1182-71-time-limits.md) | VERIFIED | EXTRACTED | 8 |
 | [Regulation (EU) 2026/2359 of 7 October 2026 amending Regulations (EC) No 883/2004 and No 987/2009 (Official Journal of 27 October 2026), Dutch text as published; art. 3 sets entry into force and the provisions that apply only from 2 November 2028](sources/regulation-2026-2359.md) | VERIFIED | EXTRACTED | 146 |
 | [Regulation (EC) No 883/2004 on the coordination of social security systems, consolidated to 31 July 2019, Dutch text (arts. 12-13: posting, work in several states)](sources/regulation-883-2004.md) | VERIFIED | EXTRACTED | 183 |
@@ -864,6 +876,8 @@ Sources: 998. Passage ranges: 124888.
 | [Royal decree of 19 February 2013 implementing art. 189, fourth paragraph of the Act of 27 December 2006, Justel](sources/research-risk-groups-royal-decree-2013-02-19-art-189-4.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 26 November 2013 implementing art. 191 par. 3 of the Act of 27 December 2006 (risk-group projects for under-26s)](sources/risk-groups-royal-decree-2013-11-26-art-191-3.md) | VERIFIED | EXTRACTED | 93 |
 | [Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works](sources/road-code-1975.md) | VERIFIED | EXTRACTED | 337 |
+| [Ministerial decree of 1 December 1975 setting the characteristics of certain discs, markings and plates prescribed by the road traffic regulation (parking disc), Justel text](sources/road-discs-ministerial-decree-1975-12-01.md) | VERIFIED | EXTRACTED | 14 |
+| [Ministerial decree of 11 October 1976 setting the minimum dimensions and the special placement conditions of road signs, Justel text](sources/road-signs-dimensions-ministerial-decree-1976-10-11.md) | VERIFIED | EXTRACTED | 205 |
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |
 | [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)](sources/royal-decree-1974-04-18.md) | VERIFIED | EXTRACTED | 31 |
@@ -1083,6 +1097,7 @@ Sources: 998. Passage ranges: 124888.
 | [EN 16931-1:2026, Electronic invoicing, Part 1: semantic data model (not law)](sources/en-16931-1-2026.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
 | [Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)](sources/fluvius-gas-connection-guide-low-pressure-2019.md) | VERIFIED | EXTRACTED | 10 |
 | [Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)](sources/fluvius-gas-connection-guide-medium-pressure-2021.md) | VERIFIED | EXTRACTED | 11 |
+| [Fluvius connection regulation for the low-pressure or medium-pressure natural gas distribution network, version 2020 (network operator rule, not law)](sources/fluvius-gas-connection-regulation-2020.md) | VERIFIED | EXTRACTED | 83 |
 | [ORES gas connection regulation below 250 m3 per hour, approved by CWaPE on 24 April 2014 with erratum of 16 May 2014 (operator conditions, not law)](sources/ores-gas-connection-regulation-2014.md) | VERIFIED | EXTRACTED | 70 |
 | [ORES sheet G-02 on preparing the indoor gas meter location, version 06 of 30 July 2021 (not law)](sources/ores-gas-meter-location-g02.md) | VERIFIED | EXTRACTED | 4 |
 | [ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)](sources/ores-gas-meter-room-g04.md) | VERIFIED | EXTRACTED | 4 |
