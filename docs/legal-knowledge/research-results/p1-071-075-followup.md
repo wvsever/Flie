@@ -174,7 +174,7 @@ Follow-up of [lk-fe57db13](../propositions/lk-fe57db13-9747-4483-a23e-db2dc31197
 
 ### Findings and blockers
 
-- The 2018 Act itself addresses the Breyne security: art. 19/1, 2° (inserted by the Act of 27 June 2021) lets the Office release a security lodged under art. 3 of the royal decree of 21 October 1971 to the depositor ten years after provisional acceptance. This is a long-stop release, separate from the normal release in halves under art. 4 of that decree.
+- The 2018 Act itself addresses the Breyne security: art. 19/1, 2° (inserted by the Act of 27 June 2021) lets the Office release a security lodged under art. 3 of the royal decree of 21 October 1971 to the depositor ten years after provisional acceptance. This is a long-stop release, separate from the normal release in halves under art. 3 of that decree (corrected by the Fable review of 10 December 2026; art. 4 is the completion guarantee).
 - The 2018 Act does not set the forms a security may take; the 1926 and 1937 decrees and the Act's implementing royal decrees are not archived and were not read.
 - The Justel header says arts. 6-9 are amended "in the future" by the Act of 5 July 2022 (in force 1 January 2025), but the consolidated text shows no amendment marks there; the current wording of arts. 6-9 was not verified.
 - The S/s summary does not define how S and s enter a revision formula, and its PDF tables are flattened in extraction; the column order A-D was checked against the stated percentages. The formula's legal basis (royal decree of 14 January 2013; Breyne decree art. 1) was not read for these propositions, and whether these FPS Economy publications are the indices the 1971 decree names was not verified.
