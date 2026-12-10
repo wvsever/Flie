@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4026f46c-f4e8-401d-91f0-3dea31141c48",
   "kind": "prohibition",
-  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 40: without the distribution network operator's prior written agreement, the cover above a pipe may not be changed so that the required burial depth is no longer respected, the pipe may not come to lie in a foundation layer or masonry, no hard material may be within 10 cm of a distribution installation, and no other underground installations may be placed lengthwise in the vertical plane above distribution installations",
+  "title": "Flemish natural-gas distribution safety decree of 29 May 2026, art. 40: without the distribution network operator's prior written agreement, the height of the cover above a pipe may not be changed (the text adds \"so that the required burial depth is respected\"), the pipe may not come to lie in a foundation layer or masonry, no hard material may be within 10 cm of a distribution installation, and no other underground installations may be placed lengthwise in the vertical plane above distribution installations",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -72,16 +72,26 @@
   ],
   "actor": {
     "text": "Anyone doing works above or near a distribution pipe (no actor is named), such as road, paving and utility contractors.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Obtains the operator's prior written agreement before changing the cover above a pipe, embedding it in a foundation layer or masonry, placing hard material within 10 cm, or laying another underground installation lengthwise directly above it.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ]
   },
   "conditions": [
     {
       "text": "Applies also to existing distribution installations (art. 7).",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6"
+      ]
     }
   ],
   "exceptions": [],
@@ -89,13 +99,23 @@
   "quantities": [
     {
       "text": "No hard material within 10 cm of a distribution installation.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "limitations": [
     "Archived Justel text of the Flemish government decree of 29 May 2026 (Gazette 16 July 2026, in force 26 July 2026 per the Justel header; SHA-256 c9692fa8…). The passages carry no version dates; whether the text was amended after it was archived, and whether it is in force unchanged on 9 December 2026, was not verified. The extraction replaced the degree and section signs (and some accented letters) with U+FFFD, so the quotations avoid them and numbered points are paraphrased.",
-    "Point 1 reads literally that the cover may not be changed \"so that\" the required depth is respected; read here as meaning the cover may not be changed in a way that breaks the required burial depth, which should be checked against the Gazette text.",
+    "Point 1 reads literally that the height of the cover may not be changed without the operator's prior written agreement \"so that\" the required burial depth is respected; it is read here in that literal, wider sense (any change of the cover height needs the agreement, the clause giving its purpose), not only as a ban on changes that break the depth. The Gazette text was not compared.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

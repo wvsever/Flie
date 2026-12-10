@@ -4,7 +4,9 @@
   "kind": "deadline",
   "title": "Vlaanderen guidance (not law) on non-residential buildings: owners of non-residential building units must have an EPC for non-residential buildings (EPC NR) on sale and other notarial transfers and on letting (from 1 May 2023), for all public and government buildings from 1 January 2024, for every large unit of at least 1000 m² from 1 January 2025 and for every large unit from 1 January 2026 regardless of sale or letting; large units of public buildings must show at least label E from 1 January 2028, and every large non-residential unit from 1 January 2030",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "regulatoryIds": [
+    "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -95,40 +97,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Vanaf 1 januari 2026 moet elke grote niet-residentiële gebouweenheid met een bruikbare vloeroppervlakte kleiner dan 1000 m² over een EPC NR beschikken, ongeacht verkoop (en andere overdrachten) of verhuur."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c",
+      "passageId": "p-7a080dff007baf40de1a3cb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Let op: deze verplichting geldt enkel als een volledige gebouweenheid wordt verkocht, overgedragen of verhuurd. Als slechts een deel van een gebouweenheid verhuurd wordt (bv. een kleine kantoorruimte in een kantoorgebouw) moet geen EPC NR worden opgemaakt."
     }
   ],
   "actor": {
     "text": "Owners of building units whose main destination is non-residential.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Have an EPC NR available, and from the label dates an EPC NR showing at least label E.",
-    "evidenceIds": ["e1", "e6", "e7"]
+    "evidenceIds": [
+      "e1",
+      "e6",
+      "e7"
+    ]
   },
   "conditions": [
     {
       "text": "On letting and on every notarial transfer in full ownership (step dated \"1/5 2023\" in the page layout).",
-      "evidenceIds": ["e2", "e8"]
+      "evidenceIds": [
+        "e2",
+        "e8"
+      ]
+    },
+    {
+      "text": "The sale, transfer or letting duty applies only when a whole building unit is sold, transferred or let; letting only part of a unit (for example a small office in an office building) needs no EPC NR.",
+      "evidenceIds": [
+        "e10"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Community and subsidised education buildings are excepted from the 2028 public-building label step.",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Public and government buildings: EPC NR since 1 January 2024.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     },
     {
       "text": "Large units of at least 1000 m²: since 1 January 2025; all large units (also below 1000 m², per the renovation page): since 1 January 2026.",
-      "evidenceIds": ["e4", "e5", "e9"]
+      "evidenceIds": [
+        "e4",
+        "e5",
+        "e9"
+      ]
     },
     {
       "text": "Label E: public large units from 1 January 2028; every large non-residential unit from 1 January 2030.",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": [
+        "e6",
+        "e7"
+      ]
     }
   ],
   "quantities": [],
@@ -138,5 +176,13 @@
     "Owner duties only; for contractors this is information on client demand. Flie must not state a building's label or compliance.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
