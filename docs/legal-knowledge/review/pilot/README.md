@@ -14,6 +14,10 @@ Status: sample frozen on 10 December 2026; reviews in progress. Results are adde
 - **Feature slots**, then hash order: for each feature the stratum's picks lack (guidance source, ended, future or undated quoted version, dated in force, with and without second opinion, formally proposed, compound, duplicate candidate, multi-source), the first record in hash order that has it. 77 records came from hash order, 18 from feature slots, 5 are known cases. Rejected records are otherwise excluded.
 - **Result:** 70 P0, 16 P1, 14 P2; 87 formally reviewed, 12 proposed, 1 rejected; 93 with a legacy second opinion, 57 compound candidates, 33 multi-source, 29 citing guidance or secondary sources.
 
+## Reconciliation report
+
+`python3 scripts/legal-pilot.py reconcile --manifest docs/legal-knowledge/review/pilot/manifest.json --results docs/legal-knowledge/review/results [--output F.json] [--markdown F.md]` reports, per frozen ID, what happened to it (outcome, dispositions by phase and family, readiness, successors) with the pilot aggregates. Read-only and deterministic; see [tooling](../tooling.md).
+
 ## Packages and reviewers
 
 [packages.json](packages.json) splits each stratum into packages of at most 13, grouped by primary source. The six P0 packages (70 records) are each read independently by Opus and by Fable in separate agent sessions, blind to each other. The four P1/P2 packages get one authorized reviewer each, with escalation to the other family on a material dispute. A Sonnet improvement session then applies accepted corrections; the final revision is reviewed by sessions that did not edit it. Session identifiers and the agent that ran each are listed in the results.
