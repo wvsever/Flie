@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+  "kind": "financial",
+  "title": "Temporary-unemployment supplement of EUR 5 per day (index-linked) paid by the employer unless a fund or agreement covers it",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitzondering van de schorsing van de uitvoering van de arbeidsovereenkomst wegens overmacht"
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "heeft de werknemer waarvan het maandloon niet hoger is dan 4.000 euro, voor iedere dag die wordt gedekt door een tijdelijke werkloosheidsuitkering, recht op een toeslag van 5 euro"
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "meer dan 26 dagen tijdelijke werkloosheid telt"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedrag van de in het eerste lid bedoelde toeslag is gekoppeld aan de spilindex geldend op 1 januari 2024"
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is ertoe gehouden deze toeslag te betalen, tenzij de betaling daarvan door een door de Koning algemeen verbindend verklaarde collectieve arbeidsovereenkomst ten laste wordt gelegd van het Fonds voor Bestaanszekerheid."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is er niet toe gehouden deze toeslag te betalen indien de werknemer de toepassing geniet van een collectieve arbeidsovereenkomst"
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-eca1716041c4fb19970a9bd4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<W 2023-11-05/04, art. 21, 113; Inwerkingtreding : 01-01-2024>"
+    }
+  ],
+  "actor": {
+    "text": "Employer of a worker whose contract is suspended with temporary-unemployment benefits.",
+    "evidenceIds": ["e5"]
+  },
+  "action": {
+    "text": "Must pay a supplement per day covered by a temporary-unemployment benefit.",
+    "evidenceIds": ["e2", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Monthly wage up to EUR 4,000: from the first day. Above EUR 4,000: from the 27th day once the worker has more than 26 days of temporary unemployment with the same employer in the year (force-majeure days not counted).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not for suspension due to force majeure.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Not due by the employer if a generally binding agreement charges it to the subsistence-security fund, or if an agreement guarantees a percentage of wage at least equivalent.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Current wording in force 1 January 2024.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 5 per day, linked to the pivot index of 1 January 2024 (indexed amount not shown).",
+      "evidenceIds": ["e2", "e4"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-5a14abf0831c6c1f48774f3c820fd756; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
+    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "For PC 124: whether Constructiv pays this supplement for bad-weather or economic unemployment under a generally binding agreement is not verified here; the PC 126 notice of 2026 lists a sectoral takeover for that sector only.",
+    "No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 29 read in full with footnotes; the EUR 5 supplement, the EUR 4,000 line and 27th day, the force-majeure exclusion, indexation and the fund or collective-agreement exceptions are quoted. Whether a sector fund pays it for joint committee 124 stays open, as the file says."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    }
+  ]
+}

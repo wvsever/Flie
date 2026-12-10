@@ -2,7 +2,7 @@
 
 Coordination: [#174](https://github.com/wvsever/Flie/issues/174). Batch `rb-ec0a3b90c791026ea3b65b9d`. Archive `flemish-vlarebo-2007`, SHA-256 `a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad`.
 
-Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; two substantive article research passes and selective historical-table propositions. No package is certified complete. Every proposition remains PROPOSED with `review: null`.
+Research date: 2026-12-08. All ten packages mapped to archived article/version/block ranges; two substantive article research passes and selective historical-table propositions. No package is certified complete. The initial 84 propositions have since entered independent review on main; the 53 new additions are PROPOSED with `review: null`. Consult the individual JSON records for current formal status.
 
 Official cross-check entry points: [Codex consolidated VLAREBO](https://codex.vlaanderen.be/portals/codex/documenten/1016744.html), [OVAM earthmoving guidance](https://ovam.vlaanderen.be/gebruik-van-bodemmaterialen-grondverzet), [OVAM technical guidance](https://ovam.vlaanderen.be/hoe-voert-u-grondverzet-uit-volgens-de-wettelijke-regels-van-de-kunst). These are navigation and cross-check sources, not a verification of all effective dates.
 
@@ -23,9 +23,11 @@ The bulk of this batch consists of the historical pre-1 June 2015 installation l
 | `rq-f5123c8c8ced2599ff8483c04ffe3703` | 20 | 6 | PARTIAL |
 | `rq-d2179eeb26e7973af44b20b2f4acb554` | 20 | 20 | PARTIAL |
 
-Total: 200 mapped passages; 108 distinct evidence-cited passages; 137 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No independently reviewed or executable rules.
+Total: 200 mapped passages; 108 distinct evidence-cited passages; 137 proposed propositions. No claim of reviewing every candidate signal. Uncited passages remain open; cited passages can also contain outstanding claims. No executable rules. Independent review status is recorded in the individual proposition files; this research report does not override it.
 
 ## Annex follow-up
+
+Resynchronized with main on 2026-12-10; new propositions migrated to schema 1.2.0 using publisher version dates from the current committed passage index. No new legal validity or independent review is asserted by migration. Existing reviewed records on main are unchanged. Historical categories are reference data, not a contractor's obligations by default.
 
 [Annex I physical category-row inventory](p1-017-vlarebo-annex-i-rows.md) maps 520 category-bearing source rows intersecting the assignment, including 516 fully contained rows and 4 partly contained rows. 40 new direct-row propositions, 13 additional Annex III/IV propositions. Physical row presence is not a verified installation classification or complete legal interpretation. The remaining hierarchical rows require full context and historical exceptions; numerical formulas with ambiguous extracted operators are deliberately not implemented. All packages remain PARTIAL.
 

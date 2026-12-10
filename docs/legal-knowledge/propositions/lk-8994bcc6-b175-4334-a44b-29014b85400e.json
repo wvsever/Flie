@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8994bcc6-b175-4334-a44b-29014b85400e",
+  "kind": "obligation",
+  "title": "RVA T71 guidance: only unsent eC3.2 cards can be changed; corrections must be explained, the RVA is informed and may check them, and a sent card can no longer be changed",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alleen niet-verzonden controlekaarten kunnen worden gewijzigd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het is mogelijk om wijzigingen aan te brengen als u uitzonderlijk een fout hebt gemaakt bij het invullen van de kaart."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer u wijzigingen aanbrengt in uw controlekaart, moet u uw wijzigingen toelichten en opslaan"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-ffa20d168fc2999fd403d26c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De RVA wordt geïnformeerd over de aangebrachte wijzigingen. De RVA kan daarop controles uitvoeren."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-e33b7a4d47e1d765985b1d4e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zodra uw kaart is verstuurd, kunt u ze niet meer aanpassen!"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-e33b7a4d47e1d765985b1d4e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U kunt uw controlekaart ten vroegste versturen vanaf de dag die wordt aangegeven met het pictogram 'Vroegst mogelijke verzenddatum'."
+    }
+  ],
+  "actor": {
+    "text": "Worker who made an exceptional mistake when completing the eC3.2.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, may change only a card that has not been sent, and must explain and save each change; the RVA is informed of the changes and may check them.",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Once the card has been sent it can no longer be changed (see the separate impediment procedure for an unexpected recall after sending).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The card can be sent at the earliest from the date shown as 'earliest possible sending date'.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-ffa20d168fc2999fd403d26c); context p-e33b7a4d47e1d765985b1d4e.",
+    "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "9 December 2026 follow-up: arts. 71 and 71ter of the royal decree of 25 November 1991 and arts. 40 and 41 of the ministerial decree of 26 November 1991 were read in the saved consolidated texts. They contain no rule on changing entries of an unsent card, on stating a reason or on informing the RVA of corrections; art. 71ter, § 2 only equates the confirmed data with those of a control card for payment and verification. The correction rules therefore rest on the guidance alone.",
+    "For Flie: analogous to Flie's own correction model (explained corrections, audit), but the two records are independent; Flie must not backdate or rewrite official data.",
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "320abfd1a2900afd8b50f28a3fc77c356a5f6ec4c05d2e1625e7f96a0fc53ab3",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: that only unsent cards can be changed rests on the saved guidance, which is not law."
+  }
+}

@@ -213,14 +213,38 @@ export function changedCards(
   return changed;
 }
 
-/** Invoices are kept seven years from 1 January after the invoice date (VAT Code art. 60). */
+/** Invoices are kept seven years from 1 January after the invoice date (VAT Code art. 60 § 3). */
 export const INVOICE_ARCHIVE_YEARS = 7;
 
 /**
- * The last day an invoice dated on this day is kept in the archive: 31 December of the seventh
- * year after its year, so seven full years run from the 1 January that follows it.
+ * Hours added to a UTC timestamp before reading its year: the largest time-zone offset, so a
+ * receipt sent in on 1 January in the company's time zone counts as sent in that year. It can
+ * count a receipt sent in on 31 December as the next year, which only keeps it a year longer.
  */
-export function invoiceArchiveUntil(invoiceDate: string): string {
-  const year = Number(invoiceDate.slice(0, 4));
-  return `${String(year + INVOICE_ARCHIVE_YEARS).padStart(4, '0')}-12-31`;
+export const SENT_IN_YEAR_SHIFT_HOURS = 14;
+
+/**
+ * The last day the invoice archive keeps a receipt: 31 December of the seventh year after the
+ * later of the year it was paid and the year it was sent in, so seven full years run from the
+ * 1 January that follows. VAT Code art. 60 § 3 counts from the invoice's date of issue, which
+ * Flie does not record; an invoice is issued no later than it is sent in, and the later of the
+ * two years never ends the archive before the law does (D-470ba215-7ab8-42d4-859a-212bd28412c4).
+ */
+export function invoiceArchiveUntil(spentOn: string, sentInAt: string): string {
+  const paid = Number(spentOn.slice(0, 4));
+  const sentIn = new Date(
+    Date.parse(sentInAt) + SENT_IN_YEAR_SHIFT_HOURS * 3_600_000,
+  ).getUTCFullYear();
+  return `${String(Math.max(paid, sentIn) + INVOICE_ARCHIVE_YEARS).padStart(4, '0')}-12-31`;
+}
+
+/**
+ * The same day as `invoiceArchiveUntil`, as an SQL expression over an `expense_receipts` row.
+ * `years` is the SQL for the number of years: a bound parameter such as `?7`, or the literal by
+ * default. Kept beside the TypeScript rule so the two stay equal.
+ */
+export function invoiceArchiveUntilSql(years = String(INVOICE_ARCHIVE_YEARS)): string {
+  const shift = `'+${String(SENT_IN_YEAR_SHIFT_HOURS)} hours'`;
+  return `printf('%04d-12-31', max(CAST(substr(spent_on, 1, 4) AS INTEGER),
+    CAST(strftime('%Y', COALESCE(submitted_at, created_at), ${shift}) AS INTEGER)) + ${years})`;
 }

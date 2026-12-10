@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+  "kind": "threshold",
+  "title": "Omgevingsvergunningsbesluit addendum R53B question 15 (version from 3 November 2026): the acute impact of a dewatering-water discharge on surface water is calculated with the VMM Wezertool for rubric 53.2 dewatering above 2,500 m³ per day and for class 1 or 2 discharges from rubric 53.5 dewatering above 1,000 m³ per day; if such a dewatering lasts longer than six months the chronic impact is also calculated; the expected concentrations of annex 2C hazardous substances above the test values are stated per discharge point",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-1f971b702be55614b33177a4",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Vermeld minstens de te verwachten concentraties aan gevaarlijke stoffen van bijlage 2C bij titel II van het VLAREM die worden geloosd, in concentraties die hoger zijn dan de toetsingswaarden, vermeld in artikel 4.2.9.1, §3, 4°, van titel II van het VLAREM."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-1f971b702be55614b33177a4",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Bereken de acute impact (toetsing MAC-MKN) op het oppervlaktewater met de Wezertool in de volgende gevallen:\n- bij lozingen van bemalingswater afkomstig van bemalingen ingedeeld in de rubriek 53.2 met een maximaal debiet van meer dan 2.500 m³/d;\n- bij klasse 1 of klasse 2 lozingen van bemalingswater afkomstig van bemalingen ingedeeld in de rubriek 53.5 met een maximaal debiet van meer dan 1000 m3/d."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-1f971b702be55614b33177a4",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Als in bovenstaande gevallen de bemaling langer dan 6 maanden duurt, wordt bijkomend ook de chronische impact (toetsing jaargemiddelde norm – JG-MKN) berekend met de Wezertool."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-1f971b702be55614b33177a4",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Bij de directe of indirecte lozing van bemalingswater, ingedeeld in klasse 1 of 2, die kan resulteren in een achteruitgang van de toestand van het ontvangende oppervlaktewaterlichaam, wordt aangetoond dat voldaan wordt aan de voorwaarden voor een toegestane achteruitgang van de toestand van het ontvangende oppervlaktewaterlichaam volgens artikel 1.7.2.5.4, §4, van het decreet van 18 juli 2003 betreffende het integraal waterbeleid, gecoördineerd op 15 juni 2018 (waterwetboek)."
+    }
+  ],
+  "actor": {
+    "text": "Applicant or notifier for a discharge of dewatering water.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "States expected hazardous-substance concentrations and, above the flow thresholds, adds a Wezertool impact assessment.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Rubric 53.2 dewatering discharging more than 2,500 m³/d, or class 1 or 2 discharges from rubric 53.5 dewatering above 1,000 m³/d.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "A class 1 or 2 discharge that may deteriorate the receiving water body must show the conditions for permitted deterioration under art. 1.7.2.5.4 § 4 of the Water Code are met.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Chronic impact is added when the dewatering lasts longer than six months.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "2,500 m³/d (53.2) and 1,000 m³/d (53.5).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree (Omgevingsvergunningsbesluit, SHA-256 e59bf004…); the quoted text is form text (application or notification form and addenda) included in that consolidation, mechanically labelled by the index, in the version dated from 3 November 2026. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The quoted text is part of an official form and its addenda; it states what an application or notification must contain and summarises other rules. The underlying obligations sit in the Environmental Permit Decree, VLAREM, the notification and exemption decrees and other instruments that were not checked here.",
+    "The Wezertool, the Water Code article and the classification of the discharge were not checked. The thresholds are form requirements for the file, not discharge limits.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "baa08828d3283d293dda784b9f9b073b4ec1b57f93fe5d09c30efb416a219520",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: question 15 of addendum R53B (version from 3 November 2026) was read; the Wezertool thresholds of 2,500 and 1,000 m³ per day, the six-month chronic test and the Water Code condition are quoted correctly as form requirements. It applies to discharges from construction dewatering."
+  }
+}

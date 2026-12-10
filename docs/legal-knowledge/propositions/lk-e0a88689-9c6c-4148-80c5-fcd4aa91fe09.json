@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a negative invoice (type 380 with negative amounts, prices stay positive); receivers must support both; a credit note or negative invoice may refer to the preceding invoice number, with its issue date when the number is not unique",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7391d5657d0b6d16958531d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In line with requirements of EN 16931 this BIS supports negative grand totals in order to open up for a wider spectrum of invoicing processes."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7391d5657d0b6d16958531d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pre-payment (with or without VAT) is settled through a final invoice; and"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7391d5657d0b6d16958531d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoice (now with “negative invoice capacity”) can function as an alternative to the credit note. Invoice-generating systems may implement either option, while invoice-receiving systems have to support both of them."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b44ccf2202ca9a6d6ee6f0bb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The function of crediting or debiting is controlled merely by the business document type (e.g. 380 or 381) while the representation of the amount, including its sign, is not affected."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5f92efdc3248db69eb76f0c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The function of crediting or debiting is controlled merely by the sign (i.e. plus sign or minus sign) of the amount concerned, while the business document type (e.g. 380) has no relevance on the operation (“to credit”) itself."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5f92efdc3248db69eb76f0c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3 All document level amounts are negative"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5f92efdc3248db69eb76f0c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5 Price amount must always be positive, and is not changed"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ded023f33afe2a9729665809",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A credit note or negative invoice can refer to one or more initial invoice(s). This is done in the business group BG-3 Preceding invoice reference, providing the invoice number and issue date. The issue date shall be provided in case the preceding invoice reference is not unique."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ded023f33afe2a9729665809",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In case correction applies to a large number of invoices, the invoicing period (BG-14), as necessary combined with a clarifying invoice note (BT-22), may instead be be given at document level."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a71c85b952ff9f18c4eb1329",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each Preceding Invoice reference (BG-3) shall contain a Preceding Invoice reference (BT-25)."
+    }
+  ],
+  "actor": {
+    "text": "Seller correcting or crediting an earlier Peppol invoice; receiving systems.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Correct by a credit note, where the document type does the crediting and amounts keep their sign, or by a negative invoice, where the sign does the crediting; receiving systems must accept both.",
+    "evidenceIds": ["e4", "e5", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Negative invoice: all document-level amounts are negative, while the item price stays positive.",
+      "evidenceIds": ["e6", "e7"]
+    },
+    {
+      "text": "Reference to the corrected invoice: invoice number (mandatory in each reference) and its issue date where the number is not unique; for corrections of many invoices, the invoicing period with an explanatory note may be given instead.",
+      "evidenceIds": ["e8", "e9", "e10"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Negative grand totals are supported, for example where a prepayment is settled through a final invoice.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from package rq-d93148dbf4fbba63885d28e17a2c3088 and rq-3c37fff0eedea319c2092e0e078245f1 and context sections 5.6 and 5.6.1 are also cited.",
+    "Belgian VAT rules on correcting documents (royal decree no. 1, art. 12, amended by the royal decree of 17 December 2025) were not read for this proposition. Both texts are archived (vat-royal-decree-1-1992 and vat-royal-decree-2025-12-17) and REG-019a5498 records the 2025 amendment. Whether a negative invoice is acceptable for Belgian VAT purposes was not established.",
+    "For Flie: a final invoice after advance invoices, or a credit note, should keep a link to the earlier invoice numbers and dates so the reference can be filled.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "5557605fccfb0c33b258fbc43616c9850a13c74589840602eead952cb3b64f4f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the credit note and negative invoice sections and rule BR-55 of Peppol BIS Billing 3.0.22 support both ways of correcting; whether a negative invoice is acceptable under Belgian VAT rules stays open, as the proposition says. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}
