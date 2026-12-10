@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
   "kind": "obligation",
-  "title": "RSZ guidance (not law): from 1 April 2027 each person doing works in immovable property registers their own arrival (IN) and departure (OUT) immediately and on site in Check in and out at work; no advance registration, rest breaks not registered",
+  "title": "RSZ guidance (not law; the royal decree of 16 September 2026 sets 1 January 2027): from 1 April 2027 each person doing works in immovable property at places where the works total EUR 500,000 or more excluding VAT (cleaning excluded) registers their own arrival (IN) and departure (OUT) immediately and on site in Check in and out at work; no advance registration, rest breaks not registered",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
   "evidence": [
@@ -315,6 +315,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "name door de betrokkene zelf op de bouwplaatsen op"
+    },
+    {
+      "id": "e32",
+      "sourceId": "rsz-ciao-who",
+      "sourceSha256": "8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df",
+      "passageId": "p-bfa84f645166527572e18812",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zelfstandigen nemen contact op met de RSZ voor eventuele wijzigingen in hun registraties."
     }
   ],
   "actor": {
@@ -322,8 +332,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Registers their own presence in Check in and out at work: an 'in' on arriving at the workplace and an 'out' on leaving it, immediately and on site ('in real time'), with a smartphone (employer's app, QR code or web link from the employer, or the service directly) or with a badge or other means of the employer, which the employer may register automatically; the person can consult their own registrations and reports errors to the employer within 30 days. FOD WASO's Beswic article (guidance) reads the Programme Act as requiring real-time registration by the person and makes the (sub)contractor responsible for making the check-out possible in practice.",
-    "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8", "e9", "e12", "e13", "e14"]
+    "text": "Registers their own presence in Check in and out at work: an 'in' on arriving at the workplace and an 'out' on leaving it, immediately and on site ('in real time'), with a smartphone (employer's app, QR code or web link from the employer, or the service directly) or with a badge or other means of the employer, which the employer may register automatically; the person can consult their own registrations; an employee reports an error in a registration to the employer within 30 days of the registration date, and a self-employed person contacts RSZ about changes (RSZ guidance). FOD WASO's Beswic article (guidance) reads the Programme Act as requiring real-time registration by the person and makes the (sub)contractor responsible for making the check-out possible in practice.",
+    "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8", "e9", "e12", "e13", "e14", "e32"]
   },
   "conditions": [
     {
@@ -376,7 +386,8 @@
     "The leaflet's two-column PDF text is interleaved in extraction; quotes stop at line ends. The leaflet's sign-in and geolocation requirements apply to the Check in and out at work service itself, not necessarily to an employer's app or badge; The data and format of an IN or OUT message are now documented by RSZ's REST user guide 1.4 (technical guidance, not law; see the follow-up below).",
     "Flie relevance: a worker's own check-in and check-out in Flie is an internal record; it is not an official registration unless sent through an authorised RSZ route and positively confirmed. Flie must not register a worker in advance or on the worker's behalf as an official registration, and must not present an offline or queued time as the official time. Research proposition, reviewed against the saved texts (see the review record) but not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
     "Follow-up 2026-12-10: RSZ's REST user guide 1.4 (rsz-checkinatwork-rest-user-guide-1-4) and webservice page (rsz-checkinatwork-webservice-page), both technical guidance, not law, are archived and settle how an IN or OUT reaches RSZ through an employer's system and with which data (INSZ, workplace coordinates or address, date and time, type, employer, Catena reference); a condition was added. Both are undated as to the construction regime: the guide names neither construction nor 1 April 2027, and its IN/OUT definitions include breaks. The archived OpenAPI 1.4.1 (rsz-checkinatwork-rest-openapi-1-4-1) has no indexed passages; read for context only, it marks the Catena reference as not required on creation (\"highly recommended\"), while the guide marks it required. Committee report 024 and the bill's explanatory memorandum were read (timing claim added): they give only 1 January 2027. Still open: the legal basis for 1 April 2027 and what applies from 1 January to 31 March 2027.",
-    "Fable review 2026-12-10: a limitation named Opus as the reviewer; the earlier review record was cleared when the proposition changed, so the sentence now points to the review record. Claims unchanged."
+    "Fable review 2026-12-10: a limitation named Opus as the reviewer; the earlier review record was cleared when the proposition changed, so the sentence now points to the review record. Claims unchanged.",
+    "Improvement 2026-12-10 (reviewer findings): the title now carries the 500,000 euro scope, the cleaning exclusion and the legal date of 1 January 2027, and the error-reporting practice is attributed to employees only. The record still holds the guidance on who registers and when together with the technical statements of the REST user guide 1.4 (message content, channels and the 10-minute limit for late registrations); both readings flagged this as a possible split into separate propositions, not as a defect, so it is bounded and not done here."
   ],
   "secondOpinions": [
     {
@@ -386,14 +397,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "8d0d34e3c4fb1d4fc68106a1bc2eab9fae5b8b862f87f8a5967395acb3ffc252",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the RSZ pages and leaflet, the Working in Belgium page, the Beswic article and the REST user guide 1.4 (all guidance) and the committee report and memorandum (not law) say what is attributed to them; the title and claims mark them as guidance. The 1 April 2027 date against the royal decree's 1 January 2027 is covered by D-e2e3ebc9. It concerns every person and company on a site above the threshold."
-  }
+  "review": null
 }
