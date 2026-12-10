@@ -40,6 +40,38 @@ def passage_order(sid):
     return [json.loads(line)["id"] for line in path.read_text().splitlines() if line.strip()]
 
 
+LONG = 6000   # characters; a longer passage is shown as windows around the quotations
+WINDOW = 1500
+
+
+def excerpt(text, quotes):
+    """Whole passage when short; otherwise merged windows around each quotation, so reviewers read what matters."""
+    if len(text) <= LONG:
+        return text
+    spans = []
+    for q in quotes:
+        at = text.find(q)
+        if at >= 0:
+            spans.append([max(0, at - WINDOW), min(len(text), at + len(q) + WINDOW)])
+    if not spans:
+        return text[:LONG] + f"\n[... {len(text) - LONG} more characters]"
+    spans.sort()
+    merged = [spans[0]]
+    for s, e in spans[1:]:
+        if s <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], e)
+        else:
+            merged.append([s, e])
+    parts = [f"[... {merged[0][0]} characters before]"] if merged[0][0] else []
+    for n, (s, e) in enumerate(merged):
+        if n:
+            parts.append(f"[... {s - merged[n - 1][1]} characters]")
+        parts.append(text[s:e])
+    if merged[-1][1] < len(text):
+        parts.append(f"[... {len(text) - merged[-1][1]} characters after]")
+    return "\n".join(parts)
+
+
 def bundle(ids, context=1):
     review = queue.review_module()
     archive = review.Archive(ROOT)
@@ -62,6 +94,9 @@ def bundle(ids, context=1):
                 f"- dependencyDigests: `{json.dumps(deps, sort_keys=True)}`", "", "```json",
                 json.dumps(shown, ensure_ascii=False, indent=1), "```", ""]
         seen = set()
+        quotes = {}
+        for ev in prop.get("evidence", []):
+            quotes.setdefault((ev["sourceId"], ev["passageId"]), []).append(ev.get("quote", ""))
         for ev in prop.get("evidence", []):
             sid, cited = ev["sourceId"], ev["passageId"]
             order = orders.setdefault(sid, passage_order(sid))
@@ -76,7 +111,10 @@ def bundle(ids, context=1):
                 except (KeyError, ValueError, OSError) as error:
                     text = f"[passage not available: {error}]"
                 mark = "cited" if pas == cited else "context"
-                out += [f"### {sid} {pas} ({mark})", "", "```text", text.strip(), "```", ""]
+                shown_text = excerpt(text, quotes.get((sid, pas), []))
+                if shown_text != text:
+                    mark += f", excerpt; full text: grep docs/legal-knowledge/generated/sources/{sid}.md"
+                out += [f"### {sid} {pas} ({mark})", "", "```text", shown_text.strip(), "```", ""]
     return "\n".join(out) + "\n"
 
 
