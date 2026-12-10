@@ -37,7 +37,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "soit conformément à une notification faite par le GRD au propriétaire au cas où l’URD ne fait plus\nusage du raccordement depuis plus d’un an, sont à charge du propriétaire de l’immeuble concerné."
+      "quote": "demande écrite du propriétaire de l’immeuble concerné si aucun URD ne fait usage du raccordement,\nsoit conformément à une notification faite par le GRD au propriétaire au cas où l’URD ne fait plus\nusage du raccordement depuis plus d’un an, sont à charge du propriétaire de l’immeuble concerné."
     },
     {
       "id": "e4",
@@ -48,37 +48,60 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Lorsque l’enlèvement est effectué à la demande de l’URD, les frais de déconnexion d’un\nraccordement, ainsi que les frais de remise en état initial des locaux, des voies d’accès et des terrains\nsitués dans la propriété de l’URD ou du propriétaire de l’immeuble concerné après cet enlèvement\nsont à la charge de l’URD."
+    },
+    {
+      "id": "e5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-98082d1ca5e5346e73a17eb1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais et les coûts d’enlèvement d’un raccordement exécuté soit à la demande écrite de l’URD, à la"
     }
   ],
   "actor": {
     "text": "The building owner requesting removal of a gas connection (for example before demolition), and ORES as GRD.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Requests removal by registered letter; the GRD removes the connection after checking that no network user still uses it; only the GRD or its mandated contractor removes the GRD's part.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [
     {
       "text": "The GRD may remove or disconnect a connection for safety or fraud reasons, or if it has not been used for more than one year, at the URD's cost after warning the owner.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Unused for more than one year allows removal or disconnection by the GRD after warning the owner.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Removal at the owner's written request (no URD using it) or after the GRD's notification when unused for more than a year: costs borne by the owner.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e5",
+        "e3"
+      ]
     },
     {
       "text": "Removal at the URD's request: disconnection costs and restoration of rooms, access ways and land in the property borne by the URD.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "limitations": [
@@ -87,7 +110,16 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "p-1477f30d22ccc14c50cab5a0 is a context passage after the assigned p-98082d1ca5e5346e73a17eb1. Lead times for removal are not stated in the quoted text.",
     "For Flie: a demolition project could track the removal request date and GRD confirmation as company-entered data.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "Opus review: the cost sentence (e5, e3) begins with removal at the URD's written request and puts the costs of all listed cases on the owner, while the next paragraph (e4) puts disconnection and restoration costs of a removal at the URD's request on the URD; the text does not reconcile the two, so who pays for a removal requested by the URD is uncertain."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
