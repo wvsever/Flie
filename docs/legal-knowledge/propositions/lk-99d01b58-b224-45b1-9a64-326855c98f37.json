@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-99d01b58-b224-45b1-9a64-326855c98f37",
+  "kind": "threshold",
+  "title": "Ministerial decree of 26 June 2025 on energy-premium technical requirements, annex 1 (heat pumps in premium dwellings and residential buildings): minimum European product label for space heating, seasonal efficiency or package label by power class: geothermal A++ up to 70 kW and Ns at least 150% above 70 kW; air-to-water A+ up to 70 kW and Ns at least 123% above; air-to-air A+ below 12 kW and Ns at least 137% from 12 kW; hybrid air-to-water a package label with Ns at least 110% in every class",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-ac4ba102efbf7ce21290d173",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Geothermisch A++ A++ 150% <= Ns\n2. Lucht/water A+ A+ 123% <= Ns\n3. Lucht/lucht A+ 137% <= Ns 137% <= Ns\n4. Hybride lucht/water 110% <= Ns* 110% <= Ns* 110% <= Ns*"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-ac4ba102efbf7ce21290d173",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Type warmtepomp < 12 kW > 12kW & <= 70 kW > 70 kW"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-ac4ba102efbf7ce21290d173",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een eventueel zonthermisch systeem wordt niet beschouwd voor het behalen van deze minimale seizoensgebonden energie-effici"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-ac4ba102efbf7ce21290d173",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "waarvoor geen Europees productlabel voor de combinatie van buiten- en binnenunits beschikbaar is, de berekeningswijze voor lucht/lucht warmtepompen, vermeld in punt 3 van de tabel uit bijlage 2 bij dit besluit van toepassing."
+    }
+  ],
+  "actor": {
+    "text": "Heat-pump installers and premium applicants for premium dwellings and residential buildings.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The installed heat pump meets the minimum label or seasonal efficiency of its type and power class.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Power classes below 12 kW, 12 to 70 kW and above 70 kW.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A solar thermal system is not counted for the hybrid minimum.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Air-to-air heat pumps without a label for the outdoor and indoor combination use the annex 2 calculation method.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "A++/A+ labels; Ns 150%, 123%, 137%, 110%.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived Belgian Official Gazette text of the ministerial decree of 26 June 2025 (SHA-256 c4f09bd4…), in force 1 July 2025 (art. 8); later amendments were not checked. The underlying premium articles 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 of the Energy Decree of 19 November 2010 (premium amounts, Rd or U minimums, who may apply, application deadlines) are not in this source and were not verified.",
+    "The table is reproduced from flattened text; column alignment (exactly 12 kW, which column applies) should be checked against the official PDF before use.",
+    "Annex 2 (other buildings) is outside this batch's assigned passages.",
+    "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
