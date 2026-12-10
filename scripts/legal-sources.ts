@@ -11632,7 +11632,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'council-of-state-judgment-52260-1995-03-16',
     title:
-      'Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties\' lawyers, are not kept)',
+      "Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties' lawyers, are not kept)",
     url: 'https://www.raadvst-consetat.be/arr.php?nr=52260',
     how: 'browser',
     authority: 'CASE_LAW',
