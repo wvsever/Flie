@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-891a6e0f-3ada-4667-88f5-aa5f16fddae7",
   "kind": "obligation",
-  "title": "VLAREM II annex 5.17.6 (pits for underground tanks): a pit (groeve) may be built of reinforced concrete, fibre concrete, sprayed concrete, brick masonry or concrete-block masonry, designed for earth and groundwater pressure, the tank load and roof loads under the applicable standards, made watertight and liquid-tight, and built according to the annex or an equivalent code of good practice accepted by an environmental expert in the discipline of containers for gases or hazardous substances or a competent expert",
+  "title": "VLAREM II annex 5.17.6 (pits for underground tanks): a pit (groeve) may be built of reinforced concrete, fibre concrete, sprayed concrete, brick masonry or concrete-block masonry, designed for earth and groundwater pressure, the tank load and roof loads under the applicable standards, with a sealing system that resists the stored products, and built according to the annex or an equivalent code of good practice accepted by an environmental expert in the discipline of containers for gases or hazardous substances or a competent expert",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -48,34 +48,70 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "De groeve wordt gebouwd overeenkomstig de bepalingen van deze bijlage of volgens enige andere gelijkwaardige code van goede praktijk aanvaard door een milieudeskundige erkend in de discipline houders voor gassen of gevaarlijke stoffen of door een bevoegd deskundige."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De waterdichtheid van de groeve kan verzekerd worden volgens de regels beschreven in hoofdstuk 6.5 van aflevering 6 van de Technische Voorschriften van het Algemeen Bestek voor de uitvoering van Privé-Bouwwerken.\n4. VLOEISTOFDICHTHEID\nTen einde de vloeistofdichtheid van de groeve te verzekeren dient het sub 3 gekozen dichtheidssysteem bestand te zijn tegen de in de tank opgeslagen produkten."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De berekening en de dimensionering gebeurt in overeenkomst met de hiervoor geldende normen."
     }
   ],
   "actor": {
     "text": "Whoever builds a pit for an underground tank under chapters 5.6 or 5.17 (the annex names no actor).",
-    "evidenceIds": ["e1", "e4"]
+    "evidenceIds": [
+      "e1",
+      "e4"
+    ]
   },
   "action": {
     "text": "Build the pit according to annex 5.17.6 or an equivalent accepted code of good practice.",
-    "evidenceIds": ["e4"]
+    "evidenceIds": [
+      "e4"
+    ]
   },
   "conditions": [
     {
       "text": "Permitted materials: reinforced concrete, fibre concrete, sprayed concrete, brick masonry, concrete-block masonry.",
-      "evidenceIds": ["e1", "e2"]
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
     },
     {
-      "text": "The design accounts for earth and groundwater pressures, the tank load on the pit and roof loads.",
-      "evidenceIds": ["e2"]
+      "text": "The design accounts for earth and groundwater pressures, the tank load on the pit and roof loads; calculation and dimensioning follow the applicable standards.",
+      "evidenceIds": [
+        "e2",
+        "e6"
+      ]
     },
     {
-      "text": "The pit is made watertight (section 3) and liquid-tight (section 4, not quoted).",
-      "evidenceIds": ["e3"]
+      "text": "Watertightness can be ensured by the rules of chapter 6.5 of part 6 of the technical specifications of the general specification for private building works (section 3); to ensure liquid-tightness, the sealing system chosen under section 3 must resist the products stored in the tank (section 4).",
+      "evidenceIds": [
+        "e3",
+        "e5"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "An equivalent code of good practice accepted by a recognised environmental expert or a competent expert.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "timing": [],
@@ -85,5 +121,22 @@
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
     "Unreviewed research proposition, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "aa2eddc9cf7a44d4a09973c0bb3a1f9637ef5739899b4d21ba5f9ec0a594be32",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: annex 5.17.6 of VLAREM II (sections 1 to 7) was read; quotes for the standards sentence and for sections 3 and 4 were added because the watertightness and liquid-tightness claim rested on a heading only. Building the pit for an underground tank is construction work a contractor does."
+  }
 }
