@@ -38,6 +38,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les tableaux ci-dessous reprennent les contrats et règlements applicables en Région wallonne et approuvés par la CWaPE. Par souci de lisibilité, seules sont reprises les dernières versions. Les versions antérieures, si elles existent, sont disponibles sur demande."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-b17dd867d56c7ae49f12b0c6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tous Règlement Synergrid raccordement < 250 m³ (n)/h (distribution) 24 avril 2014\nTous Règlement Synergrid raccordement ≥ 250 m³ (n)/h (distribution) 26 mars 2015"
+    },
+    {
+      "id": "e5",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-b17dd867d56c7ae49f12b0c6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ORES Contrat de raccordement >=250m³(n)/h 4 septembre 2025\nRESA Contrat de raccordement >=250m³(n)/h 25 novembre 2021"
     }
   ],
   "actor": {
@@ -52,6 +72,10 @@
     {
       "text": "The rules take the form either of regulations imposed unilaterally on their addressees or of contracts the operators propose.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "For gas distribution connections the table lists, for all operators, the Synergrid connection regulation below 250 m³(n)/h approved on 24 April 2014 and the one for 250 m³(n)/h or more approved on 26 March 2015, plus ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more.",
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "exceptions": [],
@@ -69,9 +93,17 @@
   ],
   "limitations": [
     "Package rq-c460ea7f18d7cd05451d2306f5bf878a (passage p-478fdb76…). Source: CWaPE web page 'Règlements et contrats' (archived HTML, SHA-256 44803363…), an instruction page of the Walloon energy regulator, not law; the date of the archived copy and whether the page has changed since were not verified.",
-    "The approval requirement is stated by the regulator's page; its statutory basis (Walloon electricity and gas decrees and technical regulations) was not read. The tables listing each operator's documents are not part of the cited passage and were not checked.",
+    "The approval requirement is stated by the regulator's page; its statutory basis (Walloon electricity and gas decrees and technical regulations) was not read. Of the tables listing each operator's documents, only the gas connection rows were checked (passage p-b17dd867…); the electricity tables and technical prescriptions were not.",
     "Use for Flie: a Walloon operator rule (for example the ORES or CWaPE-approved gas connection regulations) should be cited with its approval date and checked against this register for a newer version before it is shown to a company; Flie cannot itself confirm which version is current.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    }
   ],
   "review": null
 }
