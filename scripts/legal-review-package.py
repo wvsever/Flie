@@ -125,6 +125,8 @@ def main(argv=None):
     parser.add_argument("--package-id")
     parser.add_argument("--context", type=int, default=1)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--scope", help="with --ids: derive the package ID from this scope and the members' digests "
+                                        "(pilot.package_id, protocol 1.1.0) and print it")
     args = parser.parse_args(argv)
     ids = list(args.ids)
     if args.package:
@@ -137,6 +139,16 @@ def main(argv=None):
         parser.error("no propositions selected")
     pathlib.Path(args.output).write_text(bundle(ids, args.context))
     print(f"{len(ids)} propositions -> {args.output}")
+    if args.scope:
+        print(derived_package_id(args.scope, ids))
+
+
+def derived_package_id(scope, ids, protocol_version="1.1.0"):
+    """The package ID of an ad-hoc package (re-reviews): the same canonical form as queue packages."""
+    from legalfactory import pilot
+    review = queue.review_module()
+    members = [(pid, review.proposition_digest(review.read(find(pid)))) for pid in ids]
+    return pilot.package_id(scope, members, protocol_version)
 
 
 if __name__ == "__main__":
