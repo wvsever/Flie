@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Analogue tachograph roadside inspection evidence",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "regulatoryIds": [
+    "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -35,27 +37,52 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "alle handmatig opgetekende gegevens en alle afdrukken van de lopende dag en van de voorgaande 56 dagen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-74dceaf0e2e68304a6702714",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bestuurderskaart, indien hij houder is van een dergelijke kaart, en"
     }
   ],
   "actor": {
     "text": "Driver of a vehicle fitted with an analogue tachograph",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ]
   },
   "action": {
-    "text": "Produce the specified recording sheets and manual records or printouts on request by an authorised officer.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Produce, on request by an authorised officer, the record sheets of the current day and the preceding 56 days, the driver card if the driver holds one, and all manual records and printouts of the current day and the preceding 56 days.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ]
   },
   "conditions": [
     {
       "text": "On request of the authorised inspection officer.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Current day plus preceding 56 days.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": [
+        "e2",
+        "e3"
+      ]
     }
   ],
   "quantities": [],
@@ -63,5 +90,13 @@
     "Archived consolidation dated 31 December 2024. Verify current scope, Regulation 561/2006, Belgian derogations and amendments before applying to a particular vehicle or journey. Annex I equipment requirements are not driver duties.",
     "Unreviewed research; no effective period or final applicability decision asserted."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
