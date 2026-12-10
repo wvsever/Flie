@@ -65,6 +65,46 @@
       "versionStart": "2016-03-01",
       "versionEnd": "",
       "quote": "met in voorkomend geval een registratie bij een gemeente die een LEZ op haar grondgebied invoert"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314",
+      "passageId": "p-f9d7bbacd636fb4df66f7147",
+      "versionId": "1387015",
+      "versionStart": "2019-11-01",
+      "versionEnd": "",
+      "quote": "3° tot en met 31 december 2028 voor de voertuigen van categorie T met een vermogen lager dan 130 kW die niet voldoen aan de toegangsvoorwaarden, vermeld in artikel 2, § 1, eerste lid, 3°, b) tot en met d), van dit besluit."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-lez-amendment-decree-2019-09-06",
+      "sourceSha256": "cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314",
+      "passageId": "p-66cedbf30007429a51cd0639",
+      "versionId": "1387014",
+      "versionStart": "2020-01-01",
+      "versionEnd": "",
+      "quote": "\"d) vanaf 1 januari 2028: motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase V;\";"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "versionId": "1535065",
+      "versionStart": "2025-12-15",
+      "versionEnd": "",
+      "quote": "b) vanaf 1 januari 2020: de motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase IIIb;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vehicle-registration-ministerial-decree-2001-07-23",
+      "sourceSha256": "8c124ea16939ec1d13e050808acfa8bb20e0aefd21265f96607174521337cb34",
+      "passageId": "p-5dfa82c00d0e936199344b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kunnen kentekenplaten met (index)letter \"O\" worden afgegeven bij de inschrijving of herinschrijving van de voertuigen die sedert meer dan dertig jaar in gebruik zijn genomen."
     }
   ],
   "actor": {
@@ -83,6 +123,14 @@
     {
       "text": "Vehicles admitted under the social and disability exemptions e), f), g), h) and j) must be registered if they do not meet the Euro or electric conditions; T vehicles under 130 kW not meeting the stage conditions until 31 December 2030; Belgian vehicles over thirty years old with a plate of art. 4 § 2 of the ministerial decree of 23 July 2001.",
       "evidenceIds": ["e2", "e5"]
+    },
+    {
+      "text": "The reference in point 3° to art. 2 § 1, 3°, b) to d) dates from the decree of 6 September 2019, when point 3° had stages a) to d) (d: stage V from 2028); since 15 December 2025 point 3° ends with b) (stage IIIb from 1 January 2020).",
+      "evidenceIds": ["e7", "e8", "e9"]
+    },
+    {
+      "text": "The Belgian vehicles of art. 2 § 1, 4°, n) are those registered under the plates of art. 4 § 2 of the ministerial decree of 23 July 2001, which may be issued with index letter 'O' for vehicles in use for more than thirty years.",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
@@ -111,8 +159,8 @@
     "Art. 4 § 1 of the decree of 27 November 2015 is quoted from the archived Codex copy of that decree (SHA-256 fe615328…, version from 1 March 2016) only for the words that the registration is with the municipality.",
     "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
     "Which foreign registers the national contact point can query on a given day is not in the source and was not verified, so whether a particular foreign vehicle needs registering cannot be decided from this text alone.",
-    "Art. 4 § 1, 3° refers to art. 2 § 1, 3°, b) to d), while art. 2 § 1, 3° as replaced on 15 December 2025 has only points a) and b); the cross-reference was not reconciled here. Art. 2 § 1, 4°, m) and n) are in a passage outside the assigned set and quoted as context; the plates of art. 4 § 2 of the ministerial decree of 23 July 2001 were not read (understood as oldtimer plates, not verified).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Art. 4 § 1, 3° still refers to art. 2 § 1, 3°, b) to d): the wording comes from the decree of 6 September 2019 (lk-5d99b653-7e2e-4689-853a-4a6dd345296f), was kept when the decrees of 22 September 2023 and 26 April 2024 (lk-3950e698-c1ff-4ffe-a7b8-105a0e7dbee4) replaced the first paragraph, and no longer fits since 15 December 2025, when point 3° has only a) and b). Read literally it covers T vehicles under 130 kW not meeting stage IIIb; this reading is not stated by any text and is not settled. Art. 2 § 1, 4°, m) and n) are in a passage outside the assigned set and quoted as context.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
     {
@@ -128,14 +176,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "dd64301228e4119a700dc4e533eaf4faaaedd317e7800800b9e938c30fe5ade1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 4 of the government decree with art. 2 § 1 and art. 4 § 1 of the decree of 27 November 2015; the registration groups, the two exceptions and the day-after deadline are as stated. Corrected first: the text names no person who must register, and the words on registration with the municipality are now quoted. It applies to a company that plans a foreign-registered vehicle into a zone. The annulment action pending before the Council of State against the decree of 28 November 2025 is named in the limitations; the saved text shows this version in force and the outcome must be re-checked."
-  }
+  "review": null
 }
