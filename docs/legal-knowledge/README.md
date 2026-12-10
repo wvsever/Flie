@@ -27,9 +27,13 @@ The archive is public, so it holds no personal data of private persons ([ADR 005
 
 ```bash
 python3 scripts/legal-pdf-excerpt.py ORIGINAL.pdf legal-sources/SOURCE_ID.pdf FIRST_PAGE LAST_PAGE
+python3 scripts/legal-docx-clean.py ORIGINAL.docx legal-sources/SOURCE_ID.docx
 python3 scripts/legal-personal-data.py --check
 python3 scripts/test-legal-personal-data.py
+python3 scripts/test-legal-docx-clean.py
 ```
+
+A DOCX whose file properties name its author or last editor is saved with `legal-docx-clean.py`, which clears those names and keeps the document itself; its `excerptOf` records the original's hash with `pages: 'all'`.
 
 The check prints source IDs and counts only. It fails on a national register number with a valid check digit or on notice wording; five earlier copies awaiting the owner's decision are pinned by hash ([risk register](../risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a)).
 

@@ -132,11 +132,12 @@ interface LegalSource {
    * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
    * Vlaanderen JSON document converted to plain text, without styling or images, and saved
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
-   * `xlsx` and `zip` are an Office Open XML spreadsheet and a ZIP archive, kept as published;
-   * both must start with the ZIP signature, and nothing in them is opened or run here.
+   * `xlsx`, `docx` and `zip` are an Office Open XML spreadsheet, an Office Open XML document
+   * and a ZIP archive, kept as published; each must start with the ZIP signature, and nothing
+   * in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -146,7 +147,9 @@ interface LegalSource {
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
    * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
-   * plain-text OCR transcription of those pages saved as `.txt`.
+   * plain-text OCR transcription of those pages saved as `.txt`. For a `docx`, `pages` is
+   * `all`: the copy is the whole document with the person names in its file properties
+   * cleared, made with `scripts/legal-docx-clean.py`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -7963,6 +7966,21 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000',
   },
   {
+    id: 'fps-employment-accident-record-model-i-6-1',
+    title:
+      'FOD WASO, model I.6-1 accident record (arbeidsongevallensteekkaart), Dutch DOCX form without the person names in its file properties (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Procedures%20en%20formulieren/01_Model_I.6-1_Arbeidsongevallensteekkaart.docx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '825f9b96000deba03c2452cab38fa50bd94474a7e7b9c90dd3bf9a4265dcbf4b',
+    excerptOf: {
+      originalSha256: '5e14ee31b5e50ebde854ff88cd46054ce9da93f739ae7eed96056b568eb1b885',
+      pages: 'all',
+    },
+  },
+  {
     id: 'fps-employment-codex-simplification-news',
     title:
       'FOD WASO news, administrative simplification and update of Codex provisions, including the accident models (not law)',
@@ -10655,6 +10673,7 @@ function expectedType(ext: string): string {
   if (ext === 'fisconet' || ext === 'codex-text') return 'json';
   if (ext === 'eurlex-text') return 'html';
   if (ext === 'xlsx') return 'spreadsheetml.sheet';
+  if (ext === 'docx') return 'wordprocessingml.document';
   return ext;
 }
 
@@ -11067,7 +11086,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
       problems += 1;
       continue;
     }
-    if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes)) {
+    if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes)) {
       console.error(`${source.id}: expected a ZIP-based ${ext} file; not saved`);
       problems += 1;
       continue;
@@ -11396,10 +11415,10 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
-      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'zip';
+      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'docx' || ext === 'zip';
       if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
-      if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes))
+      if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a ZIP file' };
       if (!binary) {
         const raw = new TextDecoder().decode(bytes);
