@@ -19,7 +19,7 @@
   ],
   "exceptions": [
     {
-      "text": "Certain agriculture, horticulture and forestry activities are excluded from the construction scope.",
+      "text": "Per the FOD Financiën page (guidance): certain agriculture, horticulture and forestry activities are excluded from the construction scope. The page gives no legal basis here; the scope of the works is set by art. 53, first paragraph, 1°, WMGI (see limitations).",
       "evidenceIds": ["e1"]
     },
     {
@@ -28,7 +28,12 @@
     }
   ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Law (art. 55, §§ 1 and 2, WMGI): 15 percent of the amount owed, excluding VAT. Where the invoice presented is equal to or above EUR 7,143, § 5 lets the payer ask for a certificate of the debt, which can limit the withholding to the debt (see lk-a720aeae-8271-4660-a27d-9f77632bcf5e). The page itself speaks only of 'een bepaald percentage van het factuurbedrag'.",
+      "evidenceIds": ["e11", "e12", "e13", "e4"]
+    }
+  ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "FOD Financiën web page: administrative guidance, not law. The underlying law is arts. 53 to 55 of the Recovery Code (WMGI) of 13 April 2019, art. 393 of the Income Tax Code 1992 and the royal decree of 27 December 2007; read those texts, archived as recovery-code-art-53 to recovery-code-art-55, income-tax-code-art-393 (version 'inkomsten 2027') and royal-decree-2007-12-27.",
@@ -36,7 +41,8 @@
     "Cross-check 2026-12-08: the social 35 percent withholding is in social-security-act-1969 art. 30bis § 4 (p-07a31f6a647d23be01194a45). The sectors on the page match recovery-code-art-53 (works under art. 20 § 2 of VAT royal decree no. 1 and ready-mix concrete, p-8e32324d6420a081a27645cc) and royal-decree-2007-12-27 arts. 1 and 2 (security and meat sectors, p-e66fe06fdaeab2b70c6c0a6d, p-01d0268de2b5560e05ca3ee9). Current force not certified.",
     "Cross-check 2026-12-08: check-inhoudingsplicht-service (p-da377294603a9bb0e83d0da3, p-cdd7d06a747d6d00ebdd8a10), the FOD Financiën and RSZ check-service page (not law, undated), gives the same three areas (works in immovable property, guarding and surveillance services, certain meat-sector activities) and says the tax withholding covers non-fiscal debts whose collection is entrusted by law to FOD Financiën.",
     "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-a1c29d4f3fec3af9eb3cc400, p-234261845802ecc2b5a7d0f5) confirms that the RSVZ withholding comes on top of the existing tax and RSZ withholding, that an enterprise designated for both RSZ and tax debts is not also designated for RSVZ debts, and that total withholding across all regimes never exceeds 50% of the invoice excluding VAT; its table of combined percentages is an image not in the archived text, so it gives no tax percentage. securex-withholding-construction-cleaning-faq covers only the RSVZ part. Neither settles a point of the tax regime; the tax rate remains as in recovery-code-art-55.",
-    "LR5 improvement 2026-12-10: Art. 58 WMGI exclusion of a natural-person principal acting for purely private purposes added as an exception; the checking step labelled as the page's practical instruction and the condition tied to the moment of payment (art. 55, §§ 1 and 5, WMGI)."
+    "LR5 improvement 2026-12-10: Art. 58 WMGI exclusion of a natural-person principal acting for purely private purposes added as an exception; the checking step labelled as the page's practical instruction and the condition tied to the moment of payment (art. 55, §§ 1 and 5, WMGI).",
+    "LR5 improvement 2026-12-10 (round 26): the 15% rate of art. 55, §§ 1 and 2, WMGI (e11, e12) and the EUR 7,143 certificate route of § 5 (e13) moved from the limitations into a quantity; the agriculture, horticulture and forestry exclusion labelled as the page's statement. Review set to null."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -140,6 +146,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "een gegevensbank ter beschikking van het publiek die bewijskracht heeft voor de toepassing van de artikelen 54 en 55"
+    },
+    {
+      "id": "e11",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e12",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0efd8e5d3aecc5d521db4e14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e13",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7.143 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft"
     }
   ],
   "secondOpinions": [
