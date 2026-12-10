@@ -45,6 +45,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dit geneutraliseerd statuut zal echter zichtbaar zijn zodra dit mogelijk is zonder de drempel van 50% te overschrijden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sleutel RSZ RSVZ Fod Financiën Percentage Fiscal validity Percentage Social validity"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation obligation 15  35"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation noObligation 0  50"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "noObligation obligation obligation 15  15"
     }
   ],
   "actor": {
@@ -52,8 +92,8 @@
     "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "Does not display the RSVZ 15% when the overall 50% cap across tax and social parts would be exceeded; the neutralised debt remains owed and reappears once it fits under the cap.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "Does not display the RSVZ 15% when the overall 50% cap across tax and social parts would be exceeded; the neutralised debt remains owed and reappears once it fits under the cap. RSZ's test scenarios v2.1 show it: with RSZ, RSVZ and tax obligations the result is 15% fiscal and 35% social.",
+    "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
   },
   "conditions": [
     {
@@ -67,12 +107,17 @@
     {
       "text": "Overall cap of 50%.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "RSZ's BillRetainment test scenarios v2.1 (INSTRUCTION, simulation data of 13 March 2026), columns RSZ, RSVZ, FOD Financiën, fiscal %, social %: with obligations towards all three the result is 15% fiscal and 35% social, the RSVZ 15% not being shown; RSZ and RSVZ without tax debts give 0% and 50%; RSVZ and tax debts without RSZ debts give 15% and 15%.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
     }
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Percentages shown may therefore change within a monthly publication period; a payer should rely on the status at the time of payment.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "Follow-up 2026-12-10: RSZ's BillRetainment test scenarios v2.1 (`rsz-withholding-billretainment-test-scenarios-v2-1`, INSTRUCTION, simulation data) were added: the case with obligations towards RSZ, RSVZ and FOD Financiën returns 15% and 35%, so the RSVZ 15% is neutralised as the FAQ says, while RSZ and RSVZ without tax debts return 50%. Guidance only; no legal text for the cap or the neutralisation was found. Claims otherwise unchanged."
   ],
   "secondOpinions": [
     {
@@ -84,12 +129,12 @@
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "a94f2b320b61eb899d017ffd5bd56c8e79c25d60f5b24eda90a87d99bd3da67b",
+    "propositionSha256": "5bd22e29b65c76bdba4f1e3a14192b161be34b70280a45b169b68ee113f84b78",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the two RSZ withholding FAQ pages (guidance, not law) were read; they say the RSVZ 15% is neutralised in the published status when the 50% cap would be exceeded and the debt stays owed, which matters for a company reading a counterparty's status."
+    "notes": "Reviewed by Fable against the saved texts: the two RSZ FAQ pages (guidance, not law) say the RSVZ 15% is not shown when the 50% cap would be passed and that the debt stays owed, and the BillRetainment test scenarios v2.1 (guidance) show 15% plus 35% for a contractor with all three obligations. It matters to a company reading the official status before paying."
   }
 }

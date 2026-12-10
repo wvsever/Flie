@@ -55,6 +55,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De inhouding op factuur wordt gebruikt om de vervallen schulden van de onderneming die aan de inhoudingsplicht onderworpen is te dekken."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inhouding op factuur voor het sociale luik moet onmiddellijk, op hetzelfde moment als de betaling"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoelde rekening ‘Inhoudingen’: BE76 6790 0001 9295;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inningscentrum (IBAN : BE63 6792 0036 4008 - BIC : GEBABEBB)."
     }
   ],
   "actor": {
@@ -63,14 +93,14 @@
   },
   "action": {
     "text": "Pays the social-part withholding to the 'Retenue Sociale Inhoudingen' account and the tax-part withholding to the FOD Financiën account; the amounts are used to cover the withheld undertaking's due debts.",
-    "evidenceIds": ["e1", "e2", "e4", "e5"]
+    "evidenceIds": ["e1", "e2", "e4", "e5", "e7", "e8"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
       "text": "Immediately, at the same moment as the payment of the invoice.",
-      "evidenceIds": ["e3", "e4"]
+      "evidenceIds": ["e3", "e4", "e6"]
     }
   ],
   "quantities": [],
@@ -78,7 +108,8 @@
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Account numbers are published guidance and may change; never hard-code them without a dated source. No automatic money movement is implied.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "Second-reader check 2026-12-08: the RSZ guidance quoted here sends the whole social part, including the RSVZ 15%, to RSZ's 'Retenue Sociale Inhoudingen' account; art. 53bis/2 of the royal decree of 17 July 2024 (royal-decree-2024-07-17) says the RSVZ amount is paid only by transfer to RSVZ's bank account. Law and guidance conflict; recorded in Q-e694eb3e (conflict 24). The company settles which account it uses; Flie makes no payment."
+    "Second-reader check 2026-12-08: the RSZ guidance quoted here sends the whole social part, including the RSVZ 15%, to RSZ's 'Retenue Sociale Inhoudingen' account; art. 53bis/2 of the royal decree of 17 July 2024 (royal-decree-2024-07-17) says the RSVZ amount is paid only by transfer to RSVZ's bank account. Law and guidance conflict; recorded in Q-e694eb3e (conflict 24). The company settles which account it uses; Flie makes no payment.",
+    "Follow-up 2026-12-10: RSZ's notice to contractors and principals (`rsz-withholding-contractors-clients-notice`, INSTRUCTION, undated) was added: social part 'onmiddellijk, op hetzelfde moment als de betaling van de factuur' to the account it calls 'Inhoudingen', BE76 6790 0001 9295, and the tax part 'rechtstreeks' to the FOD Financiën collection centre, BE63 6792 0036 4008. It agrees with the FAQ; for the tax part it gives no timing. It is one more guidance source for BE63 against the 2020 circular's BE33 (register conflict 26, not changed here). Claims unchanged."
   ],
   "secondOpinions": [
     {
