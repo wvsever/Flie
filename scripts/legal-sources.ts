@@ -137,15 +137,7 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    | 'pdf'
-    | 'json'
-    | 'html'
-    | 'fisconet'
-    | 'eurlex-text'
-    | 'codex-text'
-    | 'xlsx'
-    | 'docx'
-    | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -5518,6 +5510,28 @@ const SOURCES: readonly LegalSource[] = [
       originalSha256: 'e005f6113bddb1c20415511c9c9c22bc80227715f621148042cfed2a8080939d',
       pages: '192-196',
     },
+  },
+  {
+    id: 'flemish-environment-agriculture-amendment-decree-2019-05-03',
+    title:
+      'Flemish government decree of 3 May 2019 amending various decrees on environment and agriculture (Gazette 26 September 2019, numac 2019014243), Justel text; art. 221 replaces the models of annex III of the central heating decree of 8 December 2006',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2019/05/03/2019014243/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf',
+  },
+  {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-10',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
   },
   {
     id: 'flemish-vlarel-2010',
