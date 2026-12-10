@@ -293,6 +293,18 @@ jobs:
       - name: Test legal research review
         run: python3 scripts/test-legal-review.py
 
+      - name: Test legal review factory tooling
+        run: python3 scripts/test-legal-factory.py
+
+      - name: Test legal review factory graph
+        run: python3 scripts/test-legal-factory-graph.py
+
+      - name: Test legal review protocol
+        run: python3 scripts/test-legal-factory-protocol.py
+
+      - name: Test legal pilot reconciliation
+        run: python3 scripts/test-legal-pilot.py
+
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
 

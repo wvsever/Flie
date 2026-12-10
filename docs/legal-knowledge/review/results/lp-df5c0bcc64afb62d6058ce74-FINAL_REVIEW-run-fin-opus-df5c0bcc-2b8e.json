@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-df5c0bcc64afb62d6058ce74",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin-opus-df5c0bcc-2b8e",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "d539d4f86c69531568b32e0fb8f5516670fe613c",
+  "startedAt": "2026-12-10T15:07:46Z",
+  "completedAt": "2026-12-10T15:10:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ],
+  "assigned": [
+    "lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527",
+    "lk-f6cec2cf-c073-43a4-850e-74b6ba0d025c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527",
+      "inputSha256": "fcd216a0ea5298d9e920e0edbcbfec4ffed22095a5b99fccb7f699411e6a5945",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Initial f1 (Fable): single application route for every common service. Verified resolved: action and title now separate the small service (notification by one employer to HUA with a current employer list, art. II.2-5, e10) from the large service (ministerial authorisation, art. II.2-9 e11/e12; application by the responsible employer on the FPS form, art. II.2-10 par. 1 e13, list e6). Statement that the archived text provides no authorisation step for a small service matches art. II.2-5.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "Initial f2 (Fable): chapter II conditions missing. Verified resolved: 'only' dropped from the title; art. II.2-2 pars. 2-3 (e15-e19) and the seven art. II.2-4 conditions with the inspector fallback (e20-e30) added; cumulative reading matches 'als de volgende voorwaarden vervuld zijn'; half-time minimum for the sole or leading adviser correctly rendered as 'at least half'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "Initial f3 (Fable): doubt whether archived art. II.2-3 is in force after 1 July 2024. Verified bounded: former e5/e7 (art. II.2-3) removed, no claim rests on p-8647453ddc771bdab898e1b9, and the doubt is an explicit limitation naming the unarchived royal decrees of 26 March 2024 and 12 May 2024. The proposition makes no claim that depends on the answer, so no human decision is needed for this record.",
+          "missingSource": "Belgian Official Gazette publications of the royal decrees of 26 March 2024 and 12 May 2024",
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Initial f4: verified resolved ('counted under art. II.1-2 par. 2', e31). Thresholds 'more than ten' and 'more than 2000' are strict and alternative ('minstens aan een van de criteria'), correctly rendered.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Initial f5: verified resolved (second limb, e14; par. 4 public-sector case recorded as not proposed).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. II.2-8 (p-ae887d5765e7c311a3191580) is not mentioned among the articles read or not proposed: par. 1 lets the group use the common service only as long as the chapter II and III conditions are met, failing which every employer concerned must have its own internal service (art. 33 of the Act); par. 2 makes dissolution subject to agreement of all employers and Committees and a notification to HUA. The proposition states set-up conditions only, so this is an uncovered continuing condition and consequence, not an error in what is stated.",
+          "proposedCorrection": "Add art. II.2-8 to the limitations as read and not proposed, or propose it separately.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The art. II.2-10 par. 2 attachments 1, 3 and 4 (chapter II documents, medical-department agreement, management-committee agreement) are stated without their own quotes; only the employer list (e6) is quoted, although the passage is cited. Item 3 also requires the recognition of the existing medical department by the competent authorities, which the action omits. Art. II.2-4 5 (contact person must be a prevention adviser of the common service or another staff member with sufficient knowledge under art. II.1-20) is shortened to 'each employer designates a contact person'.",
+          "proposedCorrection": "Quote items 1, 3 and 4 of art. II.2-10 par. 2, add the recognition of the medical department, and add the contact person's qualification.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac301ea67946bf09c997a19",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-1: large/small definition, alternative strict thresholds; e1-e3, e9, e31 exact."
+        },
+        {
+          "passageId": "p-0316f9bfcfcf57a498a7b09f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-2: permissive 'kunnen'/'mag', added-value condition both limbs, pars. 2-3; e4, e8, e14-e19 exact. Par. 4 not proposed (stated)."
+        },
+        {
+          "passageId": "p-8647453ddc771bdab898e1b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-3: currency doubt; not relied upon, bounded in limitations."
+        },
+        {
+          "passageId": "p-d8830999138076d0b85675dd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-4: seven cumulative conditions and inspector fallback; e20-e30 exact."
+        },
+        {
+          "passageId": "p-6feae6c64c281cf6426a2ea8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-5: small-service notification; e10 exact."
+        },
+        {
+          "passageId": "p-52af36501fe69342716f2e37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-6: changes; listed as not proposed."
+        },
+        {
+          "passageId": "p-74d0ef5c12bcfb249dd62338",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-7 read in the archived HTML: limitation's summary (notification of changed list; duty to apply when a large-service criterion is met) is accurate."
+        },
+        {
+          "passageId": "p-ae887d5765e7c311a3191580",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-8: continuing conditions and dissolution; uncovered (f6)."
+        },
+        {
+          "passageId": "p-e4f88de8c78c2ea7342936c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-9: Minister may authorise on the responsible employer's behalf of the group; e11, e12 exact."
+        },
+        {
+          "passageId": "p-2a7609ac4c0ff3053431146d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.2-10: application on FPS form and attachments; e6, e13 exact (f7)."
+        },
+        {
+          "passageId": "p-b17d63d0d85663519fc68876",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-11: TWW advice; rest of procedure not proposed (stated)."
+        },
+        {
+          "passageId": "p-0607278c8995da0bec129e00",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Title 2 headings and replacement footnote KB 2024-03-26/08 in force 1 July 2024."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the royal decrees of 26 March 2024 and 12 May 2024: not archived; needed to settle the art. II.2-3 currency doubt (bounded, not relied on).",
+        "Arts. II.2-12 to II.2-18 (rest of large-service procedure, chapter V operating rules): not read in full in this review; recorded as not proposed by the record.",
+        "Law of 4 August 1996, arts. 33, 36 and 38: not read (referenced only)."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Formal review: read arts. II.2-1 to II.2-11 of the archived Justel consolidation (to 3 June 2026) including II.2-7 and II.2-8 outside the packet, checked all 29 quotes verbatim against the passages, verified the three MAJOR initial findings are resolved or bounded (II.2-3 doubt bounded and not relied on), and confirmed the permissive rule applies to any Belgian employer, including a construction company, that joins a group of employers; Flie relevance low as stated. Applicability checked: yes. Digest matches the worktree file at commit d539d4f. Open findings are MINOR only (coverage of II.2-8, unquoted II.2-10 attachments)."
+    },
+    {
+      "propositionId": "lk-f6cec2cf-c073-43a4-850e-74b6ba0d025c",
+      "inputSha256": "0bbba369dce267e9371ee95d71e963d786d31ceeef75343e221bf6fb02128d88",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Initial f1 (Fable): supplier declaration made conditional on 3/4 requirements. Verified resolved: condition 0 states the art. IX.1-11 declaration on 1 and 2 at every delivery (e10), condition 1 the additional art. IX.1-12 par. 2 declaration on 3, 4 and 5 when 3 or 4 is prescribed (e11, e4) and the report before each commissioning (e5, e7, e9). Title and actor adjusted.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Initial f2: verified resolved (may on own initiative / must at request of all workers' representatives, beforehand; e6, e12).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Initial f3: verified resolved (acceptance of bodies, inspector advice, thirty-day information of the Committee before deciding, e13-e15; art. IX.1-13, e16-e17).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Initial f4: verified resolved (department alternative, e18).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. IX.1-1 (p-4039a4927d22f4fc193f76a9, read in the archived HTML) limits title IX.1 to collective protective equipment that is not part of work equipment; equipment that is part of work equipment is treated as work equipment, whose purchase is governed by the different order-form rule of art. IV.2-6. 'Every purchase of collective protective equipment' omits this exclusion. Not graded MAJOR because the stated duties are correct for the equipment the title covers and an analogous regime applies to the excluded equipment.",
+          "proposedCorrection": "Add a condition: applies to collective protective equipment within art. I.1-4 25 that is not part of work equipment (art. IX.1-1); integrated equipment follows the work-equipment rules (art. IV.2-6, not reviewed here).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The supplier's own delivery-document duties (arts. IX.1-11 and IX.1-12 par. 2) are separately amendable obligations of a different actor, carried as 'conditions' of the employer's order-form obligation. Content is correct; structure mixes actors.",
+          "proposedCorrection": "Optionally split the supplier declaration into its own proposition with SPLIT_FROM to this record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'Use an order form with the listed requirements and an instruction note' can be read as the form being accompanied by an instruction note; art. IX.1-10 5 requires the form to state that the equipment must be accompanied by an instruction note (the title renders this correctly). Art. IX.1-12 par. 4 also does not say what the consultation must precede, nor whether it is limited to the par. 2-3 procedure; the condition presents it without that uncertainty.",
+          "proposedCorrection": "Reword: 'an order form stating that the equipment must come with an instruction note'; note that the scope and timing reference of par. 4 ('voorafgaand') are not specified in the text.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f8",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The limitation's premise 'small employers without an internal prevention adviser' is loose: every employer has an internal service (art. 33 of the Act), in small undertakings possibly the employer himself acting as prevention adviser. It is explicitly marked as not checked, so no claim is affected.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5cd1d9b65aaf064bd42e028c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. IX.1-10: five order-form items, participation of safety adviser and occupational physician, 'voor gezien' signature incl. department; e1-e3, e8, e18 exact."
+        },
+        {
+          "passageId": "p-831dd2296d5827f1d12af325",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. IX.1-11: supplier declaration on 1 and 2 at every delivery; e10 exact."
+        },
+        {
+          "passageId": "p-aa8596906b8c69eca40132f5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. IX.1-12: trigger (3 or 4 prescribed), extra declaration, report before each commissioning with physician's advice, consultation par. 4 with thirty-day term; e4-e7, e9, e11-e15 exact."
+        },
+        {
+          "passageId": "p-acdaef4a89d0b041e699963a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. IX.1-13: documents to Committee and inspector; e16, e17 exact."
+        },
+        {
+          "passageId": "p-067210be088dba152e3f0ed1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-9: conditions of use; no claim here."
+        },
+        {
+          "passageId": "p-e5ac9d1b89855a693415be64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-14: installation per instruction note; not part of this record."
+        },
+        {
+          "passageId": "p-4039a4927d22f4fc193f76a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-1 scope: excludes equipment that is part of work equipment (f5)."
+        },
+        {
+          "passageId": "p-b55bdb7e748d1ebb429bd2de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-2: legal provisions / good practice referenced by items 2 and 3; consistent with the title's 'legal compliance or good practice'."
+        }
+      ],
+      "unreadSources": [
+        "Art. I.1-4 25 (definition of collective protective equipment) and art. IX.1-7: not re-read in this review.",
+        "Art. IV.2-6 (work-equipment order form) only located, not reviewed in full."
+      ],
+      "registerLinks": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+      "notes": "Formal review: read arts. IX.1-1, IX.1-2 and IX.1-9 to IX.1-14 of the archived Justel consolidation (to 3 June 2026), checked all 18 quotes verbatim, verified the initial MAJOR finding (art. IX.1-11 supplier declaration at every delivery) and three MINOR findings are resolved, and confirmed the duties bind any employer, including a construction company buying collective protective equipment such as edge protection or safety nets, subject to the art. IX.1-1 exclusion of equipment that is part of work equipment (MINOR f5); Flie relevance none, as stated. Applicability checked: yes. Digest matches the worktree file at commit d539d4f. Open findings are MINOR or INFO only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "proposition_digest (scripts/legal-review.py) on worktree files at d539d4f",
+      "result": "PASS",
+      "detail": "both digests equal the assigned final digests"
+    },
+    {
+      "command": "verbatim quote check of every evidence quote against packet passage text",
+      "result": "PASS",
+      "detail": "29/29 and 18/18 quotes found"
+    },
+    {
+      "command": "sha256 legal-sources/wellbeing-at-work-code-2017.html",
+      "result": "PASS",
+      "detail": "matches cited sourceSha256"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 162.0
+  },
+  "notes": "Final review of the improved revision; no CRITICAL or MAJOR finding open. Remaining MINOR/INFO findings are recorded OPEN for a later improvement pass."
+}

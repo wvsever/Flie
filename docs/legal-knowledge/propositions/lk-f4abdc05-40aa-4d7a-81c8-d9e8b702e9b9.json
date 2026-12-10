@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9",
   "kind": "threshold",
   "title": "Royal Decree No. 38 art. 15/1: indexed de minimis threshold for social debts and power to raise it",
@@ -144,7 +144,8 @@
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
     "Indexation checked 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026) links the amount to 'het indexcijfer bedoeld in artikel 14, § 1' and adjusts it on 1 January each year. Art. 14 § 1 ties the amounts it names to consumer price index 142.75 and multiplies them, for each contribution year, by a fraction the King sets with denominator 142.75; rsvz-index-royal-decree-2025-11-25 art. 1, 2° (in force 1 January 2026, art. 2) sets that fraction for 2026 at 676,50/142,75. Neither art. 15/1 nor art. 17bis spells out a formula or a rounding rule for their own amounts, so the method is not confirmed by the text. As a consistency check only: applying the 2026 art. 14 § 1 fraction gives 558.55 x 676.50/142.75 = 2,646.9988 (EUR 2,647.00 rounded to the cent) and 2,232.14 x 676.50/142.75 = 10,578.2326 (EUR 10,578.23), exactly the RSVZ guidance figures. The differences are therefore explained by yearly indexation, not by a royal decree raising the threshold. The art. 11 § 3 fraction 676,50/630,85 in art. 1, 1° of the same decree concerns provisional contributions on income and is not the index these articles name.",
     "No royal decree using the power to raise the amount (to at most EUR 5,000) is archived, and the consolidation to 1 June 2026 still reads 558,55; a decree published later was not checked. The Programme Act of 30 May 2026 (art. 142) amends only §§ 4 to 6 and leaves this threshold unchanged.",
-    "The phased introduction by debt size is stated only in RSVZ guidance; no archived legal text provides it. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable. Flie must not hard-code either figure or compute a debtor status itself."
+    "The phased introduction by debt size is stated only in RSVZ guidance; no archived legal text provides it. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable. Flie must not hard-code either figure or compute a debtor status itself.",
+    "The phasing statement (RSVZ guidance, e9) is a separate guidance claim about the roll-out, not about the amount; it is kept here only because no other record carries it (the phase-in record lk-e93bd9f2-6752-4fd0-bff9-e8e309675362 does not state phasing by debt size). The same threshold, indexation and power to raise it are also stated in lk-06568953-81fa-433e-a50f-d0e96f0af424 (from the enacted act) and as a condition in lk-581d76b9-3466-41bc-acbe-1a7546151bda; this record is the one on the consolidated text, and no canonical threshold record has been chosen."
   ],
   "secondOpinions": [
     {
@@ -152,6 +153,17 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-a20426bb-f2c8",
+      "propositionSha256": "ff9be0aa0635ec746208f91a1f11ab40e0a556ba1c9ff6c81d3dc58dc442ba48",
+      "digestVersion": "2",
+      "sessionId": "run-fin-fable-a20426bb-f2c8",
+      "reviewedAt": "2026-12-10T15:19:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
   "review": {
@@ -159,9 +171,13 @@
     "reviewer": "Opus",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "55a9928868f51b3b82d80f76c79b95eabf4e9ecbf6c3939f8c66b5268d35a289",
+    "propositionSha256": "ff9be0aa0635ec746208f91a1f11ab40e0a556ba1c9ff6c81d3dc58dc442ba48",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 15/1 § 1 and art. 14 § 1 of royal decree no. 38 and the 2026 index decree; the quotes support the EUR 558.55 base threshold, its indexation, the power to raise it to EUR 5,000 and the 2026 fraction, with RSVZ's figure and phasing marked as guidance. It concerns the withholding a company applies when paying contractors."
+    "notes": "Formal review: read art. 15/1 § 1, 5° (EUR 558.55 inclusive bound, index link, raising power to EUR 5,000 by decree deliberated in the Council of Ministers) and art. 14 § 1 of royal decree no. 38, art. 1, 2° and art. 2 of the royal decree of 25 November 2025 and the RSVZ guidance passage; I recomputed 558.55 x 676.50/142.75 = 2,646.9988 (EUR 2,647.00), and the phasing by debt size is labelled as guidance only. Relevant to a construction company checking whether a subcontractor counts as a debtor. Applicability checked: yes.",
+    "digestVersion": "2",
+    "sessionId": "run-fin-opus-a20426bb-6d15",
+    "reviewedAt": "2026-12-10T15:18:06Z",
+    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
   }
 }

@@ -1,0 +1,4362 @@
+{
+  "reportVersion": "1.0.0",
+  "pilot": "LR4-A",
+  "manifestSha256": "ccb87be840ce3e7af080d9425f7ebe3854c7129e520984c2c3111a063631c56f",
+  "count": 100,
+  "resultFiles": 48,
+  "resultErrors": [],
+  "aggregates": {
+    "outcomes": {
+      "READY": 87,
+      "NOT_READY_OPEN_FINDING": 0,
+      "NOT_READY_PENDING_REVIEW": 3,
+      "BLOCKED": 0,
+      "REPLACED_ALL_SUCCESSORS_READY": 6,
+      "REPLACED_SOME_SUCCESSORS_NOT_READY": 3,
+      "UNCHANGED_REJECTED": 0,
+      "HISTORICAL_NO_SUCCESSOR": 1
+    },
+    "byStratum": {
+      "attendance-declaration": {
+        "NOT_READY_PENDING_REVIEW": 1,
+        "READY": 21,
+        "REPLACED_ALL_SUCCESSORS_READY": 1,
+        "REPLACED_SOME_SUCCESSORS_NOT_READY": 2
+      },
+      "employment": {
+        "READY": 16,
+        "REPLACED_ALL_SUCCESSORS_READY": 3,
+        "REPLACED_SOME_SUCCESSORS_NOT_READY": 1
+      },
+      "environment": {
+        "HISTORICAL_NO_SUCCESSOR": 1,
+        "READY": 13,
+        "REPLACED_ALL_SUCCESSORS_READY": 1
+      },
+      "safety-liability": {
+        "READY": 15
+      },
+      "withholding": {
+        "NOT_READY_PENDING_REVIEW": 2,
+        "READY": 22,
+        "REPLACED_ALL_SUCCESSORS_READY": 1
+      }
+    },
+    "byGatePriority": {
+      "P0": {
+        "NOT_READY_PENDING_REVIEW": 3,
+        "READY": 59,
+        "REPLACED_ALL_SUCCESSORS_READY": 5,
+        "REPLACED_SOME_SUCCESSORS_NOT_READY": 3
+      },
+      "P1": {
+        "READY": 16
+      },
+      "P2": {
+        "HISTORICAL_NO_SUCCESSOR": 1,
+        "READY": 12,
+        "REPLACED_ALL_SUCCESSORS_READY": 1
+      }
+    },
+    "p0DualFamilyFinal": {
+      "p0Total": 70,
+      "p0Replaced": 8,
+      "bothFamiliesFinalReviewedCurrentDigest": 50,
+      "sameFinalDisposition": 50,
+      "bothFinalPass": 50,
+      "readyWithBothFamiliesPass": 59
+    },
+    "findingsByPhaseSeverity": {
+      "INITIAL_REVIEW": {
+        "CRITICAL": 1,
+        "MAJOR": 50,
+        "MINOR": 292,
+        "INFO": 162
+      },
+      "IMPROVEMENT": {
+        "CRITICAL": 1,
+        "MAJOR": 56,
+        "MINOR": 291,
+        "INFO": 157
+      },
+      "FINAL_REVIEW": {
+        "CRITICAL": 0,
+        "MAJOR": 39,
+        "MINOR": 181,
+        "INFO": 185
+      }
+    },
+    "findingsByPhaseCode": {
+      "INITIAL_REVIEW": {
+        "ACTOR": 28,
+        "ATOMICITY": 50,
+        "AUTHORITY": 25,
+        "CONDITIONS": 29,
+        "COVERAGE": 50,
+        "CURRENCY": 48,
+        "EVIDENCE": 48,
+        "EXCEPTIONS": 32,
+        "GRAPH": 32,
+        "LOGIC": 19,
+        "MODALITY": 24,
+        "QUANTITY": 25,
+        "RELEVANCE": 9,
+        "SCOPE": 50,
+        "TIME": 36
+      },
+      "IMPROVEMENT": {
+        "ACTOR": 28,
+        "ATOMICITY": 50,
+        "AUTHORITY": 24,
+        "CONDITIONS": 28,
+        "COVERAGE": 50,
+        "CURRENCY": 48,
+        "EVIDENCE": 52,
+        "EXCEPTIONS": 31,
+        "GRAPH": 30,
+        "LOGIC": 21,
+        "MODALITY": 22,
+        "QUANTITY": 27,
+        "RELEVANCE": 9,
+        "SCOPE": 50,
+        "TIME": 35
+      },
+      "FINAL_REVIEW": {
+        "ACTOR": 24,
+        "ATOMICITY": 46,
+        "AUTHORITY": 26,
+        "CONDITIONS": 19,
+        "COVERAGE": 32,
+        "CURRENCY": 38,
+        "EVIDENCE": 47,
+        "EXCEPTIONS": 14,
+        "GRAPH": 36,
+        "LOGIC": 14,
+        "MODALITY": 10,
+        "QUANTITY": 19,
+        "RELEVANCE": 5,
+        "SCOPE": 39,
+        "TIME": 36
+      }
+    },
+    "openMaterialAtCurrentDigest": {
+      "CRITICAL": 0,
+      "MAJOR": 13,
+      "propositions": [
+        "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+        "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+        "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+        "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
+        "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+        "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
+        "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
+        "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4"
+      ],
+      "inManifest": [
+        "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+        "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+        "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+        "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
+        "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+        "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
+        "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
+        "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4"
+      ]
+    },
+    "initialAgreement": {
+      "pairs": 70,
+      "sameDisposition": 54,
+      "passVsNonPass": 11,
+      "oneRaisedMaterialOtherNone": 10
+    },
+    "lifecycle": {
+      "improvementDispositionsManifest": {
+        "CONFLICT": 3,
+        "CORRECT": 64,
+        "MERGE": 2,
+        "PASS": 44,
+        "SPLIT": 6,
+        "SUPERSEDE": 1
+      },
+      "improvementDispositionsAll": {
+        "CONFLICT": 3,
+        "CORRECT": 69,
+        "MERGE": 2,
+        "PASS": 48,
+        "SPLIT": 6,
+        "SUPERSEDE": 1
+      },
+      "split": 6,
+      "merged": 2,
+      "superseded": 1,
+      "historical": 1
+    },
+    "corrections": {
+      "improvementItemsCorrectManifest": 64,
+      "distinctManifestIds": 59,
+      "improvementItemsCorrectAll": 69
+    },
+    "unreadSourcesDistinct": {
+      "INITIAL_REVIEW": 195,
+      "IMPROVEMENT": 63,
+      "FINAL_REVIEW": 267
+    },
+    "effortSelfReported": {
+      "label": "self-reported by the sessions; not measured by the tooling",
+      "wallSeconds": {
+        "sum": 16040.0,
+        "resultsReporting": 38,
+        "resultsTotal": 48
+      },
+      "tokens": {
+        "sum": null,
+        "resultsReporting": 0,
+        "resultsTotal": 48
+      },
+      "toolCalls": {
+        "sum": null,
+        "resultsReporting": 0,
+        "resultsTotal": 48
+      }
+    },
+    "blockedEntries": 0
+  },
+  "blocked": [],
+  "propositions": [
+    {
+      "id": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "gatePriority": "P0",
+      "currentDigest": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "digestChanged": false,
+      "lifecycle": "SUPERSEDED",
+      "successorIds": ["lk-a256f07f-419a-49f2-85e4-27c0093d0a9b"],
+      "formalStatus": "REJECTED",
+      "initialDispositions": {
+        "Fable": ["SUPERSEDE"],
+        "Opus": ["SUPERSEDE"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SUPERSEDE",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+          "outputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
+      "reason": "SUPERSEDED; successors not ready: lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+      "successorReadiness": [
+        {
+          "id": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+          "inCorpus": true,
+          "ready": false,
+          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "8d0d34e3c4fb1d4fc68106a1bc2eab9fae5b8b862f87f8a5967395acb3ffc252",
+      "gatePriority": "P0",
+      "currentDigest": "354c0ae498dee91ae90627513b4d1c1c0df5e05f01825e88488cf950f6f88b3d",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "8d0d34e3c4fb1d4fc68106a1bc2eab9fae5b8b862f87f8a5967395acb3ffc252",
+          "outputSha256": "354c0ae498dee91ae90627513b4d1c1c0df5e05f01825e88488cf950f6f88b3d"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67",
+      "gatePriority": "P0",
+      "currentDigest": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67",
+          "outputSha256": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e",
+      "gatePriority": "P0",
+      "currentDigest": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+        "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+        "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["SPLIT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e",
+          "outputSha256": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 4 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e",
+      "gatePriority": "P0",
+      "currentDigest": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e",
+          "outputSha256": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "dbdd5b69821f315e0e8eb8dbf8e29085a7f7634c2edfa54fbe2d7e03b6787932",
+      "gatePriority": "P0",
+      "currentDigest": "b6b805060c6df5b80013648fd2d8fafb7357db5c48710455755fadeb8021bf9f",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "dbdd5b69821f315e0e8eb8dbf8e29085a7f7634c2edfa54fbe2d7e03b6787932",
+          "outputSha256": "b6b805060c6df5b80013648fd2d8fafb7357db5c48710455755fadeb8021bf9f"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "5c05bf5ba3a3a379a9d70d5d173d2186ec0cf7d2d32b5eeaec981f7cf099440f",
+      "gatePriority": "P0",
+      "currentDigest": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "5c05bf5ba3a3a379a9d70d5d173d2186ec0cf7d2d32b5eeaec981f7cf099440f",
+          "outputSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-20919dea-8500-4819-9a2e-71005602170c",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "9d602f0af0065832d21f6dc876eddad03eea17c9c868347fa9cc704bed0cf6a2",
+      "gatePriority": "P0",
+      "currentDigest": "f3360ff9f3b39c05a3ed34e7bfc52db46ea24110014199d99274b446f9242ef9",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "9d602f0af0065832d21f6dc876eddad03eea17c9c868347fa9cc704bed0cf6a2",
+          "outputSha256": "f3360ff9f3b39c05a3ed34e7bfc52db46ea24110014199d99274b446f9242ef9"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-a6906751-21df-4b23-bc15-a6a134413e14",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "27321a34acdacec84b779fe98b6bcd2ad8ff30bcba5257234ea7c5b45aaac9b2",
+      "gatePriority": "P0",
+      "currentDigest": "cc3ee6c0a6719c451e16b27ed4ffe319ad419564b609e56ebf1fc526fdaec116",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "27321a34acdacec84b779fe98b6bcd2ad8ff30bcba5257234ea7c5b45aaac9b2",
+          "outputSha256": "cc3ee6c0a6719c451e16b27ed4ffe319ad419564b609e56ebf1fc526fdaec116"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-2165a54e-e51f-460e-835f-105accf21097",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+      "gatePriority": "P0",
+      "currentDigest": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+          "outputSha256": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "00d1d875c9524d035d328865e6a7f1e1dc330dd7fe25244019304ba93e310991",
+      "gatePriority": "P0",
+      "currentDigest": "c40b2f35dd3deaf946c7ebb8f16a29e9c4bdc058c760dfc3542a550d80cd4889",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "00d1d875c9524d035d328865e6a7f1e1dc330dd7fe25244019304ba93e310991",
+          "outputSha256": "c40b2f35dd3deaf946c7ebb8f16a29e9c4bdc058c760dfc3542a550d80cd4889"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "8e0f62ca09636cd421f2c28a2cc88522e2e491db2d6c8e945013043c82dc3955",
+      "gatePriority": "P0",
+      "currentDigest": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "8e0f62ca09636cd421f2c28a2cc88522e2e491db2d6c8e945013043c82dc3955",
+          "outputSha256": "22db57532649e1eb5b8bd7656cd811117e55129e150b6f6065d82fa68a44eef4"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-7e9aa120-9099",
+          "inputSha256": "22db57532649e1eb5b8bd7656cd811117e55129e150b6f6065d82fa68a44eef4",
+          "outputSha256": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": false,
+        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+        "families": ["Opus"]
+      },
+      "outcome": "NOT_READY_PENDING_REVIEW",
+      "reason": "P0 needs an independent PASS on this digest from Fable"
+    },
+    {
+      "id": "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "c213380b1f7d6e24880588499e3086f785394e3d67700e418253e20d377ed58d",
+      "gatePriority": "P0",
+      "currentDigest": "317a360e88b4a10468a64e1d06f045a0a52a5aa49745637a587f223145fa91d4",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "c213380b1f7d6e24880588499e3086f785394e3d67700e418253e20d377ed58d",
+          "outputSha256": "317a360e88b4a10468a64e1d06f045a0a52a5aa49745637a587f223145fa91d4"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "5907a83bb503d516a98078880a6a196896688df328cd5da617ce0b9f4b82c9b2",
+      "gatePriority": "P0",
+      "currentDigest": "a9498491e5e692e3b34e6647e2f40b29b774425957240156439c0cc416e568ac",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "5907a83bb503d516a98078880a6a196896688df328cd5da617ce0b9f4b82c9b2",
+          "outputSha256": "a9498491e5e692e3b34e6647e2f40b29b774425957240156439c0cc416e568ac"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "306cf122cc5b5dd590525aa8552d234ed396e5ea15d58fc52e68a99a1586bef3",
+      "gatePriority": "P0",
+      "currentDigest": "e6c533f11cb461fc7be97f1d79baa0926a6206f8a365ed9f8d112279f25d0a28",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "306cf122cc5b5dd590525aa8552d234ed396e5ea15d58fc52e68a99a1586bef3",
+          "outputSha256": "e6c533f11cb461fc7be97f1d79baa0926a6206f8a365ed9f8d112279f25d0a28"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-0c189256-cd1e-469b-989d-e667ebd481ed",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "9d3ee89661f2d197f05f072ea12884b219e99a73b8d60363e2bc1b24cf21a839",
+      "gatePriority": "P0",
+      "currentDigest": "e5a6c36dbb21a1732c6652f38820097690d99a9c979cbeeae1c95b99d1e8ebf9",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "9d3ee89661f2d197f05f072ea12884b219e99a73b8d60363e2bc1b24cf21a839",
+          "outputSha256": "e5a6c36dbb21a1732c6652f38820097690d99a9c979cbeeae1c95b99d1e8ebf9"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "33802ee774d60f8faaa3e6928fe4317f8391554d05b0e634159ac4ee787f805b",
+      "gatePriority": "P0",
+      "currentDigest": "f9ba2e1cb48e21be06e72a79d2682d70d8b10cecc23b263755951836869a4997",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "33802ee774d60f8faaa3e6928fe4317f8391554d05b0e634159ac4ee787f805b",
+          "outputSha256": "f9ba2e1cb48e21be06e72a79d2682d70d8b10cecc23b263755951836869a4997"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "11bbe45ee8fef6f7846040e4598012ad10fde8d8553191cb5bea0f25f8f03ea0",
+      "gatePriority": "P0",
+      "currentDigest": "ba354b682b2059a84d9319c84fbad1ba4496688182c163862f6d45998830f5ca",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "11bbe45ee8fef6f7846040e4598012ad10fde8d8553191cb5bea0f25f8f03ea0",
+          "outputSha256": "ba354b682b2059a84d9319c84fbad1ba4496688182c163862f6d45998830f5ca"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb",
+      "gatePriority": "P0",
+      "currentDigest": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb",
+          "outputSha256": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "a7b621d4e113c3415229ee36b6aa8c5306bd79bc2ab9939b3805b78f5acf9a77",
+      "gatePriority": "P0",
+      "currentDigest": "edb5b93f1641489125e6e214707ab3bf3188aac121cc4a8f7e806831617a06ac",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "a7b621d4e113c3415229ee36b6aa8c5306bd79bc2ab9939b3805b78f5acf9a77",
+          "outputSha256": "edb5b93f1641489125e6e214707ab3bf3188aac121cc4a8f7e806831617a06ac"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450",
+      "gatePriority": "P0",
+      "currentDigest": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+        "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["SPLIT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450",
+          "outputSha256": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
+      "reason": "SPLIT; successors not ready: lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "successorReadiness": [
+        {
+          "id": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+          "inCorpus": true,
+          "ready": false,
+          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "70bd638e985f6dfd9d9895431aa77f771209a3fe33df4ad0060b79a435be89e0",
+      "gatePriority": "P0",
+      "currentDigest": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "70bd638e985f6dfd9d9895431aa77f771209a3fe33df4ad0060b79a435be89e0",
+          "outputSha256": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "a2d450bc0d969ba196831a50b3cc41fc5576d4ec36e368a4cc794ec3a4b6ae00",
+      "gatePriority": "P0",
+      "currentDigest": "7ebab913e5988298854032604763473741e133794afaaada7cfe032c8323f7e5",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "a2d450bc0d969ba196831a50b3cc41fc5576d4ec36e368a4cc794ec3a4b6ae00",
+          "outputSha256": "7ebab913e5988298854032604763473741e133794afaaada7cfe032c8323f7e5"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+      "frozenDigest": "01252c9a7998a05f62ce81c892cdb1dd6fc2cec87c283c07d3da1d2cee256e77",
+      "gatePriority": "P0",
+      "currentDigest": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-7e9aa120-5c83f0d1",
+          "inputSha256": "01252c9a7998a05f62ce81c892cdb1dd6fc2cec87c283c07d3da1d2cee256e77",
+          "outputSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-5654ec6f-922a-4032-b790-9da26377e845",
+      "stratum": "attendance-declaration",
+      "packageId": "lp-55b055ba34870a661780f1d3",
+      "frozenDigest": "8c9a127581bd8f36bc176eab2df55b76c0a87697feaedf7560ac6ae1f204604a",
+      "gatePriority": "P0",
+      "currentDigest": "c63c6b52d7eac0d50f41539c403dd1bd14b362a676e806e40429a18187543a76",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-55b055ba-7d1e4c2a",
+          "inputSha256": "8c9a127581bd8f36bc176eab2df55b76c0a87697feaedf7560ac6ae1f204604a",
+          "outputSha256": "c63c6b52d7eac0d50f41539c403dd1bd14b362a676e806e40429a18187543a76"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-2927c93f-04ea-4a12-93be-570ac89d159b",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "d4cb1b325867a2d4ad2b79b18a23b6033700adc1c1e4e530737d320ab03b6c5b",
+      "gatePriority": "P0",
+      "currentDigest": "130b99b868d073d2875db1100c7a4c7adee8a3a7cb1e0ad4ac50471cd9b025c6",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["MERGE"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "d4cb1b325867a2d4ad2b79b18a23b6033700adc1c1e4e530737d320ab03b6c5b",
+          "outputSha256": "130b99b868d073d2875db1100c7a4c7adee8a3a7cb1e0ad4ac50471cd9b025c6"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "28bd91a8052c622accce6f7b58dbc63ffc7d630f01b9d22295366ece83120d6c",
+      "gatePriority": "P0",
+      "currentDigest": "28bd91a8052c622accce6f7b58dbc63ffc7d630f01b9d22295366ece83120d6c",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+        "lk-85e730cb-2391-4fba-b812-63f2c58e0cab"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["SPLIT"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "28bd91a8052c622accce6f7b58dbc63ffc7d630f01b9d22295366ece83120d6c",
+          "outputSha256": "28bd91a8052c622accce6f7b58dbc63ffc7d630f01b9d22295366ece83120d6c"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 2 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P1",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-85e730cb-2391-4fba-b812-63f2c58e0cab",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "1a3ece4127874ff8a6f3c4a0140a17a43b3208e3d24db053fb8877c5269fc98c",
+      "gatePriority": "P0",
+      "currentDigest": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CONFLICT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "1a3ece4127874ff8a6f3c4a0140a17a43b3208e3d24db053fb8877c5269fc98c",
+          "outputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+          "outputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "e718e3da2a03a46e5eb222fa5f38216ad13cca4114a7e13740d07ba58e0b8ecc",
+      "gatePriority": "P0",
+      "currentDigest": "412810fffa1f9c2bb3c3521e1d6acdf066cade07018f927a2b6473bbf13eeaae",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "e718e3da2a03a46e5eb222fa5f38216ad13cca4114a7e13740d07ba58e0b8ecc",
+          "outputSha256": "412810fffa1f9c2bb3c3521e1d6acdf066cade07018f927a2b6473bbf13eeaae"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f45d1b85-8dcf-4814-b437-3e7268af4f73",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "48099a0828b512775ea828356c1c39d8e312f2720a3478144d646f0f59f73cab",
+      "gatePriority": "P0",
+      "currentDigest": "f125f589a8bb3f7ab9a55734995c85840607f8d2cfc93c28adec478920303e8b",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "48099a0828b512775ea828356c1c39d8e312f2720a3478144d646f0f59f73cab",
+          "outputSha256": "f125f589a8bb3f7ab9a55734995c85840607f8d2cfc93c28adec478920303e8b"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "gatePriority": "P0",
+      "currentDigest": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+          "outputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+          "outputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f5e54d43-dbcb-40fd-afbd-ca420f59cb62",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "7904945bce9092dadfa597e8888e3fe4646ec39ef74cc036285ed11431fa2bfd",
+      "gatePriority": "P0",
+      "currentDigest": "e117ae24f0c8a4e04ef6ef948428beb85b4b41202a54ec9f9ef56ec375286acb",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "7904945bce9092dadfa597e8888e3fe4646ec39ef74cc036285ed11431fa2bfd",
+          "outputSha256": "e117ae24f0c8a4e04ef6ef948428beb85b4b41202a54ec9f9ef56ec375286acb"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "cc917e7aea3db2e1388c49281f5b57087120577c8dedf14f1812567312ea3d10",
+      "gatePriority": "P0",
+      "currentDigest": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "cc917e7aea3db2e1388c49281f5b57087120577c8dedf14f1812567312ea3d10",
+          "outputSha256": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38",
+          "outputSha256": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "bf717bf2b5126e9ecac25ab032a6b2f40615c8167033e1db61994eeb129ab3ac",
+      "gatePriority": "P0",
+      "currentDigest": "d773712ba63a2f4e63fa0acbd820219c2e8d112d11c2bc41457912cdac3c06ab",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "bf717bf2b5126e9ecac25ab032a6b2f40615c8167033e1db61994eeb129ab3ac",
+          "outputSha256": "d773712ba63a2f4e63fa0acbd820219c2e8d112d11c2bc41457912cdac3c06ab"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-6269f266-f26d-419c-bed4-074fe42cdc1a",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "cfa2ecefe51dab63fd0e68e83c3c545c27a4976d5122cd8e51e7cb2d7e7421e7",
+      "gatePriority": "P0",
+      "currentDigest": "8e1aeab1884cb591e0586e59074ce4dfbd3843ad651cd7bb8a7812b9a53e7b02",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["SUPERSEDE"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CONFLICT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "cfa2ecefe51dab63fd0e68e83c3c545c27a4976d5122cd8e51e7cb2d7e7421e7",
+          "outputSha256": "8e1aeab1884cb591e0586e59074ce4dfbd3843ad651cd7bb8a7812b9a53e7b02"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+      "gatePriority": "P0",
+      "currentDigest": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+          "outputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+          "outputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-88603477-78d9-4482-abd9-18294a907d8b",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "18b644e8963f9045b2458de30e2e86e408a5af2a39f93819cc33100cd2755b4d",
+      "gatePriority": "P0",
+      "currentDigest": "7e7ef0d7ec775d24eb0b8b0aeb047e42fe12da4f661fc8adb7ec7c1c6a1c0ee2",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "18b644e8963f9045b2458de30e2e86e408a5af2a39f93819cc33100cd2755b4d",
+          "outputSha256": "7e7ef0d7ec775d24eb0b8b0aeb047e42fe12da4f661fc8adb7ec7c1c6a1c0ee2"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "f6babfd1bc0e18baf1cc72165c2e2cbc26aba9566a3c0e517aaa9190a8154d7d",
+      "gatePriority": "P0",
+      "currentDigest": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "f6babfd1bc0e18baf1cc72165c2e2cbc26aba9566a3c0e517aaa9190a8154d7d",
+          "outputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+          "outputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "640e478b379489b98efb6dcb564d242d3786b873b83e6c531e5f7c290c080b29",
+      "gatePriority": "P0",
+      "currentDigest": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CONFLICT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CONFLICT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "640e478b379489b98efb6dcb564d242d3786b873b83e6c531e5f7c290c080b29",
+          "outputSha256": "7ca99720d819381cde8d9bc81c39294f72000dd48f45d27928c463c7e9c8039a"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "7ca99720d819381cde8d9bc81c39294f72000dd48f45d27928c463c7e9c8039a",
+          "outputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": false,
+        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+        "families": ["Opus"]
+      },
+      "outcome": "NOT_READY_PENDING_REVIEW",
+      "reason": "P0 needs an independent PASS on this digest from Fable"
+    },
+    {
+      "id": "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "5a8a64828ab120ae9fcf1d6141aacf45dd41f79941baade557667a41c12c9587",
+      "gatePriority": "P0",
+      "currentDigest": "dc7c57305c753b8a235ca7a8b3e46ae8bca2cc8f2513d4ea1568c120caa53d4d",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "5a8a64828ab120ae9fcf1d6141aacf45dd41f79941baade557667a41c12c9587",
+          "outputSha256": "dc7c57305c753b8a235ca7a8b3e46ae8bca2cc8f2513d4ea1568c120caa53d4d"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "d37e020f02245f7bb96381a593a0db2dc203b678934ff504359e807f524c6af0",
+      "gatePriority": "P0",
+      "currentDigest": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["MERGE"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "d37e020f02245f7bb96381a593a0db2dc203b678934ff504359e807f524c6af0",
+          "outputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+          "outputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+      "gatePriority": "P0",
+      "currentDigest": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+          "outputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+          "outputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-0779cf71-3265-4015-9623-866e26f582de",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+      "gatePriority": "P0",
+      "currentDigest": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+          "outputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+          "outputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "55a9928868f51b3b82d80f76c79b95eabf4e9ecbf6c3939f8c66b5268d35a289",
+      "gatePriority": "P0",
+      "currentDigest": "ff9be0aa0635ec746208f91a1f11ab40e0a556ba1c9ff6c81d3dc58dc442ba48",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "55a9928868f51b3b82d80f76c79b95eabf4e9ecbf6c3939f8c66b5268d35a289",
+          "outputSha256": "ff9be0aa0635ec746208f91a1f11ab40e0a556ba1c9ff6c81d3dc58dc442ba48"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-f682adab-6315-450e-861c-cbc032975fc4",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "a48bb7faee63f05932f618974c2c1474d35715fe5f4085697f69c813f26f9bd9",
+      "gatePriority": "P0",
+      "currentDigest": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "a48bb7faee63f05932f618974c2c1474d35715fe5f4085697f69c813f26f9bd9",
+          "outputSha256": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "541937d62f2618b8fc81ae561f3e4ea931dee54fed453d9f95b08e1970f0ff32",
+      "gatePriority": "P0",
+      "currentDigest": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "541937d62f2618b8fc81ae561f3e4ea931dee54fed453d9f95b08e1970f0ff32",
+          "outputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+          "outputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "46979f7c1b7c60b9c62642b7fb58b409174ac8e4943a7e853e29d702142a1412",
+      "gatePriority": "P0",
+      "currentDigest": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "46979f7c1b7c60b9c62642b7fb58b409174ac8e4943a7e853e29d702142a1412",
+          "outputSha256": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-55ed41b9-a90e-404b-9378-1ea1d08558bc",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+      "gatePriority": "P0",
+      "currentDigest": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+          "outputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+          "outputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
+      "stratum": "withholding",
+      "packageId": "lp-a20426bbf371a61103b148cf",
+      "frozenDigest": "2f1bb7400e4fdf844cd26410a3c3fe84fcb7d714506db7b7b6651fb2d0706ac3",
+      "gatePriority": "P0",
+      "currentDigest": "b97c432aaf2842c900d70340d5ccdf9dc18a47b8cc1925efbfdc862e1f9178f4",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-a20426bb-2f6e91c4",
+          "inputSha256": "2f1bb7400e4fdf844cd26410a3c3fe84fcb7d714506db7b7b6651fb2d0706ac3",
+          "outputSha256": "b97c432aaf2842c900d70340d5ccdf9dc18a47b8cc1925efbfdc862e1f9178f4"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "stratum": "withholding",
+      "packageId": "lp-375792035f2cfa0d87f24cd9",
+      "frozenDigest": "7d45493481efe97928cac7e68d9e3246c67190d5c34b0a4a377a0be0a208ea43",
+      "gatePriority": "P0",
+      "currentDigest": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-37579203-e4c2b7a9",
+          "inputSha256": "7d45493481efe97928cac7e68d9e3246c67190d5c34b0a4a377a0be0a208ea43",
+          "outputSha256": "366a645c870416695f68ceafd669450c1e3d7fc40f078dae7e4313b59ad834b8"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-37579203-7df4",
+          "inputSha256": "366a645c870416695f68ceafd669450c1e3d7fc40f078dae7e4313b59ad834b8",
+          "outputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": false,
+        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+        "families": ["Opus"]
+      },
+      "outcome": "NOT_READY_PENDING_REVIEW",
+      "reason": "P0 needs an independent PASS on this digest from Fable"
+    },
+    {
+      "id": "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "a3bd702e33a59c0caafabd7152c22e2043c9ce8dec631f5edb5e5c7509ef37c9",
+      "gatePriority": "P0",
+      "currentDigest": "a3bd702e33a59c0caafabd7152c22e2043c9ce8dec631f5edb5e5c7509ef37c9",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
+        "lk-aecd3f33-5ae2-4ca4-b8d3-e4cec9fd2f44",
+        "lk-e9100432-4505-45e0-8f68-dbe1270807b8"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["SPLIT"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "a3bd702e33a59c0caafabd7152c22e2043c9ce8dec631f5edb5e5c7509ef37c9",
+          "outputSha256": "a3bd702e33a59c0caafabd7152c22e2043c9ce8dec631f5edb5e5c7509ef37c9"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 3 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-aecd3f33-5ae2-4ca4-b8d3-e4cec9fd2f44",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-e9100432-4505-45e0-8f68-dbe1270807b8",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "1b2c31be30f6118bc3374ba4391387992b49ed1f141c8cdf449dfa2b13ddd5c7",
+      "gatePriority": "P0",
+      "currentDigest": "c9920a4d9be499167dba9c136576b110909ebea921b416e174f9deda99233b41",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "1b2c31be30f6118bc3374ba4391387992b49ed1f141c8cdf449dfa2b13ddd5c7",
+          "outputSha256": "c9920a4d9be499167dba9c136576b110909ebea921b416e174f9deda99233b41"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "8cc495625783b7499310d472f86878e93e2dd354233217769ba8222cbd3f8204",
+      "gatePriority": "P0",
+      "currentDigest": "08227fef30a7d6214edc6ae55f7b9bc8af02cb7ac6fcb6b2dc593f292c0c8d57",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CONFLICT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "8cc495625783b7499310d472f86878e93e2dd354233217769ba8222cbd3f8204",
+          "outputSha256": "08227fef30a7d6214edc6ae55f7b9bc8af02cb7ac6fcb6b2dc593f292c0c8d57"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-95942fdc-06ba-48f3-825e-056b16107724",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "1fd02ddde339755252eebd455cf50b45028f8bdf57565c2655760d2ae43f13f7",
+      "gatePriority": "P0",
+      "currentDigest": "b38916cee16642ae8d564468ed9461e38fe8a7f7f765144241b313c59ad44a6e",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "1fd02ddde339755252eebd455cf50b45028f8bdf57565c2655760d2ae43f13f7",
+          "outputSha256": "b38916cee16642ae8d564468ed9461e38fe8a7f7f765144241b313c59ad44a6e"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "58576f617ddb70d1d26c6bb59b5c3d0132a604e0ecb56c1940be28232d4fdfbd",
+      "gatePriority": "P0",
+      "currentDigest": "eed0bcafe67356a3b5a8023774e0159ba0108a84da6d7814838ebefdfa4e1459",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "58576f617ddb70d1d26c6bb59b5c3d0132a604e0ecb56c1940be28232d4fdfbd",
+          "outputSha256": "eed0bcafe67356a3b5a8023774e0159ba0108a84da6d7814838ebefdfa4e1459"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "08eefce29ed8c06fdbb6b1960ca7ff7624ec2386d4caceeb8fd1ef3d1fbb921e",
+      "gatePriority": "P0",
+      "currentDigest": "99b675a06eccbcef8965d71147e65027292636ec97ebad4c034003c88aa4f930",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "08eefce29ed8c06fdbb6b1960ca7ff7624ec2386d4caceeb8fd1ef3d1fbb921e",
+          "outputSha256": "99b675a06eccbcef8965d71147e65027292636ec97ebad4c034003c88aa4f930"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-b3476447-3ee5-414e-889f-2e1d11ea7fcf",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "78bd9b12c38cfa2e515b439cfbbda0d1a0b3ea56e07372b6652a30bca006eb2f",
+      "gatePriority": "P0",
+      "currentDigest": "e3ffbb34e7c102c16fc67b03c0650276ef655760600b353f3f5cc94dde0e2e4e",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "78bd9b12c38cfa2e515b439cfbbda0d1a0b3ea56e07372b6652a30bca006eb2f",
+          "outputSha256": "e3ffbb34e7c102c16fc67b03c0650276ef655760600b353f3f5cc94dde0e2e4e"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "e3ffbb34e7c102c16fc67b03c0650276ef655760600b353f3f5cc94dde0e2e4e",
+          "outputSha256": "e3ffbb34e7c102c16fc67b03c0650276ef655760600b353f3f5cc94dde0e2e4e"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "f7b4784bea1fb180676ac007609e3480867432d41138c6ae846029424ca1b19f",
+      "gatePriority": "P0",
+      "currentDigest": "0a91ae0bec4d416a61470ebc9ca4e18416ff113a4f12370953725b591a90e104",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "f7b4784bea1fb180676ac007609e3480867432d41138c6ae846029424ca1b19f",
+          "outputSha256": "0a91ae0bec4d416a61470ebc9ca4e18416ff113a4f12370953725b591a90e104"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "f1c9f5b8ff2e9aa7cce39f0a737be1510211e66914062ad124ff5cd45cecaa5a",
+      "gatePriority": "P0",
+      "currentDigest": "ab6befa0764595f884428791531085010f8385fe2483f17c7ec84fac1200afb0",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "f1c9f5b8ff2e9aa7cce39f0a737be1510211e66914062ad124ff5cd45cecaa5a",
+          "outputSha256": "ab6befa0764595f884428791531085010f8385fe2483f17c7ec84fac1200afb0"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "dfb66a9068d2c3d52382398a8801ebb81c0ba798db635adc9154fe35938560e5",
+      "gatePriority": "P0",
+      "currentDigest": "65b729a9477485d55f2ff6f3ef2092a6b2be2032773f3e86527ea8ca838f3738",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "dfb66a9068d2c3d52382398a8801ebb81c0ba798db635adc9154fe35938560e5",
+          "outputSha256": "65b729a9477485d55f2ff6f3ef2092a6b2be2032773f3e86527ea8ca838f3738"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "65b729a9477485d55f2ff6f3ef2092a6b2be2032773f3e86527ea8ca838f3738",
+          "outputSha256": "65b729a9477485d55f2ff6f3ef2092a6b2be2032773f3e86527ea8ca838f3738"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "78b7d903b2c455337ac0aeb6427abb38ef53faf1402ea2862d200adb31bf8a95",
+      "gatePriority": "P0",
+      "currentDigest": "78b7d903b2c455337ac0aeb6427abb38ef53faf1402ea2862d200adb31bf8a95",
+      "digestChanged": false,
+      "lifecycle": "MERGED",
+      "successorIds": ["lk-d22cf733-6e6a-4910-9623-c402562fd82d"],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["MERGE"],
+        "Opus": ["MERGE"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "MERGE",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "78b7d903b2c455337ac0aeb6427abb38ef53faf1402ea2862d200adb31bf8a95",
+          "outputSha256": "78b7d903b2c455337ac0aeb6427abb38ef53faf1402ea2862d200adb31bf8a95"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "MERGED into 1 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "853de991545a9be18a7ce1c68811a988ea001fe122dac55dedf9e14650952f52",
+      "gatePriority": "P0",
+      "currentDigest": "02508cd75c4593bb4e9b7e006c60279c408fcdee651455adca4febdfd48164a6",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "853de991545a9be18a7ce1c68811a988ea001fe122dac55dedf9e14650952f52",
+          "outputSha256": "02508cd75c4593bb4e9b7e006c60279c408fcdee651455adca4febdfd48164a6"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "02508cd75c4593bb4e9b7e006c60279c408fcdee651455adca4febdfd48164a6",
+          "outputSha256": "02508cd75c4593bb4e9b7e006c60279c408fcdee651455adca4febdfd48164a6"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+      "gatePriority": "P0",
+      "currentDigest": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-78f74d7f-d632-41a6-85af-c15f413ff009",
+        "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["SPLIT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+          "outputSha256": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 2 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-78f74d7f-d632-41a6-85af-c15f413ff009",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        },
+        {
+          "id": "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "1dc375e83badbff2af68d179fa222bd7b5ab5d4711333a0fb17b5cecf0571271",
+      "gatePriority": "P0",
+      "currentDigest": "261f900727d0cad75ddd1b1c7ee41dc15bad0ad135209252fa01f5bca5c68292",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "1dc375e83badbff2af68d179fa222bd7b5ab5d4711333a0fb17b5cecf0571271",
+          "outputSha256": "261f900727d0cad75ddd1b1c7ee41dc15bad0ad135209252fa01f5bca5c68292"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "261f900727d0cad75ddd1b1c7ee41dc15bad0ad135209252fa01f5bca5c68292",
+          "outputSha256": "261f900727d0cad75ddd1b1c7ee41dc15bad0ad135209252fa01f5bca5c68292"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "52a7a355aee0720988847cd39fbe091f2a662c4e22b6bbb0f094e648b43a7279",
+      "gatePriority": "P0",
+      "currentDigest": "52a7a355aee0720988847cd39fbe091f2a662c4e22b6bbb0f094e648b43a7279",
+      "digestChanged": false,
+      "lifecycle": "MERGED",
+      "successorIds": [
+        "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+        "lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["MERGE"],
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "MERGE",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "52a7a355aee0720988847cd39fbe091f2a662c4e22b6bbb0f094e648b43a7279",
+          "outputSha256": "52a7a355aee0720988847cd39fbe091f2a662c4e22b6bbb0f094e648b43a7279"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
+      "reason": "MERGED; successors not ready: lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+      "successorReadiness": [
+        {
+          "id": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+          "inCorpus": true,
+          "ready": false,
+          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Fable", "Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-06622683-8fe8-435f-9497-52d3f0bf22d9",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "f7bde201bdccb0afdb14377299f060e837c5b4bc47371ba6f166774ff27bfd6b",
+      "gatePriority": "P0",
+      "currentDigest": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "f7bde201bdccb0afdb14377299f060e837c5b4bc47371ba6f166774ff27bfd6b",
+          "outputSha256": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73",
+          "outputSha256": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "cee312327ce9bafeca81abc47edf3a7912d52f7d124e968a4c5309bbdfcd5e65",
+      "gatePriority": "P0",
+      "currentDigest": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["SPLIT"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "cee312327ce9bafeca81abc47edf3a7912d52f7d124e968a4c5309bbdfcd5e65",
+          "outputSha256": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a",
+          "outputSha256": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "adb1237a3d00ce02be5eb88aa953673e99fe2dafe3698b6faf59f0e3c8667847",
+      "gatePriority": "P0",
+      "currentDigest": "c3e32a0632da13dc29bfeb1756cf8506ffb965dc63a9ea5c4e8f60cd1d48dda6",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "adb1237a3d00ce02be5eb88aa953673e99fe2dafe3698b6faf59f0e3c8667847",
+          "outputSha256": "c3e32a0632da13dc29bfeb1756cf8506ffb965dc63a9ea5c4e8f60cd1d48dda6"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-73e1b533-c34c-4485-aa7c-d700c24a3066",
+      "stratum": "employment",
+      "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+      "frozenDigest": "a5b418ea2845b159b43ff6c9bc024ddf7a4dd992ec18ed47692ccaa302d54544",
+      "gatePriority": "P0",
+      "currentDigest": "e6d9e402c643549633d9e09bdab8d18a750ab6cd6fb4126b175dc6155c3ec330",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-30cf10dd-a4b9e217",
+          "inputSha256": "a5b418ea2845b159b43ff6c9bc024ddf7a4dd992ec18ed47692ccaa302d54544",
+          "outputSha256": "e6d9e402c643549633d9e09bdab8d18a750ab6cd6fb4126b175dc6155c3ec330"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+      "stratum": "employment",
+      "packageId": "lp-c4307d20e1e561083232f4e0",
+      "frozenDigest": "949b7775b647925479b89228bc074b99a0dd7eb11c90a095374ee395e2588398",
+      "gatePriority": "P0",
+      "currentDigest": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-c4307d20-9b1a6d58",
+          "inputSha256": "949b7775b647925479b89228bc074b99a0dd7eb11c90a095374ee395e2588398",
+          "outputSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-c4307d20-2d3c",
+          "inputSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+          "outputSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"],
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable", "Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable and Opus on the current digest"
+    },
+    {
+      "id": "lk-547a7035-8a74-4c24-99f4-63b7b0c75603",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "76780d831afcf4686265c1a432442045f4caf301c254b18092ae1392efb44268",
+      "gatePriority": "P1",
+      "currentDigest": "76780d831afcf4686265c1a432442045f4caf301c254b18092ae1392efb44268",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-8241c809-f724-46f0-8a9a-80570440fb41",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "d7eb46fe1a9a85cc11ec27acbca7967becf0f0b560a2d2dd19de6b8390d1098e",
+      "gatePriority": "P1",
+      "currentDigest": "d7eb46fe1a9a85cc11ec27acbca7967becf0f0b560a2d2dd19de6b8390d1098e",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-77734de2-92af-49e6-aedd-deb219a641f5",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "8222d2a209edff2e2672217ff30f46b537f41af5d5c70f09e9f5a380a86ac46c",
+      "gatePriority": "P1",
+      "currentDigest": "8222d2a209edff2e2672217ff30f46b537f41af5d5c70f09e9f5a380a86ac46c",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6",
+      "gatePriority": "P1",
+      "currentDigest": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6",
+          "outputSha256": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-0b410ead-f5eb-43e2-b75e-7a0a378fbfca",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253",
+      "gatePriority": "P1",
+      "currentDigest": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253",
+          "outputSha256": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-a75aba77-319d-4fbe-bd6f-14595d6b7cde",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "7cdfc8566cbcd96078efba4cf1a8c410b7b9e229ccbd92ebed1e198cc696b1da",
+      "gatePriority": "P1",
+      "currentDigest": "7cdfc8566cbcd96078efba4cf1a8c410b7b9e229ccbd92ebed1e198cc696b1da",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "gatePriority": "P1",
+      "currentDigest": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "6d30a2cf6dc627fda7c64810e65cf99b248aa4690fa88bb1e2433e68f0d7b7eb",
+      "gatePriority": "P1",
+      "currentDigest": "fcd216a0ea5298d9e920e0edbcbfec4ffed22095a5b99fccb7f699411e6a5945",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "6d30a2cf6dc627fda7c64810e65cf99b248aa4690fa88bb1e2433e68f0d7b7eb",
+          "outputSha256": "fcd216a0ea5298d9e920e0edbcbfec4ffed22095a5b99fccb7f699411e6a5945"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-adebd33d-fe78-48ba-b4e6-5f12dcaabe2a",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d",
+      "gatePriority": "P1",
+      "currentDigest": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d",
+          "outputSha256": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-5c5bf903-4ee9-42c9-ba61-f61923d586b0",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "62e011bfb3fb0d29c99698ab76119f9bd9e73362ca7560f896ce151f2edaff7a",
+      "gatePriority": "P1",
+      "currentDigest": "62e011bfb3fb0d29c99698ab76119f9bd9e73362ca7560f896ce151f2edaff7a",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-b5e371b4-944e-453b-8986-4cae6357c867",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813",
+      "gatePriority": "P1",
+      "currentDigest": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813",
+          "outputSha256": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-17c8c7b6-4eaa-4b58-ba9d-22a681fbafee",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77",
+      "gatePriority": "P1",
+      "currentDigest": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77",
+          "outputSha256": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-f6cec2cf-c073-43a4-850e-74b6ba0d025c",
+      "stratum": "safety-liability",
+      "packageId": "lp-df5c0bcc64afb62d6058ce74",
+      "frozenDigest": "c84d2a20b9ec148e402c78d5c0b40a4b7156ac05a934a93ff8a28247bc018a10",
+      "gatePriority": "P1",
+      "currentDigest": "0bbba369dce267e9371ee95d71e963d786d31ceeef75343e221bf6fb02128d88",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+          "inputSha256": "c84d2a20b9ec148e402c78d5c0b40a4b7156ac05a934a93ff8a28247bc018a10",
+          "outputSha256": "0bbba369dce267e9371ee95d71e963d786d31ceeef75343e221bf6fb02128d88"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-a564cb0a-ddb8-45c1-983d-27af42d81de4",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "bb7f0772513c1a8be7ca19d3738f18799dd6277efc83308ea144c378daf4b755",
+      "gatePriority": "P1",
+      "currentDigest": "bb7f0772513c1a8be7ca19d3738f18799dd6277efc83308ea144c378daf4b755",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-74bd296f-1606-40b8-a761-b8ea6e159d91",
+      "stratum": "safety-liability",
+      "packageId": "lp-f55e01ffe610a87aff9707df",
+      "frozenDigest": "12e77dbb5de6c716de7c556005d0aef1d17b3983019367231ed7a2839dea9559",
+      "gatePriority": "P1",
+      "currentDigest": "12e77dbb5de6c716de7c556005d0aef1d17b3983019367231ed7a2839dea9559",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "a1a7e423d018f8d6f3042f563ad6e3fe9113b0e8ebff91a52cd2798453180f16",
+      "gatePriority": "P2",
+      "currentDigest": "a1a7e423d018f8d6f3042f563ad6e3fe9113b0e8ebff91a52cd2798453180f16",
+      "digestChanged": false,
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-a0888021-6403-43ae-83e1-749d1579abbf",
+        "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+        "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+        "lk-fd6e9078-6892-493a-b203-699c6da3542e"
+      ],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["SPLIT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "a1a7e423d018f8d6f3042f563ad6e3fe9113b0e8ebff91a52cd2798453180f16",
+          "outputSha256": "a1a7e423d018f8d6f3042f563ad6e3fe9113b0e8ebff91a52cd2798453180f16"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 4 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-a0888021-6403-43ae-83e1-749d1579abbf",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P2",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P2",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P2",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-fd6e9078-6892-493a-b203-699c6da3542e",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P2",
+          "families": ["Opus"]
+        }
+      ]
+    },
+    {
+      "id": "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "01af5640a0728c4f38bbbe79403e7b97f4d5b12c8341d20f317f5dd804beba55",
+      "gatePriority": "P2",
+      "currentDigest": "478a186a0d285bdf783cf7f5f9c5f25b77107184a2564e2d41b8f4659978044e",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "01af5640a0728c4f38bbbe79403e7b97f4d5b12c8341d20f317f5dd804beba55",
+          "outputSha256": "478a186a0d285bdf783cf7f5f9c5f25b77107184a2564e2d41b8f4659978044e"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "de29b5899e8c707a0b2077556b53105dfa2bd20c2edeaca9037a8890d0a8ca3c",
+      "gatePriority": "P2",
+      "currentDigest": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b",
+      "digestChanged": true,
+      "lifecycle": "HISTORICAL",
+      "successorIds": [],
+      "formalStatus": "PROPOSED",
+      "initialDispositions": {
+        "Opus": ["SUPERSEDE"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "de29b5899e8c707a0b2077556b53105dfa2bd20c2edeaca9037a8890d0a8ca3c",
+          "outputSha256": "b4d6a49a7b9d6b3843eb513052c51c45e4d522b9c642c7ff26cdb5455de4aa66"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "b4d6a49a7b9d6b3843eb513052c51c45e4d522b9c642c7ff26cdb5455de4aa66",
+          "outputSha256": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": false,
+        "reasons": ["lifecycle HISTORICAL"],
+        "families": ["Opus"]
+      },
+      "outcome": "HISTORICAL_NO_SUCCESSOR",
+      "reason": "lifecycle HISTORICAL without successor"
+    },
+    {
+      "id": "lk-16f9c461-c017-4f9c-95de-f48eee389a6e",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78",
+      "gatePriority": "P2",
+      "currentDigest": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78",
+          "outputSha256": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78",
+          "outputSha256": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "69c2d274acab881b9198c5d5685e1872b00f3f4caa44ad388f005e0af39d4942",
+      "gatePriority": "P2",
+      "currentDigest": "69c2d274acab881b9198c5d5685e1872b00f3f4caa44ad388f005e0af39d4942",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "69c2d274acab881b9198c5d5685e1872b00f3f4caa44ad388f005e0af39d4942",
+          "outputSha256": "69c2d274acab881b9198c5d5685e1872b00f3f4caa44ad388f005e0af39d4942"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "0c4c4ca99dd35c06d0a94782997124ddfdfc7acfa073d3a4e0b509a7ca9336f6",
+      "gatePriority": "P2",
+      "currentDigest": "99c6db25f3be6f2e63debc574b6f98d253fde34a6b32862847feb6031de1f550",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "0c4c4ca99dd35c06d0a94782997124ddfdfc7acfa073d3a4e0b509a7ca9336f6",
+          "outputSha256": "39d0a0a35f1087f45271e28f40776df80984f1cbc1d123b1705a773e81d38825"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "39d0a0a35f1087f45271e28f40776df80984f1cbc1d123b1705a773e81d38825",
+          "outputSha256": "99c6db25f3be6f2e63debc574b6f98d253fde34a6b32862847feb6031de1f550"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-481aff2f-35b0-4baa-b000-c1a54146f908",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "bb195fa6f881a53523b2e2f2674b8373a0cd9acac94cd40b36355bb3921e8db9",
+      "gatePriority": "P2",
+      "currentDigest": "bb195fa6f881a53523b2e2f2674b8373a0cd9acac94cd40b36355bb3921e8db9",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "bb195fa6f881a53523b2e2f2674b8373a0cd9acac94cd40b36355bb3921e8db9",
+          "outputSha256": "bb195fa6f881a53523b2e2f2674b8373a0cd9acac94cd40b36355bb3921e8db9"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "e2e2df45a60339573b2df12575ef33af59df12064540cc8831d960a9408ad1e5",
+      "gatePriority": "P1",
+      "currentDigest": "0561df8e4aedcece81daec782c50654ecd620e565cad849d8f31956e7e4ff6ed",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "e2e2df45a60339573b2df12575ef33af59df12064540cc8831d960a9408ad1e5",
+          "outputSha256": "a2024bd5599bfa0b764ba3e1c6c0c9498ccbcf9980ac23a4d8bf3b420dc24948"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "a2024bd5599bfa0b764ba3e1c6c0c9498ccbcf9980ac23a4d8bf3b420dc24948",
+          "outputSha256": "0561df8e4aedcece81daec782c50654ecd620e565cad849d8f31956e7e4ff6ed"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-f2da9b6b-f592-4c15-a464-3aa255eb10d4",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "16fe87160e71213fd64caaa8bd9a6229c964ea92fa73524f9d9682b12c20829d",
+      "gatePriority": "P2",
+      "currentDigest": "16fe87160e71213fd64caaa8bd9a6229c964ea92fa73524f9d9682b12c20829d",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "16fe87160e71213fd64caaa8bd9a6229c964ea92fa73524f9d9682b12c20829d",
+          "outputSha256": "16fe87160e71213fd64caaa8bd9a6229c964ea92fa73524f9d9682b12c20829d"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-4300f234-9b3e-4c10-9c26-86d400424d95",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6",
+      "gatePriority": "P2",
+      "currentDigest": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6",
+          "outputSha256": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6",
+          "outputSha256": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e",
+      "gatePriority": "P2",
+      "currentDigest": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e",
+          "outputSha256": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e",
+          "outputSha256": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-7016b71a-2f4a-42a2-af92-000000000073",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "9ee7c48cbfbc78dbc65fd7e19e8b854ab07799ab408a8d0e30fbab9f3ba15415",
+      "gatePriority": "P2",
+      "currentDigest": "4a1a7e37c7d08a6a6853e89b13db0cb5076b45a15d194d1e4c6408b7b6152233",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "9ee7c48cbfbc78dbc65fd7e19e8b854ab07799ab408a8d0e30fbab9f3ba15415",
+          "outputSha256": "4a1a7e37c7d08a6a6853e89b13db0cb5076b45a15d194d1e4c6408b7b6152233"
+        }
+      ],
+      "finalDispositions": {
+        "Opus": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    },
+    {
+      "id": "lk-086af440-e408-4a13-8f52-ca988674ed96",
+      "stratum": "environment",
+      "packageId": "lp-43a6e7e6b59a85f284373a0a",
+      "frozenDigest": "fbd565eb2afc85d0bc5f515c0acef99d8359c02aa42e0b89f502d39add1f9322",
+      "gatePriority": "P2",
+      "currentDigest": "fbd565eb2afc85d0bc5f515c0acef99d8359c02aa42e0b89f502d39add1f9322",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Fable": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-43a6e7e6-b82c5d17",
+          "inputSha256": "fbd565eb2afc85d0bc5f515c0acef99d8359c02aa42e0b89f502d39add1f9322",
+          "outputSha256": "fbd565eb2afc85d0bc5f515c0acef99d8359c02aa42e0b89f502d39add1f9322"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "99e71e31c31c77447af35bfd85462cca7a16d013dc9ed208d9c86dba516706a1",
+      "gatePriority": "P2",
+      "currentDigest": "86699f3cb95a0f6b53d0dffe34faf5581ce757848983177bb7b3c3e3eeb599d2",
+      "digestChanged": true,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["CORRECT"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "99e71e31c31c77447af35bfd85462cca7a16d013dc9ed208d9c86dba516706a1",
+          "outputSha256": "86699f3cb95a0f6b53d0dffe34faf5581ce757848983177bb7b3c3e3eeb599d2"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "86699f3cb95a0f6b53d0dffe34faf5581ce757848983177bb7b3c3e3eeb599d2",
+          "outputSha256": "86699f3cb95a0f6b53d0dffe34faf5581ce757848983177bb7b3c3e3eeb599d2"
+        }
+      ],
+      "finalDispositions": {
+        "Fable": ["PASS"]
+      },
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Fable"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Fable on the current digest"
+    },
+    {
+      "id": "lk-961e32ba-885d-4f41-9116-372707b2af12",
+      "stratum": "environment",
+      "packageId": "lp-556c62e83fec1d0bc0707601",
+      "frozenDigest": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0",
+      "gatePriority": "P2",
+      "currentDigest": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0",
+      "digestChanged": false,
+      "lifecycle": "ACTIVE",
+      "successorIds": [],
+      "formalStatus": "RESEARCH_REVIEWED",
+      "initialDispositions": {
+        "Opus": ["PASS"]
+      },
+      "improvementDispositions": [
+        {
+          "round": 1,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp-556c62e8-0d4f7b93",
+          "inputSha256": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0",
+          "outputSha256": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0"
+        },
+        {
+          "round": 2,
+          "disposition": "PASS",
+          "family": "Sonnet",
+          "sessionId": "run-imp2-556c62e8-2d85",
+          "inputSha256": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0",
+          "outputSha256": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0"
+        }
+      ],
+      "finalDispositions": {},
+      "readiness": {
+        "ready": true,
+        "reasons": [],
+        "families": ["Opus"]
+      },
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
+    }
+  ],
+  "outsideManifest": [
+    {
+      "id": "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-123d339b-82fa-437d-aedb-84ce656e4e37"],
+      "currentDigest": "0c6ae21744ab7dab81cb7007167c496b64562670cccb0f3d1f249d778fcc74fa"
+    },
+    {
+      "id": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": ["lk-b56a2de0-16ba-4801-89d3-55f963a84f4c"],
+      "currentDigest": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698"
+    },
+    {
+      "id": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P1",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601"],
+      "currentDigest": "162d67f62370fe1aa9c04255be563db5c8e4b0055d9d261583140f5f43583de2"
+    },
+    {
+      "id": "lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-b56a2de0-16ba-4801-89d3-55f963a84f4c"],
+      "currentDigest": "c8012149e40d434cb8d7eae5e2c36cfaf122c50e2808783a592f26d0d07fbdd4"
+    },
+    {
+      "id": "lk-78f74d7f-d632-41a6-85af-c15f413ff009",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb"],
+      "currentDigest": "311768045ae53cadd29466f3f76e95548b86c76ded788ac759853b65f07499d8"
+    },
+    {
+      "id": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": ["lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4"],
+      "currentDigest": "dad71d6b099e6869cb3f5d8390f7f190ad0eda882cb0e07ffebb6d564becc40a"
+    },
+    {
+      "id": "lk-85e730cb-2391-4fba-b812-63f2c58e0cab",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601"],
+      "currentDigest": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18"
+    },
+    {
+      "id": "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9"],
+      "currentDigest": "bfa987dc9b9cf74e3698c160a1ae2309f0d9ee12d212254252eb051598b862f6"
+    },
+    {
+      "id": "lk-a0888021-6403-43ae-83e1-749d1579abbf",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P2",
+      "families": ["Opus"],
+      "successorOf": ["lk-6fdadc6a-677f-4814-8051-e6d010cd6126"],
+      "currentDigest": "9af4e69ecc0ce4a446377c23f3e905bbc5cc339ec64a71c6b4a310915300d47c"
+    },
+    {
+      "id": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": ["lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea"],
+      "currentDigest": "3c181e49a494692fafea0cb0924f9b4834915d6e5664300534c16c18be683884"
+    },
+    {
+      "id": "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9"],
+      "currentDigest": "025031f345bd8b4edfbd0c743235943a4537d1a562f9e8db0d1a9fcea67d82e3"
+    },
+    {
+      "id": "lk-aecd3f33-5ae2-4ca4-b8d3-e4cec9fd2f44",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-123d339b-82fa-437d-aedb-84ce656e4e37"],
+      "currentDigest": "558accd6f69a9e8b13f0038a586b1bd443a8d245ae14a092aed686805d66027e"
+    },
+    {
+      "id": "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P2",
+      "families": ["Opus"],
+      "successorOf": ["lk-6fdadc6a-677f-4814-8051-e6d010cd6126"],
+      "currentDigest": "5ea2d02a476bcbe6fc6331a0fb092b0c179039f577fe12c907ea0b0ee080324b"
+    },
+    {
+      "id": "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P2",
+      "families": ["Opus"],
+      "successorOf": ["lk-6fdadc6a-677f-4814-8051-e6d010cd6126"],
+      "currentDigest": "228a3349501f63dd0b7e636e679152323bfb0c5f066954cf59b38ceb16c661a8"
+    },
+    {
+      "id": "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec"],
+      "currentDigest": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd"
+    },
+    {
+      "id": "lk-d82a33bc-7b72-448f-a085-2f9567c19907",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35"
+    },
+    {
+      "id": "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb"],
+      "currentDigest": "abef51b3777eea6676e597a972b32b0ffeebbb02f1a97d5d6a370228db47e482"
+    },
+    {
+      "id": "lk-e9100432-4505-45e0-8f68-dbe1270807b8",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-123d339b-82fa-437d-aedb-84ce656e4e37"],
+      "currentDigest": "2c14d04a8dedb490a6533f684bdb7a6527f02fd1dde2350b70d3a12e600d877b"
+    },
+    {
+      "id": "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9"],
+      "currentDigest": "e66a96112eb1af07953516ef52227ff8dd67b843369ac3b342685d4c0125a236"
+    },
+    {
+      "id": "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4"],
+      "currentDigest": "da40b59b27bd8471237a70317cd7687679f3cc6079ca035cd04ca154728dbbc3"
+    },
+    {
+      "id": "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Fable", "Opus"],
+      "successorOf": ["lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9"],
+      "currentDigest": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf"
+    },
+    {
+      "id": "lk-fd6e9078-6892-493a-b203-699c6da3542e",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P2",
+      "families": ["Opus"],
+      "successorOf": ["lk-6fdadc6a-677f-4814-8051-e6d010cd6126"],
+      "currentDigest": "cab238a78c925834c1e1fec313c9468bb56927b024634e2551b5e7b1a99db5ee"
+    }
+  ]
+}
