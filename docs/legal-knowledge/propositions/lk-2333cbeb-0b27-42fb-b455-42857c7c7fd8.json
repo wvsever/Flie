@@ -105,6 +105,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "si les\n21 interventions et/ou les manœuvres (notamment de mise en ou hors service) s’effectuent à la demande de l’URD,\n22 les frais de ces interventions et manœuvres peuvent être portées à charge de ce dernier."
+    },
+    {
+      "id": "e11",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Seul le GRD est autorisé à effectuer des interventions et/ou manoeuvres sur l'ouvrage de raccordement."
+    },
+    {
+      "id": "e12",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "actionner le robinet situé directement en amont de son point d'accès, à l'exception cependant du cas où des scellés ont été posés ou d'une autre contre-indication émanant du GRD."
+    },
+    {
+      "id": "e13",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-fe3b92f504ac68991c54cb1c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si une interruption de l'alimentation en gaz naturel survient à la suite d'un incident ou d'une situation d'urgence ou en raison de l'action d'un appareil de sécurité sur le réseau, le rétablissement de l'alimentation en gaz naturel ne peut être effectué que par le GRD."
     }
   ],
   "actor": {
@@ -119,6 +149,10 @@
     {
       "text": "After a GRD restoration, the GRD puts the access point back under gas; putting the interior installation back under gas is the URD's responsibility.",
       "evidenceIds": ["e8", "e9"]
+    },
+    {
+      "text": "The R.T. Gaz says the same: only the GRD may intervene on or operate the connection (art. 55, § 1), the URD or its delegate may operate the valve directly upstream of its access point unless seals were placed or the GRD advises against it (art. 55, § 3), and after an incident, an emergency or the action of a safety device only the GRD may restore the gas supply (art. 55, § 4).",
+      "evidenceIds": ["e11", "e12", "e13"]
     }
   ],
   "exceptions": [
@@ -140,7 +174,7 @@
   ],
   "limitations": [
     "Package rq-6a4f751081ee5e1dd1d68005fa02f5bf (passages p-c3559a43…, p-b076a30d…, p-de276f42…). Source: the model connection regulation for gas distribution connections with a capacity of 250 m³(n)/h or more ('Règlement de raccordement Gaz Ind'), document as approved by the CWaPE management committee on 26 March 2015 (archived PDF, SHA-256 4a7b8d7d…). It is a network operator's conditions under the connection contract, not law; The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
-    "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict and was not read for this proposition.",
+    "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: art. 55, §§ 1, 3 and 4, recorded above, match VIII.a and VIII.b; the R.T. Gaz does not mention the re-arming of the pressure regulator in the passages read, and its other provisions were not compared.",
     "The general rule of IV.d (only the GRD operates the connection; the URD may operate the valve in the metering device downstream of the meter unless sealed) is in passages assigned to batch P1-104 (p-30c3cd3d…, p-5acc87c3…) and is related; it was read as context only.",
     "The extracted sentence 'à l’exception cependant ou d’une contre-indication émanant du GRD' is garbled in the source (a word seems missing); it is read as 'except where the GRD advises against it'.",
     "Who may act as the URD's 'personne déléguée' and which safety precautions apply is not stated. Gas-installer qualification rules are not in this text.",
@@ -153,6 +187,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": {

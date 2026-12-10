@@ -31,7 +31,7 @@ python3 scripts/legal-personal-data.py --check
 python3 scripts/test-legal-personal-data.py
 ```
 
-The check prints source IDs and counts only. It fails on a national register number with a valid check digit or on notice wording; five earlier copies awaiting the owner's decision are pinned by hash ([risk register](../risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a)).
+The check prints source IDs and counts only. It fails on a national register number with a valid check digit or on notice wording; four earlier copies awaiting the owner's decision are pinned by hash ([risk register](../risks-details.md#k-fba9c3e2-61db-471e-9713-4a3b99ae0f1a)).
 
 ## Generated data
 

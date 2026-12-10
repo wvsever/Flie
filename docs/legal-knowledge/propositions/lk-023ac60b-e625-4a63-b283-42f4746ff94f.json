@@ -104,7 +104,37 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "wijzigen, zelfs als deze wijziging geen werken vereist, voor het geheel of een deel van een bebouwd of onbebouwd goed, van :\na) de bestemming ervan, d.w.z. de functie waarvoor het goed moet worden gebruikt volgens de bouwvergunning of de stedenbouwkundige vergunning die erop betrekking heeft."
+      "quote": "wijzigen, zelfs als deze wijziging geen werken vereist, voor het geheel of een deel van een bebouwd of onbebouwd goed, van :\na) de bestemming ervan, d.w.z. de functie waarvoor het goed moet worden gebruikt volgens de bouwvergunning of de stedenbouwkundige vergunning die erop betrekking heeft. Bij ontstentenis van een vergunning of inlichtingen dienaangaande in de vergunning, is de bestemming die welke aan het goed werd gegeven door de plannen waaraan titel II van het Wetboek verordenende waarde toekent;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "onder bouwen en plaatsen van vaste inrichtingen wordt verstaan het oprichten van een gebouw of een kunstwerk of het plaatsen van een inrichting, zelfs uit niet duurzame materialen, die in de grond is ingebouwd, op de grond of op een bestaand bouwwerk is bevestigd of op de grond steun vindt ten behoeve van de stabiliteit en bestemd is om ter plaatse te blijven staan, al kan zij ook uit elkaar genomen of verplaatst worden;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "herbouwen;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het gebruik ervan, in de gevallen waarvan de Regering de lijst heeft opgesteld teneinde de verenigbaarheid van het geplande gebruik met de omgeving te controleren. Het gebruik betreft, binnen de bestemming bedoeld in het vorige punt, de welbepaalde activiteit die wordt uitgevoerd in of op het goed."
     }
   ],
   "actor": {
@@ -118,15 +148,15 @@
   "conditions": [
     {
       "text": "Building and placing fixed installations, including advertising installations and signs; 'building' covers any structure fixed to or resting on the ground and intended to stay, even if made of non-durable materials or removable.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e11"]
     },
     {
       "text": "Altering an existing building inside or outside, including adding or removing a room or roof, changing its appearance or using other materials, even without changing its volume.",
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Laying out or changing the profile of a road; demolishing a building.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Laying out or changing the profile of a road; demolishing a building; rebuilding.",
+      "evidenceIds": ["e3", "e4", "e12"]
     },
     {
       "text": "Significantly changing the soil relief; felling, moving or endangering tall trees (as defined by the Government).",
@@ -141,8 +171,8 @@
       "evidenceIds": ["e8"]
     },
     {
-      "text": "Changing the number of dwellings in an existing building, or changing the designated use (function under the permit or plans) even without works.",
-      "evidenceIds": ["e9", "e10"]
+      "text": "Changing the number of dwellings in an existing building; changing, even without works, the designated use (the function under the building or planning permit or, failing that, under the plans) or, in the cases listed by the Government, the use (the specific activity carried out within that designated use).",
+      "evidenceIds": ["e9", "e10", "e13"]
     }
   ],
   "exceptions": [
@@ -155,11 +185,19 @@
   "quantities": [],
   "limitations": [
     "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 9 December 2026, later amendments and the equally authentic French text were not verified.",
-    "Paragraph 2 of the same article lets the Government list minor works exempt from a permit (separate proposition); that list (government decree of 13 November 2008) is a separate source and was not re-read here. Rebuilding (4°), deforestation (7°), protected vegetation (9°), parking and caravans (10° b and c) and listed uses (5° b) are in the passage but not quoted.",
+    "Paragraph 2 of the same article lets the Government list minor works exempt from a permit (separate proposition lk-dd05f7d5). That list, the government decree of 13 November 2008, is archived as source brussels-permit-architect-exemption-decree-2008-11-13 and was not re-read for this proposition. Deforestation (7°), changing the silhouette of a listed tree (8°/1), protected vegetation (9°) and parking and caravans (10° b and c) are in the passage but not quoted.",
     "Whether a given job needs a permit depends on the exemption decree, plans, regulations and heritage status; Flie must not decide that a job is permit-free. A site record could hold the permit reference before works start.",
-    "Wording as amended by the ordinance of 30 November 2017 (in force 1 September 2019), per the Justel notes.",
+    "Most of the wording was amended by the ordinance of 30 November 2017 (in force 1 September 2019); the change-of-appearance words in 2° and 12° (number of dwellings) come from the ordinance of 14 May 2009 (in force 1 January 2010), per the Justel notes.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

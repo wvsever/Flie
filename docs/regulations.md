@@ -18,6 +18,7 @@ Research and proposed scope, 30 November 2026; research candidates added 5 Decem
 | [REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d](regulations-details.md#reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d) | Customer signatures on completed work |
 | [REG-a369e077-a654-4e3f-b307-d2831aaaa87f](regulations-details.md#reg-a369e077-a654-4e3f-b307-d2831aaaa87f) | Low-emission zones |
 | [REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b](regulations-details.md#reg-4a1509f9-2516-49f2-b35a-2d54b5d1a01b) | Regional renovation premiums |
+| [REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62](regulations-details.md#reg-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62) | Building accessibility |
 | [REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66](regulations-details.md#reg-8e0f99f0-88ee-4621-995c-e5ee181a2b66) | Occupational medical surveillance |
 | [REG-96ac678f-1845-4ae9-9916-89baa3ad985f](regulations-details.md#reg-96ac678f-1845-4ae9-9916-89baa3ad985f) | KBO registration of working partners and helpers |
 | [REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4](regulations-details.md#reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4) | Construction Products Regulation (EU) 2024/3110 |

@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "A d�faut, le montant exig� est automatiquement major� d'un forfait de 15 % destin� � couvrir les frais de recouvrement."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-9a9e5b525b0c717925ff43bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verzoeker betaalt hem terug binnen de 30 werkdagen na"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-9a9e5b525b0c717925ff43bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zo niet, wordt het geëiste bedrag automatisch vermeerderd met een"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-9a9e5b525b0c717925ff43bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "forfait van 15 % om de inningskosten te dekken."
     }
   ],
   "actor": {
@@ -43,20 +73,20 @@
   },
   "action": {
     "text": "The impétrant reimburses the costs of the ex officio measures notified by the administrator.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e4"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
       "text": "Within 30 working days of the validation of the statement in the IT system.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": ["e2", "e4"]
     }
   ],
   "quantities": [
     {
       "text": "Late payment: automatic flat surcharge of 15 % for recovery costs.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": ["e3", "e5", "e6"]
     }
   ],
   "limitations": [
@@ -65,6 +95,7 @@
     "The 'impétrant' is, under the ordinance of 3 May 2018 (art. 2, 6°, Dutch text 'verzoeker'), every person who intends to carry out, carries out or has carried out a site, or for whose account it is carried out; whether that is the contractor, its client or both on a given site is not settled here.",
     "When the administrator may take measures ex officio is set by the ordinance of 3 May 2018, art. 69 (archived, Dutch text): after an order under art. 68 that the impétrant does not follow within five working days of its entry in the IT system; art. 70 leaves the period and manner of reimbursement to the Government, which art. 42 sets. Proposition lk-b162e4bb records art. 69; it is not quoted here.",
     "For Flie: An office-entered due date for such a statement could appear among the company's payables; Flie does not receive notices from the regional system. Flie connects to no regional system (Osiris), does not decide whether a site needs an authorisation and never blocks a worker on this proposition.",
+    "Compared on 10 December 2026 with the authentic bilingual text in the Belgian Official Gazette of 29 April 2019 (source brussels-roadworks-decree-2019-gazette-annexes, an excerpt of PDF pages 220 to 266 of that issue; French column left, Dutch column right on one extracted line, m² rendered as 'm_'): same wording. The duplicate reading of this article from that text, lk-8d523c1a-9b92-42e0-a8dc-55c04be5ccb5 (batch P1-103), was merged into this proposition and deleted; its quotes and remarks that this file lacked are carried over here, including the Dutch wording quoted from the Gazette. That reading used kind 'deadline'; this one keeps 'financial'. In Dutch the administrator is 'de bestuurder' and the surcharge 'een forfait van 15 % om de inningskosten te dekken'.",
     "Research proposition reviewed by Opus against the saved texts, not validated (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
   ],
   "secondOpinions": [
@@ -73,6 +104,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": {
