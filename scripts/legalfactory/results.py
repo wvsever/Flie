@@ -1,6 +1,7 @@
 """Load, validate and reconcile review result files; compute per-proposition readiness (ADR 0058).
 
 Reads files, never writes. Graph and evidence verdicts are passed in so this module needs no graph code."""
+import datetime
 import collections
 import json
 import pathlib
@@ -8,6 +9,14 @@ import pathlib
 from . import protocol
 
 RESULT_NAME = "{package}-{phase}-{session}.json"
+
+
+FUTURE_TOLERANCE = datetime.timedelta(minutes=10)
+
+
+def _future(result, now=None):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return any(protocol._instant(result[k]) > now + FUTURE_TOLERANCE for k in ("startedAt", "completedAt"))
 
 
 def load_results(directory):
@@ -22,6 +31,9 @@ def load_results(directory):
             result = protocol.validate_result(json.loads(path.read_bytes()))
         except (protocol.ProtocolError, ValueError, TypeError, KeyError) as error:
             errors.append({"file": path.name, "error": str(error)})
+            continue
+        if _future(result):
+            errors.append({"file": path.name, "error": "startedAt or completedAt lies in the future; record real times"})
             continue
         expected = RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
                                       session=result["actor"]["sessionId"])

@@ -1,178 +1,179 @@
 {
-  "schemaVersion": "1.1.0",
-  "protocolVersion": "1.1.0",
-  "policyVersion": "2.0.0",
-  "packageId": "lp-4e84e5bd16c4fb29a0b1799f",
-  "phase": "IMPROVEMENT",
-  "actor": {
-    "role": "IMPROVER",
-    "family": "Sonnet",
-    "sessionId": "run-lr5-sonnet-imp-67bb-2c9a",
-    "assignedBy": "run-lr5-orchestrator"
-  },
-  "baseCommit": "5535e24f2f335de93339c904106a8c9e8d2e7a0b",
-  "startedAt": "2026-12-10T20:00:00Z",
-  "completedAt": "2026-12-10T20:25:00Z",
-  "assigned": [
-    "lk-67bbe499-47ca-4496-aae6-fbfbfd282967"
-  ],
-  "items": [
+ "schemaVersion": "1.1.0",
+ "protocolVersion": "1.1.0",
+ "policyVersion": "2.0.0",
+ "packageId": "lp-4e84e5bd16c4fb29a0b1799f",
+ "phase": "IMPROVEMENT",
+ "actor": {
+  "role": "IMPROVER",
+  "family": "Sonnet",
+  "sessionId": "run-lr5-sonnet-imp-67bb-2c9a",
+  "assignedBy": "run-lr5-orchestrator"
+ },
+ "baseCommit": "5535e24f2f335de93339c904106a8c9e8d2e7a0b",
+ "startedAt": "2026-12-10T19:38:48Z",
+ "completedAt": "2026-12-10T19:41:50Z",
+ "assigned": [
+  "lk-67bbe499-47ca-4496-aae6-fbfbfd282967"
+ ],
+ "items": [
+  {
+   "propositionId": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+   "inputSha256": "e5cea9f77b5a29f7bf10129250fd42177304320f9ab141d2f364ab86d3b66e52",
+   "outputSha256": "920f3d253db6e2896285b3c73a5ef680598b004de3c351c0b04a628793acefd7",
+   "digestVersion": "2",
+   "changeKind": "SUBSTANTIVE",
+   "disposition": "CORRECT",
+   "findings": [
     {
-      "propositionId": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
-      "inputSha256": "e5cea9f77b5a29f7bf10129250fd42177304320f9ab141d2f364ab86d3b66e52",
-      "outputSha256": "920f3d253db6e2896285b3c73a5ef680598b004de3c351c0b04a628793acefd7",
-      "digestVersion": "2",
-      "changeKind": "SUBSTANTIVE",
-      "disposition": "CORRECT",
-      "findings": [
-        {
-          "id": "f1",
-          "code": "AUTHORITY",
-          "severity": "MAJOR",
-          "path": "/timing/0",
-          "explanation": "[Opus b-91e4, original f1] The structured timing claim states 'From 30 October 2026' as the start of the obligation, evidenced only by INASTI guidance (e1, e2) and Embuild commentary (e6). The record's own limitations say no archived legal text sets that date (rsvz-withholding-start-2026-10-30 has no copy; Programme Act 2023 art. 77 left the start to the King, at the latest 1 July 2024), and the open-question register Q-e694eb3e row 4 records this very conflict with the company-value default *unknown*. Under D-047877e9 the default is the value of a legal instrument in force or unknown, never guidance; the record follows that rule for scope (row 62) but not for the start date, and does not link row 4. In law (art. 15/1, § 6) the duty arises at any payment for § 1 works to a payee that the § 4 public database lists as a debtor at the moment of payment.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e1",
-            "e2",
-            "e6"
-          ],
-          "proposedCorrection": "Rewrite timing as: 'In law: at each payment (whole or part of the price) for § 1 works to a (sub)contractor that the public database of § 4 lists as a debtor of social debts at the moment of payment (royal-decree-38-1967 art. 15/1, § 6, p-b318df032fa7a5a808cf9e5c, add as evidence). Start date: no legal instrument found; default unknown, company value (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 4). Guidance (INASTI, Embuild, RSVZ press release): first withholdings from 30 October 2026.' Mark the title's date as guidance-only with the unknown legal default, and link row 4 in limitations.",
-          "rootCause": "GUIDANCE_AS_LAW",
-          "resolutionNote": "Timing rewritten: legal trigger is payment to a payee the public database lists (art. 15/1, § 6, § 4: e11, e13); start date has no legal instrument in the archive, default unknown and company-set per D-047877e9 (row 4 of Q-e694eb3e); 30 October 2026 kept as the guidance reading (e1, e6). Title and limitation updated.",
-          "resolutionEvidence": [
-            "e1",
-            "e6",
-            "e10",
-            "e11",
-            "e13"
-          ]
-        },
-        {
-          "id": "f2",
-          "code": "CURRENCY",
-          "severity": "MINOR",
-          "path": "/limitations",
-          "explanation": "[Opus b-91e4, original f2] The archived Justel notes of art. 15/1 (royal-decree-38-1967 p-d1fd1bc5f33efbce48d7361d, footnote 2) show that art. 142 of the Programme Act of 30 May 2026 (programme-act-2026-05-30-justel p-da59a65ec7d705ede3776479) replaced § 4 (RSVZ notice, fifteen calendar days, listing in the public database) and amended §§ 5 and 6, in force 11 June 2026. The record's dating notes say art. 15/1 'has been in force since 1 July 2024' and rely on § 4 (p-128cadafd96d426933a3f9ca) for the listing step without saying that this text dates from 11 June 2026.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e9"
-          ],
-          "proposedCorrection": "Add to the dating note: § 4 as now worded (notice, 15 calendar days, public database) and the § 6 reference to it come from art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 per the Justel note; art. 15/1 as inserted is in force from 1 July 2024. Neither sets 30 October 2026.",
-          "rootCause": "STALE_NOTE",
-          "resolutionNote": "Limitation added: § 4 as worded now and its references in §§ 5-6 come from art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 (Justel note (2)); art. 15/1 in force from 1 July 2024; neither sets 30 October 2026.",
-          "resolutionEvidence": [
-            "e13",
-            "p-d1fd1bc5f33efbce48d7361d",
-            "p-da59a65ec7d705ede3776479"
-          ]
-        },
-        {
-          "id": "f3",
-          "code": "EVIDENCE",
-          "severity": "MINOR",
-          "path": "/action",
-          "explanation": "[Opus b-91e4, original f3] Action, exception and quantity cite only INASTI guidance and Embuild commentary (e2, e5, e8), while the binding text is archived and quoted only in limitations: art. 15/1, § 6 (15% of 'het door hem verschuldigde bedrag' excluding VAT, withheld at each payment of part or all of the price) and § 7 (only a natural-person principal having the works done exclusively for private purposes is excluded). 'Invoice amount' (guidance) and the amount owed at each part-payment (law) can differ for part-payments. The action also says to pay RSVZ 'following the online service's payment instructions', which mixes the law (art. 53bis/2: exclusively to RSVZ's account) with the RSZ instructions (RSZ account), a conflict recorded as Q-e694eb3e row 24 but not linked here.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e2",
-            "e5",
-            "e8"
-          ],
-          "proposedCorrection": "Add evidence from royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c (§ 6) and p-d12402609870d65fa559f543 (§ 7) for action, quantity and exception; state the base as 15% of the amount paid, excluding VAT, at each payment; state payment to RSVZ's account per royal-decree-2024-07-17 art. 53bis/2 as the law default and cite Q-e694eb3e row 24 for the RSZ-account guidance.",
-          "rootCause": "GUIDANCE_AS_LAW",
-          "resolutionNote": "Action, quantity and exception now cite § 6 (e10) and § 7 (e12, e14); base stated as amount owed at that payment excl. VAT; action pays RSVZ as the law says and links row 24 of Q-e694eb3e for the RSZ-account guidance.",
-          "resolutionEvidence": [
-            "e10",
-            "e12",
-            "e14"
-          ]
-        },
-        {
-          "id": "f4",
-          "code": "TIME",
-          "severity": "MINOR",
-          "path": "/timing/0",
-          "explanation": "[Opus a-7c21, original f1] The timing claim 'From 30 October 2026, at the moment of payment' cites only guidance (e1 INASTI, e6 Embuild). The title marks the date as RSVZ guidance and the limitations give both readings, but the timing text itself does not, and it does not link conflict row 4 of Q-e694eb3e, which records the start as a company value with default unknown (Justel annotation: art. 15/1 in force 1 July 2024; no archived instrument sets 30 October 2026). The duty in art. 15/1, § 6 arises at each payment to a payee listed in the public database (p-b318df032fa7a5a808cf9e5c, p-128cadafd96d426933a3f9ca), so behaviour keyed on the official status is unaffected.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e1",
-            "e6"
-          ],
-          "proposedCorrection": "Timing: 'At each payment to a (sub)contractor that the public database lists as a debtor at that moment (art. 15/1, § 6). Start: RSVZ guidance says 30 October 2026; Justel gives art. 15/1 an entry into force of 1 July 2024 and no archived instrument sets 30 October 2026; default unknown, company value (Q-e694eb3e row 4).' Cite p-b318df032fa7a5a808cf9e5c.",
-          "rootCause": "GUIDANCE_AS_LAW",
-          "resolutionNote": "Same correction as the other reviewer's AUTHORITY finding: timing states the legal trigger, the guidance date as such and default unknown (row 4).",
-          "resolutionEvidence": [
-            "e10",
-            "e11",
-            "e13"
-          ]
-        },
-        {
-          "id": "f5",
-          "code": "QUANTITY",
-          "severity": "MINOR",
-          "path": "/quantities/0",
-          "explanation": "[Opus a-7c21, original f2] Action and quantity give the base as '15% of the invoice amount excluding VAT' from INASTI's summary (e2). The law (art. 15/1, § 6, p-b318df032fa7a5a808cf9e5c) takes 15% 'van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde', withheld 'bij die betaling' when paying part or all of the price; INASTI's own service page says '15% du montant dont vous lui êtes redevable' (p-69dc0b3e271b7290618c9d68) and Embuild (e8) says 'verschuldigde bedrag'. The wordings coincide for a full payment of one invoice but can differ for partial payments.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e2",
-            "e8"
-          ],
-          "proposedCorrection": "Quantity and action: '15% of the amount owed for that payment (part or all of the price), excluding VAT (art. 15/1, § 6; guidance calls it the invoice amount excluding VAT)', and add royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c as evidence.",
-          "rootCause": "GUIDANCE_AS_LAW",
-          "resolutionNote": "Quantity and action now state 15% of the amount owed at that payment excluding VAT (e10, § 6) and call the invoice amount the guidance wording.",
-          "resolutionEvidence": [
-            "e10"
-          ]
-        },
-        {
-          "id": "f6",
-          "code": "EVIDENCE",
-          "severity": "MINOR",
-          "path": "/exceptions/0",
-          "explanation": "[Opus a-7c21, original f3] The exception is cited only to INASTI guidance (e5). The binding text, art. 15/1, § 7 (p-d12402609870d65fa559f543: 'opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privédoeleinden laat uitvoeren'), is named in the limitations but not used as evidence; it also makes clear that only a natural person is excluded.",
-          "resolution": "RESOLVED",
-          "evidenceIds": [
-            "e5"
-          ],
-          "proposedCorrection": "Exception: 'A principal who is a natural person having the works done exclusively for private purposes (art. 15/1, § 7)', citing royal-decree-38-1967 p-d12402609870d65fa559f543 next to e5.",
-          "rootCause": "MISSING_CONTEXT",
-          "resolutionNote": "Exception now evidenced from § 7 (e12, e14), natural person only, next to the guidance (e5).",
-          "resolutionEvidence": [
-            "e12",
-            "e14"
-          ]
-        }
-      ],
-      "passages": [
-        {
-          "passageId": "p-b318df032fa7a5a808cf9e5c",
-          "outcome": "YIELDED_CLAIMS"
-        },
-        {
-          "passageId": "p-d12402609870d65fa559f543",
-          "outcome": "YIELDED_CLAIMS"
-        },
-        {
-          "passageId": "p-128cadafd96d426933a3f9ca",
-          "outcome": "YIELDED_CLAIMS"
-        }
-      ],
-      "dependencyDigests": {},
-      "notes": "Verified all points against royal-decree-38-1967 art. 15/1 §§ 4, 6, 7 and Justel note (2). Added e10-e14, rewrote title, action, conditions, exceptions, timing, quantities, one LR5 limitation. Review set to null."
-    }
-  ],
-  "blocked": [],
-  "checks": [
+     "id": "f1",
+     "code": "AUTHORITY",
+     "severity": "MAJOR",
+     "path": "/timing/0",
+     "explanation": "[Opus b-91e4, original f1] The structured timing claim states 'From 30 October 2026' as the start of the obligation, evidenced only by INASTI guidance (e1, e2) and Embuild commentary (e6). The record's own limitations say no archived legal text sets that date (rsvz-withholding-start-2026-10-30 has no copy; Programme Act 2023 art. 77 left the start to the King, at the latest 1 July 2024), and the open-question register Q-e694eb3e row 4 records this very conflict with the company-value default *unknown*. Under D-047877e9 the default is the value of a legal instrument in force or unknown, never guidance; the record follows that rule for scope (row 62) but not for the start date, and does not link row 4. In law (art. 15/1, § 6) the duty arises at any payment for § 1 works to a payee that the § 4 public database lists as a debtor at the moment of payment.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e1",
+      "e2",
+      "e6"
+     ],
+     "proposedCorrection": "Rewrite timing as: 'In law: at each payment (whole or part of the price) for § 1 works to a (sub)contractor that the public database of § 4 lists as a debtor of social debts at the moment of payment (royal-decree-38-1967 art. 15/1, § 6, p-b318df032fa7a5a808cf9e5c, add as evidence). Start date: no legal instrument found; default unknown, company value (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 4). Guidance (INASTI, Embuild, RSVZ press release): first withholdings from 30 October 2026.' Mark the title's date as guidance-only with the unknown legal default, and link row 4 in limitations.",
+     "rootCause": "GUIDANCE_AS_LAW",
+     "resolutionNote": "Timing rewritten: legal trigger is payment to a payee the public database lists (art. 15/1, § 6, § 4: e11, e13); start date has no legal instrument in the archive, default unknown and company-set per D-047877e9 (row 4 of Q-e694eb3e); 30 October 2026 kept as the guidance reading (e1, e6). Title and limitation updated.",
+     "resolutionEvidence": [
+      "e1",
+      "e6",
+      "e10",
+      "e11",
+      "e13"
+     ]
+    },
     {
-      "command": "python3 scripts/legal-review.py check",
-      "result": "PASS",
-      "kind": "EVIDENCE",
-      "seconds": 20
+     "id": "f2",
+     "code": "CURRENCY",
+     "severity": "MINOR",
+     "path": "/limitations",
+     "explanation": "[Opus b-91e4, original f2] The archived Justel notes of art. 15/1 (royal-decree-38-1967 p-d1fd1bc5f33efbce48d7361d, footnote 2) show that art. 142 of the Programme Act of 30 May 2026 (programme-act-2026-05-30-justel p-da59a65ec7d705ede3776479) replaced § 4 (RSVZ notice, fifteen calendar days, listing in the public database) and amended §§ 5 and 6, in force 11 June 2026. The record's dating notes say art. 15/1 'has been in force since 1 July 2024' and rely on § 4 (p-128cadafd96d426933a3f9ca) for the listing step without saying that this text dates from 11 June 2026.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e9"
+     ],
+     "proposedCorrection": "Add to the dating note: § 4 as now worded (notice, 15 calendar days, public database) and the § 6 reference to it come from art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 per the Justel note; art. 15/1 as inserted is in force from 1 July 2024. Neither sets 30 October 2026.",
+     "rootCause": "STALE_NOTE",
+     "resolutionNote": "Limitation added: § 4 as worded now and its references in §§ 5-6 come from art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 (Justel note (2)); art. 15/1 in force from 1 July 2024; neither sets 30 October 2026.",
+     "resolutionEvidence": [
+      "e13",
+      "p-d1fd1bc5f33efbce48d7361d",
+      "p-da59a65ec7d705ede3776479"
+     ]
+    },
+    {
+     "id": "f3",
+     "code": "EVIDENCE",
+     "severity": "MINOR",
+     "path": "/action",
+     "explanation": "[Opus b-91e4, original f3] Action, exception and quantity cite only INASTI guidance and Embuild commentary (e2, e5, e8), while the binding text is archived and quoted only in limitations: art. 15/1, § 6 (15% of 'het door hem verschuldigde bedrag' excluding VAT, withheld at each payment of part or all of the price) and § 7 (only a natural-person principal having the works done exclusively for private purposes is excluded). 'Invoice amount' (guidance) and the amount owed at each part-payment (law) can differ for part-payments. The action also says to pay RSVZ 'following the online service's payment instructions', which mixes the law (art. 53bis/2: exclusively to RSVZ's account) with the RSZ instructions (RSZ account), a conflict recorded as Q-e694eb3e row 24 but not linked here.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e2",
+      "e5",
+      "e8"
+     ],
+     "proposedCorrection": "Add evidence from royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c (§ 6) and p-d12402609870d65fa559f543 (§ 7) for action, quantity and exception; state the base as 15% of the amount paid, excluding VAT, at each payment; state payment to RSVZ's account per royal-decree-2024-07-17 art. 53bis/2 as the law default and cite Q-e694eb3e row 24 for the RSZ-account guidance.",
+     "rootCause": "GUIDANCE_AS_LAW",
+     "resolutionNote": "Action, quantity and exception now cite § 6 (e10) and § 7 (e12, e14); base stated as amount owed at that payment excl. VAT; action pays RSVZ as the law says and links row 24 of Q-e694eb3e for the RSZ-account guidance.",
+     "resolutionEvidence": [
+      "e10",
+      "e12",
+      "e14"
+     ]
+    },
+    {
+     "id": "f4",
+     "code": "TIME",
+     "severity": "MINOR",
+     "path": "/timing/0",
+     "explanation": "[Opus a-7c21, original f1] The timing claim 'From 30 October 2026, at the moment of payment' cites only guidance (e1 INASTI, e6 Embuild). The title marks the date as RSVZ guidance and the limitations give both readings, but the timing text itself does not, and it does not link conflict row 4 of Q-e694eb3e, which records the start as a company value with default unknown (Justel annotation: art. 15/1 in force 1 July 2024; no archived instrument sets 30 October 2026). The duty in art. 15/1, § 6 arises at each payment to a payee listed in the public database (p-b318df032fa7a5a808cf9e5c, p-128cadafd96d426933a3f9ca), so behaviour keyed on the official status is unaffected.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e1",
+      "e6"
+     ],
+     "proposedCorrection": "Timing: 'At each payment to a (sub)contractor that the public database lists as a debtor at that moment (art. 15/1, § 6). Start: RSVZ guidance says 30 October 2026; Justel gives art. 15/1 an entry into force of 1 July 2024 and no archived instrument sets 30 October 2026; default unknown, company value (Q-e694eb3e row 4).' Cite p-b318df032fa7a5a808cf9e5c.",
+     "rootCause": "GUIDANCE_AS_LAW",
+     "resolutionNote": "Same correction as the other reviewer's AUTHORITY finding: timing states the legal trigger, the guidance date as such and default unknown (row 4).",
+     "resolutionEvidence": [
+      "e10",
+      "e11",
+      "e13"
+     ]
+    },
+    {
+     "id": "f5",
+     "code": "QUANTITY",
+     "severity": "MINOR",
+     "path": "/quantities/0",
+     "explanation": "[Opus a-7c21, original f2] Action and quantity give the base as '15% of the invoice amount excluding VAT' from INASTI's summary (e2). The law (art. 15/1, § 6, p-b318df032fa7a5a808cf9e5c) takes 15% 'van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde', withheld 'bij die betaling' when paying part or all of the price; INASTI's own service page says '15% du montant dont vous lui êtes redevable' (p-69dc0b3e271b7290618c9d68) and Embuild (e8) says 'verschuldigde bedrag'. The wordings coincide for a full payment of one invoice but can differ for partial payments.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e2",
+      "e8"
+     ],
+     "proposedCorrection": "Quantity and action: '15% of the amount owed for that payment (part or all of the price), excluding VAT (art. 15/1, § 6; guidance calls it the invoice amount excluding VAT)', and add royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c as evidence.",
+     "rootCause": "GUIDANCE_AS_LAW",
+     "resolutionNote": "Quantity and action now state 15% of the amount owed at that payment excluding VAT (e10, § 6) and call the invoice amount the guidance wording.",
+     "resolutionEvidence": [
+      "e10"
+     ]
+    },
+    {
+     "id": "f6",
+     "code": "EVIDENCE",
+     "severity": "MINOR",
+     "path": "/exceptions/0",
+     "explanation": "[Opus a-7c21, original f3] The exception is cited only to INASTI guidance (e5). The binding text, art. 15/1, § 7 (p-d12402609870d65fa559f543: 'opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privédoeleinden laat uitvoeren'), is named in the limitations but not used as evidence; it also makes clear that only a natural person is excluded.",
+     "resolution": "RESOLVED",
+     "evidenceIds": [
+      "e5"
+     ],
+     "proposedCorrection": "Exception: 'A principal who is a natural person having the works done exclusively for private purposes (art. 15/1, § 7)', citing royal-decree-38-1967 p-d12402609870d65fa559f543 next to e5.",
+     "rootCause": "MISSING_CONTEXT",
+     "resolutionNote": "Exception now evidenced from § 7 (e12, e14), natural person only, next to the guidance (e5).",
+     "resolutionEvidence": [
+      "e12",
+      "e14"
+     ]
     }
-  ],
-  "effort": {
-    "toolCalls": 20
+   ],
+   "passages": [
+    {
+     "passageId": "p-b318df032fa7a5a808cf9e5c",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-d12402609870d65fa559f543",
+     "outcome": "YIELDED_CLAIMS"
+    },
+    {
+     "passageId": "p-128cadafd96d426933a3f9ca",
+     "outcome": "YIELDED_CLAIMS"
+    }
+   ],
+   "dependencyDigests": {},
+   "notes": "Verified all points against royal-decree-38-1967 art. 15/1 §§ 4, 6, 7 and Justel note (2). Added e10-e14, rewrote title, action, conditions, exceptions, timing, quantities, one LR5 limitation. Review set to null."
   }
+ ],
+ "blocked": [],
+ "checks": [
+  {
+   "command": "python3 scripts/legal-review.py check",
+   "result": "PASS",
+   "kind": "EVIDENCE",
+   "seconds": 20
+  }
+ ],
+ "effort": {
+  "toolCalls": 20
+ },
+ "notes": "Timestamps set by the orchestrator from the measured run (181 s, finished about 19:41:50Z); the session had written invented future times."
 }

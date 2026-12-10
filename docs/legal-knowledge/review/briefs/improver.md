@@ -25,3 +25,5 @@ After editing, run `python3 scripts/legal-review.py check` and fix what you brok
 - `successorIds` for a split, merge or supersession.
 
 Every CRITICAL or MAJOR finding you mark RESOLVED, BOUNDED or DISMISSED needs a `resolutionNote` and a `resolutionEvidence` list of evidence IDs or passage IDs. Copy the reviewers' findings, keeping code, severity and path, and set their resolution. In your final message, give one line per ID (what changed and the new digest) and the check result. Keep it under 200 words.
+
+**Times.** Run `date -u +%Y-%m-%dT%H:%M:%SZ` when you start and again when you finish, and record exactly those values. Never estimate or round a time; `validate` rejects times in the future, and the orchestrator checks them against its own run records.

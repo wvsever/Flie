@@ -555,5 +555,15 @@ class PairwiseBlindness(unittest.TestCase):
     def test_two_unattested_sessions_do_not_count(self):
         self.assertFalse(policy.gate(self.policy, "P0", self.pid, [self.p("a", False, self.t0), self.p("b", False, self.t1)])[0])
 
+
+class FutureTimes(unittest.TestCase):
+    def test_future_completion_is_rejected(self):
+        import datetime
+        now = datetime.datetime(2026, 12, 10, 12, 0, tzinfo=datetime.timezone.utc)
+        r = {"startedAt": "2026-12-10T11:00:00Z", "completedAt": "2026-12-10T12:30:00Z"}
+        self.assertTrue(results._future(r, now))
+        r["completedAt"] = "2026-12-10T12:05:00Z"
+        self.assertFalse(results._future(r, now))
+
 if __name__ == "__main__":
     unittest.main()
