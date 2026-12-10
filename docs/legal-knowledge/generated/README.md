@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 999. Passage ranges: 125757.
+Sources: 1002. Passage ranges: 125793.
 
 ## Extraction status
 
-- EXTRACTED: 975
+- EXTRACTED: 978
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -258,6 +258,7 @@ Sources: 999. Passage ranges: 125757.
 | [FOD WASO, how the competent joint committee is determined (not law)](sources/fps-employment-competent-joint-committee.md) | VERIFIED | EXTRACTED | 18 |
 | [FOD WASO, internal service for prevention and protection, with links to the accident record model I.6-1 (not law)](sources/fps-employment-internal-prevention-service-models.md) | VERIFIED | EXTRACTED | 25 |
 | [FPS Employment contact page for the labour inspection (Toezicht op de Sociale Wetten), with the regional directorates and addresses (not law)](sources/fps-employment-labour-inspection-offices.md) | VERIFIED | EXTRACTED | 60 |
+| [FOD WASO news, modernisation of labour law from 1 June 2026: the two Acts of 18 May 2026 (voluntary overtime, work rules and other measures) (not law)](sources/fps-employment-labour-law-modernisation-2026-06-01-news.md) | VERIFIED | EXTRACTED | 12 |
 | [FOD WASO posting information sheet for joint committee 124, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-en.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, French version (not law)](sources/fps-employment-posting-sheet-pc124-fr.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, Dutch version, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-nl.md) | VERIFIED | EXTRACTED | 171 |
@@ -1056,6 +1057,8 @@ Sources: 999. Passage ranges: 125757.
 | [Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; footnote 3 names the royal decree of 3 June 2007 and arts. 63/19 and 95/1 of the royal decree implementing the Income Tax Code; an advisory body's advice, not law](sources/crb-advice-2009-251-overtime.md) | SECONDARY_SOURCE | EXTRACTED | 48 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [Data Protection Authority advice 05/2024 of 19 January 2024 on the draft Programme Act, title 5 self-employed, withholding duty (not law)](sources/dpa-advice-2024-05-programme-act-withholding.md) | SECONDARY_SOURCE | EXTRACTED | 50 |
+| [Data Protection Authority advice 142/2026 of 1 July 2026 on the draft royal decree amending the royal decree of 11 February 2014 on electronic attendance registration on temporary or mobile sites (not law)](sources/dpa-advice-2026-142-construction-attendance-royal-decree.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
+| [Data Protection Authority advice 24/2026 of 23 February 2026 on the draft Programme Act, title 6 social fraud, attendance registration (not law)](sources/dpa-advice-2026-24-programme-act-social-fraud-attendance.md) | SECONDARY_SOURCE | EXTRACTED | 18 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
 | [High Council for Prevention and Protection at Work, advice 281 of 2 June 2026 on the draft check-out royal decree (not law)](sources/hrpbw-advice-281-check-out-construction.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
