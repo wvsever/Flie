@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Lifting machinery: static and dynamic testing",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "regulatoryIds": [
+    "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -15,23 +17,70 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De in punt 4.1.2.3 bedoelde statische en dynamische beproevingen moeten worden uitgevoerd op alle bedrijfsklare hijs- of hefmachines."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-5ce1c2c4c0402e201ec1f653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De fabrikant of diens gemachtigde moet op het tijdstip van het in de handel brengen of van de eerste inbedrijfstelling van een hijs- of hefmachine of van een hijs- of hefgereedschap alle passende maatregelen nemen of laten nemen teneinde te waarborgen dat de bedrijfsklare hijs- of hefmachine of het bedrijfsklare hijs- of hefgereedschap, ongeacht of deze met mankracht of machinaal werken, hun gespecificeerde functies veilig kunnen verrichten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-5ce1c2c4c0402e201ec1f653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de hijs- of hefmachine niet kan worden gemonteerd in de lokalen van de fabrikant of van diens gemachtigde, moeten de nodige maatregelen worden genomen op de plaats van gebruik."
     }
   ],
   "actor": {
     "text": "Manufacturer or authorised representative of lifting machinery.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "action": {
     "text": "Carry out static and dynamic tests on all ready-for-use lifting machinery.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Where the lifting machinery cannot be assembled at the manufacturer's or authorised representative's premises, the necessary measures are taken at the place of use.",
+      "evidenceIds": [
+        "e3"
+      ]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "At the time of placing on the market or first putting into service, as part of the measures ensuring that the ready-for-use machinery can perform its specified functions safely; not a recurring in-service inspection.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Unreviewed research from selected archived passages of P1-006; not exhaustive. Empty exceptions does not establish that none exist. Verify surrounding provisions, scope, role, applicable version and Belgian implementation before use.",
     "Directive product/design or conformity obligations; do not infer a general employer inspection obligation. Check the transition to Regulation (EU) 2023/1230, generally applicable 20 January 2027, and transitional provisions."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -15,6 +15,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor stoffen en mengsels die aan de criteria voor indeling in deze gevarenklasse (Hormoonontregeling met gevolgen voor het milieu) voldoen, worden de in tabel 4.2.3 vermelde etiketteringselementen gebruikt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c950b060ede42e4f8eccea9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2025 worden stoffen overeenkomstig punt 4.2.4.1 geëtiketteerd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c950b060ede42e4f8eccea9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Stoffen die vóór 1 mei 2025 in de handel zijn gebracht, hoeven echter tot 1 november 2026 niet te worden geëtiketteerd overeenkomstig punt 4.2.4.1."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c950b060ede42e4f8eccea9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.2.4.1 geëtiketteerd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-9c950b060ede42e4f8eccea9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet te worden geëtiketteerd overeenkomstig punt 4.2.4.1."
     }
   ],
   "actor": {
@@ -27,11 +67,28 @@
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Substances: labelled this way from 1 May 2025 at the latest; substances placed on the market before 1 May 2025 need not be labelled this way until 1 November 2026.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Mixtures: labelled this way from 1 May 2026 at the latest; mixtures placed on the market before 1 May 2026 need not be labelled this way until 1 May 2028.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Verify transition dates and supplier evidence.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

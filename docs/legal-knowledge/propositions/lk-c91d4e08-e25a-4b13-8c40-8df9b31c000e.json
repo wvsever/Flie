@@ -4,7 +4,9 @@
   "kind": "prohibition",
   "title": "High-GWP air conditioning and heat pump service restriction",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "regulatoryIds": [
+    "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -25,33 +27,73 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tot 1 januari 2032 is het in de eerste alinea bedoelde verbod niet van toepassing op de volgende categorieën gefluoreerde broeikasgassen:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-56118404186f6e72f43aa26b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in bijlage I vermelde geregenereerde gefluoreerde broeikasgassen met een aardopwarmingsvermogen van 2 500 of meer die worden gebruikt voor het onderhoud of de service van bestaande klimaatregelingsapparatuur en warmtepompen, mits de houders die die gassen bevatten overeenkomstig artikel 12, lid 7, zijn geëtiketteerd;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aa659c85502089811022d3b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in bijlage I vermelde gerecyclede gefluoreerde broeikasgassen met een aardopwarmingsvermogen van 2 500 of meer die worden gebruikt voor het onderhoud of de service van bestaande klimaatregelingsapparatuur en warmtepompen, mits die gassen uit dergelijke apparatuur zijn teruggewonnen; dergelijke gerecyclede gassen mogen alleen worden gebruikt door de onderneming die de terugwinning ervan heeft uitgevoerd in het kader van het onderhoud of de service, of de onderneming waarvoor de terugwinning is uitgevoerd in het kader van het onderhoud of de service."
     }
   ],
   "actor": {
     "text": "Undertaking servicing air conditioning equipment or heat pumps",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Do not use Annex I F-gases with GWP at least 2500 for service or maintenance from 1 January 2026, subject to exceptions.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Specific reclaimed and recycled categories until 2032; check next passage and Article 13(6).",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Until 1 January 2032 the ban does not apply to reclaimed Annex I gases with GWP 2500 or more used to service existing air conditioning equipment and heat pumps, if their containers are labelled under Article 12(7), nor to recycled such gases recovered from such equipment, which only the undertaking that recovered them, or the undertaking for which the recovery was done, may use.",
+      "evidenceIds": [
+        "e2",
+        "e3",
+        "e4"
+      ]
     }
   ],
   "timing": [
     {
-      "text": "From 1 January 2026.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "From 1 January 2026; recycled and reclaimed exception until 1 January 2032.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
     }
   ],
   "quantities": [],
   "limitations": [
+    "Article 13(6) lets the Commission grant a temporary exemption by implementing act if reclaimed and recycled gases are in short supply; no such act is in the saved texts and none is assumed.",
     "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

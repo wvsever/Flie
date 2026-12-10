@@ -4,7 +4,9 @@
   "kind": "prohibition",
   "title": "Other self-contained HVAC and heat pump GWP 150 restriction",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "regulatoryIds": [
+    "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -35,27 +37,87 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1 januari 2030"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de handel brengen van de in bijlage IV vermelde producten, met inbegrip van onderdelen daarvan, en apparatuur, met een vrijstelling voor militaire apparatuur, is met ingang van de in die bijlage vastgestelde datum verboden"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van de eerste alinea is het in de handel brengen van onderdelen van producten en apparatuur die nodig zijn voor de reparatie en de service van de in bijlage IV vermelde bestaande apparatuur toegestaan, mits de reparatie of de service niet leidt tot:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-72af2cdf20072e9576b288ef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de eerste alinea van lid 1 bedoelde verbod geldt niet voor apparatuur waarvoor op grond van uit hoofde van Richtlijn 2009/125/EG vastgestelde eisen inzake ecologisch ontwerp is vastgesteld dat de CO2-equivalente emissies tijdens de levenscyclus ervan lager zijn dan die van equivalente apparatuur die aan die desbetreffende eisen inzake ecologisch ontwerp voldoet."
     }
   ],
   "actor": {
     "text": "Person placing covered equipment on market",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e4"
+    ]
   },
   "action": {
-    "text": "Annex IV point 8(e) restricts other self-contained air-conditioning equipment and heat pumps containing F-gases with GWP at least 150.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Article 11(1) prohibits, from the date in Annex IV, placing on the market the products and equipment listed there; Annex IV point 8(e) lists other self-contained air-conditioning equipment and heat pumps containing F-gases with GWP of 150 or more.",
+    "evidenceIds": [
+      "e1",
+      "e4"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Safety exception with GWP limit 750 when site safety requirements preclude gases below 150.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Safety exception: where safety requirements on site preclude F-gases with GWP below 150, the GWP limit is 750.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "text": "Military equipment is exempt from the Article 11(1) prohibition.",
+      "evidenceIds": [
+        "e4"
+      ]
+    },
+    {
+      "text": "Parts needed to repair and service existing Annex IV equipment may still be placed on the market, provided the repair or service does not increase capacity, the quantity of F-gas or the GWP of the gas used (conditions continue in Article 11(1) points a to c).",
+      "evidenceIds": [
+        "e5"
+      ]
+    },
+    {
+      "text": "The prohibition does not apply to equipment whose life-cycle CO2-equivalent emissions are established, under ecodesign requirements adopted under Directive 2009/125/EC, to be lower than those of equivalent equipment meeting those requirements.",
+      "evidenceIds": [
+        "e6"
+      ]
     }
   ],
   "timing": [
     {
       "text": "From 1 January 2030.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "evidenceIds": [
+        "e3",
+        "e4"
+      ]
     }
   ],
   "quantities": [],
@@ -63,5 +125,13 @@
     "Verify Annex IV equipment category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
