@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 998. Passage ranges: 124888.
+Sources: 999. Passage ranges: 125757.
 
 ## Extraction status
 
-- EXTRACTED: 974
+- EXTRACTED: 975
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -1017,6 +1017,7 @@ Sources: 998. Passage ranges: 124888.
 |---|---|---|---:|
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
+| [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, Sibelga (unofficial coordination)](sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md) | SECONDARY_SOURCE | EXTRACTED | 869 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
 | [Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)](sources/brussels-public-road-works-ordinance-2018-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
 | [Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)](sources/brussels-renovation-premiums-decree-2022-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
