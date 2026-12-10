@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 968. Passage ranges: 118665.
+Sources: 978. Passage ranges: 119894.
 
 ## Extraction status
 
-- EXTRACTED: 946
-- EXTRACTED_WITH_GAPS: 10
+- EXTRACTED: 955
+- EXTRACTED_WITH_GAPS: 11
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
 
@@ -186,8 +186,13 @@ Sources: 968. Passage ranges: 118665.
 | [FOD Financien, Belcotax-on-web pre-opening brochure, version 2.0 of 3 November 2026 (not law)](sources/belcotax-on-web-preopening-brochure-2026-11-03.md) | VERIFIED | EXTRACTED | 231 |
 | [Beswic (FOD WASO), Check Out at Work implementing decree published, 9 October 2026 (not law)](sources/beswic-check-out-at-work-2026-10-09.md) | VERIFIED | EXTRACTED | 10 |
 | [Brugel decision 136 of 17 June 2020 approving amendments to the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-136-2020-technical-regulations.md) | VERIFIED | EXTRACTED | 18 |
+| [Brugel decision 259 of 21 February 2024 approving the new technical regulation for the management of the Brussels electricity distribution grid and access to it (decision only, without the regulation text)](sources/brugel-decision-259-2024-electricity-technical-regulation.md) | VERIFIED | EXTRACTED | 16 |
+| [Brugel decision 260 of 21 February 2024 approving the proposed amendment of certain provisions of the technical regulation for the Brussels gas distribution grid (decision only, without the regulation text)](sources/brugel-decision-260-2024-gas-technical-regulation.md) | VERIFIED | EXTRACTED | 11 |
 | [Brugel decision 260 of 21 February 2024 approving the Brussels gas distribution technical regulation, Gazette text](sources/brugel-decision-260-2024-gas-technical-regulation-gazette.md) | VERIFIED | EXTRACTED | 210 |
 | [Brugel decision 302 of 18 December 2024 on the model gas connection contract of Sibelga](sources/brugel-decision-302-2024-sibelga-gas-connection-contract.md) | VERIFIED | EXTRACTED | 5 |
+| [Brugel decision 305 of 18 December 2024 on an amendment of the technical regulation for the Brussels electricity distribution grid (decision only, without the regulation text)](sources/brugel-decision-305-2024-electricity-technical-regulation-amendment.md) | VERIFIED | EXTRACTED | 15 |
+| [Brugel decision 380 of 26 February 2026 on an amendment of the technical regulation for the Brussels electricity distribution grid](sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md) | VERIFIED | EXTRACTED | 31 |
+| [Brugel decision 414 of 20 October 2026 approving the proposed amendment of the technical regulation for the Brussels gas distribution grid, with the text of the amended regulation and its annexes; the amendments enter into force on 1 January 2027](sources/brugel-decision-414-2026-gas-technical-regulation.md) | FUTURE_EFFECTIVE | EXTRACTED_WITH_GAPS | 576 |
 | [Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-80-2018-technical-regulations.md) | VERIFIED | EXTRACTED_WITH_GAPS | 913 |
 | [Check inhoudingsplicht, the online check of FOD Financien and RSZ whether an invoice must be withheld for a contractor (not law)](sources/check-inhoudingsplicht-service.md) | VERIFIED | EXTRACTED | 2 |
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
@@ -378,6 +383,7 @@ Sources: 968. Passage ranges: 118665.
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |
 | [Ordinance of 2 May 2013, Brussels Code of Air, Climate and Energy Management (arts. 3.2.16 to 3.2.26, 3.4.1/1), consolidated](sources/brussels-air-climate-energy-code-2013.md) | VERIFIED | EXTRACTED | 410 |
+| [Brussels ordinance of 2 May 2013 laying down the air, climate and energy code (COBRACE), consolidated, French](sources/brussels-air-climate-energy-code-2013-fr.md) | VERIFIED | EXTRACTED | 405 |
 | [Brussels government decree of 1 December 2016 on waste management (Brudalex), consolidated](sources/brussels-brudalex-2016.md) | VERIFIED | EXTRACTED | 576 |
 | [Brussels government decree of 8 September 2011 on the display and the warning required for authorised planning works (COBAT art. 194/2), French text](sources/brussels-cobat-194-2-notice-decree-2011-09-08.md) | VERIFIED | EXTRACTED | 19 |
 | [Brussels ordinance of 1 February 2024 on economic migration, Justel](sources/brussels-economic-migration-ordinance-2024-02-01.md) | VERIFIED | EXTRACTED | 45 |
@@ -475,6 +481,8 @@ Sources: 968. Passage ranges: 118665.
 | [Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance (incl. the withdrawal function, new art. 11a of Directive 2011/83/EU), Dutch text as published](sources/eu-distance-financial-services-directive-2023-2673.md) | VERIFIED | EXTRACTED | 150 |
 | [Regulation (EC) No 561/2006, driving times and rest periods, Dutch consolidated text of 31 December 2024](sources/eu-driving-times-regulation-561-2006.md) | VERIFIED | EXTRACTED | 56 |
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
+| [Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2015-2067.md) | SUPERSEDED | EXTRACTED | 36 |
+| [Commission Implementing Regulation (EU) 2024/2215 establishing, pursuant to Regulation (EU) 2024/573, minimum requirements for certification of natural persons and undertakings for stationary refrigeration, air conditioning and heat pump equipment and other equipment containing fluorinated greenhouse gases or their alternatives, and repealing Implementing Regulation (EU) 2015/2067, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2024-2215.md) | VERIFIED | EXTRACTED | 25 |
 | [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |
 | [Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026](sources/eu-machinery-regulation-2023-1230.md) | VERIFIED | EXTRACTED | 221 |
@@ -574,6 +582,8 @@ Sources: 968. Passage ranges: 118665.
 | [VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-4-5-4-2014-10-04.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-5-17-1-2015-06-01.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
+| [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
+| [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text](sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 266 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1469 |
