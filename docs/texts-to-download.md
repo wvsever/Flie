@@ -365,3 +365,11 @@ Named as missing or not read by [P1-091](legal-knowledge/research-results/p1-091
 ## From the FOD WASO agreement search, owner request (10 December 2026)
 
 - [x] PC 124 texts listed by FOD WASO but not archived. *Saved 10 December 2026:* `pc124-time-credit-cao-binding-2026-09-15` (199119/CO/124) and `pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15` (199121/CO/124), Gazette of 7 October 2026 with the agreement texts annexed; agreements `pc124-cao-2026-02-05-social-peace` (199117), `pc124-cao-2026-03-19-landing-job-supplementary-allowance` (199087), `pc124-cao-2026-03-19-pension-solidarity-regulations` (199072, with the FOD WASO erratum) and `pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution` (200169). Not yet read for propositions.
+
+## From the Fable review of 10 December 2026
+
+The [Fable review](legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md) of the propositions from P1-086 to P1-090 and their follow-up needs these texts.
+
+- [ ] **VLAREM II arts. 5.17.4.5.1 and 5.17.4.5.2 from 12 December 2026**, in the Codex consolidation, so the scope and the two-yearly check of the leak-detection rule can be quoted for the new period (lk-c50f66c2). Save it with the next copy of `flemish-vlarem-ii-1995`, after 12 December 2026; that new copy changes the passage IDs of the VLAREM II propositions, so plan the re-pointing with it.
+- [ ] Optional: a machine-readable copy of art. 221, 2° and 3° of the Flemish government decree of 3 May 2019 (Belgian Official Gazette 26 September 2019, pp. 88847 to 88850), from a text-layer PDF or Codex's own annex III, so the replacement of models II and III of the heating decree's annex III can be quoted instead of read from rendered pages (lk-d8b8d156).
+
