@@ -4,7 +4,9 @@
   "kind": "definition",
   "title": "F-gas mixture GWP calculation",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "regulatoryIds": [
+    "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -29,11 +31,17 @@
   ],
   "actor": {
     "text": "Person calculating refrigerant mixture GWP",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "action": {
-    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated; only emissive components that fulfil broadly the same function are relevant to the calculation.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "conditions": [],
   "exceptions": [],
@@ -43,5 +51,13 @@
     "Verify Annex IV category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

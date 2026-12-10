@@ -4,7 +4,9 @@
   "kind": "exception",
   "title": "Non-commercial goods transport exemption up to 7.5 tonnes",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "regulatoryIds": [
+    "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -15,20 +17,37 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "voertuigen of een combinatie van voertuigen die worden gebruikt voor niet-commercieel goederenvervoer en waarvan de toegestane maximummassa niet meer dan 7,5 ton bedraagt;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-345226454060e9557c296290",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "„niet-commercieel vervoer”: elk ander vervoer over de weg dan vervoer voor rekening van derden of voor eigen rekening, waarvoor geen directe of indirecte vergoeding wordt ontvangen en dat geen directe of indirecte inkomsten genereert voor de bestuurder van het voertuig of voor anderen en geen verband houdt met een beroeps- of handelsactiviteit."
     }
   ],
   "actor": {
     "text": "Driver or undertaking assessing road transport scope",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Article 3(h) excludes vehicles or combinations used for non-commercial goods transport with maximum permissible mass not exceeding 7.5 tonnes.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [
     {
-      "text": "Non-commercial transport; do not treat own-account commercial construction transport as non-commercial merely because no third-party transport fee is charged.",
-      "evidenceIds": ["e1"]
+      "text": "Non-commercial transport as defined in Article 4(r): transport other than for hire or reward or on own account, with no direct or indirect payment or income and not connected with a professional or commercial activity; a construction company's own-account transport is therefore not non-commercial.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
     }
   ],
   "exceptions": [],
@@ -38,5 +57,13 @@
     "Check vehicle/operation scope, national derogations, AETR and later amendments; driving time is distinct from working time.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
