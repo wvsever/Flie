@@ -302,6 +302,9 @@ jobs:
       - name: Test legal review protocol
         run: python3 scripts/test-legal-factory-protocol.py
 
+      - name: Test legal pilot reconciliation
+        run: python3 scripts/test-legal-pilot.py
+
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
 
