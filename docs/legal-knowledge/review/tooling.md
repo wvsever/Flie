@@ -1,0 +1,28 @@
+# Review factory tooling
+
+[Back to review index](README.md) · [Orchestration plan](orchestration.md) · [Protocol](review-protocol.md)
+
+Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus. CI runs the synthetic-fixture tests (`python3 scripts/test-legal-factory.py`); the corpus-wide commands are run by hand.
+
+## Commands
+
+| Command | Effect |
+|---|---|
+| `queue [--scope S] [--size 20] [--max-size 25] [--output F]` | Build review packages. Scope is `all` or a comma list of priorities (`P0`..`UNKNOWN`) and register IDs. |
+| `queue --check F` | Rebuild with the parameters and base commit stored in F and require a byte-identical file. |
+| `claim --queue F --package ID --session S --role IMPROVER or REVIEWER [--ttl 3600] [--base-commit C]` | Take a lease. |
+| `heartbeat --package ID --session S [--ttl N]`, `release ... [--reason R]`, `expire` | Extend, give up or requeue expired leases. |
+| `complete --package ID --session S [--blocked ID...]` | Finish a claim. Re-reads the corpus and exits 2 with STALE, recording the state, if any member digest changed. |
+| `validate [--results DIR] [--package F]` | Validate result files and their names; with `--package` reconcile against a queue or package file. Exit 1 on any problem. |
+| `metrics [--output DIR] [--as-of DATE]` | Write `metrics.json` and `metrics.md`. |
+| `impact ID...` | Records affected, directly or transitively, through the graph (needs `graph.py`). |
+
+Claim commands take `--ledger` (default `docs/legal-knowledge/review/claims.json`, not committed) and `--base-revision N` for compare-and-set. A conflict exits 3.
+
+## Contracts
+
+- **Package ID** `lp-` plus 24 hex of SHA-256 over compact sorted-key JSON of protocol version, scope and sorted (ID, digest) pairs; the same form as the pilot (`pilot.package_id`). **Work ID** `lw-` plus 24 hex over scope and sorted IDs only, so a source refresh gives a new package under the same work.
+- **Order**: stale or source-changed P0, unreviewed P0, other P0, then P1, P2, P3, UNKNOWN; inside a group by register ID, primary source ID, then ID. Records joined by relationships stay together (up to the maximum); a larger group is split and the links between packages are listed. Factory-ready and non-ACTIVE records are left out. Package contents shift when records enter or leave the queue.
+- **Ledger**: JSON with an integer `revision`; every operation is compare-and-set under a file lock with an atomic replace. An IMPROVER claim is exclusive per proposition, REVIEWER claims overlap. Leases expire and are requeued under the lock, so a newer heartbeat is never overwritten. Each claim records its transitions (actor, time, base commit, reason) and attempt number.
+- **Results**: file name `<packageId>-<phase>-<sessionId>.json`; validated with `protocol.validate_result`, readiness with `protocol.readiness`. A proposition recorded twice for one phase by one session of a package is reported.
+- **Metrics**: counts by priority, register ID, authority and lifecycle (topic and authority groups overlap). Review coverage counts a split original only when it and every successor are covered. Graph integrity, duplicate candidates and effort read `unknown` when not available.
