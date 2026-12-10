@@ -4,7 +4,9 @@
   "kind": "reference",
   "title": "Identifying the reporting institution from the withholding percentage and regularisation contacts",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -59,18 +61,28 @@
   ],
   "actor": {
     "text": "An undertaking shown as subject to withholding, or whose invoice was over-withheld.",
-    "evidenceIds": ["e1", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e5"
+    ]
   },
   "action": {
     "text": "Derives from the displayed percentage which institution reported it (tax 15%: FOD Financiën; social 35%: RSZ, 15%: RSVZ, 50%: RSZ and RSVZ); sends RSZ payment proof by e-mail; for excess withholding, contacts FOD Financiën or RSZ according to the account the client used.",
-    "evidenceIds": ["e1", "e2", "e4", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e4",
+      "e5"
+    ]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
       "text": "RSVZ regularisation on checkinhoudingsplicht.be can take several days.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "quantities": [],
@@ -87,5 +99,14 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "cc917e7aea3db2e1388c49281f5b57087120577c8dedf14f1812567312ea3d10",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the RSZ FAQ on other questions (guidance, not law) was read; the percentage tells which body reported the debt, payment proof goes to RSZ by e-mail and over-withholding is raised with the body whose account was used; a company that is itself withheld on as a subcontractor can use this."
+  }
 }
