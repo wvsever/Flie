@@ -208,6 +208,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "nieuw geplaatste isolatie via spouw: merk, type, lambdawaarde en spouwbreedte, opgevulde"
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "versionId": "1536065",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "1° een premie voor nieuwe dak- of zoldervloerisolatie die door een aannemer is geplaatst, op voorwaarde dat de warmteweerstand Rd van de nieuw aangebrachte isolatielaag minimaal 4,5 m2K/W bedraagt."
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "versionId": "1536065",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "3° een premie voor nieuwe isolatie die door een aannemer aan de buitenkant van een buitenmuur is geplaatst, op voorwaarde dat de warmteweerstand Rd van de nieuw aangebrachte isolatielaag minimaal 3 m2K/W bedraagt."
+    },
+    {
+      "id": "e23",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "versionId": "1536065",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "4° een premie voor isolatie die een aannemer aan de binnenkant van een buitenmuur heeft geplaatst, op voorwaarde dat de warmteweerstand van de nieuw aangebrachte isolatielaag minimaal 2 m2K/W bedraagt."
+    },
+    {
+      "id": "e24",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "versionId": "1536065",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "onder een verwarmde ruimte heeft geplaatst, op voorwaarde dat de warmteweerstand van de nieuw aangebrachte isolatielaag minimaal 2 m2K/W bedraagt."
+    },
+    {
+      "id": "e25",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "versionId": "1536065",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "de gebruikte materialen, de plaatsingstechnieken en de plaatsers voldoen volledig aan de STS"
+    },
+    {
+      "id": "e26",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "versionId": "1535853",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "de lichtkoepels die voorzien zijn van glas met een warmtegeleidingscoëfficiënt (Ug) van maximaal 1,0 W/m2K"
     }
   ],
   "actor": {
@@ -247,12 +307,16 @@
     {
       "text": "Rd ≥ 4.5 m²K/W (roof), Rd ≥ 2 m²K/W (inner wall, floor), Rd ≥ 3 m²K/W (outer wall), Ug ≤ 1.0 W/m²K (roof windows and domes).",
       "evidenceIds": ["e1", "e3", "e10", "e12", "e16"]
+    },
+    {
+      "text": "The sheet's values match the criteria of art. 6.4.1/1, § 1, first paragraph of the Energiebesluit (roof 4.5, outside wall 3, inside wall 2, floor 2 m²K/W; cavity filling fully under the STS) and art. 5.189, § 2, first paragraph, 1°, f) of the Besluit Vlaamse Codex Wonen van 2021 (roof domes Ug ≤ 1.0 W/m²K).",
+      "evidenceIds": ["e21", "e22", "e23", "e24", "e25", "e26"]
     }
   ],
   "limitations": [
     "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d…ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
-    "The Rd and Ug values are stated in guidance; the binding values are in the Energiebesluit of 19 November 2010 (art. 6.4.1/1) and the Besluit Vlaamse Codex Wonen van 2021 (art. 5.189), which were not read for this batch (the Energiebesluit is archived as flemish-energy-decree-2010 and the Besluit Vlaamse Codex Wonen as flemish-housing-code-government-decree-2021), so whether the sheet reproduces them correctly was not verified. The detailed technical conditions of the ministerial decree of 25 February 2026 are in separate propositions.",
-    "The outer-wall value is printed as 'Rd 3 ≥ m²K/W' in the extraction and read as Rd ≥ 3 m²K/W; this reading was not checked against the PDF layout.",
+    "The Rd and Ug values are stated in guidance; follow-up 10 December 2026: they match the binding criteria, quoted here. Follow-up 10 December 2026: the minimum values are quoted from art. 6.4.1/1, § 1, first paragraph of the Energiebesluit (flemish-energy-decree-2010, Codex version from 1 January 2026). In that version the article's premium rows cover applications filed up to 28 February 2026; for the housing premium art. 5.189, § 2, first paragraph of the Besluit Vlaamse Codex Wonen van 2021 (flemish-housing-code-government-decree-2021, version from 1 January 2026) refers to the criteria 'door of krachtens artikel 6.4.1/1, §1, eerste lid', and art. 6.4.1/2, § 2 of the Energiebesluit keeps the energy premiums for common parts of apartment buildings applied for from 1 March 2026. Which premium an application falls under depends on the applicant and the application date and was not established here. The detailed technical conditions of the ministerial decree of 25 February 2026 are in separate propositions. STS 71-1 is still not archived.",
+    "The outer-wall value printed as 'Rd 3 ≥ m²K/W' in the extraction is read as Rd ≥ 3 m²K/W, which matches 'minimaal 3 m2K/W' in art. 6.4.1/1, § 1, first paragraph, 3° of the Energiebesluit.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null

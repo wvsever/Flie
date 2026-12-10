@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
   "kind": "obligation",
-  "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 4 (from 1 March 2026): the ventilation provisions referred to in art. 6.4.1/1/4, § 2, sixth paragraph of the Energiebesluit must meet the minimum ventilation provisions of part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential energy performance certificate",
+  "title": "Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 4 (from 1 March 2026): the ventilation provisions referred to in art. 6.4.1/1/4, § 2, sixth paragraph of the Energiebesluit, which give the higher amounts of the EPC-label renovation premium ('met ventilatievoorzieningen'), must meet the minimum ventilation provisions of part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential energy performance certificate",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -28,23 +28,93 @@
       "versionStart": "2026-03-01",
       "versionEnd": "",
       "quote": "en zoals blijkt uit het energieprestatiecertificaat residentiële gebouwen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-4392e24cce9dc9abb9732827",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De elektriciteitsdistributienetbeheerder geeft vanaf 2021 aan aanvragers een premie voor de grondige energiebesparende werkzaamheden aan een woning, collectief woongebouw of wooneenheid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-557acfb0c41390f261f225fb",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "EPC-label na renovatie zonder ventilatievoorzieningen met ventilatievoorzieningen"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-dd3bb0c56b72dfd753577538",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De minister kan nadere regels bepalen en technische vereisten vastleggen waaraan de ventilatievoorzieningen, vermeld in het eerste lid,"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-dd3bb0c56b72dfd753577538",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste, tweede en derde lid, zijn voor ingrijpende energetische renovaties steeds de premiebedragen zoals opgenomen in de kolom ‘zonder ventilatievoorzieningen’ van toepassing."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-epb-ministerial-decree-2024-10-29-gazette",
+      "sourceSha256": "206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165",
+      "passageId": "p-4c38358fa4a3118c20ab83a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt vervangen door bijlage 1 die bij dit ministerieel besluit is gevoegd."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-epb-ministerial-decree-2024-10-29-gazette",
+      "sourceSha256": "206b840a3e9624211fb76f9df315549c65ce65209f473747fc660e3ac895e165",
+      "passageId": "p-83dcc83e0af96a036511cedf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° artikel 9 dat in werking treedt op 1 juli 2025."
     }
   ],
   "actor": {
-    "text": "The premium applicant whose application under art. 6.4.1/1/4 of the Energiebesluit requires ventilation provisions.",
-    "evidenceIds": ["e1"]
+    "text": "The applicant for the EPC-label renovation premium of art. 6.4.1/1/4 of the Energiebesluit who claims the amounts with ventilation provisions.",
+    "evidenceIds": ["e1", "e3", "e4"]
   },
   "action": {
     "text": "Has ventilation provisions meeting part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018, as shown by the residential EPC.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Art. 6.4.1/1/4, § 2 of the Energiebesluit (version from 1 January 2026) sets two amounts per label reached after renovation, without and with ventilation provisions, and empowers the minister to set the technical requirements for those ventilation provisions (sixth paragraph). Annex 18/4 in the version valid from 1 July 2025 was put in place by art. 9 of the ministerial decree of 29 October 2024 (in force 1 July 2025 under its art. 14, 3°).",
+      "evidenceIds": ["e4", "e5", "e7", "e8"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For major energy renovations the amounts of the column without ventilation provisions always apply.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source: Flemish ministerial decree of 25 February 2026 on the rules and technical requirements under the Energiebesluit of 19 November 2010 and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021 (Mijn VerbouwPremie), Codex Vlaanderen open data, as archived (SHA-256 905c71fa…0e0436); Codex dates the cited article versions from 1 March 2026 with no end date. The authentic Belgian Official Gazette text and any later amendment were not verified.",
-    "Art. 6.4.1/1/4 of the Energiebesluit (which premium the ventilation condition belongs to; archived as flemish-energy-decree-2010) was not read for this batch, and annex 18/4 of the ministerial decree of 28 December 2018 is not archived; the relation to art. 5 of the decree of 28 June 2022 (invoice proof alternative) was not established.",
+    "Follow-up 10 December 2026: art. 6.4.1/1/4 of the Energiebesluit (flemish-energy-decree-2010) was read; the ventilation condition belongs to the EPC-label renovation premium, not to the window premium, so it does not replace art. 5 of the ministerial decree of 28 June 2022 (proof of ventilation for windows under art. 5.189, § 2 of the Besluit Vlaamse Codex Wonen van 2021, lk-35558040). Annex 18/4 is archived as flemish-epb-annex-18-4-ventilation-gazette, but its text layer is glyph codes, so the minimum ventilation provisions of part IX.2 could not be quoted or checked; its amendment from 1 July 2026 by the ministerial decree of 15 December 2025 is not archived.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null
