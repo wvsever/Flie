@@ -4,7 +4,9 @@
   "kind": "financial",
   "title": "Royal decree 18 April 1974 art. 5: a worker paid by the piece or by the task receives for a public holiday the pay earned in the four weeks before the holiday divided by the days worked in that period (special rules for home workers)",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "regulatoryIds": [
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -75,38 +77,64 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Inwerkingtreding : 24 april 1974"
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-1974-04-18",
+      "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598",
+      "passageId": "p-4be8c88b9873a8fc07ccee37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de carensdagen bepaald bij artikel 1 van het koninklijk besluit van 31 december 1963"
     }
   ],
   "actor": {
     "text": "Employer of a worker paid by the piece or by the task.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Pays for each public holiday the pay the worker earned in the four weeks before the holiday, divided by the number of days the worker worked in that period.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [
     {
       "text": "For a home worker, every working day counts as a day actually worked except days of involuntary unemployment with unemployment benefit, days of incapacity with sickness-insurance benefit, and waiting days followed by such incapacity; the worker must prove these circumstances to the employer.",
-      "evidenceIds": ["e3", "e4", "e5", "e6"]
+      "evidenceIds": [
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e8"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "The King may prescribe other calculation methods in special circumstances.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "timing": [
     {
       "text": "In force since 24 April 1974 (consolidated text to 14 February 2008).",
-      "evidenceIds": ["e7"]
+      "evidenceIds": [
+        "e7"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Reference period: four weeks before the holiday; divisor: days worked in that period.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "limitations": [
@@ -116,5 +144,13 @@
     "For Flie: only relevant if the company pays piece or task rates; Flie does not compute holiday pay but a payroll export would need the four-week earnings and days worked.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

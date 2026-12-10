@@ -4,7 +4,9 @@
   "kind": "exception",
   "title": "Exemption from withholding for debtors with payment deferral or strictly respecting court-ordered terms",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -15,20 +17,48 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een onderneming met sociale of fiscale schulden kan worden vrijgesteld van de verplichting tot inhouding op factuur voor sociale of fiscale schulden wanneer die\nuitstel van betaling heeft gekregen zonder gerechtelijke procedure, of\nde opgelegde termijnen strikt naleeft bij een in kracht van gewijsde gegane rechterlijke beslissing."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-41e4c0f75b643f196b2721e6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitstel van betaling heeft gekregen zonder gerechtelijke procedure, of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-41e4c0f75b643f196b2721e6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de opgelegde termijnen strikt naleeft bij een in kracht van gewijsde gegane rechterlijke beslissing."
     }
   ],
   "actor": {
     "text": "An undertaking with social or tax debts.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Can be exempted from the withholding obligation.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [
     {
       "text": "It obtained a payment deferral without court proceedings, or strictly respects the terms imposed by a final (res judicata) court decision.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ]
     }
   ],
   "exceptions": [],
@@ -45,6 +75,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
   "review": null

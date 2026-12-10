@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Regulation (EC) 883/2004 arts. 18-21: insured persons and family members staying in another member state receive medically necessary benefits in kind there for the competent institution's account; planned treatment abroad needs prior authorisation; cash benefits paid by the competent institution",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
+  "regulatoryIds": [
+    "REG-780d9ef1-f339-41fe-8732-1c158757b304"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -185,40 +187,89 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de volgende bepalingen, in de versie die in werking treedt op 1 november 2026, zijn van toepassing vanaf 2 november 2028:"
+    },
+    {
+      "id": "e19",
+      "sourceId": "regulation-883-2004",
+      "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb",
+      "passageId": "p-3ba9a3fc7521a5a4a06e0629",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en die behandeling hem, gelet op zijn gezondheidstoestand van dat moment en het te verwachten ziekteverloop, in laatstbedoelde lidstaat niet kan worden gegeven binnen een termijn die medisch verantwoord is"
+    },
+    {
+      "id": "e20",
+      "sourceId": "regulation-883-2004",
+      "sourceSha256": "3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb",
+      "passageId": "p-13c26cfb7d8e0e8960474c7f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de bevoegde lidstaat wordt vermeld in bijlage III, hebben de gezinsleden van een grensarbeider die in dezelfde lidstaat als de grensarbeider wonen, echter alleen recht op verstrekkingen in de bevoegde lidstaat onder de in artikel 19, lid 1, bepaalde voorwaarden."
     }
   ],
   "actor": {
     "text": "An insured person (for example a worker posted or travelling to a site in another member state) and family members, the competent institution and the institution of the place of stay.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "action": {
     "text": "Receive the benefits in kind that become medically necessary during a stay in another member state, provided by the institution of the place of stay for the competent institution's account; cash benefits (such as sickness allowances) are paid by the competent institution under its own legislation.",
-    "evidenceIds": ["e1", "e2", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e5"
+    ]
   },
   "conditions": [
     {
       "text": "Travel with the purpose of receiving treatment requires prior authorisation of the competent institution, which may not be refused when the treatment is among the benefits of the state of residence and cannot be given there within a medically justifiable time.",
-      "evidenceIds": ["e3", "e4"]
+      "evidenceIds": [
+        "e3",
+        "e4",
+        "e19"
+      ]
     },
     {
       "text": "Certain treatments on a list of the Administrative Commission are provided during a stay only if agreed in advance with the provider.",
-      "evidenceIds": ["e7"]
+      "evidenceIds": [
+        "e7"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Family members of a frontier worker are entitled to benefits in kind during a stay in the competent state (with limits for states listed in Annex III).",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6",
+        "e20"
+      ]
     }
   ],
   "timing": [
     {
       "text": "The Regulation applies from the entry into force of the implementing Regulation (EC) No 987/2009, which is 1 May 2010 (art. 91 of Regulation 883/2004 and art. 97 of Regulation 987/2009, context passages). Art. 91 was replaced by Regulation (EU) 2026/2359 (published on 27 October 2026, in force on the first day of the following month, 1 November 2026); the new art. 91 keeps 1 May 2010 as the date of application and sets later application dates for the provisions that regulation amends.",
-      "evidenceIds": ["e8", "e9", "e10", "e11", "e12", "e13"]
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e10",
+        "e11",
+        "e12",
+        "e13"
+      ]
     },
     {
       "text": "From 2 November 2028 (Regulation (EU) 2026/2359; new art. 91, third paragraph, points 2(g) and (h)) art. 19(1) also covers benefits in kind that become necessary during the stay because of the need for long-term care, and art. 20(1) refers to travel for benefits in kind as defined in art. 1(v bis)(i). Arts. 18 and 21 are not amended.",
-      "evidenceIds": ["e14", "e15", "e16", "e17", "e18"]
+      "evidenceIds": [
+        "e14",
+        "e15",
+        "e16",
+        "e17",
+        "e18"
+      ]
     }
   ],
   "quantities": [],
@@ -228,5 +279,13 @@
     "For Flie: background only; a worker on a site abroad is covered for necessary care through the European Health Insurance Card mechanism. No employer duty arises from these articles; Flie should not store health data for this purpose.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -142,37 +142,58 @@
   ],
   "actor": {
     "text": "The contracting authority, applying delay penalties to the contractor of a public works contract.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Calculates delay penalties with the formula R = 0.45 x (M x n squared) / N squared unless the execution period was an award criterion, in which case the contract documents set the method.",
-    "evidenceIds": ["e1", "e2", "e3", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e5"
+    ]
   },
   "conditions": [
     {
       "text": "For contracts with separate parts or phases, each with its own period and amount, each part counts as a separate contract; non-binding partial periods are indicative only and only the final period counts; binding partial periods are penalised as set in the documents or by the formula, capped per partial period of P working days at (M / 20) x (P / N).",
-      "evidenceIds": ["e7", "e8", "e9"]
+      "evidenceIds": [
+        "e7",
+        "e8",
+        "e9"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "If M is at most EUR 75,000 and N at most 150 days, the denominator N squared is replaced by 150 x N (the Report: raised from EUR 54,000 and 200 days for inflation and realism).",
-      "evidenceIds": ["e4", "e12"]
+      "evidenceIds": [
+        "e4",
+        "e12"
+      ]
     }
   ],
   "timing": [],
   "quantities": [
     {
       "text": "A period not expressed in working days is converted: N = calendar days x 0.7, rounded down.",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6"
+      ]
     },
     {
       "text": "Total penalties at most five percent of M; up to ten percent if the documents so provide where the execution period is an award criterion (the Report: to penalise tenderers who speculated on an unrealistic period).",
-      "evidenceIds": ["e10", "e13"]
+      "evidenceIds": [
+        "e10",
+        "e13"
+      ]
     },
     {
       "text": "Penalties totalling less than EUR 75 per contract are not charged.",
-      "evidenceIds": ["e11"]
+      "evidenceIds": [
+        "e11"
+      ]
     }
   ],
   "limitations": [
@@ -183,5 +204,14 @@
     "For Flie: Flie does not compute delay penalties as rules. An office-side preview could show the theoretical maximum penalty for a public-works project from its amount and execution period as a planning warning; it must be labelled as an estimate and never as a penalty that applies.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "19e3a05e40869436b8c45348cf8d47992b6417f4ac0f38a9335bd37259bbaaf4",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 86 formula checked against the text; n2/N2 read as squares as noted."
+  }
 }

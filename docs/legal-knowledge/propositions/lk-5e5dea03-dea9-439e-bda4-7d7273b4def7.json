@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Proof of consultation: no screenshot needed for social part; tax part requires an FOD Financiën certificate",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -35,15 +37,32 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor het fiscale luik: U moet een attest aanvragen bij de FOD Financiën."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Neen."
     }
   ],
   "actor": {
     "text": "Payer who consulted the withholding status.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Need not keep a copy or screenshot of the consultation; for the social part the database has evidential value and the consultation reference can be used; for the tax part an attestation must be requested from FOD Financiën.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ]
   },
   "conditions": [],
   "exceptions": [],
@@ -60,6 +79,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
   "review": null
