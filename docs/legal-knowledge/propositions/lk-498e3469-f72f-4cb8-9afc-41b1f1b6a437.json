@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
   "kind": "threshold",
-  "title": "Not a social debtor for art. 30bis: declarations sent, at most EUR 2,500 owed; PC 124 provisions paid; fund debts at most EUR 70 (art. 30bis, § 3/1)",
+  "title": "Not a debtor for the employer's own social debts (art. 30bis, § 3, seventh paragraph): declarations sent, at most EUR 2,500 owed; PC 124 provisions paid; fund debts at most EUR 70 (art. 30bis, § 3/1)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- die niet meer dan 70,00 EUR verschuldigd is als verschuldigde bijdrage voor de financiering van de getrouwheids- en weerverletzegels.]11"
+    },
+    {
+      "id": "e9",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(11)<W 2018-12-21/49, art. 45, 072; Inwerkingtreding : 01-04-2019>"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-2e81f493b150b2b7a3791242",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als sociale schulden worden ook beschouwd de sommen die opge"
     }
   ],
   "actor": {
@@ -97,8 +117,12 @@
   },
   "conditions": [
     {
-      "text": "Towards a subsistence-security fund, a PC 124 employer is not a debtor if all gross wage data for workers up to the penultimate elapsed quarter are available to PDOK (via DmfA or direct declarations).",
-      "evidenceIds": ["e5", "e6"]
+      "text": "Towards a subsistence-security fund, an employer is not a debtor if, cumulatively, it falls under the joint committee for construction (PC 124), all gross wage data for workers up to the penultimate elapsed quarter are available to PDOK (via DmfA or direct declarations), and it owes no more than EUR 70.00 as contribution for the financing of the loyalty and bad-weather stamps.",
+      "evidenceIds": ["e5", "e6", "e7"]
+    },
+    {
+      "text": "Limit of the test: sums claimed under joint liability are also considered social debts (§ 3, eighth paragraph), which § 3/1 does not address.",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
@@ -107,7 +131,12 @@
       "evidenceIds": ["e3", "e4"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Art. 30bis, § 3/1 was inserted by art. 45 of the Act of 21 December 2018 and has applied since 1 April 2019 (footnote 11 of the archived consolidation).",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "quantities": [
     {
       "text": "RSZ limit EUR 2,500.00; fund limit EUR 70.00 owed for the loyalty and bad-weather stamps contribution.",
@@ -122,7 +151,10 @@
     "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
     "The archive holds both the current text and a future-law ('toekomstig recht') version of art. 30bis; the future version also changes § 9 and inserts § 7/1 (the amending footnotes for those changes are outside the cited passages). Check which version applies on the date concerned.",
-    "Art. 34bis of the royal decree of 28 November 1969 (PC 124 provisions) was not read here.",
+    "Art. 34bis of the royal decree of 28 November 1969 (PC 124 provisions) was not read here. The PC 124 derogation replaces only the EUR 2,500 indent; the declarations indent still applies.",
+    "Scope of the test: § 3/1 applies 'for the application of paragraph 3, seventh paragraph', i.e. to the employer's own social debts. Sums claimed under joint liability (§ 3, fifth and sixth paragraphs) are also considered social debts (§ 3, eighth paragraph), so an employer meeting § 3/1 can still be shown as a debtor for unpaid joint-liability sums.",
+    "Quotes e1, e3 and e5 stop before a character the archived page replaced with a placeholder; the claims rest on the surrounding text, which was read in full.",
+    "RSZ's own overview page (guidance) lists the same debtor factors with 'and/or' and treats the PC 124 provisions as an alternative to the EUR 2,500 test, not a replacement; that is lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4, which now states this record's reading as its default and keeps the guidance wording as a separate reading. This record is the binding reference for the test.",
     "Flie's withholding feature only records counterparty checks by hand (ADR 0041); this proposition does not authorise any automatic withholding, payment or block."
   ],
   "secondOpinions": [
@@ -133,14 +165,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "541937d62f2618b8fc81ae561f3e4ea931dee54fed453d9f95b08e1970f0ff32",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 30bis § 3/1 of the Act of 27 June 1969, current and future-law versions, was read; it supports the debtor tests (declarations sent, EUR 2,500 or, for PC 124, the art. 34bis provisions paid; PDOK data and EUR 70 for the fund). It applies directly to PC 124 employers and their counterparties."
-  }
+  "review": null
 }
