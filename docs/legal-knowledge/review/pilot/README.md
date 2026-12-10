@@ -6,7 +6,7 @@ Status: sample frozen on 10 December 2026; reviews in progress. Results are adde
 
 ## Selection
 
-`python3 scripts/legal-pilot.py select --output docs/legal-knowledge/review/pilot/manifest.json` selected exactly 100 distinct proposition IDs from main at commit `efdc6231996caef21527fa742202ad97e2227937`; propositions there are identical to main `0f9422f582f8e7424c336f88a3f48d57a8f89923`. `--check` re-derives the membership and digests and fails if either changed. The manifest records the seed, each ID's stratum, digest (version 2), derived priority, features and the reason it was selected.
+`python3 scripts/legal-pilot.py select --output docs/legal-knowledge/review/pilot/manifest.json` selected exactly 100 distinct proposition IDs from main at commit `efdc6231996caef21527fa742202ad97e2227937`; propositions there are identical to main `0f9422f582f8e7424c336f88a3f48d57a8f89923`. `--check` re-derives the membership and digests from that base commit in a temporary Git worktree, so later research on main does not disturb it, and fails if either changed. The manifest records the seed, each ID's stratum, digest (version 2), derived priority, features and the reason it was selected.
 
 - **Strata** by regulatory register link, in this order (a record linked to several takes the first): attendance and declaration of works 25 (pool 125), RSZ/RSVZ/fiscal withholding 25 (pool 189), employment, PC 124 and working time 20 (pool 871), construction safety and liability 15 (pool 721), environment, waste and inspections 15 (pool 931). No stratum fell short; no reallocation was needed.
 - **Order** within a stratum: SHA-256 of `flie-lr4-pilot-2026-12-10:<ID>`.

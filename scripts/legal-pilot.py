@@ -11,6 +11,7 @@ import json
 import pathlib
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -74,7 +75,7 @@ def main():
     modes = parser.add_subparsers(dest="mode", required=True)
     s = modes.add_parser("select")
     s.add_argument("--output", type=pathlib.Path, required=True)
-    s.add_argument("--check", action="store_true", help="verify the frozen manifest's membership is reproducible")
+    s.add_argument("--check", action="store_true", help="verify the frozen manifest is reproducible from its base commit")
     k = modes.add_parser("packet")
     k.add_argument("--ids", nargs="+", required=True)
     k.add_argument("--output", type=pathlib.Path, required=True)
@@ -82,7 +83,15 @@ def main():
     if args.mode == "select":
         if args.check:
             frozen = json.loads(args.output.read_bytes())
-            again = manifest(ROOT, frozen["baseCommit"])
+            # The corpus keeps growing on main, so the selection is rebuilt from the frozen base commit.
+            with tempfile.TemporaryDirectory() as tmp:
+                tree = pathlib.Path(tmp) / "base"
+                subprocess.run(["git", "worktree", "add", "--detach", "-q", str(tree), frozen["baseCommit"]],
+                               cwd=ROOT, check=True)
+                try:
+                    again = manifest(tree, frozen["baseCommit"])
+                finally:
+                    subprocess.run(["git", "worktree", "remove", "--force", str(tree)], cwd=ROOT, check=False)
             if again["manifestSha256"] != frozen["manifestSha256"]:
                 sys.exit("pilot membership or digests differ from the frozen manifest")
             print("pilot manifest reproducible")
