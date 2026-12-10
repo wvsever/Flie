@@ -11035,6 +11035,18 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a',
   },
   {
+    id: 'flemish-vlarema-art-4-3-2-2027-01-01',
+    title:
+      'VLAREMA art. 4.3.2 (separate offering of business-waste streams), version from 1 January 2027, one Codex Vlaanderen article version',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1512906',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-01-01',
+    ext: 'json',
+    sha256: '55b1e3c5e225763a13203c287293ec4dddad38c8b889f323ace800d8e246b4ff',
+  },
+  {
     id: 'eu-fgas-certification-implementing-regulation-2015-2067',
     title:
       'Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)',
