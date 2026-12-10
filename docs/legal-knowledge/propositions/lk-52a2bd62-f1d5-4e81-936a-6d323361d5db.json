@@ -2,9 +2,12 @@
   "schemaVersion": "1.1.0",
   "id": "lk-52a2bd62-f1d5-4e81-936a-6d323361d5db",
   "kind": "obligation",
-  "title": "VLAREM archived closed-discharge flow meter calibration and logbook",
+  "title": "VLAREM II annex 4.2.5.1 (version from 1 October 2019), applied by art. 4.2.5.1.1, § 1: flow meter, calibration and logbook for a control installation on a closed discharge",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -55,6 +58,36 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "1) die toelaat gedurende ten minste vier dagen autonoom mengmonsters van ten minste 6 liter per dag samen te stellen en dit proportioneel met het debiet van het geloosde afvalwater;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-654eebffec521060ae1db62e",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "- voor debieten > 2 m3/uur of > 20 m3/dag: de plaatsing van een meetgoot (bij voorkeur) volgens de in bijlage 4.2.5.1. bij dit besluit gevoegde omschrijving en gestelde eisen of een andere evenwaardige meetmogelijkheid;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-654eebffec521060ae1db62e",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "- voor debieten > 50 m3/uur (lozing van bedrijfsafvalwater dat één of meer gevaarlijke stoffen bevat) of > 100 m3/uur (lozing van bedrijfsafvalwater dat geen gevaarlijke stoffen bevat): de plaatsing van debietsmeet- en bemonsteringsapparatuur"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-654eebffec521060ae1db62e",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Tenzij anders vermeld in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit dient deze controle-inrichting vanaf de hierna vermelde debieten bovendien te beantwoorden aan de volgende eisen:"
     }
   ],
   "actor": {
@@ -66,6 +99,10 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [
+    {
+      "text": "Unless the environmental permit says otherwise, art. 4.2.5.1.1, § 1 (version from 23 February 2017) applies the annex: a measuring flume (preferably) per annex 4.2.5.1, or another equivalent measuring arrangement, above 2 m3 an hour or 20 m3 a day of industrial wastewater, and flow-measuring and sampling equipment per the annex above 50 m3 an hour (with hazardous substances) or 100 m3 an hour (without).",
+      "evidenceIds": ["e8", "e6", "e7"]
+    },
     {
       "text": "Applies to control installations on a closed discharge.",
       "evidenceIds": ["e1"]
@@ -99,8 +136,26 @@
   ],
   "limitations": [
     "The annual check and sealing during a sampling campaign for the wastewater levy, and the corrective actions after a measuring error above 5%, are in the same passage but not separately analysed here.",
-    "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
-    "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists art. 4.2.5.1.1 and annex 4.2.5.1 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
+    "Art. 4.2.5.1.1 is read here only for how it applies the annex; its thresholds are in lk-413fa5a9. Whether a construction site's discharge (for example of dewatering water) needs such an installation depends on that article and the environmental permit, and is not established here. The register entries are the environmental permit conditions (REG-21d350fa) and, for discharges of pumped water, water management (REG-d6256ca1).",
+    "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "a85b76e6ba8ea195e33e7e8ae61b0bcfdeaee0dc9da285904d886bd75b3543b0",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: annex 4.2.5.1, part C, and art. 4.2.5.1.1, § 1 were read; the flow meter, two-yearly check, logbook, 5% error and sampling quotes say what is claimed. It bears on a company that discharges industrial wastewater from a classified installation through a closed discharge above the flow thresholds."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
+  ]
 }

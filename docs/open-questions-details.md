@@ -755,3 +755,22 @@ Propositions [lk-0d248a2a](legal-knowledge/propositions/lk-0d248a2a-d1b9-4868-b3
 **Flie behaviour** — None today: Flie shows no LPG tank distances or fire zones, so the conflict is recorded as documentation only. Default *unknown*. If a later slice shows depot storage rules, it shows both readings, lets the administrator record the value the company applies with who set it, when and on whose advice, shows it as the company's own unvalidated value, never claims compliance because of it and never blocks a worker on it.
 
 **Evidence that closes it** — The published annulment judgment or a legal instrument that expressly repeals or confirms the 1968 decree for Flanders.
+
+## Q-50844db9-23c6-4c5f-9a89-e76e902fac75
+
+**Whether the Flemish infringement list for F-gas records, which names only the repealed Regulation 517/2014, covers Regulation 2024/573**
+
+**Question** — Annex 1, art. 28 of the Flemish environmental enforcement decree of 23 May 2025 (version from 1 April 2026) makes it an administrative infringement not to keep the leak-check records of art. 6 of Regulation (EU) No 517/2014. That regulation is repealed by Regulation (EU) 2024/573. Is the failure to keep the records that art. 7 of Regulation 2024/573 now requires an infringement under that annex?
+
+**Readings and sources** —
+- *It is covered:* art. 37(5) of Regulation 2024/573 reads references to the repealed regulation as references to the new one, and art. 3, 30° of the enforcement decree itself names Regulation 2024/573 (`eu-f-gas-regulation-2024-573`, passages `p-bb6ddc02ae00df48cda1a69b` and `p-16d9ceef39b619d073b25fd1`; `flemish-environmental-enforcement-government-decree-2025-05-23`, passage `p-34fc72a794ef32b0eb20e226`).
+- *It is not:* the annex lists by article the duties of Regulation 517/2014 only, and an administrative sanction rests on a listed infringement, so a strict reading leaves the new art. 7 duties out of the list (`flemish-environmental-enforcement-government-decree-2025-05-23`, passage `p-810553eaa6dabd9854b3228b`).
+
+Proposition [lk-0344dcf5](legal-knowledge/propositions/lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2.json) records both readings; Fable left it PROPOSED for this question ([review report](legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md)).
+
+**Status** — Open, recorded on 10 December 2026. **Kind** — A conflict between legal sources on the scope of an infringement list ([D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)). **Owner** — Each company's administrator with its own advisor; the project keeps the record.
+
+**Flie behaviour** — None today: Flie keeps no F-gas records and shows no environmental infringements, so the conflict is recorded as documentation only. Default *unknown*. The record-keeping duty itself, under art. 7 of Regulation 2024/573, binds whichever reading applies; only whether its breach is a Flemish administrative infringement is open.
+
+**Evidence that closes it** — An amendment of annex 1 of the enforcement decree that names Regulation 2024/573, or a published decision of the enforcement authority or a court on the point.
+
