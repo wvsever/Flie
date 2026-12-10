@@ -2,290 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-81577d800312e6aa869b6e83`
+Batch identity: `rb-321cd44cbb752c69492a6af7`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-c6a2595b9ce3b7655eaefebc08d4270a
+## rq-d85818b8195a77f25625bab49037bf7c
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-651fae637f8588e1e5fc35c6`
-- `p-16e78db86fc5b7d1b85b1af0`
-- `p-66364ff0ad0bbec07eae2829`
-- `p-b0e74e9167ca768976512084`
-- `p-00181add939095dc63f5ecf2`
-- `p-2d7fdf21689be9560a568603`
-- `p-ec77789319c3e670352bf50c`
-- `p-a4fda7c1b6308b14c0ef3238`
-- `p-1bcee1236a139ee843be1dc8`
-- `p-6c236bb2f0b7d9837c7756c1`
-- `p-651835082f2504cce12cc765`
-- `p-66b90d63f2607532b81efc00`
-- `p-00c110c87a9e9183ca70842c`
-- `p-bea66940a27590f5c8869ef9`
-- `p-9349c9385d100428f4b2f7e2`
-- `p-770b6f6212d4b2094d1d302e`
-- `p-45632a7429084365d175ee1b`
-- `p-be6518fcf65e1ca075c02d5c`
-- `p-a12fbde56c32ea981534f8d7`
-- `p-c5dacbe426105cad65174820`
+- `p-99b81ca49e559b3a7f11f016`
+- `p-b2cb9dcfe51c353c66a04502`
+- `p-5354d0bad1a8ab94ab92a448`
+- `p-8e8226e1cc0997fdbc19521a`
+- `p-b708178a381e6555191db843`
+- `p-dff73f017dffa7c117a642a6`
+- `p-585dbf6767eff317319d1f6c`
+- `p-e308a8a51e3b2deb8574939d`
+- `p-f1fdcfa0cd26b58e02c5d91e`
+- `p-19f805cc263268db24ddbf42`
+- `p-1c8bd1bfe67adc7a355de1c1`
+- `p-e0f1498ed7b84c893e537f52`
+- `p-0122c8b633f1edc489af14d7`
+- `p-b8f5a5d67a47f178b16515f2`
+- `p-e266c2f368cbaaad3563ad59`
+- `p-6a63086d2817131b1fbedb16`
+- `p-bd661620eb277231c30acc25`
+- `p-368914dd0804fba50ee77812`
+- `p-5ebf45cf50807dbf100451e4`
+- `p-66facc20ca29f0f306395a57`
 
-## rq-165e73556710ee6bd81c5b26fb5240d2
+## rq-c07ec6e15d874bbd3a8cd301843ee49f
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
+- Passages: 20; candidate signals: 95
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fec3f397a92646f81edc571f`
-- `p-11b1ebf63ecfbbe9770b6e8d`
-- `p-a99cd88a282a45bbd63d964e`
-- `p-151eea8559310327779b8d3d`
-- `p-befa45d80680fa95760874ce`
-- `p-ff53104faa1469f7b37ac404`
-- `p-ec0d832ba0d1e2c0e429058f`
-- `p-20419083b68b13905a051ec2`
-- `p-23a2588825e4d430784211f2`
-- `p-ed224404877b95628f1366bb`
-- `p-f41e0b0b957bd324f878453a`
-- `p-b5cc9fad43baa435d4085804`
-- `p-1cfdf9134c754a285c98b8a7`
-- `p-3c6574b407925ed7a9896742`
-- `p-a660c492a71b50d68e62c03a`
-- `p-ce038740f854d7c08acdc07e`
-- `p-47a61a81b1cd3aae47d5c73f`
-- `p-26cae6ea83b4fceb22e2de7c`
-- `p-99eb10057fde52f471f914a1`
-- `p-cfc1e1b21bca93f0542fccb0`
+- `p-ee036b25d81a54655877d95e`
+- `p-eda16b0def522134f3bef65a`
+- `p-93421b31b3174e857caab823`
+- `p-b91e9d84ba082260492f0fe8`
+- `p-bb35092039910a286d2d6021`
+- `p-b65daf3dd9576fc8d7dd8e37`
+- `p-7b840ed4373035f54533c227`
+- `p-4bd5da83b59c5bc7ada16e0b`
+- `p-56933653d35ea96a5dac30b5`
+- `p-0e1a3cdd1bdb51aef789067b`
+- `p-7490edf48aa93d11197abf05`
+- `p-3be31e4fd7704afa28f15efe`
+- `p-a7a13b6974c28f6322ffaeab`
+- `p-71f15286f7d35ade17e9733c`
+- `p-f054f14e2668d904a6111ea0`
+- `p-c988ba98388af36cf2478ea4`
+- `p-10d254e55053d7f9ac289109`
+- `p-8adc2751ddbeec0eee7138b4`
+- `p-d5a44eb328160807ebc2bb94`
+- `p-b25f2eb5860e2a40288fe31a`
 
-## rq-0ad725d207db28186b6ea25eed308b5b
+## rq-45aa33048d73956c712e452971fc9a25
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 20; candidate signals: 114
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-41daa63febb3cd1fbf9af461`
-- `p-aa55322d42b4edb472085057`
-- `p-f25a2b1b7b5f81f21134b8de`
-- `p-9971a5f1540361d91d4f62d5`
-- `p-2e7ab46a68c4c4244810b548`
-- `p-eeb2fc77ce3548397ab2b2eb`
-- `p-af654d32adb2c72b778b78ab`
-- `p-798b2a40adb157520fda0360`
-- `p-60ca6b90d00f0ce51372bc04`
-- `p-c2316498f497112bb96148f9`
-- `p-fa4c89df82ce5dd76ceb3be1`
-- `p-ca4084fa67040af323bf3281`
-- `p-13a45f5ac5e7e77958fd2844`
-- `p-9e7d32f38a4005710ea25ec2`
-- `p-d4789aabe84871f1b8cba502`
-- `p-e79db1d16a1c9869b4d718c2`
-- `p-36fff2f5920c5204e3b6f288`
-- `p-6d584ba0bc20ddca460dce7e`
-- `p-c4c68d6212faac756b7c6650`
-- `p-9037158584aebaeebe8efbff`
+- `p-cef48b8924dc9b2ba4212afb`
+- `p-5672e67e471bf050577d640e`
+- `p-8bd2d67eadd2c85cab4f0706`
+- `p-c5e5d1de26d963a298963808`
+- `p-da948117dc4c844aaa1a1a98`
+- `p-9f9f6f8f74f1d266cd92758c`
+- `p-771b72e65fae63997004327d`
+- `p-8529c177c2fc40aa57e67e36`
+- `p-25cec757ed9375cc157ed7d7`
+- `p-8130f520262c9c5c9d25bf14`
+- `p-8963b9309a9d6d5923eed8f0`
+- `p-f7bfd862413249605cd22e43`
+- `p-3a9766aae0f4f9565afde8f3`
+- `p-c91f90649f0afa799e245874`
+- `p-49b9ea4d4f0c7834de7171f0`
+- `p-4a741a35afe1122e63f9ba44`
+- `p-eae1337db64a29ac65c4be44`
+- `p-f9178af419054140bbb15777`
+- `p-d13c97fadff030938a61ba3e`
+- `p-da7bbf6dfe71511d5ab0a8ec`
 
-## rq-e75b288a2d8dcf661c54ba30bc69eef5
+## rq-67fb00dc3db5739c666ebf32a8585111
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 26
+- Passages: 20; candidate signals: 148
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-344157a1a4ff3bf2fad25c78`
-- `p-cb206cc6704aa956fd9f5ce7`
-- `p-b51325ff589cbeb1e80d8cdf`
-- `p-1a10c3927fb0dde15cdb1857`
-- `p-21920216cf229b997f0418f3`
-- `p-283ab0f549cf4d6b518faae9`
-- `p-ab37f0f01bbdbc48f7dfda5d`
-- `p-473dbf648d69e1948dc63ab4`
-- `p-89d27c2e46373270d0fe9da8`
-- `p-25bdfd92799fdebb320df752`
-- `p-45954ff47521519c0ce374ac`
-- `p-a8b172f08fcc028e4e957b54`
-- `p-5d5af1d059f0802dff49db1a`
-- `p-dc34c0949e7ec6f41916c645`
-- `p-01e30fe90058e548a9685b3f`
-- `p-0f7074a4ec18eb2120002a1e`
-- `p-45d44792dda4c312112a98ab`
-- `p-d73fe2444a37ee1f92bfb15b`
-- `p-f87b0658f4ed83a268a1eb0b`
-- `p-c4b77ab324de88a2390dc27e`
+- `p-cb9115786cb1b5aaac20941e`
+- `p-243667bf2978fba4f838f04b`
+- `p-63a54f897316dbc0858988ed`
+- `p-0bc9147f9de271dac5e269fd`
+- `p-1205376c5705ef6da7f312db`
+- `p-0206f38e7a3354965cc8e748`
+- `p-0aeca9e3986c680113eea2bd`
+- `p-e5b744d2eda87c8f77bda075`
+- `p-6ff3aed606d15e8ace0a8e67`
+- `p-217f6dfb14f66edaf4b98a3d`
+- `p-8a6045d764016e62073a9330`
+- `p-35e0c2bea64591a3fa51940f`
+- `p-78c894378527e66d69bb4f09`
+- `p-0dbf22e2fd2d1ced64dc92fa`
+- `p-993c9c4ee2d52ea72049b3f7`
+- `p-f287c8966e3a86b73955f709`
+- `p-984e4875c03818ce549cd346`
+- `p-d7980e0c2379e94ec4efabd9`
+- `p-7702e414e1e1ce4ad2cdc2e2`
+- `p-94b0a0ca6b2df11bbeb578bd`
 
-## rq-2d99c8aa746d69bea83f78753a6a72eb
+## rq-9d5661a6f20ce85d98da6bd38ccdebfc
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-51f5649aadc88082b7c42412`
-- `p-a6d3c54bdcba305173e9cc9c`
-- `p-1326f21444b957fcea904611`
-- `p-f45d77f5a774f64446db0ab3`
-- `p-091620a93845575face63c8b`
-- `p-64c630e63416fd9a7b63c980`
-- `p-16c490bec64b0e0e6d31f9d1`
-- `p-9a4791cb287b59a46a2cff26`
-- `p-27e6ce7e0c8500f74cc0f88c`
-- `p-d94de4e83118207f3b1101ad`
-- `p-2056f4e75d616d54a6d60071`
-- `p-2c04fc8aa2974f85c606c44e`
-- `p-54665d2d50d27737d54bd3ec`
-- `p-42fc896625476cdbea786931`
-- `p-3bc6209702f9d8efcbbeb578`
-- `p-d836360e8a638d230fcd3218`
-- `p-dfb2df49023cf23215b41e64`
-- `p-c63bf15a4d58e67034598c0d`
-- `p-b6507892719313fadf2e4fff`
-- `p-52f36d1772184d0b2b72a310`
+- `p-93882b60cd06b1c64a3f83c3`
+- `p-6bf82a9ad41badf4fa185f53`
+- `p-03d6d250b5e492ed76f92f7f`
+- `p-74c2ea1089a8068000767860`
+- `p-dc6140a98aa7107484bf72de`
+- `p-d7bb070a9fc9ed11ae594ee9`
+- `p-62a738d911a5be6667ba002a`
+- `p-6ceb0d769c84025713ae87a9`
+- `p-d17a16100de2e957386bb368`
+- `p-9be302d0f0d811ae7d01b270`
+- `p-9adf0ad41e9e2f8009fc0bcf`
+- `p-854dc063e074ec0bbab4ea8b`
+- `p-417d2267b02e601cb395ba48`
+- `p-3bed4ea7a2d15a0fa39b0a11`
+- `p-93da30d1ba9234cb649df768`
+- `p-81cee5e930366b761a2c4740`
+- `p-5dcec9677c1a01958c2e1570`
+- `p-3f56eafe75a305ab2cc46c87`
+- `p-ab65cd93185f13e8c9fe7b8a`
+- `p-111f57f2e3a88c47f1481e90`
 
-## rq-a9610f35de760f910b7387a04d812a08
+## rq-9c7fdc5379478807803665ebd53eb1b1
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 13
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6cdff629784b136eda27f528`
-- `p-0d60ac31d0a1de240d983da3`
-- `p-ab6b119151a3a722ecbe771d`
-- `p-fc296a3ecb895f03dc3e41ea`
-- `p-e28fb62fc057e45493eadd88`
-- `p-47c3774214d44cbc0f918eb8`
-- `p-ceb43f1a7a2a44e041f9841a`
-- `p-bf15c89c094fdc59c1517be1`
-- `p-29216a1ef9f0a9b6b2992b19`
-- `p-c863b2b406f6182e69b001d7`
-- `p-16b7c8fab755829ce52c73ef`
+- `p-083f8ae8521def5053b48b50`
+- `p-687489beca996d476256cc2d`
+- `p-40c5aab82f6d37829eafad05`
+- `p-00ec24815d8aa042a6b40eaf`
+- `p-5fefbec60c5048514d95fcda`
+- `p-4af1d79f75e6ca004c15041f`
+- `p-fb3d236946cbb09c61ba5dce`
+- `p-3c96580a2b9bdc48742d165f`
+- `p-996b7b1749011ee13c2f3fd9`
+- `p-ccf3dd05de8c442e01e9c1e4`
+- `p-e9090d6ba1765d825735b052`
+- `p-1ba6bae999f467d115e63d0b`
+- `p-a795516f45a890ac20083cfd`
+- `p-ba51e3069649b19dfc86d8ce`
+- `p-128985e4b39b6d454e93b62b`
+- `p-4c149aa3e37fc51b223e2024`
+- `p-817cad37fea6aa7478160f94`
+- `p-a92c83fd6c06cfea3385036c`
+- `p-463563da129cee5042b13501`
+- `p-1887517a0fb87ac693e641d8`
 
-## rq-9af7746206f94b45915382714138bc41
+## rq-dc449204582d7d49c5a6a64e9713bedb
 
-- Source: [civil-code-book-8-evidence-2019](../generated/sources/civil-code-book-8-evidence-2019.md)
-- Archived SHA-256: `6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-153e09189501df2177e46356`
-- `p-f99c69a67e8df90869d90d9a`
-- `p-cfb6d16697919a43e3285082`
-- `p-0d8deef13549f8c5063d1ce2`
-- `p-d2adffa26b01b5d2dd9a9ce2`
-- `p-e56e22fda1600d5a0395fd53`
-- `p-0638932589d34bd04873417c`
-- `p-1c1aa10d12eb5f5af1a30fbf`
-- `p-623229c7f044b685a9ee52c2`
-- `p-aea461d59593877998bf87e5`
-- `p-4fd57be262cb4de29a78bbd4`
-- `p-a4329717b3095ef73122902b`
-- `p-185cf900a968bcdb84aac914`
-- `p-0d5e4d40d342b3d4c4d6d416`
-- `p-fa1363bfa41014c77839123e`
-- `p-017dec4ae7db6ffffae8dbe8`
-- `p-0caa08b9dd773f0cec97c55f`
-- `p-9524a1c45c70a1984599ef70`
-- `p-19aed026e3ebe6c708ec5f6c`
-- `p-b357a67a6bbc56f5387e0bcb`
+- `p-debee6c19e150131e3cb8d73`
+- `p-b7e16add29c6d95c513e8093`
 
-## rq-4811d23cb8eff1dd7dbe9860a9e11aba
+## rq-2cf0e0beb3f39f8d5b03a9c2be396e57
 
-- Source: [civil-code-book-8-evidence-2019](../generated/sources/civil-code-book-8-evidence-2019.md)
-- Archived SHA-256: `6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 20; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6f50164dcb7ceb3e13715c05`
-- `p-b86cdc58352d17768a57a753`
-- `p-66cd76ad3fe213050431ba1d`
-- `p-73c2c6d0caa0e7423431d2df`
-- `p-393cd4da0f2ee842798479f1`
-- `p-c1aa826f238f3c7ff5b0c385`
-- `p-1d9c8fecb1b5e4e6d1d03930`
-- `p-adc62fa587b43b6635f7396c`
-- `p-e660da28dda12ef184669002`
-- `p-0561c3960c00b906561fe6a3`
-- `p-53d84d6230505a26a16c1ac1`
-- `p-04fb240d9eccefcaf289c64e`
-- `p-ed1d7cda9ab03d979d348b02`
-- `p-d1154719067b80585ce950b2`
-- `p-3ae0184e1d6c8e632d9463fd`
-- `p-7c737347d40f64c39b14d530`
-- `p-9a09c7370d1dde66896670ef`
-- `p-8a7f944814c326198756fe5e`
-- `p-1fc38b57fe55ee83eb432e65`
-- `p-b772e33300f01e9343978b38`
+- `p-09ab292749ec89789aec77a8`
+- `p-3c546254a07e1b74445fedf4`
+- `p-6f3d3cc31bf61bea22af9f30`
+- `p-2071abd50da558d31fe98713`
+- `p-e1f9717336a0a77cd8d7bced`
+- `p-c6a0f6bb17c234da846f2677`
+- `p-77d1560b3b8b35b00ba8017a`
+- `p-eeba60c651abe320bad709bf`
+- `p-264908f6f1762f80c71524d0`
+- `p-7f0e13378b6670ab24dbe9fb`
+- `p-66010a59b669770bc57988e8`
+- `p-da614795c5fa38ed0e73d336`
+- `p-afbe236f1b26ffe8bb0b157e`
+- `p-f47701733a2d40dbdadd7615`
+- `p-7ff2bf194c67168ec7711645`
+- `p-6d1b7543c031eee588898cd0`
+- `p-956059d430691490f69df256`
+- `p-ea9f9760049c845e6cf554a3`
+- `p-e0bf6f260a7f18ad7fa226e8`
+- `p-2f41f5821c2721574073d81c`
 
-## rq-294541e52bf26e7a34e64ff3b9d17728
+## rq-eb848ec50b71b021f69059b7033912a2
 
-- Source: [cleaning-attendance-royal-decree-2024](../generated/sources/cleaning-attendance-royal-decree-2024.md)
-- Archived SHA-256: `d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 20
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-347c4f7d87d464b6cf420a08`
-- `p-0643fcb2bba3fde8d373e62f`
-- `p-e5fa40e8a18f06f40f263bfb`
-- `p-95eeabfc4f50ea40d2341e82`
-- `p-19f6f59939fb1380a8a04afb`
-- `p-76ef7353c5d5bc1f0ad2f01e`
-- `p-8c5b538aa5e08c9402fbac7e`
-- `p-946893e47b54672a0914c1b9`
-- `p-d766a665bd65894d18c75b62`
-- `p-1f28e9376a85a3ca085e3fd0`
-- `p-287fe3173ff59e845a0b5e40`
-- `p-ca56c5a451889aace033d5b4`
+- `p-2ff7f308878bf1748fbdc56b`
+- `p-e88be04237c25be99914dc4b`
+- `p-9126bfae06f532f812220500`
+- `p-2b493e8dc810d65d6586402d`
+- `p-2a7511e73405a9cc30cb09fb`
+- `p-f668862f93293b8e85078509`
+- `p-5cc82c5e816fbafe4b43e215`
+- `p-b51f4d96a168083d20c7daa8`
+- `p-3701aabff8f878badf128ee1`
+- `p-df3773423a3946ad750775fd`
+- `p-6e1ce46b0e0603f66f354f30`
+- `p-ba5433ced93ec079c7feefad`
+- `p-4e77f5ed160eee6f8c05769b`
+- `p-3eb57eb022d1dd81993d1579`
+- `p-bff5897e507dfd6fa1418f99`
+- `p-4add2a5c85062e2ecb789bd9`
+- `p-683abd9cab03a0ea541a5a83`
+- `p-30a18bec58b47a40a890d495`
+- `p-89563d8f19be1d7b92ccd5b3`
+- `p-aff95c19ed09ad0594f69772`
 
-## rq-862e2ea00db96aa2cd236bdb5a65a4ec
+## rq-f2e8e8f91f179c9fc634cee6e627a6b2
 
-- Source: [collective-agreements-act-1968](../generated/sources/collective-agreements-act-1968.md)
-- Archived SHA-256: `9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30`
+- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
+- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 23
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0cfb8b030ae1aa25121bae4c`
-- `p-495cdc4f00ec868d9f3ad55a`
-- `p-18b7a5e5d959dc06ef0e8c9a`
-- `p-5d3265401273c22cc7e9da00`
-- `p-4f3355d3a6840bf956a64c68`
-- `p-42e9d301ae8866709718c53f`
-- `p-544c5fca919ce55df0c88b2d`
-- `p-08f95e47ac790e58f45dc3f4`
-- `p-3e9693b5b9187fc0db778971`
-- `p-58946a62efe37729387d3c00`
-- `p-33d4d0687d701e9cd57f85d6`
-- `p-3ba7fafb537128cc1f17a12b`
-- `p-07dd0a3cf9f75e6957e56ae8`
-- `p-c30b3cef2b4ad12ec515138f`
-- `p-773bce9afb1625f27c693bdb`
-- `p-5cca8d4f7dd38725d79fb648`
-- `p-818e7831a91f76d0dc9f9c06`
-- `p-bcb877e0f114af5946e3c430`
-- `p-8b75a0431d13a6a55096730e`
-- `p-bc10252bc45e4d02fd929953`
+- `p-3b6100b89936ccebd8bdcdec`
+- `p-f8f9ff7cbf81336991dde162`
+- `p-40eac9061391a4cfda1d939f`
+- `p-246245d79da2a371dbd4dbc0`
+- `p-dded9c9ab39f889abf1e7af9`
+- `p-1cbc5f8e4a2aae4bd85a57fe`
+- `p-38d4978f483eee455bc7ca77`
+- `p-278a3c125d5fab54a73e6d7a`
+- `p-a43792f916423326cfcca3d4`
+- `p-a6d8452d7973ac2dc2da4923`
+- `p-98b2c66ca6a90f4486a85966`
+- `p-697e01b08721d73eae09dd0e`
+- `p-61b2648b5aeb1b5c969fc758`
+- `p-c6791efd46d1e5fbe41918ec`
+- `p-8bd8a4a0eb6c2ae3d6b1a350`
+- `p-032ea2cc1ac97b5dcf9d3fbd`
+- `p-18ded2ce21651ace0752c31a`
+- `p-d33f837697dd3ed0a0aece45`
+- `p-ff160017e4fe7cdd94711b66`
+- `p-270648b9b1fac96c59be320f`

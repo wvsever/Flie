@@ -335,7 +335,7 @@ describe('CalendarPage', () => {
     ]);
     expect(fromAgreement[0]?.origin).toContain('Collective agreement of 2 July 2026');
     expect(fromAgreement[0]?.origin).toContain(
-      'Gazette notice of 17 August 2026, binding 15 days later',
+      'Gazette notice of 17 August 2026, in force 1 November 2026',
     );
   });
 
@@ -345,8 +345,8 @@ describe('CalendarPage', () => {
     const section = root.querySelector<HTMLElement>('.replacement-days');
     expect(section?.textContent).toContain('the royal decree of 7 September 2026 sets the days');
     expect(section?.textContent).toContain('Construction (PC 124): Friday, 7 May 2027');
-    // The suggestion stays the first usual working day after the holiday: Flie does not record
-    // whether the company falls under PC 124.
+    // The suggestion stays the first usual working day after the holiday: the company recorded no
+    // joint committee (ADR 0050), so Flie does not know whether it falls under PC 124.
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
       '2027-05-03',
     );
@@ -362,7 +362,65 @@ describe('CalendarPage', () => {
     expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
       '2027-08-16',
     );
+    // The binding day for 15 August 2027 comes before the holiday: it is named as the PC 124 day,
+    // not warned about as "not after the holiday" (Fable review, 7 December 2026).
+    [...(section?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((b) => b.getAttribute('aria-label')?.startsWith('Use the PC 124 day: Assumption Day'))
+      ?.click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-08-15')?.value).toBe(
+      '2027-08-13',
+    );
+    expect(root.querySelector('#replacement-hint-2027-08-15')?.textContent).toContain(
+      'The day the royal decree sets for PC 124.',
+    );
     expect(root.querySelector('[data-rest-days="decree"]')?.textContent).toContain('2 Nov 2027');
     expect(root.querySelector('[data-rest-days="agreement"]')).toBeNull();
+  });
+
+  it('suggests the PC 124 day first for a company that recorded joint committee 124', async () => {
+    // Owner decision, 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4), ADR 0050.
+    const { http, fixture, root } = await open();
+    http.expectOne('/api/v1/joint-committees').flush({
+      committees: [{ id: 'j1', staffGroup: 'manual', committee: '124', startsOn: '2001-01-01' }],
+    });
+    await goTo(http, fixture, root, 2027);
+    const section = root.querySelector<HTMLElement>('.replacement-days');
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-07',
+    );
+    expect(section?.textContent).toContain(
+      'Suggested first because your company recorded joint committee 124',
+    );
+    expect(root.querySelector('#replacement-hint-2027-05-01')?.textContent).toContain(
+      'the joint committee your company recorded for its manual workers',
+    );
+    // Still changeable: back to the art. 9 day in one tap.
+    [...(section?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
+      .find((b) =>
+        b
+          .getAttribute('aria-label')
+          ?.startsWith('Use the first usual working day after: Labour Day'),
+      )
+      ?.click();
+    fixture.detectChanges();
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-03',
+    );
+    expect(root.querySelector('#replacement-hint-2027-05-01')?.textContent).toContain(
+      'The first usual working day after the holiday.',
+    );
+  });
+
+  it('keeps the art. 9 day first for a company under another joint committee', async () => {
+    const { http, fixture, root } = await open();
+    http.expectOne('/api/v1/joint-committees').flush({
+      committees: [{ id: 'j1', staffGroup: 'manual', committee: '111', startsOn: '2001-01-01' }],
+    });
+    await goTo(http, fixture, root, 2027);
+    expect(root.querySelector<HTMLInputElement>('#replacement-2027-05-01')?.value).toBe(
+      '2027-05-03',
+    );
+    expect(root.textContent).toContain('Applies if your company falls under PC 124.');
   });
 });

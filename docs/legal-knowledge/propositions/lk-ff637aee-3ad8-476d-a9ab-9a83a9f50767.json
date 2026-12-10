@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ff637aee-3ad8-476d-a9ab-9a83a9f50767",
+  "kind": "obligation",
+  "title": "Royal decree no. 1 on VAT art. 30: where the VAT identification number must be communicated under VAT Code art. 53quater, it must appear on all contracts, invoices, order forms, delivery notes and other documents relating to the person's economic activity; members of a VAT unit state only their sub-VAT number",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-5e08b9ea55f5adc7cfaef049",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover het BTW-identificatienummer krachtens artikel 53quater van het Wetboek dient te worden medegedeeld, moet dit nummer worden vermeld op alle contracten, facturen, bestelbons, verzendingsnota's en andere stukken met betrekking tot de economische activiteit van de betrokken persoon."
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-5e08b9ea55f5adc7cfaef049",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "enkel het sub-BTW-identificatienummer vermelden"
+    }
+  ],
+  "actor": {
+    "text": "A person that must communicate its VAT identification number under VAT Code art. 53quater.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "States its VAT identification number on all contracts, invoices, order forms, delivery notes and other documents of its economic activity.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Members of a VAT unit may state only the sub-VAT number assigned to them.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-8436aa14e57efb99b27c7238e023dbe0. Assigned passages cited: p-5e08b9ea55f5adc7cfaef049.",
+    "Source: royal decree no. 1 of 29 December 1992 on the payment of VAT, Justel consolidated Dutch text marked 'tekstbijwerking tot 31-12-2025'. The Justel copy replaces section signs, degree signs and accented letters with U+FFFD; quotes avoid those characters. Whether every amendment up to that date is included was not verified: art. 28 already shows the change made by the royal decree of 17 December 2025, art. 17, § 2 does not (see the art. 17 proposition).",
+    "VAT Code art. 53quater (when the number must be communicated) was not read in this batch.",
+    "For Flie: quotes, work orders, delivery notes and invoices that Flie generates for customers should carry the company's VAT number from its settings. This is a low-risk default; the company enters its own number.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "30227c8f9ff2ffba5c4484ccdcb13ac3aa66ec12a92b31565964df3b26f72852",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: royal decree no. 1 art. 30 read in full; the VAT number on contracts, invoices, order forms, delivery notes and other documents matches, and the VAT-unit rule is kept as a permission. It applies to the documents a company running Flie sends to customers."
+  }
+}

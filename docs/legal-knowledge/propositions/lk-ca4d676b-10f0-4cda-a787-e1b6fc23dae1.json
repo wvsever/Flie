@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ca4d676b-10f0-4cda-a787-e1b6fc23dae1",
+  "kind": "deadline",
+  "title": "RVA portal manual: in a technical-disruption communication the start of temporary unemployment must be at least 7 days after the date of the technical accident",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- La date de l’accident technique."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- La date de début de chômage (doit"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "commencer min. 7 jours après la"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Introduisez la nature de l’accident."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-c26d4f6009ac29ab25356482",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- La date de fin du chômage."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tijdens een periode van zeven dagen te rekenen vanaf de datum van deze technische stoornis, behoudt de werkman zijn recht op het normale loon."
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet beschouwd worden als de eerste dag van de periode van zeven dagen."
+    }
+  ],
+  "actor": {
+    "text": "Employer entering a communication of temporary unemployment for technical disruption (accident technique) on the portal.",
+    "evidenceIds": ["e4"]
+  },
+  "action": {
+    "text": "According to the RVA manual, enters the nature and complications of the accident, the date of the technical accident, the start date of unemployment and its end date.",
+    "evidenceIds": ["e1", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Art. 49, § 1 of the Employment Contracts Act: the manual worker keeps the normal wage for seven days counted from the date of the technical disruption, and the working day interrupted by the disruption counts as the first of those seven days. The first day without wage is therefore the eighth day, which is the date of the disruption plus seven days; this agrees with the manual's \"at least 7 days after the date of the accident\".",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The unemployment start date must be at least 7 days after the date of the accident ('min. 7 jours après').",
+      "evidenceIds": ["e3", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-f346ce9ba09cdb5863f35fc4c81cd514 (p-c26d4f6009ac29ab25356482).",
+    "Source type: RVA/ONEM user manual for entering temporary-unemployment communications on the social-security portal (French, extraction with gaps: screenshots and the NISS format example are missing); it describes an application, not legal duties.",
+    "9 December 2026 follow-up: the doubt on day 7 or day 8 is settled from art. 49, § 1 of the Act of 3 July 1978 (saved consolidated text, now cited; see also lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055): the day of the disruption is day 1, wage is due up to and including day 7, and unemployment can start on day 8, that is seven days after the date of the disruption. How the portal validates the date was not tested, and art. 49 does not say whether the seven days are calendar days.",
+    "For Flie: a planning interruption caused by machine breakdown does not establish temporary unemployment; Flie must not compute an official start date.",
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "02c5cb5d0340ed0e3d2835bb08b5adf735aa880f06aaefd171c649c1e6f67a41",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the technical disruption rule and its day count follow article 49 of the royal decree of 25 November 1991."
+  }
+}

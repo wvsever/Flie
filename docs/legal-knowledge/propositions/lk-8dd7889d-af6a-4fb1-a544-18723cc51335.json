@@ -1,10 +1,13 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
   "kind": "prohibition",
   "title": "Flemish Energiebesluit: Ten-year repeat energy premium restriction",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -12,6 +15,8 @@
       "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
       "passageId": "p-e7e35217be8bdd125da67a49",
       "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
       "quote": "Gedurende een periode van tien jaar te rekenen vanaf de aanvraagdatum van de toegekende aanvraag van een premie, vermeld in artikel 6.4.1/1/1 en 6.4.1/5/1, kan dezelfde investeerder voor dezelfde categorie van werken waarvoor een premie is toegekend, niet opnieuw een premie aanvragen voor hetzelfde gebouw."
     }
   ],
@@ -29,7 +34,26 @@
   "quantities": [],
   "limitations": [
     "Publisher version 1527401, recorded period 2025-07-01T00:00:00 to 2026-12-31T00:00:00; this is source metadata, not verified legal applicability.",
-    "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement."
+    "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement.",
+    "The quoted version is replaced by a later version; see successor lk-bff6e9cc-5066-4ff8-b42b-7573220947cd. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md.",
+    "Art. 66 of the decree of 29 May 2026 keeps this version of art. 6.4.1/6 (with art. 6.4.1/5/2) applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; for other applications the successor applies from that date."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+    "propositionSha256": "7b9842612cbc6873c3507a0e33019aeafa9e77f7f14a291ad3d2ca7a40edf368",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 6.4.1/6 read in full in the version of 1 July 2025 to 31 December 2026 and compared line by line with the version from 1 January 2027 (only § 5, first paragraph differs), with art. 6.4.1/5/2 and arts. 17, 18, 66 and 69 of the decree of 29 May 2026. § 3, fourth paragraph says what is claimed: ten years, same investor, same category of works, same building, premiums of arts. 6.4.1/1/1 and 6.4.1/5/1. History from 1 January 2027: the quoted version ends on 31 December 2026 and the successor is named; art. 66 keeps it for applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before that date. It matters to a company running Flie because its customers apply for these network-operator premiums on the contractor's invoices. Not legal advice."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    }
+  ]
 }

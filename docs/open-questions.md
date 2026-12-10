@@ -30,5 +30,10 @@
 | [Q-89d39355-56ff-4e16-8cec-2414df53de89](open-questions-details.md#q-89d39355-56ff-4e16-8cec-2414df53de89) | The start date of the cleaning presence registration (closed) |
 | [Q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d](open-questions-details.md#q-e5a4fab2-cbdb-4c24-9838-359b0f65b73d) | Where invoices may be stored (closed) |
 | [Q-98f06965-9fd5-424c-9d6c-6769fd087803](open-questions-details.md#q-98f06965-9fd5-424c-9d6c-6769fd087803) | Which works the Welfare Act's prior declaration covers (closed) |
-| [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain (closed) |
+| [Q-f3643870-6cd7-4451-992a-17dfcad015cf](open-questions-details.md#q-f3643870-6cd7-4451-992a-17dfcad015cf) | The start date of the Flemish written-statement duty in the chain (closed: 1 January 2026, postponed by the decree of 20 December 2024) |
 | [Q-a22aa6df-29c0-48ee-ac27-cb830168ff0c](open-questions-details.md#q-a22aa6df-29c0-48ee-ac27-cb830168ff0c) | The construction bad-weather day: once per stop, and how the fund pays its half |
+| [Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) | Conflicts between law texts and official guidance found in legal research P1-021 to P1-030, each settled by the company |
+| [Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c](open-questions-details.md#q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c) | PC 124 collective rest days: the regime of a Brussels employer that neither agrees nor decides |
+| [Q-3da59691-e5ff-4e56-b801-127687fc2bef](open-questions-details.md#q-3da59691-e5ff-4e56-b801-127687fc2bef) | Whether the work ban of royal decree no. 213, art. 3 covers the statutory construction rest days after 2000 |
+| [Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0](open-questions-details.md#q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0) | Whether the royal decree of 21 October 1968 on propane and butane stores still applies in Flanders |
+| [Q-50844db9-23c6-4c5f-9a89-e76e902fac75](open-questions-details.md#q-50844db9-23c6-4c5f-9a89-e76e902fac75) | Whether the Flemish infringement list for F-gas records, which names only the repealed Regulation 517/2014, covers Regulation 2024/573 |

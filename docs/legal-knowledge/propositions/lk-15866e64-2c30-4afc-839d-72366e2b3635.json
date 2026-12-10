@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-15866e64-2c30-4afc-839d-72366e2b3635",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): seller and buyer are mandatory with name, postal address and country code and an electronic address (endpoint) with a scheme identifier; VAT identifiers carry an ISO country prefix; the seller identifier, legal registration or VAT identifier must be present; a tax representative is named where the seller has no establishment in the country; delivery place and date are recommended",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c3abfa1ff9ccf5e1ca97406",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Seller is mandatory information and provided in element cac:AccountingSupplierParty"
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c3abfa1ff9ccf5e1ca97406",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1 schemeID attribute is mandatory for electronic addresses, ie. EndpointID\n2 schemeID attribute is recommended for all party identifiers\n3 VAT identifiers shall be prefixed with the country code"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-42e3a2c93919780ee22120aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Buyer is mandatory information and provided in element cac:AccountingCustomerParty"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-30c73b42c444ff47694f611f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R010]-Buyer electronic address MUST be provided"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-30c73b42c444ff47694f611f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R020]-Seller electronic address MUST be provided"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a71c85b952ff9f18c4eb1329",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The Seller electronic address (BT-34) shall have a Scheme identifier.\nBR-63 (fatal)\nThe Buyer electronic address (BT-49) shall have a Scheme identifier."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An Invoice shall contain the Seller name (BT-27).\nBR-07 (fatal)\nAn Invoice shall contain the Buyer name (BT-44).\nBR-08 (fatal)\nAn Invoice shall contain the Seller postal address."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cf6690cbca5b997924e91680",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The Seller postal address (BG-5) shall contain a Seller country code (BT-40).\nBR-10 (fatal)\nAn Invoice shall contain the Buyer postal address (BG-8).\nBR-11 (fatal)\nThe Buyer postal address shall contain a Buyer country code (BT-55)."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-cf6690cbca5b997924e91680",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The Payee name (BT-59) shall be provided in the Invoice, if the Payee (BG-10) is different from the Seller (BG-4)"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The Seller VAT identifier (BT-31), the Seller tax representative VAT identifier (BT-63) and the Buyer VAT identifier (BT-48) shall have a prefix in accordance with ISO code ISO 3166-1 alpha-2 by which the country of issue may be identified."
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-fb0d1bd05f6c7033acdb4349",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In order for the buyer to automatically identify a supplier, the Seller identifier (BT-29), the Seller legal registration identifier (BT-30) and/or the Seller VAT identifier (BT-31) shall be present."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5780758133eef8f6f620eca7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tax representative party for the seller is relevant for sellers delivering goods and services in a country without having a permanent establishment in that country. In such cases information on the tax representative shall be included in the invoice."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a71c85b952ff9f18c4eb1329",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each Seller tax representative party (BG-11) shall have a Seller tax representative VAT identifier (BT-63)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-db3f4f9ec25bb79576a7b305",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Place and date of delivery is recommended, and should be sent unless this does not affect the ability to ensure the correctness of the invoice."
+    },
+    {
+      "id": "e15",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-8154b379f3df9ff6e60918fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Seller electronic address shall be provided"
+    }
+  ],
+  "actor": {
+    "text": "Seller issuing a Peppol BIS Billing 3.0 invoice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Identify seller and buyer with name, postal address with country code and an electronic address (Peppol endpoint) with a scheme identifier, plus at least one of the seller's identifier, legal registration identifier or VAT identifier; VAT identifiers start with the ISO 3166-1 alpha-2 country code.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e10", "e11", "e15"]
+  },
+  "conditions": [
+    {
+      "text": "Payee name where the payee differs from the seller.",
+      "evidenceIds": ["e9"]
+    },
+    {
+      "text": "Tax representative (with its VAT identifier) where the seller supplies in a country without a permanent establishment there.",
+      "evidenceIds": ["e12", "e13"]
+    },
+    {
+      "text": "Place and date of delivery are recommended and should be sent unless they do not matter for checking the invoice.",
+      "evidenceIds": ["e14"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-d93148dbf4fbba63885d28e17a2c3088.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited. The specification's examples use fictitious parties; none are copied.",
+    "For Flie: the client record needs the client's Peppol endpoint and scheme before a structured invoice can be addressed; looking it up in the Peppol directory is outside the passages read.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "723b70ce0109c4fa59480d5ed3a10bb65c258c28a1b15b5a55429f9d9c727667",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the party sections and rules BR-06 to BR-11, BR-62, BR-63, BR-CO-09, BR-CO-26, R010 and R020 of Peppol BIS Billing 3.0.22 support each element. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}
