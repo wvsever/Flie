@@ -75,6 +75,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(in ‘real time’) registreren."
+    },
+    {
+      "id": "e8",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b",
+      "passageId": "p-b44acee27e44d941da2e6c1a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "door de werkgever worden gedaan in de plaats van de"
+    },
+    {
+      "id": "e9",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b",
+      "passageId": "p-b44acee27e44d941da2e6c1a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden uitgevoerd door de werknemer zelf."
+    },
+    {
+      "id": "e10",
+      "sourceId": "chamber-doc-56-1378-001-programme-act-bill",
+      "sourceSha256": "2e40852b69f8cd1faf0b91100ace71667e1f24a6175f00c1171b094e4c97600b",
+      "passageId": "p-cc1ac5656cb7c8a297212a25",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werknemer zelf is verantwoordelijk voor de registratie"
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-247a43fafc1c1c262ba9acf9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dat geval is er geen aanwezigheidsregistratie gebeurd. Deze situatie kan niet rechtgezet"
+    },
+    {
+      "id": "e12",
+      "sourceId": "rsz-checkinatwork-procedures-v5",
+      "sourceSha256": "46dc7d61edcbc16afbf52cb5169f32c6d65bf9f1f06e1673e969eb5efda54816",
+      "passageId": "p-b76043a35b1691c05c290d6d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "betrokken persoon riskeert een sanctie bij een"
     }
   ],
   "actor": {
@@ -91,11 +141,20 @@
       "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "RSZ procedures v5.0 (INSTRUCTION, not law): a forgotten registration cannot be put right; a person who forgot the smartphone or has a flat battery cannot register and risks a sanction.",
+      "evidenceIds": ["e11", "e12"]
+    }
+  ],
   "timing": [
     {
       "text": "RSZ guidance for works in immovable property from 1 April 2027 (Check in and out at work 'who' page and leaflet, INSTRUCTION, not law): workers use Check in and out at work to register themselves immediately and on site ('in real time') and to consult their own registrations; a worker who sees an error in a registration must report it to the employer within 30 days of the registration date. The option of relying on the employer's registration is not described for that regime.",
       "evidenceIds": ["e3", "e4", "e5", "e6", "e7"]
+    },
+    {
+      "text": "Explanatory memorandum to the Programme Act bill (doc 56-1378/001, not law): registration can no longer be made in advance by the employer in place of the worker; the worker himself is responsible for registering his presence, and registration must be made by the worker himself.",
+      "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
   "quantities": [],
@@ -103,7 +162,8 @@
     "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
     "The page does not say what sanction, if any, attaches to an employee who does not check. The National Labour Council advice 2.465 (nar-advice-2465-attendance-registration, preparatory) describes Social Penal Code art. 132/1 (level 1 sanction for any person who does not register) and the intended shift of responsibility to the worker under the IN and OUT regime; the enacted art. 132/1 wording is recorded in lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8. Conflicting start dates for that regime (1 January 2027 in the royal decree of 16 September 2026, art. 8, legislation; 1 April 2027 in RSZ guidance) are recorded in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged."
+    "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged.",
+    "Follow-up 2026-12-10: the bill's explanatory memorandum (preparatory) and RSZ procedures v5.0 (guidance) were added. The 2025 FAQ (rsz-checkinatwork-faq-2025-10-15) describes the cleaning worker's duty and was not used for construction. The sanction in law stays in lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8 (other batch)."
   ],
   "secondOpinions": [
     {
@@ -113,14 +173,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "29caf41628e99be860e8bb89418381ab052c715ef46ca65dc6dc667c6f1f46ea",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the CIaO guidance is accurately attributed; date covered by D-e2e3ebc9."
-  }
+  "review": null
 }

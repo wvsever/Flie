@@ -125,6 +125,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Neem binnen de 30 dagen na de registratiedatum contact op met de RSZ om wijzigingen aan registraties van uw eigen personeel aan te vragen. U moet daarbij ook de nodige bewijsstukken leveren."
+    },
+    {
+      "id": "e13",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-8f50e2c9980143797eee9e2d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De datum waarop de IN of OUT heeft"
+    },
+    {
+      "id": "e14",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-8a6aff4bdc33da07b55825d1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"registrationDate\": \"2019-08-28T14:15:22Z\","
+    },
+    {
+      "id": "e15",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-149c2db62b2dcc9bdbad8088",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"registrationDate\": \"2019-08-28T15:15:22+02:00\","
+    },
+    {
+      "id": "e16",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-963066add3c6fc45e4516cf0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De status van de aanwezigheid. Dit object heeft 2 eigenschappen:"
+    },
+    {
+      "id": "e17",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-82ecc5194e6d4e8682a57b67",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"date\": \"2024-02-27T07:00:33.460412229+01:00\""
+    },
+    {
+      "id": "e18",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-1926ae2ebd268f41dcf50512",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een vertraging van meer dan 10 minuten worden niet aanvaard."
+    },
+    {
+      "id": "e19",
+      "sourceId": "rsz-checkinatwork-employer-management-guide",
+      "sourceSha256": "5b65fca07d7aa9e97e164bab0c7ddd01b5e1af0d8ec5141679a5603be3ba4bb2",
+      "passageId": "p-06c0791c2bea35da128390bb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Registratie-uur: tijdstip waarop de registratie werd gedaan in CIaO"
     }
   ],
   "actor": {
@@ -154,14 +224,19 @@
     {
       "text": "RSZ guidance for Check in and out at work (employer page, leaflet and 'who' page, INSTRUCTION, not law): the person registers immediately and on site ('in real time'); an employer asks RSZ for changes to its own staff's registrations within 30 days of the registration date, with supporting evidence. The guidance does not say which time RSZ records for an arrival or a departure.",
       "evidenceIds": ["e10", "e11", "e12"]
+    },
+    {
+      "text": "RSZ's REST user guide 1.4 of 3 September 2026 (rsz-checkinatwork-rest-user-guide-1-4, technical guidance, INSTRUCTION, not law) and CIaO Management guide: the sender supplies registrationDate, the date and time the IN or OUT took place (ISO 8601 with time zone); in the guide's example RSZ returns the same moment in another time-zone notation, with a separate status object carrying its own date; registrations more than 10 minutes late are not accepted; the management application shows the 'registration hour' as the time the registration was made in CIaO.",
+      "evidenceIds": ["e13", "e14", "e15", "e16", "e17", "e18", "e19"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Text in force until 31 December 2026: the archived Justel consolidation of royal-decree-2014-02-11, updated only to 19 December 2022. The amendment from 1 January 2027 is verified in checkinatwork-amendment-royal-decree-2026-09-16 (Justel text, numac 2026201998, Dutch) and agrees with the Gazette excerpt royal-decree-2026-09-16 of 25 September 2026; its art. 8 puts the decree in force on 1 January 2027. Justel has no consolidated version of the 2014 decree from 2027 yet, so the amended wording stated here is reconstructed from the amending instructions and stays to be checked against a consolidation. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked, and title 6, chapter 1 of the Programme Act of 30 May 2026 (in force on the same date) is archived as programme-act-2026 and was read on 9 December 2026 (see the follow-up below).",
-    "Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, within the Act's own limit of a date set by the King and at the latest 1 January 2027 (programme-act-2026, art. 129). Guidance gives 1 April 2027: RSZ's notice of 30 July 2026 on its Checkinatwork, Check in and out at work employer and Checkinatwork citizen pages (rsz-checkinatwork-portal, rsz-ciao-employer-page, rsz-checkinatwork-citizen-page, INSTRUCTION, not law), the federal Working in Belgium page (workinginbelgium-check-in-and-out-at-work, INSTRUCTION) and FOD WASO's Beswic article of 9 October 2026 (beswic-check-out-at-work-2026-10-09, INSTRUCTION), which presents the royal decree of 16 September 2026 as the implementing decree but names no text for the April date; Liantis (liantis-checkinatwork-postponement-2026-09-11, SECONDARY) repeats it. RSZ's stated reason is to guarantee a fully functional application and to give time to prepare. The preparatory texts do not explain 1 April 2027: the National Labour Council's advice 2.465 of 21 October 2025 (nar-advice-2465-attendance-registration, preparatory, not law) notes entry into force at the latest on 1 January 2027 for both the reform and the draft decree and proposes a gradual, phased introduction; the High Council's advice 281 of 2 June 2026 (hrpbw-advice-281-check-out-construction, preparatory) asks for a sufficiently broad transitional period without naming one; the Chamber dossier 56K1378 page (chamber-dossier-56k1378-programme-act-2026, parliamentary record) lists only documents and dates, and the reports it lists were not read. No legal text setting 1 April 2027 or any transitional period was found; guidance and preparatory texts do not amend art. 8. Whether RSZ's receipt timestamp is the official time of each arrival and each departure in Check in and out at work is not stated in the texts read and stays open.",
+    "Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, within the Act's own limit of a date set by the King and at the latest 1 January 2027 (programme-act-2026, art. 129). Guidance gives 1 April 2027: RSZ's notice of 30 July 2026 on its Checkinatwork, Check in and out at work employer and Checkinatwork citizen pages (rsz-checkinatwork-portal, rsz-ciao-employer-page, rsz-checkinatwork-citizen-page, INSTRUCTION, not law), the federal Working in Belgium page (workinginbelgium-check-in-and-out-at-work, INSTRUCTION) and FOD WASO's Beswic article of 9 October 2026 (beswic-check-out-at-work-2026-10-09, INSTRUCTION), which presents the royal decree of 16 September 2026 as the implementing decree but names no text for the April date; Liantis (liantis-checkinatwork-postponement-2026-09-11, SECONDARY) repeats it. RSZ's stated reason is to guarantee a fully functional application and to give time to prepare. The preparatory texts do not explain 1 April 2027: the National Labour Council's advice 2.465 of 21 October 2025 (nar-advice-2465-attendance-registration, preparatory, not law) notes entry into force at the latest on 1 January 2027 for both the reform and the draft decree and proposes a gradual, phased introduction; the High Council's advice 281 of 2 June 2026 (hrpbw-advice-281-check-out-construction, preparatory) asks for a sufficiently broad transitional period without naming one; the Chamber dossier 56K1378 page (chamber-dossier-56k1378-programme-act-2026, parliamentary record) lists only documents and dates; the Social Affairs committee report of 20 March 2026 (chamber-doc-56-1378-024-report-social-affairs-arts-116-129, parliamentary record, not law) has the minister say that the real-time check-in and check-out system would enter into force on 1 January 2027, and the Council of State's advice 79.084/16 of 15 April 2026 (council-of-state-advice-79084-checkinatwork-2026-04-15, not law) records that the draft decree was to enter into force at the latest on 1 January 2027, on the same date as title 6, chapter 1 of the Act; neither text mentions 1 April 2027. No legal text setting 1 April 2027 or any transitional period was found; guidance and preparatory texts do not amend art. 8. Whether RSZ's receipt timestamp is the official time of each arrival and each departure in Check in and out at work is not stated in the texts read and stays open.",
     "Flie must not present a device-side or queued time as the official registration time. Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
-    "Follow-up 2026-12-09: title 6, chapter 1 (arts. 124 to 131) of the Programme Act of 30 May 2026 is archived as `programme-act-2026` (Justel) and was read now. It amends arts. 31ter, § 2, 31quater, § 2, 31quinquies, 31sexies and 31septies of the Welfare Act and art. 132/1 of the Social Penal Code; it does not amend the royal decree of 11 February 2014 itself, and arts. 129 and 131 leave the start to the King, at the latest 1 January 2027. Art. 124, b), replaces art. 31ter, § 2, first paragraph, 6°: the data now include 'het tijdstip van de registratie van elke aankomst op de tijdelijke of mobiele bouwplaats en dat van elk vertrek'. The Act names the time of registration of each arrival and departure but not who sets it; it does not contradict the decree's RSZ receipt timestamp, and the open point on the official time of each arrival and departure stays open. Claims unchanged."
+    "Follow-up 2026-12-09: title 6, chapter 1 (arts. 124 to 131) of the Programme Act of 30 May 2026 is archived as `programme-act-2026` (Justel) and was read now. It amends arts. 31ter, § 2, 31quater, § 2, 31quinquies, 31sexies and 31septies of the Welfare Act and art. 132/1 of the Social Penal Code; it does not amend the royal decree of 11 February 2014 itself, and arts. 129 and 131 leave the start to the King, at the latest 1 January 2027. Art. 124, b), replaces art. 31ter, § 2, first paragraph, 6°: the data now include 'het tijdstip van de registratie van elke aankomst op de tijdelijke of mobiele bouwplaats en dat van elk vertrek'. The Act names the time of registration of each arrival and departure but not who sets it; it does not contradict the decree's RSZ receipt timestamp, and the open point on the official time of each arrival and departure stays open. Claims unchanged.",
+    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 shows the timestamp RSZ returns: the time stated by the sender, plus a status date. Possible conflict between law and guidance, not resolved: arts. 7, 4° and 8, 6° (legislation) make the time recorded in the database with RSZ's receipt timestamp the registration time, while the webservice (guidance) records the time of the IN or OUT as sent, up to 10 minutes earlier. Which time an inspector treats as official is not stated. Committee report 024 says nothing on the timestamp."
   ],
   "secondOpinions": [
     {
@@ -171,14 +246,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "425f1a9b412a18cb70eaf2c5ee64a6e6a3983a18352fed0f552045e78f331be8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 7, 4° and its 2026 amendment (only the last sentence repealed) were read; RSZ's receipt timestamp stays the registration time and guidance is labelled. It tells a company that a device or queued time is not the official registration time."
-  }
+  "review": null
 }

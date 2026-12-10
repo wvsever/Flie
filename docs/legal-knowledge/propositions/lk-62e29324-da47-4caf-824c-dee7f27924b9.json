@@ -55,6 +55,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De totale inhouding op de factuur (alle stelsels samen) kan nooit meer bedragen dan 50% van het totale factuurbedrag (exclusief btw)."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sleutel RSZ RSVZ Fod Financiën Percentage Fiscal validity Percentage Social validity"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation obligation 15  35"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation noObligation 0  50"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "noObligation obligation obligation 15  15"
     }
   ],
   "actor": {
@@ -85,12 +125,17 @@
     {
       "text": "35%, 15% or 50% of the invoice amount excluding VAT; total withholding across all schemes capped at 50%.",
       "evidenceIds": ["e1", "e2", "e3", "e5"]
+    },
+    {
+      "text": "RSZ's BillRetainment test scenarios v2.1 (INSTRUCTION, simulation data of 13 March 2026), columns RSZ, RSVZ, FOD Financiën, fiscal %, social %: with obligations towards all three the result is 15% fiscal and 35% social, the RSVZ 15% not being shown; RSZ and RSVZ without tax debts give 0% and 50%; RSVZ and tax debts without RSZ debts give 15% and 15%. This fills the case the RSVZ page leaves out: tax debts together with RSZ and RSVZ debts.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
     }
   ],
   "limitations": [
     "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
-    "The scenario combining tax debts with other debts is not described in this passage; the tax withholding percentage was not reviewed here."
+    "The RSVZ page does not describe the scenario combining tax debts with other debts. RSZ's BillRetainment test scenarios v2.1 (`rsz-withholding-billretainment-test-scenarios-v2-1`, INSTRUCTION) do: RSZ, RSVZ and tax debts give 15% plus 35% (RSVZ part not shown, see lk-9416e834); RSVZ and tax debts give 15% plus 15%. These are simulation data, not law; no legal text for the 50% cap was found.",
+    "Follow-up 2026-12-10: the BillRetainment test scenarios v2.1 were added as evidence for the combinations with tax debts (new quantity claim); the stale limitation that said the scenario was not described is corrected. Claims otherwise unchanged."
   ],
   "secondOpinions": [
     {
