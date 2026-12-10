@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-79e5a18b-750e-40be-92ff-4198872fe339",
   "kind": "exception",
-  "title": "Rainwater Regulation 2023 arts. 4 and 22 (in force from 2 October 2023): acts on public domain fully exempt from permit under art. 10 of the exemption decree of 16 July 2010 fall outside the regulation and are carried out under the code of good practice for sewer systems of 20 August 2012; replacing the top layer of paving is not relaying when a foundation layer is present and kept; the obligations apply to public domain for permit applications filed from 7 January 2025, except public domain that is part of a land-subdivision application; the explanatory report names local road repair, speed ramps, raised junctions and utility trenches as examples outside the regulation",
+  "title": "Rainwater Regulation 2023 arts. 4 and 22 (in force from 2 October 2023): acts on public domain fully exempt from permit under art. 10 of the exemption decree of 16 July 2010 fall outside the regulation and are carried out under the code of good practice for sewer systems of 20 August 2012; replacing the top layer of paving is not relaying when a foundation layer is present and kept; the obligations apply to public domain for permit applications filed from 7 January 2025, except public domain that is part of a land-subdivision application; the explanatory report names a local trench, speed ramps, raised junctions and trenches made only to lay or change a utility as examples outside the regulation",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
@@ -78,6 +78,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Met heraanleg wordt bedoeld dat ook de funderingslaag wordt vervangen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-ec0930d70a614f2ba8a749b4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zodra voor het project van de wegenwerken op openbaar domein een vergunning nodig is, geldt de verordening, met inbegrip van de uitzonderingsregeling."
     }
   ],
   "actor": {
@@ -90,8 +100,8 @@
   },
   "conditions": [
     {
-      "text": "The exclusion covers only acts fully exempt from a permit under art. 10 of the exemption decree; once a permit is needed the regulation applies.",
-      "evidenceIds": ["e2"]
+      "text": "The exclusion covers only acts fully exempt from a permit under art. 10 of the exemption decree; per the report, once the road-works project needs a permit the regulation applies, including its exception rule.",
+      "evidenceIds": ["e2", "e8"]
     },
     {
       "text": "Replacing only the top layer while a foundation layer is present and kept is not relaying paving; per the report, relaying means the foundation is also replaced.",
@@ -114,9 +124,17 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 10 February 2023 establishing a regional urban-development regulation on rainwater (Hemelwaterverordening van 2023), 'Geconsolideerde versie die geldt op 07/12/2026' (SHA-256 c9b2685c…). The articles are shown as '( 02/10/2023 - ... )'; any amendment after the archive date was not verified.",
     "Quotations from the report to the Flemish Government and the Council of State advice reproduced in the same Codex document are explanatory legislative history, not binding text; the operative article governs where they differ.",
-    "Art. 10 of the exemption decree of 16 July 2010 and the code of good practice of 20 August 2012 were not read here; which road or utility works are 'fully exempt' must be checked against art. 10 itself. The report's list of art. 10 exemptions (300 m², 50 cm relief change and others) is paraphrased in the report and not verified.",
+    "Art. 10 of the exemption decree of 16 July 2010 is archived (flemish-permit-free-acts-decree-2010-07-16) and recorded in lk-e13cab2c-e8ed-4448-8753-ad2bcf503c93; which road or utility works are 'fully exempt' must be checked against that article, not against the report. The report's list of art. 10 exemptions paraphrases the text as it stood in 2023 and differs from the archived text (updated to 26 November 2026): for example, art. 10, 2° now withholds the exemption for changing an existing paving only where a permeable paving is replaced by a non-permeable one, and 6° now concerns covered cycle sheds. The code of good practice of 20 August 2012 is not archived and was not read. Arts. 21 and 22 are also recorded in lk-af24bb53-dc42-4d59-bed9-dac3b857de36.",
     "For a road or utility contractor in Flie, a work order flag could record whether the client says the works are permit-exempt; Flie must not decide this.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }
