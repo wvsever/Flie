@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
   "kind": "threshold",
-  "title": "Labour Act art. 26bis § 1: exceedances under arts. 22, 1°-2°, 23, 24, 25 and 26, § 1, 3° and § 2 allowed only if the average over a quarter (extendable to one year) stays at 40 hours a week",
+  "title": "Labour Act art. 26bis § 1: exceedances under arts. 22, 1°-2°, 23, 24, 25 and 26, § 1, 3° and § 2 allowed only if the average over a quarter (extendable to one year) does not exceed an average of 40 hours a week (art. 28, § 4 also takes the working time of the collective agreement applicable in the company into account)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Onder trimester in de zin van dit artikel wordt verstaan de periode gedekt door de uitbetalingen waarvan de sluitingsdag in eenzelfde kalenderkwartaal is gelegen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rustdagen bepaald bij de wet van 4 januari 1974 betreffende de feestdagen, alsmede door of krachtens een collectieve arbeidsovereenkomst, de periodes van schorsing van de uitvoering van de arbeidsovereenkomst bepaald in de wet van 3 juli 1978 betreffende de arbeidsovereenkomsten"
+    },
+    {
+      "id": "e9",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van de artikelen 26bis en 29 wordt rekening gehouden met de arbeidsduur zoals vastgesteld bij de collectieve arbeidsovereenkomst"
+    },
+    {
+      "id": "e10",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die in de onderneming van toepassing is zelfs indien deze niet bij koninklijk besluit algemeen verbindend werd verklaard."
     }
   ],
   "actor": {
@@ -87,11 +117,15 @@
   },
   "conditions": [
     {
-      "text": "Public holidays, contract suspensions and rest days under art. 29, § 4 count as working time for the average.",
-      "evidenceIds": ["e6"]
+      "text": "Rest days fixed by the Public Holidays Act of 4 January 1974 and rest days fixed by or under a collective agreement, suspension periods of the employment contract under the Act of 3 July 1978 and rest days granted under art. 29, § 4 count as working time for the average.",
+      "evidenceIds": ["e6", "e8"]
     }
   ],
   "exceptions": [
+    {
+      "text": "For the application of arts. 26bis and 29, account is taken of the working time fixed by the collective agreement applicable in the company, even if not made generally binding by royal decree (art. 28, § 4). The text does not state in so many words how this changes the 40-hour figure of § 1; see the limitations.",
+      "evidenceIds": ["e9", "e10"]
+    },
     {
       "text": "The reference period may be extended to at most one year by royal decree, collective agreement or, failing that, the work rules; for night workers only by royal decree or a generally binding agreement. Voluntary overtime (art. 25bis) and art. 26, § 1, 1° and 2° are left out of the average.",
       "evidenceIds": ["e2", "e3", "e4", "e5"]
@@ -105,8 +139,8 @@
   ],
   "quantities": [
     {
-      "text": "Average 40 hours per week.",
-      "evidenceIds": ["e1"]
+      "text": "Average not exceeding 40 hours per week (subject to art. 28, § 4: the working time of the collective agreement applicable in the company is taken into account).",
+      "evidenceIds": ["e1", "e9"]
     }
   ],
   "limitations": [
@@ -114,18 +148,11 @@
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
     "The second paragraph of § 1 (not quoted) applies the same condition to exceedances committed in breach of the Act or other legal provisions; where art. 20bis is applied, the reference period for arts. 25 and 26 is the one set by the agreement or work rules (not quoted). Arts. 22 to 26 (the grounds for overtime) are not in this package; the internal limit and catch-up rest are separate propositions. The PC 124 recovery year (1 April to 31 March) recorded in REG-f8914123 rests on a sector agreement.",
     "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence.",
-    "Opus review 10 December 2026: the same article qualifies this condition in passages not quoted here: § 1bis caps the running total of hours worked above the permitted average at 143 hours at any moment of the reference period (raisable by a generally binding agreement); § 2bis lets the worker ask that 91 hours a calendar year worked under art. 25 or art. 26, § 1, 3° are left out of the average and of the § 1bis limit (raisable to 130 or 143 hours by royal procedure); § 3 allows the average to be exceeded by 65 hours under arts. 25 and 26, § 2 if catch-up rest is given within three months. Read them before using the 40-hour average."
+    "Opus review 10 December 2026: the same article qualifies this condition in passages not quoted here: § 1bis caps the running total of hours worked above the permitted average at 143 hours at any moment of the reference period (raisable by a generally binding agreement); § 2bis lets the worker ask that 91 hours a calendar year worked under art. 25 or art. 26, § 1, 3° are left out of the average and of the § 1bis limit (raisable to 130 or 143 hours by royal procedure); § 3 allows the average to be exceeded by 65 hours under arts. 25 and 26, § 2 if catch-up rest is given within three months. Read them before using the 40-hour average.",
+    "Initial review disagreement on art. 28, § 4 (recorded, not settled by Flie): one reviewer (Opus, MAJOR) reads art. 28, § 4 as replacing the 40-hour figure of art. 26bis, § 1 by the lower weekly working time of the collective agreement applicable in the company (for example 38 hours or a PC 124 sector working time), so that using 40 hours could understate exceedances; the other reviewer (Fable) passed the record without that qualification. The archived text says only that account is taken ('wordt rekening gehouden met') of that working time for arts. 26bis and 29; art. 29, § 2 separately names the lower limits fixed under art. 28 for overtime pay. Both readings are kept. Do not use 40 hours as the limit for a company whose applicable collective agreement sets a lower working time without checking art. 28, § 4 with the company's advisor. The general 38-hour week (Act of 10 August 2001) is not in this archive and was not checked against art. 26bis.",
+    "Art. 26bis, § 3 (65 hours above the average with catch-up rest within three months) applies only as far as art. 20bis is not used at the same time, and the King may set a higher number of hours or a longer period; read § 3 before relying on it."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "8cc495625783b7499310d472f86878e93e2dd354233217769ba8222cbd3f8204",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Labour Act art. 26bis in full; the 40-hour quarterly average, the extension routes, the items counted and the quarter definition match § 1, and a limitation now points to §§ 1bis, 2bis and 3 that qualify it. It applies to every employer whose workers exceed the normal limits."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
