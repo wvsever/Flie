@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Public Holidays Act 1974 arts. 6-9: a public holiday on a Sunday or usual inactive day is replaced by a usual working day, fixed by the joint committee (generally binding by royal decree, minister notified before 1 October of the previous year), else the works council, union delegation or workers, else individual agreement, else the first following working day",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "regulatoryIds": [
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -88,28 +90,46 @@
     }
   ],
   "actor": {
-    "text": "Joint committees, and in their absence the works council, the employer with the union delegation or the workers, or the employer and the individual worker.",
-    "evidenceIds": ["e2", "e5", "e6", "e7"]
+    "text": "Employers and workers in the undertaking; joint committees may fix the replacement day, and in their absence the works council, the employer with the union delegation or the workers, or the employer and the individual worker.",
+    "evidenceIds": [
+      "e2",
+      "e5",
+      "e6",
+      "e7"
+    ]
   },
   "action": {
-    "text": "Fix a usual working day to replace a public holiday that falls on a Sunday or a usual inactive day; otherwise the holiday is replaced by the first usual working day in the undertaking after it.",
-    "evidenceIds": ["e1", "e2", "e8"]
+    "text": "A public holiday that falls on a Sunday or a usual inactive day is replaced by a usual working day; the bodies listed may fix that day, and where it is not fixed under these rules the holiday is replaced by the first usual working day in the undertaking after it.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e8"
+    ]
   },
   "conditions": [
     {
       "text": "A joint committee's decision takes effect only after being declared generally binding by royal decree, and the Minister of Labour must be notified of it before 1 October of the year preceding the year of the replaced holiday.",
-      "evidenceIds": ["e3", "e4"]
+      "evidenceIds": [
+        "e3",
+        "e4"
+      ]
     },
     {
       "text": "Only without a generally binding joint-committee decision may the works council fix the day; without a works council decision, the employer and union delegation (or the workers); failing all, individual agreement.",
-      "evidenceIds": ["e5", "e6", "e7"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Notification to the minister before 1 October of the preceding year.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "quantities": [],
@@ -119,7 +139,16 @@
     "For PC 124 the replacement days are fixed by joint-committee decisions declared binding by royal decree; the archive holds sources pc124-public-holidays-replacement-decision-2026-07-02, pc124-public-holidays-replacement-binding-2026-09-07 and pc124-public-holidays-replacement-2027-2028-gazette, which were not re-read for this proposition.",
     "The quote on the 1 October deadline starts after 'vóór', which is rendered as a replacement character in the extraction.",
     "For Flie: the company administrator should enter the replacement days that apply (sector decision, company decision or default first working day), with the source of each; Flie must not guess them.",
+    "Correction (Opus review 2026-12-10): the actor and action read as if the joint committees must fix the replacement day; art. 7 says they may (\"kunnen\") and art. 8 that the works council may (\"kan\"); the duty is the replacement itself (art. 6), with art. 9 as the default. Actor and action were reworded accordingly.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
