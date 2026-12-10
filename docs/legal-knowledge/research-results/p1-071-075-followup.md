@@ -273,3 +273,7 @@ All five are PROPOSED with `review: null` and register entry REG-600e2dda-9c52-4
 - **Date of the 1926 repeal.** The task brief gave 28 March 2002. The archived 2002 decree (art. 12 and the Justel header) and the manifest title give entry into force, and so repeal, from 29 March 2002. The propositions use 29 March 2002.
 
 **Blockers:** none.
+
+### Review by Fable (10 December 2026)
+
+Fable read these propositions again against the saved texts and recorded the review decision on each; corrections and open points are in the [P1-071 to P1-075 review](p1-071-075-review.md).
