@@ -218,6 +218,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le bâtiment doit être accessible pour la pose du compteur et doit ensuite pouvoir être fermé."
+    },
+    {
+      "id": "e22",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-0074ca14a0f1fada6ebdc238",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’accès s’effectue par l’extérieur du bâti-"
+    },
+    {
+      "id": "e23",
+      "sourceId": "ores-gas-meter-room-g04",
+      "sourceSha256": "63b4f71ded30fb7e64ec5d0519b2268712a3a93572aec12e279b9efc043f4874",
+      "passageId": "p-326ac67e985281f9b39e2c44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ment ou par un espace à usage commun."
     }
   ],
   "actor": {
@@ -234,8 +254,8 @@
       "evidenceIds": ["e2", "e3", "e5"]
     },
     {
-      "text": "Access: always accessible to ORES technicians and occupants; door opens towards the exit and without a key from inside, but inaccessible to third parties.",
-      "evidenceIds": ["e8", "e9", "e10"]
+      "text": "Access: always accessible to ORES technicians and occupants, from outside the building or through a common area; door opens towards the exit and without a key from inside, but inaccessible to third parties.",
+      "evidenceIds": ["e8", "e22", "e23", "e9", "e10"]
     },
     {
       "text": "Fire and electrical: room reserved for gas (and possibly water) meters with fire protection; walls ≥ 2 h and entrance door ≥ 1 h fire resistance unless an outside door; only ATEX low-voltage lighting of at least IP54.",
@@ -267,6 +287,14 @@
     "Source: ORES (Walloon distribution system operator) technical sheet G-04 'Préparation du local technique pour 10 compteurs et plus', version 07 of November 2021, as archived (SHA-256 63b4f71d…4874); a network operator's connection requirement, not law (TECHNICAL_SPEC). It applies, as far as it applies at all, to connections to the ORES gas distribution network, not to Flanders, Brussels or other Walloon operators. Whether this version is still the one ORES applies on 9 December 2026 was not verified; ORES may impose other or additional measures.",
     "Fire-safety rules for the building as such (basic standards, regional rules) are separate and were not read; REG-632154b9 (fire safety) is linked only as a topic hint.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-125-review.md"
+    }
   ],
   "review": null
 }
