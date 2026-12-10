@@ -132,18 +132,12 @@ interface LegalSource {
    * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
    * Vlaanderen JSON document converted to plain text, without styling or images, and saved
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
-   * `xlsx` and `zip` are an Office Open XML spreadsheet and a ZIP archive, kept as published;
-   * both must start with the ZIP signature, and nothing in them is opened or run here.
+   * `xlsx`, `docx` and `zip` are an Office Open XML spreadsheet, an Office Open XML document
+   * and a ZIP archive, kept as published; each must start with the ZIP signature, and nothing
+   * in them is opened or run here.
    */
   readonly ext?:
-    | 'pdf'
-    | 'json'
-    | 'html'
-    | 'fisconet'
-    | 'eurlex-text'
-    | 'codex-text'
-    | 'xlsx'
-    | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -153,7 +147,9 @@ interface LegalSource {
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
    * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
-   * plain-text OCR transcription of those pages saved as `.txt`.
+   * plain-text OCR transcription of those pages saved as `.txt`. For a `docx`, `pages` is
+   * `all`: the copy is the whole document with the person names in its file properties
+   * cleared, made with `scripts/legal-docx-clean.py`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -8048,6 +8044,21 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000',
   },
   {
+    id: 'fps-employment-accident-record-model-i-6-1',
+    title:
+      'FOD WASO, model I.6-1 accident record (arbeidsongevallensteekkaart), Dutch DOCX form without the person names in its file properties (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Procedures%20en%20formulieren/01_Model_I.6-1_Arbeidsongevallensteekkaart.docx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '825f9b96000deba03c2452cab38fa50bd94474a7e7b9c90dd3bf9a4265dcbf4b',
+    excerptOf: {
+      originalSha256: '5e14ee31b5e50ebde854ff88cd46054ce9da93f739ae7eed96056b568eb1b885',
+      pages: 'all',
+    },
+  },
+  {
     id: 'fps-employment-codex-simplification-news',
     title:
       'FOD WASO news, administrative simplification and update of Codex provisions, including the accident models (not law)',
@@ -10695,6 +10706,119 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'eurlex-text',
     sha256: '6abdb3b5ad99c3d6a63eb5f39e1912f1e8c30716590386006ddf4583cfcb4750',
   },
+  {
+    id: 'brugel-decision-259-2024-electricity-technical-regulation',
+    title:
+      'Brugel decision 259 of 21 February 2024 approving the new technical regulation for the management of the Brussels electricity distribution grid and access to it (decision only, without the regulation text)',
+    url: 'https://brugel.brussels/publication/document/decisions/2024/fr/DECISION-259-RT-ELECTRICITE-GRD.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a',
+  },
+  {
+    id: 'brugel-decision-260-2024-gas-technical-regulation',
+    title:
+      'Brugel decision 260 of 21 February 2024 approving the proposed amendment of certain provisions of the technical regulation for the Brussels gas distribution grid (decision only, without the regulation text)',
+    url: 'https://brugel.brussels/publication/document/decisions/2024/fr/DECISION-260-RT-GAZ-GRD.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '51745e952e42b6de7ccce0677902190fecfef776faad907179b2f0bfa7f04665',
+  },
+  {
+    id: 'brugel-decision-305-2024-electricity-technical-regulation-amendment',
+    title:
+      'Brugel decision 305 of 18 December 2024 on an amendment of the technical regulation for the Brussels electricity distribution grid (decision only, without the regulation text)',
+    url: 'https://brugel.brussels/publication/document/decisions/2024/fr/DECISION-305-RT-Electricit%C3%A9.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c',
+  },
+  {
+    id: 'brugel-decision-380-2026-electricity-technical-regulation-amendment',
+    title:
+      'Brugel decision 380 of 26 February 2026 on an amendment of the technical regulation for the Brussels electricity distribution grid',
+    url: 'https://brugel.brussels/publication/document/decisions/2026/fr/DECISION-380-MODIFICATION-RT-ELECTRICITE.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'e51326a0eca7efcb1302cadbe1dc225746f14dd69e1c8acb1cae113be453d545',
+  },
+  {
+    id: 'brugel-decision-414-2026-gas-technical-regulation',
+    title:
+      'Brugel decision 414 of 20 October 2026 approving the proposed amendment of the technical regulation for the Brussels gas distribution grid, with the text of the amended regulation and its annexes; the amendments enter into force on 1 January 2027',
+    url: 'https://brugel.brussels/publication/document/decisions/2026/fr/DECISION-414-APPROBATION-RT-GAZ.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-01-01',
+    ext: 'pdf',
+    sha256: 'c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c',
+  },
+  {
+    id: 'brussels-air-climate-energy-code-2013-fr',
+    title:
+      'Brussels ordinance of 2 May 2013 laying down the air, climate and energy code (COBRACE), consolidated, French',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnance/2013/05/02/2013031357/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a',
+  },
+  {
+    id: 'flemish-vlarem-ii-art-1-1-2-2026-12-11',
+    title:
+      'VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553446',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2026-12-11',
+    ext: 'json',
+    sha256: 'aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea',
+  },
+  {
+    id: 'flemish-vlarem-ii-art-1-1-2-2026-12-12',
+    title:
+      'VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1533300',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2026-12-12',
+    ext: 'json',
+    sha256: 'a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a',
+  },
+  {
+    id: 'eu-fgas-certification-implementing-regulation-2015-2067',
+    title:
+      'Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32015R2067',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    ext: 'eurlex-text',
+    sha256: '6b3b26198de02fe49ce000aa388ae7c2ee17275cae5b209f2a3f08dc696a30aa',
+  },
+  {
+    id: 'eu-fgas-certification-implementing-regulation-2024-2215',
+    title:
+      'Commission Implementing Regulation (EU) 2024/2215 establishing, pursuant to Regulation (EU) 2024/573, minimum requirements for certification of natural persons and undertakings for stationary refrigeration, air conditioning and heat pump equipment and other equipment containing fluorinated greenhouse gases or their alternatives, and repealing Implementing Regulation (EU) 2015/2067, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R2215',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -10770,6 +10894,7 @@ function expectedType(ext: string): string {
   if (ext === 'fisconet' || ext === 'codex-text') return 'json';
   if (ext === 'eurlex-text') return 'html';
   if (ext === 'xlsx') return 'spreadsheetml.sheet';
+  if (ext === 'docx') return 'wordprocessingml.document';
   return ext;
 }
 
@@ -11182,7 +11307,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
       problems += 1;
       continue;
     }
-    if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes)) {
+    if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes)) {
       console.error(`${source.id}: expected a ZIP-based ${ext} file; not saved`);
       problems += 1;
       continue;
@@ -11511,10 +11636,10 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
-      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'zip';
+      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'docx' || ext === 'zip';
       if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
-      if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes))
+      if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a ZIP file' };
       if (!binary) {
         const raw = new TextDecoder().decode(bytes);
