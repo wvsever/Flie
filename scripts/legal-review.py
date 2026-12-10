@@ -78,7 +78,7 @@ def queue(shard_dir, coverage_path, index_dir, output, batch_size=20):
     if len(sources) != len(source_rows):
         raise ValueError("duplicate source")
     indexed = {}
-    for p in rows(index_dir / "search-index.jsonl"):
+    for p in index.read_passages(index_dir):
         if p["id"] in indexed:
             raise ValueError("duplicate index passage")
         indexed[p["id"]] = p
@@ -415,7 +415,7 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS):
     today = today or datetime.date.today()
     generated = root / "docs/legal-knowledge/generated"
     indexed = {}
-    for p in rows(generated / "search-index.jsonl"):
+    for p in index.read_passages(generated):
         if p["id"] in indexed:
             raise ValueError("duplicate passage ID")
         indexed[p["id"]] = p

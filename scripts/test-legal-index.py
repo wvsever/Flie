@@ -20,6 +20,25 @@ class LegalIndexTests(unittest.TestCase):
         return dict(id="synthetic", title="Example", authority="LEGISLATION",
                     status="VERIFIED", sha256="a" * 64, **fields)
 
+    def test_per_source_passages_roundtrip_and_stale_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = pathlib.Path(temp)
+            row = {"id": "p-" + "0" * 24, "article": "Art. 1", "kind": "text-range"}
+            files = {"sources.jsonl": index.jsonline({"id": "synthetic", "sha256": "a" * 64,
+                                                      "authority": "LEGISLATION", "status": "VERIFIED"}) + "\n",
+                     "passages/synthetic.jsonl": index.jsonline(row) + "\n"}
+            self.assertEqual(index.sync(files, out, False), 0)
+            self.assertEqual(index.sync(files, out, True), 0)
+            full = list(index.read_passages(out))
+            self.assertEqual(full[0]["source"], "synthetic")
+            self.assertEqual(full[0]["sourceSha256"], "a" * 64)
+            self.assertEqual((full[0]["authority"], full[0]["status"]), ("LEGISLATION", "VERIFIED"))
+            (out / "passages/removed.jsonl").write_text("{}\n")
+            with patch("sys.stderr"):
+                self.assertEqual(index.sync(files, out, True), 1)
+                self.assertEqual(index.sync(files, out, False), 0)
+            self.assertFalse((out / "passages/removed.jsonl").exists())
+
     def test_html_article_and_paragraph(self):
         blocks = index.html_blocks("<head><title>hidden</title></head><p>Art. 30bis. § 1. First.</p>\n<p>§ 2. Second.</p><script>hidden</script><p>Art. 31. Last.</p>")
         self.assertEqual(len(blocks), 3)
