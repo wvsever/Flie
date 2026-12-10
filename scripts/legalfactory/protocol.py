@@ -183,7 +183,7 @@ def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True,
         reasons.append(f"lifecycle {lifecycle}")
     editor = last_editor(results, pid, digest)
     excluded = set(authors) | ({editor} if editor else set())
-    passes, objections = {}, []
+    passes, objections, ignored = {}, [], []
     for r in results:
         if r["phase"] == "IMPROVEMENT":
             continue
@@ -196,7 +196,7 @@ def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True,
                 objections.append(f"{family} {session}: {item['disposition']}"
                                   + (f" with {len(open_blocking)} open material finding(s)" if open_blocking else ""))
             elif session in excluded:
-                objections.append(f"{family} {session} reviewed its own revision")
+                ignored.append(f"{family} {session} reviewed its own revision (not counted)")
             else:
                 passes.setdefault(family, set()).add(session)
         for b in r["blocked"]:
@@ -213,4 +213,6 @@ def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True,
             reasons.append("P0 needs two separate sessions")
     elif not families:
         reasons.append("needs an independent PASS on this digest from Fable or Opus")
+    if reasons:
+        reasons.extend(ignored)
     return not reasons, reasons, sorted(families)
