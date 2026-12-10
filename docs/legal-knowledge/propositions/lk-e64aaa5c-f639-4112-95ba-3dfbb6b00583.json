@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
   "kind": "obligation",
-  "title": "Judicial Code art. 1397: unless the law provides otherwise or the judge orders otherwise by a specially reasoned decision, final judgments are provisionally enforceable notwithstanding appeal and without security unless ordered; subject to the same reservations, opposition or appeal by a defaulting party against a default judgment suspends its enforcement; interlocutory judgments, including all provisional measures, are provisionally enforceable by law; enforcement always requires prior service (art. 1495)",
+  "title": "Judicial Code art. 1397: unless the law provides otherwise or the judge orders otherwise by a specially reasoned decision, final judgments are provisionally enforceable notwithstanding appeal and without security unless ordered; subject to the same reservations, opposition or appeal by a defaulting party against a default judgment suspends its enforcement; interlocutory judgments, including all provisional measures, are provisionally enforceable by law; as a rule a condemnatory decision is enforced only after service (art. 1495), subject to enforcement on the minute of an interim order in extreme necessity (art. 1041)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
   "evidence": [
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Verzet en hoger beroep schorsen de tenuitvoerlegging:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-b2dc31030d8d320192a31b17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij uiterste noodzaak kan de rechter in kort geding of het hof bevel geven tot tenuitvoerlegging van de beschikking of van het arrest (op) de minuut."
     }
   ],
   "actor": {
@@ -72,7 +82,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "As a rule a final judgment can be enforced pending appeal, unless a statutory exception applies or the judge excluded provisional enforcement by a specially reasoned decision; as a rule opposition or appeal by the defaulting party suspends enforcement of a default judgment, subject to the same reservations; judgments before deciding, including provisional measures, are provisionally enforceable by law. Any enforcement requires prior service.",
+    "text": "As a rule a final judgment can be enforced pending appeal, unless a statutory exception applies or the judge excluded provisional enforcement by a specially reasoned decision; as a rule opposition or appeal by the defaulting party suspends enforcement of a default judgment, subject to the same reservations; judgments before deciding, including provisional measures, are provisionally enforceable by law. As a rule a condemnatory decision is enforced only after service.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
   "conditions": [
@@ -81,7 +91,7 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "No order can be enforced before it has been served on the party (art. 1495, first paragraph).",
+      "text": "As a rule no condemnatory decision can be enforced before it has been served on the party (art. 1495, first paragraph).",
       "evidenceIds": ["e4"]
     }
   ],
@@ -97,6 +107,10 @@
     {
       "text": "Appeal judges may in no case prohibit or suspend enforcement of judgments, without prejudice to art. 1066, second paragraph, 6° (not read).",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "In extreme necessity the interim judge or the court may order enforcement of the interim order on the minute (art. 1041, second paragraph); whether service is then still needed is not stated in the saved text and was not researched.",
+      "evidenceIds": ["e7"]
     }
   ],
   "timing": [],
@@ -107,6 +121,7 @@
     "Further rules in the saved Part V that bear on enforcement and were not used as evidence: art. 1401 (provisional enforcement excluded by the first judge can be asked for on appeal), art. 1414 (every judgment allows conservatory attachment, which art. 1397 preserves) and art. 1495, second paragraph (a money judgment still open to the defaulting party's opposition or appeal cannot be enforced until one month after service unless provisional enforcement was ordered). Whether a given judgment is final, interlocutory or by default, and what it says about enforceability, are case facts.",
     "For Flie (proposed DSP-P4 and DSP-P5, not built): recording an appeal never lifts a recorded restriction or stops a recorded penalty exposure; Flie asks the company's lawyer to confirm enforceability and never concludes that work may resume because of an appeal (scenarios DSP-S04, DSP-S10).",
     "LR5 improvement 2026-12-10: action and title no longer say \"only\" and \"always at once\"; statutory exceptions (art. 1399), art. 1402 and the service requirement (art. 1495) added; the unread 2015 transition is no longer described (reviews run-dsp-opus-58bf-a f1, f2, run-dsp-opus-58bf-b f1, f2, f3; f1 MAJOR).",
+    "LR5 improvement 2026-12-10 (second round): \"enforcement always requires prior service\" bounded to condemnatory decisions (art. 1495) and the art. 1041 exception quoted (e7) (final review run-dsp-opus-58bf-c f1 MAJOR, run-dsp-opus-58bf-d f1).",
     "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null
