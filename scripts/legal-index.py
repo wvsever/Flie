@@ -480,6 +480,30 @@ def jsonline(row):
     return json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
 
+PASSAGE_DROPPED = ("source", "sourceSha256", "authority", "status")
+
+
+# Passage rows are stored per source in passages/<source-id>.jsonl without the fields that
+# sources.jsonl already holds (source, sourceSha256, authority, status).
+def read_passages(index_dir):
+    """Yield full passage rows, files sorted by name, row order kept within a source."""
+    sources = {}
+    with (index_dir / "sources.jsonl").open(encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                row = json.loads(line)
+                sources[row["id"]] = row
+    for path in sorted((index_dir / "passages").glob("*.jsonl")):
+        meta = sources.get(path.stem)
+        if meta is None:
+            raise ValueError(f"passage file for unknown source: {path.name}")
+        with path.open(encoding="utf-8") as handle:
+            for line in handle:
+                if line.strip():
+                    yield {**json.loads(line), "source": path.stem, "sourceSha256": meta.get("sha256"),
+                           "authority": meta.get("authority"), "status": meta.get("status")}
+
+
 def manifest(root=ROOT):
     data = json.loads(subprocess.check_output(["node", "scripts/legal-sources.ts", "manifest"], cwd=root))
     ids = set()
@@ -571,7 +595,7 @@ def topics_for(root, sources):
 def build(root=ROOT):
     sources = manifest(root)
     topics, links = topics_for(root, sources)
-    files, index, all_rows = {}, [], []
+    files, index, all_rows, by_source = {}, [], [], {}
     counts = collections.Counter()
     by_id = {s["id"]: s for s in sources}
     # Extraction is I/O and subprocess bound: load sources concurrently, consume in manifest order.
@@ -582,6 +606,7 @@ def build(root=ROOT):
         rows = passages(source, blocks) if blocks else []
         counts[state] += 1
         all_rows.extend(rows)
+        by_source[id_] = rows
         files[f"sources/{id_}.md"] = source_md(source, rows, notes, state, links[id_])
         index.append({"id": id_, "title": source["title"], "authority": source["authority"],
                       "status": source["status"], "extraction": state, "passages": len(rows),
@@ -607,7 +632,10 @@ def build(root=ROOT):
                 lines.append(f"| [{md(row['title'])}](sources/{row['id']}.md) | {row['status']} | {row['extraction']} | {row['passages']} |")
     files["README.md"] = "\n".join(lines) + "\n"
     files["sources.jsonl"] = "".join(jsonline(row) + "\n" for row in index)
-    files["search-index.jsonl"] = "".join(jsonline(row) + "\n" for row in all_rows)
+    for id_, rows in by_source.items():
+        if rows:
+            files[f"passages/{id_}.jsonl"] = "".join(
+                jsonline({k: v for k, v in row.items() if k not in PASSAGE_DROPPED}) + "\n" for row in rows)
     files["coverage.json"] = json.dumps({"sources": len(sources), "passages": len(all_rows),
                                          "extraction": dict(sorted(counts.items()))}, indent=2, sort_keys=True) + "\n"
     print(f"Indexed {len(sources)} sources, {len(all_rows)} ranges: {dict(counts)}", file=sys.stderr)

@@ -35,6 +35,16 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "De uitvoerder van de werken moet vanaf 1 januari 2017 voldoen aan de verplichtingen, vermeld in artikel 6.12.2. tot en met artikel 6.12.7."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Dit hoofdstuk is van toepassing op alle bouw-, sloop- en infrastructuurwerken in openlucht die worden uitgevoerd door een aannemer."
     }
   ],
   "actor": {
@@ -46,6 +56,10 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "Chapter 6.12 applies to all outdoor building, demolition and infrastructure works carried out by a contractor (art. 6.12.1).",
+      "evidenceIds": ["e4"]
+    },
     {
       "text": "Building site (bouwwerf) or road works (wegwerkzaamheden).",
       "evidenceIds": ["e1", "e2"]
@@ -71,16 +85,30 @@
   "limitations": [
     "How these limits relate to traffic signs and the Road Code on a public road under works was not researched. Flie does not track vehicle speed and must not (no continuous location tracking).",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b780fdf3c9602df3f796e704b61955d85c87f7a141be5a8ca3c8475604dbead8",
+    "propositionSha256": "ae5ef862f1119f9da920bd0d4fed81107263e80af570adf798e17346ffc5c84f",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREM II arts. 6.12.1, 6.12.6 and 6.12.8 were read; chapter 6.12 covers open-air building, demolition and infrastructure works by a contractor, and art. 6.12.6 sets the quoted dust speed limits from 1 January 2017. It applies directly to a construction company's sites in Flanders."
-  }
+    "notes": "Reviewed by Fable against the saved texts: Art. 6.12.6 read in full with arts. 6.12.1 and 6.12.8: the 20, 30 and 40 km/h limits and the 3,500 kg threshold match. The chapter scope of art. 6.12.1 was added as a condition. It applies to a construction company as the contractor carrying out outdoor works in Flanders."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

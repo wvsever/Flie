@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1013. Passage ranges: 125744.
+Sources: 1026. Passage ranges: 127025.
 
 ## Extraction status
 
-- EXTRACTED: 989
+- EXTRACTED: 1002
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -259,6 +259,7 @@ Sources: 1013. Passage ranges: 125744.
 | [FOD WASO, how the competent joint committee is determined (not law)](sources/fps-employment-competent-joint-committee.md) | VERIFIED | EXTRACTED | 18 |
 | [FOD WASO, internal service for prevention and protection, with links to the accident record model I.6-1 (not law)](sources/fps-employment-internal-prevention-service-models.md) | VERIFIED | EXTRACTED | 25 |
 | [FPS Employment contact page for the labour inspection (Toezicht op de Sociale Wetten), with the regional directorates and addresses (not law)](sources/fps-employment-labour-inspection-offices.md) | VERIFIED | EXTRACTED | 60 |
+| [FOD WASO news, modernisation of labour law from 1 June 2026: the two Acts of 18 May 2026 (voluntary overtime, work rules and other measures) (not law)](sources/fps-employment-labour-law-modernisation-2026-06-01-news.md) | VERIFIED | EXTRACTED | 12 |
 | [FOD WASO posting information sheet for joint committee 124, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-en.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, French version (not law)](sources/fps-employment-posting-sheet-pc124-fr.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, Dutch version, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-nl.md) | VERIFIED | EXTRACTED | 171 |
@@ -584,8 +585,10 @@ Sources: 1013. Passage ranges: 125744.
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text](sources/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 209 |
 | [VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
+| [VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
 | [VLAREM II annex 1 (classification list), rubrics 16 to 18.7, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 1 (classification list), rubrics 2.3.4.2 to 3.7, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
+| [VLAREM II annex 1 (classification list), rubrics 21 to 29.5.10, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03.md) | VERIFIED | EXTRACTED | 12 |
 | [VLAREM II annex 1 (classification list), rubrics 30 to 36.4, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 4 to 7.14, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
 | [VLAREM II annex 1 (classification list), rubrics 57 to 63, version from 3 November 2026, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
@@ -597,6 +600,7 @@ Sources: 1013. Passage ranges: 125744.
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text](sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 266 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1469 |
+| [VLAREMA art. 4.3.2 (separate offering of business-waste streams), version from 1 January 2027, one Codex Vlaanderen article version](sources/flemish-vlarema-art-4-3-2-2027-01-01.md) | FUTURE_EFFECTIVE | EXTRACTED | 6 |
 | [Flemish Executive decree of 27 March 1985 regulating activities within water-catchment areas and protection zones (Codex Vlaanderen open data)](sources/flemish-water-catchment-activities-decree-1985.md) | VERIFIED | EXTRACTED | 16 |
 | [Flemish government decree of 27 March 1985 on the delineation of water-catchment areas and protection zones (Codex Vlaanderen open data)](sources/flemish-water-catchment-delineation-decree-1985.md) | VERIFIED | EXTRACTED | 40 |
 | [Act of 16 November 2015 on various social provisions, chapter 2 on flexi-jobs](sources/flexi-job-act-2015-11-16.md) | VERIFIED | EXTRACTED | 92 |
@@ -639,6 +643,11 @@ Sources: 1013. Passage ranges: 125744.
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275 3 (withholding exemption for research staff), all historical versions, FisconetPlus](sources/income-tax-code-art-275-3-historical.md) | VERIFIED | EXTRACTED | 134 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), historical versions, FisconetPlus](sources/income-tax-code-art-275-5-historical.md) | VERIFIED | EXTRACTED | 165 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2020, FisconetPlus](sources/income-tax-code-art-275-5-income-2020.md) | VERIFIED | EXTRACTED | 11 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2021, FisconetPlus](sources/income-tax-code-art-275-5-income-2021.md) | VERIFIED | EXTRACTED | 8 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2022, FisconetPlus](sources/income-tax-code-art-275-5-income-2022.md) | VERIFIED | EXTRACTED | 9 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2025, FisconetPlus](sources/income-tax-code-art-275-5-income-2025.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275 9/1 (natural-disaster exemption from paying over withholding tax), historical versions, FisconetPlus](sources/income-tax-code-art-275-9-1-historical.md) | VERIFIED | EXTRACTED | 36 |
@@ -919,6 +928,7 @@ Sources: 1013. Passage ranges: 125744.
 | [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text](sources/sunday-work-education-boarding-royal-decree-1979-11-09.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated](sources/tachograph-royal-decree-2016.md) | VERIFIED | EXTRACTED | 94 |
+| [Act of 20 November 2022 on various tax and financial provisions, Justel text](sources/tax-financial-provisions-act-2022-11-20.md) | VERIFIED | EXTRACTED | 151 |
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
 | [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users](sources/temporary-work-act-1987.md) | VERIFIED | EXTRACTED | 92 |
@@ -1031,6 +1041,7 @@ Sources: 1013. Passage ranges: 125744.
 |---|---|---|---:|
 | [Bouwunie, building holiday 2027 by region (not law)](sources/bouwunie-building-holiday-2027.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
+| [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, Sibelga (unofficial coordination)](sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md) | SECONDARY_SOURCE | EXTRACTED | 869 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
 | [Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)](sources/brussels-public-road-works-ordinance-2018-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
 | [Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)](sources/brussels-renovation-premiums-decree-2022-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
@@ -1069,6 +1080,8 @@ Sources: 1013. Passage ranges: 125744.
 | [Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; footnote 3 names the royal decree of 3 June 2007 and arts. 63/19 and 95/1 of the royal decree implementing the Income Tax Code; an advisory body's advice, not law](sources/crb-advice-2009-251-overtime.md) | SECONDARY_SOURCE | EXTRACTED | 48 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [Data Protection Authority advice 05/2024 of 19 January 2024 on the draft Programme Act, title 5 self-employed, withholding duty (not law)](sources/dpa-advice-2024-05-programme-act-withholding.md) | SECONDARY_SOURCE | EXTRACTED | 50 |
+| [Data Protection Authority advice 142/2026 of 1 July 2026 on the draft royal decree amending the royal decree of 11 February 2014 on electronic attendance registration on temporary or mobile sites (not law)](sources/dpa-advice-2026-142-construction-attendance-royal-decree.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
+| [Data Protection Authority advice 24/2026 of 23 February 2026 on the draft Programme Act, title 6 social fraud, attendance registration (not law)](sources/dpa-advice-2026-24-programme-act-social-fraud-attendance.md) | SECONDARY_SOURCE | EXTRACTED | 18 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
 | [High Council for Prevention and Protection at Work, advice 281 of 2 June 2026 on the draft check-out royal decree (not law)](sources/hrpbw-advice-281-check-out-construction.md) | SECONDARY_SOURCE | EXTRACTED | 6 |

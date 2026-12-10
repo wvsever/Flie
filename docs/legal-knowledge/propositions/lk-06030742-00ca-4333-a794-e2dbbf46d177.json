@@ -18,11 +18,31 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "§ 4. Tenzij anders bepaald in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit en onverminderd andere voorwaarden inzake het voorkomen van geluidshinder zijn rustverstorende werkzaamheden verboden op werkdagen vóór 7 uur en na 19 uur, en op zon- en feestdagen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-577faf214a349a9bf2fde6ea",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 2 van de indelingslijst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5df3a91da09e0d979d427f31",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§ 6. Deze afdeling is niet van toepassing op de inrichtingen, vermeld in de rubrieken 2.2.2, h), 2.3.2, f) en 2.3.3, b), van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Operator of an installation for the processing of waste (section 5.2.1).",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation for the processing of waste classified under rubric 2 of the classification list (chapter 5.2, general provisions of section 5.2.1).",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
     "text": "Do not carry out noise-disturbing activities outside 7:00-19:00 on working days, or at all on Sundays and public holidays.",
@@ -33,6 +53,10 @@
     {
       "text": "The environmental permit may provide otherwise.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Section 5.2.1 does not apply to installations of rubrics 2.2.2, h), 2.3.2, f) and 2.3.3, b) of the classification list.",
+      "evidenceIds": ["e3"]
     }
   ],
   "timing": [
@@ -44,18 +68,33 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "Read by the reviewer in the archived classification list (annex 1 of VLAREM II, version of 3 November 2026, source flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) is the storage and mechanical treatment of waste from one specific construction and demolition site or road work, with at least 50% reused at the place of origin and at most one year of operation, so such a temporary site installation falls outside section 5.2.1 and under subsection 5.2.2.4bis. The heading of rubric 2 also says that provisional storage and sorting of waste at its place of production, with a view to organised regular removal, is not a waste-processing installation, and that for a producer who normally works at external locations the business seat counts as the place of production. A contractor's yard that stores, sorts or crushes waste beyond this (for example rubric 2.2.1 or 2.2.2, a) to g)) is covered; the classification of a given yard was not checked.",
     "'Rustverstorende werkzaamheden' (noise-disturbing activities) is not defined in the passage; other noise conditions (chapter 4.5 and the permit) apply in addition.",
     "Similar quiet-hour rules exist in this batch for coating installations (art. 5.4.3.1.4 § 5) and for garages, car parks and repair workshops (art. 5.15.0.6 § 1, see the separate proposition); municipal police regulations on construction-site noise are a different source and were not compared.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "ae60122c9545d19c713b0c2692c57de115c29495c2f5033a5b1e572e8ecd051a",
+    "registerId": "REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc",
+    "propositionSha256": "2b3d70d61540ee5d7fc5c0425e1d25237a04527763326f34a4609d54cc44507c",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 5.2.1.6, § 4, quiet hours for waste installations match the quotes; the chapter applies to rubric 2. Not legal advice; applicability to a given company or site is not established."
-  }
+    "notes": "Reviewed by Fable against the saved texts: art. 5.2.1.6 in full, the scope article 5.2.1.1 and the parallel art. 5.2.1.2 § 3, and rubric 2 of the archived classification list. Added the scope quote and the exclusion of rubric 2.2.2, h) installations (art. 5.2.1.1 § 6). It applies to a construction company that operates a classified waste sorting or crushing yard, not to waste stored at its own seat for regular removal or to a temporary site crusher. The register entry on noise and working-hour limits fits as a regional quiet-hours rule next to the municipal ones."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

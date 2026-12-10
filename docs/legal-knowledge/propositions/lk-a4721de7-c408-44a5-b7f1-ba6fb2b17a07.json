@@ -38,6 +38,26 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "Als de merkplaat ontbreekt, is het verboden de houder te vullen of te laten vullen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0f774482b41e248fe316019b",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c2725fe15e6d8116eaf96dcb",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Een houder met een rode merkplaat of een houder waarvan de merkplaat ontbreekt, kan niet worden gevuld."
     }
   ],
   "actor": {
@@ -49,6 +69,10 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "Chapter 6.5 applies to private storage installations whose heating-oil tank holds less than 5,000 kg (art. 6.5.1.1, version from 1 January 2025).",
+      "evidenceIds": ["e4"]
+    },
     {
       "text": "A storage installation newly installed under chapter 6.5.",
       "evidenceIds": ["e1"]
@@ -67,23 +91,37 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "If the plate is missing, filling the tank or having it filled is prohibited.",
-      "evidenceIds": ["e3"]
+      "text": "If the plate is missing, filling the tank or having it filled is prohibited; art. 6.5.1.5 (version from 1 January 2025) repeats that a tank with a red plate or without a plate cannot be filled.",
+      "evidenceIds": ["e3", "e5"]
     }
   ],
   "limitations": [
-    "Chapter 6.5 concerns private heating-oil tanks below a size threshold (its heading in the source reads 'van minder dan 5000 kg'); scope, the meaning of 'erkende technicus' under VLAREL and the inspection intervals were not read here.",
+    "Chapter 6.5 was read at the review of 10 December 2026 (arts. 6.5.1.1 to 6.5.4.4; most articles have versions from 1 January 2025, art. 6.5.4.3 from 5 September 2016). The installation is placed under the supervision of the recognised technician or environmental expert, who also draws up the certificate (arts. 6.5.4.1 and 6.5.4.4). Which VLAREL recognition 'erkende technicus' means and the inspection intervals of the later articles are not claimed here.",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "d6d432a3722e3d6f4caf024ef661e83d68338f31ac636e5fb118c75a0cd93434",
+    "propositionSha256": "5c69aca2c833ce9f390b7ef292a9ea6b8ff31948eaeaae640c546f2916648c86",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 6.5.4.3 was read with arts. 6.5.1.1, 6.5.1.5 and 6.5.4.1 to 6.5.4.4 of chapter 6.5 and supports the green plate, its data and the filling ban. It applies to a heating installer placing private heating-oil tanks under 5,000 kg in Flanders."
-  }
+    "notes": "Reviewed by Fable against the saved texts: read art. 6.5.4.3 and chapter 6.5 around it (arts. 6.5.1.1 to 6.5.4.4). The one-month term, the plate data and the filling ban match; the chapter scope and art. 6.5.1.5 were added with quotes, and the limitation that the scope was not read was corrected. It applies to a field-service company that installs private heating-oil tanks in Flanders."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

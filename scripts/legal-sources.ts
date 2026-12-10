@@ -7939,6 +7939,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8e133c61edadd3f490759d7a84c5889172b1705afe08176f24c01546c4cea076',
   },
   {
+    id: 'dpa-advice-2026-24-programme-act-social-fraud-attendance',
+    title:
+      'Data Protection Authority advice 24/2026 of 23 February 2026 on the draft Programme Act, title 6 social fraud, attendance registration (not law)',
+    url: 'https://www.autoriteprotectiondonnees.be/publications/avis-n0-24-2026.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '928e01d815b55cfeeb41cb06046d99699613a65f79c6fdd9770126d74953a554',
+  },
+  {
+    id: 'dpa-advice-2026-142-construction-attendance-royal-decree',
+    title:
+      'Data Protection Authority advice 142/2026 of 1 July 2026 on the draft royal decree amending the royal decree of 11 February 2014 on electronic attendance registration on temporary or mobile sites (not law)',
+    url: 'https://www.autoriteprotectiondonnees.be/publications/avis-n0-142-2026.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'ed4e876a7c344132ccdd4e72e275028c0154e8231cf3829d5ea1b0bfac9ec7a6',
+  },
+  {
     id: 'bouwunie-building-holiday-2027',
     title: 'Bouwunie, building holiday 2027 by region (not law)',
     url: 'https://www.bouwunie.be/sites/default/files/2026-10/Bouwvakantie%202027.pdf',
@@ -8188,6 +8210,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '3aa4aa357c83ae715d1ec8a6ea6157129ccdfbff27fde8cd466df87bc7ef4eb0',
+  },
+  {
+    id: 'fps-employment-labour-law-modernisation-2026-06-01-news',
+    title:
+      'FOD WASO news, modernisation of labour law from 1 June 2026: the two Acts of 18 May 2026 (voluntary overtime, work rules and other measures) (not law)',
+    url: 'https://werk.belgie.be/nl/news/modernisering-van-het-arbeidsrecht-vanaf-1-juni-2026-nieuwe-maatregelen-die-uitvoering-geven',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'd626a6e07ba20f4e97368b864a28d735ae3dd0ced27b64f7a5df6d85ef7c81f5',
   },
   {
     id: 'brugel-decision-80-2018-technical-regulations',
@@ -9418,6 +9451,71 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530',
+  },
+  {
+    id: 'income-tax-code-art-275-5-historical',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), historical versions, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/e4feeac7-f4d7-4d8f-9293-07923e286755',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '1f536598d8a65463c74eec5ceb7d900b06039a506b991976a26140f13e93328b',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2020',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2020, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/0326ef5d-17a7-4b0d-99fa-3d96baeeb0e5',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd324448fe6a65a9c5c2843806e4bc1926bc86a166b4f8fae5d4371b7a3f7fad8',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2021',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2021, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/eb7540a6-ee23-4b24-99a2-374c4761d6ce',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '4304f0d989e8363c37e28519f45fde45b820ac9f409e9580cf272c2fe9c045df',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2022',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2022, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/9031c83a-a844-47ab-8450-feb240340f59',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd8c0e5541a860bffadf0f5e2997a88ce3231e64ff9cbb7d330e2484c6b8a8068',
+  },
+  {
+    id: 'income-tax-code-art-275-5-income-2025',
+    title:
+      'Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2025, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/62594124-fdb2-4f9c-88d8-5a15bca513cf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '1b8c8ba1f8313ebf1081d16297fc5201f462955e74ca3d7b56dcdce7a58db293',
+  },
+  {
+    id: 'tax-financial-provisions-act-2022-11-20',
+    title: 'Act of 20 November 2022 on various tax and financial provisions, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/11/20/2022034191/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20c0433c5e64ab4794cec4d6e49c463e8ca8fc045b1f1aaf728ef7f6bcb3c173',
   },
   {
     id: 'news-flexi-job-scope-2026-06-22',
@@ -10778,6 +10876,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd',
   },
   {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553165',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e',
+  },
+  {
     id: 'flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03',
     title:
       'VLAREM II annex 1 (classification list), rubrics 16 to 18.7, version from 3 November 2026, one Codex Vlaanderen article version with its table',
@@ -10798,6 +10907,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'json',
     sha256: '5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 21 to 29.5.10, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553168',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'd42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b',
   },
   {
     id: 'flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03',
@@ -10947,6 +11067,21 @@ const SOURCES: readonly LegalSource[] = [
     },
   },
   {
+    id: 'brussels-electricity-technical-regulation-coordinated-2026-04-01',
+    title:
+      'Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, Sibelga (unofficial coordination)',
+    url: 'https://www.sibelga.be/asset/file/78ad96bc-e591-11ef-9dff-005056970ffd',
+    how: 'browser',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc',
+    excerptOf: {
+      originalSha256: '501973c61ce69e005f8e6bfe1ef530a568b061b7389f816a7356770e5079763c',
+      pages: '1-194',
+    },
+  },
+  {
     id: 'brugel-decision-260-2024-gas-technical-regulation',
     title:
       'Brugel decision 260 of 21 February 2024 approving the proposed amendment of certain provisions of the technical regulation for the Brussels gas distribution grid (decision only, without the regulation text)',
@@ -11025,6 +11160,18 @@ const SOURCES: readonly LegalSource[] = [
     effectiveFrom: '2026-12-12',
     ext: 'json',
     sha256: 'a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a',
+  },
+  {
+    id: 'flemish-vlarema-art-4-3-2-2027-01-01',
+    title:
+      'VLAREMA art. 4.3.2 (separate offering of business-waste streams), version from 1 January 2027, one Codex Vlaanderen article version',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1512906',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'FUTURE_EFFECTIVE',
+    effectiveFrom: '2027-01-01',
+    ext: 'json',
+    sha256: '55b1e3c5e225763a13203c287293ec4dddad38c8b889f323ace800d8e246b4ff',
   },
   {
     id: 'eu-fgas-certification-implementing-regulation-2015-2067',

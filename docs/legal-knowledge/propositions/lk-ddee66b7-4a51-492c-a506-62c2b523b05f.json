@@ -80,6 +80,10 @@
   },
   "conditions": [
     {
+      "text": "The five-year rule applies unless another term is set under § 1 of the article or in the following sections.",
+      "evidenceIds": ["e1", "e5"]
+    },
+    {
       "text": "A shorter maximum term set in the previous certificate must be respected.",
       "evidenceIds": ["e2"]
     }
@@ -108,18 +112,32 @@
   ],
   "limitations": [
     "Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists arts. 5.16.1.8 and 5.17.3.1.8 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "The two articles carry the same rule for chapter 5.16 (treatment of gases) and section 5.17.3 (stores of dangerous gases); which installations each covers depends on the classification list (rubrics 16 and 17), which was not read. The 5.16.1.8 equivalent of the LPG and vacuum-tank details (§ 1, b) was not compared word by word.",
-    "§ 1 also allows the expert to change internal-examination intervals (up to ten years, or twenty in the permit) and to accept alternative methods; those options are not claimed here. Whether the royal decree of 21 October 1968 on LPG stores still adds federal duties was not checked.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "The two articles carry the same rule for chapter 5.16 (gases) and section 5.17.3 (stores of dangerous gases). Compared at review: § 1, b) is the same in both for LPG tanks and vacuum-insulated tanks. They differ for compressed-air vessels, which always need an internal examination: art. 5.16.1.8 sets the threshold at PS x V above 3,000 bar.litre (PS more than 4 bar gauge) or PS above 3,000 bar, art. 5.17.3.1.8 at a content above 300 litres. Other gas tanks need an internal examination as well, unless an expert's risk analysis shows no internal corrosion can occur. These points are not claimed here. Rubric 17.1.2.2 (annex 1, version from 3 November 2026, read at review) classifies every store of dangerous gases in fixed reservoirs: class 3 up to 3,000 litres water capacity, class 2 up to 10,000 litres, class 1 above.",
+    "§ 1 also allows the expert to change internal-examination intervals (up to ten years, or twenty in the permit) and to accept alternative methods; those options are not claimed here. The federal royal decree of 21 October 1968 on LPG stores is saved (source propane-butane-stores-royal-decree-1968) but was not compared for this proposition.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "d3a8a41803d2a16fcf3107b8f50ebc77a34806f4c32e2ff8a47567738675cbe5",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREM II arts. 5.16.1.8 § 2 and 5.17.3.1.8 (version from 23 February 2017) were read and support the five-yearly expert examinations, the six-year term for vacuum-insulated tanks in art. 5.17.3.1.8 and the LPG tank regimes either side of 13,000 litres. It concerns a company operating or servicing fixed LPG or other gas tanks in Flanders."
-  }
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II arts. 5.16.1.8 and 5.17.3.1.8 read in full and compared paragraph by paragraph, with art. 5.16.1.9 and the rubric 17.1.2.2 rows of annex 1; every claim has a quote that says it. It applies to a construction or field-service company that keeps a fixed propane or LPG tank at its depot, or that installs and services such tanks for customers."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
