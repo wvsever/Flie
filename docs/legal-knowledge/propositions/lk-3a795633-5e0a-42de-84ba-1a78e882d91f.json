@@ -45,6 +45,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het verschuldigd bedrag op het attest is meer dan 15% van het te betalen bedrag (excl. btw) u moet 15% van het totaalbedrag van de factuur (excl. btw) inhouden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoger is dan of gelijk aan 7.143 euro"
+    },
+    {
+      "id": "e6",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e7",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-ca666b97bb201a4a20e8cb9b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het factuurbedrag hoger is dan 7143 euro (excl. btw)"
     }
   ],
   "actor": {
@@ -52,10 +92,14 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "If paying within the certificate's validity, the payer limits the tax withholding to the amount owed on the certificate when that is less than 15% of the amount payable (excl. VAT), otherwise withholds 15% of the total invoice amount (excl. VAT).",
-    "evidenceIds": ["e3", "e4"]
+    "text": "If paying within the certificate's validity, the payer limits the tax withholding to the amount owed on the certificate when that is less than 15% of the amount payable (excl. VAT), otherwise withholds 15% (excl. VAT). RSZ's FAQ words the base as the total invoice amount; art. 55, §§ 1 and 2 of the Recovery Code take 15% of the amount the payer owes, excl. VAT, which differs from the invoice total for a part payment. The withholding is in any case capped at the debts at the time of payment (art. 55, § 3).",
+    "evidenceIds": ["e3", "e4", "e6", "e7"]
   },
   "conditions": [
+    {
+      "text": "The certificate route applies to invoices of at least EUR 7,143 excl. VAT: art. 55, § 5 of the Recovery Code says 'hoger dan of gelijk aan 7.143 euro' (higher than or equal to); RSZ's FAQ says 'hoger is dan 7143 euro' (higher than), a boundary discrepancy between guidance and law, the law being the default. See lk-72747e17-681b-444b-afae-a33dd8e23edc (statute) and lk-a720aeae-8271-4660-a27d-9f77632bcf5e (FOD circular) for the same rule from other sources.",
+      "evidenceIds": ["e5", "e8"]
+    },
     {
       "text": "Payment is made within the 20-day validity of the certificate.",
       "evidenceIds": ["e2"]
@@ -76,7 +120,8 @@
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
-    "The case where the certificate amount equals exactly 15% is not addressed; verify art. 55 Recovery Code and FOD Financiën guidance.",
+    "The case where the certificate amount equals exactly 15% needs no separate rule: at equality both branches give the same amount, and art. 55, § 3 of the Recovery Code caps the withholding at the debts at the time of payment.",
+    "The 20-day validity is stated here on RSZ guidance only; art. 55, § 5 leaves the period to the King and FOD circular 2024/C/88 repeats 20 days. The royal decree fixing it was not located in the archive. What applies when payment falls after the 20 days is not claimed.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
   "secondOpinions": [
