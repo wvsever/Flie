@@ -8,7 +8,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, metrics, queue, results  # noqa: E402
+from legalfactory import claims, metrics, queue, record, results  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_LEDGER = "docs/legal-knowledge/review/claims.json"
@@ -148,6 +148,21 @@ def cmd_impact(args):
     return 0
 
 
+def cmd_record(args):
+    directory = pathlib.Path(args.results).resolve()
+    if directory != (ROOT / queue.RESULTS).resolve():
+        sys.exit(f"record: result files are referenced by repository path; --results must be {queue.RESULTS}")
+    snap, _ = full_snapshot(ROOT)
+    validator, topics = record.default_validator(ROOT)
+    try:
+        summary = record.run(ROOT, snap, topics, validator, args.ids, args.report, args.dry_run)
+    except record.RecordError as error:
+        print(f"record: {error}", file=sys.stderr)
+        return 1
+    print(json.dumps(summary, ensure_ascii=False, sort_keys=True, indent=1))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -194,6 +209,11 @@ def main(argv=None):
     s = add("validate", cmd_validate)
     s.add_argument("--results")
     s.add_argument("--package", help="queue or package file to reconcile results against")
+    s = add("record", cmd_record, help="transcribe factory-ready results into review and secondOpinions")
+    s.add_argument("--results", required=True, help=f"must be {queue.RESULTS}")
+    s.add_argument("--ids", nargs="+", metavar="ID")
+    s.add_argument("--report", help="docs/legal-knowledge/research-results/<name>.md (needed for second opinions)")
+    s.add_argument("--dry-run", action="store_true")
     s = add("metrics", cmd_metrics)
     s.add_argument("--output")
     s.add_argument("--as-of")

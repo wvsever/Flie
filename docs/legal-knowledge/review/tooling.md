@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Orchestration plan](orchestration.md) · [Protocol](review-protocol.md)
 
-Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus. CI runs the synthetic-fixture tests (`python3 scripts/test-legal-factory.py`); the corpus-wide commands are run by hand.
+Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus; `record` writes propositions and one report and nothing else. CI runs the synthetic-fixture tests (`python3 scripts/test-legal-factory.py`); the corpus-wide commands are run by hand.
 
 ## Commands
 
@@ -15,6 +15,7 @@ Python 3 standard library only, in `scripts/legalfactory/` with the command line
 | `complete --package ID --session S [--blocked ID...]` | Finish a claim. Re-reads the corpus and exits 2 with STALE, recording the state, if any member digest changed. |
 | `validate [--results DIR] [--package F]` | Validate result files and their names; with `--package` reconcile against a queue or package file. Exit 1 on any problem. |
 | `metrics [--output DIR] [--as-of DATE]` | Write `metrics.json` and `metrics.md`. |
+| `record --results docs/legal-knowledge/review/results [--ids ID...] [--report docs/legal-knowledge/research-results/NAME.md] [--dry-run]` | Transcribe factory results into the formal fields. Writes `review` only for a factory-ready proposition whose review is missing or stale and whose passing session states "Applicability checked: yes" (FINAL_REVIEW first, then latest; never a session that wrote the digest), and adds a `secondOpinions` entry (verdict OK, bound to the digest, session and result file) for every other clean PASS on the current digest. Needs `--report` when it adds a second opinion: one section per session, heading = session ID. A 1.1.0 file is migrated first. Only those fields change; existing second opinions are kept. Everything is validated with `legal-review.py` rules before any write, and any failure aborts the run. Prints a JSON summary (written, already recorded, ready but not recorded with reason, not ready). |
 | `impact ID...` | Records affected, directly or transitively, through the graph (needs `graph.py`). |
 
 Claim commands take `--ledger` (default `docs/legal-knowledge/review/claims.json`, not committed) and `--base-revision N` for compare-and-set. A conflict exits 3.
