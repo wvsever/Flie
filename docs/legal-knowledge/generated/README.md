@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 948. Passage ranges: 117415.
+Sources: 951. Passage ranges: 117581.
 
 ## Extraction status
 
-- EXTRACTED: 926
+- EXTRACTED: 929
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -662,6 +662,7 @@ Sources: 948. Passage ranges: 117415.
 | [Act of 2 August 2002 on late payment in commercial transactions](sources/late-payment-act-2002.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 19 April 2026 defining light work under art. 7.15 of the Labour Act of 16 March 1971, Justel](sources/light-work-royal-decree-2026-04-19.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated](sources/limosa-royal-decree-2007-03-20.md) | VERIFIED | EXTRACTED | 47 |
+| [Act of 11 November 2013 amending chapter 8 of title IV of the Programme Act (I) of 27 December 2006 and the Social Penal Code (Limosa, trainees)](sources/limosa-trainees-act-2013-11-11.md) | VERIFIED | EXTRACTED | 25 |
 | [Royal decree of 26 March 2020 raising the mobility-allowance ceiling in art. 19 of the royal decree of 28 November 1969](sources/mobility-allowance-ceiling-royal-decree-2020-03-26.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)](sources/mobility-allowance-ceiling-royal-decree-2024-05-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 25 November 2021 on the fiscal and social greening of mobility, Justel consolidated text](sources/mobility-greening-act-2021-11-25.md) | VERIFIED | EXTRACTED | 67 |
@@ -865,6 +866,7 @@ Sources: 948. Passage ranges: 117415.
 | [Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated text (art. 23bis, departure holiday pay)](sources/social-security-principles-act-1981.md) | VERIFIED | EXTRACTED | 127 |
 | [Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX)](sources/special-act-institutional-reform-1980-08-08.md) | VERIFIED | EXTRACTED | 238 |
 | [Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)](sources/subcontracting-act-2024-05-15.md) | VERIFIED | EXTRACTED | 252 |
+| [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated](sources/tachograph-royal-decree-2016.md) | VERIFIED | EXTRACTED | 94 |
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
@@ -904,6 +906,7 @@ Sources: 948. Passage ranges: 117415.
 | [Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated](sources/vehicle-technical-royal-decree-1968.md) | VERIFIED | EXTRACTED | 749 |
 | [Act of 18 May 2026 amending the rules on voluntary overtime and the Social Penal Code, Justel text](sources/voluntary-overtime-social-penal-code-act-2026-05-18.md) | VERIFIED | EXTRACTED | 25 |
 | [Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text](sources/wage-protection-act-1965.md) | VERIFIED | EXTRACTED | 128 |
+| [Walloon CoDT regulatory part, annex to art. R.IV.1-1 (nomenclature of exempt, limited-impact and architect-free works), Wallex consolidated version applicable from 1 May 2025, French](sources/walloon-codt-r-iv-1-1-nomenclature-wallex-2025.md) | VERIFIED | EXTRACTED | 126 |
 | [Walloon government decree of 27 May 2004 on temporary storage of waste on construction or demolition sites, unofficial coordination including 2009 and 2017 amendments](sources/walloon-construction-waste-storage-2004.md) | SECONDARY_SOURCE | EXTRACTED | 27 |
 | [Walloon decree of 11 March 1999 on environmental permits, Wallex consolidation](sources/walloon-environmental-permit-decree-1999.md) | VERIFIED | EXTRACTED | 608 |
 | [Walloon government decree of 21 March 2024 on exceptional vehicles and transport authorisations, in force 1 March 2024, repealing most of the 2010 royal decree in Wallonia only, Wallex](sources/walloon-exceptional-vehicles-decree-2024.md) | VERIFIED | EXTRACTED | 187 |
