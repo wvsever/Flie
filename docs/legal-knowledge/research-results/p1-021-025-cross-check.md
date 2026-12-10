@@ -1375,3 +1375,25 @@ Still open:
 - the royal decrees of 19 May 2022 and 20 November 2026 themselves, read here only through FisconetPlus;
 - how team work was declared from 2018 to March 2022;
 - which act wrote the one-third norm into art. 275/5, § 5.
+
+## Amending royal decrees saved, 9 December 2026
+
+The instruments behind the FisconetPlus texts of the previous section are now saved as Justel texts:
+
+- the royal decrees of 19 July 2018, 20 December 2020, 19 May 2022 and 20 November 2026;
+- the historical versions of annexes IIIbis and IIIter.
+
+They confirm the readings above and settle how team work was declared from 2018 to March 2022:
+
+- [lk-88603477](../propositions/lk-88603477-78d9-4482-abd9-18294a907d8b.json):
+  - The royal decree of 20 December 2020, art. 12, c) to e), put construction team work into art. 95², § 3, c, 7°, with effect from 2018 (art. 19; `income-tax-royal-decrees-amendment-2020-12-20` `p-e0f16db811924f010d9b4bb5`, `p-5737770ba39ecc103a894521`). The rate was 3 pct. from 2018, 6 pct. from 2019 and 18 pct. from 2020.
+  - The same decree's art. 14 added code 57 (`p-21d591202982f7c111acb8a0`).
+  - The lower-of rule and the separate item date from the royal decree of 19 May 2022, from 1 April 2022 (`kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2` `p-56f5abbc0c28dcfad95d814a`, `p-55f322ab5f93bc0494595b75`).
+  - Three returns from 1 January 2027 rest on the royal decree of 20 November 2026 (`p-d0d0aaaf4afae404c69d6a0b`, `p-cecef2ba15bc42409d3b7211`).
+  - The earlier line saying the 2018 to 2022 period was unsettled is corrected.
+- [lk-251e81ce](../propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json): annex IIIter had no proof point for team work before point V/3, which the royal decree of 19 May 2022 inserted (art. 3, `p-c518f90fca711a7b6ff23143`). Until then only the circulars' optional list applied, so row 48 of the conflict register concerns pay from 1 April 2022.
+- [lk-f9606072](../propositions/lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json): the 3, 6 and 18 pct. appear in the return rules too.
+
+The royal decree of 19 July 2018 concerns arts. 275/1, 275/3 and 275/7 only, so it says nothing about team work.
+
+Still open on this subject: which act wrote the one-third norm into art. 275/5, § 5 WIB 92.

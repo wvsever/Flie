@@ -695,7 +695,7 @@ Not recorded as rows: the PC 124 agency-work agreement of 2014 limits agency wor
 
 | # | Conflict | Readings and sources | Kind | Elsewhere |
 |---|---|---|---|---|
-| 48 | Nominative list for the construction team-work withholding exemption | Law against guidance: annex IIIter KB/WIB 92, point V/3 (version for income 2026, FisconetPlus), applying art. 95², § 4, says the employer "moet" keep a monthly nominative list per worker (hours of team work on site, paid suspended hours, total hours, sites, pay, tax withheld, gross hourly wage) and per site proof of the art. 30bis declaration; circular 2020/C/38 (*not law*) says the employer "may" keep a list with identity and period. Added on 9 December 2026 ([lk-251e81ce](legal-knowledge/propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json)). | Documentation only (Flie does not claim the exemption; its records must not be presented as proof) | — |
+| 48 | Nominative list for the construction team-work withholding exemption | Law against guidance: annex IIIter KB/WIB 92, point V/3 (version for income 2026, FisconetPlus), applying art. 95², § 4, says the employer "moet" keep a monthly nominative list per worker (hours of team work on site, paid suspended hours, total hours, sites, pay, tax withheld, gross hourly wage) and per site proof of the art. 30bis declaration; circular 2020/C/38 (*not law*) says the employer "may" keep a list with identity and period. The annex point applies to pay from 1 April 2022 (royal decree of 19 May 2022, art. 3); before that only the circular spoke of a list. Added on 9 December 2026 ([lk-251e81ce](legal-knowledge/propositions/lk-251e81ce-8b55-458e-bb92-00471f68b53e.json)). | Documentation only (Flie does not claim the exemption; its records must not be presented as proof) | — |
 
 ## Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c
 
@@ -727,3 +727,22 @@ Propositions [lk-c9bcbdb4](legal-knowledge/propositions/lk-c9bcbdb4-8936-4522-84
 **Flie behaviour** — Warning only, never a block, and no company-set value is needed, because no number or date depends on the answer. Today a shift planned on a day the company recorded as a rest day already gets the neutral day-off warning ([ADR 0033](adr/0033-company-calendar.md#amendment-a-reason-is-optional-on-a-day-off-4-december-2026), [D-935cac80-74d5-4432-a859-66e6421db681](decisions-details.md#d-935cac80-74d5-4432-a859-66e6421db681)). Proposed, not built: for a PC 124 manual worker on a statutory rest day, the warning may say that the work "may be prohibited (royal decree no. 213, art. 3; Social Penal Code art. 156)" and name the two exceptions of art. 3.
 
 **Evidence that closes it** — A legal instrument that amends arts. 3 and 4 or the annual decrees, or case law the company's advisor relies on.
+
+## Q-1b9e957f-df6d-4612-8d9b-2cb628dfbbb0
+
+**Whether the royal decree of 21 October 1968 on propane and butane stores still applies in Flanders**
+
+**Question** — VLAREM II's distance rule for fixed gas tanks (art. 5.17.3.3.3) does not cover LPG tanks; for those it refers to art. 3 of the royal decree of 21 October 1968, which sets the tank distances and the size of the fire zone. Does that decree still apply in Flanders?
+
+**Readings and sources** —
+- *It applies:* the Flemish decree of 1992 that repealed it for Flanders from 1 January 1993 was annulled by Council of State judgment no. 52.260 of 16 March 1995; VLAREM II (1995) applies its LPG rules "met behoud van de toepassing" of the 1968 decree (art. 5.17.3.3.1 § 1) and refers to its art. 3 (art. 5.17.3.3.10 § 1, 1°) (`flemish-vlarem-ii-1995`, passages `p-aebfeaa35e2e35ad48ad398b` and `p-4ee5bea83819e35782dc601c`).
+- *It does not, or not fully:* Justel's consolidated text (updated to 28 July 2005) still records the repeal for Flanders; the annulment judgment was not published in the Official Gazette and its effect was not verified; arts. 4 to 13 and 17 were repealed for pressure equipment placed on the market after 29 November 1999 (`propane-butane-stores-royal-decree-1968`, passage `p-e3db9eea53d5bffd15504b3f`).
+- Documentation only: the two texts also differ on the filling vapour-pressure temperatures (40/35 °C against 50/40 °C) and on the overpressure margin of pipes (50 % against 20 %).
+
+Propositions [lk-0d248a2a](legal-knowledge/propositions/lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081.json) (the 1968 decree), [lk-9db3e2db](legal-knowledge/propositions/lk-9db3e2db-4232-487c-a2da-6b2cab3605d1.json), [lk-2a2ca13d](legal-knowledge/propositions/lk-2a2ca13d-80ad-407d-9928-14c72c57f101.json), [lk-71c30487](legal-knowledge/propositions/lk-71c30487-22c2-4086-82e4-2339fc8739b3.json) and [lk-77928660](legal-knowledge/propositions/lk-77928660-be24-404a-bd64-61986c2687b2.json); research report [P1-078](legal-knowledge/research-results/p1-078.md).
+
+**Status** — Open, recorded on 9 December 2026. **Kind** — A conflict between legal sources on whether an instrument is in force ([D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28)). **Owner** — Each company's administrator with its own advisor; the project keeps the record.
+
+**Flie behaviour** — None today: Flie shows no LPG tank distances or fire zones, so the conflict is recorded as documentation only. Default *unknown*. If a later slice shows depot storage rules, it shows both readings, lets the administrator record the value the company applies with who set it, when and on whose advice, shows it as the company's own unvalidated value, never claims compliance because of it and never blocks a worker on it.
+
+**Evidence that closes it** — The published annulment judgment or a legal instrument that expressly repeals or confirms the 1968 decree for Flanders.
