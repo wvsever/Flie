@@ -23,7 +23,9 @@
     "lk-bb6f566c-0992-4b97-9f09-6ac11cac0d32",
     "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
     "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
-    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b"
+    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+    "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "lk-0701aa37-7621-499d-ac87-b74a2fa0608f"
   ],
   "items": [
     {
@@ -550,6 +552,80 @@
       ],
       "notes": "LR5 improvement 2026-12-10: scope limitation on § 10 added.",
       "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+      "inputSha256": "31e26c923d2012bd7d01456906cfc3e78018722144eda65a6537e251219f4943",
+      "outputSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "Raised by the improver, not by a reviewer, as a consequence of the CURRENCY findings on lk-49633d77 (Opus a f1 CRITICAL, Opus b f1 MAJOR). Successor of lk-49633d77-569c-4937-a61a-472a4634161d (art. 23 as first published, applied until 31 August 2013). This record states the current art. 23 third and fourth paragraphs from the consolidated text: the 2007 third paragraph (separate letter, signed RSZ form, works identification number, stage of works, invoice copy) was replaced by KB 2013-07-17/22 art. 4, in force 1 September 2013 (Justel note 1). The graph requires the SUPERSEDED record's successors to carry a SUPERSEDES back-edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "resolutionNote": "Added one SUPERSEDES relationship to lk-49633d77-569c-4937-a61a-472a4634161d citing this record's own evidence, migrated schemaVersion to 1.2.0 and added one dated LR5 limitation line. Claims (actor, action, conditions, exceptions, timing, quantities, evidence) are unchanged. The digest changed because relationships and limitations are in the digest, so the formal review, which bound only the previous digest, was set to null to be re-recorded after review.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-c965d1374b1549b8d5246d64",
+            "p-043dc82d3e2cb88de31fdf2c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "notes": "Out-of-package successor edited for the supersession of lk-49633d77; only the SUPERSEDES edge, a limitation line, the schema version and the review reset changed. Added to assigned because the protocol requires every item to be assigned; it is not a member of the package manifest."
+    },
+    {
+      "propositionId": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+      "inputSha256": "2b9df4e6ac5b0ef2ab13462f601fcc1c30763cd162e3af001e924879e5b62ef4",
+      "outputSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "explanation": "Raised by the improver, not by a reviewer, as a consequence of the CURRENCY findings on lk-49633d77 (Opus a f1 CRITICAL, Opus b f1 MAJOR). Successor of lk-49633d77-569c-4937-a61a-472a4634161d for the last paragraph of art. 23 (RSZ may ask for further information or documents), which the 2007 record held as a condition; the consolidated text extends it to art. 30ter, § 4 (KB 2013-07-17/22, in force 1 September 2013). The graph requires the SUPERSEDED record's successors to carry a SUPERSEDES back-edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Added one SUPERSEDES relationship to lk-49633d77-569c-4937-a61a-472a4634161d citing this record's own evidence, migrated schemaVersion to 1.2.0 and added one dated LR5 limitation line. Claims (actor, action, conditions, exceptions, timing, quantities, evidence) are unchanged. The digest changed because relationships and limitations are in the digest, so the formal review, which bound only the previous digest, was set to null to be re-recorded after review.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-c965d1374b1549b8d5246d64",
+            "p-043dc82d3e2cb88de31fdf2c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "notes": "Out-of-package successor edited for the supersession of lk-49633d77; only the SUPERSEDES edge, a limitation line, the schema version and the review reset changed. Added to assigned because the protocol requires every item to be assigned; it is not a member of the package manifest."
     }
   ],
   "blocked": [],
