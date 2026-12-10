@@ -49,11 +49,21 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "§ 1. In de lokalen of op de plaatsen waar gassen gekenmerkt door gevarenpictogram GHS02 volgens de CLP-verordening geproduceerd, opgeslagen of behandeld worden, moeten de nodige maatregelen worden getroffen om de vorming van gevaarlijke elektrostatische ladingen te voorkomen"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-25899327a8da70b915a15994",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen vermeld in rubriek 16 van de indelingslijst."
     }
   ],
   "actor": {
     "text": "Operator of an installation for gases classified under rubric 16, and persons working in its rooms or places where GHS02 gases are produced, stored or handled (including maintenance or construction contractors).",
-    "evidenceIds": ["e1", "e4"]
+    "evidenceIds": ["e1", "e4", "e5"]
   },
   "action": {
     "text": "Use no fire, open flame or spark-producing equipment, do not smoke, and do not drive in with motor vehicles, except for the listed purposes with the precautions set by the operator.",
@@ -89,9 +99,26 @@
   ],
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "Chapter 5.16 applies to installations under rubric 16 of the classification list (art. 5.16.1.1, read as context only); the rubric thresholds for storing gas cylinders were not read, so whether a contractor's depot with propane or acetylene cylinders is covered was not verified.",
+    "Read by the reviewer in the archived classification list (annex 1 of VLAREM II, version of 3 November 2026, source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03): rubric 16 is the treatment of gases (production, separation, physical treatment such as compressors and cooling installations from 5 kW, non-household filling of mobile containers and refuelling, natural gas). Storage of dangerous gases in mobile containers is rubric 17.1.2.1 (from 300 litres of water capacity), with its own conditions in section 5.17.3, which were not read. A contractor's depot with propane or acetylene cylinders is therefore not a rubric 16 installation because of that storage alone; air compressors used temporarily at road, construction and demolition works are not classified under rubric 16.3.",
     "Federal well-being rules on hot work and explosive atmospheres apply alongside and were not compared.",
-    "Unreviewed research proposition, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "propositionSha256": "15955c2f79f13a9faafa8068019f58a82445c9cb8d5d85f026a9ae1661e7d0aa",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 5.16.1.2 in full, the scope article 5.16.1.1 and rubrics 16 and 17.1 of the archived classification list. Added the scope quote and replaced a limitation that pointed to rubric 16 for cylinder storage. It applies to a construction or field-service company that does maintenance or construction work, hot work included, inside a rubric 16 gas installation, or that operates one."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    }
+  ]
 }
