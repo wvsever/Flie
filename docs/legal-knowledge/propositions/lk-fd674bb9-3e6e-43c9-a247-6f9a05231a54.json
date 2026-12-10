@@ -148,6 +148,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Minister bepaalt welke documenten daartoe moeten worden voorgelegd."
+    },
+    {
+      "id": "e15",
+      "sourceId": "contractor-recognition-royal-decree-1991",
+      "sourceSha256": "65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1",
+      "passageId": "p-3c00951969349a16f17e7f6b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt vastgesteld op (75 000 EUR), exclusief B.T.W., voor de in categorie"
+    },
+    {
+      "id": "e16",
+      "sourceId": "contractor-recognition-royal-decree-1991",
+      "sourceSha256": "65b34f43a4f5ba81a69b063751ac008c73f71ddcfbc3be809bb6c68ca12350b1",
+      "passageId": "p-3c00951969349a16f17e7f6b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en (50 000 EUR), exclusief B.T.W., voor de in ondercategorie"
     }
   ],
   "actor": {
@@ -161,7 +181,7 @@
   "conditions": [
     {
       "text": "Applies when the estimated value exceeds the amount set by royal decree (art. 2 of the royal decree of 26 September 1991: EUR 75,000 excluding VAT for categories, EUR 50,000 for subcategories; see the separate proposition).",
-      "evidenceIds": ["e3"]
+      "evidenceIds": ["e3", "e15", "e16"]
     },
     {
       "text": "Recognition conditions of art. 4 § 1 include registration in the trade or professional register, no bankruptcy or liquidation, no exclusion from public contracts, sufficient technical capacity, sufficient financial and economic capacity, and compliance with social and tax obligations; the Minister sets the documents to be submitted.",
@@ -184,9 +204,27 @@
   "limitations": [
     "Research package rq-c0689c6e93604839af37c30af032075e (contractor-recognition-act-1991). Assigned passages p-ff164d8074d62e4acf13a10a, p-f464f2ad8c2e51198b321e2a; neighbouring passage p-74dae1394d56495c60025c54 (art. 3) cited for scope.",
     "Source: Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 6 October 2017; 'Inwerkingtreding : 1 november 1991'). The archived HTML renders legacy-encoded characters (§, °, é) as U+FFFD; quotes avoid them. Amendments after 6 October 2017, regional implementation and current force on 9 December 2026 were not verified.",
+    "The amounts of EUR 75,000 and EUR 50,000 are quoted from art. 2 of the royal decree of 26 September 1991 (passage p-3c00951969349a16f17e7f6b, saved Justel copy updated to 26 April 2024; amounts in force from 1 January 2002 per the Justel note); later changes and regional rules were not verified.",
     "Art. 2 (passage p-a571be4ebc1a08e312fe59a7) limits the Act to public works contracts and works concessions under the Public Procurement Act of 17 June 2016, the defence and security act and the concessions act, and to works subsidised for at least 25% by public bodies; private works for private clients are outside the Act. The quote 'voldoende financi' is cut at a damaged character (financiële).",
     "For Flie: recognition (erkenning) is a status of the company, not of a worker. At most Flie could store the company's recognition certificate (number, categories, classes, dates) as the administrator's own record and remind the office before a revision; Flie never decides whether a contract needs recognition.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "4e9f8a377e7af69dcace9ffb2879826eb3fd6601fd411fcd1eaa6d4262baee38",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 2, 3 and 4 of the Act of 20 March 1991 and art. 2 of the royal decree of 26 September 1991 were read in full; the threshold amounts were stated without a quote and quotes from the royal decree were added. It applies to a company running Flie that performs public works contracts or subsidised works within art. 2 of the Act."
+  }
 }
