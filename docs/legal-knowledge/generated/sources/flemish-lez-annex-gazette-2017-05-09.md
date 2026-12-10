@@ -1,4 +1,4 @@
-# Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, such as public procurement notices); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription &#96;flemish-lez-annex-gazette-2017-05-09-transcription&#96;
+# Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decree of 18 April 2017 on the award of public contracts in the classic sectors and its report to the King); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription &#96;flemish-lez-annex-gazette-2017-05-09-transcription&#96;
 
 [Back to generated index](../README.md)
 

@@ -2902,7 +2902,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-lez-annex-gazette-2017-05-09',
     title:
-      'Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, such as public procurement notices); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription `flemish-lez-annex-gazette-2017-05-09-transcription`',
+      'Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, chiefly the royal decree of 18 April 2017 on the award of public contracts in the classic sectors and its report to the King); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription `flemish-lez-annex-gazette-2017-05-09-transcription`',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -12191,7 +12191,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-housing-technical-specification-ministerial-decree-2026-02-12',
     title:
-      'Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Justel text (the annex itself, BBW version 2025.0, is only in the Gazette of 25 February 2026, second edition)',
+      'Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Besluit Vlaamse Codex Wonen van 2021 (the Flemish government housing decree), Justel text (the annex itself is only in the Gazette of 25 February 2026, which is not archived)',
     url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/02/12/2026001306/justel',
     how: 'fetch',
     authority: 'LEGISLATION',

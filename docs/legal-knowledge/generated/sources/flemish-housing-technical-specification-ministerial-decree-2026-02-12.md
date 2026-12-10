@@ -1,4 +1,4 @@
-# Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Justel text (the annex itself, BBW version 2025.0, is only in the Gazette of 25 February 2026, second edition)
+# Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Besluit Vlaamse Codex Wonen van 2021 (the Flemish government housing decree), Justel text (the annex itself is only in the Gazette of 25 February 2026, which is not archived)
 
 [Back to generated index](../README.md)
 
