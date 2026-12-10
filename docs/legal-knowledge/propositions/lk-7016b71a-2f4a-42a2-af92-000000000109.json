@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7016b71a-2f4a-42a2-af92-000000000109",
   "kind": "threshold",
-  "title": "VLAREBO archived 2.4.5 temporary hazardous waste storage",
+  "title": "VLAREBO annex (list of risk establishments), rubric 2.4.5: temporary storage of hazardous waste above 50 tonnes (not 2.4.4, awaiting the treatments of 2.4.1, 2.4.2, 2.4.4 and 2.4.6, excluding temporary storage at the place of production before collection) is category B: an orienting soil investigation is required at transfer, closure and bankruptcy and every ten years",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -15,19 +15,59 @@
       "versionStart": "2016-02-01",
       "versionEnd": "",
       "quote": "2.4.5. Tijdelijke opslag van gevaarlijke afvalstoffen die niet onder rubriek 2.4.4. vallen, in afwachting van de behandelingen, vermeld onder rubriek 2.4.1, 2.4.2, 2.4.4 en 2.4.6 , met een totale capaciteit van meer dan 50 ton, met uitsluiting van tijdelijke opslag op de plaats van productie die aan inzameling voorafgaat. B"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-69d966f71da0e8828495b495",
+      "versionId": "1540429",
+      "versionStart": "2016-02-01",
+      "versionEnd": "",
+      "quote": "B= Inrichting waarvoor conform het Bodemdecreet en dit besluit een oriënterend onderzoek verplicht is bij overdracht, sluiting en faillissement, en om de tien jaar."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "versionId": "1540429",
+      "versionStart": "2016-02-01",
+      "versionEnd": "",
+      "quote": "(1) In deze lijst worden de inrichtingen voorafgegaan door een nummer dat overeenstemt met de indelingsrubriek uit de indelingslijst in bijlage 1 van VLAREM I zoals die van kracht was op 31 mei 2015. Deze nummervermelding is echter louter indicatief, wat inhoudt dat een eventuele wijziging van voormelde indelingslijst geen invloed heeft op de verplichtingen voor de exploitant en overdrager die voortvloeien uit het Bodemdecreet of het VLAREBO."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-4b62adab5e717eb82d53e244",
+      "versionId": "1540429",
+      "versionStart": "2016-02-01",
+      "versionEnd": "",
+      "quote": "(4) De toelichtingen, opmerkingen en uitzonderingen die worden vermeld in de omschrijving van de rubrieken en subrubrieken in de indelingslijst in bijlage 1 van VLAREM I zoals die van kracht was op 31 mei 2015 zijn van overeenkomstige toepassing op de overeenstemmende rubrieken en subrubrieken, vermeld in bovenstaande tabel."
     }
   ],
   "actor": {
-    "text": "Temporary storage of hazardous waste for the listed treatments, excluding temporary storage at place of generation before collection",
-    "evidenceIds": ["e1"]
+    "text": "The operator (exploitant) of, or the transferor (overdrager) of land with, an establishment for temporary storage of hazardous waste classified under rubric 2.4.5 in the VLAREBO list of risk establishments; the storage must be for the listed treatments and exclude temporary storage at the place of production before collection.",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Archived category B for the specified capacity.",
-    "evidenceIds": ["e1"]
+    "text": "Category B for the specified capacity: under the Soil Decree and the VLAREBO an orienting investigation is mandatory at transfer, closure and bankruptcy, and every ten years.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "The remarks, explanations and exceptions given in the corresponding rubric of annex 1 of VLAREM I as in force on 31 May 2015 apply correspondingly; they were not read.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Orienting investigation at transfer, at closure, at bankruptcy and every ten years.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "quantities": [
     {
       "text": "Total capacity more than 50 tonnes.",
@@ -35,9 +75,9 @@
     }
   ],
   "limitations": [
-    "Archived Codex wording only. Verify effective date, applicable classification list, Bodemdecreet, exceptions, transitional measures and authentic publication before applying.",
+    "Codex version 1540429 of the VLAREBO annex, in force from 1 February 2016 with no end date in the archive (open-ended). Rubric numbers and the legislation referred to are those as in force on 31 May 2015 (footnotes 1 to 3); a later change to the VLAREM I classification list does not change the duties of the operator and transferor (footnote 1). The VLAREM I annex 1 as in force on 31 May 2015, including the remarks and exceptions footnote 4 makes applicable, was not read. The intro to the annex version from 1 April 2019 (not the cited version) says the list covers risk establishments whose exploitation began before 1 June 2015; whether this also holds for version 1540429 was not read. Verify the Bodemdecreet duties, transitional measures and authentic publication before applying.",
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Classification labels are historical; no implication that the activity is permitted. Preserve original table hierarchy and footnotes."
+    "No implication that the activity is permitted. Whether a given storage is an establishment under this rubric depends on the facts of the site and the 2015 VLAREM I rubric, which Flie does not hold. Original table hierarchy and footnotes are in the cited passages."
   ],
   "review": null
 }
