@@ -35,6 +35,15 @@ Fable departs from the earlier Opus decision in a few places. It reviewed lk-209
 - **Wording that ends this month.** 34 reviewed propositions quote a version that ends on 10 or 31 December 2026 while the later version keeps the same wording; from 11 December 2026 and 1 January 2027 `check` will report them as ENDED. Re-pointing their evidence to the later passages is a follow-up.
 - **Texts not saved:** the Codex versions of VLAREM II arts. 5.17.4.5.1 and 5.17.4.5.2 from 12 December 2026 (lk-c50f66c2), which can only be saved with VLAREM II after that date, and a machine-readable copy of art. 221, 2° and 3° of the Flemish government decree of 3 May 2019 (lk-d8b8d156). Both are listed in [texts to download](../../texts-to-download.md).
 
+## Texts saved after the review
+
+The two texts the review still needed were then looked for. Codex already publishes VLAREM II's versions from 12 December 2026, saved as the second, dated copy `flemish-vlarem-ii-1995-codex-2026-12-10`. Justel's text of the decree of 3 May 2019 (`flemish-environment-agriculture-amendment-decree-2019-05-03`) leaves out the tables of art. 221, so models II and III of annex III still cannot be quoted. Both propositions were updated on these texts and decided again by Fable:
+
+| Proposition | Decision | Verdict | Note |
+| --- | --- | --- | --- |
+| lk-c50f66c2 | RESEARCH_REVIEWED | OK | VLAREM II arts. 5.17.4.5.1 to 5.17.4.5.4 from 12 December 2026, all claims now quoted from the consolidated text. Whether art. 5.17.4.5.3 (recognised laboratory) leaves room for the operator's own EN 15446 measurements under § 6 stays a stated open point for the competent authority or the company's advisor. |
+| lk-d8b8d156 | RESEARCH_REVIEWED | OK | Art. 15 § 5 and the annex III model titles quoted; art. 221 claim limited to point I's table, with the explanatory note (not law) that the forms were adapted and an inspection-report model is new. The form field lists in its limitations still need a check against the Gazette. |
+
 The per-batch tables follow, with each reviewer's own questions.
 
 ## Batch 0 (41 propositions)
