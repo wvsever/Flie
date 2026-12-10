@@ -12,7 +12,7 @@ import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from legalfactory import claims, metrics, protocol, queue, results  # noqa: E402
+from legalfactory import claims, metrics, protocol, queue, record, results  # noqa: E402
 
 REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
 REG1 = "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"  # P1
@@ -609,6 +609,220 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(m["graph"], "unknown")
         self.assertEqual(m["effort"]["wallSeconds"], "unknown")
         self.assertIsNone(m["asOf"])
+
+
+class RecordTests(unittest.TestCase):
+    """`record`: transcribe factory results into review and secondOpinions on a synthetic repository."""
+    TOPICS = {REG0, REG1, REG2}
+    REPORT = "docs/legal-knowledge/research-results/factory.md"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def digest(self, p):
+        return digest_of({k: v for k, v in p.items() if k not in ("review", "secondOpinions", "schemaVersion")})
+
+    def make(self, props, result_list=()):
+        corpus(self.root, props, result_list=result_list)
+
+    def base(self, n, version="1.2.0", reg=REG0):
+        return {"schemaVersion": version, **prop(n, reg=reg), "review": None}
+
+    def passes(self, n, d, family, session, phase="FINAL_REVIEW", notes="Applicability checked: yes. Read in full.",
+               when="2026-12-10T11:00:00Z"):
+        it = item(n, d)
+        if notes is not None:
+            it["notes"] = notes
+        r = result(package_for(n), phase, family, session, [it])
+        r["startedAt"] = "2026-12-10T07:00:00Z"
+        r["completedAt"] = when
+        return r
+
+    def run_record(self, validator=None, **kw):
+        snapshot = queue.snapshot(self.root, digest_fn=self.digest)
+        kw.setdefault("report", self.REPORT)
+        return record.run(self.root, snapshot, self.TOPICS, validator, digest_fn=self.digest,
+                          today=datetime.date(2026, 12, 11), **kw)
+
+    def load(self, n):
+        return json.loads((self.root / queue.PROP_DIR / f"{pid(n)}.json").read_text())
+
+    def tree(self):
+        return {str(p.relative_to(self.root)): p.read_bytes() for p in sorted(self.root.rglob("*")) if p.is_file()}
+
+    def ready_p0(self, n=1, version="1.2.0"):
+        p = self.base(n, version)
+        d = self.digest(p)
+        self.make([p], [self.passes(n, d, "Fable", "fable-session-1"),
+                        self.passes(n, d, "Opus", "opus-session-1", phase="INITIAL_REVIEW",
+                                    when="2026-12-10T09:00:00Z")])
+        return p, d
+
+    def test_ready_p0_gets_review_and_second_opinion(self):
+        p, d = self.ready_p0()
+        s = self.run_record()
+        self.assertEqual(s["reviewsWritten"], [pid(1)])
+        self.assertEqual([(o["sessionId"], o["reviewer"]) for o in s["secondOpinionsAdded"]],
+                         [("opus-session-1", "Opus")])
+        w = self.load(1)
+        self.assertEqual(w["review"]["reviewer"], "Fable")
+        self.assertEqual(w["review"]["sessionId"], "fable-session-1")
+        self.assertEqual(w["review"]["propositionSha256"], d)
+        self.assertEqual(w["review"]["registerId"], REG0)
+        self.assertEqual(w["review"]["reviewedOn"], "2026-12-10")
+        self.assertTrue(w["review"]["originalChecked"] and w["review"]["applicabilityChecked"])
+        self.assertRegex(w["review"]["result"], r"^docs/legal-knowledge/review/results/lp-[a-f0-9]{24}-FINAL_REVIEW-")
+        o = w["secondOpinions"][0]
+        self.assertEqual((o["reviewer"], o["verdict"], o["sessionId"], o["propositionSha256"]),
+                         ("Opus", "OK", "opus-session-1", d))
+        self.assertEqual(o["report"], self.REPORT + "#opus-session-1")
+        self.assertEqual(self.digest(w), d)
+        for key in p:
+            if key != "review":
+                self.assertEqual(w[key], p[key])
+        text = (self.root / self.REPORT).read_text()
+        self.assertIn("## opus-session-1\n", text)
+        self.assertIn(pid(1), text)
+        self.assertNotIn("fable-session-1", text)
+
+    def test_idempotent_second_run(self):
+        self.ready_p0()
+        self.run_record()
+        before = self.tree()
+        s = self.run_record()
+        self.assertEqual(s["reviewsWritten"], [])
+        self.assertEqual(s["secondOpinionsAdded"], [])
+        self.assertEqual(s["alreadyRecorded"], [pid(1)])
+        self.assertEqual(self.tree(), before)
+
+    def test_stale_review_is_replaced_and_old_second_opinions_kept(self):
+        old = {"reviewer": "Opus", "reviewedOn": "2026-11-01", "verdict": "OK",
+               "report": "docs/legal-knowledge/research-results/old.md"}
+        stale = {"decision": "RESEARCH_REVIEWED", "reviewer": "Fable", "reviewedOn": "2026-11-01",
+                 "registerId": REG0, "propositionSha256": "0" * 64, "originalChecked": True,
+                 "applicabilityChecked": True, "notes": "old"}
+        p = self.base(1)
+        p["review"], p["secondOpinions"] = stale, [old]
+        d = self.digest(p)
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1"),
+                        self.passes(1, d, "Opus", "opus-session-1", phase="INITIAL_REVIEW")])
+        (self.root / "docs/legal-knowledge/research-results").mkdir(parents=True)
+        (self.root / "docs/legal-knowledge/research-results/old.md").write_text("x")
+        self.run_record()
+        w = self.load(1)
+        self.assertEqual(w["review"]["propositionSha256"], d)
+        self.assertEqual(w["secondOpinions"][0], old)
+        self.assertEqual([o["sessionId"] for o in w["secondOpinions"][1:]], ["opus-session-1"])
+
+    def test_not_ready_is_untouched(self):
+        p = self.base(1)
+        d = self.digest(p)
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1")])  # P0 needs Opus too
+        before = self.tree()
+        s = self.run_record()
+        self.assertEqual(s["notReady"], [pid(1)])
+        self.assertEqual(s["reviewsWritten"], [])
+        self.assertEqual(self.tree(), before)
+
+    def test_applicability_not_stated_is_not_recorded(self):
+        p = self.base(1)
+        d = self.digest(p)
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1", notes="Applicability checked: no."),
+                        self.passes(1, d, "Opus", "opus-session-1", notes=None)])
+        before = self.tree()
+        s = self.run_record()
+        self.assertEqual(s["reviewsWritten"], [])
+        self.assertEqual(s["readyNotRecorded"], [{"id": pid(1), "reason": "ready, applicability not checked"}])
+        self.assertEqual(self.tree(), before)
+
+    def test_only_a_session_that_states_applicability_is_chosen(self):
+        p = self.base(1)
+        d = self.digest(p)
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1", notes="no statement"),
+                        self.passes(1, d, "Opus", "opus-session-1", phase="INITIAL_REVIEW",
+                                    notes="APPLICABILITY CHECKED: YES")])
+        self.run_record()
+        self.assertEqual(self.load(1)["review"]["sessionId"], "opus-session-1")
+        self.assertEqual(self.load(1)["secondOpinions"][0]["sessionId"], "fable-session-1")
+
+    def test_a_session_that_wrote_the_digest_is_not_chosen(self):
+        p = self.base(1)
+        d = self.digest(p)
+        improve = item(1, "9" * 64)
+        improve["outputSha256"] = d
+        imp = result(package_for(1), "IMPROVEMENT", "Sonnet", "editor-session-1", [improve])
+        self_review = self.passes(1, d, "Fable", "editor-session-1")
+        self_review["packageId"] = package_for(2)
+        self.make([p], [imp, self_review,
+                        self.passes(1, d, "Fable", "fable-session-2", when="2026-12-10T08:00:00Z"),
+                        self.passes(1, d, "Opus", "opus-session-1", phase="INITIAL_REVIEW")])
+        self.run_record()
+        w = self.load(1)
+        self.assertEqual(w["review"]["sessionId"], "fable-session-2")
+        self.assertEqual([o["sessionId"] for o in w["secondOpinions"]], ["opus-session-1"])
+
+    def test_dry_run_writes_nothing(self):
+        self.ready_p0()
+        before = self.tree()
+        s = self.run_record(dry_run=True)
+        self.assertEqual(s["reviewsWritten"], [pid(1)])
+        self.assertTrue(s["dryRun"])
+        self.assertEqual(self.tree(), before)
+
+    def test_1_1_0_is_migrated_with_only_the_version_line_changed(self):
+        p, _ = self.ready_p0(version="1.1.0")
+        (self.root / queue.PROP_DIR / f"{pid(1)}.json").write_text(json.dumps(p, indent=2) + "\n")
+        old = (self.root / queue.PROP_DIR / f"{pid(1)}.json").read_text()
+        self.run_record()
+        new = (self.root / queue.PROP_DIR / f"{pid(1)}.json").read_text()
+        self.assertEqual(self.load(1)["schemaVersion"], "1.2.0")
+        self.assertTrue(new.startswith(old.replace("1.1.0", "1.2.0").split('"review"')[0]))
+        self.assertTrue(new.endswith("}\n"))
+
+    def test_validation_failure_aborts_everything(self):
+        p1, p2 = self.base(1), self.base(2)
+        d1, d2 = self.digest(p1), self.digest(p2)
+        self.make([p1, p2], [self.passes(1, d1, "Fable", "fable-session-1"),
+                             self.passes(1, d1, "Opus", "opus-session-1", phase="INITIAL_REVIEW"),
+                             self.passes(2, d2, "Fable", "fable-session-1"),
+                             self.passes(2, d2, "Opus", "opus-session-1", phase="INITIAL_REVIEW")])
+        before = self.tree()
+
+        def refuse_second(proposal, exists):
+            if proposal["id"] == pid(2):
+                raise ValueError("refused")
+
+        with self.assertRaises(record.RecordError):
+            self.run_record(validator=refuse_second)
+        self.assertEqual(self.tree(), before)
+
+    def test_second_opinion_needs_a_report(self):
+        self.ready_p0()
+        with self.assertRaises(record.RecordError):
+            self.run_record(report=None)
+
+    def test_previous_register_id_from_history_is_kept(self):
+        import subprocess
+        p = self.base(1)
+        p["regulatoryIds"] = [REG0, REG1]
+        d = self.digest(p)
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1"),
+                        self.passes(1, d, "Opus", "opus-session-1", phase="INITIAL_REVIEW")])
+        path = f"{queue.PROP_DIR}/{pid(1)}.json"
+
+        def vcs(*args):
+            subprocess.run(["git", "-C", str(self.root), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                            *args], check=True, capture_output=True)
+
+        vcs("init", "-q")
+        (self.root / path).write_text(json.dumps(dict(p, review={"registerId": REG1})))
+        vcs("add", "-A")
+        vcs("commit", "-qm", "reviewed")
+        (self.root / path).write_text(json.dumps(p))
+        self.run_record()
+        self.assertEqual(self.load(1)["review"]["registerId"], REG1)
 
 
 if __name__ == "__main__":
