@@ -98,6 +98,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Vul het totale aantal geïsoleerde dakoppervlakte van alle dakdelen in"
+    },
+    {
+      "id": "e10",
+      "sourceId": "mvp-guidance-roof",
+      "sourceSha256": "b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c",
+      "passageId": "p-aa7706679fe0ae2b58f54583",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De nieuw geplaatste dak- of zoldervloerisolatie moet een Rd-waarde (open definitie) van minstens 4,5 m²K/W hebben."
+    },
+    {
+      "id": "e11",
+      "sourceId": "mvp-guidance-roof",
+      "sourceSha256": "b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c",
+      "passageId": "p-aa7706679fe0ae2b58f54583",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij het isoleren van een hellend dak, moet u een dampscherm plaatsen langs de binnenkant van het gebouw."
+    },
+    {
+      "id": "e12",
+      "sourceId": "mvp-guidance-roof",
+      "sourceSha256": "b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c",
+      "passageId": "p-aa7706679fe0ae2b58f54583",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zoldervloerisolatie komt enkel in aanmerking voor een premie als de zolder niet verwarmd is."
+    },
+    {
+      "id": "e13",
+      "sourceId": "mvp-guidance-roof",
+      "sourceSha256": "b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c",
+      "passageId": "p-aa7706679fe0ae2b58f54583",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij het isoleren van een plat dak is een dampscherm niet verplicht, maar wel aangeraden."
+    },
+    {
+      "id": "e14",
+      "sourceId": "mvp-guidance-roof",
+      "sourceSha256": "b8b7a8fe8674f2aaec7636f4f73a6827f691aad82487895c767229f92f928b8c",
+      "passageId": "p-0081df00d3264b4290db9f3e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "overzetdak over asbesthoudende dakbedekking"
     }
   ],
   "actor": {
@@ -110,16 +160,16 @@
   },
   "conditions": [
     {
-      "text": "A pitched roof is insulated with a vapour barrier on the inside of the building.",
-      "evidenceIds": ["e3", "e6"]
+      "text": "A pitched roof is insulated with a vapour barrier on the inside of the building; according to the category page a vapour barrier is recommended but not required for a flat roof.",
+      "evidenceIds": ["e3", "e6", "e11", "e13"]
     },
     {
       "text": "For attic floor insulation, the attic space is unheated.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": ["e5", "e12"]
     },
     {
-      "text": "The contractor placed no overlay roof over an asbestos-containing roof covering.",
-      "evidenceIds": ["e7"]
+      "text": "The contractor placed no overlay roof over an asbestos-containing roof covering; the category page lists such an overlay roof among works that do not count.",
+      "evidenceIds": ["e7", "e14"]
     },
     {
       "text": "Where asbestos is removed, the asbestos removal certificate must also be completed and attached.",
@@ -135,14 +185,14 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Rd value of at least 4.5 m²K/W.",
-      "evidenceIds": ["e1"]
+      "text": "Rd value of at least 4.5 m²K/W (form and category page agree).",
+      "evidenceIds": ["e1", "e10"]
     }
   ],
   "limitations": [
     "Source: Mijn VerbouwPremie form MVP-03-010326 ('Attest van de aannemer over dak- of zolderisolatie'), an administrative model form of the Flemish Government archived as a PDF and extracted line by line; it is not law. The legal basis (the single-desk decree of 4 February 2022, art. 3, and the technical ministerial decrees of 26 June 2025 and 25 February 2026) is not read in this proposition. The extracted text carries no publication or validity date; whether this form version is the one currently in use, and for which application dates, was not verified.",
-    "The 'normen en eisen' on www.vlaanderen.be/mijnverbouwpremie to which the declarations refer are not archived and were not read.",
-    "The roof, outer wall, and windows and doors forms carry the same code MVP-03-010326; the form version actually in use for a given application date is not established. The Rd threshold is the form's statement; the technical ministerial decrees were not read.",
+    "Follow-up 10 December 2026: the 'normen en eisen vermeld op www.vlaanderen.be/mijnverbouwpremie' lead to the Mijn VerbouwPremie category page, archived on 10 December 2026 as mvp-guidance-roof (vlaanderen.be has no page by that name). That page is guidance, not law, carries no version date and changes without notice; it is quoted here only where it confirms or adds to the form. It states the same Rd value of at least 4.5 m²K/W, the vapour barrier for pitched roofs, the unheated attic for attic floor insulation and the exclusion of overlay roofs over asbestos.",
+    "The roof, outer wall, and windows and doors forms carry the same code MVP-03-010326; the form version actually in use for a given application date is not established. The Rd threshold is the form's and the category page's statement; the technical ministerial decrees were not read for this proposition.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null

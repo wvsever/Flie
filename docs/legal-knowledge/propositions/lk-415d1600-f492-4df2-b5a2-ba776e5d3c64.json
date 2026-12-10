@@ -128,6 +128,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Rd-waarde (m²K/W) , , , ,\naantal isolatielagen\ntotale dikte (cm) cm cm cm cm\ngeïsoleerde m² m² m² m² m²"
+    },
+    {
+      "id": "e13",
+      "sourceId": "mvp-guidance-outer-wall",
+      "sourceSha256": "e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Rd-waarde (open definitie) bedraagt minstens 3 m² K/W."
+    },
+    {
+      "id": "e14",
+      "sourceId": "mvp-guidance-outer-wall",
+      "sourceSha256": "e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voorwaarden isolatie van de muur langs de binnenkant van de buitengevel\nDe Rd-waarde (open definitie) bedraagt minstens 2 m² K/W."
+    },
+    {
+      "id": "e15",
+      "sourceId": "mvp-guidance-outer-wall",
+      "sourceSha256": "e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een aannemer met certificaat van bekwaamheid (zie energiekaart) (of aspirant) zoals opgenomen in artikel 8.5.1, §1, 8° van het Energiebesluit van 19 november 2010"
+    },
+    {
+      "id": "e16",
+      "sourceId": "mvp-guidance-outer-wall",
+      "sourceSha256": "e90eae52b2629fc49e89cd90920e5a11267507383b18c9f6f72ecbcae8c0143c",
+      "passageId": "p-1f320fce421604eae23ac2fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "of door een aannemer onder begeleiding van een architect die is ingeschreven in de tabel van de Orde van Architecten. Er moet dan ook een attest van de begeleidende architect worden toegevoegd."
     }
   ],
   "actor": {
@@ -142,6 +182,10 @@
     {
       "text": "Insulation on the inside of the outer wall: Rd at least 2 m²K/W; on the outside: Rd at least 3 m²K/W.",
       "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "According to the category page, insulation on the inside of the outer wall is placed either by a contractor holding a certificate of competence (or aspirant) as in art. 8.5.1, § 1, 8° of the Energy Decree of 19 November 2010, or by a contractor accompanied by an architect registered with the Order of Architects, whose certificate is then added; this is the case split behind the form's BIM number and architect fields.",
+      "evidenceIds": ["e15", "e16"]
     }
   ],
   "exceptions": [
@@ -157,14 +201,14 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Rd at least 2 m²K/W (inside) and 3 m²K/W (outside).",
-      "evidenceIds": ["e2"]
+      "text": "Rd at least 2 m²K/W (inside) and 3 m²K/W (outside); form and category page agree.",
+      "evidenceIds": ["e2", "e13", "e14"]
     }
   ],
   "limitations": [
     "Source: Mijn VerbouwPremie form MVP-03-010326 ('Attest van de aannemer over buitenmuurisolatie'), an administrative model form of the Flemish Government archived as a PDF and extracted line by line; it is not law. The legal basis (the single-desk decree of 4 February 2022, art. 3, and the technical ministerial decrees of 26 June 2025 and 25 February 2026) is not read in this proposition. The extracted text carries no publication or validity date; whether this form version is the one currently in use, and for which application dates, was not verified.",
-    "The 'normen en eisen' on www.vlaanderen.be/mijnverbouwpremie to which the declarations refer are not archived and were not read.",
-    "The form section on page 3 ('Buitenmuurisolatie langs de binnenkant van de buitengevel') repeats the same two Rd values; which of the BIM certificate and the architect's details applies to which case is not stated beyond the field labels, and the BIM certificate scheme is not archived. The PDF extraction renders 'ti' as 'K' in several words ('isolaKefacturen'); quotes keep the extracted text.",
+    "Follow-up 10 December 2026: the 'normen en eisen vermeld op www.vlaanderen.be/mijnverbouwpremie' lead to the Mijn VerbouwPremie category page, archived on 10 December 2026 as mvp-guidance-outer-wall (vlaanderen.be has no page by that name). That page is guidance, not law, carries no version date and changes without notice; it is quoted here only where it confirms or adds to the form. It states the same Rd values.",
+    "The form section on page 3 ('Buitenmuurisolatie langs de binnenkant van de buitengevel') repeats the same two Rd values. Which of the BIM certificate and the architect's details applies is now given by the category page (inside insulation: a certificate of competence under art. 8.5.1, § 1, 8° of the Energy Decree, or an accompanying architect); reading, not stated: the BIM number is that certificate of competence. That article of the Energy Decree of 19 November 2010 was not read for this proposition. The PDF extraction renders 'ti' as 'K' in several words ('isolaKefacturen'); quotes keep the extracted text.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "review": null

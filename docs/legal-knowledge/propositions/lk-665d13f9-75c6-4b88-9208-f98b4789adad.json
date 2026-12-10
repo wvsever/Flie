@@ -148,6 +148,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "minimale energie-efficiëntie (Ns) , %"
+    },
+    {
+      "id": "e15",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-c89aff7b2fd61f0b81d33df1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sinds 1 maart 2026 is het aanvragen van Mijn VerbouwPremie niet meer mogelijk voor niet-woongebouwen."
+    },
+    {
+      "id": "e16",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de warmtepomp moet voldoen aan de minimale seizoensgebonden energie-efficiëntie (Ns) zoals hieronder vermeld. De seizoensgebonden energie-efficiëntie wordt berekend als COP (open definitie) /2,5, waarbij COP (open definitie) de prestatiecoëfficiënt is."
+    },
+    {
+      "id": "e17",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Geothermisch 150% ≤ Ns 150% ≤ Ns 150% ≤ Ns\nLucht-lucht\n160% ≤ Ns\n137% ≤ Ns\n137% ≤ Ns\nLucht-water\n123% ≤ Ns 123% ≤ Ns 123% ≤ Ns"
     }
   ],
   "actor": {
@@ -168,8 +198,8 @@
       "evidenceIds": ["e9"]
     },
     {
-      "text": "The minimum energy-efficiency requirement is calculated as COP divided by 2.5, with COP measured at 6°C wet-bulb outdoor and 20°C indoor temperature according to EN 14511; the form asks for the minimum energy efficiency (Ns) per heat pump type.",
-      "evidenceIds": ["e10", "e11", "e14"]
+      "text": "The minimum energy-efficiency requirement is calculated as COP divided by 2.5, with COP measured at 6°C wet-bulb outdoor and 20°C indoor temperature according to EN 14511; the form asks for the minimum energy efficiency (Ns) per heat pump type. The category page gives the minimum seasonal efficiency Ns per type: geothermal 150%; air-air 160% up to 12 kW and 137% above; air-water 123%.",
+      "evidenceIds": ["e10", "e11", "e14", "e16", "e17"]
     },
     {
       "text": "A hybrid air-water heat pump has a package label with a minimum seasonal efficiency Ns of 110% for the combination of gas boiler, air-water heat pump and control.",
@@ -181,7 +211,12 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "According to the category page, Mijn VerbouwPremie can no longer be applied for for non-residential buildings since 1 March 2026; the form serves applications up to 28 February 2026.",
+      "evidenceIds": ["e15"]
+    }
+  ],
   "quantities": [
     {
       "text": "55°C maximum emission temperature; COP / 2.5; 110% package efficiency for hybrids.",
@@ -190,8 +225,8 @@
   ],
   "limitations": [
     "Source: Mijn VerbouwPremie form MVP-01-220630 ('Attest van de aannemer over een warmtepomp in een niet-woongebouw'), an administrative model form of the Flemish Government archived as a PDF and extracted line by line; it is not law. The legal basis (the single-desk decree of 4 February 2022, art. 3, and the technical ministerial decrees of 26 June 2025 and 25 February 2026) is not read in this proposition. The extracted text carries no publication or validity date; whether this form version is the one currently in use, and for which application dates, was not verified.",
-    "The 'normen en eisen' on www.vlaanderen.be/mijnverbouwpremie to which the declarations refer are not archived and were not read.",
-    "RESCERT certification of installers is not archived and was not read; whether the contractor's own or the validating installer's certificate number must be valid on the installation date is not stated in the passages. EN 14511 and Regulation (EU) No 811/2013 are not archived.",
+    "Follow-up 10 December 2026: the 'normen en eisen vermeld op www.vlaanderen.be/mijnverbouwpremie' lead to the Mijn VerbouwPremie category page, archived on 10 December 2026 as mvp-guidance-heat-pump (vlaanderen.be has no page by that name). That page is guidance, not law, carries no version date and changes without notice; it is quoted here only where it confirms or adds to the form. It names Regulation (EU) No 813/2013 (ecodesign of space heaters) and No 206/2012 (air conditioners) for non-residential buildings; neither is archived. The table's column headers (up to 12 kW, 12 to 70 kW, above 70 kW) are read from the extracted layout.",
+    "RESCERT certification of installers is not archived and was not read; whether the contractor's own or the validating installer's certificate number must be valid on the installation date is not stated in the passages. EN 14511 is not archived (paid standard). Regulation (EU) No 811/2013 is now archived (eu-space-heater-energy-labelling-regulation-811-2013) but the category page does not apply it to non-residential buildings, so it was not used here.",
     "The contractor, not the validating certified installer, keeps responsibility and liability for the quality of the work, according to the declaration.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
