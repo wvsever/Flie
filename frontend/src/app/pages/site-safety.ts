@@ -32,9 +32,9 @@ import { lacksText, safetyKindKey } from './safety-text';
  *
  * Both record in one tap whether the site is a temporary or mobile construction site (amendment
  * of 5 December 2026). On such a site the royal decree asks for basic safety training, shown
- * with its source as what the decree asks, never as certain. A crew member without it needs the
- * site information before the first day and the training within a month of it: advice, not a
- * gap, and never a block.
+ * with its source as what the decree asks, never as certain. Every crew member needs the site
+ * information before the first day, and one without the training needs it within a month of the
+ * first day Flie knows of: advice, not a gap, and never a block.
  */
 @Component({
   selector: 'flie-site-safety',
@@ -236,6 +236,7 @@ export class SiteSafetyCard {
         member.qualifications,
         this.today(),
         member.firstSiteDay,
+        member.firstDayHere,
       );
       return {
         workerId: member.workerId,

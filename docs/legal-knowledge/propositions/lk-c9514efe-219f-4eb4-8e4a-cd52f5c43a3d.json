@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c9514efe-219f-4eb4-8e4a-cd52f5c43a3d",
+  "kind": "deadline",
+  "title": "Flemish Energiebesluit: Energy premium application after final invoice",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "De premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/2, § 1, kunnen pas worden aangevraagd nadat de eindfactuur voor de uitgevoerde werkzaamheden is opgemaakt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "In afwijking van paragraaf 5 kan de premie vermeld in artikel 6.4.1/1/6 worden aangevraagd op basis van een factuur voor het aangekochte en zelf geplaatste materiaal."
+    }
+  ],
+  "actor": {
+    "text": "Energy premium applicant",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Apply for specified premiums only after the final invoice for the works has been issued",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "By way of derogation from § 5, the premium of art. 6.4.1/1/6 can be applied for on an invoice for material that the investor bought and placed himself (§ 5/1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "After final invoice",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived article 6.4.1/6., publisher version 1527401, recorded start 2025-07-01T00:00:00, recorded end 2026-12-31T00:00:00; these are metadata, not verified legal applicability.",
+    "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
+    "The quoted version is replaced by a later version; see successor lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md.",
+    "Art. 66 of the decree of 29 May 2026 keeps this version of art. 6.4.1/6 (with art. 6.4.1/5/2) applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; for other applications the successor applies from that date."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+    "propositionSha256": "7f1f2272b062a7b2d453576d0058bee62cb72ee6ac60fe745a48cacadd7f23e2",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 6.4.1/6 read in full in the version of 1 July 2025 to 31 December 2026 and compared line by line with the version from 1 January 2027 (only § 5, first paragraph differs), with art. 6.4.1/5/2 and arts. 17, 18, 66 and 69 of the decree of 29 May 2026. § 5, first paragraph says what is claimed (application only after the final invoice); the derogation of § 5/1 for the premium of art. 6.4.1/1/6 was added as an exception. History from 1 January 2027: the quoted version ends on 31 December 2026 and the successor is named; art. 66 keeps it for applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before that date. It matters to a company running Flie because its customers apply for these network-operator premiums on the contractor's invoices. Not legal advice."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    }
+  ]
+}

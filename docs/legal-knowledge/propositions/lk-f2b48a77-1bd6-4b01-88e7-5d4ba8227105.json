@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
-  "kind": "reference",
-  "title": "REACH Annex XVII entry 51: plasticised material scope",
+  "kind": "definition",
+  "title": "REACH Annex XVII entry 51: plasticised material for phthalate assessment",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -12,7 +12,9 @@
       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
       "passageId": "p-3283a1a37ed602e833085afa",
       "versionId": "",
-      "quote": "oppervlaktecoatings, antislipcoatings, afwerkingen, decalcomanieën, bedrukkingen;"
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een van de volgende homogene materialen:"
     },
     {
       "id": "e2",
@@ -20,24 +22,73 @@
       "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
       "passageId": "p-3283a1a37ed602e833085afa",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "polyvinylchloride (pvc), polyvinylideenfluoride (PVDC), polyvinylacetaat (PVA), polyurethanen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alle andere polymeren (met inbegrip van onder meer polymeerschuim en rubber materialen) met uitzondering van siliconenrubber en natuurlijke latexcoatings;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "oppervlaktecoatings, antislipcoatings, afwerkingen, decalcomanieën, bedrukkingen;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-3283a1a37ed602e833085afa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "kleefstoffen, afdichtingsmiddelen, verf en inkt;"
     }
   ],
   "actor": {
-    "text": "Actor assessing phthalate restrictions under entry 51.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Actor assessing entry 51.",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include listed surface coatings, anti-slip coatings, finishes, adhesives, sealants, paint and ink within the specified definition of plasticised material.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "For entry 51 points 1, 2, 3 and 4(a), assess the homogeneous material using the listed polymer, surface coating, adhesive, sealant, paint and ink categories, including the stated silicone rubber and natural latex coating exclusions.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Entry 51 point 5(a). Other materials are also listed; verify homogeneous material, relevant phthalates, conditions and exceptions under the operative points. Definition alone is not a prohibition.",
-    "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Entry 51 point 5(a). The 0.1% restriction and scope are governed by the linked existing proposition, not the definition alone.",
+    "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending."
   ],
-  "review": null
+  "review": null,
+  "authorityType": "LEGISLATION",
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "EU",
+    "sectors": ["Construction and renovation"],
+    "activities": ["Supplying covered articles to clients"],
+    "actors": ["Supplier of articles"],
+    "limits": "Relevant to assessment of the existing entry 51 restriction; not a standalone prohibition. Product composition and all derogations must be checked."
+  },
+  "relationships": [
+    {
+      "type": "DEFINES",
+      "target": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "note": "Defines the plasticised-material denominator and material scope in the existing entry 51 restriction."
+    }
+  ]
 }

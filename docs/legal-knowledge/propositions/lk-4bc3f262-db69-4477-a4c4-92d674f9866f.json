@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-4bc3f262-db69-4477-a4c4-92d674f9866f",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): attachments travel inside the invoice as binary objects with mandatory MIME code and file name; allowed types are PDF, PNG, JPEG, CSV and XLSX/ODS spreadsheets, and receivers shall accept and process them; one document reference may not be both an invoiced-object identifier and an attachment",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5e90c9c213a0b0aab85b43e1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Attachments shall be transmitted together with the Invoice. The binary object has two supplementary components: a Mime Code, which specifies the Mime type of the attachment and a Filename that is provided by (or on behalf of) the sender of the invoice or credit note."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5e90c9c213a0b0aab85b43e1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A receiver of an invoice or credit note, shall accept and process attachments that are according to the code list Media type code of attached document"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-e6ed26dc6cea0561b86c45d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "application/pdf\nImages\nimage/png\nimage/jpeg\nText\ntext/csv\nSpreadsheet\napplication/vnd.openxmlformats-officedocument.spreadsheetml.sheet\napplication/vnd.oasis.opendocument.spreadsheet"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-29253d7df75461af8527c0e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-CL001]-Mime code must be according to subset of IANA code list."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-680287a8c616d06abb9ab089",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Attachment"
+    }
+  ],
+  "actor": {
+    "text": "Sender of a Peppol BIS Billing 3.0 invoice or credit note with attachments; the receiver.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Embed attachments in the invoice as binary objects with a MIME code from the allowed subset and a file name; the receiver accepts and processes attachments of the listed media types.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "A single additional document reference may not carry both an invoiced-object identifier and an attachment (UBL-CR-666, fatal).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-bf571df94abdbd878e0b12b2bebca4c3 and rq-7d7d3a7e382571d48135c1955b619735 and the context media-type table are also cited. No size limit was found in the passages read; Peppol access points may impose one.",
+    "For Flie: work-order photos or a signed completion report could be attached as JPEG, PNG or PDF; attaching personal data of workers or clients needs the privacy rules of REG-5a30188b, which this specification does not address.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "6914ae4a43765b96d1228edb97bf46aa0ec4cfbf0e6491fe17c7c0368cafc1b9",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the binary objects section, the media-type table and rules CL001 and UBL-CR-666 of Peppol BIS Billing 3.0.22 support the attachment rules. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

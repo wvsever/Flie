@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+  "kind": "definition",
+  "title": "Civil Code Book 8 art. 8.11 § 4: an invoice accepted, or not contested within a reasonable time, by an enterprise proves the legal act against it; a consumer’s silence is not acceptance",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Behoudens tegenbewijs, levert een door een onderneming aanvaarde of niet binnen een redelijke termijn betwiste factuur tegen deze onderneming bewijs op van de aangevoerde rechtshandeling."
+    },
+    {
+      "id": "e2",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het gebrek aan betwisting van een factuur door een persoon die geen onderneming is, kan niet worden beschouwd als een aanvaarding van die factuur, behalve wanneer deze afwezigheid van betwisting een omstandig stilzwijgen uitmaakt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitdrukkelijke of stilzwijgende aanvaarding van een factuur door een persoon die geen onderneming is, maakt een feitelijk vermoeden uit."
+    },
+    {
+      "id": "e4",
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c",
+      "passageId": "p-498a3c8deb1d6748282b93af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Iedere overeenkomst die afwijkt van de regels in dit lid en afgesloten is voor het ontstaan van het geschil, is nietig."
+    }
+  ],
+  "actor": {
+    "text": "An enterprise that receives an invoice; and, separately, a person who is not an enterprise (consumer) receiving one.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "An invoice accepted by an enterprise, or not contested by it within a reasonable time, proves the invoiced legal act against that enterprise, unless proven otherwise.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The invoice is accepted or not contested within a reasonable time; the provision does not fix that time.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For a non-enterprise, failure to contest is not acceptance unless it is a circumstantial silence; its express or tacit acceptance is only a factual presumption; agreements made before the dispute that derogate from these consumer rules are void.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-0bafa4566b03525f124c5518b7d4f375.",
+    "Civil Code Book 8 (Act of 13 April 2019), in force 1 November 2020 according to the archived Justel header; the archived consolidation is updated to 29 March 2024. Later amendments, if any, were not checked.",
+    "What counts as a reasonable time to contest is not defined and is left to the judge.",
+    "For Flie, this supports keeping the date an invoice was sent and any contest received; it does not justify treating a consumer’s silence as acceptance.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "f97d04baa4e7f87e960d0c12f945aa6908197ae19255c3a08ba39fa366cdf9f1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the whole of Civil Code art. 8.11 was read; paragraph 4 says what is claimed, including the different rule for a party that is not an enterprise. It applies to invoices a company sends or receives."
+  }
+}

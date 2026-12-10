@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-58d8f83a2246176a2700acab",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-arb-67bb-41f0",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c318ac2a88bdbaec2d8426e07d966c0544879666",
+  "startedAt": "2026-12-10T19:50:22Z",
+  "completedAt": "2026-12-10T19:56:49Z",
+  "assigned": [
+    "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+    "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+      "inputSha256": "920f3d253db6e2896285b3c73a5ef680598b004de3c351c0b04a628793acefd7",
+      "outputSha256": "f36bc01d94696387d0db37c691d7c84d4af4676d20bbb96bbf4607b5cb9745d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[reviewer a, run-lr5-opus-r4-a-5d21] The record says no legal instrument sets the start of the RSVZ withholding and makes the default unknown and company-set (title, timing, row 4 of Q-e694eb3e). The archived Programme Act of 22 December 2023 itself (programme-act-2023-12-22, art. 77, passage p-c9a192b1149e2e4c883e550f, in Title 5, chapter 1, section 3 'Inwerkingtreding en overgangsbepalingen') reads: 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024.' Chapter 1 contains art. 65, which inserts art. 15/1 into royal decree no. 38. So a legal instrument in force sets the entry into force at 1 July 2024 at the latest; it is not only a Justel annotation, and the Justel note (p-d1fd1bc5f33efbce48d7361d, 01-07-2024) agrees. No archived instrument defers it; the Programme Act of 30 May 2026 art. 142 (in force 11 June 2026) reworded §§ 4-6 without changing the start. Under D-047877e9 the default is the value of the legal instrument in force, never unknown where one exists, and guidance (RSVZ, Embuild, Liantis, OECCBB, DLPA) cannot move it. The record's own limitation already gives the consistent reading: the § 6 duty arises at each payment to a payee that the public database lists at that moment, and 30 October 2026 is the operational first publication date given by guidance, not a legal start. No owner decision covers row 4; the register row repeats the same omission. Effect: a default of 'unknown' can suppress the duty in Flie for a company that has not set a value although the law has applied it since 1 July 2024 and RSVZ is now listing debtors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Add evidence from programme-act-2023-12-22 art. 77 (p-c9a192b1149e2e4c883e550f, quote 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024'). Timing and title: in law art. 15/1 applies from 1 July 2024 at the latest (Programme Act 2023 art. 77; Justel note agrees), and the § 6 duty arises at each payment to a (sub)contractor that the public database of § 4 lists as debtor at that moment; RSVZ guidance and others give 30 October 2026 as the first date withholdings apply in practice (first listings), which is guidance, not a legal start date. Default: the legal instrument's value (in force from 1 July 2024, duty triggered by the database listing), not unknown; the company may still record its own unvalidated value. Update row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d to the same default and cite art. 77; keep questions-for-rsz row 18 as an operational question.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived text, not by the reviewers' agreement. Art. 77 of the Programme Act of 22 December 2023 (p-c9a192b1149e2e4c883e550f) reads 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024.' and stands in section 3 of Title 5, chapter 1 'Register en werkende vennoten en helpers en inhoudingsplicht voor zelfstandigen', whose art. 65 inserts art. 15/1. 'Uiterlijk' makes 1 July 2024 the latest date: on that day the chapter entered into force without any decree. No archived royal decree sets an earlier date (the Act's Justel page, text updated to 2 July 2026, names a commencement decree only for arts. 83-86 and no amendment of arts. 65-78; its header's 'onbepaald' is an annotation), and the royal decree of 17 July 2024 enters into force on the same day as that chapter (art. 3). Listing in the public database at the moment of payment is the condition of each § 6 duty, not a commencement rule, and art. 142 of the Programme Act of 30 May 2026 reworded § 4 without touching the start. Under D-047877e9 the default is therefore the law value. Title and timing now say: in force by law on 1 July 2024 at the latest, the default, with a withholding at each payment to a payee the database lists at that moment; 30 October 2026 stays the guidance reading; the administrator may record its own unvalidated value. Evidence e15 to e18 added and a dated limitation line records the reasoning. Row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d: default and law-side evidence text changed, both readings and sources kept, nothing renumbered.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "p-c9a192b1149e2e4c883e550f",
+            "p-f0991cc899676379ce52ffa8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[reviewer b, run-lr5-opus-r4-b-8e93] The timing and title say that no legal instrument sets a start date and that the default is unknown and company-set, treating the 1 July 2024 date as a Justel annotation only. But the archived Programme Act of 22 December 2023 (programme-act-2023-12-22, which the record already cites for art. 65), art. 77 (passage p-c9a192b1149e2e4c883e550f), says: 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024.' That chapter (Title 5, chapter 1) contains art. 65, which inserts art. 15/1. So a legal instrument in force puts art. 15/1, including the § 6 duty, in force no later than 1 July 2024. Under D-047877e9 the default is that law-text value, not unknown; the open-question register applies this very 'uiterlijk' reasoning to row 2 and notes art. 77 for row 4 (progress of 8 December 2026), but row 4 and this record still call the date an annotation. Because the record also says (correctly) that the duty arises only at a payment to a payee listed in the public database (§§ 4 and 6), the law reading is: in force by 1 July 2024, operative whenever the database lists the payee; 30 October 2026 is RSVZ guidance on when the first withholdings occur, not a legal start date. A company-set start date that defaults to unknown, or is set later than a real listing, could suppress a withholding the law requires.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Cite programme-act-2023-12-22 art. 77 (p-c9a192b1149e2e4c883e550f) as evidence. Reword the timing as: 'In law: art. 15/1 (inserted by art. 65 of the Programme Act of 22 December 2023) is in force on a date set by the King and at the latest on 1 July 2024 (art. 77; matches the Justel annotation). The duty applies at each payment, in whole or in part, to a (sub)contractor that the public database of § 4 lists as debtor at that moment (§ 6). No archived instrument sets 30 October 2026; RSVZ/INASTI and Embuild give it as the date from which withholdings apply in practice (guidance).' Change the title from 'no legal instrument found, default unknown and company-set' to 'in force by law by 1 July 2024 at the latest; triggered by database listing; 30 October 2026 is guidance'. Default: the law reading; a company may record its own unvalidated value only as an addition, without suppressing a withholding the published status requires. Update row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d to the same law reading (it is a company-value row, not an owner decision).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived text, not by the reviewers' agreement. Art. 77 of the Programme Act of 22 December 2023 (p-c9a192b1149e2e4c883e550f) reads 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024.' and stands in section 3 of Title 5, chapter 1 'Register en werkende vennoten en helpers en inhoudingsplicht voor zelfstandigen', whose art. 65 inserts art. 15/1. 'Uiterlijk' makes 1 July 2024 the latest date: on that day the chapter entered into force without any decree. No archived royal decree sets an earlier date (the Act's Justel page, text updated to 2 July 2026, names a commencement decree only for arts. 83-86 and no amendment of arts. 65-78; its header's 'onbepaald' is an annotation), and the royal decree of 17 July 2024 enters into force on the same day as that chapter (art. 3). Listing in the public database at the moment of payment is the condition of each § 6 duty, not a commencement rule, and art. 142 of the Programme Act of 30 May 2026 reworded § 4 without touching the start. Under D-047877e9 the default is therefore the law value. Title and timing now say: in force by law on 1 July 2024 at the latest, the default, with a withholding at each payment to a payee the database lists at that moment; 30 October 2026 stays the guidance reading; the administrator may record its own unvalidated value. Evidence e15 to e18 added and a dated limitation line records the reasoning. Row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d: default and law-side evidence text changed, both readings and sources kept, nothing renumbered. Not adopted: the proposal that a company value may only be an addition that never suppresses a withholding; D-047877e9 lets the administrator set the value the company applies, shown as its own unvalidated value, and changing that is the owner's decision.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "p-c9a192b1149e2e4c883e550f",
+            "p-f0991cc899676379ce52ffa8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 77: chapter in force on a date set by the King, at the latest 1 July 2024"
+        },
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Title 5, chapter 1 heading (inside the art. 64 passage)"
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 65 inserts art. 15/1"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 15/1, §§ 2-8 as enacted"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY",
+          "note": "section 3 heading 'Inwerkingtreding en overgangsbepalingen'"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 78 and the start of chapter 2"
+        },
+        {
+          "passageId": "p-211107564e0fbc6000025f15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel header: text updated to 2 July 2026; 'onbepaald' among the dates"
+        },
+        {
+          "passageId": "p-5c9da2495fad952b81512f27",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel list of amendments: none to arts. 65-78"
+        },
+        {
+          "passageId": "p-657cbe69b985f088f4816452",
+          "outcome": "CONTEXT_ONLY",
+          "note": "commencement decree of 18 April 2024 only for arts. 83-86"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RD 17 July 2024 art. 3: same day as Title 5, chapter 1"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD 17 July 2024 Justel header: in force 1 July 2024"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD 38 Justel notes: art. 65 in force 01-07-2024; art. 142 in force 11-06-2026"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da59a65ec7d705ede3776479",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Programme Act 30 May 2026 art. 142: rewords § 4 and references in §§ 5-6, no start rule"
+        }
+      ],
+      "unreadSources": [
+        "rsvz-withholding-start-2026-10-30 (registered, NO_COPY, existence unconfirmed)",
+        "any royal decree setting a commencement date earlier than 1 July 2024 under art. 77 of the Programme Act of 22 December 2023 (none archived and none listed by Justel; immaterial now that the latest date has passed)",
+        "inasti-withholding-fr and embuild-antwerpen-rsvz-withholding-2026-10-30 (guidance evidence e1 to e8, unchanged, not re-read)"
+      ],
+      "registerLinks": [
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d",
+        "D-047877e9-2593-41f5-8123-bc55b8264a28"
+      ],
+      "notes": "Arbitration of the two FINAL_REVIEW MAJOR TIME findings, settled from the law text: art. 77 sets 'uiterlijk op 1 juli 2024'. See the limitation line \"LR5 improvement 2026-12-10 (Opus arbitration ...)\" in the record and row 4 of Q-e694eb3e. The formal review was already null.",
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inputSha256": "1fc72ff29e6e0ddb21dbca59bd2c779a771b51ed323754463b0fcfe0a96b10c2",
+      "outputSha256": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[reviewer a, run-lr5-opus-r4-a-5d21] § 8, second paragraph sets the base as 'het totaal bedrag van de werken, exclusief de belasting over de toegevoegde waarde, die hij heeft toevertrouwd aan zijn onderaannemer of aan zijn onderaannemers'. The title's 'all works entrusted to its subcontractors' adds 'all', which the text does not contain and which can be read as every subcontract of the undertaking rather than the works concerned. The quantities entry ('the base is all those works, not only the undeclared ones') is a fair contrast with the first paragraph, but the title should stay with the statutory wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: '5% of the total amount, excl. VAT, of the works it entrusted to its subcontractor(s), owed by a subcontractor that does not comply with art. 30bis, § 7, second paragraph (art. 30bis, § 8, second paragraph)'; keep the quantities note that the text does not limit the base to undeclared works.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Correct: art. 30bis, § 8, second paragraph says 'het totaal bedrag van de werken, exclusief de belasting over de toegevoegde waarde, die hij heeft toevertrouwd aan zijn onderaannemer of aan zijn onderaannemers', without 'all'. The title now keeps that wording ('5% of the total amount, excl. VAT, of the works it entrusted to its subcontractor or subcontractors, ...'); the quantities note that the base is not limited to undeclared works is unchanged; a dated limitation line records the change. Reviewer b passed the record without this point.",
+          "resolutionEvidence": ["e2", "p-d256381376ae461ceb970f84"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 30bis, § 8, second paragraph"
+        }
+      ],
+      "notes": "Title wording only; lk-3dcb2224-a729-4056-852f-fdc1c60917f0 bound the old digest of this record in its dependencyDigests and needs the new one.",
+      "dependencyDigests": {
+        "lk-d82a33bc-7b72-448f-a085-2f9567c19907": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf"
+      },
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "Exit 0 in the shared working tree after the edits (98 version warnings, none on the two edited records)."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6151 records, 37 edges: 0 errors, 0 warnings, 0 dependency cycles; register 0 errors, 0 warnings."
+    }
+  ],
+  "notes": "Decided from the archived law text (art. 77 of programme-act-2023-12-22, art. 3 of royal-decree-2024-07-17), not by vote. Not legal advice; no compliance claim."
+}

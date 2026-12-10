@@ -2,254 +2,156 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-929b99af0822cc6b9d1fbddc`
+Batch identity: `rb-022880dbd996cb5c08bd9307`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-fd2ff26f75ecfb66ea6bdee78828cb41
+## rq-b6c5cf0701ddeb8b5e3efb36124ab91a
 
-- Source: [rva-communications-royal-decree-2011](../generated/sources/rva-communications-royal-decree-2011.md)
-- Archived SHA-256: `3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 35
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
+- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 8; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7207acb34779fd684049f3ff`
-- `p-f76744394b2b52d6650bacea`
-- `p-4dca780e033145e94c78620e`
-- `p-8b3d3ff67afd7f8765687dd0`
-- `p-3f6f20f1d4d1cabc6038cdb5`
-- `p-4898a6b9595ce88a1bdb7642`
+- `p-d31e7c07ee34d06eeeadc61c`
+- `p-4896ce0289f032161d25194e`
+- `p-d1d1d62079cd7d9b69906056`
+- `p-6fe66397e87b929d99cc1e93`
+- `p-5adcd2fbeb97e0aec62961eb`
+- `p-77752db28bf34340fa584a8e`
+- `p-c4db6d83bf97489aa5a1450c`
+- `p-1413e45baf547261e5a8a978`
 
-## rq-28ebfc02d4672794108edffc427edf58
+## rq-d1350639728522e18d84143ddce8e7eb
 
-- Source: [rva-infoblad-e21-construction-economic](../generated/sources/rva-infoblad-e21-construction-economic.md)
-- Archived SHA-256: `23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-721501c151b1ae1bc1e0eba2`
-- `p-542663dd427f5ca786dac4aa`
-- `p-dca1d6ef6a9302e068dd84c8`
-- `p-ed2e092912f2bf98eebfe2cc`
-- `p-e6b2de4d256618583b2681ed`
-- `p-cc9f4cdbf33852efefc37292`
-- `p-b32c028bee5ade25dd75966d`
-- `p-f14f9e3c41b72a728682eb51`
-- `p-fd185859e15ff5fd58f35303`
-- `p-59b2106f0249ce776fcfeae9`
-- `p-f43b4a38bb3c91f0bcc9c435`
-- `p-3808b176086cf2afdbe78d35`
-- `p-bf0ce8c0a6c523babea1b035`
-- `p-7619c959bde67eeaddd0ebd8`
-- `p-b222de464705a7402f77a390`
-- `p-69425b5636551174b110db5d`
-- `p-ac6a5c83c6e711fb917beb0c`
-- `p-dbe8f50729c751c6e899bbb3`
-- `p-f19f75b0b9a7b0f32915d0ce`
-- `p-fd831696a1c73c66baea3c4e`
-
-## rq-bb980b7ccef2bcbcbe02a3a67b3e6c89
-
-- Source: [rva-infoblad-e21-construction-economic](../generated/sources/rva-infoblad-e21-construction-economic.md)
-- Archived SHA-256: `23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2023-06-26-travel](../generated/sources/pc124-cao-2023-06-26-travel.md)
+- Archived SHA-256: `db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 5; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-317e39eb9ea6fd7012be9267`
-- `p-879fd3386b558db11de6aacb`
-- `p-6192ceebe48e6b2049b26f85`
-- `p-adc99e681fb677fe9434cb8e`
-- `p-e5a6beed7ad5c0ef5fe03b73`
-- `p-f7805b5c1e393608015f088e`
-- `p-30a68822a125482d957c63d2`
-- `p-afcd76718bb8a85014002b65`
-- `p-cf681c608af3d252897385fe`
-- `p-7b42100cef2453c86a912c3d`
-- `p-a0da92a8ff4344910937764e`
-- `p-e1d35ac24e49240a85eda1f7`
-- `p-64c719cdb0e952b9cd0d51e9`
-- `p-a42a60bcfe9dbc152f0f14db`
-- `p-c9607fbe840456fc2f8e159e`
-- `p-8eb4836635779f3cbf047c73`
-- `p-629c0ca711e62f962f1efa17`
-- `p-ed711ae820276c04beac6130`
-- `p-22baf4f3e276a11adec8eb5f`
-- `p-63c7ca546754f59b2ac35c1c`
+- `p-f42b2432d458aa550b1caf99`
+- `p-67358ca5d03f89bd103065c0`
+- `p-63d2a114ab4a458129ee08e7`
+- `p-e5851a9e49adc33f11df431f`
+- `p-b0402e8414bda4cacbce3074`
 
-## rq-51c39fb3abb71ff07280799bb127f7b1
+## rq-e445a9cac33070f2020ea38e635f6253
 
-- Source: [rva-infoblad-e21-construction-economic](../generated/sources/rva-infoblad-e21-construction-economic.md)
-- Archived SHA-256: `23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 39
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2023-06-26-working-time-organisation](../generated/sources/pc124-cao-2023-06-26-working-time-organisation.md)
+- Archived SHA-256: `f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 3; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2a01b3700fdaa97870e42bb3`
-- `p-37d9747fe69ddd0976ce9f89`
-- `p-1975136a24302829b5c280c6`
-- `p-fe98225187c2166cd187ef44`
-- `p-c951b3ea754e0deebe715131`
-- `p-e2beb41e3c7d6a06c1d4bfdd`
-- `p-f3e367fa1e8324ea1b56dd6c`
-- `p-6f52595bd97801c2af40b214`
-- `p-01cf067b73faa0c2a08d2e3b`
-- `p-ee2db0e5cc7af81b70ab3567`
-- `p-f54da206ca9853b954ccb77b`
-- `p-8e365ffeb9fcee294e3099d9`
-- `p-a72719a96ed494a959daa741`
+- `p-85244ef82725765788e7f837`
+- `p-05855a55006c11c994b3134c`
+- `p-e7ddbc5d0e4d0221750d8750`
 
-## rq-cc3a040b10caedec5e928e9334fbaa12
+## rq-be91b64ef67cfcf8cd15135bf9d16194
 
-- Source: [rva-infoblad-e29-construction-bad-weather](../generated/sources/rva-infoblad-e29-construction-bad-weather.md)
-- Archived SHA-256: `69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2023-09-14-basic-safety](../generated/sources/pc124-cao-2023-09-14-basic-safety.md)
+- Archived SHA-256: `89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 3; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b4db2647c73d9e8a612fd5f7`
-- `p-4f5931b4d355a7a1ea494416`
-- `p-ef02f57890546e6dcefb4705`
-- `p-7b8aa990b25ee391b40ffc84`
-- `p-41f0efbc4df12e0456c37f51`
-- `p-74474ce5c59477fc2d4308b6`
-- `p-455845fada78637380d28b52`
-- `p-cbfe27826863c9761db862fc`
-- `p-497d9c520481d2ddae055b14`
-- `p-e13e692c4d79eb116b20ac5b`
-- `p-e076038a353ee8d1ba96128b`
-- `p-5b650332081dddd908632581`
-- `p-2ffb5255801e443eb5c5b9d8`
-- `p-abafb40a2209717c34271210`
-- `p-686cc12352552097fbeaa788`
-- `p-909749bd9f46a0653b92d858`
-- `p-5aafbe7c4992e3984758d13d`
-- `p-5cf60ef4f2ddbcda23b67295`
-- `p-8a3d3f651e9cf1d40bd62d8a`
-- `p-498ce041f338fe5296ad8de3`
+- `p-50257cbc9555c43d957381b9`
+- `p-99c5c84c755036d3a3a3e8ba`
+- `p-ed1ad95963db515084fc936c`
 
-## rq-a88bf040c8662a4917fc64e5dd528962
+## rq-8258f1c0c6c4911a49cc4a06e95a3413
 
-- Source: [rva-infoblad-e29-construction-bad-weather](../generated/sources/rva-infoblad-e29-construction-bad-weather.md)
-- Archived SHA-256: `69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2025-10-28-rest-days-2026](../generated/sources/pc124-cao-2025-10-28-rest-days-2026.md)
+- Archived SHA-256: `de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 6; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c9bb41f7d2dc08ffc6be9322`
-- `p-3885de1362b61c73ddb90346`
-- `p-13bf89e0d0ddb8795ff4267a`
+- `p-dad0d0d609ca2e400bb7eab3`
+- `p-055670c3c6fffe4e4de0a93b`
+- `p-727c9d178eacf98d951a0113`
+- `p-614668f932fd2b12c3858033`
+- `p-59b4db834bf4e76cc18fd38e`
+- `p-88fe8ae9543b0cd815d1dcf4`
 
-## rq-1fb1f46ae06db97f81e98a2432d889cd
+## rq-91d86a33d82302352fe8cc4e78858923
 
-- Source: [rva-infoblad-t79-construction](../generated/sources/rva-infoblad-t79-construction.md)
-- Archived SHA-256: `a1109f126ff13c39475bf7d5389807f480bcf430130583a47fb5951aec9458d5`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 11
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-05c6a2eb389e35a2ba2bd8c2`
-- `p-7d35827c6b2e802af8e9836b`
-
-## rq-332462867be59b406225ea82f230c5f6
-
-- Source: [sibelga-gas-technical-regulation-proposal-2024](../generated/sources/sibelga-gas-technical-regulation-proposal-2024.md)
-- Archived SHA-256: `dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06`
-- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
-- Passages: 13; candidate signals: 35
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+- Source: [pc124-cao-2026-02-05-special-frost-allowance](../generated/sources/pc124-cao-2026-02-05-special-frost-allowance.md)
+- Archived SHA-256: `94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7f81523b0cece1a370d9e7f3`
-- `p-e9afca820ff665bf7c400cd0`
-- `p-9debae8d82bdcfe1edfacc56`
-- `p-ae74ff88f45f71569fe82e9d`
-- `p-c17d0a87bba724b07dab7819`
-- `p-5652ca3cf6e59154c5fc4da5`
-- `p-558b9f08aa1cd68f2748748e`
-- `p-56c7f9679f58f883dd96870a`
-- `p-01c84f9b1322ad4c1dbe5f29`
-- `p-f180d810c93b3b135d620e30`
-- `p-20146e0225d988a23b2389c2`
-- `p-c300c7e972b648efac0cfbb5`
-- `p-8bd63829a369590badc3ea01`
+- `p-ff743263432eb3e2ae791e43`
 
-## rq-7005efb5b15d673747d4931f5f249a33
+## rq-53a2e2a5a315944b9ae73fd50877a856
 
-- Source: [synergrid-g6-02-gas-non-conformity-2005](../generated/sources/synergrid-g6-02-gas-non-conformity-2005.md)
-- Archived SHA-256: `b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca`
-- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
-- Passages: 10; candidate signals: 20
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+- Source: [pc124-cao-2026-02-05-supplementary-unemployment-allowances](../generated/sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md)
+- Archived SHA-256: `39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 9; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c3ded671ae58e773811d7f75`
-- `p-4462ad511af91de7850f27a5`
-- `p-9f4039d044ce83b72872e5d2`
-- `p-eacf5d5bd19ccc041968e7ec`
-- `p-cd1a67ac8c9df625179a948c`
-- `p-c80480d8c258f8736224df8f`
-- `p-be88ce99dafee85cbc7f0da5`
-- `p-2a5d222d6901ef7fc57122b1`
-- `p-71634a99c6cda591ab3512ae`
-- `p-eed5f410eeda9f7a93bbccbd`
+- `p-ff1364b00a66687dc78d3fbd`
+- `p-8e74cbfa4c9ad384e4bfda26`
+- `p-797736335d705e6b4d1521e3`
+- `p-508541dfef0bcab145f74053`
+- `p-2061dc798424c68dab4aea1e`
+- `p-927acc6d06ba78886a452eaf`
+- `p-e9c2f6a1c2229f14cca7c263`
+- `p-5b6100036b3d0d1d1c13fd7a`
+- `p-40242da123239211dac8adde`
 
-## rq-6cf576d3aad4600c4d534fe777702395
+## rq-9a8ae15894fef6bcaab9384b3947c926
 
-- Source: [unemployment-ministerial-decree-1991](../generated/sources/unemployment-ministerial-decree-1991.md)
-- Archived SHA-256: `d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 127
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [pc124-cao-2026-02-05-travel](../generated/sources/pc124-cao-2026-02-05-travel.md)
+- Archived SHA-256: `b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 5; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f5c84a8c611c0207e234f48a`
-- `p-bda9bb1286c9aad27e70357c`
-- `p-e25426484d6351c8654c7e50`
-- `p-ce9a5da51bd28e85f0acfd64`
-- `p-23f3aedc3af4d12abe8e8c5b`
-- `p-41b40e110987896fe9cbc184`
-- `p-830cdc36b841dded7c11834a`
-- `p-9df26a6cdcbc9e5358502c03`
-- `p-a37b173057e3f1b4e1ac1a7a`
-- `p-e67564a7c888ac29fee27628`
-- `p-3307f104f5ebc0f2e7d7b0b5`
-- `p-1920858742278a965f7bd775`
-- `p-e7d5921f790e96a2876395f2`
-- `p-df48930c13a26336ee241b1b`
-- `p-6cc1a2a1b39fc6905d978cf7`
-- `p-367f10b0c8d2e8e0bded5cb0`
-- `p-02e167d53a448b03a02ae5f2`
-- `p-2bf723e0961dceca090944cb`
-- `p-a83ed6fec246cd5f9db6e09b`
-- `p-22b3b08beef5a35258d9cab3`
+- `p-5b1e1b74edfb9dc667719693`
+- `p-06bbf511c15d67ac256e6d15`
+- `p-3de8125b7bcca19d74ec9788`
+- `p-b408f177a0c7fc3829e14a26`
+- `p-d8aa833bce7307c9268be136`
+
+## rq-aa37315d9354a7e3b19d752c876ba375
+
+- Source: [pc124-cao-2026-03-19-safety-refresher](../generated/sources/pc124-cao-2026-03-19-safety-refresher.md)
+- Archived SHA-256: `1b89caa90c16cf9520912900d704c3a108e15440cebd6a0470ea776880ec0f00`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 6; candidate signals: 31
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-38c8db9108822a7fc4463fa5`
+- `p-eb5fee3748cd0d2f04168e9f`
+- `p-5493d6dd668d969204b44ab9`
+- `p-9e1d23ab0625e152f92765f6`
+- `p-0a46e497f255a8a6d76c7e5d`
+- `p-0de4de82c43787c4fa7cfe2a`
+
+## rq-6fd78c0403253c6e97708f1b385798fa
+
+- Source: [pc124-cao-2026-03-19-wage-scales](../generated/sources/pc124-cao-2026-03-19-wage-scales.md)
+- Archived SHA-256: `371bd140826ddfae852fbb248bc71fb4506624f18ff796c05731f653433561ed`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-079976db765c7d8375289568`

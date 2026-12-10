@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f40eea4f-1ef9-44be-abd9-62dbf8e76da4",
+  "kind": "financial",
+  "title": "Blue-collar guaranteed wage after a work accident, commuting accident or occupational disease: seven days from the first day",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e03c260d8c67bd2376e3bd1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "heeft de werkman recht op het normaal loon gedurende een periode van zeven dagen vanaf de eerste dag van de arbeidsongeschiktheid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e03c260d8c67bd2376e3bd1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De arbeidsdag die onderbroken wordt wegens een arbeidsongeval, een ongeval op de weg naar of van het werk, of een beroepsziekte en die aan de door het ongeval getroffen of zieke werkman uitbetaald wordt krachtens de bepalingen van artikel 27, moet worden beschouwd als de eerste dag van deze periode."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e03c260d8c67bd2376e3bd1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ertoe gehouden de dagelijkse vergoedingen, die aan de werkman verschuldigd zijn, voor dezelfde periode aan de werkgever te storten."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e03c260d8c67bd2376e3bd1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "mag het bedrag van het loon niet overschrijden waarop deze werkman normaal aanspraak kan maken voor arbeidsprestaties met betrekking tot een periode van zeven dagen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e03c260d8c67bd2376e3bd1e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is verplicht aan de werkman de dagelijkse vergoedingen te storten die betrekking hebben hetzij op de dagen van gewone inactiviteit van de onderneming, hetzij op de dagen waarop de uitvoering van de overeenkomst bij toepassing van artikel 50 of 51 wordt geschorst."
+    }
+  ],
+  "actor": {
+    "text": "Employer of a manual worker incapacitated by a work accident, commuting accident or occupational disease.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays the normal wage for seven days from the first day of incapacity; the work-accident insurer or Fedris pays the daily allowances for that period to the employer.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The interrupted working day, paid under article 27, counts as the first day of the seven-day period.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The employer passes on to the worker the daily allowances for days of ordinary inactivity of the undertaking and days on which the contract is suspended under article 50 (bad weather) or 51 (temporary unemployment).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Total wage plus daily allowances owed by the employer under this article may not exceed the wage normally due for seven days of work.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
+    "Article 54. Social-security treatment (allowances assimilated to wage; insurer contributions not owed) is in paragraph 2 and was not turned into separate claims. Work-accident and occupational-disease laws were not read.",
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "c1dce83de3592562245174935e1a3caab5b26ed55e9277516863b6a660e18e4c",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 54 read in full; seven days of normal wage from the first day after a work accident, commuting accident or occupational disease, the interrupted day, the insurer's payment to the employer and the seven-day ceiling are quoted. The register link was added in this review."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

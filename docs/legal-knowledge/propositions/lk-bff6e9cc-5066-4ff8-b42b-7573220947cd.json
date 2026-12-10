@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+  "kind": "prohibition",
+  "title": "Flemish Energiebesluit: Ten-year repeat energy premium restriction (version from 1 January 2027)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-ca73309b2420e30882c78401",
+      "versionId": "1545978",
+      "versionStart": "2027-01-01",
+      "versionEnd": "",
+      "quote": "Gedurende een periode van tien jaar te rekenen vanaf de aanvraagdatum van de toegekende aanvraag van een premie, vermeld in artikel 6.4.1/1/1 en 6.4.1/5/1, kan dezelfde investeerder voor dezelfde categorie van werken waarvoor een premie is toegekend, niet opnieuw een premie aanvragen voor hetzelfde gebouw."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikelen 17, 18 en 26 treden in werking op 1 januari 2027."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-1ba85ef08a11d2f6708239f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 66. Artikel 6.4.1/5/2 en artikel 6.4.1/6 van het Energiebesluit van 19 november 2010, zoals van kracht op 31 december 2026, blijven van toepassing op de aanvragen op grond van artikel 6.4.1/5/2, § 1, § 2 en § 4 die zijn aangevraagd v��r 1 januari 2027."
+    }
+  ],
+  "actor": {
+    "text": "Same investor",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Cannot request another premium for the same building and same awarded work category under the listed provisions within ten years from the granted application's date",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "For applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027, arts. 6.4.1/5/2 and 6.4.1/6 as in force on 31 December 2026 keep applying (art. 66 of the decree of 29 May 2026).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "This version applies from 1 January 2027 (art. 69 of the decree of 29 May 2026, which brings its arts. 17, 18 and 26 into force on that date).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Successor of lk-8dd7889d-af6a-4fb1-a544-18723cc51335 for publisher version 1545978 (from 2027-01-01), the version that replaces the one the earlier proposition quotes. Comparison with the current version: the quoted wording is unchanged. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md. Amending act: Flemish government decree of 29 May 2026 on various energy and climate provisions (Gazette 10 July 2026, numac 2026005059), read on 9 December 2026.",
+    "Version dates are publisher metadata, not verified legal applicability. Verify the authentic amending act and its commencement before relying on this; empty arrays do not establish absence of conditions or exceptions.",
+    "No executable rule, eligibility determination or government submission."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+    "propositionSha256": "891a91a6f5a666162f2a6ceb5f5df9d682d740878924d1ce48624931d33a2eca",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 6.4.1/6 read in full in the version from 1 January 2027 and compared line by line with the version that ends on 31 December 2026 (only § 5, first paragraph differs), with art. 6.4.1/5/2 in both versions and arts. 17, 18, 66 and 69 of the decree of 29 May 2026. § 3, fourth paragraph says what is claimed: ten years, same investor, same category of works, same building, premiums of arts. 6.4.1/1/1 and 6.4.1/5/1. Art. 69 of the decree of 29 May 2026 sets the start on 1 January 2027; art. 66 is recorded as the transitional exception. It matters to a company running Flie because its customers apply for these network-operator premiums on the contractor's invoices. Not legal advice."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    }
+  ]
+}

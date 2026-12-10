@@ -3,12 +3,17 @@
 import argparse
 import collections
 import hashlib
+import importlib.util
 import json
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
+legal_index = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = legal_index
+SPEC.loader.exec_module(legal_index)
 VERSION = "1.0.0"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 SOURCE_ID = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
@@ -199,7 +204,7 @@ def aggregate(input_dir, output_dir, index_dir, shards):
     if len(sources) != len(source_rows):
         raise ValueError("duplicate index source")
     passage_rows = {}
-    for p in rows(index_dir / "search-index.jsonl"):
+    for p in legal_index.read_passages(index_dir):
         if p["id"] in passage_rows:
             raise ValueError("duplicate index passage")
         passage_rows[p["id"]] = p
