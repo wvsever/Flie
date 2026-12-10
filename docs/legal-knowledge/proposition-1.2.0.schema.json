@@ -46,14 +46,7 @@
       "minLength": 1
     },
     "jurisdiction": {
-      "enum": [
-        "BE",
-        "BE-VLG",
-        "BE-WAL",
-        "BE-BRU",
-        "EU",
-        "UNKNOWN"
-      ]
+      "enum": ["BE", "BE-VLG", "BE-WAL", "BE-BRU", "EU", "UNKNOWN"]
     },
     "regulatoryIds": {
       "type": "array",
@@ -148,12 +141,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "reviewer",
-          "reviewedOn",
-          "verdict",
-          "report"
-        ],
+        "required": ["reviewer", "reviewedOn", "verdict", "report"],
         "properties": {
           "reviewer": {
             "type": "string",
@@ -164,12 +152,7 @@
             "format": "date"
           },
           "verdict": {
-            "enum": [
-              "OK",
-              "CORRECTED",
-              "NEEDS_HUMAN",
-              "REJECT_RECOMMENDED"
-            ]
+            "enum": ["OK", "CORRECTED", "NEEDS_HUMAN", "REJECT_RECOMMENDED"]
           },
           "report": {
             "type": "string",
@@ -180,9 +163,7 @@
             "pattern": "^[a-f0-9]{64}$"
           },
           "digestVersion": {
-            "enum": [
-              "2"
-            ]
+            "enum": ["2"]
           },
           "sessionId": {
             "type": "string",
@@ -198,10 +179,7 @@
           }
         },
         "dependentRequired": {
-          "propositionSha256": [
-            "digestVersion",
-            "sessionId"
-          ]
+          "propositionSha256": ["digestVersion", "sessionId"]
         }
       }
     },
@@ -225,10 +203,7 @@
           ],
           "properties": {
             "decision": {
-              "enum": [
-                "RESEARCH_REVIEWED",
-                "REJECTED"
-              ]
+              "enum": ["RESEARCH_REVIEWED", "REJECTED"]
             },
             "reviewer": {
               "type": "string",
@@ -257,9 +232,7 @@
               "minLength": 1
             },
             "digestVersion": {
-              "enum": [
-                "2"
-              ]
+              "enum": ["2"]
             },
             "sessionId": {
               "type": "string",
@@ -276,20 +249,11 @@
     "priority": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "level",
-        "rationale"
-      ],
+      "required": ["level", "rationale"],
       "description": "Product relevance for review order; never legal severity. Operational: not part of the digest.",
       "properties": {
         "level": {
-          "enum": [
-            "P0",
-            "P1",
-            "P2",
-            "P3",
-            "UNKNOWN"
-          ]
+          "enum": ["P0", "P1", "P2", "P3", "UNKNOWN"]
         },
         "rationale": {
           "type": "string",
@@ -315,26 +279,13 @@
     "applicability": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "status"
-      ],
+      "required": ["status"],
       "properties": {
         "status": {
-          "enum": [
-            "VERIFIED",
-            "PARTIAL",
-            "UNKNOWN"
-          ]
+          "enum": ["VERIFIED", "PARTIAL", "UNKNOWN"]
         },
         "jurisdiction": {
-          "enum": [
-            "BE",
-            "BE-VLG",
-            "BE-WAL",
-            "BE-BRU",
-            "EU",
-            "UNKNOWN"
-          ]
+          "enum": ["BE", "BE-VLG", "BE-WAL", "BE-BRU", "EU", "UNKNOWN"]
         },
         "sectors": {
           "type": "array",
@@ -372,9 +323,7 @@
     "legalValidity": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "verifiedOn"
-      ],
+      "required": ["verifiedOn"],
       "description": "When the rule applies, as read in the legal text; distinct from the publisher version dates of each quotation.",
       "properties": {
         "publication": {
@@ -407,12 +356,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "type",
-          "target",
-          "evidenceIds",
-          "note"
-        ],
+        "required": ["type", "target", "evidenceIds", "note"],
         "properties": {
           "type": {
             "enum": [
@@ -446,11 +390,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "type",
-          "citation",
-          "evidenceIds"
-        ],
+        "required": ["type", "citation", "evidenceIds"],
         "properties": {
           "type": {
             "enum": [
@@ -485,34 +425,20 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "id",
-          "role",
-          "expression",
-          "validation"
-        ],
+        "required": ["id", "role", "expression", "validation"],
         "properties": {
           "id": {
             "type": "string",
             "pattern": "^s[1-9][0-9]*$"
           },
           "role": {
-            "enum": [
-              "TRIGGER",
-              "APPLICABILITY",
-              "EXCEPTION",
-              "CONSEQUENCE"
-            ]
+            "enum": ["TRIGGER", "APPLICABILITY", "EXCEPTION", "CONSEQUENCE"]
           },
           "expression": {
             "$ref": "#/$defs/expression"
           },
           "validation": {
-            "enum": [
-              "UNVALIDATED",
-              "REVIEWED",
-              "REJECTED"
-            ]
+            "enum": ["UNVALIDATED", "REVIEWED", "REJECTED"]
           },
           "note": {
             "type": "string",
@@ -545,20 +471,11 @@
     "lifecycle": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "state",
-        "reason"
-      ],
+      "required": ["state", "reason"],
       "description": "Separate from formal review status. Operational: not part of the digest. Successors must link back through SUPERSEDES, SPLIT_FROM or MERGED_FROM.",
       "properties": {
         "state": {
-          "enum": [
-            "ACTIVE",
-            "HISTORICAL",
-            "SUPERSEDED",
-            "SPLIT",
-            "MERGED"
-          ]
+          "enum": ["ACTIVE", "HISTORICAL", "SUPERSEDED", "SPLIT", "MERGED"]
         },
         "reason": {
           "type": "string",
@@ -578,10 +495,7 @@
     "claim": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "text",
-        "evidenceIds"
-      ],
+      "required": ["text", "evidenceIds"],
       "properties": {
         "text": {
           "type": "string",
@@ -619,17 +533,11 @@
     "legalDate": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "status"
-      ],
+      "required": ["status"],
       "description": "A legal date. KNOWN needs a value and evidence; OPEN_ENDED (no end) and UNKNOWN have neither. applicationUntil is exclusive.",
       "properties": {
         "status": {
-          "enum": [
-            "KNOWN",
-            "UNKNOWN",
-            "OPEN_ENDED"
-          ]
+          "enum": ["KNOWN", "UNKNOWN", "OPEN_ENDED"]
         },
         "value": {
           "type": "string",
@@ -647,18 +555,10 @@
     "coverageEntry": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "status",
-        "justification"
-      ],
+      "required": ["status", "justification"],
       "properties": {
         "status": {
-          "enum": [
-            "COMPLETE",
-            "PARTIAL",
-            "UNKNOWN",
-            "NOT_APPLICABLE"
-          ]
+          "enum": ["COMPLETE", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE"]
         },
         "justification": {
           "type": "string",
@@ -677,38 +577,21 @@
     "value": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "kind"
-      ],
+      "required": ["kind"],
       "description": "Typed value. amount is an exact decimal string, never a float.",
       "properties": {
         "kind": {
-          "enum": [
-            "MONEY",
-            "PERCENT",
-            "DURATION",
-            "COUNT",
-            "NUMBER",
-            "BOOLEAN",
-            "DATE",
-            "CODE"
-          ]
+          "enum": ["MONEY", "PERCENT", "DURATION", "COUNT", "NUMBER", "BOOLEAN", "DATE", "CODE"]
         },
         "amount": {
           "type": "string",
           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
         },
         "currency": {
-          "enum": [
-            "EUR"
-          ]
+          "enum": ["EUR"]
         },
         "vatBasis": {
-          "enum": [
-            "EXCLUDING_VAT",
-            "INCLUDING_VAT",
-            "UNKNOWN"
-          ]
+          "enum": ["EXCLUDING_VAT", "INCLUDING_VAT", "UNKNOWN"]
         },
         "unit": {
           "enum": [
@@ -730,11 +613,7 @@
           ]
         },
         "dayType": {
-          "enum": [
-            "CALENDAR",
-            "WORKING",
-            "UNKNOWN"
-          ]
+          "enum": ["CALENDAR", "WORKING", "UNKNOWN"]
         },
         "boolean": {
           "type": "boolean"
@@ -755,16 +634,10 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "op",
-            "args"
-          ],
+          "required": ["op", "args"],
           "properties": {
             "op": {
-              "enum": [
-                "AND",
-                "OR"
-              ]
+              "enum": ["AND", "OR"]
             },
             "args": {
               "type": "array",
@@ -778,10 +651,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "op",
-            "arg"
-          ],
+          "required": ["op", "arg"],
           "properties": {
             "op": {
               "const": "NOT"
@@ -794,27 +664,14 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "fact",
-            "operator",
-            "evidenceIds"
-          ],
+          "required": ["fact", "operator", "evidenceIds"],
           "properties": {
             "fact": {
               "type": "string",
               "pattern": "^[a-z][A-Za-z0-9]*$"
             },
             "operator": {
-              "enum": [
-                "LT",
-                "LTE",
-                "EQ",
-                "NEQ",
-                "GTE",
-                "GT",
-                "IS_TRUE",
-                "IS_FALSE"
-              ]
+              "enum": ["LT", "LTE", "EQ", "NEQ", "GTE", "GT", "IS_TRUE", "IS_FALSE"]
             },
             "value": {
               "$ref": "#/$defs/value"
