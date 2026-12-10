@@ -37,36 +37,6 @@
       "quote": "Als u de werknemer of onderaannemer vraagt om de registratie zelf te doen, moet u een registratiemiddel ter beschikking stellen. Dat registratiemiddel kan ook de onlinedienst zijn."
     },
     {
-      "id": "e4",
-      "sourceId": "rsz-checkinatwork-webservice-page",
-      "sourceSha256": "eb74d0eebe5780958f9a9abfce3374c77fa9f2c477d6302b59965c844246e284",
-      "passageId": "p-1e9cba2ca1270dc53463effc",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "registreren uw medewerkers zich met een badge, track and trace, of een andere toepassing."
-    },
-    {
-      "id": "e5",
-      "sourceId": "rsz-checkinatwork-webservice-page",
-      "sourceSha256": "eb74d0eebe5780958f9a9abfce3374c77fa9f2c477d6302b59965c844246e284",
-      "passageId": "p-2ce8f03f46273a548ff430e0",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "De RSZ kent geen certificering toe aan de oplossingen van uw softwareleverancier"
-    },
-    {
-      "id": "e6",
-      "sourceId": "rsz-checkinatwork-webservice-page",
-      "sourceSha256": "eb74d0eebe5780958f9a9abfce3374c77fa9f2c477d6302b59965c844246e284",
-      "passageId": "p-2ce8f03f46273a548ff430e0",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "u niet vrijstelt van de aansprakelijkheid die voortvloeit uit de toepassing van de wet."
-    },
-    {
       "id": "e7",
       "sourceId": "welfare-act-1996",
       "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
@@ -141,10 +111,6 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "RSZ Checkinatwork webservice page (INSTRUCTION, not law): where the employer uses the webservice, its staff register with a badge, track and trace or another application; RSZ does not certify suppliers' software, and using a supplier's solution does not relieve the employer of its liability under the law.",
-      "evidenceIds": ["e4", "e5", "e6"]
-    },
-    {
       "text": "For construction work, only on temporary or mobile construction sites where works are carried out whose total amount excluding VAT is EUR 500,000 or more (Welfare Act, art. 31bis, § 2). The RSZ page does not state the threshold.",
       "evidenceIds": ["e7"]
     }
@@ -165,16 +131,17 @@
     "Source of the claim is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying. The binding texts of the current rules are stated in lk-6c92090c-6c28-48df-b379-c858c73b7630 (art. 31sexies) and lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c (arts. 31quater and 31quinquies).",
     "Flie relevance: supports an explicit 'who registers' agreement per site and a provided registration means during the current period only; the page does not prescribe the form of the agreement or its evidence. The choice to register for the worker ends with this rule: no record allows the employer to register for its workers after it ends.",
     "Date conflict: this is conflict 1 of open question Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, covered by decision D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc. Under D-047877e9-2593-41f5-8123-bc55b8264a28 the default is the date of the instrument in force: the Check in and out at work rules apply from 1 January 2027 (royal decree of 16 September 2026, art. 8, putting chapter 1 of title 6 of the Programme Act of 30 May 2026 in force), so the current Checkinatwork rule ends on 31 December 2026. RSZ's 1 April 2027 is guidance only and does not amend art. 8; the company's administrator sets the date it applies, recorded as the company's own unvalidated value. The sources for both readings are recorded in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1.",
-    "The webservice page does not say whether it describes the current service only; RSZ's technical guidance for the IN and OUT service (REST user guide 1.4) is cited in lk-967f1df8-7ac8-4563-b2f0-690eba381d53.",
+    "RSZ's webservice page (rsz-checkinatwork-webservice-page) is not a source for this record: it is titled 'Check in and out at work webservice', its sections are headed 'REST-webservice van Check in and out at work' and 'Versies van de REST-webservice voor Check in and out at work', and it says presences must be registered immediately and on site, so it describes the Check in and out at work service, not the current Checkinatwork service. Its note that RSZ does not certify suppliers' software and that using a supplier's solution does not relieve the employer of its liability is recorded in lk-4b84b0ee-711f-4b89-ab06-e85701bca69e; RSZ's technical guidance for the IN and OUT service (REST user guide 1.4) is cited in lk-967f1df8-7ac8-4563-b2f0-690eba381d53.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "LR5 improvement 2026-12-10: split from lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7, which mixed this rule with the Check in and out at work duties without dates. This record keeps the current rule and the webservice note, bounds it in time (default 31 December 2026 under D-047877e9-2593-41f5-8123-bc55b8264a28) and adds the art. 31bis, § 2 threshold."
+    "LR5 improvement 2026-12-10: split from lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7, which mixed this rule with the Check in and out at work duties without dates. This record keeps the current rule and the webservice note, bounds it in time (default 31 December 2026 under D-047877e9-2593-41f5-8123-bc55b8264a28) and adds the art. 31bis, § 2 threshold.",
+    "LR5 improvement 2026-12-10: removed the webservice note (former evidence e4 to e6 and the condition built on them), because the archived webservice page concerns the Check in and out at work service, not the current Checkinatwork service this record bounds to 31 December 2026; the limitation that called the page undated as to service was corrected. The note itself is kept in lk-4b84b0ee-711f-4b89-ab06-e85701bca69e and in the original lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7."
   ],
   "relationships": [
     {
       "type": "SPLIT_FROM",
       "target": "lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
-      "note": "Successor for the current Checkinatwork period, taken from evidence e1 to e3 and e10 to e12 of the original (same passages)."
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Successor for the current Checkinatwork period, taken from evidence e1 to e3 and e10 to e12 of the original (same passages). The original's webservice note is not carried over: its page concerns the Check in and out at work service."
     }
   ],
   "review": null

@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-eed9f25449f8924f6ab312b1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-r11",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "684663b68d6c4d45ae8acbb6d4b26cb1c702a556",
+  "startedAt": "2026-12-10T22:10:51Z",
+  "completedAt": "2026-12-10T22:14:01Z",
+  "assigned": [
+    "lk-267a5c24-9493-4a8f-b361-279d042ca199",
+    "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+    "lk-4329f37d-1c9d-493b-8e5b-54a35a662124",
+    "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+    "lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad",
+    "lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a",
+    "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+    "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  },
+  "items": [
+    {
+      "propositionId": "lk-267a5c24-9493-4a8f-b361-279d042ca199",
+      "inputSha256": "d1d3a08082510a5ece23dd39552c1af6fe8b99266fcffc54e289257c1367fce0",
+      "outputSha256": "d1d3a08082510a5ece23dd39552c1af6fe8b99266fcffc54e289257c1367fce0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c0a5238784aabfc78270dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa34b94ccfafc0c240c03e57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aba154d448a4430aceaaca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6921c8b3409ae377f25d8eeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-160f8a526e2b2ca4d679f94c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "WMGI (Code of 13 April 2019 on amicable and forced recovery) arts. 74, 75 and 79 (not archived)",
+        "WMGI (Code on amicable and forced recovery) arts. 74, 75 and 79 (not archived)"
+      ],
+      "notes": "Unchanged; open MINOR findings, if any, left for a later pass because the record passed both reviews."
+    },
+    {
+      "propositionId": "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+      "inputSha256": "789559b556789b2046b0b10d86f8f217854cbe13c3da35bd7504ac08a9f5fa9f",
+      "outputSha256": "320ec3d485d4c9336c1d9381d73dccdadd27ff25b27fe3a25888677fb7a79168",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b] The actor includes self-employed persons in meat-sector activities, but the timing claim ends 'this rule' on 31 December 2026 (RSZ: 31 March 2027). The portal (e10) says only presence registration for works in immovable property can no longer be made in Check in at work from that date; the meat-sector registration is not ended by chapter 1 of title 6 of the Programme Act, which concerns temporary or mobile construction sites. Read together, the record wrongly bounds the meat-sector part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Limit the actor to self-employed subcontractors performing construction work (cleaning excluded), or state in the timing that the end date applies only to construction work and that the meat-sector registration is outside this record.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: the RSZ portal says only presence registration for works in immovable property can no longer be made in Check in at work (e10), and chapter 1 of title 6 of the Programme Act concerns temporary or mobile construction sites (e8); the portal lists meat-sector activities separately. The actor is now limited to construction work (cleaning excluded), the meat-sector part is stated to be outside the record, and the limitation explains why.",
+          "resolutionEvidence": ["e8", "e10", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38872d2e908bcb3b8ed23e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Limited the actor to construction work; meat-sector registration moved outside the record."
+    },
+    {
+      "propositionId": "lk-4329f37d-1c9d-493b-8e5b-54a35a662124",
+      "inputSha256": "abf2c62bba586121a3b857c4dea06a0f513b27dd377e335ce0ec40955847cba2",
+      "outputSha256": "abf2c62bba586121a3b857c4dea06a0f513b27dd377e335ce0ec40955847cba2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a] The explanatory-memorandum sentence on badges and QR codes (e2 to e4) is an illustration of how the contractor-employer may enable registration, not a condition on which the self-employed person's duty depends; filed under conditions it could be read as a prerequisite. It is also written about the 'aannemer-werkgever' and only reaches a self-employed person using subcontractors through RSZ's equivalence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Move the memorandum sentence from conditions to limitations (or a note), stating that it describes the contractor-employer and illustrates means of registration.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe24a02968b59a674e9171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Unchanged; open MINOR findings, if any, left for a later pass because the record passed both reviews."
+    },
+    {
+      "propositionId": "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+      "inputSha256": "13ddda9a6cacba6ebaa33295ba0283dcefeab0ce7205382a1123595e8e77bdf5",
+      "outputSha256": "5b7af96ca4184c2e30aa7077fc47e40f479a6c4a43301a4e303a69d7b26d1901",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a] The webservice note (e4 to e6) is attached as a condition of the current Checkinatwork rule that ends on 31 December 2026, but the archived page is titled 'RSZ page: Check in and out at work via the REST webservice', its passages are headed 'REST-webservice van Check in and out at work' and 'Versies van de REST-webservice voor Check in and out at work' (p-b9be1eb694a99ac4497683a7), and its navigation block (p-e1fd0ac09dc92f6b98f96248) is the Check in and out at work menu. It describes the IN and OUT service, where staff register themselves, not the Checkinatwork service in which the employer may register for them. The limitation that 'the webservice page does not say whether it describes the current service only' is therefore inaccurate. Bounding these statements to the period ending 31 December 2026 misdates them and re-mixes the two services the split was meant to separate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Remove e4 to e6 and the webservice condition from this record and move them to the Check in and out at work employer record (lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad) or a separate guidance record dated from 1 January 2027 (legal default; RSZ guidance 1 April 2027), noting that the 'no RSZ certification / no relief from liability' point is service-neutral. Replace the inaccurate limitation with one stating that the webservice page concerns Check in and out at work. Update the SPLIT_FROM note accordingly.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against the archive: the webservice page is titled 'Check in and out at work webservice', its sections are headed 'REST-webservice van Check in and out at work' and 'Versies van de REST-webservice voor Check in and out at work', and it requires registration immediately and on site, so it describes the Check in and out at work service. Evidence e4 to e6 and the condition built on them were removed from this current-period record (not moved to lk-c864e5b5, which passed review; the no-certification and liability note is already recorded in lk-4b84b0ee-711f-4b89-ab06-e85701bca69e, evidence e19, e25 and e26). The inaccurate limitation was replaced, the SPLIT_FROM evidence and note updated, and an LR5 improvement line added. Severity MAJOR accepted: the note misdated Check in and out at work guidance into the period ending 31 December 2026.",
+          "resolutionEvidence": [
+            "p-b98d0f43702bce13aae722c8",
+            "p-b9be1eb694a99ac4497683a7",
+            "p-e1fd0ac09dc92f6b98f96248",
+            "p-2ce8f03f46273a548ff430e0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b] The webservice page is the RSZ page for the Check in and out at work REST service: its sections are headed 'Versies van de REST-webservice voor Check in and out at work' (p-b9be1eb694a99ac4497683a7) and its navigation lists Check in and out at work pages (p-e1fd0ac09dc92f6b98f96248). The limitation that the page 'does not say whether it describes the current service only' understates this, and the webservice note sits as a condition of a rule bounded to end on 31 December 2026 although the no-certification and liability statements are not tied to the current service.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "State that the webservice page is part of RSZ's Check in and out at work guidance, and either move the webservice note to the Check in and out at work record (lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad) or say it is not limited to the current period; keep it out of the conditions of the current-period duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same point as the other review's f1: the webservice note was removed from the conditions and the limitation now states that the page concerns Check in and out at work, pointing to lk-4b84b0ee-711f-4b89-ab06-e85701bca69e for the note.",
+          "resolutionEvidence": ["p-b98d0f43702bce13aae722c8", "p-b9be1eb694a99ac4497683a7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cdf2b07963c5b506ef38db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e9cba2ca1270dc53463effc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce8f03f46273a548ff430e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bd240c1f461ae91e1475dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a8ae36cbd7843f7ebfd437e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-476d8af9648181a65eddddf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9be1eb694a99ac4497683a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1fd0ac09dc92f6b98f96248",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Removed the webservice note (Check in and out at work guidance) from the current-period record and corrected the limitation."
+    },
+    {
+      "propositionId": "lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad",
+      "inputSha256": "e9419a869a175eb2df7ce5ff16d0ca933991c08a6e715c5f83651afe1bbaa27d",
+      "outputSha256": "e9419a869a175eb2df7ce5ff16d0ca933991c08a6e715c5f83651afe1bbaa27d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a] Conditions 0 and 1 are not conditions of the duty: the 30-day request to RSZ to change its own staff's registrations is a separate (guidance) duty, and the memorandum sentences are interpretive commentary. The memorandum sentence 'Het is niet voorzien dat de werkgever zijn werknemers een smartphone moet verstrekken' is rendered as 'employers need not provide a smartphone', slightly stronger than 'it is not provided that'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Move the 30-day correction request to its own timing/limitation entry (or a separate record) and the memorandum reading to limitations; render e12 as 'the bill does not provide that the employer must give its workers a smartphone'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e07971dba20d4822bfd7ac02",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-fcc6baffc68bf812b21c946c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Unchanged; open MINOR findings, if any, left for a later pass because the record passed both reviews."
+    },
+    {
+      "propositionId": "lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a",
+      "inputSha256": "bc648f50dc2e1f654717ad3edaa047dfd10acb53dbe376784f40472e313b4bc6",
+      "outputSha256": "bc648f50dc2e1f654717ad3edaa047dfd10acb53dbe376784f40472e313b4bc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bc664e431a39245ef83bc88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 11 February 2014 as amended after 19 December 2022 (archived consolidation stops there)"
+      ],
+      "dependencyDigests": {
+        "lk-35dba91e-200a-4627-ae4d-00bff61477f4": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9"
+      },
+      "notes": "Unchanged; open MINOR findings, if any, left for a later pass because the record passed both reviews."
+    },
+    {
+      "propositionId": "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+      "inputSha256": "5010bfd8f46ea8f9da237560a9c0b298af42a12109ac18269002afc3d963089e",
+      "outputSha256": "b807ff7923ff5a1e3e7eec1e3ff22afe33871e3db1cb4db24b7af041e151283b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a] The record states 'in law' that each person must register immediately and daily on the site (art. 31sexies, § 1, as inserted in 2013) but omits art. 31sexies, § 3, inserted by the same art. 11 of the Act of 8 December 2013 (p-91d278f8b0e1fb6715456796, a context passage in the bundle): 'Indien de registratie gebeurt op een andere plaats dan de bouwplaats, is § 1 niet van toepassing', in which case the persons in § 2, first to third paragraphs, take the measures so that the registration actually takes place and offers the same guarantees. Off-site registration is exactly how Checkinatwork is commonly used (the citizen page context p-29d41f2b2f3dd64539e86322 allows registration 'de dag zelf, ofwel op voorhand'), so for this regime the immediate-and-daily duty of § 1 does not apply to it. Pointing to lk-6c92090c in limitations does not cure an empty exceptions array in a record that states the § 1 duty as law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Add an exception with a new evidence quote from presence-registration-act-2013-12-08 p-91d278f8b0e1fb6715456796: 'Indien de registratie gebeurt op een andere plaats dan de bouwplaats, is § 1 niet van toepassing.' and the following sentence on the measures by the § 2 persons; state that the duty of art. 31quinquies, third paragraph (registered before entering) still applies. Reflect the exception in the title's 'each person registers immediately and daily' wording (e.g. 'immediately and daily on site, unless registration is made elsewhere').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act of 8 December 2013, art. 11 (p-91d278f8b0e1fb6715456796): art. 31sexies, § 3 provides that if registration is made elsewhere than on the site, § 1 does not apply, and the persons in § 2, first to third paragraphs, take the measures so that it actually takes place with the same guarantees. Added as an exception with new evidence e33 to e35 (the extraction renders the section sign as an unreadable character, so quotes stop before or start after it), noted that art. 31quinquies, third paragraph (e21) still applies, and reflected the exception in the title. Severity MAJOR accepted: the record stated the § 1 duty as law without the statutory exception that covers off-site registration.",
+          "resolutionEvidence": ["e33", "e34", "e35", "e21", "p-91d278f8b0e1fb6715456796"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b] The action states each person's duty to register immediately and daily under art. 31sexies, par. 1, as inserted in 2013, but the exceptions omit par. 3 of the same article as inserted (p-91d278f8b0e1fb6715456796): where registration is made elsewhere than on the site, par. 1 does not apply and the persons in par. 2 take measures so that registration effectively happens with equal guarantees. It is only referred to in a limitation via lk-6c92090c-6c28-48df-b379-c858c73b7630.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Add an exception quoting art. 31sexies, par. 3, as inserted by the Act of 8 December 2013, art. 11 (off-site registration: par. 1 does not apply), repealed from 1 January 2027 by Programme Act art. 127, 4°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same point as the other review's f1: art. 31sexies, § 3 added as an exception with evidence e33 to e35. The suggested repeal by Programme Act art. 127, 4° was not added; the record's end date already bounds the regime.",
+          "resolutionEvidence": ["e33", "e34", "e35"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d35d2d317a24334578231c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525ce967fc7662bf0065994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e791e223909a40d165830a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6d348d25f25dec12645d00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd557c43ffbcc5ca9bafe79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cb396e4c9a16a44854e23f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ae50679d4e47da7d307aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46534e39e9fd84e2639f95b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22208fd269158bae3587fb95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Statutory basis of the cleaning exclusion from Checkinatwork (not read, disclosed)"
+      ],
+      "dependencyDigests": {
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912"
+      },
+      "notes": "Added art. 31sexies, § 3 (off-site registration) as an exception with verbatim evidence from the 2013 Act."
+    },
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "ef9722515aa9d96d04e8c54ee2eec5f0e34ae46a1e3233abd4e1118764ecf7b9",
+      "outputSha256": "ef9722515aa9d96d04e8c54ee2eec5f0e34ae46a1e3233abd4e1118764ecf7b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01b3160d1def5dbaedfc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee04b3b8141936e8c30f75e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4285dc389eb540e669b39235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f023fc84b0818ad77c1bd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d037e9c12335499c2a8986ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {
+        "lk-47f4364c-db3f-4846-b262-8988321a843c": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd"
+      },
+      "notes": "Unchanged; open MINOR findings, if any, left for a later pass because the record passed both reviews."
+    }
+  ]
+}
