@@ -1371,18 +1371,18 @@ Propositions: 6183. P0: 1266, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7](lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7.json) | Judicial Code art. 1039: an interim order (kort geding) does not prejudice the merits of… | PROPOSED | ACTIVE |
-| [lk-8693455c-f216-411c-9362-330f6889ca1c](lk-8693455c-f216-411c-9362-330f6889ca1c.json) | Judicial Code art. 1385bis, first and second paragraphs: at a party's request a judge may… | PROPOSED | ACTIVE |
-| [lk-7eced298-a7ee-4563-9c9b-90737e9a874b](lk-7eced298-a7ee-4563-9c9b-90737e9a874b.json) | Judicial Code art. 1385bis, third and fourth paragraphs: a penalty payment cannot be… | PROPOSED | ACTIVE |
-| [lk-8498a857-c309-4ebe-b2f5-ce053465220c](lk-8498a857-c309-4ebe-b2f5-ce053465220c.json) | Judicial Code art. 1385octies: a forfeited penalty payment is time-barred six months… | PROPOSED | ACTIVE |
-| [lk-cdb67d81-013f-4928-8e3b-257ff1e01b24](lk-cdb67d81-013f-4928-8e3b-257ff1e01b24.json) | Judicial Code art. 1385quater: a forfeited penalty payment belongs entirely to the party… | PROPOSED | ACTIVE |
-| [lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5](lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5.json) | Judicial Code art. 1385quinquies: at the request of the party ordered, the judge who… | PROPOSED | ACTIVE |
-| [lk-3c374592-bc38-49e6-9eae-af017b6f48fb](lk-3c374592-bc38-49e6-9eae-af017b6f48fb.json) | Judicial Code art. 1385sexies: a penalty payment cannot be forfeited while the party… | PROPOSED | ACTIVE |
-| [lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b](lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b.json) | Judicial Code art. 1385ter: the judge sets a penalty payment as a lump sum, an amount per… | PROPOSED | ACTIVE |
-| [lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583](lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583.json) | Judicial Code art. 1397: unless the law provides otherwise or the judge orders otherwise… | PROPOSED | ACTIVE |
-| [lk-25478b45-b3e3-40ce-863f-ba4dc70600d4](lk-25478b45-b3e3-40ce-863f-ba4dc70600d4.json) | Judicial Code art. 1398: provisional enforcement of a judgment is carried out solely at… | PROPOSED | ACTIVE |
-| [lk-f77f992a-00de-4954-9c34-d1fced6402c0](lk-f77f992a-00de-4954-9c34-d1fced6402c0.json) | Judicial Code art. 962: a judge may order experts to make findings or give technical… | PROPOSED | ACTIVE |
-| [lk-e111bca8-51d5-480d-8487-3f92342bf663](lk-e111bca8-51d5-480d-8487-3f92342bf663.json) | Judicial Code arts. 1035 and 1036: an interim claim (kort geding) is heard by the… | PROPOSED | ACTIVE |
+| [lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7](lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7.json) | Judicial Code art. 1039: an interim order (kort geding) does not prejudice the merits of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8693455c-f216-411c-9362-330f6889ca1c](lk-8693455c-f216-411c-9362-330f6889ca1c.json) | Judicial Code art. 1385bis, first and second paragraphs: at a party's request a judge may… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-7eced298-a7ee-4563-9c9b-90737e9a874b](lk-7eced298-a7ee-4563-9c9b-90737e9a874b.json) | Judicial Code art. 1385bis, third and fourth paragraphs: a penalty payment cannot be… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8498a857-c309-4ebe-b2f5-ce053465220c](lk-8498a857-c309-4ebe-b2f5-ce053465220c.json) | Judicial Code art. 1385octies: a forfeited penalty payment is time-barred six months… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-cdb67d81-013f-4928-8e3b-257ff1e01b24](lk-cdb67d81-013f-4928-8e3b-257ff1e01b24.json) | Judicial Code art. 1385quater: a forfeited penalty payment belongs entirely to the party… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5](lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5.json) | Judicial Code art. 1385quinquies: at the request of the party ordered, the judge who… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3c374592-bc38-49e6-9eae-af017b6f48fb](lk-3c374592-bc38-49e6-9eae-af017b6f48fb.json) | Judicial Code art. 1385sexies: a penalty payment cannot be forfeited while the party… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b](lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b.json) | Judicial Code art. 1385ter: the judge sets a penalty payment as a lump sum, an amount per… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583](lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583.json) | Judicial Code art. 1397: unless the law provides otherwise or the judge orders otherwise… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-25478b45-b3e3-40ce-863f-ba4dc70600d4](lk-25478b45-b3e3-40ce-863f-ba4dc70600d4.json) | Judicial Code art. 1398: provisional enforcement of a judgment is carried out solely at… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f77f992a-00de-4954-9c34-d1fced6402c0](lk-f77f992a-00de-4954-9c34-d1fced6402c0.json) | Judicial Code art. 962: a judge may order experts to make findings or give technical… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e111bca8-51d5-480d-8487-3f92342bf663](lk-e111bca8-51d5-480d-8487-3f92342bf663.json) | Judicial Code arts. 1035 and 1036: an interim claim (kort geding) is heard by the… | RESEARCH_REVIEWED | ACTIVE |
 
 ### REG-600e2dda-9c52-4d23-9743-554e20fddcca · Contracts, insurance and handover (243)
 

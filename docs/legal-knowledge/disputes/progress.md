@@ -19,10 +19,10 @@ As of 10 December 2026, branch `dsp/r1-l02-judicial-measures`.
 | Task | State | Propositions | Reviewed |
 |---|---|---|---|
 | DSP-L01 property and nuisance | Blocked: Book 3 not saved | 0 | 0 |
-| DSP-L02 procedure and enforcement | First batch written | 12 | 0 (review pending) |
+| DSP-L02 procedure and enforcement | First batch written and reviewed | 12 | 12 (RESEARCH_REVIEWED) |
 | DSP-L03 to DSP-L12 | Not started | 0 | 0 |
 
-Propositions authored: 12. Independently reviewed: 0. Evidence completeness: every claim cites an exact quotation (checked by `legal-review.py check`). Semantic relationships added: 0. Unresolved legal contradictions recorded: 0. Unread texts named in the propositions: Judicial Code Parts I and III, art. 1414, the 2015 transition for art. 1397, Benelux case law on penalty payments.
+Propositions authored: 12. Independently reviewed: 12 (two blind Opus initial reviews each, and two or four Opus final reviews for the ten that were corrected; [sessions](../research-results/dsp-l02-review-2026-12-10.md)). Material defects found by review: 4 MAJOR (3 in the initial reviews, 1 introduced by the first correction and caught in final review), all resolved; 1 MINOR open (split of art. 1385quinquies). Review cost: 857,929 tokens over 6 reviewer runs ([run log](../review/runs/dsp-2026-12-10.jsonl)); improvement runs not measured. Evidence completeness: every claim cites an exact quotation (checked by `legal-review.py check`). Semantic relationships added: 0. Unresolved legal contradictions recorded: 0. Unread texts named in the propositions: Judicial Code Parts I and III, art. 1414, the 2015 transition for art. 1397, Benelux case law on penalty payments.
 
 ## Jurisprudence (Phase 3)
 
