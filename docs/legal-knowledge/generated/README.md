@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1002. Passage ranges: 125781.
+Sources: 1011. Passage ranges: 126169.
 
 ## Extraction status
 
-- EXTRACTED: 978
+- EXTRACTED: 987
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -258,6 +258,7 @@ Sources: 1002. Passage ranges: 125781.
 | [FOD WASO, how the competent joint committee is determined (not law)](sources/fps-employment-competent-joint-committee.md) | VERIFIED | EXTRACTED | 18 |
 | [FOD WASO, internal service for prevention and protection, with links to the accident record model I.6-1 (not law)](sources/fps-employment-internal-prevention-service-models.md) | VERIFIED | EXTRACTED | 25 |
 | [FPS Employment contact page for the labour inspection (Toezicht op de Sociale Wetten), with the regional directorates and addresses (not law)](sources/fps-employment-labour-inspection-offices.md) | VERIFIED | EXTRACTED | 60 |
+| [FOD WASO news, modernisation of labour law from 1 June 2026: the two Acts of 18 May 2026 (voluntary overtime, work rules and other measures) (not law)](sources/fps-employment-labour-law-modernisation-2026-06-01-news.md) | VERIFIED | EXTRACTED | 12 |
 | [FOD WASO posting information sheet for joint committee 124, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-en.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, French version (not law)](sources/fps-employment-posting-sheet-pc124-fr.md) | VERIFIED | EXTRACTED | 157 |
 | [FOD WASO posting information sheet for joint committee 124, Dutch version, last changed 13 October 2026 (not law)](sources/fps-employment-posting-sheet-pc124-nl.md) | VERIFIED | EXTRACTED | 171 |
@@ -638,6 +639,11 @@ Sources: 1002. Passage ranges: 125781.
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-1-income-2026.md) | VERIFIED | EXTRACTED | 2 |
 | [Income Tax Code 1992, art. 275^1 (overtime withholding exemption), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-1-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 1 |
 | [Income Tax Code 1992, art. 275 3 (withholding exemption for research staff), all historical versions, FisconetPlus](sources/income-tax-code-art-275-3-historical.md) | VERIFIED | EXTRACTED | 134 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), historical versions, FisconetPlus](sources/income-tax-code-art-275-5-historical.md) | VERIFIED | EXTRACTED | 165 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2020, FisconetPlus](sources/income-tax-code-art-275-5-income-2020.md) | VERIFIED | EXTRACTED | 11 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2021, FisconetPlus](sources/income-tax-code-art-275-5-income-2021.md) | VERIFIED | EXTRACTED | 8 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2022, FisconetPlus](sources/income-tax-code-art-275-5-income-2022.md) | VERIFIED | EXTRACTED | 9 |
+| [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2025, FisconetPlus](sources/income-tax-code-art-275-5-income-2025.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2026, FisconetPlus](sources/income-tax-code-art-275-5-income-2026.md) | VERIFIED | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275^5 (withholding exemption for shift, night and construction team work), version for income 2027, FisconetPlus](sources/income-tax-code-art-275-5-income-2027.md) | FUTURE_EFFECTIVE | EXTRACTED | 8 |
 | [Income Tax Code 1992, art. 275 9/1 (natural-disaster exemption from paying over withholding tax), historical versions, FisconetPlus](sources/income-tax-code-art-275-9-1-historical.md) | VERIFIED | EXTRACTED | 36 |
@@ -908,6 +914,7 @@ Sources: 1002. Passage ranges: 125781.
 | [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text](sources/sunday-work-education-boarding-royal-decree-1979-11-09.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated](sources/tachograph-royal-decree-2016.md) | VERIFIED | EXTRACTED | 94 |
+| [Act of 20 November 2022 on various tax and financial provisions, Justel text](sources/tax-financial-provisions-act-2022-11-20.md) | VERIFIED | EXTRACTED | 151 |
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
 | [Act of 24 July 1987 on temporary work, temporary agency work and making workers available to users](sources/temporary-work-act-1987.md) | VERIFIED | EXTRACTED | 92 |
@@ -1059,6 +1066,8 @@ Sources: 1002. Passage ranges: 125781.
 | [Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; footnote 3 names the royal decree of 3 June 2007 and arts. 63/19 and 95/1 of the royal decree implementing the Income Tax Code; an advisory body's advice, not law](sources/crb-advice-2009-251-overtime.md) | SECONDARY_SOURCE | EXTRACTED | 48 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
 | [Data Protection Authority advice 05/2024 of 19 January 2024 on the draft Programme Act, title 5 self-employed, withholding duty (not law)](sources/dpa-advice-2024-05-programme-act-withholding.md) | SECONDARY_SOURCE | EXTRACTED | 50 |
+| [Data Protection Authority advice 142/2026 of 1 July 2026 on the draft royal decree amending the royal decree of 11 February 2014 on electronic attendance registration on temporary or mobile sites (not law)](sources/dpa-advice-2026-142-construction-attendance-royal-decree.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
+| [Data Protection Authority advice 24/2026 of 23 February 2026 on the draft Programme Act, title 6 social fraud, attendance registration (not law)](sources/dpa-advice-2026-24-programme-act-social-fraud-attendance.md) | SECONDARY_SOURCE | EXTRACTED | 18 |
 | [AREI/RGIE Book 1, low and very low voltage installations, FOD Economie publication version 05 of 28 October 2024 (unofficial copy hosted by Volta)](sources/electrical-installations-book-1-v05-2024.md) | SUPERSEDED | EXTRACTED_WITH_GAPS | 652 |
 | [Embuild Antwerpen, withholding for social debts extended to self-employed contractors from 30 October 2026 (not law)](sources/embuild-antwerpen-rsvz-withholding-2026-10-30.md) | SECONDARY_SOURCE | EXTRACTED | 15 |
 | [High Council for Prevention and Protection at Work, advice 281 of 2 June 2026 on the draft check-out royal decree (not law)](sources/hrpbw-advice-281-check-out-construction.md) | SECONDARY_SOURCE | EXTRACTED | 6 |

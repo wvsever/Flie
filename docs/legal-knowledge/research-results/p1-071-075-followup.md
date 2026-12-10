@@ -274,6 +274,131 @@ All five are PROPOSED with `review: null` and register entry REG-600e2dda-9c52-4
 
 **Blockers:** none.
 
+## Third pass on 10 December 2026: texts archived on main afterwards
+
+After the Fable review, the latest `main` was merged. It holds `walloon-codt-r-iv-1-1-nomenclature-wallex-2025`, a readable Wallex copy of the R.IV.1-1 table that section 2 could not read. The ministerial decree under arts. 2 and 3 of the royal decree of 4 May 2020 is still not published, and Justel shows no newer consolidation of the Breyne Act, the Recognition Act, Civil Code Books 1 and 5 or the 2013 execution rules ([texts to download](../../texts-to-download.md#from-legal-research-p1-071-to-p1-075-9-december-2026)). Review open point 5 (the Act of 18 May 2026 and the 1960 Act) was researched on the saved texts. Changed propositions returned to PROPOSED and were reviewed again by Fable (see the [review](p1-071-075-review.md#third-pass-10-december-2026)).
+
+## 7. Walloon table of works without an architect (CoDT art. R.IV.1-1)
+
+The follow-up of 9 December 2026 could not read the nomenclature table of CoDT art. R.IV.1-1 (section 2 of the [follow-up report](p1-071-075-followup.md), Walloon blocker). The Wallex consolidated annex has since been archived as `walloon-codt-r-iv-1-1-nomenclature-wallex-2025`, with a readable text layer. Before writing, `docs/legal-knowledge/propositions/` was searched for the source ID. No proposition cited it.
+
+### Texts consulted
+
+| Source | What was read | Used for |
+|---|---|---|
+| `walloon-codt-r-iv-1-1-nomenclature-wallex-2025` | All 126 passages (43 pages): definitions 11° to 17°, the column headings and headings A to Z. Read closely: A (envelope), B (transformation), C (veranda), D (dwellings), E (annex volumes), F (covered parking), G (garden sheds), J (garden fixtures, terraces, non-boundary fences), L (solar modules, heat pumps), M (boundary fences and walls), P1 (site installations) and X (connections and tanks). The column of every "x" was read from the PDF's text positions (`pdftotext -layout`). | Five new propositions |
+| `gazette-2025-04-29-codt-r-iv-1-1` | Art. 1: the opening of the new art. R.IV.1-1 (the three columns and the heritage exclusions from the permit exemption). Art. 7 (entry into force). | Column meaning, exception, timing |
+
+### Changed
+
+- [lk-e03f1d26-d2d1-4660-a107-abad6710afed](../propositions/lk-e03f1d26-d2d1-4660-a107-abad6710afed.json) (Wallonia, R.IV.1-1 and R.IV.1-2):
+  - Removed the "Blocker" limitation, which said the table could not be read.
+  - Added a sentence starting "10 December 2026 follow-up:" that names the archived table and the five new propositions. It also notes that rows B7 and D2 carry no architect mark. The note on the older German-speaking Community table is kept.
+  - Set `review` to `null` because the old Fable record no longer matches the file. `secondOpinions` is kept. The proposition is PROPOSED again until Fable reviews it.
+
+### Created
+
+- [lk-9c7a8c67-bc6c-44f0-b1e3-ec5fcc6136e5](../propositions/lk-9c7a8c67-bc6c-44f0-b1e3-ec5fcc6136e5.json): heading A, changes to the envelope (insulation, façades, roof, openings). It covers:
+  - cladding and roof coverings for energy standards: same appearance, thickness increase at most 0,30 m;
+  - green façades and roofs, shutters, railings, paint, render and repointing;
+  - doors and window frames;
+  - openings in roof slopes and elevations: at most a quarter of the elevation's length, one level, not facing the road;
+  - chimneys, gutters and exhaust ducts.
+
+  It also notes the heritage exclusions from the permit exemption.
+- [lk-fb1716f4-0e2b-4fb0-9f95-a99a5e8a3e71](../propositions/lk-fb1716f4-0e2b-4fb0-9f95-a99a5e8a3e71.json): headings B, C and D, covering transformations, verandas and dwellings:
+  - roof structure replaced without a change of volume;
+  - transformation without extension;
+  - extension of at most 40,00 m², without an upper floor, at least 2,00 m from the boundary;
+  - outside staircase;
+  - rear veranda: at most 40,00 m², 3,00 m under the cornice, 5,00 m at the ridge;
+  - second dwelling.
+
+  B7 (footprint at most doubled) and D2 (other dwellings) have no architect mark.
+- [lk-24e3ded2-f1c5-48c7-a6ff-7147dc14ef20](../propositions/lk-24e3ded2-f1c5-48c7-a6ff-7147dc14ef20.json): headings E, F, G and J:
+  - annex volume (garage, workshop, pool house): one per property, 40,00 m², at least 2,00 m from the boundary, 2,50 m under the cornice and 3,50 m at the ridge;
+  - carport: 40,00 m²;
+  - garden shed: 20,00 m², at least 1,00 m from the boundaries;
+  - awnings and terrace covers: 3,50 m high, 40,00 m² in total;
+  - ground-level terraces and garden greenhouses (20 m2).
+- [lk-bc4c42a9-7a84-4a4f-a3d9-fcc08a2539e4](../propositions/lk-bc4c42a9-7a84-4a4f-a3d9-fcc08a2539e4.json): headings M, J6 and J7, covering fences and walls:
+  - boundary fences of the listed types up to 2,00 m;
+  - gates up to 2,00 m;
+  - retaining walls under 0,70 m;
+  - walls not on the boundary: 1,00 m if visible, 2,00 m if not.
+
+  Higher retaining walls and boundary walls next to an authorised construction have the limited-impact mark as well as the architect mark.
+- [lk-d5f621a9-9eb8-4579-859e-ea99ce38ce26](../propositions/lk-d5f621a9-9eb8-4579-859e-ea99ce38ce26.json): headings L, X and P1:
+  - solar modules on an existing building, with the integration thresholds (0,30 m and 15 degrees on a pitched roof, 1,50 m and 35 degrees on a flat roof, 1,20 to 1,50 m and 25 to 45 degrees on an elevation);
+  - replacement of solar modules;
+  - heat pump 3 m from the boundaries and not visible from the road;
+  - private connections, buried tanks and septic tanks on the property;
+  - aerial tanks;
+  - temporary site huts, canteens and sanitary units during authorised works.
+
+Each proposition says that Flie does not decide whether an architect or a permit is needed. A project may record the company's or the architect's own assessment as office data. All five cite REG-21d350fa-36ce-433c-9ee8-9e67afa27362 and are PROPOSED with `review: null`.
+
+### Findings
+
+- **How the table marks the architect exemption.** Each row has an "x" in up to three columns:
+  - "Sont exonérés du permis d'urbanisme" (exempt from a permit);
+  - "Sont d'impact limité" (limited impact);
+  - "Ne requièrent pas l'intervention obligatoire d'un architecte" (no architect needed).
+
+  Every row's conditions (number per property, situation, distance from the boundary, maximum area, heights, materials, outside a high flood-hazard zone) are in the description column.
+- **Columns read from the layout, not the quotes.** The extracted text keeps the marks ("1 x x") but not their column. The column was read from the text positions in the PDF. The quotes therefore show that a row is marked, but not which column holds the mark, and every proposition says so. A reviewer should check the columns against the PDF.
+- **Almost everything is architect-free.** 175 mark lines were found:
+  - 135 are in the permit-exempt and architect columns;
+  - 35 are in the limited-impact and architect columns;
+  - 3 are in the architect column only (B5, K1, K2);
+  - 2 are in the limited-impact column only (B7, transformation that at most doubles the footprint; D2, other creation of dwellings).
+
+  A row with no mark at all would not show up in this count.
+- **Heritage.** Art. R.IV.1-1 takes envelope, enlargement, demolition, veranda and annex works on heritage-protected property out of the permit exemption. The passage speaks of the permit exemption only. Whether the architect mark still applies to such works is left open.
+- **Interior works.** The table has no row for purely interior works. The transformation rows B2 and B3 cover transformations without extension. Whether interior works need a permit at all depends on art. D.IV.4, which was not researched here.
+- **Wording left open:**
+  - whether the unnumbered flat-roof row belongs to A8, which it follows across a page break;
+  - whether the location qualifier in M5 applies to both kinds of wall;
+  - whether "à une distance de 3 m" in L5 is a minimum;
+  - the table writes "1.00 m" in J6 and J7. It is quoted as written.
+- **Not covered:**
+  - rubrics U1, V1 and V2, in force from 1 July 2025;
+  - pools (H), ponds (I), animal shelters (N), farm works (O), heading Y and most of headings T to Z;
+  - the German-speaking Community version.
+
+  Whether the table changed after v.41.2, and whether it was in force on 10 December 2026, were not verified.
+- **Checks.** Every quote was checked in code as an exact substring of the passage, using `Archive.text` from `scripts/legal-review.py`. The archived text has no U+FFFD. `legal-review.py fill` filled 0 propositions, because the source is undated. `legal-review.py check` exited with 0.
+
+## 8. The 1960 Act on construction work and the Act of 18 May 2026
+
+**Texts consulted**
+
+Every passage was read through the loader and block join of `scripts/legal-review.py` (`Archive.text`). Every new quote was checked in code as an exact substring before it was written. `fill` changed nothing and `check` exits 0.
+
+- `labour-act-2026-05-18` (Act of 18 May 2026, Justel text as published, Gazette 1 June 2026): art. 18 with the heading of subsection 4 (`p-0e2672651bd0c1030ac0dcd7`), art. 19 (`p-f3bbac31fd30bbde2ace9ece`), art. 20 with the heading of subsection 5 (`p-85e756603e1922d816b60b99`), art. 21 (`p-76ba830dd18525c1bbaad57c`), art. 27 (`p-c7941fd8be18b89d8707f501`), and the headings of section 4 "Nachtarbeid" (`p-f8b8c21d2b3ecefc6036adf2`, after art. 10) and section 5 (`p-ee2ac9d30f1dd5f007cf45eb`, after art. 23). Arts. 19 to 21 therefore sit in section 4, which art. 27 brings into force on 1 June 2026. A search of every passage found no amendment of Labour Act arts. 24 or 25.
+- `construction-works-act-1960` (consolidated to 1 June 2026): title, arts. 1 to 6, 4bis, 7 to 11 and the list of amendments (`p-d717ed428e341e357cea28ce`). The copy already contains the repeals: art. 4, 1° is shown as "[1 ...]1" with the note "W 2026-05-18/10, art. 19 … Inwerkingtreding : 01-06-2026". Art. 4bis reads "Opgeheven bij W 2026-05-18/10, art. 20 … 01-06-2026". The last amendment listed is the Act of 18 May 2026 (arts. 4 and 4bis).
+- `construction-works-royal-decree-1960-05-30` (consolidated to 1 June 2026): title, arts. 1 to 5, the preamble and the list of amendments. Art. 1bis reads "Opgeheven bij W 2026-05-18/10, art. 21 … 01-06-2026". The only amendment listed is the Act of 18 May 2026 (art. 1bis).
+- The preamble of `pc124-working-day-limits-royal-decree-2002` (it rests on "artikel 4" of the 1960 Act), read only to check a dependency.
+- Not available: the repealed wording of art. 4, 1°, art. 4bis and decree art. 1bis. Live Justel could not be checked either, because the site answered with a bot check. Amendments after 1 June 2026 are therefore not ruled out.
+
+**Changed** (each `review` set to null, `secondOpinions` kept, closing limitation now "Unreviewed research proposition")
+
+- [lk-1e0a77f8](../propositions/lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd.json): Saturday, Sunday and holiday ban (art. 4, 2° to 4°). The claims were right, but the timing rested only on the Justel note. New quotes e9 to e14 cover arts. 19, 20 and 27 of the Act of 18 May 2026, the section 4 and section 5 headings, and the repeal note under art. 4bis. The timing now says that art. 19 repeals only 1°, in section 4, which is in force on 1 June 2026, and that 2° to 4° keep their wording. A second timing claim covers the repeal of art. 4bis on the same date. The title now names both repeals. One limitation records that the earlier wording is not in either text and that amendments after 1 June 2026 could not be checked. Another notes that the 2002 PC 124 working-day decree cites art. 4 as its basis.
+- [lk-c03b8859](../propositions/lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb.json): notice of a derogation (art. 5; decree art. 2). The condition "outside the limits of art. 4 (Saturdays, Sundays, public holidays)" holds only from 1 June 2026. It now says so, with the art. 4 note and art. 19 quoted (e7, e8). A new timing claim gives the date (art. 27, e9). It also says that before that date work outside art. 4, 1° also counted, and that decree art. 1bis was repealed by art. 21 on the same date, while art. 2 (the notice rule) is unchanged. That claim is supported by e10 to e12: art. 21, the repeal note and the decree's list of amendments. The decree limitation now also says that the Act of 18 May 2026 does not amend Labour Act arts. 24 or 25. The notice rule itself, its day-before and 24-hour deadlines and the work-rules conditions are unchanged and are in force on 10 December 2026 on the saved texts.
+- [lk-ee01f5c4](../propositions/lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b.json): Act of 18 May 2026. The limitation that said arts. 19 to 21 were "not read against the consolidated 1960 texts" now says that they sit in section 4 (in force on 1 June 2026 under art. 27) and that the consolidated 1960 texts carry all three repeals with that date. It also names the propositions that state the remaining rules. Claims and quotes are unchanged.
+- [lk-0f6a8227](../propositions/lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539.json): old Civil Code art. 1649septies. A new limitation names the successor rule from 1 September 2027, Book 7 art. 7.2.67 (with arts. 7.2.63 and 7.2.66), in [lk-c2ebf3c4](../propositions/lk-c2ebf3c4-7a89-4765-aa5d-9f624fea63d3.json), and says that contracts concluded before then stay under the old article. This closes open point 5 of list-073. Claims are unchanged.
+
+**Unchanged**
+
+- [lk-640a0db1](../propositions/lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73.json): scope (arts. 1 to 3; decree art. 1). Arts. 19 to 21 touch none of the cited provisions. The consolidated copies list no amendment to arts. 1 to 3 or to decree art. 1 by the Act of 18 May 2026, and the limitation already states the repeals correctly with their date. Its Fable review stands.
+
+**Findings**
+
+- The two archived 1960 texts are consolidated to 1 June 2026 and already contain the three repeals, all with commencement on 1 June 2026. This matches art. 27 of the Act of 18 May 2026: arts. 19 to 21 are in section 4. On the saved texts, the rules the propositions state (the weekend and holiday ban, the derogation notice and the scope) are in force on 10 December 2026. Amendments after 1 June 2026 could not be checked.
+- The repeals sit in the Act's section on night work. That suggests art. 4, 1° and art. 4bis concerned working hours of the day, but neither saved text gives their wording, so no proposition claims what they said.
+- Possible gap outside this list: `pc124-working-day-limits-royal-decree-2002` (PC 124 agreement extending the start and end limits of the working day) rests on art. 4 of the 1960 Act. Propositions on the PC 124 working day (06:00 to 19:00), such as lk-acf396ee, lk-61abf022 and lk-738f8d47, may depend on the repealed art. 4, 1° or 4bis. Whether those limits still have a legal basis or effect after 1 June 2026 needs a separate check.
+- Two other propositions cite the 1960 Act and were not on this list: lk-4735cff0 (unemployment decree art. 48; it quotes art. 4 and states only the weekend and holiday points) and lk-738f8d47 (its limitation already notes the repeals). Neither was changed.
+
 ### Review by Fable (10 December 2026)
 
 Fable read these propositions again against the saved texts and recorded the review decision on each; corrections and open points are in the [P1-071 to P1-075 review](p1-071-075-review.md).
