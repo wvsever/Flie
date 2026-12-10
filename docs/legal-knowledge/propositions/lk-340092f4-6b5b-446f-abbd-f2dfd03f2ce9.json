@@ -35,6 +35,36 @@
       "versionStart": "2021-04-11",
       "versionEnd": "",
       "quote": "2° het bedrijfsafval van de afvalstoffenproducent wordt samen met huishoudelijk afval in één ronde ingezameld."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-223ee0b029f8dfad11e7e4e5",
+      "versionId": "1546449",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "§ 4. Het identificatieformulier kan dienen als een afgiftebewijs als vermeld in artikel 25, § 2, van het Materialendecreet."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+      "versionId": "1546449",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "De uitzondering op het gebruik van een identificatieformulier geldt met behoud van de verplichte afgifte van bedrijfsafvalstoffen tegen de ontvangst van een afgiftebewijs als vermeld in artikel 25 van het Materialendecreet."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+      "versionId": "1546449",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "3° de zelfstandige of kleine ondernemer, die geen afvalstoffenverwerker is, met minder dan tien werknemers, die de afvalstoffen waarvan hij de producent is, naar inzamelpunten van afvalstoffen brengt;"
     }
   ],
   "actor": {
@@ -45,7 +75,12 @@
     "text": "Receives a delivery receipt (paper or electronic) for each hand-over and can show it at any time.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "VLAREMA, as further rule: the identification form that must accompany the transport of waste can serve as this delivery receipt (art. 6.1.1.2, § 4); where VLAREMA exempts a transport from the identification form (art. 6.1.1.2, § 1, for example a self-employed person or small business with fewer than ten employees bringing its own waste to a collection point), the hand-over against a delivery receipt remains required.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "No receipt is needed when, cumulatively, the business waste is comparable to household waste in nature, composition and quantity, and it is collected together with household waste in one round.",
@@ -61,8 +96,8 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen open-data consolidation of the Materials Decree of 23 December 2011 (SHA-256 5775fd24…); art. 25 § 2 is shown in its version from 11 April 2021. Each quoted article appears in one version with no end date in the archive; whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
-    "Art. 25 § 3 (outside the cited passage, read on second reading on 10 December 2026) lists what the receipt states: the date of hand-over, name and address of the producer or establishment the waste comes from, name and address of the person receiving it, the nature, origin, composition and quantity of the waste and the intended processing; the government may set further rules. Those further rules (VLAREMA) and the art. 23 reporting duties were not read. Flie could store receipts per site as the company's own record; it would not establish compliance.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Art. 25 § 3 (outside the cited passage, read on second reading on 10 December 2026) lists what the receipt states: the date of hand-over, name and address of the producer or establishment the waste comes from, name and address of the person receiving it, the nature, origin, composition and quantity of the waste and the intended processing; the government may set further rules. VLAREMA art. 6.1.1.2, §§ 1 and 4 (flemish-vlarema-2012, version from 23 July 2026) was read on 10 December 2026; see the companion proposition lk-8e38aa24-6c90-4263-b3a7-ee04442d472b on the identification form. The other VLAREMA rules on the receipt's content and the art. 23 reporting duties were not read. Flie could store receipts per site as the company's own record; it would not establish compliance.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
     {
@@ -78,14 +113,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "fe74e7b7de86e69d0a2a8969ea39bb7209c061aceedb6523ad6985a8b4a673d9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 25 was read in full; the delivery receipt, the five-year period and the household-like exception match § 2, and the limitation that placed the receipt's content outside the decree was corrected (§ 3 lists it). It applies to a construction company handing over site waste."
-  }
+  "review": null
 }
