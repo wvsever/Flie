@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
   "kind": "obligation",
-  "title": "RSVZ withholding: from 30 October 2026 (RSVZ guidance) principals and contractors of the works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 withhold 15% of the invoice (excl. VAT) when the co-contractor has self-employed social debts (law reading: these works, including ready-mix concrete delivery; guidance reading: immovable works)",
+  "title": "RSVZ withholding: at each payment (part or all of the price) under art. 15/1, § 6 of royal decree no. 38 of 27 July 1967 to a (sub)contractor that the public database lists as debtor of social debts, principals and contractors of the works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 withhold 15% of the amount owed excl. VAT; start date: RSVZ guidance says 30 October 2026, no legal instrument found, default unknown and company-set (law reading of the works: these works, including ready-mix concrete delivery; guidance reading: immovable works)",
   "actor": {
     "text": "Any principal, contractor or subcontractor who executes or has executed the works defined in art. 15/1, § 1, 1° of royal decree no. 38 of 27 July 1967 as those of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (law reading, the default; RSVZ and Embuild guidance describe them as immovable works in construction and cleaning), whatever its own sector.",
     "evidenceIds": [
@@ -12,8 +12,9 @@
     ]
   },
   "action": {
-    "text": "At payment, withhold 15% of the invoice amount excluding VAT and pay it to RSVZ/INASTI following the online service's payment instructions.",
+    "text": "At each payment of part or all of the price, withhold 15% of the amount owed for that payment excluding VAT (guidance calls it the invoice amount excluding VAT) and pay it to RSVZ/INASTI (art. 15/1, § 6: 'te storten aan het Rijksinstituut'); the guidance says to follow the online service's payment instructions. Which bank account receives it is an unsettled conflict (row 24 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d).",
     "evidenceIds": [
+      "e10",
       "e2",
       "e8"
     ]
@@ -25,30 +26,41 @@
         "e4",
         "e6"
       ]
+    },
+    {
+      "text": "At the moment of the payment, the public database of art. 15/1, § 4 shows the payee as debtor of social debts (listing follows a notice and fifteen calendar days without settlement or payment plan; that database has evidential value for the § 6 duty).",
+      "evidenceIds": [
+        "e11",
+        "e13"
+      ]
     }
   ],
   "exceptions": [
     {
-      "text": "Private individuals having works done for strictly private purposes are excluded.",
+      "text": "A principal who is a natural person having the works done exclusively for private purposes is excluded (art. 15/1, § 7); the guidance words it as private individuals having works done for strictly private purposes.",
       "evidenceIds": [
+        "e12",
+        "e14",
         "e5"
       ]
     }
   ],
   "timing": [
     {
-      "text": "From 30 October 2026, at the moment of payment.",
+      "text": "In law: at each payment, whole or part of the price, to a (sub)contractor that the public database lists as debtor at that moment (art. 15/1, § 6). Start date: no legal instrument found that sets one (Justel gives art. 15/1 an entry into force of 1 July 2024); default unknown, a value the company's administrator sets (row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d). RSVZ/INASTI guidance and Embuild give 30 October 2026 as the start; that is the guidance reading, not a legal value.",
       "evidenceIds": [
+        "e11",
+        "e13",
         "e1",
-        "e2",
         "e6"
       ]
     }
   ],
   "quantities": [
     {
-      "text": "15% of the invoice amount excluding VAT.",
+      "text": "15% of the amount owed for that payment (part or all of the price), excluding VAT (art. 15/1, § 6); guidance calls it the invoice amount excluding VAT.",
       "evidenceIds": [
+        "e10",
         "e2",
         "e8"
       ]
@@ -74,7 +86,8 @@
     "Cross-check 2026-12-09 (RSZ notice, web page and OpenAPI file; guidance and a technical contract, not law; rsz-withholding-contractors-clients-notice p-45b42e3806f7a33108c54560, p-3b47ea8befe15ace3cfdb5c0; rsz-withholding-billretainment-webservice-page p-e98e921627d5e7089f18a3f5; rsz-withholding-billretainment-rest-openapi-v2, no indexed passage, member 'billretainmentV2.1 extern.yaml'): RSZ counts RSVZ debts among the 'sociale schulden', returns one social percentage (0, 15, 35 or 50) and one structured communication, and has the whole social withholding paid to the RSZ account 'Retenue Sociale Inhoudingen' (BE76 6790 0001 9295). These are three further RSZ sources on the guidance side of the conflict with royal-decree-2024-07-17 art. 53bis/2 (payment exclusively to the RSVZ account). Guidance against law: the conflict remains unsettled, and no archived amendment of art. 53bis/2 was found.",
     "Cross-check 2026-12-09 (RSZ notice, not law; rsz-withholding-contractors-clients-notice p-336c6516056c7f964822f266): RSZ states that 'De wetgeving inzake de verplichting tot inhouding op factuur voor sociale schulden van zelfstandigen voorziet geen beperking': the certificate that the same notice describes for limiting the RSZ withholding has no RSVZ counterpart. This matches art. 15/1, § 6 as enacted (programme-act-2023-12-22 p-79932ee0d71129741260fe12), which provides only for refund of any excess; the full 15% is withheld whatever the size of the debt.",
     "Cross-check 2026-12-10 (Council of State advice 74.803 of 10 November 2023 on the preliminary draft, not law; council-of-state-advice-74803-programme-act-2023 passage p-ecee34de15814329a7994ff8): the Council describes the draft art. 15/1 as requiring the principal to withhold fifteen per cent 'en te storten aan het Rijksinstituut' (the RSVZ), and notes that, unlike arts. 30bis and 30ter of the Act of 27 June 1969, the withholding is 'niet beperkt tot het bedrag van de schulden' of the contractor. This only restates the draft wording that was enacted as art. 15/1, § 6 (payment to the RSVZ under rules set by the King); the advice predates the royal decree of 17 July 2024 and the RSZ guidance, says nothing about the bank account and takes no side in the account conflict, which stays unsettled. (Corrected after the Fable review of 10 December 2026.)",
-    "LR5 improvement 2026-12-10: the title and actor said only 'immovable works', which is RSVZ and Embuild guidance and the narrower reading of RSZ's FAQ. The legal instrument, art. 15/1, § 1, 1° of royal decree no. 38 (e9; programme-act-2023-12-22 art. 65), defines the works as those of art. 30bis, § 1, 1°, a) of the Act, which also include the delivery of ready-mix concrete (see lk-222ce3e8-f84f-4828-a605-1d25d3ba313a). Following that record, the law reading is now the default and the guidance wording is noted. The two readings differ only on ready-mix concrete deliveries; the conflict is recorded once as row 62 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d and the company's administrator decides the value the company applies. The cited evidence e3 and e7 remain INASTI and Embuild guidance, not law."
+    "LR5 improvement 2026-12-10: the title and actor said only 'immovable works', which is RSVZ and Embuild guidance and the narrower reading of RSZ's FAQ. The legal instrument, art. 15/1, § 1, 1° of royal decree no. 38 (e9; programme-act-2023-12-22 art. 65), defines the works as those of art. 30bis, § 1, 1°, a) of the Act, which also include the delivery of ready-mix concrete (see lk-222ce3e8-f84f-4828-a605-1d25d3ba313a). Following that record, the law reading is now the default and the guidance wording is noted. The two readings differ only on ready-mix concrete deliveries; the conflict is recorded once as row 62 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d and the company's administrator decides the value the company applies. The cited evidence e3 and e7 remain INASTI and Embuild guidance, not law.",
+    "LR5 improvement 2026-12-10: (1) The timing said 'From 30 October 2026' on guidance alone (e1, e6). The legal trigger is the payment to a payee that the public database lists (art. 15/1, § 6, e11; § 4, e13). The start date has no legal instrument in the archive: default unknown and company-set under D-047877e9-2593-41f5-8123-bc55b8264a28, with 30 October 2026 recorded as the guidance reading (row 4 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d). (2) § 4 as now worded (notice, fifteen calendar days, public database) and the references to it in §§ 5 and 6 come from art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 (Justel note (2) of royal-decree-38-1967, p-d1fd1bc5f33efbce48d7361d; programme-act-2026-05-30-justel p-da59a65ec7d705ede3776479); art. 15/1 itself is in force from 1 July 2024. Neither sets 30 October 2026. (3) The base is the amount owed at that payment excluding VAT (§ 6), not the invoice amount; the two can differ for part-payments. (4) The exception is evidenced from § 7, which excludes only a natural-person principal. (5) The action says to pay RSVZ, as the law does; the guidance that has the whole social withholding paid to the RSZ account is the conflict of row 24 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d and is not settled here."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -170,6 +183,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a), van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "pct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden"
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "onderaannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van een voor het publiek"
+    },
+    {
+      "id": "e12",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 7. Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken"
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting."
+    },
+    {
+      "id": "e14",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitsluitend voor privédoeleinden laat uitvoeren."
     }
   ],
   "secondOpinions": [

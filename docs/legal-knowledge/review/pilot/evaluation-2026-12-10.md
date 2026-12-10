@@ -148,3 +148,37 @@ These limit what the records may claim. They are recorded as limitations, never 
 5. **Keep the deterministic gate.** Digest-bound readiness caught every case where a reviewed revision changed. Restoring the dual-reviewed revision of lk-d22cf733 showed that a pass binds a revision, not a record.
 
 Rollout (LR5) is **not started**. It needs the owner's decision on point 1. The other points are adjustments to briefs and tooling that can be made before the first LR5 package.
+
+## Addendum: outstanding P0 outcomes under policy 2.0.0 (LR5)
+
+The owner accepted the pilot and stopped Fable. The seven P0 revisions that lacked a second family (the six above and lk-d82a33bc) were evaluated under [policy 2.0.0](../policy/review-policy-2.0.0.json), which needs two independent Opus sessions. A blind Opus session (`run-lr5-opus-pilot-03eea138`) reviewed them without seeing other conclusions:
+
+- **lk-79d6267b and lk-d82a33bc** passed. With the earlier Opus pass on the same revision they now meet the P0 gate. Blindness is counted pairwise: the earlier session finished before the blind one started.
+- **Five records** had an open MAJOR finding that the earlier Opus pass had missed:
+  - lk-b449c4a0: two liabilities in one record;
+  - lk-a256f07f: the § 9 prior-notification carve-out;
+  - lk-222ce3e8: the security and meat sectors rested on guidance although the 2007 royal decree is archived;
+  - lk-3a795633: art. 55 § 5 steps missing;
+  - lk-27b5c5f7: manual workers only.
+
+  A Sonnet improver verified and corrected each one. lk-b449c4a0 was split into lk-3dcb2224 and lk-7368c528. The corrected revisions await two new blind Opus passes.
+
+The out-of-sample follow-ups were improved in package `lp-4e84e5bd`:
+- lk-67bbe499's title now gives the reading of the law;
+- lk-7016b71a-…0108 got the art. 21 scope;
+- lk-d47495fe's stale "up to 50 percent" note was fixed;
+- doubtful register links were removed from lk-5c0e2bc1 and lk-f682adab.
+
+Two blind Opus sessions then passed four of them, which meets the P0 gate. On lk-67bbe499 they disagreed on severity: one rated the start date of 30 October 2026, which rests on guidance alone, MAJOR and the other MINOR. That date is *unknown* in Q-e694eb3e row 4, so it is being corrected rather than settled by vote.
+
+Reconciliation now ([reconcile.json](reconcile.json)):
+
+| Outcome | Records |
+|---|---:|
+| Ready | 87 |
+| Replaced, every successor ready | 7 |
+| Replaced, some successor pending | 3 |
+| Pending review of a corrected revision | 2 |
+| Historical | 1 |
+
+**Lesson for LR5.** A single Opus pass missed a material defect on five of seven P0 records here, and on one record of the first LR5 package. P0 keeps two blind sessions.

@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Protocol](review-protocol.md) · [Schema](schema-and-graph.md) · [Orchestration](orchestration.md)
 
-Status: planned; owner requested detailed plans on 10 December 2026. No implementation, migration, reviews or rollout are represented as completed.
+Status: LR1 to LR4 done; LR5 in progress (see the LR5 row). Only work recorded in result files under `results/` counts as reviewed.
 
 ## Ordered tickets and gates
 
@@ -16,7 +16,7 @@ Status: planned; owner requested detailed plans on 10 December 2026. No implemen
 | LR3-B | Structured review results, metrics and lightweight CI | Reconciled IDs/digests, blocked items counted, documented actual test times |
 | LR4-A | Select and freeze 100-proposition pilot; run independent review, improvements and final review | All 100 accounted for, P0 gate evaluated, no claims of legal certification |
 | LR4-B | Evaluate and publish pilot report, adjust protocol and tooling | Measured defects, disagreement, cost/time and omissions; owner-facing go/no-go |
-| LR5 | Gradual prioritized backlog rollout | Only after pilot gate; small PRs, no bulk blind migration, current generation remains active |
+| LR5 | Gradual prioritized backlog rollout | Only after pilot gate; small PRs, no bulk blind migration, current generation remains active. **In progress since 10 December 2026** under policy 2.0.0: infrastructure changes 1–13 of the owner's LR5 brief are built and tested; the P0 queue (1,118 records, packages of about 10) is being reviewed from the attendance registers first. |
 
 Write ADRs for significant changes as AGENTS.md requires; proposed decisions requiring owner authorization remain proposed. Each implementation PR updates owning docs and relevant registers. No runtime rule, worker block or legal default change in this initiative.
 
