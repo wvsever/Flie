@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1057. Passage ranges: 129090.
+Sources: 1061. Passage ranges: 129184.
 
 ## Extraction status
 
-- EXTRACTED: 1032
+- EXTRACTED: 1036
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -411,6 +411,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text](sources/brussels-pesticides-ordinance-2013-06-20.md) | VERIFIED | EXTRACTED | 57 |
 | [Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text](sources/brussels-phytolicence-training-decree-2017-03-31.md) | VERIFIED | EXTRACTED | 42 |
 | [Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text](sources/brussels-planning-code-cobat-2004.md) | VERIFIED | EXTRACTED | 734 |
+| [Brussels government decree of 6 June 2024 regulating the use of plant protection products other than low-risk ones, adding conditions of use to the derogations of art. 9 of the ordinance of 20 June 2013 and amending the decree of 16 July 2015, Justel consolidated text](sources/brussels-plant-protection-low-risk-decree-2024-06-06.md) | VERIFIED | EXTRACTED | 22 |
 | [Brussels government decree of 29 August 2024 on the Brussels Code of the public road, consolidated](sources/brussels-public-road-code-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 62 |
 | [Brussels ordinance of 3 May 2018 on works on the public road, Justel consolidated text](sources/brussels-public-road-works-ordinance-2018.md) | VERIFIED | EXTRACTED | 203 |
 | [Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 2022 replacing annex I (eligible works) of the ministerial decree of 31 March 2022, page 124 onwards](sources/brussels-renovation-premiums-annex-1-2023.md) | VERIFIED | EXTRACTED | 757 |
@@ -582,6 +583,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Flemish government decree of 15 July 2016 amending the decree of 16 July 2010 on acts that need no urban planning permit and other decrees (Codex Vlaanderen open data)](sources/flemish-permit-free-acts-amendment-decree-2016-07-15.md) | VERIFIED | EXTRACTED | 64 |
 | [Flemish government decree of 6 February 2026 amending the decree of 16 July 2010 on urban planning acts that need no environmental permit and the decree of 7 May 2021 implementing the Act of 28 December 1967 on unnavigable watercourses (Codex Vlaanderen open data)](sources/flemish-permit-free-acts-amendment-decree-2026-02-06.md) | VERIFIED | EXTRACTED | 60 |
 | [Flemish government decree of 6 February 2026 amending the Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit and the decree of 7 May 2021 on unnavigable watercourses, Justel text](sources/flemish-permit-free-acts-amendment-decree-2026-02-06-justel.md) | VERIFIED | EXTRACTED | 96 |
+| [Flemish government decree of 10 July 2026 amending the decree of 1 July 1997 on vacant and neglected business premises and the Flemish Tax Code decree of 20 December 2013 (repeal of the clean-up subsidy), and amending the permit-free acts decree of 16 July 2010 (architect condition for stability works, arts. 14 and 15) (Codex Vlaanderen open data)](sources/flemish-permit-free-acts-architect-amendment-decree-2026-07-10.md) | VERIFIED | EXTRACTED | 24 |
 | [Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit](sources/flemish-permit-free-acts-decree-2010-07-16.md) | VERIFIED | EXTRACTED | 108 |
 | [Flemish government decree of 16 July 2010 on urban planning acts that need no environmental permit (vrijstellingsbesluit), with article versions (Codex Vlaanderen open data)](sources/flemish-permit-free-acts-decree-2010-07-16-codex.md) | VERIFIED | EXTRACTED_WITH_GAPS | 72 |
 | [Flemish government decree of 14 April 2000 setting the function changes that require a permit, Codex Vlaanderen consolidated text](sources/flemish-permit-function-changes-decree-2000-04-14.md) | VERIFIED | EXTRACTED | 11 |
@@ -885,6 +887,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Royal decree of 30 June 2026 amending the royal decree of 3 June 2024 on the Code of the public road and annexes](sources/public-road-code-amendment-royal-decree-2026-06-30.md) | VERIFIED | EXTRACTED | 150 |
 | [Royal decree of 3 June 2024 on the Code of the public road (federal), consolidated](sources/public-road-code-royal-decree-2024.md) | FUTURE_EFFECTIVE | EXTRACTED | 308 |
 | [Royal decree of 29 March 2019 setting the reference numbers of standards for the qualified electronic archiving service (Code of Economic Law Book XII), Justel consolidated text](sources/qualified-archiving-standards-royal-decree-2019-03-29.md) | VERIFIED | EXTRACTED | 17 |
+| [Royal decree of 11 February 2010 amending the royal decrees of 24 May 1982 and 11 January 1993 and repealing the royal decrees of 25 February 1996, 5 October 1998 and 18 June 2003, implementing Regulations (EC) No 1907/2006 and No 1272/2008 in Belgian law, Justel consolidated text](sources/reach-clp-implementation-royal-decree-2010-02-11.md) | VERIFIED | EXTRACTED | 42 |
 | [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 13 (payment demand), FisconetPlus](sources/recovery-code-art-13.md) | VERIFIED | EXTRACTED | 7 |
 | [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 14 (interest), FisconetPlus](sources/recovery-code-art-14.md) | VERIFIED | EXTRACTED | 2 |
 | [Code of amicable and forced recovery of tax and non-tax claims (WMGI), art. 21 (seizure limits), FisconetPlus](sources/recovery-code-art-21.md) | VERIFIED | EXTRACTED | 10 |
@@ -1073,6 +1076,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Bouwunie, PC 124 rest days and replaced public holidays 2027 and 2028 (not law)](sources/bouwunie-rest-days-2027-2028.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, Sibelga (unofficial coordination)](sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md) | SECONDARY_SOURCE | EXTRACTED | 869 |
 | [Brussels low-emission zone, annex 1 with the registration-date tables, Gazette pages 55414 to 55417 of 11 July 2022](sources/brussels-lez-annex-1-gazette-2022.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
+| [Justel list of the implementing decrees of the Brussels ordinance of 20 June 2013 on a use of pesticides compatible with sustainable development (numac 2013031469)](sources/brussels-pesticides-ordinance-2013-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)](sources/brussels-public-road-works-ordinance-2018-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
 | [Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)](sources/brussels-renovation-premiums-decree-2022-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Justel list of the implementing decrees of the Brussels government decree of 4 April 2019 executing the road-works ordinance (numac 2019011867), French](sources/brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
