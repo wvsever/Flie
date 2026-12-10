@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 978. Passage ranges: 119894.
+Sources: 984. Passage ranges: 120241.
 
 ## Extraction status
 
-- EXTRACTED: 955
+- EXTRACTED: 961
 - EXTRACTED_WITH_GAPS: 11
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -125,13 +125,17 @@ Sources: 978. Passage ranges: 119894.
 | [PC 124 agreement of 25 September 2025 extending the risk-groups agreement of 26 June 2023 (181718/CO/124) to 31 December 2026 (195667/CO/124); binding royal decree of 23 January 2026 archived separately as pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23](sources/pc124-cao-2025-09-25-risk-groups-extension.md) | VERIFIED | EXTRACTED | 3 |
 | [PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)](sources/pc124-cao-2025-10-28-rest-days-2026.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 agreement of 5 February 2026 amending and extending to 31 December 2026 the agreements on employment, training and sectoral outplacement (198497/CO/124), including 181689/CO/124; does not cover the risk-groups agreement 181718/CO/124; binding royal decree of 27 August 2026 archived separately](sources/pc124-cao-2026-02-05-employment-training-extension.md) | VERIFIED | EXTRACTED | 16 |
+| [PC 124 CAO of 5 February 2026 on social peace (199117/CO/124)](sources/pc124-cao-2026-02-05-social-peace.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 5 February 2026 on the special supplementary frost allowance paid by Constructiv](sources/pc124-cao-2026-02-05-special-frost-allowance.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 5 February 2026 on supplementary unemployment allowances, frost allowance and construction allowance](sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md) | VERIFIED | EXTRACTED | 34 |
 | [PC 124 collective agreement of 5 February 2026 amending the travel cost agreement of 30 September 2019 (198496/CO/124)](sources/pc124-cao-2026-02-05-travel.md) | VERIFIED | EXTRACTED | 7 |
+| [PC 124 CAO of 19 March 2026 on the Constructiv supplementary allowance for a landing job with one-fifth time credit (199087/CO/124)](sources/pc124-cao-2026-03-19-landing-job-supplementary-allowance.md) | VERIFIED | EXTRACTED | 17 |
 | [PC 124 collective agreement of 19 March 2026 on meal vouchers and the end of the sector eco vouchers](sources/pc124-cao-2026-03-19-meal-vouchers.md) | VERIFIED | EXTRACTED_WITH_GAPS | 31 |
+| [PC 124 CAO of 19 March 2026 amending and coordinating the sector pension and solidarity regulations (199072/CO/124), with the FOD WASO erratum](sources/pc124-cao-2026-03-19-pension-solidarity-regulations.md) | VERIFIED | EXTRACTED | 291 |
 | [PC 124 agreement of 19 March 2026 amending the agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (199091/CO/124), deposited text; no binding royal decree in the FOD WASO search on 8 December 2026](sources/pc124-cao-2026-03-19-ready-mixed-amendment.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 CAO of 19 March 2026 amending the CAO of 12 May 2022: mandatory refresher of basic safety training every 10 years (deposit 199090)](sources/pc124-cao-2026-03-19-safety-refresher.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 collective agreement of 19 March 2026 amending the wage scale agreement of 12 June 2014 (199089/CO/124)](sources/pc124-cao-2026-03-19-wage-scales.md) | VERIFIED | EXTRACTED | 4 |
+| [PC 124 CAO of 7 May 2026 fixing the quarterly lump-sum contribution to the Constructiv subsistence fund (200169/CO/124)](sources/pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 2 July 2026 executing the agreement of 19 March 2026 on meal vouchers](sources/pc124-cao-2026-07-02-meal-vouchers.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 2 July 2026 on reduction of working time, rest days 2027-2028 (200903/CO/124, corrected 24 November 2026)](sources/pc124-cao-2026-07-02-rest-days.md) | VERIFIED | EXTRACTED | 34 |
 | [PC 124 collective agreement of 16 July 2026 on flexi-jobs](sources/pc124-cao-2026-07-16-flexi-jobs.md) | VERIFIED | EXTRACTED_WITH_GAPS | 22 |
@@ -739,6 +743,7 @@ Sources: 978. Passage ranges: 119894.
 | [Royal decree of 30 March 2026 making binding the PC 124 agreement of 11 December 2025 extending agreements of the 2023-2024 sector deal to 31 March 2026, incl. training agreement 181689](sources/pc124-extension-cao-2025-12-11-binding-2026-03-30.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 25 January 2024 making binding the PC 124 agreement of 26 June 2023 on the special frost allowance (181716/CO/124), with the agreement annexed; Gazette 15 February 2024](sources/pc124-frost-allowance-binding-royal-decree-2024-01-25.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on a special supplementary frost allowance paid by Constructiv](sources/pc124-frost-allowance-cao-binding-2026-10-22.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on holiday pay for certain invalid construction workers (199121/CO/124), Official Gazette of 7 October 2026](sources/pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15.md) | VERIFIED | EXTRACTED | 20 |
 | [Royal decree of 10 December 2012 fixing the notice periods of PC 124 workers under art. 65/1 of the Act of 3 July 1978, Justel](sources/pc124-notice-periods-royal-decree-2012-12-10.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 2 June 2013 repealing art. 3 of the royal decree of 13 January 1982 on PC 124 notice periods, Justel](sources/pc124-notice-periods-royal-decree-2013-06-02.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 20 September 2012 implementing title 4, chapter 2 of the Programme Act of 22 June 2012 (art. 6 repeals the royal decree of 13 March 2011)](sources/pc124-notice-repeal-royal-decree-2012-09-20.md) | VERIFIED | EXTRACTED | 16 |
@@ -760,6 +765,7 @@ Sources: 978. Passage ranges: 119894.
 | [Royal decree of 28 April 2014 making binding the PC 124 agreement of 12 September 2013 on loyalty and bad-weather stamps](sources/pc124-stamps-cao-binding-2014-04-28.md) | VERIFIED | EXTRACTED | 33 |
 | [Royal decree of 23 June 2019 making binding the PC 124 agreement of 14 February 2019 amending the loyalty and bad-weather stamps agreement of 12 September 2013](sources/pc124-stamps-cao-binding-2019-06-23.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 22 October 2026 making binding the PC 124 agreement of 5 February 2026 on supplementary unemployment allowances and the legal allowance](sources/pc124-supplementary-unemployment-cao-binding-2026-10-22.md) | VERIFIED | EXTRACTED | 31 |
+| [Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on time credit with a reason (199119/CO/124), Official Gazette of 7 October 2026](sources/pc124-time-credit-cao-binding-2026-09-15.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 7 October 2022 making binding the PC 124 agreement of 16 December 2021 on training (170940/CO/124), and its amending agreement of 12 May 2022 (174205/CO/124), with both annexed; Gazette 30 January 2023](sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07.md) | VERIFIED | EXTRACTED | 132 |
 | [Royal decree of 7 October 2022 making the PC 124 training agreement of 16 December 2021 and its amendment of 12 May 2022 generally binding, French Gazette text of 30 January 2023 (numac 2022205126)](sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.md) | VERIFIED | EXTRACTED | 132 |
 | [Royal decree of 27 August 2026 making binding the PC 124 agreement of 5 February 2026 amending and extending the training and employment agreements to 31 December 2026](sources/pc124-training-extension-cao-2026-02-05-binding-2026-08-27.md) | VERIFIED | EXTRACTED | 18 |
