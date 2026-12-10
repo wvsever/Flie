@@ -18,9 +18,9 @@ DEPENDENCY = ("DEPENDS_ON", "EXCEPTION_TO", "DEFINES", "AMENDS", "IMPLEMENTS")
 SUCCESSOR_LIFECYCLE = {"SUPERSEDED": "SUPERSEDES", "SPLIT": "SPLIT_FROM", "MERGED": "MERGED_FROM"}
 
 _DECIMAL = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
-_COMPARISONS = {"LT", "LTE", "EQ", "GTE", "GT"}
+_COMPARISONS = {"LT", "LTE", "EQ", "NEQ", "GTE", "GT"}
 _NO_VALUE = {"IS_TRUE", "IS_FALSE"}
-_DAY_TYPES = {"CALENDAR", "WORKING"}
+_DAY_TYPES = {"CALENDAR", "WORKING", "UNKNOWN"}
 
 
 def _edges(prop):
@@ -30,14 +30,13 @@ def _edges(prop):
 
 def _lifecycle(prop):
     value = prop.get("lifecycle")
-    if isinstance(value, dict):
-        value = value.get("status")
-    return value or "ACTIVE"
+    state = value.get("state") if isinstance(value, dict) else None
+    return state or "ACTIVE"
 
 
 def _successors(prop):
     value = prop.get("lifecycle")
-    ids = value.get("successorIds") if isinstance(value, dict) else prop.get("successorIds")
+    ids = value.get("successorIds") if isinstance(value, dict) else None
     return list(ids) if isinstance(ids, list) else []
 
 
@@ -231,9 +230,12 @@ def impact(props, changed_ids):
     return result
 
 
+BUCKET_PAIR_LIMIT = 5
+
+
 def _norm_text(value):
     if isinstance(value, dict):
-        value = value.get("text") or value.get("summary") or ""
+        value = value.get("text") or ""
     return " ".join(str(value or "").lower().split())
 
 
@@ -251,65 +253,101 @@ def duplicate_candidates(props):
         text = _norm_text(prop.get("action"))
         if text:
             text_buckets[(text, frozenset(e.get("sourceId") for e in ev))].append(pid)
+    out = []
+    bucketed = defaultdict(set)
     for basis, buckets in (("identical kind and evidence", evid_buckets),
                            ("identical action text and sources", text_buckets)):
         for ids in buckets.values():
+            if len(ids) < 2:
+                continue
+            if len(ids) > BUCKET_PAIR_LIMIT:
+                bucketed[tuple(ids)].add(basis)
+                continue
             for i, a in enumerate(ids):
                 for b in ids[i + 1:]:
                     pairs[(a, b)].add(basis)
-    return [{"ids": list(k), "basis": sorted(v), "advisory": True} for k, v in sorted(pairs.items())]
+    out = [{"ids": list(k), "basis": sorted(v), "advisory": True} for k, v in pairs.items()]
+    out += [{"ids": list(k), "basis": sorted(v), "advisory": True, "bucket": True}
+            for k, v in bucketed.items()]
+    return sorted(out, key=lambda x: (x["ids"], x.get("bucket", False)))
 
 
-def _walk_leaves(node, path, out):
-    if isinstance(node, list):
-        for i, item in enumerate(node):
-            _walk_leaves(item, f"{path}[{i}]", out)
-    elif isinstance(node, dict):
-        if "fact" in node:
-            out.append((path, node))
-        for key, value in node.items():
-            if isinstance(value, (dict, list)):
-                _walk_leaves(value, f"{path}.{key}", out)
+_KINDS = {"MONEY", "PERCENT", "DURATION", "COUNT", "NUMBER", "BOOLEAN", "DATE", "CODE"}
+
+
+def _walk_expr(node, path, evidence, problems):
+    def bad(msg):
+        problems.append({"path": path, "message": msg})
+
+    if not isinstance(node, dict):
+        bad("expression must be an object")
+        return
+    op = node.get("op")
+    if op in ("AND", "OR"):
+        args = node.get("args")
+        if not isinstance(args, list) or len(args) < 2:
+            bad(f"{op} needs at least 2 args")
+        for i, child in enumerate(args if isinstance(args, list) else []):
+            _walk_expr(child, f"{path}.args[{i}]", evidence, problems)
+        return
+    if op == "NOT":
+        if "arg" not in node:
+            bad("NOT needs arg")
+        else:
+            _walk_expr(node["arg"], f"{path}.arg", evidence, problems)
+        return
+    if "fact" not in node:
+        bad("node is neither AND/OR/NOT nor a leaf with fact")
+        return
+    ids = node.get("evidenceIds")
+    if not isinstance(ids, list) or not ids:
+        bad("leaf has no evidenceIds")
+    else:
+        unknown = [e for e in ids if e not in evidence]
+        if unknown:
+            bad(f"leaf cites unknown evidence IDs {sorted(unknown)}")
+    operator = node.get("operator")
+    if operator not in _COMPARISONS | _NO_VALUE:
+        bad(f"unknown operator {operator!r}")
+    value = node.get("value")
+    if value is None:
+        if operator in _COMPARISONS:
+            bad(f"operator {operator} needs a value")
+        return
+    if not isinstance(value, dict):
+        bad("value must be an object with kind")
+        return
+    kind = value.get("kind")
+    if kind not in _KINDS:
+        bad(f"unknown value kind {kind!r}")
+        return
+    if kind in ("MONEY", "PERCENT", "DURATION", "COUNT", "NUMBER"):
+        amount = value.get("amount")
+        if not isinstance(amount, str) or not _DECIMAL.match(amount):
+            bad(f"{kind} amount must be an exact decimal string")
+    if kind == "MONEY" and value.get("currency") != "EUR":
+        bad("MONEY requires currency EUR")
+    if kind == "DURATION":
+        if not value.get("unit"):
+            bad("DURATION requires a unit")
+        if value.get("dayType") not in _DAY_TYPES:
+            bad("DURATION requires dayType CALENDAR, WORKING or UNKNOWN")
+    if kind == "BOOLEAN" and not isinstance(value.get("boolean"), bool):
+        bad("BOOLEAN requires a boolean")
+    if kind == "DATE" and not re.match(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$", str(value.get("date", ""))):
+        bad("DATE requires date YYYY-MM-DD")
+    if kind == "CODE" and not value.get("code"):
+        bad("CODE requires a code")
 
 
 def validate_semantics(prop):
     """Structural checks of 1.2.0 semanticClaims. Never evaluates anything."""
     problems = []
     claims = prop.get("semanticClaims")
-    if not claims:
+    if not isinstance(claims, list):
         return problems
     evidence = _evidence_ids(prop)
-    leaves = []
-    _walk_leaves(claims, "semanticClaims", leaves)
-    for path, leaf in leaves:
-        def bad(msg, path=path):
-            problems.append({"path": path, "message": msg})
-        ids = leaf.get("evidenceIds")
-        if not isinstance(ids, list) or not ids:
-            bad("leaf has no evidenceIds")
-        else:
-            unknown = [e for e in ids if e not in evidence]
-            if unknown:
-                bad(f"leaf cites unknown evidence IDs {sorted(unknown)}")
-        op = leaf.get("operator")
-        if op is not None and op not in _COMPARISONS | _NO_VALUE:
-            bad(f"unknown operator {op!r}")
-        if op in _COMPARISONS and "value" not in leaf:
-            bad(f"operator {op} needs a value")
-        if "value" not in leaf:
-            continue
-        value = leaf["value"]
-        vtype = leaf.get("valueType") or leaf.get("type")
-        if vtype in ("MONEY", "PERCENT"):
-            if isinstance(value, bool) or not isinstance(value, str) or not _DECIMAL.match(value):
-                bad(f"{vtype} value must be an exact decimal string")
-        if vtype == "MONEY" and not (leaf.get("currency") or leaf.get("unit")):
-            bad("MONEY requires a currency")
-        if vtype == "DURATION":
-            if not leaf.get("unit"):
-                bad("DURATION requires a unit")
-            if leaf.get("dayType") not in _DAY_TYPES:
-                bad("DURATION requires dayType CALENDAR or WORKING")
-        if vtype is None and isinstance(value, float):
-            bad("float values are not allowed; use an exact decimal string")
+    for i, claim in enumerate(claims):
+        if isinstance(claim, dict) and "expression" in claim:
+            _walk_expr(claim["expression"], f"semanticClaims[{i}].expression", evidence, problems)
     return problems

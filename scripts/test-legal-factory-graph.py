@@ -12,12 +12,12 @@ def pid(n):
 
 def prop(n, edges=(), lifecycle=None, successors=None, kind="obligation", quote=None, action="Do X", sources=("s1",)):
     p = {
-        "id": pid(n), "kind": kind, "action": {"text": action},
+        "id": pid(n), "kind": kind, "action": {"text": action, "evidenceIds": ["e1"]},
         "evidence": [{"id": "e1", "sourceId": s, "passageId": "p1", "quote": quote or f"q{n}"} for s in sources],
-        "relationships": [{"type": t, "target": pid(m), "evidenceIds": ["e1"]} for t, m in edges],
+        "relationships": [{"type": t, "target": pid(m), "evidenceIds": ["e1"], "note": "n"} for t, m in edges],
     }
     if lifecycle:
-        p["lifecycle"] = {"status": lifecycle, "successorIds": [pid(s) for s in successors or []]}
+        p["lifecycle"] = {"state": lifecycle, "reason": "r", "successorIds": [pid(s) for s in successors or []]}
     return p
 
 
@@ -124,6 +124,13 @@ class GraphTests(unittest.TestCase):
         w = world(prop(1, quote="valid until 2025", action=""), prop(2, quote="valid from 2026", action=""))
         self.assertEqual(graph.duplicate_candidates(w), [])
 
+    def test_large_bucket_reported_once_with_members(self):
+        w = world(*[prop(n, quote="same", action=f"a{n}") for n in range(1, 9)])
+        r = graph.duplicate_candidates(w)
+        self.assertEqual(len(r), 1)
+        self.assertTrue(r[0]["bucket"])
+        self.assertEqual(len(r[0]["ids"]), 8)
+
     def test_same_action_text_and_sources_flagged(self):
         w = world(prop(1, action="Pay  the fee"), prop(2, action="pay the fee"))
         self.assertEqual(len(graph.duplicate_candidates(w)), 1)
@@ -133,28 +140,41 @@ class SemanticTests(unittest.TestCase):
     def sem(self, leaf):
         leaf.setdefault("fact", "f")
         leaf.setdefault("evidenceIds", ["e1"])
+        other = {"fact": "g", "operator": "IS_TRUE", "evidenceIds": ["e1"]}
         return {"id": pid(1), "evidence": [{"id": "e1"}],
-                "semanticClaims": [{"expression": {"op": "AND", "children": [leaf]}}]}
+                "semanticClaims": [{"id": "s1", "role": "TRIGGER", "validation": "UNVALIDATED",
+                                    "expression": {"op": "AND", "args": [leaf, {"op": "NOT", "arg": other}]}}]}
+
+    def money(self, amount, **kw):
+        v = {"kind": "MONEY", "amount": amount, "currency": "EUR"}
+        v.update(kw)
+        return {"operator": "LT", "value": v}
 
     def test_money_float_rejected(self):
-        p = self.sem({"valueType": "MONEY", "operator": "LT", "value": 30000.5, "currency": "EUR"})
-        self.assertEqual(len(graph.validate_semantics(p)), 1)
+        self.assertEqual(len(graph.validate_semantics(self.sem(self.money(30000.5)))), 1)
 
     def test_money_decimal_string_ok(self):
-        p = self.sem({"valueType": "MONEY", "operator": "LT", "value": "30000.00", "currency": "EUR"})
-        self.assertEqual(graph.validate_semantics(p), [])
+        self.assertEqual(graph.validate_semantics(self.sem(self.money("30000.00"))), [])
 
-    def test_money_needs_currency_and_leaf_evidence(self):
-        p = self.sem({"valueType": "MONEY", "operator": "GT", "value": "1", "evidenceIds": []})
-        self.assertEqual(len(graph.validate_semantics(p)), 2)
+    def test_money_needs_eur_and_leaf_evidence(self):
+        leaf = self.money("1", currency="USD")
+        leaf["evidenceIds"] = []
+        self.assertEqual(len(graph.validate_semantics(self.sem(leaf))), 2)
 
     def test_duration_needs_unit_and_day_type(self):
-        p = self.sem({"valueType": "DURATION", "operator": "LTE", "value": "5"})
-        self.assertEqual(len(graph.validate_semantics(p)), 2)
+        leaf = {"operator": "LTE", "value": {"kind": "DURATION", "amount": "5"}}
+        self.assertEqual(len(graph.validate_semantics(self.sem(leaf))), 2)
+        leaf["value"].update(unit="DAY", dayType="UNKNOWN")
+        self.assertEqual(graph.validate_semantics(self.sem(leaf)), [])
 
     def test_operator_needs_value_except_booleans(self):
         self.assertEqual(len(graph.validate_semantics(self.sem({"operator": "GTE"}))), 1)
         self.assertEqual(graph.validate_semantics(self.sem({"operator": "IS_TRUE"})), [])
+
+    def test_and_needs_two_args(self):
+        p = self.sem({"operator": "IS_TRUE"})
+        p["semanticClaims"][0]["expression"]["args"].pop()
+        self.assertEqual(len(graph.validate_semantics(p)), 1)
 
 
 if __name__ == "__main__":
