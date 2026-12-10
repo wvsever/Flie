@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1046. Passage ranges: 127819.
+Sources: 1050. Passage ranges: 127968.
 
 ## Extraction status
 
-- EXTRACTED: 1021
+- EXTRACTED: 1025
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -415,6 +415,7 @@ Sources: 1046. Passage ranges: 127819.
 | [Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION premiums), Justel consolidated text](sources/brussels-renovation-premiums-decree-2022.md) | VERIFIED | EXTRACTED | 45 |
 | [Ministerial decree of 31 March 2022 implementing the Brussels decree on premiums for improving the housing environment, Justel consolidated text](sources/brussels-renovation-premiums-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 19 |
 | [Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-road-works-implementing-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 84 |
+| [Annexes 1 to 6 of the Brussels government decree of 4 April 2019 executing the road-works ordinance, Belgian Official Gazette of 29 April 2019, printed pages 41263 to 41290 (text-only OCR transcription of PDF pages 239 to 266 of the issue, not proofread; the original text layer is garbled)](sources/brussels-roadworks-decree-2019-annexes-ocr.md) | VERIFIED | EXTRACTED | 107 |
 | [Brussels government decree of 4 April 2019 executing the road-works ordinance, with its annexes 1 to 6, and the Brussels decree of 28 March 2019 on alternative-fuels infrastructure, as published in the Belgian Official Gazette of 29 April 2019 (excerpt: PDF pages 220 to 266, printed pages 41244 to 41290)](sources/brussels-roadworks-decree-2019-gazette-annexes.md) | VERIFIED | EXTRACTED | 207 |
 | [Brussels ministerial decree of 4 April 2019 delegating powers for arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, French text](sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md) | VERIFIED | EXTRACTED | 23 |
 | [Brussels ordinance of 5 March 2009 on the management and remediation of polluted soils, consolidated (Justel, Dutch)](sources/brussels-soil-ordinance-2009.md) | VERIFIED | EXTRACTED | 221 |
@@ -444,6 +445,7 @@ Sources: 1046. Passage ranges: 127819.
 | [Royal decree of 26 September 1991 implementing the Act of 20 March 1991 on the recognition of contractors, consolidated (classes and amounts)](sources/contractor-recognition-royal-decree-1991.md) | VERIFIED | EXTRACTED | 49 |
 | [Royal decree of 16 May 2003 implementing title IV, chapter 7 of the Programme Act (I) of 24 December 2002 on harmonised and simplified reductions of social-security contributions, Justel consolidated text](sources/contribution-reductions-royal-decree-2003-05-16.md) | VERIFIED | EXTRACTED | 209 |
 | [Act of 4 July 2021 on temporary support measures following the COVID-19 pandemic, Justel consolidated text](sources/covid-temporary-support-measures-act-2021-07-04.md) | VERIFIED | EXTRACTED | 48 |
+| [Act of 23 December 2021 on temporary support measures following the COVID-19 pandemic, Justel consolidated text](sources/covid-temporary-support-measures-act-2021-12-23.md) | VERIFIED | EXTRACTED | 24 |
 | [Act of 29 February 2024 introducing Book I of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-1-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 166 |
 | [Act of 29 February 2024 introducing Book II of the Criminal Code (with its commencement), Justel text](sources/criminal-code-book-2-introduction-act-2024-02-29.md) | VERIFIED | EXTRACTED | 913 |
 | [Act of 30 March 2026 harmonising the statutory provisions of Justice with the Criminal Code of 29 February 2024 II, Justel text](sources/criminal-code-harmonisation-act-2026-03-30-ii.md) | VERIFIED | EXTRACTED | 324 |
@@ -558,13 +560,15 @@ Sources: 1046. Passage ranges: 127819.
 | [Flemish government decree of 16 May 2014 executing the Immovable Heritage Decree, Codex Vlaanderen open data](sources/flemish-heritage-government-decree-2014.md) | VERIFIED | EXTRACTED | 659 |
 | [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
 | [Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)](sources/flemish-housing-codex-decree-2020-07-17.md) | VERIFIED | EXTRACTED | 719 |
+| [Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Justel text (the annex itself, BBW version 2025.0, is only in the Gazette of 25 February 2026, second edition)](sources/flemish-housing-technical-specification-ministerial-decree-2026-02-12.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions, Justel](sources/flemish-industrial-emissions-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 235 |
 | [Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)](sources/flemish-klip-decree-2008.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)](sources/flemish-klip-government-decree-2009.md) | VERIFIED | EXTRACTED | 15 |
 | [Flemish government decree of 6 September 2019 amending various provisions of the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2019-09-06.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish government decree of 22 September 2023 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2023-09-22.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish government decree of 26 April 2024 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2024-04-26.md) | VERIFIED | EXTRACTED | 5 |
-| [Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)](sources/flemish-lez-annex-gazette-2017-05-09.md) | VERIFIED | EXTRACTED | 1955 |
+| [Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, such as public procurement notices); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription &#96;flemish-lez-annex-gazette-2017-05-09-transcription&#96;](sources/flemish-lez-annex-gazette-2017-05-09.md) | VERIFIED | EXTRACTED | 1955 |
+| [Annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones (overview of the European emission standards of art. 2, § 6), Dutch text, Belgian Official Gazette of 9 May 2017, printed pages 55502 to 55508 (transcription of PDF pages 166 to 172 read from the page images; not byte-identical, check the image before relying on a figure)](sources/flemish-lez-annex-gazette-2017-05-09-transcription.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish decree of 27 November 2015 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-decree-2015.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-government-decree-2016.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 28 November 2025 amending the decree of 26 February 2016 on low-emission zones, access rules (Codex Vlaanderen open data)](sources/flemish-lez-government-decree-2025-11-28.md) | VERIFIED | EXTRACTED | 7 |

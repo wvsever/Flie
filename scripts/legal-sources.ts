@@ -2902,7 +2902,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-lez-annex-gazette-2017-05-09',
     title:
-      'Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)',
+      'Belgian Official Gazette of 9 May 2017, first edition, whole issue (mostly other texts, such as public procurement notices); at PDF pages 166 to 172 (printed pages 55502 to 55508) the annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones, printed sideways in an embedded font that yields no usable text; read it in the transcription `flemish-lez-annex-gazette-2017-05-09-transcription`',
     url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11592,6 +11592,56 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
+  },
+  {
+    id: 'covid-temporary-support-measures-act-2021-12-23',
+    title:
+      'Act of 23 December 2021 on temporary support measures following the COVID-19 pandemic, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2021/12/23/2021206128/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'cc857dc21ef2a3f91de8b256f71ea528f7b32ba8572e0340594e2d781b994420',
+  },
+  {
+    id: 'flemish-housing-technical-specification-ministerial-decree-2026-02-12',
+    title:
+      'Flemish ministerial decree of 12 February 2026 establishing the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Justel text (the annex itself, BBW version 2025.0, is only in the Gazette of 25 February 2026, second edition)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/02/12/2026001306/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7ac4c85bcf6e5cf2600619264af4e77605bd12adbcb6d042aee6956e0e8a509b',
+  },
+  {
+    id: 'flemish-lez-annex-gazette-2017-05-09-transcription',
+    title:
+      'Annex to the Flemish government decree of 31 March 2017 amending art. 2 of the decree of 26 February 2016 on low-emission zones (overview of the European emission standards of art. 2, § 6), Dutch text, Belgian Official Gazette of 9 May 2017, printed pages 55502 to 55508 (transcription of PDF pages 166 to 172 read from the page images; not byte-identical, check the image before relying on a figure)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/09_1.pdf#Page166',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '04c672739cc4a50d5bd12464065ad178d52fcd79e15096f27191eacc7ed7312a',
+    excerptOf: {
+      originalSha256: '2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53',
+      pages: '166-172',
+    },
+  },
+  {
+    id: 'brussels-roadworks-decree-2019-annexes-ocr',
+    title:
+      'Annexes 1 to 6 of the Brussels government decree of 4 April 2019 executing the road-works ordinance, Belgian Official Gazette of 29 April 2019, printed pages 41263 to 41290 (text-only OCR transcription of PDF pages 239 to 266 of the issue, not proofread; the original text layer is garbled)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf#Page239',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    sha256: '7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed',
+    excerptOf: {
+      originalSha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+      pages: '239-266',
+    },
   },
 ];
 
