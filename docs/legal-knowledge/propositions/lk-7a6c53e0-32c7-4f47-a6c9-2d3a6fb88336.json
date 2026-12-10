@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336",
   "kind": "deadline",
-  "title": "GIPOD decree art. 11/1, § 1, first and second subparagraphs (inserted by art. 16 of the decree of 3 July 2026, Gazette 13 July 2026, in force 23 July 2026 according to Codex and Justel; implements Regulation (EU) 2024/1309, applicable from 12 November 2025): for every work larger than 50 m² the initiatiefnemer, or the person it designates, enters a project request in GIPOD at the latest sixty days before the planned start, unless a coordination meeting it organised took place at the latest six months before the planned start; the municipality, domain managers, regular transport companies and cable and pipe operators whose cooperation zone overlaps the ground-works zone are invited",
+  "title": "GIPOD decree art. 11/1, § 1, first and second subparagraphs (inserted by art. 16 of the decree of 3 July 2026, Gazette 13 July 2026, in force 23 July 2026 according to Codex and Justel; implements Regulation (EU) 2024/1309, applicable from 12 November 2025): for every work (werk: a planned occupation of the public road other than for ground works or events, art. 3, 13°) larger than 50 m² the initiatiefnemer, or the person it designates, enters a project request in GIPOD at the latest sixty days before the planned start, unless a coordination meeting it organised took place at the latest six months before the planned start; the municipality, domain managers, regular transport companies and cable and pipe operators whose cooperation zone overlaps the ground-works zone are invited",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -105,11 +105,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2. Zij is van toepassing met ingang van 12 november 2025."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "versionId": "1546589",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "7° initiatiefnemer: de natuurlijke persoon of rechtspersoon die een inname uitvoert of laat uitvoeren;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+      "passageId": "p-99f3481021252dffe47169d6",
+      "versionId": "1546589",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "7° /0/1 inname: een activiteit waardoor voor bepaalde of onbepaalde duur een bepaalde zone van de openbare weg wordt ingenomen om grondwerken, dringende grondwerken, werken of evenementen te realiseren;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "versionId": "1546589",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "13° werk: een geplande inname, met uitzondering van een inname voor grondwerken of evenementen;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+      "passageId": "p-6db8908ee5b05f887ebb5b51",
+      "versionId": "1546589",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "8° /2 projectaanvraag: een aanvraag van een initiatiefnemer tot samenwerking met andere initiatiefnemers, met als doel het creëren van een project om grondwerken, werken, of de combinatie van beide gecoördineerd uit te voeren;"
     }
   ],
   "actor": {
-    "text": "The initiatiefnemer of a work, or the natural or legal person it designated.",
-    "evidenceIds": ["e2"]
+    "text": "The initiatiefnemer of a work, or the natural or legal person it designated. The GIPOD decree defines the initiatiefnemer as the natural or legal person who carries out an occupation (inname) of the public road or has it carried out (art. 3, 7°).",
+    "evidenceIds": ["e2", "e11", "e12"]
   },
   "action": {
     "text": "Enters a project request (projectaanvraag) in GIPOD for every work larger than 50 m²; the provision is inserted as art. 11/1 in chapter 5 of the GIPOD decree of 4 April 2014.",
@@ -117,8 +157,12 @@
   },
   "conditions": [
     {
-      "text": "The work is larger than 50 m².",
-      "evidenceIds": ["e2"]
+      "text": "The work is larger than 50 m². In the GIPOD decree a 'werk' is a planned occupation (inname) of the public road other than an occupation for ground works or events (art. 3, 13°), and an 'inname' is an activity that takes up a zone of the public road for ground works, urgent ground works, works or events (art. 3, 7°/0/1); works that occupy no public road are outside these definitions.",
+      "evidenceIds": ["e2", "e12", "e13"]
+    },
+    {
+      "text": "A project request (projectaanvraag) is a request by an initiatiefnemer to cooperate with other initiatiefnemers, in order to create a project in which ground works, works or both are carried out in a coordinated way (art. 3, 8°/2).",
+      "evidenceIds": ["e14"]
     }
   ],
   "exceptions": [
@@ -146,10 +190,18 @@
   "limitations": [
     "Source: Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), archived from Codex Vlaanderen open data (art. 16, version 1546570, dated from 23 July 2026) and, since 10 December 2026, as the Justel text (klip-gigabit-decree-2026-justel: Gazette 13 July 2026, p. 37195, numac 2026005305). The decree has no entry-into-force article (its last article, art. 23, repeals the decree of 10 November 2017); Justel gives 23 July 2026, the same date as Codex. Both dates are publisher metadata, not a provision of the decree; no source gives another date. Art. 16 inserts art. 11/1 into the GIPOD decree of 4 April 2014 ('hetzelfde decreet', identified through art. 9 of the amending decree); the consolidated GIPOD decree is archived separately (flemish-gipod-decree-2014) and was not compared for this proposition. The Justel text of art. 16 has the same wording as the Codex text quoted here.",
     "Regulation (EU) 2024/1309 (eu-gigabit-infrastructure-act-2024-1309, read 10 December 2026) applies from 12 November 2025 (art. 19(2)), with arts. 5(6) and 11(6) from 11 May 2024, art. 17 from 15 May 2024, art. 10(1) to (3) from 12 February 2026 and arts. 4(3), 6(1), 7(2) and (3) and 12(1) to (3) from 12 May 2026 (art. 19(3)). Its art. 5 (coordination of civil works) obliges public bodies and network operators whose civil works are wholly or partly publicly funded to meet reasonable written coordination requests, made as early as possible and at least one month before the final project is submitted for a permit, and lets Member States exempt civil works of limited size (for example by value, size or duration) or linked to national critical infrastructure (art. 5(5)). Reading, not stated in the decree: the 50 m² threshold and the critical-infrastructure clause of art. 11/1 use that option. The Flemish article goes further than the Regulation by applying to every initiatiefnemer of a work larger than 50 m²; nothing in the saved texts makes that a conflict, and the Regulation's dates do not make art. 11/1 apply before 23 July 2026.",
-    "The terms 'initiatiefnemer', 'werk', 'grondwerk', 'grondwerkzone', 'samenwerkingszone' and 'coördinatievergadering' are defined (or not) in the GIPOD decree, which is not read here; whether a small contractor's ground works are a 'werk' of more than 50 m² for which it is the initiatiefnemer, and whether an exemption list exists, is unknown (as the register REG-21d350fa also notes). How the 50 m² is measured is not stated in the passage.",
+    "Second opinion 10 December 2026: the definitions of the consolidated GIPOD decree (flemish-gipod-decree-2014, art. 3, Codex version 1546589 from 23 July 2026) were read and are quoted above: 'initiatiefnemer' (7°), 'inname' (7°/0/1), 'werk' (13°) and 'projectaanvraag' (8°/2). On those definitions art. 11/1 concerns planned occupations of the public road other than ground works or events, not building work on private ground that occupies no public road; ground works of category 1 have their own project-request rule in art. 11, which is not part of this proposition. 'Coördinatievergadering' and 'samenwerkingszone' are not defined in art. 3 (art. 10 describes the cooperation zone). Whether a small contractor is the initiatiefnemer of a given occupation (it 'carries out or has carried out' the occupation), how the 50 m² is measured and whether an exemption list exists remain unknown (as the register REG-21d350fa also notes).",
     "'Uiterlijk zes maanden voor de geplande start' is read as a meeting held no later than six months before the start (that is, six months or more before); a reading of 'within the last six months' is grammatically less likely but not excluded. The wording is not interpreted further here. The Justel text of 13 July 2026 has the same wording, so the ambiguity is in the published text; it is a question of reading, not a conflict between sources, and Flie shows only advisory, dated help here.",
     "Whether a project request entered fewer than sixty days ahead is refused, or what sanction applies, is not in the passage; the GIPOD decree's administrative sanctions chapter was not read.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-124-review.md"
+    }
   ],
   "review": null
 }
