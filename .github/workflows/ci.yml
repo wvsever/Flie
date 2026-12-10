@@ -309,6 +309,9 @@ jobs:
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
 
+      - name: Test legal review graph, coverage and dashboard
+        run: python3 scripts/test-legal-factory-coverage.py
+
       - name: Guard review history against rewrites and stale overwrites
         if: github.event_name == 'pull_request'
         run: python3 scripts/legal-factory.py guard --base origin/${{ github.base_ref }}

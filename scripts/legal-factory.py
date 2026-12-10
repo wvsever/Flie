@@ -9,7 +9,7 @@ import sys
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, metrics, protocol, queue, record, results  # noqa: E402
+from legalfactory import claims, coverage, metrics, navindex, protocol, queue, record, results, runs  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_LEDGER = "docs/legal-knowledge/review/claims.json"
@@ -167,11 +167,26 @@ def cmd_validate(args):
     return 1 if problems else 0
 
 
+def register_summary(graph, raw):
+    checked = graph.check_register(raw, graph.load_register(ROOT))
+    if checked["stats"] == "unknown":
+        return None, checked
+    return {"errors": len(checked["errors"]), "warnings": len(checked["warnings"])}, checked
+
+
 def cmd_metrics(args):
     snap, summary = full_snapshot(ROOT)
     graph = graph_module()
-    duplicates = len(graph.duplicate_candidates(snap["raw"])) if graph and hasattr(graph, "duplicate_candidates") else None
-    report = metrics.build_metrics(snap, results.plain(snap["results"]), summary, duplicates, args.as_of)
+    duplicates = len(graph.similarity_candidates(snap["raw"])["pairs"]) if graph else None
+    register = register_summary(graph, snap["raw"])[0] if graph else None
+    run_list, run_errors = runs.load_runs(ROOT / runs.RUNS_DIR)
+    plain = results.plain(snap["results"])
+    cov = coverage.build_coverage(ROOT, snap["raw"], plain, {i: r["digest"] for i, r in snap["records"].items()},
+                                  args.as_of)
+    report = metrics.build_metrics(snap, plain, summary, duplicates, args.as_of,
+                                   runs=run_list if run_list else None, passage_coverage=cov, register=register)
+    if run_errors:
+        report["cost"]["invalidRunRecords"] = len(run_errors)
     if args.output:
         out = pathlib.Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
@@ -183,13 +198,100 @@ def cmd_metrics(args):
     return 0
 
 
+def cmd_graph(args):
+    graph = graph_module()
+    raw = queue.snapshot(ROOT)["raw"]
+    checked = graph.check_graph(raw)
+    summary, register = register_summary(graph, raw)
+    report = {"relationships": checked, "register": register}
+    if args.output:
+        pathlib.Path(args.output).write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+                                             encoding="utf-8")
+    errors = checked["errors"] + register["errors"]
+    warnings = checked["warnings"] + register["warnings"]
+    for kind, rows in (("error", errors), ("warning", warnings)):
+        for row in rows[:args.limit]:
+            print(f"{kind}: {row['id']} {row['code']}: {row['message']}")
+        if len(rows) > args.limit:
+            print(f"... {len(rows) - args.limit} more {kind}(s); see --output")
+    print(f"{checked['stats']['records']} records, {checked['stats']['edges']} edges: {len(errors)} error(s), "
+          f"{len(warnings)} warning(s), {len(checked['dependencyCycles'])} dependency cycle(s), "
+          f"{checked['stats']['unresolvedDependencies']} unresolved dependenc(ies); register "
+          f"{'unknown' if summary is None else summary}")
+    return 1 if errors else 0
+
+
+def cmd_duplicates(args):
+    graph = graph_module()
+    found = graph.similarity_candidates(queue.snapshot(ROOT)["raw"], args.threshold)
+    if args.output:
+        pathlib.Path(args.output).write_text(json.dumps(found, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+                                             encoding="utf-8")
+    for row in found["pairs"][:args.limit]:
+        print(f"{row['textScore']:.3f} passages {row['passageOverlap']:.3f} {row['ids'][0]} {row['ids'][1]}")
+    print(f"{len(found['pairs'])} advisory candidate pair(s); {found['skippedBuckets']} oversized passage bucket(s) skipped; "
+          "nothing is merged")
+    return 0
+
+
+def cmd_coverage(args):
+    snap = queue.snapshot(ROOT)
+    report = coverage.build_coverage(ROOT, snap["raw"], results.plain(snap["results"]),
+                                     {i: r["digest"] for i, r in snap["records"].items()}, args.as_of)
+    if args.output:
+        out = pathlib.Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "coverage-report.json").write_bytes(coverage.dumps(report))
+        (out / "coverage-report.md").write_text(coverage.markdown(report), encoding="utf-8")
+    p = report["passages"]
+    print("passages unknown" if p == "unknown" else
+          f"{p['total']} passages: " + ", ".join(f"{c} {p[c]}" for c in coverage.CLASSES))
+    return 0
+
+
+def cmd_runs(args):
+    directory = pathlib.Path(args.dir) if args.dir else ROOT / runs.RUNS_DIR
+    run_list, errors = runs.load_runs(directory)
+    for e in errors:
+        print(f"error: {e['file']}: {e['error']}")
+    print(f"{len(run_list)} valid run record(s), {len(errors)} invalid")
+    return 1 if errors else 0
+
+
+def cmd_navindex(args):
+    files = navindex.build(ROOT)
+    if args.check:
+        ok, problems = navindex.check(ROOT, files)
+        for problem in problems:
+            print(f"navindex: {problem}")
+        print("navigation index is current" if ok else "navigation index is stale: run `legal-factory.py navindex`")
+        return 0 if ok else 1
+    navindex.write(ROOT, files)
+    print(f"wrote {len(files)} file(s): " + ", ".join(f"{k} ({len(v)} bytes)" for k, v in sorted(files.items())))
+    return 0
+
+
 def cmd_impact(args):
     graph = graph_module()
     if graph is None:
         sys.exit("scripts/legalfactory/graph.py is not available")
     snap = queue.snapshot(ROOT)
-    for row in graph.impact(snap["raw"], args.ids):
-        print(json.dumps(row, sort_keys=True))
+    sources = list(args.sources or [])
+    if args.drift:
+        drifted = graph.drift(snap["raw"], {k: v["sha256"] for k, v in snap["sources"].items()})
+        sources += sorted(drifted)
+        print(f"drift: {len(drifted)} source(s) whose archived hash differs from the evidence")
+    if sources:
+        rows = graph.source_impact(snap["raw"], sources)
+        for row in rows:
+            print(json.dumps(row, sort_keys=True))
+        print(f"{sum(1 for r in rows if r['direct'])} direct, {sum(1 for r in rows if not r['direct'])} dependent "
+              f"proposition(s) need renewed review")
+    if args.ids:
+        for row in graph.impact(snap["raw"], args.ids):
+            print(json.dumps(row, sort_keys=True))
+    elif not sources and not args.drift:
+        sys.exit("impact: give proposition IDs, --sources ID... or --drift")
     return 0
 
 
@@ -274,8 +376,24 @@ def main(argv=None):
     s = add("metrics", cmd_metrics)
     s.add_argument("--output")
     s.add_argument("--as-of")
-    s = add("impact", cmd_impact)
-    s.add_argument("ids", nargs="+")
+    s = add("impact", cmd_impact, help="records affected by changed propositions or changed sources")
+    s.add_argument("ids", nargs="*", help="changed proposition IDs")
+    s.add_argument("--sources", nargs="+", metavar="ID", help="changed source IDs")
+    s.add_argument("--drift", action="store_true", help="derive changed sources from evidence hashes vs sources.jsonl")
+    s = add("graph", cmd_graph, help="check relationships and the regulatory register; exit 1 on errors")
+    s.add_argument("--output")
+    s.add_argument("--limit", type=int, default=20, help="rows printed per kind")
+    s = add("duplicates", cmd_duplicates, help="advisory duplicate candidates by text similarity; never merges")
+    s.add_argument("--threshold", type=float, default=0.5)
+    s.add_argument("--output")
+    s.add_argument("--limit", type=int, default=20)
+    s = add("coverage", cmd_coverage, help="source passage coverage, independent of proposition review")
+    s.add_argument("--output")
+    s.add_argument("--as-of")
+    s = add("runs", cmd_runs, help="validate the orchestration run log")
+    s.add_argument("--dir")
+    s = add("navindex", cmd_navindex, help="regenerate the proposition navigation index; --check fails if stale")
+    s.add_argument("--check", action="store_true")
     args = p.parse_args(argv)
     try:
         return args.fn(args)

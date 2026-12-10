@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Review protocol](review-protocol.md)
 
-Status: planned; no migration has been performed.
+Status: schema 1.2.0 and the graph checks are implemented; no bulk migration has been performed. The graph, register, duplicate, impact, navigation, coverage and cost tooling is described in [tooling](tooling.md).
 
 ## Compatibility and migration
 

@@ -5,11 +5,15 @@ unknown. No timestamps except an explicit as_of."""
 import collections
 import json
 
+from . import runs as runs_mod
 from .priority import ORDER
 from .protocol import BLOCKING, REVIEWER_FAMILIES
 
 STATUSES = ("PROPOSED", "RESEARCH_REVIEWED", "REJECTED")
 SPLIT_STATES = {"SPLIT", "MERGED", "SUPERSEDED"}
+IMPROVEMENT_DISPOSITIONS = ("CORRECT", "SPLIT", "MERGE", "SUPERSEDE")
+# Readiness fields that other parts of the factory add to a record; absent means unknown, never zero.
+OPTIONAL_READINESS = ("structural", "graph", "applicability", "gatePolicy")
 
 
 def _per_record(snap, results):
@@ -26,11 +30,19 @@ def _per_record(snap, results):
     stats = {}
     for pid, rec in records.items():
         s = {"severity": collections.Counter(), "code": collections.Counter(), "rootCause": collections.Counter(),
-             "resolution": collections.Counter(), "outcome": collections.Counter()}
+             "resolution": collections.Counter(), "outcome": collections.Counter(),
+             "material": collections.Counter(), "improvement": collections.Counter()}
         digest = rec["digest"]
         conflict = open_material = False
+        opinions = collections.defaultdict(dict)  # input digest -> {session: disposition}, read-only reviewers
         for r, item in by_pid.get(pid, []):
+            if r["actor"]["role"] == "REVIEWER":
+                opinions[item["inputSha256"]][r["actor"]["sessionId"]] = item["disposition"]
+            elif item["disposition"] in IMPROVEMENT_DISPOSITIONS:
+                s["improvement"][item["disposition"]] += 1
             for f in item["findings"]:
+                if f["severity"] in BLOCKING:
+                    s["material"][f["resolution"]] += 1
                 s["severity"][f["severity"]] += 1
                 s["code"][f["code"]] += 1
                 s["resolution"][f["resolution"]] += 1
@@ -42,7 +54,11 @@ def _per_record(snap, results):
                 s["outcome"][p["outcome"]] += 1
             if item["inputSha256"] == digest and item["disposition"] in {"CONFLICT", "NEEDS_HUMAN"}:
                 conflict = True
+        comparable = [d for d in opinions.values() if len(d) >= 2]
+        s["comparable"] = len(comparable)
+        s["agree"] = sum(1 for d in comparable if len(set(d.values())) == 1)
         s["blocked"] = any(b.get("inputSha256", digest) == digest for _, b in blocked.get(pid, []))
+        s["materialAny"] = sum(s["material"].values())
         s["conflict"], s["openMaterial"] = conflict, open_material
         s["covered_own"] = bool(rec["families"])
         s["dual"] = rec.get("gatePriority", rec["priority"]) == "P0" and set(REVIEWER_FAMILIES) <= set(rec["families"])
@@ -99,7 +115,71 @@ def _group(ids, records, stats, cover):
     out["findingsByRootCause"] = _sum(s["rootCause"] for s in st)
     out["findingsByResolution"] = _sum(s["resolution"] for s in st)
     out["passageDispositions"] = _sum(s["outcome"] for s in st)
+    out["pending"] = sum(1 for i in ids if records[i]["lifecycle"] == "ACTIVE" and not records[i]["ready"]
+                         and not stats[i]["blocked"])
+    material = _sum(s["material"] for s in st)
+    out["materialDefects"] = {"detected": sum(material.values()), "resolved": material.get("RESOLVED", 0),
+                              "open": material.get("OPEN", 0), "bounded": material.get("BOUNDED", 0),
+                              "dismissed": material.get("DISMISSED", 0)}
+    comparable = sum(s["comparable"] for s in st)
+    out["reviewerAgreement"] = {"comparable": comparable, "agree": sum(s["agree"] for s in st),
+                                "disagree": comparable - sum(s["agree"] for s in st)}
+    out["improvements"] = _sum(s["improvement"] for s in st)
+    out["audits"] = _audits(recs, st)
     return out
+
+
+def _audits(recs, st):
+    """Audit outcomes from the `auditSelected` readiness field; unknown when no record carries it."""
+    if not any("auditSelected" in r for r in recs):
+        return "unknown"
+    audited = [s for r, s in zip(recs, st) if r.get("auditSelected") is True]
+    return {"audited": len(audited), "withMaterialFindings": sum(1 for s in audited if s["materialAny"])}
+
+
+def _readiness_fields(records):
+    """Counts of optional readiness fields per value; "unknown" for a field no record carries."""
+    out = {}
+    for name in OPTIONAL_READINESS:
+        if not any(name in r for r in records.values()):
+            out[name] = "unknown"
+            continue
+        counts = collections.Counter("unknown" if name not in r else json.dumps(r[name], sort_keys=True)
+                                     for r in records.values())
+        out[name] = {k: counts[k] for k in sorted(counts)}
+    return out
+
+
+def _cost(runs, results, records):
+    """Cost from the orchestration run log. Missing inputs read "unknown"; nothing is estimated.
+
+    Per-million figures use only the packages named in the run log: propositions assigned to those packages that are
+    factory-ready now, and material findings those packages' results raised, divided by the tokens the log recorded."""
+    summary = runs_mod.summarize(runs)
+    if summary == "unknown":
+        return {"runLog": "unknown", "throughput": "unknown", "readyPerMillionTokens": "unknown",
+                "materialDefectsPerMillionTokens": "unknown"}
+    logged = {r["packageId"] for r in runs}
+    assigned = {pid for res in results if res["packageId"] in logged for pid in res["assigned"]}
+    ready = sum(1 for pid in assigned if pid in records and records[pid]["ready"])
+    defects = sum(1 for res in results if res["packageId"] in logged for i in res["items"] for f in i["findings"]
+                  if f["severity"] in BLOCKING)
+    overall = summary["overall"]
+    tokens = overall["totalTokens"] if summary["allRunsHaveTotalTokens"] else "unknown"
+    wall = overall["wallSeconds"] if overall["durationMsRecorded"] == overall["runs"] else "unknown"
+
+    def per(value, denominator, scale):
+        if denominator == "unknown" or not denominator or not runs:
+            return "unknown"
+        return round(value * scale / denominator, 4)
+
+    return {"runLog": summary,
+            "loggedPackages": len(logged), "propositionsInLoggedPackages": len(assigned),
+            "factoryReadyInLoggedPackages": ready, "materialDefectsInLoggedPackages": defects,
+            "throughput": {"propositionsPerWallHour": per(len(assigned), wall, 3600),
+                           "packagesPerWallHour": per(len(logged), wall, 3600)},
+            "readyPerMillionTokens": per(ready, tokens, 1_000_000),
+            "materialDefectsPerMillionTokens": per(defects, tokens, 1_000_000)}
 
 
 def _effort(results):
@@ -111,8 +191,12 @@ def _effort(results):
     return out
 
 
-def build_metrics(snap, results, graph=None, duplicates=None, as_of=None):
-    """graph: {errors, warnings, ...} counts or None (unknown). duplicates: int or None (unknown)."""
+def build_metrics(snap, results, graph=None, duplicates=None, as_of=None, runs=None, passage_coverage=None,
+                  register=None):
+    """graph: {errors, warnings, ...} counts or None (unknown). duplicates: int or None (unknown).
+
+    runs: validated orchestration run records or None (no log: cost unknown). passage_coverage: coverage.build_coverage
+    report or None. register: register consistency summary or None."""
     records = snap["records"]
     stats = _per_record(snap, results)
     cover = _coverage(records, stats)
@@ -138,6 +222,11 @@ def build_metrics(snap, results, graph=None, duplicates=None, as_of=None):
         "graph": "unknown" if graph is None else graph,
         "duplicateCandidates": "unknown" if duplicates is None else duplicates,
         "effort": _effort(results),
+        "register": "unknown" if register is None else register,
+        "passageCoverage": "unknown" if passage_coverage is None else {
+            k: v for k, v in passage_coverage.items() if k not in ("sources", "byKind")},
+        "readinessFields": _readiness_fields(records),
+        "cost": _cost(runs, results, records),
         "splitAccounting": _split(records, cover),
     }
     for dim, buckets in groups.items():
@@ -187,11 +276,44 @@ def markdown(report):
     for key, title in (("byPriority", "By priority"), ("byAuthority", "By authority"),
                        ("byLifecycle", "By lifecycle"), ("byTopic", "By regulatory ID (topic)")):
         lines += _table(title, report[key])
+    lines += _summary(report)
     lines += _counts("Findings by severity", o["findingsBySeverity"]) + _counts("Findings by code", o["findingsByCode"])
     lines += _counts("Findings by root cause", o["findingsByRootCause"])
     lines += _counts("Findings by resolution", o["findingsByResolution"])
     lines += _counts("Passage dispositions", o["passageDispositions"])
     return "\n".join(lines) + "\n"
+
+
+def _summary(report):
+    o = report["overall"]
+    md, ag = o["materialDefects"], o["reviewerAgreement"]
+    cov = report["passageCoverage"]
+    cost = report["cost"]
+    lines = ["## Summary", "",
+             f"- propositions: {o['total']}; factory-ready: {o['factoryReady']}; pending: {o['pending']}; blocked: {o['blocked']}",
+             f"- formal status: PROPOSED {o['PROPOSED']}, RESEARCH_REVIEWED {o['RESEARCH_REVIEWED']}, REJECTED {o['REJECTED']}",
+             f"- material defects (CRITICAL or MAJOR): detected {md['detected']}, resolved {md['resolved']}, open {md['open']}, "
+             f"bounded {md['bounded']}, dismissed {md['dismissed']}",
+             f"- reviewer agreement on the same digest in separate sessions: {ag['agree']} agree, {ag['disagree']} disagree "
+             f"of {ag['comparable']}",
+             f"- improvements: {_plain(o['improvements']) or 'none'}; replaced originals: {_plain(report['splitAccounting'])}",
+             f"- stale reviews: {o['stale']}; recheck queue: {o['recheckQueue']}; unresolved conflicts: {o['unresolvedConflicts']}",
+             f"- relationship graph: {_plain(report['graph'])}; register consistency: {_plain(report['register'])}",
+             f"- passage coverage: {'unknown' if cov == 'unknown' else _plain(cov['passages'])}",
+             f"- audits: {_plain(o['audits'])}",
+             f"- optional readiness fields: {_plain({k: 'unknown' if v == 'unknown' else 'present' for k, v in report['readinessFields'].items()})}",
+             ""]
+    lines += ["## Cost (orchestration run log)", ""]
+    if cost["runLog"] == "unknown":
+        lines += ["unknown: no run log in docs/legal-knowledge/review/runs/", ""]
+    else:
+        lines += [f"- overall: {_plain(cost['runLog']['overall'])}",
+                  f"- per family: " + "; ".join(f"{k}: tokens {v['totalTokens']}, wall seconds {v['wallSeconds']}, runs {v['runs']}"
+                                              for k, v in cost["runLog"]["byFamily"].items()),
+                  f"- throughput: {_plain(cost['throughput'])}",
+                  f"- factory-ready per million tokens: {cost['readyPerMillionTokens']}",
+                  f"- material defects per million tokens: {cost['materialDefectsPerMillionTokens']}", ""]
+    return lines
 
 
 def _plain(value):

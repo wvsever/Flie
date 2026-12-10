@@ -174,15 +174,50 @@ def check_graph(props):
         warnings.append({"id": comp[0], "code": "DEPENDENCY_CYCLE",
                          "message": "dependency/reference cycle: " + " -> ".join(comp)})
 
+    unresolved_dependencies = []
+    for pid in sorted(props):  # edges declared on both ends and dependencies on records that are no longer ACTIVE
+        for etype in sorted(EDGE_TYPES):
+            if etype in REPLACEMENT or etype == "DEPENDS_ON":
+                continue  # replacement and DEPENDS_ON loops are cycles, reported as such
+            for target in sorted(t for t in stored[(pid, etype)] if t in props and t != pid):
+                if pid not in stored[(target, etype)]:
+                    continue
+                if etype == "CONFLICTS_WITH":  # symmetric: the inverse view derives the other end
+                    if pid < target:
+                        err(pid, "DUPLICATE_EDGE", f"CONFLICTS_WITH {target} is declared on both ends; store it once")
+                elif pid < target:
+                    warnings.append({"id": pid, "code": "RECIPROCAL_EDGE",
+                                     "message": f"{etype} is declared on both ends with {target}"})
+        for etype in ("DEPENDS_ON", "EXCEPTION_TO", "IMPLEMENTS"):
+            for target in sorted(t for t in stored[(pid, etype)] if t in props and t != pid):
+                state = _lifecycle(props[target])
+                if state == "ACTIVE":
+                    continue
+                succ = _successors(props[target])
+                row = {"id": pid, "type": etype, "target": target, "targetLifecycle": state, "successorIds": succ}
+                unresolved_dependencies.append(row)
+                detail = (f"has successors {succ}" if succ else "has no successor")
+                warnings.append({"id": pid, "code": "DEPENDENCY_ON_INACTIVE",
+                                 "message": f"{etype} {target} is {state} and {detail}"})
+    for pid in sorted(props):
+        refs = props[pid].get("unresolvedReferences")
+        for ref in refs if isinstance(refs, list) else []:
+            ref = ref if isinstance(ref, dict) else {}
+            unresolved_dependencies.append({"id": pid, "type": ref.get("type", "UNKNOWN"),
+                                            "citation": ref.get("citation", "unknown"),
+                                            "sourceId": ref.get("sourceId")})
+
     errors.sort(key=lambda e: (e["id"], e["code"], e["message"]))
     warnings.sort(key=lambda e: (e["id"], e["code"], e["message"]))
     return {
         "errors": errors,
         "warnings": warnings,
         "dependencyCycles": cycles,
+        "unresolvedDependencies": unresolved_dependencies,
         "stats": {"records": len(props), "edges": edge_count, "errors": len(errors),
                   "warnings": len(warnings), "dependencyCycles": len(cycles),
-                  "unresolvedReferences": unresolved},
+                  "unresolvedReferences": unresolved,
+                  "unresolvedDependencies": len(unresolved_dependencies)},
     }
 
 
@@ -357,3 +392,188 @@ def validate_semantics(prop):
         if isinstance(claim, dict) and "expression" in claim:
             _walk_expr(claim["expression"], f"semanticClaims[{i}].expression", evidence, problems)
     return problems
+
+
+# --- source-change impact (ADR 0058 amendment) ---------------------------------------------------------------
+
+def drift(props, registry):
+    """Sources whose evidence hash no longer matches the registry. registry: {sourceId: sha256}.
+
+    Returns {sourceId: {registry, evidence: [hashes], ids: [propositionIds]}} for drifted or unregistered sources."""
+    seen = defaultdict(lambda: {"hashes": set(), "ids": set()})
+    for pid in sorted(props):
+        for e in props[pid].get("evidence") or []:
+            if isinstance(e, dict) and e.get("sourceId") is not None:
+                row = seen[e["sourceId"]]
+                row["hashes"].add(e.get("sourceSha256"))
+                row["ids"].add(pid)
+    out = {}
+    for sid in sorted(seen):
+        current = registry.get(sid)
+        if current is None or seen[sid]["hashes"] != {current}:
+            out[sid] = {"registry": current, "evidence": sorted(h or "" for h in seen[sid]["hashes"]),
+                        "ids": sorted(seen[sid]["ids"])}
+    return out
+
+
+def source_impact(props, source_ids):
+    """Propositions needing renewed review after the given sources changed.
+
+    Direct: evidence cites a changed source. Dependent: reaches a direct record through inverse DEPENDS_ON,
+    EXCEPTION_TO, DEFINES, IMPLEMENTS (and the other edge types, replacement predecessors included, as in impact()).
+    Rows: {id, depth, direct, sources, via, lifecycle}; a reason for review, never a legal conclusion."""
+    changed = set(source_ids)
+    direct = {}
+    for pid in sorted(props):
+        hit = sorted({e.get("sourceId") for e in props[pid].get("evidence") or []
+                      if isinstance(e, dict) and e.get("sourceId") in changed})
+        if hit:
+            direct[pid] = hit
+    rows = [{"id": pid, "depth": 0, "direct": True, "sources": src, "via": [], "lifecycle": _lifecycle(props[pid])}
+            for pid, src in direct.items()]
+    for row in impact(props, sorted(direct)):
+        rows.append({"id": row["id"], "depth": row["depth"], "direct": False, "sources": [],
+                     "via": row["via"], "lifecycle": _lifecycle(props[row["id"]])})
+    rows.sort(key=lambda r: (r["depth"], r["id"]))
+    return rows
+
+
+# --- duplicate candidates by similarity ------------------------------------------------------------------------
+
+SIMILARITY_BUCKET_LIMIT = 80
+_WORD = re.compile(r"\w+", re.UNICODE)
+
+
+def _text_of(prop):
+    action = prop.get("action")
+    action = action.get("text", "") if isinstance(action, dict) else str(action or "")
+    return f"{prop.get('title') or ''} {action}"
+
+
+def shingles(text, size=3):
+    words = _WORD.findall(text.lower())
+    if len(words) < size:
+        return frozenset([" ".join(words)]) if words else frozenset()
+    return frozenset(" ".join(words[i:i + size]) for i in range(len(words) - size + 1))
+
+
+def jaccard(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def similarity_candidates(props, threshold=0.5, passage_threshold=0.5, loose=0.3):
+    """Advisory duplicate pairs by claim-text shingle Jaccard among records that share a source passage.
+
+    A pair qualifies when its text score reaches `threshold`, or its passage overlap reaches `passage_threshold`
+    and its text score reaches `loose`. Records already linked by an edge are not suggested. Nothing is merged;
+    different periods, parties and exceptions are not duplicates, so every pair needs a reviewer's decision.
+    Returns {pairs: [{ids, textScore, passageOverlap}], skippedBuckets: n}."""
+    sh, passages = {}, {}
+    buckets = defaultdict(list)
+    for pid in sorted(props):
+        prop = props[pid]
+        sh[pid] = shingles(_text_of(prop))
+        keys = frozenset((e.get("sourceId"), e.get("passageId")) for e in prop.get("evidence") or []
+                         if isinstance(e, dict) and e.get("passageId"))
+        passages[pid] = keys
+        for key in keys:
+            buckets[key].append(pid)
+    linked = set()
+    for pid, prop in props.items():
+        for edge in _edges(prop):
+            if isinstance(edge.get("target"), str):
+                linked.add(frozenset((pid, edge["target"])))
+    skipped, pairs = 0, set()
+    for key in sorted(buckets, key=str):
+        ids = buckets[key]
+        if len(ids) < 2:
+            continue
+        if len(ids) > SIMILARITY_BUCKET_LIMIT:
+            skipped += 1
+            continue
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                if frozenset((a, b)) not in linked:
+                    pairs.add((a, b))
+    out = []
+    for a, b in sorted(pairs):
+        text = jaccard(sh[a], sh[b])
+        overlap = jaccard(passages[a], passages[b])
+        if text >= threshold or (overlap >= passage_threshold and text >= loose):
+            out.append({"ids": [a, b], "textScore": round(text, 4), "passageOverlap": round(overlap, 4)})
+    out.sort(key=lambda r: (-r["textScore"], r["ids"]))
+    return {"pairs": out, "skippedBuckets": skipped}
+
+
+# --- regulatory register consistency ---------------------------------------------------------------------------
+
+_REG = r"REG-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+_DETAIL_HEADING = re.compile(rf"^#{{1,6}}\s+({_REG})\s*$", re.M)
+_INDEX_ROW = re.compile(rf"^\|\s*\[({_REG})\]", re.M)
+_PROP_REF = re.compile(r"lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
+
+
+def parse_register(index_text, details_text):
+    """{index: set of IDs, details: set of IDs, sections: {ID: text}} from regulations.md and the details file."""
+    heads = list(_DETAIL_HEADING.finditer(details_text))
+    sections = {}
+    for n, m in enumerate(heads):
+        end = heads[n + 1].start() if n + 1 < len(heads) else len(details_text)
+        sections[m.group(1)] = details_text[m.end():end]
+    return {"index": set(_INDEX_ROW.findall(index_text)), "details": set(sections), "sections": sections}
+
+
+def load_register(root):
+    """Parsed register of a repository root, or None (unknown) when the files are absent."""
+    import pathlib
+    root = pathlib.Path(root)
+    index, details = root / "docs/regulations.md", root / "docs/regulations-details.md"
+    if not (index.is_file() and details.is_file()):
+        return None
+    return parse_register(index.read_text(encoding="utf-8"), details.read_text(encoding="utf-8"))
+
+
+def check_register(props, register):
+    """Register consistency. register None means the register files are unavailable: the result is unknown.
+
+    Errors: regulatoryIds without a details heading; index rows without a details heading and the reverse;
+    review.registerId not among the record's regulatoryIds. Warnings (best effort): a register section that names a
+    proposition ID that no longer exists or is no longer ACTIVE."""
+    if register is None:
+        return {"errors": [], "warnings": [], "stats": "unknown"}
+    errors, warnings = [], []
+    details, index = register["details"], register["index"]
+    for rid in sorted(index - details):
+        errors.append({"id": rid, "code": "REGISTER_NO_DETAILS",
+                       "message": "listed in regulations.md without a details heading"})
+    for rid in sorted(details - index):
+        errors.append({"id": rid, "code": "REGISTER_NO_INDEX",
+                       "message": "details heading is not listed in regulations.md"})
+    for pid in sorted(props):
+        prop = props[pid]
+        ids = [r for r in prop.get("regulatoryIds") or [] if isinstance(r, str)]
+        for rid in sorted(set(ids) - details):
+            errors.append({"id": pid, "code": "REGISTER_ID_UNKNOWN",
+                           "message": f"regulatoryId {rid} has no heading in regulations-details.md"})
+        review = prop.get("review")
+        reg = review.get("registerId") if isinstance(review, dict) else None
+        if reg is not None and reg not in ids:
+            errors.append({"id": pid, "code": "REVIEW_REGISTER_MISMATCH",
+                           "message": f"review.registerId {reg} is not among regulatoryIds {sorted(ids)}"})
+    for rid in sorted(register["sections"]):
+        for ref in sorted(set(_PROP_REF.findall(register["sections"][rid]))):
+            if ref not in props:
+                warnings.append({"id": ref, "code": "REGISTER_NAMES_UNKNOWN",
+                                 "message": f"{rid} names a proposition that does not exist"})
+            elif _lifecycle(props[ref]) != "ACTIVE":
+                succ = _successors(props[ref])
+                warnings.append({"id": ref, "code": "REGISTER_NAMES_REPLACED",
+                                 "message": f"{rid} names a {_lifecycle(props[ref])} proposition; "
+                                            f"successors: {succ or 'none'}"})
+    errors.sort(key=lambda e: (e["id"], e["code"], e["message"]))
+    warnings.sort(key=lambda e: (e["id"], e["code"], e["message"]))
+    return {"errors": errors, "warnings": warnings,
+            "stats": {"indexRows": len(index), "detailHeadings": len(details),
+                      "errors": len(errors), "warnings": len(warnings)}}

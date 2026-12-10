@@ -42,3 +42,14 @@ The owner accepted the pilot and asked for LR5 with these changes ("Do not use F
 4. **Resolution evidence.** An improver that marks a CRITICAL or MAJOR finding RESOLVED, BOUNDED or DISMISSED gives an explanation and the evidence (evidence item or passage) it rests on, and classifies its edit as substantive, non-material or a stale limitation.
 5. **Shared claim ledger.** Leases may live in a git-backed ledger on a dedicated branch; a push that is not a fast-forward is a compare-and-set conflict, so agents in separate environments share one authoritative ledger without a paid service. A `guard` check refuses changes that rewrite or delete review results or overwrite a proposition whose digest moved on `main` since the improver read it.
 6. **Formal status unchanged.** Factory readiness, structural validation, semantic research review (formal `RESEARCH_REVIEWED`) and applicability verification are reported separately. Only Fable or Opus write the formal `review`, as D-17105b00 and D-9583b168 require; a Sonnet pass counts toward factory readiness under the policy and is otherwise visible history.
+
+## Amendment: graph and register consistency, source impact, navigation, coverage and cost (accepted by the agent on 2026-12-10)
+
+Research infrastructure only; no application code, rule, sign-in, session or personal-data handling changes.
+
+1. `legal-factory.py graph` checks relationship integrity (missing targets, duplicate and reciprocal edges, replacement cycles, lifecycle and successor links, dependencies on records that are no longer ACTIVE, unresolved references) and the regulatory register (`regulatoryIds` and `review.registerId` against `docs/regulations-details.md`, index and details headings against each other, register text naming a replaced proposition). Errors fail; warnings are research gaps. All nine relationship types are already in the 1.2.0 schema and in `legal-review.py`; neither file changed.
+2. `duplicates` suggests candidate pairs by text and passage overlap; it never merges. `impact --sources` and `impact --drift` list the propositions that need renewed review after a source changed, transitively through the dependency edges.
+3. The proposition navigation index `propositions/README.md` is generated (`navindex`, `--check` for staleness) from the JSON records alone, replacing the hand-kept list that had fallen behind.
+4. Passage coverage is tracked independently of proposition review: a passage counts as covered when a proposition or a review result touched it, and missing sources, extraction failures and unresolved interpretations are reported next to it.
+5. Cost comes only from an orchestration run log (`docs/legal-knowledge/review/runs/*.jsonl`, source `"orchestrator"`). A metric whose inputs are missing reads `unknown`, never 0.
+
