@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "Directive: accessible battery disconnection",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "regulatoryIds": [
+    "REG-8e5fec06-2c21-4866-a437-72607cea98c9"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -15,17 +17,38 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De machine moet zodanig zijn ontworpen en gebouwd dat de accu's kunnen worden ontkoppeld door middel van een daarvoor aangebrachte inrichting die gemakkelijk bereikbaar is."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-59600590ae86543e3ea22cbb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3. AANVULLENDE ESSENTIËLE VEILIGHEIDS- EN GEZONDHEIDSEISEN OM DE GEVAREN TE VERHELPEN TE WIJTEN AAN DE MOBILITEIT VAN MACHINES"
     }
   ],
   "actor": {
     "text": "Manufacturer or authorised representative within the scope of the cited machinery directive provision",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Design and build machinery so batteries can be disconnected using a dedicated easily accessible device.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The requirement sits in Annex I part 3 (point 3.5.1), which covers machinery presenting hazards due to its mobility, not all machinery.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
@@ -33,5 +56,13 @@
     "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
     "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
