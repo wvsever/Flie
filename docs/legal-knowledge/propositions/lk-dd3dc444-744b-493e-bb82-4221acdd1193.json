@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-dd3dc444-744b-493e-bb82-4221acdd1193",
   "kind": "threshold",
-  "title": "Public works tenders, automatic abnormal price check (royal decree of 18 April 2017, art. 36 § 4, and Report to the King): in a works contract (or a services contract in a fraud-sensitive sector) awarded by open or restricted procedure on price alone, with at least four tenders taken into account, the contracting authority must run a price inquiry for every tender whose total amount is at least fifteen percent below the average of the tenders (the average excludes the lowest tender and the highest ones as set out in the decree); the Report adds that percentages above 30 % are generally less recommended where the documents set a percentage for price-quality awards",
+  "title": "Public works tenders, automatic abnormal price check (royal decree of 18 April 2017, art. 36 § 4, and Report to the King): in a works contract (or a services contract in a fraud-sensitive sector) awarded by open or restricted procedure on price alone, or on best price-quality ratio with the price weighing at least fifty percent (where the documents may set a percentage higher than fifteen), with at least four tenders taken into account, the contracting authority must run a price inquiry for every tender whose total amount is at least fifteen percent below the average of the tenders (the average excludes the lowest tender and the highest ones as set out in the decree); the Report adds that percentages above 30 % are generally less recommended where the documents set a percentage for price-quality awards",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "sur les offres des soumissionnaires sélectionnés. Toutefois, en procédure"
+    },
+    {
+      "id": "e7",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "sourceSha256": "dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "waarbij het prijscriterium ten minste vijftig procent uitmaakt van het totaal gewicht van de gunningscriteria. In dit laatste geval kan de aanbestedende overheid echter in de opdrachtdocumenten een hoger percentage voorzien dan vijftien procent."
+    },
+    {
+      "id": "e8",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "sourceSha256": "dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De berekening van het gemiddelde van de bedragen is gebaseerd op alle offertes van de geselecteerde inschrijvers."
+    },
+    {
+      "id": "e9",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "sourceSha256": "dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indien het aantal offertes gelijk is aan of groter dan zeven, door zowel de laagste offerte uit te sluiten als de hoogste offertes die samen een vierde van het aantal ingediende offertes vormen"
     }
   ],
   "actor": {
@@ -77,12 +107,16 @@
   },
   "conditions": [
     {
-      "text": "Works contract (or services in a fraud-sensitive sector), open or restricted procedure, award on price alone, and at least four tenders taken into account.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Works contract (or services in a fraud-sensitive sector), open or restricted procedure, award on price alone or on best price-quality ratio with the price criterion at least fifty percent of the total weight, and at least four tenders taken into account.",
+      "evidenceIds": ["e1", "e2", "e7"]
     },
     {
-      "text": "The average is calculated on the tenders of the selected tenderers, excluding the lowest tender and the highest tenders (with fewer than seven tenders, the lowest and the highest).",
-      "evidenceIds": ["e4", "e6"]
+      "text": "The average is calculated on all tenders of the selected tenderers, excluding the lowest tender and the highest tenders that together make up a quarter of the tenders (with fewer than seven tenders, the lowest and the highest).",
+      "evidenceIds": ["e4", "e6", "e8", "e9"]
+    },
+    {
+      "text": "In the price-quality case the contract documents may set a percentage higher than fifteen.",
+      "evidenceIds": ["e7"]
     },
     {
       "text": "Where contract documents fix a percentage themselves, the Report states that percentages above 30 % are, as a rule, less recommended.",
@@ -105,7 +139,15 @@
     "Research batch P1-110 (packages on source flemish-lez-annex-gazette-2017-05-09). That archived Official Gazette edition of 9 May 2017 is registered as the Flemish low-emission-zone annex, but the assigned passages are the Report to the King on the royal decree of 18 April 2017 on the award of public contracts in the classic sectors; the LEZ annex itself was not part of these passages.",
     "The Report to the King is explanatory, not binding, and explains the 2017 original wording. The operative wording quoted as context comes from the Justel consolidated Dutch text of the decree (no version dates in the archive); amendments after 2017 and the wording in force for a given contract notice were not verified beyond what the consolidated text shows.",
     "Applies only to public contracts within the classic-sector award rules (contracting authority, procedure and estimated value of the specific tender decide); private works for private clients are outside it. The contract documents of each tender can deviate where the decree allows. Not legal advice.",
-    "Operative text p-192d808ca745b0c4706b5b08, p-552e2b0f3068709d0ce9e77e; Report passages p-195f67827401392c3462faf6. The part of § 4 on price-quality awards (price weighing at least 50 %) is not quoted here because the extracted line was not reviewed in full; check the current text."
+    "Operative text p-192d808ca745b0c4706b5b08, p-552e2b0f3068709d0ce9e77e; Report passages p-195f67827401392c3462faf6. The price-quality case of § 4 is quoted from the consolidated text (updated to 14 January 2026), which shows no amendment marker in art. 36; the rule reads the same in the 2017 wording the Report explains and in that consolidated text."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

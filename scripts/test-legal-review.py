@@ -156,7 +156,7 @@ class ReviewTests(unittest.TestCase):
             root = pathlib.Path(temp)
             idx = root / "index"
             review.write(idx / "sources.jsonl", review.encoded(source))
-            review.write(idx / "search-index.jsonl", review.encoded(p))
+            review.write(idx / "passages" / (source["id"] + ".jsonl"), review.encoded(p))
             shard = root / "shards/legal-knowledge-shard-0"
             candidates = [{"id": "k-" + ch * 32, "sourceId": source["id"], "sourceSha256": source["sha256"],
                            "passageId": p["id"], "kind": kind, "reviewStatus": "UNREVIEWED",

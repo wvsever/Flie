@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "10� Werkdag : elke dag met uitzondering van zaterdagen, zondagen en wettelijke feestdagen ;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "volgende voorwaarden voldoen vrijgesteld van bijzondere uitvoerings-"
+    },
+    {
+      "id": "e9",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze vrijstelling wordt slechts voor drie verklaringen per trimester"
+    },
+    {
+      "id": "e10",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-1f81ca26f26bda523c36c6ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aan dezelfde verzoeker op dezelfde plaats verleend."
+    },
+    {
+      "id": "e11",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-5559f915ee645ed02f63b79c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. De in artikel 10, §2, bedoelde specifieke interventies zijn"
     }
   ],
   "actor": {
@@ -83,7 +123,7 @@
   },
   "action": {
     "text": "A site that meets the conditions is exempt from particular execution conditions.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e8"]
   },
   "conditions": [
     {
@@ -98,11 +138,11 @@
   "exceptions": [
     {
       "text": "The exemption is granted to the same impétrant at the same place for only three declarations per quarter.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": ["e5", "e9", "e10"]
     },
     {
-      "text": "The short interventions of art. 10, § 2 (by Brussels Mobility, municipalities and STIB) are also exempt under the conditions of that article.",
-      "evidenceIds": ["e6"]
+      "text": "The occasional interventions (interventions ponctuelles) of art. 10, § 2, are also exempt from particular execution conditions, under the conditions of that provision.",
+      "evidenceIds": ["e6", "e11"]
     }
   ],
   "timing": [
@@ -121,9 +161,33 @@
     "Package rq-9650bec2d5bc4d449cb6d45b36ad368b. Passages read: arts. 22 to 25 neighbourhood and art. 24 (p-b774b981fd1356c7cd9919fe).",
     "Source: Justel French text of the Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road (published 29 April 2019, in force 1 October 2019 with deferred parts, art. 49); the extractor renders accented letters and the degree and paragraph signs as U+FFFD. The copy shows no consolidated amendment; whether this version is unchanged and in force on 9 December 2026 was not verified, and the annexes it refers to (road classes, fence, footbridge and bypass requirements, display panels, poster model) are images in the Gazette that were not read here.",
     "The 'impétrant' is, under the ordinance of 3 May 2018 (art. 2, 6°, Dutch text 'verzoeker'), every person who intends to carry out, carries out or has carried out a site, or for whose account it is carried out; whether that is the contractor, its client or both on a given site is not settled here.",
-    "'Conditions particulières d'exécution' and the declaration procedure are set by the ordinance, not read here; the passage wording suggests a declared site, but which sites are declared rather than authorised was not settled.",
+    "The declaration regime is in the ordinance of 3 May 2018, archived in Dutch and read for this second opinion: sites exempt from the authorisation need a site-execution declaration (art. 47), the road manager may impose particular execution conditions on a declared site unless the Government exempts it (art. 48), and a site exempt from those conditions is declared at the latest on the day it starts (art. 49, 2°). Proposition lk-9a681e76 records arts. 47 to 49. Art. 10, § 2, of the decree (the occasional interventions) is recorded in lk-feb5532c.",
     "For Flie: A count of the company's own declarations per place and quarter could be shown to the office as a reminder of the three-per-quarter limit, from the company's own records only. Flie connects to no regional system (Osiris), does not decide whether a site needs an authorisation and never blocks a worker on this proposition.",
-    "Unreviewed research proposition (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
+    "Compared on 10 December 2026 with the authentic bilingual text in the Belgian Official Gazette of 29 April 2019 (source brussels-roadworks-decree-2019-gazette-annexes, an excerpt of PDF pages 220 to 266 of that issue; French column left, Dutch column right on one extracted line, m² rendered as 'm_'): same wording. The duplicate reading of this article from that text, lk-dde774d5-1d82-4c6d-8637-2a188bb2e722 and, for § 2, lk-a9dccba6-b36e-4bd1-befd-b0bdffce2996 (batch P1-103), was merged into this proposition and deleted; its quotes and remarks that this file lacked are carried over here, including the Dutch wording quoted from the Gazette. 'Au même endroit' (Dutch 'op dezelfde plaats') is not defined in the decree; whether 'the same place' means the same street, address or footprint is open. The particular execution conditions are set by the road manager under the ordinance for declared sites; their procedure and deadlines are not recorded here.",
+    "Research proposition reviewed by Opus against the saved texts, not validated (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 24 still supports the three conditions and the three declarations per quarter; the added Gazette Dutch quotes are the parallel wording."
+  }
 }

@@ -34,7 +34,7 @@
       "versionId": "",
       "versionStart": "2026-11-03",
       "versionEnd": "2027-09-25",
-      "quote": "| a) met een debiet van minder dan 2500 m³ per dag, en de inbrenging van het water gebeurt:\n| 1° volledig in de onverzadigde zone of via een bovengrondse infiltratievoorziening; | 2 | W | N\n| 2° minstens gedeeltelijk in de verzadigde zone van een freatische watervoerende laag, en niet via een bovengrondse infiltratievoorziening; | 1 | W | N"
+      "quote": "| a) met een debiet van minder dan 2500 m³ per dag, en de inbrenging van het water gebeurt:\n| 1° volledig in de onverzadigde zone of via een bovengrondse infiltratievoorziening; | 2 | W | N\n| 2° minstens gedeeltelijk in de verzadigde zone van een freatische watervoerende laag, en niet via een bovengrondse infiltratievoorziening; | 1 | W | N\n| 3° minstens gedeeltelijk in de verzadigde zone, en niet volledig in een freatische watervoerende laag. | 1 | W | N"
     },
     {
       "id": "e4",
@@ -44,7 +44,37 @@
       "versionId": "",
       "versionStart": "2026-11-03",
       "versionEnd": "2027-09-25",
-      "quote": "| b) met een debiet van 2500 m³ per dag of meer, en de inbrenging van het water gebeurt:"
+      "quote": "| b) met een debiet van 2500 m³ per dag of meer, en de inbrenging van het water gebeurt:\n| 1° volledig in de onverzadigde zone of via een bovengrondse infiltratievoorziening; | 1 | W | N\n| 2° minstens gedeeltelijk in de verzadigde zone van een freatische watervoerende laag, en niet via een bovengrondse infiltratievoorziening; | 1 | W | N\n| 3° minstens gedeeltelijk in de verzadigde zone, en niet volledig in een freatische watervoerende laag. | 1 | W | N"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e81a5ebb6b77c37ef6410193",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "53.1. | aanleg en exploitatie van een grondwaterwinning, met inbegrip van het weer in de ondergrond brengen van grondwater in dezelfde watervoerende laag"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e81a5ebb6b77c37ef6410193",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "53.2. | bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen, allebei met inbegrip van het weer in de ondergrond brengen van bemalingswater"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3d162f367b04abe444413af8",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "In deze rubriek is inbegrepen: het nuttige gebruik van bemalingswater tot maximaal 5000 m³ per jaar en het weer in de ondergrond brengen van bemalingswater."
     }
   ],
   "actor": {
@@ -62,8 +92,8 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Returning dewatering water to the ground under subrubrics 53.1, 53.2 and 53.5 is not rubric 54 (those subrubrics include it).",
-      "evidenceIds": ["e1"]
+      "text": "Recharge by the routes of rubrics 52, 53.1, 53.2, 53.5, 53.6, 53.12 and 64 is not rubric 54; in particular, returning pumped groundwater to the ground is included in subrubric 53.1 (test dewatering and test pumping, same aquifer), 53.2 (dewatering for works or utilities) and 53.5 (dewatering to use or maintain constructions or grounds).",
+      "evidenceIds": ["e1", "e5", "e6", "e7"]
     }
   ],
   "timing": [],
@@ -83,7 +113,30 @@
     "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
     "Whether rainwater has been in contact with polluting substances (for example run-off from a site or a parking area) is a factual question not decided here; rainwater infiltration facilities may also be governed by the regional rainwater rules and urban-planning conditions, which were not read.",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "592d2a3ff161c87a4a07330097e3094ea672f6d9a6a95c1030ca10bffea70425",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): the merge had left claims pointing to missing evidence, so main's version was taken: the same full rows of rubric 54 plus quotes of rubrics 53.1, 53.2 and 53.5, which include returning pumped groundwater; the exception now lists every route the rubric 54 heading excludes. Thresholds still match."
+  }
 }

@@ -68,6 +68,16 @@
       "versionStart": "2026-10-10",
       "versionEnd": "",
       "quote": "De verhoging van de premie, vermeld in het tweede lid, is niet van toepassing op herbouw, ontmanteling of ingrijpende energetische renovatie. Om in aanmerking te komen voor de verhoging van de premie, vermeld in het tweede lid, legt de woonmaatschappij bij de aanvraag een geldig EPC voor dat is uitgereikt vanaf 1 januari 2019 waaruit blijkt dat de eengezinswoning of de niet-gestapelde kamer- of basiskotenwoning een energielabel E of F had, of dat het appartement of de gestapelde kamer- of basiskotenwoning een energielabel D, E of F had."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-6633d980500b69e86fff6b70",
+      "versionId": "1550866",
+      "versionStart": "2026-10-10",
+      "versionEnd": "",
+      "quote": "Binnen een jaar na het beëindigen van de werkzaamheden beschikt de woonmaatschappij over een nieuw geldig EPC."
     }
   ],
   "actor": {
@@ -80,7 +90,7 @@
   },
   "conditions": [
     {
-      "text": "Each listed measure is newly installed (or, for cavity walls, filled) by a contractor (aannemer); window systems are measured to the clear opening (dagmaat).",
+      "text": "Each listed measure is newly installed by a contractor (aannemer), or for cavity walls filled by one; 5° (other external wall insulation systems) does not repeat the words 'door een aannemer nieuw geplaatst'. Window systems are measured to the clear opening (dagmaat).",
       "evidenceIds": ["e1"]
     },
     {
@@ -92,8 +102,8 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Label increases: a valid EPC issued from 1 January 2019 shows label E or F (single-family) or D, E or F (apartment) before the works.",
-      "evidenceIds": ["e5", "e6"]
+      "text": "Label increases: a valid EPC issued from 1 January 2019 shows label E or F (single-family) or D, E or F (apartment) at the application, and the company holds a new valid EPC within one year after the works end.",
+      "evidenceIds": ["e5", "e6", "e7"]
     }
   ],
   "exceptions": [
@@ -106,6 +116,10 @@
     {
       "text": "Invoice dates for insulation and asbestos removal at most twelve months apart.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "New valid EPC within one year after the end of the works for the label increases.",
+      "evidenceIds": ["e7"]
     }
   ],
   "quantities": [
@@ -121,7 +135,16 @@
     "Technical minimum values the measures must meet are in art. 5.52 (separate proposition); the installation premiums of § 2, 9°-27° are in a separate proposition.",
     "Relevance for Flie: the asbestos increase depends on the dates of two invoices (possibly from different contractors) being at most twelve months apart; Flie could show the invoice dates the company itself issued, but must not judge eligibility.",
     "Art. 5.53 § 4 (separate proposition) bars a new premium for the same dwelling for five years after a premium under 1°-8°.",
+    "The label B/A increases of the second paragraph apply to all premiums of § 2, first paragraph (1° to 27°), not only to the envelope measures of this proposition.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

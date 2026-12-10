@@ -55,11 +55,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "2� \"travaux d'infrastructure : la cr�ation, la modification, la transformation et la suppression des voiries, ponts, tunnels, parkings sur le domaine public, voies ferr�es, m�tro, ouvrages hydrauliques, �gouts, canaux, ports, installations anti-bruit, ainsi que des conduites et installations de transport d'�nergies, de mati�res premi�res et de t�l�communications."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-d336fe2f7faad4a977cfb256",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een mededeling die te kennen geeft dat de vergunning afgegeven is, moet op het terrein worden aangeplakt door de aanvrager, hetzij, wanneer het werken betreft, v��r de aanvang van de werken en tijdens de hele duur ervan, hetzij, in de overige gevallen, vanaf de voorbereidingen voor de handeling of handelingen en tijdens de hele uitvoering ervan."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-cobat-194-2-notice-decree-2011-09-08",
+      "sourceSha256": "ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801",
+      "passageId": "p-39a571f7a095f377980efdff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 4. L'avis est affich� au moins huit jours avant l'ouverture du chantier ou avant de poser les actes pour lesquels le permis a �t� d�livr�."
+    },
+    {
+      "id": "e8",
+      "sourceId": "brussels-cobat-194-2-notice-decree-2011-09-08",
+      "sourceSha256": "ce3156dd2d1c9c1601b9dddff9bf6c5603d12548d9fd6310da222d9b040ea801",
+      "passageId": "p-e7f0c280009a80baafd09103",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vigueur : 1 octobre 2011"
     }
   ],
   "actor": {
-    "text": "Whoever must display the notice required by COBAT art. 194/2, first paragraph (the decree itself does not name the person; see limitations).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "The permit applicant, who under COBAT art. 194/2, first paragraph must post the notice on the site ('door de aanvrager'); the decree itself does not name the person.",
+    "evidenceIds": ["e1", "e2", "e6"]
   },
   "action": {
     "text": "Displays the notice (model in the annex) as a black-on-white DIN A3 poster, legible, at the boundary between the property and the adjacent public road, parallel to the road, at 1.50 m height, on a hoarding or panel on a post if needed, and keeps it visible and legible throughout the display period.",
@@ -76,7 +106,16 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The notice is displayed at least eight days before the site opens or before the acts for which the permit was issued are carried out (art. 4 of the decree), and under COBAT art. 194/2 before the start of the works and for their whole duration.",
+      "evidenceIds": ["e7", "e6"]
+    },
+    {
+      "text": "The decree entered into force on 1 October 2011.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "quantities": [
     {
       "text": "Poster format DIN A3, height 1.50 m; at least two places for infrastructure works, one per 100 m beyond 100 m; extra panel of at least 4 m² above 1,000 m² of floor area.",
@@ -85,10 +124,27 @@
   ],
   "limitations": [
     "Archived Justel web page of the decree of 8 September 2011 in French (SHA-256 ce3156dd…); the page shows no consolidation date and no later amendment. Whether the decree is still in force unchanged on 9 December 2026, and whether COBAT art. 194/2 has since been renumbered or replaced, was not verified.",
-    "COBAT art. 194/2 itself (who must display the notice, and the warning to the municipality and the official) is not in this source and was not read; that the permit holder displays the notice is the usual reading, not established here. Art. 4 of the same decree (display at least eight days before the site opens) and art. 3 (contents: municipality, permit type and dates, authority, object, planned duration, contractor or site manager contact, site hours) were read as context and are not part of this proposition.",
+    "COBAT art. 194/2 is archived in Dutch (brussels-planning-code-cobat-2004) and is the subject of proposition lk-797f65bf-0ee7-4105-be1b-d325590496e8; art. 300, 4° of the Code makes non-compliance with art. 194/2 an offence (lk-f817d258-3f2e-4c61-96de-3c9f27a84dec). Art. 194/2 names the applicant as the person who posts the notice and the permit holder as the person who warns the municipality and the delegated official (art. 6 of the decree lists what that warning says). Art. 3 of the decree (contents: municipality, permit type and dates, authority, object, planned duration, contractor or site manager contact, site hours) was read as context and is not part of this proposition. The annex model was republished by an erratum in the Gazette of 27 September 2011.",
     "The definition of infrastructure works quoted is from art. 1, 2°; the extracted text lacks a closing quotation mark after 'travaux d'infrastructure'.",
     "Flie could remind the office to place and keep the poster and could hold the planned site data the poster needs; it cannot check placement on site.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "e43cab7969a03a81c46458a52a728c769163e280724a12bfd74e4647827f5979",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's added CoBAT art. 194/2 quote names the applicant as the person who posts the notice before and during the works, and the decree's art. 4 (at least eight days before) and entry into force on 1 October 2011 are quoted exactly; format, place and extra panel still match."
+  }
 }

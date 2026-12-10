@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-03a2dea2-e1d6-402f-b749-d5a4366d9eac",
   "kind": "obligation",
-  "title": "GIPOD decree of 4 April 2014, art. 9/3 (version from 1 January 2022): the municipality or its designee enters in GIPOD the hindrance caused by a planned occupation (lane or part of a lane taken, one-way traffic changed, street closed, detour) with a clear description of the hindrance, hindrance zone and consequences drawn on the GRB, and the initiator or its designee applies for the signalisation permit with the data required by arts. 8, § 5 and 9, § 3",
+  "title": "GIPOD decree of 4 April 2014, art. 9/3 (version from 1 January 2022): the municipality or its designee enters in GIPOD the hindrance caused by a planned occupation (a lane taken, part of a lane taken with alternating priority or temporary traffic lights, one-way traffic changed, a street closed or a detour) with a clear description of the hindrance, hindrance zone and consequences drawn on the GRB, and the initiator or its designee applies for the signalisation permit with the data required by arts. 8, § 5 and 9, § 3",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -24,7 +24,7 @@
       "versionId": "1440060",
       "versionStart": "2022-01-01",
       "versionEnd": "",
-      "quote": "Bij hinder wordt minstens een duidelijke beschrijving ingegeven van de hinder en van de hinderzone waarin de hinder zich bevindt en ook van de gevolgen van de hinder"
+      "quote": "Bij hinder wordt minstens een duidelijke beschrijving ingegeven van de hinder en van de hinderzone waarin de hinder zich bevindt en ook van de gevolgen van de hinder, rekening houdend met de informatie die op dat moment beschikbaar is. Die informatie wordt zo nauwkeurig mogelijk ingetekend op basis van het GRB."
     },
     {
       "id": "e3",
@@ -35,6 +35,16 @@
       "versionStart": "2022-01-01",
       "versionEnd": "",
       "quote": "De initiatiefnemer of een natuurlijk of rechtspersoon die de initiatiefnemer heeft aangewezen, dient de aanvraag tot een signalisatievergunning in met de vereiste gegevens conform artikel 8, § 5, en artikel 9, § 3."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-gipod-decree-2014",
+      "sourceSha256": "fd37a1c0dd5abfe0fb65a182bde22304a4c313821e1c831d25aa31e7bcfc47cf",
+      "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+      "versionId": "1440060",
+      "versionStart": "2022-01-01",
+      "versionEnd": "",
+      "quote": "1° er wordt een rijstrook ingenomen, inclusief de inname van de rijstrook door de verplichte gang voor fietsers of voetgangers;\n2° er wordt een deel van een rijstrook ingenomen, inclusief de inname van de rijstrook door de verplichte gang voor fietsers of voetgangers, waardoor er een beurtelingse voorrangsregeling moet worden ingesteld of het gebruik van tijdelijke verkeerslichten;\n3° eenrichtingsverkeer wordt opgeheven of ingesteld;\n4° een straat wordt afgesloten;\n5° er wordt een omleiding ingesteld."
     }
   ],
   "actor": {
@@ -45,7 +55,12 @@
     "text": "Municipality enters hindrance; initiator applies for the signalisation permit with the required data.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "A planned occupation leads to at least one of: a lane taken; part of a lane taken so that alternating priority or temporary traffic lights are needed; one-way traffic lifted or introduced; a street closed; a detour set up.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -59,6 +74,14 @@
     "The hindrance entry is the municipality's duty, not the contractor's.",
     "Flie does not connect to GIPOD; a site record could remind the office of these GIPOD and permit deadlines as the company's own planning aid, never as confirmation that the entry or permit exists.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

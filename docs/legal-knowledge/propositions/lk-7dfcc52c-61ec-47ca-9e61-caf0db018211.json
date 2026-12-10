@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7dfcc52c-61ec-47ca-9e61-caf0db018211",
   "kind": "deadline",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 50 §§ 1 and 3: a network user with a high-voltage connection tells the DSO in writing before 30 June each year the expected change in its connection power for the following year (possibly as an amendment to the connection contract); after 30 June the announced power can no longer be changed, except when a new user of the connection wants a higher or lower power, the connection is removed, or the connection is reinforced with a higher connection power",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 50 §§ 1-3: a network user with a high-voltage connection tells the DSO in writing before 30 June each year the expected change in its connection power for the following year (possibly as an amendment to the connection contract), failing which the existing connection power is carried over; after 30 June the announced power can no longer be changed, except when a new user of the connection wants a higher or lower power, the connection is removed, or the connection is reinforced with a higher connection power",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 3. Au-delà du 30 juin, la puissance de raccordement annoncée par l'utilisateur du réseau de\ndistribution pour l'année suivante ne peut plus être modifiée, sauf dans une des hypothèses suivantes :\n1° si, lors d'un changement d'utilisateur du réseau de distribution pour le raccordement considéré, le\nnouvel utilisateur veut procéder à une modification à la hausse ou à la baisse de la puissance de\nraccordement;\n2° si l'utilisateur du réseau de distribution veut supprimer le raccordement considéré;\n3° si l'utilisateur du réseau de distribution procède au renforcement de son raccordement, et à\ncondition que ce renforcement s'accompagne d'une modification à la hausse de la puissance de\nraccordement."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-37ac87a046550a10e559e1c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Si l’évolution attendue n’est pas communiquée dans le délai visé au paragraphe 1er, la puissance de\nraccordement existante de l'utilisateur du réseau de distribution est reconduite pour l'année suivante."
     }
   ],
   "actor": {
@@ -35,7 +45,12 @@
     "text": "Communicate the expected change in connection power for the next year in writing to the DSO.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "If the expected change is not communicated by that date, the user's existing connection power is carried over to the following year.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [
     {
       "text": "After 30 June changes are possible only on change of user, removal of the connection, or a reinforcement that raises the connection power.",
@@ -51,8 +66,15 @@
   "quantities": [],
   "limitations": [
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
-    "What happens if no communication is made (art. 50 § 2) was not read.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

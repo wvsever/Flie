@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
   "kind": "deadline",
-  "title": "Besluit Vlaamse Codex Wonen van 2021 art. 5.53 (version from 10 October 2026): the social housing company applies for the VMSW premium after the opening of bids and before ordering the works, on the VMSW form; the works may not be ordered before the approval is notified; 80% is paid as an advance after the works start, on receipt of the first progress statement (vorderingsstaat), and the balance after final settlement; if the completion documents are not submitted within 12 months after provisional acceptance, or the works do not meet the conditions, the right lapses and the advance is reclaimed; the § 1 premium can be requested once per dwelling, and a new premium for the same dwelling is excluded for five years (§ 2, 1°-8°) or ten years (§ 2, 9°-27°)",
+  "title": "Besluit Vlaamse Codex Wonen van 2021 art. 5.53 (version from 10 October 2026): the social housing company applies for the VMSW premium after the opening of bids and before ordering the works, on the VMSW form; the works may not be ordered before the approval is notified; 80% is paid as an advance after the works start, on receipt of the first progress statement (vorderingsstaat), and the balance after final settlement; if 'the documents of art. 5.54, first paragraph' are not submitted within 12 months after provisional acceptance (that paragraph lists the application documents, the completion documents are in its third paragraph, so which documents are meant is not settled by the text), or the works do not meet the conditions, the right lapses and the advance is reclaimed; the § 1 premium can be requested once per dwelling, and a new premium for the same dwelling is excluded for five years (§ 2, 1°-8°) or ten years (§ 2, 9°-27°)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -122,7 +122,7 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Apply between the opening of bids and the order of the works; do not order the works before the approval is notified; submit the completion documents in time.",
+    "text": "Apply between the opening of bids and the order of the works; do not order the works before the approval is notified; submit the documents referred to in § 3 in time.",
     "evidenceIds": ["e1", "e4", "e8"]
   },
   "conditions": [
@@ -159,7 +159,7 @@
       "evidenceIds": ["e5", "e7"]
     },
     {
-      "text": "Completion documents (art. 5.54) no later than 12 months after provisional acceptance (voorlopige oplevering), otherwise the right lapses and the advance is reclaimed.",
+      "text": "The documents 'vermeld in artikel 5.54, eerste lid' are due no later than 12 months after provisional acceptance (voorlopige oplevering), otherwise the right lapses and the advance is reclaimed. Art. 5.54, first paragraph, lists the documents attached to the application; the completion documents are in its third paragraph. The deadline probably concerns the completion documents, but the text does not settle it.",
       "evidenceIds": ["e8"]
     }
   ],
@@ -172,9 +172,17 @@
   "limitations": [
     "Besluit Vlaamse Codex Wonen van 2021 (Flemish government decree of 16 July 2021), Codex Vlaanderen consolidation archived with SHA-256 01d95548…; art. 5.53 is quoted in its version from 10 October 2026 (version ID 1550868). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "The premium is granted by the VMSW to social housing companies (woonmaatschappijen) for social rental dwellings and student-room units (basiskoten) they own; it is not a premium for private customers. A contractor is concerned only as the party that carries out, invoices and documents the works. Flie never applies for this premium, computes its amount or tells anyone that works qualify.",
-    "§ 3 refers to 'the documents of art. 5.54, first paragraph', while art. 5.54 lists the completion documents in its third paragraph; read here as the documents the company must provide, but the exact reference was not resolved.",
+    "§ 3 refers to 'the documents of art. 5.54, first paragraph', which are the documents attached to the application; the completion documents are in art. 5.54, third paragraph (version from 10 October 2026). Reading the 12-month deadline as applying to the completion documents is plausible, because the application documents are due before the works are ordered, but the saved text does not settle it; it needs a human reader or the VMSW's own guidance. Flie must not present the deadline as applying to one particular set of documents.",
     "Relevance for Flie: the order date, first progress statement and provisional acceptance date of a social-housing renovation job drive the housing company's premium deadlines. Flie could show these dates from the company's own job records; it must not warn the customer about its premium as if Flie knew the application status.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "NEEDS_HUMAN",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

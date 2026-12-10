@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
   "kind": "obligation",
-  "title": "VLAREM II art. 5.16.3.3, §§ 7-8 (version from 1 January 2026): periodic leak checks where leakage is suspected use detection equipment suited to the refrigerant with a detection limit of at least 5 g per year, and are recorded with date in the logbook; the operator keeps an instruction card at an accessible place and an installation logbook near the installation (paper or electronic) recording commissioning, works, alarms, refrigerant added and drained, leak checks, decommissioning and the technician's name and recognition number, and keeps refrigerant purchase invoices and the logbook for the supervising official",
+  "title": "VLAREM II art. 5.16.3.3, §§ 7-8 (version from 1 January 2026; under § 5 only for installations with 3 kg or more of ozone-depleting substances or 5 tonnes CO2-equivalent or more of fluorinated greenhouse gases): periodic leak checks where leakage is suspected use detection equipment suited to the refrigerant with a detection limit of at least 5 g per year, and are recorded with date in the logbook; the operator keeps an instruction card at an accessible place and the manager (beheerder) an installation logbook near the installation (paper or electronic) recording commissioning, works, alarms, refrigerant added and drained, leak checks, decommissioning and the technician's name and recognition number, and keeps refrigerant purchase invoices and the logbook for the supervising official",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
@@ -108,11 +108,41 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "b) het in sub 2° bedoelde logboek."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-407d00c046de4acd9048f66a",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§ 5. De bepalingen van de hiernavolgende paragrafen van dit artikel zijn van toepassing op koelinstallaties of warmtepompen met een nomi­nale koelmiddelinhoud van 3 kg of meer die gebruik maken van ozon­afbrekende stoffen en op koelinstallaties of warmtepompen die gefluoreerde broeikasgassen bevatten met een nominale koelmiddelinhoud van 5 ton CO2-equivalent of meer."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-407d00c046de4acd9048f66a",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van de hiernavolgende paragrafen van dit artikel zijn niet van toepassing op hermetisch afgesloten koelinstallaties of warmtepompen die gefluoreerde broeikasgassen bevatten met een nominale koelmiddelinhoud van minder dan 10 ton CO2-equivalent of ozonlaagafbrekende stoffen bevatten met een nominale koelmiddelinhoud van minder dan 6 kg mits dergelijke installaties als hermetisch afgesloten zijn geëtiketteerd."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9c1ca820e9c3a8c1585974f6",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "a) de datum van ingebruikname van de instal­latie met ver­melding van type koelmiddel en de nominale koelmiddelinhoud;\nb) de aard van controle-, onderhouds-, herstel- en installa­tiewerkzaamheden die aan een installa­tie worden verricht;\nc) alle storingen en alarmeringen met betrekking tot de ­installatie die mogelijk aanleiding kun­nen geven tot lekver­liezen;\nd) de hoeveelheid koelmiddel dat aan een installatie wordt toegevoegd en het relatief lekverlies na elke bijvulling;\ne) de hoeveelheid koelmiddel die uit een in­stalla­tie wordt afgetapt en de hoeveelheid koelmid­del die is afgevoerd, met vermelding van datum, vervoerder en bestemming;\nf) een beschrijving en de resultaten van de lek­dicht­heidscon­troles;\ng) significante periodes van buitenbedrijfstelling;\nh) indien de installatie buiten dienst is gesteld : de maatregelen die genomen zijn om het koelmiddel terug te winnen en te verwijderen;\ni) de voor- en achternaam en, indien van toepassing, het erkenningsnummer van de persoon die werkzaamheden en waarnemingen heeft verricht als genoemd onder a) tot en met h) en, indien van toepassing, de naam en het erkenningsnummer van de onderneming waarbij de persoon in dienst is;\nj) indien van toepassing, een attest dat is afgegeven door de onder i) bedoelde persoon met betrekking tot de door hem verrichte handelingen."
     }
   ],
   "actor": {
     "text": "Operator and manager of a refrigeration installation or heat pump above the § 5 thresholds, and the technicians doing the leak checks.",
-    "evidenceIds": ["e2", "e5", "e6"]
+    "evidenceIds": ["e2", "e5", "e6", "e11"]
   },
   "action": {
     "text": "Carries out leak checks with suitable equipment, records them in the logbook, keeps an instruction card and an installation-bound logbook, and keeps refrigerant invoices and the logbook available for the supervising official.",
@@ -120,11 +150,20 @@
   },
   "conditions": [
     {
+      "text": "§§ 6 to 8 apply to refrigeration installations or heat pumps with a nominal charge of 3 kg or more of ozone-depleting substances, or of fluorinated greenhouse gases of 5 tonnes CO2-equivalent or more (§ 5).",
+      "evidenceIds": ["e11"]
+    },
+    {
       "text": "The logbook records at least commissioning date, refrigerant type and charge, works done, faults and alarms, refrigerant added with relative leak loss after each refill, refrigerant drained and disposed of, leak-check results, decommissioning measures and the name and recognition number of the person and company doing the work.",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": ["e6", "e7", "e13"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Not applicable to hermetically sealed installations labelled as such holding fluorinated greenhouse gases below 10 tonnes CO2-equivalent or ozone-depleting substances below 6 kg (§ 5).",
+      "evidenceIds": ["e12"]
+    }
+  ],
   "timing": [
     {
       "text": "Article version from 1 January 2026.",
@@ -143,5 +182,28 @@
     "Extraction: the last item of § 8, 3° ('b) het in sub 2° bedoelde logboek.') is extracted at the start of the next passage, which also holds annex 5.16.8. The logbook items name the technician; Flie should store only what the operator needs and no more personal data than required.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's title (scope under § 5 and the logbook kept by the manager) was kept and its quote of the full logbook list a) to j) was added to the logbook condition beside the § 5 scope and hermetic-system quotes; all are in art. 5.16.3.3 and support the claims."
+  }
 }

@@ -85,6 +85,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Ze worden automatisch aangepast op 1 januari van elk jaar in functie van de evolutie van de index van consumptieprijzen van de maand november van het voorgaande jaar."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-395b9d2733d29577ca87dff3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bedragen, vermeld in paragraaf 1, zijn van toepassing voor het jaar 2014 en zijn gekoppeld aan de index van consumptieprijzen van de maand van de inwerkingtreding van dit besluit."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-395b9d2733d29577ca87dff3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij de indexering wordt de uitkomst in voorkomend geval verhoogd met ten hoogste 0,50 euro of verminderd met ten hoogste 0,49 euro om een geheel getal te verkrijgen."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-f413d856f734ec9454a17a89",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de langlopende, permanente vergunning die slaat op :"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-f413d856f734ec9454a17a89",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de kortlopende tijdelijke vergunning die slaat op :"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-f413d856f734ec9454a17a89",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) de vergunning zonder opgelegde reiswegen, afgeleverd aan het uitzonderlijk voertuig van categorie 1, met een geldigheidsduur van maximaal vijf jaar;\nb) de vergunning met opgelegde reiswegen, afgeleverd aan het uitzonderlijk voertuig van categorie 2, met een geldigheidsduur van maximaal ��n jaar;\n2� de kortlopende tijdelijke vergunning die slaat op :\na) de vergunning met opgelegde reiswegen, afgeleverd aan het uitzonderlijk voertuig van categorie 3, met een geldigheidsduur van maximaal vier maanden;\nb) de vergunning met opgelegde reiswegen, afgeleverd aan het uitzonderlijk voertuig van categorie 4, met een geldigheidsduur van maximaal twee maanden."
     }
   ],
   "actor": {
@@ -104,20 +154,28 @@
   ],
   "timing": [
     {
-      "text": "Amounts for 2014, indexed every 1 January.",
-      "evidenceIds": ["e8"]
+      "text": "Amounts apply for 2014, linked to the consumer price index of the month the decree entered into force, and are adjusted automatically every 1 January on the November index of the previous year, rounded to a whole euro.",
+      "evidenceIds": ["e9", "e8", "e10"]
     }
   ],
   "quantities": [
     {
-      "text": "EUR 25 (art. 5, 1°) and EUR 40 (art. 5, 2°) before indexation; 20%.",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "text": "EUR 25 for the long-term permits of art. 5, 1° (categories 1 and 2) and EUR 40 for the short-term permits of art. 5, 2° (categories 3 and 4), before indexation; 20% in the listed cases.",
+      "evidenceIds": ["e2", "e3", "e11", "e12", "e13", "e4"]
     }
   ],
   "limitations": [
     "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3…), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
     "Current indexed amounts were not checked. The 2014 index base is the month of entry into force, which was not verified.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

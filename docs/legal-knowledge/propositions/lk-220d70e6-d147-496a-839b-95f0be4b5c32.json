@@ -78,6 +78,26 @@
       "versionStart": "2026-11-03",
       "versionEnd": "",
       "quote": "2° | meer dan 20 ton tot en met 500 ton | 2 | | | | A*\n3° | meer dan 500 ton | 1 | | B | M2 | B*"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "rubriek | omschrijving | klasse | opmer- kingen | coör- dinator | MBS | VLAREBO"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-22135b35a1b520c65918ddbf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "17.3.2.1. | ontvlambare vloeistoffen van gevarencategorie 3"
     }
   ],
   "actor": {
@@ -91,11 +111,11 @@
   "conditions": [
     {
       "text": "The liquid is a dangerous product under the CLP Regulation carrying the GHS02 pictogram (flammable liquid of hazard category 3 with flash point of at least 55 °C).",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "evidenceIds": ["e2", "e3", "e4", "e9"]
     },
     {
       "text": "Other installations (e.g. a company yard): 100 kg to 20 tonnes class 3; above 20 up to 500 tonnes class 2 (VLAREBO A*); above 500 tonnes class 1 (coordinator B, M2, VLAREBO B*).",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": ["e6", "e7", "e8"]
     }
   ],
   "exceptions": [
@@ -123,5 +143,28 @@
     "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "7fb4dfc561a239005baa68b4cf95b338129acafa6a22e35a2ef814a40f75564c",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): the merged claims are ours unchanged; main's version only numbered the same quotes differently. Rubric 17.3.2.1.1 classes for a diesel store still match."
+  }
 }

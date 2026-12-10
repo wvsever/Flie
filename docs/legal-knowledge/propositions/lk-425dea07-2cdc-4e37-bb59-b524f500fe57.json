@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
   "kind": "exception",
-  "title": "Ministerial decree of 28 December 2018 on energy performance, art. 93/1 (version from 18 November 2024): temporary movable constructions not permanently anchored to the ground are exempt from the renovation obligation for non-residential and residential buildings of Energy Decree arts. 9.3.1 and 9.3.4",
+  "title": "Ministerial decree of 28 December 2018 on energy performance, art. 93/1 (version from 18 November 2024): temporary movable constructions not permanently anchored to the ground are exempt from the renovation obligation for non-residential and residential buildings of arts. 9.3.1 and 9.3.4 of the Energy Order (Energiebesluit) of 19 November 2010",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -25,6 +25,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tijdelijke verplaatsbare constructies die niet op permanente wijze met de grond verankerd zijn, zijn vrijgesteld van de renovatieverplichting voor niet-residentiële en residentiële gebouwen, vermeld in respectievelijk artikel 9.3.1 en 9.3.4 van het Energiebesluit van 19 november 2019."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-bdb3ba48f2d6c801703815bc",
+      "versionId": "1546004",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 9.3.1 kan de minister voorzien in een vrijstelling van de renovatieverplichting voor niet-residentiële tijdelijke verplaatsbare constructies die niet op permanente wijze met de grond verankerd zijn."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-3d78a705446151c2c4ea14da",
+      "versionId": "1546006",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 9.3.4 kan de minister voorzien in een vrijstelling van de renovatieverplichting voor residentiële tijdelijke verplaatsbare constructies die niet op permanente wijze met de grond verankerd zijn."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-5eb3bef47bdb76d4e93dd815",
+      "versionId": "1546003",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "Niet-residentiële gebouwen en niet-residentiële eenheden voldoen binnen uiterlijk zes jaar na de datum van het verlijden van de authentieke akte bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, het vestigen of overdragen van een opstalrecht of het vestigen of overdragen van een erfpacht aan de volgende minimale energieprestatieniveaus"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-63ce7e93b188b2bc53636011",
+      "versionId": "1546005",
+      "versionStart": "2026-09-01",
+      "versionEnd": "",
+      "quote": "Residentiële gebouwen en residentiële eenheden voldoen binnen uiterlijk zes jaar na de datum van het verlijden van de authentieke akte bij een verkoop, ruil, schenking of inbreng in een rechtspersoon in volle eigendom, het vestigen of overdragen van een opstalrecht of het vestigen of overdragen van een erfpacht aan de volgende minimale energieprestatieniveaus"
     }
   ],
   "actor": {
@@ -39,6 +79,10 @@
     {
       "text": "The construction is temporary, movable and not permanently anchored to the ground.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The exemption uses the minister's power in Energy Order arts. 9.3.2 and 9.3.5; the renovation obligation it lifts applies within six years after a sale, exchange, gift, contribution in full ownership or the creation or transfer of a building or long-lease right.",
+      "evidenceIds": ["e3", "e4", "e5", "e6"]
     }
   ],
   "exceptions": [],
@@ -51,9 +95,17 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a…); linked annex files were not acquired. Article start dates are those shown in the archive; whether the version is still in force on 9 December 2026 was not verified.",
-    "The text cites the 'Energiebesluit van 19 november 2019'; read as the Energy Decree of 19 November 2010, which is not verified. The renovation obligation itself (Energy Decree arts. 9.3.1 and 9.3.4) is not in this source.",
+    "The text cites the 'Energiebesluit van 19 november 2019'; the archived Energy Order of 19 November 2010 (flemish-energy-decree-2010) holds the renovation obligation in arts. 9.3.1 and 9.3.4 and, in arts. 9.3.2 and 9.3.5, the minister's power to exempt exactly these constructions, so '2019' is read as a slip for 2010. Only the versions of arts. 9.3.1 to 9.3.5 from 1 September 2026 are archived; the earlier wording was not read.",
     "Applying the exemption to site cabins or containers is a reading, not a confirmed classification.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }
