@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
   "kind": "obligation",
-  "title": "Employer provides a discreet closed room where pregnant workers can rest lying down and breastfeeding workers can feed or express and store milk hygienically, with washing facilities (Code art. III.1-62)",
+  "title": "In its buildings and on its grounds, not on temporary or mobile construction sites, the employer provides a discreet closed room where pregnant workers can rest lying down and breastfeeding workers can feed or express and store milk hygienically, with washing facilities (Code arts. III.1-1, III.1-62)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -79,11 +79,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "melk af te kolven en deze te bewaren in hygi"
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdelijke of mobiele bouwplaatsen;"
     }
   ],
   "actor": {
-    "text": "Employer.",
-    "evidenceIds": ["e1"]
+    "text": "Employer, for workplaces in the buildings of the undertaking and any other place on its grounds to which workers have access for their work (the scope of Title III.1, which contains art. III.1-62).",
+    "evidenceIds": ["e1", "e8"]
   },
   "action": {
     "text": "Makes a discreet, closed room available to pregnant workers to rest lying down and to breastfeeding workers to breastfeed (if the child's presence is not forbidden) or express and store milk hygienically; the room has a washing facility.",
@@ -95,13 +125,19 @@
       "evidenceIds": ["e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Title III.1, and so art. III.1-62, does not apply to temporary or mobile construction sites (art. III.1-1, second paragraph, 2°), among the other exclusions stated in lk-b2553af0-3f68-4794-866f-93dfe1c73d4d. The possibility for pregnant and breastfeeding workers to lie down and rest on construction sites is stated in lk-12c0618a-796c-41e1-ab13-be9ff7674e12 (royal decree of 25 January 2001, annex III part A item 16), not here.",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Research package rq-40cf16d4c938472d9d468224811e685b (wellbeing-at-work-code-2017). Passages: p-a3373b0c25772573d32fb690 (Art. III.1-62).",
+    "Research package rq-40cf16d4c938472d9d468224811e685b (wellbeing-at-work-code-2017). Passages: p-a3373b0c25772573d32fb690 (Art. III.1-62), p-aa0e03bae59da47b0a11d80b (Art. III.1-1, scope).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
     "The NAR collective agreement on breastfeeding breaks was not read. Relevance to Flie: pregnancy and breastfeeding are sensitive data; Flie should not record them for this purpose.",
+    "LR5 improvement 2026-12-10: added the scope of Title III.1 from art. III.1-1 (workplaces in the undertaking's buildings and on its grounds; not temporary or mobile construction sites) to the title, actor and exceptions, with a DEPENDS_ON link to the scope record lk-b2553af0-3f68-4794-866f-93dfe1c73d4d and a pointer to the construction-site record lk-12c0618a-796c-41e1-ab13-be9ff7674e12, after two independent reviews found the site exclusion missing; the same correction as lk-44b7be03-a5a8-4183-abfb-8233d92cfc95.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -112,14 +148,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "7991f6902466c21f239cff6869861775aaa8bf5693ec178be14380bc5dccbb51",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. III.1-62 read in full; the room for pregnant and breastfeeding workers matches, and it applies to an employer's own premises (title 1 does not cover construction sites, art. III.1-1). Not legal advice."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
+      "evidenceIds": ["e8", "e9", "e10"],
+      "note": "Art. III.1-62 applies only within the scope of Title III.1 set by art. III.1-1, which excludes temporary or mobile construction sites."
+    }
+  ]
 }
