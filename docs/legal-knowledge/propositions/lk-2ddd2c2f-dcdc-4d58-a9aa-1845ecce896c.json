@@ -138,6 +138,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze verhoging zal de inschrijvers bestraffen die gespeculeerd hebben op de termijn en de opdracht in de wacht hebben kunnen slepen"
+    },
+    {
+      "id": "e14",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-ff7b03ef762392d0bfadf8bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dan wordt het niet in acht nemen ervan bestraft door speciale in die documenten daartoe voorziene boetes of indien geen dergelijke bepaling voorkomt, door boetes die volgens de in de paragrafen 1 en 2 bedoelde formule zijn berekend en waarin de factoren M en N op de gehele opdracht betrekking hebben."
+    },
+    {
+      "id": "e15",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-ff7b03ef762392d0bfadf8bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit percentage wordt vastgesteld in verhouding tot de relatieve belangrijkheid van het gunningscriterium betreffende de uitvoeringstermijn."
     }
   ],
   "actor": {
@@ -150,8 +170,8 @@
   },
   "conditions": [
     {
-      "text": "For contracts with separate parts or phases, each with its own period and amount, each part counts as a separate contract; non-binding partial periods are indicative only and only the final period counts; binding partial periods are penalised as set in the documents or by the formula, capped per partial period of P working days at (M / 20) x (P / N).",
-      "evidenceIds": ["e7", "e8", "e9"]
+      "text": "For contracts with separate parts or phases, each with its own period and amount, each part counts as a separate contract; non-binding partial periods are indicative only and only the final period counts; binding partial periods are penalised by the special penalties set in the documents or, failing that, by the formula with M and N of the whole contract, capped per partial period of P working days at (M / 20) x (P / N).",
+      "evidenceIds": ["e7", "e8", "e14", "e9"]
     }
   ],
   "exceptions": [
@@ -163,12 +183,12 @@
   "timing": [],
   "quantities": [
     {
-      "text": "A period not expressed in working days is converted: N = calendar days x 0.7, rounded down.",
+      "text": "A period not expressed in working days is converted: N = the number of days of the execution period x 0.7, rounded down.",
       "evidenceIds": ["e6"]
     },
     {
-      "text": "Total penalties at most five percent of M; up to ten percent if the documents so provide where the execution period is an award criterion (the Report: to penalise tenderers who speculated on an unrealistic period).",
-      "evidenceIds": ["e10", "e13"]
+      "text": "Total penalties at most five percent of M; up to ten percent if the documents so provide where the execution period is an award criterion, set in proportion to the relative weight of that criterion (the Report: to penalise tenderers who speculated on an unrealistic period).",
+      "evidenceIds": ["e10", "e15", "e13"]
     },
     {
       "text": "Penalties totalling less than EUR 75 per contract are not charged.",
@@ -178,19 +198,27 @@
   "limitations": [
     "Research packages rq-9a2ca00b7895b89951498d702edf3df4 (P1-075; assigned passages p-e8b814296844fb34ae2afa31, Report to the King) and rq-5e8bf43e356d79506820e3bdcf9e2e23 (P1-074; operative article p-ff7b03ef762392d0bfadf8bd). P1-074 proposed arts. 81, 82, 86, 87 and 90 together in lk-eb8c6773-e076-444c-ab7a-d7c5725f5732; on 2026-12-09 its art. 86 part was merged into this proposition so that the article is stated once.",
     "Source: Justel consolidated Dutch text of the royal decree of 14 January 2013 on the general execution rules of public procurement contracts, with the Report to the King and Council of State opinion 51.586/1/V of 2 August 2012 appended (Justel note: text updated to 16 September 2024; amendments in force on 1 January 2025 are shown). The Report to the King explains the 2013 draft and is not itself law; where it differs from the operative article as later amended, the operative article is followed here. Force on 9 December 2026 and later amendments were not verified.",
-    "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
+    "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, unless the contract documents make it applicable under art. 6 § 5; art. 6 lists exclusions). Under art. 9 § 4 the contract documents may derogate from art. 86 only in duly justified cases where the special requirements of the contract make it necessary, and the derogation must be expressly reasoned in the specifications or it counts as unwritten. Private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules. According to the Report to the King on art. 96, art. 86 does not apply to works promotion contracts (art. 96 itself was not read).",
     "In the extracted text the squares appear as 'n2' and 'N2'; read here as n squared and N squared (as in the general contract conditions this rule comes from); the typeset Official Gazette text was not checked.",
     "For Flie: Flie does not compute delay penalties as rules. An office-side preview could show the theoretical maximum penalty for a public-works project from its amount and execution period as a planning warning; it must be labelled as an estimate and never as a penalty that applies.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "c38ca6fa7e01e675fd5287c3236053e9a9bf9fc77a33d68f9da471455ea22962",
+    "propositionSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 86 formula checked against the text; n2/N2 read as squares as noted."
+    "notes": "Reviewed by Fable against the saved texts: art. 86 and the Report to the King on it were read in full with arts. 5, 6 and 9 of the decree; the formula, the small-contract denominator, the conversion, the caps and the EUR 75 floor are each quoted. It applies to a construction company carrying out public works; the squares are read from 'n2' and 'N2' as the limitation says."
   }
 }

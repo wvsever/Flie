@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5c5bf903-4ee9-42c9-ba61-f61923d586b0",
   "kind": "definition",
-  "title": "Directive (EU) 2024/2853, compensable damage (arts. 5(1) and 6): a natural person who suffers damage caused by a defective product is entitled to compensation for death or personal injury, including medically recognised damage to psychological health; damage to or destruction of property, except the defective product itself, a product damaged by a defective component integrated under its manufacturer's control, and property used exclusively for professional purposes; and destruction or corruption of data not used for professional purposes; all material losses resulting from that damage, and non-material losses as far as national law compensates them; unlike Civil Code art. 6.51, the article sets no EUR 500 deductible",
+  "title": "Directive (EU) 2024/2853, compensable damage (arts. 5(1) and 6): a natural person who suffers damage caused by a defective product is entitled to compensation for death or personal injury, including medically recognised damage to psychological health; damage to or destruction of property, except the defective product itself, a product damaged by a defective component integrated under its manufacturer's control, and property used exclusively for professional purposes; and destruction or corruption of data not used for professional purposes; all material losses resulting from that damage, and non-material losses as far as national law compensates them; unlike Civil Code art. 6.51, the article sets no EUR 500 deductible; the directive binds the member states and no Belgian transposing act was found on 9 December 2026",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -138,20 +138,28 @@
   ],
   "limitations": [
     "Source: Directive (EU) 2024/2853 of 23 October 2024 (EUR-Lex Dutch text, OJ L 18 November 2024), arts. 5 and 6, recitals 20, 22 and 25. Passages from p-2cdea2bbcb7a7d603f05bb81 onward are the annex correlation table and were not used.",
-    "Directive (EU) 2024/2853 is addressed to the member states (art. 24) and had to be transposed by 9 December 2026 (art. 22(1)). This proposition describes what the directive requires member states to provide; it does not claim that the directive applies directly between private parties such as an injured person and a construction company.",
+    "Scope in time: under art. 2(1) the directive applies only to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC for products placed on the market or put into service before that date (see lk-7a38237a-2898-4f42-a740-cb3138384436). Directive (EU) 2024/2853 is addressed to the member states (art. 24) and had to be transposed by 9 December 2026 (art. 22(1)). This proposition describes what the directive requires member states to provide; it does not claim that the directive applies directly between private parties such as an injured person and a construction company.",
     "As of 9 December 2026 no Belgian act transposing the directive was found (source belgian-product-liability-transposition-2024-2853, EXISTENCE_UNCONFIRMED). Until Belgium amends them, Civil Code Book 6 arts. 6.41-6.53 remain the Belgian text on product liability (see lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102 and lk-be18b731-4734-456b-b56a-167beb541261); amendments to Book 6 after the archived consolidation were not verified. The effect of a late transposition (for example interpretation of Book 6 in line with the directive) was not researched.",
-    "Comparison with Civil Code art. 6.51 (lk-be18b731-4734-456b-b56a-167beb541261): Book 6 covers damage to goods only when they are ordinarily intended for and mainly used for private use, deducts EUR 500, and does not name data. The absence of a deductible in the directive is read from art. 6 as a whole; recitals were not searched for a statement on it.",
-    "For Flie: no behaviour. Records a company keeps in Flie are used for professional purposes and so fall outside art. 6(1)(c); the company's own backups (REL1 runbook) bear on whether any data loss is a material loss at all. Flie computes no compensation.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Comparison with Civil Code art. 6.51 (lk-be18b731-4734-456b-b56a-167beb541261): Book 6 covers damage to goods only when they are ordinarily intended for and mainly used for private use, deducts EUR 500, and does not name data. The absence of a deductible in the directive is read from art. 6 as a whole; recitals 20 to 25 were read and state no deductible. Art. 6(3) leaves national law on compensation under other liability regimes untouched.",
+    "For Flie: no behaviour. Records a company keeps in Flie would ordinarily be data used for professional purposes, which art. 6(1)(c) and recital 22 leave outside compensable damage; recital 20 says a backup bears on whether a data loss is a material loss. Neither point is decided here. Flie computes no compensation.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "324f2d7a75db4566f7858023a0145b7fcd9b3a81f317b769bc38f5b50fb98270",
+    "propositionSha256": "62e011bfb3fb0d29c99698ab76119f9bd9e73362ca7560f896ce151f2edaff7a",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 5(1) and 6 on compensable damage match the quoted text. The directive is addressed to the member states and no Belgian transposition is saved, so this is reference for a company that supplies or installs products."
+    "notes": "Reviewed by Fable against the saved texts: arts. 5 and 6 and recitals 20 to 25 of Directive (EU) 2024/2853 and Civil Code art. 6.51 were read and every claim has a quote that says it; the scope in time, art. 6(3) and a less conclusive Flie note were added. It is the text Belgium must transpose, not Belgian law in force: the proposition says so, and a construction company meets it as installer, modifier or distributor of products once Belgian law follows."
   }
 }

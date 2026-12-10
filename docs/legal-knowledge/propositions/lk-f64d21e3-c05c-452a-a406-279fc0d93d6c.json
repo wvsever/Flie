@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
   "kind": "obligation",
-  "title": "VLAREM II art. 5.16.3.3, § 1bis (version from 1 January 2026): installation, maintenance, repair, decommissioning, leak checks and recovery of refrigerant on stationary refrigeration installations or heat pumps with fluorinated greenhouse gases or ozone-depleting substances may only be done by a recognised refrigeration technician (VLAREL art. 6, 2°, e) holding a certificate of the corresponding category, working for a recognised refrigeration company (VLAREL art. 6, 7°, b); a trainee enrolled for the certificate may work under supervision of a recognised technician for at most two years",
+  "title": "VLAREM II art. 5.16.3.3, § 1bis (version from 1 January 2026): installation, maintenance, repair, decommissioning, leak checks and recovery of refrigerant on stationary refrigeration installations or heat pumps with fluorinated greenhouse gases or ozone-depleting substances may only be done by a recognised refrigeration technician (VLAREL art. 6, 2°, e) holding a certificate of the corresponding category; for installation, maintenance, repair and decommissioning the company where the technician works must be a recognised refrigeration company (VLAREL art. 6, 7°, b); a trainee enrolled for the certificate may work under supervision of a recognised technician for at most two years",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
@@ -109,6 +109,26 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "Het eerste lid is eveneens niet van toepassing op fabricage- en reparatieactiviteiten op vestigingsplaatsen van de fabrikant voor stationaire koelinstallaties of warmtepompen met gefluoreerde broeikasgassen."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e42692225315c930593290ce",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De betrokkene legt op verzoek van de bevoegde toezichthouder een bewijs van inschrijving voor."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e42692225315c930593290ce",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het eerste lid is niet van toepassing op een persoon die de werkzaamheden uitvoert aan koelinstallaties of warmtepompen die gefluoreerde broeikasgassen maar geen ozonlaagafbrekende stoffen bevatten en die voldoet aan de voorwaarde, vermeld in artikel 3, lid 3, van de uitvoeringsverordening (EU) 2015/2067"
     }
   ],
   "actor": {
@@ -123,7 +143,7 @@
   "exceptions": [
     {
       "text": "A person enrolled in training for the certificate may do the work on F-gas installations under supervision of a recognised, certified technician who bears full responsibility; this exemption lasts at most two years from enrolment and lapses when recognition is obtained; proof of enrolment on request.",
-      "evidenceIds": ["e7", "e8"]
+      "evidenceIds": ["e7", "e8", "e11"]
     },
     {
       "text": "A person recovering ozone-depleting substances (but no F-gases) from installations with under 3 kg nominal refrigerant charge, with appropriate training proven by diploma or certificate.",
@@ -132,6 +152,10 @@
     {
       "text": "Manufacturing and repair activities at the manufacturer's sites for stationary F-gas installations.",
       "evidenceIds": ["e10"]
+    },
+    {
+      "text": "A person working on installations that contain fluorinated greenhouse gases but no ozone-depleting substances and who meets the condition of art. 3(3) of Implementing Regulation (EU) 2015/2067 (the content of that condition is not in this source).",
+      "evidenceIds": ["e12"]
     }
   ],
   "timing": [
@@ -149,8 +173,16 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); article 5.16.3.3 is shown in the version 'vanaf 2026-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Article 5.16.3.3 sits in section 5.16.3 of VLAREM II, which applies to classified refrigeration installations and heat pumps (rubric 16.3 of the classification list); non-classified installations fall under chapter 6.8 (see lk-3d7bce21 and lk-14e59202), and the EU F-gas rules apply in parallel. Whether a given installation is classified was not assessed.",
-    "A further exemption in the passage for persons meeting art. 3(3) of Implementing Regulation (EU) 2015/2067 was read but not detailed here; the recognition categories themselves are in VLAREL, which was not reviewed.",
+    "The condition of art. 3(3) of Implementing Regulation (EU) 2015/2067, to which one exemption refers, was not read; the recognition categories themselves are in VLAREL, which was not reviewed. The text still refers to Regulation (EU) No 517/2014; whether those references must now be read as references to Regulation (EU) 2024/573 was not assessed.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

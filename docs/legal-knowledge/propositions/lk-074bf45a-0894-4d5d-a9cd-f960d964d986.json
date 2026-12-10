@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-074bf45a-0894-4d5d-a9cd-f960d964d986",
   "kind": "financial",
-  "title": "Brugel decision 136 of 17 June 2020, sections 3-4 (as described by Brugel): Sibelga's per-kVA flat-rate contribution guarantees a standard connection capacity without extra contribution and charges a flat rate per kVA above it, to finance network reinforcement for non-standard capacity requests (excluding connection costs) and to encourage slow charging in residential buildings; it concerns only collective connections of buildings, not charging points on the public road, assumed 3 kVA per charging point, and Brugel criticised that individual connections were omitted and the standard-capacity method was not part of the technical regulation",
+  "title": "Brugel decision 136 of 17 June 2020, sections 3-5 (Sibelga's proposal as described by Brugel): the proposed per-kVA flat-rate contribution would guarantee a standard connection capacity without extra contribution and charge a flat rate per kVA above it, to finance network reinforcement for non-standard capacity requests (excluding connection costs) and to encourage slow charging in residential buildings; it concerns only collective connections of buildings, not charging points on the public road, assumes 3 kVA per charging point and leaves out requests motivated only by decentralised production; Brugel criticised that individual connections were omitted and that the standard-capacity method was not annexed to the technical regulation, and approved the proposal only subject to those remarks, with an amended text to be resubmitted, and for a transitional period ending 31 December 2021",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -54,7 +54,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "BRUGEL estime que la proposition de SIBELGA\nest suffisamment claire sur son champ d’application et ne concerne que les raccordements\ncollectifs des immeubles."
+      "quote": "Par ailleurs, la FEBEG s’interroge sur l’application de ce nouveau tarif (forfait par kVA) aux\nbornes installées sur la voirie publique. BRUGEL estime que la proposition de SIBELGA\nest suffisamment claire sur son champ d’application et ne concerne que les raccordements\ncollectifs des immeubles."
     },
     {
       "id": "e6",
@@ -95,15 +95,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "En outre, la proposition de SIBELGA ne précise\npas le cadre, la nature ou l’étendue de la responsabilité des personnes désignées sur les\npuissances appelées sur le raccordement collectif notamment concernant les interruptions\néventuelles des utilisateurs des appartements."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brugel-decision-136-2020-technical-regulations",
+      "sourceSha256": "c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8",
+      "passageId": "p-eb0cae88d41e040a251ef79b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Les modalités de calcul de la capacité standard sont imprécises et ne sont pas annexées au\nrèglement technique :"
+    },
+    {
+      "id": "e11",
+      "sourceId": "brugel-decision-136-2020-technical-regulations",
+      "sourceSha256": "c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8",
+      "passageId": "p-168d9d52a7bd8b79b595081c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La proposition de SIBELGA exclut la contribution forfaitaire pour les demandes de\nrenforcement motivées exclusivement par le raccordement des productions décentralisées.\nSIBELGA ne présente pas de motivations suffisantes pour adopter cette discrimination entre\nles usagers préleveurs et ceux qui injectent sur le réseau."
+    },
+    {
+      "id": "e12",
+      "sourceId": "brugel-decision-136-2020-technical-regulations",
+      "sourceSha256": "c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8",
+      "passageId": "p-281906e59340b909b993d3d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "o la proposition est approuvée sous réserve de tenir compte des points soulevés\ndans le point 4 de la présente décision. SIBELGA est invité à réexaminer\nl’adaptation des articles concernés par cette proposition, en concertation avec\nBRUGEL. La proposition amendée sera soumise à l’approbation de BRUGEL qui\ndécidera de son entrée en vigueur."
+    },
+    {
+      "id": "e13",
+      "sourceId": "brugel-decision-136-2020-technical-regulations",
+      "sourceSha256": "c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8",
+      "passageId": "p-281906e59340b909b993d3d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "o Les dispositions relatives à l’intervention forfaitaire par KVA ne pourront être\napplicables que pour une période transitoire, qui s’étalera entre le moment de leur\napprobation jusqu’au 31 décembre 2021."
     }
   ],
   "actor": {
-    "text": "Owners and users of residential buildings with a collective connection that request capacity above the standard (for example for EV charging points or electric heating); Sibelga applies the contribution.",
+    "text": "Under Sibelga's proposal: owners and users of residential buildings with a collective connection that request capacity above the standard (for example for EV charging points or electric heating); Sibelga would apply the contribution.",
     "evidenceIds": ["e3", "e5"]
   },
   "action": {
-    "text": "Above a standard capacity granted without extra contribution, a flat rate per additional kVA is charged on collective connections.",
-    "evidenceIds": ["e3"]
+    "text": "Proposed rule: above a standard capacity granted without extra contribution, a flat rate per additional kVA is charged on collective connections. Brugel approved the proposal subject to the points of its section 4; the amended proposal had to be resubmitted to Brugel, which would decide on its entry into force.",
+    "evidenceIds": ["e3", "e12"]
   },
   "conditions": [
     {
@@ -115,12 +155,22 @@
       "evidenceIds": ["e5", "e6"]
     },
     {
-      "text": "Brugel accepted it only as a transitional measure proportionate to short-term needs and criticised the lack of rules on responsibility for power drawn on the collective connection.",
-      "evidenceIds": ["e7", "e9"]
+      "text": "Brugel accepted it only as a transitional measure proportionate to short-term needs and criticised, among other points, that the method for calculating the standard capacity was imprecise and not annexed to the technical regulation, and the lack of rules on responsibility for power drawn on the collective connection.",
+      "evidenceIds": ["e7", "e10", "e9"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "exceptions": [
+    {
+      "text": "The proposal leaves the flat-rate contribution out for reinforcement requests motivated exclusively by the connection of decentralised production; Brugel found this difference insufficiently justified.",
+      "evidenceIds": ["e11"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The provisions on the per-kVA flat-rate contribution could apply only for a transitional period from their approval until 31 December 2021.",
+      "evidenceIds": ["e13"]
+    }
+  ],
   "quantities": [
     {
       "text": "Assumed non-diversified power of 3 kVA per charging point; the technical regulation's minimum connection capacity is 9.2 kVA per user (art. 89).",
@@ -129,9 +179,17 @@
   ],
   "limitations": [
     "Brugel decision 136 of 17 June 2020 (PDF, SHA-256 c5fa3310…); the cover page shows the date as '17/06/20220', a typing error in the original for 17/06/2020. The decision reports Brugel's reasoning and approval; the amended articles of the technical regulations themselves are not in this source, and whether and how they were later changed was not verified as of 9 December 2026.",
-    "These are Brugel's descriptions of the proposal and of its own position in the reasons of the decision, not the article text or tariff; the flat rate per kVA, the standard-capacity formula and their application were not found in the corpus. On the decision's terms the contribution applied only until 31 December 2021 (see the companion proposition on the decision's conclusion).",
+    "These are Brugel's descriptions of Sibelga's proposal and of its own position in the reasons of the decision, not the article text or tariff; the flat rate per kVA, the standard-capacity formula and their application were not found in the corpus. The decision approves the proposal conditionally: the amended articles had to be resubmitted to Brugel, which would decide on their entry into force, and they could apply at most until 31 December 2021. Whether the amended articles were approved, whether they ever applied and what replaced them after 2021 was not found in the corpus (the conclusion is also recorded in lk-a9c102d4-2691-4c45-bec0-557c95374fab).",
     "For an installer of EV charging points in an apartment building this signals that capacity above a standard per-building allowance may carry a separate per-kVA charge; the current Sibelga tariff must be checked.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "REJECTED",

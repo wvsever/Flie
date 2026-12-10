@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
   "kind": "financial",
-  "title": "ORES gas connection regulation (2014), sections IX.d-IX.f: late payment bears interest under the law of 2 August 2002 on late payment in commercial transactions without reminder or formal notice, with actual recovery costs; after contacting the URD the GRD may interrupt the connection for non-payment 15 days after sending a registered formal notice, unless the undisputed amount is paid 5 working days before the end of that period; the URD must ask for correction of an invoice error before the 15-day payment deadline; afterwards the parties consult, and correction remains possible for 12 months after that deadline, not later",
+  "title": "ORES gas connection regulation (2014), sections IX.d-IX.f: late payment bears interest under the law of 2 August 2002 on late payment in commercial transactions without reminder or formal notice; actual recovery costs and the costs of suspending and restoring access are charged to the access holder (détenteur d’accès) and, for an interruption of the connection for non-payment, to the URD; after contacting the URD the GRD may interrupt the connection for non-payment 15 days after sending a registered formal notice, unless the undisputed amount is paid 5 working days before the end of that period; the URD must ask for correction of an invoice error before the 15-day payment deadline; afterwards the parties consult, and correction remains possible for 12 months after that deadline, not later",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -65,6 +65,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "La rectification d’une facture demeure\npossible 12 mois après le délai ultime de 15 jours prévu pour le paiement de la facture à corriger.\nPassé ce délai de 12 mois, aucune rectification ne pourra être effectuée."
+    },
+    {
+      "id": "e7",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais réels de recouvrement seront portés en charge du Détenteur d’accès, conformément au\nprescrit de l'article 6 de la loi du 2 août 2002 précitée, ainsi que les coûts liés à la suspension de\nl’accès au réseau (en raison du non-paiement) et d’un nouvel accès au réseau de distribution et tous\nles autres coûts résultant du défaut de paiement."
+    },
+    {
+      "id": "e8",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a8fc55b9227d923639ae1752",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais d’interruption et de remise en service de l’accès au réseau ainsi que tous les autres frais\nrésultant du défaut de paiement sont à charge de l’URD."
     }
   ],
   "actor": {
@@ -97,14 +117,32 @@
       "evidenceIds": ["e5", "e6"]
     }
   ],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Section IX.d charges the actual recovery costs (art. 6 of the law of 2 August 2002), the costs of suspending and restoring network access and all other costs of the payment default to the access holder (Détenteur d’accès), not expressly to the URD.",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Section IX.e: the costs of interrupting and restoring access and all other costs resulting from the payment default are borne by the URD.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "limitations": [
     "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
     "The law of 2 August 2002 applies only to commercial transactions ('dans les limites de l'applicabilité ratione personae'); residential customers fall under other rules not read here.",
+    "Sections IX.d and IX.e name different debtors for the costs of a payment default (the access holder in IX.d, the URD in IX.e); the source does not reconcile them and the term 'Détenteur d’accès' is not defined in the archived text.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

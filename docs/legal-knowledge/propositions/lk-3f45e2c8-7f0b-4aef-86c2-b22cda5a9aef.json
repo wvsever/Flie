@@ -65,6 +65,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "mag deze tekeningen niet reproduceren. Ze mogen enkel ten behoeve van de opdracht en niet voor enig ander doel worden gebruikt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-e64d48339daf443b37c2d6c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover de gevraagde verbeteringen niet het gevolg zijn van nieuwe eisen vanwege de"
+    },
+    {
+      "id": "e8",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-e64d48339daf443b37c2d6c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtdocumenten bepalen nader welke tekeningen door de"
     }
   ],
   "actor": {
@@ -73,7 +93,7 @@
   },
   "action": {
     "text": "Perform in conformity with the contract documents and the rules of the art; prepare detail and working drawings at own cost and submit those the documents require for approval.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e8"]
   },
   "conditions": [],
   "exceptions": [
@@ -84,8 +104,8 @@
   ],
   "timing": [
     {
-      "text": "Approval within thirty days of submission; corrected drawings within fifteen days.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Approval or refusal within thirty days of submission; corrected drawings within fifteen days, as far as the requested corrections do not follow from new requirements of the authority.",
+      "evidenceIds": ["e3", "e4", "e7"]
     }
   ],
   "quantities": [
@@ -99,16 +119,25 @@
     "Source: royal decree of 14 January 2013 laying down the general implementing rules for public contracts (algemene uitvoeringsregels), archived Justel consolidated Dutch text ('Inwerkingtreding : 1 juli 2013'; text updated to 16 September 2024; amended by royal decrees of 2014, 2017, 2018, 2023 and 2024). The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes avoid them. Amendments after 16 September 2024 and force on 9 December 2026 were not verified.",
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "For Flie: no behaviour; drawings are outside Flie's scope beyond work-order attachments the company chooses to keep.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "The rules of art. 36 also apply to other documents and objects the contractor makes to complete the contract; the contract documents may set shorter or other terms only within art. 9. Two quotes stop at the bracketed amendment marker '[1 aanbesteder]1'.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "ba8f863a76dc9035c42513f9af692591d238bf7d8f8e7b9939712b3cce1ffd6f",
+    "propositionSha256": "04271fe401db6b1e0bfa20133b48999f97774b006efc7137a23e25bb1ef96eb9",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Claims match the saved 2013 execution rules."
+    "notes": "Reviewed by Fable against the saved texts: arts. 34 and 36 of the royal decree of 14 January 2013 were read in full with arts. 5, 6 and 9; the fifteen-day term for corrected drawings now carries its condition (no new requirements from the authority), with a quote. It applies to a company that performs public contracts within the decree's scope; the limitations state the scope, the consolidation date and that the contract documents decide what applies to a given contract."
   }
 }

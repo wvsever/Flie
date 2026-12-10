@@ -68,6 +68,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "fraudegevoelige sector"
+    },
+    {
+      "id": "e7",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-4189327186275384cdffaeff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) opdracht voor werken; of"
+    },
+    {
+      "id": "e8",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-4189327186275384cdffaeff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "opdracht voor diensten in het kader van de in artikel 35/1 van de wet van 12 april 1965 betreffende de bescherming van het loon der werknemers bedoelde activiteiten die onder het toepassingsgebied vallen van de hoofdelijke aansprakelijkheid voor loonschulden;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-49626168acd18c7d4c043347",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het eerste en vierde lid zijn niet van toepassing op de opdrachten die onder het toepassingsgebied vallen van de wet defensie en veiligheid."
     }
   ],
   "actor": {
@@ -80,14 +110,18 @@
   },
   "conditions": [
     {
-      "text": "Applies to contracts in a fraud-sensitive sector as defined in art. 2, 25°, and to on-site services under the authority's direct supervision.",
-      "evidenceIds": ["e1", "e2", "e6"]
+      "text": "Applies to contracts in a fraud-sensitive sector as defined in art. 2, 25°: every works contract, and services contracts for activities under art. 35/1 of the Wage Protection Act of 12 April 1965 that fall under the joint liability for wage debts; and to on-site services under the authority's direct supervision.",
+      "evidenceIds": ["e1", "e2", "e6", "e7", "e8"]
     }
   ],
   "exceptions": [
     {
       "text": "In other cases the authority may request the same data; above European thresholds it may be required as an ESPD.",
       "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "The duty of the first paragraph and the ESPD option of the fourth paragraph do not apply to contracts under the defence and security act.",
+      "evidenceIds": ["e9"]
     }
   ],
   "timing": [
@@ -100,26 +134,32 @@
   "limitations": [
     "Research package(s) of P1-074 (procurement-execution-rules-2013). Cited passages: p-49626168acd18c7d4c043347, p-4189327186275384cdffaeff (art. 2, 25°, neighbouring definition outside the assigned list).",
     "Source: royal decree of 14 January 2013 laying down the general implementing rules for public contracts (algemene uitvoeringsregels), archived Justel consolidated Dutch text ('Inwerkingtreding : 1 juli 2013'; text updated to 16 September 2024; amended by royal decrees of 2014, 2017, 2018, 2023 and 2024). The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes avoid them. Amendments after 16 September 2024 and force on 9 December 2026 were not verified.",
-    "Art. 2, 25° defines a contract in a fraud-sensitive sector as any public works contract, or a services contract for activities referred to in art. 35/1 of the Act of 12 April 1965 on the protection of workers' pay that fall under joint liability for wage debts; that Act was not read here, and whether a given services contract falls under it was not verified.",
+    "Art. 2, 25° defines a contract in a fraud-sensitive sector as (a) a works contract or (b) a services contract for the activities of art. 35/1 of the Wage Protection Act under the joint liability for wage debts. Every public works contract is therefore covered; which service activities fall under (b) was not checked here. Art. 9 § 1, 2° lists art. 12/1 among the provisions the contract documents may not derogate from.",
     "For Flie: Flie could export the list of subcontracting companies recorded for a site as an office aid; it must not present that list as complete or as a filing.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
-    "propositionSha256": "ae97ceb352567ae783f4262f0bc852cd11ebfd5845bc2c04bc7c7bd25d254fda",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Corrected: limitation now states the actual art. 2, 25° definition (works contracts, or services under art. 35/1 of the 1965 wage act)."
-  },
   "secondOpinions": [
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
-  ]
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
+    "propositionSha256": "e01426235b33eeecd79cef454a3ddd875ea0df3fbe17fdb04cb98f3d004f0ab1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 12/1 and the definition of art. 2, 25° of the royal decree of 14 January 2013 were read in full with arts. 5, 6 and 9; a limitation wrongly tied the definition to the presence-registration rules and was corrected (every works contract is covered), and the defence and security exception was added with its quote. It applies to a company that performs public contracts within the decree's scope; the limitations state the scope, the consolidation date and that the contract documents decide what applies to a given contract."
+  }
 }

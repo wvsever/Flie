@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-3d963930-5338-4934-a2a7-29c91344ad93",
   "kind": "financial",
-  "title": "COBRACE arts. 2.6.2 and 2.6.2/1: for technical installations not classified under the environmental permit ordinance, Brussels Environment fines the person who must meet the EPB requirements for the installation 125 to 25,000 euro (depending on power and gap) where the maintenance or check document under art. 2.2.17 shows a breach, up to five years after the document; where the EPB declaration, certificate or check document shows breach of the art. 2.2.28 boiler obligations, the fine is 3,000 to 125,000 euro per boiler placed according to its power, up to five years after the finding",
+  "title": "COBRACE arts. 2.6.2 and 2.6.2/1: for technical installations not classified under the environmental permit ordinance, Brussels Environment fines the person who must meet the EPB requirements for the installation 125 to 25,000 euro (depending on power and gap) where the maintenance or check document under art. 2.2.17 shows a breach of the art. 2.2.15 requirements other than those of art. 2.6.5, g), up to five years after the filing of the document; where the EPB declaration, certificate or check document shows breach of the art. 2.2.28 boiler obligations, the fine is 3,000 to 125,000 euro per boiler placed according to its power, up to five years after the finding",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<Ingevoegd bij ORD 2024-03-07/16, art. 62, 017; Inwerkingtreding : 01-04-2024>"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-19bb691d03dad5d8c7a61eb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "andere dan deze bedoeld in artikel 2.6.5, g),"
     }
   ],
   "actor": {
@@ -71,7 +81,12 @@
       "evidenceIds": ["e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 2.6.2 does not cover the art. 2.2.15 EPB requirements referred to in art. 2.6.5, g) (criminal provision).",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [
     {
       "text": "Up to five years after the document or finding; art. 2.6.2/1 in force since 1 April 2024.",
@@ -88,7 +103,16 @@
     "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), arts. 2.6.2 and 2.6.2/1. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
     "Who 'must comply' with art. 2.2.28 is not defined in these passages; whether an installer can be fined alongside the owner was not verified.",
+    "Art. 2.6.5 (criminal penalties) is now numbered 1° to 18° in this copy, so the reference 'artikel 2.6.5, g)' no longer matches a lettered point; it appears to correspond to 7° (art. 2.2.15 requirements whose breach can cause danger or nuisance to the environment and health), but that was not verified.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

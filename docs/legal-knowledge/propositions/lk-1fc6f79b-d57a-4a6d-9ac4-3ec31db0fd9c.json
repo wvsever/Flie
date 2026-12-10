@@ -78,7 +78,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De in het eerste lid bedoelde behandelingstermijn bedraagt zestig dagen voor opdrachten geplaatst door aanbesteders die gezondheidszorg verstrekken en die specifiek voor dat doel zijn erkend"
+      "quote": "De in het eerste lid bedoelde behandelingstermijn bedraagt zestig dagen voor opdrachten geplaatst door aanbesteders die gezondheidszorg verstrekken en die specifiek voor dat doel zijn erkend, zij het enkel voor de werken verbonden aan die specifieke activiteit."
     },
     {
       "id": "e8",
@@ -119,6 +119,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Paragraaf 1 verduidelijkt de inhoud van de gedetailleerde staat van de gerealiseerde werken die de gevraagde betalingen rechtvaardigt."
+    },
+    {
+      "id": "e12",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-47152112a3d24761f8767186",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vinden het nazicht en de betaling plaats binnen een termijn van dertig dagen na de realisatie van de werken."
     }
   ],
   "actor": {
@@ -137,12 +147,12 @@
   ],
   "exceptions": [
     {
-      "text": "Sixty days for works of contracting authorities providing healthcare and recognised for that purpose, for works linked to that activity.",
+      "text": "Sixty days for contracts placed by contracting authorities that provide healthcare and are specifically recognised for that purpose, only for the works linked to that activity.",
       "evidenceIds": ["e7"]
     },
     {
-      "text": "If the claim's receipt date is uncertain, thirty days run from receipt of the detailed statement (a further rule covers claims received before the works were carried out).",
-      "evidenceIds": ["e8"]
+      "text": "If the claim's receipt date is uncertain, thirty days run from receipt of the detailed statement; if the authority receives the claim before the works shown in the detailed statement are carried out, thirty days run from their realisation.",
+      "evidenceIds": ["e8", "e12"]
     }
   ],
   "timing": [
@@ -159,20 +169,28 @@
   "limitations": [
     "Research packages rq-9a2ca00b7895b89951498d702edf3df4 (P1-075; assigned passage p-7120ed71c87143950988a6a3, Report to the King) and rq-417718a736298188739fce89596fa219 (P1-074; operative article p-47152112a3d24761f8767186). P1-074 proposed arts. 66, 67, 69, 70 and 95 together in lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7; on 2026-12-09 that bundle was split so that each article is stated once: art. 95 is stated here. Arts. 66 and 67 (payment of the price, advances) stay in lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7, art. 69 (interest) is in lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414 and art. 70 (slowing down or suspending) in lk-854df95f-61da-4218-9f13-0d588d100e15.",
     "Source: Justel consolidated Dutch text of the royal decree of 14 January 2013 on the general execution rules of public procurement contracts, with the Report to the King and Council of State opinion 51.586/1/V of 2 August 2012 appended (Justel note: text updated to 16 September 2024; amendments in force on 1 January 2025 are shown). The Report to the King explains the 2013 draft and is not itself law; where it differs from the operative article as later amended, the operative article is followed here. Force on 9 December 2026 and later amendments were not verified.",
-    "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
+    "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, unless the contract documents make it applicable under art. 6 § 5; art. 6 lists exclusions, and under art. 6 § 4 art. 95 does not apply to contracts placed by public enterprises in the special sectors). Under art. 9 § 2 the contract documents may not derogate from the period of art. 95 §§ 3 and 4, except for a longer processing period that is expressly provided, objectively justified by the nature of the contract, never longer than sixty days and not manifestly unfair to the contractor; art. 9 § 3/1 has a separate regime for recognised healthcare authorities. Other parts of the article may be set aside only in duly justified cases (art. 9 § 4). Private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "The Report to the King describes the 2013 version (a verification period of up to thirty days followed by a payment period of thirty days for contracts concluded from 16 March 2013, sixty days before); art. 95 was replaced by the royal decree of 12 August 2024 with effect from 1 January 2025, and the operative text is followed here. Which contracts the 2025 version applies to (transitional rules) was not verified.",
     "The joint-liability provisions referred to (art. 30bis and 30ter of the Act of 27 June 1969 and art. 55 of the Code of amicable and forced recovery) have their own propositions under REG-d2071c64.",
     "For Flie: Flie's approved work-order, quantity and time records could feed an office draft of the detailed statement of works per period; the claim, invoice and their dates stay office documents outside the worker screens. Flie does not issue invoices or claims and makes no payment-term calculation.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "5ce3141d72652b1c7c88a96dd2bcfdc72ce3a3e3af0726974348dfdbd41ec3a1",
+    "propositionSha256": "d4a3a03feba5c8d681c2e4bddfe7d861e5a42622afcf6c6a8c56a339c6ab8836",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 95 payment procedure for works matches the consolidated text."
+    "notes": "Reviewed by Fable against the saved texts: art. 95 as replaced from 1 January 2025 was read in full with the Report to the King on art. 95 and arts. 5, 6 and 9 of the decree, and every claim has a quote that says it. It applies to a construction company carrying out public works for a contracting authority; the limits on derogating from the processing period (art. 9 § 2) are named."
   }
 }

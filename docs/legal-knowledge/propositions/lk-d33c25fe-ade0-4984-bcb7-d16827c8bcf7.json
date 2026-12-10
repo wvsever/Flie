@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d33c25fe-ade0-4984-bcb7-d16827c8bcf7",
   "kind": "threshold",
-  "title": "Synergrid G6/02 (04/2005), §§ 5.4-5.8: actions on manual opening of a gas meter by measured leak flow: a new installation stays open only with no leak (any leak: close, seal and if possible lock); an existing installation with the end user or delegate present stays open up to 1 l/10 min, stays open above 1 and up to 2 l/10 min only if the end user commits to repair as soon as possible, and is closed and sealed above 2 l/10 min; with nobody present the meter valve is closed (sealed above 1 l/10 min); without access to the meter and visible installation the supply is interrupted; reopening a closed meter requires the end user or delegate present",
+  "title": "Synergrid G6/02 (04/2005), §§ 5.4-5.8: actions on manual opening of a gas meter by measured leak flow: a new installation stays open only with no leak (any leak: close, seal and if possible lock); after a gas-smell intervention (§ 5.5, also applied to reopening a closed meter and to partly new installations) an installation with the end user or delegate present stays open up to 1 l/10 min, stays open above 1 and up to 2 l/10 min only if the end user commits to repair as soon as possible, and is closed and sealed above 2 l/10 min; with nobody present the meter valve is closed (sealed above 1 l/10 min); without access to the meter and visible installation the supply is interrupted; reopening a closed meter requires the end user or delegate present",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -185,11 +185,19 @@
     }
   ],
   "limitations": [
-    "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it implements art. 48 of the Royal Decree of 28 June 1971 and the regional gas technical regulations, which were not read here.",
+    "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it says it sets the procedure 'in the framework of' art. 48 of the Royal Decree of 28 June 1971 and lists the regulator's gas distribution technical regulation only as a reference 'where applicable'; neither text was read here, so what they themselves require was not checked.",
     "Currency not verified: version 04/2005 may have been replaced or supplemented by a later Synergrid edition, by regional gas technical regulations or by the DSOs' own procedures; whether it still applies on 9 December 2026 was not checked.",
     "Extraction: the action tables are extracted line by line; the symbol before '1 l/10 min.' and '2l/10 min.' is a private-use glyph (U+F0A3) that renders as '≤' in the PDF; the table rows were reconstructed from the extracted line order, not visually checked.",
-    "Passage p-04c73b56961cd00a279b1ae2 (table 1 and the start of table 2) is a context passage between the assigned passages p-be88ce99dafee85cbc7f0da5 and p-2a5d222d6901ef7fc57122b1. Table 3 is headed 'present' in the extraction although it sits under § 5.5.2 (absent); the claim follows the section heading.",
+    "Passage p-04c73b56961cd00a279b1ae2 (table 1 and the start of table 2) is a context passage between the assigned passages p-be88ce99dafee85cbc7f0da5 and p-2a5d222d6901ef7fc57122b1. Table 3 is headed 'present' in the Dutch text although it sits under § 5.5.2 (absent); the claim follows the section heading. The French version of G6/02, archived separately as synergrid-g6-02-gas-non-conformity-2005-fr, heads table 3 'si le client final aussi bien que son mandataire sont absents', which supports that reading.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

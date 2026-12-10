@@ -153,11 +153,11 @@
   "exceptions": [
     {
       "text": "No certificate for small installations below the nominal-charge limits per refrigerant class.",
-      "evidenceIds": ["e5", "e6", "e7", "e8", "e9"]
+      "evidenceIds": ["e5", "e17", "e6", "e7", "e8", "e9"]
     },
     {
       "text": "No certificate for installations meeting the royal decrees on electrical equipment, machinery or pressure equipment.",
-      "evidenceIds": ["e10", "e11"]
+      "evidenceIds": ["e10", "e18", "e19", "e11"]
     }
   ],
   "timing": [
@@ -168,8 +168,8 @@
   ],
   "quantities": [
     {
-      "text": "Small-installation limits: 10 kg (thermostatic or electronic expansion valve) or 3 kg (capillary) for refrigerants without GHS02, GHS06 or GHS07; 2.5 kg for GHS07 or flammable with LFL of 3.5 % or more; 1 kg for GHS06 or flammable with LFL below 3.5 % (such as propane, isobutane). Pressure tests at least 1.5 × p for installations above 100 kPa absolute.",
-      "evidenceIds": ["e4", "e6", "e7", "e8", "e9"]
+      "text": "Small-installation limits: 10 kg (thermostatic or electronic expansion valve) or 3 kg (capillary) for refrigerants without GHS02, GHS06 or GHS07; 2.5 kg for GHS07 or flammable with LFL of 3.5 % or more; 1 kg for GHS06 or flammable with LFL below 3.5 % (such as propane, isobutane). Pressure tests at least 1.5 × p, p being the maximum working pressure, for installations above 100 kPa absolute.",
+      "evidenceIds": ["e4", "e13", "e14", "e17", "e6", "e7", "e8", "e9"]
     }
   ],
   "limitations": [
@@ -177,6 +177,20 @@
     "Article 5.16.3.3 sits in section 5.16.3 of VLAREM II, which applies to classified refrigeration installations and heat pumps (rubric 16.3 of the classification list); non-classified installations fall under chapter 6.8 (see lk-3d7bce21 and lk-14e59202), and the EU F-gas rules apply in parallel. Whether a given installation is classified was not assessed.",
     "The pressure-test table is extracted as a flattened row ('>= 1,5 x p' repeated); the passage contains many soft hyphens, which the quotes keep. Most packaged split and monobloc heat pumps for dwellings likely fall under the small-installation or CE-marking exemptions, but that was not verified per product.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
@@ -187,13 +201,5 @@
     "originalChecked": true,
     "applicabilityChecked": true,
     "notes": "Reviewed by Opus against the saved texts: art. 5.16.3.3 § 2 (from 1 January 2026) was read in full; the construction-standard lines, the no-pictogram refrigerant line and the electrical and machinery decrees were added as quotes. It applies to refrigeration and heat-pump installers and operators of classified installations."
-  },
-  "secondOpinions": [
-    {
-      "reviewer": "Opus",
-      "reviewedOn": "2026-12-10",
-      "verdict": "CORRECTED",
-      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
-    }
-  ]
+  }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c18661db-57a2-49bc-84e4-34b90afe2f1f",
   "kind": "definition",
-  "title": "ORES gas connection regulation (Wallonia, connections below 250 m³(n)/h, 2014), sections I-II: it governs the relations between ORES as distribution system operator (GRD) and the network user (URD), subject to the R.T. Gaz, which prevails in case of conflict; the URD's installation is the internal installation and gas appliances downstream of the meter, the internal installation is the gas piping and accessories downstream of the meter, and the RGPT, the RGIE and the technical prescriptions of Synergrid, ARGB and the GRD also apply",
+  "title": "ORES gas connection regulation (Wallonia, connections below 250 m³(n)/h, 2014), sections I-II: it governs the relations between ORES as distribution system operator (GRD) and the network user (URD) from the connection request on, except for gas injection, subject to the R.T. Gaz, which prevails in case of conflict; the URD's installation is the internal installation and gas appliances downstream of the meter, the internal installation is the gas piping and accessories downstream of the meter, and the RGPT, the RGIE and the technical prescriptions of Synergrid, ARGB and the GRD also apply",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -34,7 +34,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Sans préjudice des dispositions légales et des dispositions du R.T. GAZ, le présent Règlement régit\nles rapports entre le GRD et l’URD (client résidentiel/non-résidentiel)"
+      "quote": "Sans préjudice des dispositions légales et des dispositions du R.T. GAZ, le présent Règlement régit\nles rapports entre le GRD et l’URD (client résidentiel/non-résidentiel), à l’exception des règles"
     },
     {
       "id": "e4",
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "toute personne dont\nl’installation intérieure est raccordée au réseau de distribution ou qui, à défaut, en a la garde, et dont\nle débit de raccordement est inférieur à 250 m³(n)/h."
+    },
+    {
+      "id": "e7",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-afcd98fd8fa896f903c85aaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "régissant l’injection sur le réseau de distribution gaz, à partir de la demande de raccordement au\nréseau de distribution de gaz naturel."
     }
   ],
   "actor": {
@@ -89,7 +99,12 @@
       "evidenceIds": ["e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The rules governing injection into the gas distribution network are outside the regulation; it applies from the request for connection to the natural-gas distribution network.",
+      "evidenceIds": ["e3", "e7"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -103,6 +118,14 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "Passages p-afcd98fd8fa896f903c85aaa and p-b3ee0e98ea41356759290dc6 are context passages next to the assigned p-8e71fdaee0dc722a1a8afc69.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

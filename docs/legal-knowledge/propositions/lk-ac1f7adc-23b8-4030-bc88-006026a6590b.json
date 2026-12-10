@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ac1f7adc-23b8-4030-bc88-006026a6590b",
   "kind": "threshold",
-  "title": "COBRACE art. 2.2.3 § 4 (current version): new EPB units meet the 'zero energy' EPB requirements from 31 December 2020 and the zero-emission EPB requirements from 31 December 2029; the government sets the EPB requirements for new, assimilated-to-new, heavily and simply renovated units at cost-optimal level, expressed for energy performance in kWh/m² per year and revised at least every five years",
+  "title": "COBRACE art. 2.2.3 § 4 (current version): new EPB units meet the 'zero energy' EPB requirements from 31 December 2020 and the zero-emission EPB requirements from 31 December 2029; the government sets the EPB requirements for new, assimilated-to-new, heavily and simply renovated units by reference to the cost-optimal level, expressed for energy performance in kWh/m² per year and revised at least every five years; under § 5 Parliament may suspend these obligations for the duration of a force-majeure impossibility found by the government",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -45,6 +45,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(2)<ORD 2024-03-07/16, art. 16, 017; Inwerkingtreding : 01-04-2024>"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-8c0ccfba0629ed69f254b5a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze vereisten [2 ...]2 het kostenoptimaal niveau, dat wordt vastgesteld op basis van de geraamde economische levensduur van de EPB-eenheid of ��n van de elementen ervan."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-8c0ccfba0629ed69f254b5a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de Regering een geval van overmacht vaststelt dat de naleving van de EPB-eisen, bedoeld in de vorige paragrafen of bepaald door de Regering krachtens deze bepalingen, onmogelijk maakt, rekening houdend met het onvoorzienbare en onvermijdelijke karakter van de belemmering, stelt zij het Parlement hiervan op de hoogte en kan de uitvoering van deze verplichtingen door het Parlement na evaluatie worden opgeschort voor de duur van de onmogelijkheid.]2"
     }
   ],
   "actor": {
@@ -57,11 +77,16 @@
   },
   "conditions": [
     {
-      "text": "The detailed requirements are set by the government for each category of works.",
-      "evidenceIds": ["e1"]
+      "text": "The detailed requirements are set by the government for each category of works, by reference to the cost-optimal level established on the estimated economic lifetime of the unit or one of its elements.",
+      "evidenceIds": ["e1", "e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "§ 5: where the government finds a case of force majeure (unforeseeable and unavoidable obstacle) making compliance with these EPB requirements impossible, it informs Parliament, which may after evaluation suspend the obligations for the duration of the impossibility.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [
     {
       "text": "Zero energy from 31 December 2020; zero emission from 31 December 2029.",
@@ -83,7 +108,16 @@
     "The current version prints § 2 and a replaced § 3 with overlapping text; the copy is ambiguous about which § 2 wording applies today.",
     "What 'zero emission' requires in numbers is defined by the government (art. 2.1.1, 8°/1), not read.",
     "The 'TOEKOMSTIG RECHT' version of this article (same passages) is covered in a separate proposition on renovation targets.",
+    "In § 1 the archived copy reads 'Deze vereisten [2 ...]2 het kostenoptimaal niveau': the verb was removed with the 2024 amendment marker, so exactly how the requirements relate to the cost-optimal level cannot be read from this copy.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-27b82057-31cd-4272-bc83-32e882a25d9b",
   "kind": "obligation",
-  "title": "Sibelga 2024 proposal for the Brussels gas technical regulation, art. 9quinquies §§ 2-5 and 8: where gas is consumed without a contract on a point with a closed or disconnected meter recorded less than 13 months earlier, the DSO writes to the network user at the address and to the owner (who is presumed to be the user) inviting regularisation with an access holder; regularisation within six weeks closes the file without cost; otherwise, or if the closed-meter record is older than 13 months, the DSO plans visits, may close the valve upstream of the meter and takes the actions needed to end the off-contract consumption; the quantity is determined by the meter and split pro rata between successive beneficiaries, with costs charged to the first",
+  "title": "Sibelga 2024 proposal for the Brussels gas technical regulation, art. 9quinquies §§ 2-5 and 8: where gas is consumed without a contract on a point with a closed or disconnected meter recorded less than 13 months earlier, the DSO writes to the network user at the address and to the owner (who is presumed to be the user) inviting regularisation with an access holder; regularisation within six weeks closes the file without cost; otherwise, or if the closed-meter record is older than 13 months, the DSO plans visits, closes the valve upstream of the meter if it has access to the metering equipment and takes the actions needed to end the off-contract consumption; the quantity is determined by the meter and split pro rata between successive beneficiaries, with costs charged to the first",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -108,6 +108,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les frais techniques et/ou administratifs sont facturés au premier bénéficiaire."
+    },
+    {
+      "id": "e11",
+      "sourceId": "sibelga-gas-technical-regulation-proposal-2024",
+      "sourceSha256": "dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06",
+      "passageId": "p-22c8b67c01252c5deba4d0d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le présent article s’applique pour le gaz consommée sans base contractuelle sans\nqu’il n’y ait eu atteinte à l’équipement de comptage, en dehors d’une obligation légale ou\nréglementaire."
     }
   ],
   "actor": {
@@ -115,7 +125,7 @@
     "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Informs the user and the owner and invites them to take a contract with an access holder; if they do not regularise, plans visits, may close the valve upstream of the meter and ends the off-contract consumption.",
+    "text": "Informs the user and the owner and invites them to take a contract with an access holder; if they do not regularise, plans visits, closes the valve upstream of the meter where it has access to the metering equipment and ends the off-contract consumption.",
     "evidenceIds": ["e1", "e2", "e5", "e6", "e7"]
   },
   "conditions": [
@@ -126,6 +136,10 @@
     {
       "text": "The owner of the consumption site is presumed to be the network user.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The article applies to gas consumed without a contractual basis and outside a legal or regulatory obligation, where the metering equipment has not been tampered with (§ 1).",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
@@ -151,7 +165,16 @@
     "The proposal's own Article 20 states an entry into force on 1 April 2024 (context passage p-11fee40916afff0be83fe8b4); that date is the proposed one and was not confirmed against a published approval.",
     "'Utilisateur du réseau de distribution' is the network user at the connection point, normally the occupant or owner; a construction company is concerned only for its own premises or when it handles the meter or connection on a client's behalf.",
     "The owner's rebuttal of the presumption (§ 2, second sentence), retroactive contracts and tariffs (§ 4, § 9), and the degree-day proration (§ 8 with art. 9ter) were read and not claimed in detail; personal identification details mentioned in § 2 are not reproduced.",
+    "Passage p-22c8b67c01252c5deba4d0d5 (§ 1, scope of art. 9quinquies) is a context passage.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "REJECTED",

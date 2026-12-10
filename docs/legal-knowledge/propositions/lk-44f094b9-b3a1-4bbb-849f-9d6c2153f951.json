@@ -85,6 +85,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "si\nles interventions et/ou les manœuvres (notamment de mise en ou hors service) s’effectuent à la\ndemande de l’URD, les frais de ces interventions et manœuvres peuvent être portées à charge de ce\ndernier."
+    },
+    {
+      "id": "e9",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-45609e31677f25db33cc06f2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si une interruption de l’alimentation en gaz naturel survient à la suite d’un incident ou d’une situation\nd’urgence ou en raison de l’action d’un appareil de sécurité sur le réseau, le rétablissement de\nl’alimentation en gaz naturel ne peut être effectué que par le GRD."
     }
   ],
   "actor": {
@@ -92,8 +102,8 @@
     "evidenceIds": ["e4", "e5"]
   },
   "action": {
-    "text": "May not open a meter for the first time, reopen a sealed meter or operate valves or taps on the distribution network; these are reserved to the GRD or its agent. Re-gassing the internal installation after the GRD has re-gassed the access point is the URD's responsibility (in practice its installer).",
-    "evidenceIds": ["e1", "e2", "e3", "e6"]
+    "text": "May not open a meter for the first time, reopen a sealed meter or operate valves or taps on the distribution network; these are reserved to the GRD or its agent. After an interruption caused by an incident, an emergency or a safety device on the network, only the GRD restores supply, by re-gassing the access point; re-gassing the internal installation is then the URD's responsibility (in practice its installer).",
+    "evidenceIds": ["e1", "e2", "e3", "e6", "e9"]
   },
   "conditions": [
     {
@@ -121,6 +131,14 @@
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
     "For Flie: a gas work order could mark 'meter opening by GRD' as an external dependency with the appointment date entered by the office; Flie must not show the installation as in service.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
