@@ -83,16 +83,19 @@ def index_by_proposition(results):
     return out
 
 
-def package_readiness(props, results, graph_ok=None, evidence_ok=None, authors=()):
-    """Readiness of each proposition. props: {id: {digest, priority, lifecycle}}.
-    graph_ok / evidence_ok: {id: bool}; a missing id means ok. Returns {id: {ready, reasons, families}}."""
-    graph_ok, evidence_ok = graph_ok or {}, evidence_ok or {}
+def package_readiness(props, results, graph_ok=None, evidence_ok=None, authors=(), policies=None):
+    """Readiness of each proposition. props: {id: {digest, priority, lifecycle, relationships}}.
+    graph_ok / evidence_ok: {id: bool}; an id that is missing is *not validated* and never ready.
+    Returns {id: {ready, reasons, families, warnings, gatePolicy, auditSelected, applicability}}."""
+    graph_ok = {} if graph_ok is None else graph_ok
+    evidence_ok = {} if evidence_ok is None else evidence_ok
     by_pid = index_by_proposition(results)
+    digests = {pid: p["digest"] for pid, p in props.items()}
     out = {}
     for pid in sorted(props):
         p = props[pid]
-        ready, reasons, families = protocol.readiness(
+        out[pid] = protocol.evaluate(
             pid, p["digest"], p.get("gatePriority", p["priority"]), by_pid.get(pid, []), p.get("lifecycle", "ACTIVE"),
-            graph_ok.get(pid, True), evidence_ok.get(pid, True), authors)
-        out[pid] = {"ready": ready, "reasons": reasons, "families": families}
+            graph_ok.get(pid), evidence_ok.get(pid), authors, policies, p.get("relationships", ()), digests)
+        del out[pid]["sessions"]
     return out

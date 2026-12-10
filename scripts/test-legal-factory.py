@@ -20,6 +20,16 @@ REG2 = "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"  # P2
 COMMIT = "a" * 40
 
 
+class _AllOk(dict):
+    """Verdicts for every id: used where a test is not about validation."""
+
+    def get(self, key, default=None):
+        return True
+
+
+OK = _AllOk()
+
+
 def pid(n):
     return f"lk-{n:08x}-0000-4000-8000-000000000000"
 
@@ -51,9 +61,16 @@ def corpus(root, props, sources=None, result_list=()):
         (root / queue.RESULTS / name).write_text(json.dumps(r))
 
 
+def validated(root, **kw):
+    """A snapshot in which every record has passed the graph and evidence checks (never implied by omission)."""
+    snapshot = queue.snapshot(root, **kw)
+    ok = {i: True for i in snapshot["raw"]}
+    return queue.revalidate(snapshot, ok, ok)
+
+
 def snap(root, props, **kw):
     corpus(root, props, **{k: v for k, v in kw.items() if k in ("sources", "result_list")})
-    return queue.snapshot(root, digest_fn=digest_of)
+    return validated(root, digest_fn=digest_of)
 
 
 def package_for(n):
@@ -160,7 +177,7 @@ class QueueTests(unittest.TestCase):
             for r in ready:
                 name = results.RESULT_NAME.format(package=r["packageId"], phase=r["phase"], session="fable-session-1")
                 (pathlib.Path(d) / queue.RESULTS / name).write_text(json.dumps(r))
-            s = queue.snapshot(d, digest_fn=digest_of)
+            s = validated(d, digest_fn=digest_of)
             q = queue.build_queue(s)
             queued = {m["id"] for p in q["packages"] for m in p["members"]}
             self.assertEqual(queued, {pid(2)})
@@ -360,7 +377,7 @@ class GatePriorityTests(unittest.TestCase):
             opus = result(package_for(1), "INITIAL_REVIEW", "Opus", "opus-session-1", [item(1, dig)])
             name = results.RESULT_NAME.format(package=opus["packageId"], phase=opus["phase"], session="opus-session-1")
             (pathlib.Path(d) / queue.RESULTS / name).write_text(json.dumps(opus))
-            rec = queue.snapshot(d, digest_fn=digest_of)["records"][pid(1)]
+            rec = validated(d, digest_fn=digest_of)["records"][pid(1)]
         self.assertEqual((rec["priority"], rec["gatePriority"]), ("P3", "P0"))
         self.assertFalse(rec["ready"])  # P0 still needs the Fable PASS
         self.assertTrue(any("Fable" in x for x in rec["reasons"]))
@@ -387,7 +404,7 @@ class ResultFileTests(unittest.TestCase):
         split.update(outputSha256="b" * 64, successorIds=[pid(1)])
         edit = result(pkg, "IMPROVEMENT", "Sonnet", "sonnet-session-1", [split])
         own = result(pkg, "FINAL_REVIEW", "Opus", "sonnet-session-1", [item(1, "b" * 64)])
-        r = results.package_readiness({pid(1): {"digest": "b" * 64, "priority": "P1"}}, [edit, own])[pid(1)]
+        r = results.package_readiness({pid(1): {"digest": "b" * 64, "priority": "P1"}}, [edit, own], OK, OK)[pid(1)]
         self.assertFalse(r["ready"])
         self.assertIn(edit, results.index_by_proposition([edit])[pid(1)])
 
@@ -485,18 +502,18 @@ class ResultTests(unittest.TestCase):
         fable_old = result(pkg, "INITIAL_REVIEW", "Fable", "fable-session-1", [item(1, "d1")])
         opus = result(pkg, "INITIAL_REVIEW", "Opus", "opus-session-1", [item(1, "d2")])
         fable = result(pkg, "FINAL_REVIEW", "Fable", "fable-session-2", [item(1, "d2")])
-        r = results.package_readiness(props, [fable_old, opus])[pid(1)]
+        r = results.package_readiness(props, [fable_old, opus], OK, OK)[pid(1)]
         self.assertFalse(r["ready"])
         self.assertTrue(any("Fable" in x for x in r["reasons"]))
-        self.assertTrue(results.package_readiness(props, [fable_old, opus, fable])[pid(1)]["ready"])
-        self.assertTrue(results.package_readiness({pid(1): {"digest": "d2", "priority": "P1"}}, [opus])[pid(1)]["ready"])
+        self.assertTrue(results.package_readiness(props, [fable_old, opus, fable], OK, OK)[pid(1)]["ready"])
+        self.assertTrue(results.package_readiness({pid(1): {"digest": "d2", "priority": "P1"}}, [opus], OK, OK)[pid(1)]["ready"])
 
     def test_self_review_rejected(self):
         pkg = package_for(1)
         edit = result(pkg, "IMPROVEMENT", "Sonnet", "sonnet-session-1", [dict(item(1, "d1"), outputSha256="d2" * 32)])
         edit["items"][0]["inputSha256"] = "d1" * 32
         review = result(pkg, "FINAL_REVIEW", "Opus", "sonnet-session-1", [item(1, "d2" * 32)])
-        r = results.package_readiness({pid(1): {"digest": "d2" * 32, "priority": "P1"}}, [edit, review])[pid(1)]
+        r = results.package_readiness({pid(1): {"digest": "d2" * 32, "priority": "P1"}}, [edit, review], OK, OK)[pid(1)]
         self.assertFalse(r["ready"])
         self.assertTrue(any("own revision" in x for x in r["reasons"]))
 
@@ -641,7 +658,7 @@ class RecordTests(unittest.TestCase):
         return r
 
     def run_record(self, validator=None, **kw):
-        snapshot = queue.snapshot(self.root, digest_fn=self.digest)
+        snapshot = validated(self.root, digest_fn=self.digest)
         kw.setdefault("report", self.REPORT)
         return record.run(self.root, snapshot, self.TOPICS, validator, digest_fn=self.digest,
                           today=datetime.date(2026, 12, 11), **kw)
