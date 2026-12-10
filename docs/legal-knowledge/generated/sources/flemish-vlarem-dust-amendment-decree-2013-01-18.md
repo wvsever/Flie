@@ -1,4 +1,4 @@
-# Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, in force 19 April 2013), Codex text; inserts VLAREM II subsection 4.4.7.2 and annex 4.4.7.1 on dust
+# Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust
 
 [Back to generated index](../README.md)
 

@@ -1,4 +1,4 @@
-# Flemish government decree of 24 April 2009 amending VLAREM I and VLAREM II for corrections and to implement the decree of 12 December 2008 (Gazette 15 July 2009, numac 2009035652, in force 25 July 2009), Codex text; arts. 34 to 48 amend VLAREM II annex 5.53.1
+# Flemish government decree of 24 April 2009 amending VLAREM I and VLAREM II for corrections and to implement the decree of 12 December 2008 (Gazette 15 July 2009, numac 2009035652, Codex start date 25 July 2009), Codex text; arts. 36 to 48 amend VLAREM II annex 5.53.1
 
 [Back to generated index](../README.md)
 

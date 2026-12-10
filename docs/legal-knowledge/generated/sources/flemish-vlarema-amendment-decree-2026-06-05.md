@@ -1,4 +1,4 @@
-# Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, in force 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2
+# Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, Codex start date 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2
 
 [Back to generated index](../README.md)
 

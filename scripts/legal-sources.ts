@@ -11731,7 +11731,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-vlarem-ii-water-amendment-decree-2024-06-21',
     title:
-      'Flemish government decree of 21 June 2024 amending VLAREM II, VLAREL and the environmental permit decree of 27 November 2015 as regards water rules (Gazette 26 September 2024, numac 2024008551), Codex text; behind the VLAREM II versions from 8 April 2025 of arts. 5.53.6.1.1, 5.53.6.1.3 and 6.2.2.1.2',
+      'Flemish government decree of 21 June 2024 amending VLAREM II, VLAREL and the environmental permit decree of 27 November 2015 as regards water rules (Gazette 26 September 2024, numac 2024008551), Codex text; behind the VLAREM II versions from 8 April 2025 of arts. 5.53.6.1.1, 5.53.6.1.3 and 6.2.2.1.2, although Codex dates its art. 47 on art. 6.2.2.1.2 from 26 September 2025',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040221/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11742,7 +11742,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-vlarem-dust-amendment-decree-2013-01-18',
     title:
-      'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, in force 19 April 2013), Codex text; inserts VLAREM II subsection 4.4.7.2 and annex 4.4.7.1 on dust',
+      'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1022857/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11753,7 +11753,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-environment-eu-directives-amendment-decree-2013-06-07',
     title:
-      'Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directives and other amendments (Gazette 10 September 2013, numac 2013035649, in force 20 September 2013), Codex text; art. 203 inserts VLAREM II annex 4.1.12',
+      'Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directives and other amendments (Gazette 10 September 2013, numac 2013035649, Codex start date 20 September 2013), Codex text; art. 203 inserts VLAREM II annex 4.1.12',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1023228/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11775,7 +11775,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-environment-amendment-decree-2016-03-18',
     title:
-      'Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, in force 5 September 2016), Codex text',
+      'Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, Codex start date 5 September 2016), Codex text',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1027169/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11808,7 +11808,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-vlarem-corrections-amendment-decree-2009-04-24',
     title:
-      'Flemish government decree of 24 April 2009 amending VLAREM I and VLAREM II for corrections and to implement the decree of 12 December 2008 (Gazette 15 July 2009, numac 2009035652, in force 25 July 2009), Codex text; arts. 34 to 48 amend VLAREM II annex 5.53.1',
+      'Flemish government decree of 24 April 2009 amending VLAREM I and VLAREM II for corrections and to implement the decree of 12 December 2008 (Gazette 15 July 2009, numac 2009035652, Codex start date 25 July 2009), Codex text; arts. 36 to 48 amend VLAREM II annex 5.53.1',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1018132/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11830,7 +11830,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-vlarema-amendment-decree-2026-06-05',
     title:
-      'Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, in force 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2',
+      'Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, Codex start date 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1042176/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -11841,7 +11841,7 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'flemish-materials-regulation-amendment-decree-2024-06-07',
     title:
-      'Flemish government decree of 7 June 2024 amending the rules on the sustainable management of material cycles and waste (Gazette 8 August 2024, numac 2024007418), Codex text; art. 6 replaces VLAREMA art. 4.3.2 in its version from 1 January 2027',
+      'Flemish government decree of 7 June 2024 amending the rules on the sustainable management of material cycles and waste (Gazette 8 August 2024, numac 2024007418), Codex text; art. 6 replaces VLAREMA art. 4.3.2, of which § 1, 30° to 32° apply from 1 January 2027 under art. 35',
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1040038/VolledigDocument',
     how: 'fetch',
     authority: 'LEGISLATION',

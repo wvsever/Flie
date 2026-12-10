@@ -1,4 +1,4 @@
-# Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directives and other amendments (Gazette 10 September 2013, numac 2013035649, in force 20 September 2013), Codex text; art. 203 inserts VLAREM II annex 4.1.12
+# Flemish government decree of 7 June 2013 amending various environmental decrees to transpose European directives and other amendments (Gazette 10 September 2013, numac 2013035649, Codex start date 20 September 2013), Codex text; art. 203 inserts VLAREM II annex 4.1.12
 
 [Back to generated index](../README.md)
 

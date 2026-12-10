@@ -1,4 +1,4 @@
-# Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, in force 5 September 2016), Codex text
+# Flemish government decree of 18 March 2016 amending various environmental decrees (Gazette 26 August 2016, numac 2016036115, Codex start date 5 September 2016), Codex text
 
 [Back to generated index](../README.md)
 
