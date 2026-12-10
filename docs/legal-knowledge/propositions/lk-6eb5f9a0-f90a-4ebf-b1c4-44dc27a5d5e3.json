@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
   "kind": "threshold",
-  "title": "For compensation, the annual wage is taken into account only up to a statutory ceiling (EUR 36,841.97 at index base 2004=100 from 1 January 2024, index-linked; minimum EUR 5,496.09 for minors temporarily unable to work), using the amounts in force on the date of the accident (Accidents at Work Act art. 39)",
+  "title": "For compensation, the annual wage is taken into account only up to a statutory ceiling (EUR 36,841.97 at index 102.10, base 2004=100, from 1 January 2024, index-linked; minimum EUR 5,496.09 for minors temporarily unable to work), using the amounts in force on the date of the accident (Accidents at Work Act art. 39)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -79,11 +79,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(7)<W 2024-03-21/22, art. 9, 104; Inwerkingtreding : 01-01-2024>"
+    },
+    {
+      "id": "e8",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-d5a44eb328160807ebc2bb94",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is het grensloon waarvan de vergoedingen en renten door de verzekeringsondernemingen worden ten laste genomen vastgesteld op 26 410 EUR."
+    },
+    {
+      "id": "e9",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-d5a44eb328160807ebc2bb94",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt ten laste genomen door"
+    },
+    {
+      "id": "e10",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-8e159b3478147580a51c6efd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(NOTA : vanaf 1 januari 2018 : 6.699,73 EUR; zie <VARIA 2018-01-15/01, art. M, 091; Inwerkingtreding : 01-01-2018> )"
     }
   ],
   "actor": {
-    "text": "Accident-at-work insurer or Fedris determining compensation and annuities; relevant to the employer as the source of the wage data on the accident declaration.",
-    "evidenceIds": ["e1"]
+    "text": "Accident-at-work insurer or Fedris determining compensation and annuities: under art. 39bis the insurers bear compensation up to a limit wage (EUR 26,410 in the archived text, which the King may raise; not verified as current) and Fedris bears the difference between the compensation under art. 39 first paragraph and that limit wage; the employer is relevant as the source of the wage data on the accident declaration (the author's inference, not stated in art. 39).",
+    "evidenceIds": ["e1", "e8", "e9"]
   },
   "action": {
     "text": "Takes the annual wage into account only up to the statutory ceiling when setting compensation and annuities.",
@@ -108,14 +138,15 @@
       "evidenceIds": ["e2", "e3", "e4"]
     },
     {
-      "text": "For minors temporarily unable to work, the wage taken into account is at least EUR 5,496.09 (index 102.10, base 2004=100).",
-      "evidenceIds": ["e6"]
+      "text": "For minors temporarily unable to work, the wage taken into account is at least EUR 5,496.09 (index 102.10, base 2004=100); this minimum is also linked to the consumer price index through the paragraph on 'these wage amounts', and the archived notes show indexed values only up to 2018 (EUR 6,699.73 from 1 January 2018), so the current indexed minimum is not verified.",
+      "evidenceIds": ["e6", "e4", "e10"]
     }
   ],
   "limitations": [
     "Source: Accidents at Work Act of 10 April 1971 (accidents-at-work-act-1971), Justel consolidated Dutch text as archived. The passages have no version ID and the registry records no effective dates, so force on the research date (8 December 2026) and later amendments were not verified against the Belgian Official Gazette.",
     "The indexed ceiling actually applicable in 2025-2026 is not in the archived text and was not verified; the base amount must not be used as the current figure without checking the indexed value published by Fedris.",
     "Art. 38/1 (basic wage for apprentices and the persons of art. 1/1) and the definition of the basic wage (arts. 34-38) were not read for this proposition.",
+    "Art. 39 refers for the accident-date rule to the wage amounts 'bedoeld in het (eerste en) derde lid'; the minimum for minors stands in the second paragraph and is reached through the index paragraph ('deze loonbedragen'). Applying the accident-date rule to both amounts is the natural reading (the title does so) but it is a reading, not the literal text.",
     "Flie does not calculate accident compensation; the ceiling is context for the wage fields of the declaration form.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
@@ -133,14 +164,5 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "853de991545a9be18a7ce1c68811a988ea001fe122dac55dedf9e14650952f52",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 39 of the Accidents at Work Act states the wage ceiling, the base amount from 1 January 2024, the minimum for minors, the index link and the accident-date rule; the current indexed amount is not in the saved text and is disclosed as such. It concerns the compensation of a company's workers and the wage data the employer declares."
-  }
+  "review": null
 }
