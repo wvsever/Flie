@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1057. Passage ranges: 129090.
+Sources: 1078. Passage ranges: 137537.
 
 ## Extraction status
 
-- EXTRACTED: 1032
+- EXTRACTED: 1053
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -24,7 +24,7 @@ Sources: 1057. Passage ranges: 129090.
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
 - [Structured invoicing, tax and payment](topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md) (2 explicitly linked sources)
 - [Contracts, insurance and handover](topics/reg-600e2dda-9c52-4d23-9743-554e20fddcca.md) (1 explicitly linked sources)
-- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (1 explicitly linked sources)
+- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (3 explicitly linked sources)
 - [Privacy and retention](topics/reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd.md) (3 explicitly linked sources)
 - [Customer signatures on completed work](topics/reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d.md) (0 explicitly linked sources)
 - [Low-emission zones](topics/reg-a369e077-a654-4e3f-b307-d2831aaaa87f.md) (5 explicitly linked sources)
@@ -165,6 +165,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Constitutional Court judgment 74/2026 of 18 June 2026 on consecutive shifts in art. 275^5 CIT 92](sources/constitutional-court-2026-074.md) | VERIFIED | EXTRACTED | 31 |
 | [Constitutional Court judgment 96/2026 of 10 September 2026 on art. 212, § 1 of the Programme Act of 18 July 2025](sources/constitutional-court-2026-096.md) | VERIFIED | EXTRACTED | 115 |
 | [Constitutional Court judgment 40/2026 of 2 April 2026 (extract), as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 94 to 103)](sources/constitutional-court-2026-40-gazette.md) | VERIFIED | EXTRACTED | 51 |
+| [Council of State judgment no. 266.069 of 18 March 2026 (Flemish Region v. Belgian State) on the annulment of art. 8, par. 2 of the royal decree of 3 June 2024 on the Code of the public road](sources/council-of-state-judgment-266069-2026-03-18.md) | VERIFIED | EXTRACTED | 27 |
 | [Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties' lawyers, are not kept)](sources/council-of-state-judgment-52260-1995-03-16.md) | VERIFIED | EXTRACTED | 6 |
 
 ## FORM
@@ -268,6 +269,9 @@ Sources: 1057. Passage ranges: 129090.
 | [FOD Financiën (Treasury) page on the statutory interest rate for late payment in commercial transactions (Act of 2 August 2002): 10.5% for the second half of 2026, legal interest rate 4.5% for 2026; guidance, not law](sources/fps-finance-late-payment-rate-page.md) | VERIFIED | EXTRACTED | 15 |
 | [FOD Financiën (Treasury) information note on the statutory interest rates, second half of 2026; guidance, not law](sources/fps-finance-legal-interest-rates-note-2026-h2.md) | VERIFIED | EXTRACTED | 15 |
 | [FOD WASO, updated welfare models and forms, 31 March 2026 (text-only index; linked forms not acquired)](sources/fps-welfare-forms-2026.md) | VERIFIED | EXTRACTED | 3 |
+| [City of Ghent page describing where the low-emission zone lies, including the exception for the area around the Verapaz bridge (city web page, not law)](sources/ghent-lez-boundaries-page.md) | VERIFIED | EXTRACTED | 26 |
+| [City of Ghent low-emission zone page, stating that the small ring road moved after the Verapaz bridge opened in July 2025 (city web page, not law)](sources/ghent-lez-page-verapaz.md) | VERIFIED | EXTRACTED | 37 |
+| [City of Ghent regulation page for the tax on occupying the public domain for works, listing each version with its validity period (city web page, not law)](sources/ghent-public-domain-works-tax-page.md) | VERIFIED | EXTRACTED | 24 |
 | [Ghent general conditions for occupying public space, version of September 2025 (not law)](sources/ghent-public-space-occupation-general-conditions.md) | VERIFIED | EXTRACTED | 8 |
 | [National Office for Annual Holidays: calculation of holiday days, maximum 24 days in a six-day week or four weeks of holiday in any regime, with the days-per-week table](sources/holiday-office-days-per-week.md) | VERIFIED | EXTRACTED | 9 |
 | [INASTI, withholding in the social status of the self-employed, French page (not law)](sources/inasti-withholding-fr.md) | VERIFIED | EXTRACTED | 18 |
@@ -283,6 +287,12 @@ Sources: 1057. Passage ranges: 129090.
 | [RSZ administrative instructions 2026/4, Limosa, exceptions](sources/limosa-rsz-instructions-exceptions.md) | VERIFIED | EXTRACTED | 28 |
 | [RSZ administrative instructions 2026/4, Limosa, general](sources/limosa-rsz-instructions-introduction.md) | VERIFIED | EXTRACTED | 28 |
 | [Mijn VerbouwPremie information sheet for contractors (guidance, not law)](sources/mvp-contractor-information-sheet.md) | VERIFIED | EXTRACTED | 24 |
+| [Mijn VerbouwPremie page for vloer on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-floor.md) | VERIFIED | EXTRACTED | 24 |
+| [Mijn VerbouwPremie page for warmtepomp on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-heat-pump.md) | VERIFIED | EXTRACTED | 35 |
+| [Mijn VerbouwPremie page for warmtepompboiler on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-heat-pump-boiler.md) | VERIFIED | EXTRACTED | 17 |
+| [Mijn VerbouwPremie page for buitenmuur on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-outer-wall.md) | VERIFIED | EXTRACTED | 27 |
+| [Mijn VerbouwPremie page for dak on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-roof.md) | VERIFIED | EXTRACTED | 32 |
+| [Mijn VerbouwPremie page for ramen en deuren on vlaanderen.be: works that qualify, conditions (the 'normen en eisen' the contractor certificates refer to) and amounts (guidance, not law)](sources/mvp-guidance-windows-doors.md) | VERIFIED | EXTRACTED | 30 |
 | [NAR table of the national collective agreements with their registration and binding royal decrees, April 2026 (list, not law)](sources/nar-cao-table-2026-04.md) | VERIFIED | EXTRACTED | 87 |
 | [news.belgium.be, electronic registration when leaving a construction site, 14 February 2026 (not law)](sources/news-construction-check-out-2026-02-14.md) | VERIFIED | EXTRACTED | 1 |
 | [Council of Ministers of 20 June 2026, draft royal decree on the scope of flexi-jobs, news.belgium.be (not law)](sources/news-flexi-job-scope-2026-06-22.md) | VERIFIED | EXTRACTED | 3 |
@@ -497,6 +507,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
 | [Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2015-2067.md) | SUPERSEDED | EXTRACTED | 36 |
 | [Commission Implementing Regulation (EU) 2024/2215 establishing, pursuant to Regulation (EU) 2024/573, minimum requirements for certification of natural persons and undertakings for stationary refrigeration, air conditioning and heat pump equipment and other equipment containing fluorinated greenhouse gases or their alternatives, and repealing Implementing Regulation (EU) 2015/2067, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2024-2215.md) | VERIFIED | EXTRACTED | 25 |
+| [Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks (Gigabit Infrastructure Act), as published in the Official Journal (Dutch)](sources/eu-gigabit-infrastructure-act-2024-1309.md) | VERIFIED | EXTRACTED | 84 |
 | [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |
 | [Regulation (EU) 2023/1230, machinery, Dutch consolidated text of 27 July 2026](sources/eu-machinery-regulation-2023-1230.md) | VERIFIED | EXTRACTED | 221 |
@@ -509,6 +520,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Regulation (EC) No 595/2009 on type approval for emissions of heavy-duty vehicles (Euro VI), consolidated Dutch text](sources/eu-regulation-595-2009.md) | VERIFIED | EXTRACTED | 37 |
 | [Regulation (EC) No 595/2009, consolidated version of 1 September 2020](sources/eu-regulation-595-2009-consolidated-2020-09-01.md) | VERIFIED | EXTRACTED | 39 |
 | [Regulation (EC) No 715/2007 on type approval for emissions of light vehicles (Euro 5 and 6), consolidated Dutch text](sources/eu-regulation-715-2007.md) | VERIFIED | EXTRACTED | 48 |
+| [Commission Delegated Regulation (EU) No 811/2013 supplementing Directive 2010/30/EU with regard to the energy labelling of space heaters, combination heaters, packages of space heater, temperature control and solar device and packages of combination heater, temperature control and solar device, as published in the Official Journal (Dutch)](sources/eu-space-heater-energy-labelling-regulation-811-2013.md) | VERIFIED | EXTRACTED | 51 |
 | [Agreement between the European Community and its Member States and the Swiss Confederation on the free movement of persons, consolidated to 1 January 2021, Dutch text; Annex II, part A lists Regulations 883/2004 and 987/2009 as amended up to Regulation (EU) No 517/2013; EUR-Lex consolidation, for information only ("dient louter ter informatie en is juridisch niet bindend"); only the Official Journal texts are authentic](sources/eu-switzerland-free-movement-agreement-consolidated-2021-01-01.md) | VERIFIED | EXTRACTED | 177 |
 | [Decision No 1/2012 of the EU-Switzerland Joint Committee of 31 March 2012 replacing Annex II (coordination of social security schemes) to the Agreement on the free movement of persons (2012/195/EU, OJ L 103, 13 April 2012, p. 51); in force the day after adoption (art. 3); Dutch text as published](sources/eu-switzerland-joint-committee-decision-1-2012.md) | VERIFIED | EXTRACTED | 21 |
 | [EU-Switzerland Joint Committee Decision No 1/2014 of 28 November 2014 amending Annex II (social security) to take in Regulations (EU) No 1244/2010, 465/2012 and 1224/2012](sources/eu-switzerland-joint-committee-decision-1-2014.md) | VERIFIED | EXTRACTED | 5 |
@@ -542,9 +554,12 @@ Sources: 1057. Passage ranges: 129090.
 | [Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated](sources/flemish-enforcement-framework-decree-2023.md) | VERIFIED | EXTRACTED | 206 |
 | [Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text](sources/flemish-enforcement-framework-decree-2023-codex.md) | VERIFIED | EXTRACTED | 214 |
 | [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 100 |
+| [Flemish government decree of 3 May 2019 amending various decrees on environment and agriculture (Gazette 26 September 2019, numac 2019014243), Justel text; art. 221 replaces the models of annex III of the central heating decree of 8 December 2006](sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md) | VERIFIED | EXTRACTED | 920 |
 | [Flemish government decree of 16 October 2026 on technical and legal-technical changes to decrees in the Environment policy area (incl. VLAREBO)](sources/flemish-environment-technical-amending-decree-2026-10-16.md) | VERIFIED | EXTRACTED | 81 |
 | [Flemish government decree of 23 December 2011 amending VLAREM I and VLAREM II to bring them up to date with the evolution of technology (Gazette 21 March 2012, numac 2012035294), Codex text; art. 197 repeals VLAREM II section 6.2.1 (arts. 6.2.1.1 to 6.2.1.4)](sources/flemish-environment-technical-update-decree-2011-12-23.md) | VERIFIED | EXTRACTED | 554 |
 | [Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28 July 2025, numac 2025005435), Codex consolidated text](sources/flemish-environmental-enforcement-government-decree-2025-05-23.md) | VERIFIED | EXTRACTED | 328 |
+| [Annex 18/4 (inspection protocol for the energy performance certificate, valid from 1 July 2025) to the Flemish ministerial decree of 28 December 2018, part IX: ventilation, as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 393 to 412, printed pages 126115 to 126134)](sources/flemish-epb-annex-18-4-ventilation-gazette.md) | VERIFIED | EXTRACTED | 40 |
+| [Flemish ministerial decree of 29 October 2024 amending the ministerial decree of 28 December 2018 on energy performance (art. 9 replaces annex 18/4 from 1 July 2025), as published in the Belgian Official Gazette of 8 November 2024, first edition (excerpt: PDF pages 2 to 8, printed pages 125724 to 125730)](sources/flemish-epb-ministerial-decree-2024-10-29-gazette.md) | VERIFIED | EXTRACTED | 56 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated French translation](sources/flemish-exceptional-transport-road-protection-decree-2013-fr.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 26 April 2024 amending the decree of 7 December 2018 on foreign workers, data to be supplied by subcontractors (inserts arts. 79/1 and 79/2) (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2024-04-26.md) | VERIFIED | EXTRACTED | 4 |
@@ -601,6 +616,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text](sources/flemish-vlarel-2010.md) | VERIFIED | EXTRACTED | 578 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III title III for the BAT conclusions on waste gas treatment in the chemical sector (numac 2025008482)](sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 186 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
+| [VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)](sources/flemish-vlarem-ii-1995-codex-2026-12-10.md) | VERIFIED | EXTRACTED | 6621 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text](sources/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 209 |
 | [VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
@@ -648,6 +664,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Ghent regulation of 19 November 2018 on annual authorisations to reserve parking places for containers and removal lifts](sources/ghent-parking-annual-permit-regulation-2018.md) | VERIFIED | EXTRACTED | 42 |
 | [Ghent tax on occupying the public domain for works, valid 1 February to 31 December 2026](sources/ghent-public-domain-works-tax-2026.md) | VERIFIED | EXTRACTED | 14 |
 | [Ghent tax on occupying public space for works, moves or deliveries, assessment years 2027 to 2031](sources/ghent-public-domain-works-tax-2027-2031.md) | FUTURE_EFFECTIVE | EXTRACTED | 13 |
+| [Ghent police regulation on public peace and safety, approved by the council on 29 September 2026 (published 1 October 2026)](sources/ghent-public-peace-safety-police-regulation-2026.md) | VERIFIED | EXTRACTED | 84 |
 | [Ghent police regulation on private occupation of the public road (chapter 6), as amended up to 20 December 2021](sources/ghent-public-road-occupation-police-regulation.md) | VERIFIED | EXTRACTED | 22 |
 | [Ghent retribution on utility works on the municipal public domain, amended up to 17 December 2025](sources/ghent-utility-works-retribution.md) | VERIFIED | EXTRACTED | 14 |
 | [Ghent police regulation on the execution of works, approved 3 December 1991, amended up to 27 June 2023](sources/ghent-works-execution-police-regulation.md) | VERIFIED | EXTRACTED | 20 |
@@ -726,9 +743,11 @@ Sources: 1057. Passage ranges: 129090.
 | [Royal decree of 20 November 2026 amending the KB/WIB 92 on the exemption from paying over withholding tax and the correction factor of art. 275 0/2 ITC](sources/kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree executing the Income Tax Code 1992 (KB/WIB 92), art. 2bis (yearly document for start-up loans), income 2026 (FisconetPlus's page for income 2027 was byte-identical), FisconetPlus](sources/kb-wib-92-art-2bis-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree of 27 August 1993 implementing the Income Tax Code 1992 (KB/WIB 92), Justel page; its consolidation is suspended, so the page holds the table of amending acts with the articles each changed](sources/kb-wib-92-justel-amendments-table.md) | VERIFIED | EXTRACTED | 534 |
+| [Flemish decree of 17 January 2014 amending the KLIP decree of 14 March 2008 as regards the handling of a plan request (Gazette 10 February 2014), Codex Vlaanderen open data](sources/klip-amendment-decree-2014-01-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Flemish government decree of 6 June 2014 on delegation for approving IMKL and PMKL and entry into force of the KLIP amendment of 17 January 2014](sources/klip-delegation-decree-2014.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 8 September 2017 on the fee for a KLIP plan request](sources/klip-fee-decree-2017.md) | VERIFIED | EXTRACTED | 7 |
 | [Flemish decree of 3 July 2026 implementing Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP decree](sources/klip-gigabit-decree-2026.md) | VERIFIED | EXTRACTED | 24 |
+| [Flemish decree of 3 July 2026 amending various regulations to implement Regulation (EU) 2024/1309 (gigabit infrastructure), amending the KLIP and GIPOD decrees (Gazette 13 July 2026, numac 2026005305), Justel text](sources/klip-gigabit-decree-2026-justel.md) | VERIFIED | EXTRACTED | 39 |
 | [Ministerial decree of 7 November 2025 approving version 3.0 of IMKL and PMKL](sources/klip-imkl-ministerial-decree-2025.md) | VERIFIED | EXTRACTED | 5 |
 | [Labour Act of 16 March 1971 (working time, overtime, Sunday and night work), Justel consolidated text](sources/labour-act-1971.md) | VERIFIED | EXTRACTED | 146 |
 | [Act of 18 May 2026 on miscellaneous labour provisions, arts. 19 to 21 amending the Act of 6 April 1960 and the royal decree of 30 May 1960](sources/labour-act-2026-05-18.md) | VERIFIED | EXTRACTED | 62 |
@@ -1008,6 +1027,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Walloon ministerial decree of 8 October 2026 approving the specific rules for fund B2 credits of the Fonds du Logement des familles nombreuses de Wallonie](sources/walloon-flw-specific-credit-rules-2026-10-08.md) | VERIFIED | EXTRACTED | 130 |
 | [Walloon government decree of 12 July 2007 on the technical regulation for gas distribution networks and access to them (R.T.GAZ), Wallex text (French)](sources/walloon-gas-distribution-technical-regulation-2007.md) | VERIFIED | EXTRACTED | 673 |
 | [Walloon Heritage Code (CoPat) of 28 September 2023, decretal part, consolidated; replaces the code of 26 April 2018](sources/walloon-heritage-code-2023.md) | VERIFIED | EXTRACTED | 210 |
+| [Walloon Heritage Code (Code wallon du patrimoine) of 28 September 2023, decretal part, consolidated, French (authentic text)](sources/walloon-heritage-code-2023-fr.md) | VERIFIED | EXTRACTED | 213 |
 | [Walloon government decree of 4 April 2019 on premiums for an energy audit, follow-up reports and energy-saving and renovation investments in a home, Wallex consolidated text (French)](sources/walloon-housing-premiums-decree-2019.md) | VERIFIED | EXTRACTED | 118 |
 | [Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), Justel consolidated text](sources/walloon-lez-decree-2019.md) | VERIFIED | EXTRACTED | 47 |
 | [Walloon decree of 17 January 2019 on air pollution from vehicle traffic (low-emission zones), French, consolidated to 16 September 2024](sources/walloon-lez-decree-2019-fr.md) | VERIFIED | EXTRACTED | 46 |
@@ -1123,6 +1143,7 @@ Sources: 1057. Passage ranges: 129090.
 | [OECCBB blog, INASTI withholding, art. 15/1 of royal decree no. 38 applicable on 30 October 2026, French (not law)](sources/oeccbb-inasti-withholding-2026-10-26.md) | SECONDARY_SOURCE | EXTRACTED | 30 |
 | [PC 124 barema A (workers travelling by train): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-a-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 9 |
 | [PC 124 barema B (workers travelling by other means): weekly travel cost refund and daily mobility allowance from 1 February 2026, under the CAO of 30 September 2019; copy published by ABVV Algemene Centrale, a signatory union (the registry deposit itself is not online)](sources/pc124-barema-b-2026-02-01.md) | SECONDARY_SOURCE | EXTRACTED | 23 |
+| [Justel list of the 185 implementing decrees of the Act of 12 April 1965 on the transport of gaseous and other products by pipeline](sources/pipelines-act-1965-implementing-decrees-list.md) | SECONDARY_SOURCE | EXTRACTED | 47 |
 | [Securex news on the construction calendar 2027 (unofficial): building holiday dates are recommendations of the social partners, binding only once in the work rules, plus the 2027 replacement days](sources/securex-construction-calendar-2027.md) | SECONDARY_SOURCE | EXTRACTED | 19 |
 | [Securex, form for the control document of deviations from a part-time schedule (not law)](sources/securex-part-time-control-document-form.md) | SECONDARY_SOURCE | EXTRACTED | 46 |
 | [Securex, FAQ on withholding on invoices in construction and cleaning (not law)](sources/securex-withholding-construction-cleaning-faq.md) | SECONDARY_SOURCE | EXTRACTED | 24 |
