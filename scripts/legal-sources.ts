@@ -137,7 +137,15 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'docx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -10778,6 +10786,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '988ce636c537e4d2d5dd9065a40a85efeadbfc4b13317898ed4511da024d47fd',
   },
   {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553165',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e',
+  },
+  {
     id: 'flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03',
     title:
       'VLAREM II annex 1 (classification list), rubrics 16 to 18.7, version from 3 November 2026, one Codex Vlaanderen article version with its table',
@@ -10798,6 +10817,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'json',
     sha256: '5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03',
+    title:
+      'VLAREM II annex 1 (classification list), rubrics 21 to 29.5.10, version from 3 November 2026, one Codex Vlaanderen article version with its table',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553168',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'd42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b',
   },
   {
     id: 'flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03',

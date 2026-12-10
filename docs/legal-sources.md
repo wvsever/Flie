@@ -1238,6 +1238,15 @@ Added later on 10 December 2026, for the follow-up of legal research P1-076 to P
 |---|---|---|---|---|---|---|
 | `flemish-vlarema-art-4-3-2-2027-01-01` | [Codex Vlaanderen](https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1512906), JSON; VLAREMA art. 4.3.2 (separate offering of business-waste streams), the version from 1 January 2027, saved on 10 December 2026 with its end date still to be set by the minister. The archived whole VLAREMA (`flemish-vlarema-2012`) indexes the version that ends on 31 December 2026 and holds this one only among its unindexed future versions; compared with it, § 1 adds 30° glass wool, 31° rock wool and 32° bituminous roofing or sealing material, and §§ 2 to 5 are unchanged | fetch | LEGISLATION | FUTURE_EFFECTIVE | 8,407 | `55b1e3c5e225763a13203c287293ec4dddad38c8b889f323ace800d8e246b4ff` |
 
+## Copies taken on 10 December 2026 (P1-081 to P1-085 follow-up)
+
+Two parts of the VLAREM II classification list that the [Fable review of P1-081 to P1-085](legal-knowledge/research-results/p1-081-085-review.md) named as not saved: rubric 15 (garages and vehicle depots) decides whether the two garage propositions reach a contractor's depot, and rubric 29.5 (blasting) bounds the blasting proposition. Found by listing the Codex article versions next to the saved rubric extracts.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03` | [Codex Vlaanderen open data](https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553165), VLAREM II annex 1, rubrics 10 to 15.6 (rubric 15, vehicles: garages, parking, washing), version from 3 November 2026, JSON with the table | fetch | LEGISLATION | VERIFIED | 119,751 | `973eeb4146f1e2a3b2e7ecb4b0f16ef0ab0d9a2b2ca384d20eedba871f8fd59e` |
+| `flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03` | [Codex Vlaanderen open data](https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553168), VLAREM II annex 1, rubrics 21 to 29.5.10 (rubric 29.5, surface treatment and blasting), version from 3 November 2026, JSON with the table | fetch | LEGISLATION | VERIFIED | 254,653 | `d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b` |
+
 ## What the texts say
 
 Read on 3 December 2026 from the copies above; sections added later give their own reading date. This records wording for the register; it is not legal advice, nothing here has been validated by a specialist, and it builds no rule.
