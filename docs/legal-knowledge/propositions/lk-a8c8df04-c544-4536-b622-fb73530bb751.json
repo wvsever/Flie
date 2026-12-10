@@ -138,54 +138,102 @@
       "versionStart": "2026-11-03",
       "versionEnd": "2026-12-10",
       "quote": "- “gevaarlijke vloeistoffen van groep 1”: ontvlambare vloeistoffen van gevarencategorie 1, 2 en 3 volgens de CLP-verordening met een vlampunt lager dan 55 °C;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-9754b1bf44fd01587c929551",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "1° voor de opslag van gevaarlijke vloeistoffen van groep 1,ontploffingsgevaarlijke vloeistoffen gekenmerkt door gevarenpictogram GHS01 of acuut toxische vloeistoffen van gevarencategorie 1 en 2, de grootste van de volgende waarden:"
     }
   ],
   "actor": {
     "text": "The operator of a store of dangerous liquids in fixed tanks or portable containers with a bund (subsection 5.17.4.3).",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "action": {
     "text": "Provides a bund with at least the minimum capacity for the location, the liquid group and the type of container.",
-    "evidenceIds": ["e2", "e4", "e9", "e11"]
+    "evidenceIds": [
+      "e2",
+      "e4",
+      "e9",
+      "e11"
+    ]
   },
   "conditions": [
     {
       "text": "Inside a water catchment area or protection zone: total capacity of all tanks or containers in the bund.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     },
     {
       "text": "Outside, fixed tanks, group 1, GHS01 or acutely toxic (category 1-2) liquids: the larger of the largest tank plus 25% of the others, or half the total; group 1 liquids in above-ground rooms and cellars: the total; other dangerous liquids: the largest tank.",
-      "evidenceIds": ["e4", "e5", "e6", "e7", "e13"]
+      "evidenceIds": [
+        "e14",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e13"
+      ]
     },
     {
       "text": "With different hazard pictograms in one bund, the strictest rule applies.",
-      "evidenceIds": ["e8"]
+      "evidenceIds": [
+        "e8"
+      ]
     },
     {
       "text": "Outside protected zones, portable containers: group 2 and 3 liquids at least 10% of the total; group 1 liquids 25%; always at least the largest container.",
-      "evidenceIds": ["e9", "e10", "e11"]
+      "evidenceIds": [
+        "e9",
+        "e10",
+        "e11"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Double-walled tanks with a permanent leak-detection system are not counted for fixed-tank bunds outside protected zones.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     },
     {
       "text": "For group 1 liquids in portable containers the 25% may be reduced to 10% with a suitable fire-extinguishing installation agreed with the competent fire service.",
-      "evidenceIds": ["e12"]
+      "evidenceIds": [
+        "e12"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Article version recorded as in force from 1 June 2015.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "100% in protected zones; 25%/50%/100%/largest tank for fixed tanks by group; 10% (group 2-3) or 25% (group 1, reducible to 10%) for portable containers, never below the largest container.",
-      "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e9", "e11", "e12"]
+      "evidenceIds": [
+        "e2",
+        "e4",
+        "e5",
+        "e6",
+        "e7",
+        "e9",
+        "e11",
+        "e12"
+      ]
     }
   ],
   "limitations": [
@@ -199,5 +247,13 @@
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "The quoted version of VLAREM II art. 1.1.2 ends on 10 December 2026. Art. 1 of the Flemish government decree of 1 October 2026 on air quality (flemish-air-quality-decree-2026-10-01, in force 11 December 2026) replaces only the definitions under \"Luchtverontreiniging: milieukwaliteitsnormen en beleidstaken (deel 2)\"; the definitions quoted here are not among them, so their wording should carry over unchanged. Requote the version from 11 December 2026 once the consolidated text is resaved."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -58,7 +58,7 @@
       "versionId": "",
       "versionStart": "2026-01-01",
       "versionEnd": "",
-      "quote": "2° het in het eerste lid bedoelde attest is niet vereist voor de kleine installaties, namelijk installaties waar­van de no­minale koelmiddelinhoud minder bedraagt dan:"
+      "quote": "2° het in het eerste lid bedoelde attest is niet vereist voor de kleine installaties, namelijk installaties waar­van de no­minale koelmiddelinhoud minder bedraagt dan:\na) voor installaties met een koelmiddel dat geen gevarenpictogram GHS02, GHS06 of GHS07 draagt:"
     },
     {
       "id": "e6",
@@ -108,7 +108,7 @@
       "versionId": "",
       "versionStart": "2026-01-01",
       "versionEnd": "",
-      "quote": "3° het attest, vermeld in het eerste lid, is niet vereist voor installaties die beantwoorden aan de voorwaarden, vermeld in de volgende besluiten:"
+      "quote": "3° het attest, vermeld in het eerste lid, is niet vereist voor installaties die beantwoorden aan de voorwaarden, vermeld in de volgende besluiten:\na) het koninklijk besluit van 21 april 2016 betreffende het op de markt brengen van elektrisch materiaal;\nb) het koninklijk besluit van 12 augustus 2008 betreffende het op de markt brengen van machines;"
     },
     {
       "id": "e11",
@@ -129,37 +129,72 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "4° de handelingen, voorafgaand aan de ingebruik­name van een koelinstallatie of een warmtepomp, moeten gebeuren con­form de bepalingen van de norm EN 378 of een ge­lijkwaar­dige code van goede praktijk."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5e16bd475214ec7e16606597",
+      "versionId": "",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "b) de constructie van de druktoestellen beant­woordt aan een erkende norm zoals CEN, ASME, CO­DAP, AD merkblatt BS5500, Kema of elke andere gelijk­waardige norm;\nc) de installaties, met inbegrip van de leidingen, koppelin­gen, en alle andere onderdelen die koel­mid­del bevatten zijn gebouwd volgens een erkende code van goede praktijk zoals bij­voorbeeld de EN-378 of een gelijkwaardige code van goede prak­tijk;"
     }
   ],
   "actor": {
     "text": "The operator of the refrigeration installation or heat pump; the certificate is drawn up by the builder or an environmental expert (pressure equipment or tanks discipline).",
-    "evidenceIds": ["e3"]
+    "evidenceIds": [
+      "e3"
+    ]
   },
   "action": {
     "text": "Keeps available for the supervising official a certificate showing successful pressure tests, construction to a recognised standard and construction of refrigerant-containing parts to a code of good practice such as EN 378, and has pre-commissioning operations done in line with EN 378.",
-    "evidenceIds": ["e2", "e3", "e4", "e12"]
+    "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e13",
+      "e12"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "No certificate for small installations below the nominal-charge limits per refrigerant class.",
-      "evidenceIds": ["e5", "e6", "e7", "e8", "e9"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ]
     },
     {
       "text": "No certificate for installations meeting the royal decrees on electrical equipment, machinery or pressure equipment.",
-      "evidenceIds": ["e10", "e11"]
+      "evidenceIds": [
+        "e10",
+        "e11"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Article version from 1 January 2026.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Small-installation limits: 10 kg (thermostatic or electronic expansion valve) or 3 kg (capillary) for refrigerants without GHS02, GHS06 or GHS07; 2.5 kg for GHS07 or flammable with LFL of 3.5 % or more; 1 kg for GHS06 or flammable with LFL below 3.5 % (such as propane, isobutane). Pressure tests at least 1.5 × p for installations above 100 kPa absolute.",
-      "evidenceIds": ["e4", "e6", "e7", "e8", "e9"]
+      "evidenceIds": [
+        "e4",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+      ]
     }
   ],
   "limitations": [
@@ -168,5 +203,13 @@
     "The pressure-test table is extracted as a flattened row ('>= 1,5 x p' repeated); the passage contains many soft hyphens, which the quotes keep. Most packaged split and monobloc heat pumps for dwellings likely fall under the small-installation or CE-marking exemptions, but that was not verified per product.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
