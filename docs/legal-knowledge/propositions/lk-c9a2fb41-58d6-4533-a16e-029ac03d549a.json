@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c9a2fb41-58d6-4533-a16e-029ac03d549a",
+  "kind": "obligation",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026): the renovation allowance is calculated on invoices in the name of the applicant, the adult(s) living with the applicant or the housing company, dated no more than two years before and not after the application date, for works carried out by a contractor issuing invoices under Royal Decree no. 1 of 29 December 1992 (VAT) or by a recognised local service-economy service, with enough information on the exact nature and extent of the works; for category 6° only, invoices for materials the applicant placed personally also count",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
+    "REG-019a5498-2f02-43db-8529-6529811af2ee"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§1. Het bedrag van de tegemoetkoming wordt berekend op basis van de facturen die daarvoor voorgelegd zijn op naam van de aanvrager of de meerderjarige persoon of personen met wie de aanvrager samenwoont, of de woonmaatschappij, en die niet dateren van meer dan twee jaar voor de aanvraagdatum, noch van na de aanvraagdatum."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "1° werkzaamheden die uitgevoerd zijn door een aannemer die daarvoor facturen afgeeft conform het koninklijk besluit nr. 1 van 29 december 1992 met betrekking tot de regeling voor de voldoening van de belasting over de toegevoegde waarde of op werkzaamheden uitgevoerd door een dienst die erkend is voor de lokale diensteneconomie conform artikel 4 van het decreet van 22 december 2006 houdende de lokale diensteneconomie; De facturen bevatten voldoende informatie over de juiste aard en omvang van de werkzaamheden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "2° de aankoop van materialen of uitrustingsgoederen die de aanvrager zelf heeft verwerkt of geplaatst voor werkzaamheden uit te voeren in de categorieën, vermeld in artikel 5.189, § 2, eerste lid, 6° ;"
+    }
+  ],
+  "actor": {
+    "text": "Contractor issuing the invoices (and the applicant who submits them).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Invoices must be in the applicant's (or co-resident adult's or housing company's) name, be VAT invoices under Royal Decree no. 1 from a contractor, and describe the exact nature and extent of the works.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Materials or equipment placed by the applicant personally count only for category 6° (electricity and plumbing preparation).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Works by a service recognised for the local service economy also count.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Invoice date at most two years before the application date and not after it.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.191 is shown in its version from 1 January 2026 (version ID 1536102). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Royal Decree no. 1 (VAT invoicing) and the ministerial technical decree on what the invoice and the contractor's attestation must state were not read here (see REG-4a1509f9 progress notes).",
+    "This is the clearest contractor-facing rule of the chapter: a quote and invoice template could carry the customer's name, the address of the premium dwelling and a description of nature and extent per category. Flie must not tell a customer that an invoice qualifies or compute the allowance.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
