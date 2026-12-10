@@ -3018,6 +3018,18 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f',
   },
   {
+    id: 'flemish-housing-codex-decree-2020-07-17',
+    title:
+      'Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1033810/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96',
+  },
+
+  {
     id: 'brussels-renovation-premiums-annex-1-2023',
     title:
       'Belgian Official Gazette of 20 January 2023, edition 2, with the Brussels ministerial decree of 19 December 2022 replacing annex I (eligible works) of the ministerial decree of 31 March 2022, page 124 onwards',
@@ -7562,6 +7574,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b',
   },
   {
+    id: 'flemish-exceptional-transport-road-protection-decree-2013-fr',
+    title:
+      'Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated French translation',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2013/12/20/2014200384/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '255f3c34b1236476698a054a7c32f74922dd4572c6956b56932f2ee2633fef38',
+  },
+  {
     id: 'flemish-energy-premiums-ministerial-decree-2022-05-20',
     title:
       'Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette text',
@@ -7571,6 +7594,42 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521',
+  },
+  {
+    id: 'flemish-energy-premiums-ministerial-decree-2022-05-20-last-version',
+    title:
+      'Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel archived version 3 (text as amended in 2022 and 2024, before its repeal on 1 July 2025)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arch=003&lg_txt=nl&type=&sort=&numac_search=2022032229&cn_search=2022052009&caller=eli&&view_numac=2022052009nl',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '2022-07-01',
+    effectiveTo: '2025-06-30',
+    ext: 'html',
+    sha256: 'ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd',
+  },
+
+  {
+    id: 'flemish-energy-premiums-amendment-ministerial-decree-2022-06-29',
+    title:
+      'Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy premiums (hybrid heat pumps)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/06/29/2022015167/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5',
+  },
+  {
+    id: 'flemish-energy-premiums-amendment-ministerial-decree-2024-04-15',
+    title:
+      'Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/04/15/2024003863/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754',
   },
   {
     id: 'mobility-allowance-ceiling-royal-decree-2020-03-26',
