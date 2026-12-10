@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
   "kind": "threshold",
-  "title": "Tax-part limitation certificate: 20-day validity and 15% comparison",
+  "title": "Tax-part limitation certificate: the payer's invitation, the 15% fallback after one month, 20-day validity (guidance) and the 15% comparison",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -85,17 +85,61 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "wanneer het factuurbedrag hoger is dan 7143 euro (excl. btw)"
+    },
+    {
+      "id": "e9",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de opdrachtgever of aannemer met behulp van die gegevensbank vaststelt dat hij de in de paragrafen 1 en 2 vermelde inhoudingen moet doen"
+    },
+    {
+      "id": "e10",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft"
+    },
+    {
+      "id": "e11",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning bepaalt de geldigheidstermijn van dit attest."
+    },
+    {
+      "id": "e12",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer hij het attest niet binnen de maand na de aanvraag overlegt, is de opdrachtgever of de aannemer ertoe gehouden 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde, in te houden en te storten."
     }
   ],
   "actor": {
-    "text": "The (sub)contractor (requests the FOD Financiën certificate) and the payer (applies it).",
-    "evidenceIds": ["e1"]
+    "text": "The payer (client or contractor) invites the co-contractor to provide a certificate of the amount of its debts, and applies it; the (sub)contractor (the co-contractor) requests the FOD Financiën certificate.",
+    "evidenceIds": ["e1", "e10"]
   },
   "action": {
-    "text": "If paying within the certificate's validity, the payer limits the tax withholding to the amount owed on the certificate when that is less than 15% of the amount payable (excl. VAT), otherwise withholds 15% (excl. VAT). RSZ's FAQ words the base as the total invoice amount; art. 55, §§ 1 and 2 of the Recovery Code take 15% of the amount the payer owes, excl. VAT, which differs from the invoice total for a part payment. The withholding is in any case capped at the debts at the time of payment (art. 55, § 3).",
-    "evidenceIds": ["e3", "e4", "e6", "e7"]
+    "text": "Art. 55, § 5 of the Recovery Code: when the payer finds through the FOD Financiën database that it must make the withholdings of §§ 1 and 2, and the invoice presented is at least EUR 7,143, it invites its co-contractor to provide a certificate showing the amount of the debt (taking the debt into account on the day it is drawn up). If the co-contractor confirms that its tax and non-tax debts exceed the withholdings to be made, or does not provide the certificate within one month after the request, the payer must withhold and pay over 15% of the amount it owes, excluding VAT. If the certificate is provided and the payer pays within its validity, the payer (RSZ's FAQ) limits the tax withholding to the amount owed on the certificate when that is less than 15% of the amount payable (excl. VAT), otherwise withholds 15% (excl. VAT). RSZ's FAQ words the base as the total invoice amount; art. 55, §§ 1 and 2 of the Recovery Code take 15% of the amount the payer owes, excl. VAT, which differs from the invoice total for a part payment. The withholding is in any case capped at the debts at the time of payment (art. 55, § 3).",
+    "evidenceIds": ["e3", "e4", "e6", "e7", "e10", "e12"]
   },
   "conditions": [
+    {
+      "text": "The payer has found through the FOD Financiën database that it must make the withholdings of §§ 1 and 2 of art. 55; only then does it invite the co-contractor to provide the certificate.",
+      "evidenceIds": ["e9"]
+    },
     {
       "text": "The certificate route applies to invoices whose amount is higher than or equal to EUR 7,143: art. 55, § 5 of the Recovery Code says 'hoger is dan of gelijk aan 7.143 euro' and names no VAT basis. This is the default, the law being the legal instrument; the VAT basis of the amount is therefore not fixed by the law text and is unknown here. See lk-72747e17-681b-444b-afae-a33dd8e23edc (statute) and lk-a720aeae-8271-4660-a27d-9f77632bcf5e (FOD circular) for the same rule from other sources.",
       "evidenceIds": ["e5"]
@@ -107,13 +151,21 @@
     {
       "text": "Payment is made within the 20-day validity of the certificate.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "No certificate within one month after the request, or the co-contractor confirms debts above the withholdings to be made: the 15% withholding applies in full (art. 55, § 5, second paragraph). A payer therefore does not wait for a certificate beyond that month.",
+      "evidenceIds": ["e12"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Certificate valid for 20 days.",
-      "evidenceIds": ["e2"]
+      "text": "RSZ guidance: the certificate is valid for 20 days; the binding validity period is set by royal decree (art. 55, § 5: 'De Koning bepaalt de geldigheidstermijn'), which is not archived.",
+      "evidenceIds": ["e2", "e11"]
+    },
+    {
+      "text": "The co-contractor has one month after the payer's request to provide the certificate; after that the 15% withholding applies.",
+      "evidenceIds": ["e12"]
     }
   ],
   "quantities": [
@@ -127,7 +179,8 @@
     "Threshold: the boundary (higher than or equal versus higher than) and the VAT basis differ between the law text and RSZ's FAQ; both readings are shown in the conditions, the default is the law's wording without a VAT basis, and the point is recorded as row 25 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d (company value if built).",
     "The case where the certificate amount equals exactly 15% needs no separate rule: at equality both branches give the same amount, and art. 55, § 3 of the Recovery Code caps the withholding at the debts at the time of payment.",
     "The 20-day validity is stated here on RSZ guidance only; art. 55, § 5 leaves the period to the King and FOD circular 2024/C/88 repeats 20 days. The royal decree fixing it was not located in the archive. What applies when payment falls after the 20 days is not claimed.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-10: the statutory steps of art. 55, § 5 are added (the payer's invitation to the co-contractor, and the full 15% withholding when no certificate is provided within one month after the request or when the co-contractor confirms debts above the withholdings), which the earlier text, built from RSZ's two branches, omitted. The 20-day validity is shown as RSZ guidance, not as a statutory value: the royal decree that fixes it was not located in the archive."
   ],
   "secondOpinions": [
     {

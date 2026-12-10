@@ -67,7 +67,7 @@ class Case(unittest.TestCase):
         members = members or [p["id"] for p in props]
         manifest = {"pilot": "T", "manifestSha256": "x", "propositions": [
             {"id": i, "stratum": "s", "sha256": frozen[i]} for i in members]}
-        records = queue._records(raw, SOURCES, results, digest_of, None, None)
+        records = queue._records(raw, SOURCES, results, digest_of, {i: True for i in raw}, {i: True for i in raw})
         return reconcile.report(manifest, {}, records, [(f"f{n}.json", r) for n, r in enumerate(results)])
 
     def row(self, rep, n):

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
   "kind": "exception",
   "title": "Royal decree of 12 March 2003, arts. 1, 4° and 2: a light accident (no wage loss or incapacity, only care on site not needing a doctor) recorded in the first-aid register of Codex art. I.5-6 § 3 need not be declared to the insurer; if it later worsens, it is declared within eight days from the day after the employer learns of it",
@@ -68,16 +68,6 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(3)<KB 2024-04-24/04, art. 29, 009; Inwerkingtreding : 13-05-2024>"
-    },
-    {
-      "id": "e7",
-      "sourceId": "accident-declaration-royal-decree-2003",
-      "sourceSha256": "b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3",
-      "passageId": "p-944d2b380dbce80696c973cb",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "zal de toepassing van de bepalingen die de aangifte van de lichte ongevallen regelen jaarlijks evalueren."
     }
   ],
   "actor": {
@@ -92,10 +82,6 @@
     {
       "text": "A light accident is one that caused neither wage loss nor incapacity for work, and only required care not needing a doctor's intervention, given after the accident and only at the place where the employment contract is performed.",
       "evidenceIds": ["e1"]
-    },
-    {
-      "text": "The management committee for work accidents evaluates the light-accident rules annually.",
-      "evidenceIds": ["e7"]
     }
   ],
   "exceptions": [],
@@ -108,6 +94,7 @@
   "quantities": [],
   "limitations": [
     "Research package rq-3a8c6ba091f804584aeede48fb4ecad6. Art. 1 (passage p-ddb37ea9a1cf3bd9f36fdb26) is outside the package and cited for the definition. The word for doctor ('arts') in the definition was substituted by royal decree of 7 November 2021 (in force 12 December 2021), per the footnotes.",
+    "LR5 improvement 2026-12-10: the annual evaluation of the light-accident rules by the management committee for work accidents (Fedris) is a duty of that body, not a condition of the employer's exemption; it is context only (archived text: 'zal de toepassing van de bepalingen die de aangifte van de lichte ongevallen regelen jaarlijks evalueren'; the evidence item was removed because it is no longer a claim of this record). An EXCEPTION_TO relationship to the general declaration duty in lk-58583efa-c85d-4eba-8db6-6f0e89729f03 was added.",
     "The Code on well-being at work is archived (wellbeing-at-work-code-2017). Its art. I.5-6 § 3 (passage p-3b85e8fa9c94d4863ee07041) requires the employer to keep a register in which the worker who gives first aid records their name, the victim's name, the place, date, time, description and circumstances of the accident or illness, the nature, date and time of the intervention and the identity of any witnesses. That article is not quoted as evidence here and its other rules were not checked. The power to exempt light accidents comes from art. 62 of the Accidents at Work Act (the King may set special rules), which is not quoted here either.",
     "Research package rq-248abcb9f1742b5331e06a4a3f1c6b86 (royal decree of 24 April 2024) was read; its assigned passages do not contain art. 29, whose effect is cited here from the consolidated 2003 decree's footnote.",
     "Source: royal decree of 12 March 2003 on the manner and time limit for declaring a work accident, Justel consolidated text as archived (accident-declaration-royal-decree-2003; text updated to 3 May 2024, last amendment by royal decree of 24 April 2024 in force 13 May 2024). The passages have no version ID; force on the research date (8 December 2026) and any later amendment were not verified.",
@@ -123,14 +110,13 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "ac8a1d6dfe2f2266e21ae0eb4e84bf58f1830c89d4b79197706e4f2a4e1e122d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 1 to 9 of the archived consolidated royal decree of 12 March 2003 on declaring a work accident, with its amendment footnotes; arts. 1, 4° and 2, third and fourth paragraphs, give the light-accident definition, the exemption for accidents entered in the first-aid register and the eight days after a worsening. It applies to a company that runs Flie as the employer who must declare a worker's accident to its insurer; Flie itself files nothing."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+      "evidenceIds": ["e2", "e3"],
+      "note": "Art. 2, third paragraph, derogates from the first paragraph (the eight-day declaration duty held in lk-58583efa-c85d-4eba-8db6-6f0e89729f03): 'In afwijking van het eerste lid' a recorded light accident is not declared."
+    }
+  ]
 }

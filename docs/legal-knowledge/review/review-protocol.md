@@ -6,7 +6,29 @@ Status: planned. Applies to newly scheduled review work after implementation; le
 
 ## Roles and independence
 
-The research author extracts distinct claims, cites original passages and records uncertainty. An improvement agent may correct, split, merge or supersede them. A semantic reviewer independently reads the original source and surrounding provisions, before seeing another reviewer's conclusion where practical. The formal reviewer must be Fable or Opus under existing project decisions and must not be the same agent session that authored or last substantively modified the final proposition. Record model family, actual session/run identifier (non-secret), date, revision digest and scope; a model label alone does not establish independence. Do not fabricate identities or attestations. For P0, require two independent model families (Fable and Opus) to agree on the final revision for the factory readiness gate. If one modifies the record, obtain independent rechecks against that revision; never carry over approval from an earlier digest. If unavailable, keep the gate pending. Other propositions require one authorized independent formal reviewer; use a second when material interpretation is disputed. Neither review is legal certification.
+The research author extracts distinct claims, cites original passages and records uncertainty. An improvement agent may correct, split, merge or supersede them. A semantic reviewer independently reads the original source and surrounding provisions, before seeing another reviewer's conclusion where practical. The formal `review` record is written only from a Fable or Opus pass under existing project decisions (a Sonnet pass counts for the factory gate under the policy, never as the formal review), and that session must not be the same agent session that authored or last substantively modified the final proposition. Record model family, actual session/run identifier (non-secret), date, revision digest and scope; a model label alone does not establish independence. Do not fabricate identities or attestations. Who must pass a proposition is set by the versioned review policy (below). Two sessions of one model family are two sessions, never two families. If one modifies the record, obtain independent rechecks against that revision; never carry over approval from an earlier digest. If unavailable, keep the gate pending. Other propositions require one authorized independent formal reviewer; use a second when material interpretation is disputed. Neither review is legal certification.
+
+## Review policy and protocol 1.1.0
+
+The gate reads `docs/legal-knowledge/review/policy/review-policy-<version>.json`. The highest version is current. Policy 1.0.0 is the original rule (P0: Fable and Opus; otherwise Fable or Opus). Policy 2.0.0 is current and honours 1.0.0:
+
+| Priority | Requirement under 2.0.0 |
+|---|---|
+| P0 | Two separate Opus sessions, each attesting a blind assessment (made without seeing the other conclusions on that digest) |
+| P1 and UNKNOWN | A Sonnet or Opus review and a different Opus session |
+| P2, P3 | A Sonnet or Opus review. An Opus audit session is added for 10% (P2) or 5% (P3) of IDs, picked by SHA-256 of `<seed>:<id>` |
+
+One session fills at most one requirement. A blind requirement accepts only a pass whose attestation says `blind`. Blindness is pairwise: a session cannot have seen a conclusion written after it finished, so the earliest-finished session counts as blind when every other session of the pair attests blindness and finished later (this lets a pilot Opus pass pair with a later blind Opus pass). A proposition is factory-ready when no blocking objection stands and the gate is met under the current policy or under an honoured policy (using only results made under that policy). A gate met under an honoured policy lasts only while the digest it bound is unchanged. The record reports which policy met the gate.
+
+Results use protocol 1.1.0 for new work. Protocol 1.0.0 result files stay valid and unchanged; they count as made under policy 1.0.0.
+
+- A 1.1.0 result names `policyVersion`. A REVIEWER must belong to that policy's qualifying families.
+- Every REVIEWER PASS item has an `attestation`: `propositionSha256` (the input digest), `policyVersion`, `evidenceRead` and `contextRead` (both true), `applicability` (`CONFIRMED`, `NOT_APPLICABLE` or `NOT_CHECKED`, with `applicabilityBasis` unless not checked) and `blind` (only in an initial review).
+- A result with a PASS item has checks of kind `EVIDENCE` and `GRAPH` that passed.
+- `dependencyDigests` maps each `DEPENDS_ON`, `EXCEPTION_TO` and `DEFINES` target to the digest the reviewer read. A pass counts only if every such target is named with its current digest; otherwise the record is reported as "stale: dependency … changed" or "dependency digests not bound". For a gate honoured from 1.0.0 the missing binding is only a warning ("dependencies not bound (legacy)"), because those results never recorded it. This is a known limit of honouring old results.
+- An improver that marks a CRITICAL or MAJOR finding RESOLVED, BOUNDED or DISMISSED gives `resolutionNote` and `resolutionEvidence` (evidence IDs or passage IDs). An item whose output digest differs from its input gives `changeKind` (`SUBSTANTIVE`, `NON_MATERIAL` or `STALE_LIMITATION`).
+
+Readiness needs an explicit pass of the evidence check and the graph check on the current digest. A missing check is "not validated" and never ready. Each record reports separately: `structural` (evidence), `graph`, `formalStatus`, `applicability` (VERIFIED when a counted pass confirmed it), `factoryReady`, `gatePolicy` and `auditSelected`. Factory readiness is not formal review and not legal certification.
 
 ## Workflow
 

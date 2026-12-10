@@ -4,7 +4,7 @@
   "kind": "threshold",
   "title": "Royal decree of 27 December 2007, article 31: declaration-of-works exemptions below 30,000 and 5,000 euro",
   "actor": {
-    "text": "Contractor under article 30bis, § 7, of the Act of 27 June 1969.",
+    "text": "Contractor under article 30bis, § 7, of the Act of 27 June 1969 (art. 31 names 'aannemers'; whether it also reaches persons treated as a contractor under § 7, such as an own-account developer, is not stated in the text read and is unknown).",
     "evidenceIds": ["e1"]
   },
   "action": {
@@ -12,7 +12,16 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The thresholds do not apply to the works of art. 30bis, § 1, 1°, b) that must be the subject of a prior notice for the protection of the safety and health of workers under the Act of 4 August 1996 (art. 30bis, § 9, third paragraph, which art. 31 implements): for those works § 7 applies whatever the amount.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Once art. 49 of the Programme Act of 26 December 2022 is in force, the archived future-law version of art. 30bis, § 9 also makes the limitation of § 7 inapplicable to maintenance and/or cleaning activities. Its in-force date is not determined in the archive and is unknown here; the current consolidated text does not contain the sentence.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [
     {
       "text": "The EUR 30,000 and EUR 5,000 limits are annotated as inserted by royal decree 2013-12-21/07, art. 3, with entry into force on 1 January 2014; the annotation is not itself the legal instrument.",
@@ -37,7 +46,8 @@
     "Cross-check 2026-12-08: NSSO instructions are now partly archived as rsz-catena-chain-declaration-faq (RSZ guidance, not law; p-85f26ca7ca897d3fea272a0f, p-c1c796e0317a5ad8f77d655e). It states the exception 'from 1 January 2014' as: no subcontractor and a total amount excluding VAT below EUR 30,000, or a single subcontractor and a total amount excluding VAT below EUR 5,000; amounts are computed per contract (total for fixed-term work, yearly invoicing for open-ended work); if a condition stops being met during the works the contractor must inform the NSSO at once and declare. Its example (two subcontractors, contract value EUR 600, declaration required) and its wording 'het totaalbedrag' read the EUR 5,000 as the total amount of the contract, not only the subcontracted part; this is the administration's reading, not a ruling on the text.",
     "Cross-check 2026-12-08: the same FAQ (p-b6db50a680cb8d09b84670a7) applies the same EUR 30,000 / EUR 5,000 thresholds to cleaning of immovable property under the Programme Act of 26 December 2022. programme-act-2022-12-26 art. 49 (p-27cb870173d7974c2e43d2a2, as amended by the Act of 5 November 2023) would make the § 9 threshold limitation inapplicable to such cleaning and maintenance, but art. 52 (p-2751d491bbf7b924a6bd4afb) leaves its entry into force to the King, and the consolidated art. 30bis, § 9 in social-security-act-1969 (p-d256381376ae461ceb970f84, p-424476065e5497d5fae724d0; text updated to 2 July 2026) does not contain that sentence. The FAQ therefore matches the consolidated text; whether art. 49 has since been brought into force was not found in the archive.",
     "Cross-check 2026-12-09 (RSZ notice, not law; rsz-withholding-contractors-clients-notice p-33970e9d69e24ef0ef666a39, p-c64116fc750852c466d7bd44): RSZ applies the EUR 30,000 and EUR 5,000 exemptions, from 1 January 2014, to art. 30bis only; for the art. 30ter sectors all contracts are declared 'ongeacht het bedrag', which fits art. 31 naming only art. 30bis, § 7. The notice words the EUR 5,000 as the amount of 'werken' with one single subcontractor and does not resolve whether that is the whole contract or the subcontracted part.",
-    "Cross-check 2026-12-09 (guidance, not law; rsz-checkinatwork-faq-2025-10-15 passage p-4df8753d33f184739255ac32): RSZ states that on 15 October 2025 no royal decree implementing Programme Act 2022 art. 49 existed, so the EUR 30,000 and EUR 5,000 limits still applied to cleaning. This narrows the open point to the period after that date."
+    "Cross-check 2026-12-09 (guidance, not law; rsz-checkinatwork-faq-2025-10-15 passage p-4df8753d33f184739255ac32): RSZ states that on 15 October 2025 no royal decree implementing Programme Act 2022 art. 49 existed, so the EUR 30,000 and EUR 5,000 limits still applied to cleaning. This narrows the open point to the period after that date.",
+    "LR5 improvement 2026-12-10: the exception for the works that require a prior safety notice (§ 9, third paragraph) is now a structured exception instead of a limitation note, so the thresholds are not read as exempting those works. The archived future-law version of § 9 (p-af1069c8c6ad47cdba6ebd46, footnote 14: Programme Act of 26 December 2022 art. 49, in force 'onbepaald') contains the maintenance and cleaning sentence that the current consolidated version lacks, as the earlier cross-check said; the open point for the period after 15 October 2025 stays open. The RSZ reading of the EUR 5,000 as the whole contract remains guidance, not a ruling on the text."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
@@ -71,6 +81,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<KB 2013-12-21/07, art. 3, 007; Inwerkingtreding : 01-01-2014>"
+    },
+    {
+      "id": "e4",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De beperkingen bedoeld in het eerste en tweede lid zijn niet van toepassing op de werken bedoeld in"
+    },
+    {
+      "id": "e5",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die het voorwerp moeten zijn van een voorafgaande aangifte met het oog op de bescherming van de veiligheid en de gezondheid van de werknemers"
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-af1069c8c6ad47cdba6ebd46",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "geldt niet voor onderhouds- en/of reinigingsactiviteiten."
     }
   ],
   "secondOpinions": [

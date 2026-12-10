@@ -3,30 +3,27 @@
   "pilot": "LR4-A",
   "manifestSha256": "ccb87be840ce3e7af080d9425f7ebe3854c7129e520984c2c3111a063631c56f",
   "count": 100,
-  "resultFiles": 48,
+  "resultFiles": 74,
   "resultErrors": [],
   "aggregates": {
     "outcomes": {
-      "READY": 87,
+      "READY": 89,
       "NOT_READY_OPEN_FINDING": 0,
-      "NOT_READY_PENDING_REVIEW": 3,
+      "NOT_READY_PENDING_REVIEW": 0,
       "BLOCKED": 0,
-      "REPLACED_ALL_SUCCESSORS_READY": 6,
-      "REPLACED_SOME_SUCCESSORS_NOT_READY": 3,
+      "REPLACED_ALL_SUCCESSORS_READY": 10,
+      "REPLACED_SOME_SUCCESSORS_NOT_READY": 0,
       "UNCHANGED_REJECTED": 0,
       "HISTORICAL_NO_SUCCESSOR": 1
     },
     "byStratum": {
       "attendance-declaration": {
-        "NOT_READY_PENDING_REVIEW": 1,
         "READY": 21,
-        "REPLACED_ALL_SUCCESSORS_READY": 1,
-        "REPLACED_SOME_SUCCESSORS_NOT_READY": 2
+        "REPLACED_ALL_SUCCESSORS_READY": 4
       },
       "employment": {
         "READY": 16,
-        "REPLACED_ALL_SUCCESSORS_READY": 3,
-        "REPLACED_SOME_SUCCESSORS_NOT_READY": 1
+        "REPLACED_ALL_SUCCESSORS_READY": 4
       },
       "environment": {
         "HISTORICAL_NO_SUCCESSOR": 1,
@@ -37,117 +34,116 @@
         "READY": 15
       },
       "withholding": {
-        "NOT_READY_PENDING_REVIEW": 2,
-        "READY": 22,
+        "READY": 24,
         "REPLACED_ALL_SUCCESSORS_READY": 1
       }
     },
     "byGatePriority": {
       "P0": {
-        "NOT_READY_PENDING_REVIEW": 3,
-        "READY": 59,
-        "REPLACED_ALL_SUCCESSORS_READY": 5,
-        "REPLACED_SOME_SUCCESSORS_NOT_READY": 3
+        "READY": 60,
+        "REPLACED_ALL_SUCCESSORS_READY": 9
       },
       "P1": {
         "READY": 16
       },
       "P2": {
         "HISTORICAL_NO_SUCCESSOR": 1,
-        "READY": 12,
+        "READY": 13,
         "REPLACED_ALL_SUCCESSORS_READY": 1
       }
     },
     "p0DualFamilyFinal": {
-      "p0Total": 70,
-      "p0Replaced": 8,
-      "bothFamiliesFinalReviewedCurrentDigest": 50,
-      "sameFinalDisposition": 50,
-      "bothFinalPass": 50,
-      "readyWithBothFamiliesPass": 59
+      "p0Total": 69,
+      "p0Replaced": 9,
+      "bothFamiliesFinalReviewedCurrentDigest": 48,
+      "sameFinalDisposition": 48,
+      "bothFinalPass": 48,
+      "readyWithBothFamiliesPass": 57
     },
     "findingsByPhaseSeverity": {
       "INITIAL_REVIEW": {
         "CRITICAL": 1,
-        "MAJOR": 50,
-        "MINOR": 292,
-        "INFO": 162
+        "MAJOR": 62,
+        "MINOR": 322,
+        "INFO": 166
       },
       "IMPROVEMENT": {
         "CRITICAL": 1,
-        "MAJOR": 56,
-        "MINOR": 291,
-        "INFO": 157
+        "MAJOR": 77,
+        "MINOR": 332,
+        "INFO": 160
       },
       "FINAL_REVIEW": {
         "CRITICAL": 0,
-        "MAJOR": 39,
-        "MINOR": 181,
-        "INFO": 185
+        "MAJOR": 50,
+        "MINOR": 222,
+        "INFO": 188
       }
     },
     "findingsByPhaseCode": {
       "INITIAL_REVIEW": {
-        "ACTOR": 28,
-        "ATOMICITY": 50,
-        "AUTHORITY": 25,
-        "CONDITIONS": 29,
-        "COVERAGE": 50,
-        "CURRENCY": 48,
-        "EVIDENCE": 48,
-        "EXCEPTIONS": 32,
-        "GRAPH": 32,
-        "LOGIC": 19,
-        "MODALITY": 24,
+        "ACTOR": 31,
+        "ATOMICITY": 53,
+        "AUTHORITY": 30,
+        "CONDITIONS": 31,
+        "COVERAGE": 53,
+        "CURRENCY": 51,
+        "EVIDENCE": 51,
+        "EXCEPTIONS": 38,
+        "GRAPH": 33,
+        "LOGIC": 22,
+        "MODALITY": 26,
         "QUANTITY": 25,
         "RELEVANCE": 9,
-        "SCOPE": 50,
-        "TIME": 36
+        "SCOPE": 60,
+        "TIME": 38
       },
       "IMPROVEMENT": {
-        "ACTOR": 28,
-        "ATOMICITY": 50,
-        "AUTHORITY": 24,
-        "CONDITIONS": 28,
-        "COVERAGE": 50,
-        "CURRENCY": 48,
-        "EVIDENCE": 52,
-        "EXCEPTIONS": 31,
+        "ACTOR": 30,
+        "ATOMICITY": 53,
+        "AUTHORITY": 34,
+        "CONDITIONS": 32,
+        "COVERAGE": 54,
+        "CURRENCY": 54,
+        "EVIDENCE": 58,
+        "EXCEPTIONS": 35,
         "GRAPH": 30,
-        "LOGIC": 21,
-        "MODALITY": 22,
-        "QUANTITY": 27,
-        "RELEVANCE": 9,
-        "SCOPE": 50,
-        "TIME": 35
+        "LOGIC": 23,
+        "MODALITY": 23,
+        "QUANTITY": 33,
+        "RELEVANCE": 11,
+        "SCOPE": 61,
+        "TIME": 39
       },
       "FINAL_REVIEW": {
-        "ACTOR": 24,
-        "ATOMICITY": 46,
-        "AUTHORITY": 26,
-        "CONDITIONS": 19,
-        "COVERAGE": 32,
-        "CURRENCY": 38,
-        "EVIDENCE": 47,
-        "EXCEPTIONS": 14,
-        "GRAPH": 36,
-        "LOGIC": 14,
-        "MODALITY": 10,
-        "QUANTITY": 19,
+        "ACTOR": 27,
+        "ATOMICITY": 49,
+        "AUTHORITY": 31,
+        "CONDITIONS": 22,
+        "COVERAGE": 36,
+        "CURRENCY": 43,
+        "EVIDENCE": 53,
+        "EXCEPTIONS": 16,
+        "GRAPH": 38,
+        "LOGIC": 16,
+        "MODALITY": 11,
+        "QUANTITY": 28,
         "RELEVANCE": 5,
-        "SCOPE": 39,
-        "TIME": 36
+        "SCOPE": 44,
+        "TIME": 41
       }
     },
     "openMaterialAtCurrentDigest": {
       "CRITICAL": 0,
-      "MAJOR": 13,
+      "MAJOR": 17,
       "propositions": [
         "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
         "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
         "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+        "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
         "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
         "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+        "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2",
         "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
         "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
         "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4"
@@ -172,51 +168,51 @@
     "lifecycle": {
       "improvementDispositionsManifest": {
         "CONFLICT": 3,
-        "CORRECT": 64,
+        "CORRECT": 68,
         "MERGE": 2,
         "PASS": 44,
-        "SPLIT": 6,
+        "SPLIT": 7,
         "SUPERSEDE": 1
       },
       "improvementDispositionsAll": {
         "CONFLICT": 3,
-        "CORRECT": 69,
+        "CORRECT": 98,
         "MERGE": 2,
         "PASS": 48,
-        "SPLIT": 6,
+        "SPLIT": 7,
         "SUPERSEDE": 1
       },
-      "split": 6,
+      "split": 7,
       "merged": 2,
       "superseded": 1,
       "historical": 1
     },
     "corrections": {
-      "improvementItemsCorrectManifest": 64,
+      "improvementItemsCorrectManifest": 68,
       "distinctManifestIds": 59,
-      "improvementItemsCorrectAll": 69
+      "improvementItemsCorrectAll": 98
     },
     "unreadSourcesDistinct": {
-      "INITIAL_REVIEW": 195,
-      "IMPROVEMENT": 63,
-      "FINAL_REVIEW": 267
+      "INITIAL_REVIEW": 215,
+      "IMPROVEMENT": 83,
+      "FINAL_REVIEW": 323
     },
     "effortSelfReported": {
       "label": "self-reported by the sessions; not measured by the tooling",
       "wallSeconds": {
         "sum": 16040.0,
         "resultsReporting": 38,
-        "resultsTotal": 48
+        "resultsTotal": 74
       },
       "tokens": {
         "sum": null,
         "resultsReporting": 0,
-        "resultsTotal": 48
+        "resultsTotal": 74
       },
       "toolCalls": {
-        "sum": null,
-        "resultsReporting": 0,
-        "resultsTotal": 48
+        "sum": 938,
+        "resultsReporting": 24,
+        "resultsTotal": 74
       }
     },
     "blockedEntries": 0
@@ -250,14 +246,14 @@
       ],
       "finalDispositions": {},
       "readiness": "replaced",
-      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
-      "reason": "SUPERSEDED; successors not ready: lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SUPERSEDED into 1 ready successor(s)",
       "successorReadiness": [
         {
           "id": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
           "inCorpus": true,
-          "ready": false,
-          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "ready": true,
+          "reasons": [],
           "lifecycle": "ACTIVE",
           "gatePriority": "P0",
           "families": ["Opus"]
@@ -667,10 +663,13 @@
       "packageId": "lp-7e9aa120c9d502ed50ef15ae",
       "frozenDigest": "8e0f62ca09636cd421f2c28a2cc88522e2e491db2d6c8e945013043c82dc3955",
       "gatePriority": "P0",
-      "currentDigest": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2",
+      "currentDigest": "402cb84dadce9f002a6a7bd512387547e021f3c8e9bc16a063d5495e65bffcf0",
       "digestChanged": true,
-      "lifecycle": "ACTIVE",
-      "successorIds": [],
+      "lifecycle": "SPLIT",
+      "successorIds": [
+        "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+        "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5"
+      ],
       "formalStatus": "PROPOSED",
       "initialDispositions": {
         "Fable": ["PASS"],
@@ -692,18 +691,40 @@
           "sessionId": "run-imp2-7e9aa120-9099",
           "inputSha256": "22db57532649e1eb5b8bd7656cd811117e55129e150b6f6065d82fa68a44eef4",
           "outputSha256": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2"
+        },
+        {
+          "round": 3,
+          "disposition": "SPLIT",
+          "family": "Sonnet",
+          "sessionId": "run-lr5-sonnet-imp-r3-5b07",
+          "inputSha256": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2",
+          "outputSha256": "402cb84dadce9f002a6a7bd512387547e021f3c8e9bc16a063d5495e65bffcf0"
         }
       ],
-      "finalDispositions": {
-        "Opus": ["PASS"]
-      },
-      "readiness": {
-        "ready": false,
-        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
-        "families": ["Opus"]
-      },
-      "outcome": "NOT_READY_PENDING_REVIEW",
-      "reason": "P0 needs an independent PASS on this digest from Fable"
+      "finalDispositions": {},
+      "readiness": "replaced",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 2 ready successor(s)",
+      "successorReadiness": [
+        {
+          "id": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Opus"]
+        },
+        {
+          "id": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+          "inCorpus": true,
+          "ready": true,
+          "reasons": [],
+          "lifecycle": "ACTIVE",
+          "gatePriority": "P0",
+          "families": ["Opus"]
+        }
+      ]
     },
     {
       "id": "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
@@ -1028,14 +1049,14 @@
       ],
       "finalDispositions": {},
       "readiness": "replaced",
-      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
-      "reason": "SPLIT; successors not ready: lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "SPLIT into 2 ready successor(s)",
       "successorReadiness": [
         {
           "id": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
           "inCorpus": true,
-          "ready": false,
-          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "ready": true,
+          "reasons": [],
           "lifecycle": "ACTIVE",
           "gatePriority": "P0",
           "families": ["Opus"]
@@ -1056,12 +1077,12 @@
       "stratum": "attendance-declaration",
       "packageId": "lp-7e9aa120c9d502ed50ef15ae",
       "frozenDigest": "70bd638e985f6dfd9d9895431aa77f771209a3fe33df4ad0060b79a435be89e0",
-      "gatePriority": "P0",
-      "currentDigest": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4",
+      "gatePriority": "P2",
+      "currentDigest": "3ad7d7b48e1849ccf7d511d325c7392ad8d4c7d34489d1cd9bbef61192322b61",
       "digestChanged": true,
       "lifecycle": "ACTIVE",
       "successorIds": [],
-      "formalStatus": "RESEARCH_REVIEWED",
+      "formalStatus": "PROPOSED",
       "initialDispositions": {
         "Fable": ["PASS"],
         "Opus": ["PASS"]
@@ -1074,19 +1095,26 @@
           "sessionId": "run-imp-7e9aa120-5c83f0d1",
           "inputSha256": "70bd638e985f6dfd9d9895431aa77f771209a3fe33df4ad0060b79a435be89e0",
           "outputSha256": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-lr5-sonnet-imp-4e84e5bd",
+          "inputSha256": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4",
+          "outputSha256": "3ad7d7b48e1849ccf7d511d325c7392ad8d4c7d34489d1cd9bbef61192322b61"
         }
       ],
       "finalDispositions": {
-        "Fable": ["PASS"],
-        "Opus": ["PASS"]
+        "Opus": ["PASS", "PASS"]
       },
       "readiness": {
         "ready": true,
         "reasons": [],
-        "families": ["Fable", "Opus"]
+        "families": ["Opus"]
       },
       "outcome": "READY",
-      "reason": "independent PASS from Fable and Opus on the current digest"
+      "reason": "independent PASS from Opus on the current digest"
     },
     {
       "id": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
@@ -1736,7 +1764,7 @@
       "packageId": "lp-375792035f2cfa0d87f24cd9",
       "frozenDigest": "640e478b379489b98efb6dcb564d242d3786b873b83e6c531e5f7c290c080b29",
       "gatePriority": "P0",
-      "currentDigest": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+      "currentDigest": "76782858eed15df428bcd0c849be567472038815858f5f30e594145ffdafb080",
       "digestChanged": true,
       "lifecycle": "ACTIVE",
       "successorIds": [],
@@ -1761,18 +1789,26 @@
           "sessionId": "run-imp2-37579203-7df4",
           "inputSha256": "7ca99720d819381cde8d9bc81c39294f72000dd48f45d27928c463c7e9c8039a",
           "outputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627"
+        },
+        {
+          "round": 3,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-lr5-sonnet-imp-r3-5b07",
+          "inputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+          "outputSha256": "76782858eed15df428bcd0c849be567472038815858f5f30e594145ffdafb080"
         }
       ],
       "finalDispositions": {
-        "Opus": ["PASS"]
+        "Opus": ["PASS", "PASS"]
       },
       "readiness": {
-        "ready": false,
-        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+        "ready": true,
+        "reasons": [],
         "families": ["Opus"]
       },
-      "outcome": "NOT_READY_PENDING_REVIEW",
-      "reason": "P0 needs an independent PASS on this digest from Fable"
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
     },
     {
       "id": "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
@@ -1983,11 +2019,11 @@
       "packageId": "lp-a20426bbf371a61103b148cf",
       "frozenDigest": "a48bb7faee63f05932f618974c2c1474d35715fe5f4085697f69c813f26f9bd9",
       "gatePriority": "P0",
-      "currentDigest": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64",
+      "currentDigest": "1a9ee2f50d013ab36ae0a8b651330eab272fb1cf904d7123bcb40808d3b127d8",
       "digestChanged": true,
       "lifecycle": "ACTIVE",
       "successorIds": [],
-      "formalStatus": "RESEARCH_REVIEWED",
+      "formalStatus": "PROPOSED",
       "initialDispositions": {
         "Fable": ["PASS"],
         "Opus": ["PASS"]
@@ -2000,19 +2036,26 @@
           "sessionId": "run-imp-a20426bb-2f6e91c4",
           "inputSha256": "a48bb7faee63f05932f618974c2c1474d35715fe5f4085697f69c813f26f9bd9",
           "outputSha256": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64"
+        },
+        {
+          "round": 2,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-lr5-sonnet-imp-4e84e5bd",
+          "inputSha256": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64",
+          "outputSha256": "1a9ee2f50d013ab36ae0a8b651330eab272fb1cf904d7123bcb40808d3b127d8"
         }
       ],
       "finalDispositions": {
-        "Fable": ["PASS"],
-        "Opus": ["PASS"]
+        "Opus": ["PASS", "PASS"]
       },
       "readiness": {
         "ready": true,
         "reasons": [],
-        "families": ["Fable", "Opus"]
+        "families": ["Opus"]
       },
       "outcome": "READY",
-      "reason": "independent PASS from Fable and Opus on the current digest"
+      "reason": "independent PASS from Opus on the current digest"
     },
     {
       "id": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
@@ -2181,7 +2224,7 @@
       "packageId": "lp-375792035f2cfa0d87f24cd9",
       "frozenDigest": "7d45493481efe97928cac7e68d9e3246c67190d5c34b0a4a377a0be0a208ea43",
       "gatePriority": "P0",
-      "currentDigest": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+      "currentDigest": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
       "digestChanged": true,
       "lifecycle": "ACTIVE",
       "successorIds": [],
@@ -2206,18 +2249,26 @@
           "sessionId": "run-imp2-37579203-7df4",
           "inputSha256": "366a645c870416695f68ceafd669450c1e3d7fc40f078dae7e4313b59ad834b8",
           "outputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924"
+        },
+        {
+          "round": 3,
+          "disposition": "CORRECT",
+          "family": "Sonnet",
+          "sessionId": "run-lr5-sonnet-imp-r3-5b07",
+          "inputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+          "outputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b"
         }
       ],
       "finalDispositions": {
-        "Opus": ["PASS"]
+        "Opus": ["PASS", "PASS"]
       },
       "readiness": {
-        "ready": false,
-        "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+        "ready": true,
+        "reasons": [],
         "families": ["Opus"]
       },
-      "outcome": "NOT_READY_PENDING_REVIEW",
-      "reason": "P0 needs an independent PASS on this digest from Fable"
+      "outcome": "READY",
+      "reason": "independent PASS from Opus on the current digest"
     },
     {
       "id": "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
@@ -2845,14 +2896,14 @@
       ],
       "finalDispositions": {},
       "readiness": "replaced",
-      "outcome": "REPLACED_SOME_SUCCESSORS_NOT_READY",
-      "reason": "MERGED; successors not ready: lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+      "outcome": "REPLACED_ALL_SUCCESSORS_READY",
+      "reason": "MERGED into 2 ready successor(s)",
       "successorReadiness": [
         {
           "id": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
           "inCorpus": true,
-          "ready": false,
-          "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+          "ready": true,
+          "reasons": [],
           "lifecycle": "ACTIVE",
           "gatePriority": "P0",
           "families": ["Opus"]
@@ -4117,6 +4168,17 @@
   ],
   "outsideManifest": [
     {
+      "id": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "2d2b0a7fee2e62add0265a366b0b334ea3ffa03ffd2dd104600c7176f18bfea8"
+    },
+    {
       "id": "lk-1ebedf97-2274-421c-8fa6-6f38d5cd7d1d",
       "inCorpus": true,
       "ready": true,
@@ -4128,15 +4190,136 @@
       "currentDigest": "0c6ae21744ab7dab81cb7007167c496b64562670cccb0f3d1f249d778fcc74fa"
     },
     {
+      "id": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "d4a3a03feba5c8d681c2e4bddfe7d861e5a42622afcf6c6a8c56a339c6ab8836"
+    },
+    {
+      "id": "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "2e2b088fe6cf369fdffaad93ec429cea8f8719821facfdc67d193e7fead495c8"
+    },
+    {
+      "id": "lk-2447650c-4d22-497f-a726-a7fe880576ff",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "243698d0c76f8ee94f5cf1067ff2c729b860bffda18f52f88082bf232ba5aa87"
+    },
+    {
+      "id": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "f638336404fd9ced4ec4856fc9dbb86c389b9279cf46dee9b512d11fb45d8d01"
+    },
+    {
       "id": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
       "inCorpus": true,
-      "ready": false,
-      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "ready": true,
+      "reasons": [],
       "lifecycle": "ACTIVE",
       "gatePriority": "P0",
       "families": ["Opus"],
       "successorOf": ["lk-b56a2de0-16ba-4801-89d3-55f963a84f4c"],
-      "currentDigest": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698"
+      "currentDigest": "b5253af0f6c3c1cb0cbedf4eaaa437e35c6df4b5e3f6fa7bf653066c56a9fa77"
+    },
+    {
+      "id": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "7738dcfaecb444a21fa0c9d48f1b45709c3302e7ad76ec459a3e19e867a7776e"
+    },
+    {
+      "id": "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "d3a1c9bed54ba5be8096f8cba0ab364c64fcecdafa4107a1392da30ee4834a7a"
+    },
+    {
+      "id": "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "c1e27abb3f5b41de967d556b944f80c04fde4cc416a28ea9a1a54eea33540d72"
+    },
+    {
+      "id": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "d9b8792ae5d9d57f3b72d6c093f2f2fb3ab87432016726bddddad6d6e571133c"
+    },
+    {
+      "id": "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "680dfb8aa16f946a27155b02b274c2e70fe6fc7fb5ade8bba9466b1a17d1f8fa"
+    },
+    {
+      "id": "lk-3dcb2224-a729-4056-852f-fdc1c60917f0",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": ["lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1"],
+      "currentDigest": "e312ae5d6873071cc8783f247e0ad19731a94378ea5749cac49983c081345ff3"
+    },
+    {
+      "id": "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "5eed02445e2edbe05d02b2b40476f7795ce8277a5aa8b18fa452a7d17a13c260"
     },
     {
       "id": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
@@ -4148,6 +4331,122 @@
       "families": ["Fable", "Opus"],
       "successorOf": ["lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601"],
       "currentDigest": "162d67f62370fe1aa9c04255be563db5c8e4b0055d9d261583140f5f43583de2"
+    },
+    {
+      "id": "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "b28899a86e7a8532945a6bd788cfc9f4cbb4947aae80f9d68d2f743736c5ad83"
+    },
+    {
+      "id": "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": [
+        "Opus run-lr5-opus-59b7-a: CORRECT with 1 open material finding(s)",
+        "Opus run-lr5-opus-59b7-b: CORRECT with 1 open material finding(s)",
+        "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+        "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+        "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+      ],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": [],
+      "successorOf": [],
+      "currentDigest": "b242d04337600251cb92ac378cf52562de4f75433a45a977fbfef43be0321c43"
+    },
+    {
+      "id": "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "46382506a8b771807836340e94ad857d9a7605b6748429024a34602d0c83a26c"
+    },
+    {
+      "id": "lk-5de874c9-0586-4b20-b126-c6261cc74b9c",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "9af40aa4fbd3d4af1047824b8fbec7865b3d9180a97041fa82bb08c3d397b80f"
+    },
+    {
+      "id": "lk-62340e61-eda4-44d2-9ca4-129f7623133a",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "867e8d94222bb1c8570e5898802a26903770630035c3331a8c5d246519f9eeb3"
+    },
+    {
+      "id": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "f36bc01d94696387d0db37c691d7c84d4af4676d20bbb96bbf4607b5cb9745d9"
+    },
+    {
+      "id": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P2",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6"
+    },
+    {
+      "id": "lk-7368c528-355c-4fa9-8f98-f4a73e8753d5",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": ["lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1"],
+      "currentDigest": "c32600bb43d030b6a8a6c26ed33b441d054daab7af15083703665695d408b3a7"
+    },
+    {
+      "id": "lk-76f0d7ef-7dd1-4e78-b995-4162e662d93b",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "a383399d35535710fe067feb5c9843149ce13bfd7445daff591d5fb66b0710c2"
+    },
+    {
+      "id": "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "4fe021f0b6eed8473e6d0a2a81917d5232776eb745fe02b1d684610ec523e15d"
     },
     {
       "id": "lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32",
@@ -4174,8 +4473,8 @@
     {
       "id": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
       "inCorpus": true,
-      "ready": false,
-      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "ready": true,
+      "reasons": [],
       "lifecycle": "ACTIVE",
       "gatePriority": "P0",
       "families": ["Opus"],
@@ -4192,6 +4491,17 @@
       "families": ["Fable", "Opus"],
       "successorOf": ["lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601"],
       "currentDigest": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18"
+    },
+    {
+      "id": "lk-9c4e1939-a7f8-49de-b85e-c77309bf9baa",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "fad2bf651949743b8bb116f419fe57eff61caeefc344077a80829139afbbd10b"
     },
     {
       "id": "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
@@ -4218,13 +4528,46 @@
     {
       "id": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
       "inCorpus": true,
-      "ready": false,
-      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "ready": true,
+      "reasons": [],
       "lifecycle": "ACTIVE",
       "gatePriority": "P0",
       "families": ["Opus"],
       "successorOf": ["lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea"],
-      "currentDigest": "3c181e49a494692fafea0cb0924f9b4834915d6e5664300534c16c18be683884"
+      "currentDigest": "85a22f993ec0f8c019921730a5dd6cf85465b9ae948ebf7f37848f4c54404abf"
+    },
+    {
+      "id": "lk-a5c735e6-512e-4d89-8d46-95ee073a3342",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "95d7297dbaabead261bbf8fececc660f39264bb57309d457963299b5a78a5f90"
+    },
+    {
+      "id": "lk-abca707e-abce-4eb0-89d6-ad5971efc74f",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "5bfb0186e29fc4fc84c1dccab4d177bac1989613c2bc79a1b171050697f5f966"
+    },
+    {
+      "id": "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f"
     },
     {
       "id": "lk-ad4c56da-5959-454d-9734-5628d781e87a",
@@ -4249,6 +4592,45 @@
       "currentDigest": "558accd6f69a9e8b13f0038a586b1bd443a8d245ae14a092aed686805d66027e"
     },
     {
+      "id": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "fffddd75a4909e1ce2346412b7e614b8b91c038da3785b0060898f2e0b945b91"
+    },
+    {
+      "id": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "cefe9404e12e4360994f4366aef4068698acececa7fcc8b9ee39d0c9b780d078"
+    },
+    {
+      "id": "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2",
+      "inCorpus": true,
+      "ready": false,
+      "reasons": [
+        "Opus run-lr5-opus-59b7-a: SPLIT with 1 open material finding(s)",
+        "Opus run-lr5-opus-59b7-b: SPLIT with 1 open material finding(s)",
+        "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+        "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+        "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+      ],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": [],
+      "successorOf": [],
+      "currentDigest": "d6dfa42dc44686dd5d7c1891ad648b8b9e3fa3df0582011b3a4ada898c07629e"
+    },
+    {
       "id": "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
       "inCorpus": true,
       "ready": true,
@@ -4271,6 +4653,17 @@
       "currentDigest": "228a3349501f63dd0b7e636e679152323bfb0c5f066954cf59b38ceb16c661a8"
     },
     {
+      "id": "lk-cea528cd-24b3-4235-8518-a8dad3138083",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "02bc90b8135c867404ad5e51c015ada5274e6273b1c92d2445b7b3a593ebf114"
+    },
+    {
       "id": "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
       "inCorpus": true,
       "ready": true,
@@ -4282,10 +4675,54 @@
       "currentDigest": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd"
     },
     {
+      "id": "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "ac8a1d6dfe2f2266e21ae0eb4e84bf58f1830c89d4b79197706e4f2a4e1e122d"
+    },
+    {
+      "id": "lk-d47495fe-b508-4f65-9416-4c7abe7e7631",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "7ea3ac2bb045c932d83c8f9423b569993d1a2e6741afd0c8e9413864ec314a03"
+    },
+    {
+      "id": "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "9909910c24f52b833fd6c38d759211aad4a755af24ff9ae10212fedda0e85860"
+    },
+    {
+      "id": "lk-d54ceb7c-5f6b-4b12-9629-74e0d28bd446",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "b4b63d284b95fb9102790f1b59dc228f75c489c7c1ac16fc86a776041f0164e0"
+    },
+    {
       "id": "lk-d82a33bc-7b72-448f-a085-2f9567c19907",
       "inCorpus": true,
-      "ready": false,
-      "reasons": ["P0 needs an independent PASS on this digest from Fable"],
+      "ready": true,
+      "reasons": [],
       "lifecycle": "ACTIVE",
       "gatePriority": "P0",
       "families": ["Opus"],
@@ -4357,6 +4794,17 @@
       "families": ["Opus"],
       "successorOf": ["lk-6fdadc6a-677f-4814-8051-e6d010cd6126"],
       "currentDigest": "cab238a78c925834c1e1fec313c9468bb56927b024634e2551b5e7b1a99db5ee"
+    },
+    {
+      "id": "lk-fecc17a0-d095-40b3-9f65-7e7f7a3a46d8",
+      "inCorpus": true,
+      "ready": true,
+      "reasons": [],
+      "lifecycle": "ACTIVE",
+      "gatePriority": "P0",
+      "families": ["Opus"],
+      "successorOf": [],
+      "currentDigest": "befa4ba6daadad3b7472fcc67de461dbd425f57ad07ae9c51f538d21ea71e161"
     }
   ]
 }

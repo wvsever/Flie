@@ -14,7 +14,8 @@ from . import protocol, queue
 PROP_DIR = queue.PROP_DIR
 RESULTS = queue.RESULTS
 REPORT_DIR = "docs/legal-knowledge/research-results"
-APPLICABILITY = re.compile(r"applicability checked:\s*yes", re.I)
+APPLICABILITY = protocol.APPLICABILITY_TEXT  # legacy 1.0.0 free text; 1.1.0 results attest it structurally
+FORMAL_FAMILIES = ("Fable", "Opus")  # D-17105b00, D-9583b168: a Sonnet pass counts for the gate, never as formal review
 ANCHOR = re.compile(r"[a-z0-9-]+\Z")
 SCHEMA_1_1 = re.compile(r'^(\s*"schemaVersion": ")1\.1\.0(")', re.M)
 REVIEW_KEYS = ("decision", "reviewer", "reviewedOn", "registerId", "propositionSha256", "originalChecked",
@@ -167,6 +168,11 @@ def _open_blocking(item):
     return [f for f in item["findings"] if f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"]
 
 
+def applicability_confirmed(item):
+    """1.1.0: the attestation says CONFIRMED. 1.0.0: the notes say "Applicability checked: yes"."""
+    return protocol._pass_facts(item)[1]
+
+
 def passing(entries, pid, digest, prefer_family=None):
     """Clean PASS observations of `pid` on `digest` by sessions that did not write that digest, newest first within
     phase preference: [{name, result, item, sessionId, family, phase, completedAt}]. The first FINAL_REVIEW or newest is
@@ -176,7 +182,7 @@ def passing(entries, pid, digest, prefer_family=None):
     out = []
     for name, r in entries:
         session = r["actor"]["sessionId"]
-        if session in excluded:
+        if session in excluded or r["actor"]["family"] not in FORMAL_FAMILIES:
             continue
         for item in r["items"]:
             if item["propositionId"] != pid or item["inputSha256"] != digest or item["disposition"] != "PASS":
@@ -373,9 +379,10 @@ def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False
         formal_session = review.get("sessionId") if fresh else None
         new_review = None
         if not fresh:
-            chosen = next((p for p in passes if APPLICABILITY.search(p["item"].get("notes", ""))), None)
+            chosen = next((p for p in passes if applicability_confirmed(p["item"])), None)
             if chosen is None:
-                summary["readyNotRecorded"].append({"id": pid, "reason": "ready, applicability not checked"})
+                summary["readyNotRecorded"].append({"id": pid, "reason": "ready, applicability not checked" if passes else
+                                                    "ready, but no Fable or Opus pass to record as the formal review"})
                 continue
             register = choose_register(root, proposition, topics)
             if register is None:
@@ -385,7 +392,8 @@ def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False
             new_review = {"decision": "RESEARCH_REVIEWED", "reviewer": chosen["family"],
                           "reviewedOn": chosen["completedAt"][:10], "registerId": register,
                           "propositionSha256": digest, "originalChecked": True, "applicabilityChecked": True,
-                          "notes": chosen["item"]["notes"], "digestVersion": protocol.DIGEST_VERSION,
+                          "notes": chosen["item"].get("notes") or chosen["item"]["attestation"]["applicabilityBasis"],
+                          "digestVersion": protocol.DIGEST_VERSION,
                           "sessionId": formal_session, "reviewedAt": chosen["completedAt"],
                           "result": f"{RESULTS}/{chosen['name']}"}
         have = {o.get("sessionId") for o in proposition.get("secondOpinions", [])}

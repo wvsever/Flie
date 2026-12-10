@@ -4,8 +4,18 @@ Pure functions over dictionaries. No model calls, no network, no file writes."""
 import datetime
 import re
 
-PROTOCOL_VERSION = "1.0.0"
+from . import policy as policy_mod
+
+PROTOCOL_VERSION = "1.0.0"  # the legacy version; existing result files and their package IDs stay valid
 RESULT_VERSION = "1.0.0"
+CURRENT_PROTOCOL_VERSION = "1.1.0"  # new packages and results (policy-bound, attested)
+SUPPORTED_VERSIONS = ("1.0.0", "1.1.0")
+LEGACY_POLICY = "1.0.0"  # results without policyVersion count as made under this policy
+APPLICABILITY = ("CONFIRMED", "NOT_APPLICABLE", "NOT_CHECKED")
+CHECK_KINDS = ("EVIDENCE", "GRAPH", "SCHEMA", "OTHER")
+CHANGE_KINDS = ("SUBSTANTIVE", "NON_MATERIAL", "STALE_LIMITATION")
+RESOLVED_STATES = ("RESOLVED", "BOUNDED", "DISMISSED")
+DEPENDENCY_TYPES = ("DEPENDS_ON", "EXCEPTION_TO", "DEFINES")
 DIGEST_VERSION = "2"
 FINDING_CODES = ("EVIDENCE", "MODALITY", "ATOMICITY", "ACTOR", "SCOPE", "CONDITIONS", "EXCEPTIONS", "LOGIC",
                  "QUANTITY", "TIME", "AUTHORITY", "CURRENCY", "GRAPH", "RELEVANCE", "COVERAGE", "SELF_REVIEW")
@@ -16,7 +26,7 @@ RESOLUTIONS = ("OPEN", "RESOLVED", "BOUNDED", "DISMISSED")
 ROOT_CAUSES = ("MISREAD_TEXT", "MISSING_CONTEXT", "STALE_VERSION", "COMPOUND", "OVERGENERALISED", "TRANSLATION",
                "EXTRACTION", "GUIDANCE_AS_LAW", "STALE_NOTE", "OTHER")
 PHASES = ("INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW")
-REVIEWER_FAMILIES = ("Fable", "Opus")  # D-17105b00, D-9583b168
+REVIEWER_FAMILIES = ("Fable", "Opus")  # protocol 1.0.0 reviewers (D-17105b00, D-9583b168); 1.1.0 follows the policy
 FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku")
 OUTCOMES = ("YIELDED_CLAIMS", "NO_RELEVANT_CLAIM", "DUPLICATE", "BLOCKED", "CONTEXT_ONLY")
 PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
@@ -74,9 +84,11 @@ def _when(value, where):
     return moment
 
 
-def validate_finding(f, where):
+def validate_finding(f, where, ctx=None):
+    new = bool(ctx and ctx["version"] != "1.0.0")
     _keys(f, ["id", "code", "severity", "path", "explanation", "resolution"],
-          ["evidenceIds", "missingSource", "proposedCorrection", "rootCause"], where)
+          ["evidenceIds", "missingSource", "proposedCorrection", "rootCause"]
+          + (["resolutionNote", "resolutionEvidence"] if new else []), where)
     if not re.fullmatch(r"f[1-9]\d*", str(f["id"])):
         raise ProtocolError(f"{where}: bad finding id")
     if f["code"] not in FINDING_CODES or f["severity"] not in SEVERITIES or f["resolution"] not in RESOLUTIONS:
@@ -93,11 +105,48 @@ def validate_finding(f, where):
         raise ProtocolError(f"{where}: bad evidenceIds")
     if f["code"] == "EVIDENCE" and f["severity"] in BLOCKING and not ids and "missingSource" not in f:
         raise ProtocolError(f"{where}: a material evidence finding names the evidence or the missing source")
+    if new:
+        _optional_text(f, "resolutionNote", where, empty=False)
+        if "resolutionEvidence" in f:
+            refs = f["resolutionEvidence"]
+            if (not isinstance(refs, list) or len(set(map(str, refs))) != len(refs)
+                    or not all(isinstance(r, str) and (re.fullmatch(r"e[1-9]\d*", r) or PASSAGE.fullmatch(r))
+                               for r in refs)):
+                raise ProtocolError(f"{where}: resolutionEvidence lists evidence IDs (e1) or passage IDs (p-...)")
+        if (ctx["phase"] == "IMPROVEMENT" and f["severity"] in BLOCKING and f["resolution"] in RESOLVED_STATES
+                and (not f.get("resolutionNote", "").strip() or not f.get("resolutionEvidence"))):
+            raise ProtocolError(f"{where}: a {f['severity']} finding marked {f['resolution']} needs resolutionNote "
+                                f"and resolutionEvidence")
 
 
-def validate_item(item, phase, where):
+def validate_attestation(a, item, ctx, where, passing=True):
+    _keys(a, ["propositionSha256", "policyVersion", "evidenceRead", "contextRead", "applicability", "blind"],
+          ["applicabilityBasis"], where)
+    if a["propositionSha256"] != item["inputSha256"]:
+        raise ProtocolError(f"{where}: attestation binds a different digest than the item")
+    if a["policyVersion"] != ctx["policyVersion"]:
+        raise ProtocolError(f"{where}: attestation policyVersion differs from the result's")
+    for key in ("evidenceRead", "contextRead", "blind"):
+        if not isinstance(a[key], bool):
+            raise ProtocolError(f"{where}.{key} must be a boolean")
+    if passing and not (a["evidenceRead"] and a["contextRead"]):
+        raise ProtocolError(f"{where}: a PASS attests that evidence and context were read")
+    if a["applicability"] not in APPLICABILITY:
+        raise ProtocolError(f"{where}: unknown applicability")
+    if a["applicability"] != "NOT_CHECKED":
+        _text(a.get("applicabilityBasis"), f"{where}.applicabilityBasis")
+    elif "applicabilityBasis" in a:
+        _text(a["applicabilityBasis"], f"{where}.applicabilityBasis", empty=True)
+    # blind means: made without seeing other sessions' conclusions on this digest. A final review of a new
+    # revision can be blind too, and P0 under policy 2.0.0 requires it.
+
+
+def validate_item(item, phase, where, ctx=None):
+    ctx = ctx or {"version": "1.0.0", "phase": phase, "role": None, "policyVersion": None}
+    new = ctx["version"] != "1.0.0"
     _keys(item, ["propositionId", "inputSha256", "digestVersion", "disposition", "findings", "passages"],
-          ["outputSha256", "successorIds", "unreadSources", "registerLinks", "notes"], where)
+          ["outputSha256", "successorIds", "unreadSources", "registerLinks", "notes"]
+          + (["attestation", "dependencyDigests", "changeKind"] if new else []), where)
     if not PROP_ID.fullmatch(str(item["propositionId"])) or not SHA.fullmatch(str(item["inputSha256"])):
         raise ProtocolError(f"{where}: bad proposition ID or input digest")
     if item["digestVersion"] != DIGEST_VERSION:
@@ -113,7 +162,7 @@ def validate_item(item, phase, where):
     if not isinstance(item["findings"], list):
         raise ProtocolError(f"{where}: findings must be an array")
     for n, f in enumerate(item["findings"]):
-        validate_finding(f, f"{where}.findings[{n}]")
+        validate_finding(f, f"{where}.findings[{n}]", ctx)
         if f["id"] in seen:
             raise ProtocolError(f"{where}: duplicate finding id")
         seen.add(f["id"])
@@ -148,6 +197,25 @@ def validate_item(item, phase, where):
     for link in links:
         if not REGISTER.fullmatch(str(link)):
             raise ProtocolError(f"{where}: bad register link")
+    if new:
+        passing = item["disposition"] == "PASS" and ctx["role"] == "REVIEWER"
+        if passing and "attestation" not in item:
+            raise ProtocolError(f"{where}: a reviewer PASS carries an attestation")
+        if "attestation" in item:
+            if ctx["role"] != "REVIEWER":
+                raise ProtocolError(f"{where}: only a reviewer item carries an attestation")
+            validate_attestation(item["attestation"], item, ctx, f"{where}.attestation", passing)
+        deps = item.get("dependencyDigests", {})
+        if (not isinstance(deps, dict) or not all(isinstance(k, str) and PROP_ID.fullmatch(k) and isinstance(v, str)
+                                                    and SHA.fullmatch(v) for k, v in deps.items())):
+            raise ProtocolError(f"{where}: dependencyDigests maps proposition IDs to sha256 digests")
+        if "changeKind" in item and item["changeKind"] not in CHANGE_KINDS:
+            raise ProtocolError(f"{where}: unknown changeKind")
+        if phase == "IMPROVEMENT":
+            if item["outputSha256"] != item["inputSha256"] and "changeKind" not in item:
+                raise ProtocolError(f"{where}: an edited item classifies its change (changeKind)")
+        elif "changeKind" in item:
+            raise ProtocolError(f"{where}: only an improvement classifies a change")
 
 
 def validate_result(result):
@@ -162,11 +230,19 @@ def validate_result(result):
 
 
 def _validate_result(result):
+    version = result.get("protocolVersion") if isinstance(result, dict) else None
     _keys(result, ["schemaVersion", "protocolVersion", "packageId", "phase", "actor", "baseCommit", "startedAt",
-                   "completedAt", "assigned", "items", "blocked", "checks"],
+                   "completedAt", "assigned", "items", "blocked", "checks"]
+          + (["policyVersion"] if version == "1.1.0" else []),
           ["finalCommit", "sourceSnapshot", "effort", "notes"], "result")
-    if result["schemaVersion"] != RESULT_VERSION or result["protocolVersion"] != PROTOCOL_VERSION:
+    if version not in SUPPORTED_VERSIONS or result["schemaVersion"] != version:
         raise ProtocolError("unsupported result or protocol version")
+    qualifying = REVIEWER_FAMILIES
+    if version == "1.1.0":
+        policies = policy_mod.load()
+        if result["policyVersion"] not in policies:
+            raise ProtocolError(f"unknown policyVersion {result['policyVersion']!r}")
+        qualifying = policies[result["policyVersion"]]["qualifyingFamilies"]
     if not PACKAGE.fullmatch(str(result["packageId"])) or result["phase"] not in PHASES:
         raise ProtocolError("bad package ID or phase")
     actor = result["actor"]
@@ -178,8 +254,8 @@ def _validate_result(result):
     if result["phase"] == "IMPROVEMENT":
         if actor["role"] != "IMPROVER":
             raise ProtocolError("an improvement is made by an IMPROVER")
-    elif actor["role"] != "REVIEWER" or actor["family"] not in REVIEWER_FAMILIES:
-        raise ProtocolError("a review is made by Fable or Opus as REVIEWER")
+    elif actor["role"] != "REVIEWER" or actor["family"] not in qualifying:
+        raise ProtocolError(f"a review is made as REVIEWER by {' or '.join(qualifying)}")
     for key in ("baseCommit", "finalCommit"):
         if key in result and not COMMIT.fullmatch(str(result[key])):
             raise ProtocolError(f"bad {key}")
@@ -209,7 +285,9 @@ def _validate_result(result):
             raise ProtocolError(f"{key} must be an array")
     accounted = []
     for n, item in enumerate(result["items"]):
-        validate_item(item, result["phase"], f"items[{n}]")
+        validate_item(item, result["phase"], f"items[{n}]",
+                      {"version": version, "phase": result["phase"], "role": actor["role"],
+                       "policyVersion": result.get("policyVersion")})
         accounted.append(item["propositionId"])
     for n, b in enumerate(result["blocked"]):
         _keys(b, ["propositionId", "reason"], ["inputSha256"], f"blocked[{n}]")
@@ -222,13 +300,20 @@ def _validate_result(result):
     if sorted(accounted) != sorted(assigned):
         raise ProtocolError("every assigned proposition appears exactly once in items or blocked")
     for n, c in enumerate(result["checks"]):
-        _keys(c, ["command", "result"], ["seconds", "detail"], f"checks[{n}]")
+        _keys(c, ["command", "result"], ["seconds", "detail"] + (["kind"] if version == "1.1.0" else []),
+              f"checks[{n}]")
+        if "kind" in c and c["kind"] not in CHECK_KINDS:
+            raise ProtocolError(f"checks[{n}]: unknown kind")
         _text(c["command"], f"checks[{n}].command")
         if c["result"] not in {"PASS", "FAIL", "NOT_RUN"}:
             raise ProtocolError(f"checks[{n}]: unknown result")
         if "seconds" in c:
             _number(c["seconds"], f"checks[{n}].seconds")
         _optional_text(c, "detail", f"checks[{n}]")
+    if version == "1.1.0" and any(i["disposition"] == "PASS" for i in result["items"]):
+        for kind in ("EVIDENCE", "GRAPH"):
+            if not any(c.get("kind") == kind and c["result"] == "PASS" for c in result["checks"]):
+                raise ProtocolError(f"a result with a PASS item records a passing {kind} check (kind {kind})")
     return result
 
 
@@ -265,21 +350,64 @@ def last_editor(results, pid, digest):
     return max(editors)[1] if editors else None
 
 
-def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True, evidence_ok=True, authors=()):
-    """Factory readiness of one proposition at its current digest (ADR 0058, decision 4).
+APPLICABILITY_TEXT = re.compile(r"applicability checked:\s*yes", re.I)  # legacy 1.0.0 free-text confirmation
 
-    results: validated review results. authors: sessions known to have authored the record.
+
+def result_policy(result):
+    """Policy version a result was made under; 1.0.0 results name none and count as the legacy policy."""
+    return result.get("policyVersion", LEGACY_POLICY)
+
+
+def _pass_facts(item):
+    """(blind, applicability confirmed) of one reviewer PASS item."""
+    att = item.get("attestation")
+    if att:
+        return bool(att["blind"]), att["applicability"] == "CONFIRMED"
+    return False, bool(APPLICABILITY_TEXT.search(item.get("notes", "")))
+
+
+def _dependency_problems(item, needed, digests, version):
+    """Reasons a 1.1.0 pass does not bind the current digests of the targets it depends on (none for legacy)."""
+    if version == "1.0.0" or not needed:
+        return []
+    bound = item.get("dependencyDigests", {})
+    out = []
+    if any(t not in bound for t in needed):
+        out.append("dependency digests not bound")
+    for target in sorted(needed):
+        if target in bound and bound[target] != digests.get(target):
+            out.append(f"stale: dependency {target} changed")
+    return out
+
+
+def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, evidence_ok=None, authors=(),
+             policies=None, relationships=(), digests=None):
+    """Factory readiness of one proposition at its current digest (ADR 0058, versioned policy).
+
+    results: validated review results of any protocol version. authors: sessions known to have authored the record.
     priority: the gate priority (priority.gate_priority), never a lowering explicit value.
-    Returns (ready, reasons, passing_families)."""
-    reasons = []
-    if not evidence_ok:
+    graph_ok / evidence_ok: True, False, or None for *not validated* (never success).
+    relationships: [{type, target}] of the record; digests: {id: current digest} for dependency binding.
+    Returns a dict: ready, reasons, warnings, families, gatePolicy (policy version whose gate was met, or None),
+    auditSelected (under the current policy), applicability (VERIFIED or UNVERIFIED), sessions."""
+    policies = policies or policy_mod.load()
+    current = policy_mod.current(policies)
+    cur_version = current["policyVersion"]
+    digests = digests or {}
+    needed = {r["target"] for r in relationships if r["type"] in DEPENDENCY_TYPES}
+    reasons, warnings = [], []
+    if evidence_ok is None:
+        reasons.append("evidence not validated")
+    elif not evidence_ok:
         reasons.append("evidence check failed")
-    if not graph_ok:
+    if graph_ok is None:
+        reasons.append("graph not validated")
+    elif not graph_ok:
         reasons.append("graph check failed")
     if lifecycle != "ACTIVE":
         reasons.append(f"lifecycle {lifecycle}")
     excluded = set(authors) | writers(results, pid, digest)
-    # observations: (when, session, family, clean, is_review_pass_candidate, label)
+    # observations: (when, session, family, clean, is_review_pass_candidate, label, result, item)
     obs = []
     for r in results:
         session, family, when = r["actor"]["sessionId"], r["actor"]["family"], _instant(r["completedAt"])
@@ -290,39 +418,64 @@ def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True,
             if r["phase"] == "IMPROVEMENT":
                 if item.get("outputSha256") == digest:
                     obs.append((when, session, family, not open_blocking, False,
-                                f"{family} {session}: improvement leaves {len(open_blocking)} open material finding(s)"))
+                                f"{family} {session}: improvement leaves {len(open_blocking)} open material finding(s)",
+                                r, item))
             elif item["inputSha256"] == digest:
                 clean = item["disposition"] == "PASS" and not open_blocking
                 obs.append((when, session, family, clean, True,
                             f"{family} {session}: {item['disposition']}"
-                            + (f" with {len(open_blocking)} open material finding(s)" if open_blocking else "")))
+                            + (f" with {len(open_blocking)} open material finding(s)" if open_blocking else ""),
+                            r, item))
         for b in r["blocked"]:
             if b["propositionId"] == pid and b.get("inputSha256", digest) == digest:
-                obs.append((when, session, family, False, False,
-                            f"{family} {session}: blocked ({b['reason']})"))
-    passes, objections, ignored = {}, [], []
-    for when, session, family, clean, review, label in obs:
+                obs.append((when, session, family, False, False, f"{family} {session}: blocked ({b['reason']})", r, b))
+    passes, objections, ignored, dep_reasons = [], [], [], []
+    for when, session, family, clean, review, label, r, item in obs:
         if clean:
             if review:
                 if session in excluded:
                     ignored.append(f"{family} {session} reviewed its own revision (not counted)")
                 else:
-                    passes.setdefault(family, set()).add(session)
+                    blind, confirmed = _pass_facts(item)
+                    problems = _dependency_problems(item, needed, digests, r["protocolVersion"])
+                    passes.append({"session": session, "family": family, "blind": blind, "applicability": confirmed,
+                                   "policyVersion": result_policy(r), "legacy": r["protocolVersion"] == "1.0.0", "when": when,
+                                   "problems": problems})
+                    dep_reasons += [f"{family} {session}: {p}" for p in problems]
             continue
         # a non-PASS stays unless the same session later passed this digest
         if not any(o[1] == session and o[3] and o[0] > when for o in obs):
             objections.append(label)
     reasons.extend(objections)
-    needed = set(REVIEWER_FAMILIES) if priority == "P0" else None
-    families = set(passes)
-    if needed:
-        missing = needed - families
-        if missing:
-            reasons.append("P0 needs an independent PASS on this digest from " + " and ".join(sorted(missing)))
-        elif len(set().union(*passes.values())) < 2:
-            reasons.append("P0 needs two separate sessions")
-    elif not families:
-        reasons.append("needs an independent PASS on this digest from Fable or Opus")
+    usable = [p for p in passes if not p["problems"]]
+    candidates = [(current, policy_mod.accepted(policies, cur_version))]
+    candidates += [(policies[h], [h]) for h in policy_mod.honoured(policies, cur_version)]
+    gate_policy, first_missing = None, []
+    for pol, accept in candidates:
+        met, missing = policy_mod.gate(pol, priority, pid, usable, accept)
+        if met:
+            gate_policy = pol["policyVersion"]
+            break
+        first_missing += missing if pol is current else [f"{m} [policy {pol['policyVersion']}, honoured]" for m in missing]
+    if gate_policy is None:
+        reasons.extend(first_missing)
+        reasons.extend(sorted(set(dep_reasons)))
+    elif needed and any(p["legacy"] for p in usable):
+        warnings.append("dependencies not bound (legacy)")
     if reasons:
         reasons.extend(ignored)
-    return not reasons, reasons, sorted(families)
+    quals = set().union(*(set(p["qualifyingFamilies"]) for p in policies.values()))
+    families = sorted({p["family"] for p in passes if p["family"] in quals})
+    return {"ready": not reasons, "reasons": reasons, "warnings": sorted(set(warnings)), "families": families,
+            "gatePolicy": gate_policy if not reasons else None,
+            "auditSelected": policy_mod.audit_selected(current, priority, pid),
+            "applicability": "VERIFIED" if any(p["applicability"] for p in usable) else "UNVERIFIED",
+            "sessions": sorted({p["session"] for p in passes})}
+
+
+def readiness(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=True, evidence_ok=True, authors=(),
+              **more):
+    """Compatibility wrapper over `evaluate`: returns (ready, reasons, families). Unlike `evaluate`, an omitted
+    graph or evidence verdict counts as passed here; callers that read the corpus must pass explicit verdicts."""
+    out = evaluate(pid, digest, priority, results, lifecycle, graph_ok, evidence_ok, authors, **more)
+    return out["ready"], out["reasons"], out["families"]

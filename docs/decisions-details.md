@@ -1630,6 +1630,22 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [Owner checklist](owner-decisions.md), [legal sources](legal-sources.md#rule-check-review-7-december-2026)
 
+## D-837fb9d3-b08d-4746-a4c2-f556658b28f7
+
+**The legal review factory uses a versioned, risk-based review policy with Opus and Sonnet, and no longer schedules Fable**
+
+**Status** — Decided by the project owner on 10 December 2026 when accepting the review factory pilot ("Do not use Fable. Token consumption is a major constraint."; "Authorize Sonnet's new review role explicitly").
+
+**Decision and reason** — Factory readiness of a proposition follows the policy file named in [ADR 0058's amendment](adr/0058-legal-review-factory.md#amendment-versioned-review-policy-and-lr5-rollout-accepted-by-the-agent-on-2026-12-10): P0 needs two independent Opus sessions; P1 a Sonnet review and a separate Opus verification; P2 and P3 a Sonnet review with a deterministic Opus audit of 10% and 5% of IDs. Sonnet may therefore make a qualifying factory review. Gates already met under the earlier policy stay met while the bound digest is unchanged, and Fable attestations are never removed.
+
+**Conditions** — Formal review decisions keep the rules of [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b) and [D-9583b168-c77c-49d4-9987-ef999f187fab](#d-9583b168-c77c-49d4-9987-ef999f187fab): only Fable or Opus write `review`. A factory-ready proposition is research reviewed by AI against the saved texts, never validated or legal advice, and becomes no executable rule outside [ADR 0025](adr/0025-compliance-engine.md). Two Opus sessions are not two model families. An unresolved CRITICAL or MAJOR finding blocks readiness; audit rates rise when audits find material defects.
+
+**Alternatives considered** — Keeping Fable and Opus on every P0 record (stopped by the owner for cost), or one Opus review for everything (no independent second reading of critical records).
+
+**Affected tickets** — LR5 and every ticket that relies on reviewed propositions.
+
+**Owning detail** — [review protocol](legal-knowledge/review/review-protocol.md)
+
 ## D-047877e9-2593-41f5-8123-bc55b8264a28
 
 **Conflicts between legal sources are settled by the company, which can provide its own value**

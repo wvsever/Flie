@@ -63,9 +63,12 @@ def read_sources(root):
     return sources
 
 
-def snapshot(root, graph_ok=None, evidence_ok=None, digest_fn=None, with_commit=False):
+def snapshot(root, graph_ok=None, evidence_ok=None, digest_fn=None, with_commit=False, validate=()):
     """Read propositions, the source registry and review results. Returns a dict:
-    records {id: record}, sources, sourcesDigest, baseCommit, results (entries), resultErrors, raw {id: proposition}."""
+    records {id: record}, sources, sourcesDigest, baseCommit, results (entries), resultErrors, raw {id: proposition}.
+
+    graph_ok / evidence_ok: {id: bool}. An id without a verdict is NOT_VALIDATED and never factory-ready.
+    validate: any of "graph", "evidence" to compute those verdicts here (see `validate_corpus`)."""
     root = pathlib.Path(root)
     review = review_module()
     digest_fn = digest_fn or review.proposition_digest
@@ -76,11 +79,124 @@ def snapshot(root, graph_ok=None, evidence_ok=None, digest_fn=None, with_commit=
     for path in sorted(pdir.glob("lk-*.json")) if pdir.is_dir() else []:
         proposition = review.read(path)
         raw[proposition["id"]] = proposition
+    if validate:
+        computed_graph, computed_evidence = validate_corpus(root, raw, sources, digest_fn, tuple(validate))
+        graph_ok = {**computed_graph, **(graph_ok or {})}
+        evidence_ok = {**computed_evidence, **(evidence_ok or {})}
     records = _records(raw, sources, results_mod.plain(entries), digest_fn, graph_ok, evidence_ok)
     return {"records": records, "sources": sources,
             "sourcesDigest": sha(sorted([k, v["sha256"]] for k, v in sources.items())),
             "baseCommit": base_commit(root) if with_commit else None, "results": entries,
-            "resultErrors": result_errors, "raw": raw}
+            "resultErrors": result_errors, "raw": raw, "digestFn": digest_fn}
+
+
+def revalidate(snap, graph_ok=None, evidence_ok=None):
+    """The same snapshot with readiness recomputed from the given verdicts; nothing is read again."""
+    snap = dict(snap)
+    snap["records"] = _records(snap["raw"], snap["sources"], results_mod.plain(snap["results"]), snap["digestFn"],
+                               graph_ok, evidence_ok)
+    return snap
+
+
+# ---- explicit validation ---------------------------------------------------------------------------------------
+
+EVIDENCE_CACHE = "docs/legal-knowledge/review/.cache/evidence-validation.json"
+EVIDENCE_CACHE_VERSION = "1"
+
+
+def validator_fingerprint(root):
+    """Version of the per-proposition validator: hash of the scripts and register text it reads."""
+    root = pathlib.Path(root)
+    h = hashlib.sha256(EVIDENCE_CACHE_VERSION.encode())
+    for name in ("scripts/legal-review.py", "scripts/legal-index.py", "docs/regulations-details.md"):
+        path = root / name
+        h.update(path.read_bytes() if path.is_file() else b"-")
+    return h.hexdigest()
+
+
+def evidence_key(proposition, digest, source_hashes, fingerprint, reports):
+    """Cache key: digest, the whole record (review fields are validated too), source hashes, validator version and
+    whether the cited research reports exist."""
+    return sha({"digest": digest, "record": sha(proposition), "sources": sorted(source_hashes),
+                "validator": fingerprint, "reports": reports})
+
+
+def validate_evidence(root, raw, sources, digest_fn, validator=None, cache_path=None, topics=None):
+    """Explicit evidence verdict for every record: {id: bool}. A record whose evidence points at a source that is
+    missing or has changed fails without running the validator. Otherwise the real per-proposition validator
+    (`record.default_validator`, the rules of `legal-review.py validate`) runs; passes are cached."""
+    root = pathlib.Path(root)
+    cache_file = pathlib.Path(cache_path) if cache_path else root / EVIDENCE_CACHE
+    try:
+        cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.is_file() else {}
+        cache = cache if isinstance(cache, dict) else {}
+    except (OSError, ValueError):
+        cache = {}
+    fingerprint = validator_fingerprint(root)
+    out, fresh, dirty = {}, None, False
+    for pid in sorted(raw):
+        p = raw[pid]
+        hashes = sorted({(e["sourceId"], e["sourceSha256"]) for e in p.get("evidence", [])})
+        if any(sid not in sources or sources[sid]["sha256"] != h for sid, h in hashes):
+            out[pid] = False
+            continue
+        reports = sorted(o["report"].split("#")[0] for o in p.get("secondOpinions", []) if "report" in o)
+        key = evidence_key(p, digest_fn(p), [h for _, h in hashes], fingerprint,
+                           [[r, (root / r).is_file()] for r in reports])
+        if cache.get(pid) == key:
+            out[pid] = True
+            continue
+        if fresh is None:
+            from . import record  # imported late: record imports this module
+            fresh = validator or record.default_validator(root)[0]
+        try:
+            fresh(p, lambda path: (root / path).is_file())
+            out[pid] = True
+            cache[pid] = key
+            dirty = True
+        except Exception:  # any failure of the validator is a failed validation, never a pass
+            out[pid] = False
+            if pid in cache:
+                del cache[pid]
+                dirty = True
+    cache = {k: v for k, v in cache.items() if k in raw}
+    if dirty:
+        try:
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            temp = cache_file.with_suffix(".tmp")
+            temp.write_text(json.dumps(cache, sort_keys=True), encoding="utf-8")
+            temp.replace(cache_file)
+        except OSError:
+            pass  # a cache that cannot be written only costs time
+    return out
+
+
+def validate_graph(raw):
+    """Explicit graph verdict for every record: False when `graph.check_graph` reports an error on it, else True.
+    Returns (verdicts, summary) or (None, None) when graph.py is not available."""
+    try:
+        from . import graph
+    except ImportError:
+        return None, None
+    checked = graph.check_graph(raw)
+    bad = {e["id"] for e in checked["errors"]}
+    summary = {"errors": len(checked["errors"]), "warnings": len(checked["warnings"]),
+               "dependencyCycles": len(checked["dependencyCycles"]), "recordsWithErrors": len(bad)}
+    return {pid: pid not in bad for pid in raw}, summary
+
+
+def validate_corpus(root, raw, sources, digest_fn, which=("graph", "evidence")):
+    """(graph_ok, evidence_ok): the requested verdicts for every record; the others are empty (not validated)."""
+    graph_ok, evidence_ok = {}, {}
+    if "graph" in which:
+        graph_ok = validate_graph(raw)[0] or {}
+    if "evidence" in which:
+        evidence_ok = validate_evidence(root, raw, sources, digest_fn)
+    return graph_ok, evidence_ok
+
+
+def _verdict(value):
+    return "NOT_VALIDATED" if value is None else ("PASS" if value else "FAIL")
 
 
 def _records(raw, sources, results, digest_fn, graph_ok, evidence_ok):
@@ -106,14 +222,19 @@ def _records(raw, sources, results, digest_fn, graph_ok, evidence_ok):
             "secondOpinions": [{"reviewer": o.get("reviewer"), "digest": o.get("propositionSha256")}
                                for o in p.get("secondOpinions", [])],
         }
-    evidence_ok = dict(evidence_ok or {})
+    graph_ok, evidence_ok = dict(graph_ok or {}), dict(evidence_ok or {})
     for pid, rec in base.items():
         if rec["sourceDrift"]:
-            evidence_ok.setdefault(pid, False)
+            evidence_ok[pid] = False  # a changed or missing source always fails the evidence, whatever was passed
     ready = results_mod.package_readiness(base, results, graph_ok, evidence_ok)
     by_pid = results_mod.index_by_proposition(results)
     for pid, rec in base.items():
-        rec.update(ready[pid])
+        r = ready[pid]
+        rec.update({"ready": r["ready"], "reasons": r["reasons"], "families": r["families"]})
+        rec.update({"warnings": r["warnings"], "structural": _verdict(evidence_ok.get(pid)),
+                    "graph": _verdict(graph_ok.get(pid)), "formalStatus": rec["status"],
+                    "applicability": r["applicability"], "factoryReady": r["ready"], "gatePolicy": r["gatePolicy"],
+                    "auditSelected": r["auditSelected"]})
         seen = {i["inputSha256"] for r in by_pid.get(pid, []) for i in r["items"] if i["propositionId"] == pid}
         rec["reviewed"] = bool(seen)
         rec["stale"] = bool(seen) and rec["digest"] not in seen

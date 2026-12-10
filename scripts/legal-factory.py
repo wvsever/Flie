@@ -6,9 +6,10 @@ import argparse
 import json
 import pathlib
 import sys
+import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, metrics, protocol, queue, record, results  # noqa: E402
+from legalfactory import claims, coverage, metrics, navindex, protocol, queue, record, results, runs  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_LEDGER = "docs/legal-knowledge/review/claims.json"
@@ -23,23 +24,21 @@ def graph_module():
 
 
 def graph_state(raw):
-    """(graph_ok {id: bool}, summary or None). Unknown when graph.py is absent."""
-    graph = graph_module()
-    if graph is None:
-        return None, None
-    checked = graph.check_graph(raw)
-    bad = {e["id"] for e in checked["errors"]}
-    return {i: False for i in bad}, {"errors": len(checked["errors"]), "warnings": len(checked["warnings"]),
-                                     "dependencyCycles": len(checked["dependencyCycles"]),
-                                     "recordsWithErrors": len(bad)}
+    """(graph_ok {id: bool for every record}, summary or None). (None, None) when graph.py is absent: not validated."""
+    return queue.validate_graph(raw)
 
 
-def full_snapshot(root):
+def full_snapshot(root, evidence=True):
+    """Snapshot with explicit graph and, unless `evidence` is False, evidence verdicts. A verdict that was not
+    computed leaves the record NOT_VALIDATED and so never factory-ready."""
     snap = queue.snapshot(root, with_commit=True)
     ok, summary = graph_state(snap["raw"])
-    if ok:  # re-evaluate readiness with the graph verdicts
-        snap = queue.snapshot(root, graph_ok=ok, with_commit=True)
-    return snap, summary
+    evidence_ok = (queue.validate_evidence(root, snap["raw"], snap["sources"], snap["digestFn"]) if evidence else None)
+    return queue.revalidate(snap, ok, evidence_ok), summary
+
+
+def snapshot_for(args):
+    return full_snapshot(ROOT, not getattr(args, "skip_evidence_validation", False))
 
 
 def load_package(path, package_id):
@@ -51,16 +50,26 @@ def load_package(path, package_id):
 
 
 def ledger(args):
+    if args.ledger_git:  # shared authoritative ledger on a git branch, REMOTE:BRANCH
+        remote, _, branch = args.ledger_git.rpartition(":")
+        return claims.Ledger(None, backend=claims.GitBackend(args.ledger_repo or ROOT, remote or "origin",
+                                                             branch or "legal-factory/claims"))
     return claims.Ledger(ROOT / args.ledger if not pathlib.Path(args.ledger).is_absolute() else args.ledger)
 
 
+def run_op(args, operation, led):
+    """Without --base-revision a lost shared-ledger race is retried a bounded number of times; with it, it is reported."""
+    return operation() if args.base_revision is not None else led.retrying(operation)
+
+
 def cmd_queue(args):
-    snap, _ = full_snapshot(ROOT)
+    snap, _ = snapshot_for(args)
     if args.check:
         ok, message = queue.check(snap, pathlib.Path(args.check).read_bytes())
         print(message)
         return 0 if ok else 1
-    result = queue.build_queue(snap, args.scope, args.size, args.max_size, include_rejected=args.include_rejected)
+    result = queue.build_queue(snap, args.scope, args.size, args.max_size, args.protocol_version,
+                               include_rejected=args.include_rejected)
     raw = queue.dump(result)
     if args.output:
         pathlib.Path(args.output).write_bytes(raw)
@@ -71,19 +80,23 @@ def cmd_queue(args):
 
 
 def cmd_claim(args):
-    revision = ledger(args).claim(load_package(args.queue, args.package), args.session, args.role, args.ttl,
-                                  args.base_revision, args.base_commit)
-    print(f"claimed; ledger revision {revision}")
+    led = ledger(args)
+    package = load_package(args.queue, args.package)
+    revision = run_op(args, lambda: led.claim(package, args.session, args.role, args.ttl, args.base_revision,
+                                              args.base_commit), led)
+    print(f"claimed; ledger revision {revision}; fence {led.last_fence}")
     return 0
 
 
 def cmd_heartbeat(args):
-    print(f"ledger revision {ledger(args).heartbeat(args.package, args.session, args.ttl, args.base_revision)}")
+    led = ledger(args)
+    print(f"ledger revision {run_op(args, lambda: led.heartbeat(args.package, args.session, args.ttl, args.base_revision, args.fence), led)}")
     return 0
 
 
 def cmd_release(args):
-    print(f"ledger revision {ledger(args).release(args.package, args.session, args.reason, args.base_revision)}")
+    led = ledger(args)
+    print(f"ledger revision {run_op(args, lambda: led.release(args.package, args.session, args.reason, args.base_revision, args.fence), led)}")
     return 0
 
 
@@ -91,7 +104,9 @@ def cmd_complete(args):
     snap = queue.snapshot(ROOT)
     current = {i: r["digest"] for i, r in snap["records"].items()}
     try:
-        revision = ledger(args).complete(args.package, args.session, current, args.blocked, args.base_revision)
+        led = ledger(args)
+        revision = run_op(args, lambda: led.complete(args.package, args.session, current, args.blocked,
+                                                     args.base_revision, fence=args.fence), led)
     except claims.StaleError as error:
         print(f"STALE: {error}", file=sys.stderr)
         return 2
@@ -100,8 +115,37 @@ def cmd_complete(args):
 
 
 def cmd_expire(args):
-    print(f"ledger revision {ledger(args).expire_stale(args.base_revision)}")
+    led = ledger(args)
+    revision = run_op(args, lambda: led.expire_stale(args.base_revision), led)
+    for row in led.last_expired:
+        print(f"requeued {row['packageId']} (session {row['session']}, fence {row['fence']})")
+    print(f"ledger revision {revision}")
     return 0
+
+
+def cmd_status(args):
+    status = ledger(args).status()
+    for kind in ("live", "expired", "stale"):
+        for row in status[kind]:
+            print(f"{kind}: {row['packageId']} {row['role']} {row['session']} {row['state']} "
+                  f"fence {row['fence']} until {row['expiresAt']}")
+    print(f"{len(status['live'])} live, {len(status['expired'])} expired, {len(status['stale'])} stale")
+    return 0
+
+
+def cmd_guard(args):
+    from legalfactory import guard
+    start = time.monotonic()
+    try:
+        problems, checked = guard.run(ROOT, args.base, args.worktree)
+    except guard.GuardError as error:
+        print(f"guard: {error}", file=sys.stderr)
+        return 1
+    for problem in problems:
+        print(f"guard: {problem}")
+    print(f"guard: {'FAILED, ' + str(len(problems)) + ' problem(s)' if problems else 'ok'}; {checked} changed file(s) "
+          f"checked in {time.monotonic() - start:.1f}s")
+    return 1 if problems else 0
 
 
 def cmd_validate(args):
@@ -122,11 +166,26 @@ def cmd_validate(args):
     return 1 if problems else 0
 
 
+def register_summary(graph, raw):
+    checked = graph.check_register(raw, graph.load_register(ROOT))
+    if checked["stats"] == "unknown":
+        return None, checked
+    return {"errors": len(checked["errors"]), "warnings": len(checked["warnings"])}, checked
+
+
 def cmd_metrics(args):
-    snap, summary = full_snapshot(ROOT)
+    snap, summary = snapshot_for(args)
     graph = graph_module()
-    duplicates = len(graph.duplicate_candidates(snap["raw"])) if graph and hasattr(graph, "duplicate_candidates") else None
-    report = metrics.build_metrics(snap, results.plain(snap["results"]), summary, duplicates, args.as_of)
+    duplicates = len(graph.similarity_candidates(snap["raw"])["pairs"]) if graph else None
+    register = register_summary(graph, snap["raw"])[0] if graph else None
+    run_list, run_errors = runs.load_runs(ROOT / runs.RUNS_DIR)
+    plain = results.plain(snap["results"])
+    cov = coverage.build_coverage(ROOT, snap["raw"], plain, {i: r["digest"] for i, r in snap["records"].items()},
+                                  args.as_of)
+    report = metrics.build_metrics(snap, plain, summary, duplicates, args.as_of,
+                                   runs=run_list if run_list else None, passage_coverage=cov, register=register)
+    if run_errors:
+        report["cost"]["invalidRunRecords"] = len(run_errors)
     if args.output:
         out = pathlib.Path(args.output)
         out.mkdir(parents=True, exist_ok=True)
@@ -138,13 +197,100 @@ def cmd_metrics(args):
     return 0
 
 
+def cmd_graph(args):
+    graph = graph_module()
+    raw = queue.snapshot(ROOT)["raw"]
+    checked = graph.check_graph(raw)
+    summary, register = register_summary(graph, raw)
+    report = {"relationships": checked, "register": register}
+    if args.output:
+        pathlib.Path(args.output).write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+                                             encoding="utf-8")
+    errors = checked["errors"] + register["errors"]
+    warnings = checked["warnings"] + register["warnings"]
+    for kind, rows in (("error", errors), ("warning", warnings)):
+        for row in rows[:args.limit]:
+            print(f"{kind}: {row['id']} {row['code']}: {row['message']}")
+        if len(rows) > args.limit:
+            print(f"... {len(rows) - args.limit} more {kind}(s); see --output")
+    print(f"{checked['stats']['records']} records, {checked['stats']['edges']} edges: {len(errors)} error(s), "
+          f"{len(warnings)} warning(s), {len(checked['dependencyCycles'])} dependency cycle(s), "
+          f"{checked['stats']['unresolvedDependencies']} unresolved dependenc(ies); register "
+          f"{'unknown' if summary is None else summary}")
+    return 1 if errors else 0
+
+
+def cmd_duplicates(args):
+    graph = graph_module()
+    found = graph.similarity_candidates(queue.snapshot(ROOT)["raw"], args.threshold)
+    if args.output:
+        pathlib.Path(args.output).write_text(json.dumps(found, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+                                             encoding="utf-8")
+    for row in found["pairs"][:args.limit]:
+        print(f"{row['textScore']:.3f} passages {row['passageOverlap']:.3f} {row['ids'][0]} {row['ids'][1]}")
+    print(f"{len(found['pairs'])} advisory candidate pair(s); {found['skippedBuckets']} oversized passage bucket(s) skipped; "
+          "nothing is merged")
+    return 0
+
+
+def cmd_coverage(args):
+    snap = queue.snapshot(ROOT)
+    report = coverage.build_coverage(ROOT, snap["raw"], results.plain(snap["results"]),
+                                     {i: r["digest"] for i, r in snap["records"].items()}, args.as_of)
+    if args.output:
+        out = pathlib.Path(args.output)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "coverage-report.json").write_bytes(coverage.dumps(report))
+        (out / "coverage-report.md").write_text(coverage.markdown(report), encoding="utf-8")
+    p = report["passages"]
+    print("passages unknown" if p == "unknown" else
+          f"{p['total']} passages: " + ", ".join(f"{c} {p[c]}" for c in coverage.CLASSES))
+    return 0
+
+
+def cmd_runs(args):
+    directory = pathlib.Path(args.dir) if args.dir else ROOT / runs.RUNS_DIR
+    run_list, errors = runs.load_runs(directory)
+    for e in errors:
+        print(f"error: {e['file']}: {e['error']}")
+    print(f"{len(run_list)} valid run record(s), {len(errors)} invalid")
+    return 1 if errors else 0
+
+
+def cmd_navindex(args):
+    files = navindex.build(ROOT)
+    if args.check:
+        ok, problems = navindex.check(ROOT, files)
+        for problem in problems:
+            print(f"navindex: {problem}")
+        print("navigation index is current" if ok else "navigation index is stale: run `legal-factory.py navindex`")
+        return 0 if ok else 1
+    navindex.write(ROOT, files)
+    print(f"wrote {len(files)} file(s): " + ", ".join(f"{k} ({len(v)} bytes)" for k, v in sorted(files.items())))
+    return 0
+
+
 def cmd_impact(args):
     graph = graph_module()
     if graph is None:
         sys.exit("scripts/legalfactory/graph.py is not available")
     snap = queue.snapshot(ROOT)
-    for row in graph.impact(snap["raw"], args.ids):
-        print(json.dumps(row, sort_keys=True))
+    sources = list(args.sources or [])
+    if args.drift:
+        drifted = graph.drift(snap["raw"], {k: v["sha256"] for k, v in snap["sources"].items()})
+        sources += sorted(drifted)
+        print(f"drift: {len(drifted)} source(s) whose archived hash differs from the evidence")
+    if sources:
+        rows = graph.source_impact(snap["raw"], sources)
+        for row in rows:
+            print(json.dumps(row, sort_keys=True))
+        print(f"{sum(1 for r in rows if r['direct'])} direct, {sum(1 for r in rows if not r['direct'])} dependent "
+              f"proposition(s) need renewed review")
+    if args.ids:
+        for row in graph.impact(snap["raw"], args.ids):
+            print(json.dumps(row, sort_keys=True))
+    elif not sources and not args.drift:
+        sys.exit("impact: give proposition IDs, --sources ID... or --drift")
     return 0
 
 
@@ -152,7 +298,7 @@ def cmd_record(args):
     directory = pathlib.Path(args.results).resolve()
     if directory != (ROOT / queue.RESULTS).resolve():
         sys.exit(f"record: result files are referenced by repository path; --results must be {queue.RESULTS}")
-    snap, _ = full_snapshot(ROOT)
+    snap, _ = snapshot_for(args)
     validator, topics = record.default_validator(ROOT)
     try:
         summary = record.run(ROOT, snap, topics, validator, args.ids, args.report, args.dry_run,
@@ -175,9 +321,13 @@ def main(argv=None):
 
     def claim_args(s, session=True):
         s.add_argument("--ledger", default=DEFAULT_LEDGER)
+        s.add_argument("--ledger-git", metavar="REMOTE:BRANCH",
+                       help="shared ledger on a git branch instead of --ledger, for example origin:legal-factory/claims")
+        s.add_argument("--ledger-repo", help="repository whose remote holds the ledger branch (default: this one)")
         s.add_argument("--base-revision", type=int, default=None, help="compare-and-set on the ledger revision")
         if session:
             s.add_argument("--session", required=True)
+            s.add_argument("--fence", type=int, default=None, help="token printed by claim; refuses a holder whose claim was replaced")
 
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
@@ -186,6 +336,9 @@ def main(argv=None):
     s.add_argument("--include-rejected", action="store_true", help="also queue formally REJECTED records")
     s.add_argument("--output")
     s.add_argument("--check", help="rebuild and compare with this queue file byte for byte")
+    s.add_argument("--protocol-version", default=protocol.CURRENT_PROTOCOL_VERSION, choices=protocol.SUPPORTED_VERSIONS)
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
     s = add("claim", cmd_claim)
     claim_args(s)
     s.add_argument("--queue", required=True, help="queue file")
@@ -193,7 +346,7 @@ def main(argv=None):
     s.add_argument("--role", required=True, choices=claims.ROLES)
     s.add_argument("--ttl", type=int, default=3600, help="lease seconds")
     s.add_argument("--base-commit")
-    s = add("heartbeat", cmd_heartbeat)
+    s = add("heartbeat", cmd_heartbeat, aliases=["renew"], help=f"renew a lease (at most {claims.MAX_TTL} seconds)")
     claim_args(s)
     s.add_argument("--package", required=True)
     s.add_argument("--ttl", type=int)
@@ -207,6 +360,11 @@ def main(argv=None):
     s.add_argument("--blocked", nargs="*", default=[])
     s = add("expire", cmd_expire, help="requeue expired leases")
     claim_args(s, session=False)
+    s = add("status", cmd_status, help="live, expired and stale claims")
+    claim_args(s, session=False)
+    s = add("guard", cmd_guard, help="fail on changes that rewrite review history or overwrite a newer revision")
+    s.add_argument("--base", required=True, help="git ref to compare with, for example origin/main")
+    s.add_argument("--worktree", action="store_true", help="compare the merge base with the working tree, not HEAD")
     s = add("validate", cmd_validate)
     s.add_argument("--results")
     s.add_argument("--package", help="queue or package file to reconcile results against")
@@ -217,17 +375,43 @@ def main(argv=None):
     s.add_argument("--prefer-family", choices=protocol.REVIEWER_FAMILIES,
                    help="take the formal reviewer from this family when it has a qualifying PASS")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
     s = add("metrics", cmd_metrics)
     s.add_argument("--output")
     s.add_argument("--as-of")
-    s = add("impact", cmd_impact)
-    s.add_argument("ids", nargs="+")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
+    s = add("impact", cmd_impact, help="records affected by changed propositions or changed sources")
+    s.add_argument("ids", nargs="*", help="changed proposition IDs")
+    s.add_argument("--sources", nargs="+", metavar="ID", help="changed source IDs")
+    s.add_argument("--drift", action="store_true", help="derive changed sources from evidence hashes vs sources.jsonl")
+    s = add("graph", cmd_graph, help="check relationships and the regulatory register; exit 1 on errors")
+    s.add_argument("--output")
+    s.add_argument("--limit", type=int, default=20, help="rows printed per kind")
+    s = add("duplicates", cmd_duplicates, help="advisory duplicate candidates by text similarity; never merges")
+    s.add_argument("--threshold", type=float, default=0.5)
+    s.add_argument("--output")
+    s.add_argument("--limit", type=int, default=20)
+    s = add("coverage", cmd_coverage, help="source passage coverage, independent of proposition review")
+    s.add_argument("--output")
+    s.add_argument("--as-of")
+    s = add("runs", cmd_runs, help="validate the orchestration run log")
+    s.add_argument("--dir")
+    s = add("navindex", cmd_navindex, help="regenerate the proposition navigation index; --check fails if stale")
+    s.add_argument("--check", action="store_true")
     args = p.parse_args(argv)
     try:
         return args.fn(args)
     except claims.ConflictError as error:
         print(f"conflict: {error}", file=sys.stderr)
         return 3
+    except claims.LedgerError as error:
+        print(f"ledger: {error}", file=sys.stderr)
+        return 4
+    except ValueError as error:
+        print(f"invalid: {error}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

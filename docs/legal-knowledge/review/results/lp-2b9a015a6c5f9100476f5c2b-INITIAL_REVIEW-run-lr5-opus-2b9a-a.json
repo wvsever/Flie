@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2b9a015a6c5f9100476f5c2b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-2b9a-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "94c3c60193145cbd2df05179babbd69e96ef919f",
+  "startedAt": "2026-12-10T20:20:23Z",
+  "completedAt": "2026-12-10T20:26:37Z",
+  "assigned": [
+    "lk-05fa116e-3194-4051-a634-b02ab553cb53",
+    "lk-1469fa6f-c39b-44ec-a482-bf17205865ee",
+    "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+    "lk-58cb3cba-d2cc-4f21-acfc-f60f90f88e88",
+    "lk-5bcadd74-2be4-46cd-bb8a-9dbe972f408c",
+    "lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e",
+    "lk-79448326-cb1b-4a88-9693-aeafd60330cd",
+    "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+    "lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01",
+    "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05fa116e-3194-4051-a634-b02ab553cb53",
+      "inputSha256": "d015238eb91e50b3ddfaf3746000bf7397e0eea9a158ba6f76ea599186823cb4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "One proposition bundles at least five independently triggered obligations of annex III part A: item 13 first aid (qualified first-aiders at all times and transport; rooms only where site size or nature of works requires; material where working conditions require), item 14 sanitary facilities (changing rooms only where special work clothing is worn, otherwise lockable storage; showers only where work or health requires, otherwise washbasins; toilets), item 15 rest rooms or accommodation (only where safety or health requires), item 16 rest for pregnant and breastfeeding workers, and items 18 b and c drinking water and meals. The other obligations are recorded under /conditions, which reads them as prerequisites of the first-aid duty in /action; the Boolean structure is therefore wrong and each item's own trigger is lost.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e13", "e14", "e8", "e10", "e11"],
+          "proposedCorrection": "Split into (a) item 13 first aid, actor the employer (item 13 a), with the room and material triggers as conditions, and (b) items 14 to 18 welfare facilities on site, each obligation stated as an action with its own trigger (special work clothing; nature of work or health; safety or health 'met name' because of work, number of workers or remoteness). Keep in both the art. 50 rule that annex III applies to contractors as far as no specific or stricter rules adopted under the Welfare Act exist.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title claims items 13 to 18 but the proposition leaves out item 17 (account taken of disabled workers), item 18 a (site surroundings and perimeter marked and fenced so they are clearly visible, passage p-4bf56afcac5089d123a6d1d7), separate or separately used facilities for men and women (14 a 3, 14 b 1, 14 c), 15 d (fixed accommodation) and 15 e (non-smokers). In 15 a the reasons are introduced by 'met name' (in particular); the third condition turns them into a closed list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Either cover items 17 and 18 a in the welfare-facilities successor or narrow the title to the items actually stated; render 15 a as 'in particular because of'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8056ac40b95752eb359bcd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2eb12451fe3457205a30cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a299f10fdf08b88d0bd075a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1acbc3dbaac192f185b169d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bf56afcac5089d123a6d1d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa04e9e4ef69b239f221ec0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01f5bedfc59dda7a7a2c1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 Book I title 5 (first aid, number of trained first-aiders) and Book III (workplaces, sanitary facilities): not read for this proposition; they may hold the 'specific or stricter' rules art. 50 defers to"
+      ],
+      "attestation": {
+        "propositionSha256": "d015238eb91e50b3ddfaf3746000bf7397e0eea9a158ba6f76ea599186823cb4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 50 of the royal decree of 25 January 2001 makes annex III apply to every contractor (aannemer) on a Belgian temporary or mobile construction site, which a Belgian construction company is.",
+        "blind": true
+      },
+      "notes": "Content of each claim matches the Dutch annex text; the defect is structure. No general introductory note limits annex III part A in the Belgian text (checked in the archived PDF); the part B note is about the split into two sections only. The archived Codex of 28 April 2017 still refers to the royal decree of 25 January 2001 as a separate decree (for example art. V.4-26), which bears on the limitation about the Codex."
+    },
+    {
+      "propositionId": "lk-1469fa6f-c39b-44ec-a482-bf17205865ee",
+      "inputSha256": "2db97a941c8d819ea489609fe56ebe3696a15a3ff511060d68b324e77631c3d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Item 18 of the checklist lists, besides proof of basic safety training, training in the use of diisocyanates; item 16 also lists professional cards for foreign self-employed persons who are not exempt (non-EU nationals). Both are left out, although the diisocyanates training is relevant to construction trades.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e12"],
+          "proposedCorrection": "Add 'and training in the use of diisocyanates' to the item 18 summary and 'professional cards for non-exempt foreign self-employed persons (non-EU nationals)' to the non-Belgian condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a29f98e15786be182af802",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40118a48c0d94df9b89f3f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16ac05fe3c1bdfd200400b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ca2888c29d86b4aed519606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e0dca79927f1109249fa2e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2db97a941c8d819ea489609fe56ebe3696a15a3ff511060d68b324e77631c3d0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD checklist is written for the construction sector and addresses employers or their appointees and agents in a company check; it is guidance, as the proposition says.",
+        "blind": true
+      },
+      "notes": "Authority correctly recorded as administrative guidance with non-exhaustive examples; the inspector's power to demand any document rests on the Social Penal Code, as the checklist's preamble says."
+    },
+    {
+      "propositionId": "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+      "inputSha256": "f073a7897609f506b0ed98429a12abb519c9ad3494ece71a59df50a8a93cab0a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The summary says article 31ter 'requires the presence of every natural person on a temporary or mobile construction site to be registered'. Article 31ter refers to the persons of article 31bis § 1, and article 31bis § 2 limits the whole section (arts. 31bis to 31septies) to temporary or mobile sites, defined there as places where works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out, whose total amount excluding VAT is equal to or more than EUR 500,000 (consolidated text, amount set by royal decree of 15 February 2016; the King may change it). Items 9° to 11° of art. 132 therefore only bite on sites within that scope, while items 1° to 8° and 12° do not depend on it. As written, a reader would apply the registration duty and its sanction to every site.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21"],
+          "proposedCorrection": "Add to the first condition, citing passage p-d03fc06e3dd6188a0260f476 (art. 31bis): the registration provisions apply only to the persons listed in art. 31bis § 1 and to sites where art. 30bis works are carried out with a total amount excluding VAT of EUR 500,000 or more (art. 31bis § 2, amount changeable by the King); state that this limit concerns items 9° to 11° only.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The summary says article 31sexies 'obliges each person to register on arrival'. That is art. 31sexies § 1, which items 9° to 11° do not cite (they cite § 2 and § 3); an individual's failure to register is sanctioned separately at level 1 under art. 132/1. Read as written, the condition suggests art. 132 punishes the individual registration failure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e25"],
+          "proposedCorrection": "State that items 9° to 11° cover art. 31sexies § 2 (supply of the registration means) and § 3, and that the duty of each person in § 1 is sanctioned by art. 132/1 (lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8), not by art. 132.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66c5e3de4728d1292c11773a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c642a0746a68a49f06dbb14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-003709fc1eb89b6a2cc393ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7afb3b54ec56f29da1ac85f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c7af8b7b9eb5b1af06f69c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette originals of the Programme Act of 30 May 2026 and the royal decree of 16 September 2026 (dates taken from Justel and the archived texts)"
+      ],
+      "attestation": {
+        "propositionSha256": "f073a7897609f506b0ed98429a12abb519c9ad3494ece71a59df50a8a93cab0a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 132 sanctions principals, execution management, contractors, subcontractors, employers and self-employed persons on temporary or mobile construction sites, roles a Belgian construction company holds.",
+        "blind": true
+      },
+      "notes": "Item list, level 3, level 4 on health damage or work accident, fine multiplier for 9° to 11° and the 2027 timing claims match the texts. The archived Social Penal Code (amendments to 1 June 2026) shows art. 132 unchanged since the Act of 29 February 2016; the Act of 16 March 2026 amendments in the same Code do not touch art. 132."
+    },
+    {
+      "propositionId": "lk-58cb3cba-d2cc-4f21-acfc-f60f90f88e88",
+      "inputSha256": "7e93af83de75d3ba554a1113e84bf8677c4b0fda86ec256dd1ae2c9fa715e643",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Items 5 to 9 (partial work resumption authorisation for an incapacitated worker found working, the agency worker's electronic contract, the A1 certificate, Limosa, and the EDTC periodic inspection report of cranes, aerial platforms, forklifts and lifting accessories) stand under the same heading 'Documenten (onmiddellijk voor te leggen)' as items 1 to 4; only the A1 certificate is marked as possibly shown afterwards. The proposition moves items 5, 6, 8 and 9 into 'the inspector may also ask for', which weakens the checklist's 'to be shown immediately'. The 'mark performance beforehand' note applies to all listed control cards (C3A, EC3.2A, C3 part-time, C3C), not only to EC3.2A.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e8", "e10", "e12"],
+          "proposedCorrection": "List items 1 to 9 as the documents to be shown immediately, with the A1 certificate as the only one that may be shown later; attach the TDWH to incapacitated workers found working; say that performance must be marked beforehand on any control card.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ff5c5779f38de0f53e400f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35b841b521993d0bb71ad19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030838670f60b112233c3da5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42a4c22da02b9d712d7d5688",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7e93af83de75d3ba554a1113e84bf8677c4b0fda86ec256dd1ae2c9fa715e643",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD construction-sector checklist describes site checks of persons working on Belgian construction sites, which covers a construction company's crews; it is guidance.",
+        "blind": true
+      },
+      "notes": "Guidance status correctly stated."
+    },
+    {
+      "propositionId": "lk-5bcadd74-2be4-46cd-bb8a-9dbe972f408c",
+      "inputSha256": "dffef72636fe192cd5c3d3405ef5e5912273d398ea45eb4516eff2c4ef328ae7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The triggers are given only by reference to art. 26 § 1 and § 2. In the archived decree, art. 26 § 2 means a presumed duration of more than thirty working days with more than twenty workers at work simultaneously at one or more moments, or a presumed volume of more than 500 man-days, related works under a continuous order counting as one site; art. 26 § 1 lists the high-risk works (for example trenches deeper than 1.20 m, fall risk of 5 m or more). The section's scope (art. 44: works by one or more contractors) and the art. 2 § 2 exclusions (extraction industries; assembly of installations, except the works named there), with its last paragraph keeping section VI for single-contractor works in the client's establishment, are not stated. A reminder feature needs these numbers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the art. 26 § 2 size thresholds and a short reference to the art. 26 § 1 list as conditions, and a scope note on art. 44 and art. 2 § 2 (with the exception that section VI still applies to art. 2 § 2, 3° works), citing the archived passages of arts. 2, 26 and 44.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb79ae6eddbc42fb278404ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ea87726c4f20cd0f5d49b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbae33986fe27251a586b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e4f87b862630a24c939b9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b06044e98c13158106d3f079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-396facc136866264919b5af9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe690d4d0eedaf156ac250f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6cbc79bc1407d213b786a00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d77b090b8c33697bdc9024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dffef72636fe192cd5c3d3405ef5e5912273d398ea45eb4516eff2c4ef328ae7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 45 to 47 bind the execution management (bouwdirectie belast met de uitvoering) of a Belgian temporary or mobile construction site, a role a Belgian construction company commonly holds.",
+        "blind": true
+      },
+      "notes": "Deadlines (15 and 10 calendar days, start day for art. 47), actor and annex II data match the text. Arts. 45 to 47 show no amendment in the archived consolidation; how the notice is filed today remains open, as the limitations say."
+    },
+    {
+      "propositionId": "lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e",
+      "inputSha256": "609573df0cbde1c11649adec69b6650bc0c0f58ee65cae2209371b82ae13a79c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The fifteen-day objection term is in calendar days: art. 4 of the royal decree of 14 January 2013 says terms in days are calendar days unless expressly set in working days. The proposition and title say 'fifteen days' without the unit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'fifteen calendar days (art. 4)' and cite the art. 4 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6464ec498059f16dc1e739",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53eb6b234052217936e49e2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1fe7aed4141ac03e98cc3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7824a02e9ffea305e6b790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72b488607a1a6c4f8342cc4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "609573df0cbde1c11649adec69b6650bc0c0f58ee65cae2209371b82ae13a79c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 83 applies to Belgian public works contracts within the decree's scope (art. 5: estimated amount of EUR 30,000 or more, subject to art. 6), which Belgian construction companies execute as contractors.",
+        "blind": true
+      },
+      "notes": "Operative text (with the 2017 'aanbesteder' and registered-or-electronic sending amendments) and Report to the King match; the scope limitation in the record matches arts. 5 and 6 as archived."
+    },
+    {
+      "propositionId": "lk-79448326-cb1b-4a88-9693-aeafd60330cd",
+      "inputSha256": "2b21aca5f8956d383e31fceaa1efd8b3bfb73123d89acc29dc13ae3e8b0eef8e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty and the title states the duty for every contractor and its workers without qualification. In the same article, art. 50bis § 2 presumes workers have the training if they hold a certificate showing they acquired the § 1 knowledge through another training, or show at least five years' experience on temporary or mobile sites in the last ten years; art. 50quinquies, second paragraph, lets a joint-committee collective agreement set exemptions; art. 50septies lifts the duties of art. 50bis §§ 1 to 3 for EU-established employers and self-employed persons who show comparable conditions; art. 50ter keeps stricter sector or company rules. The record only mentions § 2 in the transitional timing claim and points to other propositions in the limitations, with no EXCEPTION_TO edge (dependencyDigests is empty). For a construction company most experienced workers fall under the presumption, so the unqualified duty is materially overstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e14"],
+          "proposedCorrection": "Add exceptions citing passage p-919cede66e6cf5a677f21423 (art. 50bis § 2, 1° and 2°), p-b2a40388aa5d26d62593c74e (art. 50quinquies, CAO exemption) and p-7aa60028a47ea8f1f503c0e7 (art. 50septies), or add EXCEPTION_TO edges to lk-37518647-2a52-40ba-ba69-2285aa2341df and lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01; qualify the title with 'unless a presumption of § 2 or an exemption applies'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85d29c6509aec8fa7b764b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38bab1a3964dfea31305d6ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5a6c84f64cf9fc0b196f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e84b8714e043461d9307fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fe996fac710615354b96193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070ee5fd3b249d801c1a803e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-basic-safety-cao-binding-2023-02-17 (PC 124 basic safety training CAO): not read; sector rules may be stricter under art. 50ter or set exemptions under art. 50quinquies"
+      ],
+      "attestation": {
+        "propositionSha256": "2b21aca5f8956d383e31fceaa1efd8b3bfb73123d89acc29dc13ae3e8b0eef8e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 50bis binds every contractor whose workers carry out construction work on a Belgian temporary or mobile site, which a Belgian construction company is.",
+        "blind": true
+      },
+      "notes": "Duration, objectives, one-month term, § 4 information duty, art. 50quater and the 15 April 2024 transition match the consolidated decree and the amending decree of 7 April 2023."
+    },
+    {
+      "propositionId": "lk-9833ef01-98de-4980-8e0b-4f8c06c54480",
+      "inputSha256": "5229f103e94a1efe99c756aa6726f6327259f4e9ac97f120787115e54f4c318d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82cf51c9af731379d2ac7c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3d2ede81dc6bb04153e760d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e3deaebab29c521c5e249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5229f103e94a1efe99c756aa6726f6327259f4e9ac97f120787115e54f4c318d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2021 PC 124 collective agreement, made generally binding by royal decree of 7 October 2022, applied to PC 124 employers and their manual workers from 1 September 2021 to 31 December 2022; historical only.",
+        "blind": true
+      },
+      "notes": "Permissive wording, 8 plus 8 hours, specific-CAO reference, art. 75 term and the binding decree match. Art. 25 sits in title III, chapter 2 (weekday training), as the action says."
+    },
+    {
+      "propositionId": "lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01",
+      "inputSha256": "ef2f0971b4c46bd45277fe5acb4af1dccf785edbe4f43a401781ec568090d09d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8dd043f66699d8e7b1f5f0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8499fda7633b752f7cb07012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77172b15604b636b629289cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2acf8ad30d7a358b065ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e84b8714e043461d9307fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ef2f0971b4c46bd45277fe5acb4af1dccf785edbe4f43a401781ec568090d09d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 50quinquies and 50septies govern the basic safety training owed on Belgian temporary or mobile sites, including by foreign EU contractors working alongside a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "CAO delegation, sectoral training body, admission of self-employed persons and the EU exemption (scope §§ 1 to 3 of art. 50bis and art. 50sexies, not § 4) match both the consolidated and amending texts."
+    },
+    {
+      "propositionId": "lk-d75ddb9f-48d7-4808-92a4-06e9ed8e8d6c",
+      "inputSha256": "7d127ebbdbf0f935bf5094177fdb9a6c521ac25600aec173ad1bd7398a3e13ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3d2ede81dc6bb04153e760d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f06e3deaebab29c521c5e249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4a9d59533416a6be3d028d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7d127ebbdbf0f935bf5094177fdb9a6c521ac25600aec173ad1bd7398a3e13ab",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2021 PC 124 collective agreement, made generally binding, applied to PC 124 employers and manual workers in 2021 and 2022; historical only.",
+        "blind": true
+      },
+      "notes": "Access guarantee without duty-bearer correctly recorded as a reference; term and binding decree match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "FAIL",
+      "kind": "EVIDENCE",
+      "seconds": 6,
+      "detail": "Run in the shared working tree (HEAD 456b220a): stopped on 'lk-08fe0a59-ae44-4886-bbe9-1c32c6d32396.json: unused evidence', an untracked proposition of another session that is not in the base commit or this package."
+    },
+    {
+      "command": "python3 scripts/legal-review.py check (in a clean git archive export of baseCommit 94c3c601)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 55,
+      "detail": "Exit 0 with warnings only; the ten propositions of this package are identical at the base commit and in the working tree."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6160 records, 47 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies."
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

@@ -58,6 +58,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer de getroffene is tewerkgesteld krachtens een arbeidsovereenkomst (als deeltijdse werknemer)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-572b3e6d637172146b905062",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de getroffene op het ogenblik van het ongeval geniet van een Belgisch of een buitenlands rust- of overlevingspensioen"
+    },
+    {
+      "id": "e7",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-572b3e6d637172146b905062",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "artikel 37bis is niet van toepassing."
+    },
+    {
+      "id": "e8",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-572b3e6d637172146b905062",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 27-01-2019"
     }
   ],
   "actor": {
@@ -69,7 +99,12 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 37, d): art. 37bis does not apply to a victim who, at the time of the accident, draws a Belgian or foreign retirement or survivor's pension; art. 37 then sets the base wage (see lk-d771d88f-8d08-40a7-8545-c030ef35749d). In force since 27 January 2019.",
+      "evidenceIds": ["e6", "e7", "e8"]
+    }
+  ],
   "timing": [
     {
       "text": "Current wording ('as part-time worker') in force since 1 January 2003.",
@@ -78,11 +113,12 @@
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-50f15b9e0deb27b3de740630c9923881. The base-wage rules for permanent incapacity of part-time workers (art. 37ter and following) and art. 34 were not read.",
+    "Research package rq-50f15b9e0deb27b3de740630c9923881. Art. 34 and the art. 39 annual pay ceiling were not read in this batch. Art. 37ter (not read in detail for this record) sets the base wage for temporary incapacity of at most thirty days from the average daily wage, without prejudice to arts. 37, 37bis and 39; its interaction with this rule is not assessed here.",
     "Source: Accidents at Work Act of 10 April 1971, Justel consolidated text as archived (accidents-at-work-act-1971; text updated to 5 June 2024). The passages have no version ID; force on the research date (8 December 2026) and later amendments were not verified. The title notes that several articles (22bis, 22ter, 23, 25, 32bis, 73, 77bis) were amended by the law of 13 July 2006 with an undetermined commencement date.",
     "The Justel extraction replaces accented characters and the degree and section signs with a replacement character; quotes are cut to avoid them.",
     "Whether a given event is a work accident is decided by the insurer, Fedris or the labour court, not by the employer or Flie.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-10: added the art. 37, d) exception (art. 37bis does not apply to a victim drawing a Belgian or foreign retirement or survivor's pension) and corrected the earlier description of art. 37ter, which concerns temporary incapacity of at most thirty days, not permanent incapacity of part-time workers. No EXCEPTION_TO relationship was added: the exception is stated in lk-d771d88f-8d08-40a7-8545-c030ef35749d, and this record is the general rule, not an exception to that one."
   ],
   "secondOpinions": [
     {
@@ -92,14 +128,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "1fc861a1dbcf384371335ee7ebecf0b68fc11241320637cf7043289cfaa56331",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. 37bis, with arts. 35 and 37, in the archived consolidated Accidents at Work Act of 10 April 1971 with its amendment footnotes. It applies to a company that runs Flie as the employer of workers under an employment contract; whether an event is a work accident is for the insurer, Fedris or the court. Both paragraphs are limited to temporary incapacity, as the proposition says."
-  }
+  "review": null
 }
