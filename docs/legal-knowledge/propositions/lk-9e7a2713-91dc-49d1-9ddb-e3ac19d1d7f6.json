@@ -55,15 +55,25 @@
       "versionStart": "2025-12-15",
       "versionEnd": "",
       "quote": "m) de voertuigen die niet in België ingeschreven zijn die sinds meer dan dertig jaar in gebruik zijn genomen. De toegang geldt voor vijf jaar;\nn) de voertuigen die in België ingeschreven zijn onder een van de kentekenplaten, vermeld in artikel 4, §2, van het ministerieel besluit van 23 juli 2001 betreffende de inschrijving van voertuigen, als ze sinds meer dan dertig jaar in gebruik zijn genomen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-d3541c15746e7eaee55773c6",
+      "versionId": "1278503",
+      "versionStart": "2016-03-01",
+      "versionEnd": "",
+      "quote": "met in voorkomend geval een registratie bij een gemeente die een LEZ op haar grondgebied invoert"
     }
   ],
   "actor": {
-    "text": "Keeper of a vehicle that enters a Flemish LEZ and falls in one of the listed registration groups, in particular a foreign-registered van, car, truck or tractor.",
+    "text": "A vehicle that enters a Flemish LEZ and falls in one of the listed registration groups, in particular a foreign-registered van, car, truck or tractor (category M, N or T). The text makes registration mandatory for the vehicle and does not name who must register it.",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Registers the vehicle with the municipality (into the LEZ database) at the latest the day after the vehicle entered the LEZ.",
-    "evidenceIds": ["e4"]
+    "text": "The vehicle is registered with the municipality that introduced the LEZ (in the LEZ database) at the latest the day after it entered the LEZ.",
+    "evidenceIds": ["e4", "e3", "e6"]
   },
   "conditions": [
     {
@@ -98,10 +108,28 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish government decree of 26 February 2016 on low-emission zones (SHA-256 17924cb5…), which already contains the changes of the government decree of 28 November 2025 (in force 15 December 2025). Codex records, in the metadata of the 28 November 2025 decree and not in a quotable passage, an action for annulment before the Council of State (G/A 247.278/XIV-40.059) still pending; its outcome, and whether the quoted versions are still in force on 9 December 2026, were not verified.",
+    "Art. 4 § 1 of the decree of 27 November 2015 is quoted from the archived Codex copy of that decree (SHA-256 fe615328…, version from 1 March 2016) only for the words that the registration is with the municipality.",
     "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
     "Which foreign registers the national contact point can query on a given day is not in the source and was not verified, so whether a particular foreign vehicle needs registering cannot be decided from this text alone.",
     "Art. 4 § 1, 3° refers to art. 2 § 1, 3°, b) to d), while art. 2 § 1, 3° as replaced on 15 December 2025 has only points a) and b); the cross-reference was not reconciled here. Art. 2 § 1, 4°, m) and n) are in a passage outside the assigned set and quoted as context; the plates of art. 4 § 2 of the ministerial decree of 23 July 2001 were not read (understood as oldtimer plates, not verified).",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "dd64301228e4119a700dc4e533eaf4faaaedd317e7800800b9e938c30fe5ade1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. 4 of the government decree with art. 2 § 1 and art. 4 § 1 of the decree of 27 November 2015; the registration groups, the two exceptions and the day-after deadline are as stated. Corrected first: the text names no person who must register, and the words on registration with the municipality are now quoted. It applies to a company that plans a foreign-registered vehicle into a zone. The annulment action pending before the Council of State against the decree of 28 November 2025 is named in the limitations; the saved text shows this version in force and the outcome must be re-checked."
+  }
 }

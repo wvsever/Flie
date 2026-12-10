@@ -45,6 +45,16 @@
       "versionStart": "2024-07-20",
       "versionEnd": "",
       "quote": "§7. De administratieve geldboete wordt geïnd ten voordele van de gemeente, tenzij de gemeente beslist dat de administratieve geldboete ten voordele van de instanties, vermeld in artikel 11, wordt geïnd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-7d833016bfc686fb4829d0dd",
+      "versionId": "1510799",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "§2. De administratieve geldboete, vermeld in paragraaf 1, wordt opgelegd door de beboetingsambtenaar."
     }
   ],
   "actor": {
@@ -53,7 +63,7 @@
   },
   "action": {
     "text": "May set an administrative fine for breaches of its LEZ regulations, imposed by a fining officer designated by the council.",
-    "evidenceIds": ["e1", "e3"]
+    "evidenceIds": ["e1", "e5", "e3"]
   },
   "conditions": [
     {
@@ -83,7 +93,24 @@
     "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
     "The surcharge multiplier (opdeciemen) is not stated in this source and was not verified, so the final amount cannot be computed from it; the fine a city actually charges is in its own regulation (the register records 185 euro in Ghent and 150, 250 or 350 euro in Antwerp, not checked here against this range).",
     "Flie should show a fine as the amount in the notice the company received, not as a value computed from this article.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "9d1e1bdb19da9f2dbe2c451c7495e9d5eec30fb6b727097592c26eb488d9a674",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. 10 §§ 1, 2 and 7 of the LEZ decree; the fine of 15 to 60 euro plus surcharges, borne by the offender, the fining officer who cannot be the person who recorded the offence and the collection for the municipality are as stated. Corrected first: the sentence that the fining officer imposes the fine is now quoted. It applies to a company that receives a fine for a vehicle."
+  }
 }
