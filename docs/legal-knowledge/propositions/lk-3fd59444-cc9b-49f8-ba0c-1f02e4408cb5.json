@@ -208,6 +208,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Gemiddeld loon vermeerderd met de"
+    },
+    {
+      "id": "e21",
+      "sourceId": "fps-economy-wage-social-charges-s-values-2026",
+      "sourceSha256": "8617b5fce3addd14625c057ebea8a78b8f6ccc005294f85ff23290579c3f85c6",
+      "passageId": "p-0e58639d5b96137c90bdb2f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "11/07/1981 tot 11/06/2007 en grote \"S\" voor de aanbestedingen vanaf"
+    },
+    {
+      "id": "e22",
+      "sourceId": "fps-economy-wage-social-charges-s-values-2026",
+      "sourceSha256": "8617b5fce3addd14625c057ebea8a78b8f6ccc005294f85ff23290579c3f85c6",
+      "passageId": "p-fa4ad767ec4e1d28e43c7b67",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Waarden kleine \"s\" op 01/10/2026 voor de offerten gesloten voor\n11/07/1981."
+    },
+    {
+      "id": "e23",
+      "sourceId": "fps-economy-wage-social-charges-s-values-2026",
+      "sourceSha256": "8617b5fce3addd14625c057ebea8a78b8f6ccc005294f85ff23290579c3f85c6",
+      "passageId": "p-8cd45b78874af2c2b06b70f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "categorie C : Bevloerings-, plafonnerings-en bepleisteringswerken [RSZ-kencijfer"
     }
   ],
   "actor": {
@@ -221,7 +251,7 @@
   "conditions": [
     {
       "text": "Values depend on the date of the offer (separate tables for offers lodged from 11 June 2007, from 11 July 1981 to 11 June 2007, and before 11 July 1981), on the employer's number of workers (fewer than 10, 10 to 20, more than 20), and on the work category: A earthworks, road, concrete, dredging and maritime works (NSSO code 24), B roofing and facade pointing (54), C flooring and plastering (44), D other works (26).",
-      "evidenceIds": ["e9", "e11", "e13", "e15", "e17", "e18", "e19"]
+      "evidenceIds": ["e9", "e11", "e13", "e15", "e17", "e18", "e19", "e21", "e22", "e23"]
     }
   ],
   "exceptions": [],
@@ -246,7 +276,16 @@
     "Guidance, not law (authority INSTRUCTION): an FPS Economy summary of an administrative circular. The circular itself, the legal basis of the values and the revision formula that uses S and s (public works: royal decree of 14 January 2013 and the contract documents; Breyne contracts: royal decree of 21 October 1971, art. 1) were not read. The summary does not say how S and s enter a formula; the reading \"s reference value, S current value\" is not stated in the text and is not made here.",
     "Valid for the fourth quarter of 2026 only; later values replace them. The extracted PDF table layout is flattened, so the column assignment of the A to D values was inferred from the order of the header \"A B C D\" and checked against the stated percentages (for example 20,53517 x 1,9108 = 39,2386, shown as 39,239); the tables for older offers are not quoted. Decimal commas are kept as in the source.",
     "For Flie: Flie must not publish these values as official or keep them as a built-in table; a price revision helper may show values that the office enters from the FPS Economy publication, with their period and source, as a calculation aid only.",
+    "Opus review 2026-12-10: the offer-date tables for 11 July 1981 to 11 June 2007 and before 11 July 1981, and work category C, were named in the condition without a quote; quotes from the same PDF were added (values of those older tables are still not quoted).",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
