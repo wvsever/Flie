@@ -2,194 +2,276 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0ec6399dfd9c8e739c78985e`
+Batch identity: `rb-d1922aa397069e005ccc68e9`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-9292ad8dfcf8866c27928f3c9e5310c1
+## rq-6a4f751081ee5e1dd1d68005fa02f5bf
 
-- Source: [pc124-cao-2022-05-12-basic-safety](../generated/sources/pc124-cao-2022-05-12-basic-safety.md)
-- Archived SHA-256: `21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 12; candidate signals: 75
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ac14ef07f236cf588660c34a`
-- `p-0fa0685116ca1e8053f0f133`
-- `p-ad9afc4f96ab8250a964f87c`
-- `p-e5373ed3db9979cb66c970c6`
-- `p-a3992c388a5891f083792ca6`
-- `p-39892f31937d369241507dfc`
-- `p-b14f8248f188cd10de314836`
-- `p-069cab15d631b3b09edfecee`
-- `p-96e3f835cf084d42042268c6`
-- `p-4f39a32b838f0dd035f7998a`
-- `p-03770896fc3d27b981ffc195`
-- `p-9cb1eaad4f7c6e38afeb1a0e`
-
-## rq-38c75107f0dfff927c644994a98723b3
-
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 113
+- Source: [cwape-gas-connection-regulation-2015-250m3](../generated/sources/cwape-gas-connection-regulation-2015-250m3.md)
+- Archived SHA-256: `4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9e70c505d1ebf27a9aeb4366`
-- `p-56375bf9e2c1c74657e012ea`
-- `p-bd21b38d336f5a72df6f8f96`
-- `p-578c11adc30f2f026e0cd908`
-- `p-76ac2562f622e59c80c1413a`
-- `p-9c96a22bcddbbd8b120cfe68`
-- `p-cf39f09ed427c49b601cdcd2`
-- `p-dde4b794acaa9f932734d747`
-- `p-c56e65ae6cf9d2cbfbdb2c0a`
-- `p-a30926d0d57a846bf15aa443`
-- `p-6b7e2af6ff3ae44ea396e65a`
-- `p-d7d4bc7190bf0c91070f635d`
-- `p-0f3eed337f04bd3aa4ff9d02`
-- `p-89fee623eeb0e1e808d5d714`
-- `p-111b0a2835a309c10601b91a`
-- `p-8da58a11db1ffa490d618585`
-- `p-8258c04deb2cd7f9796c69db`
-- `p-987325190c97d83b04c6a1a4`
-- `p-177ed527e5742e84cee5e772`
-- `p-25e088715bef206eaaddba10`
+- `p-44045bdc49279b6316abd187`
+- `p-f9da01f43f752454131a34bd`
+- `p-c61f0894bda2c23e776e8ae1`
+- `p-f0b2de0e91635f375c96de83`
+- `p-3e6d1711b3d1767d86db5648`
+- `p-0272cff2c6afc453f32f4a51`
+- `p-2334025e7b01506b7593ae38`
+- `p-2271aa708929aba8d8290710`
+- `p-39ca24a66c0757eb23c83853`
+- `p-05d1a659b2226c689efd8bdd`
+- `p-e0c227bb879ddb42e826091a`
+- `p-c4ffefe1ef511889540862d3`
+- `p-9d8dbc45ef177e6304ba8620`
+- `p-2e944a9ed87b7f43c907e58d`
+- `p-e0b58464363151a10b6a2203`
+- `p-fa8d44db2dd992aacfaf85fb`
+- `p-150b290f863cabd1f49917af`
+- `p-c3559a434cb36770f19725d4`
+- `p-b076a30d27b4784040e133c2`
+- `p-de276f42559add4c0b62e38b`
 
-## rq-e0f8ed87fc5fc2c1b00b48a753350611
+## rq-a04b5c905d23ef6b44ff9e70ff3f9bbb
 
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 79
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e87364401f58e911993b397b`
-- `p-9fb7d284a495a802198491a8`
-- `p-eef3771984463551c03ab672`
-- `p-7e4ca40d36f39d802880912a`
-- `p-dfb4f4878b6e00b444138bc1`
-- `p-17881dc80a0a02a7e6d4c7a5`
-- `p-98453b9a1e91ce56dc999ca0`
-- `p-407bcc81d3453d91aa373f0a`
-- `p-2a7997c632725b28a88f3fb5`
-- `p-305310cd15881806304c1f95`
-- `p-8501b18fc85e347f45b1ed25`
-- `p-a4ed2c1628ee403dc0ba43cb`
-- `p-f573d1c050b8c169596ca4b0`
-- `p-8ea5d14514e0f96309eba9e5`
-- `p-3c7b8a0ff32d6c0975115112`
-- `p-fe705578bd3ff753e5f654f9`
-- `p-a4e8b006b9176edf44b0bbd6`
-- `p-40f80d4047e43b653c037575`
-- `p-e9409f33cbe076d65b62b5ba`
-- `p-d87d4aada5ae01d33d9bd49d`
-
-## rq-b6c5cf0701ddeb8b5e3efb36124ab91a
-
-- Source: [pc124-cao-2023-06-26-training-employment](../generated/sources/pc124-cao-2023-06-26-training-employment.md)
-- Archived SHA-256: `6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 8; candidate signals: 43
+- Source: [cwape-gas-connection-regulation-2015-250m3](../generated/sources/cwape-gas-connection-regulation-2015-250m3.md)
+- Archived SHA-256: `4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 9; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d31e7c07ee34d06eeeadc61c`
-- `p-4896ce0289f032161d25194e`
-- `p-d1d1d62079cd7d9b69906056`
-- `p-6fe66397e87b929d99cc1e93`
-- `p-5adcd2fbeb97e0aec62961eb`
-- `p-77752db28bf34340fa584a8e`
-- `p-c4db6d83bf97489aa5a1450c`
-- `p-1413e45baf547261e5a8a978`
+- `p-99ab236dafb925380e36e58b`
+- `p-3b2d2205c4e52071a09cedae`
+- `p-876aba7778cabfbcd833b43f`
+- `p-2eceb91663b41030a6953de4`
+- `p-75012828518171953766a63a`
+- `p-314dac3b2954baa91431addb`
+- `p-eb50f677f1722ac47b29d3fb`
+- `p-54f0ccd92366e2ff0dd61be3`
+- `p-035892ede997a590c3fad585`
 
-## rq-d1350639728522e18d84143ddce8e7eb
+## rq-c460ea7f18d7cd05451d2306f5bf878a
 
-- Source: [pc124-cao-2023-06-26-travel](../generated/sources/pc124-cao-2023-06-26-travel.md)
-- Archived SHA-256: `db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 5; candidate signals: 26
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f42b2432d458aa550b1caf99`
-- `p-67358ca5d03f89bd103065c0`
-- `p-63d2a114ab4a458129ee08e7`
-- `p-e5851a9e49adc33f11df431f`
-- `p-b0402e8414bda4cacbce3074`
-
-## rq-e445a9cac33070f2020ea38e635f6253
-
-- Source: [pc124-cao-2023-06-26-working-time-organisation](../generated/sources/pc124-cao-2023-06-26-working-time-organisation.md)
-- Archived SHA-256: `f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 3; candidate signals: 28
+- Source: [cwape-regulations-and-contracts-register](../generated/sources/cwape-regulations-and-contracts-register.md)
+- Archived SHA-256: `4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-85244ef82725765788e7f837`
-- `p-05855a55006c11c994b3134c`
-- `p-e7ddbc5d0e4d0221750d8750`
+- `p-2033f55e569b55c3366fed3b`
+- `p-ae6cfa3f97699f5b8f9e5864`
+- `p-7723278d35030fc05b569cb1`
+- `p-98873a664f1596ef0e6edf01`
+- `p-0cd4d5f8df11f8a2e6d091ca`
+- `p-478fdb76cd27cb7f6e2d6733`
 
-## rq-be91b64ef67cfcf8cd15135bf9d16194
+## rq-76326adb9a58a2e102b57bb7e05e13f8
 
-- Source: [pc124-cao-2023-09-14-basic-safety](../generated/sources/pc124-cao-2023-09-14-basic-safety.md)
-- Archived SHA-256: `89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 3; candidate signals: 29
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-50257cbc9555c43d957381b9`
-- `p-99c5c84c755036d3a3a3e8ba`
-- `p-ed1ad95963db515084fc936c`
-
-## rq-8258f1c0c6c4911a49cc4a06e95a3413
-
-- Source: [pc124-cao-2025-10-28-rest-days-2026](../generated/sources/pc124-cao-2025-10-28-rest-days-2026.md)
-- Archived SHA-256: `de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 6; candidate signals: 53
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 178
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dad0d0d609ca2e400bb7eab3`
-- `p-055670c3c6fffe4e4de0a93b`
-- `p-727c9d178eacf98d951a0113`
-- `p-614668f932fd2b12c3858033`
-- `p-59b4db834bf4e76cc18fd38e`
-- `p-88fe8ae9543b0cd815d1dcf4`
+- `p-aefc788aa1169633469b1af4`
+- `p-080ac35e0e81165d2d8436c8`
+- `p-4003d8a71cf9c55aaa752a69`
+- `p-ff68d69b0d4402effab9eab1`
+- `p-747301e303259c07cacebb35`
+- `p-50b174eb272cc4f1927d8f22`
+- `p-f78febbe49136a7d0b8f8301`
+- `p-9d162b7ed3ce5e1a00d48a89`
+- `p-1d552d7e5dfd021070cb44ac`
+- `p-a28032031a672d5c78ba40eb`
+- `p-121a7c0bcb15c7c7ca7a8a12`
+- `p-7fa230de508270980c459f40`
+- `p-c923d2bd9794f11c6fff6787`
+- `p-517bff10f93c16423852002a`
+- `p-b699fd74a56cb3538681a80a`
+- `p-76a6fb2a75d0da37ec6a0b1c`
+- `p-6cd390470ccb766a096fb159`
+- `p-bff96c510240c83b13512d4c`
+- `p-3499486bf9612821b1cb3650`
+- `p-1c28784fc9f28d79efab5fb3`
 
-## rq-91d86a33d82302352fe8cc4e78858923
+## rq-3ae121d2f9dba1b2f2b549f6f350198d
 
-- Source: [pc124-cao-2026-02-05-special-frost-allowance](../generated/sources/pc124-cao-2026-02-05-special-frost-allowance.md)
-- Archived SHA-256: `94ba6a7a68ae1ba4235b3e7535833d4bbd88b02ffe336ecd3a7dc04f9be84a1b`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 167
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ff743263432eb3e2ae791e43`
+- `p-352c4e46f40905f6ff7f840e`
+- `p-d9c7813a88ef4828ccb0c775`
+- `p-2506576206bf82df51448060`
+- `p-9f0470a0203f5cc747293bf5`
+- `p-82980ea0170db29597fdd803`
+- `p-6865dcf337f80ca92d9f5648`
+- `p-ab437231a97020fc246df20d`
+- `p-518fb49d4c8f87a7f3f8dab0`
+- `p-2d76b5146dce0137ec2b8615`
+- `p-304d26d51a5e2b2a8479e25b`
+- `p-cb910a74bee4463d7f656864`
+- `p-6ee77885987f54dba5ca246b`
+- `p-784df89943c3426db3c58062`
+- `p-d76b3cdca9f329ee5614f201`
+- `p-91168df517d4d259f5d3ee05`
+- `p-e9978578f59a3639f492856a`
+- `p-166c26b2970366100c2bbf88`
+- `p-e5afd701fd73689f48420c8e`
+- `p-60429bf10b56fd180b5222ea`
+- `p-93deffddfb243659471ebb5f`
 
-## rq-53a2e2a5a315944b9ae73fd50877a856
+## rq-e665a5d557bfbd537394a1ea10086b06
 
-- Source: [pc124-cao-2026-02-05-supplementary-unemployment-allowances](../generated/sources/pc124-cao-2026-02-05-supplementary-unemployment-allowances.md)
-- Archived SHA-256: `39dc60facc097517032ae519023f786922e961217794573fd1715ddced501f3f`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 9; candidate signals: 42
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 82
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ff1364b00a66687dc78d3fbd`
-- `p-8e74cbfa4c9ad384e4bfda26`
-- `p-797736335d705e6b4d1521e3`
-- `p-508541dfef0bcab145f74053`
-- `p-2061dc798424c68dab4aea1e`
-- `p-927acc6d06ba78886a452eaf`
-- `p-e9c2f6a1c2229f14cca7c263`
-- `p-5b6100036b3d0d1d1c13fd7a`
-- `p-40242da123239211dac8adde`
+- `p-e925e26cbae8c02190640037`
+- `p-c654d07146d207e486a0db04`
+- `p-6dc293202e1f5e21f8f553d0`
+- `p-3a3f6534a82398851bd1e4ce`
+- `p-44e2d38f245e10de83fc363a`
+- `p-e8e12dbf0bda2ff645617d8f`
+- `p-cca9febd024cd0b9146580a3`
+- `p-f67cf335b4361c5e0b9d0bb0`
+- `p-a3fdeaa6fc535c96101b8f9c`
+- `p-82fa4e06d601d5d004ae96de`
+- `p-e54181fcdf5d108857aeda95`
+- `p-34b5707db738cedf97d192f2`
+- `p-9407f0e8cf610a47a1957f01`
+- `p-43046c98a50e0bbc25850a4c`
+- `p-efaf3dd69575808fc19c0dff`
+- `p-2fc6d698147274b9ffa259d4`
+- `p-be11a7ec360ddb31e76f1558`
+- `p-ff468d1449966fa5a17721d4`
+- `p-6644d00d5e8080bfa1aef829`
+- `p-6432ef009f6f7db2fb976c9a`
+
+## rq-2a113ed10253800b7b2af5af9a3e3205
+
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 70
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e3fe57da0147dcb09d52659d`
+- `p-57e01124d1daf884e9b36514`
+- `p-61e007ed13630cd6201a5834`
+- `p-9a9c7eaa35062c51bf5597aa`
+- `p-54842744d8de91a5d7ad57ee`
+- `p-daa8aa418e718cb4f2529b84`
+- `p-13acc4fa0b9a3af231293971`
+- `p-e6745ddad435b17fcda369a2`
+- `p-96f48b937635a8039808afbf`
+- `p-cca873d9b2302e960623a7cc`
+- `p-e14621e347e8170be12e31d8`
+- `p-e0092c65c28cb04344da2f0d`
+- `p-2ef0e44ff55c68c369ffa050`
+- `p-6d217b58a290960f84f697ce`
+- `p-7ff963a30fc70ab59fab7c1d`
+- `p-86f0b0050e99b656bfede429`
+- `p-97773d873b07a3ac9032c856`
+- `p-12237fb7ea97c76d13f6a4f9`
+- `p-cd89831c7a5d3ec638ce1d2c`
+- `p-810cfa1fc32597900b8093c2`
+
+## rq-2a37569f944fddc9bee0bd87e459b267
+
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 85
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f561bdab6903847be5c6061d`
+- `p-7ced3cdbb51348764a7e4a83`
+- `p-eb054a572a94415f41e95eab`
+- `p-993e580853760d429472f999`
+- `p-9e3e0fbc118e1d505e72d175`
+- `p-321419fc5d1224222f694006`
+- `p-bfb4534860a7539f4c902a30`
+- `p-07fe64a6637a6adf5c32b65a`
+- `p-7cb7e8c9eab399dd57420a35`
+- `p-0710a801f817f40afb2fe2b2`
+- `p-86f1ea86b01b2451b022e817`
+- `p-0ddbd4a04389aa4f9f7d576c`
+
+## rq-5d3d61d5bd17828ea303c5f760c7fb3d
+
+- Source: [flemish-energy-ministerial-decision](../generated/sources/flemish-energy-ministerial-decision.md)
+- Archived SHA-256: `c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 56
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8f9d6fc8aa4c6db2ccb2a7d4`
+- `p-bb15afd355b7cb5ac32616a8`
+- `p-91330a729ba6ed24c1b4e87f`
+- `p-6fcccfcdec11c80e551c7221`
+- `p-6c44dddb82f82c3291342a15`
+- `p-9b783a51da5696884dbbd5ae`
+- `p-dcba227a9b3caf54dbc73adf`
+- `p-a18e892e35e720d089a8c8db`
+- `p-1c18d4285676a22df4b2a794`
+- `p-6a080ea8daa2cd7883ff72ac`
+- `p-c5ada0b4e6a08d5a7ebf0ca9`
+- `p-a4d1fdd4892b6b8aa632da3f`
+- `p-2e792fa0549b8a5a7d5809b5`
+- `p-15a4096a8fb5dc0eb63cabbd`
+- `p-1215a1ed12eb740f4c844ab1`
+- `p-a71b17b6f0b8f9ad322963c3`
+- `p-451600fec0b0353fb9dc3c91`
+- `p-acf8fe0246599f8faf87d3ea`
+- `p-0566ff7a4d987b104f2cdeaa`
+- `p-9e1451eefdc73f210faeaa97`
+
+## rq-5b6733f0ca5da640500377b16f408b09
+
+- Source: [flemish-energy-ministerial-decision](../generated/sources/flemish-energy-ministerial-decision.md)
+- Archived SHA-256: `c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 76
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1fbce9fbb188d8d3a1bced8f`
+- `p-43fbc8b3e5e09fe4e6911dd3`
+- `p-0f8695e5cedf1d316d766af8`
+- `p-397e078a91d393f898d43184`
+- `p-19ecadfb1b9253af6e895375`
+- `p-3480441713fc6ce2930a3700`
+- `p-7628ddd1b5a5cef4416985e9`
+- `p-3a98e7e76f869e2babbe0320`
+- `p-aca8b0fda43e651e605650f6`
+- `p-56bdb99bc538102a39dcab40`
+- `p-0ef23d5c7c3e3b300d49cb72`
+- `p-a8de58bf85cb608b5d2c89f9`
+- `p-a1fa302f1673091f4512e14e`
+- `p-6360c7f32d5c28681fcadee9`
+- `p-26fb8f571955b6a483e69d28`
+- `p-8f989bb8f4641c0d2aa75c63`
+- `p-6642be31f346d14ffaaff5e8`
+- `p-fc12823c7ecb640e540e857f`
+- `p-4da103101a6e2e1e6765f16d`
+- `p-e5522f5806fd40bcf597620a`

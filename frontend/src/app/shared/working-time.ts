@@ -19,7 +19,12 @@ const HOUR = 3_600_000;
 /** Art. 19 (`labour-act-1971`, text updated to 1 June 2026): normal limits. */
 export const NORMAL_DAY_MS = 8 * HOUR;
 export const NORMAL_WEEK_MS = 40 * HOUR;
-/** Art. 27, § 1: the ceilings, outside accidents and urgent work. */
+/**
+ * Art. 27, § 1: the ceilings of 11 hours a day and 50 a week, outside the cases of art. 22, 2°
+ * (work that cannot be interrupted: § 2 caps it at 12 hours a day and 50 a week, 56 when no day
+ * is above 8 hours) and art. 26, § 1, 1° and 2°, and § 2 (accidents and urgent work); § 3 lets
+ * a royal decree allow more than 50 hours in some sectors. The note names these; Flie checks 11/50.
+ */
 export const CEILING_DAY_MS = 11 * HOUR;
 export const CEILING_WEEK_MS = 50 * HOUR;
 /** Art. 38ter: eleven consecutive hours of rest. */
@@ -113,6 +118,11 @@ export type WorkingTimeNote =
       readonly name: string;
       readonly ms: number;
       readonly restBy: string;
+      /**
+       * Set on a statutory holiday that another day replaces (on a Sunday, or with a replacement
+       * entry): whether its art. 11 rest is owed is not settled, so no rest is stated as owed.
+       */
+      readonly replaced?: true;
     }
   | { readonly kind: 'night'; readonly dates: readonly string[] }
   | { readonly kind: 'open-session'; readonly date: string };
@@ -268,11 +278,16 @@ function saturdayNote(
  * Sunday work (arts. 11 and 16) and work on a public holiday (Public Holidays Act, art. 11). A
  * session counts on the date it started, as the weekly review counts it, so the Sunday hours of a
  * session begun on Saturday evening are not seen here: a known simplification, not the Act's rule.
+ * A statutory holiday in `replaced` falls on a Sunday or usual day off and is replaced by another
+ * day (Public Holidays Act, art. 6, `public-holidays-act-1974`); art. 11 speaks of "een feestdag"
+ * only, and no text read says whether work on the original date or on the replacement day earns
+ * its rest, so the note says that instead of a due day (Fable review, 7 December 2026).
  */
 function dayNotes(
   days: readonly (readonly [string, number])[],
   sunday: string,
   holidays: ReadonlyMap<string, string>,
+  replaced: ReadonlySet<string> = new Set(),
 ): WorkingTimeNote[] {
   const notes: WorkingTimeNote[] = [];
   for (const [date, ms] of days) {
@@ -288,7 +303,14 @@ function dayNotes(
     }
     const name = holidays.get(date);
     if (name !== undefined)
-      notes.push({ kind: 'public-holiday', date, name, ms, restBy: shiftDays(date, 42) });
+      notes.push({
+        kind: 'public-holiday',
+        date,
+        name,
+        ms,
+        restBy: shiftDays(date, 42),
+        ...(replaced.has(date) ? { replaced: true as const } : {}),
+      });
   }
   return notes;
 }
@@ -302,20 +324,22 @@ export function totalsNotes(
   dailyMs: readonly number[],
   holidays: ReadonlyMap<string, string> = new Map(),
   arrangements: readonly Arrangement[] = [],
+  replacedHolidays: ReadonlySet<string> = new Set(),
 ): WorkingTimeNote[] {
   const days = dailyMs
     .map((ms, offset) => [shiftDays(monday, offset), ms] as const)
     .filter(([, ms]) => ms > 0);
   return [
     ...limitNotes(days, monday, arrangements),
-    ...dayNotes(days, shiftDays(monday, 6), holidays),
+    ...dayNotes(days, shiftDays(monday, 6), holidays, replacedHolidays),
   ];
 }
 
 /**
  * The notes for the week starting `monday`. `before` holds the entries of the week before, so the
  * rest before Monday's first shift is checked; leave it empty when they cannot be read.
- * `holidays` maps a date to the name of the public holiday or replacement day on it.
+ * `holidays` maps a date to the name of the public holiday or replacement day on it;
+ * `replacedHolidays` holds the statutory holidays another day replaces (see dayNotes).
  */
 export function weekNotes(input: {
   readonly monday: string;
@@ -323,6 +347,7 @@ export function weekNotes(input: {
   readonly before: readonly TimeEntry[];
   readonly timeZone: string;
   readonly holidays: ReadonlyMap<string, string>;
+  readonly replacedHolidays?: ReadonlySet<string>;
   /** The company's choices and this worker's agreements; none when not given. */
   readonly arrangements?: readonly Arrangement[];
 }): WorkingTimeNote[] {
@@ -339,7 +364,9 @@ export function weekNotes(input: {
   notes.push(...limitNotes(days, monday, arrangements));
 
   // Rest between two working days (art. 38ter): from the end of a day's last shift to the start
-  // of the next day's first shift. Shifts on the same day are split work, not daily rest.
+  // of the next day's first shift. Shifts on the same day are treated as split work, not daily
+  // rest: Flie's simplification. Art. 38ter § 2, 2° only says the right "kan worden afgeweken" for
+  // work in split periods; it does not exclude same-day breaks from the rest.
   const ended = all.filter((shift) => shift.end !== null);
   for (const shift of week) {
     const previous = ended
@@ -358,7 +385,7 @@ export function weekNotes(input: {
   }
 
   notes.push(...saturdayNote(days, monday, arrangements));
-  notes.push(...dayNotes(days, sunday, holidays));
+  notes.push(...dayNotes(days, sunday, holidays, input.replacedHolidays));
 
   const nights = [
     ...new Set(
@@ -392,7 +419,11 @@ export interface RestDay {
   readonly date: string;
 }
 
-export type RestState = 'granted' | 'open' | 'overdue';
+/**
+ * `unsettled`: work on a statutory holiday another day replaces; whether art. 11 rest is owed for
+ * it is not settled by the texts read, so no due day is stated and no rest day is counted for it.
+ */
+export type RestState = 'granted' | 'open' | 'overdue' | 'unsettled';
 
 /** Catch-up rest owed for one day of Sunday or public-holiday work. */
 export interface RestOwed {
@@ -422,9 +453,12 @@ export interface RestOwed {
 export function catchUpLedger(input: {
   readonly weeks: readonly WeekTotals[];
   readonly holidays: ReadonlyMap<string, string>;
+  /** Statutory holidays another day replaces (Public Holidays Act, art. 6); see dayNotes. */
+  readonly replacedHolidays?: ReadonlySet<string>;
   readonly restDays: readonly RestDay[];
   readonly today: string;
 }): RestOwed[] {
+  const replaced = input.replacedHolidays ?? new Set<string>();
   const owed: Omit<RestOwed, 'grantedOn' | 'state'>[] = [];
   for (const week of input.weeks) {
     for (const row of week.rows) {
@@ -458,6 +492,7 @@ export function catchUpLedger(input: {
   );
   const granted = new Map<(typeof owed)[number], string>();
   for (const item of byDue) {
+    if (item.kind === 'public-holiday' && replaced.has(item.date)) continue;
     const day = rest.find(
       (r) =>
         !used.has(r) && r.workerId === item.workerId && r.date > item.date && r.date <= item.dueBy,
@@ -470,7 +505,13 @@ export function catchUpLedger(input: {
     .map((item) => {
       const grantedOn = granted.get(item) ?? null;
       const state: RestState =
-        grantedOn !== null ? 'granted' : item.dueBy < input.today ? 'overdue' : 'open';
+        item.kind === 'public-holiday' && replaced.has(item.date)
+          ? 'unsettled'
+          : grantedOn !== null
+            ? 'granted'
+            : item.dueBy < input.today
+              ? 'overdue'
+              : 'open';
       return { ...item, grantedOn, state };
     })
     .sort(
@@ -497,12 +538,29 @@ export interface YearlyCount {
   readonly workerName: string;
   /** Time worked on Saturdays in the year (art. 7, § 2: at most 96 hours). */
   readonly saturdayMs: number;
-  /** Time above the art. 19 limits on the other days (art. 7, § 1). */
+  /**
+   * Time above the art. 19 limits on the other days (art. 7, § 1), counted against the first 130
+   * hours (§ 1, fifth para.: "de eerste 130 uren van de in het eerste lid bedoelde overschrijding";
+   * § 2 deducts Saturday hours from the 180 only).
+   */
   readonly extraMs: number;
   /** extraMs + saturdayMs, counted against the 180 hours (art. 7, § 2: Saturday hours are deducted). */
   readonly countedMs: number;
   /** Local dates (not Saturdays) more than 1h30 above that day's limit, ascending. */
   readonly longDays: readonly string[];
+  /**
+   * The stricter count, from 8 hours also on dates a recorded 9-hour day covers (owner decision of
+   * 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4). Art. 7, § 1 names only "de grenzen
+   * van de arbeidsduur, vastgesteld bij artikel 19" (8 hours); the Labour Act's art. 20, § 1 lets
+   * "de dagelijkse grens van de arbeidsduur" be raised to nine hours. The saved texts do not settle
+   * which applies, so both are shown. Equal to the fields above when no 9-hour day is recorded.
+   */
+  readonly fromEight: {
+    readonly extraMs: number;
+    readonly countedMs: number;
+    /** Local dates (not Saturdays) above 9h30 (8 hours + 1h30), ascending. */
+    readonly longDays: readonly string[];
+  };
 }
 
 /**
@@ -512,7 +570,8 @@ export interface YearlyCount {
  * hours of Saturday work a year, deducted from the 180. Per week, the time above art. 19 on the
  * days other than Saturday is the larger of the hours above each day's limit (9 hours where a
  * recorded 9-hour day covers the date) and the hours above 40 in the week; a company's shorter
- * normal week does not lower the 40. Advice only: nothing is refused.
+ * normal week does not lower the 40. `fromEight` repeats the count with 8 hours on every day.
+ * Advice only: nothing is refused.
  */
 export function yearlyCounts(input: {
   readonly year: number;
@@ -524,7 +583,14 @@ export function yearlyCounts(input: {
   const inYear = (date: string): boolean => date.startsWith(prefix);
   const counts = new Map<
     string,
-    { workerName: string; saturdayMs: number; extraMs: number; longDays: Set<string> }
+    {
+      workerName: string;
+      saturdayMs: number;
+      extraMs: number;
+      longDays: Set<string>;
+      extraFromEightMs: number;
+      longDaysFromEight: Set<string>;
+    }
   >();
   for (const week of input.weeks) {
     // A week counts in the year of its Thursday (the ISO convention), so a week across New Year
@@ -539,9 +605,12 @@ export function yearlyCounts(input: {
         saturdayMs: 0,
         extraMs: 0,
         longDays: new Set<string>(),
+        extraFromEightMs: 0,
+        longDaysFromEight: new Set<string>(),
       };
       if (row.workerName !== '') count.workerName = row.workerName;
       let dayExcess = 0;
+      let dayExcessFromEight = 0;
       let total = 0;
       row.dailyMs.forEach((ms, offset) => {
         const date = shiftDays(week.monday, offset);
@@ -552,21 +621,34 @@ export function yearlyCounts(input: {
         const limit = limitOn(date);
         total += ms;
         dayExcess += Math.max(0, ms - limit);
+        dayExcessFromEight += Math.max(0, ms - NORMAL_DAY_MS);
         if (inYear(date) && ms > limit + DAILY_EXTRA_MS) count.longDays.add(date);
+        if (inYear(date) && ms > NORMAL_DAY_MS + DAILY_EXTRA_MS) count.longDaysFromEight.add(date);
       });
-      if (weekInYear) count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+      if (weekInYear) {
+        count.extraMs += Math.max(dayExcess, total - NORMAL_WEEK_MS, 0);
+        count.extraFromEightMs += Math.max(dayExcessFromEight, total - NORMAL_WEEK_MS, 0);
+      }
       counts.set(row.workerId, count);
     }
   }
-  return [...counts.entries()]
-    .filter(([, c]) => c.saturdayMs > 0 || c.extraMs > 0 || c.longDays.size > 0)
-    .map(([workerId, c]) => ({
-      workerId,
-      workerName: c.workerName,
-      saturdayMs: c.saturdayMs,
-      extraMs: c.extraMs,
-      countedMs: c.extraMs + c.saturdayMs,
-      longDays: [...c.longDays].sort(),
-    }))
-    .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName));
+  return (
+    [...counts.entries()]
+      // The count from 8 hours is never lower, so it decides who is listed.
+      .filter(([, c]) => c.saturdayMs > 0 || c.extraFromEightMs > 0 || c.longDaysFromEight.size > 0)
+      .map(([workerId, c]) => ({
+        workerId,
+        workerName: c.workerName,
+        saturdayMs: c.saturdayMs,
+        extraMs: c.extraMs,
+        countedMs: c.extraMs + c.saturdayMs,
+        longDays: [...c.longDays].sort(),
+        fromEight: {
+          extraMs: c.extraFromEightMs,
+          countedMs: c.extraFromEightMs + c.saturdayMs,
+          longDays: [...c.longDaysFromEight].sort(),
+        },
+      }))
+      .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName))
+  );
 }

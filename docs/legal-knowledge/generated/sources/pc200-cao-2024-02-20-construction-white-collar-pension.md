@@ -1,14 +1,14 @@
-# PC 200 collective agreement of 20 February 2024 on the sector pension for white-collar staff in construction activity (186314/CO/200)
+# PC 200 collective agreement of 20 February 2024 on the sector pension for white-collar staff in construction activity (186314/CO/200); applies to 31 December 2025, the white-collar sector pension being replaced from 1 January 2026 by 192922/CO/200; binding royal decree of 26 September 2024 (Gazette 31 October 2024) per FOD WASO's agreement search, read 8 December 2026, not in the copy
 
 [Back to generated index](../README.md)
 
 - Source ID: pc200-cao-2024-02-20-construction-white-collar-pension
 - Authority: CAO
-- Registry status: VERIFIED
+- Registry status: SUPERSEDED
 - Extraction: EXTRACTED
 - SHA-256: 0212cb1936a405e213673ae1a76dd78c402b8e6b2d397075b66c62c22608eb4b
 - Recorded effective from: unknown
-- Recorded effective to: unknown
+- Recorded effective to: 2025-12-31
 - Recheck after: not recorded
 
 [Original archived file](../../../../legal-sources/pc200-cao-2024-02-20-construction-white-collar-pension.pdf)

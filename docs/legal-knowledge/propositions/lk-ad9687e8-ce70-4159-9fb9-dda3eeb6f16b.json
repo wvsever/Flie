@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ad9687e8-ce70-4159-9fb9-dda3eeb6f16b",
+  "kind": "obligation",
+  "title": "RVA portal manual: a division name entered in an economic-unemployment prior communication must also be stated in the ASR scenario 5",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-5cfdc82619ad4317e3ff7653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "* Via « Division »"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-5cfdc82619ad4317e3ff7653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Ce nom doit également être"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-5cfdc82619ad4317e3ff7653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Saisissez le nom de votre"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-application-manual",
+      "sourceSha256": "93c04235d7076eac819a68b27e71a63b4aa51b07cf691f0b84a192cce4c65f49",
+      "passageId": "p-5cfdc82619ad4317e3ff7653",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Déclaration Risque Social"
+    }
+  ],
+  "actor": {
+    "text": "Employer making an economic-unemployment prior communication on the portal by division rather than by named worker.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the RVA manual, enters the name of the division, and must also mention that name in the social-risk declaration (ASR/DRS) scenario 5.",
+    "evidenceIds": ["e3", "e4", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-f346ce9ba09cdb5863f35fc4c81cd514 (p-5cfdc82619ad4317e3ff7653).",
+    "Source type: RVA/ONEM user manual for entering temporary-unemployment communications on the social-security portal (French, extraction with gaps: screenshots and the NISS format example are missing); it describes an application, not legal duties.",
+    "Context (E21 French, p-9227de1a043a1b3fce9669f6, not cited): a non-nominative prior communication also covers new workers of the section concerned (existing proposition lk-96bf31d2-148c-4192-9eff-ae43cac2b492).",
+    "For Flie: no product behaviour; the ASR is filed by the payroll provider.",
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "1df1391872fa247d4e22cbc56bf5b9c82547a161909d3fef2ec415973338424a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the division name in the scenario 5 declaration matches the saved portal manual, which is guidance."
+  }
+}

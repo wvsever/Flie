@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-62fd14ae-a16b-46c8-8d3f-7c9e24b1000b",
   "kind": "obligation",
   "title": "Machinery isolation from energy sources",
@@ -12,6 +12,8 @@
       "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
       "passageId": "p-06b60c2787da4c26788d3313",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De machine moet zijn voorzien van inrichtingen waarmee zij van elk van haar krachtbronnen kan worden afgesloten."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
       "passageId": "p-06b60c2787da4c26788d3313",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Deze inrichtingen moeten duidelijk herkenbaar zijn."
     },
     {
@@ -28,6 +32,8 @@
       "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
       "passageId": "p-06b60c2787da4c26788d3313",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Zij moeten vergrendeld kunnen worden indien het opnieuw aansluiten een gevaar voor personen zou kunnen opleveren."
     },
     {
@@ -36,6 +42,8 @@
       "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
       "passageId": "p-06b60c2787da4c26788d3313",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Deze inrichtingen moeten ook kunnen worden vergrendeld indien de bediener niet vanaf alle plaatsen die hij kan bereiken, kan controleren of de krachtbron nog altijd ontkoppeld is."
     },
     {
@@ -44,7 +52,19 @@
       "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
       "passageId": "p-06b60c2787da4c26788d3313",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Bij machines die via een stekerverbinding van elektrische energie kunnen worden voorzien, volstaat het de stekker uit te trekken, mits de bediener vanaf alle plaatsen die hij kan bereiken, kan controleren of de stekker nog steeds uitgetrokken is."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-83e0879684a386f15cd6a26a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het voorschrift in de vorige alinea's is toegestaan dat bepaalde circuits verbonden blijven met hun krachtbronnen, teneinde bijvoorbeeld bepaalde delen op hun plaats te houden, bepaalde informatie te behouden, het inwendige te verlichten enz. In dit geval moeten speciale voorzorgsmaatregelen worden genomen om de veiligheid van de bedieners te waarborgen."
     }
   ],
   "actor": {
@@ -60,6 +80,10 @@
     {
       "text": "Unplugging sufficient for plug-connected machine if operator can check plug remains disconnected from all accessible positions.",
       "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    },
+    {
+      "text": "Certain circuits may remain connected to their energy source, for example to hold parts in place, keep information or light the interior, provided special precautions ensure operator safety.",
+      "evidenceIds": ["e6"]
     }
   ],
   "timing": [],
@@ -68,5 +92,22 @@
     "Verify Belgian implementation and transition to Regulation 2023/1230. Product-design duties are not automatically employer inspection duties.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "6423775af8adf5d4ce67ce1bb592a97fee124ac310b6bfb6a91a3023f9ea2107",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex I point 1.6.3 was read in full; the proposition now also quotes the derogation for circuits that stay connected with special precautions. It matters for lockout of machines the company maintains. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

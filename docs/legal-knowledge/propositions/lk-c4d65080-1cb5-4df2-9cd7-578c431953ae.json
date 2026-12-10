@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+  "kind": "prohibition",
+  "title": "Peppol BIS Billing 3.0 (not law): the EN 16931 UBL syntax rules forbid some UBL elements and attributes (for example the invoice ID scheme identifier, the financial institution branch ID scheme identifier and the document type code list ID, as 'shall not' warnings) and an additional document reference may not be both an invoiced object and an attachment (fatal); most other UBL-CR rules are 'should not' warnings",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7329987ba1b74e9012835cbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-aea1f0daa0578ac447f5d5e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-650 (warning)\nA UBL invoice shall not include the Invoice ID scheme identifier"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-df5e6fa5a7209cee8726101a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-655 (warning)\nA UBL invoice shall not include the FinancialInstitutionBranch ID scheme identifier"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-df5e6fa5a7209cee8726101a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-659 (warning)\nA UBL invoice shall not include the AdditionalDocumentReference DocumentTypeCode listID"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-680287a8c616d06abb9ab089",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-666 (fatal)\nA UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Attachment"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-680287a8c616d06abb9ab089",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A UBL invoice should not include the AdditionalDocumentReference ID schemeID unless the DocumentTypeCode equals '130'"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-aea1f0daa0578ac447f5d5e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A UBL invoice should not include the PartyTaxScheme CompanyID scheme identifier"
+    }
+  ],
+  "actor": {
+    "text": "Software producing UBL invoices and credit notes for Peppol BIS Billing 3.0.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Do not include UBL elements and attributes that the EN 16931 syntax rules exclude, such as scheme identifiers on the invoice ID, the VAT identifier (PartyTaxScheme CompanyID) or bank branch ID, and list IDs on code elements.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e7"]
+  },
+  "conditions": [
+    {
+      "text": "An additional document reference carries a scheme ID only for invoiced objects (type 130), and never both an invoiced-object identifier and an attachment (the latter is fatal).",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-7d7d3a7e382571d48135c1955b619735.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "The context passage opening appendix D is also cited. Most UBL-CR rules are warnings: a document breaking them may still pass validation; the severity of each was taken from the label next to the rule.",
+    "The other passages of package rq-7d7d3a7e382571d48135c1955b619735 hold national rules for German, Danish, Greek, Icelandic, Italian, Dutch, Norwegian and Swedish sellers; they were read and not turned into propositions because they do not apply to invoices issued by Belgian sellers (see the validation proposition).",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "322883cbfd0dea14a3892fe85e266bd1b5644d0e9904298107c084a315bb2023",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the UBL-CR syntax rules in appendix D of Peppol BIS Billing 3.0.22 say what the proposition says, with each severity taken from the rule label. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}
