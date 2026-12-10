@@ -174,8 +174,8 @@ def run(root, base, worktree=False):
                                 f"a stale improver may have overwritten a newer revision")
             ra, rb = a.get("review"), b.get("review")
             if ra is not None:
-                if rb is None:
-                    problems.append(f"(e) {pid}: the formal review was removed")
+                if rb is None and ra.get("propositionSha256") == digest_b:
+                    problems.append(f"(e) {pid}: the formal review was removed while it still binds the record")
                 elif rb != ra and ra.get("propositionSha256") == digest_b:
                     problems.append(f"(e) {pid}: the formal review was replaced while the old one still binds the "
                                     f"record")

@@ -221,6 +221,13 @@ class GuardTest(unittest.TestCase):
         self.commit()
         self.assertEqual(self.check(), [])  # unreferenced by results, review replaced for the new digest
 
+    def test_stale_review_may_be_cleared_when_the_record_changed(self):
+        r = record(1)
+        self.base(dict(r, review=self.review(r)))
+        self.prop(dict(record(1, "edited"), review=None))
+        self.commit()
+        self.assertEqual(self.check(), [])  # the old review no longer binds; it stays in git history
+
     def test_review_added_to_unreviewed_record_passes(self):
         r = record(1)
         self.base(r)
