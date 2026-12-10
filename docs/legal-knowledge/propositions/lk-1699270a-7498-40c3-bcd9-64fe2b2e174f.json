@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+  "kind": "obligation",
+  "title": "RVA guidance: for a collective annual-holiday closure the employer files ASR scenario 5 at the end of the month with code 5.6 for every closure day that is a normal working day; no prior notice to the RVA",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-e203b9c8b2e6df5f095c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U moet de RVA niet voorafgaandelijk in kennis stellen van het feit dat er een sluiting is van uw onderneming wegens jaarlijkse vakantie of inhaalrust."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-69e86da8970e8d12f5a62c31",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U doet op eigen initiatief een ASR scenario 5 aan het einde van de maand."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-a7c11159230ddf7429be2a07",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van collectieve sluiting wegens jaarlijkse vakantie vermeldt u de code 5.6 voor alle dagen van sluiting die overeenstemmen met arbeidsdagen in de normale arbeidsregeling, zelfs indien deze dagen gedekt zouden zijn door vakantiegeld"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-512bd9c3e22b6cf653a665d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Laatste update: 15.01.2026"
+    }
+  ],
+  "actor": {
+    "text": "Employer that closes the company for annual holiday.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "RVA guidance (INSTRUCTION, not law, page updated 15 January 2026): at the end of each month the employer files, on its own initiative, an ASR scenario 5 and gives code 5.6 for every closure day that is a working day in the normal work schedule, even if holiday pay covers it.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Guidance: no prior notice to the RVA is needed for a closure for annual holiday or compensatory rest.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Guidance: at the end of the month.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: rva-temporary-unemployment-annual-holiday-closure, the RVA employer page on temporary unemployment for collective closure (INSTRUCTION, not law, 'Laatste update: 15.01.2026'). The page cites no article of the unemployment royal decree of 25 November 1991; those provisions were not identified or read, and the legislation prevails.",
+    "For Flie: ASR scenario 5 is the employer's own declaration, and Flie must not present its records as filing it (product inference, advice not a block).",
+    "LR5 improvement 2026-12-10: split from the compound record lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a (two blind reviews, ATOMICITY); claims and quotations carried over unchanged unless stated.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Employer part of the original record's timing claim (quotes e11, e13 and e14 of the original)."
+    }
+  ]
+}
