@@ -17,7 +17,7 @@ REPLACEMENT = ("SUPERSEDES", "SPLIT_FROM", "MERGED_FROM")
 DEPENDENCY = ("DEPENDS_ON", "EXCEPTION_TO", "DEFINES", "AMENDS", "IMPLEMENTS")
 SUCCESSOR_LIFECYCLE = {"SUPERSEDED": "SUPERSEDES", "SPLIT": "SPLIT_FROM", "MERGED": "MERGED_FROM"}
 
-_DECIMAL = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
+_DECIMAL = re.compile(r"^-?[0-9]+(\.[0-9]+)?$")  # same as the schema amount pattern
 _COMPARISONS = {"LT", "LTE", "EQ", "NEQ", "GTE", "GT"}
 _NO_VALUE = {"IS_TRUE", "IS_FALSE"}
 _DAY_TYPES = {"CALENDAR", "WORKING", "UNKNOWN"}
@@ -133,7 +133,8 @@ def check_graph(props):
                              "message": f"{len(refs)} unresolved reference(s) are research gaps"})
 
     for comp in _find_cycles(set(props), replacement_adj):
-        err(comp[0], "REPLACEMENT_CYCLE", "replacement edges form a cycle: " + " -> ".join(comp))
+        for member in comp:  # every member of the component, so no record in a cycle looks clean
+            err(member, "REPLACEMENT_CYCLE", "replacement edges form a cycle: " + " -> ".join(comp))
 
     for pid in sorted(props):
         status = _lifecycle(props[pid])
@@ -154,14 +155,19 @@ def check_graph(props):
             if status == "MERGED" and _lifecycle(props[sid]) != "ACTIVE":
                 err(pid, "LIFECYCLE_MISMATCH", f"merged successor {sid} is not ACTIVE")
 
-    for sid in sorted(props):
-        if _lifecycle(props[sid]) != "ACTIVE":
-            continue
+    for sid in sorted(props):  # every replacement edge, whatever the source's own lifecycle
         for etype in REPLACEMENT:
+            state = next(s for s, back in SUCCESSOR_LIFECYCLE.items() if back == etype)
             for target in sorted(t for t in stored[(sid, etype)] if t in props and t != sid):
-                if _lifecycle(props[target]) == "ACTIVE":
+                if _lifecycle(props[target]) != state:
                     err(target, "LIFECYCLE_MISMATCH",
-                        f"ACTIVE record is replaced by ACTIVE successor {sid} ({etype}) but is itself ACTIVE")
+                        f"{etype} edge from {sid} requires this record to be {state}, it is {_lifecycle(props[target])}")
+                elif sid not in _successors(props[target]):
+                    err(target, "LIFECYCLE_MISMATCH", f"{etype} edge from {sid} is not listed in successorIds")
+
+    for pid in sorted(props):
+        if _lifecycle(props[pid]) in ("ACTIVE", "HISTORICAL") and _successors(props[pid]):
+            err(pid, "LIFECYCLE_MISMATCH", f"{_lifecycle(props[pid])} record lists successorIds")
 
     cycles = _find_cycles(set(props), dependency_adj)
     for comp in cycles:

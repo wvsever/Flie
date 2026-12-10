@@ -12,13 +12,13 @@ from . import protocol
 
 LEDGER_VERSION = "1.0.0"
 STATES = ("QUEUED", "CLAIMED", "REVIEWING", "IMPROVING", "AWAITING_REVIEW", "READY", "BLOCKED", "STALE", "COMPLETE")
-ACTIVE = {"CLAIMED", "REVIEWING", "IMPROVING", "AWAITING_REVIEW"}  # hold a lease
+ACTIVE = {"CLAIMED", "REVIEWING", "IMPROVING", "AWAITING_REVIEW", "READY"}  # hold a lease; READY keeps it until COMPLETE, BLOCKED or STALE
 ALLOWED = {
     "CLAIMED": {"REVIEWING", "IMPROVING", "BLOCKED", "QUEUED"},
     "REVIEWING": {"AWAITING_REVIEW", "READY", "BLOCKED", "QUEUED", "STALE"},
     "IMPROVING": {"AWAITING_REVIEW", "BLOCKED", "QUEUED", "STALE"},
     "AWAITING_REVIEW": {"READY", "IMPROVING", "BLOCKED", "QUEUED", "STALE"},
-    "READY": {"COMPLETE", "BLOCKED", "STALE"},
+    "READY": {"COMPLETE", "BLOCKED", "STALE", "QUEUED"},
     "BLOCKED": {"QUEUED"},
     "STALE": {"QUEUED"},
     "QUEUED": set(),
@@ -110,7 +110,7 @@ class Ledger:
 
     # operations ----------------------------------------------------------------------------------------
     def claim(self, package, session, role, ttl, base_revision=None, base_commit=None):
-        """package: {packageId, members [{id, digest}]}. ttl in seconds."""
+        """package: {packageId, members [{id, digest}]}; a member may give `sha256` instead of `digest` (pilot packages file). ttl in seconds."""
         if role not in ROLES or not protocol.SESSION.fullmatch(str(session)) or ttl <= 0:
             raise ValueError("role, session or ttl is invalid")
         if not protocol.PACKAGE.fullmatch(package["packageId"]):
@@ -130,7 +130,8 @@ class Ledger:
                                             f"claim of {c['session']} on {c['packageId']}")
             attempt = 1 + sum(1 for c in data["claims"] if c["packageId"] == package["packageId"] and c["role"] == role)
             claim = {"packageId": package["packageId"], "session": session, "role": role, "state": "CLAIMED",
-                     "ttl": ttl, "members": [{"id": m["id"], "digest": m["digest"]} for m in package["members"]],
+                     "ttl": ttl, "members": [{"id": m["id"], "digest": m["digest"] if "digest" in m else m["sha256"]}
+                                  for m in package["members"]],
                      "claimedAt": _stamp(now), "heartbeatAt": _stamp(now),
                      "expiresAt": _stamp(now + datetime.timedelta(seconds=ttl)), "attempt": attempt,
                      "baseCommit": base_commit, "history": [], "completion": None}
@@ -183,6 +184,9 @@ class Ledger:
             members = {m["id"]: m["digest"] for m in claim["members"]}
             if set(blocked) - set(members):
                 raise ConflictError("blocked IDs must be members of the package")
+            end = "BLOCKED" if not set(members) - set(blocked) else "COMPLETE"
+            if end not in ALLOWED[claim["state"]]:  # complete is a transition like any other: ALLOWED applies
+                raise ConflictError(f"{claim['state']} cannot become {end}")
             changed = sorted(i for i, d in members.items() if current_digests.get(i) != d)
             if changed:
                 self._step(claim, "STALE", now, session, f"{len(changed)} member digest(s) changed, first {changed[0]}")
@@ -191,7 +195,7 @@ class Ledger:
                 raise StaleError(f"{len(changed)} member digest(s) changed since the claim")
             done = sorted(set(members) - set(blocked))
             claim["completion"] = {"completed": done, "blocked": blocked}
-            self._step(claim, "BLOCKED" if not done else "COMPLETE", now, session,
+            self._step(claim, end, now, session,
                        reason if not blocked else f"{reason}; {len(blocked)} blocked")
             claim["expiresAt"] = None
             return True

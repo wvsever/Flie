@@ -20,7 +20,7 @@ def load_results(directory):
     for path in sorted(directory.glob("*.json")):
         try:
             result = protocol.validate_result(json.loads(path.read_bytes()))
-        except (protocol.ProtocolError, ValueError) as error:
+        except (protocol.ProtocolError, ValueError, TypeError, KeyError) as error:
             errors.append({"file": path.name, "error": str(error)})
             continue
         expected = RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
@@ -30,6 +30,11 @@ def load_results(directory):
             continue
         entries.append((path.name, result))
     return entries, errors
+
+
+def member_digest(member):
+    """A package member's digest: `digest` (queue files) or `sha256` (the pilot's packages file)."""
+    return member["digest"] if "digest" in member else member["sha256"]
 
 
 def plain(entries):
@@ -49,7 +54,7 @@ def reconcile(entries, manifest=None):
         if len(names) > 1:
             errors.append(f"{key[0]} {key[1]} by {key[2]} is recorded twice: {', '.join(sorted(names))}")
     if manifest is not None:
-        members = {m["id"]: m["digest"] for m in manifest["members"]}
+        members = {m["id"]: member_digest(m) for m in manifest["members"]}
         for name, result in entries:
             if result["packageId"] != manifest["packageId"]:
                 continue
@@ -71,6 +76,8 @@ def index_by_proposition(results):
     out = collections.defaultdict(list)
     for result in results:
         ids = {i["propositionId"] for i in result["items"]} | {b["propositionId"] for b in result["blocked"]}
+        if result["phase"] == "IMPROVEMENT":  # a successor written by an improver is not independent of it
+            ids |= {s for i in result["items"] for s in i.get("successorIds", [])}
         for pid in sorted(ids):
             out[pid].append(result)
     return out
@@ -85,7 +92,7 @@ def package_readiness(props, results, graph_ok=None, evidence_ok=None, authors=(
     for pid in sorted(props):
         p = props[pid]
         ready, reasons, families = protocol.readiness(
-            pid, p["digest"], p["priority"], by_pid.get(pid, []), p.get("lifecycle", "ACTIVE"),
+            pid, p["digest"], p.get("gatePriority", p["priority"]), by_pid.get(pid, []), p.get("lifecycle", "ACTIVE"),
             graph_ok.get(pid, True), evidence_ok.get(pid, True), authors)
         out[pid] = {"ready": ready, "reasons": reasons, "families": families}
     return out

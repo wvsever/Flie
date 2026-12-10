@@ -21,6 +21,12 @@ PROPOSITION_VERSION = "1.1.0"
 # Propositions 1.2.0 add optional, revision-bound review structure (ADR 0058). 1.1.0 files stay valid.
 PROPOSITION_VERSION_2 = "1.2.0"
 PROPOSITION_VERSIONS = {PROPOSITION_VERSION, PROPOSITION_VERSION_2}
+# The graph tooling's leaf checks are the one definition of a valid semantic expression; `validate` uses them too.
+GRAPH_SPEC = importlib.util.spec_from_file_location("legalfactory_graph",
+                                                    pathlib.Path(__file__).parent / "legalfactory" / "graph.py")
+graph = importlib.util.module_from_spec(GRAPH_SPEC)
+sys.modules[GRAPH_SPEC.name] = graph
+GRAPH_SPEC.loader.exec_module(graph)
 # Digest version 2 (see proposition_digest). Recorded as `digestVersion` by new review bindings.
 DIGEST_VERSION = "2"
 ENDS_SOON_DAYS = 60
@@ -553,6 +559,9 @@ def validate(proposal, registry, indexed, topics, load_text, report_exists=lambd
             claim(item)
     if version == PROPOSITION_VERSION_2:
         optional_fields(proposal, evidence, used)
+        problems = graph.validate_semantics(proposal)
+        if problems:
+            raise ValueError(f"semantic claim {problems[0]['path']}: {problems[0]['message']}")
     if used != set(evidence):
         raise ValueError("unused evidence")
     if not isinstance(proposal["limitations"], list) or not proposal["limitations"] or not all(nonempty(x) for x in proposal["limitations"]):
@@ -564,7 +573,9 @@ def validate(proposal, registry, indexed, topics, load_text, report_exists=lambd
     required_review = ["decision", "reviewer", "reviewedOn", "registerId", "propositionSha256",
                        "originalChecked", "applicabilityChecked", "notes"]
     if version == PROPOSITION_VERSION_2:
-        keys_within(review, required_review, ["digestVersion", "sessionId", "result"])
+        keys_within(review, required_review, ["digestVersion", "sessionId", "reviewedAt", "result"])
+        if "reviewedAt" in review:
+            date_time(review["reviewedAt"])
         if (("digestVersion" in review and review["digestVersion"] != DIGEST_VERSION)
                 or ("sessionId" in review and not (isinstance(review["sessionId"], str) and SESSION_ID.fullmatch(review["sessionId"])))
                 or ("result" in review and not (isinstance(review["result"], str) and RESULT.fullmatch(review["result"])))):
@@ -676,6 +687,31 @@ def fill_evidence(e, archive):
 SCHEMA_LINE = re.compile(r'^(\s*"schemaVersion": ")1\.1\.0(")', re.M)
 
 
+def package_ids(data):
+    """Proposition IDs of a package file: propositionIds, members[].id or packages[].members[].id."""
+    if not isinstance(data, dict):
+        raise ValueError("package file must be a JSON object")
+    found, ids = False, []
+    if "propositionIds" in data:
+        found = True
+        if not isinstance(data["propositionIds"], list):
+            raise ValueError("propositionIds must be an array")
+        ids += data["propositionIds"]
+    groups = [data.get("members")] if "members" in data else []
+    if "packages" in data:
+        if not isinstance(data["packages"], list) or not all(isinstance(p, dict) for p in data["packages"]):
+            raise ValueError("packages must be an array of objects")
+        groups += [p.get("members") for p in data["packages"] if "members" in p]
+    for members in groups:
+        found = True
+        if not isinstance(members, list) or not all(isinstance(m, dict) and "id" in m for m in members):
+            raise ValueError("members must be an array of objects with an id")
+        ids += [m["id"] for m in members]
+    if not found:
+        raise ValueError("package file needs propositionIds, members or packages[].members")
+    return ids
+
+
 def migrate(root, ids=(), package=None, everything=False, dry_run=False):
     """Set schemaVersion to 1.2.0 in the selected propositions by editing only that line of the text.
 
@@ -684,11 +720,7 @@ def migrate(root, ids=(), package=None, everything=False, dry_run=False):
     folder = root / "docs/legal-knowledge/propositions"
     selected = list(ids)
     if package:
-        data = read(package)
-        listed = data.get("propositionIds") if isinstance(data, dict) else None
-        if not isinstance(listed, list):
-            raise ValueError("package file needs a top-level propositionIds array")
-        selected += listed
+        selected += package_ids(read(package))
     if everything:
         paths = sorted(folder.glob("*.json"))
     elif selected:
@@ -700,10 +732,12 @@ def migrate(root, ids=(), package=None, everything=False, dry_run=False):
             raise ValueError(f"no such proposition: {', '.join(missing)}")
     else:
         raise ValueError("select propositions with --ids, --package or --all")
-    changed = []
+    pending = []  # validate every selected file first, then write: a refusal leaves the corpus untouched
     for path in paths:
-        raw = path.read_text(encoding="utf-8")
+        raw = path.read_bytes().decode("utf-8")  # bytes, so CRLF and other line endings survive the rewrite
         proposal = json.loads(raw)
+        if not isinstance(proposal, dict):
+            raise ValueError(f"{path.name}: a proposition must be a JSON object")
         version = proposal.get("schemaVersion")
         if version == PROPOSITION_VERSION_2:
             continue
@@ -712,9 +746,11 @@ def migrate(root, ids=(), package=None, everything=False, dry_run=False):
         text, count = SCHEMA_LINE.subn(r"\g<1>" + PROPOSITION_VERSION_2 + r"\g<2>", raw, count=1)
         if count != 1 or json.loads(text) != dict(proposal, schemaVersion=PROPOSITION_VERSION_2):
             raise ValueError(f"{path.name}: could not change the version line without reformatting; edit it by hand")
-        if not dry_run:
-            write(path, text.encode("utf-8"))
-        changed.append(path)
+        pending.append((path, text.encode("utf-8")))
+    changed = [path for path, _ in pending]
+    if not dry_run:
+        for path, data in pending:
+            write(path, data)
     for path in changed:
         print(path.relative_to(root).as_posix())
     print(f"{'would migrate' if dry_run else 'migrated'} {len(changed)} of {len(paths)} proposition(s) to {PROPOSITION_VERSION_2}")
@@ -789,7 +825,7 @@ def main():
     modes.add_parser("fill", help="write each quotation's archived version dates into the propositions")
     m = modes.add_parser("migrate", help="set schemaVersion 1.2.0 in selected propositions (only that line changes)")
     m.add_argument("--ids", nargs="+", metavar="ID", default=[])
-    m.add_argument("--package", type=pathlib.Path, help="JSON file with a top-level propositionIds array")
+    m.add_argument("--package", type=pathlib.Path, help="JSON file with propositionIds, members[].id or packages[].members[].id")
     m.add_argument("--all", action="store_true", help="every proposition; must be explicit")
     m.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

@@ -379,5 +379,87 @@ class Review12Tests(unittest.TestCase):
                 review.migrate(root, ["lk-not-an-id"])
 
 
+    def test_check_enforces_the_graph_leaf_rules(self):  # L4
+        full = full_fixture()
+        args = self.args(full)
+        leaf = lambda b: b["semanticClaims"][0]["expression"]["args"][0]  # noqa: E731
+
+        def reject(fn):
+            bad = copy.deepcopy(full[3])
+            fn(bad)
+            with self.assertRaises(ValueError):
+                review.validate(bad, *args)
+        reject(lambda b: leaf(b).update(value={"kind": "MONEY", "amount": "5", "currency": "EUR"}) or
+               leaf(b)["value"].pop("currency"))  # MONEY needs EUR
+        reject(lambda b: leaf(b).update(value={"kind": "DURATION", "amount": "5", "unit": "DAY"}))  # needs dayType
+        reject(lambda b: leaf(b).pop("value"))  # a comparison needs a value
+        reject(lambda b: leaf(b).update(value={"kind": "CODE"}))  # CODE needs a code
+        reject(lambda b: leaf(b).update(value={"kind": "BOOLEAN"}))  # BOOLEAN needs a boolean
+        reject(lambda b: leaf(b).update(value={"kind": "DATE"}))  # DATE needs a date
+        ok = copy.deepcopy(full[3])
+        leaf(ok).update(value={"kind": "DURATION", "amount": "007.5", "unit": "DAY", "dayType": "WORKING"})
+        self.assertEqual(review.validate(ok, *args), "PROPOSED")  # same amount pattern as the schema
+
+    def test_review_record_may_carry_reviewed_at(self):  # L5
+        parts = full_fixture()
+        proposal = copy.deepcopy(parts[3])
+        proposal["lifecycle"] = {"state": "ACTIVE", "reason": "Synthetic."}
+        proposal["review"] = {"decision": "RESEARCH_REVIEWED", "reviewer": "r", "reviewedOn": "2020-01-02",
+            "registerId": parts[2], "propositionSha256": review.proposition_digest(proposal),
+            "originalChecked": True, "applicabilityChecked": True, "notes": "Synthetic.", "digestVersion": "2",
+            "sessionId": "session-9999", "reviewedAt": "2020-01-02T10:00:00Z"}
+        self.assertEqual(review.validate(proposal, *self.args(parts)), "RESEARCH_REVIEWED")
+        for bad in ("2020-01-02", "2020-01-02 10:00:00Z", 5):
+            proposal["review"]["reviewedAt"] = bad
+            with self.assertRaises(ValueError):
+                review.validate(proposal, *self.args(parts))
+        schema = review.json.loads((review.ROOT / "docs/legal-knowledge/proposition-1.2.0.schema.json").read_text())
+        reviewed = schema["properties"]["review"]["oneOf"][1]["properties"]
+        self.assertEqual(reviewed["reviewedAt"], {"type": "string", "format": "date-time"})
+
+    def test_migrate_package_shapes_and_atomic_validation(self):  # M5, L2
+        _, _, _, proposal = fixture()
+        other = "lk-32345678-1234-4234-8234-123456789abc"
+        third = "lk-42345678-1234-4234-8234-123456789abc"
+        raw = review.json.dumps(proposal, ensure_ascii=False, indent=2) + "\n"
+        crlf = raw.replace("\n", "\r\n").encode()
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            folder = root / "docs/legal-knowledge/propositions"
+            folder.mkdir(parents=True)
+            files = {pid: folder / f"{pid}.json" for pid in (proposal["id"], other, third)}
+            for pid, path in files.items():
+                path.write_bytes(crlf.replace(proposal["id"].encode(), pid.encode()))
+            shapes = [{"members": [{"id": other, "sha256": "a" * 64}]},
+                      {"packages": [{"packageId": "lp-" + "a" * 24, "members": [{"id": third, "sha256": "a" * 64}]}]}]
+            for shape, pid in zip(shapes, (other, third)):
+                package = root / "package.json"
+                package.write_text(review.json.dumps(shape))
+                self.assertEqual(review.migrate(root, package=package), [files[pid]])
+                migrated = files[pid].read_bytes()
+                self.assertIn(b'"schemaVersion": "1.2.0"', migrated)
+                self.assertEqual(migrated.count(b"\r\n"), crlf.count(b"\r\n"))  # line endings preserved
+                self.assertEqual(migrated.count(b"\n"), migrated.count(b"\r\n"))
+            for bad in ([], 5, {"members": 5}, {"members": [5]}, {"packages": [5]}, {"other": 1}):
+                package.write_text(review.json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    review.migrate(root, package=package)
+            # one bad file among the selected ones: nothing is written
+            old = files[proposal["id"]].read_bytes()
+            files[third].write_text(review.json.dumps([1]))  # not an object: a clean error
+            before = files[proposal["id"]].read_bytes()
+            files[other].write_bytes(before.replace(proposal["id"].encode(), other.encode()).replace(
+                b'"schemaVersion": "1.2.0"', b'"schemaVersion": "1.1.0"'))
+            with self.assertRaises(ValueError):
+                review.migrate(root, [proposal["id"], other, third])
+            self.assertEqual(files[proposal["id"]].read_bytes(), old)
+            self.assertIn(b'"1.1.0"', files[other].read_bytes())
+            files[third].write_text(raw.replace(proposal["id"], third))
+            files[other].write_text("{")
+            with self.assertRaises(ValueError):  # unparsable JSON is also refused before any write
+                review.migrate(root, [proposal["id"], third, other])
+            self.assertIn(b'"1.1.0"', files[third].read_bytes())
+
+
 if __name__ == "__main__":
     unittest.main()

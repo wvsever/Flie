@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 from . import pilot, protocol, results as results_mod
-from .priority import ORDER, priority_of
+from .priority import ORDER, gate_priority, priority_of
 
 QUEUE_VERSION = "1.0.0"
 SCRIPTS = pathlib.Path(__file__).resolve().parents[1]
@@ -18,6 +18,7 @@ PROP_DIR = "docs/legal-knowledge/propositions"
 SOURCES = "docs/legal-knowledge/generated/sources.jsonl"
 RESULTS = "docs/legal-knowledge/review/results"
 _REVIEW = None
+_KEEP = object()  # build_queue: use the snapshot's commit; an explicit None (even a stored one) stays None
 
 
 def review_module():
@@ -93,7 +94,7 @@ def _records(raw, sources, results, digest_fn, graph_ok, evidence_ok):
         review = p.get("review")
         life = p.get("lifecycle") or {}
         base[pid] = {
-            "id": pid, "digest": digest_fn(p), "priority": level,
+            "id": pid, "digest": digest_fn(p), "priority": level, "gatePriority": gate_priority(p),
             "status": review["decision"] if review else "PROPOSED",
             "lifecycle": life.get("state", "ACTIVE"), "successorIds": sorted(life.get("successorIds", [])),
             "sourceIds": [{"sourceId": s, "sha256": h} for s, h in hashes],
@@ -137,7 +138,7 @@ def normalise_scope(scope):
     return ",".join(tokens) if tokens else "all"
 
 
-def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protocol.PROTOCOL_VERSION, base=None,
+def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protocol.PROTOCOL_VERSION, base=_KEEP,
                 include_rejected=False):
     """Deterministic packages. scope: 'all' or a comma list of priorities (P0..UNKNOWN) and regulatory IDs.
 
@@ -224,7 +225,8 @@ def build_queue(snap, scope="all", size=20, max_size=25, protocol_version=protoc
     return {
         "queueVersion": QUEUE_VERSION, "protocolVersion": protocol_version, "scope": scope,
         "size": size, "maxSize": max_size,
-        "snapshot": {"baseCommit": snap["baseCommit"] if base is None else base,
+        "includeRejected": include_rejected,
+        "snapshot": {"baseCommit": snap["baseCommit"] if base is _KEEP else base,
                      "sourcesDigest": snap["sourcesDigest"], "propositions": len(records),
                      "counts": {"queued": len(chosen), "packages": len(packages),
                                 "ready": sum(1 for r in records.values() if r["ready"]),
@@ -243,6 +245,7 @@ def check(snap, stored_bytes):
     """Rebuild with the stored parameters and compare byte for byte. Returns (ok, message)."""
     stored = json.loads(stored_bytes)
     rebuilt = build_queue(snap, stored["scope"], stored["size"], stored["maxSize"], stored["protocolVersion"],
-                          base=stored["snapshot"]["baseCommit"])
+                          base=stored["snapshot"]["baseCommit"],
+                          include_rejected=stored.get("includeRejected", False))
     ok = dump(rebuilt) == stored_bytes
     return ok, "queue reproduced byte for byte" if ok else "queue differs from the rebuilt queue"

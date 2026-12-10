@@ -1,7 +1,8 @@
 """Review priority by product relevance (orchestration.md), derived from regulatory register links.
 
-A proposition's own `priority` field (schema 1.2.0) overrides the derived value. Priority orders review work;
-it is never a judgment of legal severity or applicability."""
+A proposition's own `priority` field (schema 1.2.0) overrides the derived value for ordering review work
+(`priority_of`), but never lowers the readiness gate (`gate_priority`: the stricter of explicit and derived).
+Priority is never a judgment of legal severity or applicability."""
 
 REG = {
     # P0: attendance, declaration of works, withholding and chain liability, PC 124 pay and working time
@@ -59,3 +60,16 @@ def priority_of(proposition):
         return "UNKNOWN", "no regulatory register link with a mapped priority", True
     level, reg = levels[0]
     return level, f"derived from register link {reg}", True
+
+
+def _derived(proposition):
+    levels = sorted(REG[r] for r in proposition.get("regulatoryIds", []) if r in REG)
+    return levels[0] if levels else "UNKNOWN"
+
+
+def gate_priority(proposition):
+    """Level the readiness gate applies: the stricter (lower P-number) of the explicit and the derived level.
+    UNKNOWN never overrides a derived level, and an explicit level never lowers the gate (ADR 0058, decision 4)."""
+    own = proposition.get("priority")
+    explicit = own["level"] if isinstance(own, dict) and own.get("level") in ORDER else "UNKNOWN"
+    return min(explicit, _derived(proposition), key=ORDER.index)

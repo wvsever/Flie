@@ -238,6 +238,10 @@
               "type": "string",
               "pattern": "^[A-Za-z0-9_.:-]{4,128}$"
             },
+            "reviewedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
             "result": {
               "type": "string",
               "pattern": "^docs/legal-knowledge/review/results/[^#/]+\\.json$"

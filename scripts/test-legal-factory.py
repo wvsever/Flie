@@ -195,6 +195,13 @@ class ClaimTests(unittest.TestCase):
     def tearDown(self):
         self.dir.cleanup()
 
+    def ready(self, pkg, session, role):
+        """Claim and walk the claim to READY, the only state complete may start from."""
+        self.ledger.claim(pkg, session, role, 600)
+        steps = ["IMPROVING", "AWAITING_REVIEW", "READY"] if role == "IMPROVER" else ["REVIEWING", "READY"]
+        for to in steps:
+            self.ledger.transition(pkg["packageId"], session, to, "test")
+
     def test_duplicate_improver_claim_refused_reviewers_allowed(self):
         self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
         with self.assertRaises(claims.ConflictError):
@@ -250,7 +257,7 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(self.ledger.expire_stale(), before + 1)
 
     def test_complete_refuses_changed_digest_and_marks_stale(self):
-        self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
+        self.ready(self.pkg, "improver-1", "IMPROVER")
         with self.assertRaises(claims.StaleError):
             self.ledger.complete(self.pkg["packageId"], "improver-1", {pid(1): "d1", pid(2): "CHANGED"})
         c = self.ledger.load()["claims"][0]
@@ -259,16 +266,16 @@ class ClaimTests(unittest.TestCase):
         self.ledger.claim(self.other, "improver-2", "IMPROVER", 600)  # the stale claim no longer blocks
 
     def test_complete_refuses_missing_digest(self):
-        self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
+        self.ready(self.pkg, "improver-1", "IMPROVER")
         with self.assertRaises(claims.StaleError):
             self.ledger.complete(self.pkg["packageId"], "improver-1", {pid(1): "d1"})
 
     def test_partial_blocked_completion_counted(self):
-        self.ledger.claim(self.pkg, "fable-rev-1", "REVIEWER", 600)
+        self.ready(self.pkg, "fable-rev-1", "REVIEWER")
         self.ledger.complete(self.pkg["packageId"], "fable-rev-1", {pid(1): "d1", pid(2): "d2"}, blocked=[pid(2)])
         s = self.ledger.summary()
         self.assertEqual((s["membersCompleted"], s["membersBlocked"], s["states"]["COMPLETE"]), (1, 1, 1))
-        self.ledger.claim(self.other, "opus-rev-1", "REVIEWER", 600)
+        self.ready(self.other, "opus-rev-1", "REVIEWER")
         self.ledger.complete(self.other["packageId"], "opus-rev-1", {pid(2): "d2", pid(3): "d3"}, blocked=[pid(2), pid(3)])
         self.assertEqual(self.ledger.summary()["states"]["BLOCKED"], 1)
 
@@ -284,6 +291,191 @@ class ClaimTests(unittest.TestCase):
         self.assertEqual(c["attempt"], 1)
         self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
         self.assertEqual(self.ledger.load()["claims"][1]["attempt"], 2)
+
+    def test_ready_is_live_and_completes(self):  # H3
+        self.ready(self.pkg, "improver-1", "IMPROVER")
+        self.assertEqual(self.ledger.load()["claims"][0]["state"], "READY")
+        with self.assertRaises(claims.ConflictError):  # READY still holds the improvement lease
+            self.ledger.claim(self.other, "improver-2", "IMPROVER", 600)
+        self.clock.advance(300)
+        self.ledger.heartbeat(self.pkg["packageId"], "improver-1")  # READY keeps and renews its lease
+        self.assertIsNotNone(self.ledger.load()["claims"][0]["expiresAt"])
+        self.ledger.complete(self.pkg["packageId"], "improver-1", {pid(1): "d1", pid(2): "d2"})
+        c = self.ledger.load()["claims"][0]
+        self.assertEqual((c["state"], c["expiresAt"]), ("COMPLETE", None))
+        self.ledger.claim(self.other, "improver-2", "IMPROVER", 600)  # free again
+
+    def test_awaiting_review_and_improving_hold_the_improver_lease(self):  # H3
+        self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
+        self.ledger.transition(self.pkg["packageId"], "improver-1", "IMPROVING", "start")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(self.other, "improver-2", "IMPROVER", 600)
+        self.ledger.transition(self.pkg["packageId"], "improver-1", "AWAITING_REVIEW", "edited")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.claim(self.other, "improver-2", "IMPROVER", 600)
+
+    def test_complete_follows_the_allowed_transitions(self):  # H3
+        done = {pid(1): "d1", pid(2): "d2"}
+        self.ledger.claim(self.pkg, "improver-1", "IMPROVER", 600)
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.complete(self.pkg["packageId"], "improver-1", done)
+        self.ledger.transition(self.pkg["packageId"], "improver-1", "IMPROVING", "start")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.complete(self.pkg["packageId"], "improver-1", done)
+        self.assertEqual(self.ledger.load()["claims"][0]["state"], "IMPROVING")
+        self.ledger.transition(self.pkg["packageId"], "improver-1", "AWAITING_REVIEW", "edited")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.complete(self.pkg["packageId"], "improver-1", done)
+        self.ledger.transition(self.pkg["packageId"], "improver-1", "READY", "reviewed")
+        with self.assertRaises(claims.ConflictError):
+            self.ledger.transition(self.pkg["packageId"], "improver-1", "IMPROVING", "back")
+        self.ledger.complete(self.pkg["packageId"], "improver-1", done)
+        with self.assertRaises(claims.ConflictError):  # a finished claim holds no lease
+            self.ledger.complete(self.pkg["packageId"], "improver-1", done)
+
+    def test_pilot_shaped_members_use_sha256(self):  # M5
+        pilot = {"packageId": package_for(7), "stratum": "x",
+                 "members": [{"id": pid(1), "sha256": "d1", "priority": "P0"}]}
+        self.ledger.claim(pilot, "fable-rev-1", "REVIEWER", 600)
+        self.assertEqual(self.ledger.load()["claims"][0]["members"], [{"id": pid(1), "digest": "d1"}])
+
+
+class GatePriorityTests(unittest.TestCase):
+    def test_explicit_priority_never_lowers_the_gate(self):  # H2
+        from legalfactory import priority
+        lowered = dict(prop(1, REG0), priority={"level": "P3", "rationale": "r"})
+        self.assertEqual(priority.priority_of(lowered)[0], "P3")  # orders review work
+        self.assertEqual(priority.gate_priority(lowered), "P0")
+        raised = dict(prop(2, REG2), priority={"level": "P0", "rationale": "r"})
+        self.assertEqual(priority.gate_priority(raised), "P0")
+        unknown = dict(prop(3, REG1), priority={"level": "UNKNOWN", "rationale": "r"})
+        self.assertEqual(priority.gate_priority(unknown), "P1")
+        self.assertEqual(priority.gate_priority(dict(prop(4), regulatoryIds=[])), "UNKNOWN")
+
+    def test_p0_gate_applies_through_the_queue_records(self):  # H2
+        lowered = dict(prop(1, REG0), priority={"level": "P3", "rationale": "r"})
+        with tempfile.TemporaryDirectory() as d:
+            s = snap(d, [lowered])
+            dig = s["records"][pid(1)]["digest"]
+            opus = result(package_for(1), "INITIAL_REVIEW", "Opus", "opus-session-1", [item(1, dig)])
+            name = results.RESULT_NAME.format(package=opus["packageId"], phase=opus["phase"], session="opus-session-1")
+            (pathlib.Path(d) / queue.RESULTS / name).write_text(json.dumps(opus))
+            rec = queue.snapshot(d, digest_fn=digest_of)["records"][pid(1)]
+        self.assertEqual((rec["priority"], rec["gatePriority"]), ("P3", "P0"))
+        self.assertFalse(rec["ready"])  # P0 still needs the Fable PASS
+        self.assertTrue(any("Fable" in x for x in rec["reasons"]))
+
+
+class ResultFileTests(unittest.TestCase):
+    def test_one_bad_file_is_reported_not_fatal(self):  # M4
+        pkg = package_for(1)
+        good = result(pkg, "INITIAL_REVIEW", "Fable", "fable-session-1", [item(1, "a" * 64)])
+        with tempfile.TemporaryDirectory() as d:
+            corpus(d, [prop(1)], result_list=[good])
+            for name, text in (("a.json", "[]"), ("b.json", "5"), ("c.json", "null"), ("d.json", "{")):
+                (pathlib.Path(d) / queue.RESULTS / name).write_text(text)
+            bad = copy.deepcopy(good)
+            bad["items"] = [None]
+            (pathlib.Path(d) / queue.RESULTS / "e.json").write_text(json.dumps(bad))
+            entries, errors = results.load_results(pathlib.Path(d) / queue.RESULTS)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(sorted(e["file"] for e in errors), ["a.json", "b.json", "c.json", "d.json", "e.json"])
+
+    def test_improver_successor_is_indexed_for_readiness(self):  # H1
+        pkg = package_for(1)
+        split = item(2, "a" * 64, "SPLIT")
+        split.update(outputSha256="b" * 64, successorIds=[pid(1)])
+        edit = result(pkg, "IMPROVEMENT", "Sonnet", "sonnet-session-1", [split])
+        own = result(pkg, "FINAL_REVIEW", "Opus", "sonnet-session-1", [item(1, "b" * 64)])
+        r = results.package_readiness({pid(1): {"digest": "b" * 64, "priority": "P1"}}, [edit, own])[pid(1)]
+        self.assertFalse(r["ready"])
+        self.assertIn(edit, results.index_by_proposition([edit])[pid(1)])
+
+
+class PilotShapeTests(unittest.TestCase):
+    """M5: docs/legal-knowledge/review/pilot/packages.json lists members as {id, sha256, priority}."""
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("legal_factory_cli", HERE / "legal-factory.py")
+        self.cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.cli)
+
+    def test_claim_and_validate_accept_the_pilot_packages_file(self):
+        digest = "a" * 64
+        pkg = package_for(1)
+        manifest = {"schemaVersion": "1.0.0", "packages": [{"packageId": pkg, "members": [
+            {"id": pid(1), "sha256": digest, "priority": "P0"}, {"id": pid(2), "sha256": digest, "priority": "P1"}]}]}
+        good = result(pkg, "INITIAL_REVIEW", "Fable", "fable-session-1", [item(1, digest), item(2, digest)])
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "packages.json").write_text(json.dumps(manifest))
+            (d / "results").mkdir()
+            name = results.RESULT_NAME.format(package=pkg, phase="INITIAL_REVIEW", session="fable-session-1")
+            (d / "results" / name).write_text(json.dumps(good))
+            code = self.cli.main(["claim", "--queue", str(d / "packages.json"), "--package", pkg, "--session",
+                                  "fable-session-1", "--role", "REVIEWER", "--ledger", str(d / "claims.json")])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads((d / "claims.json").read_text())["claims"][0]["members"][0],
+                             {"id": pid(1), "digest": digest})
+            self.assertEqual(self.cli.main(["validate", "--results", str(d / "results"), "--package",
+                                            str(d / "packages.json")]), 0)
+
+    def test_duplicate_result_reported_once(self):  # L6
+        import contextlib
+        import io
+        pkg = package_for(1)
+        good = result(pkg, "INITIAL_REVIEW", "Fable", "fable-session-1", [item(1, "a" * 64)])
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            (d / "results").mkdir()
+            name = results.RESULT_NAME.format(package=pkg, phase="INITIAL_REVIEW", session="fable-session-1")
+            (d / "results" / name).write_text(json.dumps(good))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.cli.main(["validate", "--results", str(d / "results")])
+            self.assertEqual([x for x in out.getvalue().splitlines() if x.startswith("error:")], [])
+            entries, _ = results.load_results(d / "results")
+            twice = entries + [("copy.json", entries[0][1])]
+            self.assertEqual(len(results.reconcile(twice)["errors"]), 1)
+            # the command reconciles once: patch load_results to return the duplicate and count the error lines
+            original = self.cli.results.load_results
+            self.cli.results.load_results = lambda directory: (twice, [])
+            try:
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    (d / "packages.json").write_text(json.dumps({"packageId": pkg, "members": [
+                        {"id": pid(1), "digest": "a" * 64}]}))
+                    code = self.cli.main(["validate", "--results", str(d / "results"), "--package",
+                                          str(d / "packages.json")])
+            finally:
+                self.cli.results.load_results = original
+            self.assertEqual(code, 1)
+            self.assertEqual(len([x for x in out.getvalue().splitlines() if "recorded twice" in x]), 1)
+
+
+class QueueStoreTests(unittest.TestCase):
+    def test_include_rejected_is_stored_and_used_by_check(self):  # L8
+        rejected = prop(1)
+        rejected["review"] = {"decision": "REJECTED"}
+        with tempfile.TemporaryDirectory() as d:
+            s = snap(d, [rejected, prop(2)])
+            for flag in (False, True):
+                raw = queue.dump(queue.build_queue(s, include_rejected=flag))
+                self.assertEqual(json.loads(raw)["includeRejected"], flag)
+                self.assertTrue(queue.check(s, raw)[0], flag)
+            self.assertEqual(json.loads(queue.dump(queue.build_queue(s, include_rejected=True)))
+                             ["snapshot"]["counts"]["queued"], 2)
+            self.assertEqual(json.loads(queue.dump(queue.build_queue(s)))["snapshot"]["counts"]["queued"], 1)
+
+    def test_stored_null_base_commit_stays_null(self):  # L8
+        with tempfile.TemporaryDirectory() as d:
+            s = snap(d, [prop(1)])
+            s["baseCommit"] = "c" * 40  # the working tree has a commit now, the stored queue recorded none
+            raw = queue.dump(queue.build_queue(s, base=None))
+            self.assertIsNone(json.loads(raw)["snapshot"]["baseCommit"])
+            self.assertTrue(queue.check(s, raw)[0])
+            self.assertEqual(json.loads(queue.dump(queue.build_queue(s)))["snapshot"]["baseCommit"], "c" * 40)
 
 
 class ResultTests(unittest.TestCase):

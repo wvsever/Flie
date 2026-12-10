@@ -49,6 +49,47 @@ class GraphTests(unittest.TestCase):
         r = graph.check_graph(world(prop(1, [("SUPERSEDES", 2)]), prop(2, [("SUPERSEDES", 1)])))
         self.assertIn("REPLACEMENT_CYCLE", codes(r))
 
+    def test_every_cycle_member_is_flagged(self):  # M1
+        r = graph.check_graph(world(prop(1, [("SUPERSEDES", 2)]), prop(2, [("SUPERSEDES", 3)]),
+                                    prop(3, [("SUPERSEDES", 1)]), prop(4)))
+        flagged = {e["id"] for e in r["errors"] if e["code"] == "REPLACEMENT_CYCLE"}
+        self.assertEqual(flagged, {pid(1), pid(2), pid(3)})
+
+    def test_replacement_edge_is_checked_whatever_the_source_lifecycle(self):  # M2
+        for source in ("HISTORICAL", "SUPERSEDED"):
+            r = graph.check_graph(world(prop(1), prop(2, [("SUPERSEDES", 1)], lifecycle=source, successors=[])))
+            self.assertIn(pid(1), {e["id"] for e in r["errors"] if e["code"] == "LIFECYCLE_MISMATCH"}, source)
+        wrong_state = graph.check_graph(world(prop(1, lifecycle="HISTORICAL"), prop(2, [("SUPERSEDES", 1)])))
+        self.assertIn(pid(1), {e["id"] for e in wrong_state["errors"]})  # HISTORICAL is not SUPERSEDED
+        mismatched = graph.check_graph(world(prop(1, lifecycle="SPLIT", successors=[2, 3]),
+                                             prop(2, [("SUPERSEDES", 1)]), prop(3, [("SPLIT_FROM", 1)])))
+        self.assertIn("LIFECYCLE_MISMATCH", codes(mismatched))  # the edge type does not match the state
+        unlisted = graph.check_graph(world(prop(1, lifecycle="SUPERSEDED", successors=[3]),
+                                           prop(2, [("SUPERSEDES", 1)]), prop(3, [("SUPERSEDES", 1)])))
+        self.assertEqual([(e["id"], "not listed" in e["message"]) for e in unlisted["errors"]], [(pid(1), True)])
+        self.assertIn(pid(2), unlisted["errors"][0]["message"])
+        ok = graph.check_graph(world(prop(1, lifecycle="SUPERSEDED", successors=[2]), prop(2, [("SUPERSEDES", 1)])))
+        self.assertEqual(ok["errors"], [])
+
+    def test_successor_ids_only_on_replaced_records(self):  # M2
+        for state in (None, "HISTORICAL"):
+            p = prop(1, lifecycle=state, successors=[2]) if state else prop(1)
+            if not state:
+                p["lifecycle"] = {"state": "ACTIVE", "reason": "r", "successorIds": [pid(2)]}
+            r = graph.check_graph(world(p, prop(2)))
+            self.assertIn(pid(1), {e["id"] for e in r["errors"] if e["code"] == "LIFECYCLE_MISMATCH"}, state)
+
+    def test_semantic_decimal_matches_the_schema_amount_pattern(self):  # L4
+        def amount(text):
+            p = prop(1)
+            p["semanticClaims"] = [{"id": "s1", "role": "TRIGGER", "validation": "UNVALIDATED", "expression": {
+                "fact": "total", "operator": "GTE", "evidenceIds": ["e1"], "value": {"kind": "COUNT", "amount": text}}}]
+            return graph.validate_semantics(p)
+        for good in ("0", "007", "-3", "30000.50", "1.0"):
+            self.assertEqual(amount(good), [], good)
+        for bad in ("1e3", "1,5", ".5", "5.", "+1", " 1", ""):
+            self.assertTrue(amount(bad), bad)
+
     def test_dependency_cycle_reported_not_rejected(self):
         r = graph.check_graph(world(prop(1, [("DEPENDS_ON", 2)]), prop(2, [("DEPENDS_ON", 1)])))
         self.assertEqual(r["errors"], [])

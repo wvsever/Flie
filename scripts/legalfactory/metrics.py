@@ -45,7 +45,7 @@ def _per_record(snap, results):
         s["blocked"] = any(b.get("inputSha256", digest) == digest for _, b in blocked.get(pid, []))
         s["conflict"], s["openMaterial"] = conflict, open_material
         s["covered_own"] = bool(rec["families"])
-        s["dual"] = rec["priority"] == "P0" and set(REVIEWER_FAMILIES) <= set(rec["families"])
+        s["dual"] = rec.get("gatePriority", rec["priority"]) == "P0" and set(REVIEWER_FAMILIES) <= set(rec["families"])
         s["legacy"] = sum(1 for o in rec["secondOpinions"] if not o["digest"])
         s["recheck"] = rec["stale"] or bool(rec["sourceDrift"])
         stats[pid] = s

@@ -15,14 +15,16 @@ PASSAGE = "p-" + "c" * 24
 
 
 def result(family="Opus", session="run-reviewer-1", phase="INITIAL_REVIEW", disposition="PASS", findings=(),
-           digest=D1, pid=PID, output=None, blocked=()):
+           digest=D1, pid=PID, output=None, blocked=(), successors=(), at="2026-12-10T11:00:00Z"):
     item = {"propositionId": pid, "inputSha256": digest, "digestVersion": "2", "disposition": disposition,
             "findings": list(findings), "passages": [{"passageId": PASSAGE, "outcome": "YIELDED_CLAIMS"}]}
     if output:
         item["outputSha256"] = output
+    if successors:
+        item["successorIds"] = list(successors)
     r = {"schemaVersion": "1.0.0", "protocolVersion": "1.0.0", "packageId": "lp-" + "d" * 24, "phase": phase,
          "actor": {"role": "IMPROVER" if phase == "IMPROVEMENT" else "REVIEWER", "family": family, "sessionId": session},
-         "baseCommit": "e" * 40, "startedAt": "2026-12-10T10:00:00Z", "completedAt": "2026-12-10T11:00:00Z",
+         "baseCommit": "e" * 40, "startedAt": "2026-12-10T00:00:00Z", "completedAt": at,
          "assigned": [pid] + [b["propositionId"] for b in blocked], "items": [item], "blocked": list(blocked),
          "checks": []}
     return protocol.validate_result(r)
@@ -147,6 +149,126 @@ class RevisionBinding(unittest.TestCase):
         r["items"][0]["passages"] = []
         with self.assertRaises(protocol.ProtocolError):
             protocol.validate_result(r)
+
+
+SUCCESSOR = "lk-33333333-3333-4333-8333-333333333333"
+D3 = "f" * 64
+
+
+class IndependenceAndObjections(unittest.TestCase):
+    def test_improver_cannot_pass_its_own_successor(self):  # H1
+        split = result(family="Sonnet", session="run-improver", phase="IMPROVEMENT", disposition="SPLIT", pid=OTHER,
+                       digest=D1, output=D2, successors=[PID])
+        own = result(family="Opus", session="run-improver", digest=D2, pid=PID)
+        ready, reasons, _ = protocol.readiness(PID, D2, "P1", [split, own])
+        self.assertFalse(ready)
+        self.assertIn("own revision", " ".join(reasons))
+        other = result(family="Fable", session="run-independent", digest=D2, pid=PID)
+        self.assertTrue(protocol.readiness(PID, D2, "P1", [split, own, other])[0])
+
+    def test_every_writer_of_the_digest_is_excluded_whatever_the_time(self):  # H1, L1
+        first = result(family="Sonnet", session="run-imp-a", phase="IMPROVEMENT", disposition="CORRECT", digest=D1,
+                       output=D2, at="2026-12-10T10:00:00+02:00")  # 08:00Z, but sorts after "09:30:00Z" as text
+        second = result(family="Sonnet", session="run-imp-b", phase="IMPROVEMENT", disposition="CORRECT", digest=D3,
+                        output=D2, at="2026-12-10T09:30:00Z")
+        for session in ("run-imp-a", "run-imp-b"):
+            own = result(family="Opus", session=session, digest=D2)
+            self.assertFalse(protocol.readiness(PID, D2, "P1", [first, second, own])[0], session)
+        self.assertEqual(protocol.last_editor([first, second], PID, D2), "run-imp-b")
+        self.assertTrue(protocol.readiness(PID, D2, "P1", [first, second, result(session="run-third", digest=D2)])[0])
+
+    def test_open_improver_finding_on_current_digest_is_an_objection(self):  # M3
+        edit = result(family="Sonnet", session="run-imp", phase="IMPROVEMENT", disposition="CORRECT", digest=D1,
+                      output=D2, findings=[finding("SCOPE")])
+        review = result(session="run-rev", digest=D2)
+        ready, reasons, _ = protocol.readiness(PID, D2, "P1", [edit, review])
+        self.assertFalse(ready)
+        self.assertIn("open material", " ".join(reasons))
+        resolved = result(family="Sonnet", session="run-imp", phase="IMPROVEMENT", disposition="CORRECT", digest=D1,
+                          output=D2, findings=[finding("SCOPE", resolution="RESOLVED")])
+        self.assertTrue(protocol.readiness(PID, D2, "P1", [resolved, review])[0])
+
+    def test_blocked_entry_of_an_improvement_blocks(self):  # M3
+        edit = result(family="Sonnet", session="run-imp", phase="IMPROVEMENT", disposition="CORRECT", digest=D1,
+                      output=D2, blocked=[{"propositionId": OTHER, "reason": "source missing", "inputSha256": D2}])
+        review = result(session="run-rev", digest=D2, pid=OTHER)
+        self.assertFalse(protocol.readiness(OTHER, D2, "P1", [edit, review])[0])
+
+    def test_non_pass_is_cleared_only_by_a_later_pass_of_the_same_session(self):  # L3
+        no = result(session="run-rev", disposition="NEEDS_HUMAN", at="2026-12-10T09:00:00Z")
+        yes_later = result(session="run-rev", phase="FINAL_REVIEW", at="2026-12-10T10:00:00+00:00")
+        self.assertTrue(protocol.readiness(PID, D1, "P1", [no, yes_later])[0])
+        self.assertTrue(protocol.readiness(PID, D1, "P1", [yes_later, no])[0])  # order of the list is irrelevant
+        yes_earlier = result(session="run-rev", at="2026-12-10T08:00:00Z")
+        no_later = result(session="run-rev", phase="FINAL_REVIEW", disposition="NEEDS_HUMAN", at="2026-12-10T09:00:00Z")
+        self.assertFalse(protocol.readiness(PID, D1, "P1", [yes_earlier, no_later])[0])
+        other = result(session="run-other", phase="FINAL_REVIEW", family="Fable", at="2026-12-10T10:00:00Z")
+        self.assertFalse(protocol.readiness(PID, D1, "P1", [no, other])[0])  # another session cannot clear it
+        offset = result(session="run-rev", phase="FINAL_REVIEW", at="2026-12-10T10:00:00+02:00")  # 08:00Z: earlier
+        self.assertFalse(protocol.readiness(PID, D1, "P1", [no, offset])[0])
+
+
+class MalformedResults(unittest.TestCase):
+    def base(self):
+        return copy.deepcopy(result(blocked=[{"propositionId": OTHER, "reason": "x", "inputSha256": D1}]))
+
+    def test_valid_with_every_optional_field(self):
+        r = self.base()
+        r["effort"] = {"wallSeconds": 1.5, "tokens": 10, "toolCalls": 2}
+        r["sourceSnapshot"] = [{"sourceId": "s1", "sourceSha256": D1}]
+        r["notes"] = ""
+        r["checks"] = [{"command": "c", "result": "PASS", "seconds": 0, "detail": ""}]
+        r["items"][0]["unreadSources"] = ["s2: not archived"]
+        r["items"][0]["notes"] = "n"
+        r["items"][0]["passages"][0]["note"] = "n"
+        protocol.validate_result(r)
+
+    def test_malformed_input_raises_protocol_error_only(self):  # M4
+        def at(*path, value):
+            def mutate(r):
+                node = r
+                for key in path[:-1]:
+                    node = node[key]
+                node[path[-1]] = value
+            return mutate
+
+        mutations = [
+            at("blocked", 0, "propositionId", value="x"), at("blocked", 0, "propositionId", value=[1]),
+            at("blocked", 0, "inputSha256", value="zz"), at("blocked", 0, "reason", value=5),
+            at("assigned", 0, value="x"), at("assigned", 0, value=[1]),
+            at("effort", value={"tokens": -1}), at("effort", value={"tokens": 1.5}), at("effort", value={"tokens": True}),
+            at("effort", value={"wallSeconds": "1"}), at("effort", value={"other": 1}), at("effort", value=[]),
+            at("startedAt", value="2026-12-10 00:00:00Z"), at("completedAt", value="2026-12-10"),
+            at("completedAt", value=5), at("notes", value=5),
+            at("sourceSnapshot", value=[1]), at("sourceSnapshot", value=[{"sourceId": "s"}]),
+            at("sourceSnapshot", value=[{"sourceId": "s", "sourceSha256": "z"}]), at("sourceSnapshot", value=5),
+            at("items", 0, "notes", value=5), at("items", 0, "unreadSources", value=[5]),
+            at("items", 0, "unreadSources", value="x"), at("items", 0, "successorIds", value="x"),
+            at("items", 0, "registerLinks", value=5), at("items", 0, "findings", value=5),
+            at("items", 0, "findings", value=[5]), at("items", 0, "passages", value=[5]),
+            at("items", 0, "passages", 0, "note", value=5), at("items", 0, value=None), at("items", value=5),
+            at("blocked", value=[1]), at("blocked", value=5), at("checks", value=[1]), at("checks", value=5),
+            at("checks", value=[{"command": "c", "result": "PASS", "seconds": -1}]),
+            at("checks", value=[{"command": "c", "result": "PASS", "seconds": True}]),
+            at("checks", value=[{"command": "c", "result": "PASS", "detail": 5}]),
+            at("checks", value=[{"command": "", "result": "PASS"}]),
+            at("actor", value=5), at("actor", "assignedBy", value="x"), at("actor", "sessionId", value=[1]),
+            at("phase", value=[1]), at("packageId", value=[1]), at("baseCommit", value=[1]),
+        ]
+        for n, mutate in enumerate(mutations):
+            r = self.base()
+            mutate(r)
+            with self.assertRaises(protocol.ProtocolError, msg=f"mutation {n}"):
+                protocol.validate_result(r)
+        for key, value in (("missingSource", 5), ("proposedCorrection", 5), ("missingSource", ""),
+                           ("evidenceIds", [[1]]), ("evidenceIds", "e1")):
+            r = self.base()
+            r["items"][0]["findings"] = [finding("SCOPE", severity="MINOR", **{key: value})]
+            with self.assertRaises(protocol.ProtocolError, msg=key):
+                protocol.validate_result(r)
+        for bad in (None, 5, [], "x"):
+            with self.assertRaises(protocol.ProtocolError):
+                protocol.validate_result(bad)
 
 
 if __name__ == "__main__":

@@ -60,7 +60,7 @@ def cmd_queue(args):
         ok, message = queue.check(snap, pathlib.Path(args.check).read_bytes())
         print(message)
         return 0 if ok else 1
-    result = queue.build_queue(snap, args.scope, args.size, args.max_size)
+    result = queue.build_queue(snap, args.scope, args.size, args.max_size, include_rejected=args.include_rejected)
     raw = queue.dump(result)
     if args.output:
         pathlib.Path(args.output).write_bytes(raw)
@@ -113,7 +113,7 @@ def cmd_validate(args):
         data = json.loads(pathlib.Path(args.package).read_bytes())
         for manifest in data.get("packages", [data]):
             rec = results.reconcile(entries, manifest)
-            problems += rec["errors"]
+            problems += [e for e in rec["errors"] if e not in problems]  # duplicates were reported above
             for s in rec["stale"]:
                 print(f"stale: {s['file']} reviewed {s['id']} at {s['reviewed'][:12]}, now {s['current'][:12]}")
     print(f"{len(entries)} valid result file(s), {len(errors)} invalid")
@@ -167,6 +167,7 @@ def main(argv=None):
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)
     s.add_argument("--max-size", type=int, default=25)
+    s.add_argument("--include-rejected", action="store_true", help="also queue formally REJECTED records")
     s.add_argument("--output")
     s.add_argument("--check", help="rebuild and compare with this queue file byte for byte")
     s = add("claim", cmd_claim)
