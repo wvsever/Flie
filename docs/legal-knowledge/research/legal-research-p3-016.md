@@ -5,6 +5,9 @@
 Batch identity: `rb-2979f4f659a04c5887bd4356`
 Packages: 10. Research priority: Article references.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -230,6 +233,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-bd26639e541f2bacb98be2d3`
 
 ## rq-c8e63f8660b1d9d88e80072193520576
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
 - Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`

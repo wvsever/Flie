@@ -5,11 +5,16 @@
 Batch identity: `rb-770603a85c818a6d17b1173a`
 Packages: 10. Research priority: Article references.
 
+**Historical assignment: 5 current packages; 5 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-8b19af54650f4d41fcb8318cf633636b
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
 - Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
@@ -41,6 +46,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 ## rq-4c2a0794ee225018e52a87a4cf2b51dd
 
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
 - Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
 - Authority: LEGISLATION; extraction: EXTRACTED
@@ -70,6 +77,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-fb3188a375746d5df703afbe`
 
 ## rq-4cc305f73137a1b803cc63d350f71ebd
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
 - Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
@@ -101,6 +110,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 ## rq-0fcd05b19a8228ffac89ea71d246b3bf
 
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
 - Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
 - Authority: LEGISLATION; extraction: EXTRACTED
@@ -130,6 +141,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-d3ee85ed121bac07e8ca3c6e`
 
 ## rq-0da54ec607df37ce90b1c773304b4ae6
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
 - Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`

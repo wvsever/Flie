@@ -5,6 +5,9 @@
 Batch identity: `rb-d40aef49ced39e97a68c6b72`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -190,6 +193,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-20419f3cfb8ca0d029fbb74a`
 
 ## rq-476321e6d66b12ceb6e9cc4ef62da8a0
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
 - Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`

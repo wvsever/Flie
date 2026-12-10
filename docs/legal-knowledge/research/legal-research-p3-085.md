@@ -5,6 +5,9 @@
 Batch identity: `rb-c9cbdae187d4d96c5fedf652`
 Packages: 10. Research priority: Article references.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -255,6 +258,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-f80d129330c5a1eba447b446`
 
 ## rq-1062bb479727e753544b0a82cd793dc7
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
 - Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`

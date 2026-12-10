@@ -5,6 +5,9 @@
 Batch identity: `rb-a77691ff933b7a36c04cd766`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -40,6 +43,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-26b18c714c4a2bd4ebc17329`
 
 ## rq-688816899d067c1353d91f9e535c7e55
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [vcro-codex](../generated/sources/vcro-codex.md)
 - Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`

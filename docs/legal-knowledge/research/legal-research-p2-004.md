@@ -5,6 +5,9 @@
 Batch identity: `rb-ea800c618fd5b3419183af86`
 Packages: 10. Research priority: Structural signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -23,6 +26,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-bfa4e1cfa8bb4ea0dd321576`
 
 ## rq-3e20dd4c9d20efa8203a8676c09f79d6
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
 - Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`

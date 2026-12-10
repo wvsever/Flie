@@ -5,6 +5,9 @@
 Batch identity: `rb-a884e0ee6591f70dcd183432`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-b805ead88cd2b27fb6742c4abec1cea5
@@ -72,6 +75,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-6e8b2131019dd94a83844fd5`
 
 ## rq-b393637ee9b3060dd9c6dd5e9594f0bd
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
 - Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`

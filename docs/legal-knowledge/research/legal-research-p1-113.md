@@ -5,6 +5,9 @@
 Batch identity: `rb-593f2ad11b10cc406edc8a8f`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -130,6 +133,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-32df2c1b2328b7b230b4999b`
 
 ## rq-3747f596101d361d5ea51e1e0ed12faa
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
 - Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`

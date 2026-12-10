@@ -5,6 +5,9 @@
 Batch identity: `rb-2d0e7ee7061240be7d3e26d0`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-f2ece3b5471b70290ab4e27ed2907510
@@ -200,6 +203,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-cdd48d61bfe2075f4c76ff7d`
 
 ## rq-c316a23dace02ceee0a878ca7acb19a5
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
 - Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`

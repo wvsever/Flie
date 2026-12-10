@@ -5,6 +5,9 @@
 Batch identity: `rb-38c27d63913440a4a747fb31`
 Packages: 10. Research priority: Article references.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -106,6 +109,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-de6c3bd701e3298ae07632c9`
 
 ## rq-4171bbb2e7140d2202c69ebddab4eea3
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-vlarebo-2007](../generated/sources/flemish-vlarebo-2007.md)
 - Archived SHA-256: `a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad`

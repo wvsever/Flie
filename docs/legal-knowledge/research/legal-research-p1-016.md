@@ -5,6 +5,9 @@
 Batch identity: `rb-9313456512a30097dc2cca19`
 Packages: 10. Research priority: Actionable signals.
 
+**Historical assignment: 9 current packages; 1 retired IDs.**
+Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-55db14100daa575b94fc7f3239dda958
@@ -293,6 +296,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-9ac023e6425904203235d8f3`
 
 ## rq-f9d6aa3810da088585be03565392dd5a
+
+**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
 
 - Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
 - Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
