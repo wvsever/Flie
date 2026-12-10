@@ -1,0 +1,55 @@
+# LR4 — Delivery plan, pilot and rollout
+
+[Back to review index](README.md) · [Protocol](review-protocol.md) · [Schema](schema-and-graph.md) · [Orchestration](orchestration.md)
+
+Status: planned; owner requested detailed plans on 10 December 2026. No implementation, migration, reviews or rollout are represented as completed.
+
+## Ordered tickets and gates
+
+| Ticket | Work | Acceptance |
+|---|---|---|
+| LR1-A | Inventory current scripts, schema, orchestrator, review decisions and active agents; record baseline by exact commit | Existing commands and statuses documented; no invented metrics; no concurrent work overwritten |
+| LR1-B | Implement protocol, finding/disposition schema and independent review requirements | Synthetic checklist failure cases; document Fable/Opus separation and unresolved handling |
+| LR2-A | Add compatible 1.2.0 schema, migration/digest contract, revision-bound opinions | Legacy fixture passes; changed claim invalidates approval; migration dry-run/idempotence |
+| LR2-B | Typed relationships and graph checks; optional applicability, dates, coverage and semantic predicates | Missing/duplicate edges and invalid replacement cycles detected; unknowns preserved; no runtime rule |
+| LR3-A | Deterministic prioritized review queue integrated with existing orchestrator | Stable packages, dependency groups, stale requeue and lease tests |
+| LR3-B | Structured review results, metrics and lightweight CI | Reconciled IDs/digests, blocked items counted, documented actual test times |
+| LR4-A | Select and freeze 100-proposition pilot; run independent review, improvements and final review | All 100 accounted for, P0 gate evaluated, no claims of legal certification |
+| LR4-B | Evaluate and publish pilot report, adjust protocol and tooling | Measured defects, disagreement, cost/time and omissions; owner-facing go/no-go |
+| LR5 | Gradual prioritized backlog rollout | Only after pilot gate; small PRs, no bulk blind migration, current generation remains active |
+
+Write ADRs for significant changes as AGENTS.md requires; proposed decisions requiring owner authorization remain proposed. Each implementation PR updates owning docs and relevant registers. No runtime rule, worker block or legal default change in this initiative.
+
+## Pilot selection
+
+Sample exactly 100 distinct existing proposition IDs from current main. Freeze manifest and digests before reviewers start; use deterministic hash ordering within strata, document exceptions/replacements and avoid cherry-picking only easy records.
+
+| Stratum | Count |
+|---|---:|
+| Attendance and declaration of works | 25 |
+| RSZ/RSVZ/fiscal withholding | 25 |
+| Employment, PC 124 and working time | 20 |
+| Construction safety and liability | 15 |
+| Environment, waste and inspections | 15 |
+
+If a stratum lacks enough records, document and reallocate before freeze. Include current, historical, future/undated and guidance-based propositions, records with and without existing second opinions, and compound/duplicate candidates. Ensure several difficult multi-source cases. Where necessary review connected propositions outside the sample, counting them separately. Include the known historical declaration threshold, RSVZ start ambiguity, waste transport actor distinction and tank inspection compound proposition if still present; document any successors selected instead.
+
+## Execution
+
+1. Baseline: run existing deterministic evidence checks, inventory formal statuses and second opinions, collect missing sources and review coverage. Record exact commands and results.
+2. Independently assign Opus and Fable to blind-read P0; for the remaining sample assign an authorized independent reviewer with escalation on material disputes. Review original text, not just selected snippets; use protocol rubric. Improvement agents (e.g. Sonnet) implement corrections and atomic splits, preserving historical records.
+3. Review final digest independently of the last editor; P0 requires both families. If the second reviewer is unavailable or critical ambiguity persists, mark blocked; do not substitute a fabricated identity or approval. Keep separate formal research status and factory readiness.
+4. Re-run checks on merged revision, reconcile original sample IDs to outcomes/successors and publish reproducible results. Inspect relevant omitted passages, not just existing propositions.
+5. Report baseline versus final: major/critical findings, type and root cause, correction rate (separate stale notes from substantive defects), split/merge counts, reviewer agreement before discussion, unresolved issues, evidence/graph integrity, passage coverage, actual agent effort and CI timings. Where data is unavailable report unknown, not estimates.
+
+## Pilot gate
+
+All 100 original IDs must have traceable dispositions, including blocked records. All records declared ready must pass exact evidence, graph and revision-bound review checks, with no unresolved critical/major findings; all P0 ready records have independent Opus/Fable agreement on identical final revision. Review coverage targets do not justify hiding blockers. Report blocked fraction, omitted provisions and resource cost. Propose proceed/adjust/stop and seek owner decision before large-scale rollout if material design changes or unresolved risks remain. A passed pilot validates the process, not the law or the full corpus.
+
+## Rollout
+
+Start P0, then P1, P2, P3 in dependency-aware packages. Keep ongoing generation compatible and include new propositions in queue snapshots. Each package passes gates independently; batch PRs small enough for review. Avoid global formatting churn or schema rewrites; migrate on touch with an explicit eventual compatibility retirement decision. Track source changes and successor propositions continuously. Maintain legal knowledge index and existing open-question/regulatory registers without duplicate entries. Once reviewed research is ready, any application rule conversion follows ADR 0025 separately with explicit legal basis, application dates, deterministic tests and approvals.
+
+## Orchestrator assignment
+
+Implement LR1-A through LR4-B in order, while parallelizing independent engineering tasks and keeping generation running. Delegate code and mechanical tasks to suitable agents, legal semantic review to Opus/Fable; use separate sessions for author/improver and final reviewer. Start with inventory and protocol, then schema, queue, results and pilot. Report exact commits, tests, blockers and next action after each slice; merge only verified changes under normal repository rules. Do not claim completion until the documented gates are met. Do not begin LR5 or executable rules simply to increase counts.
