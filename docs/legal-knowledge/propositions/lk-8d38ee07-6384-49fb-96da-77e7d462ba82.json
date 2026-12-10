@@ -38,6 +38,16 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "4° Het centraal stooktoestel periodiek een onderhoudsbeurt laten geven in overeenstemming met de bepalingen in onderstaande tabel :"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-fa551b41682a182ef68991cc",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Vaste brandstof | Alle | Jaarlijks | geschoolde vakman\nVloeibare brandstof | >= 20 kW | Jaarlijks | erkende technicus vloeibare brandstof\nGasvormige brandstof | >= 20 kW | Tweejaarlijks | erkende technicus gasvormige brandstof"
     }
   ],
   "actor": {
@@ -52,8 +62,8 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Maximum gap: the frequency from the art. 8, 4° table (one year or, for gas, two years) plus 3 months; the margin does not change the frequency itself. In force in this wording since 5 September 2016.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Maximum gap: the frequency from the art. 8, 4° table (yearly for solid fuel of any output and for liquid fuel from 20 kW, two-yearly for gaseous fuel from 20 kW) plus 3 months; the margin does not change the frequency itself. In force in this wording since 5 September 2016.",
+      "evidenceIds": ["e1", "e2", "e4"]
     }
   ],
   "quantities": [
@@ -65,16 +75,24 @@
   "limitations": [
     "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 8 from 5 September 2016. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
     "How 'Die vermeerdering verstoort de onderhoudsfrequentie ... niet' applies in practice (whether the next due date is counted from the previous due date or from the actual visit) is not explained in the text; a scheduler that reminds customers should treat the anchor date as a company setting until a human confirms it.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b914a9ce1449bc54486f72635d35b7119d0cf6024ab65357afef815ab34200ea",
+    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "propositionSha256": "8541efc3a51b721e74acb0abc61d5fcf765872f14dcfa674cf112eaa9a628b4a",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 8 of the Flemish central heating decree was read; the maximum gap of frequency plus three months matches, and the anchor date is left open. It applies to a heating installer or maintenance company working on central heating appliances in Flanders."
+    "notes": "Reviewed by Fable against the saved texts: art. 8 of the central heating decree (from 5 September 2016, the only version listed) was read; the three-month margin is quoted exactly, and the table rows were added as evidence for the frequencies the timing names. It bears on a heating maintenance company that plans visits for its customers, the duty itself resting on the user."
   }
 }

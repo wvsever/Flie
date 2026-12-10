@@ -45,6 +45,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "moet een inhouding van 15% worden toegepast op de factuur van de onderneming (excl. btw)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Fiscaal luik FOD Financiën 15% Het bedrag van de"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "RSVZ 15% luiken."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-842ff44eb86faa0df38fb5f9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "maximaal 50% voor beide"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sleutel RSZ RSVZ Fod Financiën Percentage Fiscal validity Percentage Social validity"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation obligation 15  35"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-6fed2588a6f6b5177ef4b467",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "obligation obligation noObligation 0  50"
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "noObligation obligation obligation 15  15"
     }
   ],
   "actor": {
@@ -60,14 +130,19 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Tax 15% of the invoice excl. VAT; social 35%, 15% or 50%; total withholding on an invoice (excl. VAT) capped at 50% for both parts together.",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "text": "Tax 15% of the invoice excl. VAT; social 35%, 15% or 50%; total withholding on an invoice (excl. VAT) capped at 50% for both parts together. RSZ's notice to contractors and principals has the same table (tax 15%, RSZ and/or funds 35%, RSVZ 15%, capped at 50% for both parts).",
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
+    },
+    {
+      "text": "RSZ's BillRetainment test scenarios v2.1 (INSTRUCTION, simulation data of 13 March 2026), columns RSZ, RSVZ, FOD Financiën, fiscal %, social %: with obligations towards all three the result is 15% fiscal and 35% social, the RSVZ 15% not being shown; RSZ and RSVZ without tax debts give 0% and 50%; RSVZ and tax debts without RSZ debts give 15% and 15%.",
+      "evidenceIds": ["e8", "e9", "e10", "e11"]
     }
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
-    "The 50% cap is described as a publication rule by RSZ; the register notes no 50% cap appears in the statutory texts read so far.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "The 50% cap is described as a publication rule by RSZ; the register notes no 50% cap appears in the statutory texts read so far. The new RSZ notice and test scenarios (INSTRUCTION) confirm how RSZ applies the cap; they cite no legal text for it, so it remains guidance.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "Follow-up 2026-12-10: RSZ's notice and the BillRetainment test scenarios v2.1 were added as second and third guidance sources for the percentages and the cap, and for the combined results (new quantity claim). No legal source for the 50% cap was found in them. Claims otherwise unchanged."
   ],
   "secondOpinions": [
     {
@@ -79,12 +154,12 @@
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "aad263f4d5a13bb4b4b3f97bc3083437c5416ea7010274cb009f0b6c62b26251",
+    "propositionSha256": "168af77fb406cf18398153eec8db231d03e39d2b744ee0c38dbd59fda1965865",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the RSZ withholding FAQ and overview (guidance, not law) were read; the 15% tax, 35%/15%/50% social percentages and the 50% total cap are quoted as stated; the register traces the cap to art. 15/1 of royal decree no. 38, so the limitation that no statutory cap was found is outdated but does not change the claims."
+    "notes": "Reviewed by Fable against the saved texts: RSZ's withholding questions and answers, overview, notice and BillRetainment test scenarios v2.1 were read; all are guidance and labelled so, and the 15%, 35%, 15% and 50% figures are quoted as stated. It concerns a company paying contractors; the 50% cap for both parts is guidance only, and no such cap was found in art. 15/1 of royal decree no. 38 as saved."
   }
 }

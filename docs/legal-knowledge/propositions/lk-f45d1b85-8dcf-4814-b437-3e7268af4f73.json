@@ -45,6 +45,106 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Met deze webservice kunt u bovendien voor een lijst van ondernemingen de betalingen voor het sociale luik voorbereiden"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-fd0292d3d485ef0ff2ee2896",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Registreer uw onderneming op dit portaal en stel een Hoofdtoegangsbeheerder aan."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-fd0292d3d485ef0ff2ee2896",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Configureer het REST-kanaal in Chaman."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-fd0292d3d485ef0ff2ee2896",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vraag een toegangstoken aan."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-a8e5d5bed9e29a4b4d006591",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "End2End-testen te gebeuren in de voor externe gebruikers voorziene simulatie omgeving."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-a8e5d5bed9e29a4b4d006591",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van de testen zal een integratie in productie toegelaten worden."
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-94870ab999be59ff36fb1076",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De productieomgeving is uitsluitend bestemd voor het reële gebruik van de gegevens."
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-a8e5d5bed9e29a4b4d006591",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor één of meerdere ondernemingen (maximaal 200)"
+    },
+    {
+      "id": "e12",
+      "sourceId": "rsz-withholding-billretainment-test-scenarios-v2-1",
+      "sourceSha256": "1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530",
+      "passageId": "p-27d3370f8a41abf19cc4e381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De methode paymentPreparations kan enkel gebruikt worden wanneer er een sociale inhoudingsplicht"
+    },
+    {
+      "id": "e13",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-35832b4e63e93450a7f186d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De RSZ kent geen certificering toe aan de oplossingen van uw softwareleverancier"
+    },
+    {
+      "id": "e14",
+      "sourceId": "rsz-withholding-billretainment-webservice-page",
+      "sourceSha256": "ae112224fbc091d7cb46234f67840f06567b7a4d3a0eca06e43971371c93211b",
+      "passageId": "p-35832b4e63e93450a7f186d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "u niet vrijstelt van de aansprakelijkheid die voortvloeit uit de toepassing van de wet."
     }
   ],
   "actor": {
@@ -53,21 +153,35 @@
   },
   "action": {
     "text": "Request BillRetainment access by e-mail to RSZ; the service can check a list of undertakings and prepare social-part payments, but cannot prepare tax-part payments.",
-    "evidenceIds": ["e1", "e3", "e4"]
+    "evidenceIds": ["e1", "e3", "e4", "e12"]
   },
   "conditions": [
     {
       "text": "Consultation of the data is limited to the legal provisions; any use for financial purposes, prospecting or exploitation is excluded.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Before integration (RSZ BillRetainment page and test scenarios v2.1 of 13 March 2026, INSTRUCTION): register the company on the social-security portal and appoint a main access manager, configure the REST channel in Chaman, request an access token and use it for calls; run end-to-end tests in the simulation environment, after whose validation integration in production is allowed. The production environment is only for real use of the data.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10"]
+    },
+    {
+      "text": "RSZ certifies no software supplier's solution, and using a supplier's solution does not release the user from its liability under the law (INSTRUCTION).",
+      "evidenceIds": ["e13", "e14"]
     }
   ],
   "exceptions": [],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "One search covers one or more undertakings, at most 200 (test scenarios v2.1, INSTRUCTION).",
+      "evidenceIds": ["e11"]
+    }
+  ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
-    "Access conditions, authentication and the technical contract are on a separate RSZ page not read here.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Access steps and the technical contract are now archived (`rsz-withholding-billretainment-webservice-page`, `rsz-withholding-billretainment-test-scenarios-v2-1`, both INSTRUCTION). The REST Documentation website that explains Chaman and the token request is not archived, so the authentication details were not read. The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "Follow-up 2026-12-10: added the BillRetainment page, test scenarios v2.1 and (unquoted) OpenAPI v2.1 as evidence for the access steps, the simulation-before-production rule, the 200-identifier limit, that payment preparation exists only for the social part, and RSZ's warning that it certifies no supplier and that a supplier does not take over the user's liability. The stale limitation that said the access conditions were 'not read' is corrected. Flie relevance: an integration needs the company's own portal registration and token; Flie cannot claim RSZ approval. The existing claims are unchanged."
   ],
   "secondOpinions": [
     {
@@ -79,12 +193,12 @@
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "390dd69177718afc92d71aeb1f0263eaf4ccddaa35e42a693b55e980c8e002a4",
+    "propositionSha256": "48099a0828b512775ea828356c1c39d8e312f2720a3478144d646f0f59f73cab",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the RSZ withholding FAQ and overview (guidance, not law) were read; access to BillRetainment is requested by e-mail, its use is limited to the legal purpose, and it cannot prepare tax-part payments, which bears on how a company checks many counterparties."
+    "notes": "Reviewed by Fable against the saved texts: the RSZ BillRetainment page and test scenarios v2.1 (guidance) added today were read in context and give the access steps, the simulation-before-production rule, the limit of 200 and the warning on suppliers; all are labelled guidance. The earlier FAQ and overview quotes match their claims. It bears on how a company or its software checks the withholding duty."
   }
 }
