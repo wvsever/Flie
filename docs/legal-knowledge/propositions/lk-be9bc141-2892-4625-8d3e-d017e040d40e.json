@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ook op de afwijkende reisweg worden alle vergunningsvoorwaarden nageleefd. Eisen in de vergunning die strenger zijn dan de eisen, vermeld in dit artikel, blijven onverminderd gelden."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-22a16a19c987c1fa0c7b6c80",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "over een afstand van maximaal vijf kilometer in vogelvlucht tussen de opgelegde reisweg en het werkelijke eindpunt;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-22a16a19c987c1fa0c7b6c80",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verbodstekens betreffende onder meer maximale massa, maximale hoogte en maximale breedte worden gerespecteerd;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-exceptional-transport-road-protection-decree-2013",
+      "sourceSha256": "4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b",
+      "passageId": "p-22a16a19c987c1fa0c7b6c80",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het uitzonderlijk voertuig bevindt zich op de zichtbare kunstwerken zonder andere voertuigen;"
     }
   ],
   "actor": {
@@ -83,12 +113,12 @@
   },
   "action": {
     "text": "Deviate from the imposed route only within the listed limits and conditions.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
   },
   "conditions": [
     {
-      "text": "Axle loads, structures, signs, 30 km/h, reconnaissance with a written or graphic route description, permit conditions.",
-      "evidenceIds": ["e3", "e4", "e5", "e6", "e7"]
+      "text": "Axle loads, structures, prohibition signs, 30 km/h, reconnaissance with a written or graphic route description, the vehicle alone on visible structures, permit conditions.",
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9", "e10"]
     }
   ],
   "exceptions": [],
@@ -96,13 +126,21 @@
   "quantities": [
     {
       "text": "5 km; 6 hours; 7.5 t/m; 12 t; 4.5 m; 5 m; 30 km/h.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8"]
     }
   ],
   "limitations": [
     "Archived Justel consolidation of the Flemish government decree of 20 December 2013 (SHA-256 4817eaa3…), text updated to 8 December 2020; the header states entry into force as 'onbepaald' (art. 14 links it to the enforcement decree on special road transport). Whether and since when each article applies, and later amendments, were not verified.",
     "Typical construction use: reaching a site that lies off the imposed route. Flie cannot verify axle loads or structures.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

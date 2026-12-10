@@ -75,6 +75,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "9) een verklaring dat de ingediende facturen enkel betrekking hebben op isolatie van een spouwmuur waarin nog geen isolatie aanwezig was;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "h) de gebruikte materialen, plaatsingstechnieken en plaatsers moeten volledig voldoen aan de STS, vermeld in artikel 1, 1"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-e0d82d27d97c82f95c9bc70f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1) de datum waarop de werken werden uitgevoerd;\n2) de soort, het merk en het type van het isolatiemateriaal;\n3) de kostprijs van het materiaal en de plaatsing;\n4) het aantal opgevulde vierkante meter;"
     }
   ],
   "actor": {
@@ -83,7 +103,7 @@
   },
   "action": {
     "text": "Cavity-wall insulation meets the technical rules and the file contains the listed data and declarations.",
-    "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7"]
+    "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e9"]
   },
   "conditions": [
     {
@@ -93,6 +113,10 @@
     {
       "text": "Only cavities without earlier insulation, of (in)directly heated spaces.",
       "evidenceIds": ["e2", "e7"]
+    },
+    {
+      "text": "Materials, placing techniques and installers comply fully with the STS referred to in the royal decree of 1 February 2018.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [
@@ -114,9 +138,18 @@
   ],
   "limitations": [
     "Archived Belgian Official Gazette text of the ministerial decree of 26 June 2025 (SHA-256 c4f09bd4…), in force 1 July 2025 (art. 8); later amendments were not checked. The underlying premium articles 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 of the Energy Decree of 19 November 2010 (premium amounts, Rd or U minimums, who may apply, application deadlines) are not in this source and were not verified.",
+    "Added in the second-opinion review of 10 December 2026: the decree of 26 June 2025 is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 (archived as mvp-technical-ministerial-decree-2026, passage p-5a4c2e1b8e259c7b110d8d88), and art. 8 of that decree (p-785b981678b3fbf508619d1c) keeps the 2025 rules only for premium applications made before 1 March 2026. The rules quoted here therefore govern applications made from 1 July 2025 to 28 February 2026; later applications follow the 2026 decree, which was not compared here.",
     "The full STS reference (art. 2, 2°, h)) contains a garbled character in the extraction and is only partly quoted; the STS documents themselves were not checked.",
-    "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
+    "The full STS reference (art. 2, 2°, h)) contains a garbled character in the extraction and is quoted only up to it (e8); the STS documents themselves were not checked.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

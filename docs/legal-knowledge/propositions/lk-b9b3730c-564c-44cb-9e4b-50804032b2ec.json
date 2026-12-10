@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "d) als de warmtepomp wordt geplaatst in een premiewoning of nieuwe premiewoning, moet de warmtepomp beschikken over een minimaal Europees productlabel, zoals bepaald in bijlage 1 bij dit besluit;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "sourceSha256": "bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521",
+      "passageId": "p-9026892c7ab7b863b08ff1df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "a) de lucht-waterwarmtepomp inclusief eventuele ge"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "sourceSha256": "bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521",
+      "passageId": "p-9026892c7ab7b863b08ff1df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ntegreerde weerstandsverwarming voor legionellabescherming is de enige centrale verwarming voor de premiewoning, woongebouw, collectief woongebouw of nieuwe premiewoning, nieuw woongebouw of nieuw collectief woongebouw of een ander gebouw;\nb)"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-premiums-ministerial-decree-2022-05-20",
+      "sourceSha256": "bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521",
+      "passageId": "p-9026892c7ab7b863b08ff1df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "g) de persoon die de kwaliteitsvolle uitvoering van de installatie valideert moet beschikken over een certificaat van bekwaamheid, vermeld in artikel 8.5.1, § 1, 6"
     }
   ],
   "actor": {
@@ -97,6 +127,14 @@
     {
       "text": "Maximum emission temperature 55 °C.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "An air-to-water heat pump (with any integrated legionella resistance heating) is the only central heating of the building.",
+      "evidenceIds": ["e8", "e9"]
+    },
+    {
+      "text": "The person validating the installation holds a certificate of competence under Energy Decree art. 8.5.1, § 1 (6° or 7°; the numbers are partly garbled in the extraction).",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [
@@ -109,10 +147,18 @@
   "quantities": [],
   "limitations": [
     "Archived Belgian Official Gazette text (original publication) of the ministerial decree of 20 May 2022 (SHA-256 bcfc65fa…); its amendments of 29 June 2022 and 15 April 2024 are not reflected. The decree is repealed by art. 6 of the ministerial decree of 26 June 2025 and, under art. 7 of that decree, only still applies to premium applications filed before 1 July 2025 (see the 2025 propositions of batch P1-106). Historical rule for older files only.",
-    "Difference with 2025: the 2022 cooling exception required a PV installation registered with Fluvius; the 2025 text no longer mentions PV. 2022 had no hybrid heat-pump category.",
+    "Difference with 2025, as far as the original 2022 publication shows: the 2022 cooling exception required a PV installation registered with Fluvius, which the 2025 text no longer mentions, and the original 2022 text has no hybrid heat-pump category. The amendments of 29 June 2022 and 15 April 2024 are not archived, so the 2022 rules as they stood on 30 June 2025 may differ on both points.",
     "Several quotes are cut around garbled characters (ï, °) in the extraction.",
     "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
   "kind": "obligation",
-  "title": "Besluit Vlaamse Codex Wonen art. 5.189 § 9 and art. 5.191 § 5 (versions from 1 January 2026): for works of categories 1° to 6° on the common parts of an apartment building, the association of co-owners (or, without one, a single investor with the written consent of all owners) first applies at the single window with all invoices for those works dated at most two years before and not after its application; each occupant may then apply within two years of the window's notice, receiving a share proportional to the dwelling's share in the common parts, reduced by the corresponding share of Energiebesluit premiums granted to the association, and the per-category maximum does not apply to the common-parts amount",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.189 § 9 and art. 5.191 § 5 (versions from 1 January 2026): for works of categories 1° to 6° on the common parts of an apartment building, the association of co-owners (or, without one, a single investor with the written consent of all owners) first applies at the single window with all invoices for those works dated at most two years before and not after its application; each occupant may then apply within two years of the window's notice, receiving a share proportional to the dwelling's share in the common parts, reduced by the corresponding share of Energiebesluit premiums granted to the association, and the per-category maximum of art. 5.189 § 6 does not apply to the common-parts investment amount as a whole but applies correspondingly to the occupant's proportional amount",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -75,6 +75,16 @@
       "versionStart": "2026-07-01",
       "versionEnd": "",
       "quote": "11° /1. appartementsgebouw: elk bebouwd onroerend goed bestaande uit meerdere premiewoningen of bestaande uit een premiewoning en een of meerdere eenheden zonder woonfunctie"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Artikel 5.189, §6, tweede lid is van overeenkomstige toepassing op het proportioneel in aanmerking genomen investeringsbedrag."
     }
   ],
   "actor": {
@@ -97,8 +107,8 @@
   ],
   "exceptions": [
     {
-      "text": "The per-category maximum of art. 5.189 § 6, second paragraph, does not apply to the common-parts investment amount.",
-      "evidenceIds": ["e1"]
+      "text": "The per-category maximum of art. 5.189 § 6, second paragraph, does not apply to the investment amount of the common-parts works as a whole; it applies correspondingly to the proportional investment amount taken into account for each occupant.",
+      "evidenceIds": ["e1", "e8"]
     }
   ],
   "timing": [
@@ -115,9 +125,17 @@
   ],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); arts. 5.189 § 9 and 5.191 § 5 are shown in their versions from 1 January 2026 (version IDs 1535853 and 1536102); the definition in art. 1.2, 11°/1 is in its version from 1 July 2026 (version ID 1541682). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
-    "Energiebesluit arts. 1.1.1, § 2, 55/1°, 6.4.1/1 and 6.4.1/2 and the ministerial rule on proof of the dwelling's share were not read.",
+    "Energiebesluit arts. 1.1.1, § 2, 55/1°, 6.4.1/1 and 6.4.1/2 were not read. The proof of the dwelling's share is set in the ministerial decree of 28 June 2022, art. 8 (version from 1 February 2024, saved as `mvp-technical-ministerial-decree-2022`: a syndic's attestation, an extract of the basic deed or another document), not quoted here.",
     "For a contractor, common-parts invoices should be addressed to the association of co-owners; Flie must not compute shares or tell co-owners what they will receive.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
   "kind": "financial",
-  "title": "Besluit Vlaamse Codex Wonen van 2021 art. 5.51 § 1 (version from 10 October 2026): for dismantling (ontmanteling) or deep energy renovation the VMSW grants a social housing company EUR 15,000 per closed-type single-family dwelling, EUR 20,000 per semi-detached or detached one and EUR 10,000 per apartment (75% of these for rebuilding), increased by EUR 200 per dwelling for an airtightness test showing v50 of at most 3 m³/hm², by EUR 3,000 to 6,400 per dwelling for a heat pump newly installed by a contractor, by EUR 900 to 1,500 for projects of 20 or more dwellings, and by EUR 6,000 (single-family) or EUR 4,500 (apartment) when label A is reached from a starting EPC label E or F (D, E or F for apartments)",
+  "title": "Besluit Vlaamse Codex Wonen van 2021 art. 5.51 § 1 (version from 10 October 2026): for dismantling (ontmanteling) or deep energy renovation the VMSW grants a social housing company EUR 15,000 per closed-type single-family dwelling, EUR 20,000 per semi-detached or detached one and EUR 10,000 per apartment (75% of these for rebuilding); for a deep energy renovation only, increased by EUR 200 per dwelling for an airtightness test showing v50 of at most 3 m³/hm², by EUR 3,000 to 6,400 per dwelling for a heat pump newly installed by a contractor, by EUR 900 to 1,500 for projects of 20 or more dwellings, and by EUR 6,000 (single-family) or EUR 4,500 (apartment) when label A is reached from a starting EPC label E or F (D, E or F for apartments)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -115,6 +115,26 @@
       "versionStart": "2026-10-10",
       "versionEnd": "",
       "quote": "De kosten van de werkzaamheden voor gemeenschappelijke beheerde delen van een appartementsgebouw en waarvoor geen premie als vermeld in het eerste lid, is ontvangen, komen in aanmerking voor de premie, vermeld in paragraaf 2."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-36a969a9d0d51b1050f922bf",
+      "versionId": "1550866",
+      "versionStart": "2026-10-10",
+      "versionEnd": "",
+      "quote": "Voor een ingrijpende energetische renovatie wordt de premie, vermeld in het eerste lid, verhoogd met:"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-36a969a9d0d51b1050f922bf",
+      "versionId": "1550866",
+      "versionStart": "2026-10-10",
+      "versionEnd": "",
+      "quote": "9° 1200 euro per eengezinswoning of niet-gestapelde kamer- of basiskotenwoning voor een premieaanvraag waarbij minstens 30 en maximaal 44 woningen binnen hetzelfde project vervangen of gerenoveerd worden;"
     }
   ],
   "actor": {
@@ -122,10 +142,14 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Grant a lump-sum premium per dwelling unit for dismantling, deep energy renovation or rebuilding, with the listed increases.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+    "text": "Grant a lump-sum premium per dwelling unit for dismantling, deep energy renovation or rebuilding; for a deep energy renovation, add the listed increases.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e12"]
   },
   "conditions": [
+    {
+      "text": "The increases of the second paragraph apply only to a deep energy renovation (ingrijpende energetische renovatie), not to dismantling or rebuilding.",
+      "evidenceIds": ["e12"]
+    },
     {
       "text": "Airtightness increase: a test showing v50 of at most 3 m³/hm², measured under the airtightness quality framework of annex 6 to the ministerial decree of 28 December 2018.",
       "evidenceIds": ["e2"]
@@ -154,16 +178,24 @@
   "quantities": [
     {
       "text": "EUR 15,000 / 20,000 / 10,000 per unit; 75% for rebuilding; +EUR 200 airtightness; +EUR 4,000 (collective geothermal), 6,400 (individual geothermal), 3,000 (collective air-water), 4,800 (individual air-water) per unit; +EUR 900 (20-29 dwellings), 1,200 (30-44), 1,500 (45 or more) per single-family unit; +EUR 6,000 / 4,500 for label A.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e13"]
     }
   ],
   "limitations": [
     "Besluit Vlaamse Codex Wonen van 2021 (Flemish government decree of 16 July 2021), Codex Vlaanderen consolidation archived with SHA-256 01d95548…; art. 5.51 § 1 is quoted in its version from 10 October 2026 (version ID 1550866). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "The premium is granted by the VMSW to social housing companies (woonmaatschappijen) for social rental dwellings and student-room units (basiskoten) they own; it is not a premium for private customers. A contractor is concerned only as the party that carries out, invoices and documents the works. Flie never applies for this premium, computes its amount or tells anyone that works qualify.",
     "Terms such as 'ingrijpende energetische renovatie', 'ontmanteling', 'herbouw' and 'basiskot' are defined elsewhere (art. 1.2 of this decree or the Energiebesluit of 19 November 2010) and were not verified for this proposition.",
-    "The 30-44 dwellings increase (9°, EUR 1,200) is in the same passage and paraphrased in the quantities; items 6° and 7° are repealed ('...').",
+    "Items 6° and 7° of the second paragraph are repealed ('...').",
     "Art. 5.51 § 4 (version from 10 October 2026, not an assigned passage, read as context) states that the § 1 and § 2 amounts cannot be cumulated with each other, may be cumulated with other energy-performance aid up to the total invoiced cost excluding VAT, and require the remaining investment to be financed with a market-conform loan of at least twice the premiums.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

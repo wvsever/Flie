@@ -74,7 +74,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "1) de datum waarop de warmtepomp werd geplaatst;\n2) de kostprijs van het materiaal en de plaatsing van de warmtepomp;\n3) de soort, het merk en het type van de geplaatste warmtepomp;\n4) het thermisch vermogen van de geplaatste warmtepomp;\n5) in geval van elektrische warmtepompen: het elektrisch compressorvermogen;"
+      "quote": "1) de datum waarop de warmtepomp werd geplaatst;\n2) de kostprijs van het materiaal en de plaatsing van de warmtepomp;\n3) de soort, het merk en het type van de geplaatste warmtepomp;\n4) het thermisch vermogen van de geplaatste warmtepomp;\n5) in geval van elektrische warmtepompen: het elektrisch compressorvermogen;\n6) in geval van gaswarmtepompen: het ge"
     },
     {
       "id": "e8",
@@ -95,6 +95,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "a) de lucht-waterwarmtepomp inclusief eventuele ge"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-d745bfdae347ea85bedc3c90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ntegreerde weerstandsverwarming voor legionellabescherming is de enige centrale verwarming voor de premiewoning, woongebouw, collectief woongebouw of nieuwe premiewoning, nieuw woongebouw of nieuw collectief woongebouw of een ander gebouw;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-d745bfdae347ea85bedc3c90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "e) als de warmtepomp wordt geplaatst in een premiewoning, woongebouw, collectief woongebouw of nieuwe premiewoning, nieuw woongebouw of nieuw collectief woongebouw moet de warmtepomp voldoen aan de minimale energie-effici"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-d745bfdae347ea85bedc3c90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ntie eisen, zoals bepaald in bijlage 1 bij dit besluit;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef",
+      "passageId": "p-d745bfdae347ea85bedc3c90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ntie eisen, zoals bepaald in bijlage 2 bij dit besluit;"
     }
   ],
   "actor": {
@@ -108,7 +148,7 @@
   "conditions": [
     {
       "text": "An air-to-water heat pump is the only central heating of the building.",
-      "evidenceIds": ["e9"]
+      "evidenceIds": ["e9", "e10"]
     },
     {
       "text": "Hybrid: new electric air-to-water heat pump plus a new or existing gas condensing boiler on one emitter system and one controller.",
@@ -121,6 +161,10 @@
     {
       "text": "Maximum emission temperature 55 °C.",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "In premium dwellings and residential buildings the heat pump meets the efficiency minimums of annex 1; in other buildings those of annex 2.",
+      "evidenceIds": ["e11", "e12", "e13"]
     }
   ],
   "exceptions": [
@@ -138,10 +182,19 @@
   ],
   "limitations": [
     "Archived Belgian Official Gazette text of the ministerial decree of 26 June 2025 (SHA-256 c4f09bd4…), in force 1 July 2025 (art. 8); later amendments were not checked. The underlying premium articles 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 of the Energy Decree of 19 November 2010 (premium amounts, Rd or U minimums, who may apply, application deadlines) are not in this source and were not verified.",
+    "Added in the second-opinion review of 10 December 2026: the decree of 26 June 2025 is repealed from 1 March 2026 by art. 7 of the ministerial decree of 25 February 2026 (archived as mvp-technical-ministerial-decree-2026, passage p-5a4c2e1b8e259c7b110d8d88), and art. 8 of that decree (p-785b981678b3fbf508619d1c) keeps the 2025 rules only for premium applications made before 1 March 2026. The rules quoted here therefore govern applications made from 1 July 2025 to 28 February 2026; later applications follow the 2026 decree, which was not compared here.",
     "Several quoted fragments are cut before garbled characters (°, ï) in the extraction; the efficiency minimums are in annex 1 and 2 (see the separate annex 1 proposition).",
     "The certificate of competence categories (Energy Decree art. 8.5.1, § 1, 6° and 7°) were not checked.",
     "A premium file is the client's application; Flie could help the contractor keep the data its signed attestation must contain (dates, product, quantities, values, photos), but it must not file applications, decide eligibility or claim that a premium will be granted.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

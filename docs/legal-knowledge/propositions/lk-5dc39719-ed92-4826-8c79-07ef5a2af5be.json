@@ -75,15 +75,75 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 3. Artikel 2 van dit besluit treedt in werking op 1 februari 2026."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-klip-decree-2008",
+      "sourceSha256": "c66b5af426278b53fcf1d0edc4baabcc76dec062c3f283a8ff065c26a9f4cb22",
+      "passageId": "p-a6bff9ea39f2525e70793d32",
+      "versionId": "1461192",
+      "versionStart": "2024-01-01",
+      "versionEnd": "",
+      "quote": "Per planaanvraag die via het KLIP wordt ingediend, is de planaanvrager een retributie van 10 euro verschuldigd aan het agentschap."
+    },
+    {
+      "id": "e9",
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92",
+      "passageId": "p-ebd31c70529b645641435535",
+      "versionId": "1323828",
+      "versionStart": "2018-01-01",
+      "versionEnd": "",
+      "quote": "De retributie, vermeld in artikel 5, § 1, eerste lid, van het KLIP-decreet van 14 maart 2008, bedraagt 5 euro als de planaanvraagzone niet groter is dan 200 m²."
+    },
+    {
+      "id": "e10",
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92",
+      "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+      "versionId": "1323829",
+      "versionStart": "2018-01-01",
+      "versionEnd": "",
+      "quote": "Een professionele planaanvrager kan in zijn planaanvraag aangeven dat hij ook plandata in vectorformaat wil ontvangen, waarvoor hij een bijkomende retributie van 5 euro verschuldigd is."
+    },
+    {
+      "id": "e11",
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "versionId": "1538510",
+      "versionStart": "2026-02-01",
+      "versionEnd": "",
+      "quote": "geïndexeerd tarief = retributie x nieuw indexcijfer/basisindexcijfer"
+    },
+    {
+      "id": "e12",
+      "sourceId": "klip-fee-decree-2017",
+      "sourceSha256": "b24141dcf5df2264dad7c3b3df1bac88e2546c225ffd5b8297a6f9957a5a1e92",
+      "passageId": "p-7ba42d4895f00703105b50d7",
+      "versionId": "1538510",
+      "versionStart": "2026-02-01",
+      "versionEnd": "",
+      "quote": "Het bedrag van de retributie wordt vanaf 1 februari 2026 jaarlijks geïndexeerd."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-gipod-klip-amendment-decree-2026-01-30",
+      "sourceSha256": "5552fed53410a808e89089c57c401910619f228e3342ab6fab2513f56f9388f3",
+      "passageId": "p-fc37b7b2fbb6a624608a8adb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 15 februari 2026"
     }
   ],
   "actor": {
-    "text": "Persons requesting KLIP cable-and-pipe plans before excavation, such as contractors; the KLIP operator.",
-    "evidenceIds": ["e1"]
+    "text": "The plan requester who files a KLIP plan request (such as a contractor), owing the fee to the agency.",
+    "evidenceIds": ["e8", "e10"]
   },
   "action": {
     "text": "Pay plan-request fees at the annually indexed amount.",
-    "evidenceIds": ["e1", "e4"]
+    "evidenceIds": ["e1", "e11", "e4", "e12"]
   },
   "conditions": [
     {
@@ -95,19 +155,32 @@
   "timing": [
     {
       "text": "Indexed annually from 1 February 2026; art. 2 in force 1 February 2026; no indexed amounts for earlier periods.",
-      "evidenceIds": ["e4", "e6", "e7"]
+      "evidenceIds": ["e4", "e6", "e7", "e13"]
     }
   ],
   "quantities": [
     {
       "text": "Rounded up to the next ten cents.",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Amounts indexed (not themselves part of the amending decree): EUR 10 per plan request under KLIP decree art. 5, § 1 (version from 1 January 2024), EUR 5 where the plan-request zone is at most 200 m² (fee decree art. 1) and an extra EUR 5 for plan data in vector format requested by a professional plan requester (fee decree art. 2), all before indexation.",
+      "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
   "limitations": [
-    "Archived Justel text of the Flemish government decree of 30 January 2026 (SHA-256 5552fed5…), published 5 February 2026. The fee amounts themselves (KLIP decree art. 5, § 1 and arts. 1-3 of the 2017 fee decree) are not in this source and were not checked; several quotes are cut before garbled characters ('geïndexeerd').",
+    "Archived Justel text of the Flemish government decree of 30 January 2026 (SHA-256 5552fed5…), published 5 February 2026; several quotes from it are cut before garbled characters ('geïndexeerd'). The archived Codex consolidation of the 2017 fee decree (klip-fee-decree-2017) holds the same art. 3/1 from 1 February 2026 without the garbling and the amounts of arts. 1 to 3; the Codex KLIP decree holds art. 5, § 1. No indexed amount is computed here, because no consumer price index is archived.",
+    "The decree was published on 5 February 2026 and the Justel header gives 15 February 2026 as its general entry into force, while its art. 3 puts art. 2 into force on 1 February 2026; the text of art. 3 is followed here. Whether a fee for a request made between 1 and 14 February 2026 could be indexed is not settled by the saved texts.",
     "Flie could show a KLIP request cost estimate only as the company's own value, not as the official fee.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }

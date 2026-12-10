@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "b) de zonneboiler;\nc) de fotovoltaïsche installatie;\nd) de eigenschappen van de verlichting."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-f169496f18afcd46bead69bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De epba-file wordt ingediend via de website die hiervoor werd aangeduid door het VEKA."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-f169496f18afcd46bead69bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° de geometrische gegevens van het gebouw. Ze omvatten minimaal:\na) plannen van het gebouw as-built, zoals omschreven onder artikel 70, 4° ;\nb) een oppervlakte- en volumeberekening van de EPB-eenheden, functionele delen en constructiedelen;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-f169496f18afcd46bead69bf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "c) het afgiftesysteem voor warm tapwater, in het geval van een combilus of een circulatieleiding;\n5° het gerapporteerde ventilatiesysteem, conform het bepaalde in bijlage V, VI, IX en X bij het Energiebesluit."
     }
   ],
   "actor": {
@@ -93,12 +123,12 @@
   },
   "action": {
     "text": "File the epba file and upload the supporting documents on the website designated by the Flemish Energy and Climate Agency.",
-    "evidenceIds": ["e2", "e3"]
+    "evidenceIds": ["e2", "e3", "e9"]
   },
   "conditions": [
     {
       "text": "Supporting documents cover at least geometry, a photo report of all unique rooms and technical rooms, insulation, installations, ventilation and other measures.",
-      "evidenceIds": ["e3", "e4", "e5", "e6"]
+      "evidenceIds": ["e3", "e4", "e5", "e6", "e10", "e11"]
     },
     {
       "text": "Sun shading, solar water heater, PV installation and lighting only where applicable and not calculated with the default value.",
@@ -118,6 +148,14 @@
     "The duty rests on the EPB reporter, not on the contractor; the deadline for filing the EPB declaration is in the Energy Decree and was not checked.",
     "Site photos of insulation and installations taken by a contractor may serve as the reporter's evidence; Flie may help keep dated photos per room and per element as the company's own records, without claiming they satisfy the EPB rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
   ],
   "review": null
 }
