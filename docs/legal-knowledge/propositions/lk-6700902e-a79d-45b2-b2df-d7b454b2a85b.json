@@ -4,7 +4,9 @@
   "kind": "definition",
   "title": "RSZ royal decree 1969 art. 24: working days are days of normal actual work, paid days without work subject to contributions, rest days other than construction rest days, and manual workers' legal holiday days; full-time day count A/B x C rounded up; the fourth quarter ends on 31 December",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "regulatoryIds": [
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -119,28 +121,47 @@
   ],
   "actor": {
     "text": "Employer declaring working days for social security.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Counts as working days the categories listed in art. 24, 1deg, and converts them for full-time workers with A/B x C, rounding up.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7"
+    ]
   },
   "conditions": [
     {
       "text": "A is the days under 1deg; B the days of employment in the fixed work schedule (or the reference person's maximum per quarter); C the maximum days for a five-day week per quarter.",
-      "evidenceIds": ["e6", "e10", "e11"]
+      "evidenceIds": [
+        "e6",
+        "e10",
+        "e11"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Construction rest days (inhaalrust bouwbedrijf) are not counted as working days.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "timing": [
     {
       "text": "A quarter is the period covered by payments whose closing day falls in the same calendar quarter, but the fourth quarter always ends on 31 December and the first starts on 1 January. Article in force since 1 January 2003.",
-      "evidenceIds": ["e8", "e9"]
+      "evidenceIds": [
+        "e8",
+        "e9"
+      ]
     }
   ],
   "quantities": [],
@@ -151,5 +172,14 @@
     "For Flie: approved time records and absence types feed the day counts in the payroll file; this definition explains why construction rest days are kept as a separate code. No calculation built from it.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "213c505aa0aeca4d206be1ef919c605d15c8b65d4112a7b40eb98a50e568915a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: it matches the royal decree of 28 November 1969."
+  }
 }

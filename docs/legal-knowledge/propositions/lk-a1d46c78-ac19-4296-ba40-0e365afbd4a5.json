@@ -4,7 +4,9 @@
   "kind": "definition",
   "title": "checkinhoudingsplicht.be statuses (green/grey/red) and their validity",
   "jurisdiction": "BE",
-  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "regulatoryIds": [
+    "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -79,23 +81,37 @@
   ],
   "actor": {
     "text": "Anyone consulting a counterparty's status on checkinhoudingsplicht.be or via the BillRetainment web service.",
-    "evidenceIds": ["e1", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e5"
+    ]
   },
   "action": {
     "text": "Green / noObligation: no withholding; grey / NotInDomain: the undertaking is outside the scope, no withholding; red / Obligation: withholding required at the displayed percentage; a technical error means try again later.",
-    "evidenceIds": ["e1", "e3", "e4", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e3",
+      "e4",
+      "e5"
+    ]
   },
   "conditions": [
     {
       "text": "A red status applies only at the moment of consultation and can change to green at any moment.",
-      "evidenceIds": ["e2", "e6"]
+      "evidenceIds": [
+        "e2",
+        "e6"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Green and grey statuses remain valid until the next monthly update, unless the obligation ends and the status is adjusted immediately.",
-      "evidenceIds": ["e2", "e7"]
+      "evidenceIds": [
+        "e2",
+        "e7"
+      ]
     }
   ],
   "quantities": [],
@@ -113,5 +129,14 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "284a0c330746c50098ab8b933e387e36bb303967efdaa34efc3bf7f09a11ba9e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the green, grey and red statuses match the RSVZ guidance, labelled as guidance."
+  }
 }
