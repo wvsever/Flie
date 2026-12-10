@@ -78,11 +78,31 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "III. Model van het keuringsrapport"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-0f5ca7d2af33a96900233515",
+      "versionId": "",
+      "versionStart": "2024-07-01",
+      "versionEnd": "",
+      "quote": "§6. De persoon die het keuringsrapport, reinigings- of verbrandingsattest opstelt en overhandigt aan de eigenaar of gebruiker van een centraal stooktoestel op gasvormige of vloeibare brandstof, moet op het moment van de uitreikingen daarvan over een erkenning als vermeld in hoofdstuk IV beschikken."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-0f5ca7d2af33a96900233515",
+      "versionId": "",
+      "versionStart": "2024-07-01",
+      "versionEnd": "",
+      "quote": "Een schoorsteenveger mag alleen een reinigingsattest opstellen voor het gedeelte reinigen en controleren van het rookgasafvoerkanaal."
     }
   ],
   "actor": {
-    "text": "The recognised technician (gas or liquid fuel), the trained professional (solid fuel) or the chimney sweep who issues a cleaning certificate, combustion certificate or inspection report.",
-    "evidenceIds": ["e3"]
+    "text": "The person who draws up and hands over a cleaning certificate, combustion certificate or inspection report; for an appliance on gaseous or liquid fuel that person must hold a recognition at that moment, and a chimney sweep may draw up a cleaning certificate only for the cleaning and checking of the flue.",
+    "evidenceIds": ["e3", "e8", "e9"]
   },
   "action": {
     "text": "Fills in at least the data asked in the applicable annex III model: model I for the cleaning certificate, model II for the combustion certificate and model III for the inspection report. Art. 221, 1° of the decree of 3 May 2019 replaces the table of point I (the cleaning certificate model); the saved text of art. 221 cannot be read beyond that opening.",
@@ -108,7 +128,25 @@
     "Combustion certificate (verbrandingsattest), as read: maintenance or first-use inspection; the same company, technician, customer and appliance blocks; date and working time; measurements per fuel (1 liquid, 2 gas, 3 solid) with an initial test (Proef I) and final test (Proef II, low or high load): boiler temperature; nozzle make, type, rate and angle; pump pressure; gas pressure at meter, gas block and burner bed; smoke index (Bacharach); O2, CO2, CO (mg/kWh); flue-gas and combustion-air temperature and net temperature; combustion efficiency (Hi and Hs); OK / not OK for smoke index, CO and efficiency; no visible oil trace, no condensation in the flue (type B), rarely nuisance smoke (solid); safe-state checks: flue draught (Pa), ventilation of the boiler room, flue tightness (type C), tightness of the fuel supply (gas meter to appliance); the printout of the electronic analyser must be attached; final assessment (works well or not, safe or not); date before which the next combustion check is due; defects and remarks; signatures.",
     "Inspection report (keuringsrapport), as read: report number; company, technician (recognition number GV / TV), date and working time, customer and appliance blocks, with energy labels (gas: none, white, HR, HR+, HR-top; liquid: none, Optimaz, Optimaz Elite); OK / not OK checks of user and maintenance instructions; burner (set output in kW, pre-filter, one- or two-pipe connection); boiler (casing, insulation, stability, accessibility); ventilation of the boiler room (direct or indirect, vent sections in cm²); hydraulics (leaks, safety valve, expansion vessel with pre-pressure; boiler safety valve and sanitary expansion vessel); flue-gas connection and flue (material, diameter, length, bends, measuring opening, height, outlet, draught regulator, insulation and condensation traces); electrical installation (fuse, switch, aquastat, signal lamps, earthing); final assessment (appliance, flue, boiler room compliant; combustion check with the combustion certificate attached); date of the next maintenance; defects, measures and remarks; signatures. The report says it must be kept with the appliance as long as the appliance is used unchanged.",
     "The models' footers refer to www.veiligverwarmen.be and to the privacy statement of the Flemish department of Environment; they also say the certificates of at least the last two maintenance visits are kept available to supervisors (compare lk-4c47150d). Whether annex III was amended after 26 September 2019 was not checked beyond the Codex consolidation, which shows this version from 1 October 2019.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "10 December 2026: the form field lists in the limitations above were not checked in this review either; the saved Gazette text of the forms cannot be read by machine. Only the claims and their quotations were checked."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "9f46d41e5d8532e9cabbfda6cb6c2429d2833c482f933966e63c744d1eb3a64e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 15 of the central heating decree (version from 1 July 2024) and the Codex headings of annex III were read; § 5 is quoted exactly, and the actor now rests on § 6, which names who draws up the documents. The form field lists in the limitations were not checked and are not claims."
+  }
 }
