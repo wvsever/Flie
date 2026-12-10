@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+  "kind": "financial",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.191 §§ 2, 3 and 3/1 (version from 1 January 2026): the renovation allowance is computed per category of works on the eligible investment amount and is 50% for a landlord and for an occupant in income category 4 and 35% for an occupant in income category 3; for replacing glazing in existing joinery (3°, d)) it is 64 euro per m², capped at 50% or 35% of the eligible investment",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-e1129a990aaf95c3582fc549",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§2. De tegemoetkoming wordt berekend per categorie van werkzaamheden, vermeld in artikel 5.189, § 2, eerste lid, 1° tot en met 6°, op basis van het in aanmerking te nemen investeringsbedrag, vermeld in artikel 5.189, § 6."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het percentage, vermeld in het eerste lid, bedraagt:\n1° 50% voor de verhuurder;\n2° 50% voor de bewoner die voldoet aan de inkomensgrenzen van inkomenscategorie 4, vermeld in artikel 5.187, tweede lid, 4°;\n3° 35% voor de bewoner die voldoet aan de inkomensgrenzen van inkomenscategorie 3, vermeld in artikel 5.187, tweede lid, 3°."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§3/1. In afwijking van paragraaf 2 en 3 bedraagt de tegemoetkoming voor de werkzaamheden vermeld in artikel 5.189, §2, eerste lid, 3°, d), 64 euro/m² , begrensd op 50% van het in aanmerking te nemen investeringsbedrag, vermeld in artikel 5.189, §6, voor de verhuurder en voor de bewoner, vermeld in paragraaf 3, tweede lid, 2°, en begrensd op 35% voor de bewoner, vermeld in paragraaf 3, tweede lid, 3°."
+    }
+  ],
+  "actor": {
+    "text": "The single window computing the allowance for the applicant (landlord or occupant).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The allowance is a percentage of the eligible investment per category, depending on the applicant's status and income category.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Glazing replacement in existing joinery (3°, d)): 64 euro per m², capped at the percentage of the eligible investment.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "50% (landlord, income category 4) or 35% (income category 3); 64 euro/m² for glazing only.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.191 is shown in its version from 1 January 2026 (version ID 1536102). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
+    "§ 3/1 second subparagraph (cap when 3°, d) is combined with other joinery works) was read but is not restated in full.",
+    "Recorded for context only: under REG-4a1509f9 Flie never computes a premium amount for a customer.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
+  ],
+  "review": null
+}

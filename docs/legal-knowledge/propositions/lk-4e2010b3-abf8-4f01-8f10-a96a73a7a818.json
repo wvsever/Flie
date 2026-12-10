@@ -135,6 +135,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f858d5874929c71cafff7ec3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An Invoice shall contain the Seller name (BT-27).\nBR-07 (fatal)\nAn Invoice shall contain the Buyer name (BT-44)."
     }
   ],
   "actor": {
@@ -142,8 +152,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Include the specification identifier, invoice number, issue date, type code and currency, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
-    "evidenceIds": ["e1", "e2", "e3", "e11"]
+    "text": "Include the specification identifier, invoice number, issue date, type code and currency, the seller and buyer names, the line sum, totals without and with VAT and amount due, and at least one line with its net amount.",
+    "evidenceIds": ["e1", "e2", "e3", "e11", "e14"]
   },
   "conditions": [
     {
@@ -170,7 +180,7 @@
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Seller and buyer content rules are in the separate parties proposition. The Belgian legal particulars of an invoice (royal decree no. 1, art. 5) are partly different (for example the sequential numbering in series); the specification does not enforce them.",
     "For Flie: these checks fit the browser-side 'ready to send' check proposed in REG-019a5498, as convenience checks; Peppol validation remains decisive.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -178,7 +188,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "73a96adbe277ab55e8c4a4bd3875954d50df313c25670016a8f17c7accc259d8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: rules BR-01 to BR-16, BR-CO-10, BR-CO-13, BR-CO-15, BR-CO-16, R002, R110 and R111 of Peppol BIS Billing 3.0.22 support the mandatory content and totals, after the seller and buyer name rules were quoted. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
 }

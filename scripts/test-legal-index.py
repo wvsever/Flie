@@ -20,6 +20,25 @@ class LegalIndexTests(unittest.TestCase):
         return dict(id="synthetic", title="Example", authority="LEGISLATION",
                     status="VERIFIED", sha256="a" * 64, **fields)
 
+    def test_per_source_passages_roundtrip_and_stale_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = pathlib.Path(temp)
+            row = {"id": "p-" + "0" * 24, "article": "Art. 1", "kind": "text-range"}
+            files = {"sources.jsonl": index.jsonline({"id": "synthetic", "sha256": "a" * 64,
+                                                      "authority": "LEGISLATION", "status": "VERIFIED"}) + "\n",
+                     "passages/synthetic.jsonl": index.jsonline(row) + "\n"}
+            self.assertEqual(index.sync(files, out, False), 0)
+            self.assertEqual(index.sync(files, out, True), 0)
+            full = list(index.read_passages(out))
+            self.assertEqual(full[0]["source"], "synthetic")
+            self.assertEqual(full[0]["sourceSha256"], "a" * 64)
+            self.assertEqual((full[0]["authority"], full[0]["status"]), ("LEGISLATION", "VERIFIED"))
+            (out / "passages/removed.jsonl").write_text("{}\n")
+            with patch("sys.stderr"):
+                self.assertEqual(index.sync(files, out, True), 1)
+                self.assertEqual(index.sync(files, out, False), 0)
+            self.assertFalse((out / "passages/removed.jsonl").exists())
+
     def test_html_article_and_paragraph(self):
         blocks = index.html_blocks("<head><title>hidden</title></head><p>Art. 30bis. § 1. First.</p>\n<p>§ 2. Second.</p><script>hidden</script><p>Art. 31. Last.</p>")
         self.assertEqual(len(blocks), 3)
@@ -89,6 +108,20 @@ class LegalIndexTests(unittest.TestCase):
         plain_text, _ = index.extract(pathlib.Path("test.txt"), b"ART. 1. (vanaf 2019-01-01)\nText.\n")
         self.assertTrue(all(b.start == "" for b in plain_text))
 
+    def test_single_codex_version_table_spans(self):
+        table = ("<p>Bijlage 9.9.</p><table><tr><td>Afstand</td><td>groep 1</td><td>groep 2</td></tr>"
+                 "<tr><td rowspan=\"2\">limiet</td><td>1) 3</td><td rowspan=\"2\">7,5</td></tr>"
+                 "<tr><td>2) 5</td></tr><tr><td colspan=\"2\">noot</td><td>x</td></tr></table><p>Einde.</p>")
+        raw = json.dumps({"Tekst": table, "ArtikelType": "BIJLAGE", "ArtikelNummer": "9.9.",
+                          "Id": 12, "StartDatum": "2015-06-01T00:00:00"}).encode()
+        blocks, _ = index.extract(pathlib.Path("annex.json"), raw)
+        self.assertEqual([b.text for b in blocks],
+                         ["Bijlage 9.9.", "Afstand | groep 1 | groep 2", "limiet | 1) 3 | 7,5",
+                          "limiet | 2) 5 | 7,5", "noot | | x", "Einde."])
+        self.assertEqual({b.article for b in blocks}, {"Bijlage 9.9"})
+        rows = index.passages(self.source(), blocks)
+        self.assertEqual(rows[0]["versionId"], "12")
+
     def test_unnumbered_ranges_and_version_hash(self):
         blocks = [index.Block(f"line {i}", f"text line {i}") for i in range(1, 44)]
         rows = index.passages(self.source(), blocks)
@@ -101,6 +134,7 @@ class LegalIndexTests(unittest.TestCase):
         class Result:
             stdout = ("Art. 1. This is a readable first page.\n§ 1. More text.\f"
                       "\fArt. 2. Readable third page.\f").encode()
+            stderr = b""
         with patch.object(index.subprocess, "run", return_value=Result()):
             blocks, notes = index.extract(pathlib.Path("test.pdf"), b"")
         self.assertEqual([b.page for b in blocks], [1, 1, 3])

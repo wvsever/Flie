@@ -108,6 +108,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "maximum 63 kalenderdagen"
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-ffb802bf85cd77072b2a5626",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "maakt vervolgens in overleg met de werknemer, de preventieadviseur-arbeidsarts en, in voorkomend geval, andere personen die kunnen bijdragen tot het slagen van de re-integratie"
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-ffb802bf85cd77072b2a5626",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een omschrijving van de redelijke aanpassingen van de werkpost"
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-ffb802bf85cd77072b2a5626",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de aard van de voorgestelde opleiding en/of begeleiding met het oog op het verwerven van de competenties die moeten toelaten dat de werknemer een aangepast of ander werk kan uitvoeren"
     }
   ],
   "actor": {
@@ -116,7 +146,7 @@
   },
   "action": {
     "text": "Examine concrete possibilities and, in consultation with the worker and the physician, draw up a reintegration plan describing workstation adjustments, adapted or other work with volume and schedule, training and validity; deliver it to the worker with explanation.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "evidenceIds": ["e2", "e3", "e4", "e1", "e11", "e12", "e13"]
   },
   "conditions": [],
   "exceptions": [
@@ -140,7 +170,7 @@
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "Relevance to Flie: a reintegration plan's volume and schedule (adapted hours) would affect planning and time records; Flie could hold the plan's schedule and validity without medical grounds. Arts. I.4-75 to I.4-79 were not read.",
-    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
     {
@@ -148,7 +178,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
+    "propositionSha256": "3b2a7e239d557a607305a66514db39af899f1a8e6470eacd291e7546202cb261",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Code art. I.4-74 read in full with its amendment notes; the plan content, the 63 calendar days and six months and the reasoned report match and apply to an employer whose worker is in a reintegration path."
+  }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
   "kind": "obligation",
-  "title": "Codex on well-being at work arts. VI.3-42 and VI.3-43: before works on installations, machines, boilers and the like, the employer examines, where technically possible, whether asbestos must first be treated, giving priority to removal over repair or encapsulation (removal follows chapter X); before the work it draws up a work plan with removal before repair or maintenance unless riskier, nature, sequence and duration, a layout with collective measures, methods, PPE, decontamination and protection equipment and the end-of-works clearance procedure; inspectors get a copy on request before the start, the plan stays on site for workers, Committee and inspectors, is followed strictly and any deviation is justified in an addendum",
+  "title": "Codex on well-being at work arts. VI.3-42 and VI.3-43 (chapter IX: repair or maintenance work where the asbestos limit value is expected to be possibly exceeded despite preventive technical measures, art. VI.3-41): before works on installations, machines, boilers and the like, the employer examines, where technically possible, whether asbestos must first be treated, giving priority to removal over repair or encapsulation (removal follows chapter X); before the work it draws up a work plan with removal before repair or maintenance unless riskier, nature, sequence and duration, a layout with collective measures, methods, PPE, decontamination and protection equipment and the end-of-works clearance procedure; inspectors get a copy on request before the start, the plan stays on site for workers, Committee and inspectors, is followed strictly and any deviation is justified in an addendum",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
@@ -178,11 +178,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "voor zover dit technisch mogelijk is"
+    },
+    {
+      "id": "e18",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-313c70db84f1b5c0babc80f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor bepaalde werkzaamheden zoals herstel en onderhoud waarvan wordt verwacht dat ondanks"
+    },
+    {
+      "id": "e19",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-313c70db84f1b5c0babc80f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "preventieve technische maatregelen ter beperking van de asbestvezelconcentratie in de lucht, de grenswaarde kan overschreden worden, stelt de werkgever de beschermingsmaatregelen vast, bedoeld in dit hoofdstuk, en past ze toe."
     }
   ],
   "actor": {
-    "text": "The employer carrying out works on installations, machines, boilers or similar containing asbestos.",
-    "evidenceIds": ["e12"]
+    "text": "The employer carrying out work such as repair or maintenance on installations, machines, boilers or similar containing asbestos, where the limit value is expected to be possibly exceeded despite all possible preventive technical measures (art. VI.3-41).",
+    "evidenceIds": ["e12", "e18", "e19"]
   },
   "action": {
     "text": "Examine, as far as technically possible, whether asbestos must first be treated, prioritising removal; draw up a work plan before the work covering removal first unless riskier, nature, sequence and duration, a layout of the workplace with the collective measures, the methods, the PPE, the equipment for protection and decontamination and the end-of-works clearance procedure; keep it on site, follow it strictly and justify deviations in an addendum.",
@@ -205,6 +225,10 @@
   },
   "conditions": [
     {
+      "text": "Arts. VI.3-42 and VI.3-43 stand in chapter IX of title 3, whose measures the employer sets and applies for certain work such as repair and maintenance where the limit value is expected to be possibly exceeded despite all possible preventive technical measures (art. VI.3-41).",
+      "evidenceIds": ["e18", "e19"]
+    },
+    {
       "text": "If asbestos must be removed, chapter X (demolition and removal) applies.",
       "evidenceIds": ["e3"]
     },
@@ -220,8 +244,9 @@
     "Research package rq-088a12889ab6324717d205eaac3460c0 (wellbeing-at-work-code-2017). Assigned passages p-3d318244f777fa2aef748ae0, p-8dd9b31d16f11672b1396068.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Priority to removal inserted by the royal decree of 19 December 2025; the addendum rule by the royal decree of 12 February 2023.",
+    "Art. VI.3-41 (opening article of chapter IX, read for the scope) also requires the chapter's measures to be submitted to the Committee for advice before the works start; that duty is not part of this proposition.",
     "For Flie: attaching the asbestos work plan to the work order and making it visible on site in the app is a plausible optional feature.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -229,7 +254,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "propositionSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. VI.3-41 to VI.3-43 of the Codex were read in full; the scope of chapter IX (repair or maintenance where the limit value may be exceeded) was added from art. VI.3-41, and the priority to removal and the work plan are quoted."
+  }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
   "kind": "deadline",
-  "title": "Directive (EU) 2024/2853, limitation and expiry (arts. 16 and 17): a three-year limitation period for claims, running from the day the injured person became aware or should reasonably have become aware of the damage, the defectiveness and the identity of the liable operator, with national rules on suspension and interruption kept; the right to compensation expires ten years after the defective product was placed on the market or put into service, or after a substantially modified product was made available or put into service, unless proceedings were started; 25 years where latent personal injury prevented proceedings within ten years",
+  "title": "Directive (EU) 2024/2853, limitation and expiry (arts. 16 and 17): a three-year limitation period for claims, running from the day the injured person became aware or should reasonably have become aware of the damage, the defectiveness and the identity of the liable operator, with national rules on suspension and interruption kept; the right to compensation expires ten years after the defective product was placed on the market or put into service, or after a substantially modified product was made available or put into service, unless proceedings were started; 25 years where latent personal injury prevented proceedings within ten years; the directive binds the member states and no Belgian transposing act was found on 9 December 2026",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-600e2dda-9c52-4d23-9743-554e20fddcca"],
   "evidence": [
@@ -95,6 +95,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "verjaart de rechtsvordering ingesteld op grond van deze afdeling door verloop van drie jaar, te rekenen van de dag waarop de benadeelde redelijkerwijs kennis had moeten hebben van de schade, het gebrek en de identiteit van de producent."
+    },
+    {
+      "id": "e10",
+      "sourceId": "civil-code-book-6-extracontractual-liability-2024",
+      "sourceSha256": "39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde",
+      "passageId": "p-5ed3ac0901401908de8200c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vervalt het recht van de benadeelde om van de producent schadevergoeding te bekomen uit hoofde van deze afdeling na een termijn van tien jaar, te rekenen van de dag waarop deze het product in het verkeer heeft gebracht, tenzij de benadeelde gedurende die periode op grond van deze afdeling een gerechtelijke procedure heeft ingesteld."
     }
   ],
   "actor": {
@@ -141,17 +151,34 @@
       "evidenceIds": ["e5", "e8"]
     },
     {
-      "text": "Comparison: Civil Code art. 6.52 § 2 also sets three years from when the injured person should reasonably have known of the damage, the defect and the producer's identity; art. 6.52 § 1 sets ten years from putting into circulation, with no 25-year extension and no new period after a substantial modification.",
-      "evidenceIds": ["e9"]
+      "text": "Comparison: Civil Code art. 6.52 § 2 also sets three years from the day the injured person should reasonably have known of the damage, the defect and the producer's identity; art. 6.52 § 1 sets ten years from the day the producer put the product into circulation, unless proceedings were started in that period. The quoted article has no 25-year extension and no new period after a substantial modification.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "limitations": [
     "Source: Directive (EU) 2024/2853 of 23 October 2024 (EUR-Lex Dutch text, OJ L 18 November 2024), arts. 16 and 17, recitals 57 and 58. Passages from p-2cdea2bbcb7a7d603f05bb81 onward are the annex correlation table and were not used.",
-    "Directive (EU) 2024/2853 is addressed to the member states (art. 24) and had to be transposed by 9 December 2026 (art. 22(1)). This proposition describes what the directive requires member states to provide; it does not claim that the directive applies directly between private parties such as an injured person and a construction company.",
+    "Scope in time: under art. 2(1) the directive applies only to products placed on the market or put into service after 9 December 2026, and art. 21 keeps Directive 85/374/EEC for products placed on the market or put into service before that date (see lk-7a38237a-2898-4f42-a740-cb3138384436). Directive (EU) 2024/2853 is addressed to the member states (art. 24) and had to be transposed by 9 December 2026 (art. 22(1)). This proposition describes what the directive requires member states to provide; it does not claim that the directive applies directly between private parties such as an injured person and a construction company.",
     "As of 9 December 2026 no Belgian act transposing the directive was found (source belgian-product-liability-transposition-2024-2853, EXISTENCE_UNCONFIRMED). Until Belgium amends them, Civil Code Book 6 arts. 6.41-6.53 remain the Belgian text on product liability (see lk-b7caf01a-9431-4fe8-98c4-e3f31cd57102 and lk-be18b731-4734-456b-b56a-167beb541261); amendments to Book 6 after the archived consolidation were not verified. The effect of a late transposition (for example interpretation of Book 6 in line with the directive) was not researched.",
     "Recital 58 adds that updates or upgrades that are not a substantial modification do not restart the expiry period. The interplay with old Civil Code art. 2277ter, to which Book 6 art. 6.52 refers, was not read.",
     "For Flie: no behaviour; Flie computes no limitation or expiry periods. A company that keeps installation records in Flie as possible evidence may weigh these periods when it sets its own retention periods under Settings → Record retention; Flie sets no default.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "4a9806e22ecfeb445401b1df2d66b1b4ae9e68bacfcfc9a1a894fa0856226fb7",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 16 and 17 and recitals 57 and 58 of Directive (EU) 2024/2853 were read in full with arts. 2, 21, 22 and 24 and Civil Code art. 6.52; a quote of art. 6.52 § 1 was added for the ten-year comparison. It is the text Belgium must transpose, not Belgian law in force: the proposition says so, and a construction company meets it as installer, modifier or distributor of products once Belgian law follows."
+  }
 }

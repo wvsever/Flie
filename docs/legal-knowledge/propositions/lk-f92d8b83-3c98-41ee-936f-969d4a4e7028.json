@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f92d8b83-3c98-41ee-936f-969d4a4e7028",
+  "kind": "financial",
+  "title": "Flemish LEZ decree of 27 November 2015, art. 10 §§ 1, 2 and 7 (version from 20 July 2024): the municipal council may set administrative fines for breaches of its LEZ regulations, borne by the offender, of at least 15 and at most 60 euro, increased by the surcharges (opdeciemen) applicable to criminal fines; a fining officer designated by the council imposes them, and they are collected for the municipality unless it decides they are collected for a body of art. 11",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-6b9489f112a8dde2b7b1ee41",
+      "versionId": "1510799",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "§1. De gemeenteraad kan administratieve geldboeten bepalen voor de inbreuken op zijn reglementen die in toepassing van huidig decreet werden vastgesteld. Deze administratieve geldboete komt voor rekening van de overtreder."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-6b9489f112a8dde2b7b1ee41",
+      "versionId": "1510799",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "Het bedrag van de administratieve geldboete, vermeld in het eerste lid, bedraagt minimaal 15 euro en maximaal 60 euro. Het voormelde bedrag wordt vermeerderd met de opdeciemen die van toepassing zijn voor de strafrechtelijke geldboeten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-7d833016bfc686fb4829d0dd",
+      "versionId": "1510799",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "De beboetingsambtenaar, vermeld in het eerste lid, wordt door de gemeenteraad aangewezen en kan niet tegelijkertijd de persoon zijn die, met toepassing van artikel 8, de inbreuken vaststelt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-lez-decree-2015",
+      "sourceSha256": "fe615328812dfe24457ed8ffb62111ba4cb8fec6dbd8cf2347a79008f6984f76",
+      "passageId": "p-3bd8258fc3e2556193a935c2",
+      "versionId": "1510799",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "§7. De administratieve geldboete wordt geïnd ten voordele van de gemeente, tenzij de gemeente beslist dat de administratieve geldboete ten voordele van de instanties, vermeld in artikel 11, wordt geïnd."
+    }
+  ],
+  "actor": {
+    "text": "The municipal council (sets the fine) and the offender (bears it).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May set an administrative fine for breaches of its LEZ regulations, imposed by a fining officer designated by the council.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The fining officer cannot be the person who recorded the offence.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The fine is collected for the municipality unless it decides it is collected for a body of art. 11.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Art. 10 version from 20 July 2024.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Base amount at least 15 euro and at most 60 euro, increased by the surcharges (opdeciemen) for criminal fines.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish decree of 27 November 2015 on low-emission zones (SHA-256 fe615328…); the article versions quoted carry no end date in the copy. Whether they are still the versions in force on 9 December 2026, and any amendment after the copy was made, was not verified.",
+    "Each municipality's own LEZ regulation (zone boundary, dates, permits, prices and fine amounts) is not part of these sources and decides how the regional framework is applied on a given street; only the Ghent and Antwerp regulations are recorded in the regulatory register.",
+    "The surcharge multiplier (opdeciemen) is not stated in this source and was not verified, so the final amount cannot be computed from it; the fine a city actually charges is in its own regulation (the register records 185 euro in Ghent and 150, 250 or 350 euro in Antwerp, not checked here against this range).",
+    "Flie should show a fine as the amount in the notice the company received, not as a value computed from this article.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "a6871f834bb0804143a9f8ba40b149fbfa964a2a4eb216a296fbbeb092da4334",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 10 §§ 1, 2 and 7 of the LEZ decree were read; the council's power to set a fine of 15 to 60 euro plus surcharges, borne by the offender, and the fining officer match. It concerns fines a company may receive as plate holder; the limitations rightly leave the final amount to the notice."
+  }
+}

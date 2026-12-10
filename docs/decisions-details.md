@@ -1653,3 +1653,34 @@ This generalises how the Check in and out at work start date is already handled 
 - A company-provided value is shown as the company's own, unvalidated value in screens and exports, and never changes what Flie reports to a government service as fact: no guessed statutory payloads and no silent backdating.
 - A conflict whose value only a feature not yet built would use is marked *company value if built*; nothing is configurable until that feature exists.
 
+## D-17105b00-3bfb-4133-9f07-1270a1caa43b
+
+**Fable records the research review decision on legal propositions**
+
+**Status** — Decided by the project owner on 9 December 2026 ("No human can read all those texts and accept all those propositions"; "Yes Fable should record the review").
+
+**Decision and reason** — The research corpus holds thousands of propositions, each resting on quotes from the saved legal texts, and the owner has no human legal adviser to read them ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6)). Fable, the project's specialist reviewer, therefore records the `review` decision of a proposition itself: `RESEARCH_REVIEWED` after it has read the cited passages and their context in the saved texts and checked that the proposition applies to a company running Flie, or `REJECTED`. The record names Fable as reviewer, the regulatory register entry the proposition belongs to and the proposition's SHA-256, as [the proposition rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions) require; a later change to the proposition invalidates it.
+
+**Conditions** — Fable is not a lawyer and its decision is not legal advice: a reviewed proposition is "reviewed by Fable against the saved texts", never "validated". A proposition with an open question for a human, a conflict between sources, or no fitting register entry stays PROPOSED. `RESEARCH_REVIEWED` still authorises no application rule: an executable rule needs the separate process of [ADR 0025](adr/0025-compliance-engine.md) with dates, conditions, test cases and rule versions, and advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)). Conflicts that change Flie's behaviour are still settled by the company ([D-047877e9-2593-41f5-8123-bc55b8264a28](#d-047877e9-2593-41f5-8123-bc55b8264a28)).
+
+**Alternatives considered** — Keeping every proposition PROPOSED until a human reviews it, which the owner says will not happen; or treating Fable's second opinions as enough without a recorded decision, which leaves no proposition reviewed.
+
+**Affected tickets** — Legal research propositions (P1, P2 and P3 batches) and every ticket that relies on them.
+
+**Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)
+
+## D-9583b168-c77c-49d4-9987-ef999f187fab
+
+**Opus also records the research review decision on legal propositions**
+
+**Status** — Decided by the project owner on 10 December 2026 ("Use Opus"), after the account reached its Fable usage limit partway through the review of the remaining propositions.
+
+**Decision and reason** — Under the same rules and conditions as [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b), Opus may record the `review` decision of a proposition, so the review need not wait for the Fable limit to reset. The record names `"reviewer": "Opus"`, so it stays clear which model reviewed which proposition. Decisions already recorded by Fable stand.
+
+**Conditions** — A proposition reviewed by Opus is "reviewed by Opus against the saved texts", never "validated", and not legal advice. All conditions of [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b) apply unchanged, including the separate process of [ADR 0025](adr/0025-compliance-engine.md) for executable rules.
+
+**Alternatives considered** — Waiting until the Fable limit resets on 15 December 2026, or stopping the review where it stood.
+
+**Affected tickets** — Legal research propositions (P1, P2 and P3 batches).
+
+**Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)

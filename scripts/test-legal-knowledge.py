@@ -62,8 +62,9 @@ class KnowledgeTests(unittest.TestCase):
                  "sourceCount": 1, "passageCount": 1}))
             index = root / "index"
             knowledge.write(index / "sources.jsonl", knowledge.encoded(
-                {"id": "synthetic", "sha256": p["sourceSha256"], "passages": 1, "extraction": "EXTRACTED"}))
-            knowledge.write(index / "search-index.jsonl", knowledge.encoded(p))
+                {"id": "synthetic", "sha256": p["sourceSha256"], "authority": p["authority"], "status": p["status"],
+                 "passages": 1, "extraction": "EXTRACTED"}))
+            knowledge.write(index / "passages/synthetic.jsonl", knowledge.encoded(p))
             output = root / "shards/legal-knowledge-shard-0"
             first = knowledge.build(source, output)
             self.assertEqual(first, knowledge.build(source, output))

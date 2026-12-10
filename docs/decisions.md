@@ -110,3 +110,5 @@
 | [D-a7dc4e58-4870-44b3-b4a6-34c460e02b19](decisions-details.md#d-a7dc4e58-4870-44b3-b4a6-34c460e02b19) | The owner allows a link to a person already in Flie for BC26 lending notes and BC23's coordinator, under the GDPR rules listed; no sign-in identifier and no new contact record |
 | [D-470ba215-7ab8-42d4-859a-212bd28412c4](decisions-details.md#d-470ba215-7ab8-42d4-859a-212bd28412c4) | The owner accepts the recommendations on the Fable review's questions (checklist items 179 to 190) |
 | [D-047877e9-2593-41f5-8123-bc55b8264a28](decisions-details.md#d-047877e9-2593-41f5-8123-bc55b8264a28) | Conflicts between legal sources that Flie depends on are settled by the company, which can provide its own value |
+| [D-17105b00-3bfb-4133-9f07-1270a1caa43b](decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b) | Fable records the research review decision on legal propositions; no human reviewer is required |
+| [D-9583b168-c77c-49d4-9987-ef999f187fab](decisions-details.md#d-9583b168-c77c-49d4-9987-ef999f187fab) | Opus also records the research review decision on legal propositions while Fable is unavailable |

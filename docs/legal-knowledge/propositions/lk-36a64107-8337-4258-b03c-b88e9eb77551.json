@@ -309,6 +309,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "blemen die voortvloeien uit de geolokalisatie van personen die op bouwplaatsen"
+    },
+    {
+      "id": "e31",
+      "sourceId": "nar-advice-2465-attendance-registration",
+      "sourceSha256": "7e2f88f747051ae8a9c4305a39c23df7db767a4020584c117fecd97b1462d956",
+      "passageId": "p-d037e9c12335499c2a8986ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Raad wijst op het belang van geolokalisatie, zowel om veiligheidsredenen als"
     }
   ],
   "actor": {
@@ -322,7 +332,7 @@
   "conditions": [
     {
       "text": "RSZ guidance for Check in and out at work from 1 April 2027 (leaflet and Working in Belgium page, INSTRUCTION, not law): a person registering in the Check in and out at work service itself (directly, or through a QR code or web link from the employer) signs in with itsme or the MyGov app, or, for non-Belgians, eIDAS or e-mail TOTP, fills in the necessary data and must activate geolocation on the smartphone; a person without a Belgian national register or BIS number gets a number created when first signing in with eIDAS. The National Labour Council (advice 2.465, preparatory, not law) stresses geolocation for safety and control and asks for solutions to its practical problems.",
-      "evidenceIds": ["e25", "e26", "e27", "e28", "e29", "e30"]
+      "evidenceIds": ["e25", "e26", "e27", "e28", "e29", "e30", "e31"]
     }
   ],
   "exceptions": [
@@ -349,7 +359,8 @@
   "limitations": [
     "Text in force until 31 December 2026: the archived Justel consolidation of royal-decree-2014-02-11, updated only to 19 December 2022. The amendment from 1 January 2027 is verified in checkinatwork-amendment-royal-decree-2026-09-16 (Justel text, numac 2026201998, Dutch) and agrees with the Gazette excerpt royal-decree-2026-09-16 of 25 September 2026; its art. 8 puts the decree in force on 1 January 2027. Justel has no consolidated version of the 2014 decree from 2027 yet, so the amended wording stated here is reconstructed from the amending instructions and stays to be checked against a consolidation. Amendments between 19 December 2022 and 16 September 2026, if any, were not checked.",
     "Programme Act of 30 May 2026 art. 124 read in programme-act-2026 (amending wording); 1° to 4° and the resulting 5° to 7° of art. 31ter, § 2 read in the archived consolidated welfare-act-1996, which already shows the 2027 wording. Art. 31ter, § 2 lists what the system shows, while the decree's art. 7 lists what is communicated at registration; how a departure is communicated (same keys, separate message) is not stated in either text. RSZ guidance now archived (rsz-ciao-leaflet-construction, workinginbelgium-check-in-and-out-at-work) says the person registers arrival and departure personally, signs in with a recognised digital key and must activate geolocation, but it does not list the data fields of an IN or OUT message or say whether the decree's keys are repeated for a departure; geolocation appears in guidance only, not in art. 7 or art. 31ter, § 2 as read. How a departure is sent through an employer's app or a badge (webservice) stays open until RSZ's technical documentation is read. Conflicting start dates, recorded and not resolved: the royal decree of 16 September 2026, art. 8 (legislation, checkinatwork-amendment-royal-decree-2026-09-16 and royal-decree-2026-09-16) puts title 6, chapter 1 of the Programme Act of 30 May 2026 and the decree in force on 1 January 2027, within the Act's own limit of a date set by the King and at the latest 1 January 2027 (programme-act-2026, art. 129). Guidance gives 1 April 2027: RSZ's notice of 30 July 2026 on its Checkinatwork, Check in and out at work employer and Checkinatwork citizen pages (rsz-checkinatwork-portal, rsz-ciao-employer-page, rsz-checkinatwork-citizen-page, INSTRUCTION, not law), the federal Working in Belgium page (workinginbelgium-check-in-and-out-at-work, INSTRUCTION) and FOD WASO's Beswic article of 9 October 2026 (beswic-check-out-at-work-2026-10-09, INSTRUCTION), which presents the royal decree of 16 September 2026 as the implementing decree but names no text for the April date; Liantis (liantis-checkinatwork-postponement-2026-09-11, SECONDARY) repeats it. RSZ's stated reason is to guarantee a fully functional application and to give time to prepare. The preparatory texts do not explain 1 April 2027: the National Labour Council's advice 2.465 of 21 October 2025 (nar-advice-2465-attendance-registration, preparatory, not law) notes entry into force at the latest on 1 January 2027 for both the reform and the draft decree and proposes a gradual, phased introduction; the High Council's advice 281 of 2 June 2026 (hrpbw-advice-281-check-out-construction, preparatory) asks for a sufficiently broad transitional period without naming one; the Chamber dossier 56K1378 page (chamber-dossier-56k1378-programme-act-2026, parliamentary record) lists only documents and dates, and the reports it lists were not read. No legal text setting 1 April 2027 or any transitional period was found; guidance and preparatory texts do not amend art. 8.",
-    "Restricted official identifiers; see ADR 0019 in the project. Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Restricted official identifiers; see ADR 0019 in the project. Research proposition reviewed by Opus against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "Opus review 2026-12-10: the condition said the National Labour Council stresses geolocation for safety and control, but quote e30 only carried the practical problems; the Council's own sentence on the importance of geolocation was added. Claims unchanged."
   ],
   "secondOpinions": [
     {
@@ -357,7 +368,22 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+    "propositionSha256": "25d1b2a4b7794d8517da70988778634d1634ce6feb36846cecf347cda8ccffe2",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 7, 1° to 3°, the 2026 amending decree, Programme Act art. 124 and the consolidated Welfare Act art. 31ter, § 2 were read; guidance and preparatory texts are labelled and a quote was added for the Council's point on geolocation. It lists the identifiers sent with each presence registration of a company's workers."
+  }
 }

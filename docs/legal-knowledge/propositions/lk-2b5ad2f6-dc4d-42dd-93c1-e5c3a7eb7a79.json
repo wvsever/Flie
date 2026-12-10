@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2b5ad2f6-dc4d-42dd-93c1-e5c3a7eb7a79",
+  "kind": "prohibition",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 70: except for temporary connections on the public road under the DSO's public-service obligations, a connection is only put into service after the user's supplier(s) and balance responsible party(ies) have been registered for it in the DSO's access register",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-974895834e043304f4459fdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 70. Sauf pour les raccordements temporaires en voirie dans le cadre des obligations de\nservice public du gestionnaire du réseau de distribution, un raccordement n'est mis en service qu'après\nque le(s) fournisseur(s) et le(s) responsable(s) de l'équilibre de l'utilisateur du réseau de distribution\nont été enregistrés pour ce raccordement dans le registre d'accès du gestionnaire du réseau de\ndistribution."
+    }
+  ],
+  "actor": {
+    "text": "Network user (for a new building, its owner or developer) waiting for commissioning; the DSO.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "No commissioning of a connection before a supplier and balance responsible party are registered for it in the access register.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Temporary connections on the public road under the DSO's public-service obligations.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "For a new building or site connection the user must therefore have a supply contract in place before energisation; art. 77 (separate proposition) adds the inspection-report condition.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

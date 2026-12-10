@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+  "kind": "obligation",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 7: after an unplanned interruption the DSO's services must be on site with suitable means within two hours of the user's call and continue repairs diligently until gas flows again; the DSO keeps a 24-hour emergency service and, once warned of a risk situation, a gas smell or a detected leak, goes on site as quickly as possible to take all measures to preserve or restore the safety of persons and property, working with the other emergency services",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ea937608c5fa1a21b777eaef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 7. En cas d’interruption non planifiée de l’alimentation du réseau de distribution ou du\nraccordement, les services du gestionnaire du réseau de distribution doivent être sur les lieux de la\ncoupure avec les moyens appropriés dans les deux heures qui suivent l'appel de l'utilisateur du réseau\nde distribution pour commencer les travaux de réparation qui conduisent au rétablissement de\nl’alimentation. Les travaux de réparation sont poursuivis avec diligence jusqu'à la restauration du flux\nde gaz."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ea937608c5fa1a21b777eaef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution maintient une permanence 24h/24, chargée de recevoir et de\ntraiter efficacement les appels d'urgence. En particulier, dès que le gestionnaire du réseau de\ndistribution est averti d'une situation de risque, de perception d'odeur de gaz et de fuite détectée, il se\nrend sur les lieux le plus rapidement possible afin de prendre toutes les mesures nécessaires à la\npréservation ou au rétablissement de la sécurité des personnes et des biens. II collabore, pour ce faire,\navec les autres services d'urgence concernés."
+    }
+  ],
+  "actor": {
+    "text": "Sibelga as gas DSO; users, installers or contractors who call it about an outage, a gas smell or a leak.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Be on site within two hours of a call about an unplanned gas interruption; run a 24-hour emergency line and go on site as quickly as possible for gas smells and leaks.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Two hours from the user's call for unplanned interruptions; 'as quickly as possible' for risk situations, gas smells and detected leaks.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 260 of 21 February 2024 (Gazette 18 March 2024, archived as brugel-decision-260-2024-gas-technical-regulation-gazette; its text layer is unreadable, and its page images were read on 10 December 2026) approves a limited amendment of this regulation, in force on 1 April 2024, in twenty articles: it replaces art. 9 and inserts arts. 9bis to 9sexies on unmeasured gas, inserts arts. 22bis, 180bis, 208bis, 208ter and 222bis, replaces arts. 208, 221 and 222 and amends arts. 135, 168, 178, 181 and 184. It does not touch art. 7. Its preamble names the regulation as approved by decision 80 and amended by Brugel decision 136 of 17 June 2020; the articles decision 136 changed are not in the saved texts, and the topics it lists (detail studies and metering above 56 kVA, the per-kVA contribution, postponed or cancelled planned works, reductions for early payment) do not concern art. 7. The same preamble announces a thorough revision of the gas regulation, which Brugel decision 302 of 18 December 2024 calls the current revision; whether a revised regulation was adopted later is not in the saved texts.",
+    "A contractor who damages a gas pipe or smells gas on site should alert the DSO emergency service; the regulation does not itself set the caller's duty here (see the safety and works rules in other sources). 'II collabore' is an extraction artefact for 'Il collabore'.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "2198d88001c82fe3828c44a413632c0e022e6c12fbc89d86848f708c06d37d2f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read art. 7 of the Brussels gas technical regulation (decision 80 of 2018, a regulator-approved regulation, not a statute) and the page images of decision 260 of 2024, which does not touch art. 7; the two-hour presence and the 24-hour emergency service are the operator's duties, useful to a contractor reporting an outage or leak in Brussels."
+  }
+}

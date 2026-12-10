@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-023a3e35-0ac8-4fcd-90c2-e9b693d7ca55",
+  "kind": "financial",
+  "title": "Environmental Permit Decree art. 77, § 6 (version from 20 August 2026): if a charge under art. 75 is not carried out within the set period, the competent authority can serve the debtor of the charge, by secured mail, a decision to apply administrative coercion at the debtor's cost with a period to carry out the charge after all; failing timely execution the authority can carry out the charge itself, and the debtor must reimburse all execution costs on presentation of a statement",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-260c36db8dde7ea98da82e37",
+      "versionId": "1548806",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "§ 6. Als een last als vermeld in artikel 75 niet is uitgevoerd binnen de daartoe gestelde termijn, kan de bevoegde overheid aan de schuldenaar van de last een beslissing tot toepassing van bestuursdwang betekenen, per beveiligde zending."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-260c36db8dde7ea98da82e37",
+      "versionId": "1548806",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "De beslissing vermeldt dat de toepassing van bestuursdwang op kosten van de schuldenaar plaatsvindt. In de beslissing wordt een termijn gesteld waarbinnen de schuldenaar de tenuitvoerlegging kan voorkomen door de last alsnog uit te voeren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-260c36db8dde7ea98da82e37",
+      "versionId": "1548806",
+      "versionStart": "2026-08-20",
+      "versionEnd": "",
+      "quote": "Als niet tot tijdige uitvoering wordt overgegaan, kan de bevoegde overheid ambtshalve in de uitvoering van de lasten voorzien. De schuldenaar is verplicht alle uitvoeringskosten te vergoeden, op voorlegging van een staat, opgesteld door de bevoegde overheid."
+    }
+  ],
+  "actor": {
+    "text": "Debtor of a charge (last) imposed in an environmental permit under art. 75, normally the permit holder.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must carry out the charge within the period set, failing which the authority may carry it out at the debtor's cost and the debtor reimburses all execution costs.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The charge was not carried out within the period set for it.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The coercion decision sets a period within which the debtor can still carry out the charge and avoid enforcement.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 77 is shown in its version from 20 August 2026 (Codex version 1548806, no end date given). Whether these versions are still the ones in force on 9 December 2026, and any later amendment, was not verified.",
+    "The financial guarantee of art. 77, §§ 1, 4 and 5 is in a companion proposition; the relation between the guarantee and coercion costs was not researched.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "658e64f3b08e89fcffdc72b1d765a89a8522256a29a77b50190f4587144652d0",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: arts. 75 and 77 of the Environmental Permit Decree (versions from 20 August 2026) were read; the coercion powers are read as powers ('kan') and the cost duty matches. It concerns a company that holds a permit with charges, for example for its own premises."
+  }
+}

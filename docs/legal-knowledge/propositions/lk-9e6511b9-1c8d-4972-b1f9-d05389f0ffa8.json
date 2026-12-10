@@ -127,7 +127,7 @@
     "Passages from package rq-3c37fff0eedea319c2092e0e078245f1 are also cited. The exact mod97-0208 algorithm is implemented in the Schematron functions, which are not archived; the definition of the Belgian check digit was not read.",
     "Other countries' identifier format rules in the same table (Norway, Denmark, Italy, Sweden, Australia, the Netherlands) were read and not turned into propositions.",
     "For Flie: the company and client enterprise numbers can be format-checked in the browser before a structured invoice is built, as a convenience check; the network's validation remains decisive.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -137,5 +137,14 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "bd09f3334081ba2ba88819973feca42c2f1aad98d6a900230bcb702f10fba631",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: rule PEPPOL-COMMON-R043 and the identifier scheme rules of Peppol BIS Billing 3.0.22 support the ten-digit modulo-97 format of a Belgian enterprise number under scheme 0208; the algorithm itself is not in the archive. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
 }
