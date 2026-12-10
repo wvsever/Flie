@@ -95,6 +95,26 @@
       "versionStart": "2024-07-01",
       "versionEnd": "",
       "quote": "De goedgekeurde systemen voor het afleveren van digitale identificatieformulieren zullen de identificatieformulieren en wijzigingen ervan uitwisselen met een centraal platform dat door de OVAM wordt aangeboden, met als enige doel het realiseren van de interoperabiliteit tussen deze systemen. De minister kan nadere regels voor de interoperabiliteit tussen de systemen vaststellen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-88f45a9bab34a643ea16d2b1",
+      "versionId": "1512918",
+      "versionStart": "2024-07-01",
+      "versionEnd": "",
+      "quote": "1° een checklist waarbij elk van de voorwaarden opgelegd in artikel 6.1.5.3. wordt afgetoetst en beschreven;\n2° een beschrijving van de functionele werking van het systeem voor het afleveren van digitale identificatieformulieren, waaruit blijkt dat voldaan is aan de voorwaarden opgelegd in artikel 6.1.5.3;\n3° een gedetailleerde beschrijving van volgende essentiële onderdelen van het systeem:\na) de manier van handtekening;\nb) de toegankelijkheid voor de diverse actoren, onder andere welke toestellen gebruikt kunnen worden, in welke formaten de gegevens ter beschikking worden gesteld van de gebruikers, de toezichthouders en andere bevoegde inspectiediensten;\nc) hoe de archivering van de gegevens gebeurt;\nd) een korte beschrijving van de gebruikte software en welke middelen voorzien zijn om de beveiliging, integriteit en de authenticiteit van het digitale identificatieformulier te garanderen, inclusief op welke wijze de wijzigingen aan het formulier gelogd worden;\ne) de wijze waarop de toezichthouders en andere bevoegde inspectiediensten op de plaats van de controle het elektronische identificatieformulier kunnen controleren: het model, de leesbaarheid en de authenticiteit;\nf) een beschrijving op welke manier toegang en inzage zal worden verleend aan de OVAM en de toezichthouders en andere bevoegde inspectiediensten, inclusief een korte handleiding."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-88f45a9bab34a643ea16d2b1",
+      "versionId": "1512918",
+      "versionStart": "2024-07-01",
+      "versionEnd": "",
+      "quote": "Als het systeem op eender welk moment niet blijkt te voldoen aan de opgelegde vereisten of als het systeem niet in overeenstemming blijkt te zijn met de beschrijving in het aanvraagdossier, kan de OVAM de goedkeuring van het systeem opheffen."
     }
   ],
   "actor": {
@@ -108,7 +128,7 @@
   "conditions": [
     {
       "text": "The application includes a checklist against art. 6.1.5.3, a functional description and details of the signature method, access and formats, archiving, software and security, on-site inspection and access for OVAM and supervisors.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": ["e3", "e10"]
     },
     {
       "text": "OVAM invites the applicant to a demonstration within 20 calendar days of receiving the file.",
@@ -127,8 +147,8 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Approval cannot be transferred to another manager; a revocation is permanent.",
-      "evidenceIds": ["e6", "e8"]
+      "text": "Approval cannot be transferred to another manager; OVAM may revoke it if the system does not meet the requirements or the description in the application file, and a revocation is permanent.",
+      "evidenceIds": ["e6", "e11", "e8"]
     }
   ],
   "exceptions": [],
@@ -144,6 +164,14 @@
     "Approval is not transferable to another manager; a revocation is permanent and a new approval needs a full new file.",
     "For Flie: Flie is not an approved system and must not issue, sign or present digital identification forms; at most it can store a form number or a PDF produced by an approved system. Becoming an approved system would be an owner decision outside Flie's scope.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }
