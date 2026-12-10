@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5630dae9-fb04-44e4-a604-4a86e2547154",
   "kind": "obligation",
-  "title": "VLAREM archived waste types to be stored under cover",
+  "title": "VLAREM II annex 5.2.1.7 (version from 1 October 2019), applied by art. 5.2.1.7, § 6: waste types a classified waste installation stores under cover, unless the permit says otherwise or the wastewater is treated in its own plant",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
     {
       "id": "e1",
@@ -55,17 +55,51 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "11° afgedankte oliefilters, oliehoudende poetsdoeken, gebruikt absorptiemateriaal"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f29cdfa6390b49635705acd0",
+      "versionId": "",
+      "versionStart": "2022-11-26",
+      "versionEnd": "",
+      "quote": "Tenzij het anders vermeld is in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit of tenzij het afvalwater gezuiverd wordt via een eigen waterzuiveringsinstallatie worden de afvalstoffen in de lijst, vermeld in bijlage 5.2.1.7, die bij dit besluit is gevoegd, overdekt opgeslagen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f29cdfa6390b49635705acd0",
+      "versionId": "",
+      "versionStart": "2022-11-26",
+      "versionEnd": "",
+      "quote": "Voor inrichtingen die voor 1 oktober 2019 vergund zijn, gelden de verplichtingen, vermeld in het eerste lid, vanaf 1 oktober 2022."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-516a3862efc1c268a557b9e6",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De volgende voorwaarden inzake de aanvaarding van afvalstoffen, het werkplan en inrichting en infrastructuur gelden niet"
     }
   ],
   "actor": {
     "text": "Operator of a classified waste installation subject to article 5.2.1.7.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e6"]
   },
   "action": {
     "text": "Store the listed waste types under cover to prevent contamination of rainwater, including undrained uncleaned packaging or drums, waste electrical and electronic equipment, batteries, oil filters, oily rags and used absorbents.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
   "conditions": [
+    {
+      "text": "Art. 5.2.1.7, § 6 (version from 26 November 2022) requires the listed waste to be stored under cover.",
+      "evidenceIds": ["e6"]
+    },
     {
       "text": "Applies to the waste types on the list of annex 5.2.1.7.",
       "evidenceIds": ["e1"]
@@ -75,14 +109,27 @@
     {
       "text": "Baled PMD/P+MD or closed PMD/P+MD bags in a container are excluded from item 1°.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Not where the environmental permit says otherwise, or where the wastewater is treated in the installation's own treatment plant.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Art. 5.2.1.1, § 3 exempts the storage of waste at the installation where it is produced from the conditions on acceptance, work plan and installation and infrastructure; art. 5.2.1.7 sits under the heading 'De uitbating' (operation), so whether that exemption reaches it is not settled by the text.",
+      "evidenceIds": ["e8"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "For installations permitted before 1 October 2019 the obligation applies from 1 October 2022.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Article 5.2.1.7 (consolidated version marked from 2022-11-26) was read only for context; whether a contractor's own yard or container park is a classified waste installation in the sense of chapter 5.2 is not established here.",
+    "Chapter 5.2 applies to installations in rubric 2 of the classification list (waste). Whether a contractor's own yard or container park is such a classified waste installation is not established here; the register entry is the environmental permit and waste conditions (REG-21d350fa).",
     "The full list has twelve items (also metal turnings, transformers and capacitors, motors, oil-pressure and lead-sheathed cables, toner and shock absorbers); only some are quoted.",
-    "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists art. 5.2.1.7 and annex 5.2.1.7 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": null

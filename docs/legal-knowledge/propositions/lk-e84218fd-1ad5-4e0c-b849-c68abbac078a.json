@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "id": "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
   "kind": "obligation",
-  "title": "VLAREM archived slip-resistant bottom for baths permitted after 1 October 2019",
+  "title": "VLAREM II arts. 5.32.8.2.2.1 and 5.32.8.3.1 (versions from 1 October 2019): slip-resistant bottom of a hot whirlpool (placed under that heading, although the text says 'zwembad') and of an immersion bath permitted or acknowledged after 1 October 2019",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
     {
       "id": "e1",
@@ -25,6 +25,26 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "De bodem van een dompelbad dat vergund of geakteerd is na 1 oktober 2019, is slipwerend."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-3bb42b0e213471dd661c5486",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "§ 2. De bodem van het bad is in zijn ondiepe gedeelte ten minste tot op een diepte van 1,35 meter slipwerend."
     }
   ],
   "actor": {
@@ -37,8 +57,16 @@
   },
   "conditions": [
     {
+      "text": "Section 5.32.8 applies to installations in rubric 32.8, except baths of hotels or apartment buildings not open to the public.",
+      "evidenceIds": ["e3"]
+    },
+    {
       "text": "Permitted or acknowledged after 1 October 2019.",
       "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Swimming pools, therapy baths and natural pools have their own rule in art. 5.32.8.2.1.2, § 2: the bottom is slip-resistant in the shallow part, at least down to 1.35 m.",
+      "evidenceIds": ["e4"]
     }
   ],
   "exceptions": [],
@@ -51,8 +79,9 @@
   "quantities": [],
   "limitations": [
     "Section 5.32.8 applies to classified fixed baths and swimming facilities; the obligations fall on the operator. A builder or renovator of a pool is named here only as the party likely to execute the design, which the text does not state.",
-    "Article 5.32.8.2.2.1 sits in the subsection numbered 5.32.8.2.2, which by its neighbouring articles concerns hot whirlpools although the text says 'zwembad'; the exact scope was not verified.",
-    "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "Scope of art. 5.32.8.2.2.1: it is the first article under the heading 'Onderafdeling 5.32.8.2.2. Hot whirlpools', 'Architectonische normen', and its neighbours concern hot whirlpools, while swimming pools have their own slip-resistance rule in art. 5.32.8.2.1.2, § 2. Two readings: (a) it applies to hot whirlpools, its word 'zwembad' being a drafting slip; (b) it applies to every swimming pool permitted or acknowledged after 1 October 2019, over the whole bottom. The text does not settle this; the placement favours (a). A human should decide which reading the company applies.",
+    "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists section 5.32.8 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
+    "Register entry: the environmental permit conditions of a classified installation (REG-21d350fa). The rules bind the operator; a contractor is bound only through the operator's order.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": null

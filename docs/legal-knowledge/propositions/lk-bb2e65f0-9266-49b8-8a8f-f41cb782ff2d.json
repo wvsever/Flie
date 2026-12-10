@@ -2,9 +2,9 @@
   "schemaVersion": "1.1.0",
   "id": "lk-bb2e65f0-9266-49b8-8a8f-f41cb782ff2d",
   "kind": "obligation",
-  "title": "VLAREM archived swimming pool basin grab rail, depth marking and drainage",
+  "title": "VLAREM II art. 5.32.8.2.1.2 and following (versions from 1 October 2019): swimming pool and therapy bath basin, grab rail, depth marking and drainage, for classified baths (rubric 32.8)",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
     {
       "id": "e1",
@@ -65,17 +65,32 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "§ 4. De aan- en afvoer van het water zijn zodanig uitgevoerd dat in het bad geen dode hoeken met stagnerend water aanwezig zijn."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "versionId": "",
+      "versionStart": "2024-03-09",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen, vermeld in rubriek 32.8 van de indelingslijst, met uitzondering van de inrichtingen die verbonden zijn aan hotels of appartementsgebouwen die niet voor het publiek worden opengesteld."
     }
   ],
   "actor": {
-    "text": "Operator of a swimming pool or therapy bath.",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a classified swimming pool or therapy bath (rubric 32.8).",
+    "evidenceIds": ["e1", "e7"]
   },
   "action": {
     "text": "Provide a grab rail or rope on walls from 1.35 m depth, mark water depth and sudden depth changes, design inflow and outflow without dead corners, recycle at least 30% via the top outlet, and provide a drain at the deepest point.",
     "evidenceIds": ["e1", "e2", "e4", "e5", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Section 5.32.8 applies to installations in rubric 32.8, except baths of hotels or apartment buildings not open to the public (art. 5.32.8.1.1, version from 9 March 2024).",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Baths in facilities permitted or acknowledged before 1 July 2014 may remove residual water by pump or alternative system.",
@@ -100,7 +115,8 @@
   "limitations": [
     "Section 5.32.8 applies to classified fixed baths and swimming facilities; the obligations fall on the operator. A builder or renovator of a pool is named here only as the party likely to execute the design, which the text does not state.",
     "Transitional dates for indoor pools and therapy baths first permitted before 1 October 2019 (from 1 October 2022) appear in the same passages and were not separately analysed.",
-    "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
+    "Read in the Codex copy of VLAREM II (`flemish-vlarem-ii-1995`, SHA-256 1acee144…), which holds the article versions in force on 6 December 2026. Its table of contents lists section 5.32.8 with no end date, and the saved VLAREM II amendment decrees of 12 September 2025 and 1 October 2026 do not touch them. Future article versions that Codex lists but the copy leaves out were not checked one by one. Verify the authentic Gazette text, the classification rubric and any permit-specific conditions before use.",
+    "Register entry: the environmental permit conditions of a classified installation (REG-21d350fa). The rules bind the operator; a contractor who builds or renovates such a pool is bound only through the operator's order.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": null
