@@ -850,7 +850,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-cao-2026-03-19-landing-job-supplementary-allowance',
-    title: 'PC 124 CAO of 19 March 2026 on the Constructiv supplementary allowance for a landing job with one-fifth time credit (199087/CO/124)',
+    title:
+      'PC 124 CAO of 19 March 2026 on the Constructiv supplementary allowance for a landing job with one-fifth time credit (199087/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004228.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -860,7 +861,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-cao-2026-03-19-pension-solidarity-regulations',
-    title: 'PC 124 CAO of 19 March 2026 amending and coordinating the sector pension and solidarity regulations (199072/CO/124), with the FOD WASO erratum',
+    title:
+      'PC 124 CAO of 19 March 2026 amending and coordinating the sector pension and solidarity regulations (199072/CO/124), with the FOD WASO erratum',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-004040.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -870,7 +872,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution',
-    title: 'PC 124 CAO of 7 May 2026 fixing the quarterly lump-sum contribution to the Constructiv subsistence fund (200169/CO/124)',
+    title:
+      'PC 124 CAO of 7 May 2026 fixing the quarterly lump-sum contribution to the Constructiv subsistence fund (200169/CO/124)',
     url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2026-011437.pdf',
     how: 'fetch',
     authority: 'CAO',
@@ -3173,7 +3176,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-time-credit-cao-binding-2026-09-15',
-    title: 'Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on time credit with a reason (199119/CO/124), Official Gazette of 7 October 2026',
+    title:
+      'Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on time credit with a reason (199119/CO/124), Official Gazette of 7 October 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-10-07&numac=2026202182',
     how: 'fetch',
     authority: 'LEGISLATION',
@@ -3183,7 +3187,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15',
-    title: 'Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on holiday pay for certain invalid construction workers (199121/CO/124), Official Gazette of 7 October 2026',
+    title:
+      'Royal decree of 15 September 2026 making binding the PC 124 CAO of 5 February 2026 on holiday pay for certain invalid construction workers (199121/CO/124), Official Gazette of 7 October 2026',
     url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-10-07&numac=2026202191',
     how: 'fetch',
     authority: 'LEGISLATION',
