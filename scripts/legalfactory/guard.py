@@ -74,7 +74,11 @@ class Reader:
 def changed_files(root, base_commit, worktree):
     args = ["diff", "--name-status", "--no-renames", "-z", base_commit] + ([] if worktree else ["HEAD"])
     parts = _git(root, *args).decode().split("\0")
-    return [(parts[i], parts[i + 1]) for i in range(0, len(parts) - 1, 2)]
+    changes = [(parts[i], parts[i + 1]) for i in range(0, len(parts) - 1, 2)]
+    if worktree:  # files not yet added to git are new in the working tree too
+        untracked = _git(root, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")
+        changes += [("A", path) for path in untracked if path]
+    return changes
 
 
 def _json(raw):

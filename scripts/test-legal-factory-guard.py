@@ -132,6 +132,13 @@ class GuardTest(unittest.TestCase):
         self.commit()
         self.assertEqual(self.check(), [])
 
+    def test_worktree_mode_counts_untracked_improvement_results(self):
+        d0, d1 = digest(record(1)), digest(record(1, "improved"))
+        self.base(record(1), results_={"r.json": result("r", [item(1, d0, d0)], phase="INITIAL_REVIEW")})
+        self.prop(record(1, "improved"))
+        self.res("imp.json", result("imp", [item(1, d0, d1)]))  # not added to git yet
+        self.assertEqual(self.check(worktree=True), [])
+
     def test_two_step_improvement_chain_passes(self):
         d0, d1, d2 = (digest(record(1, c)) for c in ("original", "step", "final"))
         self.base(record(1), results_={"r.json": result("r", [item(1, d0, d0)], phase="INITIAL_REVIEW")})
