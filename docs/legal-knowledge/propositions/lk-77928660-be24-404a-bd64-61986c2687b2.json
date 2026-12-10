@@ -118,42 +118,90 @@
       "versionStart": "2015-06-01",
       "versionEnd": "",
       "quote": "In het attest van goedkeuring besluit de erkende milieudeskundige zonder dubbelzinnigheid dat de houder al of niet in overeenstemming is met de voorschriften van een code van goede praktijk in functie van het in de houder op te slagen gas."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De opslagplaatsen voor gevaarlijke gassen, vermeld in artikel 5.17.3.3.1, §2, beantwoorden aan de voorschriften van artikel 5.17.3.3.1, 5.17.3.3.2, 5.17.3.3.3, 5.17.3.3.8, 5.17.3.3.9, 5.17.3.3.10, 5.17.3.3.11, §§ 4, 5, 6, 7, 8 en 9, 5.17.3.3.12, 5.17.3.3.13, 5.17.3.3.14 en 5.17.3.3.15, alsook aan de volgende voorschriften:"
     }
   ],
   "actor": {
     "text": "The operator of a store of dangerous gases in fixed tanks for gases other than commercial propane, butane or their mixtures, and the environmental expert in the discipline of containers for gases or dangerous substances.",
-    "evidenceIds": ["e1", "e11"]
+    "evidenceIds": [
+      "e1",
+      "e11"
+    ]
   },
   "action": {
     "text": "Has the tank built for its gas under a code of good practice, hydraulically tested in the expert's presence, marked with an identification plate and approved by the expert's certificate.",
-    "evidenceIds": ["e2", "e4", "e8", "e11"]
+    "evidenceIds": [
+      "e2",
+      "e4",
+      "e8",
+      "e11"
+    ]
   },
   "conditions": [
     {
       "text": "During the test the tank shows no leak and no permanent deformation.",
-      "evidenceIds": ["e5", "e6"]
+      "evidenceIds": [
+        "e5",
+        "e6"
+      ]
     },
     {
       "text": "The plate lists the constructor's name or mark, serial number, capacity, maximum service pressure, test pressure and the letter E with the test date and the expert's stamp; for buried tanks the marks are also stamped on the manhole edge.",
-      "evidenceIds": ["e8", "e9", "e10"]
+      "evidenceIds": [
+        "e8",
+        "e9",
+        "e10"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "The test pressure may be raised at the constructor's request if it declares in writing that this causes no excessive stress in the tank.",
-      "evidenceIds": ["e7"]
+      "evidenceIds": [
+        "e7"
+      ]
+    },
+    {
+      "text": "Stores existing on 1 May 1999 are outside arts. 5.17.3.3.4 to 5.17.3.3.7; art. 5.17.3.3.17 sets their own marking and first-inspection rules instead.",
+      "evidenceIds": [
+        "e12",
+        "e13"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Article versions recorded as in force from 1 June 2015.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Hydraulic test at 1.33 x the maximum service pressure in kg/cm², rounded up to the next unit.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "limitations": [
@@ -163,6 +211,14 @@
     "These rules mainly bind the tank constructor and the expert; for a contractor they matter only when it buys, installs or operates such a tank.",
     "For Flie: no function beyond storing the approval certificate as a dated document.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": null
 }

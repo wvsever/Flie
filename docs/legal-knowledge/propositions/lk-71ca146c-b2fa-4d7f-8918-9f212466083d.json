@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "VLAREM archived geotechnical boring execution and backfilling",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": [
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -24,7 +26,7 @@
       "versionId": "",
       "versionStart": "2019-10-01",
       "versionEnd": "",
-      "quote": "3. Bij het boren in zand onder de grondwaterstand, wordt het waterpeil in het boorgat ongeveer gelijk gehouden met de grondwaterstand, ter voorkoming van grondopstijging in de voerbuizen."
+      "quote": "3. Bij het boren in zand onder de grondwaterstand, wordt het waterpeil in het boorgat ongeveer gelijk gehouden met de grondwaterstand, ter voorkoming van grondopstijging in de voerbuizen. Bij het voorkomen van artesisch grondwater is het nodig het waterpeil in het boorgat voldoende hoger dan het grondwaterpeil in te stellen."
     },
     {
       "id": "e3",
@@ -49,40 +51,63 @@
   ],
   "actor": {
     "text": "Drilling company carrying out geotechnical borings.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Advance the casing continuously with the drilling tool never more than 0.5 m below it, keep the borehole water level about equal to groundwater when drilling in sand, and seal and backfill each boring bottom-up immediately after the test.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4"
+    ]
   },
   "conditions": [
     {
       "text": "Water-level rule applies when drilling in sand below the groundwater table; with artesian groundwater the level must be set sufficiently higher.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Borings need not all be sealed where the contract documents say otherwise, specifying which ones.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Backfill immediately after the test, during withdrawal of the casing.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Drilling tool never more than 0.5 m below the casing.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "limitations": [
     "Annex 5.53.1 is the code of good practice for drilling; the passage text includes amendment notes dated 2009, 2014, 2017 and 2019, so the archived consolidation may not reflect later changes, including any update of the cited ISO standards or the SB260 standard specification.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
     "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": null
 }
