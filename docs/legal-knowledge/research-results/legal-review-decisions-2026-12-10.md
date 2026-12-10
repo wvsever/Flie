@@ -6,128 +6,128 @@ A reviewed proposition is reviewed by Fable or Opus against the saved texts; it 
 
 After the decisions, the stock limitation "Unreviewed research proposition" on each decided proposition was replaced by "Research proposition reviewed by Fable (or Opus) against the saved texts, not validated", or "rejected by Fable (or Opus)", and each review's `propositionSha256` was recorded again for the changed text; the decision and notes did not change.
 
-While this review ran, other sessions recorded review decisions and second-opinion corrections on main for some of the same propositions. When the branches were merged, main's decision was kept on the 148 propositions it had already decided. On 142 others, main's corrections changed text that a reviewer here had already decided; Opus re-read those against the saved texts after the merge and recorded the decision again for the merged text, adopting main's correction where it was more accurate.
+While this review ran, other sessions recorded review decisions and second-opinion corrections on main for some of the same propositions. When the branches were merged, main's decision was kept on the 148 propositions it had already decided. On 142 others, main's corrections changed text that a reviewer here had already decided; Opus re-read those against the saved texts after the merge and recorded the decision again for the merged text, adopting main's correction where it was more accurate. A second merge, after main had moved again, kept main's removal of 16 duplicate propositions and merged main's newer corrections into 158 propositions decided here; Opus re-checked those in the same way. Of the 158, 156 decisions held, one rejected proposition was reviewed after main rewrote it as annulled history (lk-6cb3b27c), and one was left proposed because main added a conflicting regime from the Walloon gas technical regulation (lk-0acfdf22). Lists below therefore may name a proposition that no longer exists or whose final decision differs from the list's table; the proposition file is authoritative.
 
-The counts below are taken from the propositions after the merge. Fable recorded 698 reviewed and 67 rejected decisions; Opus recorded 2707 reviewed and 1165 rejected; 493 are left proposed.
+The counts below are taken from the propositions after the merge. Fable recorded 587 reviewed and 64 rejected decisions; Opus recorded 2802 reviewed and 1167 rejected; 492 are left proposed.
 
 
-| List | Propositions | Fable reviewed | Fable rejected | Opus reviewed | Opus rejected | Left proposed |
-|---|---:|---:|---:|---:|---:|---:|
-| list-000 | 45 | 39 | 0 | 0 | 1 | 5 |
-| list-001 | 45 | 29 | 7 | 6 | 0 | 3 |
-| list-002 | 45 | 9 | 0 | 13 | 3 | 20 |
-| list-003 | 45 | 9 | 0 | 13 | 0 | 23 |
-| list-004 | 45 | 30 | 2 | 12 | 1 | 0 |
-| list-005 | 45 | 41 | 3 | 0 | 0 | 1 |
-| list-006 | 45 | 44 | 0 | 0 | 0 | 1 |
-| list-007 | 45 | 24 | 3 | 13 | 0 | 5 |
-| list-008 | 45 | 32 | 3 | 7 | 2 | 1 |
-| list-009 | 45 | 42 | 1 | 0 | 0 | 2 |
-| list-010 | 45 | 41 | 0 | 1 | 0 | 3 |
-| list-011 | 45 | 35 | 0 | 6 | 0 | 4 |
-| list-012 | 45 | 40 | 5 | 0 | 0 | 0 |
-| list-013 | 45 | 39 | 5 | 0 | 0 | 1 |
-| list-014 | 45 | 30 | 12 | 2 | 0 | 1 |
-| list-015 | 45 | 7 | 0 | 28 | 9 | 1 |
-| list-016 | 45 | 36 | 8 | 0 | 0 | 1 |
-| list-017 | 45 | 33 | 0 | 10 | 0 | 2 |
-| list-018 | 45 | 38 | 0 | 0 | 0 | 7 |
-| list-019 | 45 | 27 | 18 | 0 | 0 | 0 |
-| list-020 | 45 | 0 | 0 | 20 | 25 | 0 |
-| list-021 | 45 | 0 | 0 | 14 | 31 | 0 |
-| list-022 | 45 | 0 | 0 | 29 | 16 | 0 |
-| list-023 | 45 | 0 | 0 | 27 | 18 | 0 |
-| list-024 | 45 | 0 | 0 | 4 | 41 | 0 |
-| list-025 | 45 | 0 | 0 | 24 | 21 | 0 |
-| list-026 | 45 | 0 | 0 | 13 | 32 | 0 |
-| list-027 | 45 | 0 | 0 | 24 | 20 | 1 |
-| list-028 | 45 | 0 | 0 | 27 | 18 | 0 |
-| list-029 | 45 | 0 | 0 | 8 | 37 | 0 |
-| list-030 | 45 | 0 | 0 | 21 | 24 | 0 |
-| list-031 | 45 | 0 | 0 | 38 | 7 | 0 |
-| list-032 | 45 | 0 | 0 | 31 | 14 | 0 |
-| list-033 | 45 | 0 | 0 | 31 | 14 | 0 |
-| list-034 | 45 | 0 | 0 | 22 | 21 | 2 |
-| list-035 | 45 | 0 | 0 | 39 | 6 | 0 |
-| list-036 | 45 | 0 | 0 | 33 | 12 | 0 |
-| list-037 | 45 | 0 | 0 | 38 | 7 | 0 |
-| list-038 | 45 | 0 | 0 | 38 | 7 | 0 |
-| list-039 | 45 | 0 | 0 | 35 | 8 | 2 |
-| list-040 | 45 | 0 | 0 | 40 | 5 | 0 |
-| list-041 | 45 | 0 | 0 | 27 | 18 | 0 |
-| list-042 | 45 | 0 | 0 | 16 | 29 | 0 |
-| list-043 | 45 | 0 | 0 | 11 | 33 | 1 |
-| list-044 | 45 | 0 | 0 | 18 | 27 | 0 |
-| list-045 | 45 | 0 | 0 | 22 | 23 | 0 |
-| list-046 | 45 | 0 | 0 | 20 | 25 | 0 |
-| list-047 | 45 | 0 | 0 | 22 | 23 | 0 |
-| list-048 | 45 | 0 | 0 | 0 | 45 | 0 |
-| list-049 | 45 | 0 | 0 | 0 | 45 | 0 |
-| list-050 | 45 | 0 | 0 | 3 | 42 | 0 |
-| list-051 | 45 | 0 | 0 | 10 | 35 | 0 |
-| list-052 | 45 | 0 | 0 | 12 | 33 | 0 |
-| list-053 | 45 | 0 | 0 | 41 | 4 | 0 |
-| list-054 | 45 | 0 | 0 | 45 | 0 | 0 |
-| list-055 | 45 | 2 | 0 | 42 | 0 | 1 |
-| list-056 | 45 | 0 | 0 | 27 | 17 | 1 |
-| list-057 | 45 | 0 | 0 | 4 | 37 | 4 |
-| list-058 | 45 | 0 | 0 | 7 | 27 | 11 |
-| list-059 | 45 | 0 | 0 | 5 | 35 | 5 |
-| list-060 | 45 | 0 | 0 | 8 | 30 | 7 |
-| list-061 | 45 | 0 | 0 | 4 | 26 | 15 |
-| list-062 | 45 | 0 | 0 | 10 | 12 | 23 |
-| list-063 | 45 | 0 | 0 | 0 | 0 | 45 |
-| list-064 | 45 | 0 | 0 | 23 | 0 | 22 |
-| list-065 | 45 | 0 | 0 | 30 | 1 | 14 |
-| list-066 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-067 | 45 | 1 | 0 | 42 | 2 | 0 |
-| list-068 | 45 | 0 | 0 | 36 | 5 | 4 |
-| list-069 | 45 | 0 | 0 | 26 | 14 | 5 |
-| list-070 | 45 | 0 | 0 | 6 | 8 | 31 |
-| list-071 | 45 | 0 | 0 | 9 | 10 | 26 |
-| list-072 | 45 | 0 | 0 | 21 | 16 | 8 |
-| list-073 | 45 | 0 | 0 | 39 | 4 | 2 |
-| list-074 | 45 | 0 | 0 | 41 | 3 | 1 |
-| list-075 | 45 | 0 | 0 | 38 | 4 | 3 |
-| list-076 | 45 | 0 | 0 | 25 | 7 | 13 |
-| list-077 | 45 | 0 | 0 | 1 | 38 | 6 |
-| list-078 | 45 | 0 | 0 | 19 | 18 | 8 |
-| list-079 | 45 | 0 | 0 | 41 | 1 | 3 |
-| list-080 | 45 | 0 | 0 | 39 | 2 | 4 |
-| list-081 | 45 | 0 | 0 | 43 | 1 | 1 |
-| list-082 | 45 | 0 | 0 | 34 | 8 | 3 |
-| list-083 | 45 | 0 | 0 | 42 | 3 | 0 |
-| list-084 | 45 | 0 | 0 | 38 | 3 | 4 |
-| list-085 | 45 | 2 | 0 | 36 | 0 | 7 |
-| list-086 | 45 | 0 | 0 | 43 | 0 | 2 |
-| list-087 | 45 | 1 | 0 | 40 | 0 | 4 |
-| list-088 | 45 | 0 | 0 | 39 | 6 | 0 |
-| list-089 | 45 | 1 | 0 | 42 | 1 | 1 |
-| list-090 | 45 | 0 | 0 | 40 | 0 | 5 |
-| list-091 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-092 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-093 | 45 | 0 | 0 | 45 | 0 | 0 |
-| list-094 | 45 | 0 | 0 | 44 | 1 | 0 |
-| list-095 | 45 | 0 | 0 | 41 | 0 | 4 |
-| list-096 | 45 | 0 | 0 | 44 | 0 | 1 |
-| list-097 | 45 | 28 | 0 | 16 | 1 | 0 |
-| list-098 | 45 | 18 | 0 | 23 | 3 | 1 |
-| list-099 | 45 | 0 | 0 | 43 | 0 | 2 |
-| list-100 | 45 | 20 | 0 | 23 | 1 | 1 |
-| list-101 | 45 | 0 | 0 | 45 | 0 | 0 |
-| list-102 | 45 | 0 | 0 | 26 | 19 | 0 |
-| list-103 | 45 | 0 | 0 | 24 | 0 | 21 |
-| list-104 | 45 | 0 | 0 | 41 | 0 | 4 |
-| list-105 | 45 | 0 | 0 | 28 | 0 | 17 |
-| list-106 | 45 | 0 | 0 | 36 | 0 | 9 |
-| list-107 | 45 | 0 | 0 | 37 | 3 | 5 |
-| list-108 | 45 | 0 | 0 | 25 | 3 | 17 |
-| list-109 | 45 | 0 | 0 | 38 | 3 | 4 |
-| list-110 | 45 | 0 | 0 | 36 | 1 | 8 |
-| list-111 | 45 | 0 | 0 | 26 | 9 | 10 |
-| list-112 | 45 | 0 | 0 | 40 | 0 | 5 |
-| list-113 | 45 | 0 | 0 | 40 | 0 | 5 |
-| **Total** | **5130** | **698** | **67** | **2707** | **1165** | **493** |
+| List | Propositions | Fable reviewed | Fable rejected | Opus reviewed | Opus rejected | Left proposed | Removed on main |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| list-000 | 45 | 39 | 0 | 0 | 1 | 5 | 0 |
+| list-001 | 45 | 29 | 7 | 6 | 0 | 3 | 0 |
+| list-002 | 45 | 9 | 0 | 13 | 3 | 20 | 0 |
+| list-003 | 45 | 9 | 0 | 13 | 0 | 23 | 0 |
+| list-004 | 45 | 12 | 0 | 31 | 2 | 0 | 0 |
+| list-005 | 45 | 19 | 3 | 22 | 0 | 1 | 0 |
+| list-006 | 45 | 13 | 0 | 31 | 0 | 1 | 0 |
+| list-007 | 45 | 0 | 2 | 32 | 1 | 3 | 7 |
+| list-008 | 45 | 16 | 3 | 12 | 2 | 1 | 11 |
+| list-009 | 45 | 42 | 1 | 0 | 0 | 2 | 0 |
+| list-010 | 45 | 41 | 0 | 1 | 0 | 3 | 0 |
+| list-011 | 45 | 35 | 0 | 6 | 0 | 4 | 0 |
+| list-012 | 45 | 40 | 5 | 0 | 0 | 0 | 0 |
+| list-013 | 45 | 39 | 5 | 0 | 0 | 1 | 0 |
+| list-014 | 45 | 30 | 12 | 2 | 0 | 1 | 0 |
+| list-015 | 45 | 7 | 0 | 27 | 9 | 2 | 0 |
+| list-016 | 45 | 36 | 8 | 0 | 0 | 1 | 0 |
+| list-017 | 45 | 33 | 0 | 10 | 0 | 2 | 0 |
+| list-018 | 45 | 38 | 0 | 0 | 0 | 7 | 0 |
+| list-019 | 45 | 27 | 18 | 0 | 0 | 0 | 0 |
+| list-020 | 45 | 0 | 0 | 20 | 25 | 0 | 0 |
+| list-021 | 45 | 0 | 0 | 14 | 31 | 0 | 0 |
+| list-022 | 45 | 0 | 0 | 29 | 16 | 0 | 0 |
+| list-023 | 45 | 0 | 0 | 27 | 18 | 0 | 0 |
+| list-024 | 45 | 0 | 0 | 4 | 41 | 0 | 0 |
+| list-025 | 45 | 0 | 0 | 24 | 21 | 0 | 0 |
+| list-026 | 45 | 0 | 0 | 13 | 32 | 0 | 0 |
+| list-027 | 45 | 0 | 0 | 24 | 20 | 1 | 0 |
+| list-028 | 45 | 0 | 0 | 27 | 18 | 0 | 0 |
+| list-029 | 45 | 0 | 0 | 8 | 37 | 0 | 0 |
+| list-030 | 45 | 0 | 0 | 21 | 24 | 0 | 0 |
+| list-031 | 45 | 0 | 0 | 38 | 7 | 0 | 0 |
+| list-032 | 45 | 0 | 0 | 31 | 14 | 0 | 0 |
+| list-033 | 45 | 0 | 0 | 31 | 14 | 0 | 0 |
+| list-034 | 45 | 0 | 0 | 22 | 21 | 2 | 0 |
+| list-035 | 45 | 0 | 0 | 39 | 6 | 0 | 0 |
+| list-036 | 45 | 0 | 0 | 33 | 12 | 0 | 0 |
+| list-037 | 45 | 0 | 0 | 38 | 7 | 0 | 0 |
+| list-038 | 45 | 0 | 0 | 38 | 7 | 0 | 0 |
+| list-039 | 45 | 0 | 0 | 35 | 8 | 2 | 0 |
+| list-040 | 45 | 0 | 0 | 40 | 5 | 0 | 0 |
+| list-041 | 45 | 0 | 0 | 27 | 18 | 0 | 0 |
+| list-042 | 45 | 0 | 0 | 16 | 29 | 0 | 0 |
+| list-043 | 45 | 0 | 0 | 11 | 33 | 1 | 0 |
+| list-044 | 45 | 0 | 0 | 18 | 27 | 0 | 0 |
+| list-045 | 45 | 0 | 0 | 22 | 23 | 0 | 0 |
+| list-046 | 45 | 0 | 0 | 20 | 25 | 0 | 0 |
+| list-047 | 45 | 0 | 0 | 22 | 23 | 0 | 0 |
+| list-048 | 45 | 0 | 0 | 0 | 45 | 0 | 0 |
+| list-049 | 45 | 0 | 0 | 0 | 45 | 0 | 0 |
+| list-050 | 45 | 0 | 0 | 3 | 42 | 0 | 0 |
+| list-051 | 45 | 0 | 0 | 10 | 35 | 0 | 0 |
+| list-052 | 45 | 0 | 0 | 12 | 33 | 0 | 0 |
+| list-053 | 45 | 0 | 0 | 41 | 4 | 0 | 0 |
+| list-054 | 45 | 0 | 0 | 45 | 0 | 0 | 0 |
+| list-055 | 45 | 2 | 0 | 42 | 0 | 1 | 0 |
+| list-056 | 45 | 0 | 0 | 27 | 17 | 1 | 0 |
+| list-057 | 45 | 0 | 0 | 4 | 37 | 4 | 0 |
+| list-058 | 45 | 0 | 0 | 7 | 27 | 11 | 0 |
+| list-059 | 45 | 0 | 0 | 5 | 35 | 5 | 0 |
+| list-060 | 45 | 0 | 0 | 8 | 30 | 7 | 0 |
+| list-061 | 45 | 0 | 0 | 4 | 26 | 15 | 0 |
+| list-062 | 45 | 0 | 0 | 10 | 12 | 23 | 0 |
+| list-063 | 45 | 0 | 0 | 0 | 0 | 45 | 0 |
+| list-064 | 45 | 0 | 0 | 23 | 0 | 22 | 0 |
+| list-065 | 45 | 0 | 0 | 30 | 1 | 14 | 0 |
+| list-066 | 45 | 0 | 0 | 44 | 0 | 1 | 0 |
+| list-067 | 45 | 1 | 0 | 42 | 2 | 0 | 0 |
+| list-068 | 45 | 0 | 0 | 36 | 5 | 4 | 0 |
+| list-069 | 45 | 0 | 0 | 26 | 14 | 5 | 0 |
+| list-070 | 45 | 0 | 0 | 6 | 8 | 31 | 0 |
+| list-071 | 45 | 0 | 0 | 9 | 10 | 26 | 0 |
+| list-072 | 45 | 0 | 0 | 21 | 16 | 8 | 0 |
+| list-073 | 45 | 0 | 0 | 39 | 4 | 2 | 0 |
+| list-074 | 45 | 0 | 0 | 41 | 3 | 1 | 0 |
+| list-075 | 45 | 0 | 0 | 38 | 4 | 3 | 0 |
+| list-076 | 45 | 0 | 0 | 25 | 7 | 13 | 0 |
+| list-077 | 45 | 0 | 0 | 1 | 38 | 6 | 0 |
+| list-078 | 45 | 0 | 0 | 19 | 18 | 8 | 0 |
+| list-079 | 45 | 0 | 0 | 41 | 1 | 3 | 0 |
+| list-080 | 45 | 0 | 0 | 39 | 2 | 4 | 0 |
+| list-081 | 45 | 0 | 0 | 43 | 1 | 1 | 0 |
+| list-082 | 45 | 0 | 0 | 34 | 8 | 3 | 0 |
+| list-083 | 45 | 0 | 0 | 42 | 3 | 0 | 0 |
+| list-084 | 45 | 0 | 0 | 38 | 3 | 4 | 0 |
+| list-085 | 45 | 2 | 0 | 36 | 0 | 7 | 0 |
+| list-086 | 45 | 0 | 0 | 43 | 0 | 2 | 0 |
+| list-087 | 45 | 1 | 0 | 40 | 0 | 4 | 0 |
+| list-088 | 45 | 0 | 0 | 39 | 6 | 0 | 0 |
+| list-089 | 45 | 1 | 0 | 42 | 1 | 1 | 0 |
+| list-090 | 45 | 0 | 0 | 40 | 0 | 5 | 0 |
+| list-091 | 45 | 0 | 0 | 44 | 0 | 1 | 0 |
+| list-092 | 45 | 0 | 0 | 44 | 0 | 1 | 0 |
+| list-093 | 45 | 0 | 0 | 45 | 0 | 0 | 0 |
+| list-094 | 45 | 0 | 0 | 44 | 1 | 0 | 0 |
+| list-095 | 45 | 0 | 0 | 41 | 0 | 4 | 0 |
+| list-096 | 45 | 0 | 0 | 44 | 0 | 1 | 0 |
+| list-097 | 45 | 28 | 0 | 16 | 1 | 0 | 0 |
+| list-098 | 45 | 18 | 0 | 23 | 3 | 1 | 0 |
+| list-099 | 45 | 0 | 0 | 43 | 0 | 2 | 0 |
+| list-100 | 45 | 20 | 0 | 23 | 1 | 1 | 0 |
+| list-101 | 45 | 0 | 0 | 45 | 0 | 0 | 0 |
+| list-102 | 45 | 0 | 0 | 26 | 19 | 0 | 0 |
+| list-103 | 45 | 0 | 0 | 24 | 0 | 21 | 0 |
+| list-104 | 45 | 0 | 0 | 41 | 0 | 4 | 0 |
+| list-105 | 45 | 0 | 0 | 28 | 0 | 17 | 0 |
+| list-106 | 45 | 0 | 0 | 36 | 0 | 9 | 0 |
+| list-107 | 45 | 0 | 0 | 37 | 3 | 5 | 0 |
+| list-108 | 45 | 0 | 0 | 25 | 3 | 17 | 0 |
+| list-109 | 45 | 0 | 0 | 38 | 3 | 4 | 0 |
+| list-110 | 45 | 0 | 0 | 36 | 1 | 8 | 0 |
+| list-111 | 45 | 0 | 0 | 26 | 9 | 10 | 0 |
+| list-112 | 45 | 0 | 0 | 40 | 0 | 5 | 0 |
+| list-113 | 45 | 0 | 0 | 40 | 0 | 5 | 0 |
+| **Total** | **5130** | **587** | **64** | **2802** | **1167** | **492** | **18** |
 
 ## Follow-up for the registers
 
@@ -188,7 +188,7 @@ The reviewers noted the points below. They are not resolved by this report; each
 
 ## Re-check after the merge
 
-### Re-check list 0
+### Re-check after the first merge, list 0
 
 - Held: 35 (32 RESEARCH_REVIEWED, 3 REJECTED: lk-06e60156, lk-074bf45a, lk-27b82057). All were re-recorded as Opus with "Re-checked by Opus after merging later corrections (first decided by Fable|Opus)". Twelve were first decided by Fable, 23 by Opus. Every file kept its registerId.
 - Changed decision: 0. Left PROPOSED: 0.
@@ -220,11 +220,11 @@ The reviewers noted the points below. They are not resolved by this report; each
   - lk-1b320aad: access holder in IX.d against URD in IX.e
 - fill changed nothing. I ran prettier on all 35 files. All 35 pass validate (quotes, dates, review digest).
 
-### Re-check list 1
+### Re-check after the first merge, list 1
 
 All 35 earlier decisions hold for the merged claims and were recorded again by Opus with the same register entry: 34 research reviewed, 1 rejected (lk-34697d72). Where the merge had kept this branch's wording over main's: lk-33fb6d9b adopts main's group 1 condition (dispenser filling zones); lk-45e3b5d9 combines both (full § 2 group 3 quote, tanks keep existing status on permit renewal); lk-5ee016cc and lk-6e336f4e keep this branch's wording because main's additions (terrace heaters; contractor supplies on-site evidence) are not in the saved text; lk-5bbd26c3 and lk-714022ba keep this branch's wording with the same meaning. All of main's other corrections were kept.
 
-### Re-check list 2
+### Re-check after the first merge, list 2
 
 All 35 earlier decisions still hold against the merged claims and the saved texts. Each one was re-recorded with Opus as reviewer: 32 RESEARCH_REVIEWED and 3 REJECTED (a6449655, a95704cc, a9c102d4). No decision changed, no proposition was left PROPOSED, and every file kept its register ID.
 
@@ -252,7 +252,7 @@ All 35 earlier decisions still hold against the merged claims and the saved text
 - Prettier was run on the 35 files.
 - A `scripts/__pycache__` folder appeared while the checks ran, created by importing legal-review.py. It is gitignored and was removed.
 
-### Re-check list 3
+### Re-check after the first merge, list 3
 
 #### Result
 
@@ -294,6 +294,97 @@ All 35 earlier decisions still hold against the merged claims and the saved text
   - "PROPOSED, review null", "Unreviewed research" and "reviewed by Fable" became "Research proposition reviewed by Opus against the saved texts, not validated" in 13 files.
   - In lk-eae1d8c0 it became "Research proposition rejected by Opus".
 - lk-f7f01d06: corrected "not law; The" to "not law. The".
+
+### Re-check after the second merge, list 0
+
+- **Held, re-recorded by Opus (RESEARCH_REVIEWED): 52.** First decided by Fable: 38; by Opus: 14.
+- **Changed decision: 0** (no file moved to REJECTED).
+- **Left PROPOSED (review set to null): 1** — lk-0acfdf22-3c6e-4598-9c73-03c32d8da3bb. Main added R.T. Gaz arts. 20 and 100, which set a different regime from the CWaPE regulation's IV.c and III.c.4: a deadline set by the GRD instead of two months, interruption ten working days after the notice instead of shutdown within fourteen, and network-driven costs on the GRD. Main's limitation says which regime governs "is a question for the company's adviser". Under D-17105b00 a conflict between sources or an open question for a human stays PROPOSED. It may also belong in the open-question register (D-047877e9) if Flie ever relies on it.
+
+#### Register changes
+- Six Flemish accessibility files now use REG-c97f52f6 (Building accessibility) instead of REG-21d350fa. Main had moved them there, so the old registerId no longer matched regulatoryIds: lk-03602093, lk-075e9aba, lk-1503c4ad, lk-177535e9, lk-2f13166b and lk-42149d7f.
+- lk-3710ff81 also moved to REG-c97f52f6, which main made the first entry; REG-21d350fa is still on that file.
+
+#### Merge conflicts fixed (main's version adopted or combined)
+- **lk-13e180eb.** The merge kept our old source note ("a whole Gazette issue") alongside main's rebound excerpt passage IDs. Main's limitations are adopted: the excerpt rebinding note, the Justel lists of implementing decrees, the note on why it is kept next to lk-9ba98842, and the commencement check. They replace our vaguer "not verified" limitation. The final limitation keeps the "reviewed by Opus" wording.
+- **lk-2a87b1a9.** Same issue, and our limitation cited p-99ebfab4, a passage ID that no longer exists. Main's limitations are adopted (excerpt note, context passage p-ea182ef7, commencement of the coordination title). Our fuller art. 7, § 1 wording is kept in place of main's shorter one. The final limitation keeps the "reviewed by Opus" wording.
+- **lk-4eb332fc.** The merge attached the thermal-quality quote to the action as e5. Main's evidence, action and condition are adopted: e5 is the introductory sentence and e6 the thermal and energy item, and the condition now also names energy saving and recovery.
+- **Kept ours on purpose:**
+  - lk-0acfdf22: title "after sending", which matches "qui suivent l'envoi".
+  - lk-0a19d790: evidence passage. Both IDs exist, the evidence order simply differed, and the current one validates.
+  - lk-0a19d790: both second-opinion entries were kept.
+
+#### Main's corrections accepted as merged
+All of main's other corrections, already present in the merged files, were checked against the saved texts and kept. Examples spot-checked directly in the archive:
+- CoBAT art. 245 title (lk-2ad7c532).
+- Brudalex art. 1.1, marker [5 covering 48° to 54° (lk-2c80ae49).
+- Brudalex art. 1.7 § 1, including points 5 and 6 (lk-2f748e43, lk-583680d9).
+- 2019 decree art. 29 (flat 50,000 euro guarantee) and art. 44 (indexation) (lk-40976c29, lk-38a3ecd7).
+- Ordinance art. 2, 8°, d) Vivaqua (lk-40976c29).
+- Rubric 51 thresholds (lk-38f9f27b).
+- Decree art. 49 commencement (lk-2517d7ce, lk-13e180eb).
+- Justel implementing-decree list (lk-13e180eb, lk-2a87b1a9).
+Main's R.T. Gaz follow-up quotes and its Gazette rebinding were also accepted.
+
+#### Wording and checks
+- "Reviewed by Fable" limitation wording was changed to "reviewed by Opus" in lk-23cf63e2, lk-418079a9, lk-52659ff9, lk-52699fd6 and lk-54d1b14b. No "Unreviewed" text remains in these files.
+- All 53 files pass the proposition validator: quotes are exact in their cited passages, and the 52 reviews have fresh digests.
+- `fill` changed nothing, prettier was run on the 53 files, and nothing was committed.
+
+### Re-check after the second merge, list 1
+
+All 53 files were compared three ways (ours, main, merged), the changed claims were read against the saved texts, and every review was recorded again by Opus. Every quote is an exact substring of its passage, and the version dates match the archive (checked with the validator in `legal-review.py`, using the `Archive` dates). All 53 reviews are now fresh.
+
+- Held: 52 (51 RESEARCH_REVIEWED, 1 REJECTED: lk-8a30f7e7. The noise-measurement method sets no duty for a construction company, and its entry into force is not in the saved texts.)
+- Changed: 1. lk-6cb3b27c went from REJECTED to RESEARCH_REVIEWED. Main's rewrite now records the annulled § 6 wording as history, with ruling 174/2025, special act arts. 8 and 9, and successor lk-33a546b7. That removes the reason for the rejection.
+- Left PROPOSED: 0.
+- Register changed to REG-c97f52f6 (building accessibility), following main's regulatoryIds: lk-65ee9c0f, lk-76fc1da8, lk-8a8d40fb, lk-9e4b67ca, lk-9ef87052, lk-9ad63b64 (REG-21d350fa kept as its second ID).
+
+#### Merge defects repaired, using main's version
+- lk-8a22bb26: the merge dropped main's evidence e5-e7 (federal Code art. 40), but two claims still cited them, so the file failed validation. The evidence was restored from main.
+- lk-7635c930: the action cited e7, which in the merged file is the fifteen-day extension quote. Main's quote on the invitation to submit defence and ask to be heard (art. 313/4) was added as e8, and the action now cites e1, e3 and e8.
+- lk-ab57f615 and lk-ae17c398: the merged files kept ours' "R.T. GAZ ... was not read", while they now hold main's R.T. Gaz evidence (art. 17 § 2; arts. 99 and 100). Main's limitation saying that these articles were read was adopted. Both were checked against the saved Wallex text.
+
+#### Main's alternatives combined or weighed
+- lk-927153b1: main's fuller claim wording (the guarantee is "used by priority on the site of the abandoned project, in consultation with the municipality") was adopted, keeping ours' split quotes e2 and e5.
+- lk-5c340243: ours' limitation on the Book V / Book VI language difference was kept. It is fuller than main's and matches lk-13e180eb.
+- lk-8321a951: ours' longer e5 quote, which includes the agent's duty to report and seal, was kept.
+
+#### Other main corrections checked and accepted
+These were already in the merged files and were checked against the saved texts:
+- Justel implementing-decree lists for RENOLUTION and the road-works decree.
+- Gazette Dutch parallel quotes.
+- Brudalex arts. 1.3 to 1.7.
+- R.T. Gaz arts. 15, 19, 87, 98 and 100.
+- Decree art. 44 indexation.
+- The art. 231 extension.
+- The 2011 amendment of accessibility art. 19.
+- LEZ Code art. 3.4.1/1 and decree art. 19.
+
+#### Wording
+The reviewer wording in the last limitation was changed from "reviewed by Fable" to "reviewed by Opus" in lk-66af3a45, lk-782921fa, lk-9ba98842, lk-ae7bda90 and lk-b08dea4d. No "Unreviewed research proposition" text remains.
+
+#### Not run
+`legal-review.py fill` was not run on the whole repository, because it rewrites other agents' files. My two evidence edits already validate with the archive's dates.
+
+### Re-check after the second merge, list 2
+
+All 52 files were compared three ways (current merged file, ours, main) and re-recorded by Opus with notes beginning "Re-checked by Opus after merging later corrections (first decided by ...)".
+
+- **Held:** 52 (50 RESEARCH_REVIEWED, 2 REJECTED: lk-d5db7dd0 and lk-eae1d8c0). No decision changed and none was left PROPOSED.
+- **Register changed:** 9 Flemish accessibility propositions now use REG-c97f52f6 (Building accessibility), following main's move of their `regulatoryIds`: lk-b18e1d86, c4ccdc49, cfa6e094, d5dbf86c, d74b5936, e2677e02, f2b5e5d4, fabccf74 and ffee1d46. Their old registerId (REG-21d350fa) was no longer among the regulatoryIds.
+- **Main's corrections:** in most files the merge had already taken main's version (new quotes, claims, limitations, the Gazette-excerpt rebinding). Each was checked against the saved passages and kept.
+- **Conflicts where the merge had kept ours, now fixed:**
+  - lk-ba18c6a4: the evidence still pointed to the old whole-issue Gazette hash and passages and failed validation. I adopted main's rebinding to the excerpt and rebound our extra quote e21 to excerpt passage p-beb6e2c8…, where it appears exactly. I also adopted main's source limitation and updated the passage ID in the art. 3 limitation.
+  - lk-bc2b4cc7: I adopted main's fuller limitation on the archived ministerial decree and main's language-version limitation, which adds that the cumulative or alternative reading is unsettled. I kept the contractor-relevance note.
+  - lk-eae1d8c0: I adopted main's limitations, which give the rebound passage ID and the commencement note that art. 8 is not in force. The final limitation now reads "Research proposition rejected by Opus".
+  - lk-f7f01d06: I adopted main's R.T. Gaz limitation, since main's art. 57 claim is in the file. I kept ours' punctuation fix in the first limitation.
+- **Combined correction:** in lk-fdf0866c, main's remark that art. 188/4 has no new-inquiry paragraph for the Government was misleading. I added a quote of art. 188/4 § 4 (new evidence e14), under which the Government checks whether new inquiry steps are needed, and extended the condition. I filled the version dates for this one file only.
+- **Limitation wording fixed:**
+  - "reviewed by Fable" changed to Opus in cf46470c, d4cec883 and e31b338b.
+  - "Unreviewed research (PROPOSED)" changed to "reviewed by Opus … not validated" in dfb25206 and eb38a7bb.
+  - "(PROPOSED, review null)" removed in e5e17a16.
+- **Checks:** every file validates with its review, including exact quotes, evidence use and fresh digests. Prettier was run on the 52 files. Nothing was committed.
 
 ## list-000
 
