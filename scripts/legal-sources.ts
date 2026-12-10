@@ -3209,6 +3209,27 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '4ced82c4ce93d85eec9598bb58fe19aae55d8490bb101848e1257dfeb95670af',
   },
   {
+    id: 'limosa-trainees-act-2013-11-11',
+    title:
+      'Act of 11 November 2013 amending chapter 8 of title IV of the Programme Act (I) of 27 December 2006 and the Social Penal Code (Limosa, trainees)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2013/11/11/2013206405/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e86babb7a22e2430b5ab3124ff0acbcab70667c1572fb610369fc99547966807',
+  },
+  {
+    id: 'sunday-work-distribution-royal-decree-1987-12-03',
+    title: 'Royal decree of 3 December 1987 on Sunday work in the distribution sector',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/1987/12/03/1987012937/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50',
+  },
+  {
     id: 'fod-waso-codex-book-x-title-5-maternity-protection',
     title:
       'Codex on well-being at work, book X title 5 on maternity protection, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
@@ -7484,6 +7505,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: 'fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66',
+  },
+  {
+    id: 'walloon-codt-r-iv-1-1-nomenclature-wallex-2025',
+    title:
+      'Walloon CoDT regulatory part, annex to art. R.IV.1-1 (nomenclature of exempt, limited-impact and architect-free works), Wallex consolidated version applicable from 1 May 2025, French',
+    url: 'https://wallex.wallonie.be/files/medias/10/Annexe_article_R.IV.1-1.pdf',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517',
   },
   {
     id: 'walloon-premiums-ministerial-decree-2019-05-27',
