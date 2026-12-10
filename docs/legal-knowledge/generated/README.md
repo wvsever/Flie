@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 951. Passage ranges: 117581.
+Sources: 952. Passage ranges: 117593.
 
 ## Extraction status
 
-- EXTRACTED: 929
+- EXTRACTED: 930
 - EXTRACTED_WITH_GAPS: 10
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -867,6 +867,7 @@ Sources: 951. Passage ranges: 117581.
 | [Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX)](sources/special-act-institutional-reform-1980-08-08.md) | VERIFIED | EXTRACTED | 238 |
 | [Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)](sources/subcontracting-act-2024-05-15.md) | VERIFIED | EXTRACTED | 252 |
 | [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
+| [Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text](sources/sunday-work-education-boarding-royal-decree-1979-11-09.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 17 October 2016 on the tachograph and driving and rest times, consolidated](sources/tachograph-royal-decree-2016.md) | VERIFIED | EXTRACTED | 94 |
 | [Ministerial decree of 9 July 2024 repealing arts. 83 to 86bis of the ministerial decree of 26 November 1991 (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-ministerial-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 9 July 2024 amending arts. 71, 71ter, 137, 138bis and 154 of the royal decree of 25 November 1991 on unemployment (compulsory electronic control card for temporarily unemployed workers), Justel text](sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md) | VERIFIED | EXTRACTED | 17 |
