@@ -23,6 +23,7 @@ REG = {
     "REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4": "P1",
     "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d": "P1",
     "REG-96ac678f-1845-4ae9-9916-89baa3ad985f": "P1",
+    "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9": "P1",  # Construction disputes: interim measures, penalty payments, expertise
     # P2: environment, permits, soil, waste, energy, subsidies and site-level regional rules
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362": "P2",
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c": "P2",

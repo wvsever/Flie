@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+  "kind": "deadline",
+  "title": "Judicial Code art. 1385bis, third and fourth paragraphs: a penalty payment cannot be forfeited before the decision that sets it has been served (betekend), and the judge may set a period after which only it can be forfeited",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De dwangsom kan niet worden verbeurd v��r de betekening van de uitspraak waarbij zij is vastgesteld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rechter kan bepalen dat de veroordeelde pas na verloop van een zekere termijn de dwangsom zal kunnen verbeuren"
+    }
+  ],
+  "actor": {
+    "text": "The party ordered under a penalty payment and the party that obtained it.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "No penalty is forfeited for non-compliance before service of the decision, nor before the end of any grace period the judge set.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Service (betekening) of the decision that sets the penalty is a precondition of forfeiture.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Forfeiture starts at the earliest on service, or after the period the judge fixed, whichever the decision provides.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "Service means formal service by a bailiff under the Judicial Code; whether a decision has been served, on whom and when are case facts Flie cannot know and must ask for. A copy received by e-mail or post is not shown by this text to be service.",
+    "The quotation of the third paragraph includes a broken character in the saved copy's extraction (\"vóór\" is read as \"before\").",
+    "For Flie (proposed DSP-P4, not built): the restriction record needs the service date and the operative grace period as verified inputs; without them any penalty exposure is shown as unknown, never as accruing (scenarios DSP-S02, DSP-S10, DSP-S16).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null
+}
