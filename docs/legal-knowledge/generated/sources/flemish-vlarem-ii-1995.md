@@ -17,6 +17,8 @@ Explicit source-ID mentions in regulatory register: [REG-d6256ca1-cf27-4201-b58a
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Codex text: version dates read from the converter's '(vanaf … tot …)' article headers; they are publisher metadata, not legal applicability.
+
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
 |---|---|---|---|---|
 | <a id="p-3fb423154c919387dada1580"></a>p-3fb423154c919387dada1580 |  |  | text-range | [text line 1 — text line 21](../../../../legal-sources/flemish-vlarem-ii-1995.txt#L1) |

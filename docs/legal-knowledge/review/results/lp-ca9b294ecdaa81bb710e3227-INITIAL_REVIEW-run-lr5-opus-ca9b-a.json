@@ -1,0 +1,735 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-ca9b294ecdaa81bb710e3227",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-ca9b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b6d9245692cdb6f4d2fdaebdd85683b3a3f53f63",
+  "startedAt": "2026-12-10T20:13:14Z",
+  "completedAt": "2026-12-10T20:19:36Z",
+  "assigned": [
+    "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+    "lk-17197679-8367-4b7a-9547-7dd4b539ba72",
+    "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6",
+    "lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07",
+    "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+    "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+    "lk-a8218031-50cb-4526-a771-1e9c6f7c786a",
+    "lk-c9f04e1b-7ff3-4904-8123-b16bb697be9d",
+    "lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41",
+    "lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07faa13f-d975-4d69-8ddb-e170c6e878f4",
+      "inputSha256": "04ae7c9d37191745874cc6fcf846a44d31ea024cb8592f1c7bbaf72979b4a59e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e6"],
+          "explanation": "The example 'building factory chimneys 40%' omits the qualifier in the same passage: the supplement is granted only to workers specialised in building factory chimneys, excluding those employed on the ground (the same limit applies to the 50% for repairing factory chimneys). The quoted examples are otherwise exact (sewer trenches >= 1.70 m 10%, unstable demolition 25%, weather vanes 100%, shell work in open space 10-40% by height band, scaffolding > 15 m 25%), the roofer exclusion and the art. 24 limits (no combination within one article, 50% of the normal wage) are correctly read.",
+          "proposedCorrection": "In /conditions/0 write: 'building factory chimneys 40% (only for workers specialised in that work, not for those employed on the ground)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09c54faa235e00f8704646bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d3cf778c90849a909b091c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e778c38b2a904a9897916ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2d08947078792eb5449932",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7249aec97e19f7e38d8404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7064d8d68c5cadf4162bd44f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d35f2fce6f441104bb384bc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20204544745e16c3484fbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04ae7c9d37191745874cc6fcf846a44d31ea024cb8592f1c7bbaf72979b4a59e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Scope: PC 124 employers and their manual workers (art. 1 § 1 of the agreement); historical rule for 1 January 2009 to 31 December 2010 only, relevant to a Belgian construction company when checking or correcting records of that period."
+      },
+      "notes": "Art. 22 and art. 24 read in full; expiry (arts. 1 § 2 and 35) confirmed; clearly marked historical. One minor omission in an example."
+    },
+    {
+      "propositionId": "lk-17197679-8367-4b7a-9547-7dd4b539ba72",
+      "inputSha256": "95a4fa0c83a025671b8860bc80b8e93ff75800480a171ce66b0cac90858b4577",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3402db1ee9ff81d19e6cb4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e227b65353987df4125534cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-487f8fecee715df57b1bdb26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95a4fa0c83a025671b8860bc80b8e93ff75800480a171ce66b0cac90858b4577",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The agreement applies to PC 124 employers and their manual workers (art. 1) and was made generally binding by the royal decree of 7 October 2022; the rule is historical (1 September 2021 to 31 December 2022)."
+      },
+      "notes": "Art. 52 read in the deposited NL/FR text and in the Gazette annex (identical wording); trigger (voluntary departure or dismissal for serious cause within the year after obtaining the certificate) correctly stated; art. 75 survival clause correctly excludes chapter 6; 174205/CO/124 confirmed in the annex 2 heading of the Gazette text."
+    },
+    {
+      "propositionId": "lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6",
+      "inputSha256": "2ceb7ec9c79c7fc085499fdb32f646b6c0e2c5da8270260bae3a75c678468f7c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ec7249aec97e19f7e38d8404",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8140ed3b1b7fad253d73b878",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7064d8d68c5cadf4162bd44f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e778c38b2a904a9897916ce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2d08947078792eb5449932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ceb7ec9c79c7fc085499fdb32f646b6c0e2c5da8270260bae3a75c678468f7c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Scope: PC 124 employers and their manual workers (art. 1 § 1 of the agreement); historical rule for 1 January 2009 to 31 December 2010 only, relevant to a Belgian construction company when checking or correcting records of that period."
+      },
+      "notes": "Art. 23 B list and compressed-air bands (50/100/200/300%) and shift pattern match the text; supplements due only for time spent (art. 23 first sentence); art. 24 combination limits are pointed to in limitations. Historical only."
+    },
+    {
+      "propositionId": "lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07",
+      "inputSha256": "d9f47478eb3440343231d0d8f3ccfd2f3b06940be958e8c3ee034d75d19c5e15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The title says the worker repays 'on leaving within one year'. Art. 59 limits the trigger to leaving the company voluntarily or being dismissed for serious cause (dringende redenen); a dismissal for another reason or other termination does not trigger repayment. /conditions/0 is correct, but the title overgeneralises.",
+          "proposedCorrection": "Title: '... on leaving voluntarily or being dismissed for serious cause within one year after obtaining it (CAO 26 June 2023 art. 59)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e9"],
+          "missingSource": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27 p-6e3e2857f626a447929f0a1b (art. 4 § 2 replacing art. 82 § 1: expires 31 December 2026)",
+          "explanation": "The extension to 31 December 2026 is stated in /timing/0 but only the original end date (e9, 31 December 2024) is cited. I verified the three replacements of art. 82 § 1 in the archived Gazette texts (CAO 3 July 2025 art. 7: 31 December 2025; CAO 11 December 2025 art. 7: 31 March 2026; CAO 5 February 2026 art. 4 § 2: 31 December 2026), so the claim is right but not evidenced in the proposition.",
+          "proposedCorrection": "Add an evidence item quoting art. 4 § 2 of the CAO of 5 February 2026 (passage p-6e3e2857f626a447929f0a1b) and cite it in /timing/0; state that what applies from 1 January 2027 is unknown.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e8"],
+          "explanation": "Art. 60 (a training clause may be added under art. 22bis of the Act of 3 July 1978) is not an exception to art. 59; the proposition itself calls it 'a different mechanism'. Listing it under exceptions misstates the logic.",
+          "proposedCorrection": "Move the art. 60 sentence to limitations (related mechanism) and leave exceptions empty.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4896ce0289f032161d25194e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce8d444012dc6704ab7a7acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4916a697ae1524159d220e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1674c477262a19cf2ed8a9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3e2857f626a447929f0a1b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Other source (pc124-training-extension-cao-2026-02-05-binding-2026-08-27): art. 82 § 1 replaced, end 31 December 2026."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring the CAO of 26 June 2023 generally binding: not archived, so binding force of the base agreement is unverified (the extension agreements are binding)."
+      ],
+      "attestation": {
+        "propositionSha256": "d9f47478eb3440343231d0d8f3ccfd2f3b06940be958e8c3ee034d75d19c5e15",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to PC 124 employers and their manual workers; art. 59 is in Title III chapter 6, fixed term, running to 31 December 2026 after three verified extensions."
+      },
+      "notes": "Substance correct (identical wording to 2021 art. 52). Three minor edits: title trigger, evidence for the 2026 end date, art. 60 out of exceptions."
+    },
+    {
+      "propositionId": "lk-7f5f1785-9353-429a-91e7-9a598bafd168",
+      "inputSha256": "6f23056065f65625854e3605ef3cc4c10f9dc93b8af7248f3d8b56fb88adb004",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d35f2fce6f441104bb384bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2d08947078792eb5449932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-594f940538117a3cc870862a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f23056065f65625854e3605ef3cc4c10f9dc93b8af7248f3d8b56fb88adb004",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Scope: PC 124 employers and their manual workers (art. 1 § 1 of the agreement); historical rule for 1 January 2009 to 31 December 2010 only, relevant to a Belgian construction company when checking or correcting records of that period."
+      },
+      "notes": "Art. 25 rendered exactly; historical only; independent welfare-at-work PPE duties noted."
+    },
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "56df212046455eea6999a37a2cb36d69df6bc492f6d2a2476a565e6d7a700a45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e1", "e8", "e7"],
+          "explanation": "Art. 7 § 3 literally says the CAO training is due when the foreign training does not meet § 2, OR proof is not submitted, OR 'een van de door artikel 6 ... voorziene gelijkstellingen niet kan worden ingeroepen' (deposited FR text: 'qu'une des dispenses prevues par l'article 6 ... ne peut etre invoquee'). The proposition adopts that literal OR as the operative logic ('i.e. or'). Read so, the training would be due whenever any single art. 6 ground is unavailable (every worker lacks some of the five grounds), and also where the foreign training fails § 2 although the worker meets another art. 6 ground. That contradicts art. 6, under which a worker who proves any one ground 'voldoet aan de verplichting', and § 1 (a valid VCA from another EU country is assimilated). The coherent reading with art. 6 is: the training is due within one month only when the foreign training is not assimilated under § 1 or § 2 (fails § 2 or no proof) AND no art. 6 ground can be invoked. A rule built from the current text would demand training from workers who are exempt.",
+          "proposedCorrection": "Keep the literal wording quoted, but state the trigger as: the foreign training is not assimilated (it does not meet § 2 or no proof is submitted) and none of the art. 6 equivalences can be invoked; add that this reading follows from art. 6 and § 1 and is an interpretation of an ambiguous drafting ('een van ... niet'), not the text itself. Remove 'i.e. or' as the governing logic. If an improver disagrees, record both readings and route to NEEDS_HUMAN rather than asserting the literal OR.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "missingSource": "pc124-basic-safety-cao-binding-2024-02-21 (CAO 14 September 2023 art. 4); pc124-safety-cao-binding-2026-09-03 (CAO 19 March 2026 arts. 3-5); royal-decree-2001-01-25 art. 50septies",
+          "explanation": "Art. 7 § 3 refers to the art. 6 equivalences, whose third indent (5 years' experience) the CAO of 14 September 2023 replaced from 15 April 2023 (5 years within 10 instead of 15 years); the limitation does not say so. The CAO of 19 March 2026 (in force 1 April 2026) only adds arts. 11/1-11/3 on refresher training and does not touch art. 7, so the 'not checked' note can be closed. Art. 50septies of the royal decree of 25 January 2001 (comparable training under another EU member state, for employers established there) is the statutory counterpart for foreign training and is not mentioned.",
+          "proposedCorrection": "In limitations: note the 2023 change to art. 6 (5 years within the last 10 years from 15 April 2023), record that the 2026 amendment leaves art. 7 unchanged, and point to art. 50septies of the royal decree of 25 January 2001 for posted workers of EU employers.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56df212046455eea6999a37a2cb36d69df6bc492f6d2a2476a565e6d7a700a45",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The CAO of 12 May 2022 applies to PC 124 employers and their manual workers, is generally binding (royal decree of 17 February 2023) and open-ended; art. 7 is unchanged by the 2023 and 2026 amendments."
+      },
+      "notes": "Deposited NL/FR text (pc124-cao-2022-05-12-basic-safety.pdf) checked for art. 7 § 3: both languages say 'one of'. Wording and one-month window otherwise correct."
+    },
+    {
+      "propositionId": "lk-a8218031-50cb-4526-a771-1e9c6f7c786a",
+      "inputSha256": "4f8adec8daba755ba7b727ea46ead23c6e96df3bec74b57720c876fea8e43b38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "The title says 'activities forbidden for young workers'. Art. 5 refers to activities not allowed under the Code (formerly RD 3 May 1999 on young people at work); under art. X.3-2, 1 e) of the Code that category includes student-workers under a student employment contract of any age, and art. X.3-11 lifts the ban for student-workers of at least 18 only under cumulative conditions. 'Young workers' may be read as under-18 only.",
+          "proposedCorrection": "Title: '... no activities forbidden to young people at work (which includes student-workers of any age) under the Code on well-being at work, book X title 3 (formerly royal decree of 3 May 1999)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "/conditions/0 (art. 6 risk analysis) and /timing/0 (basic safety training within 5 working days under art. 8bis of the CAO of 12 May 2022) are separate duties, not conditions or timing of the art. 5 prohibition.",
+          "proposedCorrection": "Move both to limitations as related duties (or separate propositions) and leave conditions and timing empty for art. 5.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf18eb95d7fe5f774b8531f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189c3f2443bd948b13928702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3a71b513e730ef08f43759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "wellbeing-at-work-code-2017 art. X.3-11 (with X.3-2 definitions read alongside)."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 May 1999 on the protection of young people at work: not archived (replaced by Code book X title 3, read).",
+        "No royal decree declaring the CAO of 11 September 2014 (123592/CO/124) generally binding is archived; binding force for non-member employers unverified.",
+        "Code annex X.3-1 (list of forbidden agents, processes and work) not read."
+      ],
+      "attestation": {
+        "propositionSha256": "4f8adec8daba755ba7b727ea46ead23c6e96df3bec74b57720c876fea8e43b38",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to PC 124 employers employing students on Saturdays under art. 53bis of the CAO of 22 December 2005; the referenced ban comes from the Code on well-being at work, which applies to all employers."
+      },
+      "notes": "Art. 5 rendered faithfully; limitation on X.3-11 verified against the Code text. Minor title scope and structure edits."
+    },
+    {
+      "propositionId": "lk-c9f04e1b-7ff3-4904-8123-b16bb697be9d",
+      "inputSha256": "85939443c6eea1604ab17d5035521f19c4d5e37cb3e9a50a4467e6b22f5910a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "missingSource": "wellbeing-at-work-code-2017 / asbestos-codex-amendment-royal-decree-2025-12-19, annex VI.3-4 (points 1.A 5 and the working-time paragraph); existing proposition lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+          "explanation": "The limitation says the 2-hour rule and its exceptions are set by the Codex 'not read'. The binding text is archived: annex VI.3-4 as replaced by the royal decree of 19 December 2025 states that no worker may work longer than two hours uninterrupted in a hermetically sealed zone and that longer periods are allowed 'onder welomschreven voorwaarden' with a favourable opinion of the prevention adviser-occupational physician, and 1.A 5 requires a separate material airlock. A binding proposition (lk-03ea1704) already covers the time rule. The guidance proposition should link it and mark which details are FAQ-only: time counted from putting on PPE, the shower temperatures (given as an example), and inspectors' tolerance of a missing material airlock.",
+          "proposedCorrection": "Replace '(not read)' with a reference to Codex annex VI.3-4 as replaced by the royal decree of 19 December 2025 and to lk-03ea1704; add a relation to it; state that the PPE start point, shower temperatures and inspector tolerance come only from the FAQ.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85939443c6eea1604ab17d5035521f19c4d5e37cb3e9a50a4467e6b22f5910a0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Guidance on Codex book VI title 3 asbestos removal in a hermetically sealed zone, which a Belgian construction company carries out only as a recognised asbestos remover; labelled guidance, consistent with the binding annex VI.3-4."
+      },
+      "notes": "Quotes exact; correctly labelled guidance; binding text confirms the 2-hour limit, physician exception and material airlock."
+    },
+    {
+      "propositionId": "lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41",
+      "inputSha256": "a89e8494e6c774ba4a07df2b8d81923ba96e88ac43c88a186ed000c0b1147c85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e7", "e8"],
+          "missingSource": "pc124-agency-work-binding-2015-10-26, art. 3 of the CAO of 4 December 2014 (passage p-502fe3da9537254ce449a857)",
+          "explanation": "The condition says that for a PC 124 user the agency worker 'must have followed the 16-hour safety training' of the CAO of 4 December 2014, and the limitation says that CAO was not read. It is archived with its binding royal decree of 26 October 2015. Art. 3 obliges the user to see to it that the agency worker can show an attest (veiligheidspas) of a safety training of at least 16 hours, programme and attest by Constructiv, and exempts agency workers who hold a Constructiv attest issued at the end of their apprenticeship, or have at least 5 years' construction experience in the last 15 years, or can prove a prior 'bouw' safety training. The FAQ omits these exemptions; the proposition relays the FAQ as the condition, so a rule built on it would require the training from exempt agency workers. Whether later PC 124 agreements amended art. 3 was not checked.",
+          "proposedCorrection": "Cite art. 3 of the CAO of 4 December 2014 (p-502fe3da9537254ce449a857) for the PC 124 user case: the user ensures the agency worker can show an attest of a safety training of at least 16 hours, unless the worker holds a Constructiv end-of-apprenticeship attest, has at least 5 years' construction experience in the last 15 years, or proves a prior construction safety training; mark that later amendments of art. 3 were not checked; keep the FAQ as guidance for the non-PC 124 user case.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223d637d5d15c786492c3bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9d7c3fb6bc2bdf89ba641e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4083470bc92a996ea21bec1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4e8b4b30131682289aa920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Other source (pc124-agency-work-binding-2015-10-26): binding art. 3 with the 16-hour attest and its exemptions."
+        }
+      ],
+      "unreadSources": [
+        "Later PC 124 amendments of art. 3 of the agency-work CAO of 4 December 2014 (if any) not searched."
+      ],
+      "attestation": {
+        "propositionSha256": "a89e8494e6c774ba4a07df2b8d81923ba96e88ac43c88a186ed000c0b1147c85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Guidance on arts. 50bis to 50septies of the royal decree of 25 January 2001 (read), which bind every contractor on a temporary or mobile construction site, and on the PC 124 agency-work CAO."
+      },
+      "notes": "FAQ quotes exact and labelled guidance; timing matches art. 50bis § 3 of the royal decree (if possible before, in any case within one month). Main defect: binding exemptions for PC 124 agency workers omitted."
+    },
+    {
+      "propositionId": "lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93",
+      "inputSha256": "556bae4254cb56b7664e0a010de353eb758d336585be3d110a869d0f99e41415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-177ed527e5742e84cee5e772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae0abdbda14d1d1eb5718b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e088715bef206eaaddba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The specific collective agreement on application and exemption referred to in art. 25 was not identified.",
+        "Royal decree of 12 August 2024 declaring the CAO of 26 June 2023 generally binding: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "556bae4254cb56b7664e0a010de353eb758d336585be3d110a869d0f99e41415",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to PC 124 manual workers with under 5 years' sector seniority; art. 25 is in the fixed-term part of the CAO, extended to 31 December 2026."
+      },
+      "notes": "Correctly worded as an option ('kunnen ... volgen'), 8 + 8 hours split exact, extension evidenced."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0 (warnings only) at HEAD 97ffda54; the ten propositions are unchanged since the base commit"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "exit 0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 57
+  }
+}

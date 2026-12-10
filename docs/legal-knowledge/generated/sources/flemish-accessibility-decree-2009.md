@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/flemish-accessibility-decree-2009.html)
 
+Explicit source-ID mentions in regulatory register: [REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62](../topics/reg-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |

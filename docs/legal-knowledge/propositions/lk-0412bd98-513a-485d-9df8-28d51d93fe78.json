@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-0412bd98-513a-485d-9df8-28d51d93fe78",
+  "kind": "financial",
+  "title": "RVA guidance (E29): missing or premature bad-weather communication means no benefits and employer wage liability",
+  "actor": {
+    "text": "Employer that does not send, or sends too early, the monthly first-effective-day communication (RVA guidance E29).",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "Must pay the normal wage for the first 7 days from the effective suspension and the capped wage (the ceiling used for unemployment benefits, see leaflet T66) for the rest of the month; a premature communication counts as none and gives no right to benefits for that month, and one sent by mistake must be cancelled.",
+    "evidenceIds": ["e3", "e4", "e5", "e6"]
+  },
+  "conditions": [
+    {
+      "text": "A communication is premature if made more than 1 working day before the first effective unemployment day.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "7 days at normal wage, then capped wage to month end.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "limitations": [
+    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
+    "The leaflet states that the law provides these wage sanctions but does not cite the provision; it was not read. Leaflet T66 (ceiling amount) is archived as rva-temporary-unemployment-wage-ceiling-t66 (see the follow-up below).",
+    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
+    "Second-reader check 2026-12-08: no claim changed; limitation added because the law texts are archived and were compared. Art. 50, last paragraph, of the Employment Contracts Act (employment-contracts-act-1978) makes the employer who does not make the communication pay the normal wage for the days of actual suspension, and the royal decree of 3 May 1999 (normal-wage-bad-weather-royal-decree-1999-05-03, art. 1) defines that wage as the normal wage during seven days from the first day of actual suspension and, in the following period ('in de daaropvolgende periode'), the normal wage capped at the wage ceiling used for unemployment benefits. Neither text limits the capped wage to 'the rest of the month', and neither says that a premature communication counts as none or removes the right to benefits for the month; those are the leaflet's statements (the royal decree of 14 November 2011, art. 1bis, rva-communications-royal-decree-2011, allows the communication at the earliest on the working day before). The law texts prevail over the leaflet.",
+    "Follow-up 2026-12-09: leaflet T66 is archived as `rva-temporary-unemployment-wage-ceiling-t66` (RVA, guidance, French page, last update 1 September 2026) and was read now. It caps the wage taken into account for temporary unemployment benefits at EUR 3,571.18 a month (amount indexed on 1 September 2026). This is the ceiling E29 refers to for the capped wage; T66 says nothing on wage sanctions, premature communications or 'the rest of the month'. Consistent with the action; claims unchanged."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e13e692c4d79eb116b20ac5b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De maandelijkse mededeling van de 1ste effectieve werkloosheidsdag moet op tijd naar de RVA worden gestuurd. De wet voorziet loonsancties als de mededeling te laat, te vroeg of niet verstuurd werd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een mededeling wordt als te vroeg beschouwd als ze meer dan 1 werkdag voor de eerste effectieve werkloosheidsdag is gebeurd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een vervroegde mededeling wordt gelijkgesteld met geen mededeling en heeft tot gevolg dat er geen recht is op uitkeringen voor de maand in kwestie. Als u per vergissing een vervroegde mededeling hebt verstuurd, moet u die annuleren."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als u de maandelijkse mededeling van de eerste effectieve werkloosheidsdag niet verstuurt of te vroeg verstuurt, dan moet u:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de eerste 7 dagen vanaf de effectieve schorsing van de uitvoering van de arbeidsovereenkomst het normale loon betalen;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-e076038a353ee8d1ba96128b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de rest van de maand het begrensde loon betalen (plafond dat geldt voor de berekening van de werkloosheidsuitkeringen - zie infoblad T66)."
+    }
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
+    }
+  ],
+  "review": null
+}

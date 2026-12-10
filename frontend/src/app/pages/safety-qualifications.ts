@@ -43,7 +43,11 @@ const BADGE: Readonly<Record<Validity, string>> = {
  * training the form offers the decree's exemption grounds, and the PC 124 agreement's for a
  * worker marked as a PC 124 blue-collar worker, each saying it needs proof; it says the decree
  * sets no fixed date; and, for a marked worker, it shows the PC 124 refresher-due date with its
- * source (ADR 0039, amendment of 5 December 2026). Marking a worker is optional.
+ * source (ADR 0039, amendment of 5 December 2026), unknown for a training before 1 April 2022
+ * with the date it would be if that training counts under art. 6 (owner decision of 8 December
+ * 2026), unknown for an exemption on a ground outside art. 6 of the PC 124 agreement, and that a
+ * new VCA diploma counts as the refresher (art. 11/1, § 4; Fable review, 7 December 2026).
+ * Marking a worker is optional.
  */
 @Component({
   selector: 'flie-safety-qualifications',
@@ -271,6 +275,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'basic-safety' && !exempt()) {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
+        @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
+          <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
+        }
         @if (!fixedValidity()) {
           <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>
         }
@@ -337,7 +344,12 @@ export class SafetyQualifications {
 
   protected refresherText(refresher: Refresher): string {
     if (refresher.state === 'not-known') return this.i18n.t('safety.refresher.not-known');
+    if (refresher.state === 'not-art6') return this.i18n.t('safety.refresher.not-art6');
     if (refresher.state === 'unknown-entry') return this.i18n.t('safety.refresher.unknown-entry');
+    if (refresher.state === 'early')
+      return this.i18n.t(`safety.refresher.early.${refresher.basis}` as MessageKey, {
+        date: refresher.on === null ? '' : this.i18n.formatLocalDate(refresher.on),
+      });
     return this.i18n.t(`safety.refresher.${refresher.state}` as MessageKey, {
       date: this.i18n.formatLocalDate(refresher.on),
     });

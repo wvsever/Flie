@@ -2,284 +2,322 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a7625a1e6c6db45a6a2be3a0`
+Batch identity: `rb-e9f5239fdd91d33e3d560306`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-ac75cb99da018c82894c0eb793977d9a
+## rq-e923418d43f5bb41718f6db6c4b6cf9b
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-30aff3e71a15cb7288b8e59f`
-- `p-ee2ae72d69c6238ae6bf8081`
-- `p-9ea39d81cb2d24e7509df107`
-- `p-d3de395d74c65039040aeecd`
-- `p-019c21784d419c7fc6be99c8`
-- `p-b52105b4f972542686626e7d`
-- `p-f4a4218a6381dc69ec3585ab`
-- `p-522131a26fd5bf3735989f07`
-- `p-bec23e1c80fe393a8744cbed`
-- `p-3b18ebf01fefaeacd2dca7b0`
-- `p-412164dfdff3aafa56948f83`
-- `p-c004e5c30fc149f5643bf39d`
-- `p-d2214b2344febbc7a11b10f0`
-- `p-f80a8e723aa5d700a551477b`
-- `p-862e310dfb8cada7ffa9ed04`
-- `p-030ca4830759b3a302a76d28`
-- `p-6a50b85862c8968ca071522e`
-- `p-3df6ba023f5b4e437dff7004`
-- `p-15043ec32199891f85b39c24`
-- `p-be20f7d0fd028b7af72f8f1b`
+- `p-ece37123aa010381f8d330bd`
+- `p-cd330200dfefb49e6834bf80`
+- `p-e0a9457b6d58d5c270de84f2`
+- `p-d24323660d05dd2fb2fa797e`
+- `p-333e05377639cbc0bca6a115`
+- `p-cdd6ff12153ac07f68e61b68`
+- `p-f367cf55aa9481b9efced06b`
+- `p-cc58f34f32dbd47e175b7986`
+- `p-06fb792e8ad6d27ba382cd4b`
+- `p-caf45e82d93c48bc7c81d7a6`
+- `p-c91ca320f3cfd95e6e8c4029`
+- `p-932ac9ff7ac5730f681e5300`
+- `p-ec463a590297b5971bb83c57`
+- `p-f6f24c60973dcfe0a00ef3ed`
+- `p-b6ad8f17cb65cc48a1c3b85e`
+- `p-71e8ed299ef54ebb067d0a1a`
+- `p-28cc9314627753dba4466c9a`
+- `p-bd1eae8b110166c93072d14f`
+- `p-5f782acf5bfdceba060d4911`
+- `p-ead966b11312b68edb3360ce`
 
-## rq-36f802acf326e31569b5baa23fc00b47
+## rq-f27914bc663789ae9226b7cded3d73b8
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e60913176994d0a42074d5f4`
-- `p-48618f1ad159794237c24366`
-- `p-5c0c0b7e49f30c45c29a6f24`
-- `p-a6035463734cf242a5d2977e`
-- `p-a65f847848282897acca1fa4`
-- `p-8949de8dbb811d703f31e3e5`
-- `p-25410c37343a3426fe463f94`
-- `p-67c347f136028af102e7a225`
-- `p-0bf0db92c350ae1ab883f3e9`
-- `p-0d2dca67148da78164d4de17`
-- `p-1f3ecdc396a9ee36a20879f1`
-- `p-4bb2b17dc66f93f686a4fcc5`
-- `p-f5c392182da8540cb5c97a7c`
-- `p-1eb5c61be7894ec994197a83`
-- `p-eacd4a7a1419417e112944be`
-- `p-961ba4b20cb1de485db41294`
-- `p-5ea2977ac097d360df8d46d6`
-- `p-214f685351d0e184f0b29a36`
-- `p-3e876c0e55d88fd85969d217`
-- `p-80aad15bf36099ea35180c94`
+- `p-674eb65be4e478de9e1c7cb2`
+- `p-f5bd5647c71fd7115593fdc9`
+- `p-f07ac61a7aab43d8d85b8275`
+- `p-11e90a634ae06688f90901ac`
+- `p-142e383931c6fb261909391d`
+- `p-5b22f08f766dce5a2744451d`
+- `p-eab1a057e20f43c24d7ddfe8`
+- `p-aca656feb49522b35352d495`
+- `p-e161cb9f8696d75c94916a10`
+- `p-a0bd95f47c718277ec1e6b7c`
+- `p-80caeff12d917686ff3a7cee`
+- `p-0f0c7ad0ee8effd57b8b182d`
+- `p-974b49201601da8c6c37fefc`
+- `p-0578eca210da103a71a53dc6`
+- `p-ee0fa2b4f699ecc14eff6491`
+- `p-26314903f003585daaa68f94`
+- `p-a6a66d069e091742acbbfcb0`
+- `p-eaf881330d435c2ef617c83f`
+- `p-cc54d0e367d32f00a344e055`
+- `p-1f9dbd1a4bb87708c56240f6`
 
-## rq-c4cf2ccc7d7b78ca4faa4feb65b201a8
+## rq-61b6e17b8393e90cb068f15155edd85f
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-93ee0f7e32d2805fabb8e342`
-- `p-38b5fd94367b3c5d4afeb4d3`
-- `p-b841352b356e89ba7ddc2598`
-- `p-1f92a3ccc052c12109ce9f3c`
-- `p-2a588b75090611f78b34a594`
-- `p-b51dfac346348929874099d0`
-- `p-dad3cf819c6ef2befe863018`
-- `p-9c7de3678658eb2953ccccd8`
-- `p-a3dda49e7c6da73935be9c6b`
-- `p-0119a9e939a488f8520c2998`
-- `p-3bf1f8498e3f5512814e4b74`
-- `p-00da7389a22438ebce3fe080`
-- `p-290f80b8154c2324f72307c3`
-- `p-9e718e898088d6e1614c5cab`
-- `p-7528a01eaa17b22705eaf5c5`
-- `p-6cf5dc9ed02e21c73db0fd78`
-- `p-8131c57e2142c32223534a68`
-- `p-2d528943a8b7dd9829c79afa`
-- `p-886c0eca903fc62dc64d8aea`
-- `p-4c343370aa5a79c2e12b5025`
+- `p-ac1c5ab951182c3476408f1e`
+- `p-f87d79b54674f2ba9f7081dc`
+- `p-5bcfee7f2254169fab79b42b`
+- `p-0872dea8e144a968851f87af`
+- `p-e01c79ad9764e672067edbb1`
+- `p-c86d9e54910fd245eb207123`
+- `p-a7d4c0cc38fc1b2d5109c0e4`
+- `p-c2840f66920eb5dd125daa0a`
+- `p-94bdd38e6a1f128023a75c34`
+- `p-525ffe3575154aa86caa517f`
+- `p-7e97fb67ce327fddab3f3849`
+- `p-4a4f225316cbe625897a1435`
+- `p-edce622b76b36f6ccc89c22f`
+- `p-30ca0b8eb5b6f06bed7cb867`
+- `p-06851657866f0fc83f244603`
+- `p-f063f43c257234a3874d33c1`
+- `p-25167380eb3cbc592a0ca637`
+- `p-6e456853f0bfd8414f57fb9d`
+- `p-42f6d2ece01acf2c14851a44`
+- `p-23a770655221a9a47aee1177`
 
-## rq-51921216f49cba43f3fbd3d8e996930c
+## rq-2e35775b772197eb65de55f81666b863
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c62b8ee2cc405378f96fccc2`
-- `p-ba841829f7a335ba5154047b`
-- `p-56c22b5e8d0fb8d8054a28b6`
-- `p-230896975057e1e022e15a0f`
-- `p-3774dcfbf3c8c79fb516041b`
-- `p-4ec97a97d0baf65d4e641736`
-- `p-6134ff4220c1d3aa454528cf`
-- `p-1142947ef5266cab520b22db`
-- `p-81794fbbd11dcf25ceba0541`
-- `p-21844c0440b488f52e3e1370`
-- `p-3061466acbb12b64ac3c9dc3`
-- `p-0125c0bfbb76a965486f99dd`
-- `p-1725b90134b58ea0c551dd2d`
-- `p-1da8fd71b2529ea0e9caf874`
-- `p-961eb743b8daac780cd02708`
-- `p-089918ab3d2410398bf87367`
-- `p-4fa2d2f1d0327af32f1a0f49`
-- `p-0e17a0a673e6232f4d2cbe08`
-- `p-33e4f2b5f12cb61fd54d0537`
-- `p-3f000ee09f69e20e0d765509`
+- `p-5b5da7a0053b1ffce3448b08`
+- `p-4de2fe6c852ee5eafda24f32`
+- `p-f13d4cd25682858386671f4b`
+- `p-5373b6e2f9589204a8a3acfd`
+- `p-8387461679b80f33994e6f11`
+- `p-150f21d8427056981dc6dc27`
+- `p-9bd8b9387ce141562646afca`
+- `p-ffc1c86905fc5a76ab698e47`
+- `p-3a14f23dcabdbfd44ccfabef`
+- `p-8dc8de4f81007c8016dcb7fc`
+- `p-d1dbd7364d097e2086aba58c`
+- `p-226969e242b5fbbb4fef0815`
+- `p-534c63e39341f9dac8fb7447`
+- `p-456cff1f99234f28219c2ee5`
+- `p-e66d5fdd39370e8b5400c5a3`
+- `p-77fa81720bc793349f2c1138`
+- `p-c95cfdc201df0b84a0ad3202`
+- `p-63f803d435c22eed2c88ece1`
+- `p-743b6d1d8f9dd6b8b7ccc313`
+- `p-dabcdd85816663ae16744a62`
 
-## rq-ba958cf8494d3f39317be1042ad292f5
+## rq-32e01a3e2a1b52f6cad898ba5018e931
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a2c04e85c06305ce35302e4a`
-- `p-f53723d28c284cab40882e55`
-- `p-c8b0218495e968fa79deb53f`
-- `p-847a5de0007278a791e24e74`
-- `p-7891dbd4af92568916241bcc`
-- `p-b202e259fd811635b5536421`
-- `p-5c8bc2a75cbc9c3ad0fcb3f7`
-- `p-0d49f7fd4c32c339c64ce365`
-- `p-7ec494bda071b82f7cf0fd5b`
-- `p-c698455ba1299ce304a9fd6b`
-- `p-44bc45dcf1da3d13ab679116`
-- `p-5aa3a06b348e6ac9b5d22360`
-- `p-244f25f7b714ff799d420f21`
-- `p-4f43abdd0976e9140d057cc0`
-- `p-1930b5fdf46f6be8b2b4fb9e`
-- `p-f4939d717f3b806189e0dee6`
-- `p-26c7987183814bef02cb5695`
-- `p-09228478d60141ca4ff132a1`
-- `p-f65f4f7cbfa655fd5804a5e8`
-- `p-904beaace2335744630930d1`
+- `p-b425214cb4d4353d78bbeb48`
+- `p-9914f3c59baf97ad27351f95`
+- `p-466835a9f2cefd268004236c`
+- `p-14be78443be0cb85b2ae327a`
+- `p-424a0e8498fc2f10ac1e7676`
+- `p-2c7d2433fe241061473c0493`
+- `p-0c96301ba8713b6c8829d4eb`
+- `p-078ee98a1d6c7bfe86d7406a`
+- `p-bcf8135508b473e3057e54d5`
+- `p-9e89324ae32aec3d6b273da6`
+- `p-622b84b6fd1702573f4b6670`
+- `p-27d11fbd3b6e750e22ded080`
+- `p-2df0bbc64b285562c63ed44e`
+- `p-e3293eb8516bf0ad1721db31`
+- `p-0674e781993923b8d86a9d17`
+- `p-9d4c04fd8e1ea45cdfd300b6`
+- `p-518807cef809e69c0ad6f778`
+- `p-1beb01fcf962b7e5674139ae`
+- `p-e11959269c3ea7578f1dfe94`
+- `p-bd45fc0bb26dc965f4830989`
 
-## rq-e1bf6612ea6f15dc3615fc654e05e4d8
+## rq-0091c73cef6b8b1aa55dbfe3e2cc5471
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 33
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8d9fc823cee82654622bef89`
-- `p-a8de050be304caa6ac362594`
-- `p-2e82e3f3e14190fa9838ff47`
-- `p-d181b76197dc1ff80d08f454`
-- `p-37c9c90653a1547b59046d1e`
-- `p-7b29199983f8bb76481dc426`
-- `p-d43abed242430fd2400e8da4`
-- `p-1540756c3e7e76fdbf57c1e7`
-- `p-e431e0145165e780c36e7e97`
+- `p-38ccdcd087caa3237f9f14b8`
+- `p-da2841a9c9769dac012a2d77`
+- `p-70609841fe01f73316dadeec`
+- `p-732ddcf7145efee0023acfc2`
+- `p-7ba8ceaf4c922442c37ab25e`
+- `p-e0fb71b7c770c028612a1c29`
+- `p-6c5806408c8edb12503e0a3d`
+- `p-0a3e31f211f842190733ecc0`
+- `p-1def7dd28e68e3b77f31f888`
+- `p-4d5dc9ef76768e31ed4c3344`
+- `p-c64be7014260a34a324a7212`
+- `p-737524986417f9b93877a66e`
+- `p-65ca96afbf6ffe7ee23492e6`
+- `p-a9276b1d349277f14bdff1d2`
+- `p-14a66ff060a02d9cb919c6d9`
+- `p-887576300e1cbb9be4b8cb9d`
+- `p-d44ab49f09bffe46e5511270`
+- `p-6180e4e25a099975b51bcb6b`
+- `p-64fa7e294c4df552dc177bd2`
+- `p-9293b692c0a6337835a1ed55`
 
-## rq-2e86c4637b1961aa38ad0bc04afd65ea
+## rq-660810cc09608e8da2e3790eb2ef81ec
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 23
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4ef0cd2424c04f5cd65a41e7`
-- `p-427633c56dc38aac650ba024`
-- `p-920c2f082d68125252c7eaac`
-- `p-f0d006d6b64af7343fcafd44`
-- `p-6af70da6b2e12daf33db6703`
-- `p-80827f51cc38869961e87409`
-- `p-870b974c9ec628d110b98654`
-- `p-8fb9f5c7566806938c5d0b9e`
-- `p-046fbfc3cb233e6ffa6641d0`
-- `p-8f0919a98a93998d01f42930`
-- `p-c0c51e2db42982f4b9e701c7`
-- `p-fff772a1f7596d4b98de9907`
-- `p-118d5a95165ad478fd59cb1d`
-- `p-41ca2d984c4d72894e6c1d93`
-- `p-9d46a1362d97bba7c7125890`
-- `p-13ef952a0d69bf3a617300e9`
-- `p-6eef449cbdfbebf905622f37`
-- `p-f7c8cbeae8cbd27f5dd26f95`
-- `p-8a1119c0614b4d689e13d48e`
-- `p-038ac49b987e510adb8e3577`
+- `p-d031adf6ece863ef78e6f4bc`
+- `p-48ef8b468055ff6c38e4e9e1`
+- `p-270310ff1b30e95e93ddc56a`
+- `p-c68f23252ee2fc9aa2dd105d`
+- `p-979e2da398fe0ba2defdec00`
+- `p-e21eeea258aa9c625831307f`
+- `p-529ac2892c6552fba9a791cb`
+- `p-1c444c86843d8e995598ee52`
+- `p-fe5f10f3b17fca273211e884`
+- `p-92809f4514e600b0f5c683eb`
+- `p-0bad3d31ccc6fb6a727803c9`
+- `p-26d2923fb4d29425ec346990`
+- `p-397c2da2c54c1753e401a247`
+- `p-bb2b42770b8e38c198171835`
+- `p-c407eabd6de42998294a4fdf`
+- `p-befc58137fdde78adc43f728`
+- `p-34f7e44fa9d54131d803bfcd`
+- `p-8b4582b882971116fc5d9f05`
+- `p-3327abf5e570d70d1c9d71f9`
+- `p-dc2ffccf8dc4c7c859d1791a`
 
-## rq-32eeeda1d89eff6d2efd6faea4a378f5
+## rq-d2f280a4575352359a6be00c0b9bf799
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-df21497e2a2b9a8824a7017d`
-- `p-067c05e48a327d34c01eb8ba`
-- `p-54bde2325c9a1427475c62df`
-- `p-f0f499efdda784e6d2d599c2`
-- `p-d157e011488d5cbe69fcbddb`
-- `p-14835a37fbc703fdb423a375`
-- `p-fd507ef3e1c1955c3afa1ad1`
-- `p-e10d842e8f973b2cac9ce5e2`
-- `p-74c5ea99e1e0c46f75080d55`
-- `p-311f6c28dfba7ec5d9bb1f83`
-- `p-f2bd7467c629fa15546398d3`
-- `p-8a78a3fd2f3e9ee3f4be4428`
-- `p-e999df34a62e61038e4c0112`
-- `p-dac5674f6b4dfe2e3e4ca48a`
-- `p-13ae5cbca65f064e8a56372e`
-- `p-d32dbb988fd7cb19e073a6a8`
-- `p-a2f2135d183ca516d393a9f7`
-- `p-ab182366cf46164cdb392993`
-- `p-599c46a759db15d32d023013`
-- `p-6fea01c4b917c41504b67fed`
+- `p-7e7d8a4ae6511aac9d28e68f`
+- `p-70bf6d69d53bcecd7b7e0a79`
+- `p-e5fb9d4e025f5768bc5eafd1`
+- `p-4e9c694d3d35b6749cdfcf5e`
+- `p-dc6afba1979e4331e0092a09`
+- `p-07d28f6d5bc3adf17f3eeca4`
+- `p-5aa6519cb24d6a9bf4047b1a`
+- `p-a9f759525c514df71d2c82ad`
+- `p-d2cbcd094d588d423d417310`
+- `p-2ca1ca851573b2d1252a9675`
+- `p-4bb7116067b32195d14f7f40`
+- `p-0d68df7bb99ff295ca6ce06f`
+- `p-3a09dae6a7d2c520e6ce1736`
+- `p-d13d26e30c406d5d93a78e9c`
+- `p-b63ae6cb5c14dc6a6c2aae3e`
+- `p-f5db7451e1bea193a04fa33f`
+- `p-93b47a53470b6b5efe2fcd73`
+- `p-5fa68a16945009cff67cd55e`
+- `p-8bd463de52a97a1883b6afb7`
+- `p-de158edc8f8649a2e0750700`
 
-## rq-ef4739043492d4ba7ce4e36ddf8d97ae
+## rq-6ed2afb9075b9091db3b0dda5d57b5fe
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [eu-construction-products-regulation-2024-3110](../generated/sources/eu-construction-products-regulation-2024-3110.md)
+- Archived SHA-256: `293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Passages: 13; candidate signals: 13
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-64431e7abc52503ae2e794e1`
-- `p-b0285bc0b4e2449d9143c179`
-- `p-d47a414363bec78d2d4783d1`
-- `p-1644b44ef3c0c0eb3dd606a9`
-- `p-c5ea0c6018b303d46cb6ae44`
-- `p-1aa9f1f689f0cd9183a012cd`
-- `p-9e5c9f1639de1aacb5ae9382`
-- `p-40ccc0f26f31c8642f51eca0`
-- `p-9c37d2dbf5ae1d2a50f2c94a`
-- `p-0ebedaa6fd5e2c0b24174014`
-- `p-3163a2d5c8581ad6de3ea805`
-- `p-beb591d9679ed6d8a0691e0e`
-- `p-240f8ec09a7bd1edb84256f9`
-- `p-85c051a2341529d53e2ae37c`
-- `p-34e194b9f5ec1932a026d912`
-- `p-7128e5f53bd7f1c096ae647e`
-- `p-c6f9805279d564dcd8fcacf8`
-- `p-ef12fd69272d99bf14110d11`
-- `p-6125a34667689b944a8dcaea`
-- `p-439f2bc9db7fe037d53791a6`
+- `p-03635f9e5c99a9735675ed26`
+- `p-4d814bd93c4476df56c30aa0`
+- `p-3aac54f64c5305cb3afa6669`
+- `p-790abebf4c3737d8d94e0d73`
+- `p-fdc72fe097cb05c5414930ae`
+- `p-b4711f4e998f797abed35a85`
+- `p-b58feecc3e3311a8fb6d5e77`
+- `p-cb32afb1b55d84df4cb0f675`
+- `p-fe6920f0f139b1e20fd15b80`
+- `p-007c17ecf073d129fc25958d`
+- `p-714b4aa6424213612c4601c4`
+- `p-012965116c2769d260bc2253`
+- `p-e42aeed963a6b043f45d86b6`
 
-## rq-479f281e7aa1a590ec0f310bca53e484
+## rq-392fc517618f5fcb4e3794a125dfcb86
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [eu-construction-products-regulation-305-2011](../generated/sources/eu-construction-products-regulation-305-2011.md)
+- Archived SHA-256: `631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 28
+- Passages: 20; candidate signals: 48
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4f60e618907a7231178eaa58`
-- `p-d179a54d4e48589240c56b17`
-- `p-2a11a59b21aaf59cf7326a11`
-- `p-65dbb2ae37222962d265e78e`
-- `p-18e8b812acbbd69469010458`
-- `p-f3bebb6f8776a2e1a22ca389`
-- `p-4c05ea7f19736e86917c6538`
-- `p-4d0de62f527c224bc5f5b7ea`
+- `p-8e1686134e6ec20da0b19ef3`
+- `p-c3910e0e3fb94c43ea34a5e4`
+- `p-a39c7382efb235c5d9cb52a5`
+- `p-87108e84f0fba0e0bceb9d31`
+- `p-2457267a355bf37f9d3170d7`
+- `p-1977f3824c7beae5273a959d`
+- `p-d4fef4314664ab4e5830bc4b`
+- `p-24447f15d815cb6ccb71dcc8`
+- `p-6da735cd94bc537ff30d551c`
+- `p-1ad1fd343adb27cf46189bfa`
+- `p-87432543e1424e29c42dd832`
+- `p-f75f403bf8766fdac31b6d2a`
+- `p-fcba70975d1bbe4067e5d859`
+- `p-132c33e1951d9c7e51a577ba`
+- `p-0ecc13c86707b7afdf25a327`
+- `p-ec8a77e04073ce27ced9c91a`
+- `p-3fae0e2843764e1bc65203aa`
+- `p-fc423f2178b9677ffdab8c7d`
+- `p-fe1406cbad7490704ea03d0c`
+- `p-685f5c28b762c7bd882f0dbc`

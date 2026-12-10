@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a",
   "kind": "definition",
   "title": "F-gas mixture GWP calculation",
@@ -12,6 +12,8 @@
       "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
       "passageId": "p-e518f234a01eae22fa00e0f9",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Het GWP van een mengsel wordt berekend als een gewogen gemiddelde, afgeleid van de som van de massafracties van de individuele stoffen vermenigvuldigd met het GWP ervan, tenzij anders is aangegeven, met inbegrip van stoffen die geen gefluoreerde broeikasgassen zijn."
     },
     {
@@ -20,6 +22,8 @@
       "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
       "passageId": "p-e518f234a01eae22fa00e0f9",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Alleen emissieve componenten die in grote lijnen dezelfde functie vervullen, zijn relevant voor de berekening van het GWP."
     }
   ],
@@ -28,7 +32,7 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated.",
+    "text": "Calculate GWP as mass-fraction-weighted sum of component GWPs including non-fluorinated substances unless otherwise indicated; only emissive components that fulfil broadly the same function are relevant to the calculation.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
@@ -39,5 +43,22 @@
     "Verify Annex IV category, Article 11 scope and exceptions, Article 13(19) commissioning restrictions separately, and subsequent amendments.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "01bf117e380cf2a6f5bd7083de097bc6462b9d7c00a54952b12b284c264daecf",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex VI of Regulation 2024/573 read; the calculation is quoted correctly and, after adding that only emissive components with broadly the same function count, it states how an installer computes the GWP of a refrigerant mixture."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

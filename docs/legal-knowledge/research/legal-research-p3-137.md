@@ -2,277 +2,289 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-bfa16add9af93e17377248c8`
+Batch identity: `rb-01ad6818639ba02e93a09598`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-373833948b187b1eb1d0aeeb79e26b1b
+## rq-1da53c4ca80231bfa9b36f809145ff0f
 
-- Source: [vat-rates-table-a-xxxi](../generated/sources/vat-rates-table-a-xxxi.md)
-- Archived SHA-256: `b9d3c3f658302d04692c7abd9d536d51bcc528fea49047e8d24ff19ed7af32c0`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 6
+- Passages: 20; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-31a046b4ece21292d35bed6e`
-- `p-741684f4b6ac0f174d04a67f`
-- `p-82ce7fa7a2c474343f4a40b3`
-- `p-c4a37fedc88148e3329036f9`
-- `p-03ad52474f1282ba2b56aaf9`
+- `p-5fbcac44abf59c6e6148c5e5`
+- `p-87f49ed96aa2510f8414ee2d`
+- `p-42f2aad82e12d81ec7ec96ea`
+- `p-9d2cdf0622026db0dbe697df`
+- `p-51b2f09b08880b6d284c95f3`
+- `p-1a1e1e5315cb963220e67ec3`
+- `p-513f76c5d428dec2c323d8a4`
+- `p-0cef6c113b2dc4d49aa6e152`
+- `p-5aaf26690c4d34bea6402e96`
+- `p-5d4bcab59064265e1bbc1356`
+- `p-2f0f649eadd4a38945231afe`
+- `p-7ec8fa4e70b173f58516e696`
+- `p-b5d30531777b4923b618418e`
+- `p-322accec9557117d65be3721`
+- `p-af4d63305b6952e1c68bfd66`
+- `p-833bf162a5a4f8769828d162`
+- `p-dabaa4f98300747fddceca6d`
+- `p-461393bbbbddbdddc53817e1`
+- `p-e53dafea09848bcd668345af`
+- `p-feaaf76e4b03553bf7463ae2`
 
-## rq-821933def4800f7b98d263ac1e031a99
+## rq-4043f1d79eaf94e463c9f08b1ae79e24
 
-- Source: [vat-royal-decree-1-1992](../generated/sources/vat-royal-decree-1-1992.md)
-- Archived SHA-256: `d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e3f66c3ae1cff9e7ecd7923f`
-- `p-94dfca1821d462b2fae90eec`
-- `p-781345bd38e3598613c9e2d1`
-- `p-ac1821a70ca6824d4f21b5d1`
-- `p-cb95818abd824826082335ca`
-- `p-b2364bacd0c8c4f9b696c99b`
-- `p-5f5b72779d908dc61346b184`
-- `p-c9aff29d6c3ed6c09974d0ff`
-- `p-14b84b7471a5938e48a4ae3f`
-- `p-69e857c8814e4c8854e635d7`
-- `p-a02e82ee60c497a74c55a3ea`
-- `p-df4126039c4e159c195e1fea`
-- `p-abdad900221c584351f5d345`
-- `p-d6795ae1143340511547914e`
-- `p-0c6661e27ad479735dad07e8`
-- `p-f1337241d34e55832fc0188b`
-- `p-831b63a13acece6bf722fa37`
-- `p-8e340f117f31188450091c88`
-- `p-14927676543e80804e3e7051`
-- `p-fcf29c92ca91b2f2e2b0fe6c`
+- `p-6b44cde12e0a5f7cb0ac680d`
+- `p-cb451d26c2018e2c056eef98`
+- `p-c5a2410fec5e12fa46ff0316`
+- `p-e3a2ba45b3fea5ba2dce06f7`
+- `p-0c445397fac0baa677367e47`
+- `p-4b3396dd01c7786b83945912`
+- `p-1f30ca5a3a93d7919dfec7f8`
+- `p-3c13c0cb80ffd6085f46942c`
+- `p-37b09c48fde9db79c1e90bc5`
+- `p-91ad2b45f477485180110eea`
+- `p-d5e2953062772d9b75434ebf`
+- `p-beb0431877780a35483dfbee`
+- `p-9b5fddd9943baa10dcee52ae`
+- `p-ced7a5815e63ce3477ae9cf6`
+- `p-e12326355c06baf3ac28965f`
+- `p-983db55285cccf9f0fcac83d`
+- `p-3dcf365c381989cde9055344`
+- `p-8646ddd12da45997767eae76`
+- `p-1c91fff3e83f1aa6ea9d9215`
+- `p-9b8a2950b6478c083df82c73`
 
-## rq-af5c87d98e1658277c11a582cb526492
+## rq-1f3c90d3be7920afefa96587c9a2a65e
 
-- Source: [vat-royal-decree-1-1992](../generated/sources/vat-royal-decree-1-1992.md)
-- Archived SHA-256: `d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 78
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2100b2b27bd83043d5e82ec8`
-- `p-a7574ae21846d3b590af5bbc`
-- `p-6886ee37c8cd246b7d5f223a`
-- `p-ecf8245f5277d0e575a9595e`
-- `p-9cff22e88e70d0623b848563`
-- `p-39fc7033851b7f23d42f3b7e`
-- `p-d1cbfbf609afa97f377dc89e`
-- `p-0da117b84700d888b7548ca7`
-- `p-d24ddd16318acb20805d8d09`
-- `p-8589b5990af066b697c67d2a`
-- `p-5a8784844d723c3560e71f70`
-- `p-efe3ddaf08dd702a45998786`
-- `p-c96b662cc72f54741e84a57e`
-- `p-20decc1770f5c5ec5b351750`
-- `p-978ea99fcc3f118cb3c1c05f`
-- `p-e519a8da248f86a59595e5ee`
-- `p-b3c9d01c36045a0e38047004`
-- `p-b17c53f79182b071f00b9b6a`
+- `p-069412fc4bb8c8aac7ab5c39`
+- `p-f976c4f37330405ba03db798`
+- `p-c5730e7a3c4a7d2ffdc69343`
+- `p-7b79f93945b35130b6cb7cbe`
+- `p-aad3d3f705a3a9a2dd2b80e6`
+- `p-61935a38343a715bd6a15384`
+- `p-5004f6a34c5eed7e5f66fd16`
+- `p-6a55f9c4abea9b8ebc847e92`
+- `p-23aeb14b25c17a595ea72dc2`
+- `p-d793ab87de8295e4e04ad65b`
+- `p-2926c75157a1cb2268911a51`
+- `p-73c0c17ce3c9e8d99c2612a2`
+- `p-29d51396e27c7629c0d3d382`
+- `p-69ce5a79f1c88660d7c692d9`
+- `p-201940d1e144fda4561ad226`
+- `p-89002fac97ee60472f585a63`
+- `p-4a6189526184d1d1c1b1281a`
+- `p-3d6514fa6e08ff5bbf8d877c`
+- `p-c755324d8fbf9d740051dde5`
+- `p-cbd7e860d2a5a3d63def2606`
 
-## rq-4fd5213e467b08ca94961fdc93ef6cdc
+## rq-a46dc6bdf10bfd79bb44418748f475a9
 
-- Source: [vat-royal-decree-1-art-20](../generated/sources/vat-royal-decree-1-art-20.md)
-- Archived SHA-256: `e1668521e59c8259501dfd5af640276c7b558e23dfe0140efc26befce5f1659a`
+- Source: [vcro-codex](../generated/sources/vcro-codex.md)
+- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 42
+- Passages: 19; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-538e704a7b02a089a893a918`
-- `p-ff5cd9baeaae844df5f8ffe5`
-- `p-12bb956247e99adc1d0971b2`
-- `p-c6a92f7d67ea0a8cad5b4db7`
-- `p-900634aef84831bc43757194`
-- `p-b1470d9114109c21b101ee6d`
-- `p-18544b6d238427454b515909`
-- `p-114551ac6b4695e65ee8ec49`
-- `p-95886386c1b46d64a5daadb7`
-- `p-18bf42faf953d8ed973c4660`
-- `p-56017020378cf6c3bc9bcebc`
-- `p-0b9d77299e3c4e4d9e8aeb6b`
-- `p-77130d6769a023600868cb2a`
-- `p-569e4fec0ecfc5f67aba09cc`
-- `p-90afc4e3629bca384b75bb9c`
-- `p-e51776f4f675ec7892fdb972`
-- `p-e4821b5c166f4caa68b7df0e`
-- `p-06904446eedefe2e077d1ba2`
-- `p-b8d09a4f2325ab447358a44c`
+- `p-18adde10734ce595d8e147f5`
+- `p-536fdc678506da9196794d9d`
+- `p-99ed567dc73768bb69fddbdc`
+- `p-21c8852f91fface2161aab0a`
+- `p-55594c65a636682eabc3fe8e`
+- `p-0351b296d70c1edb24a82e0f`
+- `p-9e3d9845d89d35a5e81915aa`
+- `p-0ae4e3102861de06dd5422f6`
+- `p-6c0f830eefc7bd4a94a99c33`
+- `p-7740f5fdf8edc595a22410a6`
+- `p-6ad5b080bde51b27ba79cf98`
+- `p-e4517a980d216185763d5cb0`
+- `p-0f05da489fcd41b3065c629f`
+- `p-07f5b7dc775538e665a96078`
+- `p-a41b85ba1b97880b9711b983`
+- `p-e5d998d1054163310e8797ba`
+- `p-8c69287f12c8931a1791a662`
+- `p-907d840a8421fd8f45163db1`
+- `p-9072d58272376c3d815ff439`
 
-## rq-13ff8495c0c6340a203a5b43878b10a7
+## rq-71fbc05862b3a3266c7f10da9f2479dc
 
-- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
-- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
+- Source: [walloon-construction-waste-storage-2004](../generated/sources/walloon-construction-waste-storage-2004.md)
+- Archived SHA-256: `886a5845a62ed26a4877e1bf8f6fb85ed45eb8657d0fce8ddaeff518a7f4ff11`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c3db806fb6ac5b98ce0da019`
-- `p-6d1cc92e15567f53bf6bb38f`
-- `p-3f0e95cd12ee16873947767a`
-- `p-31f71a820357138bd63819fa`
-- `p-9323e5e9b04516e19e6948ab`
-- `p-7082575fdaa93fd1c06f7d8b`
-- `p-881d4337ddccd674016e9cda`
-- `p-2b25e69c924e60edd6b0855b`
-- `p-17ae5b577e2df0d7becd3e3c`
-- `p-9f04b1a893c4aef77042f751`
-- `p-348fef9fca5986c3b76b6776`
-- `p-0fe88332bb224264521aea48`
-- `p-59506cfb8edc75c2e8c647b3`
-- `p-3607ffe833a1e31634bf50f9`
-- `p-c75830b4d40f9e9f138a5080`
-- `p-a202894d339e7791adba7f57`
-- `p-aa87a238ec2259d3fd264bf1`
-- `p-94ba138ef77604a05ad33227`
-- `p-287aeb7a05b0ab85b1f1f4fc`
-- `p-fdb2b2342db3cd6b484a50e4`
+- `p-2b6a4fb109d43a0438aef475`
+- `p-843d95d02ef283f3603f98b4`
+- `p-8b2fa1f2c8d5059e69872a05`
+- `p-0ee451338887a83bfee459d8`
+- `p-a000f7e35a1ff4ef30afb4c4`
+- `p-d48c5dd24d98e88f5442e75a`
+- `p-040d1a0dc4e0c904d7ee6d67`
+- `p-c0f87249c131e44bfac319c5`
+- `p-7ceb26adcca6848ee2770701`
+- `p-c45dd31ec2079250c3f0bad3`
+- `p-9d524978c5ff7f532149bb16`
+- `p-a29e55c36e67bd576b1c2bf9`
+- `p-b68237eed423fa08c6456441`
+- `p-e573b081c84a3ab2b05fe05f`
+- `p-bd4911af2974df9d57167042`
+- `p-828cac363d893e25bc1167a9`
+- `p-88b5393050a0ab1db1551dd9`
+- `p-1a04d7198c3bf7505885ef79`
+- `p-3e6be2a23f9bd7cdb79a7c90`
+- `p-520021ea91b1daa51d092d8b`
 
-## rq-9dfaec87117de9ade5cd9a404c1611ab
+## rq-648695c74fc4649a65d22b1eb978252b
 
-- Source: [vat-royal-decree-1-art-5](../generated/sources/vat-royal-decree-1-art-5.md)
-- Archived SHA-256: `b5fc15cc27c766cc9daea9f97bd2851c92b2f4c441166f8f30f447fce42f8d48`
+- Source: [walloon-construction-waste-storage-2004](../generated/sources/walloon-construction-waste-storage-2004.md)
+- Archived SHA-256: `886a5845a62ed26a4877e1bf8f6fb85ed45eb8657d0fce8ddaeff518a7f4ff11`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 49
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-61ae935556560c04d07a4ae9`
-- `p-445971455952faeb0107bc70`
-- `p-6454f13200387cde0b866584`
-- `p-207e1abeefd7fda8fc257b1f`
-- `p-066e03a1aaf682c7584197e8`
-- `p-76dea8354e2f399f3d17db54`
-- `p-c0df9b6cad2519e1657ff74e`
-- `p-e7fb92a9acf6ccbc761ae567`
-- `p-1edbad6b5d5a09e98a41b4e2`
-- `p-2372b15132ca5204d5de98b0`
-- `p-c275e8ceca129cdc0595e836`
-- `p-f59650ef07dd9f2bf98aa66e`
-- `p-aae8af2ff0a4e4034bfc4e94`
-- `p-7950490b7eeffa1e69165b87`
-- `p-1f8173821c7211c69addba15`
-- `p-80afa5335a630ea8e81374fc`
-- `p-2efee27fccbdba7b7c92ca61`
-- `p-8e092a39a578bfd18ad53ed6`
+- `p-232871ac751f537696e77680`
 
-## rq-0962b3f9fa23f1467fbbd884e3ff0485
+## rq-2a6d9d766029b9d12fbb5ed0389c05df
 
-- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
-- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c290b6ac0cc17078375a1b35`
-- `p-1766429bb118d07663d9bbde`
-- `p-6ec0e70e59fa2fdd6660c991`
-- `p-5deeef915677bc840d5e078d`
-- `p-746673ef287d1a2570aefb51`
-- `p-4bf88553b17c3052a992c4c1`
-- `p-e2c1c9f3107d35b893824e16`
-- `p-05a03fb5b834ac4e15cfbb30`
-- `p-fd84332dfad42fd30e11b317`
-- `p-35f808d90113ec6067d56a1d`
-- `p-224d83d3a509d91fbc955463`
-- `p-706534472942a08b3606bbbe`
-- `p-6ad713955179c29b278b6615`
-- `p-499ee334474f9714a67fbca3`
-- `p-2855a34f8f4301f216b5d1b6`
-- `p-72c5953bd580a83c449e26cf`
-- `p-6c510f4c04550cba373b9b51`
-- `p-da5c6d5516a64edb8065d836`
-- `p-c47ed7a6ab82fd96c92b251e`
-- `p-d3fb52dcc995846e0f4c1bec`
+- `p-7f450a6b9c349268d289221d`
+- `p-0fb10dd60c6a3dff0a6e61e8`
+- `p-2c5eea4902cc03b642ea38ff`
+- `p-98b014b19490da8a54f6b045`
+- `p-eb1f2ab592fbc002c29fa9e3`
+- `p-6e659fa3c2d35dec33ee01c3`
+- `p-a5625ca4f36744b085ba9956`
+- `p-260a0d73236b0c867d53b471`
+- `p-64323b34662fde08a88cddc0`
+- `p-dc2f064570b4ca4cbea1992e`
+- `p-af560b8f1ca5a8f93a45297a`
+- `p-534b28dfa1b9cec1b92a5b46`
+- `p-8089f35b0f95081234392db3`
+- `p-3d81faa591a98dd6cdf9f326`
+- `p-22815e0ffaef32268a854005`
+- `p-a59fae65683ce5f9172a5684`
+- `p-4009b3710e48d915db8b20ea`
+- `p-c03a341fa6e52f2e1d16baa0`
+- `p-8e8375e73e155ecbe571dcf4`
+- `p-b6ad8b3fcc5d663b9c6e283b`
 
-## rq-1f9a31d4c548ac6581fc4cc5419d827a
+## rq-136d3b581eb2c4c4656901faf4acf92d
 
-- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
-- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6e264d97a46f2db4f2470e36`
-- `p-64694fdf68b23fd13b6c8692`
-- `p-3d04e32ac27167a639b89bc4`
-- `p-c36fe4afe786ed592dcd0f39`
-- `p-f9c633bdf5632c7f37c02bba`
-- `p-ae205c02d328b3d8a088b5f0`
-- `p-cf14228dc669c540e518421a`
-- `p-564281cf9565cc72d64ef499`
-- `p-0d02571769c1b7dbb003dedc`
-- `p-d7775ff042479dcc46f1c07a`
-- `p-227a641459c7579f8d8eefe5`
-- `p-d9be9fb026400715c64f5fc1`
-- `p-48445c5e7dbca5a043e5a67a`
-- `p-ca70293aa9fcb6a27dc37bcd`
-- `p-357b0c04f87dc5c3375c8a7f`
-- `p-d01c6a2dbfe54a1dc55ee96b`
-- `p-67d2ac6cfb88a2af286cfe9e`
-- `p-f3208b7dd0601cd8775a1526`
-- `p-d708c2969e60c9feed5823b2`
-- `p-5fcd58e64d55b8ed2600482e`
+- `p-f8441f9074d992ed0263f7c8`
+- `p-d82fa690ff7278d6080d72ac`
+- `p-ca6433df0bcc11e8219beb37`
+- `p-43304955abee83e766368c7c`
+- `p-f823a3be941089a2ac755fb1`
+- `p-3894f949da0a6615e39ab425`
+- `p-64ede49df48d7f60cf753c28`
+- `p-aebc7d67cb709865987e5446`
+- `p-327691fb632b01a931908e1b`
+- `p-adc84438c394a87f913d811a`
+- `p-2a155cfbebf1d8ab7d83dc1a`
+- `p-6c5917acee1e239326c2a366`
+- `p-d7bf1432bacad85edd09201e`
+- `p-ea3875a55956ce7328a4a127`
+- `p-960761deddfd57b5b8e72698`
+- `p-d6f9ee44ad92de28ac1590f2`
+- `p-b568d3ea0d8be3b17ef9db85`
+- `p-d849c78cca9a8ff61daa4fc2`
+- `p-17ea9dfe470d5f57f1a39023`
+- `p-5e7d0e05718763f99fe979be`
 
-## rq-5488d79526914b13ad6202a42787cdfa
+## rq-c89c478e9a772b22eec6b4080f39f459
 
-- Source: [vat-royal-decree-2025-12-17](../generated/sources/vat-royal-decree-2025-12-17.md)
-- Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 17
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9f9e30cb458b4b237a12a478`
-- `p-a657e5a9e6971c0f45aac248`
-- `p-e6a8b80adbfe6b6b2cb547a3`
-- `p-0a2ecff228675f89c8f2620d`
-- `p-15bfe4a8207bb46f8d5eca8c`
-- `p-52d4503756b66faecc216a9c`
-- `p-0805da94cfce63eef5456744`
-- `p-fcb92891c6b5ea93a9981172`
-- `p-dfcd06379ccdd5e8c901827e`
-- `p-58b4d3b92841bde9a7607a14`
+- `p-6b1689c61be754804c4be050`
+- `p-e5526bac175f0fa4bcb26729`
+- `p-6ab005d4cad185d5e5a68aef`
+- `p-70a01d8e71d8ca309ccb6bdb`
+- `p-e6b48e5b32542d45ee27738f`
+- `p-970bc0da00ba4f46e8c9186a`
+- `p-3799f439abf6838bd12f5264`
+- `p-47aa30296d46b757551746df`
+- `p-de47204f06acd0af8bb14b27`
+- `p-6f4ee3af4fabd5e1aa489408`
+- `p-512466d82111675b813b741c`
+- `p-650cf7864ac568de64f6e2a3`
+- `p-f70d68bd2902bbfc5ce6bd27`
+- `p-c562d96aa4ebe6d505790029`
+- `p-ee685b8cf4c4756889a711e9`
+- `p-4cd624975b2d527336646618`
+- `p-eb067d106377fd82a5ec9826`
+- `p-813bad740ed26b56e38971b6`
+- `p-3ab030556dad57357a0bbcf6`
+- `p-d1af2d6b28196c20c413818a`
 
-## rq-3a4733db8249c0f9d26e92d0bf111a67
+## rq-9aa9899116c0378b005f8aa782637ef2
 
-- Source: [vat-royal-decree-3](../generated/sources/vat-royal-decree-3.md)
-- Archived SHA-256: `e85d2574e6bee428d0c2bde19741e67635ef79b6f95c1895c791b4260f60edeb`
+- Source: [walloon-environmental-permit-decree-1999](../generated/sources/walloon-environmental-permit-decree-1999.md)
+- Archived SHA-256: `15bb7a02e532e0c8ad7706abe37af1a3e7047c6412b9f51bf001c5de5191ed2b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bf3c275558feab28947ecb4a`
-- `p-e5b6ab64d9164db0526469d0`
-- `p-3ccd374d0a85ceb5fa1d11d0`
-- `p-e7ffb5dbd2713ae788cabe24`
-- `p-7ddbe09acc8c7ed1f0d867e2`
-- `p-db337d65d26a0b09a8da8b24`
-- `p-3f2d4a351db405ca734254d5`
-- `p-335762c2347866f117593430`
-- `p-8c1c6dc76e5e99c17b14fd8a`
-- `p-a7c5a4c45d5e9d88b22bd4dc`
-- `p-c516ceee66aee5d783a96545`
-- `p-f335057a1d01b2c3a2adc7c7`
-- `p-15f80c1e3ca89d620df78b63`
-- `p-a2f7e15f9a55fe653a436b5a`
-- `p-efa6c346355cc68da82a03c9`
-- `p-50f82a8698ac2f95bb6c4152`
-- `p-9297b53f86ef70b63e8403b3`
-- `p-60b2fe31ad61302678134aec`
-- `p-366a776c4664c6d9debe0bb2`
-- `p-e4511c83df1f8a6ae82ab4ea`
+- `p-2816d0be1a5ebc9900e10e6f`
+- `p-1f6abf14ec61e8ba97db1603`
+- `p-10c7a4a18a7d4c148bbae858`
+- `p-2d8a1f810f5e062258d5ef27`
+- `p-a8c3324255558aba2500d02c`
+- `p-cd48a27554c40d3e222f7bd1`
+- `p-9c94262ea09d9fcec780ae4b`
+- `p-aa7109f83e629958e04a3ac7`
+- `p-7103675d7e46bf96ec3a2e8d`
+- `p-3d1ea2913603e49698167097`
+- `p-9ecc120773261f6690744fae`
+- `p-7b5180efecea1a92a51ef624`
+- `p-ac07afd339a25c15849d5670`
+- `p-6976b563c6ab2cc07c00d068`
+- `p-27b5c176ab984d233e127632`
+- `p-89b6d36124c09ec4662bc7c2`
+- `p-d937793bcdac1545a2af4baf`
+- `p-ede433cd8deb1b7a7f865832`
+- `p-23e75f02f68633b7ab9a2bf5`
+- `p-d254b469fba288c1b05f2ff4`

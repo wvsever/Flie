@@ -1,0 +1,51 @@
+# P1-124 second-opinion review — 2026-12-10
+
+Independent second reading of the 14 propositions of batch [P1-124](p1-124.md), including the claims changed in its follow-up of 10 December 2026. Each quoted passage was read in the archived source with its surrounding provisions; the forms and category pages were read in full. Reviewed by Fable against the saved texts; this is not legal advice and not a review decision. Every proposition stays PROPOSED with `review: null`.
+
+| List | Reviewed | OK | Corrected | Needs human | Reject recommended |
+|---|---:|---:|---:|---:|---:|
+| P1-124 | 14 | 9 | 5 | 0 | 0 |
+
+## Verdict per proposition
+
+| Proposition | Verdict | Reason or correction |
+|---|---|---|
+| [`lk-200e6aa6`](../propositions/lk-200e6aa6-6207-4c0b-81c9-f712880c39dc.json) | OK | Art. 2 of the government decree, art. 13 (delegation), art. 3, 3° (PMKL) and art. 4 (EUR 10) of the amending decree say what is claimed; the 16 October 2014 date for art. 3, 3° is marked as Codex metadata, Gazette not saved. |
+| [`lk-61c62134`](../propositions/lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad.json) | CORRECTED | Amounts, bounds, index formula and dates match arts. 1 to 4 and 3/1 and KLIP art. 5, § 1. Corrected the limitation that said the 2024 version replaced "AGIV" by the agency: that happened in three steps (2016, 2021, 2024); the amount never changed. |
+| [`lk-7a6c53e0`](../propositions/lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336.json) | CORRECTED | Quotes support the sixty-day rule and the exemption. Added the GIPOD decree definitions (art. 3): a "werk" is a planned occupation of the public road other than ground works or events, so the title and condition no longer read as "any work over 50 m²". Title changed. |
+| [`lk-f4329111`](../propositions/lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40.json) | CORRECTED | Terms of 20 and 55 days and the negative-answer rules match. Added the definitions of "werk", "projectaanvraag", "synergieaanvraag" and "kritieke nationale infrastructuur"; the limitations that called the last one undefined and "synergieaanvraag" a mere drafting variation were corrected. Title changed (terms run from the day after receipt). |
+| [`lk-8d665199`](../propositions/lk-8d665199-220d-43fd-bb11-31e554e87cd8.json) | OK | All seven forms carry the quoted common block; the outer wall form's "kelder- of vloerisolatie" line is quoted as it stands and flagged. |
+| [`lk-7df82868`](../propositions/lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50.json) | CORRECTED | Form, art. 31 of the royal decree, art. 30bis, § 9 and the roof page say what is claimed. Corrected the limitation on Flie's reading: owner's decision D-470ba215 (item 179) makes a construction work below the amounts with a prior notice read "unknown", not "never exempt". |
+| [`lk-2d1e0ac2`](../propositions/lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266.json) | OK | The four declarations and the category page wording match; the "aIest" extraction artefact is flagged. |
+| [`lk-acb16a1c`](../propositions/lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5.json) | OK | Rd of at least 2 m²K/W, the lowest-Rd rule and the declarations match the form and the floor page; the 1 March 2026 end for non-residential buildings is quoted from guidance and labelled so. |
+| [`lk-bd49e6fc`](../propositions/lk-bd49e6fc-5dfe-4bc5-8163-97f4ebc352bd.json) | OK | Form fields and declarations match; the A+ condition and the external-signal control are quoted from the page; Regulation 811/2013 art. 1(2)(d) does exclude water-only heaters. |
+| [`lk-665d13f9`](../propositions/lk-665d13f9-75c6-4b88-9208-f98b4789adad.json) | OK | Declarations, 55°C, COP/2.5 and the 110% package label match the form; the Ns table and the end of non-residential applications on 1 March 2026 match the page. |
+| [`lk-99bd0fe1`](../propositions/lk-99bd0fe1-42a0-466c-849c-52d017d18fbd.json) | OK | Form questions and declarations match; label classes and 55°C match the page; Regulation 811/2013 art. 1(1) has the 70 kW limit. |
+| [`lk-cf2200f6`](../propositions/lk-cf2200f6-7d31-48af-87e6-c4712ff8743b.json) | OK | 50 mm, full fill, lambda at most 0.065 W/m.K, no prior insulation and STS 71-1 match the form and the page. |
+| [`lk-415d1600`](../propositions/lk-415d1600-f492-4df2-b5a2-ba776e5d3c64.json) | CORRECTED | Rd values, architect and BIM fields and declarations match. Corrected "Energy Decree of 19 November 2010": the page cites the Energiebesluit (Energy Decision, a Flemish Government decree), not the Energy Decree of 8 May 2009. |
+| [`lk-77255c5e`](../propositions/lk-77255c5e-829a-4584-860d-03ed29af54b1.json) | OK | Rd of at least 4.5 m²K/W, vapour barrier on pitched roofs, unheated attic, no overlay roof over asbestos and the extra asbestos certificate match the form and the roof page. |
+
+## What was corrected
+
+- **`lk-7a6c53e0` and `lk-f4329111` (GIPOD art. 11/1).** Both said the GIPOD decree's definitions were not read. The consolidated decree is saved (`flemish-gipod-decree-2014`, art. 3, Codex version 1546589 from 23 July 2026) and its definitions limit the article: a "werk" is a planned occupation of the public road other than for ground works or events (13°), an "inname" takes up a zone of the public road (7°/0/1) and the "initiatiefnemer" is the person who carries out the occupation or has it carried out (7°). Art. 11/1 is therefore not about building work on private ground that occupies no public road. Ground works of category 1 have their own project-request rule in art. 11, which is outside this batch. The definitions are now quoted, the first title names the definition, and the second title says the terms run from the day after receipt ("na de dag waarop"). "Kritieke nationale infrastructuur" is defined in art. 3, 7°/1 (Act of 1 July 2011), and "synergieaanvraag" is a separately defined term (10°), not only a drafting variation; § 2 is still read as meaning the zone of the project request, which the text does not say.
+- **`lk-61c62134` (KLIP fee).** The amounts and dates are right. One limitation said the version of art. 5 from 1 January 2024 "replaced the AGIV by the agency". Codex's list of amending provisions for that version (consulted on 10 December 2026; the amending texts are not saved) gives three steps: "AGIV" became the Eigen Vermogen Informatie Vlaanderen from 1 January 2016 (Flemish Government decree of 18 March 2016, art. 12), then the Eigen Vermogen Digitaal Vlaanderen from 10 May 2021 (decree of 2 April 2021, art. 22), then "het agentschap" from 1 January 2024 (decree of 2 December 2022, art. 32). The saved fee decree's preamble already names the 2016 amendment. The amount of EUR 10 did not change at any step.
+- **`lk-7df82868` (asbestos certificate and the 30bis number).** The limitation gave Flie's reading as "asbestos removal that needs the notice never gets the thresholds", citing the owner's decision D-d02f462a. The later decision [D-470ba215](../../decisions-details.md#d-470ba215-7ab8-42d4-859a-212bd28412c4) (8 December 2026, item 179) changes that for construction works: below the declaration amounts with a recorded prior notice, Flie shows *unknown*, not *required*. Roof asbestos removal is a construction work, so the limitation now says so. No register or decision was changed.
+- **`lk-415d1600` (outer wall).** The category page cites "artikel 8.5.1, §1, 8° van het Energiebesluit van 19 november 2010". The proposition called it the Energy Decree; the Energy Decree is the decree of 8 May 2009, and the Energiebesluit is the Flemish Government decree the project elsewhere calls the Energy Decision. Corrected in the condition and the limitation.
+
+## KLIP fee correction in the regulatory register
+
+The sentence marked "corrected 10 December 2026" under [REG-21d350fa](../../regulations-details.md#reg-21d350fa-36ce-433c-9ee8-9e67afa27362) was checked against the saved KLIP texts. Right: EUR 10 is the base fee since 1 January 2016, set by art. 4 of the amending decree of 17 January 2014 and put into force by art. 2 of the government decree of 6 June 2014; the fee decree of 8 September 2017 sets EUR 5 for a zone of at most 200 m² (art. 1) and EUR 5 extra for vector data (art. 2) from 1 January 2018 (art. 4); art. 3/1 indexes all of these amounts every year from 1 February 2026; no indexed amount is saved. Wrong in one clause: "the 2024 version only replaced AGIV by the agency". The 2024 version replaced the Eigen Vermogen Digitaal Vlaanderen by "het agentschap"; AGIV had been replaced from 1 January 2016 (see above). That clause was corrected in place and now says the 2024 version changed only the body the fee is owed to, not the amount. The conclusion of the correction, that the amount is unchanged, stands.
+
+## Points for the batch page and later work
+
+These are not errors in the propositions; nothing was changed for them.
+
+- The follow-up text of [P1-124](p1-124.md) still says "Flie's careful reading treats asbestos-notice works as never exempt" and "art. 8.5.1 of the Energy Decree"; both are superseded by the corrections above. Only the two changed titles were updated on that page.
+- The category pages say that a foreign contractor need not have a KBO number and enters its VAT number on the invoice and the certificate. `lk-8d665199` records only that the forms ask for the KBO number.
+- The category pages narrow who can still apply from 1 March 2026 (for example, no floor premium any more for income categories 1 and 2 and other investors). The propositions describe the certificates, not who is eligible; only the end for non-residential buildings is recorded.
+- The amending texts for KLIP art. 5 (decree of 18 March 2016, decree of 2 April 2021, decree of 2 December 2022) are not saved; the steps above rest on Codex's relation list.
+- No new conflict between legal sources was found. GIPOD art. 11/1's wording ("uiterlijk zes maanden", "projectvraag", "synergieaanvraag") stays a question of reading within one text.
+
+## Validation
+
+`python3 scripts/legal-review.py fill` filled the version dates of the new GIPOD quotations (version 1546589, from 23 July 2026). `python3 scripts/legal-review.py check > /dev/null` exits 0 on the whole repository. `npx prettier --write` was run on the 14 propositions, this report and the batch page.

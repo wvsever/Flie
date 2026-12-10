@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flie legal review factory result 1.0.0 and 1.1.0",
+  "description": "One phase of one review package by one actor session (ADR 0058). Each assigned proposition appears exactly once, in items or in blocked. Findings bind the input digest the actor read; an improvement also records the output digest it wrote. Protocol 1.0.0 results are immutable history and stay valid. Protocol 1.1.0 adds policyVersion, a structured attestation on every reviewer PASS, dependency digests, check kinds, resolution evidence and a change classification. Rules a schema cannot express (attestation digest equals inputSha256, attestation policyVersion equals the result's, a PASS needs evidenceRead and contextRead true, changeKind whenever outputSha256 differs from inputSha256, REVIEWER family in the policy's qualifyingFamilies) are enforced by scripts/legalfactory/protocol.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "protocolVersion",
+    "packageId",
+    "phase",
+    "actor",
+    "baseCommit",
+    "startedAt",
+    "completedAt",
+    "assigned",
+    "items",
+    "blocked",
+    "checks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "protocolVersion": {
+      "enum": ["1.0.0", "1.1.0"]
+    },
+    "packageId": {
+      "type": "string",
+      "pattern": "^lp-[a-f0-9]{24}$"
+    },
+    "phase": {
+      "enum": ["INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW"]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "family", "sessionId"],
+      "properties": {
+        "role": {
+          "enum": ["REVIEWER", "IMPROVER"]
+        },
+        "family": {
+          "enum": ["Fable", "Opus", "Sonnet", "Haiku"],
+          "description": "Model family as assigned by the orchestrator; a REVIEWER must be in the qualifyingFamilies of the policy (Fable or Opus for 1.0.0 results)."
+        },
+        "sessionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{4,128}$",
+          "description": "Non-secret agent session or run identifier."
+        },
+        "assignedBy": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{4,128}$"
+        }
+      }
+    },
+    "baseCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "finalCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceSnapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "sourceSha256"],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "assigned": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/propositionId"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "blocked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["propositionId", "reason"],
+        "properties": {
+          "propositionId": {
+            "$ref": "#/$defs/propositionId"
+          },
+          "inputSha256": {
+            "$ref": "#/$defs/sha"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "result"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result": {
+            "enum": ["PASS", "FAIL", "NOT_RUN"]
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "detail": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": ["EVIDENCE", "GRAPH", "SCHEMA", "OTHER"],
+            "description": "1.1.0 only. A result with a PASS item needs a PASS check of kind EVIDENCE and one of kind GRAPH."
+          }
+        }
+      }
+    },
+    "effort": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Only what was actually measured.",
+      "properties": {
+        "wallSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toolCalls": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "policyVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "1.1.0 only: review policy (docs/legal-knowledge/review/policy) the result was made under."
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "propositionId": {
+      "type": "string",
+      "pattern": "^lk-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "propositionId",
+        "inputSha256",
+        "digestVersion",
+        "disposition",
+        "findings",
+        "passages"
+      ],
+      "properties": {
+        "propositionId": {
+          "$ref": "#/$defs/propositionId"
+        },
+        "inputSha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "outputSha256": {
+          "$ref": "#/$defs/sha",
+          "description": "IMPROVEMENT only: digest after the edit (equal to input when nothing changed)."
+        },
+        "digestVersion": {
+          "const": "2"
+        },
+        "disposition": {
+          "enum": [
+            "PASS",
+            "CORRECT",
+            "SPLIT",
+            "MERGE",
+            "SUPERSEDE",
+            "INCOMPLETE",
+            "CONFLICT",
+            "REJECT",
+            "NEEDS_HUMAN"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "successorIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/propositionId"
+          }
+        },
+        "passages": {
+          "type": "array",
+          "description": "Every passage the actor inspected for this item and what it yielded.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["passageId", "outcome"],
+            "properties": {
+              "passageId": {
+                "type": "string",
+                "pattern": "^p-[a-f0-9]{24}$"
+              },
+              "outcome": {
+                "enum": [
+                  "YIELDED_CLAIMS",
+                  "NO_RELEVANT_CLAIM",
+                  "DUPLICATE",
+                  "BLOCKED",
+                  "CONTEXT_ONLY"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unreadSources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Sources needed but not available or not read, with reason."
+        },
+        "registerLinks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(REG|Q|D|LEG)-[a-f0-9-]{36}$"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "propositionSha256",
+            "policyVersion",
+            "evidenceRead",
+            "contextRead",
+            "applicability",
+            "blind"
+          ],
+          "description": "1.1.0 only; required on a REVIEWER PASS.",
+          "properties": {
+            "propositionSha256": {
+              "$ref": "#/$defs/sha"
+            },
+            "policyVersion": {
+              "type": "string"
+            },
+            "evidenceRead": {
+              "type": "boolean"
+            },
+            "contextRead": {
+              "type": "boolean"
+            },
+            "applicability": {
+              "enum": ["CONFIRMED", "NOT_APPLICABLE", "NOT_CHECKED"]
+            },
+            "applicabilityBasis": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Required unless applicability is NOT_CHECKED."
+            },
+            "blind": {
+              "type": "boolean",
+              "description": "Initial assessment made without reading other reviews."
+            }
+          }
+        },
+        "dependencyDigests": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/propositionId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/sha"
+          },
+          "description": "1.1.0 only: current digest of each DEPENDS_ON, EXCEPTION_TO or DEFINES target the actor read."
+        },
+        "changeKind": {
+          "enum": ["SUBSTANTIVE", "NON_MATERIAL", "STALE_LIMITATION"],
+          "description": "1.1.0 only; required on an IMPROVEMENT item whose outputSha256 differs from inputSha256."
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "severity", "path", "explanation", "resolution"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^f[1-9][0-9]*$"
+        },
+        "code": {
+          "enum": [
+            "EVIDENCE",
+            "MODALITY",
+            "ATOMICITY",
+            "ACTOR",
+            "SCOPE",
+            "CONDITIONS",
+            "EXCEPTIONS",
+            "LOGIC",
+            "QUANTITY",
+            "TIME",
+            "AUTHORITY",
+            "CURRENCY",
+            "GRAPH",
+            "RELEVANCE",
+            "COVERAGE",
+            "SELF_REVIEW"
+          ]
+        },
+        "severity": {
+          "enum": ["CRITICAL", "MAJOR", "MINOR", "INFO"]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "JSON pointer into the proposition, such as /action/text or /conditions/0."
+        },
+        "evidenceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^e[1-9][0-9]*$"
+          }
+        },
+        "missingSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposedCorrection": {
+          "type": "string"
+        },
+        "rootCause": {
+          "enum": [
+            "MISREAD_TEXT",
+            "MISSING_CONTEXT",
+            "STALE_VERSION",
+            "COMPOUND",
+            "OVERGENERALISED",
+            "TRANSLATION",
+            "EXTRACTION",
+            "GUIDANCE_AS_LAW",
+            "STALE_NOTE",
+            "OTHER"
+          ]
+        },
+        "resolution": {
+          "enum": ["OPEN", "RESOLVED", "BOUNDED", "DISMISSED"],
+          "description": "BOUNDED: kept as an explicit limitation or unknown; DISMISSED: the reviewer or a later reviewer found it unfounded."
+        },
+        "resolutionNote": {
+          "type": "string",
+          "minLength": 1,
+          "description": "1.1.0 only."
+        },
+        "resolutionEvidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(e[1-9][0-9]*|p-[a-f0-9]{24})$"
+          },
+          "description": "1.1.0 only: evidence IDs or passage IDs the resolution rests on."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "protocolVersion": {
+            "const": "1.0.0"
+          }
+        },
+        "required": ["protocolVersion"]
+      },
+      "then": {
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "items": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": ["attestation"]
+                  },
+                  {
+                    "required": ["dependencyDigests"]
+                  },
+                  {
+                    "required": ["changeKind"]
+                  }
+                ]
+              }
+            }
+          },
+          "checks": {
+            "items": {
+              "not": {
+                "required": ["kind"]
+              }
+            }
+          }
+        },
+        "not": {
+          "required": ["policyVersion"]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "protocolVersion": {
+            "const": "1.1.0"
+          }
+        },
+        "required": ["protocolVersion"]
+      },
+      "then": {
+        "required": ["policyVersion"],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.1.0"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "actor": {
+                  "properties": {
+                    "role": {
+                      "const": "REVIEWER"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "if": {
+                      "properties": {
+                        "disposition": {
+                          "const": "PASS"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": ["attestation"]
+                    },
+                    "else": {
+                      "not": {
+                        "required": ["attestation"]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "items": {
+                  "contains": {
+                    "properties": {
+                      "disposition": {
+                        "const": "PASS"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "checks": {
+                  "allOf": [
+                    {
+                      "contains": {
+                        "properties": {
+                          "kind": {
+                            "const": "EVIDENCE"
+                          },
+                          "result": {
+                            "const": "PASS"
+                          }
+                        },
+                        "required": ["kind", "result"]
+                      }
+                    },
+                    {
+                      "contains": {
+                        "properties": {
+                          "kind": {
+                            "const": "GRAPH"
+                          },
+                          "result": {
+                            "const": "PASS"
+                          }
+                        },
+                        "required": ["kind", "result"]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "phase": {
+                  "const": "IMPROVEMENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "items": {
+                  "items": {
+                    "properties": {
+                      "findings": {
+                        "items": {
+                          "if": {
+                            "properties": {
+                              "severity": {
+                                "enum": ["CRITICAL", "MAJOR"]
+                              },
+                              "resolution": {
+                                "enum": ["RESOLVED", "BOUNDED", "DISMISSED"]
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": ["resolutionNote", "resolutionEvidence"]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
