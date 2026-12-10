@@ -4,7 +4,9 @@
   "kind": "threshold",
   "title": "VLAREM II annex 1, rubric 53.3 (version from 3 November 2026 to 25 September 2027): drainage to make or keep grounds usable is classified (agricultural drainage of 50 ha or more class 1; new drainage within or less than 500 m from special protection zones, the Flemish Ecological Network or valley areas class 2; other drainage class 3), drainage at private dwelling units or to meet legal obligations for operating installations, public roads, tunnels or public-transport infrastructure is not classified, and where drained groundwater is not discharged by gravity rubric 53.2, 53.5, 53.8, 53.10 or 53.11 applies instead",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "regulatoryIds": [
+    "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -39,43 +41,74 @@
   ],
   "actor": {
     "text": "The operator of a drainage system that makes or keeps grounds usable.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
-    "text": "Must notify (class 3) or obtain an environmental permit (classes 2 and 1) for the drainage according to subrubric 53.3, unless it is drainage at a private dwelling unit or required by law for operating installations, public roads or public-transport infrastructure.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Falls under subrubric 53.3 in class 1, 2 or 3 according to the kind and location of the drainage, unless it is drainage at a private dwelling unit or required by law for operating installations, public roads or public-transport infrastructure.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
   },
   "conditions": [
     {
       "text": "The subrubric includes re-infiltration and discharge of drainage water.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     },
     {
       "text": "Where the drained groundwater is not discharged by gravity (for example pumped), subrubric 53.2, 53.5, 53.8, 53.10 or 53.11 applies according to the application, not 53.3.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "Not classified, wherever located (also in protection zone type III): drainage at private dwelling units, and drainage to comply with legal obligations for operating installations or public roads (including tunnels) or public-transport infrastructure.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "timing": [],
   "quantities": [
     {
       "text": "Agricultural drainage on contiguous parcels of 50 ha or more: class 1; other existing and historical drainage: class 3; new drainage at least partly within or less than 500 m from special protection zones, the Flemish Ecological Network or 'valleigebied'/'vallei- en brongebied': class 2; other drainage: class 3.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "limitations": [
     "Source: plain-text Codex Vlaanderen consolidation of VLAREM II archived with SHA-256 1acee144…dedbe744c. The classification list (annex 1, formerly VLAREM I) is embedded in this text and its rows are mechanically labelled 'Art. 5.59.1.2 §3' by the extraction; the label is wrong and the passage is annex 1 text, not art. 5.59.1.2.",
     "Rubrics 46 to 56.2 are shown in the annex 1 version headed 'Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)'. Codex lists a later version from 26 September 2027 whose text is not archived, so the thresholds may change from that date. Whether the archived version is in force on 9 December 2026 was not verified against the Belgian Official Gazette.",
-    "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
+    "Only the description and the class (1, 2 or 3) are read from each row; whether a class needs an environmental permit or a notification follows from the decree of 25 April 2014 on the environmental permit, which is not quoted here. The further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
     "The passage boundary falls inside subrubric 53.3: its heading is in p-e81a5ebb6b77c37ef6410193 and its classes 1° to 5° start p-3d162f367b04abe444413af8; the reading that the classes belong to 53.3 rests on that sequence.",
     "'Private dwelling unit' (particuliere wooneenheid) is not defined in the quoted text; whether drainage around a new single-family house built by a contractor falls under the exception was not verified.",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "41e4ff033c9c6026dcbb08aebc037ddab20f981482c979e94892857014cf9b83",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: rubric 53 and subrubrics 53.1 to 53.5 of the classification list (version from 3 November 2026 to 25 September 2027) were read and the 53.3 classes and exceptions are quoted exactly; the action no longer states which classes need a permit or notification, as that text is not quoted. Drainage works on sites concern a construction company in Flanders."
+  }
 }
