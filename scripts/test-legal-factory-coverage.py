@@ -423,8 +423,10 @@ class MetricsExtras(unittest.TestCase):
                          ("unknown",) * 3)
         self.assertEqual(m["passageCoverage"], "unknown")
         self.assertEqual(m["register"], "unknown")
-        self.assertEqual(m["readinessFields"], {k: "unknown" for k in metrics.OPTIONAL_READINESS})
-        self.assertEqual(m["overall"]["audits"], "unknown")
+        # the snapshot now states every readiness field explicitly; nothing is validated here, so nothing passes
+        self.assertEqual(m["readinessFields"], {"structural": {"NOT_VALIDATED": 1}, "graph": {"NOT_VALIDATED": 1},
+                                                "applicability": {"UNVERIFIED": 1}, "gatePolicy": {"none": 1}})
+        self.assertEqual(m["overall"]["audits"], {"audited": 0, "withMaterialFindings": 0})  # auditSelected is explicit
         self.assertIn("unknown: no run log", metrics.markdown(m))
 
     def test_cost_from_runs_with_missing_totals(self):
@@ -483,9 +485,12 @@ class MetricsExtras(unittest.TestCase):
             s["records"][pid(1)]["auditSelected"] = True
             s["records"][pid(2)]["auditSelected"] = False
             s["records"][pid(1)]["structural"] = "PASS"
+            del s["records"][pid(2)]["structural"]
+            for r in s["records"].values():
+                r.pop("gatePolicy", None)
             m = metrics.build_metrics(s, rs)
         self.assertEqual(m["overall"]["audits"], {"audited": 1, "withMaterialFindings": 0})
-        self.assertEqual(m["readinessFields"]["structural"], {"\"PASS\"": 1, "unknown": 1})
+        self.assertEqual(m["readinessFields"]["structural"], {"PASS": 1, "unknown": 1})
         self.assertEqual(m["readinessFields"]["gatePolicy"], "unknown")
 
     def test_improvements_counted_by_disposition(self):

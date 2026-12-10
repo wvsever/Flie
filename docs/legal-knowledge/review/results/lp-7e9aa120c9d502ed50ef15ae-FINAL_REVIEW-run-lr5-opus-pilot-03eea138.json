@@ -31,7 +31,7 @@
      "code": "ATOMICITY",
      "severity": "MAJOR",
      "path": "/actor",
-     "explanation": "The record combines two separately amendable liabilities with different actors, triggers and bases: art. 30bis, § 8, first paragraph (contractor or assimilated person, breach of § 7, first paragraph, 5% of the works not notified) and § 8, second paragraph (subcontractor, breach of § 7, second paragraph, 5% of all works it entrusted to its subcontractors). The record says it keeps them together only because of the deduction clause. A single actor/action pair makes it easy to apply the wrong base or trigger in a withholding or declaration feature.",
+     "explanation": "The record combines two separately amendable liabilities with different actors, triggers and bases: art. 30bis, § 8, first paragraph (contractor or assimilated person, breach of § 7, first paragraph, 5% of the works not notified) and § 8, second paragraph (subcontractor, breach of § 7, second paragraph, 5% of all works it entrusted to its subcontractors). The record says it keeps them together only because of the deduction clause. A single actor/action pair makes it easy to apply the wrong base or trigger in a withholding or declaration feature. (Reviewer's root-cause note: Two liabilities kept in one record for convenience.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1",
@@ -40,49 +40,45 @@
       "e4",
       "e5"
      ],
-     "proposedCorrection": "Split into (a) the contractor's sum (§ 8, first paragraph, with the deduction of sums actually paid by the subcontractor as a condition) and (b) the subcontractor's sum (§ 8, second paragraph). Link them with a relationship that carries the deduction clause, and keep the art. 29 relief by reference to lk-d82a33bc.",
-     "rootCause": "Two liabilities kept in one record for convenience"
+     "proposedCorrection": "Split into (a) the contractor's sum (§ 8, first paragraph, with the deduction of sums actually paid by the subcontractor as a condition) and (b) the subcontractor's sum (§ 8, second paragraph). Link them with a relationship that carries the deduction clause, and keep the art. 29 relief by reference to lk-d82a33bc."
     },
     {
      "id": "f2",
      "code": "QUANTITY",
      "severity": "MINOR",
      "path": "/exceptions/0/text",
-     "explanation": "The record asserts that 'neither language version states a range' and calls the 'up to 50%' reading of the Dutch 'kan tot 50 pct. worden verminderd' a misreading. Both texts are authentic; the French 'peut être diminuée de 50 p.c.' reads as a reduction by 50%, but Dutch 'tot' admits both 'to 50%' and 'by up to 50%'. The harmonised reading is reasonable, not established. Because the reduction is a discretionary RSZ decision that Flie does not compute, this changes no behaviour.",
+     "explanation": "The record asserts that 'neither language version states a range' and calls the 'up to 50%' reading of the Dutch 'kan tot 50 pct. worden verminderd' a misreading. Both texts are authentic; the French 'peut être diminuée de 50 p.c.' reads as a reduction by 50%, but Dutch 'tot' admits both 'to 50%' and 'by up to 50%'. The harmonised reading is reasonable, not established. Because the reduction is a discretionary RSZ decision that Flie does not compute, this changes no behaviour. (Reviewer's root-cause note: Overconfident harmonisation of the two language versions.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e10",
       "e17",
       "e18"
      ],
-     "proposedCorrection": "State both readings of the Dutch wording ('to 50%', the same amount as the French; or 'by up to 50%', a range) and say that the French wording supports a reduction by 50%. Drop the claim that the range reading is a misreading. If needed, record it as a documentation-only divergence.",
-     "rootCause": "Overconfident harmonisation of the two language versions"
+     "proposedCorrection": "State both readings of the Dutch wording ('to 50%', the same amount as the French; or 'by up to 50%', a range) and say that the French wording supports a reduction by 50%. Drop the claim that the range reading is a misreading. If needed, record it as a documentation-only divergence."
     },
     {
      "id": "f3",
      "code": "CURRENCY",
      "severity": "MINOR",
      "path": "/exceptions/1/text",
-     "explanation": "The threshold exception (RD art. 31; § 9, first and second paragraphs) is given without noting that the future-law version of § 9 (p-af1069c8c6ad47cdba6ebd46, footnote 14: Act of 26 December 2022 art. 49, in force 'onbepaald') adds that the limitation of § 7 does not apply to maintenance and/or cleaning activities. The general limitation mentions only footnote 16 and § 7/1.",
+     "explanation": "The threshold exception (RD art. 31; § 9, first and second paragraphs) is given without noting that the future-law version of § 9 (p-af1069c8c6ad47cdba6ebd46, footnote 14: Act of 26 December 2022 art. 49, in force 'onbepaald') adds that the limitation of § 7 does not apply to maintenance and/or cleaning activities. The general limitation mentions only footnote 16 and § 7/1. (Reviewer's root-cause note: Future-law amendment with undetermined entry into force not carried into the exception.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e6"
      ],
-     "proposedCorrection": "Add to the threshold exception: once art. 49 of the Act of 26 December 2022 is in force (no date fixed in the archive), the thresholds do not apply to maintenance or cleaning activities. Show the in-force date as unknown.",
-     "rootCause": "Future-law amendment with undetermined entry into force not carried into the exception"
+     "proposedCorrection": "Add to the threshold exception: once art. 49 of the Act of 26 December 2022 is in force (no date fixed in the archive), the thresholds do not apply to maintenance or cleaning activities. Show the in-force date as unknown."
     },
     {
      "id": "f4",
      "code": "COVERAGE",
      "severity": "MINOR",
      "path": "/exceptions",
-     "explanation": "Art. 30bis, § 10 (the article does not apply to a natural-person client ordering the works exclusively for private purposes) is in a cited passage but its effect on the contractor's § 7 duty and § 8 sum is not analysed. The text excludes the client, not obviously the contractor's notification. The record should state this is unresolved rather than leave it silent.",
+     "explanation": "Art. 30bis, § 10 (the article does not apply to a natural-person client ordering the works exclusively for private purposes) is in a cited passage but its effect on the contractor's § 7 duty and § 8 sum is not analysed. The text excludes the client, not obviously the contractor's notification. The record should state this is unresolved rather than leave it silent. (Reviewer's root-cause note: Neighbouring exclusion not analysed.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e15"
      ],
-     "proposedCorrection": "Add a limitation saying that § 10 excludes the private natural-person client from the article and that its effect on the contractor's § 7/§ 8 liability is not settled by the texts read.",
-     "rootCause": "Neighbouring exclusion not analysed"
+     "proposedCorrection": "Add a limitation saying that § 10 excludes the private natural-person client from the article and that its effect on the contractor's § 7/§ 8 liability is not settled by the texts read."
     }
    ],
    "passages": [
@@ -190,54 +186,50 @@
      "code": "EXCEPTIONS",
      "severity": "MAJOR",
      "path": "/exceptions",
-     "explanation": "The exceptions array is empty, while art. 30bis, § 9, third paragraph of the Act (the delegation that art. 31 implements) provides that the amount limitations do not apply to the works of § 1, 1°, b) that require a prior notice under the Welfare Act of 4 August 1996. The record mentions this only in a limitation note. The structured action therefore exempts all works below the thresholds, including works that must be declared whatever their amount.",
+     "explanation": "The exceptions array is empty, while art. 30bis, § 9, third paragraph of the Act (the delegation that art. 31 implements) provides that the amount limitations do not apply to the works of § 1, 1°, b) that require a prior notice under the Welfare Act of 4 August 1996. The record mentions this only in a limitation note. The structured action therefore exempts all works below the thresholds, including works that must be declared whatever their amount. (Reviewer's root-cause note: Cross-referenced exception from the enabling Act kept in a limitation note.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1",
       "e2"
      ],
-     "proposedCorrection": "Add an exception, citing social-security-act-1969 p-424476065e5497d5fae724d0 ('De beperkingen bedoeld in het eerste en tweede lid zijn niet van toepassing op de werken bedoeld in § 1, 1°, b) ...'): the art. 31 exemptions do not apply to the 'other works' of § 1, 1°, b) that require a prior notice for safety and health.",
-     "rootCause": "Cross-referenced exception from the enabling Act kept in a limitation note"
+     "proposedCorrection": "Add an exception, citing social-security-act-1969 p-424476065e5497d5fae724d0 ('De beperkingen bedoeld in het eerste en tweede lid zijn niet van toepassing op de werken bedoeld in § 1, 1°, b) ...'): the art. 31 exemptions do not apply to the 'other works' of § 1, 1°, b) that require a prior notice for safety and health."
     },
     {
      "id": "f2",
      "code": "ACTOR",
      "severity": "MINOR",
      "path": "/actor/text",
-     "explanation": "Art. 31 names 'aannemers'. § 7 also covers persons assimilated to the contractor (own-account developers, own-account contractors, and for § 1, 1°, b) works the person making the prior notice). Whether art. 31 covers assimilated persons is not stated.",
+     "explanation": "Art. 31 names 'aannemers'. § 7 also covers persons assimilated to the contractor (own-account developers, own-account contractors, and for § 1, 1°, b) works the person making the prior notice). Whether art. 31 covers assimilated persons is not stated. (Reviewer's root-cause note: Assimilated persons not considered.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1"
      ],
-     "proposedCorrection": "State that art. 31 names contractors and that its application to persons assimilated under § 7 is not settled by the text read.",
-     "rootCause": "Assimilated persons not considered"
+     "proposedCorrection": "State that art. 31 names contractors and that its application to persons assimilated under § 7 is not settled by the text read."
     },
     {
      "id": "f3",
      "code": "CURRENCY",
      "severity": "MINOR",
      "path": "/limitations/4",
-     "explanation": "The limitation says the consolidated art. 30bis, § 9 does not contain the maintenance/cleaning sentence. That holds for the current version, but the archived future-law version (p-af1069c8c6ad47cdba6ebd46) contains it with footnote 14 (Act of 26 December 2022 art. 49, in force 'onbepaald').",
+     "explanation": "The limitation says the consolidated art. 30bis, § 9 does not contain the maintenance/cleaning sentence. That holds for the current version, but the archived future-law version (p-af1069c8c6ad47cdba6ebd46) contains it with footnote 14 (Act of 26 December 2022 art. 49, in force 'onbepaald'). (Reviewer's root-cause note: Future-law version not distinguished.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e3"
      ],
-     "proposedCorrection": "Say that the archived future-law version of § 9 contains the sentence with an undetermined in-force date, and keep the open point for the period after 15 October 2025.",
-     "rootCause": "Future-law version not distinguished"
+     "proposedCorrection": "Say that the archived future-law version of § 9 contains the sentence with an undetermined in-force date, and keep the open point for the period after 15 October 2025."
     },
     {
      "id": "f4",
      "code": "QUANTITY",
      "severity": "INFO",
      "path": "/quantities/1",
-     "explanation": "Strict 'lager is dan' boundaries are read correctly (EUR 30,000.00 and EUR 5,000.00 themselves are not exempt). The open point on whether EUR 5,000 is the whole entrusted work or only the subcontracted part is properly left unresolved. RSZ guidance reads it as the whole contract.",
+     "explanation": "Strict 'lager is dan' boundaries are read correctly (EUR 30,000.00 and EUR 5,000.00 themselves are not exempt). The open point on whether EUR 5,000 is the whole entrusted work or only the subcontracted part is properly left unresolved. RSZ guidance reads it as the whole contract. (Reviewer's root-cause note: Ambiguous text.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1",
       "e2"
      ],
-     "proposedCorrection": "None required; keep the ambiguity explicit.",
-     "rootCause": "Ambiguous text"
+     "proposedCorrection": "None required; keep the ambiguity explicit."
     }
    ],
    "passages": [
@@ -282,52 +274,48 @@
      "code": "GRAPH",
      "severity": "MINOR",
      "path": "/relationships",
-     "explanation": "Art. 16 stands in chapter 4 of the royal decree, headed 'Uitvoering van artikel 31sexies, § 2, derde en vierde lid' of the Welfare Act. The fourth paragraph lets the King define compatibility between the registration means and the device. The device requirement is therefore the King's definition of compatibility, and art. 31sexies, § 2 (employer responsible for delivering compatible means) is a material neighbour that the record does not link.",
+     "explanation": "Art. 16 stands in chapter 4 of the royal decree, headed 'Uitvoering van artikel 31sexies, § 2, derde en vierde lid' of the Welfare Act. The fourth paragraph lets the King define compatibility between the registration means and the device. The device requirement is therefore the King's definition of compatibility, and art. 31sexies, § 2 (employer responsible for delivering compatible means) is a material neighbour that the record does not link. (Reviewer's root-cause note: Delegation basis not recorded.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1"
      ],
-     "proposedCorrection": "Add a limitation or relationship saying that art. 16 implements Welfare Act art. 31sexies, § 2, third and fourth paragraphs (compatibility), and cite art. 31sexies, § 2.",
-     "rootCause": "Delegation basis not recorded"
+     "proposedCorrection": "Add a limitation or relationship saying that art. 16 implements Welfare Act art. 31sexies, § 2, third and fourth paragraphs (compatibility), and cite art. 31sexies, § 2."
     },
     {
      "id": "f2",
      "code": "TIME",
      "severity": "MINOR",
      "path": "/actor/text",
-     "explanation": "The duty-bearer is taken from the Welfare Act art. 31quater, § 2 wording in force from 1 January 2027. The wording before that date, which applies on the review date (10 December 2026), is not archived. The record says so in a limitation, and the actor is an inference because art. 16 names none.",
+     "explanation": "The duty-bearer is taken from the Welfare Act art. 31quater, § 2 wording in force from 1 January 2027. The wording before that date, which applies on the review date (10 December 2026), is not archived. The record says so in a limitation, and the actor is an inference because art. 16 names none. (Reviewer's root-cause note: Earlier wording not archived.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e4"
      ],
-     "proposedCorrection": "Write in the actor text that before 1 January 2027 the duty-bearer is unknown from the archive.",
-     "rootCause": "Earlier wording not archived"
+     "proposedCorrection": "Write in the actor text that before 1 January 2027 the duty-bearer is unknown from the archive."
     },
     {
      "id": "f3",
      "code": "CONDITIONS",
      "severity": "MINOR",
      "path": "/conditions",
-     "explanation": "The device requirement applies only where Welfare Act section on attendance registration applies (art. 31bis, § 2: temporary or mobile sites with works of EUR 500,000 or more excluding VAT). The conditions array does not reference this scope.",
+     "explanation": "The device requirement applies only where Welfare Act section on attendance registration applies (art. 31bis, § 2: temporary or mobile sites with works of EUR 500,000 or more excluding VAT). The conditions array does not reference this scope. (Reviewer's root-cause note: Scope of the registration duty not referenced.)",
      "resolution": "OPEN",
      "evidenceIds": [],
-     "proposedCorrection": "Add a condition referring to the scope of art. 31bis (site threshold), citing welfare-act-1996.",
-     "rootCause": "Scope of the registration duty not referenced"
+     "proposedCorrection": "Add a condition referring to the scope of art. 31bis (site threshold), citing welfare-act-1996."
     },
     {
      "id": "f4",
      "code": "EVIDENCE",
      "severity": "INFO",
      "path": "/action/text",
-     "explanation": "The 'een van' reading is left open, which is correct while the French text is not archived. The royal decree of 16 September 2026 (read) amends arts. 1, 4, 7, 8, 9, 10 and 11 of the decree but not arts. 3 or 16, which supports the record's statement that art. 16 is unchanged.",
+     "explanation": "The 'een van' reading is left open, which is correct while the French text is not archived. The royal decree of 16 September 2026 (read) amends arts. 1, 4, 7, 8, 9, 10 and 11 of the decree but not arts. 3 or 16, which supports the record's statement that art. 16 is unchanged. (Reviewer's root-cause note: Language version unavailable.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1",
       "e2",
       "e3"
      ],
-     "proposedCorrection": "None required.",
-     "rootCause": "Language version unavailable"
+     "proposedCorrection": "None required."
     }
    ],
    "passages": [
@@ -385,41 +373,38 @@
      "code": "QUANTITY",
      "severity": "MINOR",
      "path": "/quantities/0/text",
-     "explanation": "The record asserts that 'neither language version states a range' and calls the 'up to 50%' reading of the Dutch 'kan tot 50 pct. worden verminderd' a misreading. Both texts are authentic; the French 'peut être diminuée de 50 p.c.' reads as a reduction by 50%, but Dutch 'tot' admits both 'to 50%' and 'by up to 50%'. The harmonised reading is reasonable, not established. Because the reduction is a discretionary RSZ decision that Flie does not compute, this changes no behaviour.",
+     "explanation": "The record asserts that 'neither language version states a range' and calls the 'up to 50%' reading of the Dutch 'kan tot 50 pct. worden verminderd' a misreading. Both texts are authentic; the French 'peut être diminuée de 50 p.c.' reads as a reduction by 50%, but Dutch 'tot' admits both 'to 50%' and 'by up to 50%'. The harmonised reading is reasonable, not established. Because the reduction is a discretionary RSZ decision that Flie does not compute, this changes no behaviour. (Reviewer's root-cause note: Overconfident harmonisation of the two language versions.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e3",
       "e8",
       "e9"
      ],
-     "proposedCorrection": "State both readings of the Dutch wording ('to 50%', the same amount as the French; or 'by up to 50%', a range) and say that the French wording supports a reduction by 50%. Drop the claim that the range reading is a misreading. If needed, record it as a documentation-only divergence.",
-     "rootCause": "Overconfident harmonisation of the two language versions"
+     "proposedCorrection": "State both readings of the Dutch wording ('to 50%', the same amount as the French; or 'by up to 50%', a range) and say that the French wording supports a reduction by 50%. Drop the claim that the range reading is a misreading. If needed, record it as a documentation-only divergence."
     },
     {
      "id": "f2",
      "code": "ACTOR",
      "severity": "MINOR",
      "path": "/actor/text",
-     "explanation": "The actor field names the beneficiaries (contractor, assimilated person, subcontractors). The decision-maker is RSZ, which holds a discretionary power ('kan'). The action text says so, but the actor/action split differs from the protocol's one-actor model.",
+     "explanation": "The actor field names the beneficiaries (contractor, assimilated person, subcontractors). The decision-maker is RSZ, which holds a discretionary power ('kan'). The action text says so, but the actor/action split differs from the protocol's one-actor model. (Reviewer's root-cause note: Beneficiary recorded as actor.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1"
      ],
-     "proposedCorrection": "Name RSZ as the actor holding a discretionary power, and the contractor, assimilated person and subcontractors as beneficiaries who must show the facts.",
-     "rootCause": "Beneficiary recorded as actor"
+     "proposedCorrection": "Name RSZ as the actor holding a discretionary power, and the contractor, assimilated person and subcontractors as beneficiaries who must show the facts."
     },
     {
      "id": "f3",
      "code": "TIME",
      "severity": "MINOR",
      "path": "/timing",
-     "explanation": "The appeal against a reduction or exemption decision (art. 30bis, § 9: three months after notification, on pain of forfeiture) appears only in a limitation. Art. 30ter, § 8 is archived in social-security-act-1969 but noted as not read.",
+     "explanation": "The appeal against a reduction or exemption decision (art. 30bis, § 9: three months after notification, on pain of forfeiture) appears only in a limitation. Art. 30ter, § 8 is archived in social-security-act-1969 but noted as not read. (Reviewer's root-cause note: Neighbouring deadline left in a note.)",
      "resolution": "OPEN",
      "evidenceIds": [
       "e1"
      ],
-     "proposedCorrection": "Add the three-month appeal as a timing entry citing social-security-act-1969 p-424476065e5497d5fae724d0, and read art. 30ter, § 8 or state its scope as unverified.",
-     "rootCause": "Neighbouring deadline left in a note"
+     "proposedCorrection": "Add the three-month appeal as a timing entry citing social-security-act-1969 p-424476065e5497d5fae724d0, and read art. 30ter, § 8 or state its scope as unverified."
     }
    ],
    "passages": [

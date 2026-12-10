@@ -80,7 +80,9 @@ def reconcile_run(args):
     for path in sorted((ROOT / queue.PROP_DIR).glob("lk-*.json")):
         p = review.read(path)
         raw[p["id"]] = p
-    records = queue._records(raw, sources, results_mod.plain(entries), review.proposition_digest, None, None)
+    which = ("graph",) if args.skip_evidence_validation else ("graph", "evidence")
+    graph_ok, evidence_ok = queue.validate_corpus(ROOT, raw, sources, review.proposition_digest, which)
+    records = queue._records(raw, sources, results_mod.plain(entries), review.proposition_digest, graph_ok, evidence_ok)
     return reconcile.report(manifest, packages, records, entries, errors)
 
 
@@ -96,6 +98,8 @@ def main():
     c.add_argument("--packages", type=pathlib.Path, help="default: packages.json next to the manifest")
     c.add_argument("--output", type=pathlib.Path)
     c.add_argument("--markdown", type=pathlib.Path)
+    c.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; every record is then NOT_VALIDATED and none is ready")
     k = modes.add_parser("packet")
     k.add_argument("--ids", nargs="+", required=True)
     k.add_argument("--output", type=pathlib.Path, required=True)

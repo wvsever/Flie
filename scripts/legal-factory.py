@@ -24,23 +24,21 @@ def graph_module():
 
 
 def graph_state(raw):
-    """(graph_ok {id: bool}, summary or None). Unknown when graph.py is absent."""
-    graph = graph_module()
-    if graph is None:
-        return None, None
-    checked = graph.check_graph(raw)
-    bad = {e["id"] for e in checked["errors"]}
-    return {i: False for i in bad}, {"errors": len(checked["errors"]), "warnings": len(checked["warnings"]),
-                                     "dependencyCycles": len(checked["dependencyCycles"]),
-                                     "recordsWithErrors": len(bad)}
+    """(graph_ok {id: bool for every record}, summary or None). (None, None) when graph.py is absent: not validated."""
+    return queue.validate_graph(raw)
 
 
-def full_snapshot(root):
+def full_snapshot(root, evidence=True):
+    """Snapshot with explicit graph and, unless `evidence` is False, evidence verdicts. A verdict that was not
+    computed leaves the record NOT_VALIDATED and so never factory-ready."""
     snap = queue.snapshot(root, with_commit=True)
     ok, summary = graph_state(snap["raw"])
-    if ok:  # re-evaluate readiness with the graph verdicts
-        snap = queue.snapshot(root, graph_ok=ok, with_commit=True)
-    return snap, summary
+    evidence_ok = (queue.validate_evidence(root, snap["raw"], snap["sources"], snap["digestFn"]) if evidence else None)
+    return queue.revalidate(snap, ok, evidence_ok), summary
+
+
+def snapshot_for(args):
+    return full_snapshot(ROOT, not getattr(args, "skip_evidence_validation", False))
 
 
 def load_package(path, package_id):
@@ -65,12 +63,13 @@ def run_op(args, operation, led):
 
 
 def cmd_queue(args):
-    snap, _ = full_snapshot(ROOT)
+    snap, _ = snapshot_for(args)
     if args.check:
         ok, message = queue.check(snap, pathlib.Path(args.check).read_bytes())
         print(message)
         return 0 if ok else 1
-    result = queue.build_queue(snap, args.scope, args.size, args.max_size, include_rejected=args.include_rejected)
+    result = queue.build_queue(snap, args.scope, args.size, args.max_size, args.protocol_version,
+                               include_rejected=args.include_rejected)
     raw = queue.dump(result)
     if args.output:
         pathlib.Path(args.output).write_bytes(raw)
@@ -175,7 +174,7 @@ def register_summary(graph, raw):
 
 
 def cmd_metrics(args):
-    snap, summary = full_snapshot(ROOT)
+    snap, summary = snapshot_for(args)
     graph = graph_module()
     duplicates = len(graph.similarity_candidates(snap["raw"])["pairs"]) if graph else None
     register = register_summary(graph, snap["raw"])[0] if graph else None
@@ -299,7 +298,7 @@ def cmd_record(args):
     directory = pathlib.Path(args.results).resolve()
     if directory != (ROOT / queue.RESULTS).resolve():
         sys.exit(f"record: result files are referenced by repository path; --results must be {queue.RESULTS}")
-    snap, _ = full_snapshot(ROOT)
+    snap, _ = snapshot_for(args)
     validator, topics = record.default_validator(ROOT)
     try:
         summary = record.run(ROOT, snap, topics, validator, args.ids, args.report, args.dry_run,
@@ -337,6 +336,9 @@ def main(argv=None):
     s.add_argument("--include-rejected", action="store_true", help="also queue formally REJECTED records")
     s.add_argument("--output")
     s.add_argument("--check", help="rebuild and compare with this queue file byte for byte")
+    s.add_argument("--protocol-version", default=protocol.CURRENT_PROTOCOL_VERSION, choices=protocol.SUPPORTED_VERSIONS)
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
     s = add("claim", cmd_claim)
     claim_args(s)
     s.add_argument("--queue", required=True, help="queue file")
@@ -373,9 +375,13 @@ def main(argv=None):
     s.add_argument("--prefer-family", choices=protocol.REVIEWER_FAMILIES,
                    help="take the formal reviewer from this family when it has a qualifying PASS")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
     s = add("metrics", cmd_metrics)
     s.add_argument("--output")
     s.add_argument("--as-of")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
     s = add("impact", cmd_impact, help="records affected by changed propositions or changed sources")
     s.add_argument("ids", nargs="*", help="changed proposition IDs")
     s.add_argument("--sources", nargs="+", metavar="ID", help="changed source IDs")

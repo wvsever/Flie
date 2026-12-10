@@ -12,7 +12,8 @@ OUTCOMES = ("READY", "NOT_READY_OPEN_FINDING", "NOT_READY_PENDING_REVIEW", "BLOC
             "HISTORICAL_NO_SUCCESSOR")
 REPLACED = {"SPLIT", "MERGED", "SUPERSEDED"}
 PHASES = protocol.PHASES
-_PENDING_PREFIXES = ("P0 needs", "needs an independent PASS", "lifecycle", "evidence check", "graph check")
+_PENDING_PREFIXES = ("P0 needs", "needs an independent", "lifecycle", "evidence check", "graph check", "evidence not validated",
+                     "graph not validated")
 
 
 def _when(result):
@@ -81,7 +82,8 @@ def classify(pid, frozen, rec, records, touched, blocked_here):
     reasons = rec["reasons"]
     if blocked_here:
         return "BLOCKED", "; ".join(reasons), {}
-    objections = [r for r in reasons if not r.startswith(_PENDING_PREFIXES) and "not counted" not in r]
+    objections = [r for r in reasons if not r.startswith(_PENDING_PREFIXES) and "not counted" not in r
+                  and "dependency" not in r]
     if objections or rec.get("openMaterial"):
         return "NOT_READY_OPEN_FINDING", "; ".join(reasons), {}
     return "NOT_READY_PENDING_REVIEW", "; ".join(reasons) or "no independent review on the current digest", {}

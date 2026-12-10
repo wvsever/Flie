@@ -144,7 +144,8 @@ def _readiness_fields(records):
         if not any(name in r for r in records.values()):
             out[name] = "unknown"
             continue
-        counts = collections.Counter("unknown" if name not in r else json.dumps(r[name], sort_keys=True)
+        counts = collections.Counter("unknown" if name not in r else "none" if r[name] is None
+                                     else r[name] if isinstance(r[name], str) else json.dumps(r[name], sort_keys=True)
                                      for r in records.values())
         out[name] = {k: counts[k] for k in sorted(counts)}
     return out
