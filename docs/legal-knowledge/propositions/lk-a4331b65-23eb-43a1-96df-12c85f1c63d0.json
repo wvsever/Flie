@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a4331b65-23eb-43a1-96df-12c85f1c63d0",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 77: every connection and every user installation must comply with the applicable laws and regulations, in particular the RGPT, the Codex on well-being at work and the applicable NBN standards for electrical installations; before a connection is put into service the network user gives the DSO proof that its installations comply, by a report of an inspection body approved under the RGIE (AREI)",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-335540c44149fa2f1d5a9794",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 77. Tout raccordement, ainsi que toute installation de l'utilisateur du réseau de distribution\ndoivent répondre aux dispositions légales et réglementaires, notamment celles définies dans le RGPT\net le \" Codex pour le bien-être au travail \" ainsi qu'aux normes NBN applicables aux installations\nélectriques."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-335540c44149fa2f1d5a9794",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Avant la mise en service d'un raccordement, l'utilisateur du réseau de distribution fournit au\ngestionnaire du réseau de distribution la preuve que ses installations répondent aux obligations légales\nou réglementaires applicables. Cette preuve doit être apportée par un rapport d'un organisme de\ncontrôle agréé au sens du RGIE."
+    }
+  ],
+  "actor": {
+    "text": "Network user whose installation is to be connected (in practice the electrician delivers the installation and arranges the inspection).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Supply the DSO with a conformity report from an RGIE-approved inspection body before the connection is put into service.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Connection and installation comply with the applicable laws and regulations, including the RGPT, the Codex on well-being at work and the NBN standards for electrical installations.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Before commissioning of the connection.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "The RGIE/AREI inspection rules themselves are in other sources (REG-36746b90). Art. 163bis refers to this proof for reactivating access points after renovation works (separate proposition).",
+    "Flie may record that an inspection report exists and its date as the company's own record; it cannot confirm the DSO accepted it.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

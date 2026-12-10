@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1b320aad-917a-4ce2-ab4c-62886aa5b353",
+  "kind": "financial",
+  "title": "ORES gas connection regulation (2014), sections IX.d-IX.f: late payment bears interest under the law of 2 August 2002 on late payment in commercial transactions without reminder or formal notice, with actual recovery costs; after contacting the URD the GRD may interrupt the connection for non-payment 15 days after sending a registered formal notice, unless the undisputed amount is paid 5 working days before the end of that period; the URD must ask for correction of an invoice error before the 15-day payment deadline; afterwards the parties consult, and correction remains possible for 12 months after that deadline, not later",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tout retard de paiement entraîne\nl'exigibilité d'intérêts de retard calculés sur la base de cette loi"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La prise en compte d’intérêts de retard se fonde\nsimplement sur le non-paiement et ne nécessite pas d’avertissement ou de mise en demeure."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-2b1a42446c288b18d374092c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Après avoir pris un contact avec l’URD, le GRD a le droit d’interrompre le raccordement en cas de\nnon-paiement des montants principaux, des intérêts ou autres coûts éventuels stipulés dans le\nprésent document, 15 jours après la date d’expédition d’une mise en demeure notifiée par voie"
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a8fc55b9227d923639ae1752",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "recommandée à l’URD (le cachet de la poste faisant foi), sauf paiement de l’incontestablement dû par\nl’URD 5 jours ouvrables avant l’expiration du délai susvisé."
+    },
+    {
+      "id": "e5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a8fc55b9227d923639ae1752",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si l’URD estime qu’une ou plusieurs corrections ou rectifications doivent être apportées à une facture\nen raison d’une erreur, il devra contacter le GRD avant le délai ultime de 15 jours prévu pour le\npaiement de la facture afin de la rectifier."
+    },
+    {
+      "id": "e6",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a8fc55b9227d923639ae1752",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La rectification d’une facture demeure\npossible 12 mois après le délai ultime de 15 jours prévu pour le paiement de la facture à corriger.\nPassé ce délai de 12 mois, aucune rectification ne pourra être effectuée."
+    }
+  ],
+  "actor": {
+    "text": "The URD paying GRD invoices (a contractor only where it is the invoiced party or agent).",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "Pays GRD invoices on time and raises invoice errors with the GRD before the 15-day payment deadline.",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Late-payment interest under the law of 2 August 2002 applies within its personal scope, without warning or formal notice.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No interruption if the undisputed amount is paid 5 working days before the end of the 15-day notice period.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Interruption for non-payment possible 15 days after sending a registered formal notice (postmark counts), after contacting the URD.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Invoice corrections: before the 15-day payment deadline; afterwards by agreement, up to 12 months after that deadline and not later.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "The law of 2 August 2002 applies only to commercial transactions ('dans les limites de l'applicabilité ratione personae'); residential customers fall under other rules not read here.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

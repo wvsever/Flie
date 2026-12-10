@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8e51606a-7bf3-44d1-8367-6ea503857a44",
+  "kind": "prohibition",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 54: when gas supply to a user's installations is restored after the user or the emergency services closed the tap upstream of the meter, all preventive measures are taken for a safe restart; unless the regulation provides otherwise, where the interruption followed an incident or risk situation or the action of a safety device on the network, only the DSO may restore the supply",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-703e5aed4b31b4a938402691",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 54. En cas de rétablissement de l'alimentation en gaz naturel des installations d’un\nutilisateur du réseau de distribution, à la suite de la fermeture par celui-ci ou par les services de secours\ndu robinet situé en amont du compteur, toutes les mesures préventives sont prises pour assurer une\nremise en service sûre."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-703e5aed4b31b4a938402691",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf disposition contraire dans le présent règlement technique, lorsque l'interruption est intervenue à\nla suite d'un incident ou d'une situation de risque, ou en raison de l'action d'un appareil de sécurité sur\nle réseau, seul le gestionnaire du réseau de distribution peut rétablir l'alimentation."
+    }
+  ],
+  "actor": {
+    "text": "Gas users, gas installers and other contractors on a site where the gas tap upstream of the meter was closed; the DSO.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "After an incident, risk situation or safety-device action, do not reopen the gas supply yourself; only the DSO may restore it.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Any restart after closure of the upstream tap requires all preventive measures for a safe return to service.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Unless the regulation provides otherwise.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
+    "Who may reopen after a closure that did not follow an incident (for example a planned closure by the user for works) is not settled in this article beyond the safe-restart duty.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

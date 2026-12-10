@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2675fa18-245b-4520-90b1-38834b50905e",
+  "kind": "obligation",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 7: after an unplanned interruption the DSO's services must be on site with suitable means within two hours of the user's call and continue repairs diligently until gas flows again; the DSO keeps a 24-hour emergency service and, once warned of a risk situation, a gas smell or a detected leak, goes on site as quickly as possible to take all measures to preserve or restore the safety of persons and property, working with the other emergency services",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ea937608c5fa1a21b777eaef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 7. En cas d’interruption non planifiée de l’alimentation du réseau de distribution ou du\nraccordement, les services du gestionnaire du réseau de distribution doivent être sur les lieux de la\ncoupure avec les moyens appropriés dans les deux heures qui suivent l'appel de l'utilisateur du réseau\nde distribution pour commencer les travaux de réparation qui conduisent au rétablissement de\nl’alimentation. Les travaux de réparation sont poursuivis avec diligence jusqu'à la restauration du flux\nde gaz."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ea937608c5fa1a21b777eaef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution maintient une permanence 24h/24, chargée de recevoir et de\ntraiter efficacement les appels d'urgence. En particulier, dès que le gestionnaire du réseau de\ndistribution est averti d'une situation de risque, de perception d'odeur de gaz et de fuite détectée, il se\nrend sur les lieux le plus rapidement possible afin de prendre toutes les mesures nécessaires à la\npréservation ou au rétablissement de la sécurité des personnes et des biens. II collabore, pour ce faire,\navec les autres services d'urgence concernés."
+    }
+  ],
+  "actor": {
+    "text": "Sibelga as gas DSO; users, installers or contractors who call it about an outage, a gas smell or a leak.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Be on site within two hours of a call about an unplanned gas interruption; run a 24-hour emergency line and go on site as quickly as possible for gas smells and leaks.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Two hours from the user's call for unplanned interruptions; 'as quickly as possible' for risk situations, gas smells and detected leaks.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
+    "A contractor who damages a gas pipe or smells gas on site should alert the DSO emergency service; the regulation does not itself set the caller's duty here (see the safety and works rules in other sources). 'II collabore' is an extraction artefact for 'Il collabore'.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 173 § 1: the DSO may, on its own initiative or at the access holder's request, suspend access to the distribution network in whole or part, among other cases in an emergency, when safety, reliability or efficiency of the network or the safety of persons or property is threatened (notably if works required under arts. 16, 19, 139 and 140 are not done in time), when the power actually drawn or injected notably and repeatedly exceeds the connection power (cos phi 0.9 if apparent power is not measured), for unpaid debts after formal notice, illicit withdrawal or meter tampering, when the user fails to conclude or produce a supply contract, or when there is no longer a supplier or balance responsible party; suspension lasts only as long as strictly necessary",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 173. §1er Le gestionnaire du réseau de distribution peut, d’initiative ou à la demande du\ndétenteur d’accès, suspendre, en tout ou en partie, l’accès au réseau de distribution dans les situations\nsuivantes :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° si la sécurité, la fiabilité, l’efficacité du réseau de distribution ou la sécurité des personnes ou des\nbiens sont menacés, notamment du fait de l’inexécution des travaux visés aux articles 16, 19, 139 et\n140, dans le délai imparti ;\n4° lorsque la puissance réellement prélevée ou injectée par un utilisateur du réseau de distribution\ndépasse de façon notable et récurrente la puissance de raccordement. Dans le cas où la puissance\napparente n'est pas mesurée, il est tenu compte d'un facteur de puissance (cos phi) de 0,9 ;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5° sans préjudice des ordonnances applicables, si un utilisateur du réseau de distribution ou son\nfournisseur, après mise en demeure fixant un délai raisonnable de régularisation, ne respecte pas ses\nobligations financières vis-à-vis du gestionnaire du réseau de distribution ;\n6° sans préjudice des ordonnances applicables, lorsque le gestionnaire du réseau de distribution\nconstate un prélèvement illicite d’électricité ou constate une manipulation ou une atteinte à l’intégrité\nde l’équipement de comptage ou d’un autre équipement de raccordement ;\n7° lorsque l’utilisateur du réseau de distribution reste en défaut de conclure et/ou de produire le\ncontrat de fourniture qu’il doit conclure avec un fournisseur."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e25375e004eb50018665e06d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° dans les cas prévus dans le contrat d’accès ;\n2° en cas de situation d’urgence ;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ce6fea47393e9fe05d9f22bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "10° il n'y a plus de fournisseur ou de responsable d'équilibre désigné ;\nL’accès n’est suspendu que durant le temps strictement nécessaire à la régularisation des situations\nvisées à l’alinéa 1er."
+    }
+  ],
+  "actor": {
+    "text": "The DSO (on its own initiative or at the supplier's request); network users, including companies with site or building connections, bear the consequences.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Access to the network may be suspended (the access point is temporarily taken out of service) in the listed situations.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Listed grounds include the access contract, emergency, threats to safety (including works under arts. 16, 19, 139 and 140 not done in time), notable and recurring overrun of the connection power, unpaid debts after formal notice, illicit withdrawal or meter tampering, no supply contract, and no supplier or balance responsible party.",
+      "evidenceIds": ["e2", "e3", "e4", "e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Only for the time strictly necessary to regularise the situation.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Overrun of connection power assessed with a power factor (cos phi) of 0.9 when apparent power is not measured.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Grounds 8° and 9° (cases in the regulation and the MIG) and §§ 2-3 (DSO justifies its decision promptly; suspension = temporary disconnection of the access point) are context not all quoted. The Brussels ordinances on protection of household customers may restrict disconnection; not checked.",
+    "For sites: drawing notably and repeatedly more than the connection power (for example with temporary heating or welding equipment) is a suspension ground.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

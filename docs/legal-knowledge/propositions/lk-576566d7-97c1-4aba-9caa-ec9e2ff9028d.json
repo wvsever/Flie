@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-576566d7-97c1-4aba-9caa-ec9e2ff9028d",
+  "kind": "threshold",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 73 §§ 1-5: connection requests go to the DSO; a connection capacity up to 56 kVA is connected to the low-voltage network (or, to avoid voltage drops, by a low-voltage link directly to a network cabin or from high voltage), between 56 and 250 kVA the DSO may offer any of these three, above 250 kVA the connection is high voltage (from the DSO's high-voltage network below 5 MVA); in buildings where several users must be connected the DSO may provide a single high-voltage branch feeding high-voltage connection points and cabins, preferably network cabins, for low-voltage users",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-6ed9578b9a267be8c32ba17b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La demande de raccordement est faite au gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-898cfb5b1f3e834488abc9c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. Lorsque la capacité de raccordement est inférieure ou égale à 56 kVA, le raccordement est effectué\nau départ du réseau basse tension. Pour éviter des problèmes techniques liés notamment à\nd'éventuelles chutes de tension, le gestionnaire du réseau de distribution peut décider que le\nraccordement est effectué, soit, au moyen d’une liaison basse tension directement raccordée à une\ncabine réseau, soit, au départ du réseau haute tension."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e75e9c7154252cc52811b817",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Pour une capacité de raccordement comprise entre 56 et 250 kVA, le gestionnaire du réseau de\ndistribution peut proposer, soit, un raccordement au départ du réseau basse tension, soit, un\nraccordement au moyen d’une liaison basse tension directement raccordée à une cabine réseau, soit,\nun raccordement au départ du réseau haute tension."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e107eca9ee14a048c8687812",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 4. Pour une capacité de raccordement supérieure à 250 kVA, le raccordement s’effectue au départ\ndu réseau haute tension. En dessous de 5 MVA, le raccordement s’effectue au départ du réseau haute\ntension du gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-51b205fc39664edd2fa4eb70",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 5. Dans des bâtiments où plusieurs utilisateurs du réseau de distribution doivent être raccordés, le\ngestionnaire du réseau distribution peut prévoir un branchement unique au réseau haute tension au\ndépart duquel peuvent être installés :\n1° un ou plusieurs points de raccordement haute tension ;\n2° une ou plusieurs cabines ainsi que les raccordements destinés à alimenter les utilisateurs du réseau\nde distribution en basse tension. Ces cabines sont de préférence des cabines réseaux."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a new or adapted electricity connection (owner or developer, often through its electrician or design office); the DSO decides the connection mode.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The connection voltage level follows the requested connection capacity, with DSO discretion in the bands stated.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Multi-user buildings: the DSO may provide one high-voltage branch with high-voltage connection points and cabins (preferably DSO network cabins) feeding low-voltage users.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Up to 56 kVA: low voltage (DSO may choose a direct low-voltage link to a network cabin or high voltage); 56-250 kVA: any of the three at the DSO's proposal; above 250 kVA: high voltage, from the DSO network below 5 MVA.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Paragraphs 6-8 (room for a network cabin, direct connection above 5 MVA, transmission-network option) were not used. The thresholds are connection capacity in kVA as defined in art. 2 § 2, 11°.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

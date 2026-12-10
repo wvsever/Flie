@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-57124d01-35b5-4919-ace4-8ce71e59cd3c",
+  "kind": "obligation",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) arts. 2 § 2, 33°, 65 and 66: every gas connection and user installation must comply with the legal and regulatory provisions, in particular the RGPT and the Codex on well-being at work, and the applicable NBN standards for natural-gas installations (such as NBN D 51-003 and D 51-004 with ventilation and flue standards); before an access point is put into service the network user gives the DSO proof that its installations comply, by a report of an authorised installer (installer authorised under the rules of the authorisation council of Synergrid, installer federations and federal ministers) or of an approved inspection body",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-1b4ee9cd204f33ea49e46b94",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 65. Tout raccordement, ainsi que toute installation de l'utilisateur du réseau de\ndistribution, doit répondre aux dispositions légales et réglementaires, notamment celles définies dans\nle RGPT et le \" Codex pour le bien-être au travail \" ainsi qu'aux normes NBN applicables aux\ninstallations de gaz naturel."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-bc4404874dcf459d59b535dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Avant la mise en service d'un point d'accès, l'utilisateur du réseau de distribution fournit au\ngestionnaire du réseau de distribution la preuve que ses installations répondent aux obligations légales\nou réglementaires applicables.\nCette preuve doit être apportée par un rapport d'un installateur habilité ou d'un organisme de contrôle\nagréé."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-778c791d4d126a4f8f1c2787",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "33°) Installateur habilité : l'installateur qui est habilité conformément au règlement établi par le\nConseil de l'habilitation, compose de représentants de Synergrid, des organisations professionnelles\nreprésentant les installateurs d'équipements utilisant le gaz naturel et des ministres ou secrétaires\nd'Etat fédéraux ayant l'Energie et la Protection de la consommation dans leurs compétences ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ffeb0dbab0d0e0ebd6a1e758",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 66. Les installations de l'utilisateur du réseau de distribution, les appareils d'utilisation au\ngaz naturel, ainsi que le placement et le raccordement de ces appareils, sont soumis aux normes\nnationales et internationales, légales et réglementaires en vigueur au moment du placement ou du\nraccordement, et notamment les normes NBN D 51-003 \" installations alimentées en gaz combustible\nplus léger que l'air distribué par canalisation \" et NBN D 51-004"
+    }
+  ],
+  "actor": {
+    "text": "Network user whose gas installation is to be put into service, and the gas installer (authorised installer) or inspection body providing the report.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Supply the DSO, before the access point is put into service, with a conformity report by an authorised installer or an approved inspection body.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Installations, appliances and their placing and connection meet the standards in force when placed or connected, notably NBN D 51-003 and NBN D 51-004.",
+      "evidenceIds": ["e1", "e4"]
+    },
+    {
+      "text": "'Authorised installer' means one authorised under the rules of the authorisation council made up of Synergrid, installer professional organisations and the competent federal ministers.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Before the access point is put into service.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
+    "Art. 66 § 1 continues with the ventilation and flue-gas standards NBN D 51-001, NBN B 61-001 and B 61-002 and the DSO's particular technical conditions (not all quoted). Whether this report requirement survives unchanged in the 2024 gas regulation was not verified.",
+    "For a heating installer, Flie may store the report reference and date as the company's own record; it must not present it as DSO acceptance.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

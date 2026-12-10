@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-9ffdf5b3-62d5-40f0-901c-02e4a0e7cce2",
+  "kind": "threshold",
+  "title": "VLAREM II annex 1, rubric 61.2 (version from 3 November 2026): an intermediate storage site for excavated soil that meets the soil-use rules of the Soil Decree and VLAREBO, being a permanent installation operated for more than one year where soil lots are stored temporarily, is class 3 from 1,000 m³ up to 10,000 m³ and class 2 above 10,000 m³; limited mechanical activities such as sorting or sieving excavated soil are included and need no permit under rubric 30",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-1cc2f949-a294-424f-92f2-1da01744e317",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0b077416676500f4ad1f5524",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "61. | Tussentijdse opslagplaats voor uitgegraven bodem die voldoet aan de bepalingen voor het gebruik van bodemmaterialen, vermeld in het Bodemdecreet van 27 oktober 2006 en het VLAREBO-besluit van 14 december 2007 Dit zijn permanente inrichtingen (die langer dan 1 jaar in exploitatie zullen zijn) voor grondpartijen die er tijdelijk worden gestockeerd. Beperkte mechanische activiteiten, zoals het sorteren of zeven van uitgegraven bodem zijn begrepen in deze rubriek, en zijn niet vergunningsplichtig volgens rubriek 30."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0b077416676500f4ad1f5524",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "61.2 | tussentijdse opslagplaats voor uitgegraven bodem die voldoet aan de bepalingen voor het gebruik van bodemmaterialen, vermeld in het Bodemdecreet van 27 oktober 2006 en het VLAREBO-besluit van 14 december 2007\n1° | met een capaciteit van 1000 m³ tot en met 10.000 m³ | 3\n2° | met een capaciteit van meer dan 10.000 m³ | 2 | N,O | N | | O"
+    }
+  ],
+  "actor": {
+    "text": "The operator of an intermediate storage site (tussentijdse opslagplaats) for excavated soil, for example a contractor's permanent soil depot.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Must notify (class 3) or obtain an environmental permit (class 2) for the intermediate storage site according to its capacity.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The rubric covers permanent installations, operated for more than one year, where lots of excavated soil that meets the soil-use rules of the Soil Decree of 27 October 2006 and VLAREBO are stored temporarily.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Limited mechanical activities such as sorting or sieving excavated soil are included in the rubric and need no permit under rubric 30.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Capacity from 1,000 m³ up to 10,000 m³: class 3; more than 10,000 m³: class 2.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source: plain-text Codex Vlaanderen consolidation of VLAREM II archived with SHA-256 1acee144…dedbe744c. The classification list (annex 1, formerly VLAREM I) is embedded in this text and its rows are mechanically labelled 'Art. 5.59.1.2 §3' by the extraction; the label is wrong and the passage is annex 1 text, not art. 5.59.1.2.",
+    "Shown in the annex 1 version headed 'Rubriek 57 tot 63. (vanaf 2026-11-03)'; whether it is in force on 9 December 2026 was not verified.",
+    "Extraction anomaly: between the heading of rubric 61 and subrubric 61.2 the text contains a row '61.1. | intensieve aquacultuur' that belongs to rubric 62 (aquaculture); the reading that 61.2 is the soil-storage subrubric rests on its own wording. Whether a 61.1 exists for soil storage was not established.",
+    "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
+    "Not claimed: storage of less than 1,000 m³, temporary storage on the site of the works, and the VLAREBO recognition conditions for intermediate storage sites (see lk-8d250fb8-d433-42bb-ad95-fa8e30f17d01). Rubric 60 (filling of pits) on the same passage is recorded in lk-e7fcf27f-a4bb-49b1-8081-b2f591bc40cd.",
+    "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

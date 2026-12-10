@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e0e11ee4-28aa-4599-9709-692cb578ca66",
+  "kind": "definition",
+  "title": "VLAREM II annex 1, rubric 54 (artificial groundwater recharge, version from 3 November 2026 to 25 September 2027): infiltration into the saturated or unsaturated zone of rainwater that has not been in contact with polluting substances, infiltration via basins for public water supply and irrigation are not covered by rubric 54; other artificial recharge below 2,500 m³ a day is class 2 when the water enters wholly in the unsaturated zone or via an above-ground infiltration facility and class 1 when it enters at least partly in the saturated zone, and from 2,500 m³ a day it is class 1",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f522ea02bfad44a43dd99d94",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "54. | kunstmatig aanvullen van grondwater (op een andere wijze dan de wijzen, vermeld in rubriek 52, 53.1, 53.2, 53.5, 53.6, 53.12 en 64)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f522ea02bfad44a43dd99d94",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "Opmerking: Onder deze rubriek valt niet: a. de infiltratie in de verzadigde en in de onverzadigde zone van hemelwater dat niet in aanraking is geweest met verontreinigende stoffen; b. de infiltratie van water via bekkens voor openbare watervoorziening; c. de irrigatie, zowel oppervlakkig als rechtstreeks in de wortelzone."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f522ea02bfad44a43dd99d94",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "| a) met een debiet van minder dan 2500 m³ per dag, en de inbrenging van het water gebeurt:\n| 1° volledig in de onverzadigde zone of via een bovengrondse infiltratievoorziening; | 2 | W | N\n| 2° minstens gedeeltelijk in de verzadigde zone van een freatische watervoerende laag, en niet via een bovengrondse infiltratievoorziening; | 1 | W | N"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f522ea02bfad44a43dd99d94",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "| b) met een debiet van 2500 m³ per dag of meer, en de inbrenging van het water gebeurt:"
+    }
+  ],
+  "actor": {
+    "text": "Whoever artificially recharges groundwater otherwise than by the routes of rubrics 52, 53.1, 53.2, 53.5, 53.6, 53.12 and 64.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Needs an environmental permit (class 2 or 1) for the recharge, except for the excluded cases, notably infiltration of unpolluted rainwater.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Not covered by rubric 54: infiltration of rainwater that has not been in contact with polluting substances (in the saturated or unsaturated zone), infiltration via basins for public water supply, and irrigation.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Returning dewatering water to the ground under subrubrics 53.1, 53.2 and 53.5 is not rubric 54 (those subrubrics include it).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Less than 2,500 m³ a day: class 2 if wholly in the unsaturated zone or via an above-ground infiltration facility; class 1 if at least partly in the saturated zone (of a phreatic aquifer not via an above-ground facility, or not wholly in a phreatic aquifer).",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "2,500 m³ a day or more: class 1 for every route.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Source: plain-text Codex Vlaanderen consolidation of VLAREM II archived with SHA-256 1acee144…dedbe744c. The classification list (annex 1, formerly VLAREM I) is embedded in this text and its rows are mechanically labelled 'Art. 5.59.1.2 §3' by the extraction; the label is wrong and the passage is annex 1 text, not art. 5.59.1.2.",
+    "Rubrics 46 to 56.2 are shown in the annex 1 version headed 'Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)'. Codex lists a later version from 26 September 2027 whose text is not archived, so the thresholds may change from that date. Whether the archived version is in force on 9 December 2026 was not verified against the Belgian Official Gazette.",
+    "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
+    "Whether rainwater has been in contact with polluting substances (for example run-off from a site or a parking area) is a factual question not decided here; rainwater infiltration facilities may also be governed by the regional rainwater rules and urban-planning conditions, which were not read.",
+    "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

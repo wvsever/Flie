@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-db3fd521-5f79-4c1c-8302-47943eb76b1d",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 194 § 1: every access point linked to a connection is metered to determine the active or reactive energy taken or injected, and a building used as housing by natural persons must have individual metering equipment per dwelling, save exceptions in the applicable legislation",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-690b37b36533ab26c5bb95a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 194. §1er. Tout point d’accès lié à un raccordement au réseau de distribution donne lieu à\nun comptage pour déterminer l’énergie active ou réactive, injectée ou prélevée au réseau de\ndistribution en ce point d’accès et, éventuellement, les puissances maximales correspondantes. Un\néquipement de comptage est utilisé à cet effet."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-690b37b36533ab26c5bb95a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Un bâtiment qui sert d’habitation à des personnes physiques, doit être équipé d’un équipements de\ncomptage individuel par logement, sauf exceptions prévues par la législation applicable."
+    }
+  ],
+  "actor": {
+    "text": "Owner or developer of a residential building (including conversions into several dwellings) and its electrician; the DSO places the meters.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Provide for an individual electricity meter for each dwelling.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Every access point is metered with metering equipment.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Exceptions provided by the applicable legislation (not specified here).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Flat-rate metering without a meter (art. 194 § 2) is a separate proposition. The 'applicable legislation' providing exceptions was not identified.",
+    "For conversions of a house into apartments, the per-dwelling meter and the art. 163bis EAN rules go together.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

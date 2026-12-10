@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-168338db-2e35-43b1-8915-bcb7091fa213",
+  "kind": "financial",
+  "title": "Ghent LEZ fee regulation, art. 4 § 1 a (base tariffs 2026): the ordinary admission fee applies to M or N diesel vehicles of Euro 4/IV not eligible for the reduced tariff, and to M or N diesel vehicles of Euro 3/III that are specially equipped (by construction, equipment or other permanent features) for supervision, inspection and maintenance of infrastructure and installations of general interest, or are used by or for the army, police, road manager, civil protection or fire brigade for emergencies or rescue, and to ceremonial vehicles; per 1 week / 1 month / 4 months / 1 year: class A EUR 30/60/160/420, class B EUR 45/105/350/1,010, class C EUR 55/140/475/1,405",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor volgende voertuigen geldt er een gewoon tarief:\n- de motorvoertuigen die vallen onder de categorie M of N met een dieselmotor die voldoet\naan Euronorm 4 of IV en die niet onder b. vallen;\n- de motorvoertuigen die vallen onder categorie M of N met een dieselmotor die voldoet aan\nEuronorm 3 of III en die ofwel:\no blijkens bouw, uitrusting of andere permanente kenmerken speciaal zijn uitgerust\nvoor toezicht, controle en onderhoud van infrastructuur en installaties van\nalgemeen belang;\no door of in opdracht van het leger, de politiediensten, de wegbeheerder, de civiele"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bescherming of de brandweer, gebruikt worden voor noodsituaties of voor\nreddingsoperaties (zie art. 2, Definities);\n- de motorvoertuigen die vallen onder categorie M of N en die bedoeld zijn voor ceremonieel\nvervoer (zie art. 2, Definities)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-63f3dd8d771ec335c9babee2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "GEWOON TARIEF 1 week 1 maand 4 maand 1 jaar\n(basistarief 2026 in euro)\nTariefklasse A 30 60 160 420\nTariefklasse B 45 105 350 1010\nTariefklasse C 55 140 475 1405"
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a paid LEZ admission for a vehicle in the ordinary-tariff group (for example a contractor's Euro 4 diesel van, or a Euro 3 diesel vehicle specially equipped for infrastructure maintenance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays the ordinary tariff for the chosen admission period and tariff class.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "M or N diesel vehicles meeting Euro 4/IV that do not fall under the reduced tariff (b).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "M or N diesel vehicles meeting Euro 3/III that are, by construction, equipment or other permanent features, specially equipped for supervision, inspection and maintenance of infrastructure and installations of general interest.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "M or N diesel vehicles meeting Euro 3/III used by or for the army, police, road manager, civil protection or fire brigade for emergencies or rescue operations, and M or N vehicles intended for ceremonial transport.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Base tariffs 2026 in euro for 1 week / 1 month / 4 months / 1 year: class A 30 / 60 / 160 / 420; class B 45 / 105 / 350 / 1,010; class C 55 / 140 / 475 / 1,405.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
+    "Art. 4 is marked as amended by the council in December 2025 with effect from 1 January 2026; the amounts are 2026 base tariffs. Whether this version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Which vehicles need a paid admission at all, and the definitions (Euro norms, emergency use, ceremonial transport, ambulant trade) follow the Ghent LEZ regulation and the Flemish LEZ decree (other sources such as ghent-lez-regulation-2026), which were not re-read here; the fee regulation does not itself grant access.",
+    "Amounts are 2026 base tariffs and are indexed yearly (see the indexation proposition of this batch); the regulation does not say whether amounts include VAT. The higher tariffs I and II for ambulant trade (art. 4 § 1 c), the LEZ day pass (EUR 45) and the late-registration fee (EUR 75) in p-d86e2155567e28ac703e97e2 and p-3336bf12d6708f70779b5713 were read and not claimed.",
+    "Whether a given construction vehicle is 'specially equipped for supervision, inspection and maintenance of infrastructure' is a matter for the LEZ regulation and the city; Flie must not decide it.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

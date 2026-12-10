@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-d4cfe5c0-bf72-402c-90e4-facda31f0350",
+  "kind": "financial",
+  "title": "Ghent LEZ fee regulation, art. 4 § 1, first part (in force from 1 January 2026): all fees except the late-registration fee are indexed every year: new tariff = base tariff (the 2026 tariff) × health index of October before the calendar year ÷ health index of October 2025, rounded to 5 euro",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§1 De tarieven in dit reglement, met uitzondering van het tarief laattijdige registratie, worden\njaarlijks geïndexeerd aan de hand van deze formule:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-efce293da44c093a358a71ea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Basistarief: het tarief in dit reglement (het tarief van 2026)\nBasisindex: de gezondheidsindex van oktober 2025\nNieuwe index: de gezondheidsindex van oktober voorafgaand aan het kalenderjaar waarin het\ntarief geldt\nHet nieuwe tarief wordt telkens afgerond tot op 5 euro."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-277c3e4ec3dd551f8d059b58",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[gewijzigd gemeenteraad december 2025; treedt in werking 01/01/2026]"
+    }
+  ],
+  "actor": {
+    "text": "The City of Ghent, setting the LEZ admission fees for each calendar year.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Indexes the fees in the regulation every year with the health index, rounding each new tariff to 5 euro.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The late-registration fee is not indexed.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The indexed tariff applies for a calendar year, using the health index of the October before that year; base index October 2025; this version of art. 4 applies from 1 January 2026.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "New tariff = base tariff (2026) × new index ÷ base index, rounded to 5 euro.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
+    "Art. 4 is marked as amended by the council in December 2025 with effect from 1 January 2026; the amounts are 2026 base tariffs. Whether this version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The 2027 amounts depend on the October 2026 health index, which is not in the source; Flie cannot state 2027 amounts from this text.",
+    "The formula is printed as a fraction over two lines; the reading 'base tariff × new index / base index' rests on the layout of the extracted lines.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

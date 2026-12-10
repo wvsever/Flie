@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-10255010-6550-492b-b523-c8ef9d908bce",
+  "kind": "threshold",
+  "title": "VLAREM II annex 1, classification list, rubric 19.6 (version from 3 November 2026): a store of wood, bark, reed, flax, straw or similar products is, wholly in an industrial area, class 3 above 40 m³ up to 400 m³ indoors or above 200 m³ up to 1600 m³ outdoors and class 2 above those; partly or wholly in another area, class 3 above 40 m³ up to 200 m³ indoors or above 200 m³ up to 800 m³ outdoors and class 2 above those",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-37bd316972335af936c808b0",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Art. Rubriek 19 tot 20.5. (vanaf 2026-11-03)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ab56b748e24d114362314115",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "19.6. | opslagplaatsen van hout (hout, houtschors, riet, vlas (houtachtig gedeelte), stro of soortgelijke producten), met uitzondering van de opslagplaatsen, vermeld in rubriek 48, met een capaciteit van:\n1° | als de inrichting volledig is gelegen in een industriegebied:\na) | meer dan 40 m3 tot en met 400 m3 in een lokaal | 3\nb) | meer dan 200 m³ tot en met 1600 m3 in openlucht | 3\nc) | meer dan 400 m3 in een lokaal | 2 | T\nd) | meer dan 1600 m3 in openlucht | 2 | T"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ab56b748e24d114362314115",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2° | als de inrichting volledig of gedeeltelijk is gelegen in een ander gebied dan industriegebied:\na) | meer dan 40 m3 tot en met 200 m3 in een lokaal | 3"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bc87d190ff4073343abfa7d3",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "b) | meer dan 200 m³ tot en met 800 m3 in openlucht | 3\nc) | meer dan 200 m3 in een lokaal | 2 | T\nd) | meer dan 800 m3 in openlucht | 2 | T"
+    }
+  ],
+  "actor": {
+    "text": "A carpentry, timber-frame or roofing company storing wood or similar products at its yard or workshop.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Classifies the wood store under rubric 19.6 by volume, indoor or outdoor storage and the area it lies in.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Wholly in an industrial area: indoors above 40 m³ up to 400 m³ class 3 and above 400 m³ class 2; outdoors above 200 m³ up to 1600 m³ class 3 and above 1600 m³ class 2.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Wholly or partly in another area: indoors above 40 m³ up to 200 m³ class 3 and above 200 m³ class 2; outdoors above 200 m³ up to 800 m³ class 3 and above 800 m³ class 2.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Stores listed in rubric 48 are excluded.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Rubric block in its version from 3 November 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "40, 200, 400, 800 and 1600 m³.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 19 tot 20.5. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
+    "The rubric 19 title exception for processing wood linked to actual building or demolition works (lk-ad1da95c-…) concerns processing, not storage at a yard; whether a stock on a building site is a 'store' was not addressed. The 2° rows run across two passages; the split was joined by reading both.",
+    "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

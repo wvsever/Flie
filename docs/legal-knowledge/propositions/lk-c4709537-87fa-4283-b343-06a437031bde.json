@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c4709537-87fa-4283-b343-06a437031bde",
+  "kind": "deadline",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 58 § 2 and 59 § 2 (conversion of the high-voltage network to 11 kV): the DSO informs the owner of a customer cabin that it must be modified, decides on a solution within three months after consulting the owner, and the works are done within two years of its decision (five years for installations with more than one power transformer); if the last three years' consumption does not justify high voltage the DSO converts the connection to low voltage at its own cost unless the owner asks in writing within one month to keep high voltage and adapts the cabin to 11 kV at its own cost; if it does, the owner carries out the necessary operations at its own cost",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-4b8af23895230d0e647fbdcc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution informe le propriétaire de la cabine client du fait que celle-ci\ndoit être modifiée.\nDans les trois mois qui suivent l’information et après concertation avec le propriétaire de la cabine\nquant aux solutions visées à l’article 59, le gestionnaire du réseau de distribution arrête une des\nsolutions visées à l’article 59.\nLes opérations sont réalisées dans les deux ans de la décision du gestionnaire du réseau de distribution.\nToutefois, le gestionnaire du réseau de distribution peut porter ce délai à 5 ans lorsque les installations\nconcernées sont complexes. Des installations sont complexes lorsqu’elles comptent plus d’un\ntransformateur de puissance."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-927e6bdd758edf0c8c9598d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Si la cabine client n’est pas conforme et nécessite une transformation pour être mise sous une\ntension de 11kV, le gestionnaire du réseau de distribution propose au propriétaire de la cabine client\nune des solutions visées aux alinéas 2 à 4. La proposition est établie sur la base de la consommation\ndes trois dernières années, pour la cabine client concernée."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-927e6bdd758edf0c8c9598d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si la consommation constatée ne justifie pas le maintien d’un raccordement en haute tension, le\ngestionnaire du réseau de distribution procède aux opérations nécessaires pour que le raccordement\nsoit opéré en basse tension. Les frais des opérations sont à la charge du gestionnaire du réseau de\ndistribution."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-927e6bdd758edf0c8c9598d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La demande motivée du propriétaire de la cabine est faite, par écrit,\ndans le mois de l’information visée à l’article 58, §2. Le client adapte la cabine client pour pouvoir\ndisposer d’un raccordement à une tension de 11kV. Le gestionnaire du réseau de distribution adapte\nle raccordement et l’équipement de comptage. Les frais de travaux et transformations sont à la charge\ndu propriétaire de la cabine client."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-927e6bdd758edf0c8c9598d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si la consommation constatée justifie le maintien d’un raccordement en haute tension, le propriétaire\nde la cabine client procède aux opérations nécessaires à la demande du gestionnaire du réseau de\ndistribution. Les frais des opérations sont à la charge du propriétaire de la cabine client."
+    }
+  ],
+  "actor": {
+    "text": "Owner of a non-conforming customer cabin to be converted to 11 kV; the DSO.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The DSO informs, decides on one of the art. 59 solutions and the conversion is executed within the set period, with costs allocated by solution.",
+    "evidenceIds": ["e1", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Solution based on the cabin's consumption over the last three years.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Owner may ask in writing, within one month of the information, to keep high voltage although consumption does not justify it; it then adapts the cabin itself at its own cost.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "DSO decision within three months of the information; works within two years of the decision, extendable to five years if the installation has more than one power transformer.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Conversion to low voltage at the DSO's cost; keeping or adapting high voltage at the cabin owner's cost.",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Section 3 of Title II concerns the conversion programme of the Brussels high-voltage network; whether it is completed by 2026 was not checked. Art. 58 § 1 and 59 § 1 (not read in full) frame which cabins are concerned.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a2ceb55d-20b1-41a6-b896-92949238c1f8",
+  "kind": "definition",
+  "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), art. 3 of each and definitions of 'jour ouvrable': unless stated otherwise, periods in days run from midnight to midnight, start on the working day after receipt of the official notification (or, without notification, after knowledge of the event) and are expressed in working days, a working day being a weekday other than Saturday, Sunday and legal public holidays",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-dcf21bdd1a283ac510fc19df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 3. Sauf disposition contraire, les délais exprimés en jours, indiqués dans le présent règlement\ntechnique, se comptent de minuit à minuit. Ils commencent à courir le jour ouvrable qui suit le jour de\nla réception de la notification officielle. En l'absence de notification officielle, les délais commencent à\ncourir le jour ouvrable qui suit le jour de la prise de connaissance de l'événement en cause.\nSauf indication contraire, les délais sont exprimés en jours ouvrables."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-aefa8480ae2336a4e75e1d0a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 3. Sauf disposition contraire, les délais exprimés en jours, indiqués dans le présent règlement\ntechnique, se comptent de minuit à minuit."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-a4d92e0b28d2a4e10dfc6abd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "49°) Jour ouvrable : jour de la semaine, à l’exception du samedi, du dimanche et des jours fériés\nlégaux ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-778c791d4d126a4f8f1c2787",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "38°) Jour ouvrable : jour de la semaine, à l’exception du samedi, du dimanche et des jours fériés\nlégaux ;"
+    }
+  ],
+  "actor": {
+    "text": "Anyone computing a period under the Brussels electricity or gas distribution technical regulation (DSO, network users, their contractors).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Count periods in days from midnight to midnight, starting the working day after the official notification, and in working days unless stated otherwise.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Without an official notification, the period starts on the working day after the event became known.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Working day: any weekday except Saturday, Sunday and legal public holidays (electricity 49°, gas 38°).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
+    "The gas art. 3 passage repeats the electricity wording in full; only its first sentence is quoted.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a3ddedf4-66ca-4715-957a-aafb3c8f45fe",
+  "kind": "financial",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 224: for access points above 56 kVA whose meter records the measured load curve, network access and use are invoiced on that load curve (except where imposed for synthetic-profile measuring campaigns); from 1 January 2020, metering services for high-voltage connections and low-voltage connections of at least 56 kVA are invoiced at the tariffs for load-curve meters whatever meter is installed, and for low-voltage connections below 56 kVA at those tariffs only if the user asked for a load-curve meter",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-cd0685dc5511a6fd90053e29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 224. Pour tous les points d’accès avec une capacité supérieure à 56kVA dont l’équipement\nde comptage enregistre la courbe de charge mesurée, à l’exception toutefois des points d’accès\nauxquels un tel dispositif a été imposé par le gestionnaire du réseau de distribution dans le cadre de\ncampagnes de mesure « profil d’utilisation synthétique », la facturation des frais concernant l’accès au\nréseau de distribution et son utilisation s’établira sur la base de cette courbe de charge mesurée."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-cd0685dc5511a6fd90053e29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "À partir du 1er janvier 2020, pour les raccordements haute tension et pour les raccordements basse\ntension pour lesquels la capacité de raccordement est de 56kVA minimum, les frais concernant les\nprestations de comptage sont facturés, quel que soit l’équipement de comptage, sur la base des mêmes\ntarifs que les équipements de comptage avec enregistrement de la courbe de charge mesurée."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-cd0685dc5511a6fd90053e29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pour les raccordements basse tension pour lesquels la capacité de raccordement est inférieure à 56kVA\net pour lesquels l’utilisateur du réseau de distribution a demandé un équipement de comptage avec\nenregistrement de la courbe de charge mesurée, les frais concernant les prestations de comptage sont\nfacturés sur la base des tarifs applicables aux équipements de comptage avec enregistrement de la\ncourbe de charge mesurée."
+    }
+  ],
+  "actor": {
+    "text": "Network users with access points above 56 kVA or high-voltage connections (for example larger construction sites, workshops or buildings), and smaller users who ask for a load-curve meter.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Network charges are invoiced on the measured load curve and metering services at load-curve tariffs as described.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Points where the DSO imposed a load-curve meter only for synthetic-profile measuring campaigns.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Load-curve metering tariffs for high voltage and low voltage of at least 56 kVA apply from 1 January 2020.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Threshold: capacity above 56 kVA (invoicing on load curve); at least 56 kVA (metering tariff from 2020).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Brugel decision 136 (2020) approved changes on metering for low-voltage access points of at least 56 kVA; whether it changed this article was not checked. Tariff amounts are not in this source.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

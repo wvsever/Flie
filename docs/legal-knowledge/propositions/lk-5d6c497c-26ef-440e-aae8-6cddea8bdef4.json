@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-5d6c497c-26ef-440e-aae8-6cddea8bdef4",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 90bis §§ 1, 3 and 4: a user may ask the DSO for a 400 V connection; for a justified request to place an electric-vehicle charging point on the public road, the DSO carries out a detail study for a 400 V connection if it needs no cabin investment outside its investment plan, the connection does not require coordination of road works under the ordinance of 3 July 2008 on road works (unless the regional authorities consider the location strategic and there is no nearby alternative), and there is no alternative location nearby given the network; the DSO must advise such users, notably on alternatives",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-ab1c9a413f3ba97e35653d8b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "art. 90bis. §1er. Un utilisateur du réseau peut demander au gestionnaire du réseau de distribution un\nraccordement à une tension de 400 V."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-d08f91f073f4ea1603185ac6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Lorsque l’utilisateur du réseau justifie sa demande pour le placement d’une borne de recharge d’un\nvéhicule électrique située en voirie, le gestionnaire du réseau réalise une étude de détail pour un\nraccordement à une tension de 400 V pour autant que les conditions cumulatives suivantes soient\nréunies :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-d08f91f073f4ea1603185ac6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- le gestionnaire du réseau de distribution ne doit pas réaliser d’investissements dans la\ncabine non prévus dans le plan d’investissements visé à l’article 9 de l’ordonnance ;\n- le raccordement n’implique pas une coordination des chantiers en voirie sur la base\nde l’ordonnance du 3 juillet 2008 relative aux chantiers en voirie, sauf si les autorités\nrégionales compétentes considèrent l’emplacement comme stratégique et qu’il\nn’existe pas d’emplacement alternatif à proximité du lieu faisant l’objet de la demande ;\n- il n’existe pas d’emplacement alternatif à proximité de l’emplacement demandé tenant\ncompte du réseau de distribution."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-1e9c3df39360034017eef0e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§4. Le gestionnaire du réseau de distribution a une obligation de conseil vis-à-vis des utilisateurs du\nréseau visés au paragraphe 3, notamment en ce qui concerne les solutions alternatives."
+    }
+  ],
+  "actor": {
+    "text": "Network user requesting a connection for an EV charging point on the public road (and the installer preparing it); the DSO.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The DSO performs a detail study for a 400 V connection when the cumulative conditions are met, and advises the user on alternatives.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Cumulative: no unplanned cabin investment; no road-works coordination under the 3 July 2008 ordinance (unless the regional authorities deem the location strategic with no nearby alternative); no alternative location nearby given the network.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Art. 90bis § 2 (capacity up to 25 kVA connected at the existing network voltage; above 25 kVA 230 V or 400 V depending on technical and economic requirements) is context not quoted. The road works ordinance of 3 July 2008 may have been amended or replaced; not checked.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

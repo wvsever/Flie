@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c270bfaf-5ae2-4791-9ade-86b78a595314",
+  "kind": "prohibition",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 115 and 129: unless otherwise agreed, only the DSO may energise a connection and carry out the works up to and including the first switching device; only the DSO may take a connection out of service, although the network user may operate the connection's circuit breaker unless seals or another DSO contra-indication prevent it",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-85ada42a14bfe9884228bc33",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 115. Seul le gestionnaire du réseau de distribution peut mettre sous tension le\nraccordement et réaliser les travaux jusqu’au premier organe de coupure inclus, sauf convention\ncontraire."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-69ff89a474bf5ab5cbea0668",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 129. Seul le gestionnaire du réseau de distribution peut mettre hors service un\nraccordement. L’utilisateur du réseau de distribution peut toutefois actionner le disjoncteur du\nraccordement, sauf lorsque des scellés ou toute autre contre-indication du gestionnaire du réseau de\ndistribution l’en empêchent."
+    }
+  ],
+  "actor": {
+    "text": "Anyone other than the DSO, notably electricians working on a building's supply; the network user for the circuit breaker.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Do not energise a connection, work upstream of and including the first switching device, or take a connection out of service; these are reserved to the DSO.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Otherwise agreed with the DSO (art. 115).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The user may operate the connection's circuit breaker unless sealed or the DSO indicates otherwise.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Art. 115 sits in the high-voltage connection section and art. 129 in the general section on use of connections; whether art. 115 also governs low-voltage connections was not established.",
+    "An electrician isolating an installation for works may use the main breaker but not break DSO seals or open the connection itself.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

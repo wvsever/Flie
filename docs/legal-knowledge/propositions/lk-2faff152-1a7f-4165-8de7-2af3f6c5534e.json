@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.c.6: before the connection is put into service the URD must conclude a supply contract with a supplier licensed in Wallonia, who registers it in the GRD's access register (move-in); a connection is commissioned only after that registration; the GRD gives the access point an EAN code and an access point concerns only one URD; where several suppliers serve one access point the designation lasts at least three months",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Avant la mise en service du raccordement, l’URD a l’obligation de conclure un contrat de fourniture avec\nun Fournisseur titulaire d’une licence en Région wallonne. Le Fournisseur l’enregistre informatiquement\ndans le registre d’accès du GRD (Move-in)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "un raccordement n’est mis en service qu’après l’enregistrement\ndu Fournisseur de l’URD dans le registre d’accès tenu par le GRD."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD attribue un code EAN au point d’accès. Un point d’accès ne peut concerner qu’un seul URD."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-c97651b46759f330a4fc97fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La désignation du ou des fournisseurs doit avoir une durée minimale de 3 mois."
+    }
+  ],
+  "actor": {
+    "text": "The URD of a new connection (for a new build, the client; a contractor where it needs gas on its own site connection).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Concludes a supply contract with a supplier licensed in Wallonia before the connection is put into service; the supplier registers it in the GRD's access register.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The connection is commissioned only after the supplier is registered in the access register held by the GRD.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The GRD assigns an EAN code to the access point; one access point concerns one URD only.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The supply contract must exist before commissioning; a designation of supplier(s) lasts at least three months.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "The three-month minimum is stated in the context of several suppliers for one access point; whether it applies generally was not determined.",
+    "For Flie: a new-build handover checklist could include 'EAN and supply contract arranged by client' as company-entered status; Flie must not register supply.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-34e5b890-8383-4df1-a88d-968e0ec3910f",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 81bis: where the branch runs more than 25 metres on private property from the distribution network, the DSO installs, at its own cost and in consultation with the user, a cabinet with fuses protecting the branch, on private property one metre from the boundary with the public domain and at most four metres from the branch cable, or on the public domain if that is technically impossible; the cabinet is part of the connection",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 81bis. Le gestionnaire du réseau de distribution installe une armoire équipée de fusibles pour la\nprotection du branchement lorsque la longueur depuis le réseau de distribution excède 25 mètres en\ndomaine privé."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’armoire visée à l’alinéa 1er est installée, en concertation avec l’utilisateur du réseau, en domaine privé\npour autant que l’armoire puisse être installée à un mètre de la séparation avec le domaine public et à\nmaximum quatre mètres du câble de branchement. Si l’armoire visée à l’alinéa 1er en domaine privé\nne peut pas techniquement être installée, elle est installée en domaine public."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-b32e93f1436e33fec4f0bbf1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’armoire visée à l’alinéa 1er fait partie du raccordement.\nLes frais d’installation sont à la charge du gestionnaire du réseau de distribution."
+    }
+  ],
+  "actor": {
+    "text": "The DSO; the network user (owner) is consulted on the cabinet's position.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Install a fused cabinet protecting the branch when the branch exceeds 25 m on private property.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Position on private property one metre from the public-domain boundary and at most four metres from the branch cable; otherwise on the public domain.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Trigger: branch length over 25 m on private property; installation cost borne by the DSO; the cabinet is part of the connection (DSO property).",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Compare art. 87 § 5 (DSO network on private property limited to 10 m for low voltage unless the DSO agrees), recorded in a separate proposition; how the two lengths interact was not analysed.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

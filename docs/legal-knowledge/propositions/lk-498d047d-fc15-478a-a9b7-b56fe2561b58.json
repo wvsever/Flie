@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-498d047d-fc15-478a-a9b7-b56fe2561b58",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 205 and 208: the meter is placed immediately next to the access point unless particular constraints approved by the DSO (or a reasoned DSO derogation) apply; the network user provides free of charge a room or part of a room for grouping meters that meets the DSO's requirements, is healthy and as close as possible to the street, preferably in the common parts and the cellar, otherwise on the ground floor or at least in an easily accessible place; meters may only be built in with the DSO's authorisation, effectively protected, inspectable at all times and accessible to the DSO on simple request",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e66f2412ee35dce50c05cd69",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 205. L’équipement de comptage est placé à proximité immédiate du point d’accès, sauf\ncontraintes particulières soumises à l’approbation du gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e66f2412ee35dce50c05cd69",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution peut, moyennant motivation auprès de l’utilisateur du réseau\nde distribution, déroger à l’alinéa 1er."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-c209eea12025239f0d630613",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 208. L’utilisateur du réseau de distribution met gratuitement à la disposition du gestionnaire\ndu réseau de distribution, pour le regroupement des équipements de comptage, un local (ou une partie\nde local) qui satisfait à cet objectif et correspond aux exigences du gestionnaire du réseau de\ndistribution. Ce local est salubre et situé le plus près possible de la voirie, prioritairement dans les\nparties communes de l’immeuble raccordé et en cave. En l’absence de cave, le local est situé au rez-\nde-chaussée ou, à tout le moins, dans un lieu facilement accessible."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-c209eea12025239f0d630613",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les équipements de comptage ne peuvent être encastrés qu’avec l’autorisation du gestionnaire du\nréseau de distribution et doivent, dans ce cas, être efficacement protégés. Leur contrôle doit rester\npossible à tout moment et un accès doit être laissé au gestionnaire du réseau de distribution sur simple\ndemande, conformément aux articles 15 et s."
+    }
+  ],
+  "actor": {
+    "text": "Network user or building owner (and the architect and contractors designing or renovating the meter area).",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "action": {
+    "text": "Provide a free, suitable meter room near the street and do not build meters in without the DSO's authorisation.",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Room: meets DSO requirements, healthy, as close as possible to the street, preferably common parts and cellar; without a cellar on the ground floor or at least an easily accessible place.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Meter placed immediately next to the access point.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Particular constraints approved by the DSO, or a reasoned DSO derogation, allow another meter position.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "Built-in meters only with DSO authorisation, effectively protected, inspectable and accessible on simple request.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Arts. 87 §§ 1-3 of the connection code state a similar room duty (recorded in the art. 82/87 proposition). The DSO's room requirements are not in this source.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
