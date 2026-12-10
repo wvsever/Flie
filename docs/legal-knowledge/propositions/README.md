@@ -2,6 +2,8 @@
 
 Each JSON file is a source-backed research proposition, not a regulatory rule. See the [schema](../proposition.schema.json) and [review workflow](../README.md#from-candidate-signals-to-reviewed-research-propositions).
 
+Files use schema 1.1.0 or [1.2.0](../proposition-1.2.0.schema.json) ([ADR 0058](../../adr/0058-legal-review-factory.md)). A file is migrated to 1.2.0 when it is touched, with `python3 scripts/legal-review.py migrate --ids <id>`; no bulk migration and no review is implied.
+
 | Proposition | Status |
 |---|---|
 | [GIPOD user registration timing](lk-17ea4bdd-3d3f-4dcf-9f14-8f021772583b.json) | PROPOSED |
