@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
   "kind": "obligation",
-  "title": "RVA guidance: for a collective annual-holiday closure the employer files ASR scenario 5 at the end of the month with code 5.6 for every closure day that is a normal working day; no prior notice to the RVA",
+  "title": "RVA guidance: for each worker placed on temporary unemployment during a collective annual-holiday closure, the employer files ASR scenario 5 at the end of the month with code 5.6 for every closure day that is a normal working day; agency files for agency workers; no prior notice to the RVA",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
@@ -48,21 +48,85 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Laatste update: 15.01.2026"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-a056a3625dab386ba561878f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ASR 5 – Maandelijkse aangifte uren tijdelijke werkloosheid"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-619370280c6bb4c8d0a2540a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Werknemers die geen recht of geen recht meer hebben op een voldoende aantal vakantiedagen om de volledige periode van sluiting te overbruggen, kunt u tijdelijk werkloos stellen voor de dagen die niet gedekt zijn door vakantiegeld."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-a7c11159230ddf7429be2a07",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U geeft in het kalenderrooster het aantal uren aan tijdens dewelke de werknemer tijdelijk werkloos was en laat die uren voorafgaan door de gepaste code volgens de vorm van tijdelijke werkloosheid."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-69e86da8970e8d12f5a62c31",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U doet in principe slechts één ASR per maand en per werknemer, ook als er in de loop van de maand meerdere vormen van tijdelijke werkloosheid zijn."
+    },
+    {
+      "id": "e9",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-e203b9c8b2e6df5f095c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als u uitzendkrachten tewerkstelt, worden bepaalde formaliteiten altijd uitgevoerd door het uitzendkantoor, namelijk:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-e203b9c8b2e6df5f095c6d59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aangiften sociaal risico, scenario's 2 en 5. Daarin moet ook het KBO-nummer van uw onderneming staan."
     }
   ],
   "actor": {
-    "text": "Employer that closes the company for annual holiday.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Employer that closes the company for annual holiday, for each worker it places on temporary unemployment because the worker lacks enough holiday days to cover the whole closure.",
+    "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"]
   },
   "action": {
-    "text": "RVA guidance (INSTRUCTION, not law, page updated 15 January 2026): at the end of each month the employer files, on its own initiative, an ASR scenario 5 and gives code 5.6 for every closure day that is a working day in the normal work schedule, even if holiday pay covers it.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "RVA guidance (INSTRUCTION, not law, page updated 15 January 2026): for each worker placed on temporary unemployment for the closure, the employer files on its own initiative, at the end of each month, an ASR scenario 5 (the monthly declaration of temporary-unemployment hours; in principle one per month per worker), and gives code 5.6 for every closure day that is a working day in the normal work schedule, even if holiday pay covers it.",
+    "evidenceIds": ["e2", "e3", "e4", "e5", "e7", "e8"]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "Guidance: no prior notice to the RVA is needed for a closure for annual holiday or compensatory rest.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Guidance: if the employer uses temporary agency workers, the temporary-work agency always files the social-risk declarations scenarios 2 and 5, which must also state the user company's KBO number.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "timing": [
@@ -76,6 +140,7 @@
     "Source: rva-temporary-unemployment-annual-holiday-closure, the RVA employer page on temporary unemployment for collective closure (INSTRUCTION, not law, 'Laatste update: 15.01.2026'). The page cites no article of the unemployment royal decree of 25 November 1991; those provisions were not identified or read, and the legislation prevails.",
     "For Flie: ASR scenario 5 is the employer's own declaration, and Flie must not present its records as filing it (product inference, advice not a block).",
     "LR5 improvement 2026-12-10: split from the compound record lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a (two blind reviews, ATOMICITY); claims and quotations carried over unchanged unless stated.",
+    "LR5 improvement 2026-12-10: actor and action limited to workers placed on temporary unemployment for the closure (MAJOR ACTOR finding of review r21-b, MINOR SCOPE of r21-a). The page calls ASR 5 the 'Maandelijkse aangifte uren tijdelijke werkloosheid' (e5, p-a056a3625dab386ba561878f), the employer reports the hours during which the worker was temporarily unemployed (e7), and only workers lacking holiday days to cover the closure can be put on temporary unemployment (e6). The page does not say in so many words that no ASR 5 is due for a worker whose holiday covers the whole closure; that follows from what ASR 5 declares (inference). Added the one-ASR-per-month-per-worker rule (e8) and the agency-worker exception (e9, e10).",
     "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist."
   ],
   "review": null,
