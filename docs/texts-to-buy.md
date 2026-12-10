@@ -61,6 +61,17 @@ From the archived VLAREM wording and the federal fire-safety decree of 7 July 19
 - [ ] **NBN S21-203** (reaction to fire of building materials, class A0), NBN. Walls and ceilings of a rubber store in an archived VLAREM wording: [lk-7016b71a](legal-knowledge/propositions/lk-7016b71a-2f4a-42a2-af92-000000000001.json).
 - [ ] **CEN/TS 1187** (external fire exposure of roofs), NBN. Green-roof substrate thickness and organic content: [lk-1bcf66ef](legal-knowledge/propositions/lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6.json).
 
+## Renovation premiums and insulation
+
+From the Mijn VerbouwPremie contractor certificates read in [legal research P1-124](legal-knowledge/research-results/p1-124.md) (added 10 December 2026). The certificates and the vlaanderen.be pages are not law; they and the ministerial decrees on Mijn VerbouwPremie name these standards for the values the contractor declares.
+
+- [ ] **NBN B 62-002** (thermal performance of buildings: calculation of thermal transmittance and resistance), NBN. How the Rd values on the insulation certificates are calculated: [lk-05e13421](legal-knowledge/propositions/lk-05e13421-2d95-43d6-b079-5b9c7dbbafec.json), [lk-6b9fca99](legal-knowledge/propositions/lk-6b9fca99-f4a7-44e2-9b5e-c069549b3e2d.json), [lk-a7914ac8](legal-knowledge/propositions/lk-a7914ac8-3cf0-4fcf-afe2-5bfbb02f835c.json), [lk-acb16a1c](legal-knowledge/propositions/lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5.json), [lk-da520783](legal-knowledge/propositions/lk-da520783-986a-4c9d-a01f-651c527ac2cd.json).
+- [ ] **NBN EN 14511** (air conditioners, chillers and heat pumps: testing and rating), NBN. The test conditions behind the heat-pump efficiency on the heat-pump certificates: [lk-0d239501](legal-knowledge/propositions/lk-0d239501-5d3b-41e2-be46-0388dfc76d6c.json), [lk-1034cfc3](legal-knowledge/propositions/lk-1034cfc3-efc6-4378-b8fb-66d242f7b641.json), [lk-1dd0b4f8](legal-knowledge/propositions/lk-1dd0b4f8-6a69-4e02-8ac4-e18303ef1d0a.json), [lk-2c2378f8](legal-knowledge/propositions/lk-2c2378f8-00f6-4637-89a5-c1a8f64fde06.json), [lk-3ddf9ab8](legal-knowledge/propositions/lk-3ddf9ab8-e5b4-4660-aa9e-28b8768b073e.json).
+
+## Road signalling
+
+- [ ] **PTV 662** (COPRO technical prescriptions for fluorescent yellow retroreflective foil), COPRO. Named in [legal research P1-126](legal-knowledge/research-results/p1-126.md): [lk-f3397c4e](legal-knowledge/propositions/lk-f3397c4e-74f6-4c53-91c5-d8efa76caf22.json). COPRO's document search did not show it to a script on 10 December 2026, so whether it is free is not known; check copro.eu in a browser before buying.
+
 ## Invoicing
 
 From the e-invoicing Act of 6 February 2024 and the Peppol BIS Billing 3.0 specification (*not law*). Flie does not build e-invoices; a company's invoicing software or accountant does. These matter only to a company that checks that software itself.
