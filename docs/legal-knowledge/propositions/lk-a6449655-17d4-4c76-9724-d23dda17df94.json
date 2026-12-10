@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "die een audit heeft uitgevoerd in het kader van een aanvraag van milieuvergunning en op voorwaarde dat de audit geldig is op het ogenblik waarop de grote onderneming deze vrijstelling doet gelden]2.]1"
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-18c42f0ca0528422d5005130",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover dat systeem in een energieaudit voorziet die aan de op bijlage 2.3 gebaseerde minimumcriteria voldoet;"
     }
   ],
   "actor": {
@@ -79,7 +89,7 @@
   "exceptions": [
     {
       "text": "Certified energy or environmental management system with a qualifying audit; valid audit made for an environmental permit application.",
-      "evidenceIds": ["e5", "e6"]
+      "evidenceIds": ["e5", "e7", "e6"]
     }
   ],
   "timing": [
@@ -101,5 +111,22 @@
     "Few Flie target companies are large enterprises; noted for completeness. The EU energy efficiency directive recast changes audit triggers; Brussels transposition was not checked.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "969f05ea1866decd9d80beb9dd651cabc6be08ce02173b4a5d802e9fb8dffe0d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 2.5.7 is quoted correctly, including the added condition on the energy-management system's audit, but the audit duty binds only large enterprises (at least 250 workers or the stated turnover and balance sheet), outside the small companies Flie is for."
+  }
 }

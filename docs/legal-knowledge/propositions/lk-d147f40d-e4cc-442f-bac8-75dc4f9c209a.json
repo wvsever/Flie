@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d147f40d-e4cc-442f-bac8-75dc4f9c209a",
   "kind": "obligation",
-  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 34 § 2 and 38 § 2 with art. 2 § 2, 87° and 88°: a private network (installations on a restricted, well-delimited area with a sub-metering installation and a meter per user except common consumption) or a multi-user network (installations downstream of a customer cabin with a meter for each user, including common consumption) may only be operated as such if approved",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 34 §§ 1-3 and 38 §§ 1-3 with art. 2 § 2, 87° and 88°: no private network (installations on a restricted, well-delimited area with a sub-metering installation and a meter per user except common consumption) or multi-user network (installations downstream of a customer cabin with a meter for each user, including common consumption) may be set up after the regulation's entry into force; an existing one may only be operated as such if approved, and the DSO approves a network that meets cumulative conditions, among them that it lies downstream of a customer cabin, uses DSO metering equipment and was constituted before the regulation's entry into force",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -45,20 +45,68 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "88°) Réseau privé : ensemble des installations établies sur une aire géographique restreinte et bien\ndélimitée servant à l'alimentation en électricité d'un ou plusieurs utilisateurs du réseau et caractérisé\npar la présence d’une installation de comptage à décompte et de compteurs pour chaque utilisateur\ndu réseau de distribution sauf pour la consommation commune ;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-f3a7686c47bf78a8a1abd769",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 34. § 1er. Aucun réseau privé ne peut être mis en place après l’entrée en vigueur du\nprésent règlement technique."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-b1a9cef9871accef7068d588",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Le gestionnaire de réseau de distribution agrée le réseau privé qui répond aux conditions\ncumulatives suivantes :\n1°) il contient une installation de comptage à décompte ;\n2°) il est conforme aux normes techniques imposées par les lois, les ordonnances et les règlements,\nainsi que par le gestionnaire du réseau de distribution ;\n3°) il se situe en aval d’une cabine client ;\n4°) excepté pour le gestionnaire du réseau privé, un équipement de comptage du gestionnaire du\nréseau de distribution est utilisé pour chaque client aval ;\n5°) il a été constitué avant l’entrée en vigueur du présent règlement technique."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-84dc061a8cbb474e124e12a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 38. § 1er. Aucun réseau multiutilisateur ne peut être mis en place après l’entrée en vigueur\ndu présent règlement technique."
+    },
+    {
+      "id": "e8",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-bb4c99468572665d93968e1c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Le gestionnaire de réseau de distribution agrée le réseau multiutilisateur qui répond aux conditions\ncumulatives suivantes :\n1°) il contient des équipements de comptage du gestionnaire de réseau de distribution pour chaque\nclient final et un équipement de comptage du gestionnaire de réseau de distribution propre dédié aux\nconsommations des parties communes ;\n2°) il est conforme aux normes techniques imposées par les lois, les ordonnances et les règlements,\nainsi que par le gestionnaire du réseau de distribution ;\n3°) il se situe en aval d’une cabine client ;\n4°) il a été établi avant l’entrée en vigueur du présent règlement technique."
     }
   ],
   "actor": {
-    "text": "Manager of a private network or multi-user network (for example the owner of a site or building complex supplying several users behind one connection).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Manager of a private network or multi-user network (for example the owner of a site or building complex supplying several users behind one connection); the DSO approves.",
+    "evidenceIds": ["e1", "e2", "e6", "e8"]
   },
   "action": {
-    "text": "Obtain approval before operating the installation as a private or multi-user network.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Do not set up a new private or multi-user network; operate an existing one as such only once the DSO has approved it.",
+    "evidenceIds": ["e1", "e2", "e5", "e7"]
   },
   "conditions": [
     {
       "text": "Definitions: multi-user network downstream of a customer cabin with meters for each user including common consumption; private network with a sub-metering installation and meters per user except common consumption.",
       "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "The DSO approves a private network that cumulatively: contains a sub-metering installation; complies with the technical standards imposed by laws, ordinances and regulations and by the DSO; lies downstream of a customer cabin; uses DSO metering equipment for each downstream client except the private-network manager; and was constituted before the regulation's entry into force (art. 34 § 3).",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "The DSO approves a multi-user network that cumulatively: contains DSO metering equipment for each final customer and a separate DSO meter for the consumption of the common parts; complies with the technical standards imposed by laws, ordinances and regulations and by the DSO; lies downstream of a customer cabin; and was established before the regulation's entry into force (art. 38 § 3).",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [],
@@ -66,8 +114,16 @@
   "quantities": [],
   "limitations": [
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
-    "The approving authority, procedure and conditions are in the surrounding articles (arts. 33-41) and the electricity ordinance, which were not read for this proposition; contractors designing such networks should check the current rules.",
+    "'The present technical regulation' in arts. 34 and 38 is read as the regulation approved by decision 80 (in force 1 January 2019 according to the decision); whether the cut-off instead goes back to an earlier version of the regulation was not established from the archive. The other articles of chapters 8 and 9 (arts. 33 to 41: duties of the network manager and of downstream clients) and the electricity ordinance were not read for this proposition; contractors designing shared supplies behind one connection should check the current rules.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

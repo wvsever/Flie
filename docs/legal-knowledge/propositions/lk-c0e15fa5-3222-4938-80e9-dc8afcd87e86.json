@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c0e15fa5-3222-4938-80e9-dc8afcd87e86",
   "kind": "financial",
-  "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), electricity art. 6 and gas art. 9: the DSO invoices energy taken without a contract on an inactive access point (or not recorded because of tampering) to the known occupant, otherwise to the owner unless the owner proves continuous occupation by an enforceable deed; it applies a default tariff, a lower tariff on an inactive point only for administrative error, persistent efforts to activate the point or regularisation on the user's own initiative within six months of the start of consumption, and a higher tariff when the integrity of the meter was breached",
+  "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), electricity art. 6 and gas art. 9: the DSO invoices energy taken without a contract on an inactive access point, and on an active access point the quantity not correctly recorded because the connection or meter was manipulated, to the known occupant, otherwise to the owner unless the owner proves continuous occupation by an enforceable deed; it applies a default tariff, a lower tariff on an inactive point only for administrative error, persistent efforts to activate the point or regularisation on the user's own initiative within six months of the start of consumption, and a higher tariff when the integrity of the meter was breached",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -14,7 +14,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Art. 6. §1er. Le gestionnaire du réseau de distribution facture l’électricité consommée :\n- sur un point d’accès inactif, pour la quantité d’électricité consommée sans contrat ;"
+      "quote": "Art. 6. §1er. Le gestionnaire du réseau de distribution facture l’électricité consommée :\n- sur un point d’accès inactif, pour la quantité d’électricité consommée sans contrat ;\n- sur un point d’accès actif, pour la quantité d’électricité qui, du fait d’une manipulation du\nraccordement ou de l’équipement de comptage, n’a pas été correctement enregistrée par celui-ci."
     },
     {
       "id": "e2",
@@ -64,7 +64,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Art. 9. §1er. Le gestionnaire du réseau de distribution facture le gaz prélevé :\n- sur un point d’accès inactif, pour la quantité de gaz prélevé sans contrat ;"
+      "quote": "Art. 9. §1er. Le gestionnaire du réseau de distribution facture le gaz prélevé :\n- sur un point d’accès inactif, pour la quantité de gaz prélevé sans contrat ;\n- sur un point d’accès actif, pour la quantité de gaz qui, du fait d’une manipulation du\nraccordement ou du compteur, n’a pas été correctement enregistrée par celui-ci."
     },
     {
       "id": "e7",
@@ -88,11 +88,11 @@
     }
   ],
   "actor": {
-    "text": "The known occupant of the premises, otherwise the owner, of an inactive electricity or gas access point on which energy is consumed without a supply contract; the DSO invoices.",
+    "text": "The known occupant of the premises, otherwise the owner, where energy is consumed without a supply contract on an inactive electricity or gas access point or is not correctly recorded on an active access point because the connection or meter was manipulated; the DSO invoices.",
     "evidenceIds": ["e1", "e2", "e6"]
   },
   "action": {
-    "text": "The DSO invoices the energy consumed without contract on an inactive access point at its default tariff, or a lower or higher tariff as listed.",
+    "text": "The DSO invoices the energy consumed without contract on an inactive access point, and the quantity not correctly recorded on an active access point after manipulation of the connection or meter, at its default tariff, or a lower or higher tariff as listed.",
     "evidenceIds": ["e1", "e3", "e6"]
   },
   "conditions": [
@@ -126,6 +126,14 @@
     "Relevant to renovation and building sites that draw site power or gas on an inactive point before a supply contract exists; Flie can only remind the office to arrange a contract, not establish who owes the consumption.",
     "PDF text from Poppler layout extraction; page headers and footers (page number and date) appear inside some passages and line breaks follow the PDF layout.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

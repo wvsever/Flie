@@ -34,7 +34,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De aanbieder van een informaticatoepassing mag het Rijksregisternummer niet gebruiken voor andere doeleinden"
+      "quote": "De aanbieder van een informaticatoepassing mag het Rijksregisternummer niet gebruiken voor andere doeleinden, tenzij hij hiertoe gemachtigd is door of krachtens een wet, een decreet of een ordonnantie, door de minister bevoegd voor Binnenlandse Zaken."
     },
     {
       "id": "e4",
@@ -127,7 +127,7 @@
     "Archived Justel consolidated text of the Act of 8 August 1983 organising a National Register of natural persons (national-register-act-1983, LEGISLATION, registry VERIFIED; Justel header: published 21 April 1984, in force 1 May 1984, text updated to 3 April 2026). Later amendments and implementing royal decrees (321 listed) were not checked. The extraction replaces some characters with placeholders.",
     "9 December 2026 follow-up: art. 8, § 3, second paragraph was added to the claims: an application offered by a foreign undertaking needs its own authorisation. 'Private or public institution under Belgian law' is not defined in the Act as archived (arts. 2 to 8 were searched). A Belgian construction company running Flie for itself is a private institution under Belgian law on the ordinary meaning of the words, but no saved text confirms that reading, and it is not established whether sign-in through a third-party identity provider established abroad (OIDC) is an application 'offered by' the company or by a foreign undertaking. The quote 'crypteerd conversiebestand' is cut after a placeholder character in the extraction (the word for 'encrypted').",
     "For Flie: sign-in is provider-neutral OIDC and Flie does not implement authentication cryptography; if an identity provider returned the number, Flie should not store or reuse it beyond what this exception allows. Flie's design keeps official identifiers restricted; this proposition does not establish whether a construction company may hold or use a worker's National Register number in Flie, for example for Checkinatwork or Dimona, where another law may provide for that use.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -141,7 +141,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
+    "propositionSha256": "a8101b583f1829964954caf17e182f8fcf6db3723da26505acaa497f08aa5fdf",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 8 of the National Register Act allows the number for identification and authentication in an application without prior authorisation and forbids other uses unless authorised; the quote now includes that exception. Use by a foreign sign-in provider stays open as noted."
+  }
 }

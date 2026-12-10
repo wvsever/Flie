@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a2c661ce-ce3d-4db1-a43d-12c133e06830",
   "kind": "obligation",
-  "title": "COBRACE arts. 2.5.1 to 2.5.5: the government subjects EPB experts, EPB controllers, auditors and the technician responsible for acceptance of installations to an approval, granted, suspended or withdrawn by Brussels Environment; each approval application costs a 50 euro file fee due on filing; the government may impose a quality framework on contractors of construction and renovation works; appeal against approval decisions lies to the Environment College by registered post within thirty days of receipt",
+  "title": "COBRACE arts. 2.5.1 to 2.5.5: the government subjects EPB experts, EPB controllers, auditors and the technician responsible for acceptance of the installations referred to in art. 2.1.1, 39° (renewable-energy systems) to an approval, granted, suspended or withdrawn by Brussels Environment; each approval application costs a 50 euro file fee due on filing; the government may impose a quality framework on contractors of construction and renovation works; appeal against approval decisions lies to the Environment College by registered post within thirty days of receipt",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -95,11 +95,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Regering kan een specifieke door [1 Leefmilieu Brussel]1 erkende opleiding opleggen aan de persoon die over een erkenning moet beschikken."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-b4aeea2df51ca56fb27ee22f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de [5 EPB-deskundige]5 bedoeld in artikel 2.1.1, 15� ;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-b4aeea2df51ca56fb27ee22f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de auditor bedoeld in artikel 2.2.20 [1 en artikel 2.5.7]1;"
     }
   ],
   "actor": {
-    "text": "Professionals who must be approved in Brussels: EPB experts, EPB controllers (heating installers acting as controllers), auditors and acceptance technicians; contractors subject to a possible quality framework.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Professionals who must be approved in Brussels: EPB experts, EPB controllers (heating installers acting as controllers), auditors and the technician responsible for acceptance of the installations of art. 2.1.1, 39° (renewable-energy systems); contractors subject to a possible quality framework.",
+    "evidenceIds": ["e1", "e10", "e2", "e11", "e3", "e4"]
   },
   "action": {
     "text": "Obtain and keep an approval from Brussels Environment, pay the 50 euro file fee per application and follow any required training.",
@@ -127,10 +147,27 @@
   "limitations": [
     "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), arts. 2.5.1 § 1 and § 3, 2.5.2 §§ 1-2, 2.5.3 and 2.5.5. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
-    "Justel prints a second version of this article headed 'TOEKOMSTIG RECHT' (future law) whose changes enter into force on a date not yet set ('Inwerkingtreding : onbepaald'); the proposition separates what the current version says from that future text.",
+    "Justel prints second versions of arts. 2.5.1 and 2.5.2 headed 'TOEKOMSTIG RECHT' (future law, 'Inwerkingtreding : onbepaald'). They differ from the current text quoted here only in art. 2.5.1 § 1, 2° (deleted) and in the training sentence of art. 2.5.2 § 1 (training either approved by Brussels Environment or given by a body the government designates); the future text is not otherwise covered.",
     "Art. 2.5.1 (p-b4aeea2df51ca56fb27ee22f) is a context passage outside the assigned packages.",
     "Possible Flie function: a worker's qualification record with an approval number and expiry, entered by the office; Flie cannot verify an approval with Brussels Environment.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "85ce35d8b1700d3104ac982c4e95b5a002f1cc880ebb4956eaecf406775f297f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 2.5.1, 2.5.2, 2.5.3 and 2.5.5 still support the approvals, the 50 euro fee and the appeal term; the added quotes for the EPB expert and auditor and the art. 2.1.1, 39° reference match the text, and the future-law note is correct. It applies to workers who need a Brussels approval."
+  }
 }

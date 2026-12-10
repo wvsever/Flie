@@ -55,6 +55,36 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "Het eerste lid is eveneens niet van toepassing op fabricage- en reparatieactiviteiten op vestigingsplaatsen van de fabrikant"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b9c4db29fbf26b73d8432dc2",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Het eerste lid is niet van toepassing, wat brandbeveiligingsapparatuur met gefluoreerde broeikasgassen betreft, op een persoon die in het bezit is van een inschrijvingsbewijs voor een opleiding om het certificaat te behalen, vermeld in artikel 17/2, 2°, van het VLAREL, op voorwaarde dat hij de werkzaamheden uitvoert onder toezicht van een erkende technicus voor brandbeveiligingsapparatuur."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b9c4db29fbf26b73d8432dc2",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "Het eerste lid is eveneens niet van toepassing op fabricage- en reparatieactiviteiten op vestigingsplaatsen van de fabrikant voor houders of de bijbehorende onderdelen van stationaire brandbeveiligingsapparatuur met gefluoreerde broeikasgassen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b9c4db29fbf26b73d8432dc2",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "2° controles op lekkage van brandbeveiligingsapparatuur"
     }
   ],
   "actor": {
@@ -63,17 +93,17 @@
   },
   "action": {
     "text": "Have installation, maintenance, repair, decommissioning, leak checks and gas recovery done only by a recognised fire-protection technician, employed by a recognised fire-protection company for installation, maintenance, repair and decommissioning.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1", "e2", "e3", "e8"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "A person holding proof of enrolment in training for the certificate, working under the supervision of a recognised technician, for at most one year from enrolment; proof of enrolment is shown to the supervisor on request.",
-      "evidenceIds": ["e4"]
+      "text": "For equipment with fluorinated greenhouse gases only: a person holding proof of enrolment in training for the certificate of VLAREL art. 17/2, 2°, working under the supervision of a recognised technician, for at most one year from enrolment; proof of enrolment is shown to the supervisor on request.",
+      "evidenceIds": ["e4", "e6"]
     },
     {
-      "text": "Manufacturing and repair at the manufacturer's sites.",
-      "evidenceIds": ["e5"]
+      "text": "Manufacturing and repair at the manufacturer's sites of containers or related components of stationary fire-protection equipment with fluorinated greenhouse gases.",
+      "evidenceIds": ["e5", "e7"]
     }
   ],
   "timing": [
@@ -86,7 +116,24 @@
   "limitations": [
     "Regulation (EU) No 517/2014, cited in the article, was replaced by Regulation (EU) 2024/573; whether the Flemish text and VLAREL references were updated after the archived version was not verified. The leak-check item (2°) is summarised, not quoted in full.",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Unreviewed research proposition, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "2f3d7b0244694025964942f4b755eed9bb17fc55b19f7ff671b9b9b495ead67e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: F-gas fire-protection certificate rules read; exception wording corrected to the text with full quotes; leak checks quoted."
+  }
 }

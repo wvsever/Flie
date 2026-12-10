@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d9564b8e-def1-4d94-ac51-f752340078f6",
   "kind": "obligation",
-  "title": "Synergrid G6/02 (04/2005), §§ 5.2-5.3: whenever asked to open a gas meter manually, the DSO's agent first checks the internal piping for tightness with natural gas at distribution pressure and opens the meter only when sure it feeds the end user's installation; with a G4 or G6 meter the dial is observed for at least 10 minutes, above G6 a DSO-approved flow meter is used, or a manometer test applies (10 minutes stabilisation, 15 minutes measurement); resealing a meter dismounted for the check requires DSO consent, purge gas is vented safely, and the end user is told to purge the installation before use",
+  "title": "Synergrid G6/02 (04/2005), §§ 5.2-5.3: whenever asked to open a gas meter manually, the DSO's agent first checks the internal piping for tightness with natural gas and opens the meter only when sure it feeds the end user's installation; in the flow-meter method (at distribution pressure) the dial of a G4 or G6 meter is observed for at least 10 minutes, above G6 a DSO-approved flow meter is used, or a manometer test applies (installation filled to its consumption pressure, 10 minutes stabilisation, 15 minutes measurement); resealing a meter dismounted for the check requires DSO consent, purge gas is vented safely, and the end user is told to purge the installation before use",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -115,6 +115,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de eindafnemer kan hiervoor een beroep doen op zijn installateur."
+    },
+    {
+      "id": "e12",
+      "sourceId": "synergrid-g6-02-gas-non-conformity-2005",
+      "sourceSha256": "b1ec24daa17e308952b707eba66c49de5e27ff4e6fb1b84efe482b80bddef6ca",
+      "passageId": "p-c80480d8c258f8736224df8f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "▪ Opvullen van de installatie op verbruiksdruk van de installatie."
     }
   ],
   "actor": {
@@ -131,8 +141,8 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "The check is carried out at distribution pressure.",
-      "evidenceIds": ["e3"]
+      "text": "In the flow-meter method (§ 5.3.2) the check is carried out at distribution pressure; in the manometer method (§ 5.3.3) the installation is filled to its consumption pressure.",
+      "evidenceIds": ["e3", "e12"]
     },
     {
       "text": "For meters above G6 (Qmax 10 m³/h), a DSO-approved flow meter is used.",
@@ -161,10 +171,18 @@
     }
   ],
   "limitations": [
-    "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it implements art. 48 of the Royal Decree of 28 June 1971 and the regional gas technical regulations, which were not read here.",
+    "Source: Synergrid technical prescription G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the end user's gas installation (Dutch PDF, archived SHA-256 b1ec24da…; Poppler text extraction). This is a technical standard of the federation of network operators applied by distribution system operators (DNB), not binding law per se; it says it sets the procedure 'in the framework of' art. 48 of the Royal Decree of 28 June 1971 and lists the regulator's gas distribution technical regulation only as a reference 'where applicable'; neither text was read here, so what they themselves require was not checked.",
     "Currency not verified: version 04/2005 may have been replaced or supplemented by a later Synergrid edition, by regional gas technical regulations or by the DSOs' own procedures; whether it still applies on 9 December 2026 was not checked.",
     "The precise procedure details are, according to the document, agreed with the DSO's local management; manometer accuracy requirements in § 5.3.3 were read and not claimed. This describes the DSO agent's procedure; a contractor should expect the check, not perform it on the DSO's behalf.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

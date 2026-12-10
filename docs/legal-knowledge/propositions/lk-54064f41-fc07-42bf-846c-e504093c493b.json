@@ -35,6 +35,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "0,080 mg/m3 voor andere voorwerpen dan meubels en voorwerpen op houtbasis."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c835b1fff3ba2f0aa2765241",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De eerste alinea is niet van toepassing op:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c835b1fff3ba2f0aa2765241",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voorwerpen in bouwwerken die uitsluitend buiten de bouwschil en de dampwerende laag worden gebruikt en waaruit geen formaldehyde in de binnenlucht vrijkomt;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-c835b1fff3ba2f0aa2765241",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voorwerpen die uitsluitend bestemd zijn voor industrieel of beroepsmatig gebruik, tenzij het daaruit vrijkomende formaldehyde onder voorzienbare gebruiksomstandigheden leidt tot blootstelling van het grote publiek;"
     }
   ],
   "actor": {
@@ -46,7 +76,16 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Point 1 lists exceptions, among them articles in construction works used only outside the building envelope and vapour barrier that release no formaldehyde into indoor air.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Articles intended only for industrial or professional use are excepted unless the formaldehyde they release leads to exposure of the general public under foreseeable conditions.",
+      "evidenceIds": ["e4", "e6"]
+    }
+  ],
   "timing": [
     {
       "text": "After 6 August 2026.",
@@ -64,8 +103,25 @@
     }
   ],
   "limitations": [
-    "Entry 77 point 1. Not a general occupational exposure limit or a site indoor-air standard. Verify article scope, test evidence and exemptions including construction-envelope use.",
+    "Entry 77 point 1. Not a general occupational exposure limit or a site indoor-air standard. Only two of the point 1 exceptions are listed here; read the full list. Verify article scope and test evidence.",
     "Archived Dutch consolidated wording only; verify authentic instruments, amendment history, effective period, scope and applicable Belgian provisions. Empty claim arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "e2ffdff66fe2bf05e6235c6d5678c7be5cc6d4d3c97a04dfd7003a1355e20c28",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: REACH Annex XVII entry 77 point 1 was read with its exceptions, two of which (building envelope, professional use) were added. It helps a company running Flie check wood-based and other articles it supplies and installs in buildings from 6 August 2026."
+  }
 }

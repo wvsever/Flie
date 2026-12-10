@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
   "kind": "financial",
-  "title": "COBRACE art. 3.4.1/1: every breach of arts. 3.2.16 to 3.2.27 gives rise to an administrative fine of 350 euro after the transition period; the government may set tolerance periods (one fine per vehicle per uninterrupted period) and transition periods at the start of each LEZ phase (warnings instead of fines); refusing, inaccurate or late information and inaccurate registration data cost 25 euro; failing to register for LEZ access costs 150 euro outside transition periods",
+  "title": "COBRACE art. 3.4.1/1: every breach of arts. 3.2.16 to 3.2.27 gives rise to an administrative fine of 350 euro after the transition period; the government may set tolerance periods (uninterrupted periods during which no fine is imposed for breaches committed with the same vehicle) and transition periods at the start of each LEZ phase (warnings instead of fines); refusing, inaccurate or late information and inaccurate registration data cost 25 euro; failing to register for LEZ access costs 150 euro outside transition periods",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
   "evidence": [
@@ -88,7 +88,7 @@
   "conditions": [],
   "exceptions": [
     {
-      "text": "No fine within a tolerance period for further breaches with the same vehicle; warnings instead of fines during transition periods.",
+      "text": "No fine within a tolerance period for breaches committed with the same vehicle; warnings instead of fines during transition periods.",
       "evidenceIds": ["e3", "e4"]
     }
   ],
@@ -107,8 +107,25 @@
   "limitations": [
     "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), art. 3.4.1/1. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
-    "The length of the tolerance period is set by government decree, not read here.",
+    "The length of the tolerance period and what starts it are set by government decree, not read here; the Code itself only says that during the period no fine is imposed for breaches committed with the same vehicle and that an appeal does not suspend it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "0c94be2231e423c93bb41b5225c11fd7c0e041f50dec0466a506d65b523796f1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 3.4.1/1 still gives 350, 25 and 150 euro; main's correction that a tolerance period means no fine for breaches with the same vehicle during it matches the text."
+  }
 }

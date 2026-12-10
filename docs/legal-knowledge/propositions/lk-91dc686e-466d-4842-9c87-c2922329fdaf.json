@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De overtreder is verplicht alle kosten voor de uitvoering terug te betalen na aftrek van de verkoopprijs van de materialen en voorwerpen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-c7dea855dfa7d0dd96464403",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij het verstrijken van de geldigheidsduur van de stedenbouwkundige vergunningen bedoeld in artikel 102 of wanneer de aan een voorafgaande stedenbouwkundige vergunning onderworpen handelingen of werken zonder vergunning zijn uitgevoerd,"
     }
   ],
   "actor": {
@@ -66,6 +76,10 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "The validity of the planning permit (art. 102) has expired, or acts or works subject to a prior planning permit were carried out without one; for the second duty, the permit holder carried out works that do not match the permit.",
+      "evidenceIds": ["e6", "e2"]
+    },
     {
       "text": "The authority first informs the person of its intention and invites observations by registered letter within a month.",
       "evidenceIds": ["e3"]
@@ -89,5 +103,22 @@
     "The quoted text addresses the 'verantwoordelijke persoon' and the permit holder; whether a contractor can be the responsible person is not settled by it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "1f9c8f2305061d903c170348a1799a014d033b2742234a5a263f5eb36a826983",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 305 still supports the restoration duty; the added condition (expired validity or works without permit) is quoted exactly."
+  }
 }

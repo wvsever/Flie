@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
   "kind": "financial",
-  "title": "Late Constructiv contributions: 10% surcharge and late-payment interest at the social security rate",
+  "title": "Late payment of the Constructiv contributions of statutes art. 33 (those of art. 29, 1°): 10% surcharge and late-payment interest at the social security rate",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -55,6 +55,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "bijdragen worden betaald."
+    },
+    {
+      "id": "e6",
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+      "passageId": "p-ad198b86d5ec869709fced76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 34. De bij artikel 33 beoogde bijdragen"
+    },
+    {
+      "id": "e7",
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+      "passageId": "p-ad198b86d5ec869709fced76",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moeten worden gestort binnen de maand die volgt"
+    },
+    {
+      "id": "e8",
+      "sourceId": "constructiv-statutes-cao-2016",
+      "sourceSha256": "63ca7705ef2f5e2eea65d75db9f52ef8ca78fd3d7149b0d3047e5c05049c9550",
+      "passageId": "p-6a63f2ab013b8268ceac5ef5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 33. De inning en de invordering van de"
     }
   ],
   "actor": {
@@ -65,7 +95,12 @@
     "text": "Owes a contribution surcharge of 10% of the amount and late-payment interest at the rate applicable to social security contributions under the Act of 27 June 1969.",
     "evidenceIds": ["e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Art. 35 refers to the term of art. 34, which covers only the contributions of art. 33: those of art. 29, 1°, collected for Constructiv by the body of art. 12, to be paid within the month after the quarter for which they are due. The contributions of art. 29, 2° to 6° are collected by the National Social Security Office under its own rules (art. 30) and are not covered by this proposition.",
+      "evidenceIds": ["e6", "e7", "e8"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -84,7 +119,25 @@
     "The agreement states entry into force on 1 October 2016 for an indefinite period; whether it was made generally binding by royal decree, later amendments (e.g. the agreement of 19 March 2026, archived as constructiv-statutes-cao-2026) and current applicability are unverified.",
     "Two-column extraction interleaves Dutch and French on each line and has OCR errors (e.g. '9°' rendered as 'go', '1°' as 't,'); quotes keep the extracted characters.",
     "Current social-security interest rate not researched.",
-    "No executable rule; empty collections do not imply absence."
+    "No executable rule; empty collections do not imply absence.",
+    "Art. 29, 1° finances the benefits of art. 4, § 1, 9° (weather stamps and fidelity stamps); arts. 29, 30 and 33 were read as context in a badly extracted two-column text and should be checked against the original PDF."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 29, 30 and 33 to 35 of the Constructiv statutes of 30 June 2016 were read and support the 10% surcharge and interest, which cover only the art. 33 contributions (art. 29, 1°); the scope was corrected. It applies to a PC 124 employer that pays those contributions late."
+  }
 }

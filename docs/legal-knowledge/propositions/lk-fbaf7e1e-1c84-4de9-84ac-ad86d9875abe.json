@@ -65,6 +65,16 @@
       "versionStart": "2026-11-03",
       "versionEnd": "2027-09-25",
       "quote": "2° | het totaal opgepompte debiet groter is dan 5000 m³ per jaar en kleiner is dan of gelijk is aan 30.000 m³ per jaar | 2 | T, W | N\n3° | het totaal opgepompte debiet groter is dan 30.000 m³ per jaar | 1 | T, W | N"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e81a5ebb6b77c37ef6410193",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "(De hierna vermelde debieten betreffen de totale capaciteit van alle grondwaterwinningen die samen met andere inrichtingen als een geheel moet worden beschouwd overeenkomstig de definitie van milieutechnische eenheid, vermeld in artikel 1.1.2 van van dit besluit.)"
     }
   ],
   "actor": {
@@ -72,10 +82,15 @@
     "evidenceIds": ["e4"]
   },
   "action": {
-    "text": "Must notify (class 3) or obtain an environmental permit (classes 2 and 1) for drilling the well and extracting groundwater according to subrubric 53.8, unless an exception applies.",
+    "text": "Drilling the well and extracting groundwater fall under subrubric 53.8 in the class set by the total pumped flow and the well depth, unless an exception applies.",
     "evidenceIds": ["e4", "e5", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The flows in rubric 53 are the total capacity of all groundwater extractions that, with other installations, form one environmental-technical unit (art. 1.1.2), not the flow of a single pump or well.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Outside protection zone type III, not classified: an extraction pumped only with a hand, foot or nose pump, and an extraction of at most 150 m³ a year used only for household purposes.",
@@ -96,10 +111,33 @@
   "limitations": [
     "Source: plain-text Codex Vlaanderen consolidation of VLAREM II archived with SHA-256 1acee144…dedbe744c. The classification list (annex 1, formerly VLAREM I) is embedded in this text and its rows are mechanically labelled 'Art. 5.59.1.2 §3' by the extraction; the label is wrong and the passage is annex 1 text, not art. 5.59.1.2.",
     "Rubrics 46 to 56.2 are shown in the annex 1 version headed 'Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)'. Codex lists a later version from 26 September 2027 whose text is not archived, so the thresholds may change from that date. Whether the archived version is in force on 9 December 2026 was not verified against the Belgian Official Gazette.",
-    "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
+    "Only the description and the class (1, 2 or 3) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted. Whether a class needs a notification or an environmental permit follows from the decree of 25 April 2014 on the environmental permit, which is not quoted here.",
     "The depth criterion is a map in annex 2ter, not part of the quoted text; Flie cannot determine it. Non-classified extractions and boreholes are still subject to part 6 of VLAREM II (art. 6.9.1.1, code of good practice, drilling by a recognised drilling company and prior notice, see lk-44ed7feb-9d40-4cf0-a1e5-3770b168e89f).",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "fc19e95edd64157f0caca3f0ecb66cb6833dca14c20295455b9ede9ed71594bb",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): the earlier correction (no notification or permit consequence asserted) and main's added rubric 53 heading quote (flows are the total capacity of the environmental-technical unit) are both kept; the exceptions and 53.8 classes still match."
+  }
 }

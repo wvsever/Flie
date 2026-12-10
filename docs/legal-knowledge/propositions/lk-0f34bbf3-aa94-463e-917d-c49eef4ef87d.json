@@ -55,15 +55,25 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "10° il n'y a plus de fournisseur ou de responsable d'équilibre désigné ;\nL’accès n’est suspendu que durant le temps strictement nécessaire à la régularisation des situations\nvisées à l’alinéa 1er."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-826f2faf2eceef8c752e557d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Toute suspension d'accès visée au §1er se traduit par la mise hors service temporaire du point\nd'accès concerné."
     }
   ],
   "actor": {
-    "text": "The DSO (on its own initiative or at the supplier's request); network users, including companies with site or building connections, bear the consequences.",
+    "text": "The DSO (on its own initiative or at the access holder's request); network users, including companies with site or building connections, bear the consequences.",
     "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Access to the network may be suspended (the access point is temporarily taken out of service) in the listed situations.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
   },
   "conditions": [
     {
@@ -86,9 +96,17 @@
   ],
   "limitations": [
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
-    "Grounds 8° and 9° (cases in the regulation and the MIG) and §§ 2-3 (DSO justifies its decision promptly; suspension = temporary disconnection of the access point) are context not all quoted. The Brussels ordinances on protection of household customers may restrict disconnection; not checked.",
+    "Grounds 8° and 9° (cases in the regulation and the MIG) and § 2 (the DSO justifies its decision to the user as soon as possible) are context not quoted; § 3 (suspension means temporarily taking the access point out of service) is quoted in e6. The Brussels ordinances on protection of household customers may restrict disconnection; not checked.",
     "For sites: drawing notably and repeatedly more than the connection power (for example with temporary heating or welding equipment) is a suspension ground.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

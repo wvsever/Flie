@@ -140,6 +140,26 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "De exploitant houdt het attest van goedkeuring van de houder en het verslag van onderzoek ter beschikking van de burgemeester en van de toezichthouder."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ed12a76bae93f7196ce1b88c",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De stoom zal slechts ingeblazen worden wanneer men er zeker van is dat de houder geen ontvlambaar mengsel kan bevatten. In dat geval zal het inblazen van een inert gas elk spoor van ontvlambaar gas verwijderen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e722061f1f41c17b3f648223",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Als in de houder gebruik gemaakt wordt van elektrische toestellen, dan zijn deze van een van de typen, vermeld in artikel 5.17.3.3.10, behalve als de houder geheel ontgast werd."
     }
   ],
   "actor": {
@@ -152,12 +172,12 @@
   },
   "conditions": [
     {
-      "text": "Work with flame, red-hot objects or possible sparks: fresh steam is blown through the tank and pipes until all flammable gas is gone (other equivalent degassing techniques with the consent of the Environment department competent for permits); steam only once no flammable mixture can be present, inert gas otherwise; at least two hours of careful ventilation afterwards.",
-      "evidenceIds": ["e5", "e6"]
+      "text": "Work with flame, red-hot objects or possible sparks: fresh steam is blown through the tank and pipes until all flammable gas is gone (other equivalent degassing techniques with the consent of the Environment department competent for permits); steam is blown in only once it is certain that the tank cannot contain a flammable mixture, and the text adds that in that case blowing in an inert gas removes every trace of flammable gas; at least two hours of careful ventilation afterwards.",
+      "evidenceIds": ["e5", "e6", "e14"]
     },
     {
       "text": "Electrical equipment used inside the tank is of a type of art. 5.17.3.3.10 unless the tank is fully degassed; portable lamps below 50 V DC and 25 V AC; a draught is maintained during cleaning and repair.",
-      "evidenceIds": ["e8", "e9"]
+      "evidenceIds": ["e8", "e9", "e15"]
     },
     {
       "text": "The operator keeps the tank approval certificate and the examination report available to the mayor and the inspector.",
@@ -192,7 +212,24 @@
     "Art. 5.17.3.3.12 is headed for LPG tanks; art. 5.17.3.3.16 has no such restriction in its heading and sits in subsection 5.17.3.3 (all fixed gas tanks), which does not apply to stores existing on 1 May 1999 except through art. 5.17.3.3.17 (lk-2a2ca13d-80ad-407d-9928-14c72c57f101). The same repair and commissioning rules appear in arts. 18 and 21bis of the royal decree of 21 October 1968, whose force in Flanders is unsettled (lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081); this proposition rests on VLAREM II alone.",
     "Overlap: the general rule that repairs and welding on gas tanks subject to expert examination need the expert's prior written consent is in lk-9ffc0684-fd0c-4a10-bae5-292064a064e5 (art. 5.17.3.1.9); this proposition adds the LPG repair procedure. Entry into a tank is also confined-space work under the Code of Well-being at Work, which was not compared.",
     "For Flie: a work order to repair or modify a customer's LPG tank could carry these steps as an office-defined checklist and a slot for the expert's consent and the explosimeter reading as documents; advice only, never a block, and kept off worker screens unless the company switches such a checklist on. Flie must not certify degassing or consent.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "b9f49f8fe7fc4acdae3086f9ac85454367a24e2efc79d77f3c911683b9c61f2e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Arts. 5.17.3.3.12 and .16 read; par. 4 steam/inert gas wording corrected to the text with quotes added; LPG tank repair and commissioning."
+  }
 }

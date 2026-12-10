@@ -45,6 +45,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het Vlaams Energie- en Klimaatagentschap start de handhavingsprocedure:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "dan kan het VEKA aan de natuurlijke persoon of de rechtspersoon op wie de verplichting rust per gebouweenheid die niet voldoet een administratieve geldboete opleggen"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "Het VEKA legt ook een nieuwe termijn vast waarbinnen de betreffende verplichting alsnog moet worden nageleefd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "Als nog steeds niet aan de verplichting werd voldaan, bedraagt in afwijking van het eerste lid, 2°, de maximumboete voor residentiële gebouweenheden in dat geval bij herhaling 10.000 euro."
     }
   ],
   "actor": {
@@ -52,8 +82,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Risks an administrative fine from VEKA and must still meet the obligation within a new term.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "May be given an administrative fine by VEKA (a power, not an automatic fine) and must still meet the obligation within a new term set by VEKA.",
+    "evidenceIds": ["e2", "e3", "e4", "e5", "e6"]
   },
   "conditions": [
     {
@@ -65,13 +95,17 @@
   "timing": [
     {
       "text": "After the fine, VEKA immediately sets a new term.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": ["e3", "e6"]
     }
   ],
   "quantities": [
     {
       "text": "Residential unit: 500 to 5000 euro; non-residential unit: 500 to 200,000 euro.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "If the obligation is still not met after the new term, a repeated fine for a residential unit can reach at most 10,000 euro.",
+      "evidenceIds": ["e7"]
     }
   ],
   "limitations": [
@@ -79,9 +113,16 @@
     "The obligation rests on the new owner or holder of the real right, not on the contractor. For a construction company it matters as context for renovation clients (deadline, target label, proof by a new EPC); Flie should not decide whether a client is subject to it.",
     "The page also says, more loosely, that the fine is 500 to 200,000 euro; the split by unit type is the more specific statement. The page announces a 'genuanceerd handhavingskader' still to be worked out.",
     "Checked by Fable on 10 December 2026 against the saved texts: Energy Decree art. 13.4.9/1 (flemish-energy-decree-2009, article version from 13 June 2024) gives the same amounts: VEKA may fine the person on whom the obligation rests, per building unit that does not comply, 500 to 200,000 euro for a non-residential unit and 500 to 5000 euro for a residential unit, and also sets a new term. Not on the page: if the person is still in default when the new term ends, VEKA may fine again, the maximum for a residential unit then being 10,000 euro, and this repeats until the obligation is met. The fine is a power ('kan'), and the article ties it to the finding that the obligation was not respected; the 'six years without an EPC' trigger is the page's wording. The same article is already proposed from the decree itself in lk-c5af2f61-6be1-4376-878e-21772141d5a0.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "Archived text-only snapshot of the Flemish government web page 'Renovatieverplichting voor residentiële gebouwen' (INSTRUCTION, not law; SHA-256 49aa405d…; archive date not recorded in the passage). The page names Energy Decree art. 11.2/2.1 as the legislation. Review on 10 December 2026 added Energy Decree art. 13.4.9/1 § 1 (saved consolidated text), which confirms the fine ranges as a power of VEKA ('kan'), the new term and a repeat maximum of 10,000 euro for a residential unit; the six-year enforcement trigger remains the page's explanation."
   ],
   "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
     {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-10",

@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "omgezet naar een aantal kalenderdagen door vermenigvuldiging met 30"
+    },
+    {
+      "id": "e9",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-d7957e4052cbcde3a8e9c21c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "exclusief het bedrag dat betrekking heeft op een eindejaarspremie"
+    },
+    {
+      "id": "e10",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-d7957e4052cbcde3a8e9c21c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "exclusief het bedrag dat in voorkomend geval toegekend wordt aan de werknemer in toepassing van de wetgeving inzake jaarlijkse vakantie"
     }
   ],
   "actor": {
@@ -97,12 +117,12 @@
   },
   "conditions": [
     {
-      "text": "A worker is deemed to have received a wage for compensatory rest days, so no benefit is due for them.",
+      "text": "A worker is deemed, for art. 44, to have received a wage for compensatory rest days.",
       "evidenceIds": ["e6"]
     },
     {
-      "text": "A termination indemnity covers a number of months equal to the amounts due divided by the normal monthly wage; the remainder is converted into calendar days by multiplying by 30.",
-      "evidenceIds": ["e7", "e8"]
+      "text": "A termination indemnity covers a number of months equal to the amounts due divided by the normal monthly wage; the remainder is converted into calendar days by multiplying by 30; the normal monthly wage excludes any holiday-pay amount and any end-of-year bonus.",
+      "evidenceIds": ["e7", "e8", "e9", "e10"]
     }
   ],
   "exceptions": [
@@ -117,7 +137,7 @@
     "Research package rq-76e886cae64e0bf6b79a52b2da500517 (p-754a243ed6ab447205274a03, p-d7957e4052cbcde3a8e9c21c).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation. The archived extraction replaces characters such as §, ° and accented letters with U+FFFD; quotes keep the text exactly as extracted.",
     "For Flie, a public holiday or compensatory rest day inside a temporary-unemployment period is a paid day, not an unemployment day; payroll determines the amounts.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -125,7 +145,22 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "14fbeb6e17566ec0263789dcebac4090faab5eb77907ffeeb6db5d767ab29545",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 46 of the royal decree of 25 November 1991 on what counts as wage; a claim the text does not make was removed and the exclusions of holiday pay and end-of-year bonus were added with quotes."
+  }
 }

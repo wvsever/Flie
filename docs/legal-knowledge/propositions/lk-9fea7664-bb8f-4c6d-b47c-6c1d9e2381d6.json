@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-9fea7664-bb8f-4c6d-b47c-6c1d9e2381d6",
   "kind": "financial",
-  "title": "Brussels road works ordinance art. 81 §§ 7-9: for a second identical infringement within one year after a final administrative conviction the minimum and maximum fines of §§ 1-4 are doubled, and for each further infringement within a year of the conviction for the second they are tripled (cumulation caps 100,000 and 150,000 euro); the Government may index the amounts; all applicants on the same site are jointly liable for the fines",
+  "title": "Brussels road works ordinance art. 81 §§ 7-9: for a second identical infringement within one year after a final administrative conviction the minimum and maximum fines of §§ 1-4 are doubled, and for each further infringement within a year of the conviction for the second they are tripled (cumulation caps 100,000 and 150,000 euro); the Government may index the amounts, and art. 44 of the implementing decree of 4 April 2019 indexes them from the month of its publication to the month the fine is imposed; all applicants on the same site are jointly liable for the fines",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -65,6 +65,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Alle personen die de hoedanigheid hebben van verzoeker op eenzelfde bouwplaats dienen solidair in te staan voor de betaling van de boeten bedoeld in onderhavig artikel."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70",
+      "passageId": "p-5a2a07d7d8478d7442d84e68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le montant des amendes pr�vues � l'article 81 de l'ordonnance est index� suivant la formule suivante :\n\" [montant de l'amende x IPC indice du mois de l'imposition de l'amende] / IPC indice du mois de publication du pr�sent arr�t� au Moniteur belge] \"."
     }
   ],
   "actor": {
@@ -87,8 +97,8 @@
   ],
   "exceptions": [
     {
-      "text": "The Government may adapt the amounts to the consumer price index, so the nominal ranges may differ.",
-      "evidenceIds": ["e5"]
+      "text": "The Government may adapt the amounts to the consumer price index, so the nominal ranges may differ. Art. 44 of the implementing decree of 4 April 2019 does so: fine amount x consumer price index of the month in which the fine is imposed / index of the month in which the decree was published in the Moniteur belge.",
+      "evidenceIds": ["e5", "e7"]
     }
   ],
   "timing": [
@@ -106,9 +116,26 @@
   "limitations": [
     "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…). The archive shows general entry into force on 1 October 2019 with listed exceptions; amendments after the archive date and the text in force on 9 December 2026 were not verified.",
     "Joint liability (solidair) binds persons with the status of applicant on the same site; whether a subcontractor without that status is covered was not established. A contractor's contractual recourse is not addressed.",
-    "Indexed amounts in force on 9 December 2026 were not verified.",
+    "The indexation formula is quoted from the archived French Justel text of the implementing decree (published 29 April 2019); whether it applies to the cumulation caps as well as to the ranges is not said, and the index figures and the amounts applying on 10 December 2026 were not verified.",
     "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "99dd4dfab7fada1c330bab70666cd7b640ceba1b38c5bcaa45385c124fc4a189",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 81 §§ 7-9 unchanged; the added art. 44 indexation formula of the 2019 decree is quoted exactly."
+  }
 }

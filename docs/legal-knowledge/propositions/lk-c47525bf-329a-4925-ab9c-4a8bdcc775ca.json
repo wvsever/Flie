@@ -45,6 +45,16 @@
       "versionStart": "2026-11-03",
       "versionEnd": "2027-09-25",
       "quote": "(De hierna vermelde debieten betreffen de totale capaciteit van alle grondwaterwinningen die samen met andere inrichtingen als een geheel moet worden beschouwd overeenkomstig de definitie van milieutechnische eenheid, vermeld in artikel 1.1.2 van van dit besluit.)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e81a5ebb6b77c37ef6410193",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "2027-09-25",
+      "quote": "Uitzondering: De hierna vermelde inrichtingen die buiten beschermingszone type III liggen zijn niet ingedeeld:"
     }
   ],
   "actor": {
@@ -65,7 +75,12 @@
       "evidenceIds": ["e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Rubric 53 itself lists installations outside protection zone type III that are not classified (such as hand-pumped extractions and small dewaterings within set volumes); whether one of them covers a given test dewatering or test pumping was not determined.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [
     {
       "text": "Test dewatering: less than one month; test pumping for other extractions than dewatering: less than three months.",
@@ -86,5 +101,28 @@
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
+    "propositionSha256": "227c7d9e39130e257c8fb8766a351c8c1c393b553eb452e8b2391fe8024fadce",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: annex 1, rubric 53 heading and subrubric 53.1 (version from 3 November 2026 to 25 September 2027) support the class 3 rows for short test dewatering and test pumping; the rubric's own not-classified exceptions were added as an exception. Test dewatering on building sites falls in the water management entry."
+  }
 }

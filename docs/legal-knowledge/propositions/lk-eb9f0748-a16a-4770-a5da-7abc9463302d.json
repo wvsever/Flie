@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-eb9f0748-a16a-4770-a5da-7abc9463302d",
   "kind": "obligation",
-  "title": "Brussels CoBAT art. 214: the owner of a property on the heritage safeguard list (bewaarlijst) must keep it in good condition and comply with any special conservation conditions prescribed; failure to do so is an offence under art. 300, 5°",
+  "title": "Brussels CoBAT art. 214 (with arts. 219 and 231): the owner of a property on the heritage safeguard list (bewaarlijst), of a protected property, or of a property under a listing procedure must keep it in good condition and comply with any special conservation conditions prescribed; failure to do so is an offence under art. 300, 5°",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -38,11 +38,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "b) de bijzondere behoudsvoorwaarden die zijn voorgeschreven krachtens artikel 214 niet naleven;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8db9b7e39a8df7f54213b013",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 214, 217 en 218 zijn van toepassing op de gevolgen van de bescherming."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-22e2b95e5932f462fb6a4163",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alle gevolgen van de inschrijving op de bewaarlijst zijn van toepassing op de tot het onroerende erfgoed behorende goederen die het voorwerp uitmaken van een procedure voor de inschrijving op de bewaarlijst, en dit voor de duur van deze procedure en vanaf de bekendmaking in het Belgisch Staatsblad van de beslissing van de Regering om deze procedure aan te vatten of vanaf de datum van kennisgeving van deze beslissing als dit vroeger gebeurde, tot het einde van deze procedure."
     }
   ],
   "actor": {
-    "text": "Owner of a property entered on the Brussels heritage safeguard list.",
-    "evidenceIds": ["e1"]
+    "text": "Owner of a property entered on the Brussels heritage safeguard list, of a protected property (art. 231), or of a property subject to a pending listing procedure (art. 219).",
+    "evidenceIds": ["e1", "e4", "e5"]
   },
   "action": {
     "text": "Keep the property in good condition and comply with any special conservation conditions prescribed for it.",
@@ -52,6 +72,10 @@
     {
       "text": "Failing to keep the property in good condition or to comply with special conservation conditions is an offence for a listed or protected property, and from the date set under art. 219 or 236 for a property subject to a listing or protection procedure (art. 300, 5°, a) and b)).",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Art. 231 applies art. 214 to protected property; art. 219 applies all effects of listing to a property under a listing procedure from the Gazette publication or earlier notification of the decision to start it until the procedure ends.",
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "exceptions": [],
@@ -59,9 +83,26 @@
   "quantities": [],
   "limitations": [
     "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc…). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
-    "Art. 231 (the parallel duty for protected goods) was not in this package and was not read; the offence text in art. 300, 5° refers to both.",
+    "Art. 236 applies the effects of protection in the same way to a property under a pending protection procedure (passage p-3d6e5beb24a98195d5620428, read, not quoted).",
     "Relevant to a contractor only through the client's instructions and special conservation conditions that become part of the works; the quoted duty rests on the owner.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-7fa5f48d-be81-400a-8c53-247abdcbb326",
+    "propositionSha256": "1bf724bd3c4422b69c5ae98bf9d33a1a8087cd97e867543c5b041a5e634f24e5",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's added arts. 219 and 231 are quoted exactly: art. 231 applies art. 214 to protected property and art. 219 applies all effects of listing during a listing procedure, so the widened actor and title hold; the owner's duty and the art. 300, 5° offence still match."
+  }
 }
