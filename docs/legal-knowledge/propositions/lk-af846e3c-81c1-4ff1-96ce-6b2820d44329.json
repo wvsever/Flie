@@ -175,6 +175,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan"
+    },
+    {
+      "id": "e19",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-d03fc06e3dd6188a0260f476",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "500.000"
+    },
+    {
+      "id": "e20",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "die zich aanbiedt op een tijdelijke of mobiele bouwplaats, is ertoe gehouden onmiddellijk"
     }
   ],
   "actor": {
@@ -186,6 +216,10 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "Scope (legislation): the Welfare Act duty to register presence at the site (art. 31sexies, § 1) applies to persons present on a temporary or mobile construction site, and the section containing it applies only to sites where works with a total amount of at least EUR 500,000 excluding VAT are carried out (art. 31bis, § 2). The RSZ guidance restating the duty for employees describes the same registration regime; this record does not establish a duty at sites below that threshold.",
+      "evidenceIds": ["e18", "e19", "e20"]
+    },
     {
       "text": "Current Checkinatwork regime only (RSZ Checkinatwork page): self-registration only where agreed with the employer. The Check in and out at work regime described in the timing entries has no such condition: the option of relying on the employer's registration is not described for it.",
       "evidenceIds": ["e2", "e3"]
@@ -217,12 +251,13 @@
   ],
   "quantities": [],
   "limitations": [
-    "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
+    "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law. The Welfare at Work Act is archived as welfare-act-1996: art. 31sexies, § 1 (passage p-8e9bd7ac6be1801242e271d9) itself obliges every person of art. 31bis, § 1, first paragraph, who is present on a temporary or mobile construction site to register presence immediately, so the guidance restates a legal duty; current versions of the act and its implementing royal decrees and their effective dates still have to be checked before applying it.",
     "The page does not say what sanction, if any, attaches to an employee who does not check. The National Labour Council advice 2.465 (nar-advice-2465-attendance-registration, preparatory) describes Social Penal Code art. 132/1 (level 1 sanction for any person who does not register) and the intended shift of responsibility to the worker under the IN and OUT regime; the enacted art. 132/1 wording is recorded in lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8. Conflicting start dates for that regime (1 January 2027 in the royal decree of 16 September 2026, art. 8, legislation; 1 April 2027 in RSZ guidance) are recorded in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
     "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged.",
     "Follow-up 2026-12-10: the bill's explanatory memorandum (preparatory) and RSZ procedures v5.0 (guidance) were added. The 2025 FAQ (rsz-checkinatwork-faq-2025-10-15) describes the cleaning worker's duty and was not used for construction. The sanction in law stays in lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8 (other batch).",
-    "LR5 improvement 2026-12-10: the exception entry gave consequences, not an exception; it now states the RSZ procedures v5.0 relief during a verifiable outage outside the company's control (register at the next registration moment) and marks it as belonging to the Check in and out at work regime. The two regimes (current Checkinatwork: self-registration where agreed, or checking the employer's registration; Check in and out at work: worker registers himself immediately and on site, employer no longer registers in his place) are kept in one record because both place on the worker the same duty to see that his presence is registered; each condition, exception and timing entry now names its regime, and the end of the current regime shows both dates (1 January 2027 in the royal decree of 16 September 2026, art. 8; 1 April 2027 in RSZ guidance). The consequences stay in the evidence but are not an exception: a forgotten registration cannot be put right, and a worker without a working phone cannot register and risks a sanction (e11, e12)."
+    "LR5 improvement 2026-12-10: the exception entry gave consequences, not an exception; it now states the RSZ procedures v5.0 relief during a verifiable outage outside the company's control (register at the next registration moment) and marks it as belonging to the Check in and out at work regime. The two regimes (current Checkinatwork: self-registration where agreed, or checking the employer's registration; Check in and out at work: worker registers himself immediately and on site, employer no longer registers in his place) are kept in one record because both place on the worker the same duty to see that his presence is registered; each condition, exception and timing entry now names its regime, and the end of the current regime shows both dates (1 January 2027 in the royal decree of 16 September 2026, art. 8; 1 April 2027 in RSZ guidance). The consequences stay in the evidence but are not an exception: a forgotten registration cannot be put right, and a worker without a working phone cannot register and risks a sanction (e11, e12).",
+    "LR5 improvement 2026-12-10 (second): added the scope condition (EUR 500,000 excluding VAT, welfare-act-1996 art. 31bis, § 2, e18 and e19; art. 31sexies, § 1, e20) so the duty does not read as applying at every workplace, and corrected the first limitation, which said the Welfare Act still had to be found: it is archived."
   ],
   "secondOpinions": [
     {
