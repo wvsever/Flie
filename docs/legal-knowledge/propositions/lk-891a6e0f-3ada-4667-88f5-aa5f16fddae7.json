@@ -48,11 +48,71 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "De groeve wordt gebouwd overeenkomstig de bepalingen van deze bijlage of volgens enige andere gelijkwaardige code van goede praktijk aanvaard door een milieudeskundige erkend in de discipline houders voor gassen of gevaarlijke stoffen of door een bevoegd deskundige."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De waterdichtheid van de groeve kan verzekerd worden volgens de regels beschreven in hoofdstuk 6.5 van aflevering 6 van de Technische Voorschriften van het Algemeen Bestek voor de uitvoering van Privé-Bouwwerken."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Ten einde de vloeistofdichtheid van de groeve te verzekeren dient het sub 3 gekozen dichtheidssysteem bestand te zijn tegen de in de tank opgeslagen produkten."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Indien bij metalen houders, de groeve wordt opgevuld met zand, aarde of een andere materiaal dan moet door een bevoegd corrosiebureau worden bevestigd dat de aangebrachte grond “weinig corrosief” is, geen bestanddelen bevat die kunnen leiden tot een mechanische beschadiging van de wand of van een corrosiewerende buitenbekleding, of dat het materiaal inert is t.o.v. de houder, zijn bekleding, de opgeslagen vloeistof en het materiaal van de wanden en vloeren."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1ceb0f7949bf00cb15f622ca",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De berekening en de dimensionering gebeurt in overeenkomst met de hiervoor geldende normen."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c4875976d2ba53a0357235c5",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§3. De groeve wordt gebouwd volgens bijlage 5.17.6."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ffcd7dc2ffd53049c7630b34",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§3. De groeve wordt gebouwd volgens bijlage 5.17.6."
     }
   ],
   "actor": {
-    "text": "Whoever builds a pit for an underground tank under chapters 5.6 or 5.17 (the annex names no actor).",
-    "evidenceIds": ["e1", "e4"]
+    "text": "Whoever builds a pit for an underground tank under art. 5.6.1.2.5, § 3 (flammable liquids) or art. 5.17.4.2.5, § 3 (hazardous products); the annex itself names no actor.",
+    "evidenceIds": ["e1", "e4", "e9", "e10"]
   },
   "action": {
     "text": "Build the pit according to annex 5.17.6 or an equivalent accepted code of good practice.",
@@ -64,12 +124,16 @@
       "evidenceIds": ["e1", "e2"]
     },
     {
-      "text": "The design accounts for earth and groundwater pressures, the tank load on the pit and roof loads.",
-      "evidenceIds": ["e2"]
+      "text": "The design accounts for earth and groundwater pressures, the tank load on the pit and roof loads; calculation and sizing follow the applicable standards.",
+      "evidenceIds": ["e2", "e8"]
     },
     {
-      "text": "The pit is made watertight (section 3) and liquid-tight (section 4, not quoted).",
-      "evidenceIds": ["e3"]
+      "text": "Watertightness can be ensured under the rules of the named technical specifications for private building works (section 3); for liquid-tightness the sealing system chosen must resist the products stored in the tank (section 4).",
+      "evidenceIds": ["e3", "e5", "e6"]
+    },
+    {
+      "text": "If the pit of a metal tank is filled with sand, earth or another material, a competent corrosion bureau must confirm that the fill is 'little corrosive', holds nothing that can damage the wall or its coating, or is inert (section 6).",
+      "evidenceIds": ["e7"]
     }
   ],
   "exceptions": [
@@ -81,9 +145,32 @@
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Arts. 5.6.1.2.5, § 3 and 5.17.4.2.5, § 3 (versions from 1 January 2025, outside this batch) refer to this annex; that link and the annex's full sections 3 and 4 were not read in detail. The mechanical article label of these passages ('Art. 5.60.4') is wrong: the text is annex 5.17.6.",
+    "Arts. 5.6.1.2.5, § 3 and 5.17.4.2.5, § 3 (versions from 1 January 2025) make the annex binding; their other paragraphs on pits are in lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2. Section 5 of the annex (a recommendation) and the rest of section 6 (fill for thermosetting-plastic tanks; filling is mandatory for group 1 hazardous liquids unless the permit says otherwise) are not claimed here. The mechanical article label of these passages ('Art. 5.60.4') is wrong: the text is annex 5.17.6.",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Unreviewed research proposition, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "7546e16168d7b46fcb40c8cf401617e0f4e70a39a5bc420486b136d139775aa6",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read annex 5.17.6 in full (three passages) and arts. 5.6.1.2.5 and 5.17.4.2.5, which refer to it. Materials, loads and the equivalent-code rule match. Corrected: the watertightness and liquid-tightness claims had only a heading as quote, the fill rule of section 6 was missing, and the two articles that make the annex binding were added with quotes. It applies to a construction company that builds a pit for an underground tank in Flanders."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

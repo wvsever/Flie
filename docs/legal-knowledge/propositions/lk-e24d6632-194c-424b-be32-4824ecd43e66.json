@@ -185,6 +185,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Als u uitzendkrachten tewerkstelt, worden bepaalde formaliteiten altijd uitgevoerd door het uitzendkantoor, namelijk:"
+    },
+    {
+      "id": "e19",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-fa5594792b199fce636e992f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de naam, het adres en het ondernemingsnummer van de werkgever of de onderneming;"
+    },
+    {
+      "id": "e20",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-fa5594792b199fce636e992f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het feit of de werknemer behoort tot de stakende eenheid en tewerkgesteld is in de stakende eenheid;"
+    },
+    {
+      "id": "e21",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-fa5594792b199fce636e992f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in voorkomend geval, de omstandigheden waardoor het voor de werknemer onmogelijk is om de arbeidsovereenkomst uit te voeren."
     }
   ],
   "actor": {
@@ -198,7 +228,7 @@
   "conditions": [
     {
       "text": "The report states the employer's details, the worker's name and social-security number, the first day in the month not covered by wage on which the contract is suspended, the full address of the place where the worker would normally have worked that day, a description of the strike or lock-out, whether the worker belongs to the striking unit, and any circumstances making work impossible.",
-      "evidenceIds": ["e2", "e3", "e4", "e5"]
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e19", "e20", "e21"]
     },
     {
       "text": "It is made electronically, and the employer receives an electronic receipt with a unique number.",
@@ -236,7 +266,7 @@
     "For Flie: the work location to report is the site address; Flie's planned site for that worker and day could help the company prepare the report, but Flie sends nothing to the RVA.",
     "Archived consolidated Justel text of the royal decree of 25 November 1991 on unemployment regulation (legislation; Justel text updated to 14 October 2026). The passages have no recorded versionId. Later amendments, ministerial implementing rules, regional variants and the authentic Belgian Official Gazette wording were not verified.",
     "The saved Justel page renders some characters (section sign, degree sign, accented letters) as U+FFFD replacement characters in the extraction; evidence quotes keep the extracted text exactly and avoid those characters where possible.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -250,7 +280,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 137, § 6 of the royal decree of 25 November 1991 on strike and lock-out certificates; quotes for the listed items were added."
+  }
 }

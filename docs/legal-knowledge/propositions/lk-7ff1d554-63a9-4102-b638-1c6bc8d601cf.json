@@ -49,17 +49,42 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "HOOFDSTUK 5.63. OPSLAG EN ONTWATERING VAN BAGGER- OF RUIMINGSSPECIE DIE VOLDOET AAN DE BEPALINGEN OVER HET GEBRUIK VAN BODEMMATERIALEN, VERMELD IN HET BODEMDECREET VAN 27 OKTOBER 2006 EN HET VLAREBOBESLUIT VAN 14 DECEMBER 2007"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-1f2955f6e9808199007d67f4",
+      "versionId": "",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen die ingedeeld zijn in rubriek 63 van de indelingslijst."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-2b427a9bf85ba4b754856032",
+      "versionId": "",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "De bagger- of ruimingsspecie wordt aanvaard conform de bepalingen, vermeld in titel III, hoofdstuk XIII, afdeling IV, van het VLAREBO-besluit van 14 december 2007."
     }
   ],
   "actor": {
-    "text": "Operator of an installation for the storage and dewatering of dredging or clearing spoil that meets the soil-use rules of the Soil Decree and VLAREBO (chapter 5.63).",
-    "evidenceIds": ["e4"]
+    "text": "Operator of an installation for the storage and dewatering of dredging or clearing spoil that meets the soil-use rules of the Soil Decree and VLAREBO (chapter 5.63, rubric 63 of the classification list).",
+    "evidenceIds": ["e4", "e5"]
   },
   "action": {
     "text": "Accept spoil only with known origin and established composition, record supply, storage location and removal in a register, and keep the register and measurement results available to the supervisor and OVAM.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The spoil is accepted in line with title III, chapter XIII, section IV of the VLAREBO decree of 14 December 2007.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "The register content applies unless the environmental permit provides otherwise.",
@@ -81,7 +106,30 @@
   "limitations": [
     "Relevant to contractors only when they deliver ditch-clearing or dredging spoil to, or run, such an installation; the delivering contractor's own documentation duties come from VLAREBO and were not read here.",
     "Archived VLAREM II consolidation (Codex Vlaanderen open data) only; passages carry no version ID. The quoted article versions are marked as applying from the date in their heading with no recorded end in the archived table of contents, but force on 9 December 2026, later amendments (several VLAREM II provisions change from 11 December 2026) and the authentic Belgian Official Gazette text were not verified.",
-    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule and no legal advice."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish absence of conditions. No executable rule and no legal advice."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-1cc2f949-a294-424f-92f2-1da01744e317",
+    "propositionSha256": "cfe6c05b0946104811c3b1272002c8adeff2e5cc88a0158e8070cbc72b226a84",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: chapter 5.63 (arts. 5.63.1.1 to 5.63.5.9) was read in full, and every claim has a quote that says it; the quotes for rubric 63 and for acceptance under VLAREBO title III, chapter XIII, section IV were added at this review. No later version of the quoted articles is in the saved consolidation. It applies to a contractor that delivers ditch-clearing or dredging spoil to such an installation or runs one."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

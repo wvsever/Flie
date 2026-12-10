@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68",
   "kind": "obligation",
-  "title": "Valid payment (Civil Code arts. 5.194 and 5.197-5.199): payment is the voluntary performance of the owed prestation and discharges the debtor; it must be made to the creditor or to a person authorised by the creditor, the court or the law; payment to an unauthorised person still discharges if the creditor ratifies it or benefited from it or it was made in good faith to the apparent creditor; payment to the creditor does not discharge when the law forbids it or requires payment into other hands, such as payment made despite an attachment or opposition, which the attaching creditors can make the debtor pay again",
+  "title": "Valid payment (Civil Code arts. 5.194 and 5.197-5.199): payment is the voluntary performance of the owed prestation and discharges the debtor; it must be made to the creditor or to a person authorised by the creditor, the court or the law; payment to an unauthorised person still discharges if the creditor ratifies it or benefited from it or it was made in good faith to the apparent creditor; payment to the creditor does not discharge when the creditor lacked capacity to receive it (unless it benefited), or when the law forbids it or requires payment into other hands, such as payment made despite an attachment or opposition, which the attaching creditors can make the debtor pay again",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -98,6 +98,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Aldus is de betaling, door de schuldenaar aan zijn schuldeiser gedaan in weerwil van een beslag of een verzet, niet bevrijdend ten aanzien van de schuldeisers die het beslag gelegd hebben of het verzet gedaan hebben;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "civil-code-book-5-obligations-2022",
+      "sourceSha256": "b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1",
+      "passageId": "p-09cf75cc53f87b72c81c724a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De betaling gedaan aan de schuldeiser is niet bevrijdend indien hij onbekwaam was om haar te ontvangen, tenzij de schuldenaar aantoont dat de schuldeiser voordeel heeft gehaald uit de betaling."
     }
   ],
   "actor": {
@@ -122,6 +132,10 @@
     {
       "text": "Payment to the creditor does not discharge the debtor when the law forbids it or requires payment into other hands; payment despite an attachment or opposition does not discharge the debtor towards the attaching or opposing creditors.",
       "evidenceIds": ["e8", "e9"]
+    },
+    {
+      "text": "Payment to a creditor who lacked capacity to receive it does not discharge the debtor, unless the debtor shows that the creditor benefited from the payment.",
+      "evidenceIds": ["e10"]
     }
   ],
   "timing": [],
@@ -132,7 +146,24 @@
     "9 December 2026 follow-up: under art. 64 of the Act of 28 April 2022 (in force 1 January 2023), Book 5 governs legal acts and facts after that date, but unless the parties agreed otherwise the old Civil Code still governs the future effects of earlier acts and facts, and later acts and facts concerning an obligation that arose from them (lk-b2febcb4-a032-45aa-ba3f-f40f8833e73d).",
     "The specific statutes that impose payment into other hands (for example wage attachment, or the withholding on contractor invoices for social and tax debts) were not read in this batch; whether and how they apply is outside this proposition.",
     "For Flie: if Flie ever records payments to subcontractors or wage data, a recorded attachment or withholding obligation must be shown to the office before payment; Flie must not decide that a payment discharged the company.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "7be9df168c169b78ec4f8750141eae504cb631898179aa685b22157463dffaee",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 5.194 and 5.197 to 5.199 of Civil Code Book 5 were read in full; the exception for a creditor without capacity (art. 5.198, third paragraph) was added, and every claim has a quote that says it. It applies to a company paying subcontractors, suppliers or wages; Flie never decides that a payment discharged the company."
+  }
 }

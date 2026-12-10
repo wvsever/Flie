@@ -4,7 +4,7 @@
   "kind": "exception",
   "title": "Non-compete rules apply to white-collar employees; a national agreement may allow a derogation clause in international or research undertakings",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
     {
       "id": "e1",
@@ -45,6 +45,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze afwijkingen geven recht op het betalen van een vergoeding door de werkgever tenzij hij aan de effectieve toepassing van het concurrentiebeding verzaakt."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-9b3837cb3dd4e79bc1fdbf9c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In deze ondernemingen kan het afwijkingsbeding worden toegepast op de bedienden die zijn tewerkgesteld aan werken die hen rechtstreeks of onrechtstreeks in staat stellen kennis te verkrijgen van praktijken die eigen zijn aan de onderneming en waarvan het benutten, buiten de onderneming, voor deze laatste nadelig kan zijn."
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-9b3837cb3dd4e79bc1fdbf9c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden afgeweken van het bepaalde in artikel 65"
+    },
+    {
+      "id": "e7",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-9b3837cb3dd4e79bc1fdbf9c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ofwel na deze periode door de werkgever zonder dringende reden"
+    },
+    {
+      "id": "e8",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e7e3fe1de06796c2fbc7a4c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het moet geografisch worden beperkt tot de plaatsen waar de werkman de werkgever werkelijk concurrentie kan aandoen"
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e7e3fe1de06796c2fbc7a4c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het mag niet langer lopen dan twaalf maanden vanaf de dag dat de dienstbetrekking een einde heeft genomen"
     }
   ],
   "actor": {
@@ -52,13 +102,13 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Article 65 non-compete rules apply; a derogation clause may depart from the geographic and duration limits and the six-month rule under a National Labour Council agreement.",
-    "evidenceIds": ["e1"]
+    "text": "Article 65 non-compete rules apply; under a National Labour Council agreement, a derogation clause may depart from the geographic limit (art. 65, § 2, fifth paragraph, 2°), the twelve-month limit (3°) and the rule that the clause has no effect when the contract ends in the first six months or later by the employer without urgent reason.",
+    "evidenceIds": ["e1", "e6", "e7", "e8", "e9"]
   },
   "conditions": [
     {
       "text": "Undertaking has an international field of activity or important international interests, or its own research department; the employee's work gives access to practices whose use outside would harm the undertaking.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e5"]
     }
   ],
   "exceptions": [],
@@ -72,7 +122,25 @@
   "limitations": [
     "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
     "Article 86. The National Labour Council agreement on the derogation clause (12 February 1970, referred to in art. 65) was not read. Of little relevance to small construction companies.",
-    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
+    "Review 2026-12-10 (Opus, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns non-compete clauses in employment contracts of white-collar employees, part of the employment and payroll scope of that entry, as for the other propositions on this Act. The action now names the limits of art. 65 that may be departed from, quoted from art. 65 (geographic limit, twelve months) and art. 86 (the no-effect rule also covers dismissal by the employer without urgent reason after six months), and the employee condition is quoted."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "ce89245cbbf059b57efdc79447c74671ffff80ae82a72adc841898455fbc6141",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: arts. 86 and 65 of the Employment Contracts Act were read; art. 86 applies the non-compete rules of art. 65 to white-collar employees and allows a derogation clause under a National Labour Council agreement in international or research undertakings. It applies to a company that puts a non-compete clause in an employee's contract; the agreement of 12 February 1970 itself is not saved and the proposition says so."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

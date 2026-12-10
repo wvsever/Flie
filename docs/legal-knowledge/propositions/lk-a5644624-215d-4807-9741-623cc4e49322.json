@@ -128,6 +128,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De volgende regelgevende teksten treden in werking op 3 november 2026:"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-787889894b7e882c81664931",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Als de hierna vermelde inrichtingen of activiteiten beschikken over een milieubeheersysteem en een onlinecontrolesysteem dat dezelfde garanties biedt als de voormelde trimestriële controles, wordt de frequentie herleid tot ten minste één controle per kalenderjaar voor:\n1° onbemande installaties voor waterwinning;\n2° gasontspanningsstations;\n3° windturbines;\n4° zuiveringsinstallaties voor stedelijk afvalwater van agglomeraties met minder dan 2000 inwonersequivalenten;\n5° brandstofverdeelinstallaties voor motorvoertuigen met uitsluitend vloeibare brandstoffen."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-208db21550fbfa9cd702403b",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Het verslag bevat onder meer een overzicht van de uitgebrachte adviezen en het gevolg dat daaraan is gegeven."
     }
   ],
   "actor": {
@@ -141,7 +161,11 @@
   "conditions": [
     {
       "text": "The quarterly frequency applies unless the environmental permit states otherwise; it drops to once a year only for listed installations (unmanned water abstraction, gas expansion stations, wind turbines, small urban wastewater plants, liquid-fuel filling stations) with a management system and online monitoring.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": ["e4", "e13"]
+    },
+    {
+      "text": "The annual report contains, among other things, an overview of the advice given and what was done with it.",
+      "evidenceIds": ["e14"]
     }
   ],
   "exceptions": [],
@@ -171,8 +195,32 @@
   ],
   "limitations": [
     "Archived VLAREM II text from Codex Vlaanderen open data, read on 9 December 2026: the cited articles carry a version from 3 November 2026 with no end date. They were enacted by art. 15 of the Flemish government decree of 1 October 2026 on industrial emissions (numac 2026008277, Gazette 20 November 2026, in force 3 November 2026), which replaced section 4.1.9 (published after its date of entry into force). Earlier versions of the coordinator articles (4.1.9.1.2 and 4.1.9.1.3, from 1 October 2019) remain in the archive without an end date; they are superseded. The authentic Official Gazette text was not compared beyond the Justel copy.",
-    "The other tasks of § 1 (cleaner production, measurements, communication, support for an environmental management system) are summarised only where quoted. Whether the earlier wording (art. 4.1.9.1.3, version from 1 October 2019) already set the same quarterly frequency and 1 April deadline was not compared.",
-    "Research proposition only, not a legal conclusion and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines. The environmental permit of a specific installation can deviate where the article allows it."
+    "The other tasks of § 1 (cleaner production, measurements, communication, support for an environmental management system) are summarised only where quoted. The earlier wording (art. 4.1.9.1.3, version from 1 October 2019) already set the quarterly own check with the same five kinds of installation checked once a year, the 1 April deadline and the five-year keeping; the task of supporting an environmental management system (§ 1, 8°) is new in the text from 3 November 2026.",
+    "Overlap: the same article is also proposed from the amending decree's own text (Codex copy flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01) as lk-5ac71299-6e0b-4c6e-930e-5a045d314341 (tasks and quarterly check) and lk-8af59d96-0650-48cf-8368-a91e046d33e5 (annual report). This proposition quotes the consolidated VLAREM II text.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines. The environmental permit of a specific installation can deviate where the article allows it."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "c544fab55e5624c3b1ca0b7bf1164f4f4f786597c2af17761cc040e58f4ff65b",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 4.1.9.2.3 and art. 4.1.9.2.2, § 7 (versions from 3 November 2026) were read in full with the earlier art. 4.1.9.1.3 and arts. 15 and 76 of the decree of 1 October 2026, and every claim has a quote that says it; the quotes for the yearly frequency and the content of the report, the comparison with the earlier wording and the overlap limitation were added at this review. It applies to a construction company that must appoint an environmental coordinator."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

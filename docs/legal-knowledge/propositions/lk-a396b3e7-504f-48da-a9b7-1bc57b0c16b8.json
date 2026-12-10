@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a396b3e7-504f-48da-a9b7-1bc57b0c16b8",
   "kind": "obligation",
-  "title": "Brussels CoBAT arts. 218 and 237: permits required for a property on the heritage safeguard list need the prior advice of the Royal Commission for Monuments and Sites, and in the safeguard zone around protected heritage all acts and works that change the view of or from the property need its advice and that of the consultation committee, unless the Government has exempted them as minor",
+  "title": "Brussels CoBAT arts. 218 and 237: permits required for a property on the heritage safeguard list need the prior advice of the Royal Commission for Monuments and Sites, and in the safeguard zone around protected heritage all acts and works that change the view of or from the property need its advice and that of the consultation committee, unless the Government has exempted them for their minor size or lack of relevance",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -27,7 +27,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "organiseert de regering de adviesprocedure met de duidelijke vermelding dat bij ontstentenis van een uitspraak, binnen een bepaalde termijn, de Koninklijke Commissie voor Monumenten en Landschappen geacht wordt een gunstig advies te hebben uitgebracht."
+      "quote": "Uitgezonderd de gevallen waarin dit advies reeds vereist en georganiseerd is krachtens bovengenoemde bepalingen van wetgevende aard, organiseert de regering de adviesprocedure met de duidelijke vermelding dat bij ontstentenis van een uitspraak, binnen een bepaalde termijn, de Koninklijke Commissie voor Monumenten en Landschappen geacht wordt een gunstig advies te hebben uitgebracht."
     },
     {
       "id": "e3",
@@ -47,7 +47,17 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De handelingen en werken die zijn vrijgesteld van het voorafgaand advies van de Koninklijke Commissie voor Monumenten en Landschappen, zijn eveneens vrijgesteld van de speciale regelen van openbaarmaking en van het advies van de overlegcommissie."
+      "quote": "De Regering kan, na het advies van de Koninklijke Commissie voor Monumenten en Landschappen te hebben ingewonnen, de lijst vaststellen van de handelingen en werken die, wegens hun gering omvang [1 of het gebrek aan relevantie van deze vereiste voor de beschouwde handelingen en werken]1, geen advies van de Koninklijke Commissie voor Monumenten en Landschappen vereisen.\nDe handelingen en werken die zijn vrijgesteld van het voorafgaand advies van de Koninklijke Commissie voor Monumenten en Landschappen, zijn eveneens vrijgesteld van de speciale regelen van openbaarmaking en van het advies van de overlegcommissie."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8db9b7e39a8df7f54213b013",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 214, 217 en 218 zijn van toepassing op de gevolgen van de bescherming."
     }
   ],
   "actor": {
@@ -60,8 +70,8 @@
   },
   "conditions": [
     {
-      "text": "For listed property: permits required by legislative provisions for a property on the safeguard list.",
-      "evidenceIds": ["e1"]
+      "text": "For listed property: permits required by legislative provisions for a property on the safeguard list; by art. 231 the same applies to protected property.",
+      "evidenceIds": ["e1", "e5"]
     },
     {
       "text": "For the safeguard zone: acts and works that change the view of or from the heritage property.",
@@ -70,11 +80,11 @@
   ],
   "exceptions": [
     {
-      "text": "Acts and works on the Government's list of minor works need no prior Commission advice, nor special publicity or consultation committee advice.",
+      "text": "Acts and works on the Government's list (minor size or lack of relevance, adopted after the Commission's advice) need no prior Commission advice, nor special publicity or consultation committee advice.",
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Where the Government organises the procedure, the Commission is deemed to have given favourable advice if it does not respond within the set period.",
+      "text": "Except where legislation already requires and organises the advice, the Government organises the procedure, and the Commission is deemed to have given favourable advice if it does not respond within the set period.",
       "evidenceIds": ["e2"]
     }
   ],
@@ -91,5 +101,22 @@
     "For a contractor this matters for planning the start date: works in or near heritage cannot start before the permit, which depends on this advice.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-7fa5f48d-be81-400a-8c53-247abdcbb326",
+    "propositionSha256": "e0449eda24621a23882566b9c36b089ef40f6c04dd46e1bd3eee548540750143",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 218 and 237 support the prior advice; the longer quotes and the art. 231 extension to protected property are exact, and the exemption now gives both grounds (minor size or lack of relevance)."
+  }
 }

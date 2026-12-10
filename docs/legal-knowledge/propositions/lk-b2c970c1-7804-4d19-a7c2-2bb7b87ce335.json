@@ -45,6 +45,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In afwijking van de voorgaande paragrafen, wanneer de Regering de aanvrager wenst te verzoeken om in de vergunningsaanvraag wijzigingen aan te brengen die niet voldoen aan de in � 4 bedoelde voorwaarden, weigert zij de vergunning en verzoekt ze de aanvrager om een nieuwe vergunningsaanvraag in te dienen bij de in eerste instantie bevoegde vergunnende overheid."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-7189edd1c71d96e5fd760930",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de wijzigingen geen invloed hebben op het voorwerp van het project, van bijkomstig belang zijn en bedoeld zijn om tegemoet te komen aan de bezwaren die het oorspronkelijk project opriep, of wanneer ze de afwijkingen van het oorspronkelijk project bedoeld in artikel 126 � 11 uit de aanvraag willen schrappen, dan neemt de vergunnende overheid een beslissing over de gewijzigde aanvraag, zonder dat deze opnieuw moet worden onderworpen aan de reeds uitgevoerde onderzoekshandelingen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-7189edd1c71d96e5fd760930",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de wijzigingen die in het project werden aangebracht op initiatief van het college van burgemeester en schepenen of de gemachtigde ambtenaar niet voldoen aan de in � 4 bedoelde voorwaarden, dan wordt de gewijzigde aanvraag opnieuw onderworpen aan onderzoekshandelingen die de vergunnende overheid bepaalt."
     }
   ],
   "actor": {
@@ -55,7 +75,16 @@
     "text": "The authority may impose conditions implying changes to the application; the applicant submits the amended application.",
     "evidenceIds": ["e1", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "§ 4: where the changes do not affect the object of the project, are of minor importance and answer the objections raised, or remove derogations under art. 126 § 11, the authority decides on the amended application without repeating the inquiry steps already carried out.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "§ 5: where changes made at the initiative of the college or the delegated official do not meet the § 4 conditions, the amended application goes again through the inquiry steps the authority determines.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "If the Government wants changes that are not minor (§ 4 conditions), it refuses the permit and invites a new application to the authority competent at first instance.",
@@ -79,5 +108,22 @@
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "4ffe14fe6a6c1ffa189175690e8ce8da14a98d25fa118afd902d7e4dd5a64100",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's added §§ 4 and 5 of CoBAT art. 191 (minor amendments decided without repeating inquiry steps; other changes imposed by the college or official go through new steps) are quoted exactly and stated as written; the imposed-change power, suspension and six-month period still match."
+  }
 }

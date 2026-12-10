@@ -38,11 +38,21 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "2° bij opslag van vloeistoffen met een vlampunt hoger dan 100 °C en voldoende viscositeit waardoor de eventuele lekvloeistof binnen de inkuiping terechtkomt."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bed215324516fc36b4f4ceb3",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "Deze afdeling is van toepassing op de inrichtingen vermeld in rubriek 17 van de indelingslijst voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen."
     }
   ],
   "actor": {
-    "text": "Operator of a classified store of dangerous liquids in fixed tanks (section 5.17.4.3), and the installer who places the tanks.",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation in rubric 17 that stores dangerous liquids in above-ground tanks within a bund (subsection 5.17.4.3), and the installer who places the tanks.",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
     "text": "Place tanks at least 0.5 m apart and at least half the tank height from the bund's inner walls or the foot of the dykes.",
@@ -73,8 +83,31 @@
   ],
   "limitations": [
     "Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists art. 5.17.4.3.8 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "Art. 5.17.4.3.1 (bunds and the ban on group 1 tanks under buildings) has a version from 1 January 2025 in the copy that was not analysed for this proposition; whether a depot's fuel tanks fall under section 5.17.4.3 or under chapter 5.6 (rubric 6.4) was not established.",
-    "Unreviewed research proposition, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Art. 5.17.4.3.1 (bunds and the ban on group 1 tanks under buildings) has a version from 1 January 2025 in the copy that was not analysed for this proposition. Art. 5.6.1.3.8 holds the same spacing rule for tanks of 'brandbare vloeistoffen' (rubric 6.4), with extra-heavy fuel oil added to the second exception; it was read at review and is not claimed here. Which of the two regimes a depot's fuel tank follows depends on the product: liquids without a hazard pictogram and with a flash point above 60 °C up to 250 °C are 'brandbare vloeistoffen' (art. 1.1.2, read in the version that Codex ends on 10 December 2026; not quoted).",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II art. 5.17.4.3.8 read in full with the scope article 5.17.4.1.1, the twin art. 5.6.1.3.8 and the definitions of art. 1.1.2; every claim has a quote that says it. It applies to a construction or field-service company that keeps above-ground tanks of dangerous liquids in a bund at its depot, or that places such tanks."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

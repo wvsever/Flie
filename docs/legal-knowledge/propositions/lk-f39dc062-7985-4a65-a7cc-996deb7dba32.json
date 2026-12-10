@@ -165,6 +165,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "kan gedurende vijf jaar te rekenen vanaf de aanvraagdatum geen aanvraag doen voor diezelfde categorie van werken voor diezelfde premiewoning conform dit hoofdstuk."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-beb8fda34192335c696937d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gascondensatieketels: de plaatsing van een gascondensatieketel met Europees productlabel A of beter ter vervanging van een ouder verwarmingssysteem."
+    },
+    {
+      "id": "e18",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-7c0f13ec731bff7cf4f7f632",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Enkel de bewoners van wie het inkomen voldoet aan de inkomensgrenzen, vermeld in artikel 5.187, derde lid, en verhuurders komen in aanmerking voor een tegemoetkoming voor de categorie van werkzaamheden, vermeld in artikel 5.189, � 2, eerste lid, 7"
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-a9d892de7c95782975b278f4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bewoner of verhuurder die een aanvraag indient na de dag van bekendmaking van dit besluit in het Belgisch Staatsblad en voor 1 juli 2022"
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-cc23b236af57a823fe9719cf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een herbouw, vermeld in artikel 1.1.1, 47/2�, van het Energiebesluit van 19 november 2010, komt niet in aanmerking voor een tegemoetkoming volgens dit hoofdstuk."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-cc23b236af57a823fe9719cf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de werkzaamheden, vermeld in paragraaf 2, eerste lid, 1�, 2� en 4�, die worden uitgevoerd in een appartementsgebouw, kan de bewoner geen tegemoetkoming aanvragen volgens dit hoofdstuk."
     }
   ],
   "actor": {
@@ -181,12 +231,12 @@
       "evidenceIds": ["e10", "e11", "e12"]
     },
     {
-      "text": "For category 7 (added by art. 38), materials placed by the applicant under guidance of a contractor or guidance firm qualify, and the invoices must mention the guidance; that category could be requested until 30 June 2026 (art. 39).",
-      "evidenceIds": ["e13", "e14", "e15"]
+      "text": "Category 7 is the placing of a gas condensing boiler, added by art. 37. For it, art. 38 lets materials placed by the applicant under guidance of a contractor or guidance firm qualify, and the invoices must mention the guidance; under art. 39 only residents within the income limits and landlords could get it, for requests filed by 30 June 2026.",
+      "evidenceIds": ["e13", "e14", "e15", "e17", "e18"]
     },
     {
-      "text": "A resident or landlord who received the allowance under the pre-July-2022 rules cannot apply again for the same category on the same dwelling for five years.",
-      "evidenceIds": ["e16"]
+      "text": "A resident or landlord who filed a request after the decree's publication (6 May 2022) and before 1 July 2022 and received the allowance under the rules in force before 1 July 2022 cannot apply again for the same category on the same dwelling for five years from the request date.",
+      "evidenceIds": ["e19", "e16"]
     },
     {
       "text": "Works must comply with the Flemish planning code and the Energy Decree; the agency may inspect on site.",
@@ -197,7 +247,12 @@
       "evidenceIds": ["e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "A rebuild does not qualify. In the 2022 wording a resident could not request the allowance for works of categories 1, 2 and 4 carried out in an apartment building.",
+      "evidenceIds": ["e20", "e21"]
+    }
+  ],
   "timing": [
     {
       "text": "Invoices not older than two years before the request and not after it.",
@@ -212,10 +267,19 @@
   ],
   "limitations": [
     "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums and amending the Energy Decision of 19 November 2010 and the Decision Flemish Housing Code 2021 (Belgian Official Journal 6 May 2022, no. 2022020665), archived consolidated text updated to 20 June 2025 (SHA-256 45e5fcbe…). The extraction replaces symbols such as § and ° with U+FFFD.",
-    "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read, so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
+    "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read when this proposition was written (a later limitation records what they say now), so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
     "The premium is requested by the investor or resident, not by the contractor; a construction company's role is to issue compliant invoices and certificates. Flie should not compute or claim premium eligibility for a client.",
     "Art. 36 of the 2022 decree replaces these Housing Code decision articles; arts. 37-39 and 42-44 of the decree add to or derogate from them (not proposed here). Category ceilings (p-cb2b…, p-cc23…) and the cumulation rule of art. 5.194 (p-a9d8…) are not separately proposed.",
+    "Checked by Fable on 10 December 2026 against the saved texts: the Decision Flemish Housing Code 2021 as archived (flemish-housing-code-government-decree-2021) now reads differently. Art. 5.191 (article version from 1 January 2026): the allowance is 50% for the landlord and for residents in income category 4 and 35% for residents in income category 3, with no 25% rate; self-placed materials count only for category 6; the provisions on category 7 (§ 1, 3° and § 6) are shown without text; invoices must hold enough information on the exact nature and extent of the works; the two-year invoice window and the Royal Decree no. 1 invoice rule are unchanged. Art. 5.189 (same version): the 15-year rule is replaced by connection to the electricity grid, or first use according to FPS Finance data, before 1 January 2006; the ceilings are 11,500, 10,000, 10,500, 3000, 4000 and 6000 euro and the minimum stays 1000 euro per category; works on the common parts of an apartment building are requested through the association of co-owners (art. 5.191 § 5). Art. 5.194 (version from 1 July 2025) now bars a new request for five years after an allowance under the rules in force before 1 July 2025. Art. 44/1 of the 2022 decree (35% or 50%) only covered requests filed before 1 January 2025.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-616d0894-b951-4427-a7a8-71f00b0a54ac",
   "kind": "obligation",
-  "title": "Brussels road-works decree of 4 April 2019, art. 41: the notice of a decision lifting the three-year ban on a coordinated site (ordinance art. 67) is posted within 10 working days of the decision's validation in the IT system, on the model of annex 6, black on white DIN A2, on the pavement at 1.50 m height, legible for 6 working days, at each end of the perimeter and at least every 100 m, with a QR code scanned at placing and removal; otherwise no authorisation for a coordinated site can be issued",
+  "title": "Brussels road-works decree of 4 April 2019, art. 41: the notice of a decision lifting the three-year ban on a coordinated site (ordinance art. 67) is posted within 10 working days of the decision's validation in the IT system, on the model of annex 6, black on white DIN A2, on the pavement at 1.50 m height, legible for 6 working days, at each end of the perimeter and, where it is longer than 100 m, at most 100 m apart, with a QR code scanned at placing and removal; otherwise no authorisation for a coordinated site can be issued",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -55,15 +55,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "A d�faut de respecter les exigences qui pr�c�dent, aucune autorisation d'ex�cution d'un chantier coordonn� ne peut �tre d�livr�e."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-37448996c33a756b842bd569",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De begunstigde van de beslissing zoals bedoeld in het eerste lid is gehouden ter plaatse een bericht uit te hangen met vermelding van het bestaan van die beslissing, binnen tien werkdagen te rekenen vanaf de validering, in het informaticasysteem. Dit aanplakbiljet moet gedurende ��n week in een perfecte staat van zichtbaarheid en leesbaarheid worden gehouden. Zo niet, is de opheffing van het verbod niet geldig. De Regering bepaalt de nadere regels voor de uitvoering van dit lid."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-85eb2cc2360ab96f348bf979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bericht van de beslissing tot opheffing van het verbod van"
+    },
+    {
+      "id": "e8",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-85eb2cc2360ab96f348bf979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "artikel 67 van de ordonnantie wordt uiterlijk 10 werkdagen vanaf de"
+    },
+    {
+      "id": "e9",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4",
+      "passageId": "p-85eb2cc2360ab96f348bf979",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en blijft goed zichtbaar en leesbaar tijdens 6"
     }
   ],
   "actor": {
-    "text": "The party responsible for posting the notice of the decision lifting the ban (not named in the article; presumably the impétrant that asked for the lifting).",
-    "evidenceIds": ["e1"]
+    "text": "The beneficiary of the Commission's decision lifting the ban: ordinance art. 67, § 2, third paragraph, puts the posting duty on that beneficiary; art. 41 of the decree itself names no actor.",
+    "evidenceIds": ["e1", "e6"]
   },
   "action": {
     "text": "The notice of the decision lifting the ban of ordinance art. 67 is posted on the annex 6 model.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e7", "e8"]
   },
   "conditions": [
     {
@@ -71,24 +111,23 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "One poster at each end of the perimeter and, beyond 100 m, at most every 100 m.",
+      "text": "One poster at each end of the perimeter concerned by the decision and, if that perimeter is longer than 100 m, posters at most 100 m apart.",
       "evidenceIds": ["e3"]
     },
     {
       "text": "Each poster carries a QR code from the IT system that is scanned when it is placed and when it is removed.",
       "evidenceIds": ["e4"]
-    }
-  ],
-  "exceptions": [
+    },
     {
-      "text": "Without these requirements being met, no authorisation for a coordinated site can be issued.",
-      "evidenceIds": ["e5"]
+      "text": "Consequence, not an exception: if these requirements are not met, no site-execution authorisation for a coordinated site can be issued. The ordinance adds that the lifting of the ban is then not valid.",
+      "evidenceIds": ["e5", "e6"]
     }
   ],
+  "exceptions": [],
   "timing": [
     {
-      "text": "Posted at the latest 10 working days after the decision is validated in the IT system, and kept for 6 working days.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Posted at the latest 10 working days after the decision is validated in the IT system, and kept perfectly visible and legible for 6 working days (the ordinance, art. 67, § 2, third paragraph, says ten working days from validation and one week).",
+      "evidenceIds": ["e1", "e2", "e6", "e8", "e9"]
     }
   ],
   "quantities": [
@@ -101,10 +140,26 @@
     "Package rq-9650bec2d5bc4d449cb6d45b36ad368b. Passages read: art. 41 (p-a2e3401c55042ec27595fa55).",
     "Source: Justel French text of the Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road (published 29 April 2019, in force 1 October 2019 with deferred parts, art. 49); the extractor renders accented letters and the degree and paragraph signs as U+FFFD. The copy shows no consolidated amendment; whether this version is unchanged and in force on 9 December 2026 was not verified, and the annexes it refers to (road classes, fence, footbridge and bypass requirements, display panels, poster model) are images in the Gazette that were not read here.",
     "The 'impétrant' is, under the ordinance of 3 May 2018 (art. 2, 6°, Dutch text 'verzoeker'), every person who intends to carry out, carries out or has carried out a site, or for whose account it is carried out; whether that is the contractor, its client or both on a given site is not settled here.",
-    "Ordinance art. 67 (the ban on works on a road for three years after a coordinated site) was not read; who must post is not stated in art. 41. The model of annex 6 is an image not read.",
-    "The heading refers to coordination; whether this article depends on the deferred Title 4 (art. 49) was not settled.",
+    "Ordinance art. 67 is archived (Dutch text, brussels-public-road-works-ordinance-2018, p-37448996c33a756b842bd569) and was read for this second opinion: for three years after a coordinated site, institutional impétrants may not carry out a new coordinated site in its working zone; the Commission may lift the ban in exceptional circumstances; the beneficiary of that decision posts the notice. Proposition lk-7aa7d70c records that article. The model of annex 6 is an image that was not read.",
+    "Art. 41 sits in Book III, not in the deferred Book II, Title 4 of the decree, but it only operates for coordinated sites and for the ban of ordinance art. 67; whether it has any practical effect while the coordination titles of the ordinance and the decree are not in force (see the commencement limitation) was not settled.",
     "For Flie: No feature is proposed; a site checklist could record when posters were placed and removed as the company's own note. Flie connects to no regional system (Osiris), does not decide whether a site needs an authorisation and never blocks a worker on this proposition.",
+    "Compared on 10 December 2026 with the authentic bilingual text in the Belgian Official Gazette of 29 April 2019 (source brussels-roadworks-decree-2019-gazette-annexes, an excerpt of PDF pages 220 to 266 of that issue; French column left, Dutch column right on one extracted line, m² rendered as 'm_'): same wording. The duplicate reading of this article from that text, lk-4e910c7a-eb1c-46e8-8ba6-a3ab73ca957d (batch P1-103), was merged into this proposition and deleted; its quotes and remarks that this file lacked are carried over here, including the Dutch wording quoted from the Gazette. The difference between the decree (6 working days; otherwise no authorisation for a coordinated site) and ordinance art. 67, § 2, third paragraph (one week; otherwise the lifting is not valid) stays recorded, not resolved. Annex 6 (poster model) has no readable text layer in the excerpt and was not read.",
+    "Commencement, checked on 10 December 2026: art. 49, § 2, 2°, of the decree leaves art. 8, Book II, title 4 (coordination of sites, arts. 16 to 18) and art. 33 to enter into force 'à une date à déterminer ultérieurement', and art. 49, § 1, 1°, does the same for Book II, title 4 of the ordinance of 3 May 2018. Justel's list of implementing decrees of the decree of 4 April 2019 (source brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list: only the three special-powers decrees 2020/002, 2020/034 and 2020/048 on the temporary permit regime) and of the ordinance (source brussels-public-road-works-ordinance-2018-implementing-decrees-list: eleven decrees, the newest of 18 June 2025, published 1 July 2025) name no decree that brings these provisions into force. On those lists, as read on 10 December 2026, arts. 8, 16 to 18 and 33 of the decree and the ordinance's coordination title are not in force. Both lists are secondary sources; a commencement decree published but not yet linked by Justel cannot be ruled out.",
     "Unreviewed research proposition (batch P1-101, rb-9119a19f43e18229315cc812); not legal advice and no executable rule. Empty arrays do not establish the absence of further conditions, exceptions, deadlines or quantities."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
+    }
   ],
   "review": null
 }

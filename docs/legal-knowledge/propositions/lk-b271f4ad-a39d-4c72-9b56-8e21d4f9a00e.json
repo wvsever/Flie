@@ -24,7 +24,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Hermetisch gesloten apparatuur wordt niet op lekken gecontroleerd, mits die is geëtiketteerd als hermetisch gesloten apparatuur"
+      "quote": "Hermetisch gesloten apparatuur wordt niet op lekken gecontroleerd, mits die is geëtiketteerd als hermetisch gesloten apparatuur en aan een van de volgende voorwaarden voldoet:"
     },
     {
       "id": "e3",
@@ -35,26 +35,70 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een elektrische schakelinrichting wordt niet op lekken gecontroleerd mits die voldoet aan een van de volgende voorwaarden:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zij bevat minder dan 10 ton CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen, of"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zij bevat minder dan 2 kg van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van de tweede alinea wordt, wanneer hermetisch gesloten apparatuur in residentiële gebouwen is geïnstalleerd, die niet op lekken gecontroleerd indien die apparatuur minder dan 3 kg gefluoreerde broeikasgassen bevat, mits die als hermetisch gesloten is geëtiketteerd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-6975987d39b50a9d12797e28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lid 1 geldt voor exploitanten en fabrikanten van de volgende stationaire apparatuur die in bijlage I of in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen bevat:"
     }
   ],
   "actor": {
     "text": "Operators and manufacturers of covered equipment",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Ensure leak checks when applicable gas mass/CO2-equivalent threshold is reached.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1"]
   },
   "conditions": [
     {
-      "text": "Covered equipment under Article 5(2)–(3), gases not in foams.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Equipment listed in Article 5(2) (stationary) or 5(3) (mobile) containing Annex I or Annex II part 1 gases not contained in foams.",
+      "evidenceIds": ["e1", "e7"]
     }
   ],
   "exceptions": [
     {
-      "text": "Labelled hermetically sealed equipment and electrical switchgear may qualify for exemptions; verify complete criteria before use.",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "text": "Hermetically sealed equipment labelled as such is not leak-checked if it contains less than 10 tonnes CO2-equivalent of Annex I gases or less than 2 kg of Annex II part 1 gases; in residential buildings, labelled hermetically sealed equipment with less than 3 kg of F-gases is not leak-checked.",
+      "evidenceIds": ["e2", "e4", "e5", "e6"]
+    },
+    {
+      "text": "Electrical switchgear is not leak-checked if it meets one of the listed conditions; verify the complete criteria before use.",
+      "evidenceIds": ["e3"]
     }
   ],
   "timing": [],
@@ -63,5 +107,22 @@
     "Check gas annex classification, equipment category, role, exemptions and implementing/national rules. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
     "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "35e2a86767eed813f22bb74c12d86a9453ed4c06d707d9b55781d922ce3a3e0e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 5(1) and (2) of Regulation 2024/573 were read; the leak-check trigger of 5 t CO2-eq or 1 kg and the hermetically sealed exemptions are now quoted in full after a correction. It is the core leak-check rule of the register entry."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

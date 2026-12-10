@@ -48,11 +48,21 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "§4. Paragraaf 2 en 3 zijn niet van toepassing op brandstofverdeelinstallaties behorend tot het “in lijn”- of “lopende band”-systeem van autoassemblagebedrijven waar de nieuwe geassembleerde benzineauto's voor de eerste maal getankt worden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-44e9973dcf21be4c7b1a2020",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "6.5. | brandstofverdeelinstallaties voor motorvoertuigen, namelijk installaties voor het vullen van brandstoftanks van motorvoertuigen met vloeibare koolwaterstoffen, bestemd voor de voeding van de erop geïnstalleerde motor(en):\n1° | inrichtingen met maximaal 2 verdeelslangen | 3"
     }
   ],
   "actor": {
-    "text": "Operator of a fuel dispensing installation for motor vehicles classified in rubric 6.5, including a private pump at a company depot if it is classified.",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a fuel dispensing installation for motor vehicles classified in rubric 6.5. The rubric covers installations that fill the fuel tanks of motor vehicles with liquid hydrocarbons, in class 3 with at most two dispensing hoses, so a company's own pump at its depot is included.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
     "text": "Do not place, or operate, a petrol dispensing installation directly under a building or its vertical projection.",
@@ -79,12 +89,39 @@
     {
       "text": "Throughput of at most 100 m³ a year for the operating exception.",
       "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Rubric 6.5, 1°: installations with at most two dispensing hoses are class 3; other installations fall under 6.5, 2°.",
+      "evidenceIds": ["e5"]
     }
   ],
   "limitations": [
     "Read from the Codex Vlaanderen plain-text copy of VLAREM II (SHA-256 1acee144…), whose table of contents lists art. 5.6.2.1.1 with the version '23/02/2017 - ...' (no end date recorded in the copy); the effective period on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "Whether a contractor's own pump is classified in rubric 6.5, and at which class, depends on the classification list (annex 1), which was not read. The text does not address diesel dispensers in these paragraphs.",
-    "Unreviewed research proposition, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "The rubric 6.5 row is quoted from the classification list (annex 1) as extracted; the index labels the passage mechanically as 'Art. 5.59.1.2' and the archive shows the annex in its version from 3 November 2026. The paragraphs quoted concern petrol only and do not address diesel dispensers. 'Benzine' is defined in art. 1.1.2 (read at review in the version from 3 November 2026 that Codex ends on 10 December 2026; not quoted) as a petroleum derivative with a Reid vapour pressure of 27.6 kPa or more meant as motor-vehicle fuel, except LPG. § 5 of the article (no permit for a filling station on land with a pending soil-remediation fund application) was read and is not claimed.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "7bce92a9dd8bfae91c9c2dd3baa873d295f288524b762bf7157c82315d9a456a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II art. 5.6.2.1.1 §§ 1 to 5 read in full with the rubric 6.5 row of annex 1 and the definition of petrol in art. 1.1.2; every claim has a quote that says it. It applies to a construction or field-service company that runs its own petrol pump for its vehicles, which rubric 6.5 covers from the first dispensing hose."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

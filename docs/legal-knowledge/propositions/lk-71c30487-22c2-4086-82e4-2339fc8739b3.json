@@ -138,6 +138,26 @@
       "versionStart": "2015-06-01",
       "versionEnd": "",
       "quote": "De exploitant houdt dit attest ter inzage van de toezichthouder."
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§2. Behoudens wat bepaald is in artikel 5.17.3.3.17, is deze subafdeling niet van toepassing op de op 1 mei 1999 bestaande opslagplaatsen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5aaf83faa9b0096411424869",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De opslagplaatsen voor gevaarlijke gassen, vermeld in artikel 5.17.3.3.1, §2, beantwoorden aan de voorschriften van artikel 5.17.3.3.1, 5.17.3.3.2, 5.17.3.3.3, 5.17.3.3.8, 5.17.3.3.9, 5.17.3.3.10, 5.17.3.3.11, §§ 4, 5, 6, 7, 8 en 9,"
     }
   ],
   "actor": {
@@ -162,7 +182,12 @@
       "evidenceIds": ["e10"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Stores existing on 1 May 1999 follow only §§ 4 to 9 of art. 5.17.3.3.11 (hoses, tests, overpressure, coating, LPG-suitable parts and the certificate), not §§ 1 to 3 (art. 5.17.3.3.1 § 2 and art. 5.17.3.3.17).",
+      "evidenceIds": ["e14", "e15"]
+    }
+  ],
   "timing": [
     {
       "text": "Draw-off hoses on the liquid phase are re-tested at least every year at the maximum service pressure.",
@@ -186,7 +211,24 @@
     "The certificate of § 9 is the document a gas installer (a possible Flie user) hands to the tank operator; who must sign in a given case follows the text, not Flie.",
     "For Flie: an installer's work order for LPG pipework could carry a reminder to hand over the signed and dated certificate; Flie must not issue or validate it.",
     "Phase-2 follow-up of 2026-12-09: art. 17 of the royal decree of 21 October 1968 (lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081) has the same pipe and hose rules, but sets the overpressure margin in liquid-phase pipes at 50 % of the working pressure (art. 17.5) where VLAREM II art. 5.17.3.3.11 § 6 sets 20 %, and its art. 17 is repealed for pressure equipment placed on the market after 29 November 1999. Whether the 1968 decree still applies in Flanders is unsettled (Justel records its repeal for the Flemish Community by a 1992 decree that the Council of State annulled in 1995); the two readings are set out in lk-0d248a2a-d1b9-4868-b39b-107d4dcc7081. This proposition rests on VLAREM II; the difference is recorded as documentation and changes no Flie behaviour.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "48682813ce8b8d8e451379f81e6bc6cc526f447b31697d1da6cddbcf8a564396",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 5.17.3.3.11 §§ 1 to 9 and arts. 5.17.3.3.1 and 5.17.3.3.17 were read; the pipe and hose rules match, and an exception now notes that stores existing on 1 May 1999 follow only §§ 4 to 9. It applies to a company operating an LPG tank or installing its pipework."
+  }
 }

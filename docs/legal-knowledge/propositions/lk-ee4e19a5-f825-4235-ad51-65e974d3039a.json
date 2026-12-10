@@ -25,23 +25,55 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "in te grijpen in de werking van het AI-systeem met een hoog risico of het systeem te onderbreken door middel van een stopknop of een vergelijkbare procedure waarmee het systeem op veilige wijze kan worden stopgezet."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-b7ba3d47d672815bd23ab72c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met het oog op de uitvoering van de leden 1, 2 en 3 wordt het AI-systeem met een hoog risico zodanig aan de gebruiksverantwoordelijke verstrekt dat natuurlijke personen die verantwoordelijk zijn voor het menselijk toezicht, in staat worden gesteld om waar passend en evenredig:"
     }
   ],
   "actor": {
     "text": "Provider implementing human oversight measures under article 14(4).",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
     "text": "Enable human oversight personnel to decide not to use the system, disregard, override or reverse its output and intervene or safely interrupt its operation.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Only where appropriate and proportionate, as part of implementing article 14(1) to (3); the system is provided to the deployer so that the persons responsible for oversight can do so.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived consolidated text; verify articles 2, 6, 113, relevant annexes, authentic amendments and role-specific applicability. No classification of Flie as high-risk is inferred.",
-    "Unreviewed research proposition; no executable rule. Empty arrays do not establish absence of other conditions or exceptions."
+    "Research proposition reviewed by Opus against the saved texts, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "9577e4236a63d84c90da6435ae466bd64bdfe680c0239369e9677b21fdabac61",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 14(1) to (5) of the AI Act was read; points (d) and (e) of paragraph 4 are stated correctly and the missing qualifier \"where appropriate and proportionate\" was added from the lead-in. It binds the design of high-risk systems and matters only if a Flie function were ever classed high-risk."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-64e1ed08-c35a-472c-8d89-ee43384e5269",
   "kind": "financial",
-  "title": "Flemish single-desk premiums decree of 4 February 2022, arts. 9, 10 and 12 (Energy Decision arts. 6.4.1/1, 6.4.1/1/1 and 6.4.1/1/2 as replaced in 2022): premiums per m² for roof, cavity-wall, external and internal wall, floor insulation and glazing placed by a contractor with minimum thermal resistance or U-values, capped at 40% of eligible costs excluding VAT; fixed premiums for solar collectors and heat pumps placed by a contractor; and a declining premium for a rooftop PV installation up to 10 kVA placed by a contractor in service in 2021-2024, to be requested with the PV registration within three months",
+  "title": "Flemish single-desk premiums decree of 4 February 2022, arts. 9, 10 and 12 (Energy Decision arts. 6.4.1/1, 6.4.1/1/1 and 6.4.1/1/2 as replaced in 2022): premiums per m² for roof, cavity-wall, external and internal wall, floor insulation and glazing placed by a contractor with minimum thermal resistance or U-values, capped at 40% of eligible costs excluding VAT; premiums for solar collectors (per m² of aperture, with a ceiling per dwelling) and per-dwelling premiums for heat pumps placed by a contractor; and a declining premium for a rooftop PV installation up to 10 kVA placed by a contractor in service in 2021-2024, to be requested with the PV registration within three months",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -125,7 +125,7 @@
       "evidenceIds": ["e1", "e4"]
     },
     {
-      "text": "PV premium only for installations in service in the listed periods, the last ending 31 December 2024.",
+      "text": "In the 2022 wording, PV premium only for installations in service in the listed periods, the last ending 31 December 2024 (the Energy Decision as archived no longer lists 2024; see the limitations).",
       "evidenceIds": ["e6", "e8"]
     }
   ],
@@ -149,10 +149,19 @@
   ],
   "limitations": [
     "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums and amending the Energy Decision of 19 November 2010 and the Decision Flemish Housing Code 2021 (Belgian Official Journal 6 May 2022, no. 2022020665), archived consolidated text updated to 20 June 2025 (SHA-256 45e5fcbe…). The extraction replaces symbols such as § and ° with U+FFFD.",
-    "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read, so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
+    "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read when this proposition was written (a later limitation records what they say now), so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
     "The premium is requested by the investor or resident, not by the contractor; a construction company's role is to issue compliant invoices and certificates. Flie should not compute or claim premium eligibility for a client.",
     "Only examples are quoted; the full lists of amounts (glazing, floor insulation, heat pumps, solar boilers, night-tariff increases, asbestos increases) are in the cited passages and in passages p-028d…, p-b9cd…, p-c0da…, p-d138…, p-9e58… not quoted here. Several increases end on 31 December 2025 and the PV premium has ended. The technical criteria a contractor's work must meet may be set by the minister and were not read.",
+    "Checked by Fable on 10 December 2026 against the saved texts: the Energy Decision as archived (flemish-energy-decree-2010) now reads differently. Art. 6.4.1/1 (article version from 1 January 2026) keeps 4, 5, 30, 15, 6 and 16 euro per m² and the 40% ceiling only for requests filed before 1 July 2025; for requests filed from 1 July 2025 to 28 February 2026 it gives 8, 5, 15, 10, 6 and 30 euro per m², with surface limits, a 20% ceiling and higher amounts for owner-occupiers within income limits; it lists no amount for later requests. Art. 6.4.1/1/1 (version from 1 January 2026) likewise sets its amounts by request date, the solar-collector premium only for requests before 1 July 2025 and some heat-pump rows up to 31 December 2027. Art. 6.4.1/1/2 (version from 1 January 2025) lists the PV premium only for installations in service in 2021-2022 and in 2023; the 2024 row of the 2022 text is not in it. The three-month PV request rule and the rule that solar-collector and heat-pump-boiler premiums cannot be combined are still there.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }

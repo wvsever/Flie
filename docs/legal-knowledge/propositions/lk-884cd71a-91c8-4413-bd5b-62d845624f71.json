@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
   "kind": "reference",
-  "title": "Flemish ministerial decree of 28 December 2018, arts. 49 (version from 1 January 2024) and 50 (version from 1 January 2019): the temporary association RESCert manages and issues the certificate of competence and the aspirant certificate for the installer categories of art. 8.5.1, § 1 of the Energy Order of 19 November 2010, except category 8° (interior wall insulation), for which the VEKA does; a candidate must have followed all modules of the training for the category (for 8° at least the one-hour module on the legal framework, subsidies and essential placement aspects); category 3° requires the category 2° exam certificate; category 6° is open to the basic professions of electrotechnical activities, central heating/air conditioning/gas/sanitary installation and refrigeration installer, and art. 50 lists the professional experience accepted per category",
+  "title": "Flemish ministerial decree of 28 December 2018, arts. 49 (version from 1 January 2024) and 50 (version from 1 January 2019): the temporary association RESCert manages and issues the certificate of competence and the aspirant certificate for the installer categories of art. 8.5.1, § 1 of the Energy Order of 19 November 2010, except category 8° (interior wall insulation), for which the VEKA does; a candidate must have followed all modules of the training for the category (for 8° at least the one-hour module on the legal framework, subsidies and essential placement aspects, but all modules in at least 7 teaching hours where the candidate must follow the training before retaking the exam); category 3° requires the category 2° exam certificate; category 6° is open to the basic professions of electrotechnical activities, central heating/air conditioning/gas/sanitary installation and refrigeration installer, and art. 50 lists the professional experience accepted per category",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -98,6 +98,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "7° voor de categorie vermeld in artikel 8.5.1, § 1, 8° : binnenmuurisolatiewerkzaamheden."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+      "passageId": "p-26fb8f571955b6a483e69d28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° alle modules, indien een deelnemer de opleiding moet volgen alvorens opnieuw te kunnen deelnemen aan het examen, zoals vermeld in artikel 8.5.1, § 5, vijfde lid van het Energiebesluit van 19 november 2010, in minimaal 7 lesuren."
     }
   ],
   "actor": {
@@ -112,6 +122,10 @@
     {
       "text": "Category 8°: the training certificate requires at least the module on legal framework, subsidies and essential aspects of placing interior wall insulation, of at least one teaching hour.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Category 8°: a candidate who must follow the training before retaking the exam (art. 8.5.1, § 5, fifth subparagraph of the Energy Order) must follow all modules, in at least 7 teaching hours.",
+      "evidenceIds": ["e10"]
     }
   ],
   "exceptions": [],
@@ -128,5 +142,22 @@
     "Several Flemish renovation premiums require work by, or validation by, a holder of such a certificate; Flie could store a worker's certificate category, number and validity as company data and warn when a premium-related job is planned without a recorded holder; it cannot verify the certificate with RESCert or the VEKA.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "propositionSha256": "2cecfd78cedd5247c8bcddebe6c96b4c3234b66774c4a40d6bafbd4b0306c5a1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): arts. 49 and 50 still support the certification bodies, module rule, category 3° prerequisite, basic professions and experience; the added category 8° rule (all modules, at least 7 teaching hours, before retaking the exam) is quoted exactly. It concerns installers who seek the voluntary certificate of competence."
+  }
 }

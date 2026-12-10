@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d146f221-fffd-43ac-ac05-24163d626ee2",
   "kind": "prohibition",
-  "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), electricity arts. 64-66 § 1 and gas arts. 50, 52 and 53 § 1: the connection code covers connection installations and user installations with significant influence on the network; meters are part of the connection and owned by the DSO, which unless otherwise agreed owns the connection whatever the user's contribution to its cost, but not the installations downstream of the user's withdrawal point; unless a law or regulation provides otherwise, only the DSO may place, adapt, move, replace, remove, maintain and operate the equipment it owns",
+  "title": "Brussels electricity and gas distribution technical regulations (Brugel decision 80, 2018), electricity arts. 64-66 § 1 and gas arts. 50, 52 and 53 § 1: the connection code covers connection installations and the network user's installations, including those with a non-negligible influence on the network, the connections or other users' installations (for electricity also those that functionally form part of the network, and installations connected by or part of a direct line); meters are part of the connection and owned by the DSO, which unless otherwise agreed owns the connection whatever the user's contribution to its cost, but not the installations downstream of the user's withdrawal point; unless a law or regulation provides otherwise, only the DSO may place, adapt, move, replace, remove, maintain and operate the equipment it owns",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -94,7 +94,17 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Art. 64. Le présent titre s’applique :\n1° aux installations de raccordement ;"
+      "quote": "Art. 64. Le présent titre s’applique :\n1° aux installations de raccordement ;\n2° aux installations de l’utilisateur du réseau de distribution dont celles qui font fonctionnellement\npartie du réseau de distribution ou qui ont une influence non négligeable sur le fonctionnement du\nréseau de distribution, sur le(s) raccordement(s) ou les installations d’autres utilisateurs du réseau de\ndistribution ;\n3° aux installations raccordées par une ligne directe et aux installations qui font partie d’une ligne\ndirecte."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-1ec798e0dc7c00c104e2b68f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 50. Le présent titre s’applique :\n1° aux installations de raccordement ;\n2° aux installations de l’utilisateur du réseau de distribution dont celles qui ont une influence non\nnégligeable sur le fonctionnement du réseau de distribution, sur le(s) raccordement(s) ou les\ninstallations d’autres utilisateurs du réseau de distribution."
     }
   ],
   "actor": {
@@ -111,8 +121,8 @@
       "evidenceIds": ["e1", "e3", "e6", "e7"]
     },
     {
-      "text": "The connection code applies to connection installations (and to user installations with significant network influence); existing connections and installations must meet it.",
-      "evidenceIds": ["e2", "e9"]
+      "text": "The connection code applies to connection installations and to the network user's installations, including those with a non-negligible influence on the network, on connections or on other users' installations (for electricity also those functionally part of the network and direct-line installations); existing connections and installations must meet it.",
+      "evidenceIds": ["e2", "e9", "e10"]
     }
   ],
   "exceptions": [
@@ -132,6 +142,14 @@
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
     "Moving a meter during a renovation is therefore a request to the DSO, not a job for the contractor; Flie may remind the office to book it but cannot confirm it was done.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

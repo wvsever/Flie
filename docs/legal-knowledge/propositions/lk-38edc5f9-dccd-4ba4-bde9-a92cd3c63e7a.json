@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
   "kind": "obligation",
-  "title": "Ministerial decree of 7 May 1999 on signalling works, art. 2 (category 1: motorways and roads above 90 km/h; Gazette 21 May 1999): advance signalling from A31 at least 150 m before the works with beacons at most 5 m apart, F79-F85 signs, stepped C43 limits of 90 and 70 km/h, an A51 'file possible' sign 3,000-1,500 m ahead and signs on both sides; lateral beacons at most 30 m apart with a 0.50 m safety zone; temporary lane markings when works lasting more than 7 calendar days channel traffic",
+  "title": "Ministerial decree of 7 May 1999 on signalling works, art. 2 (category 1: motorways and roads above 90 km/h; Gazette 21 May 1999): for strongly hindering works on motorways, advance signalling from A31 at least 150 m before the works with beacons at most 5 m apart, F79-F85 signs, stepped C43 limits of 90 and 70 km/h, an A51 'file possible' sign 3,000-1,500 m ahead and signs on both sides; lateral beacons at most 30 m apart with a 0.50 m safety zone; temporary lane markings when works lasting more than 7 calendar days channel traffic; other roads and hardly hindering works have their own distances",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -195,6 +195,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "à 1.000 m et 250 m."
+    },
+    {
+      "id": "e20",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac",
+      "passageId": "p-1890f7854f91c6503fef282d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2.1. Chantiers gênant fortement la circulation."
+    },
+    {
+      "id": "e21",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac",
+      "passageId": "p-1890f7854f91c6503fef282d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2.1.1. Sur les autoroutes."
+    },
+    {
+      "id": "e22",
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac",
+      "passageId": "p-287071603d125224bb44fc8b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La signalisation prévue à l’article 2.1.1. 3° pour les autoroutes est"
     }
   ],
   "actor": {
@@ -218,18 +248,18 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Temporary longitudinal lane markings are applied when traffic must be channelled for works lasting more than 7 calendar days.",
-      "evidenceIds": ["e10", "e11"]
+      "text": "Temporary longitudinal lane markings are applied when traffic must be channelled for works lasting more than 7 calendar days; the rule stands in art. 2.1.1.5° (strongly hindering works on motorways) and art. 2.1.2 does not repeat it for the other public roads.",
+      "evidenceIds": ["e10", "e11", "e20", "e21"]
     }
   ],
   "quantities": [
     {
-      "text": "A31 at least 150 m before the works, guidance beacons at most 5 m apart; F79-F85 at 1,500 m repeated at 1,000 m and 250 m; C43 90 km/h at 1,100 m and 70 km/h at 500 m (repeated at 150 m); A51 \"file possible\" between 3,000 and 1,500 m before the works; all signs on both sides.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e19"]
+      "text": "Strongly hindering works on motorways (art. 2.1.1.1°): A31 at least 150 m before the works, guidance beacons at most 5 m apart; F79-F85 at 1,500 m repeated at 1,000 m and 250 m; C43 90 km/h at 1,100 m and 70 km/h at 500 m (repeated at 150 m); A51 \"file possible\" between 3,000 and 1,500 m before the works; all signs on both sides.",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e19", "e20", "e21"]
     },
     {
-      "text": "Lateral beacons at most 30 m apart, at least 0.50 m from the work zone to form a safety zone.",
-      "evidenceIds": ["e8", "e9"]
+      "text": "Strongly hindering works (art. 2.1.1.3°, which art. 2.1.2.3° also applies on the other public roads): lateral beacons at most 30 m apart, at least 0.50 m from the work zone to form a safety zone. For hardly hindering works art. 2.2.1.3° keeps the 30 m but names no safety zone.",
+      "evidenceIds": ["e8", "e9", "e20", "e22"]
     }
   ],
   "limitations": [
@@ -241,6 +271,14 @@
     "Category 1 works are mostly motorway and high-speed road works, which a small contractor seldom signals itself.",
     "For Flie: a site record could carry, as the company's own entries, the works category, the signalling authorisation and the name and telephone number shown on the signalling panel; Flie should not decide the category, the distances or whether the signalling is sufficient, and the authorisation of the mayor or road authority may require more.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }

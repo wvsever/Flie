@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a12c5c98-b242-47b9-a639-ba164c465ab6",
   "kind": "obligation",
-  "title": "VLAREMA art. 5.2.8.5 (version from 27 August 2021) with art. 5.2.8.1: devices and their PCBs that must be inventoried (more than 1 litre of PCBs) are taken out of use immediately and then cleaned or disposed of within at most six months unless the cleaning or disposal installations temporarily cannot accept them; transformers with 0.05 to 0.005 % PCBs by weight could be cleaned or had to be disposed of by 31 December 2025; for devices released during the demolition of buildings, the contractor carrying out the demolition must have them collected separately and taken to an installation allowed to process them",
+  "title": "VLAREMA art. 5.2.8.5 (version from 27 August 2021) with art. 5.2.8.1: devices and their PCBs that must be inventoried (more than 1 litre of PCBs) are taken out of use immediately and then cleaned or disposed of within at most six months unless the cleaning or disposal installations temporarily cannot accept them; by derogation, transformers with 0.05 to 0.005 % PCBs by weight may either be cleaned or be disposed of by 31 December 2025 at the latest; for devices released during the demolition of buildings, the contractor carrying out the demolition must have them collected separately and taken to an installation allowed to process them",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -58,8 +58,8 @@
     }
   ],
   "actor": {
-    "text": "The holder of inventoried PCB-containing devices (§§ 1-2) and the contractor carrying out demolition works (uitvoerder van de sloopwerken) for devices released during the demolition of buildings (§ 3).",
-    "evidenceIds": ["e2", "e5"]
+    "text": "The holder of inventoried PCB-containing devices (§§ 1-2; § 1 names the holder only in the exception to the six-month term) and the contractor carrying out demolition works (uitvoerder van de sloopwerken) for devices released during the demolition of buildings (§ 3).",
+    "evidenceIds": ["e2", "e3", "e5"]
   },
   "action": {
     "text": "Take inventoried PCB devices out of use immediately and have them cleaned or disposed of; during demolition, make sure released devices are collected separately and taken to an installation allowed under environmental law to process them.",
@@ -81,7 +81,7 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Transformers whose fluids contain between 0.05 and 0.005 % PCBs by weight could instead be cleaned under art. 5.2.8.7 § 2 or disposed of by 31 December 2025 at the latest.",
+      "text": "By way of derogation from § 1, transformers whose fluids contain between 0.05 and 0.005 % PCBs by weight may either be cleaned under art. 5.2.8.7 or be disposed of by 31 December 2025 at the latest; the date attaches to the disposal option only.",
       "evidenceIds": ["e4"]
     }
   ],
@@ -103,9 +103,17 @@
   ],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 5.2.8.5 is shown in a single version (Codex version 1431641, from 27 August 2021, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified. Art. 5.2.8.1 is shown in its version from 1 June 2012 (Codex version 1191417).",
-    "Whether § 3 applies to every PCB-containing device found in a building or only to inventoried devices is not stated in the quoted text; read with §§ 1-2 and with the federal and VLAREM II rules on PCB transformers (see lk-5bc32aa7-4b80-402f-94c5-670d521c196d).",
+    "Whether § 3 applies to every PCB-containing device found in a building or only to inventoried devices is not stated in the quoted text; read with §§ 1-2 and with the federal and VLAREM II rules on PCB transformers (see lk-5bc32aa7-4b80-402f-94c5-670d521c196d). § 2 refers to 'artikel 5.2.8.7, § 2', but the archived art. 5.2.8.7 has no numbered paragraphs; its second paragraph covers these transformers (lk-9a2100d0-48b7-4ce9-87de-5aac3dab29b4). What applies to such a transformer that was neither cleaned nor disposed of by 31 December 2025 is not stated in § 2.",
     "Flie cannot know whether a device contains PCBs; a demolition job record could hold the contractor's own note that a device was set aside and where it was taken, never a statement of compliance.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }

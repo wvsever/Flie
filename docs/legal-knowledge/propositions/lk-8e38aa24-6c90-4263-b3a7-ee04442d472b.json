@@ -98,11 +98,31 @@
       "versionStart": "2026-07-23",
       "versionEnd": "",
       "quote": "3° het identificatienummer, vermeld in artikel 7.1.1, de naam en het adres van de vestigingseenheid van de afvalstoffenproducent en in geval van zeeschepen de naam van het schip en het adres van de ligplaats, of van de afvalstoffenverwerker die de afvalstoffen afvoert vanaf de eigen inrichting, en het adres van verzending van de afvalstoffen;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-829637951309e1486bd5123c",
+      "versionId": "1546449",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "2° datum van vervoer;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-829637951309e1486bd5123c",
+      "versionId": "1546449",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "4° het identificatienummer, vermeld in artikel 7.1.1, de naam en het adres van de inzamelaar, afvalstoffenhandelaar of -makelaar, als dat van toepassing is;\n5° het identificatienummer, vermeld in artikel 7.1.1, de naam en het adres van de vervoerders;\n6° het identificatienummer, vermeld in artikel 7.1.1, de naam en het adres van de vestigingseenheid van de verwerker, met vermelding van de aard van de verwerking (R- of D-code, vermeld in afdeling 4.2);"
     }
   ],
   "actor": {
     "text": "The waste producer that makes its own arrangements for its waste, or the collector, dealer or broker; the producer and processor keep copies.",
-    "evidenceIds": ["e5", "e7"]
+    "evidenceIds": ["e5", "e7", "e8"]
   },
   "action": {
     "text": "Completes the identification form before transport with at least the listed data and signs and dates it.",
@@ -111,7 +131,7 @@
   "conditions": [
     {
       "text": "Non-hazardous waste form: two unique sequence numbers (one starting with a three-letter code of the system, one a UUID), the transport date, the identification number, name and address of the producer establishment and the dispatch address, the collector and carriers, the processor establishment with R or D code, and the description, quantity in tonnes and EURAL code.",
-      "evidenceIds": ["e2", "e9", "e3"]
+      "evidenceIds": ["e2", "e10", "e9", "e11", "e3"]
     },
     {
       "text": "Since 1 January 2023 the form holds the geolocation of the start of transport and of the delivery.",
@@ -140,6 +160,14 @@
     "The geolocation is of the transport start and delivery, recorded in the form system; it is not employee location tracking and gives Flie no basis to track workers.",
     "For Flie: a site's waste record could keep the form numbers, EURAL codes and tonnages copied by the office, and the form copy as an attachment for five years; Flie does not issue identification forms.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
   ],
   "review": null
 }

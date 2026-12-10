@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d0cbbc94-2397-445c-b3b8-9ac36f5e5092",
   "kind": "obligation",
-  "title": "ORES gas connection regulation (2014), section IV.j: a URD wishing to test its installations, or to have the GRD test the meter, needs the GRD's prior written agreement if the tests are likely to have a non-negligible impact on the network, the connection or another URD's installations, with a reasoned request stating technical data, nature, procedure, planning and installations; where the GRD suspects non-conformity or harm to the network it may carry out or require tests after prior notice (not in an emergency); it reports within one month; if the installation fails, the URD is given formal notice to adapt it at its own cost within two months, failing which the GRD may do so in its name and at its cost; test and re-test costs are then borne by the URD, otherwise by the party that requested the tests",
+  "title": "ORES gas connection regulation (2014), section IV.j: a URD wishing to test its installations, or to have the GRD test the meter, needs the GRD's prior written agreement if the tests are likely to have a non-negligible impact on the network, the connection or another URD's installations, with a reasoned request stating technical data, nature, procedure, planning and installations; where the GRD suspects non-conformity or harm to the network it may carry out or require tests after prior notice (not in an emergency); it reports within one month unless the data are confidential; if the installation fails, the URD is given formal notice to adapt it at its own cost within two months, failing which the GRD may do so in its name and at its cost; test and re-test costs are then borne by the URD, otherwise by the party that requested the tests",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
   "evidence": [
@@ -54,7 +54,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Dans le mois qui suit les essais effectués par ou sur ordre du GRD, celui-ci transmet un rapport aux\nParties concernées"
+      "quote": "Dans le mois qui suit les essais effectués par ou sur ordre du GRD, celui-ci transmet un rapport aux\nParties concernées pour autant que les données contenues dans ce rapport ne soient pas"
     },
     {
       "id": "e6",
@@ -75,6 +75,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les frais des essais qui ont\nrévélé l’infraction ainsi que les frais des nouveaux essais qui seront accomplis pour vérifier les\nmodifications apportées à l’installation, sont à charge de l’URD. Dans les autres cas, les frais des\nessais sont supportés par la Partie qui les a demandés."
+    },
+    {
+      "id": "e8",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-30601f05a5444b8100abacbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le cas échéant, si l’URD n’a pas accompli les modifications\nrequises, le GRD pourra les réaliser au nom et à charge de ce dernier."
     }
   ],
   "actor": {
@@ -89,12 +99,16 @@
     {
       "text": "Where the GRD suspects non-conformity with the regulation or the R.T. Gaz, it may carry out tests or have the URD carry them out after prior notice to the parties concerned, except in an emergency.",
       "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "If the URD has not made the required modifications, the GRD may carry them out in the name and at the expense of the URD.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "The GRD reports within one month of tests made by it or on its order.",
+      "text": "The GRD sends a report to the parties concerned within one month of tests made by it or on its order, in so far as the data in the report are not confidential.",
       "evidenceIds": ["e5"]
     },
     {
@@ -113,7 +127,24 @@
     "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "The tightness check at meter opening (section III.c.3) is a separate procedure; whether an ordinary installer pressure test on an isolated internal installation needs the GRD's agreement depends on its impact, which the text leaves to the GRD's assessment.",
-    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "38e3048a98b899f0958501ed5cc5fb6cd05266c3669d06521d7573f1512fcd0f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's corrections hold: the one-month report is due only in so far as its data are not confidential, and the GRD may make the required changes in the URD's name and at its cost; both are quoted from section IV.j. Operator conditions approved by CWaPE, not law."
+  }
 }

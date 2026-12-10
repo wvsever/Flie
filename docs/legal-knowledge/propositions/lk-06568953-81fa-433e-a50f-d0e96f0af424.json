@@ -14,7 +14,7 @@
   "conditions": [],
   "exceptions": [
     {
-      "text": "Not counted: amounts whose total does not exceed EUR 558.55; amounts not yet due when RSVZ checks; amounts covered by a correctly observed instalment plan with the social insurance fund or bailiff; amounts where the debtor already has a debt under article 30bis or 30ter of the Law of 27 June 1969 or article 55 of the Code on amicable and forced recovery.",
+      "text": "Not counted: amounts whose total does not exceed EUR 558.55; amounts not yet due when RSVZ checks; amounts covered by a correctly observed instalment plan with the social insurance fund or bailiff; amounts where the debtor already has both a debt under article 30bis or 30ter of the Law of 27 June 1969 and a debt under article 55 of the Code on amicable and forced recovery (the text joins them with \"en\").",
       "evidenceIds": ["e2"]
     }
   ],
@@ -50,7 +50,8 @@
     "Cross-check 2026-12-08: oeccbb-inasti-withholding-2026-10-26 (guidance, not law; p-7cb872e1f76bcf256982e338) reports that INASTI's communication to enterprises adds debts under litigation before the courts to the excluded debts, while INASTI's reference page does not. DLPA's contested-debt exception therefore has an INASTI communication behind it, but still no basis in the archived art. 15/1, § 1, 5° (royal-decree-38-1967 p-598ed73ca5f65638c93131da); the earlier contradiction line stands, now as a conflict between two INASTI texts as well as with the law text.",
     "Cross-check 2026-12-08: news-rsvz-withholding-2026-09-28 (news.belgium.be publication of RSVZ's press release of 28 September 2026, the same text as rsvz-withholding-press-release-2026-09-28; guidance, not law) (p-ea0c04345606c89efc2546b3) says a social debt mainly comprises unpaid self-employed contributions, certain administrative fines ('bepaalde administratieve geldboetes') and the annual company contribution; debts under a payment plan that is kept or under dispute before the courts do not count, and debts below 'de wettelijke drempel (2.647 euro voor 2026)' do not lead to withholding. The EUR 2,647 matches the index computation recorded above and the 'certain' fines fit the phased inclusion reported by OECCBB (oeccbb-inasti-withholding-2026-10-26 p-7cb872e1f76bcf256982e338). Current force not certified.",
     "Contradiction: RSVZ's own press release (news-rsvz-withholding-2026-09-28 p-ea0c04345606c89efc2546b3; same text in rsvz-withholding-press-release-2026-09-28 p-9821f76d7f3ab432c9559aba) excludes debts under dispute before the courts, which is the INASTI communication to enterprises that OECCBB reports (oeccbb-inasti-withholding-2026-10-26 p-7cb872e1f76bcf256982e338), whereas royal-decree-38-1967 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da) has no exception for contested debts. The press release is guidance and does not add an exception to the law text; no archived legal text for the exclusion was found.",
-    "Correction (Fable review 2026-12-08): the exceptions claim says 'amounts where the debtor already has a debt under article 30bis or 30ter of the Law of 27 June 1969 or article 55 of the Code'; the cited text says 'een schuld ... zoals bedoeld in de artikelen 30bis of 30ter ... en zoals bedoeld in artikel 55 van het Wetboek van de minnelijke en gedwongen invordering' (programme-act-2023-12-22 `p-b42e1df68b467648f98073f6`), so the exclusion requires both a social (30bis/30ter) debt and a tax (art. 55) debt; a debtor with only one of them is not excluded."
+    "Correction (Fable review 2026-12-08): the exceptions claim says 'amounts where the debtor already has a debt under article 30bis or 30ter of the Law of 27 June 1969 or article 55 of the Code'; the cited text says 'een schuld ... zoals bedoeld in de artikelen 30bis of 30ter ... en zoals bedoeld in artikel 55 van het Wetboek van de minnelijke en gedwongen invordering' (programme-act-2023-12-22 `p-b42e1df68b467648f98073f6`), so the exclusion requires both a social (30bis/30ter) debt and a tax (art. 55) debt; a debtor with only one of them is not excluded.",
+    "Cross-check 2026-12-09 (RSZ notice, undated, not law; rsz-withholding-contractors-clients-notice p-3b47ea8befe15ace3cfdb5c0, footnote 6): RSZ also says the fines for late and false affiliation and any costs 'zullen in een latere fase worden behandeld'. Two administrations' guidance (RSVZ via OECCBB, and RSZ) now say 'later phase', against the DLPA commentary alone. This narrows the contradiction between guidance sources but does not settle it: art. 15/1, § 1, 5° counts administrative fines under the decree without phasing, and no text gives the date of the later phase."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -92,7 +93,28 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "17a209d949b86500783803ec4cf118967e64f3ea763fecf2499b07901eda10ec",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 65 of the Programme Act of 22 December 2023 supports the counted social debts, the indexed EUR 558.55 exclusion and the other exclusions; the last exclusion now requires both debts, as the text's 'en' says, and the contested-debt exclusion of guidance stays guidance. It applies to a company checking a contractor's or subcontractor's self-employed social debts."
+  }
 }

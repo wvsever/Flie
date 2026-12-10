@@ -55,11 +55,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Onverminderd de vordering bedoeld in artikel 310 leiden de misdrijven vermeld in artikel 300 hetzij tot strafrechtelijke vervolging overeenkomstig hoofdstuk II, hetzij tot een administratieve geldboete overeenkomstig hoofdstuk V van deze titel."
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-3d1af81072f7a12b6fe5693c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uit hoofde van elke andere persoon dan de overtreder bedoeld in het 1�, willens en wetens handelingen voortzetten en werken in stand houden die zonder vergunning of na het verstrijken van de geldigheidsduur of na de vernietiging van deze vergunning werden uitgevoerd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-72c24b5e69edc78e875a04c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Kan worden bestraft met een administratieve geldboete van 250 tot 100.000 euro in functie van het aantal en de ernst van de vastgestelde inbreuken, elke persoon die ��n van de in artikel 300 bedoelde misdrijven heeft gepleegd en die niet aan strafrechtelijke vervolging is onderworpen."
     }
   ],
   "actor": {
     "text": "Anyone who carries out, continues or maintains the acts and works concerned, which can include the contractor executing them.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e6"]
   },
   "action": {
     "text": "Must not carry out acts and works subject to a planning permit (arts. 98 and 103) without a prior permit or after its expiry, nor infringe plans, building regulations or permit conditions, nor disregard art. 194/2.",
@@ -73,6 +93,10 @@
     {
       "text": "The offences lead either to criminal prosecution or to an administrative fine, without prejudice to the restoration claim of art. 310.",
       "evidenceIds": ["e5"]
+    },
+    {
+      "text": "A person other than the offender commits an offence only by knowingly continuing acts or maintaining works carried out without a permit or after its expiry or annulment (2°/1).",
+      "evidenceIds": ["e6"]
     }
   ],
   "exceptions": [
@@ -82,13 +106,35 @@
     }
   ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Administrative fine of 250 to 100,000 euro, by the number and gravity of the offences, for a person who committed an art. 300 offence and is not prosecuted (art. 313/2).",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "limitations": [
     "Archived Justel consolidated text of the Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, text updated to 27 October 2026 (SHA-256 35ad18cc…). The Justel copy replaces accented characters with a placeholder character, which the quotations keep; check them against the authentic text. Whether the article is unchanged on 9 December 2026 was not verified.",
-    "The offences lead either to criminal prosecution or to an administrative fine (art. 300/1); the fine amounts in arts. 313/1 and 313/2 were not in this package and were not read.",
-    "Art. 194/2 (keeping the permit available on site and notifying the start of works) was not in this package; its content is summarised elsewhere in the project's notes and is not established by this proposition.",
+    "The offences lead either to criminal prosecution or to an administrative fine (art. 300/1); the criminal penalties in the following articles were not read. Art. 313/1 concerns estate agents and notaries, not these offences.",
+    "Art. 194/2 (posting the permit notice, keeping the permit on site, notifying the start of works at least eight days before) is in the archived text and is covered by proposition lk-797f65bf. The heritage and archaeology offences of art. 300, 5° and 9° to 12°, and 3°/1 (sale and lease advertising) and 13° (tax on derelict business sites), are not restated here; several are referred to in the propositions on arts. 214, 232, 245 and 246.",
     "Whether a contractor, as opposed to the client, is the 'overtreder' in a given case is a question of criminal law the quoted text does not settle.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "76e0644a07261758c4dac7708e0c82eba3cdc2b28e8663cee908ff8336bff920",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): main's added 2°/1 (others knowingly continuing unpermitted works) and the art. 313/2 fine of 250 to 100,000 euro are quoted exactly, and its limitations correct the earlier reference to art. 313/1; offences 1° to 4° still match."
+  }
 }

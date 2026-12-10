@@ -38,11 +38,31 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "§ 9. De afwatering van de omliggende percelen mag niet worden gehinderd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-577faf214a349a9bf2fde6ea",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 2 van de indelingslijst."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5df3a91da09e0d979d427f31",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "§ 6. Deze afdeling is niet van toepassing op de inrichtingen, vermeld in de rubrieken 2.2.2, h), 2.3.2, f) en 2.3.3, b), van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Operator of an installation for the processing of waste (section 5.2.1).",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation for the processing of waste classified under rubric 2 of the classification list (chapter 5.2, general provisions of section 5.2.1).",
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
     "text": "Prevent harmful or disturbing vibrations with vibration damping, collect and treat all wastewater (reuse where possible, otherwise discharge), and keep the drainage of neighbouring plots free.",
@@ -54,14 +74,42 @@
       "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Section 5.2.1 does not apply to installations of rubrics 2.2.2, h), 2.3.2, f) and 2.3.3, b) of the classification list.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "The passages set no numeric vibration limit and no discharge standard; discharge conditions come from other parts of VLAREM II and the permit, which were not read.",
-    "Applicability to a contractor's crushing or sorting installation depends on its classification, which was not checked.",
-    "Unreviewed research proposition, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Read by the reviewer in the archived classification list (annex 1 of VLAREM II, version of 3 November 2026, source flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03): rubric 2.2.2, h) is the storage and mechanical treatment of waste from one specific construction and demolition site or road work, with at least 50% reused at the place of origin and at most one year of operation, so such a temporary site installation falls outside section 5.2.1 and under subsection 5.2.2.4bis. The heading of rubric 2 also says that provisional storage and sorting of waste at its place of production, with a view to organised regular removal, is not a waste-processing installation, and that for a producer who normally works at external locations the business seat counts as the place of production. A contractor's yard that stores, sorts or crushes waste beyond this (for example rubric 2.2.1 or 2.2.2, a) to g)) is covered; the classification of a given yard was not checked.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "a59928adf98322d8155e15d0c5f39d082ae33e31952379a637cc895b004e1f5f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 5.2.1.6 in full, the scope article 5.2.1.1 and rubric 2 of the archived classification list. Added the scope quote and the exclusion of rubric 2.2.2, h) installations (art. 5.2.1.1 § 6). It applies to a construction company that operates a classified waste sorting or crushing yard, not to waste stored at its own seat for regular removal or to a temporary site crusher."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

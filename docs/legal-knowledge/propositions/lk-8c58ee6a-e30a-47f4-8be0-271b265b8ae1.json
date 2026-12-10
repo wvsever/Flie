@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+  "kind": "exception",
+  "title": "Besluit Vlaamse Codex Wonen van 2021, art. 5.204 (aanpassingspremie, version from 1 January 2021): an invoice, or the part of an invoice, already counted for the premium of chapter 1 of title 3 (the renovation and improvement premium, Mijn VerbouwPremie) or for a premium under the Flemish government decrees of 21 December 2018 and 30 October 2015 (renovation premium) or the improvement premium of 18 December 1992 does not count for the adaptation premium",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-59e35640296a3abc938e7354",
+      "versionId": "1412802",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Een factuur die of het gedeelte van een factuur dat in aanmerking is genomen voor de berekening van de tegemoetkoming conform hoofdstuk 1 van deze titel, komt niet in aanmerking voor een aanpassingspremie volgens dit hoofdstuk."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-59e35640296a3abc938e7354",
+      "versionId": "1412802",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Een factuur die of het gedeelte van een factuur dat in aanmerking genomen is voor de berekening van een tegemoetkoming conform het besluit van de Vlaamse Regering van 21 december 2018 tot instelling van een tegemoetkoming in de kosten bij de renovatie of verbetering van een bestaande woning of bij de realisatie van een nieuwe woning, komt niet meer in aanmerking voor een aanpassingspremie volgens dit hoofdstuk."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-59e35640296a3abc938e7354",
+      "versionId": "1412802",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Een factuur die of het gedeelte van een factuur dat in aanmerking genomen is voor de berekening van een tegemoetkoming conform het besluit van de Vlaamse Regering van 30 oktober 2015 tot instelling van een tegemoetkoming in de kosten bij de renovatie van een bestaande woning of bij de realisatie van een nieuwe woning, komt niet in aanmerking voor een aanpassingspremie volgens dit hoofdstuk."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-59e35640296a3abc938e7354",
+      "versionId": "1412802",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "Een factuur die of het gedeelte van een factuur dat in aanmerking genomen is voor de berekening van een verbeteringspremie conform het besluit van de Vlaamse regering van 18 december 1992 houdende instelling van een aanpassingspremie en een verbeteringspremie voor woningen, komt niet in aanmerking voor een aanpassingspremie volgens dit hoofdstuk."
+    }
+  ],
+  "actor": {
+    "text": "The applicant for the adaptation premium, whose invoices are assessed by the agency.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "An invoice or invoice part already counted for one of the listed premiums is not counted again for the adaptation premium.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Applies to invoices (or parts) counted for the premium of chapter 1 of the same title, for a premium under the decrees of 21 December 2018 or 30 October 2015 on renovation and new dwellings, or for an improvement premium under the decree of 18 December 1992.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…3d1d32f); art. 5.204 is shown in its version from 1 January 2021 with no end date; whether it still applies on 9 December 2026 was not verified.",
+    "Chapter 1 of title 3 is headed 'Tegemoetkoming voor te renoveren of te verbeteren bestaande woning of voor te realiseren nieuwe woning' in the saved table of contents (replaced by the decree of 4 February 2022 from 1 July 2022, Mijn VerbouwPremie); its own conditions (arts. 5.187 onwards) are assigned to another batch and are not part of this proposition.",
+    "For a contractor, one invoice covering works for both premiums may need a split that lets the client show which part goes where; whether the agency accepts such a split is not stated in the text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
+  ],
+  "review": null
+}

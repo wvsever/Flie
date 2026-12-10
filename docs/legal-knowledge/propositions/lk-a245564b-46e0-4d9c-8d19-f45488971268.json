@@ -79,6 +79,16 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "Het eerste lid is eveneens niet van toepassing op fabricage- en reparatieactiviteiten op vestigingsplaatsen van de fabrikant voor houders of de bijbehorende onderdelen van stationaire brandbeveiligingsapparatuur met gefluoreerde broeikasgassen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e6602274ca4bd4c996879389",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN"
     }
   ],
   "actor": {
@@ -89,7 +99,12 @@
     "text": "Only a technician recognised for fire-protection equipment may install, maintain, repair or decommission the equipment, carry out its leak checks and recover the gases; the employing company must be recognised as a fire-protection equipment company for installation, maintenance, repair and decommissioning.",
     "evidenceIds": ["e1", "e2", "e3", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Art. 4.4.8.1 stands in part 4, the general environmental conditions for classified installations.",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "exceptions": [
     {
       "text": "A person holding proof of enrolment in training for the VLAREL art. 17/2, 2° certificate may do the work on equipment with fluorinated greenhouse gases under supervision of a recognised technician, and must show the proof of enrolment on request.",
@@ -108,10 +123,33 @@
   ],
   "quantities": [],
   "limitations": [
-    "Archived VLAREM II text from Codex Vlaanderen open data, read on 9 December 2026. The Codex table of contents gives the cited article version as valid from 23 February 2017 with no end date; whether a later amendment, an annulment or a transitional rule changes it on 9 December 2026 was not verified against the Belgian Official Gazette.",
-    "The article cites Regulation (EU) No 517/2014, which Regulation (EU) 2024/573 repealed and replaced; how the Flemish reference reads after that replacement, and the current VLAREL recognition categories and their registers, were not verified. The Codex table of contents gives this version as valid from 5 September 2016 with no end date.",
+    "Archived VLAREM II text from Codex Vlaanderen open data, read on 9 December 2026. The Codex table of contents gives the cited article version as valid from 5 September 2016 with no end date; whether a later amendment, an annulment or a transitional rule changes it on 9 December 2026 was not verified against the Belgian Official Gazette.",
+    "The article still cites Regulation (EU) No 517/2014, which Regulation (EU) 2024/573 repealed and replaced (saved as eu-f-gas-regulation-2024-573); how the Flemish reference is to be read after that replacement was not verified. VLAREL is saved (source flemish-vlarel-2010) and was read at review: art. 6, 2°, f) (technician for fire-protection equipment) and art. 6, 7°, c) (company for fire-protection equipment) exist in the version to 10 December 2026 and in the two later saved versions, and art. 17/2 requires a certificate of competence from a recognised training centre. The official registers of recognised technicians and companies were not consulted. The part 4 heading is quoted from the Codex table of contents. Art. 6.8.2.1 holds the same rule for equipment at non-classified installations (separate proposition lk-229f4b3e-5c85-4d95-83c0-596c519e4a51). The trainee exemption also ends when the person obtains the recognition.",
     "Flie can at most store a worker's recognition number and expiry as the company's own unvalidated data; it cannot check recognitions against the official register.",
     "Research proposition only, not a legal conclusion and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines. The environmental permit of a specific installation can deviate where the article allows it."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "6663812b6723ae4ffc982bf36be6aa44b60847953bee0053ae8668561cbfe0ce",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II arts. 4.4.8.1 to 4.4.8.3 and the twin art. 6.8.2.1 read in full, with VLAREL arts. 6 and 17/2 in the saved versions; every claim has a quote that says it. The article still cites the repealed Regulation (EU) No 517/2014, as the proposition says. It applies to a construction or field-service company that installs or maintains gas extinguishing systems with fluorinated gases in Flanders."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
