@@ -4,7 +4,9 @@
   "kind": "deadline",
   "title": "Homeworker unfit for work: inform the employer immediately and deliver a medical certificate within two working days",
   "jurisdiction": "BE",
-  "regulatoryIds": [],
+  "regulatoryIds": [
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -55,40 +57,69 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "bij arbeidsongeschiktheid ingevolge ziekte of ongeval en behoudens geval van overmacht"
+    },
+    {
+      "id": "e6",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 119.3 tot 119.12 zijn niet van toepassing op de werknemers op wie de collectieve arbeidsovereenkomst betreffende het telewerk, gesloten in de schoot van de Nationale Arbeidsraad, van toepassing is."
     }
   ],
   "actor": {
     "text": "Homeworker unfit for work due to illness or accident.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Informs the employer immediately and sends or hands over a medical certificate within two working days of the start of incapacity.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "Force majeure; a collective agreement or work rules may set another term.",
-      "evidenceIds": ["e3", "e5"]
+      "evidenceIds": [
+        "e3",
+        "e5"
+      ]
+    },
+    {
+      "text": "Arts. 119.3 to 119.12, including this article, do not apply to employees covered by the National Labour Council collective agreement on telework (art. 119.1, § 2).",
+      "evidenceIds": [
+        "e6"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Certificate within 2 working days from the day of incapacity.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Late certificate: the guaranteed wage may be refused for days before delivery.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "limitations": [
     "Research package rq-89fab2f93cdb1efc93503b82af4f507f. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
     "Article 119.9 derogates from art. 31 § 2 (the general rule for other workers), which was not read; do not apply this two-day rule to ordinary workers without reading art. 31.",
     "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
-    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (force majeure). No claim text changed."
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (force majeure). No claim text changed.",
+    "Review 2026-12-10 (Opus, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns sickness notice and guaranteed wage of homeworkers, part of the employment and payroll scope of that entry, as for the other propositions on this Act. Added the telework exclusion of art. 119.1, § 2, with its quote, because it limits who this article reaches."
   ],
   "review": null,
   "secondOpinions": [
@@ -97,6 +128,12 @@
       "reviewedOn": "2026-12-08",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ]
 }
