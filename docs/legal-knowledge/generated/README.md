@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1000. Passage ranges: 125763.
+Sources: 1009. Passage ranges: 126916.
 
 ## Extraction status
 
-- EXTRACTED: 976
+- EXTRACTED: 985
 - EXTRACTED_WITH_GAPS: 12
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -165,6 +165,7 @@ Sources: 1000. Passage ranges: 125763.
 | [Constitutional Court judgment 74/2026 of 18 June 2026 on consecutive shifts in art. 275^5 CIT 92](sources/constitutional-court-2026-074.md) | VERIFIED | EXTRACTED | 31 |
 | [Constitutional Court judgment 96/2026 of 10 September 2026 on art. 212, § 1 of the Programme Act of 18 July 2025](sources/constitutional-court-2026-096.md) | VERIFIED | EXTRACTED | 115 |
 | [Constitutional Court judgment 40/2026 of 2 April 2026 (extract), as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 94 to 103)](sources/constitutional-court-2026-40-gazette.md) | VERIFIED | EXTRACTED | 51 |
+| [Council of State, judgment no. 52.260 of 16 March 1995 (case A. 50.268/VII-11.806) annulling the Flemish government decree of 7 January 1992 on VLAREM II (excerpt: PDF pages 5 to 7, the reasoning on the first ground, the operative part and the composition of the chamber; pages 1 to 4, which name the parties' lawyers, are not kept)](sources/council-of-state-judgment-52260-1995-03-16.md) | VERIFIED | EXTRACTED | 6 |
 
 ## FORM
 
@@ -535,6 +536,7 @@ Sources: 1000. Passage ranges: 125763.
 | [Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text](sources/flemish-enforcement-framework-decree-2023-codex.md) | VERIFIED | EXTRACTED | 214 |
 | [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 100 |
 | [Flemish government decree of 16 October 2026 on technical and legal-technical changes to decrees in the Environment policy area (incl. VLAREBO)](sources/flemish-environment-technical-amending-decree-2026-10-16.md) | VERIFIED | EXTRACTED | 81 |
+| [Flemish government decree of 23 December 2011 amending VLAREM I and VLAREM II to bring them up to date with the evolution of technology (Gazette 21 March 2012, numac 2012035294), Codex text; art. 197 repeals VLAREM II section 6.2.1 (arts. 6.2.1.1 to 6.2.1.4)](sources/flemish-environment-technical-update-decree-2011-12-23.md) | VERIFIED | EXTRACTED | 554 |
 | [Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28 July 2025, numac 2025005435), Codex consolidated text](sources/flemish-environmental-enforcement-government-decree-2025-05-23.md) | VERIFIED | EXTRACTED | 328 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated French translation](sources/flemish-exceptional-transport-road-protection-decree-2013-fr.md) | VERIFIED | EXTRACTED | 38 |
@@ -553,6 +555,7 @@ Sources: 1000. Passage ranges: 125763.
 | [Besluit Vlaamse Codex Wonen van 2021, government decree of 11 September 2020 (Codex Vlaanderen open data), incl. Mijn VerbouwPremie in art. 5.186 onwards](sources/flemish-housing-code-government-decree-2021.md) | VERIFIED | EXTRACTED | 1952 |
 | [Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)](sources/flemish-housing-codex-decree-2020-07-17.md) | VERIFIED | EXTRACTED | 719 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions, Justel](sources/flemish-industrial-emissions-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 235 |
+| [Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratified by the decree of 30 November 2018, Gazette 18 December 2018, numac 201815130, in force 1 January 2019), Codex text](sources/flemish-integral-water-policy-decree-2018-codified.md) | VERIFIED | EXTRACTED | 566 |
 | [Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)](sources/flemish-klip-decree-2008.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)](sources/flemish-klip-government-decree-2009.md) | VERIFIED | EXTRACTED | 15 |
 | [Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)](sources/flemish-lez-annex-gazette-2017-05-09.md) | VERIFIED | EXTRACTED | 1955 |
@@ -584,9 +587,15 @@ Sources: 1000. Passage ranges: 125763.
 | [VLAREM II annex 1 (classification list), rubrics 2.3.4.2 to 3.7, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 1 (classification list), rubrics 30 to 36.4, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 4 to 7.14, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
+| [VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 3 November 2026 to 25 September 2027, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03.md) | VERIFIED | EXTRACTED | 7 |
+| [VLAREM II annex 1 (classification list), rubrics 46 to 56.2, version from 26 September 2027, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26.md) | FUTURE_EFFECTIVE | EXTRACTED | 7 |
 | [VLAREM II annex 1 (classification list), rubrics 57 to 63, version from 3 November 2026, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03.md) | VERIFIED | EXTRACTED | 8 |
+| [VLAREM II annex 4.1.12 (form for notifying an incident, "Melding van een voorval"), annex 5 to the Flemish government decree of 7 June 2013, as published in the Belgian Official Gazette of 10 September 2013, first edition (excerpt: PDF pages 186 to 190, printed pages 63662 to 63666; the form is printed as images)](sources/flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10.md) | VERIFIED | EXTRACTED | 1 |
+| [VLAREM II annex 4.1.12 (form for notifying an incident), Belgian Official Gazette of 10 September 2013, first edition (text-only transcription by hand of PDF pages 186 to 190, printed pages 63662 to 63666; the original form is images without a text layer)](sources/flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10-transcription.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-4-5-4-2014-10-04.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-5-17-1-2015-06-01.md) | VERIFIED | EXTRACTED | 8 |
+| [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1.md) | VERIFIED | EXTRACTED | 1 |
+| [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2.md) | VERIFIED | EXTRACTED | 3 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
 | [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
 | [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
