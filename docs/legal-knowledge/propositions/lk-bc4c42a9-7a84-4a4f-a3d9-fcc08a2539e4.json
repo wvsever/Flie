@@ -175,6 +175,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "CoDT – version applicable à partir du 1er mai 2025 (v.41.2)"
+    },
+    {
+      "id": "e18",
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517",
+      "passageId": "p-251a285329ed9de229b2232d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’arrière d’un bâtiment.\n2 x x\nSituation :\nLes actes et travaux ne sont pas situés dans une\nzone soumise à un aléa élevé d’inondation."
+    },
+    {
+      "id": "e19",
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517",
+      "passageId": "p-bf64d14a40e46cd671ba0743",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "murs d’une hauteur maximale de 1,00 m.\nSituation :\nLes actes et travaux ne sont pas situés dans une\nzone soumise à un aléa élevé d’inondation."
+    },
+    {
+      "id": "e20",
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517",
+      "passageId": "p-a494a623a26bdbb426286b03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "murs d’une hauteur maximale de 2,00 m.\nSituation :\nLes actes et travaux ne sont pas situés dans une\nzone soumise à un aléa élevé d’inondation."
+    },
+    {
+      "id": "e21",
+      "sourceId": "walloon-codt-r-iv-1-1-nomenclature-wallex-2025",
+      "sourceSha256": "ca46acd205dde75f100fa089709a04264888d68c30a2d477dc6d1675d75b3517",
+      "passageId": "p-a494a623a26bdbb426286b03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "maximale de 20 cm;\nb) la pose de portique, portail, portillon\nd’une hauteur maximale de 2,00 m ;"
     }
   ],
   "actor": {
@@ -191,20 +231,20 @@
       "evidenceIds": ["e4", "e5"]
     },
     {
-      "text": "M2: fences of at most 2,00 m not visible from the road or at the rear of a building. M3 (limited impact): fences and gates that do not meet or are not covered by points 1 and 2.",
-      "evidenceIds": ["e6", "e7"]
+      "text": "M2: fences of at most 2,00 m not visible from the road or at the rear of a building, not in a high flood-hazard zone. M3 (limited impact): fences and gates that do not meet or are not covered by points 1 and 2.",
+      "evidenceIds": ["e6", "e7", "e18"]
     },
     {
       "text": "M4: building or transforming retaining walls of less than 0,70 m, gabions included. M5 (limited impact): retaining walls of more than 0,70 m, or boundary walls next to a duly authorised construction or installation. M6: demolishing or removing the elements of points 1 to 3, except walls around a cemetery, provided the waste is removed.",
       "evidenceIds": ["e7"]
     },
     {
-      "text": "J6, where visible from the public domain and not delimiting the property: fences of the listed types (wooden palisades and gabions at most 1,00 m high), gates of at most 2,00 m, retaining walls of at most 1.00 m and walls of at most 1,00 m.",
-      "evidenceIds": ["e8", "e9", "e10", "e11", "e15"]
+      "text": "J6, where visible from the public domain and not delimiting the property: fences of the listed types (wooden palisades and gabions at most 1,00 m high), gates of at most 2,00 m, retaining walls of at most 1.00 m and walls of at most 1,00 m; not in a high flood-hazard zone.",
+      "evidenceIds": ["e8", "e9", "e10", "e11", "e15", "e19"]
     },
     {
-      "text": "J7, where not visible from the public domain and not delimiting the property: the same fence types (wooden palisades without a height limit in the row), gates of at most 2,00 m, retaining walls of at most 1.00 m and walls of at most 2,00 m.",
-      "evidenceIds": ["e12", "e13", "e14"]
+      "text": "J7, where not visible from the public domain and not delimiting the property: the same fence types (wooden palisades and gabions without a height limit in the row; gabions at most 20 cm thick), gates of at most 2,00 m, retaining walls of at most 1.00 m and walls of at most 2,00 m; not in a high flood-hazard zone.",
+      "evidenceIds": ["e12", "e13", "e14", "e20", "e21"]
     }
   ],
   "exceptions": [],
@@ -221,12 +261,29 @@
     }
   ],
   "limitations": [
-    "How the marks were read: the archived Wallex PDF gives each row an 'x' in up to three columns, headed 'Sont exonérés du permis d’urbanisme', 'Sont d’impact limité' and 'Ne requièrent pas l’intervention obligatoire d’un architecte'. The extracted text quoted here keeps the marks ('1 x x') but not their horizontal position, so which column each 'x' is in was read from the PDF's text positions (pdftotext -layout) and is not shown by the quotes themselves; a reviewer should confirm the columns against the PDF. Of the 175 mark lines found on the 43 pages, 135 fall in the permit-exempt and architect columns, 35 in the limited-impact and architect columns, 3 in the architect column alone (B5, K1, K2) and 2 in the limited-impact column alone (B7 and D2, which therefore do not carry the architect exemption); a row with no mark at all would not show up in this count.",
-    "M5 groups retaining walls over 0,70 m with boundary walls 'aux abords d’une construction ou d’une installation dûment autorisée'; whether that location qualifier applies to both is not settled by the wording. The table writes '1.00 m' (with a point) for retaining walls in J6 and J7 and '1,00 m' elsewhere; quoted as written. M7 (demolition of the walls of points 4 and 5) is also marked but not described here.",
+    "How the marks were read: the archived Wallex PDF gives each row an 'x' in up to three columns, headed 'Sont exonérés du permis d’urbanisme', 'Sont d’impact limité' and 'Ne requièrent pas l’intervention obligatoire d’un architecte'. The extracted text quoted here keeps the marks ('1 x x') but not their horizontal position, so the quotes themselves do not show which column each 'x' is in. The columns were read from the PDF's text positions (pdftotext -layout) and checked by Fable on 10 December 2026 on a copy of the archived PDF, from the word coordinates (pdftotext -tsv) and from rendered pages: the marks sit at three horizontal positions only (about 425, 471 and 530 pt), under the three headings in that order, and the columns stated for the rows of this proposition match. Of the 175 mark lines found on the 43 pages, 135 fall in the permit-exempt and architect columns, 35 in the limited-impact and architect columns, 3 in the architect column alone (B5, K1, K2) and 2 in the limited-impact column alone (B7 and D2, which therefore do not carry the architect exemption); each of the 175 numbered rows has a mark line. A spot check of the Gazette's own table of 29 April 2025 as page images (pp. 45483 to 45486: rows A9 to A13, B1 to B9, C1 to C3, D1, D2 and E1) showed the same marks; the other rows were not compared with the Gazette, whose table has no usable text layer in the archived copy.",
+    "M5 groups retaining walls over 0,70 m with boundary walls 'aux abords d’une construction ou d’une installation dûment autorisée'; whether that location qualifier applies to both is not settled by the wording. The table writes '1.00 m' (with a point) for retaining walls in J6 and J7 and '1,00 m' elsewhere; quoted as written. M4 covers retaining walls of less than 0,70 m and M5 those of more than 0,70 m; a wall of exactly 0,70 m is named by neither row. Art. R.IV.1-1 takes certain works on heritage-protected property out of the permit exemption (see lk-9c7a8c67-bc6c-44f0-b1e3-ec5fcc6136e5); whether that reaches fences and walls was not assessed. M7 (demolition of the walls of points 4 and 5) is also marked but not described here.",
     "Source: Wallex consolidated annex to art. R.IV.1-1 (v.41.2, 'version applicable à partir du 1er mai 2025'), archived as walloon-codt-r-iv-1-1-nomenclature-wallex-2025; it begins in the definitions (11° onwards), so the first paragraphs of art. R.IV.1-1 are quoted from the Gazette of 29 April 2025. Whether the table changed after the version archived, and force on 10 December 2026, were not verified. Rubrics U1, V1 and V2 entered into force on 1 July 2025 and are not covered here. The German-speaking Community's own version of R.IV.1-1 is not covered.",
     "Art. R.IV.1-2 adds further acts that need no architect (see lk-e03f1d26-d2d1-4660-a107-abad6710afed). Terms such as 'structure portante', 'non visible depuis la voirie', 'mêmes matériaux' or 'tonalité similaire' are not defined in the passages read; whether a job meets them is a professional assessment.",
     "For Flie: Flie does not decide whether a permit or an architect is required. A project or site may record the company's or the architect's own assessment (architect involved or not, and on which row of the nomenclature) as office data; no rule, block or warning is built on this proposition.",
-    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md#third-pass-10-december-2026"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "fbca582b5e1b85ccdf01c923a3ea98da3c143240dc8fc88c2e3cd37b358f10db",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: heading M and rows J6 and J7 of the Wallex table, the opening of art. R.IV.1-1 and art. 7 of the decree of 10 April 2025 were read, and the column of every mark was checked against the PDF's layout; after the flood-zone condition of M2, J6 and J7 was added, every claim has a quote that says it. It applies to a company doing such works in the Walloon Region, as background for the office; Flie decides nothing on it."
+  }
 }
