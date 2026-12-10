@@ -195,6 +195,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In an Invoice line (BG-25) where the Invoiced item VAT category code (BT-151) is \"Intracommunity supply\" the Invoiced item VAT rate (BT-152) shall be 0 (zero)."
+    },
+    {
+      "id": "e20",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a6e98c4831795be39942fb52",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "shall contain in the VAT breakdown (BG-23) exactly one VAT category code (BT-118) equal with \"Zero rated\"."
+    },
+    {
+      "id": "e21",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2ef3a5d36180e88f90ac7df5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "shall contain in the VAT breakdown (BG-23) exactly one VAT category code (BT-118) equal with \"Export outside the EU\"."
+    },
+    {
+      "id": "e22",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-917ded1ee944ad5c52c257f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "shall contain in the VAT breakdown (BG-23) exactly one VAT category code (BT-118) equal with \"Intra-community supply\"."
+    },
+    {
+      "id": "e23",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7fd1dd248f943e608b2d358d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "shall contain exactly one VAT breakdown group (BG-23) with the VAT category code (BT-118) equal to \"Not subject to VAT\"."
+    },
+    {
+      "id": "e24",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-917ded1ee944ad5c52c257f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Export outside the EU\" shall be 0 (zero)."
+    },
+    {
+      "id": "e25",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-fbdf07b93fe1c6ee78f1d416",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Intra-community supply\" shall be 0 (zero)."
+    },
+    {
+      "id": "e26",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7fd1dd248f943e608b2d358d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The VAT category tax amount (BT-117) in a VAT breakdown (BG-23) where the VAT category code (BT-118) is \"Not subject to VAT\" shall be 0 (zero)."
     }
   ],
   "actor": {
@@ -216,7 +286,14 @@
       "e16",
       "e17",
       "e18",
-      "e19"
+      "e19",
+      "e20",
+      "e21",
+      "e22",
+      "e23",
+      "e24",
+      "e25",
+      "e26"
     ]
   },
   "conditions": [
@@ -239,7 +316,7 @@
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Passages of package rq-24673657938076960505361bb4a1b08b only; the rule families for IGIC (Canary Islands), IPSI (Ceuta and Melilla) and Italian split payment (package rq-3c37fff0eedea319c2092e0e078245f1) were read and not turned into propositions.",
     "Inference for review: a Belgian small business under the exemption scheme (art. 56bis VAT Code, 'Bijzondere vrijstellingsregeling van belasting') would likely use E with a reason; the specification does not say so.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -247,7 +324,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "96ac5809beb66b683fdb75b83763edc648bc23d064e8426aa4fdbaf8569b9165",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the BR-E, BR-Z, BR-G, BR-IC and BR-O rule families of Peppol BIS Billing 3.0.22 support each statement, after quotes for the single breakdown and zero tax of Z, G, K and O were added. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
 }

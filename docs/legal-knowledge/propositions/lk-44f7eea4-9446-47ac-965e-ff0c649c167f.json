@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-44f7eea4-9446-47ac-965e-ff0c649c167f",
+  "kind": "threshold",
+  "title": "Brussels gas technical regulation 2018, arts. 77 and 117: unless the distribution system operator expressly agrees, the distribution network on private land is limited to 10 m from the boundary with the public road, and rooms or wall parts must take this into account; where needed the operator places an installation on the private site, treated as an accessory construction at the building entrance under art. 11 of Title I of the Regional Urban Planning Regulation; renewal of a network portion longer than 10 m on private land puts the extra cost on the user or owner",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-f39117fe1d40da2c3079d769",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf accord exprès du gestionnaire du réseau de distribution, la longueur du réseau de\ndistribution en domaine privé est limitée à 10 mètres, calculés à partir de la limite de séparation avec\nla voie publique. Les locaux ou parties de mur devront, dans ces conditions, intégrer cette contrainte."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-f39117fe1d40da2c3079d769",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le cas échéant, le gestionnaire du réseau de distribution place une installation dans le site privatif. Cette\ninstallation est considérée comme une construction accessoire à l’entrée de l’immeuble au sens de\nl’article 11 du Titre Ier, du Règlement régional d’urbanisme"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-0f161380b8c7c17b5065e7d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "si le renouvellement concerne une portion du réseau de distribution\ndont la longueur en site privatif excède 10 mètres, les surcoûts liés au renouvellement sont à charge\nde l'utilisateur du réseau de distribution ou, lorsqu'il s'agit d'une personne distincte, du propriétaire du\nbien immeuble concerné"
+    }
+  ],
+  "actor": {
+    "text": "Owner and designers of a building to be connected; the distribution system operator.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Plan the meter room or wall so that the network on private land stays within 10 m of the public road boundary unless the operator expressly agrees.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Where needed, the operator places an installation on the private site, considered an accessory construction at the building entrance (RRU Title I, art. 11).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "On renewal of a private-land portion longer than 10 m, the extra costs fall on the user or, if different, the owner.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Express agreement of the operator.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "10 m measured from the boundary with the public road.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Brugel decision no. 80 of 5 December 2018 (French PDF, SHA-256 89ec6a19…), Annex B: technical regulation for the management of the gas distribution network in the Brussels-Capital Region, arts. 77 and 117, fifth subparagraph. Authority INSTRUCTION: a regulation approved by the regulator Brugel, not a statute; its binding effect on network users rests on the Brussels gas ordinance, which was not read.",
+    "Brugel decision 260 of 21 February 2024 approved an amended gas technical regulation in force on 1 April 2024 (Gazette 18 March 2024, archived as brugel-decision-260-2024-gas-technical-regulation-gazette), and decision 136 (2020) amended the 2018 regulations; the regulation text in the archived 2024 Gazette copy is not machine-readable, so whether this article still exists with this number and wording on 9 December 2026 was not verified.",
+    "PDF extraction marked EXTRACTED_WITH_GAPS; page footers such as '119 / 169 05/12/2018' and section headings are interleaved in the extracted text and were left out of the quotations.",
+    "The Regional Urban Planning Regulation (RRU) of 21 November 2006 was not read; whether an accessory construction still needs an urban planning permit was not checked.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

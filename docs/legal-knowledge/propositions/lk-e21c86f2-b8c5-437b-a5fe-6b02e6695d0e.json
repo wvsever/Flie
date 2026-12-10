@@ -108,6 +108,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "zijn de artikelen 1 tot 9, 67, 69, 95, 120, 127, 156 en 160 van toepassing."
+    },
+    {
+      "id": "e11",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-9728f7c33e98572df6beb095",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": ", tenzij anders vermeld"
     }
   ],
   "actor": {
@@ -116,7 +126,7 @@
   },
   "action": {
     "text": "Apply the decree's general performance rules, reading amounts excluding VAT and day limits as calendar days unless working days are stated.",
-    "evidenceIds": ["e6", "e4", "e5"]
+    "evidenceIds": ["e6", "e4", "e5", "e11"]
   },
   "conditions": [
     {
@@ -133,8 +143,8 @@
   ],
   "quantities": [
     {
-      "text": "Threshold EUR 30,000 estimated amount; amounts excluding VAT.",
-      "evidenceIds": ["e7", "e4"]
+      "text": "Threshold EUR 30,000 estimated amount; amounts excluding VAT unless stated otherwise.",
+      "evidenceIds": ["e7", "e4", "e11"]
     }
   ],
   "limitations": [
@@ -142,7 +152,24 @@
     "Source: royal decree of 14 January 2013 laying down the general implementing rules for public contracts (algemene uitvoeringsregels), archived Justel consolidated Dutch text ('Inwerkingtreding : 1 juli 2013'; text updated to 16 September 2024; amended by royal decrees of 2014, 2017, 2018, 2023 and 2024). The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes avoid them. Amendments after 16 September 2024 and force on 9 December 2026 were not verified.",
     "Art. 7 (p-4444dc1806b41c544e15e9f6, framework agreements) was read but not separately proposed. The quote ending 'financi' is cut at a damaged character.",
     "For Flie: Flie does not manage public tenders; this rule matters only where a company performs a public contract and keeps its own records in Flie. Flie stores no contract terms as rules and never claims a contract obligation is met.",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": null
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
+    "propositionSha256": "8073e23782114097dc888f07a738e537c33135fbd471cdb2a43364b360167440",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 3 to 6 of the royal decree of 14 January 2013 and the title passage were read in full; the words 'unless stated otherwise' of art. 3 had no quote and one was added. It applies to a company running Flie when it performs a public contract within the decree's scope."
+  }
 }

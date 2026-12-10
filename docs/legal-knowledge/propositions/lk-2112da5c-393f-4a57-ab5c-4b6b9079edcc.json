@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2112da5c-393f-4a57-ab5c-4b6b9079edcc",
+  "kind": "threshold",
+  "title": "Brussels gas distribution technical regulation (Brugel decision 80, 2018, annex B) art. 61: the DSO may refuse a connection request if the cost of the necessary network extension is prohibitive (refusal notified to Brugel, criteria in the investment plan); where the connection is more than 25 metres from the distribution pipe, or less but obstructed by an engineering structure, the extension cost is in any case prohibitive above EUR 40 per installed kilowatt, unless the DSO's investment is justified by network reinforcement or demand growth; the DSO makes an adapted offer if the applicant contributes to the extension cost",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-af8d2b6e787d85d4babf827d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 61. Le gestionnaire du réseau de distribution peut refuser une demande de raccordement\nsi le coût de l'extension du réseau nécessaire à cette fin est prohibitif. Le refus est notifié à Brugel."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-af8d2b6e787d85d4babf827d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lorsque la distance entre le raccordement et la canalisation de distribution est supérieure à 25 mètres\nou lorsque cette distance est inférieure à 25 mètres mais est entravée par un ouvrage d’art, le coût de\nl’extension du réseau de distribution est en tout cas prohibitif s’il est supérieur, par kilowatt installé, à\n40 euros."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-af8d2b6e787d85d4babf827d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Par dérogation à l’alinéa 3, si les investissements du gestionnaire du réseau de distribution se justifient\nen raison du renforcement du réseau de distribution ou du développement de la demande, le coût de\nl’extension n’est pas prohibitif.\nNonobstant l’alinéa 3, le gestionnaire du réseau de distribution fait une offre de raccordement adaptée\nsi le demandeur intervient dans le coût de l’extension du réseau de distribution."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-af8d2b6e787d85d4babf827d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le plan d'investissement détermine les critères objectifs et non discriminatoires permettant de qualifier\nde \"prohibitif\" le coût d'une extension réseau."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a gas connection (owner or developer, via its installer); the DSO decides.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The DSO may refuse a gas connection whose network extension cost is prohibitive.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Criteria for 'prohibitive' are set in the investment plan.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not prohibitive where the investment is justified by reinforcement or demand growth; an adapted offer if the applicant contributes to the extension cost.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "More than 25 m from the distribution pipe (or less but obstructed by an engineering structure) and over EUR 40 per installed kW: prohibitive in any case.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex B: gas distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Brugel decision 260 of 21 February 2024 approved a gas technical regulation in force from 1 April 2024 (source brugel-decision-260-2024-gas-technical-regulation-gazette, whose extracted text is largely unreadable), so this 2018 gas wording is probably superseded; it was not compared article by article and is recorded as historical research until the 2024 text is read.",
+    "Art. 63 (standard connection: 24 mbar, at most 25 m³(n)/h, at most 10 m on private site, pipe on the same side of the carriageway within 15 m) is context not recorded here. New gas connections may also be restricted by Brussels energy-performance or heating rules outside this source.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

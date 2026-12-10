@@ -115,6 +115,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "An item classification identifier has a mandatory scheme attribute. The value shall be chosen from UN/CEFACT code list 7143, D.16B."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3856e1f18724ba3ffc73217f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each Invoice line (BG-25) shall have an Invoice line net amount (BT-131)."
     }
   ],
   "actor": {
@@ -123,7 +133,7 @@
   },
   "action": {
     "text": "Give each line an identifier, quantity, unit of measure code, net amount, item name and item net price; the net price and gross price are never negative.",
-    "evidenceIds": ["e3", "e4", "e1"]
+    "evidenceIds": ["e3", "e4", "e1", "e12"]
   },
   "conditions": [
     {
@@ -149,7 +159,7 @@
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Passages from packages rq-bf571df94abdbd878e0b12b2bebca4c3, rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
     "For Flie: hours worked can be invoiced as a line with a time unit code from UN/ECE Recommendation 20 (the code values themselves are not in the passages read).",
-    "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -157,7 +167,22 @@
       "reviewedOn": "2026-12-09",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "932a3dd176751932daaef0c60c58c905ef857bbf6f05a2c83fefb7ffe865a437",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the line, price and item sections and rules BR-21 to BR-28 and R046 of Peppol BIS Billing 3.0.22 support the line rules, after the line net amount rule was quoted. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
 }

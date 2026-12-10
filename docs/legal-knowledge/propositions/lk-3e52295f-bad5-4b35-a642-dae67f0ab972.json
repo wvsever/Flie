@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-3e52295f-bad5-4b35-a642-dae67f0ab972",
+  "kind": "exception",
+  "title": "COBRACE art. 2.2.1: the energy performance chapter applies to all EPB units of a building in which energy is used to condition the indoor climate, except existing places of worship, EPB units for agricultural, industrial or artisanal activities or storage with a low energy demand as defined by the government, stand-alone buildings with a gross floor area below 50 m² unless they contain a dwelling unit, temporary constructions permitted for two years or less, and residential buildings used or meant to be used less than four months a year outside winter",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onderhavig hoofdstuk is van toepassing op alle EPB-eenheden van een gebouw waarin energie wordt gebruikt om het binnenklimaat te regelen, met uitzondering van :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1� de [3 bestaande]3 lokalen gebruikt als erkende plaatsen voor erediensten en zedenleer;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "EPB-eenheden bestemd voor landbouw-, industri�le of artisanale activiteiten of bestemd voor opslag, bewaring]2, wanneer deze [2 EPB-eenheden een lage energiebehoefte]2 hebben, zoals gedefinieerd door de Regering;]1"
+    },
+    {
+      "id": "e5",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de alleenstaande gebouwen met een [3 bruto]3 oppervlakte van minder dan 50 m2 tenzij ze een EPB-eenheid bevatten die als wooneenheid wordt bestemd;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de voorlopige constructies vergund voor een gebruiksduur van twee jaar of minder;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-26e2a4273e7da018681731d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de residenti�le gebouwen die worden gebruikt of bestemd zijn om voor minder dan vier maanden per jaar buiten de winterperiode te worden gebruikt."
+    }
+  ],
+  "actor": {
+    "text": "EPB units of Brussels buildings in which energy is used to condition the indoor climate.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Fall under the EPB chapter of the Code unless one of the listed exclusions applies.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Existing places of recognised worship and secular moral assistance.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Agricultural, industrial, artisanal or storage EPB units with a low energy demand as defined by the government.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Stand-alone buildings below 50 m² gross unless they contain a dwelling unit.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Temporary constructions permitted for two years or less.",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Residential buildings used less than four months a year outside the winter period.",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "50 m² gross area; two years; four months.",
+      "evidenceIds": ["e5", "e6", "e7"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), art. 2.2.1. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
+    "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
+    "'Low energy demand' is defined by government decree, not read. Site huts and temporary site offices may fall under the temporary-construction exclusion only if permitted for two years or less; that was not checked against the permit rules.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

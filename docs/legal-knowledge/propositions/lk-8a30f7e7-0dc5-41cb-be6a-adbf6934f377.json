@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8a30f7e7-0dc5-41cb-be6a-adbf6934f377",
+  "kind": "threshold",
+  "title": "Brussels noise measurement decree of 1 December 2022 arts. 5 and 7: where a tonal component is suspected, the tonal emergence Et is derived from the L90 third-octave spectrum obtained from at least 400 spectra Leq,T (100 ms to 1 s), taking the largest emergence when several tones occur; the specific noise level Lsp = 10 log(10^(Ltot/10) - 10^(Lr/10)) + Kt adds a tonal penalty Kt of 0 dB(A) for Et up to 3 dB rising to 2, 3, 4, 5 and 6 dB(A) above 3, 6, 9, 12 and 15 dB",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9",
+      "passageId": "p-3cd404cd51a388ab664f68f3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Le spectre fréquentiel L90 est déterminé par analyse statistique § 3. Het frequentiegebied L90 wordt bepaald door statistische analyse\nd’au moins 400 spectres Leq,T, avec 100 ms ≤ T ≤ 1 s. van ten minste 400 Leq,T-spectra, waarbij 100 ms ≤ T ≤ 1s."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9",
+      "passageId": "p-091f182822489117b80173a9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 5. En présence de plusieurs tonalités simultanées, l’émergence § 5. In aanwezigheid van meerdere gelijktijdige tonen is de tonale\ntonale Et qui doit être prise en considération est égale à la plus grande overschrijding Et die in aanmerking moet worden genomen, gelijk aan\ndes émergences tonales relevées sur le spectre fréquentiel L90 relevé en de grootste tonale overschrijding, waargenomen in het niet-gewogen\nbandes de tiers d’octave non pondéré. frequentiespectrum L90 in tertsoctaafbanden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-renovation-premiums-annex-1-2023",
+      "sourceSha256": "d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9",
+      "passageId": "p-e38ffd759fd72fd9e7ce8872",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 7. Détermination du niveau de bruit spécifique Lsp Art. 7. Bepaling van het specifiek geluidsniveau Lsp\nLsp est calculé suivant la formule et ce pour autant que le Ltot soit Lsp wordt volgens de onderstaande formule berekend voor zover Ltot\nstrictement supérieur à Lr (Ltot > Lr) : strikt genomen groter is dan (Ltot > Lr):\nLsp = 10 x Log (10Ltot / 10 - 10Lr / 10) + Kt. Lsp = 10 x Log (10Ltot / 10 - 10Lr / 10) + Kt.\nLes niveaux Ltot et Lr sont déterminés conformément à l’article 3. De niveaus Ltot en Lr worden bepaald overeenkomstig artikel 3.\nLa correction pour émergence tonale Kt est définie dans le tableau De correctiefactor voor tonale overschrijding Kt wordt in de onder-\nci-après en fonction de la valeur de l’émergence tonale Et. staande tabel gedefinieerd in functie van de waarde van de tonale\noverschrijding Et.\nEt in dB Kt in dB(A) Et en dB Kt en dB(A)\nEt ≤ 3 0 Et ≤ 3 0\n3 < Et ≤ 6 2 3 < Et ≤ 6 2\n6 < Et ≤ 9 3 6 < Et ≤ 9 3\n9 < Et ≤ 12 4 9 < Et ≤ 12 4\n12 < Et ≤ 15 5 12 < Et ≤ 15 5\n15 < Et 6 15 < Et 6"
+    }
+  ],
+  "actor": {
+    "text": "Person carrying out noise measurements under the decree in the Brussels-Capital Region.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Determine the tonal emergence and add the tonal correction Kt when computing the specific noise level Lsp of the source studied.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Lsp is calculated only where Ltot is strictly greater than the residual noise level Lr.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "With several simultaneous tones, the largest tonal emergence on the L90 spectrum is taken.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "L90 spectrum from at least 400 Leq,T spectra with 100 ms ≤ T ≤ 1 s.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Kt: Et ≤ 3 dB → 0; 3-6 → 2; 6-9 → 3; 9-12 → 4; 12-15 → 5; above 15 → 6 dB(A).",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "The archived source (SHA-256 d4957402…) is the whole Moniteur belge of 20 January 2023, edition 2, registered under the ID of the renovation-premium annex; the quoted act is one of several published in it. Extraction is Poppler layout text in which the French and Dutch columns are interleaved on the same lines, so quotations mix both languages; read the authentic publication.",
+    "Brussels Government decree of 1 December 2022 fixing the control method and conditions for noise measurements (replacing the decree of 21 November 2002, art. 24). Art. 25 leaves the entry-into-force date to the Government by notice in the Moniteur belge; that date, and any later amendment up to 9 December 2026, were not verified.",
+    "The decree regulates how supervising agents (Brussels Environment inspectors under the Code of 25 March 1999) measure noise; it sets no noise limits. Whether a given construction-site noise source (machines, installations, works hours) is subject to Brussels noise limits depends on other instruments not read here. A contractor can use the method to judge or contest a measurement report, but this is an inference.",
+    "Tonal noise from equipment such as compressors, pumps or reversing alarms would increase the assessed level; this example is an inference, not stated in the decree.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

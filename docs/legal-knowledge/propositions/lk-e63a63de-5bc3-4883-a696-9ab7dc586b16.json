@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e63a63de-5bc3-4883-a696-9ab7dc586b16",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), sections VII.d and VIII.c: a URD that has works or services carried out by a third party in the building, or employs staff there, is presumed as employer and professional user to master and fully respect the safety rules and standards applicable to its installations, and the GRD cannot shield it from the resulting liability; a non-residential URD with a connection flow above 25 m³(n)/h issues a work authorisation to whoever maintains the equipment",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-a110145de52ddc9ede9dce86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’attention de l’URD faisant exécuter des travaux ou prestations de service par un tiers dans\nl’immeuble concerné ou qui est employeur et a du personnel dans l’immeuble concerné, est attirée"
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-4276deaaa47d68c54e39d02e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "sur le fait qu’il est supposé, en sa qualité d’employeur ainsi que en sa qualité d’utilisateur\nprofessionnel, maîtriser et respecter totalement les règles de sécurité et les normes qui sont\nd’application dans ses installations. Le GRD ne pourra garantir l’URD contre les responsabilités qu’il\nendosse en ne respectant pas ces règles et normes"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-da55b381e591320d46b5d46b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD non résidentiel avec un débit de raccordement supérieur à 25 (n)m³/h délivre une autorisation\nde travail à celui qui entretient les appareillages."
+    }
+  ],
+  "actor": {
+    "text": "A non-residential URD with a connection flow above 25 m³(n)/h (for example a company's own depot or workshop), and any URD that has a third party work in the building.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Issues a work authorisation to whoever maintains the gas equipment; is presumed to master and fully respect the applicable safety rules and standards as employer and professional user.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The GRD cannot hold the URD harmless against the liabilities the URD incurs by not respecting those rules and standards.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Work authorisation applies to non-residential URDs with a connection flow above 25 m³(n)/h.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
+    "p-a110145de52ddc9ede9dce86 is a context passage. The form and content of the 'autorisation de travail' are not specified in the quoted text; the relation with the work-permit duties of the Codex on well-being at work was not checked.",
+    "For a contractor maintaining a client's gas equipment, this suggests asking the client for a written work authorisation; that reading is inferred, not stated.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

@@ -1397,3 +1397,55 @@ They confirm the readings above and settle how team work was declared from 2018 
 The royal decree of 19 July 2018 concerns arts. 275/1, 275/3 and 275/7 only, so it says nothing about team work.
 
 Still open on this subject: which act wrote the one-third norm into art. 275/5, § 5 WIB 92.
+
+## Interest-rate notices, 9 December 2026
+
+Another session saved the FOD Financiën notices that set the tax-matters interest rate of art. 2, § 2/1, first paragraph, 1° of the Act of 5 May 1865:
+
+- 4 pct. for 2026: `legal-interest-rate-tax-notice-2025-07-01`, Gazette of 1 July 2025, `p-da3ff512e198aa4b1eac9629`;
+- 4 pct. for 2027: `legal-interest-rate-tax-notice-2026-07-02`, Gazette of 2 July 2026, `p-e689bf51aa9f19af2d1d902d`.
+
+[lk-61b93e1b](../propositions/lk-61b93e1b-7163-406b-92c0-852892a1e742.json) now cites them. The rate for 2026 and 2027 no longer rests on the FisconetPlus annotation alone. The notices for 2024 and 2025 are not archived.
+
+## Fable cross-check of new texts, 9 December 2026
+
+Four Fable reviewers read texts that other sessions archived on main against the 184 propositions, one group of texts each. Every quoted passage was then checked in the saved copies before a line was added. Only limitation lines were added, each starting "Cross-check 2026-12-09"; no claim, evidence or title changed. None of the parliamentary documents, advice, RSZ pages or API files is law.
+
+### Fines (Acts of 19 December 2025 and 16 March 2026, dossier 56-1373)
+
+- The Act of 19 December 2025 art. 2 raised the surcharge in art. 1 of the Act of 5 March 1952 from seventy to ninety decimes, in force on 1 February 2026 (Justel: published 30 December 2025). The Act of 16 March 2026 art. 2 then replaced "negentig decimes" by "2,5 opdecimes" from 1 September 2026 and left Social Penal Code arts. 102 and 103 unchanged.
+- Times 1.25 for 2.5 opdecimes, and times 10 for ninety decimes, is stated in the memorandum and by the minister in the committee report, not in an Act. The "Unsettled" multiplier point is narrowed, not settled.
+- The bill read "zeventig decimes"; the adopted text and the Act read "negentig decimes".
+- Lines added to lk-a67d8e9b, lk-1871f3a9, lk-db569018 and lk-08bec99c (level 2 amounts, which it did not give before). No transitional rule for facts before 1 February or 1 September 2026 is in the adopted text.
+- Open: the earlier art. 101 amounts (after the Act of 15 May 2024) are not archived, so the interim payable range is an inference; the FPS Employment training FAQ appears to give level 3 amounts from before 2024; the Act of 19 December 2025 arts. 3 to 5 (aggravating factor) are cited by no proposition.
+
+### Flexi-jobs (dossier 56-1526)
+
+- The published Act of 28 June 2026 was already cited. The bill of 7 May 2026 has the Act's 17 articles and numbering; all four amendments were rejected; commencement is 1 July 2026 throughout. Only the preliminary draft (start 1 April 2026, art. 7/1) is numbered differently, which matters when reading the Council of State opinion.
+- The memorandum reads art. 14 (quarterly basis in 2026) as a request to RSZ by 30 June 2026 for a decree in force on 1 October 2026. This explains the Liantis "vanaf 1 oktober 2026" reading but does not settle it in law. The dossier never mentions construction or PC 124.
+- "Reguliere voltijdse tewerkstelling" is defined only in the memorandum; the Council of State's advice to define it in the text was not followed.
+- Lines added to lk-da1ed738, lk-f492871d, lk-7db51bae, lk-3d38dfbf and lk-65c5f8f4.
+- Open: Chamber documents 56K1526/008 and /009 and the French text of the Act are not archived.
+
+### Invoice withholding (RSZ notice, BillRetainment page and OpenAPI v2, DPA advice 05/2024)
+
+- Three more RSZ sources pay the whole social withholding, including the RSVZ part, to the RSZ account "Retenue Sociale Inhoudingen". This is guidance against royal-decree-2024-07-17 art. 53bis/2 and stays unsettled.
+- The 50% cap rests on the notice and on art. 15/1, § 1, 5°; the API has no rule linking the tax and social percentages.
+- RSZ says there is no limiting certificate for the RSVZ part, which matches art. 15/1, § 6 as enacted. RSZ also puts the late and false affiliation fines in "a later phase", which narrows but does not settle the existing guidance conflict.
+- The DPA advice was given on 19 January 2024, after the Act of 22 December 2023. Its objections (public access, no starting point for the five years, controller) are not reflected in the enacted text. Its preliminary-draft article numbers are one higher than the Act's.
+- Lines added to lk-6269f266, lk-67bbe499, lk-ca3582d9, lk-851bdea3, lk-4a387049, lk-7de305a5, lk-06568953, lk-3c5f00f2, lk-bbe539e2, lk-5b923548, lk-8cb77b51, lk-0f5d6242 and lk-a256f07f.
+- Corrected before adding: a proposed amount for the RSZ limiting certificate was dropped because no archived text gives it, and the five-year retention was placed in § 2 of the 2023 Act, which the 2026 Act did not replace.
+- Open: the OpenAPI file has no indexed passages and its payment example is inconsistent (35% of 100,000 eurocents given as 50,000), so it must not be copied into mock fixtures; Council of State advice 74.803 and the RSZ test-scenario PDF are not archived.
+
+### Attendance registration (Programme Act of 30 May 2026, dossier 56-1378, Council of State advice 79.084, RSZ Checkinatwork texts)
+
+- Programme Act arts. 124 to 131 were bill arts. 116 to 123, with the same Dutch wording, adopted in committee without amendment. This answers in part the earlier line that no bill or report was archived; committee documents 028, 037 and 042 are still not archived.
+- Advice 79.084 explains why art. 8 of the royal decree of 16 September 2026 itself brings title 6, chapter 1 into force, and Justel lists that decree as bringing arts. 124 to 131 into force. This confirms 1 January 2027 only. The RSZ citizen page still says 1 April 2027, and no archived legal text gives that date.
+- Not law: the memorandum explains the repealed art. 31sexies, § 3 (registration from elsewhere than the site), the employer-supplied means (QR code, no smartphone required), and the unchanged device responsibilities. The RSZ REST guide 1.4 refuses registrations more than 10 minutes late, while the same texts treat an exceeded time limit as a remark (CIAO_32). The law still does not define "immediately".
+- Bill against adopted law: first hires and the working-time reduction began on 1 April 2026 in the bill, but the Act says 1 July 2026, as the propositions state. The monthly wage data and index chapters were renumbered.
+- The RSZ FAQ of 15 October 2025 adds three points:
+  - a tolerance period to 30 April 2025 for cleaning, recorded as guidance against the royal decree's 1 September 2024;
+  - no implementing decree for Programme Act 2022 art. 49 on that date;
+  - level 3 and level 1 cleaning fines that are one eighth of art. 101 as in force from 1 September 2026, so out of date from then. This is recorded as a cross-check, not a contradiction, because the amounts were current when the FAQ was written.
+- Lines added to lk-47f4364c, lk-57eb9e5f, lk-8d0d007c, lk-3af77882, lk-a67d8e9b, lk-6c92090c, lk-abca707e, lk-a1e63b42, lk-d7a38811, lk-f887d4ab, lk-9c245777, lk-d56c9991, lk-7a3e90a5, lk-93775fe1, lk-a6906751, lk-2165a54e, lk-a256f07f, lk-db569018, lk-9cd6ce49 and lk-6df412f6.
+- Open: the REST OpenAPI 1.4.1 has no extracted passages and was not read; Data Protection Authority advice 142/2026 is not archived.

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ca835b0c-ce69-4a9d-bce8-0c6db48a93b6",
+  "kind": "threshold",
+  "title": "VLAREM II annex 1, classification list, rubric 2.2.1 (storage and sorting of waste, manually or with light tools; version from 3 November 2026): sorting inert waste is class 2; separating two or more streams of non-hazardous paper, cardboard, wood, textiles, plastics, metal, glass, rubber and construction and demolition waste is class 2 up to 100 tonnes and class 1 above; hazardous waste is class 2 up to 1 tonne and class 1 above, including bonded asbestos waste (asbestos cement and similar) above 1 tonne, which needs no environmental coordinator (N); 2.2.1 lapses where sorting is part of other classified waste operations",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be700103fc8829b8136b1ea3",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2.2.1. | opslag en sortering van: Sorteren is de afvalstoffen manueel of met lichte gereedschappen soort bij soort voegen. Als het sorteren deel is van andere ingedeelde handelingen op afvalstoffen, valt 2.2.1 weg."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be700103fc8829b8136b1ea3",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "a) | inerte afvalstoffen | 2 | O,T | | | A"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be700103fc8829b8136b1ea3",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "c) | niet-gevaarlijke afvalstoffen, bestaande uit papier en karton, hout, textiel, kunststoffen, metaal, glas, rubber, bouw- en sloopafval, met een opslagcapaciteit van (het betreft inrichtingen waar twee of meer afvalstromen van elkaar worden gescheiden)\n| | 1° | maximaal 100 ton | 2 | O,T | | | A\n2° | meer dan 100 ton | 1 | O,T | B | M2 | B"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-be700103fc8829b8136b1ea3",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "e) | gevaarlijke afvalstoffen, uitgezonderd de inrichtingen, vermeld in subrubriek 2.2.1, b), met een opslagcapaciteit van:\n1° | maximaal 1 ton andere afvalstoffen dan asbestafval bestaande uit asbestcement of andere asbesthoudende bouwmaterialen waarin asbest in gebonden vorm aanwezig is | 2 | O,T\n2° | maximaal 1 ton asbestafval bestaande uit asbestcement of andere asbesthoudende bouwmaterialen waarin asbest in gebonden vorm aanwezig is | 2 | O,T\n3° | meer dan 1 ton andere afvalstoffen dan asbestafval bestaande uit asbestcement of andere asbesthoudende bouwmaterialen waarin asbest in gebonden vorm aanwezig is | 1 | O,T | A | M2 | B\n4° | meer dan 1 ton asbestafval bestaande uit asbestcement of andere asbesthoudende bouwmaterialen waarin asbest in gebonden vorm aanwezig is | 1 | O,T | N | | B"
+    }
+  ],
+  "actor": {
+    "text": "A company that sorts construction and demolition waste or other waste streams by hand or with light tools at its yard.",
+    "evidenceIds": ["e2", "e4"]
+  },
+  "action": {
+    "text": "Classifies the sorting installation under rubric 2.2.1 by waste type and storage capacity.",
+    "evidenceIds": ["e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "Sorting means putting waste together type by type manually or with light tools; where sorting is part of other classified waste operations, 2.2.1 does not apply.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Non-hazardous mixed streams (paper, cardboard, wood, textile, plastics, metal, glass, rubber, construction and demolition waste) where two or more streams are separated: up to 100 tonnes class 2 (VLAREBO A), above 100 tonnes class 1 (coordinator B, M2, VLAREBO B).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Hazardous waste: up to 1 tonne class 2; above 1 tonne class 1 (other hazardous waste: coordinator A, M2; bonded asbestos waste: coordinator exemption N).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Rubric block in its version from 3 November 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Thresholds of 100 tonnes (non-hazardous mixed streams) and 1 tonne (hazardous waste, bonded asbestos waste).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
+    "Mechanical treatment such as crushing and screening falls under rubric 2.2.2 (lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c, including the class 3 on-site crusher of 2.2.2 h)); subrubrics b) (recycling parks) and d) (one specific stream) were read but are not claimed. The rubric 2 title exceptions for storage at the place of production are in lk-d6c12e1c-….",
+    "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

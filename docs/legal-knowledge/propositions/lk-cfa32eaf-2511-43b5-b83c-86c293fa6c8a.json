@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-cfa32eaf-2511-43b5-b83c-86c293fa6c8a",
+  "kind": "financial",
+  "title": "Ghent LEZ fee regulation, art. 5 (in force from 27 April 2024): an ordinary, reduced or higher-tariff LEZ admission with an original validity of one year or four months may be refunded for the remaining months if, at the time of the request, it is still valid for at least one month counted from the day after the request; admissions valid for less than one month are not refunded; the refund is paid to the account number given in the request",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-e199ba0cca80be565c94a34a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De LEZ-toelatingen met een oorspronkelijke geldigheidsduur van een jaar of 4 maanden komen\nin aanmerking voor een terugbetaling van het aantal resterende maanden van de betaalde\nretributie zoals bepaald in Artikel 4.a – c van dit reglement, wanneer op het moment van de\naanvraag de toelating nog minstens 1 maand geldig is, te rekenen vanaf de dag na de aanvraag."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-e199ba0cca80be565c94a34a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De terugbetaling gebeurt op het bij de aanvraag opgegeven rekeningnummer."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-e199ba0cca80be565c94a34a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "LEZ-toelatingen met een geldigheidsduur korter dan 1 maand komen niet in aanmerking voor\nterugbetaling."
+    },
+    {
+      "id": "e4",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-e199ba0cca80be565c94a34a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 5. Terugbetaling LEZ-toelating [gewijzigd gemeenteraad december 2023; treedt in werking\n27/04/2024]"
+    }
+  ],
+  "actor": {
+    "text": "Holder of a paid Ghent LEZ admission (for example a company that sells or replaces a vehicle).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May request a refund of the remaining months of the fee paid under art. 4 a-c for an admission originally valid for one year or four months.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The admission must still be valid for at least one month at the time of the request, counted from the day after the request.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The refund is paid to the account number given in the request.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Admissions with a validity of less than one month are not refunded.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "This version of art. 5 applies from 27 April 2024.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Refund: the number of remaining months of the paid fee.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
+    "Whether art. 5 is unchanged on 9 December 2026 was not verified.",
+    "How the remaining months are counted (whole months, rounding) and whether the day pass is refundable are not stated in the quoted text; the day pass is not among art. 4 a-c.",
+    "Applicability of the refund to one-week and one-month admissions: the text speaks of 'a year or 4 months' for eligibility and separately excludes admissions shorter than one month; a one-month admission therefore appears not eligible, but this was not verified.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

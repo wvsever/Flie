@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+  "kind": "threshold",
+  "title": "Rainwater Regulation 2023 art. 7 § 3 (in force from 2 October 2023): new building, rebuilding, renovation with drainage works or extension of a covered construction without any dwelling requires rainwater tanks of at least 100 litres per m² of horizontal roof area unless it is shown that there are no use possibilities (the water is then infiltrated or buffered) or that the use possibilities are out of proportion to the volume; where a tank already exists, an additional tank for the additional volume is only required if it would have to be at least 10,000 litres",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-369c0c446e7550f408167c35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§3. Bij nieuwbouw of herbouw van een overdekte constructie, bij verbouwing van een bestaande overdekte constructie met werken aan de afwatering of uitbreiding van een bestaande overdekte constructie, die geen enkele woongelegenheid bevat, is de plaatsing van een of meer hemelwaterputten verplicht tenzij kan worden aangetoond dat er geen gebruiksmogelijkheden zijn voor opgevangen hemelwater. Als er geen gebruiksmogelijkheden zijn en ook in de toekomst redelijkerwijze niet beschikbaar zullen zijn voor het opgevangen hemelwater wordt het water geïnfiltreerd of gebufferd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-369c0c446e7550f408167c35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het volume van de hemelwaterput of hemelwaterputten bedraagt minimaal 100 liter per vierkante meter horizontale dakoppervlakte tenzij wordt aangetoond dat de gebruiksmogelijkheden niet in verhouding zijn tot het vastgelegde volume."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-369c0c446e7550f408167c35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als het een herbouw of verbouwing met werken aan de afwatering of uitbreiding betreft en er al een hemelwaterput voor het bestaande gebouw aanwezig is, dan is de plaatsing van een bijkomende hemelwaterput voor het bijkomend volume pas verplicht als die bijkomende put minimaal 10.000 liter zou moeten zijn."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-9ab73f9f7ede5f66384a3de0",
+      "versionId": "1534814",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "Het gaat hierbij NIET om een bijgebouw dat hoort bij een hoofdgebouw waar één of meerdere woongelegenheden aanwezig zijn."
+    }
+  ],
+  "actor": {
+    "text": "Builder or renovator of a covered construction without any dwelling (for example a warehouse or workshop).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Installs rainwater tanks of at least 100 l per m² of horizontal roof area, unless no or disproportionate use possibilities are shown.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "New building, rebuilding, renovation with drainage works, or extension.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Per the form, an outbuilding belonging to a main building with one or more dwellings is not in this category.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No tank if it is shown that there are no use possibilities; the water is then infiltrated or buffered.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Lower volume if use possibilities are shown to be out of proportion.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Existing tank: an additional tank only if it would need to be at least 10,000 l.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "100 l/m²; 10,000 l threshold for an additional tank.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 10 February 2023 establishing a regional urban-development regulation on rainwater (Hemelwaterverordening van 2023), 'Geconsolideerde versie die geldt op 07/12/2026' (SHA-256 c9b2685c…). The articles are shown as '( 02/10/2023 - ... )'; any amendment after the archive date was not verified.",
+    "Quotations from the report to the Flemish Government and the Council of State advice reproduced in the same Codex document are explanatory legislative history, not binding text; the operative article governs where they differ.",
+    "Art. 7 § 7 defines existing buildings or covered constructions for this article as mainly permitted or deemed permitted ones built at the time of the application (or, for exempt works, at their start); § 4 (pump installation, supply pipes to toilets, washing machine and garden) and §§ 5-6 (green roofs, calculation of the surface) are in another batch and were only read as context.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

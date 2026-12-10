@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-dff8efba-79ac-4d6b-90a5-7e34f67352e4",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.c.2: the quality and correct operation of natural-gas appliances must be guaranteed by CE marking with the indication of suitability for natural-gas distribution in Belgium, or by the AGB or Benor approval mark; HR, HR+ and HR TOP labels are an additional guarantee of suitability for Belgian conditions",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-5123295a1a0360ac519c424f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Complémentairement à l’article précédent, la qualité et le bon fonctionnement des appareils\nd'utilisation au gaz naturel doivent être garantis par le marquage CE avec la mention prouvant\nl'adéquation à la distribution de gaz naturel en Belgique ou par la marque d'agréation AGB ou Benor."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-5123295a1a0360ac519c424f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les labels de qualité \"HR\", \"HR+\" et \"HR TOP\" apposés sur ces appareils à gaz constituent\nnotamment une garantie supplémentaire"
+    }
+  ],
+  "actor": {
+    "text": "The URD and the installer placing a natural-gas appliance connected to the ORES network.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Uses natural-gas appliances whose quality and operation are guaranteed by CE marking indicating suitability for Belgian natural-gas distribution, or by the AGB or Benor approval mark.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "HR, HR+ and HR TOP quality labels are an additional, not a required, guarantee.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "Appliance marking is governed by EU law (Gas Appliances Regulation (EU) 2016/426), which was not read; the gas-family reference I2E+ in the source may be outdated after the L/H gas conversion.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-40976c29-05d4-4edc-a317-16c993a4360b",
+  "kind": "financial",
+  "title": "Brussels road works ordinance art. 81 §§ 4-6: carrying out a site without being able to show a copy of the execution permit or site declaration (with any specific execution conditions) and the start notice under art. 61 is fined 100 to 6,250 euro; starting a site without lodging the bank guarantee of art. 58 is fined double the guarantee amount; cumulated fines for several infringements of §§ 1-4 may not exceed 50,000 euro",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-3aca0917a507635db2869203",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Is beboetbaar met een administratieve boete van 100 euro tot 6.250 euro, hij die een bouwplaats uitvoert zonder de kopie van de uitvoeringsvergunning of de bouwplaatsaangifte te kunnen voorleggen, in voorkomend geval aangevuld met de bijzondere opgelegde uitvoeringsvoorwaarden, alsook het bericht van de opstart van de bouwplaats conform artikel 61."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-3aca0917a507635db2869203",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Is beboetbaar met een administratieve boete waarvan het bedrag gelijk is aan het dubbele van het bedrag van de bankwaarborg, eenieder die een bouwplaats start, zonder de bankwaarborg te hebben gesteld zoals bepaald door artikel 58."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb",
+      "passageId": "p-3aca0917a507635db2869203",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van een combinatie van meerdere in �� 1 tot 4 bedoelde overtredingen, worden de bedragen van de administratieve boetes samengeteld, zonder dat ze echter het bedrag van 50.000 euro mogen overschrijden."
+    }
+  ],
+  "actor": {
+    "text": "The person carrying out a road works site, and anyone who starts a site, in the Brussels-Capital Region.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Must be able to show on the site the copy of the execution permit or site declaration, with any specific execution conditions, and the start notice; must lodge the bank guarantee before starting; otherwise risks the fines stated.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "§ 4 applies when the site is carried out without being able to present those documents as required by art. 61.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "§ 5 applies when the site is started without the bank guarantee required by art. 58.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "§ 4: fine 100 euro to 6,250 euro.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "§ 5: fine equal to double the amount of the bank guarantee.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "§ 6: cumulated fines for several infringements under §§ 1-4 are added up but capped at 50,000 euro.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation (Dutch text) of the Brussels ordinance of 3 May 2018 on road works sites (bouwplaatsen op de openbare weg; SHA-256 4b17bfff…). The archive shows general entry into force on 1 October 2019 with listed exceptions; amendments after the archive date and the text in force on 9 December 2026 were not verified.",
+    "Arts. 58 (bank guarantee) and 61 (documents to be kept on site) are outside this batch; the amount of the guarantee and the exact document list were not verified.",
+    "The § 6 cap refers to §§ 1-4 only; whether a § 5 fine is included in the cap was not established. Amounts may be indexed under § 8.",
+    "The extracted Justel text replaces some characters (§, °, diacritics) with U+FFFD; quotations keep the extracted characters. Check wording against the authentic Moniteur belge publication or the French text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

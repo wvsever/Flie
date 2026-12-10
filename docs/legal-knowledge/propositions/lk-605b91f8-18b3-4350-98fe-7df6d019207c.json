@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-605b91f8-18b3-4350-98fe-7df6d019207c",
+  "kind": "threshold",
+  "title": "CWaPE register page, European network codes: the connection rules of the RfG (Regulation (EU) 2016/631) and DCC (Regulation (EU) 2016/1388) codes apply only to installations considered new; after the CWaPE approved the operators' general requirements on 1 September 2019 (the distribution operators' RfG requirements being included in a broader revision of Synergrid prescription C10/11), 1 November 2019 is the date that decides whether an installation is new or existing",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-2033f55e569b55c3366fed3b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En Région wallonne, ces codes de réseau doivent être lus en combinaison avec les exigences d’application générale proposées par les gestionnaires de réseau et approuvées par la CWaPE, ainsi qu'avec les décisions de la CWaPE relatives à la classification des unités A, B, C, D et aux installations qui doivent être considérées comme existantes au sens des codes de réseau européens."
+    },
+    {
+      "id": "e2",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-98873a664f1596ef0e6edf01",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les Codes de réseau RfG (Règlement 2016/631) et DCC (Règlement 2016/1388) prévoient de nouvelles règles de raccordement qui ne seront applicables qu’aux installations considérées comme nouvelles, à l’exclusion des installations existantes telles que définies dans ces codes."
+    },
+    {
+      "id": "e3",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-7723278d35030fc05b569cb1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dans le cas des GRD, les exigences relatives au Code RfG ont été incluses dans une révision plus large de la prescription Synergrid C10/11."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cwape-regulations-and-contracts-register",
+      "sourceSha256": "4480336350d7b032dae2c9d689d37e6be42948c94ca49007efd22a71aa1fa49d",
+      "passageId": "p-7723278d35030fc05b569cb1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Compte tenu de ces décisions d’approbation au 1er septembre 2019, la date à prendre en compte pour déterminer si une installation est nouvelle ou existante au sens de la Décision relative aux installations qui doivent être considérées comme existantes au sens des codes de réseau européens, est donc le 1er novembre 2019."
+    }
+  ],
+  "actor": {
+    "text": "Owners of generating units and consumption installations connected to Walloon networks, and the operators applying the codes.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Apply the RfG and DCC connection requirements, read together with the CWaPE-approved general requirements (for distribution: Synergrid C10/11), only to installations that are new under the CWaPE decision on existing installations.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "New versus existing is decided under the CWaPE decision on installations to be considered existing, with reference date 1 November 2019.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Reference date: 1 November 2019, following approval decisions of 1 September 2019.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Package rq-c460ea7f18d7cd05451d2306f5bf878a (passages p-2033f55e…, p-98873a66…, p-7723278d…). Source: CWaPE web page 'Règlements et contrats' (archived HTML, SHA-256 44803363…), an instruction page of the Walloon energy regulator, not law; the date of the archived copy and whether the page has changed since were not verified.",
+    "The CWaPE decision on existing installations itself, the RfG/DCC articles 4.2 and the text of Synergrid C10/11 were not read; how the reference date applies (contract signature, order of main equipment, commissioning) is defined in that decision and is unknown here.",
+    "Relevant to electricians connecting solar panels, batteries or other generating units in Wallonia; this page gives no technical requirement itself. Passages p-ae6cfa3f… (approval history) and p-0cd4d5f8… (emerging technologies, requests closed 17 November 2016) were read and not cited.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    }
+  ],
+  "review": null
+}
