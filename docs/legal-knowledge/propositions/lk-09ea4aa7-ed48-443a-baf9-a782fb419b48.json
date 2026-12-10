@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+  "kind": "threshold",
+  "title": "Rainwater Regulation 2023 art. 7 § 2 (in force from 2 October 2023): new building, rebuilding, renovation with drainage works or extension of a building with several dwellings requires rainwater tanks of at least 100 litres per m² of horizontal roof area, and at least one dwelling is connected per exceeded 5,000-litre block of tank volume, with a minimum of one, as far as there are enough dwellings; no extra tank is needed if one already serves the existing building; the explanatory report's worked example counts started rather than exceeded blocks",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-b09ec17a05dacada80469ba9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Bij nieuwbouw of herbouw van een gebouw, bij verbouwing van een bestaand gebouw met werken aan de afwatering of uitbreiding van een bestaand gebouw, met meerdere woongelegenheden is de plaatsing van een of meer hemelwaterputten verplicht."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-b09ec17a05dacada80469ba9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het volume van de hemelwaterput of hemelwaterputten bedraagt minimaal 100 liter per vierkante meter horizontale dakoppervlakte. Per overschreden schijf putvolume van 5000 liter wordt minimaal een woongelegenheid op de hemelwaterput aangesloten, met een minimum van één, voor zover er voldoende woongelegenheden aanwezig zijn."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-b09ec17a05dacada80469ba9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als het een herbouw of verbouwing met werken aan de afwatering of uitbreiding betreft en er al een hemelwaterput voor het bestaande gebouw aanwezig is, dan is de plaatsing van een bijkomende hemelwaterput niet verplicht."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+      "versionId": "1534814",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "Dus als de inhoud I 4000 of 8000 liter bedraagt, moet u minstens één appartement aansluiten. Als de inhoud I 12.000 liter bedraagt, moet u minstens twee appartementen aansluiten. Als de inhoud I 16.000 liter bedraagt, moet u minstens drie appartementen aansluiten, tenzij er maar twee appartementen zijn, enzovoort."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-5a6d41f43628ca1f7ebce54c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Per begonnen putvolume van 5000 liter wordt minimaal een wooneenheid op de hemelwaterput aangesloten, voor zover er voldoende wooneenheden aanwezig zijn. Zo zal een tweegezinswoning met een dak van 110 m2 een put moeten voorzien van 11.000 liter, maar zullen er slechts 2 woongelegenheden op aangesloten worden. Bij een appartementsgebouw met 7 woongelegenheden en een dak van 110 m2 moet ook een put voorzien worden van 11.000 liter, maar moeten minstens 3 woongelegenheden worden aangesloten."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+      "versionId": "1534814",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "(Meerdere naast elkaar gelegen apart functionerende eengezinswoningen, die tesamen opgericht worden zijn geen gebouwen met meer dan één woongelegenheid, maar zijn meerdere gebouwen met juist één woongelegenheid, en vallen onder optie 1)"
+    }
+  ],
+  "actor": {
+    "text": "Builder or renovator of a building with several dwellings.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Installs rainwater tanks of at least 100 l per m² of horizontal roof area and connects the required number of dwellings.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "New building, rebuilding, renovation with drainage works, or extension.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Per the form, terraced single-family houses built together are several buildings with one dwelling each, not one building with several dwellings.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No additional tank where one already exists for the existing building.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "100 l/m² of horizontal roof area; at least one dwelling connected per exceeded 5,000 l block, minimum one.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Form example: 4,000 or 8,000 l at least one dwelling, 12,000 l two, 16,000 l three (read as completed blocks).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Report example: 11,000 l with seven dwellings at least three connected (read as started blocks).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 10 February 2023 establishing a regional urban-development regulation on rainwater (Hemelwaterverordening van 2023), 'Geconsolideerde versie die geldt op 07/12/2026' (SHA-256 c9b2685c…). The articles are shown as '( 02/10/2023 - ... )'; any amendment after the archive date was not verified.",
+    "Quotations from the report to the Flemish Government and the Council of State advice reproduced in the same Codex document are explanatory legislative history, not binding text; the operative article governs where they differ.",
+    "Art. 7 § 7 defines existing buildings or covered constructions for this article as mainly permitted or deemed permitted ones built at the time of the application (or, for exempt works, at their start); § 4 (pump installation, supply pipes to toilets, washing machine and garden) and §§ 5-6 (green roofs, calculation of the surface) are in another batch and were only read as context.",
+    "Possible conflict between sources: the article says 'per overschreden schijf' (per exceeded block of 5,000 l, minimum one), and the form B25a (Omgevingsvergunningsbesluit, version from 1 December 2025) counts exceeded blocks (12,000 l gives two), while the explanatory report says 'per begonnen putvolume' and gives three dwellings for 11,000 l. Under AGENTS.md this should be recorded once in the open-question register with both readings; the operative article is the legal instrument, the report and form are not.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

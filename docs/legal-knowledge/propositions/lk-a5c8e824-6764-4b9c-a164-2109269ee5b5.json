@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a5c8e824-6764-4b9c-a164-2109269ee5b5",
+  "kind": "deadline",
+  "title": "KLIP implementing decree of 20 March 2009 art. 3 § 2 (version from 1 January 2016): if the agency intends to refuse a registration in KLIP (for example as professional plan requester), it notifies the applicant electronically; the applicant may within three working days give further explanation and comments, the agency then decides within three working days, and if registration is granted after all, the application date counts as the date of registration",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0",
+      "passageId": "p-db2c6617ca82838676bcd6f1",
+      "versionId": "1328347",
+      "versionStart": "2016-01-01",
+      "versionEnd": "",
+      "quote": "§ 2. Als het agentschap op grond van de controle van oordeel is dat de aanvrager niet voldoet aan de definities, vermeld in artikel 2 van het decreet van 14 maart 2008, of als er een opheffing is van een eerdere registratie als professionele planaanvrager of ODB en de reden hiervoor volgens het agentschap een nieuwe registratie verhindert, wordt de aanvrager door het agentschap met een elektronisch bericht op de hoogte gebracht van het voornemen om zijn registratie te weigeren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0",
+      "passageId": "p-db2c6617ca82838676bcd6f1",
+      "versionId": "1328347",
+      "versionStart": "2016-01-01",
+      "versionEnd": "",
+      "quote": "De aanvrager kan dan binnen drie werkdagen met een elektronisch bericht nadere toelichting verstrekken bij zijn aanvraag en opmerkingen formuleren bij het voornemen van het agentschap om de registratie te weigeren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0",
+      "passageId": "p-db2c6617ca82838676bcd6f1",
+      "versionId": "1328347",
+      "versionStart": "2016-01-01",
+      "versionEnd": "",
+      "quote": "In het licht van die nadere toelichting of het ontbreken ervan dient het agentschap vervolgens binnen drie werkdagen te beslissen over de registratie en de aanvrager daarvan vervolgens met een elektronisch bericht op de hoogte te brengen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0",
+      "passageId": "p-db2c6617ca82838676bcd6f1",
+      "versionId": "1328347",
+      "versionStart": "2016-01-01",
+      "versionEnd": "",
+      "quote": "Als alsnog beslist wordt tot registratie, geldt de aanvraagdatum als datum van effectieve registratie."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-klip-government-decree-2009",
+      "sourceSha256": "c0250e067d4f441ca4dadb26ba06cef78aa18104ae79ac52aabbad68ef8bd3d0",
+      "passageId": "p-67c73109b64df86c1246f1e7",
+      "versionId": "1328346",
+      "versionStart": "2016-01-01",
+      "versionEnd": "",
+      "quote": "Het agentschap voert, nadat het een elektronische aanvraag tot registratie heeft ontvangen, binnen drie werkdagen een controle uit."
+    }
+  ],
+  "actor": {
+    "text": "The KLIP agency, and a person applying for registration as KLB, professional plan requester or public-domain manager (ODB).",
+    "evidenceIds": ["e1", "e5"]
+  },
+  "action": {
+    "text": "On an intended refusal the agency informs the applicant electronically; the applicant may respond, after which the agency decides and informs the applicant electronically.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Refusal is intended where the applicant does not meet the definitions of art. 2 of the decree, or where an earlier registration as professional plan requester or ODB was revoked for a reason that in the agency's view prevents a new registration.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The agency checks an electronic registration application within three working days (art. 2, context).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The applicant may respond within three working days; the agency decides within three working days after that.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "If registration is granted after all, the application date is the date of effective registration.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Three working days for each step.",
+      "evidenceIds": ["e2", "e3", "e5"]
+    }
+  ],
+  "limitations": [
+    "KLIP implementing decree of the Flemish Government of 20 March 2009, Codex Vlaanderen consolidation archived with SHA-256 c0250e06…; art. 3 § 2 is quoted in its version from 1 January 2016. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified. Art. 2 is cited as context only.",
+    "The text does not say from when the applicant's three working days run (presumably from the agency's message); that is not stated and was not verified.",
+    "Until registration, a company is a private plan requester under art. 2 § 1, 6° of the decree; what that changes in practice (handling rules, fees) was not read.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}

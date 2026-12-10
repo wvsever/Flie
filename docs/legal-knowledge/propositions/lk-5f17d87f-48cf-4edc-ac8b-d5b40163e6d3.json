@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-5f17d87f-48cf-4edc-ac8b-d5b40163e6d3",
+  "kind": "definition",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.47/8 (version from 30 June 2023): for the subsidies of titles 1/1 and 1/2 (social and conventioned rental housing by housing companies and private initiators), a 'grondige renovatie' is an energy renovation, other than a major energy renovation under the Energiebesluit, carried out in the five years before the subsidy application, that improves the dwelling's valid EPC label by at least two labels and to at least label B; for a building that cannot have an EPC, the dwelling must have at least label B after the renovation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-e3990f9b8723454124d66b29",
+      "versionId": "1483248",
+      "versionStart": "2023-06-30",
+      "versionEnd": "",
+      "quote": "In de titel 1/1 en 1/2 wordt verstaan onder grondige renovatie: een energetische renovatie, met uitzondering van een ingrijpende energetische renovatie als vermeld in artikel 1.1.1, §2, 50°, van het Energiebesluit van 19 november 2010, waarvan de initiatiefnemer aantoont dat die in de vijf jaar voorafgaand aan de datum van de subsidieaanvraag, uitgevoerd is, waarbij het label van het geldige energieprestatiecertificaat van de woning, vermeld in artikel 1.1.1, §2, 37°, van het vermelde besluit, verbetert met minstens twee labels en minstens tot label B"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-e3990f9b8723454124d66b29",
+      "versionId": "1483248",
+      "versionStart": "2023-06-30",
+      "versionEnd": "",
+      "quote": "Als het bestaande gebouw niet in aanmerking komt voor een energieprestatiecertificaat als vermeld in artikel 1.1.1, §2, 37°, van het Energiebesluit van 19 november 2010, is er sprake van een grondige renovatie als de woning na de renovatie, waarvan de initiatiefnemer aantoont dat die in de vijf jaar voorafgaand aan de datum van de subsidieaanvraag, uitgevoerd is, minstens het vermelde label B van het geldige energieprestatiecertificaat van de woning, vermeld in artikel 1.1.1, §2, 37°, van het Energiebesluit van 19 november 2010, heeft."
+    }
+  ],
+  "actor": {
+    "text": "Initiator (initiatiefnemer) applying for a subsidy under titles 1/1 or 1/2, who must show the renovation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Defines 'grondige renovatie' by an EPC label improvement of at least two labels and to at least label B, excluding a major energy renovation.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "For an existing building not eligible for an EPC: at least label B after the renovation.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A major energy renovation (ingrijpende energetische renovatie, Energiebesluit art. 1.1.1, § 2, 50°) is not a 'grondige renovatie' in this sense.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The renovation was carried out in the five years before the date of the subsidy application.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.47/8 is shown in its version from 30 June 2023 (version ID 1483248). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Titles 1/1 and 1/2 are the subsidies for housing companies (art. 5.47/1) and private initiators (art. 5.47/3-5.47/6) that realise conventioned or social rental housing; the Energiebesluit definitions referred to were not read here.",
+    "The label is evidenced by EPCs drawn up by energy experts; Flie can store a customer's documents but must not state that a project meets the definition.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null
+}
