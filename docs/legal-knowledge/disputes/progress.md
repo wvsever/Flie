@@ -2,7 +2,7 @@
 
 Updated by hand at each DSP change; counts are taken from the repository, never estimated. [Research queue](README.md) · [Source register](sources.md) · [Jurisprudence proposal](jurisprudence.md) · [Scenarios](scenarios.md) · [Product proposal](../../construction-disputes.md).
 
-As of 10 December 2026, branch `dsp/r1-l02-judicial-measures`.
+As of 10 December 2026, branches `dsp/r1-l02-judicial-measures` and `dsp/r3-benchmark`.
 
 ## Sources (DSP-R1)
 
@@ -30,7 +30,7 @@ Relevant decisions identified: 0. Researched: 0. Proposal written: [jurisprudenc
 
 ## Simulations (DSP-R3)
 
-Scenarios specified: 18. Implemented as executable fixtures: 0. Pass rate: not measured. Unsupported legal conclusions found: not measured. False authorisations found: not measured.
+Scenarios specified: 18, with 10 variants: 28 cases, 13 critical. Implemented as executable fixtures: 28 ([benchmark](benchmark/README.md)). Reference analyses: 1 (DSP-S02, hand-written, passes). Model outputs graded: 0, so pass rate, unsupported conclusions and false authorisations are not measured yet.
 
 ## Product (DSP-P1 to DSP-P5)
 
