@@ -24,7 +24,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Art. 117. Le gestionnaire du réseau de distribution vérifie le caractère complet de la demande\nde raccordement. Dans les cinq jours à dater de la réception de la demande, le gestionnaire du réseau\nde distribution :"
+      "quote": "Art. 117. Le gestionnaire du réseau de distribution vérifie le caractère complet de la demande\nde raccordement. Dans les cinq jours à dater de la réception de la demande, le gestionnaire du réseau\nde distribution :\n1° informe le demandeur que la demande est complète ;\n2° informe le demandeur que la demande est incomplète et lui indique les éléments ou pièces\nmanquant."
     },
     {
       "id": "e3",
@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 118. Le gestionnaire du réseau de distribution communique, dans un délai de dix jours à\ndater de la réception d'une demande de raccordement complète, les conditions techniques et\nfinancières du raccordement ainsi que les délais probables de réalisation du raccordement pour autant\nque :\n1° la capacité de raccordement n'excède pas 25 kVA;\n2° les conditions visées à l'article 87, § 5, soient respectées;\n3° le réseau de distribution soit implante à proximité immédiate du point de raccordement et se trouve\ndu même côté de la voie carrossable que celui-ci."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-dcf21bdd1a283ac510fc19df",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf indication contraire, les délais sont exprimés en jours ouvrables."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-24d2d1c0653003a4647523fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 5. Sauf accord exprès du gestionnaire du réseau de distribution, la longueur du réseau de distribution\nen domaine privé est limitée à 10 mètres, calculés à partir de la limite de séparation avec la voie\npublique."
     }
   ],
   "actor": {
@@ -47,15 +67,15 @@
   },
   "conditions": [
     {
-      "text": "Ten-day offer only if capacity is at most 25 kVA, the 10 m private-property rule of art. 87 § 5 is met, and the network is right next to the connection point on the same side of the carriageway.",
-      "evidenceIds": ["e3"]
+      "text": "Ten-day offer only if capacity is at most 25 kVA, the conditions of art. 87 § 5 are met (DSO network on private property limited to 10 m from the boundary with the public road, unless the DSO expressly agrees), and the network is right next to the connection point on the same side of the carriageway.",
+      "evidenceIds": ["e3", "e5"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Completeness check within five days of receipt; conditions and probable lead time within ten days of a complete request (working days under art. 3).",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "quantities": [
@@ -68,6 +88,14 @@
     "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
     "Arts. 117 and 118 are context passages outside this batch; their remaining paragraphs (other cases, permits) were not analysed. Art. 119 (works start only after full payment of the offer) is context not quoted.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

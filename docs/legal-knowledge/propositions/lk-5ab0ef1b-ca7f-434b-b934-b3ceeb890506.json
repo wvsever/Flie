@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506",
   "kind": "threshold",
-  "title": "VLAREM II annex 1, classification list, rubric 3.8 (version from 3 November 2026): discharging dewatering water from a dewatering classified in rubric 53.1, 1°, 53.2 or 53.5 is not classified when the water contains no annex 2C hazardous substances above the assessment values, when it contains them below ten times those values at most 1000 m³ a day for a dewatering of at most six months, when it is not potentially polluted water at most 1000 m³ a day for at most six months, or when it is not potentially polluted water at most 1000 m³ a day for public line infrastructure for the duration of the works; otherwise discharge up to 2500 m³ a day is class 3 for a dewatering of at most twelve months within the concentration limits and class 2 for other dewaterings, and above 2500 m³ a day class 1",
+  "title": "VLAREM II annex 1, classification list, rubric 3.8 (version from 3 November 2026): discharging dewatering water from a dewatering classified in rubric 53.1, 1°, 53.2 or 53.5 is not classified when the water contains no annex 2C hazardous substances above the assessment values, when it contains none above ten times those values and at most 1000 m³ a day for a dewatering of at most six months, when it is not potentially polluted water at most 1000 m³ a day for at most six months, or when it is not potentially polluted water at most 1000 m³ a day for public line infrastructure for the duration of the works; otherwise discharge up to 2500 m³ a day is class 3 for a dewatering of at most twelve months within the concentration limits and class 2 for other dewaterings, and above 2500 m³ a day class 1",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
@@ -108,6 +108,26 @@
       "versionStart": "2026-11-03",
       "versionEnd": "",
       "quote": "| 2° | met een geloosd debiet van meer dan 2500 m³ per dag | 1 | M, T"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-975a0b4392c452bc6cb30d90",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "| h) | de lozing van bemalingswater dat uitgezonderd is in rubriek 53;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-975a0b4392c452bc6cb30d90",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2. | De hierna vermelde inrichtingen zijn niet ingedeeld:"
     }
   ],
   "actor": {
@@ -144,6 +164,10 @@
     {
       "text": "Not classified: dewatering water other than potentially polluted dewatering water, at most 1000 m³ a day, for building public line infrastructure, for the duration of the works.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Under remark 2, h), to rubric 3 as a whole, the discharge of dewatering water that is excepted in rubric 53 is not classified.",
+      "evidenceIds": ["e12", "e11"]
     }
   ],
   "timing": [
@@ -165,9 +189,17 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 2.3.4.2. tot 3.7. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
-    "Extraction anomaly: rubric 3.8 is extracted after the block heading 'Art. Rubriek 2.3.4.2. tot 3.7.', although its number lies outside that range; its block and version were inferred from that heading and must be checked in the authentic annex. The definition of potentially polluted dewatering water and the assessment values are in art. 1.1.2 and art. 4.2.9.1 § 3 (see the definition proposition of this batch and lk-ec4a8a8a-9b68-46b4-964a-097304c5c578); the dewatering itself is classified separately under rubric 53. 'lijninfrastructuur met openbaar karakter' is not defined in this passage.",
+    "Rubric 3.8 follows the block heading 'Art. Rubriek 2.3.4.2. tot 3.7.', although its number lies outside that range. This is the publisher's block name, not an extraction fault: the separate copy of the same article version (flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03) also holds rubric 3.8 after 3.7, with the same wording and classes. Which dewaterings rubric 53 excepts was not read here. The definition of potentially polluted dewatering water and the assessment values are in art. 1.1.2 and art. 4.2.9.1 § 3 (see the definition proposition of this batch and lk-ec4a8a8a-9b68-46b4-964a-097304c5c578); the dewatering itself is classified separately under rubric 53. 'lijninfrastructuur met openbaar karakter' is not defined in this passage.",
     "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

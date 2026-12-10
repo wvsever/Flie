@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d8fcccb5-bbf6-47c4-9e2d-d7d8c8350519",
   "kind": "deadline",
-  "title": "Walloon gas decree art. 25ter, reproduced in the ORES gas connection regulation (2014), section VII.a: an end customer is entitled to a daily flat-rate compensation from the GRD if the connection is not effectively made within thirty working days of the customer's written acceptance of the offer for standard simple connections (sixty working days where road works or a network extension are needed; the period cannot start before permits are obtained and the URD has done its own works), or within the contract period or six months of the firm order for non-simple connections; the compensation is EUR 25 a day below 250 m³ subscribed capacity and EUR 50 otherwise, indexed yearly; the claim is sent by registered letter within thirty calendar days of the overrun and paid within thirty calendar days; without answer or on refusal the customer may refer to the Regional Mediation Service within three months, after proving a prior attempt with the GRD",
+  "title": "Walloon gas decree art. 25ter, reproduced in the ORES gas connection regulation (2014), section VII.a: an end customer is entitled to a daily flat-rate compensation from the GRD if the connection is not effectively made within thirty working days of the customer's written acceptance of the offer for standard simple connections (sixty working days where road works or a network extension are needed; the period cannot start before permits are obtained and the URD has done its own works), or within the contract period or six months of the firm order for non-simple connections (the technical regulation may derogate from these periods); the compensation is EUR 25 a day below 250 m³ subscribed capacity and EUR 50 otherwise, indexed yearly; the claim is sent by registered letter within thirty calendar days of the overrun and paid within thirty calendar days; without answer or on refusal the customer may refer to the Regional Mediation Service within three months, after proving a prior attempt with the GRD",
   "jurisdiction": "BE-WAL",
   "regulatoryIds": [
     "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
@@ -27,7 +27,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "2° pour les raccordements non-simples, dans le délai prévu par le contrat de raccordement, ou dans\nun délai de six mois à dater de la commande ferme du demandeur de raccordement suite à l’offre de\nraccordement notifiée par le gestionnaire de réseau de distribution"
+      "quote": "2° pour les raccordements non-simples, dans le délai prévu par le contrat de raccordement, ou dans\nun délai de six mois à dater de la commande ferme du demandeur de raccordement suite à l’offre de\nraccordement notifiée par le gestionnaire de réseau de distribution, cette commande ne pouvant\nintervenir avant l’obtention des différents permis et autorisations requis;"
     },
     {
       "id": "e3",
@@ -88,6 +88,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Le Gouvernement adapte annuellement les montants fixés aux articles 25bis et 25ter à l’indice des\nprix à la consommation"
+    },
+    {
+      "id": "e9",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-682bc5b0c9a804e7902e3e51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le règlement technique peut prévoir des dérogations aux délais de raccordement prévus ci-dessus."
+    },
+    {
+      "id": "e10",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-682bc5b0c9a804e7902e3e51",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° pour les raccordements non-simples et lorsque la capacité souscrite est égale ou supérieure à 250\nm³, dans le délai prévu par le contrat de raccordement."
     }
   ],
   "actor": {
@@ -108,15 +128,20 @@
       "evidenceIds": ["e7"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The technical regulation may provide derogations from these connection periods.",
+      "evidenceIds": ["e9"]
+    }
+  ],
   "timing": [
     {
       "text": "Standard simple connections: 30 working days, or 60 working days where the distribution pipe requires road works or a network extension.",
       "evidenceIds": ["e1"]
     },
     {
-      "text": "Non-simple connections: the period in the connection contract, or six months from the firm order following the GRD's offer.",
-      "evidenceIds": ["e2"]
+      "text": "Non-simple connections: the period in the connection contract, or six months from the firm order following the GRD's offer (the order cannot be placed before the required permits and authorisations are obtained); for non-simple connections with a subscribed capacity of 250 m³ or more, only the period in the connection contract.",
+      "evidenceIds": ["e2", "e10"]
     },
     {
       "text": "Claim within 30 calendar days of the overrun; GRD pays within 30 calendar days of receiving it; complaint to the Regional Mediation Service at most three months after sending the claim.",
@@ -136,7 +161,16 @@
     "Extraction: the PDF has no article numbers; from PDF page 25 on, the passages are mechanically labelled 'Art. 25quinquies § 4' because the reproduced decree articles precede them. Section references (III.c.3 etc.) are the document's own headings.",
     "This is the text of the Walloon decree of 19 December 2002 (arts. 25ter and 25quinquies) as reproduced in the 2014 regulation; the current decree text, the indexed amounts for 2026 and later amendments were not read. Passages p-682bc5b0c9a804e7902e3e51 and p-a74be6ea03450246a1f0068f are context passages; the assigned ones are p-b610b178119fc59f4aa2722f (§ 3) and p-08355375c3f78cb4358ee995 (§ 2 of art. 25quinquies).",
     "For Flie: a project could hold the date of written acceptance of the connection offer and compute the indicative statutory date for the office, shown as research-based and unvalidated; Flie must not claim compensation is due.",
+    "Read and not claimed: art. 25ter § 4 (in an emergency the end customer may ask the CWaPE to order the GRD to connect within a period it sets, on pain of an administrative fine) and the procedure before the Regional Mediation Service after referral (§ 3, second to last paragraphs).",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

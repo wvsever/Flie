@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-189406a7-bc38-4f11-a484-00abfcd5bf3d",
   "kind": "threshold",
-  "title": "VLAREM II annex 1, rubric 55.1 (version from 3 November 2026 to 25 September 2027): foundation borings, borings for monitoring wells for soil and groundwater analyses or for environmental conditions, borings to meet legal obligations and geotechnical borings up to 2.5 m below ground level are not classified anywhere; outside protection zone type III deeper geotechnical borings and borehole thermal energy storage borings no deeper than the depth criterion of annex 2quinquies are not classified either; other vertical borings are class 3 up to the depth criterion outside zone III, class 2 if deeper or inside zone III (less than 500 m), and borings from 500 m are class 1 (rubric 55.2)",
+  "title": "VLAREM II annex 1, rubric 55.1 (version from 3 November 2026 to 25 September 2027): foundation borings, borings for monitoring wells for soil and groundwater analyses or for environmental conditions, borings to meet legal obligations and geotechnical borings up to 2.5 m below ground level are not classified under rubric 55.1; outside protection zone type III deeper geotechnical borings and borehole thermal energy storage borings no deeper than the depth criterion of annex 2quinquies are not classified either; other vertical borings are class 3 up to the depth criterion outside zone III, class 2 if deeper or inside zone III (less than 500 m), and borings from 500 m are class 1 (rubric 55.2)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
@@ -61,11 +61,11 @@
   "conditions": [],
   "exceptions": [
     {
-      "text": "Not classified anywhere: borings for monitoring wells for soil and groundwater analyses, borings for monitoring wells to meet environmental conditions for operating installations, borings to meet legal obligations, foundation borings, and geotechnical borings for ground-stability research up to 2.5 m below ground level.",
+      "text": "Not classified under rubric 55.1: borings for monitoring wells for soil and groundwater analyses, borings for monitoring wells to meet environmental conditions for operating installations, borings to meet legal obligations, foundation borings, and geotechnical borings for ground-stability research up to 2.5 m below ground level.",
       "evidenceIds": ["e1"]
     },
     {
-      "text": "Not classified outside protection zone type III: geotechnical borings deeper than 2.5 m, and borings for borehole thermal energy storage no deeper than the depth criterion on the map of annex 2quinquies.",
+      "text": "Not classified under rubric 55.1 outside protection zone type III: geotechnical borings deeper than 2.5 m, and borings for borehole thermal energy storage no deeper than the depth criterion on the map of annex 2quinquies.",
       "evidenceIds": ["e2"]
     }
   ],
@@ -85,8 +85,17 @@
     "Rubrics 46 to 56.2 are shown in the annex 1 version headed 'Rubriek 46 tot 56.2. (vanaf 2026-11-03 tot 2027-09-25)'. Codex lists a later version from 26 September 2027 whose text is not archived, so the thresholds may change from that date. Whether the archived version is in force on 9 December 2026 was not verified against the Belgian Official Gazette.",
     "Only the description and the class (1, 2 or 3; class 3 is a notification, classes 1 and 2 need an environmental permit) are read from each row; the further columns (codes such as W, T, N, M, A, B, O) were not interpreted.",
     "The depth criterion is a map in annex 2quinquies, not part of the quoted text. Drilling for these borings may be reserved to a VLAREL-recognised drilling company (discipline for vertical borings of rubric 55.1, lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b); non-classified borings also fall under part 6 of VLAREM II (art. 6.9.1.x, see research result P1-090). Neither was re-checked here.",
+    "The non-classified borings are taken out of rubric 55.1 only; a related activity can still fall under another rubric (for example pumping groundwater from a well under rubric 53).",
     "Whether a given site activity is classified, in which class, and who is the operator (contractor, specialised subcontractor or client) depends on the facts and on the permit or notification; Flie must not decide classification.",
     "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

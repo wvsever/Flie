@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
   "kind": "exception",
-  "title": "VLAREM II arts. 5.6.1.2.11 §§ 1-3 and 5.17.4.2.11 §§ 1 and 3-4 (underground tanks, versions from 1 January 2025): tanks permitted on 1 January 1993 (or with a renewal pending then), in use on 1 September 1991 without classification under the ARAB, or notified before 1 July 1993 are existing tanks, and remain so on permit renewal (also gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995); the distance and prohibition rules and the construction and installation rules for tanks, pipes and filling point do not apply to them, but their first general inspection was due by dates between 1997 and 2003 and periodic inspections follow afterwards",
+  "title": "VLAREM II arts. 5.6.1.2.11 §§ 1-3 and 5.17.4.2.11 §§ 1-4 (underground tanks, versions from 1 January 2025): tanks permitted on 1 January 1993 (or with a renewal pending then), in use on 1 September 1991 without classification under the ARAB, or notified before 1 July 1993 are existing tanks for flammable liquids and for group 1 and 2 dangerous liquids, and remain so on permit renewal (also gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995; group 3 dangerous liquids: tanks permitted on 1 May 1999 or with a renewal pending then); the distance and prohibition rules and the construction and installation rules for tanks, pipes and filling point do not apply to them, but their first general inspection was due by dates between 1997 and 2003 and periodic inspections follow afterwards",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -118,6 +118,16 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "In afwijking van het eerste en derde lid, worden voor bestaande houders voor de opslag van gasolie of stookolie die onder de toepassing vallen van rubriek 17.3.2.1.1, 1°, van de indelingslijst en bestemd zijn voor de verwarming van gebouwen, het algemeen onderzoek en het corrosiviteitsonderzoek of in vervanging de controlemethode zoals beschreven in artikel 5.17.4.2.8,§3, een eerste maal uitgevoerd vóór 1 augustus 2002."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8de4c898266316b00a8a4a4b",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§2. Als bestaande houders voor de opslag van gevaarlijke vloeistoffen van groep 3 worden beschouwd de houders waarvan de exploitatie is vergund op 1 mei 1999 of waarvoor de aanvraag tot hernieuwing van de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit op voornoemde datum in behandeling was bij de bevoegde overheid.\nDeze houders blijven bestaande houders, ook bij hernieuwing van de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit."
     }
   ],
   "actor": {
@@ -130,12 +140,16 @@
   },
   "conditions": [
     {
-      "text": "Existing tanks are those permitted on 1 January 1993 or with a permit renewal pending on that date, those already in use on 1 September 1991 that were not classified under title I of the ARAB, and those notified before 1 July 1993 under title I of VLAREM; they keep that status on permit renewal.",
+      "text": "Existing tanks for flammable liquids and for group 1 and 2 dangerous liquids are those permitted on 1 January 1993 or with a permit renewal pending on that date, those already in use on 1 September 1991 that were not classified under title I of the ARAB, and those notified before 1 July 1993 under title I of VLAREM; they keep that status on permit renewal.",
       "evidenceIds": ["e2", "e7"]
     },
     {
       "text": "For dangerous liquids, gas-oil or fuel-oil tanks under rubric 17.3.2.1.1, 1°, a), first filled before 1 August 1995 are also existing tanks.",
       "evidenceIds": ["e8"]
+    },
+    {
+      "text": "For group 3 dangerous liquids, existing tanks are those permitted on 1 May 1999 or with a permit renewal pending on that date; they keep that status on permit renewal.",
+      "evidenceIds": ["e12"]
     }
   ],
   "exceptions": [],
@@ -153,9 +167,17 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); arts. 5.6.1.2.11 and 5.17.4.2.11 are shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Chapter 5.6 covers classified storage of flammable liquids (rubric 6.4) and section 5.17.4 classified stores of dangerous liquids (rubric 17, groups 1-3 defined in art. 1.1.2); which regime applies to a given depot tank depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions.",
-    "Context read but not quoted: art. 5.6.1.2.11 §§ 4 and 6 and art. 5.17.4.2.11 §§ 2, 5 and 7 (existing tanks equipped with overfill, leak detection and cathodic protection by dates in 1998-2005; group 3 existing tanks; a replacement tank must meet all rules except the separation distances). For a renovation or replacement job, the replacement rule matters most: the new tank loses the existing-tank exemption.",
+    "Context read but not quoted: art. 5.6.1.2.11 §§ 4 and 6 and art. 5.17.4.2.11 §§ 5 and 7 (existing tanks equipped with overfill, leak detection and cathodic protection by dates in 1998-2005; a replacement tank must meet all rules except the separation distances). For a renovation or replacement job, the replacement rule matters most: the new tank loses the existing-tank exemption.",
     "'ARAB' is the Algemeen Reglement voor de Arbeidsbescherming. All first-inspection dates lie in the past; whether a given tank qualifies as existing depends on permit history Flie cannot verify.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

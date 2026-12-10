@@ -85,11 +85,31 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De lijst met relevante bewijsstukken voor de periode tot en met 26 april 2024 is opgenomen in bijlage 2 van dit reglement. De lijst met relevante bewijsstukken voor registraties die geldig zijn vanaf 27 april 2024 is opgenomen in bijlage 3 van dit reglement."
+    },
+    {
+      "id": "e9",
+      "sourceId": "antwerp-lez-regulation-2023-12-18",
+      "sourceSha256": "42ca882e13c811d7b9d0753d6f5bb6a954b888f53f4b3f7560af1d306f8ec06f",
+      "passageId": "p-2aaf63df5e5d14801892458d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5° de motorvoertuigen vermeld in artikel 2, §1, 2° en 3° van het LEZ-besluit die zich in toepassing van artikel 2, §5 van het LEZ-besluit binnen de in het LEZ-besluit voorgeschreven termijn moeten registreren, maar deze registratie pas verrichten na deze termijn."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "sourceSha256": "17924cb5278dc97fcf25d5966e20f10464335702ab971aff6981b612b3adaad1",
+      "passageId": "p-761ac3c954463815e1dbd353",
+      "versionId": "1535122",
+      "versionStart": "2025-12-15",
+      "versionEnd": "",
+      "quote": "§5. Als uit het EEG-certificaat van overeenstemming of uit een ander document dat door een overheidsinstantie is aanvaard, een andere emissienorm, een andere categorie of een ander brandstoftype voor het voertuig kan worden afgeleid dan de emissienorm, de categorie of het brandstoftype die in de LEZ-databank is opgenomen, dan kan de titularis van het voertuig de emissienorm, de categorie of het brandstoftype in de LEZ-databank laten aanpassen aan de hand van de voormelde documenten. Dat gebeurt door registratie bij de gemeente die een LEZ op haar grondgebied invoert, uiterlijk de dag na het betreden van een LEZ."
     }
   ],
   "actor": {
-    "text": "Plate holder of a vehicle whose data in the LEZ database must be adjusted under art. 2 § 5 of the Flemish LEZ order (for example a retrofitted or wrongly recorded vehicle).",
-    "evidenceIds": ["e1", "e3"]
+    "text": "Plate holder of a vehicle whose data in the LEZ database are to be adjusted under art. 2 § 5 of the Flemish LEZ order, that is where the EEC certificate of conformity or another document accepted by a public authority shows another emission norm, category or fuel type than the one in the LEZ database.",
+    "evidenceIds": ["e1", "e3", "e10"]
   },
   "action": {
     "text": "Apply for the data adjustment with the EEC certificate or other relevant documents within the term.",
@@ -103,14 +123,14 @@
   ],
   "exceptions": [
     {
-      "text": "Late registration: still possible within 30 calendar days of notification of the fine; if the proof of approval and of payment of the late fee reaches the fining officer by secured consignment in that period, the vehicle counts as admitted and the fine lapses.",
-      "evidenceIds": ["e4", "e5", "e6"]
+      "text": "Late registration (art. 2.2, 5°: vehicles of art. 2 § 1, 2° and 3° of the Flemish LEZ order that had to register under art. 2 § 5 of that order but did so after the term): still possible within 30 calendar days of notification of the fine; if the proof of approval and of payment of the late fee reaches the fining officer by secured consignment in that period, the vehicle counts as admitted and the fine lapses.",
+      "evidenceIds": ["e9", "e4", "e5", "e6"]
     }
   ],
   "timing": [
     {
-      "text": "Within the term of the Flemish LEZ order; late variant within 30 calendar days after notification of the fine.",
-      "evidenceIds": ["e2", "e4"]
+      "text": "Within the term of the Flemish LEZ order, which art. 2 § 5 of that order (archived version dated from 15 December 2025) puts at the day after entering an LEZ at the latest; late variant within 30 calendar days after notification of the fine.",
+      "evidenceIds": ["e2", "e10", "e4"]
     }
   ],
   "quantities": [
@@ -121,9 +141,17 @@
   ],
   "limitations": [
     "Archived coordinated text of the Antwerp municipal LEZ regulation as amended by council decision 2023_GR_00845 of 18 December 2023 (DOCX, SHA-256 42ca882e…); chapter 8 says the December 2023 changes take effect on 1 January 2024. Whether this text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
-    "The admission criteria themselves (vehicle categories and emission norms of art. 2 and the registration duties of arts. 2 § 5 and 4 of the Flemish LEZ order of 26 February 2016) are in the Flemish LEZ decree and order (sources flemish-lez-decree-2015, flemish-lez-government-decree-2016, flemish-lez-government-decree-2025-11-28), not in this regulation, and were not re-read for this proposition; fee amounts are in the separate Antwerp LEZ price regulation (source antwerp-lez-price-regulation-2026-2027).",
+    "Art. 2 § 5 of the Flemish LEZ order of 26 February 2016 is quoted from source flemish-lez-government-decree-2016 in its article version dated from 15 December 2025, which is later than this municipal text of December 2023; the wording the municipal text referred to when adopted was not compared. The vehicle categories and emission norms of art. 2 § 1 of that order were not re-read for this proposition; fee amounts are in the separate Antwerp LEZ price regulation (source antwerp-lez-price-regulation-2026-2027).",
     "Consequence stated in § 3: without a timely, approved registration the emission norm recorded in the LEZ database stays, so the vehicle is judged on those data.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }

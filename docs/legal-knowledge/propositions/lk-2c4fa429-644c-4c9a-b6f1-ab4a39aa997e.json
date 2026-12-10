@@ -95,6 +95,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het gemiddeld aantal tewerkgestelde werknemers waarmee rekening moet worden gehouden voor de toepassing van deze afdeling wordt op dezelfde wijze berekend als die welke wordt gebruikt voor het verzamelen van de gegevens betreffende het woon-werkverkeer van de werknemers door de federale overheid."
+    },
+    {
+      "id": "e10",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-bab55cdd9b7b09caa372ba17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedrijf maakt een diagnose die het volgende omvat :"
+    },
+    {
+      "id": "e11",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-1588274c9dfc7eaff091b962",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De scholen die naar behoren hebben voldaan aan de verplichtingen van het schoolvervoerplan in de betekenis van de artikelen 2.3.4 tot 2.3.20, zijn vrijgesteld van de verplichting om een bedrijfsvervoerplan op te stellen."
     }
   ],
   "actor": {
@@ -103,7 +123,7 @@
   },
   "action": {
     "text": "Draw up a company transport plan, submit it for advice to the works council or union delegation, send it to Brussels Environment and complete it on request.",
-    "evidenceIds": ["e5", "e6", "e7", "e8"]
+    "evidenceIds": ["e10", "e5", "e6", "e7", "e8"]
   },
   "conditions": [
     {
@@ -119,7 +139,12 @@
       "evidenceIds": ["e4"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Schools that have duly met the school transport plan obligations of arts. 2.3.4 to 2.3.20 are exempt from drawing up a company transport plan.",
+      "evidenceIds": ["e11"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -131,9 +156,17 @@
     "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), arts. 2.3.22 § 1-4, 2.3.23 § 1 2° and 2.3.25. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
     "Art. 2.3.23 (p-bab55cdd9b7b09caa372ba17) is a context passage outside the assigned packages.",
-    "Whether a temporary construction site counts as a 'site' (definition in art. 2.3.1) was not verified; the definition was not read in detail.",
+    "Art. 2.3.1 (read, not cited) defines 'site' as a building and its appurtenances, a zone of several buildings whose entrances are less than 500 m apart on foot, or the public space; 'bedrijf' as any public- or private-law legal person employing workers; and 'werknemers' as the staff under the company's authority, excluding workers under another person's authority and self-employed persons. Whether a temporary construction site counts as a 'site' is not answered by that definition. Art. 2.3.24 (action plan with mandatory actions) and art. 2.3.26 (implementation) were read but are not covered here.",
     "For a contractor, the more likely effect is that its workers are counted in a client's diagnosis when present more than ten days a month; Flie's presence records could support such a count only if the company chooses to provide it.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
   ],
   "review": null
 }
