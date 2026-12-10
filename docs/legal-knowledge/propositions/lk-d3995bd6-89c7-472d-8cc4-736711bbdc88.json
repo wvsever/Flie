@@ -108,33 +108,85 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "b) het in sub 2° bedoelde logboek."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-407d00c046de4acd9048f66a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 5. De bepalingen van de hiernavolgende paragrafen van dit artikel zijn van toepassing op koelinstallaties of warmtepompen met een nomi­nale koelmiddelinhoud van 3 kg of meer die gebruik maken van ozon­afbrekende stoffen en op koelinstallaties of warmtepompen die gefluoreerde broeikasgassen bevatten met een nominale koelmiddelinhoud van 5 ton CO2-equivalent of meer."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-407d00c046de4acd9048f66a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van de hiernavolgende paragrafen van dit artikel zijn niet van toepassing op hermetisch afgesloten koelinstallaties of warmtepompen die gefluoreerde broeikasgassen bevatten met een nominale koelmiddelinhoud van minder dan 10 ton CO2-equivalent of ozonlaagafbrekende stoffen bevatten met een nominale koelmiddelinhoud van minder dan 6 kg mits dergelijke installaties als hermetisch afgesloten zijn geëtiketteerd."
     }
   ],
   "actor": {
     "text": "Operator and manager of a refrigeration installation or heat pump above the § 5 thresholds, and the technicians doing the leak checks.",
-    "evidenceIds": ["e2", "e5", "e6"]
+    "evidenceIds": [
+      "e2",
+      "e5",
+      "e6"
+    ]
   },
   "action": {
     "text": "Carries out leak checks with suitable equipment, records them in the logbook, keeps an instruction card and an installation-bound logbook, and keeps refrigerant invoices and the logbook available for the supervising official.",
-    "evidenceIds": ["e3", "e4", "e5", "e6", "e8", "e9", "e10"]
+    "evidenceIds": [
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e8",
+      "e9",
+      "e10"
+    ]
   },
   "conditions": [
     {
+      "text": "§§ 6 to 8 apply to refrigeration installations or heat pumps with a nominal charge of 3 kg or more of ozone-depleting substances, or of fluorinated greenhouse gases of 5 tonnes CO2-equivalent or more (§ 5).",
+      "evidenceIds": [
+        "e11"
+      ]
+    },
+    {
       "text": "The logbook records at least commissioning date, refrigerant type and charge, works done, faults and alarms, refrigerant added with relative leak loss after each refill, refrigerant drained and disposed of, leak-check results, decommissioning measures and the name and recognition number of the person and company doing the work.",
-      "evidenceIds": ["e6", "e7"]
+      "evidenceIds": [
+        "e6",
+        "e7"
+      ]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Not applicable to hermetically sealed installations labelled as such holding fluorinated greenhouse gases below 10 tonnes CO2-equivalent or ozone-depleting substances below 6 kg (§ 5).",
+      "evidenceIds": [
+        "e12"
+      ]
+    }
+  ],
   "timing": [
     {
       "text": "Article version from 1 January 2026.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Leak-detection equipment detection limit of at least 5 g per year, used under light overpressure.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": [
+        "e3"
+      ]
     }
   ],
   "limitations": [
@@ -143,5 +195,13 @@
     "Extraction: the last item of § 8, 3° ('b) het in sub 2° bedoelde logboek.') is extracted at the start of the next passage, which also holds annex 5.16.8. The logbook items name the technician; Flie should store only what the operator needs and no more personal data than required.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
