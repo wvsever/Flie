@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/klip-fee-decree-2017.json)
 
+Explicit source-ID mentions in regulatory register: [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](../topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 - Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.

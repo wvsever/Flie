@@ -24,7 +24,7 @@ Sources: 1019. Passage ranges: 126669.
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
 - [Structured invoicing, tax and payment](topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md) (2 explicitly linked sources)
 - [Contracts, insurance and handover](topics/reg-600e2dda-9c52-4d23-9743-554e20fddcca.md) (1 explicitly linked sources)
-- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (1 explicitly linked sources)
+- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (3 explicitly linked sources)
 - [Privacy and retention](topics/reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd.md) (3 explicitly linked sources)
 - [Customer signatures on completed work](topics/reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d.md) (0 explicitly linked sources)
 - [Low-emission zones](topics/reg-a369e077-a654-4e3f-b307-d2831aaaa87f.md) (5 explicitly linked sources)
