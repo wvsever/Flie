@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1046. Passage ranges: 127819.
+Sources: 1048. Passage ranges: 135360.
 
 ## Extraction status
 
-- EXTRACTED: 1021
+- EXTRACTED: 1023
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -540,6 +540,7 @@ Sources: 1046. Passage ranges: 127819.
 | [Flemish framework decree of 14 July 2023 on enforcing Flemish regulation (Kaderdecreet Vlaamse Handhaving), consolidated](sources/flemish-enforcement-framework-decree-2023.md) | VERIFIED | EXTRACTED | 206 |
 | [Kaderdecreet Vlaamse Handhaving of 14 July 2023, Codex Vlaanderen consolidated text](sources/flemish-enforcement-framework-decree-2023-codex.md) | VERIFIED | EXTRACTED | 214 |
 | [Flemish decree of 5 June 2026 amending various decrees for the second general implementation of the Kaderdecreet Vlaamse Handhaving](sources/flemish-enforcement-second-implementation-decree-2026.md) | VERIFIED | EXTRACTED | 100 |
+| [Flemish government decree of 3 May 2019 amending various decrees on environment and agriculture (Gazette 26 September 2019, numac 2019014243), Justel text; art. 221 replaces the models of annex III of the central heating decree of 8 December 2006](sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md) | VERIFIED | EXTRACTED | 920 |
 | [Flemish government decree of 16 October 2026 on technical and legal-technical changes to decrees in the Environment policy area (incl. VLAREBO)](sources/flemish-environment-technical-amending-decree-2026-10-16.md) | VERIFIED | EXTRACTED | 81 |
 | [Flemish government decree of 23 May 2025 on environmental enforcement (Omgevingshandhavingsbesluit, Gazette 28 July 2025, numac 2025005435), Codex consolidated text](sources/flemish-environmental-enforcement-government-decree-2025-05-23.md) | VERIFIED | EXTRACTED | 328 |
 | [Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated](sources/flemish-exceptional-transport-road-protection-decree-2013.md) | VERIFIED | EXTRACTED | 38 |
@@ -597,6 +598,7 @@ Sources: 1046. Passage ranges: 127819.
 | [Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text](sources/flemish-vlarel-2010.md) | VERIFIED | EXTRACTED | 578 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III title III for the BAT conclusions on waste gas treatment in the chemical sector (numac 2025008482)](sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 186 |
 | [Flemish government decree of 1 June 1995 on general and sectoral environmental provisions (VLAREM II), Codex Vlaanderen open data, converted to plain text (the JSON is 19 MB)](sources/flemish-vlarem-ii-1995.md) | VERIFIED | EXTRACTED | 6324 |
+| [VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text as published on 10 December 2026, with the article versions from 11 and 12 December 2026 (a second dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)](sources/flemish-vlarem-ii-1995-codex-2026-12-10.md) | VERIFIED | EXTRACTED | 6621 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and three other decrees to implement EU air-quality rules (Gazette 1 December 2026, numac 2026008291); its amendments to VLAREM II take effect from 11 December 2026, Codex text](sources/flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 209 |
 | [VLAREM II annex 1 (classification list), rubrics 1 to 2.3.4.1, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.md) | VERIFIED | EXTRACTED | 10 |
 | [VLAREM II annex 1 (classification list), rubrics 10 to 15.6, version from 3 November 2026, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03.md) | VERIFIED | EXTRACTED | 6 |
