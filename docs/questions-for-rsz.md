@@ -5,7 +5,7 @@ Status, 3 December 2026, with questions 15 to 18 added on 5 December 2026 and 19
 ## How to ask
 
 - **Who asks.** A registered company's access manager, through the contact link on the [CIaO web service page](https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/index.htm) or the [Catena web service page](https://www.socialsecurity.be/site_nl/employer/applics/ddt/introduction/webservice.htm). The simulation questions (1 to 4) can only be answered for a registered company. The project maintainer may ask the general ones (5 to 18), with no company or person named; question 18 goes to RSVZ.
-- **What to send.** One question per message, with the source the question rests on, so the answer can be recorded against it. Never send real workers' data, national numbers or a company's credentials.
+- **What to send.** One question per message, with the source the question rests on, so the answer can be recorded against it. [Dutch drafts](questions-for-rsz-drafts-nl.md) of the open RSZ questions are ready to adapt and send. Never send real workers' data, national numbers or a company's credentials.
 - **Recording the answer.** Add the date asked, the date answered and the answer to the row, link the answer's document in the [source manifest](belgium-sources.md), and add a progress note to the open question. An answer by e-mail is official guidance, not the law. Close the open question only when its own evidence criterion is met.
 
 ## Simulation access and onboarding

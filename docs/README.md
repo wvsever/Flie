@@ -34,6 +34,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Legal texts read on 6 December 2026: second reading, what they say and what Flie should do | [docs/legal-analysis-2026-12-06.md](legal-analysis-2026-12-06.md) |
 | Decisions awaiting the owner: one checklist | [docs/owner-decisions.md](owner-decisions.md) |
 | Questions for RSZ, to ask and record (open) | [docs/questions-for-rsz.md](questions-for-rsz.md) |
+| Dutch drafts of the open RSZ questions, not sent | [docs/questions-for-rsz-drafts-nl.md](questions-for-rsz-drafts-nl.md) |
 | Declined proposals and rationale | [docs/refusals.md](refusals.md) |
 | Delivery and operational risks | [docs/risks.md](risks.md) |
 | Test and release evidence | [docs/test-and-release-evidence.md](test-and-release-evidence.md) |
