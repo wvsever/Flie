@@ -137,15 +137,7 @@ interface LegalSource {
    * in them is opened or run here.
    */
   readonly ext?:
-    | 'pdf'
-    | 'json'
-    | 'html'
-    | 'fisconet'
-    | 'eurlex-text'
-    | 'codex-text'
-    | 'xlsx'
-    | 'docx'
-    | 'zip';
+    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'docx' | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -10952,6 +10944,21 @@ const SOURCES: readonly LegalSource[] = [
     excerptOf: {
       originalSha256: 'd96a972162458d1416cb71e6d0db452272f4865859cb847dc37188df4f1ae8b9',
       pages: '58-409',
+    },
+  },
+  {
+    id: 'brussels-electricity-technical-regulation-coordinated-2026-04-01',
+    title:
+      'Brussels electricity distribution technical regulation, coordinated version at 1 April 2026 with the changes of Brugel decisions 305 and 380 marked, Sibelga (unofficial coordination)',
+    url: 'https://www.sibelga.be/asset/file/78ad96bc-e591-11ef-9dff-005056970ffd',
+    how: 'browser',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc',
+    excerptOf: {
+      originalSha256: '501973c61ce69e005f8e6bfe1ef530a568b061b7389f816a7356770e5079763c',
+      pages: '1-194',
     },
   },
   {
