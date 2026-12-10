@@ -4,7 +4,9 @@
   "kind": "definition",
   "title": "VLAREMA art. 1.2.1 § 2, 84° and 85° (version from 23 July 2026) with arts. 6.1.2.1 § 1 (version from 8 April 2024) and 6.1.3.1 (version from 23 July 2026): a waste carrier is a person who professionally transports waste on behalf of third parties, including occasional transport as part of a broader professional activity, and must be registered for waste transport (OVAM keeps a public register); a waste producer that makes its own arrangements for its own waste is excluded from registration as collector, dealer or broker",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -75,42 +77,70 @@
       "versionStart": "2014-09-22",
       "versionEnd": "",
       "quote": "Vervoerders van afvalstoffen die, in uitvoering van artikel 26 van de richtlijn 2008/98/EG van het Europees Parlement en de Raad van 19 november 2008 betreffende afvalstoffen en tot intrekking van een aantal richtlijnen, zijn opgenomen in een register in het Brusselse Hoofdstedelijke Gewest of in het Waalse Gewest of in een van de staten van de Europese Economische Ruimte zijn geregistreerd of erkend, worden beschouwd als geregistreerde vervoerders van afvalstoffen op voorwaarde dat ze beschikken over een ondernemingsnummer als het Belgische bedrijven betreft, of over een btw-nummer als het buitenlandse bedrijven zijn."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-7ba4fac81b153dd72a1dfaca",
+      "versionId": "1499491",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "De vervoerder van afvalstoffen die wordt beschouwd als geregistreerd vervoerder overeenkomstig artikel 6.1.4.1. moet dit op vraag van de bevoegde autoriteit aantonen."
     }
   ],
   "actor": {
     "text": "A natural or legal person that professionally transports waste on behalf of third parties.",
-    "evidenceIds": ["e2"]
+    "evidenceIds": [
+      "e2"
+    ]
   },
   "action": {
     "text": "Is the waste carrier to whom the registration duty of art. 6.1.2.1 § 1 applies (registration for the transport of waste, unless only in transit through the Flemish Region).",
-    "evidenceIds": ["e2", "e3"]
+    "evidenceIds": [
+      "e2",
+      "e3"
+    ]
   },
   "conditions": [
     {
       "text": "Transport of waste means bringing waste from one place to another by public road, rail, waterway, air or pipeline.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     },
     {
       "text": "Professional includes transport within a professional activity even when it is occasional and part of a broader activity, but the definition requires transport on behalf of third parties.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": [
+        "e2"
+      ]
     },
     {
       "text": "A collector, dealer or broker that transports waste itself also needs a carrier registration.",
-      "evidenceIds": ["e6"]
+      "evidenceIds": [
+        "e6"
+      ]
     },
     {
       "text": "Carriers registered in Brussels, Wallonia or another EEA state are deemed registered if they have an enterprise number (Belgian) or VAT number (foreign), and must show this on request.",
-      "evidenceIds": ["e7"]
+      "evidenceIds": [
+        "e7",
+        "e8"
+      ]
     },
     {
       "text": "OVAM publishes a register of carriers registered in the Flemish Region.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "A waste producer that makes its own arrangements for the waste it produces is excluded from the registration duty as collector, dealer or broker.",
-      "evidenceIds": ["e5"]
+      "evidenceIds": [
+        "e5"
+      ]
     }
   ],
   "timing": [],
@@ -122,5 +152,13 @@
     "For Flie: the office could record each carrier's registration as stated by the carrier; Flie does not query the OVAM register.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -4,9 +4,7 @@
   "kind": "exception",
   "title": "No authorisation needed to read the National Register number from an eID or certificate, or to use it solely to identify and authenticate a person in an IT application of a Belgian-law institution, but no other use and only via an encrypted conversion file to the provider's own identifier (National Register Act art. 8, §§ 2, 3 and 5)",
   "jurisdiction": "BE",
-  "regulatoryIds": [
-    "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
-  ],
+  "regulatoryIds": ["REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"],
   "evidence": [
     {
       "id": "e1",
@@ -91,53 +89,36 @@
   ],
   "actor": {
     "text": "A private or public institution under Belgian law that offers an IT application, and recognised electronic-identification service providers.",
-    "evidenceIds": [
-      "e2",
-      "e7"
-    ]
+    "evidenceIds": ["e2", "e7"]
   },
   "action": {
     "text": "May, without a prior authorisation, take note of the National Register number when reading an electronic identity card or receiving a signature or authentication certificate, and use it solely to identify and authenticate a natural person in its IT application.",
-    "evidenceIds": [
-      "e1",
-      "e2"
-    ]
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
       "text": "The provider of the IT application keeps an encrypted conversion file linking the National Register number to its own identification number, and uses that file only to retrieve its own identifier for the person who wants access or whose data are exchanged with another provider.",
-      "evidenceIds": [
-        "e4",
-        "e5"
-      ]
+      "evidenceIds": ["e4", "e5"]
     },
     {
       "text": "The provider does not use the number for any other purpose unless authorised by or under a law, decree or ordinance or by the Minister of the Interior.",
-      "evidenceIds": [
-        "e3"
-      ]
+      "evidenceIds": ["e3"]
     }
   ],
   "exceptions": [
     {
       "text": "An electronic-identification service of assurance level high or substantial recognised under the royal decree of 22 October 2017 (or a public user-and-access-management service) may use the number to identify a person who wants remote access to such an application, without authorisation.",
-      "evidenceIds": [
-        "e7"
-      ]
+      "evidenceIds": ["e7"]
     },
     {
       "text": "Where the IT application is offered by a foreign undertaking, the use for identification and authentication is free of authorisation only if that use is itself authorised by or under a law, decree or ordinance, by the Minister of the Interior or by another competent body (art. 8, § 3, second paragraph).",
-      "evidenceIds": [
-        "e8"
-      ]
+      "evidenceIds": ["e8"]
     }
   ],
   "timing": [
     {
       "text": "Signature or authentication certificates containing the number may be kept without prior consent for as long as needed to prove the signature or the authentication.",
-      "evidenceIds": [
-        "e6"
-      ]
+      "evidenceIds": ["e6"]
     }
   ],
   "quantities": [],
@@ -168,5 +149,14 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
+    "propositionSha256": "ce138a022ec7aa03e686147834029e692c74d09c1e0449ef846d92b35635f9a7",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 8 of the National Register Act allows the number for identification and authentication in an application without prior authorisation and forbids other uses unless authorised; the quote now includes that exception. Use by a foreign sign-in provider stays open as noted."
+  }
 }
