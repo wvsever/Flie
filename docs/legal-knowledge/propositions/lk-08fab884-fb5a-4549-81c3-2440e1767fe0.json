@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+  "kind": "definition",
+  "title": "Factors creating a PDOK (construction fund) social debt for invoice withholding",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderneming valt onder de bevoegdheid van het Paritair Comité van het bouwbedrijf (PC 124), maar niet alle gegevens met betrekking tot de brutovergoedingen van de werknemers tot en met het voorlaatste vervallen kwartaal zijn in het bezit van het PDOK; en/of"
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderneming is meer dan € 70,00 aan bijdragen verschuldigd in het stelsel van weerverlet- en getrouwheidszegels; en/of"
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-0ee4bffe381d021be804e4ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De buitenlandse onderneming die niet geïdentificeerd is als actieve werkgever in België, maar die een buitenlands identificatienummer heeft en die onder het toepassingsgebied van PC 124 valt wat betreft de betaling van een bijdrage voor weerverlet– en de getrouwheidszegels."
+    }
+  ],
+  "actor": {
+    "text": "A PC 124 (construction) undertaking, including a foreign undertaking with a foreign identification number liable for weather and loyalty stamp contributions.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Is treated as having a social debt towards PDOK if PDOK lacks gross remuneration data up to the penultimate elapsed quarter, or contributions to the weather-delay and loyalty stamp scheme are owed above the threshold.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Remuneration data up to and including the penultimate elapsed quarter.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "More than EUR 70.00 owed in weather-delay and loyalty stamp contributions.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "Verify the EUR 70.00 figure and the PDOK conditions against art. 30bis § 3/1 and the fund rules.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "6d0eb6ecddc75e76e6a31db40cdc4e3110ecd5eedbddac0565b17859bd56812f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the RSZ withholding overview (guidance, not law) was read; it lists missing PDOK wage data to the penultimate quarter, more than EUR 70 owed in weather and loyalty stamp contributions, and foreign PC 124 undertakings as factors for a PDOK social debt; this concerns construction companies directly."
+  }
+}

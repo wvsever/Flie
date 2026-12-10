@@ -274,7 +274,7 @@ describe('readyCheck', () => {
                 obligation: 'declaration-of-works',
                 ruleVersion: 2,
                 state: 'not-applicable',
-                reason: 'below-threshold',
+                reason: 'below-declaration-threshold',
               }),
               attendance === 'unknown'
                 ? evaluation({

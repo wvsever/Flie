@@ -2,297 +2,296 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-49a7e59d26a251c9b27a9470`
+Batch identity: `rb-5315b2ce6dc894581a9a809d`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-fb513bae0e2b511ab1ce037b61596dc6
+## rq-c964013aebe64bdca9fb00ba05f4f952
 
-- Source: [walloon-swcs-general-credit-rules-2026-10-08](../generated/sources/walloon-swcs-general-credit-rules-2026-10-08.md)
-- Archived SHA-256: `b5ed38ee2ca3e0975450ca1f7a200a3b1ab1bc5c3c59ae5527683ca184507482`
+- Source: [eu-construction-products-regulation-305-2011](../generated/sources/eu-construction-products-regulation-305-2011.md)
+- Archived SHA-256: `631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Passages: 8; candidate signals: 14
+
+Topic hints: REG-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-09e305544fdd03a3ab1cb5f7`
-- `p-d74657b5b54b27f1621f9b52`
-- `p-0935e50dd6d625d402f5ec94`
-- `p-f4d7f7713fabc413cc0fa2a0`
-- `p-4314d1c3ac74df58ad3e2b8f`
-- `p-77cdaa4ee32a346acd36866d`
-- `p-7add1be9735a75526576941d`
-- `p-6dbb3deb43dd952c7dd60888`
-- `p-b97142090c2014bb694c05f4`
-- `p-310d68e1ad601a642149ca91`
-- `p-e3ef755abf093e55bc15cb85`
-- `p-2d82204ce266fc6c1614e792`
-- `p-629a5d78a40abdd576587cfc`
-- `p-1d75e6e03a28cff1c7708b97`
-- `p-6635bb2fa93f43a8d1b43985`
-- `p-3a879a2503fd85f5b6a55709`
-- `p-3e27d9e3649bf1c533b19288`
-- `p-0fafd20984e44d4a4406e6a7`
-- `p-1234dbe1448c9b5a7309012d`
-- `p-51f8d7efefe65061f8f409d5`
+- `p-06bbd710af201aa2c94788f5`
+- `p-9826552bb37eb70ed64ccb23`
+- `p-8add0ade49d3822cde2f48a2`
+- `p-6d4506eecc589f6329562f1f`
+- `p-db4ce79ad3f528fb66741cd1`
+- `p-e0e1b5e02ad5e191250e19cb`
+- `p-91b477945ad1e4213ad6da7d`
+- `p-be1ce323eae4987a549c2340`
 
-## rq-4540afa0f3500283d94bd15e0d684f4b
+## rq-0155f79d0565bd978302b8f638f0eb84
 
-- Source: [walloon-swcs-specific-credit-rules-2026-10-08](../generated/sources/walloon-swcs-specific-credit-rules-2026-10-08.md)
-- Archived SHA-256: `6bffdaf14c56fbac398d430d5bbe92016d5a6fc87bec7dc213012e0af5c8feba`
+- Source: [eu-cyber-resilience-act-2024-2847](../generated/sources/eu-cyber-resilience-act-2024-2847.md)
+- Archived SHA-256: `03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 10
+- Passages: 20; candidate signals: 63
+
+Topic hints: REG-08eb28ef-900f-4ffa-bde0-51784be06bad.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eabd7d66ed7c362fc81884bf`
-- `p-9ed164867f27f04d1d7bcb11`
-- `p-f58c0d090b3c2948dfb4bf9a`
-- `p-9ddda15b426b0281cda4358d`
-- `p-23d444d4c22004e57ed52fd6`
-- `p-58582e766ee7a6f510e17582`
-- `p-1d7bed6eacf7d9d4fe9d562b`
-- `p-4938ff72a3722bbb8a207a81`
-- `p-9cfe7e49e3d955d2bac7f31f`
-- `p-b7f3970aaf59e2561bf26c50`
+- `p-aee8b647a6157ac6d41e562c`
+- `p-d5b0479adce21af9418bb085`
+- `p-bac246b027fe8835a6202f20`
+- `p-6c5481ece1662f94d9ef3809`
+- `p-0591af909d6aeded24f6a20e`
+- `p-6a6c54b62d07b449f266d09c`
+- `p-2ce5951e53591bfc506c015a`
+- `p-3127a5830a523b22f2b56ef4`
+- `p-5fa4fd6b0aa9b82ac95b1ef5`
+- `p-cae60e611a5cfc2f0bb48843`
+- `p-50de55d9825793d0320e6190`
+- `p-ac2ba0906e32ff973ae74143`
+- `p-620b4310a372346fd72d7f96`
+- `p-c7cfc5ec1218f93911d33a99`
+- `p-163ade5495d7e55935bb6611`
+- `p-429321872cd9df13cd0e37d3`
+- `p-a64c4fd7451e46c5aa055a30`
+- `p-de99a811566a62f4972ad1f4`
+- `p-fb402064d1bc1f7fe7f5be14`
+- `p-e277fbb8634d16af1cf2f937`
 
-## rq-27b888fc96747fd39977d46f59def11f
+## rq-885b7e738b88a1eddd00924f957004eb
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-cyber-resilience-act-2024-2847](../generated/sources/eu-cyber-resilience-act-2024-2847.md)
+- Archived SHA-256: `03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 42
+
+Topic hints: REG-08eb28ef-900f-4ffa-bde0-51784be06bad.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-063abb7fce51bdeee5a6c66e`
-- `p-652424306dd66dbd04de2f50`
-- `p-43959f59bb3778f56d42d1da`
-- `p-b0169170d02756f7126f5aec`
-- `p-203c921bbc7ed736af58bb08`
-- `p-227f2c99149e941ca79a6b60`
-- `p-328be7ac383bd3bbcd4e2509`
-- `p-26066648c721828e290e4724`
-- `p-e178925e65634f1abd374fc8`
-- `p-138410d5ff182d80f5938b68`
-- `p-c101cfabd17a0744c5731e76`
-- `p-a43128f46d5318b9d018d716`
-- `p-3a5d89539c856cf499ca47f2`
-- `p-8e2a3ff17ca75efd99725f4f`
-- `p-0262b4d61b0438ef310e695c`
-- `p-52426989cb0d6f3a006d0707`
-- `p-69d3c57c9f5e8830bfa713ee`
-- `p-c308f8b639630619811c8a45`
-- `p-e7f9abee716d6ead4bf9f22d`
-- `p-4b705c1a84f92607ed77d151`
+- `p-d47f090a0aeb12a19d2017cd`
+- `p-2856719725e1360c89075a0b`
+- `p-70201ad3917d77b3225f5446`
+- `p-d58d4c99c8b96a7c326aac81`
+- `p-1f6585d7606fee7edb887523`
+- `p-28aae49905f03ac97925a8b2`
+- `p-e4e4207ee84d22904546eb59`
+- `p-52dbd92f5d3c35e82230bc4e`
+- `p-6199955983d02d7f4f54d751`
+- `p-3c8870a2d39533fbeb024200`
+- `p-dbd6799109ecadcf5c259c64`
+- `p-12d3fe6a46ba66ba8254a970`
+- `p-efc6e85b9622a9eb90c5966e`
+- `p-07abeb13e4cb95d78b2ce8ca`
+- `p-a36abb8c0ace6dfea98a2293`
+- `p-2eed9fe19be3832cb65e5248`
+- `p-249570f3728362175178548c`
+- `p-6f798006bf19e36545181ae6`
+- `p-1c46f11bc81f9ee646d54d42`
+- `p-9a55059a66d01da99500946f`
 
-## rq-bf7f7e327ed1e8cbfc7df50977ad988e
+## rq-f9402c742d30f354eb21d1d92badb014
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-cyber-resilience-act-2024-2847](../generated/sources/eu-cyber-resilience-act-2024-2847.md)
+- Archived SHA-256: `03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 44
+
+Topic hints: REG-08eb28ef-900f-4ffa-bde0-51784be06bad.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-771178e4009b6f5516e157f3`
-- `p-fd85d49e7c63c235c0b08379`
-- `p-422bc288d7e1145cb4077c43`
-- `p-ae757bab74ac5fc189f411be`
-- `p-3ac2d3f5d66682bc741a8ad3`
-- `p-4f89f06bc48ebdf8079e785e`
-- `p-f3eb0c533ca138da8d1312a7`
-- `p-8ca93776bce6578b7d38fd65`
-- `p-1141ac1e2300f29101c326eb`
-- `p-53aa2f77d4425d1a35ff4921`
-- `p-240c75c111d8de29b897508b`
-- `p-75656e5b23840940bfc32523`
-- `p-acd48dc499ae2a95b0c0be03`
-- `p-7d1fca9f804201ebb190a8d3`
-- `p-26495354f4dcec2702b6f0e3`
-- `p-cd852ea3947e063d85e7a10d`
-- `p-6934cfe2e348971bd9be8097`
-- `p-fa007d149b67b6ee63209b6b`
-- `p-98371a14af2e97486007905f`
-- `p-c9963e3481ea59b962426b90`
+- `p-3cc1963c2384081e26f0fc76`
+- `p-f4880c3a8e7b7e121fcc507e`
+- `p-5a475fc62f25c8b6e78a3f45`
+- `p-683c7a2034df819d1dbd5298`
+- `p-ae93782e4e850ecc4fede35e`
+- `p-46424cd8ce0984b8fde18b74`
+- `p-c0db29d5ab3603bb0049096a`
+- `p-1c6e3f4e76c7105e0e281604`
+- `p-691902670af0a4ad250875fd`
+- `p-7ea38533c7948b1656214533`
+- `p-44458bced83acb6b9d3847f9`
+- `p-a0c3a49d0fc32770473290f3`
+- `p-ae81753b1dc892b0e30ee769`
+- `p-18ce444508f3fcf450a9c098`
+- `p-9f6b8f2c9684b025505a16cb`
+- `p-e2f519f3f8a43cb081d34382`
+- `p-af5bbe5240fe3e8497193565`
+- `p-c26c22167bff569ba9e2fafb`
+- `p-3ea3848bfd46c583fe14ae28`
+- `p-95f2917b4ea821237ae53b75`
 
-## rq-c9dfed575a52f29ac7053ece2158168c
+## rq-6ca4900031c7b906138c183544fd02ba
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-cyber-resilience-act-2024-2847](../generated/sources/eu-cyber-resilience-act-2024-2847.md)
+- Archived SHA-256: `03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 1; candidate signals: 4
+
+Topic hints: REG-08eb28ef-900f-4ffa-bde0-51784be06bad.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7d4919b81435ba5b45799c83`
-- `p-8ac78d5efe0b9432e37ca16e`
-- `p-956a662cd1a6b047cd4c5b71`
-- `p-5053c8c4a4c5952c6afa5aa8`
-- `p-0b1e40befd9b858c640834f4`
-- `p-6dfaacf4d9d2a1fef5a98124`
-- `p-2b4b41b4b942023a5597ddb8`
-- `p-6015753682fe96bc2f5ec1c2`
-- `p-da74c2f00fc809d9a88d6cc0`
-- `p-0ea9e4a10123917f10aac2be`
-- `p-4810c18fd83cc936a08a781a`
-- `p-9535291af0b149a272a098e6`
-- `p-f1f475607d3557d736bc9c66`
-- `p-9d5c6a34e85e02db1ba89fa4`
-- `p-978629b1c8306e9407024480`
-- `p-7befda7265dfdb2808cddcbc`
-- `p-206d6c5150f782893a64f2b3`
-- `p-0708f399f9f6106cf8b0c29b`
-- `p-424290d7ec4551a9730764a0`
-- `p-dfc73437feed00026ee1919b`
+- `p-4b98b2fe1aac4d0455735ac6`
 
-## rq-a73a365d5f6525d323790ec707e56312
+## rq-320e3113d75061ff50101de15c2bf909
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-driving-times-regulation-561-2006](../generated/sources/eu-driving-times-regulation-561-2006.md)
+- Archived SHA-256: `fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 18; candidate signals: 31
+
+Topic hints: REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0e6dd69474916dbeff40b26b`
-- `p-f1a2cea4f78ac13002f9bf5d`
-- `p-7dd217a2a2505af0bdab6658`
-- `p-7a17f6c11b172005663ad719`
-- `p-0fd99f15d8c3edecd5bbea8c`
-- `p-a689cf93bd22a0b3b6e3ff04`
-- `p-3638a4c8f2673837885658f0`
-- `p-4836dc6ffe8be292e63f2aa4`
-- `p-ce4b84bcdfed9b914d199108`
-- `p-b96a2ea4e4b250575e640922`
-- `p-bbf6d1001bc9e62be42a054e`
-- `p-c0d913a556d91705e251bbe9`
-- `p-a37698555656bf39ff6193d3`
-- `p-89592c39922ab59ddd3cd342`
-- `p-3cf82bfb7b0171d7111a42b3`
-- `p-735d905521ae25a8e09e2429`
-- `p-cf8b087afdbf2774bd19e0fa`
-- `p-c148288a303427d86ec66ad4`
-- `p-bf413e3fd08c9985cb4aa026`
-- `p-63db717f81d870481a102569`
+- `p-e60dff5f537b72c9c446f65b`
+- `p-d6d594c922620a5b29238f4c`
+- `p-692f602701e8a677534ade7b`
+- `p-89157d453c5f447969795d2a`
+- `p-bf7ee8031c289f85a3aba260`
+- `p-a694eb58040964469d49c634`
+- `p-3f4f37bb7faea5ce62cab6e5`
+- `p-c4e0ba37c246db2f8ff62221`
+- `p-e6a8c82940e533d332731ddd`
+- `p-dff2c51fd8e1e8bb43f7bf65`
+- `p-0dd34a098fbfa7aaed8a5f6d`
+- `p-b76dab1a6ad2312fc7c0fe8a`
+- `p-fe616a4d15027f2ee92e0028`
+- `p-fd856007f6110d12b0b62d22`
+- `p-27fb00d3ab79d475d2d7a206`
+- `p-292e50341d63a252b77b1523`
+- `p-0272ecf07468bc93578f3703`
+- `p-7addc1c2f58720f7775614e6`
 
-## rq-4b5de33919a040ba17883d5f852cebac
+## rq-f73e7e41270df419eca52ec46472b143
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 79
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aad5ac03bb51549e5f7b0aa6`
-- `p-acb42c91ae782498631675dd`
-- `p-9dde768243a2bbf777de5175`
-- `p-c335b3324d71468cf3b9eac6`
-- `p-0025d78dc7ef588207adaaea`
-- `p-48d8544faf7d49a691f85713`
-- `p-5782555e3720b16192360b31`
-- `p-7a4e0e50e2f41e540177cc73`
-- `p-e59e3aa1fafc5abfc2aabe38`
-- `p-2b8830db107ce5399026868e`
-- `p-143fb5f249a19be2781b8d1c`
-- `p-b7e07fd1738b6eb9896b0d82`
-- `p-a1f4718fdb9fd0e2da49b100`
-- `p-c2dcd596baf51c73614dfe76`
-- `p-7eeeab1c9dda9fa62cce61d0`
-- `p-315e39c843cdfee7562523a9`
-- `p-c26ddf30f7927b4baacbc4ec`
-- `p-49c0e210fc0f451fe7d63cae`
-- `p-8536d5533fee1af112ce09f8`
-- `p-556a703e4be12dccba1fb267`
+- `p-8e72a10fbf4c5c76300132fc`
+- `p-4950824e32a38882a68b9c0c`
+- `p-94a5840cd3e622a298e83846`
+- `p-390bfea214050a4fa659cf79`
+- `p-d7c1328bc6c06cbbe632c931`
+- `p-17ce83cbc9f52e6225dd42b1`
+- `p-dc213f520dbafc20b312bb1a`
+- `p-68c90cf2a98151712327a058`
+- `p-e1bd7d07dba2dcd75fae0e50`
+- `p-5e52f37ed1fa5b543d73083d`
+- `p-5f8eaf41c34cb8fa28b4e40b`
+- `p-e7c29188ad0368c69169cf2c`
+- `p-5f7515f155a04f1275352373`
+- `p-490fc77ea106711239c4d58f`
+- `p-379dcb4c6dcc4cfd904b424d`
+- `p-2071a4eeb35607c0ab541495`
+- `p-b30ff9f2b5c225d8d4686577`
+- `p-8c2bac1253f4d81602d970e0`
+- `p-47a8a1ef55f2e72bf7542a99`
+- `p-cc5e4356a4495308874bdfb3`
 
-## rq-3a993b22849e67c8948185d1ee4a131e
+## rq-3769513d4ecb551b9882b7d1f02e881c
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 32
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-36a1d8eac12d5a997e51b25d`
-- `p-56ad9b5604799cd1e65a141f`
-- `p-e5dc799adf0da2fd9735501c`
-- `p-25f96ce49589f97b41c20e5c`
-- `p-101893a92d6b772e8613ecde`
-- `p-4c25e097e93177b79902bc43`
-- `p-e67b027dd6b52396189c396f`
-- `p-f06a5fffda204ae7d341c9cf`
-- `p-c2c248f5f216959b87ddf75b`
-- `p-8d3cba2f2042e435095fa80a`
-- `p-c4f0d0bace03f62c45a14569`
-- `p-b495f743b782c6b9a51a978f`
-- `p-f31c2ecb078f9088f6871a1a`
-- `p-7e5e03e1a9bbd90ae1ac9834`
-- `p-eb567b19dde22a0d684354c3`
-- `p-dce9ba6b52d41e1b64178415`
-- `p-aafc3b9b5e26183f2c3073d8`
-- `p-e88287bf63b9227a31d8ae20`
-- `p-990d6300e8b72b12be14e920`
-- `p-e5690afae7efd845f5c29fe3`
+- `p-d8ff2740fe06bb99e84d9799`
+- `p-2403ea37ed29be57553878f1`
+- `p-f3aba5e9c3385bb734a1b8d2`
+- `p-8da1d7181094c6dd2181294e`
+- `p-fdbc8c86f44b9a57ad97e46a`
+- `p-bb6ddc02ae00df48cda1a69b`
+- `p-aede859d3e3f2c056252a737`
+- `p-e618dbead0a7d42b62a6950f`
+- `p-a4b0924c5eed93d4a4666145`
+- `p-f6681088731e18249f2fa385`
+- `p-4c80839fd87006e9be3cee09`
+- `p-a78c1685ac2239c6e6427d12`
+- `p-237e611b9d463dc96980cbf6`
+- `p-e16bfb4ec300d84f21c00098`
+- `p-004c21deeb1361417d7fe460`
+- `p-1aa792e7cebaa864343ac422`
+- `p-3afd2c2d07be151bb35ddc23`
+- `p-4e90a607778a95c1a085284e`
+- `p-b6d0170777f13c92489aba9a`
+- `p-351054f99b41e6e3bc80eae3`
 
-## rq-7223025b14ed6a0d6fa87919c052b85c
+## rq-31c80842cbb3c5637b2a4191af7dcc91
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-85fa0c839ddc79a3f62b7ed4`
-- `p-391cdea3638a42cbcbabdc62`
-- `p-9312bd3e00f5aa049446d534`
-- `p-34a955752e4652ac2f111ac4`
-- `p-5b417534d646beb4cd9ac1f9`
-- `p-93b53a1e93261e422ba087bd`
-- `p-cdae672e6d6c2b2309b9285f`
-- `p-bdd619160b69543118f2a8a9`
-- `p-5a352056dcc03328f6ada57f`
-- `p-44e40cfa7f48f5ee3efa0773`
-- `p-5ffa9114c10d5f3e5ae1e8aa`
-- `p-82a896a70796f68a365789f4`
-- `p-e73ce72f3cda62c748bc6881`
-- `p-5a0aa9e2879ca7f4a86d1138`
-- `p-d65eb4c9f6de33cf7f07fe74`
-- `p-9f5883111e8256d5bdcb8569`
-- `p-5634a9e78fa6fc4673e3c8d3`
-- `p-f4a4a91daf4f9a1af93887a2`
-- `p-e7b81e643c1dd44d2757705e`
-- `p-89c1c32b407516b66ddca9ff`
-
-## rq-c77e57bf6d357901a6e55c8633059aa3
-
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3762baa3b131ac71e8e223c7`
-- `p-f5985add0a09645fc455e61a`
-- `p-3ea50d50f721b98fbea1652d`
-- `p-e07498b39ef080b5f1a45636`
-- `p-5bf16b0b65933bcd5ebf51b6`
-- `p-0fda362c38815dc632b11298`
-- `p-8971be60c44f17de7bde2a13`
-- `p-1b2c6396fabf02abfde72c82`
-- `p-839e6fb675ba85bffad2cb9e`
-- `p-f72e76e85a16e7e3c31d2bac`
-- `p-95a535f3bcf0ac4ae94cf808`
-- `p-9006323651ea80c5df247e5a`
-- `p-8b693013d3c77086534d4b8e`
-- `p-3d13c769330c0c0df2431294`
-- `p-bc3f373739af9f81559421a0`
-- `p-2ed81c5cc9510681029d58e4`
-- `p-f57276542ab7e4fa3e53f227`
-- `p-5c0dba1dd3e89c5174f5b304`
-- `p-28eefec53312bae8ac0cefb1`
-- `p-8508f33af37a846a2c9b72d4`
+- `p-a48a8ad8fb075c61bac9137b`
+- `p-f78c36efdfb20f94ff398ec4`
+- `p-bf4755598f9044868957a643`
+- `p-976a21f10f64377fd35d0e18`
+- `p-db7843e5a8a295072d675298`
+- `p-a50ed259580cb66db91f738d`
+- `p-11ed70b68c308d2ac21d57aa`
+- `p-97e3c9b675abaa75e28e2043`
+- `p-666d71934315c7f718d73d7c`
+- `p-423f1dd1e70b6b4ab409f479`
+- `p-cf700e686a21edec430745f2`
+- `p-31131c52cd463410354ef10d`
+- `p-ae97e4482c962565de49b7e0`
+- `p-7a3e6d9d975d5cc5fc783af2`
+- `p-0e2347d9b885946308c16c9d`
+- `p-0da0e76c3ea98f2b86ce060d`
+- `p-186d647de34277d804ecf008`
+- `p-02ef3d296697091557261054`
+- `p-3b132677166398c8e734f234`
+- `p-2777c5980bcf8fd9a3fe00f3`
+
+## rq-4edc9dddc20130d686e8ca63d496acf0
+
+- Source: [eu-f-gas-regulation-2024-573](../generated/sources/eu-f-gas-regulation-2024-573.md)
+- Archived SHA-256: `810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Topic hints: REG-156e4988-c82a-4661-955d-4c6d0841d0a4.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0d406461eb080b2cc3b50f06`
+- `p-5b5d5d78c83dfad7d46c991f`
+- `p-3ff424677d470dc8dc6b5590`
+- `p-0e0188a8df6b2fef1fa625e4`
+- `p-61503c0739043f3293695276`
+- `p-6154f630691ad485dd9508bb`
+- `p-634a9796a8ed3bed6504cd17`
+- `p-88098f4ee91cfdb9a4b5ac2a`
+- `p-470e2497db50f50292322bc5`
+- `p-99fd801f3f436616481bf595`
+- `p-0356a0053ab29b71df4b05aa`
+- `p-cca3b3ce11ff88e6c129b23a`
+- `p-fc549bb89e0cbec0ecc4f1c7`
+- `p-8d4f8ecd369afde656845a66`
+- `p-e2d94eb9c3027e2c0ad6bdab`
+- `p-26c2436714618df280b2d012`
+- `p-876c6fcd4ad0b8dba4598e67`
+- `p-cc97bddac35019a3166ee14a`
+- `p-ee2834694b887b83e86f6286`
+- `p-0c6f68bc5d07a40f2e54f200`

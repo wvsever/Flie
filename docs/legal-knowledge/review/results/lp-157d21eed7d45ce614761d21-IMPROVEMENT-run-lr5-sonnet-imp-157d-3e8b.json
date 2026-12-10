@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-157d21eed7d45ce614761d21",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-157d-3e8b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7d718daea33ff9ef3d566c980823607ca87a58ce",
+  "startedAt": "2026-12-10T19:55:25Z",
+  "completedAt": "2026-12-10T19:57:34Z",
+  "assigned": [
+    "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+    "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inputSha256": "03322d578e55ffffb33cd2e6410ce2b260790c8a0546f8f069664d92de8f763f",
+      "outputSha256": "d9b8792ae5d9d57f3b72d6c093f2f2fb3ab87432016726bddddad6d6e571133c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a] The scope condition added in this round (EUR 500,000 excluding VAT, Welfare Act art. 31bis, § 2) cites only e1, the royal decree's art. 10, which says nothing about the threshold; the record's own last limitation admits the threshold is not in the quoted passage. The claim itself is correct (welfare-act-1996 p-d03fc06e3dd6188a0260f476 reads 'gelijk is aan of hoger is dan [2 500.000]2 euro', amount set by the royal decree of 15 February 2016 from 1 March 2016), but a P0 scope condition must be entailed by cited evidence. Improver: Added e35 and e36 from welfare-act-1996 art. 31bis, § 2 and cited them in the scope condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "welfare-act-1996 art. 31bis, § 2 (passage p-d03fc06e3dd6188a0260f476)",
+          "proposedCorrection": "Add evidence e35: welfare-act-1996, passage p-d03fc06e3dd6188a0260f476, quote 'Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan' (the amount 500.000 sits between amendment markers; state it in the text and note the marker), and cite e35 instead of e1 in conditions[0].",
+          "resolutionNote": "Added e35 and e36 from welfare-act-1996 art. 31bis, § 2 and cited them in the scope condition.",
+          "resolutionEvidence": ["e35", "e36", "p-d03fc06e3dd6188a0260f476"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b] The new scope condition states a quantity with an inclusive boundary (works worth at least EUR 500,000 excluding VAT, Welfare Act art. 31bis § 2) but cites only e1, the royal decree's art. 10 passage, which contains neither the threshold nor art. 31bis. The limitation admits the threshold is not in the quoted passage. The statement itself is correct: welfare-act-1996 art. 31bis § 2 (passage p-d03fc06e3dd6188a0260f476) reads 'waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan 500.000 euro' (amount set by KB 2016-02-15, in force 1 March 2016) and the Programme Act of 30 May 2026 does not change it. A material P0 condition without entailing evidence does not meet the evidence rule. Improver: Same as reviewer a: threshold evidence e35, e36 added and cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from welfare-act-1996 passage p-d03fc06e3dd6188a0260f476 (art. 31bis § 2, first and second paragraphs: the threshold wording 'gelijk is aan of hoger is dan' with the 500.000 euro amount, and the definition of tijdelijke of mobiele bouwplaats by reference to art. 30bis, § 1, 1°, a) of the Act of 27 June 1969) and cite it, with e1, in conditions[0]; keep the wording 'at least EUR 500,000 excluding VAT'. Drop or reword the limitation line that says the threshold is not in the quoted passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a: threshold evidence e35, e36 added and cited.",
+          "resolutionEvidence": ["e35", "e36", "p-d03fc06e3dd6188a0260f476"]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [],
+      "passages": [
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da65f073eb4ee91a62985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added scope condition/evidence from welfare-act-1996 art. 31bis § 2 (and art. 31sexies § 1); review stays null."
+    },
+    {
+      "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inputSha256": "023a65c3ebb50fb21decab27aa77e11602545d55922f57b89e4b5bd2e9f974c2",
+      "outputSha256": "fffddd75a4909e1ce2346412b7e614b8b91c038da3785b0060898f2e0b945b91",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a] The record states an obligation on 'employees working at the workplace' with no scope condition. Both regimes it describes are chapter V, section 4 of the Welfare Act, which applies only to temporary or mobile construction sites (places where works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 are carried out) with a total amount of works excluding VAT equal to or above EUR 500,000 (welfare-act-1996 art. 31bis, § 2, passage p-d03fc06e3dd6188a0260f476; not amended by the Programme Act of 30 May 2026). RSZ's own pages restate the threshold and the exclusion of cleaning activities for the IN and OUT regime (rsz-checkinatwork-portal p-acdc708404197f2bf4df9764, rsz-ciao-employer-page p-1bf8629313e90e92cfb2937d). As written, the record reads as a duty of every employee at every workplace; lk-3a60caae was corrected in this round for the same omission. Improver: Verified in welfare-act-1996 art. 31bis, § 2 and art. 31sexies, § 1: the duty exists only on temporary or mobile sites with works of at least EUR 500,000 excl. VAT. Added a scope condition with verbatim evidence e18, e19, e20.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Both regimes apply only on temporary or mobile construction sites where works in immovable property are carried out with a total amount excluding VAT equal to or above EUR 500,000 (Welfare Act art. 31bis, § 2, legislation); RSZ guidance excludes cleaning activities, which have their own regime under the Programme Act of 26 December 2022.' Cite welfare-act-1996 p-d03fc06e3dd6188a0260f476 with the quote 'Deze afdeling is van toepassing op de tijdelijke of mobiele bouwplaatsen waar werken worden uitgevoerd waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan', and rsz-checkinatwork-portal p-acdc708404197f2bf4df9764 for the 500.000 euro figure and the cleaning exclusion (guidance).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in welfare-act-1996 art. 31bis, § 2 and art. 31sexies, § 1: the duty exists only on temporary or mobile sites with works of at least EUR 500,000 excl. VAT. Added a scope condition with verbatim evidence e18, e19, e20.",
+          "resolutionEvidence": [
+            "e18",
+            "e19",
+            "e20",
+            "p-d03fc06e3dd6188a0260f476",
+            "p-8e9bd7ac6be1801242e271d9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a] The limitation asks to verify the duty against the Welfare Act before applying it, but the Act is archived: welfare-act-1996 art. 31sexies, § 1 (p-8e9bd7ac6be1801242e271d9) itself obliges every person of art. 31bis, § 1, first paragraph (which includes employees, 2°) to register his presence immediately on arriving at the site (and, from 1 January 2027, at each arrival and departure, Programme Act 2026 art. 127). The guidance therefore restates a legal duty; the record can say so. Improver: First limitation corrected: the Welfare Act is archived and art. 31sexies, § 1 is cited (e20).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the 'verify against the Welfare Act' sentence by a cross-reference to welfare-act-1996 art. 31sexies, § 1 (p-8e9bd7ac6be1801242e271d9) as the legal basis of the person's own duty, keeping the RSZ wording (self-registration where agreed, or checking the employer's registration) labelled as guidance.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [],
+      "passages": [
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added scope condition/evidence from welfare-act-1996 art. 31bis § 2 (and art. 31sexies § 1); review stays null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

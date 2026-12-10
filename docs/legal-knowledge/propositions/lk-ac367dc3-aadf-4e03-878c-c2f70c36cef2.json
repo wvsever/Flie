@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ac367dc3-aadf-4e03-878c-c2f70c36cef2",
+  "kind": "deadline",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 112 § 1 and 113 (high-voltage connections): the period for building the connection starts only when the applicant returns the signed connection contract and pays the DSO's costs, and takes account of any reinforcement of the distribution, regional transmission or transmission network; the DSO and the user each apply for the permits they need in time for the connection schedule",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-abf36cfa317f771c4b4af6f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 112. §1er. Le délai de réalisation du raccordement commence à courir dès le renvoi du\ncontrat de raccordement signé et du paiement des coûts du gestionnaire du réseau de distribution par\nle demandeur.\nLes délais pour la réalisation du raccordement tiennent compte des éventuels renforcements qui\ndoivent être effectués au réseau de distribution, de transport régional ou de transport."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-5362751d110ae3feba1ee96c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 113. Chacun pour ce qui le concerne, le gestionnaire du réseau de distribution et l’utilisateur\ndu réseau de distribution introduisent les permis nécessaires auprès des autorités compétentes dans\nun délai compatible avec le calendrier de réalisation du raccordement."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a high-voltage connection; the DSO.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The connection period runs from the return of the signed contract and payment; each party applies for its own permits in time.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Start: return of the signed connection contract and payment of the DSO's costs; periods include any needed network reinforcements.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Art. 112 § 2 gives priority to green-electricity connections over other non-urgent works (context). Art. 114 says the costs include the orientation and detail studies (not quoted).",
+    "For project planning: no connection work starts before contract and payment, so these dates belong on the site schedule; Flie can show them as company-entered milestones only.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

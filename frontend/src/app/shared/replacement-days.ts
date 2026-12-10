@@ -40,10 +40,25 @@ export interface HolidayReplacement {
   readonly suggested: string | null;
   /**
    * The replacement day the construction sector's (PC 124) joint committee set and a royal decree
-   * made binding, or null. It binds only a company under PC 124, which Flie does not record, so it
-   * is offered next to the default and never picked on its own.
+   * made binding, or null. It binds only a company under PC 124. Where the company recorded joint
+   * committee 124 for its manual workers (BC29, ADR 0050), `defaultReplacement` suggests it first,
+   * still changeable (owner decision of 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4);
+   * otherwise, and while nothing is recorded, it is offered next to the art. 9 default.
    */
   readonly pc124: string | null;
+}
+
+/**
+ * The day filled in for a holiday not yet replaced: the PC 124 day when the company recorded joint
+ * committee 124 for its manual workers on the holiday's date and the royal decree of 7 September
+ * 2026 sets one (Act of 4 January 1974, art. 7, puts such a day before art. 9's), else the art. 9
+ * suggestion. Only a suggestion: the administrator may type any other day.
+ */
+export function defaultReplacement(
+  row: HolidayReplacement,
+  construction: 'yes' | 'no' | 'unknown',
+): string | null {
+  return construction === 'yes' && row.pc124 !== null ? row.pc124 : row.suggested;
 }
 
 /**
@@ -72,6 +87,27 @@ export function replacesHoliday(entry: CalendarEntry, holidayDate: string): bool
     entry.origin !== null &&
     entry.origin.includes(holidayDate)
   );
+}
+
+/**
+ * The statutory holidays of `years` that another day replaces (Act of 4 January 1974, art. 6,
+ * `public-holidays-act-1974`: "Wanneer een feestdag met een zondag of een gewone inactiviteitsdag
+ * samenvalt, wordt hij door een gewone activiteitsdag vervangen"): those on a Sunday, and those
+ * a replacement entry in `entries` names, which covers a usual day off the administrator handled.
+ * Art. 11 gives catch-up rest for work on "een feestdag" and no text read says whether that is the
+ * original date or the replacement day, so the working-time pages show such work as not settled
+ * (Fable review, 7 December 2026).
+ */
+export function replacedHolidayDates(
+  years: Iterable<number>,
+  entries: readonly CalendarEntry[],
+): Set<string> {
+  const replaced = new Set<string>();
+  for (const year of years)
+    for (const { date } of belgianPublicHolidays(year))
+      if (weekday(date) === SUNDAY || entries.some((entry) => replacesHoliday(entry, date)))
+        replaced.add(date);
+  return replaced;
 }
 
 /**
@@ -155,8 +191,10 @@ export const DECREE_REST_DAYS: Readonly<Record<number, readonly string[]>> = {
  * Further rest days of the PC 124 collective agreement of 2 July 2026 on rest days
  * (no. 200903/CO/124), art. 6: one list for 2028. No royal decree making this agreement binding
  * was found, so they are offered with when the agreement binds (Act of 5 December 1968, arts. 25
- * and 26): its notice appeared in the Gazette of 17 August 2026 (`cao-deposit-notice-2026-08-17`),
- * so it binds the other PC 124 employers from 1 September 2026, fifteen days later. The 2027 days
+ * and 26): its notice appeared in the Gazette of 17 August 2026 (`cao-deposit-notice-2026-08-17`,
+ * "geldigheidsduur : van 01/11/2026") and the agreement enters into force on 1 November 2026 (its
+ * art. 19, `pc124-cao-2026-07-02-rest-days`), so it binds the other PC 124 employers from 1 November
+ * 2026; the fifteen days of art. 26 had run by then. The 2027 days
  * depend on the company's regime (art. 3) and are not suggested.
  */
 export const AGREEMENT_REST_DAYS: Readonly<Record<number, readonly string[]>> = {

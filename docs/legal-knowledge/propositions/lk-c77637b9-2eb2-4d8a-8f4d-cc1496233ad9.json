@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+  "kind": "threshold",
+  "title": "Social-part limitation certificate for invoices above EUR 7,143 excl. VAT; none for RSVZ part",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het is mogelijk om een attest aan te vragen voor de beperking van de inhouding op factuur wanneer het factuurbedrag hoger is dan 7143 euro (excl. btw)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het attest moet worden aangevraagd door de onderneming waarvoor een inhouding zou moeten worden toegepast."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderneming waarvoor een inhouding verplicht is, bezorgt dit attest aan de opdrachtgever;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op het moment van de betaling stort de opdrachtgever het bedrag dat op het attest vermeld wordt, vergezeld van de gestructureerde mededeling die werd verkregen in de vorige stap."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-950a1d0cbbf0d17303d83c3b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De wetgeving inzake de verplichting tot inhouding op factuur voor sociale schulden van zelfstandigen voorziet geen beperking."
+    }
+  ],
+  "actor": {
+    "text": "The undertaking subject to withholding (requests the certificate) and the principal (pays).",
+    "evidenceIds": ["e2", "e4"]
+  },
+  "action": {
+    "text": "The withheld undertaking may request online a certificate limiting the social withholding and give it to the principal; the principal prepares the withholding as usual and at payment pays the amount stated on the certificate with the structured communication.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Invoice amount above EUR 7,143 excluding VAT.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No limitation exists for withholding for self-employed social debts (RSVZ part).",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "EUR 7,143 excl. VAT.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "The register notes the law says 'hoger dan of gelijk aan 7.143 euro' without stating VAT treatment, while this FAQ says strictly above and excl. VAT; resolve before any rule.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
+    }
+  ],
+  "review": null
+}

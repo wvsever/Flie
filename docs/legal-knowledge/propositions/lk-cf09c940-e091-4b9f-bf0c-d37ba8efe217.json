@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-cf09c940-e091-4b9f-bf0c-d37ba8efe217",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 106-108 (high-voltage connection project): the connection project contains at least the agreed technical solutions and settings, a description of the preliminary works needed before the DSO can build the connection, the arrangements and periods for the connection including assumptions such as the time to obtain permits, the invitation to pay the price under the tariffs and the duration of the capacity reservation; it lapses if the applicant does not agree in writing within 30 days of dispatch; the DSO may later ask for adapted solutions for network safety, reliability or efficiency at its own cost unless they result from changes to the user's installations",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-9f23273f78e729826254c055",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 106. Le projet de raccordement contient notamment :\n1° les solutions techniques et les paramètres de réglage qui doivent être convenus entre le gestionnaire\ndu réseau de distribution et le demandeur de raccordement, conformément aux prescriptions du\nprésent règlement technique et compte tenu des caractéristiques techniques du réseau de distribution;\n2° la description des travaux préalables à effectuer en vue de permettre la réalisation des travaux de\nraccordement par le gestionnaire du réseau de distribution;\n3° les modalités et les délais de réalisation du raccordement avec indication des hypothèses prises en\nconsidération, notamment les délais nécessaires à l'obtention des permis ou autorisations auprès des\nautorités compétentes ou aux éventuelles adaptations à apporter au réseau de distribution ;\n4° l'invitation à payer le prix des travaux de raccordement, établi conformément aux tarifs applicables\n;\n5° la durée de la réservation de capacité attribuée au demandeur."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-1a5088bee771586d68218e2e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 107. §1er. Le projet de raccordement devient caduc si le demandeur n’a pas marqué son\naccord écrit dans les trente jours à dater de son envoi par le gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-77b26a3ece2e7251b92567b8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 108. Les solutions techniques et les paramètres de réglage peuvent être adaptés, pour des\nraisons liées à la sécurité, à la fiabilité et à l'efficacité du réseau, sur demande motivée du gestionnaire\ndu réseau de distribution.\nLe coût de ces adaptations est à la charge du gestionnaire du réseau de distribution, sauf si elles\nrésultent d'une modification des installations de l'utilisateur du réseau de distribution."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a high-voltage connection (owner or developer, typically through its electrical contractor); the DSO drafts the project.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The DSO's connection project sets out the technical solutions, the applicant's preliminary works, the timetable and price; the applicant must agree in writing in time.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The timetable states its assumptions, notably the time needed for permits or authorisations and any network adaptations.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Later adaptations requested by the DSO for network reasons are at the DSO's cost, unless caused by changes to the user's installations.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Project lapses without written agreement within 30 days (working days under art. 3) of dispatch.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Art. 107 §§ 2-3 (maintenance of the request on motivated request for at most 30 days; reservation lapses if the connection is not built in the art. 106, 5° period) are context not quoted.",
+    "For a construction planner the 'preliminary works' in the project are the civil works (trenches, ducts, cabin room) the client or its contractor must finish before the DSO can connect.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

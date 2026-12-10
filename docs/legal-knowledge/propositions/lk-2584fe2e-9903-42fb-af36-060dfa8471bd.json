@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+  "kind": "obligation",
+  "title": "Ghent LEZ fee regulation, arts. 6-8: the fee is owed by the applicant for LEZ access, with the registration-plate holder and the driver jointly and severally liable; it is paid when the admission is requested; where a reminder is needed it is sent by registered letter with EUR 20 administrative costs, and the full amount is recovered by a writ of execution under art. 177 of the Local Government Decree or through the courts",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-cc6d8401fffea3a3e8403ecf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De retributies bedoeld in dit reglement zijn verschuldigd door de aanvrager van de toegang tot de\nlage-emissiezone. De titularis van de nummerplaat en de bestuurder van het betrokken voertuig\nzijn hoofdelijk gehouden tot betaling van de verschuldigde retributie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-d8234eed821a693d85d069db",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De betaling van de verschuldigde retributie dient te gebeuren bij aanvraag."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ghent-lez-price-regulation-2025-12-17",
+      "sourceSha256": "c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a",
+      "passageId": "p-ad8fdc20788c08cbbaef6367",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een aanmaning vereist is, wordt deze aangetekend verstuurd en worden 20 euro\nadministratiekosten aangerekend. Het volledig verschuldigde bedrag zal ingevorderd worden via\ndwangbevel overeenkomstig artikel 177, tweede lid van het Decreet Lokaal Bestuur van 22\ndecember 2017, of in voorkomend geval langs gerechtelijke weg"
+    }
+  ],
+  "actor": {
+    "text": "The applicant for access to the Ghent LEZ; the registration-plate holder and the driver of the vehicle are jointly and severally liable (for a company vehicle: the company as holder and the employee driving).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays the fee at the time of the request.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Where a reminder is needed it is sent by registered post and EUR 20 administrative costs are charged; the full amount is then recovered by writ of execution (art. 177, second paragraph, Local Government Decree of 22 December 2017) or through the courts.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Payment is due when the admission is requested.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "EUR 20 administrative costs for a registered reminder.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Source: Ghent municipal fee regulation for the low-emission zone (Retributiereglement voor een lage-emissiezone (LEZ) in Gent), consolidated PDF as amended up to the council decision of 17 December 2025 (published 18 December 2025), archived with SHA-256 c45b921a…; PDF text extracted by Poppler, table columns not visually re-checked against the PDF.",
+    "Art. 6 (p-cc6d8401fffea3a3e8403ecf) and art. 8 (p-ad8fdc20788c08cbbaef6367, amended with effect from 1 October 2023) are context passages next to the assigned art. 7; whether they are unchanged on 9 December 2026 was not verified.",
+    "Joint and several liability of the driver concerns the LEZ fee only; fines for entering the LEZ without access are governed by the LEZ regulation and the Flemish decree, not by this fee regulation.",
+    "For Flie: a vehicle or trip record could hold the admission period and payment reference as company data; Flie must not state that a vehicle has access.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read arts. 6 to 8 of the Ghent low-emission-zone fee regulation; the debtor, payment and reminder-fee rules match the saved text and apply to a company whose vehicle owes the fee."
+  }
+}

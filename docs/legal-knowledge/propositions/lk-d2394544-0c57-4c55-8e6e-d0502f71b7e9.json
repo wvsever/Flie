@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-d2394544-0c57-4c55-8e6e-d0502f71b7e9",
   "kind": "deadline",
-  "title": "CLP Annex I 4.4.4.3: mixture labelling transition",
+  "title": "CLP Annex I 4.4.4.3: PMT and vPvM mixture labelling transition",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -12,6 +12,8 @@
       "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
       "passageId": "p-7b78ec5238529ccc199054db",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.4.4.1 geëtiketteerd."
     },
     {
@@ -20,16 +22,28 @@
       "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
       "passageId": "p-7b78ec5238529ccc199054db",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Mengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet te worden geëtiketteerd overeenkomstig punt 4.4.4.1."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-1ab5be143e9220eee8f5cdea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor stoffen en mengsels die aan de criteria voor indeling in deze gevarenklasse (PMT- en zPzM-eigenschappen) voldoen, worden de in tabel 4.4.1 vermelde etiketteringselementen gebruikt."
     }
   ],
   "actor": {
-    "text": "Suppliers of mixtures covered by Annex I 4.4.4.1.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Suppliers of mixtures meeting the PMT or vPvM criteria to which the label elements of Annex I point 4.4.4.1 apply.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
     "text": "Label qualifying mixtures according to point 4.4.4.1.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "conditions": [],
   "exceptions": [
@@ -49,5 +63,22 @@
     "Verify scope and current application before using dates.",
     "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "3a31bdd7ea7a1199a8642331eb99375cf994f0cdf1258fdc715e0bbd79ab6618",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: CLP Annex I points 4.4.4.1 to 4.4.4.3 were read; a quote of 4.4.4.1 was added so the proposition says it concerns PMT and vPvM label elements, applied to mixtures from 1 May 2026 with a transition to 1 May 2028. It applies because labels on products a company holds may or may not yet carry these elements."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
