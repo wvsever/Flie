@@ -2,7 +2,7 @@
 
 [Back to review index](../README.md) · [Implementation plan](../implementation-plan.md) · [Manifest](manifest.json) · [Packages](packages.json)
 
-Status: sample frozen on 10 December 2026; reviews in progress. Results are added to this page only as they are produced.
+Status: pilot finished on 10 December 2026; see the [evaluation](evaluation-2026-12-10.md). The rollout gate awaits the owner's decision.
 
 ## Selection
 

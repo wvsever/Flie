@@ -1,6 +1,6 @@
 # Legal knowledge review and improvement factory
 
-Status: implementation plan requested by the owner on 10 December 2026. No implementation or legal review is implied by these documents.
+Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) awaits the owner's rollout decision. LR5 has not started. A factory-ready proposition is reviewed research, not a compliance rule.
 
 [Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md)
 

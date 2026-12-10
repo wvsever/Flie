@@ -8,7 +8,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from legalfactory import claims, metrics, queue, record, results  # noqa: E402
+from legalfactory import claims, metrics, protocol, queue, record, results  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_LEDGER = "docs/legal-knowledge/review/claims.json"
@@ -155,7 +155,8 @@ def cmd_record(args):
     snap, _ = full_snapshot(ROOT)
     validator, topics = record.default_validator(ROOT)
     try:
-        summary = record.run(ROOT, snap, topics, validator, args.ids, args.report, args.dry_run)
+        summary = record.run(ROOT, snap, topics, validator, args.ids, args.report, args.dry_run,
+                             prefer_family=args.prefer_family)
     except record.RecordError as error:
         print(f"record: {error}", file=sys.stderr)
         return 1
@@ -213,6 +214,8 @@ def main(argv=None):
     s.add_argument("--results", required=True, help=f"must be {queue.RESULTS}")
     s.add_argument("--ids", nargs="+", metavar="ID")
     s.add_argument("--report", help="docs/legal-knowledge/research-results/<name>.md (needed for second opinions)")
+    s.add_argument("--prefer-family", choices=protocol.REVIEWER_FAMILIES,
+                   help="take the formal reviewer from this family when it has a qualifying PASS")
     s.add_argument("--dry-run", action="store_true")
     s = add("metrics", cmd_metrics)
     s.add_argument("--output")

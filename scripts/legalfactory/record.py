@@ -167,7 +167,7 @@ def _open_blocking(item):
     return [f for f in item["findings"] if f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"]
 
 
-def passing(entries, pid, digest):
+def passing(entries, pid, digest, prefer_family=None):
     """Clean PASS observations of `pid` on `digest` by sessions that did not write that digest, newest first within
     phase preference: [{name, result, item, sessionId, family, phase, completedAt}]. The first FINAL_REVIEW or newest is
     the formal reviewer; the rest give second opinions (any phase)."""
@@ -187,7 +187,7 @@ def passing(entries, pid, digest):
                 continue
             out.append({"name": name, "item": item, "sessionId": session, "family": r["actor"]["family"],
                         "phase": r["phase"], "completedAt": r["completedAt"], "packageId": r["packageId"]})
-    out.sort(key=lambda o: (o["phase"] != "FINAL_REVIEW", _neg(o["completedAt"]), o["sessionId"], o["name"]))
+    out.sort(key=lambda o: (prefer_family is not None and o["family"] != prefer_family, o["phase"] != "FINAL_REVIEW", _neg(o["completedAt"]), o["sessionId"], o["name"]))
     return out
 
 
@@ -337,7 +337,8 @@ def default_validator(root):
 
 # ---- main ------------------------------------------------------------------------------------------------------
 
-def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False, digest_fn=None, today=None):
+def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False, digest_fn=None, today=None,
+        prefer_family=None):
     """Stage, validate and (unless dry_run) write. Returns the summary dict. Raises RecordError and writes nothing
     on any failure."""
     root = pathlib.Path(root)
@@ -368,7 +369,7 @@ def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False
         if review is not None and not fresh and review.get("decision") == "REJECTED":
             summary["readyNotRecorded"].append({"id": pid, "reason": "formally rejected review is not replaced"})
             continue
-        passes = passing(snap["results"], pid, digest)
+        passes = passing(snap["results"], pid, digest, prefer_family)
         formal_session = review.get("sessionId") if fresh else None
         new_review = None
         if not fresh:

@@ -701,6 +701,14 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(w["review"], p["review"])
         self.assertEqual(sorted(o["sessionId"] for o in w["secondOpinions"]), ["fable-session-1", "opus-session-1"])
 
+    def test_prefer_family_picks_the_formal_reviewer(self):
+        self.ready_p0()
+        s = self.run_record(prefer_family="Opus")
+        self.assertEqual(s["reviewsWritten"], [pid(1)])
+        w = self.load(1)
+        self.assertEqual((w["review"]["reviewer"], w["review"]["sessionId"]), ("Opus", "opus-session-1"))
+        self.assertEqual([o["sessionId"] for o in w["secondOpinions"]], ["fable-session-1"])
+
     def test_idempotent_second_run(self):
         self.ready_p0()
         self.run_record()
