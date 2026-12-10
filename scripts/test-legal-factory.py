@@ -687,6 +687,20 @@ class RecordTests(unittest.TestCase):
         self.assertIn(pid(1), text)
         self.assertNotIn("fable-session-1", text)
 
+    def test_legacy_review_without_result_keeps_review_and_gains_second_opinion(self):
+        p = self.base(1)
+        d = self.digest(p)
+        p["review"] = {"decision": "RESEARCH_REVIEWED", "reviewer": "Opus", "reviewedOn": "2026-12-01",
+                       "registerId": REG0, "propositionSha256": d, "originalChecked": True,
+                       "applicabilityChecked": True, "notes": "Legacy review."}
+        self.make([p], [self.passes(1, d, "Fable", "fable-session-1"),
+                        self.passes(1, d, "Opus", "opus-session-1", when="2026-12-10T09:00:00Z")])
+        s = self.run_record()
+        self.assertEqual(s["reviewsWritten"], [])
+        w = self.load(1)
+        self.assertEqual(w["review"], p["review"])
+        self.assertEqual(sorted(o["sessionId"] for o in w["secondOpinions"]), ["fable-session-1", "opus-session-1"])
+
     def test_idempotent_second_run(self):
         self.ready_p0()
         self.run_record()

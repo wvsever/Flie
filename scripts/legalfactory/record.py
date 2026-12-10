@@ -301,9 +301,10 @@ def structural_check(proposal, digest_fn, topics, report_exists, today):
     if review is not None:
         if (review.get("propositionSha256") != digest_fn(proposal) or review.get("registerId") not in
                 proposal.get("regulatoryIds", []) or review.get("registerId") not in topics
-                or review.get("decision") != "RESEARCH_REVIEWED"
+                or review.get("decision") not in {"RESEARCH_REVIEWED", "REJECTED"}
                 or not protocol.SHA.fullmatch(str(review.get("propositionSha256")))
-                or not re.fullmatch(r"docs/legal-knowledge/review/results/[^#/]+\.json", review.get("result", ""))):
+                or ("result" in review and not re.fullmatch(r"docs/legal-knowledge/review/results/[^#/]+\.json",
+                                                            str(review["result"])))):
             raise RecordError("review record is not bound to the current digest or register link")
         if datetime.date.fromisoformat(review["reviewedOn"]) > today:
             raise RecordError("reviewedOn is in the future")
