@@ -100,9 +100,9 @@ class MarkdownTests(unittest.TestCase):
             replacement = package("alpha-chemicals", 2)
             replacement["priority"] = "STRUCTURAL_SIGNAL"
             key = json.dumps(["1.0.0", replacement["sourceId"], replacement["priority"],
-                              [replacement["passages"][0]["passageId"]]], separators=(",", ":")) + "\\n"
+                              [replacement["passages"][0]["passageId"]]], separators=(",", ":")) + "\n"
             replacement["packageId"] = "rq-" + md.digest(key.encode())[:32]
-            (root / "packages.jsonl").write_text(json.dumps(gone[0]) + "\\n" + json.dumps(replacement) + "\\n")
+            (root / "packages.jsonl").write_text(json.dumps(gone[0]) + "\n" + json.dumps(replacement) + "\n")
             coverage.update(packageCount=2, matchedPassages=2, candidateCount=2,
                             packagesByPriority={"ACTIONABLE_SIGNAL": 1, "STRUCTURAL_SIGNAL": 1})
             (root / "coverage.json").write_text(json.dumps(coverage))
