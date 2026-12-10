@@ -3230,6 +3230,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50',
   },
   {
+    id: 'sunday-work-education-boarding-royal-decree-1979-11-09',
+    title:
+      'Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/1979/11/09/1979110917/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3025a2a4b33386d1c95613f824c059a92d457e958d2b16c3efe596d554a83c7b',
+  },
+  {
     id: 'fod-waso-codex-book-x-title-5-maternity-protection',
     title:
       'Codex on well-being at work, book X title 5 on maternity protection, FOD WASO consolidated version to the royal decree of 12 May 2024 (ministry consolidation, not the authentic text)',
