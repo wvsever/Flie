@@ -132,8 +132,9 @@ interface LegalSource {
    * and hashed. `eurlex-text` and `codex-text` are an EUR-Lex (X)HTML document and a Codex
    * Vlaanderen JSON document converted to plain text, without styling or images, and saved
    * and hashed as `.txt`; used for texts too large to keep whole (see `htmlToText`).
-   * `xlsx` and `zip` are an Office Open XML spreadsheet and a ZIP archive, kept as published;
-   * both must start with the ZIP signature, and nothing in them is opened or run here.
+   * `xlsx`, `docx` and `zip` are an Office Open XML spreadsheet, an Office Open XML document
+   * and a ZIP archive, kept as published; each must start with the ZIP signature, and nothing
+   * in them is opened or run here.
    */
   readonly ext?:
     | 'pdf'
@@ -143,6 +144,7 @@ interface LegalSource {
     | 'eurlex-text'
     | 'codex-text'
     | 'xlsx'
+    | 'docx'
     | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
@@ -153,7 +155,9 @@ interface LegalSource {
    * rest holds personal data with no project purpose (ADR 0055). `originalSha256` identifies
    * the file at `url` as retrieved; `pages` are its physical PDF pages kept; the excerpt is
    * made with `scripts/legal-pdf-excerpt.py`, or, for a scan without a text layer, is a
-   * plain-text OCR transcription of those pages saved as `.txt`.
+   * plain-text OCR transcription of those pages saved as `.txt`. For a `docx`, `pages` is
+   * `all`: the copy is the whole document with the person names in its file properties
+   * cleared, made with `scripts/legal-docx-clean.py`.
    */
   readonly excerptOf?: { readonly originalSha256: string; readonly pages: string };
 }
@@ -2120,6 +2124,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb',
   },
   {
+    id: 'brussels-public-road-works-ordinance-2018-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels ordinance of 3 May 2018 on works on the public road (numac 2018012008)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2018012008&cn_search=2018050308&caller=eli&&view_numac=2018050308nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'bb4c70ea75963b9303f65f6133da75092e1389b7df4d4e92041fc4bb05a343c4',
+  },
+  {
     id: 'brussels-planning-code-cobat-2004',
     title: 'Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text',
     url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel',
@@ -2252,6 +2267,17 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     sha256: '1bc4d0d318af55935c9c3db11f31dc09e6440daab1bc724b15211a64920bcd28',
+  },
+  {
+    id: 'brussels-renovation-premiums-decree-2022-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels government decree of 31 March 2022 on premiums for improving the housing environment (RENOLUTION, numac 2022031617)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arrexec=1&lg_txt=n&type=&sort=&numac_search=2022031617&cn_search=2022033114&caller=eli&&view_numac=2022033114nl',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: 'b00fe34edd9b8984453085325ab34aa4c8c7d76e4fa29ab2d5eca844e002bc29',
   },
   {
     id: 'walloon-road-works-decree-2009',
@@ -2820,6 +2846,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89',
   },
   {
+    id: 'constitutional-court-special-act-1989-01-06',
+    title:
+      'Special Act of 6 January 1989 on the Constitutional Court, consolidated (Justel, Dutch)',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1989/01/06/1989021001/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c',
+  },
+  {
     id: 'flemish-lez-annex-gazette-2017-05-09',
     title:
       'Belgian Official Gazette of 9 May 2017 with the annex to the Flemish government decree of 26 February 2016 on low-emission zones (never amended since)',
@@ -3024,6 +3061,18 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'json',
     sha256: '01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f',
   },
+  {
+    id: 'flemish-housing-codex-decree-2020-07-17',
+    title:
+      'Vlaamse Codex Wonen van 2021, decree on Flemish housing policy codified on 17 July 2020 (Codex Vlaanderen open data)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1033810/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: 'a3643875e10cbe56d973c420885d2429673f37b10875a6eda0eb36cf8e830a96',
+  },
+
   {
     id: 'brussels-renovation-premiums-annex-1-2023',
     title:
@@ -3235,6 +3284,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50',
+  },
+  {
+    id: 'sunday-work-education-boarding-royal-decree-1979-11-09',
+    title:
+      'Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/1979/11/09/1979110917/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3025a2a4b33386d1c95613f824c059a92d457e958d2b16c3efe596d554a83c7b',
   },
   {
     id: 'fod-waso-codex-book-x-title-5-maternity-protection',
@@ -4969,6 +5029,40 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463',
   },
   {
+    id: 'brussels-soil-ordinance-2009',
+    title:
+      'Brussels ordinance of 5 March 2009 on the management and remediation of polluted soils, consolidated (Justel, Dutch)',
+    url: 'https://www.ejustice.just.fgov.be/eli/ordonnantie/2009/03/05/2009031120/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9',
+  },
+  {
+    id: 'eu-waste-shipment-regulation-1013-2006',
+    title:
+      'Regulation (EC) No 1013/2006 on shipments of waste, as published in the Official Journal (Dutch), with annex I B (movement document)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32006R1013',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveTo: '2026-05-21',
+    ext: 'eurlex-text',
+    sha256: '99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272',
+  },
+  {
+    id: 'eu-waste-shipment-regulation-2024-1157',
+    title:
+      'Regulation (EU) 2024/1157 on shipments of waste, amending Regulations (EU) No 1257/2013 and (EU) 2020/1056 and repealing Regulation (EC) No 1013/2006, as published in the Official Journal (Dutch)',
+    url: 'https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1157',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'eurlex-text',
+    sha256: '7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92',
+  },
+  {
     id: 'walloon-soil-decree-2018',
     title: 'Walloon decree of 1 March 2018 on soil management and remediation, consolidated',
     url: 'https://www.ejustice.just.fgov.be/eli/decreet/2018/03/01/2018070014/justel',
@@ -6694,6 +6788,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70',
   },
   {
+    id: 'brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list',
+    title:
+      'Justel list of the implementing decrees of the Brussels government decree of 4 April 2019 executing the road-works ordinance (numac 2019011867), French',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=fr&arrexec=1&lg_txt=f&type=&sort=&numac_search=2019011867&cn_search=2019040434&caller=eli&&view_numac=2019040434fr',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'html',
+    sha256: '13e31bc53ac7f9d6c1a8356210011796b9129c0eca7c84a883d80904699f9ae7',
+  },
+  {
     id: 'limosa-client-report-before-you-start',
     title:
       'Social security portal, duty to report (meldingsplicht): before you start, the data a Limosa declaration asks (not law)',
@@ -7558,6 +7663,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b',
   },
   {
+    id: 'flemish-exceptional-transport-road-protection-decree-2013-fr',
+    title:
+      'Flemish government decree of 20 December 2013 on protecting road infrastructure during exceptional transport, consolidated French translation',
+    url: 'https://www.ejustice.just.fgov.be/eli/arrete/2013/12/20/2014200384/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '255f3c34b1236476698a054a7c32f74922dd4572c6956b56932f2ee2633fef38',
+  },
+  {
     id: 'flemish-energy-premiums-ministerial-decree-2022-05-20',
     title:
       'Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Gazette text',
@@ -7567,6 +7683,42 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521',
+  },
+  {
+    id: 'flemish-energy-premiums-ministerial-decree-2022-05-20-last-version',
+    title:
+      'Flemish ministerial decree of 20 May 2022 on rules and technical requirements for energy premiums, Justel archived version 3 (text as amended in 2022 and 2024, before its repeal on 1 July 2025)',
+    url: 'https://www.ejustice.just.fgov.be/cgi_loi/article.pl?language=nl&arch=003&lg_txt=nl&type=&sort=&numac_search=2022032229&cn_search=2022052009&caller=eli&&view_numac=2022052009nl',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'SUPERSEDED',
+    effectiveFrom: '2022-07-01',
+    effectiveTo: '2025-06-30',
+    ext: 'html',
+    sha256: 'ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd',
+  },
+
+  {
+    id: 'flemish-energy-premiums-amendment-ministerial-decree-2022-06-29',
+    title:
+      'Flemish ministerial decree of 29 June 2022 amending the ministerial decrees of 20 and 23 May 2022 on energy premiums (hybrid heat pumps)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2022/06/29/2022015167/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5',
+  },
+  {
+    id: 'flemish-energy-premiums-amendment-ministerial-decree-2024-04-15',
+    title:
+      'Flemish ministerial decree of 15 April 2024 amending the ministerial decree of 20 May 2022 on energy premiums',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/04/15/2024003863/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754',
   },
   {
     id: 'mobility-allowance-ceiling-royal-decree-2020-03-26',
@@ -7898,6 +8050,21 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000',
+  },
+  {
+    id: 'fps-employment-accident-record-model-i-6-1',
+    title:
+      'FOD WASO, model I.6-1 accident record (arbeidsongevallensteekkaart), Dutch DOCX form without the person names in its file properties (not law)',
+    url: 'https://werk.belgie.be/sites/default/files/content/documents/Welzijn%20op%20het%20werk/Procedures%20en%20formulieren/01_Model_I.6-1_Arbeidsongevallensteekkaart.docx',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '825f9b96000deba03c2452cab38fa50bd94474a7e7b9c90dd3bf9a4265dcbf4b',
+    excerptOf: {
+      originalSha256: '5e14ee31b5e50ebde854ff88cd46054ce9da93f739ae7eed96056b568eb1b885',
+      pages: 'all',
+    },
   },
   {
     id: 'fps-employment-codex-simplification-news',
@@ -8259,13 +8426,32 @@ const SOURCES: readonly LegalSource[] = [
   {
     id: 'brussels-roadworks-decree-2019-gazette-annexes',
     title:
-      'Belgian Official Gazette of 29 April 2019 with the Brussels government decree of 4 April 2019 executing the road-works ordinance, annexes from page 41263',
-    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf',
-    how: 'fetch',
+      'Brussels government decree of 4 April 2019 executing the road-works ordinance, with its annexes 1 to 6, and the Brussels decree of 28 March 2019 on alternative-fuels infrastructure, as published in the Belgian Official Gazette of 29 April 2019 (excerpt: PDF pages 220 to 266, printed pages 41244 to 41290)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf#Page220',
+    how: 'browser',
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     ext: 'pdf',
-    sha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+    sha256: '1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4',
+    excerptOf: {
+      originalSha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+      pages: '220-266',
+    },
+  },
+  {
+    id: 'federal-grid-code-royal-decree-2019-04-22-gazette',
+    title:
+      'Royal decree of 22 April 2019 establishing a technical regulation for the management of the electricity transmission grid and access to it (federal grid code), as published in the Belgian Official Gazette of 29 April 2019, first edition (excerpt: PDF pages 16 to 151, printed pages 41040 to 41175)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/04/29_1.pdf#Page16',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42',
+    excerptOf: {
+      originalSha256: 'b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150',
+      pages: '16-151',
+    },
   },
   {
     id: 'asbestos-codex-amendment-royal-decree-2025-12-19',
@@ -8395,6 +8581,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060',
+  },
+  {
+    id: 'flemish-accessibility-amendment-decree-2011-02-18',
+    title:
+      'Flemish government decree of 18 February 2011 amending various provisions of the Flemish government decree of 5 June 2009 on the regional urban-planning regulation on accessibility (Codex Vlaanderen open data, with its report to the government)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1020108/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'json',
+    sha256: '981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0',
   },
   {
     id: 'flemish-rainwater-guidance',
@@ -10603,6 +10800,7 @@ function expectedType(ext: string): string {
   if (ext === 'fisconet' || ext === 'codex-text') return 'json';
   if (ext === 'eurlex-text') return 'html';
   if (ext === 'xlsx') return 'spreadsheetml.sheet';
+  if (ext === 'docx') return 'wordprocessingml.document';
   return ext;
 }
 
@@ -11015,7 +11213,7 @@ async function fetchAll(ids: readonly string[]): Promise<number> {
       problems += 1;
       continue;
     }
-    if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes)) {
+    if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes)) {
       console.error(`${source.id}: expected a ZIP-based ${ext} file; not saved`);
       problems += 1;
       continue;
@@ -11344,10 +11542,10 @@ async function monitor(output: string): Promise<void> {
         chunks.push(chunk);
       }
       let bytes: Uint8Array = new Uint8Array(Buffer.concat(chunks));
-      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'zip';
+      const binary = ext === 'pdf' || ext === 'xlsx' || ext === 'docx' || ext === 'zip';
       if (ext === 'pdf' && !isPdf(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a PDF' };
-      if ((ext === 'xlsx' || ext === 'zip') && !isZip(bytes))
+      if ((ext === 'xlsx' || ext === 'docx' || ext === 'zip') && !isZip(bytes))
         return { ...base, outcome: 'REJECTED', reason: 'not a ZIP file' };
       if (!binary) {
         const raw = new TextDecoder().decode(bytes);

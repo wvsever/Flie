@@ -55,6 +55,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<Ingevoegd bij ORD 2026-06-18/03, art. 3, 031; Inwerkingtreding : 06-07-2026>"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8a756be5d69807e06d93d6ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Regering is gemachtigd om de straal van twintig meter geval per geval op nauwkeurige en gemotiveerde wijze uit te breiden vanwege de bijzondere ligging van het betrokken gebouw en de beoogde inrichting die geluidsoverlast veroorzaakt."
+    },
+    {
+      "id": "e7",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-8a756be5d69807e06d93d6ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\"beoogde inrichting die geluidsoverlast veroorzaakt\": de discotheken, muziekhallen, feestzalen en concertzalen, waar zich clubbing-activiteiten kunnen voordoen, zoals bedoeld in de rubrieken 135A en 135B van de bijlage bij het besluit van de Brusselse Hoofdstedelijke Regering van 4 maart 1999 tot vaststelling van de ingedeelde inrichtingen van klasse IB, II en III met toepassing van artikel 4 van de ordonnantie van 5 juni 1997 betreffende de milieuvergunningen, en de inrichtingen waar zich clubbing-activiteiten kunnen voordoen bedoeld in de rubriek 135C van dezelfde bijlage, met uitzondering van tijdelijke inrichtingen en evenementen buiten."
     }
   ],
   "actor": {
@@ -67,15 +87,24 @@
   },
   "conditions": [
     {
+      "text": "The venues meant are discotheques, music halls, party halls and concert halls where clubbing may take place (headings 135A and 135B of the list of classified installations) and the heading 135C installations where clubbing may take place.",
+      "evidenceIds": ["e7"]
+    },
+    {
       "text": "Housing/hotel projects: construction, demolition-reconstruction or substantial renovation, i.e. a substantial change of a building of which only the structure or frame is kept.",
       "evidenceIds": ["e2", "e3"]
     },
     {
       "text": "The twenty-metre radius runs between the cadastral parcel perimeters of the building and the venue; the Government may extend it case by case.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": ["e4", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Temporary installations and outdoor events are not venues in this sense.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "timing": [
     {
       "text": "Inserted by ordinance of 18 June 2026, in force 6 July 2026 (Justel note).",
@@ -89,6 +118,14 @@
     "Mainly a design-stage duty of the applicant and architect; for a renovation contractor it means acoustic measures may appear in the permit and plans.",
     "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
   ],
   "review": null
 }

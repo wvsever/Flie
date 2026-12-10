@@ -58,6 +58,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ORES Contrat de raccordement >=250m³(n)/h 4 septembre 2025\nRESA Contrat de raccordement >=250m³(n)/h 25 novembre 2021"
+    },
+    {
+      "id": "e6",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9e31c018fb14c88bfad39f71",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les conditions générales de raccordement sont établies par le GRD et soumises à la CWaPE, conformément aux dispositions de l'article 15 ."
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-43f5c8152c9a3b40d42d4ae0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le GRD communique sans délai ces informations à la CWaPE, et au plus tard, 60 jours avant leur entrée en vigueur"
+    },
+    {
+      "id": "e8",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-9b68db606f337ddac5db0f80",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le contrat de raccordement est toujours d'application lorsque la capacité souscrite est supérieure ou égale à 250 m³(n) par heure."
     }
   ],
   "actor": {
@@ -76,6 +106,10 @@
     {
       "text": "For gas distribution connections the table lists, for all operators, the Synergrid connection regulation below 250 m³(n)/h approved on 24 April 2014 and the one for 250 m³(n)/h or more approved on 26 March 2015, plus ORES (4 September 2025) and RESA (25 November 2021) connection contracts for 250 m³(n)/h or more.",
       "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "For gas, the R.T. Gaz has the GRD establish its general connection conditions and submit them to the CWaPE under art. 15, which has them sent to the CWaPE at the latest 60 days before they enter into force (arts. 15, § 2 and 89); a connection contract always applies for a subscribed capacity of 250 m³(n)/h or more (art. 90, § 1).",
+      "evidenceIds": ["e6", "e7", "e8"]
     }
   ],
   "exceptions": [],
@@ -93,7 +127,7 @@
   ],
   "limitations": [
     "Package rq-c460ea7f18d7cd05451d2306f5bf878a (passage p-478fdb76…). Source: CWaPE web page 'Règlements et contrats' (archived HTML, SHA-256 44803363…), an instruction page of the Walloon energy regulator, not law; the date of the archived copy and whether the page has changed since were not verified.",
-    "The approval requirement is stated by the regulator's page; its statutory basis (Walloon electricity and gas decrees and technical regulations) was not read. Of the tables listing each operator's documents, only the gas connection rows were checked (passage p-b17dd867…); the electricity tables and technical prescriptions were not.",
+    "The approval requirement is stated by the regulator's page; of its statutory basis only the gas technical regulation (walloon-gas-distribution-technical-regulation-2007, Wallex web text) was read for the follow-up of 10 December 2026: arts. 15, 89 and 90, recorded above, say 'soumises' (submitted) and do not themselves use the word approval; the gas and electricity decrees and the electricity technical regulation were not read. Of the tables listing each operator's documents, only the gas connection rows were checked (passage p-b17dd867…); the electricity tables and technical prescriptions were not.",
     "Use for Flie: a Walloon operator rule (for example the ORES or CWaPE-approved gas connection regulations) should be cited with its approval date and checked against this register for a newer version before it is shown to a company; Flie cannot itself confirm which version is current.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
   ],
@@ -103,6 +137,12 @@
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
   "review": null
