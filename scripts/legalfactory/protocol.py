@@ -439,7 +439,7 @@ def evaluate(pid, digest, priority, results, lifecycle="ACTIVE", graph_ok=None, 
                     blind, confirmed = _pass_facts(item)
                     problems = _dependency_problems(item, needed, digests, r["protocolVersion"])
                     passes.append({"session": session, "family": family, "blind": blind, "applicability": confirmed,
-                                   "policyVersion": result_policy(r), "legacy": r["protocolVersion"] == "1.0.0",
+                                   "policyVersion": result_policy(r), "legacy": r["protocolVersion"] == "1.0.0", "when": when,
                                    "problems": problems})
                     dep_reasons += [f"{family} {session}: {p}" for p in problems]
             continue

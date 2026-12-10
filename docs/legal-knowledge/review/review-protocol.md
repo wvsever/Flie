@@ -18,7 +18,7 @@ The gate reads `docs/legal-knowledge/review/policy/review-policy-<version>.json`
 | P1 and UNKNOWN | A Sonnet or Opus review and a different Opus session |
 | P2, P3 | A Sonnet or Opus review. An Opus audit session is added for 10% (P2) or 5% (P3) of IDs, picked by SHA-256 of `<seed>:<id>` |
 
-One session fills at most one requirement. A blind requirement accepts only a pass whose attestation says `blind`. A proposition is factory-ready when no blocking objection stands and the gate is met under the current policy or under an honoured policy (using only results made under that policy). A gate met under an honoured policy lasts only while the digest it bound is unchanged. The record reports which policy met the gate.
+One session fills at most one requirement. A blind requirement accepts only a pass whose attestation says `blind`. Blindness is pairwise: a session cannot have seen a conclusion written after it finished, so the earliest-finished session counts as blind when every other session of the pair attests blindness and finished later (this lets a pilot Opus pass pair with a later blind Opus pass). A proposition is factory-ready when no blocking objection stands and the gate is met under the current policy or under an honoured policy (using only results made under that policy). A gate met under an honoured policy lasts only while the digest it bound is unchanged. The record reports which policy met the gate.
 
 Results use protocol 1.1.0 for new work. Protocol 1.0.0 result files stay valid and unchanged; they count as made under policy 1.0.0.
 

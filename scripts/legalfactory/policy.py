@@ -146,6 +146,18 @@ def _label(req):
     return f"{kind} from {names}"
 
 
+def _earliest_unblind(passes):
+    """The session that finished first, if it attests no blind pass and a blind-attesting session finished later."""
+    timed = [p for p in passes if p.get("when") is not None]
+    if not timed:
+        return None
+    first = min(timed, key=lambda p: (p["when"], p["session"]))
+    if any(p["session"] == first["session"] and p.get("blind") for p in passes):
+        return None
+    later_blind = any(p.get("blind") and p["session"] != first["session"] and p["when"] > first["when"] for p in timed)
+    return first["session"] if later_blind else None
+
+
 def gate(policy, priority, pid, passes, accept_versions=None):
     """Is the policy's gate met by `passes`? Returns (met, missing reasons).
 
@@ -154,13 +166,14 @@ def gate(policy, priority, pid, passes, accept_versions=None):
     One session fills at most one requirement slot, so two passes by one session never meet a two-session need.
     Only families the policy qualifies count, and a blind requirement takes only passes attested blind."""
     qualifying = set(policy["qualifyingFamilies"])
+    counted = [p for p in passes if p["family"] in qualifying
+               and (accept_versions is None or p.get("policyVersion", "1.0.0") in accept_versions)]
+    # Blindness is pairwise: a session cannot have seen a conclusion written after it finished. So the earliest
+    # finished session counts as blind when another session that attests blind finished after it.
+    first = _earliest_unblind(counted)
     sessions = {}  # session -> [(family, blind)]
-    for p in passes:
-        if p["family"] not in qualifying:
-            continue
-        if accept_versions is not None and p.get("policyVersion", "1.0.0") not in accept_versions:
-            continue
-        sessions.setdefault(p["session"], []).append((p["family"], bool(p.get("blind"))))
+    for p in counted:
+        sessions.setdefault(p["session"], []).append((p["family"], bool(p.get("blind")) or p["session"] == first))
     reqs = requirements(policy, priority, pid)
     slots = [(n, r) for n, r in enumerate(reqs) for _ in range(r["sessions"])]
     # most restrictive first: blind, then fewer families, so a greedy tie never matters (matching below is exact)

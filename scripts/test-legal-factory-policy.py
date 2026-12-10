@@ -532,5 +532,28 @@ class FormalRecord(unittest.TestCase):
         self.assertFalse(record.applicability_confirmed(legacy("Opus", "run-opus-5", notes="looks fine")["items"][0]))
 
 
+
+class PairwiseBlindness(unittest.TestCase):
+    """A session cannot have seen a conclusion written after it finished (ADR 0058 amendment)."""
+
+    def setUp(self):
+        import datetime
+        self.policy = policy.current(policy.load())
+        self.t0 = datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)
+        self.t1 = self.t0 + datetime.timedelta(hours=1)
+        self.pid = "lk-00000000-0000-4000-8000-000000000000"
+
+    def p(self, session, blind, when):
+        return {"session": session, "family": "Opus", "blind": blind, "policyVersion": "2.0.0", "when": when}
+
+    def test_earlier_unattested_session_pairs_with_a_later_blind_one(self):
+        self.assertTrue(policy.gate(self.policy, "P0", self.pid, [self.p("a", False, self.t0), self.p("b", True, self.t1)])[0])
+
+    def test_later_unattested_session_does_not_count(self):
+        self.assertFalse(policy.gate(self.policy, "P0", self.pid, [self.p("a", True, self.t0), self.p("b", False, self.t1)])[0])
+
+    def test_two_unattested_sessions_do_not_count(self):
+        self.assertFalse(policy.gate(self.policy, "P0", self.pid, [self.p("a", False, self.t0), self.p("b", False, self.t1)])[0])
+
 if __name__ == "__main__":
     unittest.main()
