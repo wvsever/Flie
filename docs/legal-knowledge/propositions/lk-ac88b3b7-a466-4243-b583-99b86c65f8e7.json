@@ -4,7 +4,9 @@
   "kind": "threshold",
   "title": "VLAREBO: cadastral work zone reuse conditions",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+  "regulatoryIds": [
+    "REG-1cc2f949-a294-424f-92f2-1da01744e317"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -65,20 +67,57 @@
       "versionStart": "2019-04-01",
       "versionEnd": "",
       "quote": "c) de bodemmaterialen worden gebruikt conform een code van goede praktijk. De code van goede praktijk voor het gebruik van bodemmaterialen binnen een kadastrale werkzone wordt op voorstel van de OVAM vastgesteld door de minister."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-f827bd794bd26d7d207b97fa",
+      "versionId": "1356536",
+      "versionStart": "2019-04-01",
+      "versionEnd": "",
+      "quote": "Met behoud van de toepassing artikel 164 kunnen bodemmaterialen alleen als bodem worden gebruikt binnen een kadastrale werkzone onder de volgende twee voorwaarden :\n1° het gehalte aan stenen en steenachtig materiaal dat niet van nature aanwezig is, bedraagt maximaal vijfentwintig massaprocent;\n2° het gehalte aan andere bodemvreemde materialen dan stenen of steenachtig materiaal bedraagt maximaal één massa- en volumeprocent."
     }
   ],
   "actor": {
     "text": "Person using soil materials as soil within a cadastral work zone",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ]
   },
   "action": {
     "text": "Use material at or below 80% of the applicable destination-type remediation standards freely within the zone under this article; material above that threshold or with known or reasonably suspected unlisted pollutants requires the stated safeguards.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6"
+    ]
   },
   "conditions": [
     {
       "text": "For above-threshold or unlisted pollutants: no additional groundwater contamination, no additional exposure risk, and use according to the ministerial code of good practice.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+      ]
+    },
+    {
+      "text": "In every case (art. 165): non-natural stones and stony material at most 25 mass-%, and other foreign materials at most 1 mass- and volume-%.",
+      "evidenceIds": [
+        "e7"
+      ]
     }
   ],
   "exceptions": [],
@@ -86,12 +125,33 @@
   "quantities": [
     {
       "text": "80% of the corresponding remediation standards in annex IV for the receiving land destination type.",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+      ]
+    },
+    {
+      "text": "Stones and stony material not naturally present: at most 25 mass-%; other foreign materials: at most 1 mass- and volume-%.",
+      "evidenceIds": [
+        "e7"
+      ]
     }
   ],
   "limitations": [
     "Unreviewed research from archived Codex version 1356535. Check authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, eligibility determination or government submission."
   ],
-  "review": null
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

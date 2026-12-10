@@ -4,7 +4,9 @@
   "kind": "financial",
   "title": "Vlaanderen guidance (not law) on the non-residential renovation obligation: the Flemish Energy and Climate Agency starts enforcement if six years after the transfer no EPC exists or the EPC shows the required levels are not met, with an administrative fine of 500 to 200,000 euro that does not lift the obligation (a new term is set); whoever transfers a non-residential building with label F or worse must mention the renovation obligation in the related publicity and in the private and authentic deeds; in a shell lease a tenant who installs cooling must carry out the cooling measure",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "regulatoryIds": [
+    "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -65,39 +67,98 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Sancties: Energiedecreet artikel 13.4.9/1"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "dan kan het VEKA aan de natuurlijke persoon of de rechtspersoon op wie de verplichting rust per gebouweenheid die niet voldoet een administratieve geldboete opleggen:"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "1° voor een niet-residentiële gebouweenheid: van 500 euro tot en met\n200.000 euro;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ff5763e6b81d210559a1a562",
+      "versionId": "1504705",
+      "versionStart": "2024-06-13",
+      "versionEnd": "",
+      "quote": "Het VEKA legt ook een nieuwe termijn vast waarbinnen de betreffende verplichting alsnog moet worden nageleefd."
     }
   ],
   "actor": {
     "text": "The person on whom the renovation obligation rests; transferors of buildings with label F or worse; tenants of shell-leased buildings who install cooling.",
-    "evidenceIds": ["e2", "e3", "e5"]
+    "evidenceIds": [
+      "e2",
+      "e3",
+      "e5"
+    ]
   },
   "action": {
     "text": "Faces enforcement and a fine for non-compliance; mentions the obligation in publicity and deeds; a shell-lease tenant carries out the cooling measure for the cooling it installed.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5"
+    ]
   },
   "conditions": [
     {
       "text": "Enforcement starts when no EPC exists six years after the transfer or the EPC shows the levels are not met.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "After the six-year term; the fine is followed by a new term set by the agency.",
-      "evidenceIds": ["e1", "e2"]
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e9"
+      ]
     }
   ],
   "quantities": [
     {
-      "text": "Administrative fine of 500 to 200,000 euro (the guidance cites Energiedecreet art. 13.4.9/1).",
-      "evidenceIds": ["e2", "e6"]
+      "text": "Administrative fine of 500 to 200,000 euro per non-residential unit that does not comply (Energiedecreet art. 13.4.9/1, § 1, a power of the agency: \"kan\").",
+      "evidenceIds": [
+        "e2",
+        "e6",
+        "e7",
+        "e8"
+      ]
     }
   ],
   "limitations": [
     "flemish-nonresidential-renovation-obligation is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
-    "Energiedecreet art. 13.4.9/1 (flemish-energy-decree-2009) states the 500 to 200,000 euro range per non-residential unit per its search excerpt; its version and full text were not read for this proposition.",
+    "Energiedecreet art. 13.4.9/1, § 1 (flemish-energy-decree-2009, version from 13 June 2024) was read on review by Opus: the agency \"can\" impose a fine of 500 to 200,000 euro per non-complying non-residential unit on the person on whom the obligation rests, and sets a new term; repeated fines are possible. Whether that version is in force unchanged on 10 December 2026 was not verified.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": null
 }

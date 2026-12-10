@@ -4,7 +4,9 @@
   "kind": "obligation",
   "title": "DABM arts. 3.4.1-3.4.3 (versions from 23 February 2017): where general or sectoral environmental conditions or the environmental permit impose on an operator the measurement or calculation and registration of emissions or immissions, groundwater monitoring wells and groundwater-quality measurements, a register of hazardous substances present, or energy and raw-material balances, the operator keeps the data available to the supervisors for at least five years",
   "jurisdiction": "BE-VLG",
-  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -85,33 +87,65 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "§ 2. De exploitant houdt deze gegevens ter beschikking van de toezichthouders. Hij bewaart ze gedurende ten minste 5 jaar."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-4f5ec01e3d09dce138fe200b",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "§ 1. De Vlaamse regering kan door middel van algemene of sectorale milieuvoorwaarden aan de exploitant van een inrichting of activiteit waaraan risico's voor bodem- of grondwaterverontreiniging zijn verbonden, verplicht worden peilputten aan te leggen. De vergunningverlenende overheid kan dezelfde verplichting opleggen aan de exploitant van een inrichting of activiteit."
     }
   ],
   "actor": {
     "text": "The operator of an installation or activity on whom a measurement, groundwater-monitoring, hazardous-substances register or energy and raw-material balance duty has been imposed.",
-    "evidenceIds": ["e2", "e4", "e6", "e7"]
+    "evidenceIds": [
+      "e2",
+      "e4",
+      "e6",
+      "e7",
+      "e9"
+    ]
   },
   "action": {
     "text": "Keeps the measured, calculated or registered data available to the supervisors and keeps them for at least five years.",
-    "evidenceIds": ["e3", "e5", "e8"]
+    "evidenceIds": [
+      "e3",
+      "e5",
+      "e8"
+    ]
   },
   "conditions": [
     {
       "text": "The duties arise only where general or sectoral environmental conditions or the environmental permit impose them (for emissions, above thresholds set by the Government).",
-      "evidenceIds": ["e2", "e4", "e6", "e7"]
+      "evidenceIds": [
+        "e2",
+        "e4",
+        "e6",
+        "e7",
+        "e9"
+      ]
     }
   ],
   "exceptions": [],
   "timing": [
     {
       "text": "Versions in force from 23 February 2017.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "quantities": [
     {
       "text": "Retention: at least 5 years.",
-      "evidenceIds": ["e3", "e5", "e8"]
+      "evidenceIds": [
+        "e3",
+        "e5",
+        "e8"
+      ]
     }
   ],
   "limitations": [
@@ -120,5 +154,22 @@
     "The five-year period is a minimum retention for the operator's own records, not a maximum; it does not govern personal data in Flie, which follows the privacy register.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "79986b1f5194c8ee8dc01644a494acf2024283f7afacd790e7d74b53852eb2d1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: DABM arts. 3.4.1 to 3.4.3 (from 23 February 2017) let conditions or a permit impose measurement, monitoring-well, groundwater, hazardous-substance register and balance duties, with a five-year retention; the monitoring-well paragraph was added as evidence. It applies to a contractor only where such a duty is imposed on an installation it operates."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

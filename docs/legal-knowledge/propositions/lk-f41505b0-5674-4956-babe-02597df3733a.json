@@ -128,40 +128,84 @@
       "versionStart": "2017-01-29",
       "versionEnd": "",
       "quote": "BIJLAGE IV. (vanaf 2017-01-29)"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-eeba5e6163e10c7008a7ec7c",
+      "versionId": "",
+      "versionStart": "2017-01-29",
+      "versionEnd": "",
+      "quote": "a) gevaarlijke stoffen;\nb) gevaarlijke preparaten;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb",
+      "passageId": "p-3103376ea0b3108c501eeabf",
+      "versionId": "",
+      "versionStart": "2007-04-30",
+      "versionEnd": "",
+      "quote": "1° een oorlogshandeling, vijandelijkheden, burgeroorlog of oproer;\n2° een natuurverschijnsel dat uitzonderlijk, onontkoombaar en onafwendbaar is."
     }
   ],
   "actor": {
     "text": "An operator: a natural or legal person who carries out or controls an occupational activity, including the holder of a permit for it or the person who registers or notifies it.",
-    "evidenceIds": ["e2"]
+    "evidenceIds": [
+      "e2"
+    ]
   },
   "action": {
     "text": "Defines the scope of the environmental-damage regime: damage to protected species and natural habitats, damage to water and soil damage (new soil contamination above the soil remediation standards) caused by an annex IV activity, or an imminent threat of it, and damage to protected species and habitats caused by any other occupational activity where the operator was at fault or negligent.",
-    "evidenceIds": ["e1", "e3", "e4", "e11"]
+    "evidenceIds": [
+      "e1",
+      "e3",
+      "e4",
+      "e11"
+    ]
   },
   "conditions": [
     {
       "text": "Annex IV includes all waste management activities (collection, transport, recovery, disposal), water abstraction and impoundment subject to prior authorisation (including old VLAREM rubric 53.2), and the manufacture, use, storage, processing, emission and on-site transport of dangerous substances and preparations on the company's premises.",
-      "evidenceIds": ["e5", "e6", "e7", "e12"]
+      "evidenceIds": [
+        "e5",
+        "e6",
+        "e7",
+        "e12",
+        "e13"
+      ]
     },
     {
       "text": "For activities not in annex IV, only damage to protected species and natural habitats is covered, and only if the operator's fault or negligence can be shown.",
-      "evidenceIds": ["e4"]
+      "evidenceIds": [
+        "e4"
+      ]
     }
   ],
   "exceptions": [
     {
       "text": "The title gives no right to compensation for personal injury, damage to private property or economic loss.",
-      "evidenceIds": ["e8"]
+      "evidenceIds": [
+        "e8"
+      ]
     },
     {
-      "text": "It does not apply to damage caused by an emission, event or incident before 30 April 2007, or where more than thirty years have passed since it occurred (art. 15.1.6 § 4 lists further exclusions, such as armed conflict and exceptional natural phenomena).",
-      "evidenceIds": ["e9", "e10"]
+      "text": "It does not apply to damage caused by an emission, event or incident before 30 April 2007, or where more than thirty years have passed since it occurred (art. 15.1.6, § 1 also excludes damage from acts of war, hostilities, civil war or riot and from an exceptional, inevitable and irresistible natural phenomenon; further exclusions in that article are not restated).",
+      "evidenceIds": [
+        "e9",
+        "e10",
+        "e14"
+      ]
     }
   ],
   "timing": [
     {
       "text": "Annex IV in this version applies from 29 January 2017; the regime does not cover events before 30 April 2007.",
-      "evidenceIds": ["e9", "e12"]
+      "evidenceIds": [
+        "e9",
+        "e12"
+      ]
     }
   ],
   "quantities": [],
@@ -172,5 +216,22 @@
     "Item 8 of annex IV (transport of dangerous goods by road and other modes) and the other items were read but are not restated; soil damage is assessed and remedied under the Soil Decree (arts. 15.3.11, 15.8.2, 15.8.3).",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, installation or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "5963faf9583b0ed43ba8b72724882971f03baa159f360719182133cc520fae9d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: DABM arts. 15.1.1, 15.1.2, 15.1.5, 15.1.6 and annex IV (from 29 January 2017) support the scope of the environmental-damage regime; the exclusions of art. 15.1.6 were put in the right paragraph and the dangerous-substance items quoted. It applies to contractors whose waste handling, dewatering or use of dangerous substances can fall under annex IV."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }
