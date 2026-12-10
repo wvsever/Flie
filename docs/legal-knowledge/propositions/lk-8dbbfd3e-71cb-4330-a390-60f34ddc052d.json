@@ -54,7 +54,7 @@
       "versionId": "1533856",
       "versionStart": "2025-12-01",
       "versionEnd": "",
-      "quote": "§ 2. De geactualiseerde vergunningssituatie van het project, vermeld in paragraaf 1, 12°, omvat de volgende onderdelen :\n1° alle vergunde of gemelde indelingsrubrieken van ingedeelde inrichtingen of activiteiten die deel uitmaken van het project;\n2° in voorkomend geval, de capaciteit die of het vermogen dat maximaal toegestaan is voor de indelingsrubriek waaronder de ingedeelde inrichting of activiteit valt;"
+      "quote": "§ 2. De geactualiseerde vergunningssituatie van het project, vermeld in paragraaf 1, 12°, omvat de volgende onderdelen :\n1° alle vergunde of gemelde indelingsrubrieken van ingedeelde inrichtingen of activiteiten die deel uitmaken van het project;\n2° in voorkomend geval, de capaciteit die of het vermogen dat maximaal toegestaan is voor de indelingsrubriek waaronder de ingedeelde inrichting of activiteit valt;\n3° een opsomming van de bijzondere milieuvoorwaarden die al van toepassing zijn of dan worden opgelegd, met uitzondering van de bijzondere milieuvoorwaarden die als gevolg van hun tijdelijke karakter, van een veranderde exploitatie of van een wettelijke of reglementaire bepaling geen uitwerking meer hebben."
     },
     {
       "id": "e6",
@@ -64,7 +64,37 @@
       "versionId": "1533856",
       "versionStart": "2025-12-01",
       "versionEnd": "",
-      "quote": "7° een motivering van de beslissing, onder meer rekening houdend met :"
+      "quote": "7° een motivering van de beslissing, onder meer rekening houdend met :\na) in voorkomend geval, de beoordelingsgronden, vastgesteld bij of krachtens de decreten, vermeld in artikel 3, tweede lid, van het decreet van 25 april 2014;\nb) in voorkomend geval, het ondeelbare karakter van de beslissing omdat meerdere vergunningsplichtige aspecten onlosmakelijk met elkaar verbonden zijn;"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-4a11852eb9cc7740cdedcb95",
+      "versionId": "1533856",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "13° de mogelijkheid en de modaliteiten van beroep tegen de genomen beslissing."
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-e4438a8473343096bd3cbd7d",
+      "versionId": "1533856",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "4° in voorkomend geval, een verwijzing naar de adviezen die de adviesinstanties, vermeld in artikel 35, 37, 38/1 of 38/3, het adviserend schepencollege en, in voorkomend geval, de POVC of de GOVC hebben uitgebracht in de aanleg in kwestie, en de wijze waarop daarmee is omgegaan;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-e4438a8473343096bd3cbd7d",
+      "versionId": "1533856",
+      "versionStart": "2025-12-01",
+      "versionEnd": "",
+      "quote": "6° in voorkomend geval, een verwijzing naar de aard van de standpunten, opmerkingen en bezwaren die zijn ingediend tijdens het openbaar onderzoek in de aanleg in kwestie, en de wijze waarop daarmee werd omgegaan;"
     }
   ],
   "actor": {
@@ -72,8 +102,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Includes at least the listed data in the decision, including references to the permit's lapse periods, the conditions and charges and, where applicable, phases and the updated permit situation.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Includes at least the listed data in the decision, including references to the permit's lapse periods, the conditions and charges, how to appeal and, where applicable, phases and the updated permit situation.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e7"]
   },
   "conditions": [
     {
@@ -85,8 +115,16 @@
       "evidenceIds": ["e6"]
     },
     {
-      "text": "The updated permit situation is required when the permit concerns a change of the operation of a classified installation or activity; it lists all permitted or notified rubrics and, where applicable, the maximum permitted capacity or power.",
+      "text": "The updated permit situation is required when the permit concerns a change of the operation of a classified installation or activity; it lists all permitted or notified rubrics, where applicable the maximum permitted capacity or power, and the special environmental conditions that apply or are imposed.",
       "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Where applicable the decision refers to the advice given and to the nature of the views, remarks and objections from the public inquiry, and says how they were dealt with (4° and 6°).",
+      "evidenceIds": ["e8", "e9"]
+    },
+    {
+      "text": "The decision states the possibility of appeal against it and how to appeal (13°).",
+      "evidenceIds": ["e7"]
     }
   ],
   "exceptions": [],
@@ -99,17 +137,31 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 48 is shown in its version from 1 December 2025. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
-    "Points 4° to 7° (advice, safety report, project-MER, objections, reasoning) are only referred to; Arts. 99 to 103 of the decree of 25 April 2014 (lapse of the permit when works are not started or are interrupted) are not part of this source and were not read; no lapse period is stated here.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Points 5° and 5°/1 (safety report and project-MER) are not restated. Arts. 99 to 103 of the decree of 25 April 2014 (lapse of the permit when works are not started or are interrupted) are not part of this source and were not read; no lapse period is stated here.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "9549ff4d13054c6f0f817c1d44e1aec3adbac4cf56a24416c9b247eaba388f8a",
+    "propositionSha256": "7d6a653fa15e1c8ad5a3d730a75dbb06b8d4f52426ca6887701a3e3d2ed3120f",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 48 §§ 1 and 2 of the 2015 permit decree (version from 1 December 2025) were read in full; the listed content of a permit decision is quoted correctly. It binds the authority, but it tells a company which dates, phases and conditions it will find in the permit it keeps for a site."
+    "notes": "Reviewed by Fable against the saved texts: read art. 48 §§ 1 to 3 in full; the minimum content of a decision, the reference to the lapse periods and the updated permit situation are as stated. Added first: quotes for the references to advice and objections, the reasoning grounds, the special environmental conditions and the way to appeal (13°). It applies to a company that records a permit's dates and conditions per site."
   }
 }

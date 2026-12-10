@@ -113,6 +113,26 @@
       "id": "e11",
       "sourceId": "flemish-vlarem-ii-1995",
       "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-851406d9466061975007eb50",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "2. de schalen van de grijper worden gesloten bij het hijsen, zwenken en vieren;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-851406d9466061975007eb50",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "2. boven een storthoop wordt de grijper zo laag mogelijk (< 1-2m) geopend;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
       "passageId": "p-ba0b0de9b2f5ff9755e3678c",
       "versionId": "",
       "versionStart": "2016-09-05",
@@ -122,13 +142,17 @@
   ],
   "actor": {
     "text": "The executor of the works.",
-    "evidenceIds": ["e1", "e11"]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Make procedures and instructions available to its own staff and to third parties' staff for transporting, loading and unloading dusty materials and for demolition, crushing, sandblasting, polishing, grinding, drilling, milling and sawing.",
     "evidenceIds": ["e1"]
   },
   "conditions": [
+    {
+      "text": "Chapter 6.12 applies to all outdoor building, demolition and infrastructure works carried out by a contractor (art. 6.12.1).",
+      "evidenceIds": ["e13"]
+    },
     {
       "text": "The procedures and instructions contain at least the relevant elements of annex 6.12, which lists elements 'to be considered' when drawing them up.",
       "evidenceIds": ["e1", "e2"]
@@ -138,16 +162,12 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Loading elements of the annex: do not overload a wheel loader's bucket, unload it as low as possible and at most 1 m above the heap; avoid overloading a truck's body, possibly load under continuous misting.",
-      "evidenceIds": ["e4", "e5", "e6"]
+      "text": "Loading elements of the annex: close a grab's shells when hoisting, slewing and lowering and open it as low as possible above a heap (< 1-2 m); do not overload a wheel loader's bucket, unload it as low as possible and at most 1 m above the heap; avoid overloading a truck's body, possibly load under continuous misting.",
+      "evidenceIds": ["e11", "e12", "e4", "e5", "e6"]
     },
     {
       "text": "Tool elements of the annex: dust hood and extraction on grinding discs, sawing with water supply, breakers with dust extraction for demolition.",
       "evidenceIds": ["e7", "e8", "e9"]
-    },
-    {
-      "text": "Chapter 6.12 applies to all construction, demolition and infrastructure works in the open air carried out by a contractor.",
-      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [],
@@ -164,26 +184,38 @@
     }
   ],
   "limitations": [
-    "Annex 6.12 elements are to be 'considered'; which are 'relevant' for a given site is the executor's judgement. The form (written, language, how they are made available) is not prescribed in these passages. The annex also covers grabs (hoisting, slewing, opening) and drilling and polishing, cited here only in part.",
+    "Annex 6.12 elements are to be 'considered'; which are 'relevant' for a given site is the executor's judgement. The form (written, language, how they are made available) is not prescribed in these passages. The annex holds more detail than is quoted here (other rules for grabs and wheel loaders, grinding and milling, drilling, polishing, wetting during demolition).",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. 6.12.7 with arts. 6.12.1 and 6.12.8 and the whole of annex 6.12 (three passages). The duty to make procedures and instructions available and the annex elements match; two quotes on grabs were added because the title named them without a quote. It applies to a construction company as the contractor carrying out outdoor works in Flanders. On the merge with the concurrent Opus review the chapter scope of art. 6.12.1 was added as a condition with its quote (e13), as Opus had done."
+  },
   "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
     }
-  ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "2f18e0f4180cdc10cdbe7c3f4c8bb9a555d14222fdb2dba50366af3a48bca9da",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Chapter 6.12 dust provisions read; scope quote of art. 6.12.1 added as condition; contractors' open-air works."
-  }
+  ]
 }

@@ -65,6 +65,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Werknemers, zelfstandigen, uitzendkrachten, jobstudenten en stagiairs registreren zelf hun aanwezigheid op de werkplek, onmiddellijk en ter plaatse."
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-eddac79f3e0d35030fcc88b6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het kan een probleem zijn met de Dimona-aangifte."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-checkinatwork-rest-user-guide-1-4",
+      "sourceSha256": "799a532c9378a5a4f47ea618c589260d59bdae2e948df210a0f78c54db04a734",
+      "passageId": "p-dbd65c389457370263d6b869",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "CAW_1 Er bestaat geen relatie tussen de werknemer en de"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-704ad14f90013fc9041292c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "*Laatst bijgewerkt op 15/10/2025"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-704ad14f90013fc9041292c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alleen schoonmaakactiviteiten in opdracht van derden vallen onder deze"
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-9373eed659b2de95b7ed0bdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onderneming die gebruik maakt van de tijdelijke werknemers, uitzendkrachten of ter beschikking"
+    },
+    {
+      "id": "e12",
+      "sourceId": "rsz-checkinatwork-faq-2025-10-15",
+      "sourceSha256": "27c66c598b0dc3ece5d3685a5605af07710b61cd60ade83147ad282a2f333422",
+      "passageId": "p-9373eed659b2de95b7ed0bdf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ondernemingsnummer van het uitzendkantoor waarvoor ze werken."
     }
   ],
   "actor": {
@@ -87,6 +147,14 @@
     {
       "text": "RSZ guidance for Check in and out at work (INSTRUCTION, not law; also repeated on the Working in Belgium page): organisations using a temporary agency worker must make the registration means available to that worker and/or lay down the registration method by contract; temporary agency workers register their own presence immediately and on site. The two pages differ slightly ('and/or' on RSZ's page, 'or' on Working in Belgium).",
       "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
+      "text": "RSZ REST user guide 1.4 (guidance, not law): after a registration, RSZ's checks can flag a problem with the Dimona declaration (remark CAW_1: no relation between the worker and the enterprise), to be solved in Dimona; the link between worker and enterprise is therefore still checked against Dimona.",
+      "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "RSZ FAQ of 15 October 2025 (INSTRUCTION, not law), for cleaning activities only: the enterprise that uses temporary, agency or seconded workers provides the registration means, and those workers use the enterprise number of the agency they work for.",
+      "evidenceIds": ["e9", "e10", "e11", "e12"]
     }
   ],
   "exceptions": [],
@@ -95,9 +163,10 @@
   "limitations": [
     "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
     "The page does not say what happens if Dimona data are missing or inconsistent.",
-    "The Check in and out at work pages (rsz-ciao-who, workinginbelgium-check-in-and-out-at-work, rsz-ciao-employer-page) are guidance for the IN and OUT regime that RSZ announces for 1 April 2027 (the royal decree of 16 September 2026, legislation, sets 1 January 2027; see lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). They no longer say that the user undertaking itself declares the agency worker's presence; whether the Dimona link is still used is not stated.",
+    "The Check in and out at work pages (rsz-ciao-who, workinginbelgium-check-in-and-out-at-work, rsz-ciao-employer-page) are guidance for the IN and OUT regime that RSZ announces for 1 April 2027 (the royal decree of 16 September 2026, legislation, sets 1 January 2027; see lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). They no longer say that the user undertaking itself declares the agency worker's presence; RSZ's REST user guide 1.4 (guidance) shows that registrations are still checked against Dimona; which enterprise number an agency worker enters in construction is not stated (the 2025 FAQ gives the agency's number for cleaning only).",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged."
+    "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged.",
+    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and the 2025 FAQ (guidance, not law) were added; the Dimona link is now documented at guidance level. The FAQ's rule on the agency's enterprise number concerns cleaning and is not stated for construction."
   ],
   "secondOpinions": [
     {
@@ -109,12 +178,12 @@
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "920e0914b16d91738d261969399b00821203cc350509cdf6a88a64f48974f260",
+    "propositionSha256": "100b5711ab08a7e675051c72957b598b1158ebce4876b11c6435850ea5c14fae",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the CIaO guidance is accurately attributed; date covered by D-e2e3ebc9."
+    "notes": "Reviewed by Fable against the saved texts: the RSZ pages, REST user guide 1.4 and the 2025 FAQ were read; all are guidance and marked as such, the cleaning-only FAQ rule is kept apart, and every claim has a quote. It applies to a construction company that uses temporary agency workers."
   }
 }

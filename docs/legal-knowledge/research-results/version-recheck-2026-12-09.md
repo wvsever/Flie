@@ -38,7 +38,7 @@ The amending acts were archived later on 9 December 2026 and the successor propo
   - Art. 69 brings arts. 17, 18 and 26 into force on 1 January 2027; the six successors quote it as their timing.
 - **VLAREBO, arts. 62, 135 and 140:** Flemish government decree of 16 October 2026 on technical adjustments in the Omgeving policy area (Belgian Official Gazette 26 November 2026, numac 2026008436).
   - Art. 22 changes art. 62 to refer to column 8 of the classification list of art. 5.2.1, § 1 of the decree of 5 April 1995. Art. 23 makes the submission under art. 135 digital. Art. 25 adds the second and third paragraphs of art. 140. Art. 24 repeals art. 137, fourth paragraph (no proposition).
-  - The decree has no separate commencement for these articles. 6 December 2026 matches Codex and is the tenth day after publication, the default for Flemish government decrees; this is an inference, recorded as a limitation in each successor.
+  - The decree has no separate commencement for these articles, so the general rule applies: a Flemish government decree enters into force on the tenth day after its publication (special act of 8 August 1980 on institutional reform, art. 84, archived as `special-act-institutional-reform-1980-08-08`). Publication on 26 November 2026 gives 6 December 2026, which matches Codex. The Fable review of 10 December 2026 added this as a quoted timing claim to the three successors.
 
 ## Open points
 

@@ -78,6 +78,16 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "kunnen op een stortplaats van categorie 1 als vermeld in subrubriek 2.3.6, c), van de indelingslijst, volgende afvalstoffen, die voldoen aan de hierna vermelde criteria, worden gestort :"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fce2e3f7324c91f7f0319923",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "§ 2. Als beperking op § 1 mogen op een categorie 1 stortplaats slechts die afvalstoffen worden aanvaard die uitdrukkelijk in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit zijn toegelaten."
     }
   ],
   "actor": {
@@ -92,6 +102,10 @@
     {
       "text": "The waste is hazardous asbestos-containing waste that does not meet the acceptance criteria for category 2 landfills, as listed in points a) to e).",
       "evidenceIds": ["e1", "e2", "e6"]
+    },
+    {
+      "text": "A category 1 landfill may accept only the waste that its environmental permit expressly allows.",
+      "evidenceIds": ["e8"]
     }
   ],
   "exceptions": [],
@@ -105,17 +119,31 @@
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
     "Landfill acceptance rules; the duties of the asbestos-removal contractor on site (packaging, labelling, transport, waste identification form) come from federal well-being rules, VLAREMA and ADR, which were not read here.",
-    "Point e) (bonded asbestos building materials) also appears in art. 5.2.4.1.9 §§ 5-6 for non-hazardous and category 3-type landfills; how the two articles relate was not resolved.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "The article sets a specific treatment only for points a), b) and c); for ceramic fibres (d) and bonded asbestos building materials (e) only the general rule of 2° applies (no fibres, dust or fibre-bearing liquids may escape). Point e) also appears in art. 5.2.4.1.9 §§ 5-6 for landfills for non-hazardous waste (proposition lk-19502389-9964-4096-aa79-87a759e5f83c); how the two articles relate was not resolved.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
-    "propositionSha256": "52ed073b9fdca5b212f2b7db575235b4362dcb32e04c25a993bfe124e5bb92d0",
+    "propositionSha256": "7207ffb7dc3216e6c6edf61230571b31114c9f519816f8f8e34ef75700d4f09a",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 5.2.4.1.10 § 1 of VLAREM II (version from 1 October 2019) was read in full and the waste types, cementing, compression and packaging rules are quoted exactly. It binds the landfill and pretreater, but tells a company removing asbestos how its waste must be packed to be accepted, which fits the regional asbestos disposal entry."
-  }
+    "notes": "Reviewed by Fable against the saved texts: art. 5.2.4.1.10 §§ 1 to 3 and art. 5.2.4.1.9 §§ 5 and 6. Added the permit limit of § 2 and made clear that the specific treatments cover points a) to c) only. The rule binds the landfill operator and whoever pretreats the waste; it matters to a construction or asbestos-removal company because it fixes the state and packaging in which friable asbestos waste is accepted."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

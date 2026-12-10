@@ -59,13 +59,17 @@
   ],
   "actor": {
     "text": "The executor of the works.",
-    "evidenceIds": ["e1", "e5"]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Prevent dust emissions from crushing, sandblasting, polishing, grinding, drilling, milling, sawing and demolition by taking at least one of the listed measures.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
+    {
+      "text": "Chapter 6.12 applies to all outdoor building, demolition and infrastructure works carried out by a contractor (art. 6.12.1).",
+      "evidenceIds": ["e5"]
+    },
     {
       "text": "The measure is chosen taking the local situation into account and only as far as it is feasible given safety rules and the safety of public-road users.",
       "evidenceIds": ["e1"]
@@ -92,24 +96,30 @@
   "limitations": [
     "Whether the measure taken must be recorded or shown to a supervisor is not stated in this article.",
     "Archived VLAREM II text from Codex Vlaanderen open data (versions in force on 6 December 2026 according to the source register); the passage has no version ID. Later amendments, the authentic Belgian Official Gazette publication and the exact effective period were not verified.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not a legal conclusion and not an executable rule. Empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "b5e898b7efa10d259569168480ca6e3eeec9c73cbc70595e9963128fa061a5b1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 6.12.3 read in full with arts. 6.12.1, 6.12.2 and 6.12.8: the four measures, the safety proviso and the less-than-a-day exception match. The chapter scope of art. 6.12.1 was added as a condition. It applies to a construction company as the contractor carrying out outdoor works in Flanders."
+  },
   "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "5904c3ef9e2871e569a6e0c741e05367081da9c47927799869b46553e46e16b5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: The dust rules for building sites in 6.12.3 are supported; added the scope passage of 6.12.1."
-  }
+  ]
 }

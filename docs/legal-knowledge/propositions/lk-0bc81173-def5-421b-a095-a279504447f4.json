@@ -99,11 +99,31 @@
       "versionStart": "2025-03-02",
       "versionEnd": "2026-12-31",
       "quote": "- boorbedrijf\na) voor een eerste discipline | 500 euro\nb) per bijkomende discipline | 125 euro"
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-06cb8a8db25aa51358e0f49c",
+      "versionId": "",
+      "versionStart": "2016-09-05",
+      "versionEnd": "",
+      "quote": "De hierna vermelde bijzondere erkenningsvoorwaarde geldt voor een boorbedrijf als vermeld in artikel 6, 7°, a) :"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-895d00158733ce28b7a9a7f1",
+      "versionId": "",
+      "versionStart": "2013-05-03",
+      "versionEnd": "",
+      "quote": "§ 1. De retributiebedragen, vermeld in bijlage 18, A, en 18, B, worden jaarlijks aangepast aan de schommelingen van de gezondheidsindex"
     }
   ],
   "actor": {
     "text": "A company applying for recognition as a drilling company (art. 6, 7°, a)).",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e10"]
   },
   "action": {
     "text": "Have in service, for each operational drilling rig for the requested discipline, a natural person with at least three years of practical experience in that work or an annex 16 general-training certificate.",
@@ -136,8 +156,8 @@
       "evidenceIds": ["e4"]
     },
     {
-      "text": "Application fee: 500 euro for a first discipline and 125 euro per additional discipline.",
-      "evidenceIds": ["e9"]
+      "text": "Application fee: 500 euro for a first discipline and 125 euro per additional discipline. These are the annex 18, A, base amounts, adjusted every year to the health index (art. 54/2, § 1).",
+      "evidenceIds": ["e9", "e11"]
     }
   ],
   "limitations": [
@@ -145,16 +165,26 @@
     "Art. 29, § 4 sits in the article on the decision (wording from 1 October 2019); it is read here as applying to recognitions granted by decision, which include drilling companies; recognitions by right have no decision.",
     "For Flie, a recognition number, certificate category or certificate date can only be stored as the company's own unvalidated data; Flie cannot confirm a recognition with the competent authority and must not present it as verified.",
     "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3…), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Successor wording (checked 10 December 2026 in the same saved Codex copy): the drilling-company application-fee rows (500 euro for a first discipline, 125 euro per additional discipline) are unchanged in annex 18 from 1 January 2027 (passages p-f2b5304d36a608f087734456, p-00d07ed4a213e557406e873b, p-8fac6c71bf06a5331fd62132 and p-eeeb36bf7260f9a9679f5e85), which only drops the rows for environmental coordinators and verifiers. No successor proposition is needed because the quoted wording does not change.",
+    "Added in the Fable review of 10 December 2026: the fee amounts are base amounts; the indexed amount for a given year follows the health-index formula of art. 54/2, § 1 (wording from 3 May 2013) and is not in the saved text.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "48456ec4eedea46f5d26ded4dfa7fc7335cba20eee275a401acf74a6a3a559bc",
+    "propositionSha256": "fdb636e17a718d1596d5f68de7ade12e1add0ce67f39bf8bc64ab966c683a069",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREL arts. 25/3, 8 and 29 (all paragraphs), annex 16 and the annex 18 application fees (unchanged from 2027) read; the recognition conditions of a drilling company are quoted correctly and apply to a ground-works or dewatering company, which the dewatering entry says must be recognised under VLAREL."
+    "notes": "Reviewed by Fable against the saved texts: VLAREL arts. 6, 7°, a), 8, 25/3, 29, § 4, 54/2 and annexes 16 and 18 were read; the experience or training per drilling rig, the general conditions and the fees match the quotes. A quote tying art. 25/3 to the drilling company and the yearly indexation of the fee amounts were added. It bears on a company that drills wells or boreholes."
   }
 }

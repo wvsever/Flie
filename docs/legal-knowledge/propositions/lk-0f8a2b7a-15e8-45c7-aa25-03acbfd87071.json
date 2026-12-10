@@ -55,6 +55,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Rijksdienst voor Sociale Zekerheid kan gehele vrijstelling van de bijslag verlenen ingeval van overmacht of wanneer de opdrachtgever en de aannemer of de aannemer en de onderaannemer geen sociale schulden hebben op het ogenblik van de toepassing van de bijslag."
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969-fr",
+      "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c",
+      "passageId": "p-22bc64a23a8a803ded8ca268",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "20 pourcent du montant originel de la majoration"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-40118ea9112b643eccb7f27c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De RSZ kan een volledige vrijstelling toestaan van de opslag die bij de inhouding gevoegd wordt"
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-40118ea9112b643eccb7f27c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een vrijstelling van 50% van deze bijslag kan toegestaan worden indien het niet betalen van de"
     }
   ],
   "actor": {
@@ -69,15 +99,15 @@
   "exceptions": [
     {
       "text": "RSZ may grant full exemption from the surcharge if the co-contractor owes no social security contributions.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": ["e2", "e7"]
     },
     {
-      "text": "A 50% exemption may be granted if non-payment is due to exceptional circumstances.",
-      "evidenceIds": ["e3"]
+      "text": "A 50% exemption may be granted if non-payment is due to exceptional circumstances. RSZ's notice to contractors and principals (INSTRUCTION, a second guidance document) repeats this.",
+      "evidenceIds": ["e3", "e8"]
     },
     {
-      "text": "Law (art. 30bis § 5 of the Act of 27 June 1969, conflicts with the guidance above): RSZ may reduce the surcharge to 20% of its original amount depending on the file, and may grant full exemption in case of force majeure or where the parties have no social debts when the surcharge is applied.",
-      "evidenceIds": ["e4", "e5"]
+      "text": "Law (art. 30bis § 5 of the Act of 27 June 1969, conflicts with the guidance above): RSZ may reduce the surcharge to 20% of its original amount depending on the file, and may grant full exemption in case of force majeure or where the parties have no social debts when the surcharge is applied. The French text agrees: 'une réduction jusqu'à 20 pourcent du montant originel de la majoration appliquée'.",
+      "evidenceIds": ["e4", "e5", "e6"]
     }
   ],
   "timing": [],
@@ -90,7 +120,8 @@
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "Second-reader check 2026-12-08: conflict between guidance and law recorded with the law text (e4, e5), replacing the vague note that the register mentions a 20% reduction. The archived art. 30bis § 5 (social-security-act-1969, Justel text to 2 July 2026; wording by the Act of 28 February 2022, art. 20, in force 12 November 2020 per the Justel note) provides a reduction to 20% of the surcharge and full exemption for force majeure or absence of social debts; it has no 50% exemption for exceptional circumstances. Art. 28 of the royal decree of 27 December 2007, which held the rules the RSZ page still describes, is shown as repealed from 12 November 2020 in royal-decree-2007-12-27. The RSZ page (e1 to e3) therefore appears outdated on the exemptions; the law governs. The art. 30ter version was not compared."
+    "Second-reader check 2026-12-08: conflict between guidance and law recorded with the law text (e4, e5), replacing the vague note that the register mentions a 20% reduction. The archived art. 30bis § 5 (social-security-act-1969, Justel text to 2 July 2026; wording by the Act of 28 February 2022, art. 20, in force 12 November 2020 per the Justel note) provides a reduction to 20% of the surcharge and full exemption for force majeure or absence of social debts; it has no 50% exemption for exceptional circumstances. Art. 28 of the royal decree of 27 December 2007, which held the rules the RSZ page still describes, is shown as repealed from 12 November 2020 in royal-decree-2007-12-27. The RSZ page (e1 to e3) therefore appears outdated on the exemptions; the law governs. The art. 30ter version was not compared.",
+    "Follow-up 2026-12-10: two new texts read. (1) The French art. 30bis, § 5 (`social-security-act-1969-fr`, LEGISLATION) reads 'une réduction jusqu'à 20 pourcent du montant originel de la majoration appliquée': like the Dutch 'vermindering tot 20 procent', a reduction down to 20% of the surcharge. The law side of register conflict 38 is therefore the same in both languages, and neither version has a 50% exemption. (2) RSZ's notice to contractors and principals (`rsz-withholding-contractors-clients-notice`, INSTRUCTION, undated, written after the Act of 15 May 2024 that it cites) repeats the full exemption where the co-contractor owes no contributions and the 50% exemption for exceptional circumstances. Guidance still conflicts with the law, which governs; conflict 38 stays documentation only, because Flie computes no surcharge. Claims unchanged apart from the added evidence."
   ],
   "secondOpinions": [
     {
@@ -100,14 +131,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "c28c33d38ce9d689a3bdf0dfcd937423f95ce0b515a9f7bba8b87793aaf986ae",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the RSZ overview and art. 30bis, para. 5 of the Act of 27 June 1969 were read; the surcharge equal to the unpaid amount is in both, and the guidance's 50% exemption is outdated against the law's reduction to 20% and full exemption, recorded as documentation-only conflict 38 of Q-e694eb3e; the law governs."
-  }
+  "review": null
 }

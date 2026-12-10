@@ -38,11 +38,21 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "De aanwezigheid van ontvlambare stoffen, het verbod tot roken en het verbod vuur te maken dienen aangegeven via duidelijk zichtbare, door de bij koninklijk besluit van 17 juni 1997 vastgestelde pictogrammen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-25899327a8da70b915a15994",
+      "versionId": "",
+      "versionStart": "2015-06-01",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen vermeld in rubriek 16 van de indelingslijst."
     }
   ],
   "actor": {
     "text": "Operator of an installation for gases classified under rubric 16.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1", "e2", "e4"]
   },
   "action": {
     "text": "Keep combustible substances at least 5 m away from GHS02 gases, avoid unprotected sewer openings, store GHS02 gases only where technological heat cannot raise the temperature above 40 °C, and sign the hazards and bans.",
@@ -64,18 +74,32 @@
   ],
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
-    "Applicability to a contractor's storage of gas cylinders depends on rubric 16 thresholds, which were not read; the specific sections for cylinder storage (5.16.3) may add or derogate.",
+    "Read by the reviewer in the archived classification list (annex 1 of VLAREM II, version of 3 November 2026, source flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03): rubric 16 is the treatment of gases (production, separation, physical treatment such as compressors and cooling installations from 5 kW, non-household filling of mobile containers and refuelling, natural gas). Storage of dangerous gases in mobile containers is rubric 17.1.2.1 (from 300 litres of water capacity), with its own conditions in section 5.17.3, which were not read. A contractor's depot with propane or acetylene cylinders is therefore not a rubric 16 installation because of that storage alone; air compressors used temporarily at road, construction and demolition works are not classified under rubric 16.3.",
     "The royal decree of 17 June 1997 on safety signs was not read.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "1c6d8a7a8134e2f2e49e0fd0744c37273855083fd91503c76099760bf764f730",
+    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "propositionSha256": "db1366fb6f56a85909e889bab2a23ef4b7e08d679a557b2cbd35c2670b7610de",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREM II art. 5.16.1.2 §§ 1, 3 and 4 (version from 1 October 2019) were read in full and support the 5 m separation, the sewer rule with its air-trap and lighter-than-air exceptions, the 40 °C storage ban and the signs. Whether a company's own gas cylinder store falls under rubric 16 was not checked, as the limitations say."
-  }
+    "notes": "Reviewed by Fable against the saved texts: art. 5.16.1.2 in full, the scope article 5.16.1.1 and rubrics 16 and 17.1 of the archived classification list. Added the scope quote and replaced a limitation that wrongly named section 5.16.3 as the cylinder-storage section. It applies to a construction or field-service company that operates or works inside a rubric 16 gas installation, for example a cooling installation with a flammable refrigerant; plain cylinder storage falls under rubric 17."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

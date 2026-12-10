@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
   "kind": "deadline",
-  "title": "Vlaanderen guidance (not law): non-residential buildings with a heating and/or air-conditioning system of more than 290 kW had to have a building automation and control system by 31 December 2025 at the latest",
+  "title": "Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March 2026): non-residential buildings with a heating and/or air-conditioning system (also combined with ventilation) of more than 290 kW nominal output had to have a building automation and control system by 31 December 2025 at the latest; from 31 December 2029 the requirement applies above 70 kW",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
   "evidence": [
@@ -15,6 +15,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Niet-residentiële gebouwen met een verwarmingssysteem en/of een airconditioningsysteem van meer dan 290 kW, moeten uiterlijk op 31 december 2025 over een gebouwautomatisering en -controlesysteem beschikken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Niet-residentiële gebouwen met verwarmingssystemen of met gecombineerde ruimteverwarmingsen ventilatiesystemen met een nominaal vermogen van meer dan 290 kW en niet-residentiële gebouwen met airconditioningsystemen of gecombineerde airconditioningen ventilatiesystemen met een nominaal vermogen van meer dan 290 kW, hebben uiterlijk op 31 december 2025 gebouwautomatisering en -controlesystemen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Vanaf 31 december 2029 geldt deze eis voor een nominaal vermogen van meer dan 70 kW."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "De Vlaamse Regering kan uitzonderingen bepalen voor gevallen waar het technisch of economisch niet haalbaar is om gebouwen van gebouwautomatisering en -controlesystemen te voorzien."
     }
   ],
   "actor": {
@@ -23,40 +53,63 @@
   },
   "action": {
     "text": "Has a building automation and control system.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "The heating and/or air-conditioning system exceeds 290 kW.",
-      "evidenceIds": ["e1"]
+      "text": "The heating and/or air-conditioning system (also combined with ventilation) exceeds 290 kW nominal output.",
+      "evidenceIds": ["e1", "e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The Flemish Government may set exceptions where a building automation and control system is not technically or economically feasible.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "timing": [
     {
       "text": "By 31 December 2025.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "From 31 December 2029 the requirement applies to a nominal output of more than 70 kW.",
+      "evidenceIds": ["e3"]
     }
   ],
   "quantities": [
     {
-      "text": "More than 290 kW.",
-      "evidenceIds": ["e1"]
+      "text": "More than 290 kW nominal output; more than 70 kW from 31 December 2029.",
+      "evidenceIds": ["e1", "e2", "e3"]
     }
   ],
   "limitations": [
     "flemish-nonresidential-energy-guidance is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
-    "The legal instrument behind this duty (the Energiebesluit and the EU energy performance of buildings directive) and how the 290 kW is counted were not read. Relevant to HVAC installers as information on client demand only.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "The legal instrument was found and quoted on second reading (10 December 2026): Energiedecreet art. 11.1/1.2 (flemish-energy-decree-2009, Codex Vlaanderen, LEGISLATION, version from 21 March 2026 with no end date in the archive; whether it is unchanged on 10 December 2026 was not verified). The article names no duty holder; it lets the government set how nominal output is calculated and further requirements, which were not read, and whether exceptions were set was not verified. Relevant to HVAC installers as information on client demand only.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "a54c7ad795a96f9b7f591262a113509e7a78b4a41471a1803b350682bcd7fd7f",
+    "propositionSha256": "ca9fec7653e1ac42c60c069e1a13b2402c7d21205746ebd53cbcf078a27e4d7d",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the Vlaanderen.be EPC page was read; the building automation duty above 290 kW by 31 December 2025 is quoted and marked as guidance, not law. It informs HVAC and technical installers on client demand in Flanders."
+    "notes": "Reviewed by Fable against the saved texts: the guidance sentence was read and its legal basis found and quoted: Energiedecreet art. 11.1/1.2, read in full, which also sets the 70 kW step from 31 December 2029 and the government's power to set exceptions. It concerns HVAC installers and a company owning such a building."
   }
 }

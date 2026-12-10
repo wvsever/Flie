@@ -15,34 +15,74 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "Informatie over onderhoudsbeurten voor de technische installaties, vermeld in artikel 4.4.7.1.1, § 2, wordt bijgehouden en wordt ter inzage gehouden van de toezichthouder."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-43a2c3799b69fe5f7930a825",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Artikel 4.4.7.2.4 tot en met 4.4.7.2.9 zijn, tenzij anders bepaald in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit, van toepassing op inrichtingen die een van de volgende kenmerken vertonen :\n1° een opslagcapaciteit voor stuivende stoffen van meer dan 5 000 m2 grondoppervlakte;\n2° een over de drie voorgaande kalenderjaren gemiddelde overslaghoeveelheid van stuivende stoffen van meer dan 70.000 ton per jaar;\n3° een in het komende kalenderjaar verwachte overslaghoeveelheid van stuivende stoffen van meer dan 70 000 ton per jaar."
     }
   ],
   "actor": {
-    "text": "Operator of a classified installation covered by section 4.4.7 (non-ducted dust emissions).",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a classified installation covered by section 4.4.7 (non-ducted dust emissions) that has one of the characteristics of art. 4.4.7.2.3.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
     "text": "Keep information on maintenance of the technical installations referred to in art. 4.4.7.1.1 § 2 and hold it available for inspection by the supervising authority.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Art. 4.4.7.2.4 applies only to installations with a storage capacity for dusty substances of more than 5,000 m² of ground area, or an average transshipment over the three previous calendar years, or an expected transshipment in the coming calendar year, of more than 70,000 tonnes a year.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The environmental permit may provide otherwise.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "More than 5,000 m² storage ground area; more than 70,000 tonnes of transshipment a year.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "limitations": [
     "Archived Codex Vlaanderen plain-text VLAREM II (Flemish government decree of 1 June 1995), article version marked '(vanaf 2019-10-01)' with an open end in the archive's table of contents; whether this wording is still in force on 9 December 2026, later amendments and the authentic Belgian Official Gazette text were not verified.",
+    "The size thresholds of art. 4.4.7.2.3 are the subject of proposition lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213, which also quotes art. 4.4.7.2.4; a small contractor depot below the thresholds is not bound by this record duty.",
     "Art. 4.4.7.1.1 § 2 (outside this batch, read as context only) covers technical installations that can cause dust emissions and dust-reduction installations, which must be maintained and checked in time and whose dust filters are replaced in time; the provision sets no retention period or format.",
     "Applicability to a contractor's depot, crusher or screening installation depends on classification and permit conditions, which were not checked.",
-    "Research proposition reviewed by Opus against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "c1d3fb112f828b61ebedfbffe4e970ffabb4eba7dff8d771c34468165fe0f450",
+    "propositionSha256": "7b4ed26f513a423dbee0585ecbe1bb5e1f5b8e55eed0e53dd37a3cd197a28a20",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 4.4.7.1.1 §§ 1-4, art. 4.4.7.2.1 and art. 4.4.7.2.4 of VLAREM II were read and the maintenance-record duty is quoted exactly. It concerns a construction company that runs a classified yard or depot storing or handling dusty materials."
-  }
+    "notes": "Reviewed by Fable against the saved texts: arts. 4.4.7.1.1, 4.4.7.2.1 to 4.4.7.2.5 and 4.4.7.2.4 itself. Added the missing scope condition of art. 4.4.7.2.3 (more than 5,000 m² of storage or 70,000 tonnes a year, unless the permit provides otherwise). It applies to a construction or recycling company with a large classified yard for dusty bulk materials."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

@@ -49,6 +49,16 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "Het eerste lid is tot 1 juli 2017 niet van toepassing voor de installatie, het onderhoud, de reparatie en de buitendienststelling van elektrische schakelinrichtingen met gefluoreerde broeikasgassen en voor de terugwinning van gefluoreerde broeikasgassen uit andere elektrische schakelinrichtingen dan de hoogspanningsschakelaars."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-e6602274ca4bd4c996879389",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "DEEL 4 ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN"
     }
   ],
   "actor": {
@@ -59,7 +69,12 @@
     "text": "Only a technician recognised for electrical switchgear may install, maintain, repair or decommission such switchgear and recover the fluorinated greenhouse gases from it.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Art. 4.4.8.2 stands in part 4, the general environmental conditions for classified installations.",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "exceptions": [
     {
       "text": "A person holding proof of enrolment in training for the VLAREL art. 17/3, 2° certificate may work under supervision of a recognised technician who bears full responsibility.",
@@ -76,28 +91,34 @@
       "evidenceIds": ["e2"]
     },
     {
-      "text": "Until 1 July 2017 the requirement did not apply to work on switchgear other than high-voltage switches; that transitional period has ended.",
+      "text": "Until 1 July 2017 the requirement did not apply to the installation, maintenance, repair and decommissioning of switchgear with fluorinated greenhouse gases, nor to the recovery of those gases from switchgear other than high-voltage switches; that transitional period has ended.",
       "evidenceIds": ["e4"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Archived VLAREM II text from Codex Vlaanderen open data, read on 9 December 2026. The Codex table of contents gives the cited article version as valid from 5 September 2016 with no end date; whether a later amendment, an annulment or a transitional rule changes it on 9 December 2026 was not verified against the Belgian Official Gazette.",
-    "Unlike art. 4.4.8.1, the quoted text does not require a recognised company for switchgear work; whether VLAREL or another article adds one was not checked. Regulation (EU) 2024/573 and the current VLAREL categories were not compared. The Codex table of contents gives this version as valid from 5 September 2016 with no end date.",
+    "Unlike art. 4.4.8.1, the quoted text does not require a recognised company for switchgear work. VLAREL is saved (source flemish-vlarel-2010) and was read at review: art. 6, 2°, g) (technician for electrical switchgear) exists in the version to 10 December 2026 and in the two later saved versions, art. 17/3 requires a certificate of competence from a recognised training centre, and the companies listed in art. 6, 7° do not include a switchgear company. Regulation (EU) 2024/573 (saved as eu-f-gas-regulation-2024-573) was not compared, and the official register of recognised technicians was not consulted. The part 4 heading is quoted from the Codex table of contents. Art. 6.8.3.1 holds the same rule for switchgear at non-classified installations (separate proposition lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4). The trainee exemption also ends when the person obtains the recognition, and the trainee shows proof of enrolment on request.",
     "Flie can at most store a worker's recognition as the company's own unvalidated data; it cannot check it against the official register.",
     "Research proposition only, not a legal conclusion and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines. The environmental permit of a specific installation can deviate where the article allows it."
   ],
   "review": {
     "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
+    "reviewer": "Fable",
     "reviewedOn": "2026-12-10",
     "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "fd5dd630da74a2f6f0e834745228e9072e3e8865d917c8b748585f2d62982ad0",
+    "propositionSha256": "beff5f6c0ab34b0c0a463994e31e550d598a521e0507f0850f18b38068ac2d6e",
     "originalChecked": true,
     "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the SF6 switchgear rules of art. 4.4.8.2 are quoted; the version date in the limitations was corrected to 5 September 2016 from the table of contents."
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II arts. 4.4.8.1 to 4.4.8.3 and the twin art. 6.8.3.1 read in full, with VLAREL arts. 6 and 17/3 in the saved versions; every claim has a quote that says it. It applies to a construction or field-service company that installs or maintains switchgear with fluorinated gases such as SF6 in Flanders."
   },
   "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-081-085-review.md"
+    },
     {
       "reviewer": "Opus",
       "reviewedOn": "2026-12-10",
