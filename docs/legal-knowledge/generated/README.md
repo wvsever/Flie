@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1057. Passage ranges: 129090.
+Sources: 1068. Passage ranges: 132974.
 
 ## Extraction status
 
-- EXTRACTED: 1032
+- EXTRACTED: 1043
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -526,6 +526,7 @@ Sources: 1057. Passage ranges: 129090.
 | [Flemish government decree of 5 June 2009 on accessibility, Codex consolidation applicable on 7 December 2026](sources/flemish-accessibility-decree-2009.md) | VERIFIED | EXTRACTED | 147 |
 | [Flemish government decree of 1 October 2026 amending VLAREM II and other decrees to implement European rules on air quality, Justel](sources/flemish-air-quality-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 170 |
 | [Flemish government decree of 23 May 2003 setting the works exempt from the cooperation of an architect, Codex Vlaanderen consolidated text](sources/flemish-architect-exemption-decree-2003-05-23.md) | VERIFIED | EXTRACTED | 9 |
+| [Flemish ministerial decree of 12 February 2026 setting the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Gazette text (25 February 2026, numac 2026001306)](sources/flemish-bbw-ministerial-decree-2026-02-12.md) | VERIFIED | EXTRACTED | 5 |
 | [Belgian Official Gazette of 26 September 2019, first edition: art. 221 of the Flemish government decree of 3 May 2019 amending various environment and agriculture decrees, replacing the models of annex III (cleaning certificate, combustion certificate, inspection report) of the central heating decree of 8 December 2006 (excerpt: PDF pages 192 to 196, pp. 88846 to 88850; the forms are tables whose text layer does not extract)](sources/flemish-central-heating-annex-iii-forms-gazette-2019-09-26.md) | VERIFIED | EXTRACTED | 40 |
 | [Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for buildings or domestic hot water (Gazette 27 April 2007, numac 2007035507), Codex consolidated text](sources/flemish-central-heating-maintenance-decree-2006-12-08.md) | VERIFIED | EXTRACTED | 101 |
 | [Flemish decree of 10 July 2026 amending the decree of 5 April 1995 (DABM) and the decree of 25 April 2014 on the environmental permit, transposing Directive (EU) 2024/1785](sources/flemish-dabm-amendment-decree-2026-07-10.md) | VERIFIED | EXTRACTED | 37 |
@@ -1139,6 +1140,16 @@ Sources: 1057. Passage ranges: 129090.
 | [Walloon gas connection regulation for a capacity of 250 m3 per hour or more, of 26 March 2015 (operator conditions, not law)](sources/cwape-gas-connection-regulation-2015-250m3.md) | VERIFIED | EXTRACTED | 70 |
 | [EN 16931-1:2017+A1:2019 (with AC:2020), Electronic invoicing, Part 1: semantic data model of the core elements of an electronic invoice (not law)](sources/en-16931-1-2017.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
 | [EN 16931-1:2026, Electronic invoicing, Part 1: semantic data model (not law)](sources/en-16931-1-2026.md) | NOT_PUBLICLY_AVAILABLE | NO_COPY | 0 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 0, contract and site (Aanneming werf), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-0-contract-and-site.md) | VERIFIED | EXTRACTED | 190 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 1, substructure (Onderbouw), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-1-substructure.md) | VERIFIED | EXTRACTED | 324 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 2, superstructure (Bovenbouw), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-2-superstructure.md) | VERIFIED | EXTRACTED | 624 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 3, roofing (Dakwerken), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-3-roofing.md) | VERIFIED | EXTRACTED | 446 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 4, facade closure (Gevelsluiting), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-4-facade-closure.md) | VERIFIED | EXTRACTED | 331 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 5, interior finishing (Binnenafwerking), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-5-interior-finishing.md) | VERIFIED | EXTRACTED | 467 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 6, building services, fluids (Technieken fluida), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-6-building-services-fluids.md) | VERIFIED | EXTRACTED | 668 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 7, building services, electrical (Technieken elektriciteit), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-7-building-services-electrical.md) | VERIFIED | EXTRACTED | 390 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 8, painting (Schilderwerken), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-8-painting.md) | VERIFIED | EXTRACTED | 145 |
+| [Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 9, external works (Omgevingswerken), model technical specification for social housing set by the ministerial decree of 12 February 2026](sources/flemish-bbw-2025-part-9-external-works.md) | VERIFIED | EXTRACTED | 294 |
 | [Fluvius connection guide for high-capacity gas installations on the low-pressure network with outdoor meter, version 20 May 2019 (network operator rule, not law)](sources/fluvius-gas-connection-guide-low-pressure-2019.md) | VERIFIED | EXTRACTED | 10 |
 | [Fluvius connection guide for high and very high capacity gas installations on the medium-pressure network, version 14 January 2021 (network operator rule, not law)](sources/fluvius-gas-connection-guide-medium-pressure-2021.md) | VERIFIED | EXTRACTED | 11 |
 | [Fluvius connection regulation for the low-pressure or medium-pressure natural gas distribution network, version 2020 (network operator rule, not law)](sources/fluvius-gas-connection-regulation-2020.md) | VERIFIED | EXTRACTED | 83 |
