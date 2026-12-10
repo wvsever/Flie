@@ -145,6 +145,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "la tranchée, la réparation et/ou la réfection de la voirie."
+    },
+    {
+      "id": "e15",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "pas de disposer de l’espace nécessaire pour assurer, conformément aux"
+    },
+    {
+      "id": "e16",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dérogations aux exigences du présent arrêté, à la condition de donner"
+    },
+    {
+      "id": "e17",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° aux usagers actifs ;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° aux véhicules de transport en commun;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° aux véhicules d’urgence et aux véhicules d’enlèvement des"
+    },
+    {
+      "id": "e20",
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150",
+      "passageId": "p-b7caf7dc2435ec99e78b86bd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4° aux autres véhicules à moteur."
     }
   ],
   "actor": {
@@ -184,7 +244,7 @@
   "exceptions": [
     {
       "text": "The administrator may derogate under art. 3 when space is lacking, giving priority to active users, public transport, emergency and waste vehicles, then other motor vehicles.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e15", "e16", "e17", "e18", "e19", "e20"]
     }
   ],
   "timing": [],
@@ -192,10 +252,18 @@
   "limitations": [
     "Research package rq-1b50621b3886d0224f1a348149c829a7. Source brussels-roadworks-decree-2019-gazette-annexes: Belgian Official Gazette of 29 April 2019, a whole Gazette issue extracted from PDF in two columns (French left, Dutch right, joined on one extracted line). The Brussels government decree of 4 April 2019 executing the ordinance of 3 May 2018 on works on the public road is printed on Gazette pages 41246-41263. Quotes are fragments of the French column; the Dutch column on the same lines is the equally authentic Dutch text. The extraction renders m² as 'm_'.",
     "The obligations of annexes 3 and 4 were not readable in this extraction. The decree's annexes (1 road classes, 2 municipal roads needing Commission advice, 3-4 site obligations, fences, footbridges and bypass corridors, 5 information panels, 6 poster model) are on the following Gazette pages, but their extraction is unreadable (font encoding); they were not read and must be checked in the original PDF or another copy.",
-    "Art. 3 (priority order for derogations) is in passage p-b7caf7dc2435ec99e78b86bd, read as context.",
+    "Art. 3 (priority order for derogations) is in passage p-b7caf7dc2435ec99e78b86bd, outside the package and cited as context (e15-e20).",
     "The passage uses 'le cas échéant': each item applies only when the permit actually imposes it; Flie must show only what the company records from its own permit.",
     "The Justel consolidation archived as brussels-road-works-implementing-decree-2019-04-04 (French) shows the same wording without amendment markers; amendments after that archive, and the consolidated Dutch text, were not checked.",
     "No executable rule. Empty collections do not imply that no conditions, exceptions, timing or quantities exist. Unreviewed research (PROPOSED); verify the original Gazette text in both languages, later amendments and the provisions of the ordinance it executes before any use."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    }
   ],
   "review": null
 }
