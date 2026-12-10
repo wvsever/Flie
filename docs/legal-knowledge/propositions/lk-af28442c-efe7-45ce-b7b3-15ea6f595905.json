@@ -18,11 +18,20 @@
       "evidenceIds": ["e1", "e3", "e4", "e5"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The statutory cap and the correction-factor reduction apply from 1 January 2027 (Programme Act of 30 May 2026, art. 33); before that the cap rests only on circular 2020/C/38 (guidance).",
+      "evidenceIds": ["e10", "e6"]
+    }
+  ],
   "quantities": [
     {
-      "text": "Per circular 2020/C/38 the exemption is capped at the withholding tax actually withheld on the qualifying remuneration.",
+      "text": "Per circular 2020/C/38 (guidance, not law) the exemption is capped at the withholding tax actually withheld on the qualifying remuneration; this is the source of the cap for periods before 1 January 2027.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "From 1 January 2027 (statute: § 5 as supplemented by the Programme Act of 30 May 2026, art. 24, 5°, in force under its art. 33): the amount of withholding tax not paid over may in no case exceed the withholding tax withheld on the remuneration of the workers to whom § 5 applies, and is reduced in proportion to the correction factor of art. 275/0/2.",
+      "evidenceIds": ["e8", "e9", "e10"]
     }
   ],
   "limitations": [
@@ -35,7 +44,8 @@
     "Cross-check 2026-12-09: the calculation base in the claim comes from the law itself: economic-growth-social-cohesion-act-2018-03-26 art. 74, 4° (p-2a1735492197e926af86c112) limits the § 5 exemption to the taxable remuneration of workers doing team works in immovable property on location and defines it, shift premiums included, as the taxable remuneration determined under art. 31, second paragraph, 1° and 2°, excluding premiums, holiday pay, end-of-year bonus and arrears. The exclusion of termination indemnities and of compensation for temporary loss of remuneration is not in that text and still rests on circular 2020/C/38; art. 31 itself remains not archived. Current force not certified.",
     "Cross-check 2026-12-09 (round N): this settles the statements above that art. 31 is not archived: art. 31 WIB 92 is archived as income-tax-code-art-31-income-2026 (FisconetPlus, administrative publication; its note says a fifth paragraph inserted by the Act of 15 July 2026 applies to income paid or granted from 1 January 2026 for taxable periods ending after 30 December 2026), passage p-1a10fa0000e1df682ee5a91f. Its second paragraph lists 1° salaries, wages, commissions, bonuses, premiums, allowances and similar rewards; 2° benefits of any kind ('voordelen van alle aard') obtained because of or in the course of the professional activity; 3° indemnities for stopping work or ending an employment contract; 4° indemnities for full or partial compensation of a temporary loss of remuneration; 5° remuneration paid to successors. So the benefits in kind in the claim fall within art. 31, second paragraph, 2°, which the law text of § 5 names, and termination indemnities (3°) and compensation for temporary loss of remuneration (4°) fall outside 1° and 2°, which is consistent with the circular 2020/C/38 exclusion. The cap at withholding tax actually withheld still rests on the FAQ until the statutory cap from 1 January 2027 noted above. Current force not certified.",
     "Added at the Fable review of 2026-12-10: the register entry 'Employment, PC 124 and mobility' was added because this is a payroll withholding-tax measure that depends on wages and hours worked on site; the entry 'Invoice withholding and joint liability' concerns withholding on payments to contractors, a different mechanism.",
-    "LR5 improvement 2026-12-10: the inclusion of benefits in kind is now evidenced by circular 2020/C/38, FAQ 18 (guidance) and labelled as such."
+    "LR5 improvement 2026-12-10: the inclusion of benefits in kind is now evidenced by circular 2020/C/38, FAQ 18 (guidance) and labelled as such.",
+    "LR5 improvement 2026-12-10 (round 22): the statutory cap at the withholding tax withheld and the reduction by the art. 275/0/2 correction factor, in force from 1 January 2027 (Programme Act of 30 May 2026, arts. 24, 5° and 33, Justel text; consolidated in income-tax-code-art-275-5-income-2027, p-42491392f68060728172f5e4), are now a quantity and a timing entry; the circular cap is labelled guidance for earlier periods. The value of the correction factor of art. 275/0/2 is not in this record and stays unknown here."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -112,6 +122,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hieronder wordt verstaan de wedden en lonen van de werknemers evenals de voordelen van alle aard die zij hebben verkregen uit hoofde of naar aanleiding van het uitoefenen van de beroepswerkzaamheid"
+    },
+    {
+      "id": "e8",
+      "sourceId": "income-tax-code-art-275-5-income-2027",
+      "sourceSha256": "ae8b0fa909ae54773ed894170ba56cdf3fcf03d2b8112c594a27290c6e6f0455",
+      "passageId": "p-42491392f68060728172f5e4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedrag van de bedrijfsvoorheffing dat op grond van de bepalingen van deze paragraaf niet in de Schatkist moet worden gestort, en dat in geen geval hoger kan zijn dan de bedrijfsvoorheffing die op de bezoldigingen van de werknemers op wie deze paragraaf van toepassing is, wordt ingehouden, wordt gereduceerd in verhouding tot de in artikel 2750/2 bedoelde correctiefactor."
+    },
+    {
+      "id": "e9",
+      "sourceId": "programme-act-2026-05-30-justel",
+      "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c",
+      "passageId": "p-61cab2bfb3cd91c7c6803678",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "paragraaf 5 wordt aangevuld met een lid, luidende:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "programme-act-2026-05-30-justel",
+      "sourceSha256": "3e4502a6891edf56c6fe046e69185e075169e8dfa37a80f2ef561cb474b8244c",
+      "passageId": "p-843a38c2327581ca293e6e1b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 33. Deze afdeling treedt in werking op 1 januari 2027."
     }
   ],
   "secondOpinions": [
