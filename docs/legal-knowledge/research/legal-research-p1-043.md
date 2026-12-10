@@ -2,236 +2,212 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-b0303b3af5a3ceb361ed0936`
+Batch identity: `rb-59bc1bc270b20caf7d385aa5`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-d588a49bf995db14ad27b23180c84cd0
+## rq-d708d598b8761c8a988612f635e0d84f
 
-- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
-- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
+- Source: [pc124-training-employment-cao-2021-12-16](../generated/sources/pc124-training-employment-cao-2021-12-16.md)
+- Archived SHA-256: `eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 18; candidate signals: 94
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-69788da4426985f03bda3db5`
+- `p-fdc691ca89255ea38349680e`
+- `p-a39785f9b7637e4b03f8009e`
+- `p-8cfdaa60b914490ed133fda5`
+- `p-7d04da4d86608d92cf6b479c`
+- `p-da070d52527e8f0f112e3eb7`
+- `p-054a5e0c9242b579be43934f`
+- `p-cabef91df7cc445049761c0b`
+- `p-64f907bdd47ac3d1511e3f3c`
+- `p-50d0a4f8e20fcefb985feeac`
+- `p-97cf4ef9bf02cb59cfaae34f`
+- `p-3402db1ee9ff81d19e6cb4bf`
+- `p-1545778ab61106865117c066`
+- `p-059911f1c7bea4d412d29531`
+- `p-f036abf1f3dc25624e5b9984`
+- `p-7ccaba41649925fb4c23aae4`
+- `p-e2f47787ecdd29f3d43be7f4`
+- `p-0b13146e4b4da20d498c24e7`
+
+## rq-ee324df86c968725d52f71e877e291fd
+
+- Source: [pc124-travel-cao-2019-binding-2020-09-06](../generated/sources/pc124-travel-cao-2019-binding-2020-09-06.md)
+- Archived SHA-256: `344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 93
+- Passages: 14; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6abe039b18d30bcf9ac223af`
-- `p-2a4aa099f1421c59fd6fd07b`
-- `p-1d6e007c77b9d4ce3a49fc49`
-- `p-c033d484843fbeb0de0a350c`
-- `p-9a723a8595af7de13e4cb034`
-- `p-06773ebbd131cb37189739e6`
-- `p-37ab19d80d90488fdadc88aa`
-- `p-33102513e834497c5da853e2`
-- `p-40150918f1635f8b4c68b2ca`
-- `p-0c12fe6350050f3917ab0e4b`
-- `p-e64752d0d4feb172021e1518`
-- `p-c24f0ac20720afb871dc5530`
-- `p-3b06ca722c66054e4b4eca98`
-- `p-c06938d32ff8b3cbfe6790e3`
-- `p-f16021452b9061c6423efdf5`
-- `p-5c3ed0c51279998d85a6ef18`
-- `p-5eb82931abe665c411d039b5`
-- `p-25af44541646766b22ff1769`
-- `p-2b95ead42a7c807bed3bb638`
-- `p-b4c18f7cca440bd9c3c1f554`
+- `p-2ea7b7bdf00ece43f5a51340`
+- `p-a53255fc3d1bd0c39471a5c5`
+- `p-8f1e22026bff8b2811e48e85`
+- `p-8aa3cbef3ac35284d294b7b9`
+- `p-b89727b6d49ff2e7e3191202`
+- `p-07202676326dc00d245a7580`
+- `p-85a59317d3973ab6969be3e4`
+- `p-64c733c503a868bb4f127292`
+- `p-4aea565dda6372420894a8dd`
+- `p-aa57b5f23eae2327da3cbbb4`
+- `p-2766dfe674011b9d151672db`
+- `p-f0ca026f5264d89acb617943`
+- `p-5b840e083428d4c78d360f4c`
+- `p-47a0d51bd5e07fe4c6e6d87e`
 
-## rq-334ac4834a4852294b005798232cf5c3
+## rq-7b0817663e76b89ca8f6344850a5f8bf
 
-- Source: [asbestos-codex-amendment-royal-decree-2025-12-19](../generated/sources/asbestos-codex-amendment-royal-decree-2025-12-19.md)
-- Archived SHA-256: `16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2`
+- Source: [pc124-travel-cao-binding-2024-09-01](../generated/sources/pc124-travel-cao-binding-2024-09-01.md)
+- Archived SHA-256: `c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 13
+- Passages: 8; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-315c51ec6cab8ff62f0daab3`
-- `p-43d8a3673af76c0df7875102`
-- `p-f20c749dfb267c5c3d5b552c`
-- `p-94108d9ec4152bfc462a4d86`
-- `p-60b78326c55fad5a9e8590ab`
-- `p-f75ff931aeaab6924f4fc05a`
+- `p-e48e5738f9a37663b00c4bf9`
+- `p-e2546be1be955c0f2a6e3c91`
+- `p-48f90d63dc4170dea69a6f19`
+- `p-f10d37be0057b8e753a4cd24`
+- `p-6891b8ffff0f71a68f016629`
+- `p-c9161992e2d90cd627b15edb`
+- `p-764f2e088b03c8b93b717d9d`
+- `p-ec08af7588c73f51f927e13e`
 
-## rq-810a00a1957f803b6ae7ef61f63ec332
+## rq-3f492a019aea9fcaef5ca9d4a6ec7f6a
 
-- Source: [bad-weather-wages-amendment-royal-decree-1999-05-03](../generated/sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md)
-- Archived SHA-256: `77911f1a4e87226fa94540960ca9c94f70b4ac833d1e408a1c176b89efa7ffeb`
+- Source: [pc124-wage-scales-cao-binding-2015-04-10](../generated/sources/pc124-wage-scales-cao-binding-2015-04-10.md)
+- Archived SHA-256: `2045d6f89dc0678c3b254adb3ffe5b73e57efdb2d03bb2caace2a4d2baccc869`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 15
+- Passages: 3; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c311fd37fd73cb78ea3e716c`
-- `p-4c158fdaa97893cdcd6f69cd`
-- `p-9813e0d6734cd4736a396413`
+- `p-559ea82fb4991c1eda4dda4c`
+- `p-e2b8c5b88e47eeee9a034075`
+- `p-67376f7778a81273a6319313`
 
-## rq-b6e5aed119870d6af30c1da3654c8652
+## rq-0a449029635846eb45b7d6453fe2e05a
 
-- Source: [breyne-act-1971](../generated/sources/breyne-act-1971.md)
-- Archived SHA-256: `c0272ae829b56724d0b0863b4f86bb2d5435698a8798906707bf101db07142c9`
+- Source: [pc124-wage-scales-cao-binding-2026-09-15](../generated/sources/pc124-wage-scales-cao-binding-2026-09-15.md)
+- Archived SHA-256: `4ac75f5cb4c106d565aabb8e068d9ac28aec45f2fffa9766a77938cd8984e025`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 56
+- Passages: 1; candidate signals: 5
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1b2e237548a782734c434498`
-- `p-c3743f1c103f2d0f3757c0c3`
-- `p-35878eea666dbbce4cb2c91c`
-- `p-f94fe6b290f994a59390da77`
-- `p-29430db3af518c9d0eac314f`
-- `p-0e5f071143413d5bab11dd3c`
-- `p-73e1f26d0f74ff0a6fa278f1`
-- `p-4e7d7f6e4f4468ef82965368`
-- `p-7b68b5de0818e36f1bec9e0c`
+- `p-02d65746d8bb6bf349f2f645`
 
-## rq-153ee471e7b041a0791dc754028a46df
+## rq-b00f82c842ddf3e201f910432b7abd2a
 
-- Source: [breyne-royal-decree-1971](../generated/sources/breyne-royal-decree-1971.md)
-- Archived SHA-256: `9aa6d3838c429792d332828c3a2b88e0a36d40bbf75a8159c5bf56f0e3a0d551`
+- Source: [pc200-cao-2024-02-20-construction-white-collar-pension](../generated/sources/pc200-cao-2024-02-20-construction-white-collar-pension.md)
+- Archived SHA-256: `0212cb1936a405e213673ae1a76dd78c402b8e6b2d397075b66c62c22608eb4b`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0f6431fda817dfa762fada02`
+
+## rq-e8ae375108bdde254f61023db2931ea5
+
+- Source: [pc200-royal-decree-1974](../generated/sources/pc200-royal-decree-1974.md)
+- Archived SHA-256: `7ad5d5719da1f27608d1ef6cc9db16fae94aa0a2a66dd59c229626a9422c3c78`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 25
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4fa2c82794f4e6d9b0d50113`
-- `p-6773ce067ac301f9c31860bc`
-- `p-b8b8036ab7b68bba8070ad1e`
-- `p-78828b49887d5a6ae1fe3779`
+- `p-8443a25f3d7b1a6e4f200f9d`
 
-## rq-4b8e43dfaff5050b01e0940e7a47c588
+## rq-7950c93e468a7aa280c7ce09ddaed74a
 
-- Source: [brugel-decision-136-2020-technical-regulations](../generated/sources/brugel-decision-136-2020-technical-regulations.md)
-- Archived SHA-256: `c5fa33104bbb19aa566d12de6a7a07bdd3a6917d62b83dc8c8bace18fe512bf8`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 12
+- Source: [posting-act-2002](../generated/sources/posting-act-2002.md)
+- Archived SHA-256: `9666986e4942dc6b37413d7a2aa4fd0564f64fe41406fd324f300218125840f5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 17; candidate signals: 109
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eb6656c8c357debb11bf6978`
-- `p-9de6f80e1ae216a35e1c64aa`
-- `p-7c1e51234454162abfbabcca`
-- `p-1753b47c1b072a27fc279960`
-- `p-f468065a0c2b81b4b802a8ea`
-- `p-d3523e896ed0f46f3ac6a4aa`
-- `p-281906e59340b909b993d3d4`
+- `p-30d62c2128f5b25f3392475e`
+- `p-f04b6fa963e2b9ea466e9cbf`
+- `p-8a32ba4b89e327101300a253`
+- `p-d82efe54064af5d9954df742`
+- `p-0dce7d590b38522112e11886`
+- `p-d9cee5c8d2c750c3d3a3215f`
+- `p-f4c8bf998245631c246f1b98`
+- `p-03860e821d471c882af66ff6`
+- `p-9c5e94840b80d75c43a75686`
+- `p-92a0d3f7aed778547cea747a`
+- `p-a16b264f5dc946b5dc2e8a82`
+- `p-f249017e6f302403c854b228`
+- `p-963fa7e66d09dced1b8bf5f7`
+- `p-8e25edf7721ea80e0f6443e9`
+- `p-8d6a1eef80518c0bf0828fad`
+- `p-bdf01779297ee4fee379a7b0`
+- `p-a5cf809c95100a3fc716c265`
 
-## rq-e7d13f493fe759ededec6487ed5869f0
+## rq-fca341f97a988aecb432fc237dd789b0
 
-- Source: [brugel-decision-80-2018-technical-regulations](../generated/sources/brugel-decision-80-2018-technical-regulations.md)
-- Archived SHA-256: `89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 46
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e0eea9b4124c6446e46d8550`
-- `p-83411fce9b3f65aea7fe6e69`
-- `p-7a95581f99253ed223ead086`
-- `p-a4d92e0b28d2a4e10dfc6abd`
-- `p-353013641570a8a0de8ec3d9`
-- `p-09a0b18198de62cedf785e6c`
-- `p-1d50d3f74d78c4ac9ddd21ea`
-- `p-dcf21bdd1a283ac510fc19df`
-- `p-adfb92016c908498e4a3df73`
-- `p-815b5a7a78e8110fd7081f05`
-- `p-30c1e37c65ba8eb12c4ff071`
-- `p-ecb965a929151e83da872e40`
-- `p-bd651deb9801d0673fc30fd1`
-- `p-1201cf3547507d18a0eeeec6`
-- `p-6a30d78f8e3e3a61880e4bed`
-- `p-62906205b51228f3a264d034`
-- `p-87d3659886bfe16bc6352fd6`
-- `p-6889ef3cb8490c0283450657`
-- `p-e9d39f9926688161666c4e95`
-- `p-2b914a4242971039558e9a3f`
-
-## rq-33f1565522e82248d63b940e3361d3de
-
-- Source: [brugel-decision-80-2018-technical-regulations](../generated/sources/brugel-decision-80-2018-technical-regulations.md)
-- Archived SHA-256: `89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 36
+- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
+- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4aefccc7f023dd78c48a951b`
-- `p-7297ed2ed588ccb6c7fa5f34`
-- `p-35da47d5b6d377bdd25e0b5c`
-- `p-223dd64b89fa53f39c748b99`
-- `p-809257222800c6c3a133f654`
-- `p-db8990de0747bbff678cbe8f`
-- `p-a3f4d78f56eee18cfe546cfa`
-- `p-0d780cfa7f1028bab82cab62`
-- `p-c9813958f19e57e815a35408`
-- `p-43b9231dc1816e024fccfcf6`
-- `p-4b8af23895230d0e647fbdcc`
-- `p-927e6bdd758edf0c8c9598d3`
-- `p-ecdde8d53461d45e6049aad1`
-- `p-2d3ee60f3f136b4a4ce3a69c`
-- `p-5160bbe63398e7ad9d70f542`
-- `p-4d9a9144759761c6a01c2361`
-- `p-2ce374f2faa92fadc2465aba`
-- `p-974895834e043304f4459fdf`
-- `p-51b205fc39664edd2fa4eb70`
-- `p-4f35991d8a528c9b806f974b`
+- `p-e4b315befbfbf3ab1d7d950a`
+- `p-6afcb3e39c77ac7c009a3a5f`
+- `p-a759cb699e3c9b53d007568c`
+- `p-109e3957d59e02d06f65a075`
+- `p-344e0bb6bcde4748a10e4b7e`
+- `p-8356ca1f9d5999bf0f37af13`
+- `p-150da3a5dcdf1203e83c8b14`
+- `p-38af7fb0e487673b02339df3`
+- `p-4af2ee65481b0f9eb3942aa6`
+- `p-9e03abb40bcb4d02d041e5b0`
+- `p-2e6dedc92f5bd1d99dd27e82`
+- `p-23fe07475b665f2b87d7ce4a`
+- `p-b2a5f4e21b98547ae895ad12`
+- `p-2c8bdc6b6f39a0c7c010a818`
+- `p-caf4d4a6eeb52bebc51dfd50`
+- `p-0df49b78a6cb1871f3009edd`
+- `p-2a38b990d780981e521ab4a1`
+- `p-58162a7a82afb4bd40b67b7e`
+- `p-9912590ecdf3cdf7e7c6c9c8`
+- `p-42b7717fcdb92bc14b96956a`
 
-## rq-82e086858bc5660a2fb639226417f5aa
+## rq-925921b940429a637779fcc659b1ccbc
 
-- Source: [brugel-decision-80-2018-technical-regulations](../generated/sources/brugel-decision-80-2018-technical-regulations.md)
-- Archived SHA-256: `89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 46
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-335540c44149fa2f1d5a9794`
-- `p-f1b6ca94fff6932c71f11928`
-- `p-b32e93f1436e33fec4f0bbf1`
-- `p-5c4048eb64251cec8e36f1c5`
-- `p-f2247dfa0482f41ad3ce84a7`
-- `p-a132815c6b6deb0e966258b3`
-- `p-24d2d1c0653003a4647523fa`
-- `p-4da9cfaae1d2284db8d83101`
-- `p-fdf0c1b8704353f42e8f1438`
-- `p-d08f91f073f4ea1603185ac6`
-- `p-70fac168f2e90065eb112f47`
-- `p-9f23273f78e729826254c055`
-- `p-77b26a3ece2e7251b92567b8`
-- `p-abf36cfa317f771c4b4af6f6`
-- `p-85ada42a14bfe9884228bc33`
-- `p-6c49408ba90cd4c81a2dcb53`
-- `p-e63e0177c4adc251fc31c2b7`
-- `p-69ff89a474bf5ab5cbea0668`
-- `p-493fa556c45b4fcec4be3969`
-- `p-862f671947dfa27a2ea79213`
-
-## rq-ce33a9ac0ce39d72103d70c681259a39
-
-- Source: [brugel-decision-80-2018-technical-regulations](../generated/sources/brugel-decision-80-2018-technical-regulations.md)
-- Archived SHA-256: `89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 44
+- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
+- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d8427ea7a24641c8be857eef`
-- `p-fcf86d00728fd9ae9446d974`
-- `p-abdff6b8bafc3aacb733fc74`
-- `p-0bbb48eea3cc18be6b5cf7cd`
-- `p-5b46eb31f5e5cd4f2e6ee4be`
-- `p-f7df7852c838ba82d1e385c2`
-- `p-ff9fcdbf996181be093cdf82`
-- `p-ce1f36187aa7b5d5e9f6631e`
-- `p-54071231db5857e6a7a26b4c`
-- `p-ffaed7c9c2786b067f9d1f21`
-- `p-bb2013e7757ff15f7ea1c87e`
-- `p-1e9e5a190043f95108279fdf`
-- `p-c99d6ffb2699f8f23eb6222f`
-- `p-e54032e5db825add91fc9fc3`
-- `p-e25375e004eb50018665e06d`
-- `p-03ca22986ca768c2a14df9b0`
-- `p-b57095e7d8d5e84f34dc1a6d`
-- `p-690b37b36533ab26c5bb95a4`
-- `p-c82b081983eb076f68a80491`
-- `p-700809411533d77461cb4fbe`
+- `p-52dce2271fd71f484fe6887e`
+- `p-23ccee812a94e833752b33fc`
+- `p-cb58e1ec79060b9f94d07978`
+- `p-d8d3c239079c87437b07109d`
+- `p-98f5573a4ed4ba09be050873`
+- `p-20d506a9edcf65c69cc9aad6`
+- `p-391d230258e0393c540331f3`
+- `p-2a70331b81a5b42cc4c48f1e`
+- `p-5b614de046625d0b072833fa`
+- `p-52798aee038caddda7d29100`
+- `p-6c72e64c1326ee0e10bdf345`
+- `p-f7757eb879f16e8557457391`
+- `p-3cd2c493d8a2aa782216769d`
+- `p-d83eceb97403407752448796`
+- `p-55dcc6e26f09031d667a8f99`
+- `p-2565043c8716109288840a93`
+- `p-4e3532fc2003f559f699ce87`
+- `p-e658b7bf07075bb6aa790fd9`
+- `p-9229e99bb86e6f1443632bec`
+- `p-df22767b09201f8ef91e4cf2`

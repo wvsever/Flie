@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-669e52d5-9c43-4135-9efb-e81eed249cc7",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): an invoice should state the means of payment and the amount requested, with SEPA details for euro credit transfers; a credit transfer needs the payment account (IBAN), direct debit (49, 59) needs the mandate reference, card payments show only part of the card number",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6ee835a73368f15ebafa2dd2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An invoice represents a claim for payment. The issuance of an invoice may take place either before or after the payment is carried out."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6ee835a73368f15ebafa2dd2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Invoices, conformant with this specification should identify the means of payment for settlement of the invoice and clearly state what payment amount is requested. They should provide necessary details to support bank transfers in accordance with the Single Euro Payments Area (SEPA) for payments in Euro and the relevant national payment practices for other currencies. Payments by means of Credit Transfer, Direct debit, and Payment Card are in scope."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6ee835a73368f15ebafa2dd2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An invoice may be partially paid before issuing such as when a pre-payment is made to confirm an order."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2361199c5cacb24ccd8ca007",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "R60\nthe date on which payment is due;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-50c4f0ea011f9eb63443e44f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "If payment is made by credit transfer, the Payment account identifier (BT-84) is mandatory"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-50c4f0ea011f9eb63443e44f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3 Mandatory, IBAN (in case of a SEPA payment) or a national account number (BBAN)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ddb52e8621d0d86675f20384",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "If the Buyer had opted to pay by using a payment card such as a credit or debit card, information on the Primary Account Number (PAN) shall be present in the invoice."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ddb52e8621d0d86675f20384",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 Mandatory, shall be the last 4 to 6 digits of the payment card number"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f77ed1df592b378c443c11c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "49 - Direct debit\n59 - SEPA direct debit"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-f77ed1df592b378c443c11c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1 Unique banking reference identifier of the Seller or Payee, schemeID shall have value \"SEPA\""
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-189ab52c630f4cb09dd34918",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R061]-Mandate reference MUST be provided for direct debit."
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-020dd48171abe2c1f7c5691e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A Payment instruction (BG-16) shall specify the Payment means type code (BT-81)."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-020dd48171abe2c1f7c5691e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In accordance with card payments security standards an invoice should never include a full card primary account number (BT-87)."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a71c85b952ff9f18c4eb1329",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "If the Payment means type code (BT-81) means SEPA credit transfer, Local credit transfer or Non-SEPA international credit transfer, the Payment account identifier (BT-84) shall be present."
+    }
+  ],
+  "actor": {
+    "text": "Seller issuing a Peppol BIS Billing 3.0 invoice that requests payment.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Identify the means of payment and the amount requested, with the details needed for the chosen payment means; payment instructions carry a payment means type code.",
+    "evidenceIds": ["e2", "e12"]
+  },
+  "conditions": [
+    {
+      "text": "Credit transfer: payment account identifier mandatory (IBAN for SEPA, otherwise a national account number), required for SEPA, local and non-SEPA credit transfer codes.",
+      "evidenceIds": ["e5", "e6", "e14"]
+    },
+    {
+      "text": "Direct debit (codes 49, 59): mandate reference mandatory; for SEPA direct debit the seller's or payee's banking reference uses scheme 'SEPA'.",
+      "evidenceIds": ["e9", "e10", "e11"]
+    },
+    {
+      "text": "Payment card: part of the primary account number (last 4 to 6 digits) is shown, never the full number.",
+      "evidenceIds": ["e7", "e8", "e13"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "An invoice may be issued before or after payment and may be partly prepaid; the payment requirements include the due date (R60).",
+      "evidenceIds": ["e1", "e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-d93148dbf4fbba63885d28e17a2c3088 and rq-3c37fff0eedea319c2092e0e078245f1 and context passages (R58-R67, credit transfer section) are also cited.",
+    "Belgian structured payment references (OGM/VCS) are not mentioned in the passages read.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "09e6de9b57fa244276242f032637ff7b5220db352c46b77947fd776dc4b7afe8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the payment sections and rules BR-49, BR-51, BR-61 and R061 of Peppol BIS Billing 3.0.22 support the payment means rules. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

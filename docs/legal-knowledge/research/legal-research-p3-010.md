@@ -2,283 +2,256 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fcf67c2f89adeb6bd86e26d8`
+Batch identity: `rb-f5da886abf8c92ace22dea8a`
 Packages: 10. Research priority: Article references.
+
+Product relevance: Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-1955a64ab6f871a81de36d7ed8c2a196
+## rq-8c0fc61339bd5ba5a4b8af92f227657b
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aeb2a7d84ba41e77ca519430`
-- `p-3d6b3bc4ff325f3dc6024401`
-- `p-b869f59cbebbe9c1622784f1`
-- `p-123bfbcec45bb91e00dbdfc4`
-- `p-5f45a43d171e2dd5e0469382`
-- `p-785ec24229e17bb7172e3c27`
-- `p-3783d19f54cf9674480711ad`
-- `p-349117dc754ee6bacd020026`
-- `p-4e22da3bb650cd4430cca51b`
-- `p-ffd87b77a5b596ceea411a21`
-- `p-482b7191cb9b34c3f2988db6`
-- `p-a778eee5948ec3ff7e8d81eb`
-- `p-3b1796925b94515219075ff3`
-- `p-87b6b199a217af8f66c8fa98`
-- `p-7e5725754ab11e7a3b2ecc72`
-- `p-8162dad7807c68c36f3940a1`
-- `p-423838a1951c8da06d55934d`
-- `p-c3a7b0abb90ab6e4d6e62619`
-- `p-63e8b79c301b32304fe407d8`
-- `p-bd887088044d1d4ac5015885`
+- `p-6c679dc4a303e4a78f81cd0c`
+- `p-510cf4d6b38e53c0bd590111`
+- `p-3e34b055c78044cdb54074b8`
+- `p-cbbe9e36174bb0ebacf98820`
+- `p-76bd1bc40fb310200cf5183e`
+- `p-463dab085e071283e481eb16`
+- `p-65896c4376bb393283012894`
+- `p-9b5f4d7b19d09321db75f14b`
+- `p-2f2e9faafd9a12ed3af5d824`
+- `p-db0df8eb080e897b7bd4a6a1`
+- `p-2d550c94358bcf182d906341`
+- `p-9e4d47a0dca1eaa506841b99`
+- `p-bb444d50a8b35cccfc56733f`
+- `p-95b808f0dd8175d7586445ba`
+- `p-dd5f5a80b7b83d1a419aebd7`
+- `p-2127129e83e2665c51a2602e`
+- `p-6041655bf356515151a7a03d`
+- `p-b98c2bf5f8b3c39cd8a4376e`
+- `p-b7515c7eafd6a90e8086cef7`
+- `p-f4642fa9acd0db7df385db4d`
 
-## rq-85fb170999fecf3f75db4d9d617388e5
+## rq-43f25d2438b764bbe07d9233eb83a82f
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ae6f9b58a8dd63962329e1e9`
-- `p-4508e364e0e36023d6f12e8a`
-- `p-f85c502a6dbbf43328689b1f`
-- `p-7f46cf1fe7645ac8e995d519`
-- `p-63a9e847f62aa1c44feac11d`
-- `p-94abcf4753efc43c7383f279`
-- `p-512b9599787dea512cb6c5b3`
-- `p-7faed38317e5cdc1e3227737`
-- `p-597beb3c8370216478977a98`
-- `p-a6df526dcb5b1b9bd05a2bc4`
-- `p-5d24b9ecceca838c4347cef7`
-- `p-e29825af970941807c89bc2d`
-- `p-7009ca38141cea48bad5356b`
-- `p-c5b6e150bf85aad4ede6d4d6`
-- `p-b95e6fe5c08ccb4525c32e3e`
-- `p-94ac4500d1d9125217be0072`
-- `p-2739986014df362afdb86b5d`
-- `p-4d0c3eb0f380f5858189e484`
-- `p-0137aa03e70d2d530e483ccd`
-- `p-81bb997819a7f96ab48ebc8f`
+- `p-d65a1f4731be8238e6669c1e`
+- `p-ea19893cef3279d9efdff27b`
+- `p-7f6ed655a6ff0835a3969c7e`
+- `p-1c657e8726bb0c51b082c0ac`
+- `p-88846234c1bfc6bdf506c2c2`
+- `p-f90357a240feb9a697e80500`
+- `p-d64edfa2ade53bb4e79c7b3e`
+- `p-13c61475c7c3ec1e65d9efd1`
+- `p-28bc6f05dfd707bb94454d4e`
+- `p-757be9122a2eab342a99f905`
+- `p-255871d13856bdd25e19c6d3`
+- `p-c491ca1d71c62a8d495b1752`
+- `p-43a77dfddecdbbd69cc8d62b`
+- `p-00a0dbd5eb81d7fb6b8b529e`
+- `p-08b3f17fb02df5764859f9ee`
+- `p-81a828b991a665b7de3d3fcf`
+- `p-343ad96478a09a9401e65f03`
+- `p-b40d56e5e4549643fbc38033`
+- `p-7ed675820d280de4b0b23e58`
+- `p-8c219042109b63777c714aa7`
 
-## rq-f33af983295392c04ccfcc888205ba42
+## rq-0c6aa6a238c4f3ff2a91ed6b93311e87
 
-- Source: [eu-reach-regulation-1907-2006](../generated/sources/eu-reach-regulation-1907-2006.md)
-- Archived SHA-256: `182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Topic hints: REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3d69fa381b01bfc97c710f11`
+- `p-d30400527d0de7331f2c22de`
+- `p-3709920ea9fab16f4df46f88`
+- `p-6cf1d3c210e7256c773b1650`
+- `p-973ace6a12a1f75abfb7d92e`
+- `p-ab54ef7ce44be98a109cd000`
+- `p-c10141ffa25f87eaf8769f00`
+- `p-4c629e942fbbf72f52c0543f`
+- `p-97f36373a319ae4f8428fb73`
+- `p-26b4c7e1d1a9dfeabb4e458b`
+- `p-8cc134e37dca4be6f78ca9cd`
+- `p-8184bccf7bed2fd4073a8422`
+- `p-a7c3b2de727161299758f578`
+- `p-ae76d91a0cfd437ae2a04210`
+- `p-e5892b8086348704d8e1b432`
+- `p-229d9dc43273140f38355c32`
+- `p-a907da3a09921d076de1c729`
+- `p-5ca8f72e160f90d41f513d44`
+- `p-a57e0ee6b7ab39bc8f6c0884`
+- `p-57dd62de066ac59a4782ec7f`
+- `p-65781f965a9a33807f98cb94`
 
-## rq-9574ee28e71dfe2e3d74e785c4d09c86
+## rq-c8ea7ca006793fe1b617413e9bda35cf
 
-- Source: [eu-regulation-2017-1151](../generated/sources/eu-regulation-2017-1151.md)
-- Archived SHA-256: `449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 27
-
-Topic hints: REG-a369e077-a654-4e3f-b307-d2831aaaa87f.
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-abf244aa3a36c9473aba675b`
-- `p-5c235e155642057d32b2c219`
-- `p-7b6188dc5f929b40aaa90f4f`
-- `p-fdad927089dc94a434935359`
-- `p-cdb777aeee7ffdf53418c816`
-- `p-d8c150c485744197556dc59d`
-- `p-1e31a668af46d98e77d58ff2`
-- `p-3f69d238df85eeb07a2f6540`
-- `p-248da7b94271d7f4355d0590`
-- `p-8470037994d9c71bd5bd07ce`
-- `p-a01b7dafccb70fbdd9f968fa`
-- `p-535b515ca97e73df080e4b39`
-- `p-997adb85e13d74546648a82d`
-- `p-1f31d07c0babadbb3a58b5aa`
-- `p-2a780a82fae00dfa2ccc3033`
-- `p-913a82edf813af6374523a68`
-- `p-e46ed52ae0447175b2697c84`
-- `p-8a1a6856e5570e99ffeba1db`
-- `p-e2dd896125f4e765ad484d59`
+- `p-4bde5b642f5f058836b4059f`
+- `p-6b7d2d809f7ae83f88787245`
+- `p-c971a1d4c8cbfe56246fbdc2`
+- `p-f8392b321cb5b3e97bdb8284`
+- `p-6f934d99a180de47fc007a3e`
+- `p-e9746977965ab54b0360535e`
+- `p-0f91dd9650dbe3a24c82d232`
+- `p-baec99c8167e056dec025c9d`
+- `p-d15561674d6c129fc0410ee2`
+- `p-a57160a50b9795c4ccc758cd`
+- `p-331b85983427d06c57b1dde7`
+- `p-fa2dd419d604221e94fc8900`
+- `p-133f6bbc078e974fbbf528df`
+- `p-d97b32706a8489f8cdfa5507`
+- `p-cc50febef48013ec2208b1e7`
+- `p-4d146453261a7c2bfa787c79`
+- `p-294b0a7199f3ac8b8dfdb269`
+- `p-3b7448a3950bfdf1812089cf`
+- `p-d8c2fa5f347ed6da54b01787`
+- `p-24e1e9ca0df5e346b911f5ad`
 
-## rq-90ed0dadd21229c830ca537599c3c959
+## rq-cb2bcc01711c1fc9ce8a7f1a47c26c8a
 
-- Source: [eu-tachograph-regulation-165-2014](../generated/sources/eu-tachograph-regulation-165-2014.md)
-- Archived SHA-256: `71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
-
-Topic hints: REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067.
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-506532382832644847f0cab1`
-- `p-a926786f8325bec131cafe8b`
-- `p-167903e1d69a36a3181d4aac`
-- `p-30f12b0b1af3e777525c8464`
-- `p-52564da67d5d14c6b05fa5e6`
-- `p-d7d68972740e6f35d537b5ca`
-- `p-8e08b05015801ad6f558a902`
-- `p-1bdee9ecbb511e02af69bfd2`
-- `p-dd3ebe1d6e86d9982aa0dfd3`
-- `p-50ff7076a1fe235af508183d`
-- `p-a1b9949b1c0bf041c8693bb7`
-- `p-7ae4503d3c6854be283c5139`
-- `p-9b32640bb1a85ab643bd6d48`
-- `p-ee7f2c6c4a41ff368f9c2f45`
-- `p-9f04403be525c3644a10137e`
-- `p-286cb2921401bcf58f2334c0`
-- `p-81ea1865bb480c5a06a73166`
-- `p-df90a8facb09d087c9dd5b32`
-- `p-ec7c391134630582e6f1f026`
-- `p-b8f412735317ded89dea9fb2`
+- `p-531a5d7242217bcbb4f6b966`
+- `p-10001a856ed0a0fe002e4721`
+- `p-87db6be690a6f0cde2848415`
+- `p-5e96bda2e4718e45678b5186`
+- `p-1bc91c9d287cb1c16f43105f`
+- `p-a1e23e112dd9420d4df11c9e`
+- `p-1ba7700cf92f22ec9829f486`
+- `p-92668d16d1ca7af7234f83a4`
+- `p-34adafa647783ac63b78aaa4`
+- `p-1ae8874e7bd71226e0701f79`
+- `p-1deed6bd109dfc19ea25614a`
+- `p-ee8edb3763b03a3aeaf9a89a`
+- `p-576f7660a80cc9ea97f6c8cf`
+- `p-36af735a326828024168b48d`
+- `p-c5ea62a9a9e6f17dd3935988`
+- `p-e526e8d563d670738f83f3db`
+- `p-a45996409c242f3e3ff2b82b`
+- `p-dc9193a8cf6c5a3f37123e4d`
+- `p-4d1a7c298965338822139d1b`
+- `p-5cc4444e44269c2108f804b1`
 
-## rq-baad74e161bfad206ce964dcea210bdc
+## rq-5c46a1374bbc1f8b0ee2f47c3742f6a8
 
-- Source: [eu-tachograph-regulation-165-2014](../generated/sources/eu-tachograph-regulation-165-2014.md)
-- Archived SHA-256: `71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
-
-Topic hints: REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067.
+- Passages: 20; candidate signals: 102
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f4880697382ed902393e8f8f`
-- `p-480152fdff10a4d67adce12c`
-- `p-9fc0ba07788400debe2d6fb0`
-- `p-5dc3c391eb285135cc8fd057`
-- `p-a6c4230d14cc18760e6902c7`
-- `p-46e1c27b037befa23a7c573e`
-- `p-ead12ac5d76b15863689d31b`
+- `p-22275e4c4b0ffa1e5353efcb`
+- `p-da5c81e24ee70b8de56da372`
+- `p-8ab4ed3d3e9bf71f0c9b9274`
+- `p-c7969c97454425aa12f0b932`
+- `p-a5b808bc4eb7ec2ee6db8ed6`
+- `p-d23ad861082ec57f87be2462`
+- `p-84ebb70dcea432e17095f2e2`
+- `p-6789c08fa083bd6245f51cce`
+- `p-77f43f64e6aaf007190a87cf`
+- `p-30237b110db97afd72750404`
+- `p-5e026cd986b055f4fa64e910`
+- `p-8fcb54d2892a14b800687bdc`
+- `p-83312a361b1e2f8ad0bd73f2`
+- `p-ab1e96fbc332781c662c3cca`
+- `p-1915bca820ae2350d3c96c62`
+- `p-b14b4439d4fb1ef995074b12`
+- `p-519482d42ab285ca0ddd8fb0`
+- `p-7631c170381a9f2033e152d5`
+- `p-3006cde509bb631940be05d5`
+- `p-fe7929f20de5dd5c9576f3fb`
 
-## rq-6cceab7ac12467dc52d4cc87815243d0
+## rq-6f327b0f2a71fc7fda4e90dd45c8682d
 
-- Source: [fire-safety-royal-decree-1994](../generated/sources/fire-safety-royal-decree-1994.md)
-- Archived SHA-256: `defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf`
+- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
+- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 48
-
-Topic hints: REG-632154b9-1590-46b5-90ea-d48b126b1246.
+- Passages: 13; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-76ba00ca7a3e8a0a37af310a`
-- `p-82402def7f88840bbc03af64`
-- `p-611a2d01d1699e8ef3873114`
-- `p-05ac097fee98e527289ba868`
-- `p-f49a186cba281fb4ab744057`
-- `p-ac02bf3036952215529bdeb0`
-- `p-32ffb3bb10f01e10b0cbb776`
-- `p-a1371e72711b3bb31589b2f5`
-- `p-400a0cb66fe00d45f17edb6b`
+- `p-09916c7566e3db6234590747`
+- `p-e7c24ca92970f1e79e4f7d75`
+- `p-46db3e17683b078b0f3ec43a`
+- `p-a8b92e6dce678896960f4348`
+- `p-24776184f99dae71a37f70a0`
+- `p-3cd605190433c6de16bb1495`
+- `p-cd32204b87b4b843c4071417`
+- `p-c36b53952e90e5bd98629b00`
+- `p-585b03addb79fc83d8697dbf`
+- `p-2d116f1cb6561a70e0193a9f`
+- `p-1ec08be3b2bb02b0975b313d`
+- `p-e2f4b3dadc2c68ad4b4723c7`
+- `p-89a011009ff85c12690b0f47`
 
-## rq-961baa81a58f1d0d40524ccac588c30a
+## rq-11c34f11032ae5c6a99ea552f59022a5
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [threshold-royal-decree-2016-02-15](../generated/sources/threshold-royal-decree-2016-02-15.md)
+- Archived SHA-256: `47b5d4b99062bd676e21d1b3267ced76d2c631df6f1a1e2abe2f36fb28b5a7d6`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 29
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 5; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a42a64f5011e9092f3c0180b`
-- `p-9f124988ab0396b28cfffa2f`
-- `p-64df17611362610e20d49c07`
-- `p-05c80705acc9f34ab6623f41`
-- `p-3a7425021d7a6b943fba2b80`
-- `p-d05669835fb59e8a9ce978e5`
-- `p-412ae09cd5ae54db29c39db6`
-- `p-b3549412069ae78f9b9f39a3`
-- `p-9be18055a62ee8d3922dd579`
-- `p-02f7ec3708b7fbe1f0bb4249`
-- `p-41377e6e5d04cbb43b827612`
-- `p-9bcc65855d91f4cf315d9253`
-- `p-5c5c3d44afc3635b8db3651c`
-- `p-3e2b0a82b11f536af92c9474`
-- `p-d8c556b93934b465a332278d`
-- `p-8855c8981be4759d9e9996f4`
-- `p-ec32637ea7b8e688ab9f41e9`
-- `p-3ceb3cd1804c33ef38546064`
-- `p-9a26bd90fb2fd7c83430a34e`
-- `p-f06ff0f5d4557e8899fcb902`
+- `p-4ab8fe1ac2b124826acffbfd`
+- `p-b4faae6af50942d246a2c1b0`
+- `p-b867fd6f1e76d482cb9acb7a`
+- `p-08a77652cd60e6a4886c35ed`
+- `p-d55820fbbd57755003e857b6`
 
-## rq-e9ffd3bad092b71568d1220224e988ea
+## rq-7d1c9939443a10001705ff7d77a0fbd4
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [withholding-exemption-amendment-royal-decree-2024-12-20](../generated/sources/withholding-exemption-amendment-royal-decree-2024-12-20.md)
+- Archived SHA-256: `edaa8b9c42ef15834a99cb90184aaa07cf7f5a60bd1390287f77b83948732215`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7ccb9a88c6fd8b00800eded5`
-- `p-0685277ae76d36fe52e451f7`
-- `p-c573b022529724752f775516`
-- `p-a28838f61a66fade3f2b64a1`
-- `p-d49879c0113523bf65d1d6b4`
-- `p-77d963455b56df5405726b77`
-- `p-9305f480587a5033acb3d059`
-- `p-364617f75ab4cddb0d404bbf`
-- `p-344b351dd1802cdfd3e1980d`
-- `p-490668d4f12e44f3319a2557`
-- `p-c2187bc85f0631bcd6a2d74a`
-- `p-f1d05ef14e825053474911d9`
-- `p-a45050259a14c5d617c6cb0e`
-- `p-dac3aae2d53446616626b8c6`
-- `p-927258782300066d2303876b`
-- `p-e5fa294fb752a19c9bdc6cb0`
-- `p-6f9026c90467bf98fc5adb0a`
-- `p-a8dac971950db921e6e7e752`
-- `p-d76a023b159f6f00c864ec88`
-- `p-d6922ed218fb7b948c5cbceb`
+- `p-3dd229a9709421602549c845`
+- `p-e60bb25d62fcf02b0759836c`
 
-## rq-b0051a25fcc56b2216f3db61dc95d5c4
+## rq-3af79d70a4833315bd7e007fb8dd4006
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [bad-weather-wages-royal-decree-1981](../generated/sources/bad-weather-wages-royal-decree-1981.md)
+- Archived SHA-256: `473086ffb9e1b656d7bdf38fc9be0799525eefdf9aa10d23db3376f0a3d6e87c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
+- Passages: 5; candidate signals: 7
 
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6fd57c7c437469d5a7faecf5`
-- `p-31920b88fcf382af3ecb1f48`
-- `p-f515228711689769dde7cf2a`
-- `p-d32ff53954b9b758119f4f10`
-- `p-d916cead1eab083d5dce658a`
-- `p-d9c3f983b90c968cc3232d7d`
-- `p-78aaf81bf0959296453059e5`
-- `p-75b10167443804f6c682cc5d`
-- `p-16a6c5acb1c549ee70c1edc1`
-- `p-da7b2b1d538e7eaf6bd0d364`
-- `p-d8f5f6bf2fe43b400aeeaa67`
-- `p-70cbff03ee4356d3001f642d`
-- `p-dff95e214e92422782bc4f16`
-- `p-af4eb344086023abca8b3123`
-- `p-dfeb62cf8896024d4cdb35d9`
-- `p-e8ee39f70dd8bcec39509c72`
-- `p-6aa9115e9b0b8acc9f73d64f`
-- `p-2cb8dfe180fc6b807b5cf9c5`
-- `p-fdd1d3934132081c31531421`
-- `p-ec8c2cedfca06677286f4e8c`
+- `p-851d032ebb94c76f52630ddc`
+- `p-f20c12e46c9d7c8f42ffd19e`
+- `p-9f229feed83a9abf644b6475`
+- `p-33b326792f1b76db80fec3a9`
+- `p-6399be20768115fc56b60dc5`

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a53b319d-0932-4b4d-ae05-f7ae4f165555",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section IV.i: the URD contacts the GRD before adapting its installations and informs it of changes that may affect the connection or offtake conditions, failing which the GRD is not liable for defects and damage caused by those changes; if offtake characteristics change or the URD changes the conditions of the connection request, the GRD modifies the connection at the URD's cost; costs of these modifications, including renewal of all connection equipment, are borne by the URD or owner",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD prend contact avec le GRD avant de réaliser d’éventuelles adaptations de ses installations et\nl’informe des modifications qui peuvent avoir une influence sur le raccordement ou le cas échéant sur\nles conditions de prélèvement. A défaut de communiquer une telle information, la responsabilité du\nGRD ne pourra pas être engagée pour les défectuosités et les dommages qui ont pour origine ces\nmodifications techniques."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-1477f30d22ccc14c50cab5a0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de modification des caractéristiques de prélèvement, ou en cas de modifications imputables à\nl’URD des conditions qui prévalaient lors de la demande de raccordement, le GRD modifie le\nraccordement aux frais de l’URD"
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-8a744600f7d05cd998042faa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les frais qui résultent de ces modifications, y compris le cas échéant ceux relatifs au renouvellement\nde l’ensemble des équipements, sont à charge de l’URD ou du propriétaire de l'immeuble."
+    }
+  ],
+  "actor": {
+    "text": "The URD planning to adapt its gas installations (for example when a renovation adds appliances or changes the heating capacity).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Contacts the GRD before the adaptations and informs it of changes that may affect the connection or offtake conditions.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Where offtake characteristics change or the URD changes the conditions of the original connection request, the GRD modifies the connection at the URD's cost.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Without that information, the GRD is not liable for defects and damage caused by the changes.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Contact is made before the adaptations.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Costs of the modifications, including renewal of all connection equipment where needed, are borne by the URD or owner.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "p-1477f30d22ccc14c50cab5a0 is a context passage before the assigned p-8a744600f7d05cd998042faa.",
+    "For Flie: a renovation quote or work order changing gas appliances could carry a reminder to the office that the client should inform the GRD; Flie must not decide whether a change affects the connection.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "b1d44fce43d3f4037b5d93d10966953b75e3e7c0ae5b14295af62bad13cfee2a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the 2014 ORES gas connection regulation, approved by CWaPE and listed as current in the saved CWaPE register, supports the claim; these are operator conditions, not law, and the duties fall mainly on the network user or owner."
+  }
+}

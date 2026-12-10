@@ -2,274 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-951e632a1c3cfb63b3401653`
+Batch identity: `rb-ab0e25a85cb66619dd5c4420`
 Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-f1366680bc7f318151313e370e7a492d
+## rq-b67b91b07fd718b30b69658b49bb2fea
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 176
+- Passages: 20; candidate signals: 235
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-16998829f916b2cbc2e0af1f`
-- `p-b4774531d4cc43ce6d6c97dd`
-- `p-3961474322ce117bb8903d61`
-- `p-73c488dc21aa5ac2379be7cd`
-- `p-adb2cb344a7c77ec8e122d90`
-- `p-681cf289b828c8e673931874`
-- `p-3395ff9880bfbfceae5e3823`
-- `p-c262ae5dac9a0b232901d1b4`
-- `p-3744a5125bb4f2a47751ddbe`
-- `p-2b5d7dcfe29fc99d4f1143e6`
-- `p-6b208730eb0c2b69938eca8a`
-- `p-d8a2e3fb5ba8f8e683c817f8`
-- `p-e7f728a0f612bf78dd005e14`
-- `p-bb44805166f7682da82a978c`
-- `p-c2bb554bfad7d69eadb36501`
-- `p-9f6aa981cd37a7c255fc80e0`
-- `p-b6386b4f444bc68197da06ca`
-- `p-d7da809cd6316d4f1535b69e`
-- `p-2b002150b658806f697229a3`
-- `p-dec692a1eb6000517e17a8c4`
+- `p-bb3d716d17709eff11e61d46`
+- `p-e63abb303dc15d9f95e24613`
+- `p-e68c0202b428bbc349225373`
+- `p-f83618ab4ac3f6629edd9b0a`
+- `p-36e13b9921af23f159217d95`
+- `p-6f9433bc0ad82b6d74996b3e`
+- `p-cdb031c535ea1e7f53700c4b`
+- `p-df1211899de44794d8431a98`
+- `p-070dcf1058242a7dad8126d2`
+- `p-fc288f1067e8e3118709a996`
+- `p-1fa44a5c4130a6c75de7e101`
+- `p-0d3893624f53437459679a7b`
+- `p-fcec158f72e6ec10ebaeb966`
+- `p-c589f786d7ae2ba8447ba762`
+- `p-6aeac4be8cda093fcaab779c`
+- `p-bd6dcbc392cf01bbc2e46045`
+- `p-798b4089659ca8ac28f51e87`
+- `p-51ea9c1482fcc195fb3bd10d`
+- `p-ea8ad48a0d97ef0bf72dfe26`
+- `p-9c281ddea8d1f6ccc2d01a8b`
 
-## rq-5ac839db1df1750f65b36e5dd6c11d6d
+## rq-64b606f4b175c017de2feeb72dd26aa2
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 131
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cd00a872dd2ca7502736bc6f`
-- `p-3648ccde546fc00a0bc9c089`
-- `p-dbde910d3e78606a6232047a`
-- `p-5ffb05a210771be67c9d5653`
-- `p-2f1f65004b3ca2144e497dd1`
-- `p-54d9dc2cc9bb23f773418cad`
-- `p-3fbd7c2e4242e94ac44c50c5`
-- `p-4e63cc4ed3a346babe53da64`
-- `p-2b27e71adb0b9079590d8263`
-- `p-5967a92542a12aca434a70a4`
-- `p-3c562bf6d84cf5f5c1e7869c`
-- `p-37bcc7417b5863a565b92be3`
-- `p-3c8dc2e3a6d5f8cf88ecbd9b`
-- `p-8c7590aaf16ad750a23b62e0`
-- `p-dcb26943772003aa84f37142`
-- `p-9e4f618759a7a40800b0bdbc`
-- `p-b3f415516615927788474732`
-- `p-2b1dedac0bcd49515cca219d`
-- `p-51edaa91f897d024451bb8b5`
-- `p-4d2de831bc1bf50416e711e2`
+- `p-7dbd25ba2481889c0b71f33a`
+- `p-70ab79b44704dad8e2236b3e`
+- `p-d5c4d82a83bcdc2c4184edf8`
+- `p-3fd52ecc5c8ff4cf32533185`
+- `p-089fdfd18214c75154ab9b55`
+- `p-8e22eeefb7ecda763b95d08a`
+- `p-7330eedbcfbe5aab42b2b9d7`
+- `p-21e43f1acaa34d6b6f7785fa`
+- `p-d0196edfc28b7d13033491ec`
+- `p-4639c0922bab6861953d30ab`
+- `p-91028574efa37b6962f182df`
+- `p-abd0b71b906a8873a9ef23cb`
+- `p-52d71bc504eb02c4b56490d4`
+- `p-cdb10cbdf1ac3701f951750e`
+- `p-b46937c4c12eafd106537ccc`
+- `p-73086201f7309cdb8de550d7`
+- `p-8de4a2069fa792238ddb2527`
+- `p-559c22cea4bb4be4d0305633`
+- `p-ed873f3ee8742c7edc6fab5b`
+- `p-00078a22ac66817876248a47`
 
-## rq-b6ea907041d8fea427f44f567097cf70
+## rq-cce8cc825dfd7c5b960f8a73a7a23c2d
 
-- Source: [road-code-1975](../generated/sources/road-code-1975.md)
-- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 146
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ef5f1f7cb0d23c0a5953d0db`
-- `p-ac12ca51ff8e565974570ae9`
-- `p-b469b84d64e9f49e16b000be`
-- `p-e4457791e5f9baa9259d1557`
-- `p-5e280f440e9c932e3ed640af`
-- `p-e6bb5d480e3c06a1597145ed`
-- `p-36d98b3594977b2210d4ca9d`
-- `p-dfc12063acc121cfd53b5f5d`
-- `p-56dbe99cd3e8b3551561e534`
-- `p-0fb349f0db0c781d3bddd0f1`
-- `p-f2d0f54b330bffa71513a8f1`
-- `p-9266bda6fa3ac056419b320e`
+- `p-80c40b60dbd73d96b3ee729f`
+- `p-19f927d01071b6d85cbc0084`
+- `p-7e4ea5c5ecffc4b6906c9e4b`
+- `p-6f3e2a93dd504db865be6e2d`
+- `p-9177207760dd2b791ae92e49`
+- `p-3111f2c840b02baaa6de3ca8`
+- `p-9542163719486bb27636377c`
+- `p-95f3e2616b1a54dab182fd4f`
+- `p-e1df8943e73b0b02e10bede9`
+- `p-f07e82666a72812b2b1b324e`
+- `p-eb120c53ae92144f4734e27e`
+- `p-c5b6bd54ce2227a44c9f78ec`
+- `p-205b4fe2d1eedc4aa2055279`
+- `p-2150826d80de8163a044068e`
+- `p-01a99287a0613d6ab41c87d1`
+- `p-e2547eb4a98d14b2e870bb4f`
+- `p-39bef9905cf243c651a02b8b`
+- `p-116c53768090d36315e58a5e`
+- `p-452e00c74f4a40ba2b78068e`
+- `p-7f66c9b54f33c8add2a385aa`
 
-## rq-2d3ed49328d4b52135fe4d8e8944c633
+## rq-112bc1b776db0418bbb69e11e81e1957
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 150
+- Passages: 20; candidate signals: 183
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e7b2a1ec3653171d2ff41ab`
-- `p-5ab171cc4e685a77a8d8e37d`
-- `p-af8dc7b49a4a6d95c435aa4c`
-- `p-0d598c244f26d11e867eadf0`
-- `p-d66d176875a63d02a76eced4`
-- `p-2b26a38b947327915c9276f6`
-- `p-497ded442efb03b8db0cea23`
-- `p-79dbdf4aa7d1a0321abe4090`
-- `p-05e4b5e7789de9b0da1e7b59`
-- `p-aef4eeb7851c9106d33f8a77`
-- `p-8ba04975a265b9285abf7890`
-- `p-8212d0a92a4df0b2da371444`
-- `p-723cc7c09c2a52e55ec9c5bd`
-- `p-ba4794e6007fdd90b372eb23`
-- `p-7ce3ade2f5cfc08a3bf6c1b7`
-- `p-9623714ea72d92b0d77dccd2`
-- `p-c400d27221c44d092cbd66aa`
-- `p-67736a5f3a0474521d93c0f7`
-- `p-8f30b9049e2057f3c24baf09`
-- `p-63ef7df2e4ca7c5f375c8ff2`
+- `p-3be10d6cb087cf87e7b1fed6`
+- `p-51e8e7a33a2704ef807559d7`
+- `p-f441822c886667e5c51e502e`
+- `p-6e4ad417eefd9577e6f55fb0`
+- `p-7dc66cab50f4c9156a9211ff`
+- `p-e5301cb5f2c2254e6fa2631d`
+- `p-3210c81cd6a015be411c7422`
+- `p-5ce9bb5596f7135d25bb54a3`
+- `p-fdc0090bcbe6a40ce81fd59c`
+- `p-01791481217e813d8d95855e`
+- `p-3dde211c61f392777dfa5576`
+- `p-2bd491c3fe981117a0ec7c86`
+- `p-3103e0a528e5f82df1467a96`
+- `p-30a8624ef4786d6f218596fd`
+- `p-832ccb6814f90b3e322d208e`
+- `p-535854bc80b007d0f7d05885`
+- `p-05d7fd0c7d6e3a5c1725d7da`
+- `p-1daa959bb926241d72bba4f0`
+- `p-d97118fcc16e90c76191d9dd`
+- `p-9b3106fe196c6dc42ce924ca`
 
-## rq-784adb55eea5930c2eb78eb653447768
+## rq-5f3b79749fef354b3165f1cd75467602
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 265
+- Passages: 20; candidate signals: 83
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-85b869909d5ca9ba5f33f3cb`
-- `p-58c81c3869cf04a9e7fddb6f`
-- `p-5709b7e7e3bcc41e03334970`
-- `p-a422e43552ee854a99a6acda`
-- `p-118e5551f5379d15636b8119`
-- `p-950307da946aaa0c292dbc5a`
-- `p-df3ebee351b31cae4e136fba`
-- `p-838d4d9c0b0d7783745126b0`
-- `p-3f38fcf95d5feb7a994657b3`
-- `p-d8a8ba4e3301c635d55a541d`
-- `p-c5d626fdf27ad4b367698d20`
-- `p-701216568c339e3389402b38`
-- `p-766bf29ac5b386966ed176e8`
-- `p-d49dd7165c3b768a8dfa39b3`
-- `p-ef0539a7a74d4b2385c01c11`
-- `p-49b51b8d058d0fa5cb75d518`
-- `p-67eb8fa1560ae107f3399057`
-- `p-c617ec8d0b02d6c9945c630e`
-- `p-7199e835f30c3b4c72817420`
-- `p-0eda8464413e21b1151fe75b`
+- `p-442026a1217e67a08150588d`
+- `p-6007b63f4b953fad2539325a`
+- `p-fff7b0c8c4723075db3e19d1`
+- `p-9ea0a4f94f83b592c82e5fef`
+- `p-30b42d61e7b2f7e308de16bb`
+- `p-33cc64f63b32b1351fe1a94a`
+- `p-269e5311950169d74869f1b2`
+- `p-6e6e53a96c51f31501956aeb`
+- `p-193e116f8440408c8b4db640`
+- `p-f6ac685a02d8fcff48aa766a`
+- `p-e630d69dfc4ddf22f729bd77`
+- `p-49a5b5e88fce3ca605396933`
+- `p-ed37d19e267b1626ca4bb686`
+- `p-b3bb8c5985fe17a69492d81b`
+- `p-bbe5e4b8b3f767011517e145`
+- `p-e1b0c7eab78b7bbf5b4decc5`
+- `p-b01d554b6ecb156072f15239`
+- `p-36282197b9cda7561fcdf662`
+- `p-f53b9a1e3c385021bcc45eb5`
+- `p-e55e1b1b09a8420a0375fb03`
 
-## rq-383dec5e5cde94c54a192b493a2aebc7
+## rq-d8a83af7c344fb181af3d2f9d1b75934
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 260
+- Passages: 20; candidate signals: 94
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f253ab18709e2fab82d1ca81`
-- `p-10c694f074b2dbccb7b2475c`
-- `p-46bdd773ab06f21de8c59041`
-- `p-d0f4fe1d8f802b10ceaf760f`
-- `p-5bec123a7774cfecbbaa8fb3`
-- `p-43abdb66119f935c90bbc764`
-- `p-750c1b4027dabafa669e9b56`
-- `p-48f4e8cafb31a57cf5a6edad`
-- `p-d15e40618121ba977b3ddcfd`
-- `p-40f5eadebe1adbb52a4822dd`
-- `p-ab9d46e494c3079437e6ff14`
-- `p-18f3dcd5afe34d7c78ddd0ca`
-- `p-8c3de5f6e1561a4a87fbf14a`
-- `p-26a02d9273ddfa4ee9420ab4`
-- `p-cf11225336c483278a2f6d84`
-- `p-4bf9eaba802bdf0787dcb73b`
-- `p-b1bf7f94dd1793a6ed42f616`
-- `p-6e925ed92f949265b2375e50`
-- `p-e68a55a6a5e19875576f1e57`
-- `p-f2ad34079ad106d1accf848c`
+- `p-3c87f33a07d99ae161300c9a`
+- `p-c90ab8bcdd3f5019237c655e`
+- `p-1a7a92da9bbff33edce15a33`
+- `p-4e68090942af58a626ce9921`
+- `p-6787c9fcd6ace813eaa70971`
+- `p-56d4f60618900aa840de1e5d`
+- `p-75176f4ffdc500ea78d222c6`
+- `p-a9f41fd17cc5d2d1da611408`
+- `p-1e951a16f8202d5db0ee7f9e`
+- `p-67609f55bf37d4ff277a9566`
+- `p-fe66769ada1504c3bd28ae53`
+- `p-9e94656581c8000663c2f8c3`
+- `p-bd48701cf5c4fc974717a5af`
+- `p-8126b1fdbf263d247510ce96`
+- `p-27992fd4b02b5586b8fd12f8`
+- `p-7516eeb228173c37411a69b3`
+- `p-e7d6d0b0fa35919aacf5ba2a`
+- `p-768b18c9132ab2cb0f5dbd95`
+- `p-c268154775d0839919264cd6`
+- `p-824fc473d781dbafe9aed970`
 
-## rq-09f25ec2b9d76ce508a47c8f729e3ad9
+## rq-a5bff00a821e0da19c8b957ff232665b
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 206
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4ca71b402359251c054998c6`
-- `p-5da0c4b497da700e2b230c39`
-- `p-7e28bd9c183407ac8a8f95e2`
-- `p-86c42ea6053f89fb4f17ae1e`
-- `p-40759854db791e3676c2e53e`
-- `p-85e4cddee4be3160085906d5`
-- `p-43b255f4bf9a922dd20b90b3`
-- `p-fca96f826b2d1119f27e407b`
-- `p-e13cadf4b4ff736908a909c6`
-- `p-bd47d7414bf4e5b87bc688ca`
-- `p-ce4f8db076986c3d091c5496`
-- `p-357e142b7a9cef4fed47e9e7`
-- `p-28f358af88bf00835f38ed8e`
-- `p-e7db32533a103fa15881acf3`
-- `p-3929a3fe083da821f93a820c`
-- `p-ce992bcd797e008c38fc6421`
-- `p-7d9b71ef13b8f8f01dbcd7f2`
-- `p-4b13611744cb0dc42a200a4f`
-- `p-48afa8f56070a7546837e514`
-- `p-f0343004a684a2ac6ce3b26f`
+- `p-a351fafebfa028e40f5249c7`
+- `p-a33d2616303882d7ba2c85a6`
+- `p-6cd2a679637faefa0d1878a2`
+- `p-153191cca4914998d21cab08`
+- `p-aec7429f1bb08de1342dff2d`
+- `p-592f669e594abcff40dc19fb`
+- `p-be0785125bee43afcba3a513`
+- `p-693cc5c33689fe6b10ce461f`
+- `p-e1bfe706ec53034eaad736ba`
+- `p-cc71289d54a6887fa5d70a19`
+- `p-867f74acdd7bc689d2ffdc24`
+- `p-b0b92d31a0278a6a394dd7e0`
+- `p-d484c3453186cdc2e6187c85`
+- `p-0c2d94aa895453ad34893682`
+- `p-e8d0dc20d76a44061a457176`
+- `p-02ee3b503a9d8b0c8fcab0cf`
+- `p-0d27e3e88bf9f909f250e708`
+- `p-0f03a54d3044493d1c3f8706`
+- `p-20bbe70e4d646d03eff4b5ba`
+- `p-032a964b70bcece80e4a5231`
 
-## rq-b01103260d028e50b7380ccdbb6c6cd4
+## rq-ce8ad1558a02704af5661a9dd4b5c794
 
-- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
-- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 112
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2e1b35206d286ab22a4214f2`
-- `p-7bc1b7fe359337d3e6816380`
-- `p-347d3ddc0e63feb1fa49aa1f`
-- `p-3ff10cd60fda492802adbf27`
-- `p-26fbff183bd69951b404eb00`
-- `p-cce5614cd8e56422233eb969`
-- `p-d7657f4553e7a2a88402a7f8`
-- `p-fdbde295af46e4377e17070a`
-- `p-74a726c39198bd77f5e8206d`
-- `p-86d6823d6e64bd33e41ebc2a`
-- `p-6e6d1f368a9eaa8821c04fa4`
-- `p-cdc0ed638c945b1b71f025f3`
-- `p-3d324e80b1b63cb0d3aeb8c2`
+- `p-8daa2a0cf3278ef51c79ed30`
+- `p-f23d48354403bbaaae362737`
+- `p-feb828711b0c518fcf693e5f`
+- `p-0a139acd970d37434bf056b2`
+- `p-895a80f46bc2ff398ea56067`
+- `p-74e0ad7c2e792abaf681bfbe`
+- `p-b792fa05eecb9531c7ce0340`
+- `p-8a417c9457cb8c098d3c15df`
+- `p-fabe65757d5b4576d9e64909`
+- `p-3bfe6b2d2d5088b568834330`
+- `p-42486703bc47e9cf3b294515`
+- `p-1a6c9f04ea49736ac0fb3fbb`
+- `p-357685c22da25dea4ae23441`
+- `p-4498dca982a792bff111e7e6`
+- `p-2bd52ec19b229e84fc6b9bbf`
+- `p-281853290b26147978782450`
+- `p-f5c21faca48149beb0e98915`
+- `p-dab725d3c454c4d279170fe6`
+- `p-db6a57da55bdba849acf91ec`
+- `p-cb60c95e5abeff45faf323d6`
 
-## rq-7870947bd50d9990be58017f4f9942bd
+## rq-7082e0a8a20e220c35344c24fcbd82fc
 
-- Source: [road-works-signalling-ministerial-decree-1999](../generated/sources/road-works-signalling-ministerial-decree-1999.md)
-- Archived SHA-256: `3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 144
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-63e386793d173c824a48ba9a`
-- `p-e4a64397e1703f69fb0c56e1`
-- `p-b0ea9bc2c303776ee07b102e`
-- `p-186b5b51ba86cadcc7612ea6`
-- `p-d13cd54c4b59c61c7d59f1c8`
-- `p-ffc71982070e188bdff3fc2d`
-- `p-b07c3d36c57c8303e9bf24b4`
-- `p-2ff4a3eb69f552100a8f5b3a`
-- `p-531bee79f0e545f0f4cac297`
-- `p-f700156632f75ea2e42c9cdd`
-- `p-b9f54714fe083f514e858f07`
-- `p-09163eaf5d12d26e7e46c833`
-- `p-395ec86b3b08b527bf0b65e8`
-- `p-60f4bf01e0b014bb43515700`
-- `p-a6c26dea559ef1f11c046861`
-- `p-b3b245ed458a04f704990fc2`
-- `p-bfd8f4a98f237b4cfc1906c1`
-- `p-8bb67c271bc860135daf8eca`
-- `p-88f1ea93476c2b7c054a6eb5`
-- `p-34a50a7c6341776c65a0290d`
+- `p-8e9abdd94105131f1b6a6333`
+- `p-c9d9f71132d2f65ab94518fc`
+- `p-b48e87ddf5243640a29ed79a`
+- `p-998e89e8d6cfb6b1a5787c61`
+- `p-2723cf52aa9419f7a62be831`
+- `p-acaa940a6a004ebbf8550864`
+- `p-b6d7676fdd2a532084af04d7`
+- `p-72bbfaa1c9108814633e2d2e`
+- `p-ce813e597c3d6aca90411b5a`
+- `p-1cb231e69301079d3caa5a72`
+- `p-f9e33d1deb25ba288a1c653c`
+- `p-36b2ffa2bc59cace7b497c87`
+- `p-39e8519b2511df6a88d636bb`
+- `p-465b68cc0d8d2006356a7e29`
+- `p-d385f1c363156c31cd9d9183`
+- `p-af6bdfc54f95e7cd92839151`
+- `p-6dac20251b61aac64af82b83`
+- `p-ebb5e3bea600089dae24987c`
+- `p-0e422cfdf307a611f7de8f09`
+- `p-89b7a61710fe8c7b869f0361`
 
-## rq-0370ba5ff4f17fe8be889f728dbc4cc8
+## rq-3375376abbf9afa91095439d90875657
 
-- Source: [road-works-signalling-ministerial-decree-1999](../generated/sources/road-works-signalling-ministerial-decree-1999.md)
-- Archived SHA-256: `3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c`
+- Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
+- Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
+- Passages: 20; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a5189d61b69a91c56a96fb0a`
-- `p-e1016b0d3d90d132b7513f4f`
+- `p-5a89774aaa345979d3f1d4cb`
+- `p-3dcd4af29147fd4b1b79e701`
+- `p-dc5ec69d332c3801ca5b0e98`
+- `p-23428be4a23a8a7a767edf93`
+- `p-95dce2c497d24ac81a6416f9`
+- `p-bd6903efacd8a7d94611490d`
+- `p-483a7feb88a9f61dad92e702`
+- `p-627a6c64531cf4500c92738e`
+- `p-fec9d8b54eb3a371f35738b7`
+- `p-5e26c54377fe7946408b2b92`
+- `p-3c9c0ada545d8e0344a64f72`
+- `p-3ceb006e840b8c29a7e7fe96`
+- `p-7c0339db5043f14de81a1a4f`
+- `p-d7ebd5c9d349b19e6d75c3e9`
+- `p-8e7b267769b5e396ae553e37`
+- `p-b84ab08ec7335d39c72bcee0`
+- `p-44b8434262a352c3c429bd12`
+- `p-631ef9f3d846f1db268b02f5`
+- `p-6b636b0eb0050edcb30874dc`
+- `p-6eee2ac3aed77d34ea26dba2`

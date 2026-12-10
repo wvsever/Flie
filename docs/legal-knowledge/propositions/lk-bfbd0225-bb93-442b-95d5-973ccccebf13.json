@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-bfbd0225-bb93-442b-95d5-973ccccebf13",
+  "kind": "deadline",
+  "title": "RVA E21 guidance: substitute public holidays and collective bridge days in the first-effective-day deadline",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-adc99e681fb677fe9434cb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien een feestdag in het weekend valt, dan wordt de volgende maandag in principe als de vervangende feestdag beschouwd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-adc99e681fb677fe9434cb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De elektronische toepassing houdt in eerste instantie geen rekening met vervangingsdagen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-adc99e681fb677fe9434cb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een vervangende feestdag in een andere hypothese, moet u in de zone opmerkingen het volgende vermelden: ‘##.##.####' = vervangende feestdag voor '##.##.####’."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-adc99e681fb677fe9434cb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hetzelfde geldt voor collectief vastgelegde brugdagen."
+    }
+  ],
+  "actor": {
+    "text": "Construction employer sending the monthly first-effective-day communication around a holiday (RVA guidance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the RVA guidance (INSTRUCTION), substitute holidays and collectively fixed bridge days extend the sending deadline; where needed the employer explains them in the remarks field.",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "A holiday falling in the weekend is in principle replaced by the following Monday; no extra information is needed in that case.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Other substitute holidays and collective bridge days must be stated in the remarks field in the prescribed format.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The electronic application initially ignores substitute days and may show a warning that can be ignored.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
+    "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-economic-temporary-unemployment-rva-e21-2010-and-2011-decrees"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "b0d22740e889f89d4bd362b7b703b928b7820162b666ed8857605127b0001f08",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: leaflet E21 (guidance, not law) is quoted exactly on substitute holidays and bridge days; the 2011 decree does not define the working day, so this stays RVA practice. It concerns the deadline of a construction employer's monthly notice."
+  }
+}
