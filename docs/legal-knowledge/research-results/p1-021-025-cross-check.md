@@ -1449,3 +1449,28 @@ Four Fable reviewers read texts that other sessions archived on main against the
   - level 3 and level 1 cleaning fines that are one eighth of art. 101 as in force from 1 September 2026, so out of date from then. This is recorded as a cross-check, not a contradiction, because the amounts were current when the FAQ was written.
 - Lines added to lk-47f4364c, lk-57eb9e5f, lk-8d0d007c, lk-3af77882, lk-a67d8e9b, lk-6c92090c, lk-abca707e, lk-a1e63b42, lk-d7a38811, lk-f887d4ab, lk-9c245777, lk-d56c9991, lk-7a3e90a5, lk-93775fe1, lk-a6906751, lk-2165a54e, lk-a256f07f, lk-db569018, lk-9cd6ce49 and lk-6df412f6.
 - Open: the REST OpenAPI 1.4.1 has no extracted passages and was not read; Data Protection Authority advice 142/2026 is not archived.
+
+## Missing texts saved and used, 10 December 2026
+
+The texts the Fable cross-check named as missing were saved, and lines dated "Cross-check 2026-12-10" were added from them. Every quoted passage was read in the saved copy. No Fable review was run on these lines.
+
+- **Social Penal Code art. 101, version of 1 July 2024:** it was already saved as `subcontracting-act-2024-05-15` (art. 45). Level 1 is EUR 10 to 100. Level 2 is EUR 50 to 500 criminal or EUR 25 to 250 administrative. Level 3 is EUR 200 to 2,000 criminal or EUR 100 to 1,000 administrative.
+  - With seventy decimes, until 31 January 2026, these amounts are multiplied by 8. With ninety decimes, from 1 February to 31 August 2026, they are multiplied by 10. From February 2026 the payable ranges are therefore the same as under the 2026 version with 2,5 opdecimes.
+  - These figures replace the earlier inference. Reading decimes as tenths still rests on parliamentary documents, not on an Act.
+  - The RSZ Checkinatwork FAQ amounts match this version. The FPS Employment training FAQ amounts match neither version.
+  - Lines added to lk-a67d8e9b, lk-1871f3a9, lk-db569018 and lk-08bec99c.
+- **Flexi-jobs:**
+  - Document 009 states that the plenary text is the same as the committee's first-reading text (004), so plenary amendments 5 to 13 in document 008 were not adopted.
+  - The French Justel text has the same arts. 9, 14 and 17.
+  - Lines added to lk-da1ed738, lk-f492871d, lk-7db51bae, lk-3d38dfbf and lk-65c5f8f4.
+- **Attendance registration:**
+  - The committees' text (028) numbers the articles 120 to 127, "vroeger art. 116" to "vroeger art. 123". The plenary articles (037) number them 124 to 131, and the final text (042) is declared the same as 037.
+  - Lines added to lk-47f4364c, lk-57eb9e5f, lk-8d0d007c, lk-3af77882 and lk-a67d8e9b.
+- **Invoice withholding:**
+  - Council of State advice 74.803 describes the draft art. 15/1 as payment "aan het Rijksinstituut", the RSVZ. This is draft wording on the law side of the account conflict, which stays unsettled.
+  - The advice notes that the withholding is not limited to the debt.
+  - The advice demanded a ceiling on the fine; the enacted text caps it at EUR 2,232.14, indexed.
+  - The advice doubted the public database under art. 22 of the Constitution.
+  - RSZ's test scenarios apply the 50% cap by lowering the social part: 15 + 35 where all three obligations apply, and 0 + 50 for RSZ and RSVZ without tax.
+  - Lines added to lk-6269f266, lk-67bbe499, lk-851bdea3, lk-ca3582d9, lk-bbe539e2, lk-3c5f00f2, lk-5b923548 and lk-8cb77b51.
+- **Still not found:** Data Protection Authority advice 142/2026.

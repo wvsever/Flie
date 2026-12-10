@@ -136,7 +136,14 @@ interface LegalSource {
    * both must start with the ZIP signature, and nothing in them is opened or run here.
    */
   readonly ext?:
-    'pdf' | 'json' | 'html' | 'fisconet' | 'eurlex-text' | 'codex-text' | 'xlsx' | 'zip';
+    | 'pdf'
+    | 'json'
+    | 'html'
+    | 'fisconet'
+    | 'eurlex-text'
+    | 'codex-text'
+    | 'xlsx'
+    | 'zip';
   /** SHA-256 of the copy recorded in docs/legal-sources.md; required exactly when the status has a copy. */
   readonly sha256?: string;
   /** What to look for once the page is open, when the address is not the text itself. */
@@ -8859,6 +8866,89 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: 'a96b3eb4d59f3f4afd5777a518cd2b2ac73d6d1d04e576792e4f66c7468ae63f',
+  },
+  {
+    id: 'chamber-doc-56-1526-008-flexi-job-plenary-amendment',
+    title: 'Chamber dossier 56K1526: amendments tabled in plenary, 18 June 2026 (document 008)',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/1526/56K1526008.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '2c96aa5dd8f31649a15b280c5c4f41877b1427838367cfed1a263d84b1d8ea38',
+  },
+  {
+    id: 'chamber-doc-56-1526-009-flexi-job-text-plenary',
+    title: 'Chamber dossier 56K1526: text adopted by the plenary, 18 June 2026 (document 009)',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/1526/56K1526009.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'f284bc0d6b37712541bce8b35aaedfc9e6f7c67d9f7113d43bc8003f5ea13ebb',
+  },
+  {
+    id: 'chamber-doc-56-1378-028-programme-act',
+    title: 'Chamber dossier 56K1378: text adopted by the committees, 24 March 2026 (document 028)',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/1378/56K1378028.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: '5bf07b6d9ec88d26dbc4d65fcacd81cf0f1706157b5747549740bba6fe04e368',
+  },
+  {
+    id: 'chamber-doc-56-1378-037-programme-act',
+    title:
+      'Chamber dossier 56K1378: articles adopted by the plenary under art. 95, third paragraph, of the Rules, 13 May 2026 (document 037)',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/1378/56K1378037.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'eb8d0a778a605fd055bb008482a54db93f89aac904f8bc428d2091a07f7c9446',
+  },
+  {
+    id: 'chamber-doc-56-1378-042-programme-act',
+    title: 'Chamber dossier 56K1378: text adopted by the plenary, 28 May 2026 (document 042)',
+    url: 'https://www.dekamer.be/FLWB/PDF/56/1378/56K1378042.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'ad970ff16566355d367db3e25bc3d255cb8e9bab1dde2a5e7f2b2ca366bc5bdb',
+  },
+  {
+    id: 'flexi-job-amendment-act-2026-06-28-fr',
+    title:
+      'Loi du 28 juin 2026 modifiant la réglementation des flexi-jobs, texte Justel en français',
+    url: 'https://www.ejustice.just.fgov.be/eli/loi/2026/06/28/2026005019/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b851bcd17d1c29d293e4e035ee046658190cd2914aec8f346564fa1a0aaa3915',
+  },
+  {
+    id: 'council-of-state-advice-74803-programme-act-2023',
+    title:
+      'Council of State advice 74.803/1-2-3-4 of 10 November 2023 on the preliminary draft Programme Act (2023)',
+    url: 'https://www.raadvst-consetat.be/dbx/adviezen/74803.pdf',
+    how: 'fetch',
+    authority: 'SECONDARY',
+    status: 'SECONDARY_SOURCE',
+    ext: 'pdf',
+    sha256: 'd8ccb7c755c9c38a20c98a2117cb0cd1ebfa55474a982f43ef9facd76db46e02',
+  },
+  {
+    id: 'rsz-withholding-billretainment-test-scenarios-v2-1',
+    title: 'RSZ BillRetainment webservice v2.1: test scenarios for the simulation environment',
+    url: 'https://www.socialsecurity.be/site_nl/employer/applics/30bis/documents/pdf/testscenario_billRetainment_v2.1_sim_N.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '1ac09c7c10494668e101573ba4d7ae8e92359c96a83daf70de6e0af968322530',
   },
   {
     id: 'news-flexi-job-scope-2026-06-22',

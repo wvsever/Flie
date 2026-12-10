@@ -4,12 +4,12 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 933. Passage ranges: 115617.
+Sources: 941. Passage ranges: 117074.
 
 ## Extraction status
 
-- EXTRACTED: 912
-- EXTRACTED_WITH_GAPS: 10
+- EXTRACTED: 919
+- EXTRACTED_WITH_GAPS: 11
 - MANUAL_REVIEW: 5
 - NO_COPY: 6
 
@@ -303,6 +303,7 @@ Sources: 933. Passage ranges: 115617.
 | [RSZ DmfA instructions 2026/4, structural reduction (text-only snapshot, not law)](sources/rsz-structural-reduction.md) | VERIFIED | EXTRACTED | 4 |
 | [RSZ DmfA instructions 2026/4, introduction to reductions (text-only snapshot, not law)](sources/rsz-target-group-reductions.md) | VERIFIED | EXTRACTED | 15 |
 | [RSZ BillRetainment REST webservice: OpenAPI description version 2.1](sources/rsz-withholding-billretainment-rest-openapi-v2.md) | VERIFIED | MANUAL_REVIEW | 0 |
+| [RSZ BillRetainment webservice v2.1: test scenarios for the simulation environment](sources/rsz-withholding-billretainment-test-scenarios-v2-1.md) | VERIFIED | EXTRACTED_WITH_GAPS | 7 |
 | [RSZ page: withholding duty via the BillRetainment REST webservice](sources/rsz-withholding-billretainment-webservice-page.md) | VERIFIED | EXTRACTED | 21 |
 | [RSZ notice to contractors and clients: obligations for certain works (withholding duty)](sources/rsz-withholding-contractors-clients-notice.md) | VERIFIED | EXTRACTED | 43 |
 | [RSZ, FAQ on checking, preparing and paying the withholding (guidance)](sources/rsz-withholding-faq-invoice.md) | VERIFIED | EXTRACTED | 23 |
@@ -557,6 +558,7 @@ Sources: 933. Passage ranges: 115617.
 | [Flemish government decree of 27 March 1985 on the delineation of water-catchment areas and protection zones (Codex Vlaanderen open data)](sources/flemish-water-catchment-delineation-decree-1985.md) | VERIFIED | EXTRACTED | 40 |
 | [Act of 16 November 2015 on various social provisions, chapter 2 on flexi-jobs](sources/flexi-job-act-2015-11-16.md) | VERIFIED | EXTRACTED | 92 |
 | [Act of 28 June 2026 with various provisions on flexi-jobs](sources/flexi-job-amendment-act-2026-06-28.md) | VERIFIED | EXTRACTED | 34 |
+| [Loi du 28 juin 2026 modifiant la réglementation des flexi-jobs, texte Justel en français](sources/flexi-job-amendment-act-2026-06-28-fr.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 29 November 2026 amending the royal decree of 30 August 2026 on the scope of flexi-jobs](sources/flexi-job-scope-amendment-royal-decree-2026-11-29.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 30 August 2026 executing art. 2 of the Act of 16 November 2015 on the scope of flexi-jobs](sources/flexi-job-scope-royal-decree-2026-08-30.md) | VERIFIED | EXTRACTED | 16 |
 | [Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (repealed in part by the regions)](sources/foreign-workers-act-1999.md) | VERIFIED | EXTRACTED | 73 |
@@ -971,7 +973,10 @@ Sources: 933. Passage ranges: 115617.
 | [Chamber dossier 56K1378: amendment in the Social Affairs committee (document 017)](sources/chamber-doc-56-1378-017-amendment-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
 | [Chamber dossier 56K1378: amendments in the Social Affairs committee (document 019)](sources/chamber-doc-56-1378-019-amendments-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 58 |
 | [Chamber dossier 56K1378: committee report on arts. 116 to 129, check-out at work (document 024)](sources/chamber-doc-56-1378-024-report-social-affairs-arts-116-129.md) | SECONDARY_SOURCE | EXTRACTED | 18 |
+| [Chamber dossier 56K1378: text adopted by the committees, 24 March 2026 (document 028)](sources/chamber-doc-56-1378-028-programme-act.md) | SECONDARY_SOURCE | EXTRACTED | 453 |
+| [Chamber dossier 56K1378: articles adopted by the plenary under art. 95, third paragraph, of the Rules, 13 May 2026 (document 037)](sources/chamber-doc-56-1378-037-programme-act.md) | SECONDARY_SOURCE | EXTRACTED | 457 |
 | [Chamber dossier 56K1378: supplementary report of the Social Affairs committee, arts. 56 to 88 (document 039)](sources/chamber-doc-56-1378-039-supplementary-report-social-affairs.md) | SECONDARY_SOURCE | EXTRACTED | 114 |
+| [Chamber dossier 56K1378: text adopted by the plenary, 28 May 2026 (document 042)](sources/chamber-doc-56-1378-042-programme-act.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
 | [Chamber dossier 56K1526: bill (document 001)](sources/chamber-doc-56-1526-001-flexi-job-bill.md) | SECONDARY_SOURCE | EXTRACTED | 365 |
 | [Chamber dossier 56K1526: amendments (document 002)](sources/chamber-doc-56-1526-002-flexi-job-amendments.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
 | [Chamber dossier 56K1526: committee report (document 003)](sources/chamber-doc-56-1526-003-flexi-job-report.md) | SECONDARY_SOURCE | EXTRACTED | 312 |
@@ -979,12 +984,15 @@ Sources: 933. Passage ranges: 115617.
 | [Chamber dossier 56K1526: amendments (document 005)](sources/chamber-doc-56-1526-005-flexi-job-amendments.md) | SECONDARY_SOURCE | EXTRACTED | 19 |
 | [Chamber dossier 56K1526: second committee report (document 006)](sources/chamber-doc-56-1526-006-flexi-job-second-report.md) | SECONDARY_SOURCE | EXTRACTED | 136 |
 | [Chamber dossier 56K1526: text adopted in second reading (document 007)](sources/chamber-doc-56-1526-007-flexi-job-text-adopted.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
+| [Chamber dossier 56K1526: amendments tabled in plenary, 18 June 2026 (document 008)](sources/chamber-doc-56-1526-008-flexi-job-plenary-amendment.md) | SECONDARY_SOURCE | EXTRACTED | 17 |
+| [Chamber dossier 56K1526: text adopted by the plenary, 18 June 2026 (document 009)](sources/chamber-doc-56-1526-009-flexi-job-text-plenary.md) | SECONDARY_SOURCE | EXTRACTED | 2 |
 | [Chamber of Representatives, dossier 56K1243, personal income tax reform Act of 15 July 2026 (not law)](sources/chamber-dossier-56k1243-income-tax-reform-2026.md) | SECONDARY_SOURCE | EXTRACTED | 6 |
 | [Chamber of Representatives, dossier 56K1378, Programme Act of 30 May 2026 (not law)](sources/chamber-dossier-56k1378-programme-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 36 |
 | [Chamber of Representatives, dossier 56K1526, Act of 28 June 2026 on flexi-jobs (not law)](sources/chamber-dossier-56k1526-flexi-jobs-act-2026.md) | SECONDARY_SOURCE | EXTRACTED | 5 |
 | [Constructiv annual report 2025, page on growth jobs (BIB) and dual learning](sources/constructiv-annual-report-2025-growth-jobs.md) | SECONDARY_SOURCE | EXTRACTED | 3 |
 | [Constructiv growth job (ETC) evaluation-interview form, French](sources/constructiv-growth-job-evaluation-form-fr.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
 | [Constructiv growth job (BIB) evaluation-interview form, Dutch](sources/constructiv-growth-job-evaluation-form-nl.md) | SECONDARY_SOURCE | EXTRACTED | 4 |
+| [Council of State advice 74.803/1-2-3-4 of 10 November 2023 on the preliminary draft Programme Act (2023)](sources/council-of-state-advice-74803-programme-act-2023.md) | SECONDARY_SOURCE | EXTRACTED | 483 |
 | [Council of State advice 79.084/16 of 15 April 2026 on the draft royal decree amending the royal decree of 11 February 2014 (Checkinatwork)](sources/council-of-state-advice-79084-checkinatwork-2026-04-15.md) | SECONDARY_SOURCE | EXTRACTED | 11 |
 | [Central Economic Council (CRB/CCE) advice no. 1.671, doc. CRB 2009-251 DEF, on the tax relief for overtime; footnote 3 names the royal decree of 3 June 2007 and arts. 63/19 and 95/1 of the royal decree implementing the Income Tax Code; an advisory body's advice, not law](sources/crb-advice-2009-251-overtime.md) | SECONDARY_SOURCE | EXTRACTED | 48 |
 | [DLPA, withholding extended to the social status of the self-employed from 1 October 2026 (not law)](sources/dlpa-withholding-self-employed-2026-10-01.md) | SECONDARY_SOURCE | EXTRACTED | 14 |
