@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
   "kind": "obligation",
-  "title": "VLAREMA art. 6.1.1.1, 1° to 6° and 8° (version from 8 April 2024): for every transport of waste, including loading and unloading, waste is properly packed; carriers and producers carrying their own waste keep separately offered waste kinds apart and hazardous from non-hazardous waste; dilution is prohibited; vehicles and containers are technically suitable, inspected, in good working order and cleaned; in a calamity effective measures are taken at once and waste never goes to groundwater, sewer or surface water; the carrier registers the start of transport and the delivery in the digital identification form",
+  "title": "VLAREMA art. 6.1.1.1, 1° to 6° and 8° (version from 8 April 2024): for every transport of waste, including loading and unloading, waste is properly packed; carriers and producers carrying their own waste keep separately offered waste kinds apart and hazardous from non-hazardous waste; diluting waste as meant in art. 4.4.2 is prohibited (mixing it with other materials so that the lower concentration opens a disposal, recovery or raw-material route not otherwise allowed); vehicles and containers are technically suitable, inspected, in good working order and cleaned; in a calamity effective measures are taken at once and waste never goes to groundwater, sewer or surface water and is collected and processed according to its nature; the carrier registers the start of transport and the delivery in the digital identification form",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -105,11 +105,21 @@
       "versionStart": "2026-07-23",
       "versionEnd": "",
       "quote": "3° de zelfstandige of kleine ondernemer, die geen afvalstoffenverwerker is, met minder dan tien werknemers, die de afvalstoffen waarvan hij de producent is, naar inzamelpunten van afvalstoffen brengt;\n4° de afvalstoffenproducent van afvalstoffen die zijn ontstaan uit verleende onderhoudsdiensten bij derden, die de afvalstoffen naar zijn bedrijfsterrein of naar een verwerkingsinrichting brengt;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-abd0b71b906a8873a9ef23cb",
+      "versionId": "1191363",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Het is verboden om een afvalstof of beoogde grondstof te mengen met een of meer andere materialen om door de lagere concentratie van een of meer in de afvalstof aanwezige stoffen :\n1° voor de aldus verdunde afvalstof een verwijderingsmethode in aanmerking te laten komen die voor de niet-verdunde afvalstof niet is toegelaten;\n2° een afvalstof die moet worden verwijderd, alsnog nuttig te kunnen toepassen;\n3° een afvalstof of beoogde grondstof die niet in aanmerking komt om te worden aangewend als of om te worden omgevormd tot een grondstof, alsnog te kunnen aanwenden als of om te vormen tot een grondstof."
     }
   ],
   "actor": {
-    "text": "Carriers of waste and waste producers transporting their own waste with their own vehicles (such as a contractor taking site waste to a processor).",
-    "evidenceIds": ["e1", "e3"]
+    "text": "Whoever transports waste, loads or unloads it (the conditions apply to every transport of waste, including loading and unloading). Point 2° names carriers and waste producers carrying their own waste with their own means of transport (such as a contractor taking site waste to a processor); point 8° names the carrier; points 1° and 3° to 6° name no addressee.",
+    "evidenceIds": ["e1", "e3", "e8"]
   },
   "action": {
     "text": "Applies the general transport conditions to every transport of waste, including loading and unloading.",
@@ -125,15 +135,15 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Diluting waste is prohibited.",
-      "evidenceIds": ["e4"]
+      "text": "Diluting waste as meant in art. 4.4.2 is prohibited: mixing a waste or intended raw material with one or more other materials in order, through the lower concentration of substances present in the waste, (1°) to make a disposal method available for the diluted waste that is not allowed for the undiluted waste, (2°) to still usefully apply a waste that must be disposed of, or (3°) to still use as, or turn into, a raw material a waste or intended raw material that does not qualify.",
+      "evidenceIds": ["e4", "e11"]
     },
     {
       "text": "Vehicles and containers are technically suitable for the waste, hold the necessary inspection certificates, are kept in good working order and are cleaned inside and outside to avoid mixing.",
       "evidenceIds": ["e5", "e6"]
     },
     {
-      "text": "In a calamity, effective measures are taken immediately with the necessary knowledge, instructions and means; waste may never be discharged directly to groundwater, the public sewer or surface water.",
+      "text": "In a calamity, effective measures are taken immediately with the necessary knowledge, instructions and means; waste may never be discharged directly to groundwater, the public sewer or surface water; the waste is collected and processed according to its nature.",
       "evidenceIds": ["e7"]
     },
     {
@@ -151,6 +161,7 @@
   "quantities": [],
   "limitations": [
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 6.1.1.1 is shown in its version 'vanaf 2024-04-08'. Point 7° (identification form) is claimed in lk-aaf59c65-3da7-4d54-8bef-a58dee5325be and not repeated. Art. 6.1.1.2 § 1 is quoted in its version from 23 July 2026 for the actors the exception names. Later amendments were not verified.",
+    "Point 3° prohibits only dilution as meant in art. 4.4.2 (version from 1 June 2012, quoted in full in e11). Whether a given mixing falls within art. 4.4.2 depends on its purpose and was not concluded here.",
     "ADR rules for hazardous goods (REG-dc47db23) are separate and were not read.",
     "For Flie: a vehicle used to carry site waste could show these conditions as an office checklist; never a worker block.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
