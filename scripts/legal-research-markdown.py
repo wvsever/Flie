@@ -3,11 +3,17 @@
 import argparse
 import collections
 import hashlib
+import importlib.util
 import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
+legal_index = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = legal_index
+SPEC.loader.exec_module(legal_index)
 TIERS = {"ACTIONABLE_SIGNAL": "p1", "STRUCTURAL_SIGNAL": "p2", "REFERENCE_ONLY": "p3"}
 LABELS = {"p1": "Actionable signals", "p2": "Structural signals", "p3": "Article references"}
 PACKAGE = re.compile(r"rq-[a-f0-9]{32}\Z")
@@ -91,7 +97,7 @@ def build(queue, output, batch_size=10, index=None, check=False, order_path=None
     packages, passages, candidates = set(), set(), set()
     indexed = None
     if index is not None:
-        indexed = {p["id"]: p for p in rows(index / "search-index.jsonl")}
+        indexed = {p["id"]: p for p in legal_index.read_passages(index)}
         if len(indexed) != coverage["indexedPassageCount"]:
             raise ValueError("stale corpus passage count")
         sources = {p["id"]: p for p in rows(index / "sources.jsonl")}
