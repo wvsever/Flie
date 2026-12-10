@@ -182,3 +182,22 @@ Reconciliation now ([reconcile.json](reconcile.json)):
 | Historical | 1 |
 
 **Lesson for LR5.** A single Opus pass missed a material defect on five of seven P0 records here, and on one record of the first LR5 package. P0 keeps two blind sessions.
+
+### Update: corrected revisions and arbitration
+
+- **Round 4.** A new blind Opus pair passed the corrected revisions of lk-a256f07f, lk-222ce3e8, lk-3a795633 and lk-27b5c5f7, and both parts of the split of lk-b449c4a0 (lk-3dcb2224 and lk-7368c528).
+- **lk-67bbe499, arbitration.** An independent Opus session went back to the law. Art. 77 of the Programme Act of 22 December 2023 puts the chapter that inserts art. 15/1 in royal decree no. 38 in force on a date the King sets, "en uiterlijk op 1 juli 2024". No commencement decree is archived. The arbitrator did not settle by vote: it corrected the record and changed the default in [Q-e694eb3e](../../../open-questions-details.md) row 4 from *unknown* to 1 July 2024. That is the latest date the law allows, so it is the value of a legal instrument in force (D-047877e9). The guidance date of 30 October 2026 stays as the other reading, and the company may still set its own value.
+- **Final pair.** A last blind Opus pair passed lk-67bbe499, lk-7368c528 and lk-3dcb2224 (whose dependency on lk-7368c528 changed). The same pair passed the LR5 records lk-3a60caae and lk-af846e3c, which now cite the EUR 500,000 threshold of Welfare Act art. 31bis § 2. The pair left two MINOR findings open:
+  - Programme Act 2026 art. 127 changes Welfare Act art. 31sexies from 1 January 2027: registration at every arrival and departure, and a personal registration means. The archived consolidation does not show this change yet.
+  - On art. 30bis § 1, 3°, lk-7368c528 should cite this definition: a subcontractor is a contractor towards its own subcontractors.
+
+Every outstanding P0 outcome of the pilot is now settled under policy 2.0.0. The reconciliation ([reconcile.json](reconcile.json)) now reads:
+
+| Outcome | Records |
+|---|---:|
+| Ready | 89 |
+| Replaced, every successor ready | 10 |
+| Historical | 1 |
+| Pending, blocked or open finding | 0 |
+
+Across the corpus, 136 records are factory-ready.
