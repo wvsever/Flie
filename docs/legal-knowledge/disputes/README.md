@@ -1,6 +1,6 @@
 # Construction disputes — legal research workstream
 
-Status: initial gap analysis and research backlog, 10 December 2026. [Product proposal](../../construction-disputes.md) · [Synthetic scenarios](scenarios.md) · [Legal knowledge navigation](../README.md) · [Review factory](../review/README.md).
+Status: initial gap analysis and research backlog, 10 December 2026. [Product proposal](../../construction-disputes.md) · [Synthetic scenarios](scenarios.md) · [Legal knowledge navigation](../README.md) · [Review factory](../review/README.md) · [Source register](sources.md) · [Progress](progress.md) · [Jurisprudence proposal](jurisprudence.md).
 
 ## Scope and method
 
@@ -34,4 +34,5 @@ Judicial procedure focus: distinguish civil interim order, merits judgment, admi
 - Record proposed advice separately from statutory obligations. Case law must carry court, date, case identifier, source, relevant facts, precise holding, limitations and whether later history was checked; no universal rule inferred from one decision.
 - For every scenario, map claims to propositions and primary sources; explicitly list unknown facts, unresolved conflicts and required counsel review. Record no-source/unknown rather than guessed law.
 - Metrics: source gaps closed, evidence-backed atomic claims, unresolved dependencies, applicable-version checks, independent review dispositions, false clearance count, unsupported citation count, critical scenario failures. Require zero false clearances and invented sources in the synthetic suite before any advisory pilot.
+- Progress, 10 December 2026: DSP-R1's first inventory is in the [source register](sources.md) (Book 3 still missing: Justel was unreachable from the session); DSP-L02's first batch of 12 propositions on arts. 962, 1035 to 1036, 1039 and 1385bis to 1385octies of Part IV and arts. 1397 and 1398 of Part V is under [REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9](../../regulations-details.md#reg-f6500fe8-bb36-48a8-97e1-977438cf6ab9), reviewed by independent Opus sessions ([sessions](../research-results/dsp-l02-review-2026-12-10.md)).
 - Do not claim DSP-R1/R2 complete merely because this queue exists. Next action: acquire and register Book 3 and introducing Act, then research L01/L02 using stable package IDs and existing factory commands. Continue other legal batches without overwriting their work.
